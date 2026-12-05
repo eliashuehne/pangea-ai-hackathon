@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__(pangeai|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})__(find_place|save_shapes|check_city|read_sites|export_grid|export_features|find_scenes|list_layers)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/scripts/calllog.py\" hook",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}
