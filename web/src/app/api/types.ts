@@ -208,3 +208,52 @@ export interface PlaceSuggestion {
 export interface PlaceSuggestionList {
   suggestions: PlaceSuggestion[];
 }
+
+// Mirrors backend/twin_api/admin/api.py. Examples: contracts/examples/admin-*.json.
+export type StorageGroup = "jobs" | "revisions" | "map" | "numbers" | "receipts" | "city" | "files" | "history" | "other";
+
+export interface ProjectStorage {
+  id: string;
+  name: string;
+  status: ProjectStatus;
+  current_revision: number | null;
+  created_at: string;
+  updated_at: string;
+  revisions: number;
+  commits: number;
+  row_bytes: number;
+  files: number;
+  file_bytes: number;
+  shared_file_bytes: number;
+  total_bytes: number;
+  tables: { table: string; group: StorageGroup; rows: number; bytes: number }[];
+  last_job: { kind: string; state: string; step: string | null; message: string | null; updated_at: string } | null;
+}
+
+export interface AdminOverview {
+  login: string | null;
+  projects: ProjectStorage[];
+  database: { bytes: number; tables: { name: string; bytes: number; rows_estimate: number | null }[] };
+  store: {
+    files: number;
+    bytes: number;
+    unused_files: number;
+    unused_bytes: number;
+    disk: { total: number; used: number; free: number } | null;
+  };
+  queue: { available: boolean; jobs: Record<string, number>; workers_alive: number | null };
+  last_pangeai_call: string | null;
+}
+
+export interface AdminDeleteResult {
+  project_id: string;
+  removed_files: number;
+  freed_bytes: number;
+  kept_files: number;
+}
+
+export interface AdminCleanupResult {
+  removed_files: number;
+  freed_bytes: number;
+  kept_files: number;
+}

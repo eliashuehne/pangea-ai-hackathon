@@ -7,6 +7,7 @@ The root [AGENTS.md](../../AGENTS.md) and [docs/decisions.md](../../docs/decisio
 | Part | Folder or module | What it does |
 |---|---|---|
 | API | `main.py`, `projects_api.py`, `assets_api.py`, `sources.py` | FastAPI routes. They read through the `DataSource` in `sources.py` (fixture files or PostGIS), never from repo paths directly. |
+| Admin | `admin/` | Settings page API under `/api/v1/admin`: storage per project, project deletion with its files, clean-up of unused files, server status. `admin/access.py` refuses Tailscale Funnel traffic; use `require_admin` on any new destructive route. |
 | Schema | `db.py`, `../alembic/versions/` | SQLAlchemy Core tables and Alembic revisions. |
 | Data migrations | `data_migrations/d<NNNN>_<what>.py` | Data that every database needs. Idempotent, never edited once on `main`. |
 | Worker | `worker.py`, `jobs.py`, `workflow/` | Procrastinate jobs: locate, import (`workflow/recipe.py`), store and publish one revision (`workflow/store.py`). |

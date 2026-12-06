@@ -109,6 +109,7 @@ sudo -u deploy docker compose -p pangea-twin start api worker
 - The database password and any PangeAI credentials live in `/srv/pangea-twin/.env` on the server (owner `deploy`, mode 600). The api and worker containers read that file. To add a credential, ssh in and edit the file, then rerun the workflow or `docker compose ... up -d`.
 - Don't print the env file in workflow steps, and don't add PangeAI credentials as GitHub secrets.
 - The self-hosted runner only gets jobs that ask for the `oc` label. Anyone with push access can still write a workflow that does, and a job there can control Docker on the server, which is root-equivalent. So only people we trust should have write access to this repo.
+- The Settings page (`/settings`, API under `/api/v1/admin`) and `DELETE /api/v1/projects/{id}` work only on the team listener. nginx refuses `/api/v1/admin` on the judge listener, and the API refuses any request carrying `Tailscale-Funnel-Request`, the header Tailscale serve sets on Funnel traffic and strips from client requests (`backend/twin_api/admin/access.py`). This holds even while Funnel still targets port 8080.
 - Route public Funnel traffic to the judge listener. Use the tailnet-only team listener for operations that write project data or start PangeAI jobs.
 
 ## Useful commands on the server
