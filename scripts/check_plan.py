@@ -29,7 +29,15 @@ Checks:
     shapes ref that was read must have been saved from features equal to
     the plan file. With --require-receipts a missing receipt fails the run.
 
-Usage: python3 -I scripts/check_plan.py [--require-receipts]
+ 7. Limits of the data, plan/limits.json: residents on cells without a
+    liquefaction value today and after the plan, and residents who move
+    10 km or more, each with its definition. With --write-limits the file
+    is written; this runs scripts/build_plan.py into a temporary folder to
+    get the residents per cell, checks that this build equals the districts
+    in plan/, and leaves the files in plan/ untouched. Without the flag the
+    values that follow from the plan files are compared with the file.
+
+Usage: python3 -I scripts/check_plan.py [--require-receipts] [--write-limits]
 Exit code 0 when every check passes, 1 otherwise. Standard library only.
 """
 import json
@@ -51,6 +59,9 @@ PARTIAL_BELOW = 0.995
 FINE_BANDS = ("flood_river:in_zone", "flood_coast")
 FOUR = ("flood_river", "flood_coast", "landslide", "wildfire")
 LOG = ROOT / "data/calllog.jsonl"
+LIMITS = PLAN / "limits.json"
+BLOCK = 10  # cells per block side, as in build_plan.py
+FAR_M = 10000  # a move of this many metres or more counts as long
 
 results = []
 
@@ -58,6 +69,39 @@ results = []
 def check(name: str, ok: bool, detail: str) -> None:
     results.append(ok)
     print(f"{'PASS' if ok else 'FAIL'}  {name}: {detail}")
+
+
+def builder_cells():
+    """Run scripts/build_plan.py into a temporary folder and return the
+    variables of its main() together with the districts it wrote. The builder
+    keeps the residents per cell only in memory, so they are read from there.
+    The files in plan/ are not touched."""
+    import contextlib
+    import io
+    import tempfile
+
+    import build_plan
+
+    got = {}
+
+    def keep(frame, event, arg):
+        if event == "return" and frame.f_code is build_plan.main.__code__:
+            got.update(frame.f_locals)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        plan_dir, build_plan.PLAN = build_plan.PLAN, Path(tmp)
+        sys.setprofile(keep)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                build_plan.main(["build_plan.py"])
+        finally:
+            sys.setprofile(None)
+            build_plan.PLAN = plan_dir
+        rebuilt = json.loads((Path(tmp) / "districts.geojson").read_text())
+    missing = [k for k in ("stay", "moved_in") if k not in got]
+    if missing:
+        raise SystemExit(f"build_plan.py no longer has the variables {missing} in main()")
+    return got, rebuilt
 
 
 def main(argv) -> int:
@@ -277,6 +321,87 @@ def main(argv) -> int:
                         for x, f in zip(sent, feats)))
         check(f"saved shapes {ref} equal the plan file", same,
               f"{len(sent)} features in save_shapes calls {[e['call_id'] for e in chain]}")
+
+    # 7 limits of the data
+    lat_mid = math.radians(north - height * px / 2)
+    kx, ky = px * 111320 * math.cos(lat_mid), px * 110574  # metres per cell, as in build_plan.py
+
+    def block_m(a, b):
+        (ax, ay), (bx_, by) = map(int, a.split("-")), map(int, b.split("-"))
+        return math.hypot((ax - bx_) * BLOCK * kx, (ay - by) * BLOCK * ky)
+
+    far = [r for r in moves if block_m(r["from_block"], r["to_block"]) >= FAR_M]
+    by_nearest = meta["long_moves"]["residents_by_distance_to_nearest_receiving_cell_m"]
+    liq = bands[A["liquefaction:in_zone"]]
+    no_value = [i for i in range(width * height) if not math.isnan(pop[i]) and math.isnan(liq[i])]
+    from_files = {
+        "liquefaction_no_value": {
+            "cells": len(no_value),
+            "housing_cells_after_plan": sum(1 for i in no_value if i in owner),
+            "residents_today": round(sum(num(pop[i]) for i in no_value)),
+        },
+        "long_moves": {
+            "residents_moving_10km_or_more": sum(r["residents"] for r in far),
+            "flows_10km_or_more": len(far),
+            "residents_with_nearest_receiving_cell_10km_or_more":
+                by_nearest["10000-15000"] + by_nearest["15000+"],
+        },
+    }
+    if "--write-limits" in argv:
+        got, rebuilt = builder_cells()
+
+        def core(f):
+            return f["id"], f["geometry"], f["properties"]["residents"], f["properties"]["built_m2"]
+        same_plan = [core(f) for f in rebuilt["features"]] == [core(f) for f in feats]
+        check("a fresh build equals the districts", same_plan,
+              "ids, geometry, residents and built_m2 of scripts/build_plan.py against plan/districts.geojson")
+        staying = sum(num(pop[i]) for i in no_value if i in got["stay"])
+        moving_in = sum(got["moved_in"].get(i, 0.0) for i in no_value)
+        shaking = [bands[A["quake_pga"]][i] for i in no_value if i in owner]
+        out = {
+            "plan_version": meta.get("version"),
+            "written_by": "python3 -I scripts/check_plan.py --write-limits",
+            "inputs": [str(GRID_A.relative_to(ROOT)), "plan/districts.geojson", "plan/moves.json",
+                       "plan/plan_meta.json", "scripts/build_plan.py"],
+            "liquefaction_no_value": {
+                "definition": (
+                    "Cells of the 100 m grid inside the city boundary where the band liquefaction:in_zone "
+                    "of export_grid 6b9539797ece4388 has no value. residents_today is the population band "
+                    "summed over these cells. residents_after_plan is what scripts/build_plan.py places on "
+                    "these cells, residents who stay plus residents who move in, summed per cell before "
+                    "the rounding to whole residents per district. housing_cells_after_plan counts those "
+                    "of these cells that lie in a housing district."),
+                **from_files["liquefaction_no_value"],
+                "residents_after_plan": round(staying + moving_in),
+                "residents_after_plan_staying": round(staying),
+                "residents_after_plan_moved_in": round(moving_in),
+                "highest_quake_pga_g_on_housing_cells": round(max(shaking), 3),
+            },
+            "long_moves": {
+                "definition": (
+                    "residents_moving_10km_or_more adds the residents of the flows in plan/moves.json whose "
+                    "source block and target block have centres 10,000 m or more apart. A block is 10 x 10 "
+                    "cells of the 100 m grid; metres per cell as in scripts/build_plan.py. It counts by "
+                    "where residents move to. residents_with_nearest_receiving_cell_10km_or_more is a "
+                    "different count: residents of source cells whose nearest receiving cell is 10,000 m "
+                    "or more away, the bands 10000-15000 and 15000+ of long_moves in plan/plan_meta.json. "
+                    "It counts by where the nearest eligible cell lies, not by where residents move to."),
+                **from_files["long_moves"],
+            },
+        }
+        if same_plan:
+            LIMITS.write_text(json.dumps(out, indent=1) + "\n")
+            print(f"INFO  limits written to {LIMITS.relative_to(ROOT)}")
+    if LIMITS.exists():
+        on_file = json.loads(LIMITS.read_text())
+        differ = [(sec, k, on_file.get(sec, {}).get(k), v)
+                  for sec, vals in from_files.items() for k, v in vals.items()
+                  if on_file.get(sec, {}).get(k) != v]
+        lv, lm = on_file["liquefaction_no_value"], on_file["long_moves"]
+        check("limits file matches the plan files", not differ and on_file.get("plan_version") == meta.get("version"),
+              f"residents on cells without a liquefaction value {lv['residents_today']:,} today and "
+              f"{lv['residents_after_plan']:,} after the plan; {lm['residents_moving_10km_or_more']:,} residents "
+              f"move 10 km or more" + (f"; differing {differ}" if differ else ""))
 
     print(f"{'ALL CHECKS PASS' if all(results) else 'CHECKS FAILED'}: "
           f"{sum(results)} of {len(results)}")
