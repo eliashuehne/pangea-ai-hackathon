@@ -1,7 +1,7 @@
 // E1 "Area and edge" for the city systems. layers/systems.js keeps its data, its forms and its cards.
 // When E1 is on it passes the layers it built through systems() below.
 
-import { tone } from './code.js';
+import { tone, shortCard, sentences } from './code.js';
 
 // ---- city systems. They add no hue (core/style.js): power is a neutral slate, what the plan plants or
 // builds is the plan green, transit is the network. layers/systems.js keeps its forms; E1 changes two:
@@ -76,3 +76,53 @@ export function legend(mod, state, parts) {
   }
   return out.join('<br>');
 }
+
+// ---- the card of a clicked site, in the brevity of the legends (see shortCard in code.js).
+// layers/systems.js turns every property of a site into a row and names it from the property's name;
+// these are the long names and the names that read badly.
+const CARD_LABELS = {
+  'Receipt of the site figures': 'Receipt',
+  'Largest share of the site in a counted zone': 'Largest share in a zone',
+  'Deepest river flood on the line, 1 in 500 years': 'Deepest water, 1 in 500 years',
+  'Deepest river flood on the line, 1 in 500 years, 100 m grid': 'Deepest water, 1 in 500 years, 100 m cells',
+  'Deepest river flood on the line, 1 in 100 years': 'Deepest water, 1 in 100 years',
+  'Deepest river flood on the line, 1 in 10 years': 'Deepest water, 1 in 10 years',
+  'PV output, percentile among the city cells': 'PV output, city percentile',
+  'PV output, lowest to highest cell': 'PV output, range over the cells',
+  'Residents linked per metre in the zone': 'Residents per metre in the zone',
+  'Zones the toolkit does not model here': 'Zones not modelled here',
+  'Green share of the land': 'Green share',
+  'Walk max': 'Longest walk',
+  'Walk mean': 'Mean walk',
+  'Heat residents nearest': 'Heat-cell residents it serves',
+  'Heat cells nearest': 'Heat cells it serves',
+  'Voltage kv max': 'Highest voltage, kV',
+  'Rooftop pv': 'Rooftop solar',
+  'Cover': 'Covered by roofs',
+  'Metro tram distance': 'To metro or tram',
+  'Rail any distance': 'To any rail',
+  'Residents near metro tram': 'Residents near metro or tram',
+  'Residents near rail any': 'Residents near any rail',
+  'To network': 'To the street network'
+};
+// rows that move to the top, so the first rows of a card say what the site is for. The receipt of the
+// site figures stays first: the figures below it carry no receipt of their own.
+const CARD_FIRST = [
+  'Receipt',
+  'Action', 'Reason not built', 'Replaces',
+  'Residents served', 'Heat-cell residents it serves', 'Residents linked', 'Residents shaded after', 'Residents',
+  'Capacity', 'Longest walk', 'Floor area needed',
+  'Buildings', 'Usable roof', 'Panel area', 'Peak power', 'Energy',
+  'Wind speed', 'Energy of one turbine', 'Capacity factor',
+  'In zone', 'Hazard zones', 'Voltage', 'Highest voltage, kV', 'Distance',
+  'Length in city', 'Length', 'Length in zone', 'Deepest water, 1 in 500 years',
+  'Demand', 'Rooftop solar', 'Covered by roofs',
+  'To metro or tram', 'To any rail',
+  'Street', 'Crown added', 'Tree share before', 'Tree share after', 'Area', 'Heat residents within'
+];
+
+// a density is named from its property residents_per_ha as "Residents": the unit tells it apart
+const label = (l, row) => (l === 'Residents' && row.unit === 'per ha' ? 'Residents per ha' : CARD_LABELS[l]);
+
+/** The card of a clicked site in E1: short labels, the telling rows first, the first sentence of its text as the note. */
+export const card = (c) => shortCard(c, label, (note) => sentences(note)[0] || '', { first: CARD_FIRST });
