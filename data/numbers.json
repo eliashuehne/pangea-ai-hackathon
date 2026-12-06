@@ -7,7 +7,7 @@
  ],
  "count": 95,
  "verified": 95,
- "rejected_count": 0,
+ "rejected_count": 102,
  "numbers": [
   {
    "id": "valencia.bonus.f01.flood_river_depth_m",
@@ -2533,5 +2533,1026 @@
    ]
   }
  ],
- "rejected": []
+ "rejected": [
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X1.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X1.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X1.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X1.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X1.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X1.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X10.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X10.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X10.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X10.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X10.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X10.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X11.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X11.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X11.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X11.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X11.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X11.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X12.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X12.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X12.zone_share.flood_coast",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X12.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X13.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X13.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X13.zone_share.flood_coast",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X13.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X14.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X14.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X14.zone_share.flood_coast",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X15.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X15.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X15.zone_share.flood_coast",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X16.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X16.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X16.zone_share.flood_coast",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X17.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X17.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X17.zone_share.flood_coast",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X18.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X18.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X18.zone_share.wildfire",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X2.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X2.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X2.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X2.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X2.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X2.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X3.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X3.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X3.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X3.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X3.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X3.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X4.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X4.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X4.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X4.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X4.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X4.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X5.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X5.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X5.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X5.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X5.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X5.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X6.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X6.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X6.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X6.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X6.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X6.zone_share.flood_coast",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X6.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X7.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X7.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X7.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X7.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X7.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X7.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X8.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X8.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X8.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X8.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X8.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X8.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X9.depth_max_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X9.flood_level_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X9.ground_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X9.length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X9.zone_length_m",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossing.X9.zone_share.flood_river",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossing', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossings",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossings', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossings_min",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossings_min', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.crossings_old_riverbed",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'crossings_old_riverbed', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.districts",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'districts', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.districts_cut_off",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'districts_cut_off', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.districts_off_network_today",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'districts_off_network_today', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.length_km",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'length_km', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.residents_connected_share",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'residents_connected_share', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.residents_connected_share_all",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'residents_connected_share_all', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.sample_edges",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'sample_edges', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.sample_edges_in_zone",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'sample_edges_in_zone', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  },
+  {
+   "file": "data/numbers.d/network.json",
+   "id": "network.trip_detour_share",
+   "errors": [
+    "id does not match <city>.<area>.<subject>.<measure> (lower case a-z, 0-9 and _, 4 to 6 segments)",
+    "id names no known city ('valencia', 'san_francisco')",
+    "id belongs to area 'trip_detour_share', not to 'network' (file name)",
+    "source.kind must be one of ('toolkit', 'script', 'calc', 'external')"
+   ]
+  }
+ ]
 }
