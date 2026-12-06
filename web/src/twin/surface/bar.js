@@ -64,11 +64,11 @@ function menuHTML(S, st) {
 /**
  * Keeps the bar inside the room it has: the window, less what the scene keeps at the bottom right
  * (--o2-side-bottom). It stays centred in the window while it fits, then it centres in the room that is
- * left, then the worst cases drop their names (they stay in the tooltips).
+ * left. If space is still tight, the worst cases drop their names and the groups can wrap.
  */
 export function fit(S) {
   const bar = S.el.bar;
-  bar.classList.remove('is-shifted', 'is-compact');
+  bar.classList.remove('is-shifted', 'is-compact', 'is-wrapped');
   if (!bar.offsetParent) return; // hidden: nothing to measure
   const side = parseFloat(getComputedStyle(S.root).getPropertyValue('--o2-side-bottom')) || 0;
   const width = S.root.clientWidth;
@@ -76,10 +76,20 @@ export function fit(S) {
     const r = bar.getBoundingClientRect();
     return r.left >= 8 && r.right <= width - Math.max(side, 8);
   };
-  if (fits()) return;
-  bar.classList.add('is-shifted');
-  if (fits()) return;
-  bar.classList.add('is-compact');
+  if (!fits()) {
+    bar.classList.add('is-shifted');
+    if (!fits()) bar.classList.add('is-compact');
+    if (!S.flying && !fits()) bar.classList.add('is-wrapped');
+  }
+
+  const anchor = bar.querySelector('#o2-more');
+  if (!S.el.menu.hidden && anchor) {
+    const right = anchor.getBoundingClientRect().right;
+    const top = bar.getBoundingClientRect().top;
+    const rightLimit = width - S.el.menu.offsetWidth - 12;
+    S.el.menu.style.right = `${Math.max(12, Math.min(width - right - 6, rightLimit))}px`;
+    S.el.menu.style.setProperty('--o2-menu-bottom', `${S.root.clientHeight - top + 12}px`);
+  }
 }
 
 export function render(S) {
@@ -87,19 +97,9 @@ export function render(S) {
   const el = S.el;
   el.bar.classList.toggle('is-player', S.flying);
   S.write(el.bar, S.flying ? playerHTML(S, st) : barHTML(S, st));
-  fit(S);
-
   el.menu.hidden = !S.view.menu || S.flying;
-  if (!el.menu.hidden) {
-    // the menu sits above the button that opens it
-    const anchor = el.bar.querySelector('#o2-more');
-    if (anchor) {
-      const r = anchor.getBoundingClientRect();
-      el.menu.style.right = `${Math.max(12, window.innerWidth - r.right - 6)}px`;
-      el.menu.style.bottom = `${window.innerHeight - r.top + 12}px`;
-    }
-    S.write(el.menu, menuHTML(S, st));
-  }
+  if (!el.menu.hidden) S.write(el.menu, menuHTML(S, st));
+  fit(S);
 
   // loading, failures and other notices of the host
   const notices = S.host.notices ? S.host.notices() : [];

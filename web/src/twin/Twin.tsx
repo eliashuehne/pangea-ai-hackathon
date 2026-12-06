@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MapControls as MapControlsImpl } from "three-stdlib";
 import {
@@ -268,6 +268,15 @@ function usePhotos(project: string, meta?: CityMeta, ortho?: CityOrtho, wanted =
   return photos;
 }
 
+/**
+ * Largest distance of the free camera: about the mean side of the city, so the area with data fills
+ * most of the frame and the surroundings stay a margin (Valencia 22 km, Karachi 8 km; it was 30 km for every city).
+ */
+function maxCameraDistance(meta: CityMeta): number {
+  const [x0, y0, x1, y1] = meta.extent;
+  return THREE.MathUtils.clamp(1.05 * Math.sqrt((x1 - x0) * (y1 - y0)), 6000, 30000);
+}
+
 interface Flight {
   from: { pos: THREE.Vector3; target: THREE.Vector3 };
   to: { pos: THREE.Vector3; target: THREE.Vector3 };
@@ -445,6 +454,13 @@ function CameraRig({
     };
   }, [goal, camera]);
 
+  // drei's MapControls reconnects (and drops a drag in progress) whenever onStart changes, so it
+  // must stay the same function across renders; the twin re-renders often while tiles stream in.
+  const onStart = useCallback(() => {
+    mapView.release();
+    trackpadDelta.current = { yaw: 0, pitch: 0 };
+  }, []);
+
   useFrame((_, dt) => {
     const c = controls.current;
     if (!c) return;
@@ -523,12 +539,9 @@ function CameraRig({
       minPolarAngle={0.05}
       maxPolarAngle={1.54}
       minDistance={15}
-      maxDistance={30000}
+      maxDistance={maxCameraDistance(meta)}
       screenSpacePanning={false}
-      onStart={() => {
-        mapView.release();
-        trackpadDelta.current = { yaw: 0, pitch: 0 };
-      }}
+      onStart={onStart}
     />
   );
 }
@@ -731,7 +744,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [dragMode, setDragMode] = useState<DragMode>("pan");
   const [cameraCommand, setCameraCommand] = useState<CameraCommand | null>(null);
-  const [traffic, setTraffic] = useState(true);
+  const [traffic, setTraffic] = useState(() => query.get("film") !== "1"); // ?film=1 keeps cars and people out of the recording
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

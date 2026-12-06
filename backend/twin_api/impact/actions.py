@@ -158,9 +158,11 @@ def centroid_dist_m(s: CityState, a: list[int], b: list[int]) -> float:
 
 
 def centre_cell(s: CityState, cells: list[int]) -> int:
+    """The cell nearest the centroid; of cells equally near, the one with the lower index,
+    so the answer does not depend on the order of ``cells``."""
     cx, cy = centroid(s, cells)
-    return min(cells, key=lambda i: ((divmod(i, s.w)[1] - cx) * s.kx) ** 2
-               + ((divmod(i, s.w)[0] - cy) * s.ky) ** 2)
+    return min(cells, key=lambda i: (((divmod(i, s.w)[1] - cx) * s.kx) ** 2
+                                     + ((divmod(i, s.w)[0] - cy) * s.ky) ** 2, i))
 
 
 def snapshot(scn: Scenario, cells: list[int]) -> dict:
@@ -325,9 +327,19 @@ def vacate(scn: Scenario, otype: str, cells: list[int], fill: str | None, swap: 
 
 # ---------------------------------------------------------------- actions
 
+def rasterize(s: CityState, geom: dict, what: str = "a polygon") -> list[int]:
+    """``CityState.rasterize`` for a geometry a request sent: a geometry that is no Polygon or
+    MultiPolygon of longitude and latitude rings is an ``ActionError``."""
+    try:
+        return s.rasterize(geom)
+    except (KeyError, TypeError, ValueError, IndexError) as exc:
+        raise ActionError(f"{what} is not a Polygon or MultiPolygon with rings of [longitude, latitude] "
+                          "points") from exc
+
+
 def footprint(s: CityState, geom: dict | None, object_id: str | None) -> list[int]:
     if geom:
-        return s.rasterize(geom)
+        return rasterize(s, geom)
     if object_id:
         return list(s.object_cells(object_id))
     return []
@@ -335,7 +347,9 @@ def footprint(s: CityState, geom: dict | None, object_id: str | None) -> list[in
 
 def apply_action(scn: Scenario, a: dict) -> None:
     """Apply one action. Internal callers (the optimizer) may pass ``to_cells`` and
-    ``from_cells`` (grid indices) instead of polygons."""
+    ``from_cells`` (grid indices) instead of polygons. They are sorted first: a polygon gives
+    its cells in grid order, and the centre cell and the use after a swap take the first of
+    equal cells, so the same cells in another order would give another scenario."""
     s = scn.s
     kind, otype = a.get("kind"), a.get("object_type")
     oid = a.get("object_id")
@@ -346,13 +360,13 @@ def apply_action(scn: Scenario, a: dict) -> None:
     size = a.get("size")
     fill = a.get("fill_origin")
     if kind == "place":
-        cells = a.get("to_cells") or footprint(s, a.get("to"), None)
+        cells = sorted(a.get("to_cells") or ()) or footprint(s, a.get("to"), None)
         if not cells:
             raise ActionError(f"action {a.get('id')}: the target polygon covers no cell centre of the city")
         occupy(scn, otype, cells, size)
     elif kind == "move":
-        origin = a.get("from_cells") or footprint(s, a.get("from"), oid)
-        target = a.get("to_cells") or footprint(s, a.get("to"), None)
+        origin = sorted(a.get("from_cells") or ()) or footprint(s, a.get("from"), oid)
+        target = sorted(a.get("to_cells") or ()) or footprint(s, a.get("to"), None)
         if not origin or not target:
             raise ActionError(f"action {a.get('id')}: origin or target covers no cell centre of the city")
         tset = set(target)

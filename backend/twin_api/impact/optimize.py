@@ -11,6 +11,10 @@
 3. Footprint: from the best anchors (at least the minimum separation apart), grow the
    footprint cell by cell, always adding the neighbour with the best score.
 4. Swap search: move single footprint cells to a neighbouring cell while the score improves.
+   First for each seed over the best ``SWAP_CANDIDATES`` neighbours; then a second search over
+   the whole frontier (``Search.polish``), on the footprints in order of their score, until no
+   swap improves or the budget ``POLISH_WORK`` is used. A footprint the second search improves
+   is added to the candidates next to the one it started from, so no place found is lost.
 5. Each candidate is evaluated in full with its locks; a candidate that breaks a lock is
    never proposed. The top k at least ``min_separation_m`` apart are returned.
 
@@ -19,12 +23,19 @@ draws a random number. The budgets count cell
 evaluations (one evaluation of a footprint that changes w cells counts w, see
 ``Search.work``): the lattice stride is the smallest whose lattice has at most
 ``SURFACE_WORK / w`` anchors, and greedy growth runs for as many seeds as
-``GROW_WORK`` covers at their largest cost. Ties go to the lower cell index. The same
+``GROW_WORK`` covers at their largest cost, and the second swap search stops after
+``POLISH_WORK`` cell evaluations. Ties go to the lower cell index. The same
 request on the same data gives the same surface and candidates on any machine, however
 fast; only ``method.elapsed_ms`` differs.
 
 The surface uses the encoding of the city-grids part: uint8 per 100 m cell, rows north to
-south, 0 means not allowed, 1 to 255 maps the lowest to the highest score evaluated.
+south, 0 means not allowed, 1 to 255 maps the lowest to the highest score evaluated. With a
+lattice, an allowed cell whose own lattice cell has no score takes the nearest scored lattice
+cell at most ``FILL_STEPS`` steps away; it stays 0 only when none is that near.
+
+Limits that hold before any search: a new object needs a size above 0 and covers at most
+``MAX_NEW_CELLS`` cells (a larger one gets no candidates and a note), and an ``exclude`` that is
+no polygon is an ``ActionError`` (HTTP 422).
 """
 from __future__ import annotations
 
@@ -35,10 +46,10 @@ import time
 
 from ..plan.build import rectangles
 from . import kpis as K
-from .actions import ActionError, build_scenario
-from .engine import cell_ha, ha_per_unit
+from .actions import ActionError, build_scenario, rasterize
+from .engine import OBJECT_TYPES, cell_ha, ha_per_unit
 from .locks import check
-from .score import total_fast
+from .score import group_weights, total_fast
 from .state import C_GRID, C_LAND, CityState
 
 # Budgets in cell evaluations instead of seconds, so the result does not depend on the machine.
@@ -49,7 +60,18 @@ GROW_CANDIDATES = 6
 SWAP_CANDIDATES = 4
 SWAP_PASSES = 2
 GROW_MAX = 16  # larger footprints keep their compact shape (greedy growth would cost n * 6 evaluations)
+# Second swap search, over the whole frontier. Measured on 2026-12-06 without it, against a search
+# without budget: best score of a new park of 5 ha 1.3072 against 1.7921, of 10 ha 1.9174 against 3.3047.
+POLISH_WORK = 30000  # its budget in cell evaluations, each counted with Search.polish_work
+POLISH_PASSES = 8    # passes over the footprint at most; it stops earlier when no swap improves
+POLISH_REGION = 15   # a move counts one cell per 15 cells of the green spaces at its origin in this search
 CLIP_PCT = 0.05  # the surface maps scores below this percentile to 1
+# A new object may cover this many cells at most: with more, the budget of the surface scan no longer
+# covers its MIN_SURFACE anchors. Measured on 2026-12-06 for new parks: 400 ha (522 cells) took 6 s,
+# 800 ha 44 s, 3,000 ha more than 6 minutes, with the state lock held and the impact API waiting.
+MAX_NEW_CELLS = SURFACE_WORK // MIN_SURFACE
+MOVE_REGION = 40  # a housing move counts at least one cell per 40 cells of the green spaces at its origin (Search.work)
+FILL_STEPS = 2    # the drawn surface: a cell without a scored lattice cell of its own takes the nearest one this many lattice steps away
 NEAR = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]  # a cell and its eight neighbours
 ALLOWED_IN_ZONE = {"park": True, "wetland": True, "housing": False, "shelter": False, "solar_field": False}
 
@@ -64,7 +86,7 @@ SOLAR_REACH = 40  # cells: free ground solar land lies in small parcels, a field
 
 
 def sorted_offsets(state: CityState, n: int, reach: int | None = None) -> list:
-    k = reach or int(math.isqrt(4 * n)) + 4
+    k = min(reach or int(math.isqrt(4 * n)) + 4, max(state.w, state.h))  # never beyond the grid
     offs = [((dx * state.kx) ** 2 + (dy * state.ky) ** 2, dy, dx)
             for dy in range(-k, k + 1) for dx in range(-k, k + 1)]
     offs.sort()
@@ -108,11 +130,10 @@ class Search:
         self.s = s
         self.otype = req["object_type"]
         self.size = float(req["size"])
-        self.weights = {g: 1.0 for g in K.WEIGHTED}
-        for g, v in (req.get("weights") or {}).items():
-            if g in self.weights and v is not None:
-                self.weights[g] = float(v)
+        self.weights = group_weights(req.get("weights"))
         self.move_id = req.get("move_object_id")
+        if not self.move_id and not (math.isfinite(self.size) and self.size > 0):
+            raise ActionError("a new object needs a size above 0")
         self.origin = None
         if self.move_id:
             if self.move_id not in s.objects:
@@ -122,7 +143,7 @@ class Search:
             self.origin = list(s.object_cells(self.move_id))
         # a moved object keeps its number of cells; a new one gets cells for its size
         self.n = len(self.origin) if self.origin else footprint_cells(s, self.otype, self.size)
-        excluded = set(s.rasterize(req["exclude"])) if req.get("exclude") else set()
+        excluded = set(rasterize(s, req["exclude"], "exclude")) if req.get("exclude") else set()
         excluded |= set(self.origin or [])
         zone_ok = ALLOWED_IN_ZONE[self.otype]
         solar = self.otype == "solar_field"
@@ -134,14 +155,17 @@ class Search:
                   and (not solar or (s.solar_ok[i] and s.plan["use"][i] != "solar")))
             else 0
             for i in range(s.n))
-        self.offsets = sorted_offsets(s, self.n, SOLAR_REACH if solar else None)
+        # a new object above the budget is declined before any search (optimize)
+        self.too_large = not self.move_id and self.n > MAX_NEW_CELLS
+        self.offsets = [] if self.too_large else sorted_offsets(s, self.n, SOLAR_REACH if solar else None)
         self.evaluations = 0
 
     def action(self, cells):
         if self.move_id:
+            # the action the planner sends when the player applies the candidate: the object keeps
+            # its own size (a district its residents, a solar field its MWp), whatever the request says
             return {"id": "opt", "kind": "move", "object_type": self.otype, "object_id": self.move_id,
-                    "from_cells": self.origin, "to_cells": cells,
-                    "size": None if self.otype == "housing" else self.size}
+                    "from_cells": self.origin, "to_cells": cells, "size": None}
         return {"id": "opt", "kind": "place", "object_type": self.otype, "to_cells": cells, "size": self.size}
 
     def work(self) -> int:
@@ -150,15 +174,66 @@ class Search:
         origin (``kpis.GreenAccess.delta_cov``); they count one cell per 100 of their cells.
         Measured on 2026-12-05 for moves of the eight wetlands, four flood parks and a district,
         the time per counted cell then lies between 0.02 and 0.13 ms; without that term wetland
-        moves took up to 0.9 ms per counted cell. The budgets count evaluations times this number."""
+        moves took up to 0.9 ms per counted cell. The budgets count evaluations times this number.
+
+        A housing move recomputes the same green spaces when its origin holds public green: the
+        origin is cleared for the swap, so its green cells leave their green space on every
+        evaluation. For a district of a few cells that is nearly all of the cost, so its work is
+        at least one cell per ``MOVE_REGION`` cells of those green spaces. Measured on 2026-12-06
+        without this floor: 8 of the 128 districts took more than 10 s, the slowest D-08-14 and
+        D-11-22 (1 cell each, at the green space of 2,892 cells) 45 s and 39 s; with it every
+        district takes under 4 s, and a larger district, whose own cells already count more, keeps
+        its lattice."""
         w = self.n + len(self.origin or [])
-        if self.origin and self.otype in ("park", "wetland"):
-            s = self.s
-            K.prepare(s)
-            gp = s._green_plan
-            comps = {gp.comp[j] for i in self.origin for j in s.neighbours(i, NEAR) if gp.comp[j] >= 0}
-            w += sum(len(gp.comps[c]) for c in comps) // 100
+        if self.origin and self.otype in ("park", "wetland", "housing"):
+            region = self.origin_green()
+            w = max(w, region // MOVE_REGION) if self.otype == "housing" else w + region // 100
         return w
+
+    def origin_green(self) -> int:
+        """Cells of the plan's green spaces that touch the origin of a move."""
+        s = self.s
+        K.prepare(s)
+        gp = s._green_plan
+        comps = {gp.comp[j] for i in self.origin for j in s.neighbours(i, NEAR) if gp.comp[j] >= 0}
+        return sum(len(gp.comps[c]) for c in comps)
+
+    def polish_work(self) -> int:
+        """Cells one evaluation counts in the second swap search. The best footprints of a moved
+        park, wetland or district lie at green spaces, where an evaluation recomputes the green
+        spaces of origin and target; measured on 2026-12-06 it then takes about 16 ms for a moved
+        wetland, against 0.5 ms for a new park of 7 cells and 1 ms for one of 14. With one cell per
+        ``POLISH_REGION`` cells of the green spaces at the origin, the budget ``POLISH_WORK`` buys
+        about the same run time for a move as for a new object."""
+        w = self.work()
+        if self.origin and self.otype in ("park", "wetland", "housing"):
+            w = max(w, self.n + len(self.origin) + self.origin_green() // POLISH_REGION)
+        return w
+
+    def polish(self, fp, cur: float, limit: int):
+        """Swap search over the whole frontier: each cell in turn goes to the neighbouring cell
+        that raises the score most, until a pass changes nothing, ``POLISH_PASSES`` passes are
+        done or ``self.evaluations`` reaches ``limit``. A footprint of one cell moves to its own
+        neighbours. Returns the footprint and its score."""
+        fp = list(fp)
+        for _ in range(POLISH_PASSES):
+            improved = False
+            for k in range(len(fp)):
+                rest = fp[:k] + fp[k + 1:]
+                best = None
+                for j in sorted(self.frontier(rest or fp) - set(fp)):  # ties: lower cell index first
+                    if self.evaluations >= limit:
+                        break
+                    v = self.score(rest[:k] + [j] + rest[k:])
+                    if v > cur + 1e-12 and (best is None or v > best[0]):
+                        best = (v, j)
+                if best:
+                    cur, fp, improved = best[0], rest[:k] + [best[1]] + rest[k:], True
+                if self.evaluations >= limit:
+                    return fp, cur
+            if not improved:
+                break
+        return fp, cur
 
     def fits(self, scn) -> bool:
         """A new housing block must place all its residents under the density cap."""
@@ -214,6 +289,14 @@ def optimize(state: CityState, req: dict) -> dict:
     se = Search(state, req)
     anchors = [i for i in s.cells if se.allowed[i]]
     notes = []
+    if se.too_large:
+        info = next(o for o in OBJECT_TYPES if o["key"] == se.otype)
+        most = MAX_NEW_CELLS * cell_ha(s) / ha_per_unit(s, se.otype)
+        return _empty(s, se, t0, f"The object covers {se.n:,} cells of 100 m. The search places new objects of up to "
+                                 f"{MAX_NEW_CELLS} cells ({most:,.0f} {info['size_unit']}); a larger one is placed by hand.")
+    if anchors and se.n > len(anchors):
+        return _empty(s, se, t0, f"The object covers {se.n:,} cells; only {len(anchors):,} cells of the city may "
+                                 "take it.")
     if not anchors:
         return _empty(s, se, t0, "No cell of the city may take this object" + (
             ": the ground solar rule of systems/energy.py allows no free cell (bare land or paved yards, outside "
@@ -243,8 +326,29 @@ def optimize(state: CityState, req: dict) -> dict:
             surface[a] = value[rep]
     ordered = sorted(value.values())
     lo, hi = ordered[int(CLIP_PCT * (len(ordered) - 1))], ordered[-1]
+    # The drawn surface: with a lattice, a cell whose own lattice cell has no score (the object may
+    # not stand on it, or has no room around it) takes the nearest scored lattice cell at most
+    # FILL_STEPS steps away, so an allowed cell is not drawn as not allowed. The search below keeps
+    # ``surface``.
+    drawn = dict(surface)
+    if stride > 1:
+        for a in anchors:
+            if a in surface:
+                continue
+            y, x = divmod(a, s.w)
+            y0, x0 = y - y % stride, x - x % stride
+            near = None
+            for dy in range(-FILL_STEPS, FILL_STEPS + 1):
+                for dx in range(-FILL_STEPS, FILL_STEPS + 1):
+                    yy, xx = y0 + dy * stride, x0 + dx * stride
+                    if 0 <= yy < s.h and 0 <= xx < s.w and yy * s.w + xx in value:
+                        d = ((xx - x) * s.kx) ** 2 + ((yy - y) * s.ky) ** 2
+                        if near is None or (d, yy * s.w + xx) < near:
+                            near = (d, yy * s.w + xx)
+            if near:
+                drawn[a] = value[near[1]]
     data = bytearray(s.n)
-    for a, v in surface.items():
+    for a, v in drawn.items():
         data[a] = 255 if hi - lo < 1e-9 else 1 + round(254 * (max(v, lo) - lo) / (hi - lo))
 
     # ---- 3. seeds and greedy growth
@@ -256,7 +360,7 @@ def optimize(state: CityState, req: dict) -> dict:
             seeds.append(a)
         if len(seeds) >= top_k + 3:
             break
-    grown = []
+    first = []  # (score, footprint) per seed after growth and the first swap search
     greedy = se.n <= GROW_MAX
     # evaluations of one seed's growth and swap search at most, times the cells each one changes
     per_seed = (se.n * GROW_CANDIDATES + SWAP_PASSES * se.n * SWAP_CANDIDATES + 2) * work
@@ -265,7 +369,7 @@ def optimize(state: CityState, req: dict) -> dict:
         compact = se.compact(seed)
         if k_seed >= n_grown:
             if compact:
-                grown.append(compact)
+                first.append((value[seed], compact))
             continue
         fp = [seed]
         while len(fp) < se.n:
@@ -294,7 +398,21 @@ def optimize(state: CityState, req: dict) -> dict:
                         break
             if not improved:
                 break
-        grown.append(fp)
+        first.append((cur, fp))
+
+    # ---- 4b. second swap search over the whole frontier, best footprints first
+    grown = [fp for _, fp in first]
+    tried = better = 0
+    if greedy:
+        limit = se.evaluations + POLISH_WORK // se.polish_work()
+        for cur, fp in sorted(first, key=lambda t: -t[0]):  # stable: equal scores keep the seed order
+            if se.evaluations >= limit:
+                break
+            tried += 1
+            fp2, cur2 = se.polish(fp, cur, limit)
+            if cur2 > cur + 1e-12:
+                grown.append(fp2)  # next to the footprint it started from, which stays a candidate
+                better += 1
 
     # ---- 5. full evaluation, locks, separation, top k
     scored = []
@@ -346,8 +464,17 @@ def optimize(state: CityState, req: dict) -> dict:
     if greedy and n_grown < len(seeds):
         notes.append(f"Greedy growth and swap search ran for {n_grown} of {len(seeds)} seeds within the budget of "
                      f"{GROW_WORK:,} cell evaluations; the other seeds keep their compact footprint.")
+    if greedy and tried < len(first):
+        notes.append(f"The second swap search, over the whole frontier, ran for {tried} of {len(first)} footprints "
+                     f"within its budget of {POLISH_WORK:,} cell evaluations and improved {better}.")
     if hi - lo < 1e-9:
         notes.append("Every allowed place gives the same score: no place changes a weighted parameter.")
+    elif candidates and all(c["score"] == 0 and not c["kpi_deltas"] for c in candidates):
+        notes.append("No place found changes a parameter by an amount that shows after rounding: the candidates "
+                     "score 0.0000 and leave every parameter at its plan value.")
+    if candidates and candidates[0]["score"] < 0:
+        notes.append(f"The best place found scores {candidates[0]['score']:.4f}, below the 0 of the unchanged "
+                     "plan: by these weights no place found improves on the plan.")
     receipts = sorted({c for r in scored[0][2] if r["available"] for c in r["spec"]["receipt_ids"]}) if scored else [C_GRID, C_LAND]
     return {
         "project_id": s.project_id,
@@ -359,7 +486,7 @@ def optimize(state: CityState, req: dict) -> dict:
             "unit": "score", "encoding": {"scale": round(1 / 255, 6), "score_min": round(lo, 4), "score_max": round(hi, 4)},
             "receipt_ids": receipts,
             "note": (f"Score of placing the object ({se.n} cells) with a compact footprint around each cell; 0 means "
-                     f"not allowed, 1 to 255 maps score_min ({lo:.4f}, the {round(CLIP_PCT * 100)}th percentile, lower "
+                     f"not allowed or no scored place nearby, 1 to 255 maps score_min ({lo:.4f}, the {round(CLIP_PCT * 100)}th percentile, lower "
                      f"scores map to 1) to score_max ({hi:.4f}). Same frame and encoding as city-grids."),
             "data": base64.b64encode(bytes(data)).decode("ascii"),
         },
