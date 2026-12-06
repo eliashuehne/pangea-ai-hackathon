@@ -64,8 +64,8 @@ KNOWN = [
      "Fragment of the number register (ID schema 1); register.py build merges the fragments.", None),
     ("data/numbers.json", "register",
      "Number register built from data/numbers.d by register.py build: id, value, unit, text, "
-     "source, data_version, verified, call_id.", {"script": "scripts/register.py",
-                                                    "command": "python3 -I scripts/register.py build"}),
+     "source, data_version, verified, call_id.", {"script": "backend/twin_api/register.py",
+                                                    "command": "uv run python -m twin_api.register (from backend/) build"}),
     ("plan/districts.geojson", "plan",
      "Housing plan: 128 districts (MultiPolygon of 100 m cells), declared residents and built_m2, "
      "each with its read_sites receipt, verified flag, read_sites area and data gaps.",

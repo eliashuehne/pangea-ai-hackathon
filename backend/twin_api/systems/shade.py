@@ -54,6 +54,7 @@ from pathlib import Path
 
 from ..grid import COMPARED, num, read_grid
 from ..paths import REPO_ROOT as ROOT
+from ..register_entries import to_register
 
 SCRIPT = "backend/twin_api/systems/shade.py"
 INSET = 1e-6  # degrees, about 0.1 m
@@ -792,7 +793,8 @@ def main(argv=None) -> int:
                      "zone_shares": zs, "not_modelled": not_mod, "partly_unmodelled": part_mod,
                      "outside_boundary": site.get("outside_boundary"),
                      "zone_share_max": max([v for v in zs.values() if v is not None] or [None]),
-                     "tree_cover_share": tb, "built_m2": built_r,
+                     "tree_cover_share": tb, "tree_cover_listed": "tree cover" in shares,
+                     "built_m2": built_r,
                      "tree_height_mean_m": th_r.get("mean"), "tree_height_note": th_r.get("reason"),
                      "ndvi_mean": nd_r}
             s["tree_share_before"] = r3(tb)
@@ -852,8 +854,10 @@ def main(argv=None) -> int:
                   else script_source([cid["grid_people_hazards"]], "sum of built_surface over the heat cells / their area"), dv),
             entry(f"shade.{sid}.tree_share_before", s["tree_share_before"], "share of ground",
                   f"Tree crowns cover {s['tree_share_before']:.1%} of heat spot {key} today (ESA WorldCover).",
-                  {"call_id": rc, "path": f'{p_}.values.land_cover.shares["tree cover"] (a missing class reads as 0)'} if rec
-                  else script_source([cid["grid_land"]], "area-weighted mean of land_cover:tree cover over the heat cells"), dv),
+                  ({"call_id": rc, "path": f'{p_}.values.land_cover.shares["tree cover"]'}
+                   if check["tree_cover_listed"] else
+                   script_source([rc], f'class "tree cover" is absent from {p_}.values.land_cover.shares, so the share is 0'))
+                  if rec else script_source([cid["grid_land"]], "area-weighted mean of land_cover:tree cover over the heat cells"), dv),
             entry(f"shade.{sid}.tree_height_mean_m", s["tree_height_mean_m"], "m",
                   f"Where the canopy model finds trees in heat spot {key}, they are {s['tree_height_mean_m']} m high on average (ETH canopy height 2020).",
                   {"call_id": rc, "path": f"{p_}.values.tree_height.mean"} if rec
@@ -861,7 +865,8 @@ def main(argv=None) -> int:
             entry(f"shade.{sid}.zone_share_max", check["zone_share_max"] if check else None, "share",
                   f"No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot {key}."
                   + (f" Not modelled here: {', '.join(check['not_modelled'])}." if check and check["not_modelled"] else ""),
-                  {"call_id": rc, "path": f"{p_}.exposure.<hazard>.zone_share, largest of the five counted hazards"} if rec else None, dv),
+                  script_source([rc], f"largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in {p_}.exposure; a hazard without data there counts as outside")
+                  if rec else None, dv),
             entry(f"shade.{tid}.street_m", s["street_m"], "m",
                   f"Tree rows line {s['street_m']:,} m of street through heat spot {key}.",
                   script_source(inputs_all + ([inp["network"]] if use_network else []),
@@ -1076,9 +1081,20 @@ def main(argv=None) -> int:
         {"type": "FeatureCollection", "name": "valencia_shade_sites", "features": sites},
         indent=1, ensure_ascii=False))
     numbers = [e for e in numbers if e["value"] is not None]
+    numbers, ids, extra = to_register(
+        numbers, city="valencia", area="shade", script=SCRIPT,
+        command="uv run python -m twin_api.systems.shade (from backend/)",
+        outputs=["systems/shade.geojson", "systems/shade_meta.json"],
+        fallback=("systems/shade_meta.json", "register_values"))
+    for f in features:
+        f["properties"]["numbers"] = [ids.get(n, n) for n in f["properties"].get("numbers", [])]
+    (out_sys / "shade.geojson").write_text(json.dumps(fc, indent=1, ensure_ascii=False))
+    if extra:
+        meta["register_values"] = extra
+        (out_sys / "shade_meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
     nd = ROOT / "data/numbers.d"
     nd.mkdir(parents=True, exist_ok=True)
-    (nd / "shade.json").write_text(json.dumps(numbers, indent=1, ensure_ascii=False))
+    (nd / "shade.json").write_text(json.dumps({"area": "shade", "numbers": numbers}, indent=1, ensure_ascii=False))
     pts = sum(sum(len(r[0]) for r in f["geometry"]["coordinates"]) for f in sites)
     print(json.dumps({"totals": totals, "sites": len(sites), "site_points": pts,
                       "register_entries": len(numbers)}, indent=1))

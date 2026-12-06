@@ -252,21 +252,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0014102564102564104,
+     "tree_cover_listed": true,
      "built_m2": 273622.62727579323,
      "tree_height_mean_m": 4.46354342896793,
      "tree_height_note": null,
      "ndvi_mean": 0.14472504666101607
     },
     "numbers": [
-     "shade.SH-H-06-10.residents_after",
-     "shade.SH-H-06-10.built_share",
-     "shade.SH-H-06-10.tree_share_before",
-     "shade.SH-H-06-10.tree_height_mean_m",
-     "shade.SH-H-06-10.zone_share_max",
-     "shade.SH-T-06-10.street_m",
-     "shade.SH-T-06-10.crown_m2_added",
-     "shade.SH-T-06-10.tree_share_after",
-     "shade.SH-T-06-10.residents_shaded_after"
+     "valencia.shade.sh_h_06_10.residents_after",
+     "valencia.shade.sh_h_06_10.built_share",
+     "valencia.shade.sh_h_06_10.tree_share_before",
+     "valencia.shade.sh_h_06_10.tree_height_mean_m",
+     "valencia.shade.sh_h_06_10.zone_share_max",
+     "valencia.shade.sh_t_06_10.street_m",
+     "valencia.shade.sh_t_06_10.crown_m2_added",
+     "valencia.shade.sh_t_06_10.tree_share_after",
+     "valencia.shade.sh_t_06_10.residents_shaded_after"
     ]
    }
   },
@@ -2742,15 +2743,15 @@
     "residents_after": 20852,
     "residents_shaded_after": 6005,
     "numbers": [
-     "shade.SH-T-06-10.street_m",
-     "shade.SH-T-06-10.crown_m2_added",
-     "shade.SH-T-06-10.tree_share_after",
-     "shade.SH-T-06-10.residents_shaded_after",
-     "shade.SH-H-06-10.residents_after",
-     "shade.SH-H-06-10.built_share",
-     "shade.SH-H-06-10.tree_share_before",
-     "shade.SH-H-06-10.tree_height_mean_m",
-     "shade.SH-H-06-10.zone_share_max"
+     "valencia.shade.sh_t_06_10.street_m",
+     "valencia.shade.sh_t_06_10.crown_m2_added",
+     "valencia.shade.sh_t_06_10.tree_share_after",
+     "valencia.shade.sh_t_06_10.residents_shaded_after",
+     "valencia.shade.sh_h_06_10.residents_after",
+     "valencia.shade.sh_h_06_10.built_share",
+     "valencia.shade.sh_h_06_10.tree_share_before",
+     "valencia.shade.sh_h_06_10.tree_height_mean_m",
+     "valencia.shade.sh_h_06_10.zone_share_max"
     ]
    }
   },
@@ -3038,21 +3039,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0012698412698412698,
+     "tree_cover_listed": true,
      "built_m2": 210913.2033122106,
      "tree_height_mean_m": 7.12889208754219,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-06-11.residents_after",
-     "shade.SH-H-06-11.built_share",
-     "shade.SH-H-06-11.tree_share_before",
-     "shade.SH-H-06-11.tree_height_mean_m",
-     "shade.SH-H-06-11.zone_share_max",
-     "shade.SH-T-06-11.street_m",
-     "shade.SH-T-06-11.crown_m2_added",
-     "shade.SH-T-06-11.tree_share_after",
-     "shade.SH-T-06-11.residents_shaded_after"
+     "valencia.shade.sh_h_06_11.residents_after",
+     "valencia.shade.sh_h_06_11.built_share",
+     "valencia.shade.sh_h_06_11.tree_share_before",
+     "valencia.shade.sh_h_06_11.tree_height_mean_m",
+     "valencia.shade.sh_h_06_11.zone_share_max",
+     "valencia.shade.sh_t_06_11.street_m",
+     "valencia.shade.sh_t_06_11.crown_m2_added",
+     "valencia.shade.sh_t_06_11.tree_share_after",
+     "valencia.shade.sh_t_06_11.residents_shaded_after"
     ]
    }
   },
@@ -5616,15 +5618,15 @@
     "residents_after": 16117,
     "residents_shaded_after": 5549,
     "numbers": [
-     "shade.SH-T-06-11.street_m",
-     "shade.SH-T-06-11.crown_m2_added",
-     "shade.SH-T-06-11.tree_share_after",
-     "shade.SH-T-06-11.residents_shaded_after",
-     "shade.SH-H-06-11.residents_after",
-     "shade.SH-H-06-11.built_share",
-     "shade.SH-H-06-11.tree_share_before",
-     "shade.SH-H-06-11.tree_height_mean_m",
-     "shade.SH-H-06-11.zone_share_max"
+     "valencia.shade.sh_t_06_11.street_m",
+     "valencia.shade.sh_t_06_11.crown_m2_added",
+     "valencia.shade.sh_t_06_11.tree_share_after",
+     "valencia.shade.sh_t_06_11.residents_shaded_after",
+     "valencia.shade.sh_h_06_11.residents_after",
+     "valencia.shade.sh_h_06_11.built_share",
+     "valencia.shade.sh_h_06_11.tree_share_before",
+     "valencia.shade.sh_h_06_11.tree_height_mean_m",
+     "valencia.shade.sh_h_06_11.zone_share_max"
     ]
    }
   },
@@ -5976,21 +5978,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0020754716981132076,
+     "tree_cover_listed": true,
      "built_m2": 181645.79216397114,
      "tree_height_mean_m": 6.500047036931156,
      "tree_height_note": null,
      "ndvi_mean": 0.15003249381251108
     },
     "numbers": [
-     "shade.SH-H-06-08.residents_after",
-     "shade.SH-H-06-08.built_share",
-     "shade.SH-H-06-08.tree_share_before",
-     "shade.SH-H-06-08.tree_height_mean_m",
-     "shade.SH-H-06-08.zone_share_max",
-     "shade.SH-T-06-08.street_m",
-     "shade.SH-T-06-08.crown_m2_added",
-     "shade.SH-T-06-08.tree_share_after",
-     "shade.SH-T-06-08.residents_shaded_after"
+     "valencia.shade.sh_h_06_08.residents_after",
+     "valencia.shade.sh_h_06_08.built_share",
+     "valencia.shade.sh_h_06_08.tree_share_before",
+     "valencia.shade.sh_h_06_08.tree_height_mean_m",
+     "valencia.shade.sh_h_06_08.zone_share_max",
+     "valencia.shade.sh_t_06_08.street_m",
+     "valencia.shade.sh_t_06_08.crown_m2_added",
+     "valencia.shade.sh_t_06_08.tree_share_after",
+     "valencia.shade.sh_t_06_08.residents_shaded_after"
     ]
    }
   },
@@ -9304,15 +9307,15 @@
     "residents_after": 14763,
     "residents_shaded_after": 9242,
     "numbers": [
-     "shade.SH-T-06-08.street_m",
-     "shade.SH-T-06-08.crown_m2_added",
-     "shade.SH-T-06-08.tree_share_after",
-     "shade.SH-T-06-08.residents_shaded_after",
-     "shade.SH-H-06-08.residents_after",
-     "shade.SH-H-06-08.built_share",
-     "shade.SH-H-06-08.tree_share_before",
-     "shade.SH-H-06-08.tree_height_mean_m",
-     "shade.SH-H-06-08.zone_share_max"
+     "valencia.shade.sh_t_06_08.street_m",
+     "valencia.shade.sh_t_06_08.crown_m2_added",
+     "valencia.shade.sh_t_06_08.tree_share_after",
+     "valencia.shade.sh_t_06_08.residents_shaded_after",
+     "valencia.shade.sh_h_06_08.residents_after",
+     "valencia.shade.sh_h_06_08.built_share",
+     "valencia.shade.sh_h_06_08.tree_share_before",
+     "valencia.shade.sh_h_06_08.tree_height_mean_m",
+     "valencia.shade.sh_h_06_08.zone_share_max"
     ]
    }
   },
@@ -9616,21 +9619,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.000925925925925926,
+     "tree_cover_listed": true,
      "built_m2": 181708.440245032,
      "tree_height_mean_m": 3.428554951505571,
      "tree_height_note": null,
      "ndvi_mean": 0.15215819339260564
     },
     "numbers": [
-     "shade.SH-H-04-08.residents_after",
-     "shade.SH-H-04-08.built_share",
-     "shade.SH-H-04-08.tree_share_before",
-     "shade.SH-H-04-08.tree_height_mean_m",
-     "shade.SH-H-04-08.zone_share_max",
-     "shade.SH-T-04-08.street_m",
-     "shade.SH-T-04-08.crown_m2_added",
-     "shade.SH-T-04-08.tree_share_after",
-     "shade.SH-T-04-08.residents_shaded_after"
+     "valencia.shade.sh_h_04_08.residents_after",
+     "valencia.shade.sh_h_04_08.built_share",
+     "valencia.shade.sh_h_04_08.tree_share_before",
+     "valencia.shade.sh_h_04_08.tree_height_mean_m",
+     "valencia.shade.sh_h_04_08.zone_share_max",
+     "valencia.shade.sh_t_04_08.street_m",
+     "valencia.shade.sh_t_04_08.crown_m2_added",
+     "valencia.shade.sh_t_04_08.tree_share_after",
+     "valencia.shade.sh_t_04_08.residents_shaded_after"
     ]
    }
   },
@@ -12612,15 +12616,15 @@
     "residents_after": 13527,
     "residents_shaded_after": 6977,
     "numbers": [
-     "shade.SH-T-04-08.street_m",
-     "shade.SH-T-04-08.crown_m2_added",
-     "shade.SH-T-04-08.tree_share_after",
-     "shade.SH-T-04-08.residents_shaded_after",
-     "shade.SH-H-04-08.residents_after",
-     "shade.SH-H-04-08.built_share",
-     "shade.SH-H-04-08.tree_share_before",
-     "shade.SH-H-04-08.tree_height_mean_m",
-     "shade.SH-H-04-08.zone_share_max"
+     "valencia.shade.sh_t_04_08.street_m",
+     "valencia.shade.sh_t_04_08.crown_m2_added",
+     "valencia.shade.sh_t_04_08.tree_share_after",
+     "valencia.shade.sh_t_04_08.residents_shaded_after",
+     "valencia.shade.sh_h_04_08.residents_after",
+     "valencia.shade.sh_h_04_08.built_share",
+     "valencia.shade.sh_h_04_08.tree_share_before",
+     "valencia.shade.sh_h_04_08.tree_height_mean_m",
+     "valencia.shade.sh_h_04_08.zone_share_max"
     ]
    }
   },
@@ -12922,21 +12926,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.003076923076923077,
+     "tree_cover_listed": true,
      "built_m2": 173455.86505305424,
      "tree_height_mean_m": 6.1219684586682535,
      "tree_height_note": null,
      "ndvi_mean": 0.15507090335183782
     },
     "numbers": [
-     "shade.SH-H-05-10.residents_after",
-     "shade.SH-H-05-10.built_share",
-     "shade.SH-H-05-10.tree_share_before",
-     "shade.SH-H-05-10.tree_height_mean_m",
-     "shade.SH-H-05-10.zone_share_max",
-     "shade.SH-T-05-10.street_m",
-     "shade.SH-T-05-10.crown_m2_added",
-     "shade.SH-T-05-10.tree_share_after",
-     "shade.SH-T-05-10.residents_shaded_after"
+     "valencia.shade.sh_h_05_10.residents_after",
+     "valencia.shade.sh_h_05_10.built_share",
+     "valencia.shade.sh_h_05_10.tree_share_before",
+     "valencia.shade.sh_h_05_10.tree_height_mean_m",
+     "valencia.shade.sh_h_05_10.zone_share_max",
+     "valencia.shade.sh_t_05_10.street_m",
+     "valencia.shade.sh_t_05_10.crown_m2_added",
+     "valencia.shade.sh_t_05_10.tree_share_after",
+     "valencia.shade.sh_t_05_10.residents_shaded_after"
     ]
    }
   },
@@ -14646,15 +14651,15 @@
     "residents_after": 13434,
     "residents_shaded_after": 5082,
     "numbers": [
-     "shade.SH-T-05-10.street_m",
-     "shade.SH-T-05-10.crown_m2_added",
-     "shade.SH-T-05-10.tree_share_after",
-     "shade.SH-T-05-10.residents_shaded_after",
-     "shade.SH-H-05-10.residents_after",
-     "shade.SH-H-05-10.built_share",
-     "shade.SH-H-05-10.tree_share_before",
-     "shade.SH-H-05-10.tree_height_mean_m",
-     "shade.SH-H-05-10.zone_share_max"
+     "valencia.shade.sh_t_05_10.street_m",
+     "valencia.shade.sh_t_05_10.crown_m2_added",
+     "valencia.shade.sh_t_05_10.tree_share_after",
+     "valencia.shade.sh_t_05_10.residents_shaded_after",
+     "valencia.shade.sh_h_05_10.residents_after",
+     "valencia.shade.sh_h_05_10.built_share",
+     "valencia.shade.sh_h_05_10.tree_share_before",
+     "valencia.shade.sh_h_05_10.tree_height_mean_m",
+     "valencia.shade.sh_h_05_10.zone_share_max"
     ]
    }
   },
@@ -15046,21 +15051,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0016666666666666668,
+     "tree_cover_listed": true,
      "built_m2": 159154.71108175922,
      "tree_height_mean_m": 2.6250100989606797,
      "tree_height_note": null,
      "ndvi_mean": 0.14895250870192284
     },
     "numbers": [
-     "shade.SH-H-10-11.residents_after",
-     "shade.SH-H-10-11.built_share",
-     "shade.SH-H-10-11.tree_share_before",
-     "shade.SH-H-10-11.tree_height_mean_m",
-     "shade.SH-H-10-11.zone_share_max",
-     "shade.SH-T-10-11.street_m",
-     "shade.SH-T-10-11.crown_m2_added",
-     "shade.SH-T-10-11.tree_share_after",
-     "shade.SH-T-10-11.residents_shaded_after"
+     "valencia.shade.sh_h_10_11.residents_after",
+     "valencia.shade.sh_h_10_11.built_share",
+     "valencia.shade.sh_h_10_11.tree_share_before",
+     "valencia.shade.sh_h_10_11.tree_height_mean_m",
+     "valencia.shade.sh_h_10_11.zone_share_max",
+     "valencia.shade.sh_t_10_11.street_m",
+     "valencia.shade.sh_t_10_11.crown_m2_added",
+     "valencia.shade.sh_t_10_11.tree_share_after",
+     "valencia.shade.sh_t_10_11.residents_shaded_after"
     ]
    }
   },
@@ -17582,15 +17588,15 @@
     "residents_after": 12867,
     "residents_shaded_after": 7433,
     "numbers": [
-     "shade.SH-T-10-11.street_m",
-     "shade.SH-T-10-11.crown_m2_added",
-     "shade.SH-T-10-11.tree_share_after",
-     "shade.SH-T-10-11.residents_shaded_after",
-     "shade.SH-H-10-11.residents_after",
-     "shade.SH-H-10-11.built_share",
-     "shade.SH-H-10-11.tree_share_before",
-     "shade.SH-H-10-11.tree_height_mean_m",
-     "shade.SH-H-10-11.zone_share_max"
+     "valencia.shade.sh_t_10_11.street_m",
+     "valencia.shade.sh_t_10_11.crown_m2_added",
+     "valencia.shade.sh_t_10_11.tree_share_after",
+     "valencia.shade.sh_t_10_11.residents_shaded_after",
+     "valencia.shade.sh_h_10_11.residents_after",
+     "valencia.shade.sh_h_10_11.built_share",
+     "valencia.shade.sh_h_10_11.tree_share_before",
+     "valencia.shade.sh_h_10_11.tree_height_mean_m",
+     "valencia.shade.sh_h_10_11.zone_share_max"
     ]
    }
   },
@@ -17848,21 +17854,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.003953488372093023,
+     "tree_cover_listed": true,
      "built_m2": 142720.69996650532,
      "tree_height_mean_m": 7.035649951434286,
      "tree_height_note": null,
      "ndvi_mean": 0.17409925836386192
     },
     "numbers": [
-     "shade.SH-H-04-10.residents_after",
-     "shade.SH-H-04-10.built_share",
-     "shade.SH-H-04-10.tree_share_before",
-     "shade.SH-H-04-10.tree_height_mean_m",
-     "shade.SH-H-04-10.zone_share_max",
-     "shade.SH-T-04-10.street_m",
-     "shade.SH-T-04-10.crown_m2_added",
-     "shade.SH-T-04-10.tree_share_after",
-     "shade.SH-T-04-10.residents_shaded_after"
+     "valencia.shade.sh_h_04_10.residents_after",
+     "valencia.shade.sh_h_04_10.built_share",
+     "valencia.shade.sh_h_04_10.tree_share_before",
+     "valencia.shade.sh_h_04_10.tree_height_mean_m",
+     "valencia.shade.sh_h_04_10.zone_share_max",
+     "valencia.shade.sh_t_04_10.street_m",
+     "valencia.shade.sh_t_04_10.crown_m2_added",
+     "valencia.shade.sh_t_04_10.tree_share_after",
+     "valencia.shade.sh_t_04_10.residents_shaded_after"
     ]
    }
   },
@@ -19810,15 +19817,15 @@
     "residents_after": 11434,
     "residents_shaded_after": 5459,
     "numbers": [
-     "shade.SH-T-04-10.street_m",
-     "shade.SH-T-04-10.crown_m2_added",
-     "shade.SH-T-04-10.tree_share_after",
-     "shade.SH-T-04-10.residents_shaded_after",
-     "shade.SH-H-04-10.residents_after",
-     "shade.SH-H-04-10.built_share",
-     "shade.SH-H-04-10.tree_share_before",
-     "shade.SH-H-04-10.tree_height_mean_m",
-     "shade.SH-H-04-10.zone_share_max"
+     "valencia.shade.sh_t_04_10.street_m",
+     "valencia.shade.sh_t_04_10.crown_m2_added",
+     "valencia.shade.sh_t_04_10.tree_share_after",
+     "valencia.shade.sh_t_04_10.residents_shaded_after",
+     "valencia.shade.sh_h_04_10.residents_after",
+     "valencia.shade.sh_h_04_10.built_share",
+     "valencia.shade.sh_h_04_10.tree_share_before",
+     "valencia.shade.sh_h_04_10.tree_height_mean_m",
+     "valencia.shade.sh_h_04_10.zone_share_max"
     ]
    }
   },
@@ -20020,21 +20027,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.00046511627906976747,
+     "tree_cover_listed": true,
      "built_m2": 137227.98119654623,
      "tree_height_mean_m": 6.3750690610014225,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-07-11.residents_after",
-     "shade.SH-H-07-11.built_share",
-     "shade.SH-H-07-11.tree_share_before",
-     "shade.SH-H-07-11.tree_height_mean_m",
-     "shade.SH-H-07-11.zone_share_max",
-     "shade.SH-T-07-11.street_m",
-     "shade.SH-T-07-11.crown_m2_added",
-     "shade.SH-T-07-11.tree_share_after",
-     "shade.SH-T-07-11.residents_shaded_after"
+     "valencia.shade.sh_h_07_11.residents_after",
+     "valencia.shade.sh_h_07_11.built_share",
+     "valencia.shade.sh_h_07_11.tree_share_before",
+     "valencia.shade.sh_h_07_11.tree_height_mean_m",
+     "valencia.shade.sh_h_07_11.zone_share_max",
+     "valencia.shade.sh_t_07_11.street_m",
+     "valencia.shade.sh_t_07_11.crown_m2_added",
+     "valencia.shade.sh_t_07_11.tree_share_after",
+     "valencia.shade.sh_t_07_11.residents_shaded_after"
     ]
    }
   },
@@ -21944,15 +21952,15 @@
     "residents_after": 10832,
     "residents_shaded_after": 4708,
     "numbers": [
-     "shade.SH-T-07-11.street_m",
-     "shade.SH-T-07-11.crown_m2_added",
-     "shade.SH-T-07-11.tree_share_after",
-     "shade.SH-T-07-11.residents_shaded_after",
-     "shade.SH-H-07-11.residents_after",
-     "shade.SH-H-07-11.built_share",
-     "shade.SH-H-07-11.tree_share_before",
-     "shade.SH-H-07-11.tree_height_mean_m",
-     "shade.SH-H-07-11.zone_share_max"
+     "valencia.shade.sh_t_07_11.street_m",
+     "valencia.shade.sh_t_07_11.crown_m2_added",
+     "valencia.shade.sh_t_07_11.tree_share_after",
+     "valencia.shade.sh_t_07_11.residents_shaded_after",
+     "valencia.shade.sh_h_07_11.residents_after",
+     "valencia.shade.sh_h_07_11.built_share",
+     "valencia.shade.sh_h_07_11.tree_share_before",
+     "valencia.shade.sh_h_07_11.tree_height_mean_m",
+     "valencia.shade.sh_h_07_11.zone_share_max"
     ]
    }
   },
@@ -22224,21 +22232,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0016216216216216215,
+     "tree_cover_listed": true,
      "built_m2": 122045.1655587752,
      "tree_height_mean_m": 2.232125325355588,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-09-11.residents_after",
-     "shade.SH-H-09-11.built_share",
-     "shade.SH-H-09-11.tree_share_before",
-     "shade.SH-H-09-11.tree_height_mean_m",
-     "shade.SH-H-09-11.zone_share_max",
-     "shade.SH-T-09-11.street_m",
-     "shade.SH-T-09-11.crown_m2_added",
-     "shade.SH-T-09-11.tree_share_after",
-     "shade.SH-T-09-11.residents_shaded_after"
+     "valencia.shade.sh_h_09_11.residents_after",
+     "valencia.shade.sh_h_09_11.built_share",
+     "valencia.shade.sh_h_09_11.tree_share_before",
+     "valencia.shade.sh_h_09_11.tree_height_mean_m",
+     "valencia.shade.sh_h_09_11.zone_share_max",
+     "valencia.shade.sh_t_09_11.street_m",
+     "valencia.shade.sh_t_09_11.crown_m2_added",
+     "valencia.shade.sh_t_09_11.tree_share_after",
+     "valencia.shade.sh_t_09_11.residents_shaded_after"
     ]
    }
   },
@@ -24060,15 +24069,15 @@
     "residents_after": 10182,
     "residents_shaded_after": 5637,
     "numbers": [
-     "shade.SH-T-09-11.street_m",
-     "shade.SH-T-09-11.crown_m2_added",
-     "shade.SH-T-09-11.tree_share_after",
-     "shade.SH-T-09-11.residents_shaded_after",
-     "shade.SH-H-09-11.residents_after",
-     "shade.SH-H-09-11.built_share",
-     "shade.SH-H-09-11.tree_share_before",
-     "shade.SH-H-09-11.tree_height_mean_m",
-     "shade.SH-H-09-11.zone_share_max"
+     "valencia.shade.sh_t_09_11.street_m",
+     "valencia.shade.sh_t_09_11.crown_m2_added",
+     "valencia.shade.sh_t_09_11.tree_share_after",
+     "valencia.shade.sh_t_09_11.residents_shaded_after",
+     "valencia.shade.sh_h_09_11.residents_after",
+     "valencia.shade.sh_h_09_11.built_share",
+     "valencia.shade.sh_h_09_11.tree_share_before",
+     "valencia.shade.sh_h_09_11.tree_height_mean_m",
+     "valencia.shade.sh_h_09_11.zone_share_max"
     ]
    }
   },
@@ -24262,21 +24271,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.00125,
+     "tree_cover_listed": true,
      "built_m2": 127268.83277836835,
      "tree_height_mean_m": 3.970576880151665,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-11-11.residents_after",
-     "shade.SH-H-11-11.built_share",
-     "shade.SH-H-11-11.tree_share_before",
-     "shade.SH-H-11-11.tree_height_mean_m",
-     "shade.SH-H-11-11.zone_share_max",
-     "shade.SH-T-11-11.street_m",
-     "shade.SH-T-11-11.crown_m2_added",
-     "shade.SH-T-11-11.tree_share_after",
-     "shade.SH-T-11-11.residents_shaded_after"
+     "valencia.shade.sh_h_11_11.residents_after",
+     "valencia.shade.sh_h_11_11.built_share",
+     "valencia.shade.sh_h_11_11.tree_share_before",
+     "valencia.shade.sh_h_11_11.tree_height_mean_m",
+     "valencia.shade.sh_h_11_11.zone_share_max",
+     "valencia.shade.sh_t_11_11.street_m",
+     "valencia.shade.sh_t_11_11.crown_m2_added",
+     "valencia.shade.sh_t_11_11.tree_share_after",
+     "valencia.shade.sh_t_11_11.residents_shaded_after"
     ]
    }
   },
@@ -26640,15 +26650,15 @@
     "residents_after": 9682,
     "residents_shaded_after": 8474,
     "numbers": [
-     "shade.SH-T-11-11.street_m",
-     "shade.SH-T-11-11.crown_m2_added",
-     "shade.SH-T-11-11.tree_share_after",
-     "shade.SH-T-11-11.residents_shaded_after",
-     "shade.SH-H-11-11.residents_after",
-     "shade.SH-H-11-11.built_share",
-     "shade.SH-H-11-11.tree_share_before",
-     "shade.SH-H-11-11.tree_height_mean_m",
-     "shade.SH-H-11-11.zone_share_max"
+     "valencia.shade.sh_t_11_11.street_m",
+     "valencia.shade.sh_t_11_11.crown_m2_added",
+     "valencia.shade.sh_t_11_11.tree_share_after",
+     "valencia.shade.sh_t_11_11.residents_shaded_after",
+     "valencia.shade.sh_h_11_11.residents_after",
+     "valencia.shade.sh_h_11_11.built_share",
+     "valencia.shade.sh_h_11_11.tree_share_before",
+     "valencia.shade.sh_h_11_11.tree_height_mean_m",
+     "valencia.shade.sh_h_11_11.zone_share_max"
     ]
    }
   },
@@ -26912,21 +26922,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0015384615384615385,
+     "tree_cover_listed": true,
      "built_m2": 82193.0562345531,
      "tree_height_mean_m": 1.4690267753434045,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-06-12.residents_after",
-     "shade.SH-H-06-12.built_share",
-     "shade.SH-H-06-12.tree_share_before",
-     "shade.SH-H-06-12.tree_height_mean_m",
-     "shade.SH-H-06-12.zone_share_max",
-     "shade.SH-T-06-12.street_m",
-     "shade.SH-T-06-12.crown_m2_added",
-     "shade.SH-T-06-12.tree_share_after",
-     "shade.SH-T-06-12.residents_shaded_after"
+     "valencia.shade.sh_h_06_12.residents_after",
+     "valencia.shade.sh_h_06_12.built_share",
+     "valencia.shade.sh_h_06_12.tree_share_before",
+     "valencia.shade.sh_h_06_12.tree_height_mean_m",
+     "valencia.shade.sh_h_06_12.zone_share_max",
+     "valencia.shade.sh_t_06_12.street_m",
+     "valencia.shade.sh_t_06_12.crown_m2_added",
+     "valencia.shade.sh_t_06_12.tree_share_after",
+     "valencia.shade.sh_t_06_12.residents_shaded_after"
     ]
    }
   },
@@ -28438,15 +28449,15 @@
     "residents_after": 8514,
     "residents_shaded_after": 4797,
     "numbers": [
-     "shade.SH-T-06-12.street_m",
-     "shade.SH-T-06-12.crown_m2_added",
-     "shade.SH-T-06-12.tree_share_after",
-     "shade.SH-T-06-12.residents_shaded_after",
-     "shade.SH-H-06-12.residents_after",
-     "shade.SH-H-06-12.built_share",
-     "shade.SH-H-06-12.tree_share_before",
-     "shade.SH-H-06-12.tree_height_mean_m",
-     "shade.SH-H-06-12.zone_share_max"
+     "valencia.shade.sh_t_06_12.street_m",
+     "valencia.shade.sh_t_06_12.crown_m2_added",
+     "valencia.shade.sh_t_06_12.tree_share_after",
+     "valencia.shade.sh_t_06_12.residents_shaded_after",
+     "valencia.shade.sh_h_06_12.residents_after",
+     "valencia.shade.sh_h_06_12.built_share",
+     "valencia.shade.sh_h_06_12.tree_share_before",
+     "valencia.shade.sh_h_06_12.tree_height_mean_m",
+     "valencia.shade.sh_h_06_12.zone_share_max"
     ]
    }
   },
@@ -28800,21 +28811,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.001875,
+     "tree_cover_listed": true,
      "built_m2": 106317.00627336615,
      "tree_height_mean_m": 6.727240046280977,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-04-11.residents_after",
-     "shade.SH-H-04-11.built_share",
-     "shade.SH-H-04-11.tree_share_before",
-     "shade.SH-H-04-11.tree_height_mean_m",
-     "shade.SH-H-04-11.zone_share_max",
-     "shade.SH-T-04-11.street_m",
-     "shade.SH-T-04-11.crown_m2_added",
-     "shade.SH-T-04-11.tree_share_after",
-     "shade.SH-T-04-11.residents_shaded_after"
+     "valencia.shade.sh_h_04_11.residents_after",
+     "valencia.shade.sh_h_04_11.built_share",
+     "valencia.shade.sh_h_04_11.tree_share_before",
+     "valencia.shade.sh_h_04_11.tree_height_mean_m",
+     "valencia.shade.sh_h_04_11.zone_share_max",
+     "valencia.shade.sh_t_04_11.street_m",
+     "valencia.shade.sh_t_04_11.crown_m2_added",
+     "valencia.shade.sh_t_04_11.tree_share_after",
+     "valencia.shade.sh_t_04_11.residents_shaded_after"
     ]
    }
   },
@@ -30830,15 +30842,15 @@
     "residents_after": 8363,
     "residents_shaded_after": 4553,
     "numbers": [
-     "shade.SH-T-04-11.street_m",
-     "shade.SH-T-04-11.crown_m2_added",
-     "shade.SH-T-04-11.tree_share_after",
-     "shade.SH-T-04-11.residents_shaded_after",
-     "shade.SH-H-04-11.residents_after",
-     "shade.SH-H-04-11.built_share",
-     "shade.SH-H-04-11.tree_share_before",
-     "shade.SH-H-04-11.tree_height_mean_m",
-     "shade.SH-H-04-11.zone_share_max"
+     "valencia.shade.sh_t_04_11.street_m",
+     "valencia.shade.sh_t_04_11.crown_m2_added",
+     "valencia.shade.sh_t_04_11.tree_share_after",
+     "valencia.shade.sh_t_04_11.residents_shaded_after",
+     "valencia.shade.sh_h_04_11.residents_after",
+     "valencia.shade.sh_h_04_11.built_share",
+     "valencia.shade.sh_h_04_11.tree_share_before",
+     "valencia.shade.sh_h_04_11.tree_height_mean_m",
+     "valencia.shade.sh_h_04_11.zone_share_max"
     ]
    }
   },
@@ -31176,21 +31188,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.004242424242424243,
+     "tree_cover_listed": true,
      "built_m2": 107038.22888186562,
      "tree_height_mean_m": 6.67357202393014,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-05-11.residents_after",
-     "shade.SH-H-05-11.built_share",
-     "shade.SH-H-05-11.tree_share_before",
-     "shade.SH-H-05-11.tree_height_mean_m",
-     "shade.SH-H-05-11.zone_share_max",
-     "shade.SH-T-05-11.street_m",
-     "shade.SH-T-05-11.crown_m2_added",
-     "shade.SH-T-05-11.tree_share_after",
-     "shade.SH-T-05-11.residents_shaded_after"
+     "valencia.shade.sh_h_05_11.residents_after",
+     "valencia.shade.sh_h_05_11.built_share",
+     "valencia.shade.sh_h_05_11.tree_share_before",
+     "valencia.shade.sh_h_05_11.tree_height_mean_m",
+     "valencia.shade.sh_h_05_11.zone_share_max",
+     "valencia.shade.sh_t_05_11.street_m",
+     "valencia.shade.sh_t_05_11.crown_m2_added",
+     "valencia.shade.sh_t_05_11.tree_share_after",
+     "valencia.shade.sh_t_05_11.residents_shaded_after"
     ]
    }
   },
@@ -32662,15 +32675,15 @@
     "residents_after": 8311,
     "residents_shaded_after": 3562,
     "numbers": [
-     "shade.SH-T-05-11.street_m",
-     "shade.SH-T-05-11.crown_m2_added",
-     "shade.SH-T-05-11.tree_share_after",
-     "shade.SH-T-05-11.residents_shaded_after",
-     "shade.SH-H-05-11.residents_after",
-     "shade.SH-H-05-11.built_share",
-     "shade.SH-H-05-11.tree_share_before",
-     "shade.SH-H-05-11.tree_height_mean_m",
-     "shade.SH-H-05-11.zone_share_max"
+     "valencia.shade.sh_t_05_11.street_m",
+     "valencia.shade.sh_t_05_11.crown_m2_added",
+     "valencia.shade.sh_t_05_11.tree_share_after",
+     "valencia.shade.sh_t_05_11.residents_shaded_after",
+     "valencia.shade.sh_h_05_11.residents_after",
+     "valencia.shade.sh_h_05_11.built_share",
+     "valencia.shade.sh_h_05_11.tree_share_before",
+     "valencia.shade.sh_h_05_11.tree_height_mean_m",
+     "valencia.shade.sh_h_05_11.zone_share_max"
     ]
    }
   },
@@ -32952,21 +32965,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0015151515151515152,
+     "tree_cover_listed": true,
      "built_m2": 107519.45843446057,
      "tree_height_mean_m": 1.1132039622068381,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-05-08.residents_after",
-     "shade.SH-H-05-08.built_share",
-     "shade.SH-H-05-08.tree_share_before",
-     "shade.SH-H-05-08.tree_height_mean_m",
-     "shade.SH-H-05-08.zone_share_max",
-     "shade.SH-T-05-08.street_m",
-     "shade.SH-T-05-08.crown_m2_added",
-     "shade.SH-T-05-08.tree_share_after",
-     "shade.SH-T-05-08.residents_shaded_after"
+     "valencia.shade.sh_h_05_08.residents_after",
+     "valencia.shade.sh_h_05_08.built_share",
+     "valencia.shade.sh_h_05_08.tree_share_before",
+     "valencia.shade.sh_h_05_08.tree_height_mean_m",
+     "valencia.shade.sh_h_05_08.zone_share_max",
+     "valencia.shade.sh_t_05_08.street_m",
+     "valencia.shade.sh_t_05_08.crown_m2_added",
+     "valencia.shade.sh_t_05_08.tree_share_after",
+     "valencia.shade.sh_t_05_08.residents_shaded_after"
     ]
    }
   },
@@ -35034,15 +35048,15 @@
     "residents_after": 8114,
     "residents_shaded_after": 4107,
     "numbers": [
-     "shade.SH-T-05-08.street_m",
-     "shade.SH-T-05-08.crown_m2_added",
-     "shade.SH-T-05-08.tree_share_after",
-     "shade.SH-T-05-08.residents_shaded_after",
-     "shade.SH-H-05-08.residents_after",
-     "shade.SH-H-05-08.built_share",
-     "shade.SH-H-05-08.tree_share_before",
-     "shade.SH-H-05-08.tree_height_mean_m",
-     "shade.SH-H-05-08.zone_share_max"
+     "valencia.shade.sh_t_05_08.street_m",
+     "valencia.shade.sh_t_05_08.crown_m2_added",
+     "valencia.shade.sh_t_05_08.tree_share_after",
+     "valencia.shade.sh_t_05_08.residents_shaded_after",
+     "valencia.shade.sh_h_05_08.residents_after",
+     "valencia.shade.sh_h_05_08.built_share",
+     "valencia.shade.sh_h_05_08.tree_share_before",
+     "valencia.shade.sh_h_05_08.tree_height_mean_m",
+     "valencia.shade.sh_h_05_08.zone_share_max"
     ]
    }
   },
@@ -35232,21 +35246,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0,
+     "tree_cover_listed": false,
      "built_m2": 105949.45486040637,
      "tree_height_mean_m": 3.9285540586012377,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-11-10.residents_after",
-     "shade.SH-H-11-10.built_share",
-     "shade.SH-H-11-10.tree_share_before",
-     "shade.SH-H-11-10.tree_height_mean_m",
-     "shade.SH-H-11-10.zone_share_max",
-     "shade.SH-T-11-10.street_m",
-     "shade.SH-T-11-10.crown_m2_added",
-     "shade.SH-T-11-10.tree_share_after",
-     "shade.SH-T-11-10.residents_shaded_after"
+     "valencia.shade.sh_h_11_10.residents_after",
+     "valencia.shade.sh_h_11_10.built_share",
+     "valencia.shade.sh_h_11_10.tree_share_before",
+     "valencia.shade.sh_h_11_10.tree_height_mean_m",
+     "valencia.shade.sh_h_11_10.zone_share_max",
+     "valencia.shade.sh_t_11_10.street_m",
+     "valencia.shade.sh_t_11_10.crown_m2_added",
+     "valencia.shade.sh_t_11_10.tree_share_after",
+     "valencia.shade.sh_t_11_10.residents_shaded_after"
     ]
    }
   },
@@ -37426,15 +37441,15 @@
     "residents_after": 8064,
     "residents_shaded_after": 6196,
     "numbers": [
-     "shade.SH-T-11-10.street_m",
-     "shade.SH-T-11-10.crown_m2_added",
-     "shade.SH-T-11-10.tree_share_after",
-     "shade.SH-T-11-10.residents_shaded_after",
-     "shade.SH-H-11-10.residents_after",
-     "shade.SH-H-11-10.built_share",
-     "shade.SH-H-11-10.tree_share_before",
-     "shade.SH-H-11-10.tree_height_mean_m",
-     "shade.SH-H-11-10.zone_share_max"
+     "valencia.shade.sh_t_11_10.street_m",
+     "valencia.shade.sh_t_11_10.crown_m2_added",
+     "valencia.shade.sh_t_11_10.tree_share_after",
+     "valencia.shade.sh_t_11_10.residents_shaded_after",
+     "valencia.shade.sh_h_11_10.residents_after",
+     "valencia.shade.sh_h_11_10.built_share",
+     "valencia.shade.sh_h_11_10.tree_share_before",
+     "valencia.shade.sh_h_11_10.tree_height_mean_m",
+     "valencia.shade.sh_h_11_10.zone_share_max"
     ]
    }
   },
@@ -37716,21 +37731,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.003,
+     "tree_cover_listed": true,
      "built_m2": 97311.45277982057,
      "tree_height_mean_m": 2.9355084201781483,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-04-12.residents_after",
-     "shade.SH-H-04-12.built_share",
-     "shade.SH-H-04-12.tree_share_before",
-     "shade.SH-H-04-12.tree_height_mean_m",
-     "shade.SH-H-04-12.zone_share_max",
-     "shade.SH-T-04-12.street_m",
-     "shade.SH-T-04-12.crown_m2_added",
-     "shade.SH-T-04-12.tree_share_after",
-     "shade.SH-T-04-12.residents_shaded_after"
+     "valencia.shade.sh_h_04_12.residents_after",
+     "valencia.shade.sh_h_04_12.built_share",
+     "valencia.shade.sh_h_04_12.tree_share_before",
+     "valencia.shade.sh_h_04_12.tree_height_mean_m",
+     "valencia.shade.sh_h_04_12.zone_share_max",
+     "valencia.shade.sh_t_04_12.street_m",
+     "valencia.shade.sh_t_04_12.crown_m2_added",
+     "valencia.shade.sh_t_04_12.tree_share_after",
+     "valencia.shade.sh_t_04_12.residents_shaded_after"
     ]
    }
   },
@@ -39622,15 +39638,15 @@
     "residents_after": 7016,
     "residents_shaded_after": 3828,
     "numbers": [
-     "shade.SH-T-04-12.street_m",
-     "shade.SH-T-04-12.crown_m2_added",
-     "shade.SH-T-04-12.tree_share_after",
-     "shade.SH-T-04-12.residents_shaded_after",
-     "shade.SH-H-04-12.residents_after",
-     "shade.SH-H-04-12.built_share",
-     "shade.SH-H-04-12.tree_share_before",
-     "shade.SH-H-04-12.tree_height_mean_m",
-     "shade.SH-H-04-12.zone_share_max"
+     "valencia.shade.sh_t_04_12.street_m",
+     "valencia.shade.sh_t_04_12.crown_m2_added",
+     "valencia.shade.sh_t_04_12.tree_share_after",
+     "valencia.shade.sh_t_04_12.residents_shaded_after",
+     "valencia.shade.sh_h_04_12.residents_after",
+     "valencia.shade.sh_h_04_12.built_share",
+     "valencia.shade.sh_h_04_12.tree_share_before",
+     "valencia.shade.sh_h_04_12.tree_height_mean_m",
+     "valencia.shade.sh_h_04_12.zone_share_max"
     ]
    }
   },
@@ -39910,21 +39926,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.004166666666666667,
+     "tree_cover_listed": true,
      "built_m2": 73583.51742582167,
      "tree_height_mean_m": 6.923070570846686,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-08-10.residents_after",
-     "shade.SH-H-08-10.built_share",
-     "shade.SH-H-08-10.tree_share_before",
-     "shade.SH-H-08-10.tree_height_mean_m",
-     "shade.SH-H-08-10.zone_share_max",
-     "shade.SH-T-08-10.street_m",
-     "shade.SH-T-08-10.crown_m2_added",
-     "shade.SH-T-08-10.tree_share_after",
-     "shade.SH-T-08-10.residents_shaded_after"
+     "valencia.shade.sh_h_08_10.residents_after",
+     "valencia.shade.sh_h_08_10.built_share",
+     "valencia.shade.sh_h_08_10.tree_share_before",
+     "valencia.shade.sh_h_08_10.tree_height_mean_m",
+     "valencia.shade.sh_h_08_10.zone_share_max",
+     "valencia.shade.sh_t_08_10.street_m",
+     "valencia.shade.sh_t_08_10.crown_m2_added",
+     "valencia.shade.sh_t_08_10.tree_share_after",
+     "valencia.shade.sh_t_08_10.residents_shaded_after"
     ]
    }
   },
@@ -41320,15 +41337,15 @@
     "residents_after": 6777,
     "residents_shaded_after": 3472,
     "numbers": [
-     "shade.SH-T-08-10.street_m",
-     "shade.SH-T-08-10.crown_m2_added",
-     "shade.SH-T-08-10.tree_share_after",
-     "shade.SH-T-08-10.residents_shaded_after",
-     "shade.SH-H-08-10.residents_after",
-     "shade.SH-H-08-10.built_share",
-     "shade.SH-H-08-10.tree_share_before",
-     "shade.SH-H-08-10.tree_height_mean_m",
-     "shade.SH-H-08-10.zone_share_max"
+     "valencia.shade.sh_t_08_10.street_m",
+     "valencia.shade.sh_t_08_10.crown_m2_added",
+     "valencia.shade.sh_t_08_10.tree_share_after",
+     "valencia.shade.sh_t_08_10.residents_shaded_after",
+     "valencia.shade.sh_h_08_10.residents_after",
+     "valencia.shade.sh_h_08_10.built_share",
+     "valencia.shade.sh_h_08_10.tree_share_before",
+     "valencia.shade.sh_h_08_10.tree_height_mean_m",
+     "valencia.shade.sh_h_08_10.zone_share_max"
     ]
    }
   },
@@ -41538,21 +41555,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.001153846153846154,
+     "tree_cover_listed": true,
      "built_m2": 81042.93618796013,
      "tree_height_mean_m": 2.066666854815287,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-03-10.residents_after",
-     "shade.SH-H-03-10.built_share",
-     "shade.SH-H-03-10.tree_share_before",
-     "shade.SH-H-03-10.tree_height_mean_m",
-     "shade.SH-H-03-10.zone_share_max",
-     "shade.SH-T-03-10.street_m",
-     "shade.SH-T-03-10.crown_m2_added",
-     "shade.SH-T-03-10.tree_share_after",
-     "shade.SH-T-03-10.residents_shaded_after"
+     "valencia.shade.sh_h_03_10.residents_after",
+     "valencia.shade.sh_h_03_10.built_share",
+     "valencia.shade.sh_h_03_10.tree_share_before",
+     "valencia.shade.sh_h_03_10.tree_height_mean_m",
+     "valencia.shade.sh_h_03_10.zone_share_max",
+     "valencia.shade.sh_t_03_10.street_m",
+     "valencia.shade.sh_t_03_10.crown_m2_added",
+     "valencia.shade.sh_t_03_10.tree_share_after",
+     "valencia.shade.sh_t_03_10.residents_shaded_after"
     ]
    }
   },
@@ -42870,15 +42888,15 @@
     "residents_after": 6432,
     "residents_shaded_after": 3960,
     "numbers": [
-     "shade.SH-T-03-10.street_m",
-     "shade.SH-T-03-10.crown_m2_added",
-     "shade.SH-T-03-10.tree_share_after",
-     "shade.SH-T-03-10.residents_shaded_after",
-     "shade.SH-H-03-10.residents_after",
-     "shade.SH-H-03-10.built_share",
-     "shade.SH-H-03-10.tree_share_before",
-     "shade.SH-H-03-10.tree_height_mean_m",
-     "shade.SH-H-03-10.zone_share_max"
+     "valencia.shade.sh_t_03_10.street_m",
+     "valencia.shade.sh_t_03_10.crown_m2_added",
+     "valencia.shade.sh_t_03_10.tree_share_after",
+     "valencia.shade.sh_t_03_10.residents_shaded_after",
+     "valencia.shade.sh_h_03_10.residents_after",
+     "valencia.shade.sh_h_03_10.built_share",
+     "valencia.shade.sh_h_03_10.tree_share_before",
+     "valencia.shade.sh_h_03_10.tree_height_mean_m",
+     "valencia.shade.sh_h_03_10.zone_share_max"
     ]
    }
   },
@@ -43144,21 +43162,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.001851851851851852,
+     "tree_cover_listed": true,
      "built_m2": 87047.51579300006,
      "tree_height_mean_m": 1.6746915627792285,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-05-12.residents_after",
-     "shade.SH-H-05-12.built_share",
-     "shade.SH-H-05-12.tree_share_before",
-     "shade.SH-H-05-12.tree_height_mean_m",
-     "shade.SH-H-05-12.zone_share_max",
-     "shade.SH-T-05-12.street_m",
-     "shade.SH-T-05-12.crown_m2_added",
-     "shade.SH-T-05-12.tree_share_after",
-     "shade.SH-T-05-12.residents_shaded_after"
+     "valencia.shade.sh_h_05_12.residents_after",
+     "valencia.shade.sh_h_05_12.built_share",
+     "valencia.shade.sh_h_05_12.tree_share_before",
+     "valencia.shade.sh_h_05_12.tree_height_mean_m",
+     "valencia.shade.sh_h_05_12.zone_share_max",
+     "valencia.shade.sh_t_05_12.street_m",
+     "valencia.shade.sh_t_05_12.crown_m2_added",
+     "valencia.shade.sh_t_05_12.tree_share_after",
+     "valencia.shade.sh_t_05_12.residents_shaded_after"
     ]
    }
   },
@@ -45162,15 +45181,15 @@
     "residents_after": 6394,
     "residents_shaded_after": 5017,
     "numbers": [
-     "shade.SH-T-05-12.street_m",
-     "shade.SH-T-05-12.crown_m2_added",
-     "shade.SH-T-05-12.tree_share_after",
-     "shade.SH-T-05-12.residents_shaded_after",
-     "shade.SH-H-05-12.residents_after",
-     "shade.SH-H-05-12.built_share",
-     "shade.SH-H-05-12.tree_share_before",
-     "shade.SH-H-05-12.tree_height_mean_m",
-     "shade.SH-H-05-12.zone_share_max"
+     "valencia.shade.sh_t_05_12.street_m",
+     "valencia.shade.sh_t_05_12.crown_m2_added",
+     "valencia.shade.sh_t_05_12.tree_share_after",
+     "valencia.shade.sh_t_05_12.residents_shaded_after",
+     "valencia.shade.sh_h_05_12.residents_after",
+     "valencia.shade.sh_h_05_12.built_share",
+     "valencia.shade.sh_h_05_12.tree_share_before",
+     "valencia.shade.sh_h_05_12.tree_height_mean_m",
+     "valencia.shade.sh_h_05_12.zone_share_max"
     ]
    }
   },
@@ -45396,21 +45415,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.002857142857142857,
+     "tree_cover_listed": true,
      "built_m2": 71179.61777395068,
      "tree_height_mean_m": 1.8000386509001878,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-07-08.residents_after",
-     "shade.SH-H-07-08.built_share",
-     "shade.SH-H-07-08.tree_share_before",
-     "shade.SH-H-07-08.tree_height_mean_m",
-     "shade.SH-H-07-08.zone_share_max",
-     "shade.SH-T-07-08.street_m",
-     "shade.SH-T-07-08.crown_m2_added",
-     "shade.SH-T-07-08.tree_share_after",
-     "shade.SH-T-07-08.residents_shaded_after"
+     "valencia.shade.sh_h_07_08.residents_after",
+     "valencia.shade.sh_h_07_08.built_share",
+     "valencia.shade.sh_h_07_08.tree_share_before",
+     "valencia.shade.sh_h_07_08.tree_height_mean_m",
+     "valencia.shade.sh_h_07_08.zone_share_max",
+     "valencia.shade.sh_t_07_08.street_m",
+     "valencia.shade.sh_t_07_08.crown_m2_added",
+     "valencia.shade.sh_t_07_08.tree_share_after",
+     "valencia.shade.sh_t_07_08.residents_shaded_after"
     ]
    }
   },
@@ -46454,15 +46474,15 @@
     "residents_after": 6353,
     "residents_shaded_after": 3249,
     "numbers": [
-     "shade.SH-T-07-08.street_m",
-     "shade.SH-T-07-08.crown_m2_added",
-     "shade.SH-T-07-08.tree_share_after",
-     "shade.SH-T-07-08.residents_shaded_after",
-     "shade.SH-H-07-08.residents_after",
-     "shade.SH-H-07-08.built_share",
-     "shade.SH-H-07-08.tree_share_before",
-     "shade.SH-H-07-08.tree_height_mean_m",
-     "shade.SH-H-07-08.zone_share_max"
+     "valencia.shade.sh_t_07_08.street_m",
+     "valencia.shade.sh_t_07_08.crown_m2_added",
+     "valencia.shade.sh_t_07_08.tree_share_after",
+     "valencia.shade.sh_t_07_08.residents_shaded_after",
+     "valencia.shade.sh_h_07_08.residents_after",
+     "valencia.shade.sh_h_07_08.built_share",
+     "valencia.shade.sh_h_07_08.tree_share_before",
+     "valencia.shade.sh_h_07_08.tree_height_mean_m",
+     "valencia.shade.sh_h_07_08.zone_share_max"
     ]
    }
   },
@@ -46704,21 +46724,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0038095238095238095,
+     "tree_cover_listed": true,
      "built_m2": 65878.69017903255,
      "tree_height_mean_m": 10.315794401546293,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-09-10.residents_after",
-     "shade.SH-H-09-10.built_share",
-     "shade.SH-H-09-10.tree_share_before",
-     "shade.SH-H-09-10.tree_height_mean_m",
-     "shade.SH-H-09-10.zone_share_max",
-     "shade.SH-T-09-10.street_m",
-     "shade.SH-T-09-10.crown_m2_added",
-     "shade.SH-T-09-10.tree_share_after",
-     "shade.SH-T-09-10.residents_shaded_after"
+     "valencia.shade.sh_h_09_10.residents_after",
+     "valencia.shade.sh_h_09_10.built_share",
+     "valencia.shade.sh_h_09_10.tree_share_before",
+     "valencia.shade.sh_h_09_10.tree_height_mean_m",
+     "valencia.shade.sh_h_09_10.zone_share_max",
+     "valencia.shade.sh_t_09_10.street_m",
+     "valencia.shade.sh_t_09_10.crown_m2_added",
+     "valencia.shade.sh_t_09_10.tree_share_after",
+     "valencia.shade.sh_t_09_10.residents_shaded_after"
     ]
    }
   },
@@ -48030,15 +48051,15 @@
     "residents_after": 5941,
     "residents_shaded_after": 4073,
     "numbers": [
-     "shade.SH-T-09-10.street_m",
-     "shade.SH-T-09-10.crown_m2_added",
-     "shade.SH-T-09-10.tree_share_after",
-     "shade.SH-T-09-10.residents_shaded_after",
-     "shade.SH-H-09-10.residents_after",
-     "shade.SH-H-09-10.built_share",
-     "shade.SH-H-09-10.tree_share_before",
-     "shade.SH-H-09-10.tree_height_mean_m",
-     "shade.SH-H-09-10.zone_share_max"
+     "valencia.shade.sh_t_09_10.street_m",
+     "valencia.shade.sh_t_09_10.crown_m2_added",
+     "valencia.shade.sh_t_09_10.tree_share_after",
+     "valencia.shade.sh_t_09_10.residents_shaded_after",
+     "valencia.shade.sh_h_09_10.residents_after",
+     "valencia.shade.sh_h_09_10.built_share",
+     "valencia.shade.sh_h_09_10.tree_share_before",
+     "valencia.shade.sh_h_09_10.tree_height_mean_m",
+     "valencia.shade.sh_h_09_10.zone_share_max"
     ]
    }
   },
@@ -48222,21 +48243,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.002857142857142857,
+     "tree_cover_listed": true,
      "built_m2": 73769.172462508,
      "tree_height_mean_m": 6.958307236295895,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-07-10.residents_after",
-     "shade.SH-H-07-10.built_share",
-     "shade.SH-H-07-10.tree_share_before",
-     "shade.SH-H-07-10.tree_height_mean_m",
-     "shade.SH-H-07-10.zone_share_max",
-     "shade.SH-T-07-10.street_m",
-     "shade.SH-T-07-10.crown_m2_added",
-     "shade.SH-T-07-10.tree_share_after",
-     "shade.SH-T-07-10.residents_shaded_after"
+     "valencia.shade.sh_h_07_10.residents_after",
+     "valencia.shade.sh_h_07_10.built_share",
+     "valencia.shade.sh_h_07_10.tree_share_before",
+     "valencia.shade.sh_h_07_10.tree_height_mean_m",
+     "valencia.shade.sh_h_07_10.zone_share_max",
+     "valencia.shade.sh_t_07_10.street_m",
+     "valencia.shade.sh_t_07_10.crown_m2_added",
+     "valencia.shade.sh_t_07_10.tree_share_after",
+     "valencia.shade.sh_t_07_10.residents_shaded_after"
     ]
    }
   },
@@ -49088,15 +49110,15 @@
     "residents_after": 5899,
     "residents_shaded_after": 1744,
     "numbers": [
-     "shade.SH-T-07-10.street_m",
-     "shade.SH-T-07-10.crown_m2_added",
-     "shade.SH-T-07-10.tree_share_after",
-     "shade.SH-T-07-10.residents_shaded_after",
-     "shade.SH-H-07-10.residents_after",
-     "shade.SH-H-07-10.built_share",
-     "shade.SH-H-07-10.tree_share_before",
-     "shade.SH-H-07-10.tree_height_mean_m",
-     "shade.SH-H-07-10.zone_share_max"
+     "valencia.shade.sh_t_07_10.street_m",
+     "valencia.shade.sh_t_07_10.crown_m2_added",
+     "valencia.shade.sh_t_07_10.tree_share_after",
+     "valencia.shade.sh_t_07_10.residents_shaded_after",
+     "valencia.shade.sh_h_07_10.residents_after",
+     "valencia.shade.sh_h_07_10.built_share",
+     "valencia.shade.sh_h_07_10.tree_share_before",
+     "valencia.shade.sh_h_07_10.tree_height_mean_m",
+     "valencia.shade.sh_h_07_10.zone_share_max"
     ]
    }
   },
@@ -49322,21 +49344,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0008333333333333334,
+     "tree_cover_listed": true,
      "built_m2": 80530.19071061326,
      "tree_height_mean_m": 2.8095120627811028,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-07-12.residents_after",
-     "shade.SH-H-07-12.built_share",
-     "shade.SH-H-07-12.tree_share_before",
-     "shade.SH-H-07-12.tree_height_mean_m",
-     "shade.SH-H-07-12.zone_share_max",
-     "shade.SH-T-07-12.street_m",
-     "shade.SH-T-07-12.crown_m2_added",
-     "shade.SH-T-07-12.tree_share_after",
-     "shade.SH-T-07-12.residents_shaded_after"
+     "valencia.shade.sh_h_07_12.residents_after",
+     "valencia.shade.sh_h_07_12.built_share",
+     "valencia.shade.sh_h_07_12.tree_share_before",
+     "valencia.shade.sh_h_07_12.tree_height_mean_m",
+     "valencia.shade.sh_h_07_12.zone_share_max",
+     "valencia.shade.sh_t_07_12.street_m",
+     "valencia.shade.sh_t_07_12.crown_m2_added",
+     "valencia.shade.sh_t_07_12.tree_share_after",
+     "valencia.shade.sh_t_07_12.residents_shaded_after"
     ]
    }
   },
@@ -50504,15 +50527,15 @@
     "residents_after": 5548,
     "residents_shaded_after": 2491,
     "numbers": [
-     "shade.SH-T-07-12.street_m",
-     "shade.SH-T-07-12.crown_m2_added",
-     "shade.SH-T-07-12.tree_share_after",
-     "shade.SH-T-07-12.residents_shaded_after",
-     "shade.SH-H-07-12.residents_after",
-     "shade.SH-H-07-12.built_share",
-     "shade.SH-H-07-12.tree_share_before",
-     "shade.SH-H-07-12.tree_height_mean_m",
-     "shade.SH-H-07-12.zone_share_max"
+     "valencia.shade.sh_t_07_12.street_m",
+     "valencia.shade.sh_t_07_12.crown_m2_added",
+     "valencia.shade.sh_t_07_12.tree_share_after",
+     "valencia.shade.sh_t_07_12.residents_shaded_after",
+     "valencia.shade.sh_h_07_12.residents_after",
+     "valencia.shade.sh_h_07_12.built_share",
+     "valencia.shade.sh_h_07_12.tree_share_before",
+     "valencia.shade.sh_h_07_12.tree_height_mean_m",
+     "valencia.shade.sh_h_07_12.zone_share_max"
     ]
    }
   },
@@ -50762,21 +50785,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.007,
+     "tree_cover_listed": true,
      "built_m2": 63900.51013042113,
      "tree_height_mean_m": 4.970567502220865,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-08-11.residents_after",
-     "shade.SH-H-08-11.built_share",
-     "shade.SH-H-08-11.tree_share_before",
-     "shade.SH-H-08-11.tree_height_mean_m",
-     "shade.SH-H-08-11.zone_share_max",
-     "shade.SH-T-08-11.street_m",
-     "shade.SH-T-08-11.crown_m2_added",
-     "shade.SH-T-08-11.tree_share_after",
-     "shade.SH-T-08-11.residents_shaded_after"
+     "valencia.shade.sh_h_08_11.residents_after",
+     "valencia.shade.sh_h_08_11.built_share",
+     "valencia.shade.sh_h_08_11.tree_share_before",
+     "valencia.shade.sh_h_08_11.tree_height_mean_m",
+     "valencia.shade.sh_h_08_11.zone_share_max",
+     "valencia.shade.sh_t_08_11.street_m",
+     "valencia.shade.sh_t_08_11.crown_m2_added",
+     "valencia.shade.sh_t_08_11.tree_share_after",
+     "valencia.shade.sh_t_08_11.residents_shaded_after"
     ]
    }
   },
@@ -51488,15 +51512,15 @@
     "residents_after": 5236,
     "residents_shaded_after": 2136,
     "numbers": [
-     "shade.SH-T-08-11.street_m",
-     "shade.SH-T-08-11.crown_m2_added",
-     "shade.SH-T-08-11.tree_share_after",
-     "shade.SH-T-08-11.residents_shaded_after",
-     "shade.SH-H-08-11.residents_after",
-     "shade.SH-H-08-11.built_share",
-     "shade.SH-H-08-11.tree_share_before",
-     "shade.SH-H-08-11.tree_height_mean_m",
-     "shade.SH-H-08-11.zone_share_max"
+     "valencia.shade.sh_t_08_11.street_m",
+     "valencia.shade.sh_t_08_11.crown_m2_added",
+     "valencia.shade.sh_t_08_11.tree_share_after",
+     "valencia.shade.sh_t_08_11.residents_shaded_after",
+     "valencia.shade.sh_h_08_11.residents_after",
+     "valencia.shade.sh_h_08_11.built_share",
+     "valencia.shade.sh_h_08_11.tree_share_before",
+     "valencia.shade.sh_h_08_11.tree_height_mean_m",
+     "valencia.shade.sh_h_08_11.zone_share_max"
     ]
    }
   },
@@ -51674,21 +51698,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0013636363636363637,
+     "tree_cover_listed": true,
      "built_m2": 69641.6041577036,
      "tree_height_mean_m": 4.019234646423644,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-11-09.residents_after",
-     "shade.SH-H-11-09.built_share",
-     "shade.SH-H-11-09.tree_share_before",
-     "shade.SH-H-11-09.tree_height_mean_m",
-     "shade.SH-H-11-09.zone_share_max",
-     "shade.SH-T-11-09.street_m",
-     "shade.SH-T-11-09.crown_m2_added",
-     "shade.SH-T-11-09.tree_share_after",
-     "shade.SH-T-11-09.residents_shaded_after"
+     "valencia.shade.sh_h_11_09.residents_after",
+     "valencia.shade.sh_h_11_09.built_share",
+     "valencia.shade.sh_h_11_09.tree_share_before",
+     "valencia.shade.sh_h_11_09.tree_height_mean_m",
+     "valencia.shade.sh_h_11_09.zone_share_max",
+     "valencia.shade.sh_t_11_09.street_m",
+     "valencia.shade.sh_t_11_09.crown_m2_added",
+     "valencia.shade.sh_t_11_09.tree_share_after",
+     "valencia.shade.sh_t_11_09.residents_shaded_after"
     ]
    }
   },
@@ -52724,15 +52749,15 @@
     "residents_after": 5092,
     "residents_shaded_after": 3686,
     "numbers": [
-     "shade.SH-T-11-09.street_m",
-     "shade.SH-T-11-09.crown_m2_added",
-     "shade.SH-T-11-09.tree_share_after",
-     "shade.SH-T-11-09.residents_shaded_after",
-     "shade.SH-H-11-09.residents_after",
-     "shade.SH-H-11-09.built_share",
-     "shade.SH-H-11-09.tree_share_before",
-     "shade.SH-H-11-09.tree_height_mean_m",
-     "shade.SH-H-11-09.zone_share_max"
+     "valencia.shade.sh_t_11_09.street_m",
+     "valencia.shade.sh_t_11_09.crown_m2_added",
+     "valencia.shade.sh_t_11_09.tree_share_after",
+     "valencia.shade.sh_t_11_09.residents_shaded_after",
+     "valencia.shade.sh_h_11_09.residents_after",
+     "valencia.shade.sh_h_11_09.built_share",
+     "valencia.shade.sh_h_11_09.tree_share_before",
+     "valencia.shade.sh_h_11_09.tree_height_mean_m",
+     "valencia.shade.sh_h_11_09.zone_share_max"
     ]
    }
   },
@@ -52990,21 +53015,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0029411764705882353,
+     "tree_cover_listed": true,
      "built_m2": 58363.938234511465,
      "tree_height_mean_m": 4.749998808982478,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-06-09.residents_after",
-     "shade.SH-H-06-09.built_share",
-     "shade.SH-H-06-09.tree_share_before",
-     "shade.SH-H-06-09.tree_height_mean_m",
-     "shade.SH-H-06-09.zone_share_max",
-     "shade.SH-T-06-09.street_m",
-     "shade.SH-T-06-09.crown_m2_added",
-     "shade.SH-T-06-09.tree_share_after",
-     "shade.SH-T-06-09.residents_shaded_after"
+     "valencia.shade.sh_h_06_09.residents_after",
+     "valencia.shade.sh_h_06_09.built_share",
+     "valencia.shade.sh_h_06_09.tree_share_before",
+     "valencia.shade.sh_h_06_09.tree_height_mean_m",
+     "valencia.shade.sh_h_06_09.zone_share_max",
+     "valencia.shade.sh_t_06_09.street_m",
+     "valencia.shade.sh_t_06_09.crown_m2_added",
+     "valencia.shade.sh_t_06_09.tree_share_after",
+     "valencia.shade.sh_t_06_09.residents_shaded_after"
     ]
    }
   },
@@ -53482,15 +53508,15 @@
     "residents_after": 4919,
     "residents_shaded_after": 1143,
     "numbers": [
-     "shade.SH-T-06-09.street_m",
-     "shade.SH-T-06-09.crown_m2_added",
-     "shade.SH-T-06-09.tree_share_after",
-     "shade.SH-T-06-09.residents_shaded_after",
-     "shade.SH-H-06-09.residents_after",
-     "shade.SH-H-06-09.built_share",
-     "shade.SH-H-06-09.tree_share_before",
-     "shade.SH-H-06-09.tree_height_mean_m",
-     "shade.SH-H-06-09.zone_share_max"
+     "valencia.shade.sh_t_06_09.street_m",
+     "valencia.shade.sh_t_06_09.crown_m2_added",
+     "valencia.shade.sh_t_06_09.tree_share_after",
+     "valencia.shade.sh_t_06_09.residents_shaded_after",
+     "valencia.shade.sh_h_06_09.residents_after",
+     "valencia.shade.sh_h_06_09.built_share",
+     "valencia.shade.sh_h_06_09.tree_share_before",
+     "valencia.shade.sh_h_06_09.tree_height_mean_m",
+     "valencia.shade.sh_h_06_09.zone_share_max"
     ]
    }
   },
@@ -53660,21 +53686,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.000588235294117647,
+     "tree_cover_listed": true,
      "built_m2": 55431.577352207176,
      "tree_height_mean_m": 2.8888766432473245,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-06-07.residents_after",
-     "shade.SH-H-06-07.built_share",
-     "shade.SH-H-06-07.tree_share_before",
-     "shade.SH-H-06-07.tree_height_mean_m",
-     "shade.SH-H-06-07.zone_share_max",
-     "shade.SH-T-06-07.street_m",
-     "shade.SH-T-06-07.crown_m2_added",
-     "shade.SH-T-06-07.tree_share_after",
-     "shade.SH-T-06-07.residents_shaded_after"
+     "valencia.shade.sh_h_06_07.residents_after",
+     "valencia.shade.sh_h_06_07.built_share",
+     "valencia.shade.sh_h_06_07.tree_share_before",
+     "valencia.shade.sh_h_06_07.tree_height_mean_m",
+     "valencia.shade.sh_h_06_07.zone_share_max",
+     "valencia.shade.sh_t_06_07.street_m",
+     "valencia.shade.sh_t_06_07.crown_m2_added",
+     "valencia.shade.sh_t_06_07.tree_share_after",
+     "valencia.shade.sh_t_06_07.residents_shaded_after"
     ]
    }
   },
@@ -54938,15 +54965,15 @@
     "residents_after": 3940,
     "residents_shaded_after": 3378,
     "numbers": [
-     "shade.SH-T-06-07.street_m",
-     "shade.SH-T-06-07.crown_m2_added",
-     "shade.SH-T-06-07.tree_share_after",
-     "shade.SH-T-06-07.residents_shaded_after",
-     "shade.SH-H-06-07.residents_after",
-     "shade.SH-H-06-07.built_share",
-     "shade.SH-H-06-07.tree_share_before",
-     "shade.SH-H-06-07.tree_height_mean_m",
-     "shade.SH-H-06-07.zone_share_max"
+     "valencia.shade.sh_t_06_07.street_m",
+     "valencia.shade.sh_t_06_07.crown_m2_added",
+     "valencia.shade.sh_t_06_07.tree_share_after",
+     "valencia.shade.sh_t_06_07.residents_shaded_after",
+     "valencia.shade.sh_h_06_07.residents_after",
+     "valencia.shade.sh_h_06_07.built_share",
+     "valencia.shade.sh_h_06_07.tree_share_before",
+     "valencia.shade.sh_h_06_07.tree_height_mean_m",
+     "valencia.shade.sh_h_06_07.zone_share_max"
     ]
    }
   },
@@ -55116,21 +55143,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.003076923076923077,
+     "tree_cover_listed": true,
      "built_m2": 44118.46479245853,
      "tree_height_mean_m": 5.166697380498581,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-07-09.residents_after",
-     "shade.SH-H-07-09.built_share",
-     "shade.SH-H-07-09.tree_share_before",
-     "shade.SH-H-07-09.tree_height_mean_m",
-     "shade.SH-H-07-09.zone_share_max",
-     "shade.SH-T-07-09.street_m",
-     "shade.SH-T-07-09.crown_m2_added",
-     "shade.SH-T-07-09.tree_share_after",
-     "shade.SH-T-07-09.residents_shaded_after"
+     "valencia.shade.sh_h_07_09.residents_after",
+     "valencia.shade.sh_h_07_09.built_share",
+     "valencia.shade.sh_h_07_09.tree_share_before",
+     "valencia.shade.sh_h_07_09.tree_height_mean_m",
+     "valencia.shade.sh_h_07_09.zone_share_max",
+     "valencia.shade.sh_t_07_09.street_m",
+     "valencia.shade.sh_t_07_09.crown_m2_added",
+     "valencia.shade.sh_t_07_09.tree_share_after",
+     "valencia.shade.sh_t_07_09.residents_shaded_after"
     ]
    }
   },
@@ -55890,15 +55918,15 @@
     "residents_after": 3795,
     "residents_shaded_after": 2560,
     "numbers": [
-     "shade.SH-T-07-09.street_m",
-     "shade.SH-T-07-09.crown_m2_added",
-     "shade.SH-T-07-09.tree_share_after",
-     "shade.SH-T-07-09.residents_shaded_after",
-     "shade.SH-H-07-09.residents_after",
-     "shade.SH-H-07-09.built_share",
-     "shade.SH-H-07-09.tree_share_before",
-     "shade.SH-H-07-09.tree_height_mean_m",
-     "shade.SH-H-07-09.zone_share_max"
+     "valencia.shade.sh_t_07_09.street_m",
+     "valencia.shade.sh_t_07_09.crown_m2_added",
+     "valencia.shade.sh_t_07_09.tree_share_after",
+     "valencia.shade.sh_t_07_09.residents_shaded_after",
+     "valencia.shade.sh_h_07_09.residents_after",
+     "valencia.shade.sh_h_07_09.built_share",
+     "valencia.shade.sh_h_07_09.tree_share_before",
+     "valencia.shade.sh_h_07_09.tree_height_mean_m",
+     "valencia.shade.sh_h_07_09.zone_share_max"
     ]
    }
   },
@@ -56116,21 +56144,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0033333333333333335,
+     "tree_cover_listed": true,
      "built_m2": 51249.228053033876,
      "tree_height_mean_m": 5.58332733331081,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-05-09.residents_after",
-     "shade.SH-H-05-09.built_share",
-     "shade.SH-H-05-09.tree_share_before",
-     "shade.SH-H-05-09.tree_height_mean_m",
-     "shade.SH-H-05-09.zone_share_max",
-     "shade.SH-T-05-09.street_m",
-     "shade.SH-T-05-09.crown_m2_added",
-     "shade.SH-T-05-09.tree_share_after",
-     "shade.SH-T-05-09.residents_shaded_after"
+     "valencia.shade.sh_h_05_09.residents_after",
+     "valencia.shade.sh_h_05_09.built_share",
+     "valencia.shade.sh_h_05_09.tree_share_before",
+     "valencia.shade.sh_h_05_09.tree_height_mean_m",
+     "valencia.shade.sh_h_05_09.zone_share_max",
+     "valencia.shade.sh_t_05_09.street_m",
+     "valencia.shade.sh_t_05_09.crown_m2_added",
+     "valencia.shade.sh_t_05_09.tree_share_after",
+     "valencia.shade.sh_t_05_09.residents_shaded_after"
     ]
    }
   },
@@ -56502,15 +56531,15 @@
     "residents_after": 3779,
     "residents_shaded_after": 1281,
     "numbers": [
-     "shade.SH-T-05-09.street_m",
-     "shade.SH-T-05-09.crown_m2_added",
-     "shade.SH-T-05-09.tree_share_after",
-     "shade.SH-T-05-09.residents_shaded_after",
-     "shade.SH-H-05-09.residents_after",
-     "shade.SH-H-05-09.built_share",
-     "shade.SH-H-05-09.tree_share_before",
-     "shade.SH-H-05-09.tree_height_mean_m",
-     "shade.SH-H-05-09.zone_share_max"
+     "valencia.shade.sh_t_05_09.street_m",
+     "valencia.shade.sh_t_05_09.crown_m2_added",
+     "valencia.shade.sh_t_05_09.tree_share_after",
+     "valencia.shade.sh_t_05_09.residents_shaded_after",
+     "valencia.shade.sh_h_05_09.residents_after",
+     "valencia.shade.sh_h_05_09.built_share",
+     "valencia.shade.sh_h_05_09.tree_share_before",
+     "valencia.shade.sh_h_05_09.tree_height_mean_m",
+     "valencia.shade.sh_h_05_09.zone_share_max"
     ]
    }
   },
@@ -56696,21 +56725,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.005,
+     "tree_cover_listed": true,
      "built_m2": 39360.15569407541,
      "tree_height_mean_m": 6.9999745915017355,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-10-10.residents_after",
-     "shade.SH-H-10-10.built_share",
-     "shade.SH-H-10-10.tree_share_before",
-     "shade.SH-H-10-10.tree_height_mean_m",
-     "shade.SH-H-10-10.zone_share_max",
-     "shade.SH-T-10-10.street_m",
-     "shade.SH-T-10-10.crown_m2_added",
-     "shade.SH-T-10-10.tree_share_after",
-     "shade.SH-T-10-10.residents_shaded_after"
+     "valencia.shade.sh_h_10_10.residents_after",
+     "valencia.shade.sh_h_10_10.built_share",
+     "valencia.shade.sh_h_10_10.tree_share_before",
+     "valencia.shade.sh_h_10_10.tree_height_mean_m",
+     "valencia.shade.sh_h_10_10.zone_share_max",
+     "valencia.shade.sh_t_10_10.street_m",
+     "valencia.shade.sh_t_10_10.crown_m2_added",
+     "valencia.shade.sh_t_10_10.tree_share_after",
+     "valencia.shade.sh_t_10_10.residents_shaded_after"
     ]
    }
   },
@@ -57422,15 +57452,15 @@
     "residents_after": 3636,
     "residents_shaded_after": 1258,
     "numbers": [
-     "shade.SH-T-10-10.street_m",
-     "shade.SH-T-10-10.crown_m2_added",
-     "shade.SH-T-10-10.tree_share_after",
-     "shade.SH-T-10-10.residents_shaded_after",
-     "shade.SH-H-10-10.residents_after",
-     "shade.SH-H-10-10.built_share",
-     "shade.SH-H-10-10.tree_share_before",
-     "shade.SH-H-10-10.tree_height_mean_m",
-     "shade.SH-H-10-10.zone_share_max"
+     "valencia.shade.sh_t_10_10.street_m",
+     "valencia.shade.sh_t_10_10.crown_m2_added",
+     "valencia.shade.sh_t_10_10.tree_share_after",
+     "valencia.shade.sh_t_10_10.residents_shaded_after",
+     "valencia.shade.sh_h_10_10.residents_after",
+     "valencia.shade.sh_h_10_10.built_share",
+     "valencia.shade.sh_h_10_10.tree_share_before",
+     "valencia.shade.sh_h_10_10.tree_height_mean_m",
+     "valencia.shade.sh_h_10_10.zone_share_max"
     ]
    }
   },
@@ -57616,21 +57646,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.002777777777777778,
+     "tree_cover_listed": true,
      "built_m2": 60261.72432964005,
      "tree_height_mean_m": 0.8666530438623735,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-01-07.residents_after",
-     "shade.SH-H-01-07.built_share",
-     "shade.SH-H-01-07.tree_share_before",
-     "shade.SH-H-01-07.tree_height_mean_m",
-     "shade.SH-H-01-07.zone_share_max",
-     "shade.SH-T-01-07.street_m",
-     "shade.SH-T-01-07.crown_m2_added",
-     "shade.SH-T-01-07.tree_share_after",
-     "shade.SH-T-01-07.residents_shaded_after"
+     "valencia.shade.sh_h_01_07.residents_after",
+     "valencia.shade.sh_h_01_07.built_share",
+     "valencia.shade.sh_h_01_07.tree_share_before",
+     "valencia.shade.sh_h_01_07.tree_height_mean_m",
+     "valencia.shade.sh_h_01_07.zone_share_max",
+     "valencia.shade.sh_t_01_07.street_m",
+     "valencia.shade.sh_t_01_07.crown_m2_added",
+     "valencia.shade.sh_t_01_07.tree_share_after",
+     "valencia.shade.sh_t_01_07.residents_shaded_after"
     ]
    }
   },
@@ -58952,15 +58983,15 @@
     "residents_after": 3551,
     "residents_shaded_after": 2617,
     "numbers": [
-     "shade.SH-T-01-07.street_m",
-     "shade.SH-T-01-07.crown_m2_added",
-     "shade.SH-T-01-07.tree_share_after",
-     "shade.SH-T-01-07.residents_shaded_after",
-     "shade.SH-H-01-07.residents_after",
-     "shade.SH-H-01-07.built_share",
-     "shade.SH-H-01-07.tree_share_before",
-     "shade.SH-H-01-07.tree_height_mean_m",
-     "shade.SH-H-01-07.zone_share_max"
+     "valencia.shade.sh_t_01_07.street_m",
+     "valencia.shade.sh_t_01_07.crown_m2_added",
+     "valencia.shade.sh_t_01_07.tree_share_after",
+     "valencia.shade.sh_t_01_07.residents_shaded_after",
+     "valencia.shade.sh_h_01_07.residents_after",
+     "valencia.shade.sh_h_01_07.built_share",
+     "valencia.shade.sh_h_01_07.tree_share_before",
+     "valencia.shade.sh_h_01_07.tree_height_mean_m",
+     "valencia.shade.sh_h_01_07.zone_share_max"
     ]
    }
   },
@@ -59154,21 +59185,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.00125,
+     "tree_cover_listed": true,
      "built_m2": 52766.332032883605,
      "tree_height_mean_m": 8.33332203556887,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-08-09.residents_after",
-     "shade.SH-H-08-09.built_share",
-     "shade.SH-H-08-09.tree_share_before",
-     "shade.SH-H-08-09.tree_height_mean_m",
-     "shade.SH-H-08-09.zone_share_max",
-     "shade.SH-T-08-09.street_m",
-     "shade.SH-T-08-09.crown_m2_added",
-     "shade.SH-T-08-09.tree_share_after",
-     "shade.SH-T-08-09.residents_shaded_after"
+     "valencia.shade.sh_h_08_09.residents_after",
+     "valencia.shade.sh_h_08_09.built_share",
+     "valencia.shade.sh_h_08_09.tree_share_before",
+     "valencia.shade.sh_h_08_09.tree_height_mean_m",
+     "valencia.shade.sh_h_08_09.zone_share_max",
+     "valencia.shade.sh_t_08_09.street_m",
+     "valencia.shade.sh_t_08_09.crown_m2_added",
+     "valencia.shade.sh_t_08_09.tree_share_after",
+     "valencia.shade.sh_t_08_09.residents_shaded_after"
     ]
    }
   },
@@ -60354,15 +60386,15 @@
     "residents_after": 3496,
     "residents_shaded_after": 2879,
     "numbers": [
-     "shade.SH-T-08-09.street_m",
-     "shade.SH-T-08-09.crown_m2_added",
-     "shade.SH-T-08-09.tree_share_after",
-     "shade.SH-T-08-09.residents_shaded_after",
-     "shade.SH-H-08-09.residents_after",
-     "shade.SH-H-08-09.built_share",
-     "shade.SH-H-08-09.tree_share_before",
-     "shade.SH-H-08-09.tree_height_mean_m",
-     "shade.SH-H-08-09.zone_share_max"
+     "valencia.shade.sh_t_08_09.street_m",
+     "valencia.shade.sh_t_08_09.crown_m2_added",
+     "valencia.shade.sh_t_08_09.tree_share_after",
+     "valencia.shade.sh_t_08_09.residents_shaded_after",
+     "valencia.shade.sh_h_08_09.residents_after",
+     "valencia.shade.sh_h_08_09.built_share",
+     "valencia.shade.sh_h_08_09.tree_share_before",
+     "valencia.shade.sh_h_08_09.tree_height_mean_m",
+     "valencia.shade.sh_h_08_09.zone_share_max"
     ]
    }
   },
@@ -60572,21 +60604,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.002142857142857143,
+     "tree_cover_listed": true,
      "built_m2": 58081.16562572938,
      "tree_height_mean_m": 4.166692791545648,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-04-09.residents_after",
-     "shade.SH-H-04-09.built_share",
-     "shade.SH-H-04-09.tree_share_before",
-     "shade.SH-H-04-09.tree_height_mean_m",
-     "shade.SH-H-04-09.zone_share_max",
-     "shade.SH-T-04-09.street_m",
-     "shade.SH-T-04-09.crown_m2_added",
-     "shade.SH-T-04-09.tree_share_after",
-     "shade.SH-T-04-09.residents_shaded_after"
+     "valencia.shade.sh_h_04_09.residents_after",
+     "valencia.shade.sh_h_04_09.built_share",
+     "valencia.shade.sh_h_04_09.tree_share_before",
+     "valencia.shade.sh_h_04_09.tree_height_mean_m",
+     "valencia.shade.sh_h_04_09.zone_share_max",
+     "valencia.shade.sh_t_04_09.street_m",
+     "valencia.shade.sh_t_04_09.crown_m2_added",
+     "valencia.shade.sh_t_04_09.tree_share_after",
+     "valencia.shade.sh_t_04_09.residents_shaded_after"
     ]
    }
   },
@@ -61276,15 +61309,15 @@
     "residents_after": 3421,
     "residents_shaded_after": 1326,
     "numbers": [
-     "shade.SH-T-04-09.street_m",
-     "shade.SH-T-04-09.crown_m2_added",
-     "shade.SH-T-04-09.tree_share_after",
-     "shade.SH-T-04-09.residents_shaded_after",
-     "shade.SH-H-04-09.residents_after",
-     "shade.SH-H-04-09.built_share",
-     "shade.SH-H-04-09.tree_share_before",
-     "shade.SH-H-04-09.tree_height_mean_m",
-     "shade.SH-H-04-09.zone_share_max"
+     "valencia.shade.sh_t_04_09.street_m",
+     "valencia.shade.sh_t_04_09.crown_m2_added",
+     "valencia.shade.sh_t_04_09.tree_share_after",
+     "valencia.shade.sh_t_04_09.residents_shaded_after",
+     "valencia.shade.sh_h_04_09.residents_after",
+     "valencia.shade.sh_h_04_09.built_share",
+     "valencia.shade.sh_h_04_09.tree_share_before",
+     "valencia.shade.sh_h_04_09.tree_height_mean_m",
+     "valencia.shade.sh_h_04_09.zone_share_max"
     ]
    }
   },
@@ -61454,21 +61487,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0015384615384615385,
+     "tree_cover_listed": true,
      "built_m2": 42147.44076247143,
      "tree_height_mean_m": 4.000000000000001,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-08-08.residents_after",
-     "shade.SH-H-08-08.built_share",
-     "shade.SH-H-08-08.tree_share_before",
-     "shade.SH-H-08-08.tree_height_mean_m",
-     "shade.SH-H-08-08.zone_share_max",
-     "shade.SH-T-08-08.street_m",
-     "shade.SH-T-08-08.crown_m2_added",
-     "shade.SH-T-08-08.tree_share_after",
-     "shade.SH-T-08-08.residents_shaded_after"
+     "valencia.shade.sh_h_08_08.residents_after",
+     "valencia.shade.sh_h_08_08.built_share",
+     "valencia.shade.sh_h_08_08.tree_share_before",
+     "valencia.shade.sh_h_08_08.tree_height_mean_m",
+     "valencia.shade.sh_h_08_08.zone_share_max",
+     "valencia.shade.sh_t_08_08.street_m",
+     "valencia.shade.sh_t_08_08.crown_m2_added",
+     "valencia.shade.sh_t_08_08.tree_share_after",
+     "valencia.shade.sh_t_08_08.residents_shaded_after"
     ]
    }
   },
@@ -62184,15 +62218,15 @@
     "residents_after": 3108,
     "residents_shaded_after": 1230,
     "numbers": [
-     "shade.SH-T-08-08.street_m",
-     "shade.SH-T-08-08.crown_m2_added",
-     "shade.SH-T-08-08.tree_share_after",
-     "shade.SH-T-08-08.residents_shaded_after",
-     "shade.SH-H-08-08.residents_after",
-     "shade.SH-H-08-08.built_share",
-     "shade.SH-H-08-08.tree_share_before",
-     "shade.SH-H-08-08.tree_height_mean_m",
-     "shade.SH-H-08-08.zone_share_max"
+     "valencia.shade.sh_t_08_08.street_m",
+     "valencia.shade.sh_t_08_08.crown_m2_added",
+     "valencia.shade.sh_t_08_08.tree_share_after",
+     "valencia.shade.sh_t_08_08.residents_shaded_after",
+     "valencia.shade.sh_h_08_08.residents_after",
+     "valencia.shade.sh_h_08_08.built_share",
+     "valencia.shade.sh_h_08_08.tree_share_before",
+     "valencia.shade.sh_h_08_08.tree_height_mean_m",
+     "valencia.shade.sh_h_08_08.zone_share_max"
     ]
    }
   },
@@ -62300,21 +62334,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0,
+     "tree_cover_listed": false,
      "built_m2": 84630.86205502918,
      "tree_height_mean_m": null,
      "tree_height_note": "no data at this place in the source",
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-13-15.residents_after",
-     "shade.SH-H-13-15.built_share",
-     "shade.SH-H-13-15.tree_share_before",
+     "valencia.shade.sh_h_13_15.residents_after",
+     "valencia.shade.sh_h_13_15.built_share",
+     "valencia.shade.sh_h_13_15.tree_share_before",
      "shade.SH-H-13-15.tree_height_mean_m",
-     "shade.SH-H-13-15.zone_share_max",
-     "shade.SH-T-13-15.street_m",
-     "shade.SH-T-13-15.crown_m2_added",
-     "shade.SH-T-13-15.tree_share_after",
-     "shade.SH-T-13-15.residents_shaded_after"
+     "valencia.shade.sh_h_13_15.zone_share_max",
+     "valencia.shade.sh_t_13_15.street_m",
+     "valencia.shade.sh_t_13_15.crown_m2_added",
+     "valencia.shade.sh_t_13_15.tree_share_after",
+     "valencia.shade.sh_t_13_15.residents_shaded_after"
     ]
    }
   },
@@ -62438,21 +62473,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0,
+     "tree_cover_listed": false,
      "built_m2": 50836.34483321206,
      "tree_height_mean_m": 1.3437541396466097,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-11-13.residents_after",
-     "shade.SH-H-11-13.built_share",
-     "shade.SH-H-11-13.tree_share_before",
-     "shade.SH-H-11-13.tree_height_mean_m",
-     "shade.SH-H-11-13.zone_share_max",
-     "shade.SH-T-11-13.street_m",
-     "shade.SH-T-11-13.crown_m2_added",
-     "shade.SH-T-11-13.tree_share_after",
-     "shade.SH-T-11-13.residents_shaded_after"
+     "valencia.shade.sh_h_11_13.residents_after",
+     "valencia.shade.sh_h_11_13.built_share",
+     "valencia.shade.sh_h_11_13.tree_share_before",
+     "valencia.shade.sh_h_11_13.tree_height_mean_m",
+     "valencia.shade.sh_h_11_13.zone_share_max",
+     "valencia.shade.sh_t_11_13.street_m",
+     "valencia.shade.sh_t_11_13.crown_m2_added",
+     "valencia.shade.sh_t_11_13.tree_share_after",
+     "valencia.shade.sh_t_11_13.residents_shaded_after"
     ]
    }
   },
@@ -62996,15 +63032,15 @@
     "residents_after": 2886,
     "residents_shaded_after": 481,
     "numbers": [
-     "shade.SH-T-11-13.street_m",
-     "shade.SH-T-11-13.crown_m2_added",
-     "shade.SH-T-11-13.tree_share_after",
-     "shade.SH-T-11-13.residents_shaded_after",
-     "shade.SH-H-11-13.residents_after",
-     "shade.SH-H-11-13.built_share",
-     "shade.SH-H-11-13.tree_share_before",
-     "shade.SH-H-11-13.tree_height_mean_m",
-     "shade.SH-H-11-13.zone_share_max"
+     "valencia.shade.sh_t_11_13.street_m",
+     "valencia.shade.sh_t_11_13.crown_m2_added",
+     "valencia.shade.sh_t_11_13.tree_share_after",
+     "valencia.shade.sh_t_11_13.residents_shaded_after",
+     "valencia.shade.sh_h_11_13.residents_after",
+     "valencia.shade.sh_h_11_13.built_share",
+     "valencia.shade.sh_h_11_13.tree_share_before",
+     "valencia.shade.sh_h_11_13.tree_height_mean_m",
+     "valencia.shade.sh_h_11_13.zone_share_max"
     ]
    }
   },
@@ -63254,21 +63290,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0027272727272727275,
+     "tree_cover_listed": true,
      "built_m2": 36268.612404073734,
      "tree_height_mean_m": 8.333491396171974,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-03-11.residents_after",
-     "shade.SH-H-03-11.built_share",
-     "shade.SH-H-03-11.tree_share_before",
-     "shade.SH-H-03-11.tree_height_mean_m",
-     "shade.SH-H-03-11.zone_share_max",
-     "shade.SH-T-03-11.street_m",
-     "shade.SH-T-03-11.crown_m2_added",
-     "shade.SH-T-03-11.tree_share_after",
-     "shade.SH-T-03-11.residents_shaded_after"
+     "valencia.shade.sh_h_03_11.residents_after",
+     "valencia.shade.sh_h_03_11.built_share",
+     "valencia.shade.sh_h_03_11.tree_share_before",
+     "valencia.shade.sh_h_03_11.tree_height_mean_m",
+     "valencia.shade.sh_h_03_11.zone_share_max",
+     "valencia.shade.sh_t_03_11.street_m",
+     "valencia.shade.sh_t_03_11.crown_m2_added",
+     "valencia.shade.sh_t_03_11.tree_share_after",
+     "valencia.shade.sh_t_03_11.residents_shaded_after"
     ]
    }
   },
@@ -64062,15 +64099,15 @@
     "residents_after": 2836,
     "residents_shaded_after": 1888,
     "numbers": [
-     "shade.SH-T-03-11.street_m",
-     "shade.SH-T-03-11.crown_m2_added",
-     "shade.SH-T-03-11.tree_share_after",
-     "shade.SH-T-03-11.residents_shaded_after",
-     "shade.SH-H-03-11.residents_after",
-     "shade.SH-H-03-11.built_share",
-     "shade.SH-H-03-11.tree_share_before",
-     "shade.SH-H-03-11.tree_height_mean_m",
-     "shade.SH-H-03-11.zone_share_max"
+     "valencia.shade.sh_t_03_11.street_m",
+     "valencia.shade.sh_t_03_11.crown_m2_added",
+     "valencia.shade.sh_t_03_11.tree_share_after",
+     "valencia.shade.sh_t_03_11.residents_shaded_after",
+     "valencia.shade.sh_h_03_11.residents_after",
+     "valencia.shade.sh_h_03_11.built_share",
+     "valencia.shade.sh_h_03_11.tree_share_before",
+     "valencia.shade.sh_h_03_11.tree_height_mean_m",
+     "valencia.shade.sh_h_03_11.zone_share_max"
     ]
    }
   },
@@ -64232,21 +64269,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0036363636363636364,
+     "tree_cover_listed": true,
      "built_m2": 34649.47360851518,
      "tree_height_mean_m": 2.9512373526330156,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-03-12.residents_after",
-     "shade.SH-H-03-12.built_share",
-     "shade.SH-H-03-12.tree_share_before",
-     "shade.SH-H-03-12.tree_height_mean_m",
-     "shade.SH-H-03-12.zone_share_max",
-     "shade.SH-T-03-12.street_m",
-     "shade.SH-T-03-12.crown_m2_added",
-     "shade.SH-T-03-12.tree_share_after",
-     "shade.SH-T-03-12.residents_shaded_after"
+     "valencia.shade.sh_h_03_12.residents_after",
+     "valencia.shade.sh_h_03_12.built_share",
+     "valencia.shade.sh_h_03_12.tree_share_before",
+     "valencia.shade.sh_h_03_12.tree_height_mean_m",
+     "valencia.shade.sh_h_03_12.zone_share_max",
+     "valencia.shade.sh_t_03_12.street_m",
+     "valencia.shade.sh_t_03_12.crown_m2_added",
+     "valencia.shade.sh_t_03_12.tree_share_after",
+     "valencia.shade.sh_t_03_12.residents_shaded_after"
     ]
    }
   },
@@ -64618,15 +64656,15 @@
     "residents_after": 2646,
     "residents_shaded_after": 954,
     "numbers": [
-     "shade.SH-T-03-12.street_m",
-     "shade.SH-T-03-12.crown_m2_added",
-     "shade.SH-T-03-12.tree_share_after",
-     "shade.SH-T-03-12.residents_shaded_after",
-     "shade.SH-H-03-12.residents_after",
-     "shade.SH-H-03-12.built_share",
-     "shade.SH-H-03-12.tree_share_before",
-     "shade.SH-H-03-12.tree_height_mean_m",
-     "shade.SH-H-03-12.zone_share_max"
+     "valencia.shade.sh_t_03_12.street_m",
+     "valencia.shade.sh_t_03_12.crown_m2_added",
+     "valencia.shade.sh_t_03_12.tree_share_after",
+     "valencia.shade.sh_t_03_12.residents_shaded_after",
+     "valencia.shade.sh_h_03_12.residents_after",
+     "valencia.shade.sh_h_03_12.built_share",
+     "valencia.shade.sh_h_03_12.tree_share_before",
+     "valencia.shade.sh_h_03_12.tree_height_mean_m",
+     "valencia.shade.sh_h_03_12.zone_share_max"
     ]
    }
   },
@@ -64748,21 +64786,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.005555555555555556,
+     "tree_cover_listed": true,
      "built_m2": 28718.2239448957,
      "tree_height_mean_m": 3.000073075944307,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-03-09.residents_after",
-     "shade.SH-H-03-09.built_share",
-     "shade.SH-H-03-09.tree_share_before",
-     "shade.SH-H-03-09.tree_height_mean_m",
-     "shade.SH-H-03-09.zone_share_max",
-     "shade.SH-T-03-09.street_m",
-     "shade.SH-T-03-09.crown_m2_added",
-     "shade.SH-T-03-09.tree_share_after",
-     "shade.SH-T-03-09.residents_shaded_after"
+     "valencia.shade.sh_h_03_09.residents_after",
+     "valencia.shade.sh_h_03_09.built_share",
+     "valencia.shade.sh_h_03_09.tree_share_before",
+     "valencia.shade.sh_h_03_09.tree_height_mean_m",
+     "valencia.shade.sh_h_03_09.zone_share_max",
+     "valencia.shade.sh_t_03_09.street_m",
+     "valencia.shade.sh_t_03_09.crown_m2_added",
+     "valencia.shade.sh_t_03_09.tree_share_after",
+     "valencia.shade.sh_t_03_09.residents_shaded_after"
     ]
    }
   },
@@ -65022,15 +65061,15 @@
     "residents_after": 2470,
     "residents_shaded_after": 870,
     "numbers": [
-     "shade.SH-T-03-09.street_m",
-     "shade.SH-T-03-09.crown_m2_added",
-     "shade.SH-T-03-09.tree_share_after",
-     "shade.SH-T-03-09.residents_shaded_after",
-     "shade.SH-H-03-09.residents_after",
-     "shade.SH-H-03-09.built_share",
-     "shade.SH-H-03-09.tree_share_before",
-     "shade.SH-H-03-09.tree_height_mean_m",
-     "shade.SH-H-03-09.zone_share_max"
+     "valencia.shade.sh_t_03_09.street_m",
+     "valencia.shade.sh_t_03_09.crown_m2_added",
+     "valencia.shade.sh_t_03_09.tree_share_after",
+     "valencia.shade.sh_t_03_09.residents_shaded_after",
+     "valencia.shade.sh_h_03_09.residents_after",
+     "valencia.shade.sh_h_03_09.built_share",
+     "valencia.shade.sh_h_03_09.tree_share_before",
+     "valencia.shade.sh_h_03_09.tree_height_mean_m",
+     "valencia.shade.sh_h_03_09.zone_share_max"
     ]
    }
   },
@@ -65232,21 +65271,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.004,
+     "tree_cover_listed": true,
      "built_m2": 30672.819136552058,
      "tree_height_mean_m": 6.666732475497386,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-03-08.residents_after",
-     "shade.SH-H-03-08.built_share",
-     "shade.SH-H-03-08.tree_share_before",
-     "shade.SH-H-03-08.tree_height_mean_m",
-     "shade.SH-H-03-08.zone_share_max",
-     "shade.SH-T-03-08.street_m",
-     "shade.SH-T-03-08.crown_m2_added",
-     "shade.SH-T-03-08.tree_share_after",
-     "shade.SH-T-03-08.residents_shaded_after"
+     "valencia.shade.sh_h_03_08.residents_after",
+     "valencia.shade.sh_h_03_08.built_share",
+     "valencia.shade.sh_h_03_08.tree_share_before",
+     "valencia.shade.sh_h_03_08.tree_height_mean_m",
+     "valencia.shade.sh_h_03_08.zone_share_max",
+     "valencia.shade.sh_t_03_08.street_m",
+     "valencia.shade.sh_t_03_08.crown_m2_added",
+     "valencia.shade.sh_t_03_08.tree_share_after",
+     "valencia.shade.sh_t_03_08.residents_shaded_after"
     ]
    }
   },
@@ -65704,15 +65744,15 @@
     "residents_after": 2422,
     "residents_shaded_after": 1016,
     "numbers": [
-     "shade.SH-T-03-08.street_m",
-     "shade.SH-T-03-08.crown_m2_added",
-     "shade.SH-T-03-08.tree_share_after",
-     "shade.SH-T-03-08.residents_shaded_after",
-     "shade.SH-H-03-08.residents_after",
-     "shade.SH-H-03-08.built_share",
-     "shade.SH-H-03-08.tree_share_before",
-     "shade.SH-H-03-08.tree_height_mean_m",
-     "shade.SH-H-03-08.zone_share_max"
+     "valencia.shade.sh_t_03_08.street_m",
+     "valencia.shade.sh_t_03_08.crown_m2_added",
+     "valencia.shade.sh_t_03_08.tree_share_after",
+     "valencia.shade.sh_t_03_08.residents_shaded_after",
+     "valencia.shade.sh_h_03_08.residents_after",
+     "valencia.shade.sh_h_03_08.built_share",
+     "valencia.shade.sh_h_03_08.tree_share_before",
+     "valencia.shade.sh_h_03_08.tree_height_mean_m",
+     "valencia.shade.sh_h_03_08.zone_share_max"
     ]
    }
   },
@@ -65818,21 +65858,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0,
+     "tree_cover_listed": false,
      "built_m2": 49850.24663199018,
      "tree_height_mean_m": 1.2,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-12-13.residents_after",
-     "shade.SH-H-12-13.built_share",
-     "shade.SH-H-12-13.tree_share_before",
-     "shade.SH-H-12-13.tree_height_mean_m",
-     "shade.SH-H-12-13.zone_share_max",
-     "shade.SH-T-12-13.street_m",
-     "shade.SH-T-12-13.crown_m2_added",
-     "shade.SH-T-12-13.tree_share_after",
-     "shade.SH-T-12-13.residents_shaded_after"
+     "valencia.shade.sh_h_12_13.residents_after",
+     "valencia.shade.sh_h_12_13.built_share",
+     "valencia.shade.sh_h_12_13.tree_share_before",
+     "valencia.shade.sh_h_12_13.tree_height_mean_m",
+     "valencia.shade.sh_h_12_13.zone_share_max",
+     "valencia.shade.sh_t_12_13.street_m",
+     "valencia.shade.sh_t_12_13.crown_m2_added",
+     "valencia.shade.sh_t_12_13.tree_share_after",
+     "valencia.shade.sh_t_12_13.residents_shaded_after"
     ]
    }
   },
@@ -66002,15 +66043,15 @@
     "residents_after": 2405,
     "residents_shaded_after": 721,
     "numbers": [
-     "shade.SH-T-12-13.street_m",
-     "shade.SH-T-12-13.crown_m2_added",
-     "shade.SH-T-12-13.tree_share_after",
-     "shade.SH-T-12-13.residents_shaded_after",
-     "shade.SH-H-12-13.residents_after",
-     "shade.SH-H-12-13.built_share",
-     "shade.SH-H-12-13.tree_share_before",
-     "shade.SH-H-12-13.tree_height_mean_m",
-     "shade.SH-H-12-13.zone_share_max"
+     "valencia.shade.sh_t_12_13.street_m",
+     "valencia.shade.sh_t_12_13.crown_m2_added",
+     "valencia.shade.sh_t_12_13.tree_share_after",
+     "valencia.shade.sh_t_12_13.residents_shaded_after",
+     "valencia.shade.sh_h_12_13.residents_after",
+     "valencia.shade.sh_h_12_13.built_share",
+     "valencia.shade.sh_h_12_13.tree_share_before",
+     "valencia.shade.sh_h_12_13.tree_height_mean_m",
+     "valencia.shade.sh_h_12_13.zone_share_max"
     ]
    }
   },
@@ -66188,21 +66229,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.004,
+     "tree_cover_listed": true,
      "built_m2": 32071.309288930817,
      "tree_height_mean_m": 0.9384070398352752,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-07-13.residents_after",
-     "shade.SH-H-07-13.built_share",
-     "shade.SH-H-07-13.tree_share_before",
-     "shade.SH-H-07-13.tree_height_mean_m",
-     "shade.SH-H-07-13.zone_share_max",
-     "shade.SH-T-07-13.street_m",
-     "shade.SH-T-07-13.crown_m2_added",
-     "shade.SH-T-07-13.tree_share_after",
-     "shade.SH-T-07-13.residents_shaded_after"
+     "valencia.shade.sh_h_07_13.residents_after",
+     "valencia.shade.sh_h_07_13.built_share",
+     "valencia.shade.sh_h_07_13.tree_share_before",
+     "valencia.shade.sh_h_07_13.tree_height_mean_m",
+     "valencia.shade.sh_h_07_13.zone_share_max",
+     "valencia.shade.sh_t_07_13.street_m",
+     "valencia.shade.sh_t_07_13.crown_m2_added",
+     "valencia.shade.sh_t_07_13.tree_share_after",
+     "valencia.shade.sh_t_07_13.residents_shaded_after"
     ]
    }
   },
@@ -66688,15 +66730,15 @@
     "residents_after": 2031,
     "residents_shaded_after": 872,
     "numbers": [
-     "shade.SH-T-07-13.street_m",
-     "shade.SH-T-07-13.crown_m2_added",
-     "shade.SH-T-07-13.tree_share_after",
-     "shade.SH-T-07-13.residents_shaded_after",
-     "shade.SH-H-07-13.residents_after",
-     "shade.SH-H-07-13.built_share",
-     "shade.SH-H-07-13.tree_share_before",
-     "shade.SH-H-07-13.tree_height_mean_m",
-     "shade.SH-H-07-13.zone_share_max"
+     "valencia.shade.sh_t_07_13.street_m",
+     "valencia.shade.sh_t_07_13.crown_m2_added",
+     "valencia.shade.sh_t_07_13.tree_share_after",
+     "valencia.shade.sh_t_07_13.residents_shaded_after",
+     "valencia.shade.sh_h_07_13.residents_after",
+     "valencia.shade.sh_h_07_13.built_share",
+     "valencia.shade.sh_h_07_13.tree_share_before",
+     "valencia.shade.sh_h_07_13.tree_height_mean_m",
+     "valencia.shade.sh_h_07_13.zone_share_max"
     ]
    }
   },
@@ -66818,21 +66860,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0022222222222222222,
+     "tree_cover_listed": true,
      "built_m2": 32647.283786685683,
      "tree_height_mean_m": 1.3750005951218458,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-08-12.residents_after",
-     "shade.SH-H-08-12.built_share",
-     "shade.SH-H-08-12.tree_share_before",
-     "shade.SH-H-08-12.tree_height_mean_m",
-     "shade.SH-H-08-12.zone_share_max",
-     "shade.SH-T-08-12.street_m",
-     "shade.SH-T-08-12.crown_m2_added",
-     "shade.SH-T-08-12.tree_share_after",
-     "shade.SH-T-08-12.residents_shaded_after"
+     "valencia.shade.sh_h_08_12.residents_after",
+     "valencia.shade.sh_h_08_12.built_share",
+     "valencia.shade.sh_h_08_12.tree_share_before",
+     "valencia.shade.sh_h_08_12.tree_height_mean_m",
+     "valencia.shade.sh_h_08_12.zone_share_max",
+     "valencia.shade.sh_t_08_12.street_m",
+     "valencia.shade.sh_t_08_12.crown_m2_added",
+     "valencia.shade.sh_t_08_12.tree_share_after",
+     "valencia.shade.sh_t_08_12.residents_shaded_after"
     ]
    }
   },
@@ -67222,15 +67265,15 @@
     "residents_after": 1973,
     "residents_shaded_after": 1102,
     "numbers": [
-     "shade.SH-T-08-12.street_m",
-     "shade.SH-T-08-12.crown_m2_added",
-     "shade.SH-T-08-12.tree_share_after",
-     "shade.SH-T-08-12.residents_shaded_after",
-     "shade.SH-H-08-12.residents_after",
-     "shade.SH-H-08-12.built_share",
-     "shade.SH-H-08-12.tree_share_before",
-     "shade.SH-H-08-12.tree_height_mean_m",
-     "shade.SH-H-08-12.zone_share_max"
+     "valencia.shade.sh_t_08_12.street_m",
+     "valencia.shade.sh_t_08_12.crown_m2_added",
+     "valencia.shade.sh_t_08_12.tree_share_after",
+     "valencia.shade.sh_t_08_12.residents_shaded_after",
+     "valencia.shade.sh_h_08_12.residents_after",
+     "valencia.shade.sh_h_08_12.built_share",
+     "valencia.shade.sh_h_08_12.tree_share_before",
+     "valencia.shade.sh_h_08_12.tree_height_mean_m",
+     "valencia.shade.sh_h_08_12.zone_share_max"
     ]
    }
   },
@@ -67392,21 +67435,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.00125,
+     "tree_cover_listed": true,
      "built_m2": 25214.435979526803,
      "tree_height_mean_m": 0.8214285714285714,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-04-13.residents_after",
-     "shade.SH-H-04-13.built_share",
-     "shade.SH-H-04-13.tree_share_before",
-     "shade.SH-H-04-13.tree_height_mean_m",
-     "shade.SH-H-04-13.zone_share_max",
-     "shade.SH-T-04-13.street_m",
-     "shade.SH-T-04-13.crown_m2_added",
-     "shade.SH-T-04-13.tree_share_after",
-     "shade.SH-T-04-13.residents_shaded_after"
+     "valencia.shade.sh_h_04_13.residents_after",
+     "valencia.shade.sh_h_04_13.built_share",
+     "valencia.shade.sh_h_04_13.tree_share_before",
+     "valencia.shade.sh_h_04_13.tree_height_mean_m",
+     "valencia.shade.sh_h_04_13.zone_share_max",
+     "valencia.shade.sh_t_04_13.street_m",
+     "valencia.shade.sh_t_04_13.crown_m2_added",
+     "valencia.shade.sh_t_04_13.tree_share_after",
+     "valencia.shade.sh_t_04_13.residents_shaded_after"
     ]
    }
   },
@@ -67804,15 +67848,15 @@
     "residents_after": 1956,
     "residents_shaded_after": 871,
     "numbers": [
-     "shade.SH-T-04-13.street_m",
-     "shade.SH-T-04-13.crown_m2_added",
-     "shade.SH-T-04-13.tree_share_after",
-     "shade.SH-T-04-13.residents_shaded_after",
-     "shade.SH-H-04-13.residents_after",
-     "shade.SH-H-04-13.built_share",
-     "shade.SH-H-04-13.tree_share_before",
-     "shade.SH-H-04-13.tree_height_mean_m",
-     "shade.SH-H-04-13.zone_share_max"
+     "valencia.shade.sh_t_04_13.street_m",
+     "valencia.shade.sh_t_04_13.crown_m2_added",
+     "valencia.shade.sh_t_04_13.tree_share_after",
+     "valencia.shade.sh_t_04_13.residents_shaded_after",
+     "valencia.shade.sh_h_04_13.residents_after",
+     "valencia.shade.sh_h_04_13.built_share",
+     "valencia.shade.sh_h_04_13.tree_share_before",
+     "valencia.shade.sh_h_04_13.tree_height_mean_m",
+     "valencia.shade.sh_h_04_13.zone_share_max"
     ]
    }
   },
@@ -67904,21 +67948,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0,
+     "tree_cover_listed": false,
      "built_m2": 38588.6122904609,
      "tree_height_mean_m": null,
      "tree_height_note": "no data at this place in the source",
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-12-14.residents_after",
-     "shade.SH-H-12-14.built_share",
-     "shade.SH-H-12-14.tree_share_before",
+     "valencia.shade.sh_h_12_14.residents_after",
+     "valencia.shade.sh_h_12_14.built_share",
+     "valencia.shade.sh_h_12_14.tree_share_before",
      "shade.SH-H-12-14.tree_height_mean_m",
-     "shade.SH-H-12-14.zone_share_max",
-     "shade.SH-T-12-14.street_m",
-     "shade.SH-T-12-14.crown_m2_added",
-     "shade.SH-T-12-14.tree_share_after",
-     "shade.SH-T-12-14.residents_shaded_after"
+     "valencia.shade.sh_h_12_14.zone_share_max",
+     "valencia.shade.sh_t_12_14.street_m",
+     "valencia.shade.sh_t_12_14.crown_m2_added",
+     "valencia.shade.sh_t_12_14.tree_share_after",
+     "valencia.shade.sh_t_12_14.residents_shaded_after"
     ]
    }
   },
@@ -68058,21 +68103,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0,
+     "tree_cover_listed": false,
      "built_m2": 26283.53382134476,
      "tree_height_mean_m": 3.1205729271858997,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-11-14.residents_after",
-     "shade.SH-H-11-14.built_share",
-     "shade.SH-H-11-14.tree_share_before",
-     "shade.SH-H-11-14.tree_height_mean_m",
-     "shade.SH-H-11-14.zone_share_max",
-     "shade.SH-T-11-14.street_m",
-     "shade.SH-T-11-14.crown_m2_added",
-     "shade.SH-T-11-14.tree_share_after",
-     "shade.SH-T-11-14.residents_shaded_after"
+     "valencia.shade.sh_h_11_14.residents_after",
+     "valencia.shade.sh_h_11_14.built_share",
+     "valencia.shade.sh_h_11_14.tree_share_before",
+     "valencia.shade.sh_h_11_14.tree_height_mean_m",
+     "valencia.shade.sh_h_11_14.zone_share_max",
+     "valencia.shade.sh_t_11_14.street_m",
+     "valencia.shade.sh_t_11_14.crown_m2_added",
+     "valencia.shade.sh_t_11_14.tree_share_after",
+     "valencia.shade.sh_t_11_14.residents_shaded_after"
     ]
    }
   },
@@ -68186,15 +68232,15 @@
     "residents_after": 1805,
     "residents_shaded_after": 223,
     "numbers": [
-     "shade.SH-T-11-14.street_m",
-     "shade.SH-T-11-14.crown_m2_added",
-     "shade.SH-T-11-14.tree_share_after",
-     "shade.SH-T-11-14.residents_shaded_after",
-     "shade.SH-H-11-14.residents_after",
-     "shade.SH-H-11-14.built_share",
-     "shade.SH-H-11-14.tree_share_before",
-     "shade.SH-H-11-14.tree_height_mean_m",
-     "shade.SH-H-11-14.zone_share_max"
+     "valencia.shade.sh_t_11_14.street_m",
+     "valencia.shade.sh_t_11_14.crown_m2_added",
+     "valencia.shade.sh_t_11_14.tree_share_after",
+     "valencia.shade.sh_t_11_14.residents_shaded_after",
+     "valencia.shade.sh_h_11_14.residents_after",
+     "valencia.shade.sh_h_11_14.built_share",
+     "valencia.shade.sh_h_11_14.tree_share_before",
+     "valencia.shade.sh_h_11_14.tree_height_mean_m",
+     "valencia.shade.sh_h_11_14.zone_share_max"
     ]
    }
   },
@@ -68324,21 +68370,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0016666666666666668,
+     "tree_cover_listed": true,
      "built_m2": 18295.739888620094,
      "tree_height_mean_m": 1.2500272890928321,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-04-07.residents_after",
-     "shade.SH-H-04-07.built_share",
-     "shade.SH-H-04-07.tree_share_before",
-     "shade.SH-H-04-07.tree_height_mean_m",
-     "shade.SH-H-04-07.zone_share_max",
-     "shade.SH-T-04-07.street_m",
-     "shade.SH-T-04-07.crown_m2_added",
-     "shade.SH-T-04-07.tree_share_after",
-     "shade.SH-T-04-07.residents_shaded_after"
+     "valencia.shade.sh_h_04_07.residents_after",
+     "valencia.shade.sh_h_04_07.built_share",
+     "valencia.shade.sh_h_04_07.tree_share_before",
+     "valencia.shade.sh_h_04_07.tree_height_mean_m",
+     "valencia.shade.sh_h_04_07.zone_share_max",
+     "valencia.shade.sh_t_04_07.street_m",
+     "valencia.shade.sh_t_04_07.crown_m2_added",
+     "valencia.shade.sh_t_04_07.tree_share_after",
+     "valencia.shade.sh_t_04_07.residents_shaded_after"
     ]
    }
   },
@@ -68894,15 +68941,15 @@
     "residents_after": 1406,
     "residents_shaded_after": 1406,
     "numbers": [
-     "shade.SH-T-04-07.street_m",
-     "shade.SH-T-04-07.crown_m2_added",
-     "shade.SH-T-04-07.tree_share_after",
-     "shade.SH-T-04-07.residents_shaded_after",
-     "shade.SH-H-04-07.residents_after",
-     "shade.SH-H-04-07.built_share",
-     "shade.SH-H-04-07.tree_share_before",
-     "shade.SH-H-04-07.tree_height_mean_m",
-     "shade.SH-H-04-07.zone_share_max"
+     "valencia.shade.sh_t_04_07.street_m",
+     "valencia.shade.sh_t_04_07.crown_m2_added",
+     "valencia.shade.sh_t_04_07.tree_share_after",
+     "valencia.shade.sh_t_04_07.residents_shaded_after",
+     "valencia.shade.sh_h_04_07.residents_after",
+     "valencia.shade.sh_h_04_07.built_share",
+     "valencia.shade.sh_h_04_07.tree_share_before",
+     "valencia.shade.sh_h_04_07.tree_height_mean_m",
+     "valencia.shade.sh_h_04_07.zone_share_max"
     ]
    }
   },
@@ -69000,21 +69047,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.004,
+     "tree_cover_listed": true,
      "built_m2": 15906.347251528301,
      "tree_height_mean_m": 4.500004450655353,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-05-07.residents_after",
-     "shade.SH-H-05-07.built_share",
-     "shade.SH-H-05-07.tree_share_before",
-     "shade.SH-H-05-07.tree_height_mean_m",
-     "shade.SH-H-05-07.zone_share_max",
-     "shade.SH-T-05-07.street_m",
-     "shade.SH-T-05-07.crown_m2_added",
-     "shade.SH-T-05-07.tree_share_after",
-     "shade.SH-T-05-07.residents_shaded_after"
+     "valencia.shade.sh_h_05_07.residents_after",
+     "valencia.shade.sh_h_05_07.built_share",
+     "valencia.shade.sh_h_05_07.tree_share_before",
+     "valencia.shade.sh_h_05_07.tree_height_mean_m",
+     "valencia.shade.sh_h_05_07.zone_share_max",
+     "valencia.shade.sh_t_05_07.street_m",
+     "valencia.shade.sh_t_05_07.crown_m2_added",
+     "valencia.shade.sh_t_05_07.tree_share_after",
+     "valencia.shade.sh_t_05_07.residents_shaded_after"
     ]
    }
   },
@@ -69252,15 +69300,15 @@
     "residents_after": 1377,
     "residents_shaded_after": 257,
     "numbers": [
-     "shade.SH-T-05-07.street_m",
-     "shade.SH-T-05-07.crown_m2_added",
-     "shade.SH-T-05-07.tree_share_after",
-     "shade.SH-T-05-07.residents_shaded_after",
-     "shade.SH-H-05-07.residents_after",
-     "shade.SH-H-05-07.built_share",
-     "shade.SH-H-05-07.tree_share_before",
-     "shade.SH-H-05-07.tree_height_mean_m",
-     "shade.SH-H-05-07.zone_share_max"
+     "valencia.shade.sh_t_05_07.street_m",
+     "valencia.shade.sh_t_05_07.crown_m2_added",
+     "valencia.shade.sh_t_05_07.tree_share_after",
+     "valencia.shade.sh_t_05_07.residents_shaded_after",
+     "valencia.shade.sh_h_05_07.residents_after",
+     "valencia.shade.sh_h_05_07.built_share",
+     "valencia.shade.sh_h_05_07.tree_share_before",
+     "valencia.shade.sh_h_05_07.tree_height_mean_m",
+     "valencia.shade.sh_h_05_07.zone_share_max"
     ]
    }
   },
@@ -69358,21 +69406,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.002,
+     "tree_cover_listed": true,
      "built_m2": 14893.649855539705,
      "tree_height_mean_m": 2.5344633175875475,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-10-12.residents_after",
-     "shade.SH-H-10-12.built_share",
-     "shade.SH-H-10-12.tree_share_before",
-     "shade.SH-H-10-12.tree_height_mean_m",
-     "shade.SH-H-10-12.zone_share_max",
-     "shade.SH-T-10-12.street_m",
-     "shade.SH-T-10-12.crown_m2_added",
-     "shade.SH-T-10-12.tree_share_after",
-     "shade.SH-T-10-12.residents_shaded_after"
+     "valencia.shade.sh_h_10_12.residents_after",
+     "valencia.shade.sh_h_10_12.built_share",
+     "valencia.shade.sh_h_10_12.tree_share_before",
+     "valencia.shade.sh_h_10_12.tree_height_mean_m",
+     "valencia.shade.sh_h_10_12.zone_share_max",
+     "valencia.shade.sh_t_10_12.street_m",
+     "valencia.shade.sh_t_10_12.crown_m2_added",
+     "valencia.shade.sh_t_10_12.tree_share_after",
+     "valencia.shade.sh_t_10_12.residents_shaded_after"
     ]
    }
   },
@@ -69546,15 +69595,15 @@
     "residents_after": 1159,
     "residents_shaded_after": 438,
     "numbers": [
-     "shade.SH-T-10-12.street_m",
-     "shade.SH-T-10-12.crown_m2_added",
-     "shade.SH-T-10-12.tree_share_after",
-     "shade.SH-T-10-12.residents_shaded_after",
-     "shade.SH-H-10-12.residents_after",
-     "shade.SH-H-10-12.built_share",
-     "shade.SH-H-10-12.tree_share_before",
-     "shade.SH-H-10-12.tree_height_mean_m",
-     "shade.SH-H-10-12.zone_share_max"
+     "valencia.shade.sh_t_10_12.street_m",
+     "valencia.shade.sh_t_10_12.crown_m2_added",
+     "valencia.shade.sh_t_10_12.tree_share_after",
+     "valencia.shade.sh_t_10_12.residents_shaded_after",
+     "valencia.shade.sh_h_10_12.residents_after",
+     "valencia.shade.sh_h_10_12.built_share",
+     "valencia.shade.sh_h_10_12.tree_share_before",
+     "valencia.shade.sh_h_10_12.tree_height_mean_m",
+     "valencia.shade.sh_h_10_12.zone_share_max"
     ]
    }
   },
@@ -69676,21 +69725,22 @@
      "outside_boundary": false,
      "zone_share_max": 0,
      "tree_cover_share": 0.0,
+     "tree_cover_listed": false,
      "built_m2": 16461.77738044352,
      "tree_height_mean_m": 2.1739230445269158,
      "tree_height_note": null,
      "ndvi_mean": null
     },
     "numbers": [
-     "shade.SH-H-00-07.residents_after",
-     "shade.SH-H-00-07.built_share",
-     "shade.SH-H-00-07.tree_share_before",
-     "shade.SH-H-00-07.tree_height_mean_m",
-     "shade.SH-H-00-07.zone_share_max",
-     "shade.SH-T-00-07.street_m",
-     "shade.SH-T-00-07.crown_m2_added",
-     "shade.SH-T-00-07.tree_share_after",
-     "shade.SH-T-00-07.residents_shaded_after"
+     "valencia.shade.sh_h_00_07.residents_after",
+     "valencia.shade.sh_h_00_07.built_share",
+     "valencia.shade.sh_h_00_07.tree_share_before",
+     "valencia.shade.sh_h_00_07.tree_height_mean_m",
+     "valencia.shade.sh_h_00_07.zone_share_max",
+     "valencia.shade.sh_t_00_07.street_m",
+     "valencia.shade.sh_t_00_07.crown_m2_added",
+     "valencia.shade.sh_t_00_07.tree_share_after",
+     "valencia.shade.sh_t_00_07.residents_shaded_after"
     ]
    }
   },
@@ -70214,15 +70264,15 @@
     "residents_after": 1012,
     "residents_shaded_after": 826,
     "numbers": [
-     "shade.SH-T-00-07.street_m",
-     "shade.SH-T-00-07.crown_m2_added",
-     "shade.SH-T-00-07.tree_share_after",
-     "shade.SH-T-00-07.residents_shaded_after",
-     "shade.SH-H-00-07.residents_after",
-     "shade.SH-H-00-07.built_share",
-     "shade.SH-H-00-07.tree_share_before",
-     "shade.SH-H-00-07.tree_height_mean_m",
-     "shade.SH-H-00-07.zone_share_max"
+     "valencia.shade.sh_t_00_07.street_m",
+     "valencia.shade.sh_t_00_07.crown_m2_added",
+     "valencia.shade.sh_t_00_07.tree_share_after",
+     "valencia.shade.sh_t_00_07.residents_shaded_after",
+     "valencia.shade.sh_h_00_07.residents_after",
+     "valencia.shade.sh_h_00_07.built_share",
+     "valencia.shade.sh_h_00_07.tree_share_before",
+     "valencia.shade.sh_h_00_07.tree_height_mean_m",
+     "valencia.shade.sh_h_00_07.zone_share_max"
     ]
    }
   },
@@ -70308,10 +70358,10 @@
      "green_share_today": 0.18285714285714286
     },
     "numbers": [
-     "shade.SH-W-07-10.area_m2",
-     "shade.SH-W-07-10.flood_depth_mean_m",
-     "shade.SH-W-07-10.distance_to_heat_m",
-     "shade.SH-W-07-10.residents_within"
+     "valencia.shade.sh_w_07_10.area_m2",
+     "valencia.shade.sh_w_07_10.flood_depth_mean_m",
+     "valencia.shade.sh_w_07_10.distance_to_heat_m",
+     "valencia.shade.sh_w_07_10.residents_within"
     ]
    }
   },
@@ -70451,10 +70501,10 @@
      "green_share_today": 0.188
     },
     "numbers": [
-     "shade.SH-W-05-09.area_m2",
-     "shade.SH-W-05-09.flood_depth_mean_m",
-     "shade.SH-W-05-09.distance_to_heat_m",
-     "shade.SH-W-05-09.residents_within"
+     "valencia.shade.sh_w_05_09.area_m2",
+     "valencia.shade.sh_w_05_09.flood_depth_mean_m",
+     "valencia.shade.sh_w_05_09.distance_to_heat_m",
+     "valencia.shade.sh_w_05_09.residents_within"
     ]
    }
   },
@@ -70588,10 +70638,10 @@
      "green_share_today": 0.15333333333333332
     },
     "numbers": [
-     "shade.SH-W-06-09.area_m2",
-     "shade.SH-W-06-09.flood_depth_mean_m",
-     "shade.SH-W-06-09.distance_to_heat_m",
-     "shade.SH-W-06-09.residents_within"
+     "valencia.shade.sh_w_06_09.area_m2",
+     "valencia.shade.sh_w_06_09.flood_depth_mean_m",
+     "valencia.shade.sh_w_06_09.distance_to_heat_m",
+     "valencia.shade.sh_w_06_09.residents_within"
     ]
    }
   },
@@ -70669,10 +70719,10 @@
      "green_share_today": 0.1922222222222222
     },
     "numbers": [
-     "shade.SH-W-07-09.area_m2",
-     "shade.SH-W-07-09.flood_depth_mean_m",
-     "shade.SH-W-07-09.distance_to_heat_m",
-     "shade.SH-W-07-09.residents_within"
+     "valencia.shade.sh_w_07_09.area_m2",
+     "valencia.shade.sh_w_07_09.flood_depth_mean_m",
+     "valencia.shade.sh_w_07_09.distance_to_heat_m",
+     "valencia.shade.sh_w_07_09.residents_within"
     ]
    }
   },
@@ -70822,10 +70872,10 @@
      "green_share_today": 0.22
     },
     "numbers": [
-     "shade.SH-W-10-12.area_m2",
-     "shade.SH-W-10-12.flood_depth_mean_m",
-     "shade.SH-W-10-12.distance_to_heat_m",
-     "shade.SH-W-10-12.residents_within"
+     "valencia.shade.sh_w_10_12.area_m2",
+     "valencia.shade.sh_w_10_12.flood_depth_mean_m",
+     "valencia.shade.sh_w_10_12.distance_to_heat_m",
+     "valencia.shade.sh_w_10_12.residents_within"
     ]
    }
   },
@@ -70895,10 +70945,10 @@
      "green_share_today": 0.14666666666666667
     },
     "numbers": [
-     "shade.SH-W-03-10.area_m2",
-     "shade.SH-W-03-10.flood_depth_mean_m",
-     "shade.SH-W-03-10.distance_to_heat_m",
-     "shade.SH-W-03-10.residents_within"
+     "valencia.shade.sh_w_03_10.area_m2",
+     "valencia.shade.sh_w_03_10.flood_depth_mean_m",
+     "valencia.shade.sh_w_03_10.distance_to_heat_m",
+     "valencia.shade.sh_w_03_10.residents_within"
     ]
    }
   },
@@ -70968,10 +71018,10 @@
      "green_share_today": 0.16333333333333333
     },
     "numbers": [
-     "shade.SH-W-03-10b.area_m2",
-     "shade.SH-W-03-10b.flood_depth_mean_m",
-     "shade.SH-W-03-10b.distance_to_heat_m",
-     "shade.SH-W-03-10b.residents_within"
+     "valencia.shade.sh_w_03_10b.area_m2",
+     "valencia.shade.sh_w_03_10b.flood_depth_mean_m",
+     "valencia.shade.sh_w_03_10b.distance_to_heat_m",
+     "valencia.shade.sh_w_03_10b.residents_within"
     ]
    }
   },
@@ -71049,10 +71099,10 @@
      "green_share_today": 0.21000000000000002
     },
     "numbers": [
-     "shade.SH-W-11-10.area_m2",
-     "shade.SH-W-11-10.flood_depth_mean_m",
-     "shade.SH-W-11-10.distance_to_heat_m",
-     "shade.SH-W-11-10.residents_within"
+     "valencia.shade.sh_w_11_10.area_m2",
+     "valencia.shade.sh_w_11_10.flood_depth_mean_m",
+     "valencia.shade.sh_w_11_10.distance_to_heat_m",
+     "valencia.shade.sh_w_11_10.residents_within"
     ]
    }
   }
