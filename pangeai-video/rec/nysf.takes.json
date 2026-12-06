@@ -1,0 +1,6 @@
+{"base": "http://localhost:5301",
+ "view": {"twin-view:2:new_york": {"trafficDensity": "off"}, "twin-view:2:san_francisco": {"trafficDensity": "off"}},
+ "takes": [
+  {"id": "city-new_york", "path": "/projects/new_york/twin?look=model&time=day&ui=0&film=1&place=0&cue=zones-plan", "seconds": 7, "start": ""},
+  {"id": "city-san_francisco", "path": "/projects/san_francisco/twin?look=model&time=day&ui=0&film=1&place=0&cue=zones-plan", "seconds": 7, "start": ""}
+ ]}

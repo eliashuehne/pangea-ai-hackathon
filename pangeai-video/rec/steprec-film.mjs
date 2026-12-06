@@ -90,7 +90,7 @@ for (let n = 0; n < total; n++) {
   tStep += b - a;
   tShot += Date.now() - b;
   fs.writeFileSync(path.join(frames, String(n).padStart(6, '0') + '.jpg'), Buffer.from(r.data, 'base64'));
-  if (n % 60 === 0 || n === total - 1) log.push(await page.evaluate((n) => ({ frame: n, page_clock_s: +(performance.now() / 1000).toFixed(3) }), n));
+  if (n % 60 === 0 || n === total - 1) log.push(await page.evaluate((n) => { const st = window.twin && window.twin.shared && window.twin.shared.tour && window.twin.shared.tour.state ? window.twin.shared.tour.state() : null; return { frame: n, page_clock_s: +(performance.now() / 1000).toFixed(3), scene_t: st ? +Number(st.scene_t).toFixed(4) : null, phase: st ? st.phase : null }; }, n));
 }
 const capture_s = (Date.now() - t1) / 1000;
 await browser.close();

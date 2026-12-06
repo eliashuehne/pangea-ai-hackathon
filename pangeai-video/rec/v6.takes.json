@@ -1,0 +1,6 @@
+{"base": "http://localhost:5195", "view": {"twin-view:2:valencia": {"trafficDensity": "off", "shadows": "high"}},
+ "takes": [
+  {"id": "v6-t1-night", "path": "/projects/valencia?shot=film&ui=0&look=model&time=night&growth_glow=1", "seconds": 9.2},
+  {"id": "v6-t2-golden", "path": "/projects/valencia?shot=film&from=8.6&ui=0&look=model&time=golden", "seconds": 5.4},
+  {"id": "v6-t3-day", "path": "/projects/valencia?shot=film&from=12.6&ui=0&look=model&time=day&tilt=0", "seconds": 29.0}
+ ]}

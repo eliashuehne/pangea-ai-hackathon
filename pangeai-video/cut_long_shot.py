@@ -68,11 +68,14 @@ def main():
         if to > length + 1e-3:
             sys.exit(f"take {i + 1} ({t['file']}): needs {to:.2f} s, the file has {length:.2f} s")
         inputs += ["-i", t["file"]]
-        f = (f"[{i}:v]trim=start={ss:.4f}:end={to:.4f},setpts=PTS-STARTPTS,fps={fps},"
+        # A take whose file starts a little after `from` (lead_s < 0) has no frame for the first scene
+        # instants of its stretch; its first frame is held for them.
+        pre = max(0.0, -ss)
+        f = (f"[{i}:v]trim=start={max(0.0, ss):.4f}:end={to:.4f},setpts=PTS-STARTPTS,fps={fps},"
              f"scale=1920:1080:flags=lanczos,setsar=1,format=yuv420p")
-        hold = t.get("hold_first_s", 0)
+        hold = t.get("hold_first_s", 0) + pre
         if hold:
-            f += f",tpad=start_duration={hold}:start_mode=clone"
+            f += f",tpad=start_duration={hold:.4f}:start_mode=clone"
         chains.append(f + f"[s{i}]")
         report.append({"take": i + 1, "file": t["file"], "lead_s": round(lead, 3), "still_head_s": round(measured, 3),
                        "file_in": round(ss, 3), "file_out": round(to, 3), "scene": [a, b], "hold_s": hold})
