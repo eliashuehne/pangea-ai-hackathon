@@ -1,0 +1,28 @@
+{
+  "refs": [
+    {
+      "name": "baseline",
+      "kind": "branch",
+      "commit": "bc362493c656888e56ec219aee02b5da00da755ced7e6475bd9bf8e958329e4a",
+      "title": "Today (imported data)",
+      "created_at": "2026-12-06T06:53:53.900948Z",
+      "updated_at": "2026-12-06T06:53:53.900948Z"
+    },
+    {
+      "name": "proposals/turia-flood-park",
+      "kind": "branch",
+      "commit": "9d9d260ab88758cb4fd3d208a39d7cb136e684c3501b5650e12e22ff4b53b1ce",
+      "title": "Flood park in the old Turia bed",
+      "created_at": "2026-12-06T06:53:54.032780Z",
+      "updated_at": "2026-12-06T06:53:54.075223Z"
+    },
+    {
+      "name": "baseline/r1",
+      "kind": "tag",
+      "commit": "bc362493c656888e56ec219aee02b5da00da755ced7e6475bd9bf8e958329e4a",
+      "title": "Revision 1",
+      "created_at": "2026-12-06T06:53:53.900948Z",
+      "updated_at": "2026-12-06T06:53:53.900948Z"
+    }
+  ]
+}

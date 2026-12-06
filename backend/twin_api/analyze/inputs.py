@@ -15,6 +15,8 @@ class Input:
     receipt_ids: list[str]
     # data_version of the PangeAI answer that produced the file, when known
     data_version: str | None = None
+    # cell size in m of an export_grid file, from the toolkit payload when known
+    cell_m: float | None = None
 
 
 @dataclass

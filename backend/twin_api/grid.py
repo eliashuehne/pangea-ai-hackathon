@@ -6,6 +6,9 @@ each zone (people band x in_zone band, summed: check_city's own measure at
 100 m), the residents in at least one zone (lower and upper bound), and the
 residents and built surface on cells outside every compared zone.
 
+Grid wraps one or more of these files on a shared cell layout for the analysis
+modules (systems/, network), with bands addressed by name and cell lookups.
+
 Usage (from backend/): uv run python -m twin_api.grid <grid_100m.tif> [--json out.json]
 """
 from __future__ import annotations
@@ -91,6 +94,77 @@ def read_grid(path: str, keep=None):
 
 def num(v: float) -> float:
     return 0.0 if (v is None or math.isnan(v)) else v
+
+
+LAYOUT_KEYS = ("width", "height", "pixel_deg", "west", "north")
+
+
+class Grid:
+    """export_grid GeoTIFFs on one cell layout, bands addressed by name.
+
+    Cells are numbered row by row from the north-west corner (i = row * w + col).
+    With several files, every file must have the layout of the first. A band name
+    that occurs twice keeps the last band read, or the first with first_wins=True.
+    """
+
+    def __init__(self, *paths, first_wins: bool = False):
+        self.bands = {}
+        self.meta = None
+        for path in paths:
+            names, bands, meta = read_grid(str(path))
+            if self.meta is None:
+                self.meta = meta
+            else:
+                for k in LAYOUT_KEYS:
+                    assert abs(meta[k] - self.meta[k]) < 1e-12, f"grid layout differs in {k}: {path}"
+            for name, band in zip(names, bands):
+                if first_wins:
+                    self.bands.setdefault(name, band)
+                else:
+                    self.bands[name] = band
+        m = self.meta
+        self.w, self.h, self.px = m["width"], m["height"], m["pixel_deg"]
+        self.west, self.north = m["west"], m["north"]
+        self.n = self.w * self.h
+
+    def band(self, name):
+        return self.bands[name]
+
+    def gxy(self, lon, lat):
+        """Fractional column and row of the point (0, 0 is the north-west corner)."""
+        return (lon - self.west) / self.px, (self.north - lat) / self.px
+
+    def cell_of(self, lon, lat):
+        """Index of the cell that holds the point, None outside the grid."""
+        c = math.floor((lon - self.west) / self.px)
+        r = math.floor((self.north - lat) / self.px)
+        if 0 <= r < self.h and 0 <= c < self.w:
+            return r * self.w + c
+        return None
+
+    def cell_trunc(self, lon, lat):
+        """Like cell_of, but rounds toward zero as twin_api.network does: a point
+        less than one cell west or north of the grid falls into the first column or row."""
+        x, y = int((lon - self.west) / self.px), int((self.north - lat) / self.px)
+        return y * self.w + x if 0 <= x < self.w and 0 <= y < self.h else None
+
+    def centre(self, i):
+        r, c = divmod(i, self.w)
+        return self.west + (c + 0.5) * self.px, self.north - (r + 0.5) * self.px
+
+    def cells(self, x0, y0, x1, y1, clamp=False):
+        """Cells overlapping a lon/lat box. None if the box leaves the grid
+        (unless clamp)."""
+        c0 = math.floor((x0 - self.west) / self.px)
+        c1 = math.floor((x1 - self.west) / self.px)
+        r0 = math.floor((self.north - y1) / self.px)
+        r1 = math.floor((self.north - y0) / self.px)
+        if clamp:
+            c0, r0 = max(c0, 0), max(r0, 0)
+            c1, r1 = min(c1, self.w - 1), min(r1, self.h - 1)
+        elif c0 < 0 or r0 < 0 or c1 >= self.w or r1 >= self.h:
+            return None
+        return [r * self.w + c for r in range(r0, r1 + 1) for c in range(c0, c1 + 1)]
 
 
 def exposure(names, bands, compared=COMPARED) -> dict:

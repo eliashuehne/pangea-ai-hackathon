@@ -83,7 +83,7 @@ def run(ctx: Context) -> Out:
         index = PointIndex([ctx.frame.xy(lon, lat) for lon, lat, _ in by_cat[cat]], 400.0)
         within, total = share_within(cells, lambda x, y, ix=index: ix.nearest(x, y, WALK_M))
         share = within / total if total else 0.0
-        how = (f"straight line from each populated 100 m cell centre of grid.hazards to the nearest "
+        how = (f"straight line from each populated {hz.cell_m} m cell centre of grid.hazards to the nearest "
                f"osm.amenities {cat}, at most {WALK_M:.0f} m (15-minute walk at 4.8 km/h, straight-line proxy)")
         hsrc = (f"the population band of PangeAI export_grid {', '.join(hz.input.receipt_ids)} and open-data "
                 f"amenities ({', '.join(am_in.receipt_ids)})")

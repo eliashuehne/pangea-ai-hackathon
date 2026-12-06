@@ -1,7 +1,9 @@
-// The look of the scene as data. "photoreal" is the look of the scene as built in PR #46.
-// "model" is the look "W3 model city" of the design study (design-study/world/src/looks.js on the
-// branch design-world): pastel ground, cream walls, terracotta roofs on low buildings, light streets,
-// a strong sky light and no film tone curve. ?look=model selects it; without it nothing changes.
+// The look of the scene as data. "model" is the look "W3 model city" that Johannes chose in the design
+// study on 5 December (design-study/world/src/looks.js on the branch twin-design): pastel ground, cream
+// walls, terracotta roofs on low buildings, light streets, a strong sky light and no film tone curve. It
+// is the look of the generated city unless the URL says otherwise. "photoreal" is the look of the scene
+// as built in PR #46 and reworked in PR #190; ?look=photoreal selects it. The Google 3D tiles keep their
+// own light and post-processing in both looks (Twin.tsx, modelLook).
 //
 // The time of day stays a setting of its own. For golden hour and night the model look keeps the sun
 // position and sun colour of PRESETS in scene/Atmosphere.tsx and only raises the sky light, so that a
@@ -11,14 +13,24 @@ export type LookId = "photoreal" | "model";
 export type Time = "day" | "golden" | "night";
 
 export function lookFromUrl(search: string): LookId {
-  return new URLSearchParams(search).get("look") === "model" ? "model" : "photoreal";
+  return new URLSearchParams(search).get("look") === "photoreal" ? "photoreal" : "model";
 }
 
-export const LOOK_ID: LookId = typeof window !== "undefined" ? lookFromUrl(window.location.search) : "photoreal";
+export const LOOK_ID: LookId = typeof window !== "undefined" ? lookFromUrl(window.location.search) : "model";
 export const MODEL = LOOK_ID === "model";
 
-/** Ground colours per land cover class, index order of the cover grid (0 = no data). */
-export const MODEL_COVER = [0xece6d8, 0x6fbf5a, 0xa9cf7e, 0x9bd67a, 0xc3dc86, 0xece6d8, 0xf0dfb0, 0x56b6ea, 0x8fd0c0];
+/** Ground colours per land cover class, by the class names of the cover grid. A class without an entry takes `none`. */
+export const MODEL_COVER: Record<string, number> = {
+  none: 0xece6d8,
+  "tree cover": 0x6fbf5a,
+  shrubland: 0xa9cf7e,
+  grassland: 0x9bd67a,
+  cropland: 0xc3dc86,
+  "built-up": 0xece6d8,
+  bare: 0xf0dfb0,
+  water: 0x56b6ea,
+  wetland: 0x8fd0c0,
+};
 
 export const MODEL_BUILDINGS = {
   walls: [0xf4ecdc, 0xf1e7d4, 0xf6efe2],
@@ -36,11 +48,33 @@ export const MODEL_TREES = ["#5faf4c", "#6dbb58", "#55a34a", "#7cc566"];
 
 export const MODEL_SEA = "#56b6ea";
 
+/**
+ * Surroundings of the model city (scene/surroundings.ts): outside the land cover grid the wide
+ * aerial photos of the project show the region, faded by `amount` toward `wash`; the open sea takes
+ * MODEL_SEA. `base` is the ground beyond the widest photo, and all around a project without such
+ * photos. `edge` is the share of the grid's width over which the painted ground runs out into the
+ * surroundings.
+ */
+export const MODEL_SURROUND = { wash: "#eef0f2", amount: 0.78, base: "#eef0f2", edge: 0.05 };
+
+/**
+ * Share of its own colour the ground and the sea give off unlit, by day, so that ground in the shade
+ * keeps about the tone it has in the design study. Fades out toward night.
+ */
+export const MODEL_GROUND_GLOW = 0.08;
+
 /** Plan colours of the layer study E1: districts and their outline in the plan green, freed land in its light tone. */
 export const MODEL_PLAN = { district: "#009e73", outline: "#009e73", freed: "#7cc8a4" };
 
 /** Hazard colours of the layer study E1, chosen on 5 December: river, coast, wildfire. */
-export const MODEL_HAZARD = { flood_river: "#1f66c9", flood_coast: "#56b4e9", wildfire: "#d24a1e" };
+export const MODEL_HAZARD = {
+  flood_river: "#1f66c9",
+  flood_coast: "#56b4e9",
+  wildfire: "#d24a1e",
+  // Not part of E1: the second cities need them (landslide in São Paulo, liquefaction in Karachi). Proposed tones, open for the design session.
+  landslide: "#9a5b2c",
+  liquefaction: "#7a6bb3",
+};
 
 export interface ModelAtmosphere {
   sun: string;

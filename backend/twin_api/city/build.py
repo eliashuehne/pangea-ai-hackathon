@@ -3,7 +3,8 @@
 ``build_parts`` takes one ``CityInputs``: the project's toolkit exports (buildings,
 roads and waterways from ``export_features``; flood, land cover, wildfire and
 building height grids from ``export_grid``), optional open-data layers such as OSM
-tree points, and the coastal flood level from the project's check_city numbers. It
+tree points or Catastro building parts with floors (Spain), and the coastal flood
+level from the project's check_city numbers. It
 returns these parts as JSON-ready dicts:
 
 * ``meta``: local frame, extent, parts and their receipts.
@@ -24,7 +25,7 @@ the exports in ``data/raw/``.
 Coordinates use a local equirectangular frame around ``origin``: x metres east,
 y metres north. Standard library only.
 
-Usage (from backend/): uv run python -m twin_api.city.build [--project valencia]
+Usage (from backend/): uv run python -m twin_api.city.build [--project valencia|sao_paulo|karachi]
 """
 
 from __future__ import annotations
@@ -58,6 +59,50 @@ VALENCIA = {
     "coast_level_number": "valencia.limits.flood_coast.level_m",
 }
 
+# São Paulo, the second city of the demo: the city boundary 38020ee22ff2a72c (find_place
+# 880c3362c486d1fe) is 1,524 km2, so the 3D city covers the 9 x 9 km window with the most
+# residents in zones (python -m twin_api.plan.city --focus-km 9). All exports below are for
+# that window (bbox). It holds more than 150,000 buildings, so the buildings come in the
+# four child areas the toolkit named. São Paulo was the stand-in while the search for the
+# second city ran; it was built and checked locally, its exports are not in the repo.
+SAO_PAULO = {
+    "project": "sao_paulo",
+    "boundary_ref": "38020ee22ff2a72c",
+    "bbox": [-46.717785, -23.518792, -46.62975, -23.437046],
+    "buildings": "e317b3046e43d9f6",
+    "more_buildings": ["376990645e6537b9", "0deaf303f4c1653b", "5a3a95ff7a21fa6c"],
+    "roads": "9cd22176bddae283",
+    "waterways": "c0c8ec719e9b0e55",
+    "flood_grid": "03682c3ec4500f50",
+    "height_grid": "896906b454621e5b",
+    "cover_grid": "01a8947382096317",
+    "wildfire_grids": ["883d3c87203e9b92"],
+    "zone_grid": "4b0e4a934dfa5f40",
+    "coast_level_number": None,  # check_city ac461b71c3457873: coast not modelled for 88.8 % of residents, 0 in the zone
+}
+
+# Karachi, the city where the Make Room rule takes the most residents out of the zones
+# (about 7.0 million, search of 05.12.2026): boundary 87004ad874975264 (find_place
+# c9f61ebf940d9799, Karachi Division, 5,840 km2). The 3D city covers the 8 x 8 km window
+# with the most residents in zones (python -m twin_api.plan.city --focus-km 8 on the 200 m grids).
+KARACHI = {
+    "project": "karachi",
+    "boundary_ref": "87004ad874975264",
+    "bbox": [66.974794, 24.813265, 67.053846, 24.88513],
+    "buildings": "1edee48758f97041",
+    "more_buildings": [],
+    "roads": "e03a3d6292e238fb",
+    "waterways": "33e6dd9966561f80",
+    "flood_grid": "b74ee8958702bde1",
+    "height_grid": "64446591891e3d94",
+    "cover_grid": "36ada82e2dac74e9",
+    "wildfire_grids": ["1464442bddaac3f3"],
+    "zone_grid": "8be366c43fa55da4",
+    "coast_level_number": "karachi.limits.flood_coast.level_m",
+}
+
+CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO, "karachi": KARACHI}
+
 ROAD_CLASSES = [
     "motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",
     "residential", "living_street", "service", "unknown", "track",
@@ -79,6 +124,7 @@ COVER_CLASSES = ["tree cover", "shrubland", "grassland", "cropland", "built-up",
                  "bare", "water", "wetland"]
 FLOOR_HEIGHT_M = 3.2
 DEPTH_STEP_M = 0.05  # one byte of depth covers 0 to 12.75 m
+ELEV_STEP_M, ELEV_OFFSET_M = 0.5, -20.0  # one byte of elevation covers -20 to 107.5 m
 # Drawn height of a tree without a tree_height value or OSM height tag; not a measured quantity.
 DEFAULT_TREE_HEIGHT_M = 6.0
 TREE_HEIGHT_RANGE_M = (3.0, 25.0)
@@ -96,6 +142,13 @@ class Source:
 
     path: Path
     receipt_ids: list[str]
+    # cell size in m of an export_grid file, from the toolkit payload when known
+    cell_m: float | None = None
+
+
+def cell_label(source: Source | None, default: int) -> str:
+    """The grid's cell size in metres for note text; default when the payload did not say."""
+    return str(int((source.cell_m if source else None) or default))
 
 
 @dataclass
@@ -118,7 +171,10 @@ class CityInputs:
     cover_grids: list[Source] = field(default_factory=list)  # 20 m land_cover+wildfire tiles, any order
     tree_grid: Source | None = None  # optional grid with tree_height band (cover grid at 100 m)
     trees: Source | None = None  # optional OSM natural=tree points GeoJSON (open data)
+    catastro_parts: Source | None = None  # optional Catastro building parts with floors (open data, Spain)
     coast_level: CoastLevel | None = None
+    zone_grid: Source | None = None  # optional 100 m hazard grid; its landslide:in_zone band becomes the landslide grid
+    more_buildings: list[Source] = field(default_factory=list)  # further buildings exports (the toolkit's child areas)
 
 
 class Frame:
@@ -215,6 +271,10 @@ def q_depth(v: float) -> int:
     return 0 if math.isnan(v) or v <= 0 else max(1, min(255, round(v / DEPTH_STEP_M)))
 
 
+def q_elev(v: float) -> int:
+    return 0 if math.isnan(v) else max(0, min(255, round((v - ELEV_OFFSET_M) / ELEV_STEP_M)))
+
+
 def receipts(*sources: Source | None) -> list[str]:
     """Receipt ids of the given sources, in order, without repeats."""
     out: list[str] = []
@@ -247,13 +307,86 @@ def ring_area(ring: list[tuple[float, float]]) -> float:
     return 0.5 * sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))
 
 
+class PartIndex:
+    """Catastro building parts in local metres on a uniform grid, for floors at a point.
+
+    Each part is stored once per grid cell its bbox touches; a lookup tests only the
+    parts of the point's cell, so 44 000 footprints against 215 000 parts stay fast.
+    """
+
+    def __init__(self, frame: Frame, source: Source, cell: float = 40.0) -> None:
+        from ..opendata.catastro import read_parts_file
+
+        self.cell = cell
+        self.buckets: dict[tuple[int, int], list[int]] = {}
+        self.parts: list[tuple[float, float, float, float, int, list[list[tuple[float, float]]]]] = []
+        for feature in read_parts_file(Path(source.path)):
+            floors = (feature.get("properties") or {}).get("floors")
+            if not isinstance(floors, (int, float)) or floors <= 0:
+                continue
+            geometry = feature.get("geometry") or {}
+            if geometry.get("type") == "Polygon":
+                polys = [geometry["coordinates"]]
+            elif geometry.get("type") == "MultiPolygon":
+                polys = geometry["coordinates"]
+            else:
+                continue
+            for poly in polys:
+                rings = [[frame.xy(p[0], p[1]) for p in ring] for ring in poly if len(ring) >= 4]
+                if not rings:
+                    continue
+                xs, ys = [p[0] for p in rings[0]], [p[1] for p in rings[0]]
+                box = (min(xs), min(ys), max(xs), max(ys))
+                k = len(self.parts)
+                self.parts.append((*box, int(floors), rings))
+                for i in range(int(box[0] // cell), int(box[2] // cell) + 1):
+                    for j in range(int(box[1] // cell), int(box[3] // cell) + 1):
+                        self.buckets.setdefault((i, j), []).append(k)
+
+    @staticmethod
+    def _in_ring(x: float, y: float, ring: list[tuple[float, float]]) -> bool:
+        hit = False
+        for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
+            if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+                hit = not hit
+        return hit
+
+    def floors_at(self, x: float, y: float) -> int | None:
+        """The most floors above ground of the parts that contain the point, or None."""
+        best = None
+        for k in self.buckets.get((int(x // self.cell), int(y // self.cell)), ()):
+            x0, y0, x1, y1, floors, rings = self.parts[k]
+            if not (x0 <= x <= x1 and y0 <= y <= y1) or (best is not None and floors <= best):
+                continue
+            if self._in_ring(x, y, rings[0]) and not any(self._in_ring(x, y, h) for h in rings[1:]):
+                best = floors
+        return best
+
+
+def footprint_centroid(pts: list[tuple[float, float]]) -> tuple[float, float]:
+    """Area centroid of a footprint in local metres, the vertex mean for a degenerate ring."""
+    a = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        f = x0 * y1 - x1 * y0
+        a += f
+        cx += (x0 + x1) * f
+        cy += (y0 + y1) * f
+    if abs(a) < 1e-9:
+        return sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+    return cx / (3 * a), cy / (3 * a)
+
+
 def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
     height_grid = band_raster(inputs.height_grid, "building_height_100m")
+    parts = PartIndex(frame, inputs.catastro_parts) if inputs.catastro_parts is not None else None
     rows, footprints = [], []
     counts = {"height_m": 0, "num_floors": 0, "building_height_100m": 0}
+    if parts is not None:
+        counts["catastro"] = 0
     if height_grid is None:
         counts["default"] = 0
-    for feature in load_features(inputs.buildings):
+    features = [f for src in (inputs.buildings, *inputs.more_buildings) for f in load_features(src)]
+    for feature in features:
         props = feature.get("properties") or {}
         for ring in outer_rings(feature.get("geometry") or {"type": None}):
             pts = [frame.xy(lon, lat) for lon, lat, *_ in ring]
@@ -267,6 +400,8 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
                 height, source = float(props["height_m"]), "height_m"
             elif props.get("num_floors"):
                 height, source = props["num_floors"] * FLOOR_HEIGHT_M, "num_floors"
+            elif parts is not None and (floors := parts.floors_at(*footprint_centroid(dedup))):
+                height, source = floors * FLOOR_HEIGHT_M, "catastro"
             elif height_grid is not None:
                 lon = sum(p[0] for p in ring) / len(ring)
                 lat = sum(p[1] for p in ring) / len(ring)
@@ -283,9 +418,16 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
         note = ("Height is the export's height_m, else num_floors x floor_height_m, else one "
                 "floor_height_m (default): the import has no building_height_100m grid. "
                 "Holes are not drawn.")
+    if parts is not None:
+        note = note.replace("num_floors x floor_height_m, else ",
+                            "num_floors x floor_height_m, else the floors above ground of the Catastro "
+                            "building part that contains the footprint centroid x floor_height_m (catastro), "
+                            "else ", 1)
+    catastro = inputs.catastro_parts if parts is not None and counts.get("catastro") else None
     out = {
         "schema": SCHEMA,
-        "receipt_ids": receipts(inputs.buildings, inputs.height_grid if height_grid else None),
+        "receipt_ids": receipts(inputs.buildings, *inputs.more_buildings,
+                                inputs.height_grid if height_grid else None, catastro),
         "height_sources": counts,
         "floor_height_m": FLOOR_HEIGHT_M,
         "note": note,
@@ -482,7 +624,8 @@ def build_trees(frame: Frame, inputs: CityInputs, footprints: list, roads: dict)
         "schema": SCHEMA,
         "receipt_ids": receipts(*used, tree_grid, roads_used),
         "per_source": per_source,
-        "note": ("tree_cover trees are placed in 20 m cells in proportion to the land_cover "
+        "note": (f"tree_cover trees are placed in {cell_label(used[0], 20) if used else '20'} m cells "
+                 "in proportion to the land_cover "
                  "tree cover share (at most two per cell, only where the boundary-clipped cover grid has "
                  "values), with the tree_height grid as height. street trees line "
                  "primary, secondary and tertiary roads every 14 m for the look of the scene; "
@@ -527,15 +670,16 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
         total_h = sum(m["height"] for _, m, _ in tiles)
         cover_meta = dict(tiles[0][1], height=total_h)
         wild = receipts(*(source for _, _, source in tiles))
+        cover_cell = cell_label(tiles[0][2], 20)
         cover_part = [
             grid("cover", cover_meta, cover, "class", {"classes": ["none", *COVER_CLASSES]},
-                 wild, "Dominant land_cover class of each 20 m cell."),
+                 wild, f"Dominant land_cover class of each {cover_cell} m cell."),
             grid("water", cover_meta, water, "share", {"scale": 1 / 255},
-                 wild, "land_cover water share of each 20 m cell."),
+                 wild, f"land_cover water share of each {cover_cell} m cell."),
         ]
         if has_fire:
             fire_part = [grid("wildfire", cover_meta, fire, "share", {"scale": 1 / 255},
-                              wild, "wildfire:in_zone share of each 20 m cell.")]
+                              wild, f"wildfire:in_zone share of each {cover_cell} m cell.")]
 
     flood_part: list[dict] = []
     if inputs.flood_grid is not None:
@@ -545,7 +689,8 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
             flood_part.append(
                 grid("flood_river", fmeta, river, "m", {"scale": DEPTH_STEP_M},
                      receipts(inputs.flood_grid),
-                     "Mean depth of the 1-in-500-year river flood (flood_river band), 50 m cells."))
+                     f"Mean depth of the 1-in-500-year river flood (flood_river band), "
+                     f"{cell_label(inputs.flood_grid, 50)} m cells."))
         level = inputs.coast_level
         if level is not None and "flood_coast" in flood and "elevation" in flood:
             coast_level = level.value_m
@@ -561,11 +706,34 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
                      (f"Water depth drawn in the coastal flood zone: coastal flood level "
                       f"{coast_level} m ({level.number_id}) minus the cell's mean elevation, at least "
                       f"{DEPTH_STEP_M} m where the flood_coast zone share is above 0.")))
+        if "elevation" in flood:
+            flood_part.append(
+                grid("elevation", fmeta, [q_elev(v) for v in flood["elevation"]], "m",
+                     {"scale": ELEV_STEP_M, "offset": ELEV_OFFSET_M}, receipts(inputs.flood_grid),
+                     (f"Mean elevation above sea level of each {cell_label(inputs.flood_grid, 50)} m cell "
+                      f"(elevation band of the flood "
+                      f"export), in steps of {ELEV_STEP_M} m from {ELEV_OFFSET_M} m. Same cells as "
+                      "flood_river and flood_coast, so a flood surface is elevation plus depth. "
+                      "Cells outside the boundary read as the lowest step.")))
+
+    slide_part: list[dict] = []
+    if inputs.zone_grid is not None:
+        zones, zmeta = read_bands(inputs.zone_grid)
+        zone_cell = cell_label(inputs.zone_grid, 100)
+        notes = {
+            "landslide": f"landslide:in_zone share of each {zone_cell} m cell (susceptibility moderate or higher).",
+            "liquefaction": f"liquefaction:in_zone share of each {zone_cell} m cell (class high and quake_pga at least 0.1 g).",
+        }
+        for key, note in notes.items():
+            band = zones.get(f"{key}:in_zone")
+            if band is not None and any(not math.isnan(v) and v > 0 for v in band):
+                slide_part.append(grid(key, zmeta, [q_share(v) for v in band], "share", {"scale": 1 / 255},
+                                       receipts(inputs.zone_grid), note))
 
     return {
         "schema": SCHEMA,
         "rows": "north to south, columns west to east",
-        "grids": cover_part + flood_part + fire_part,
+        "grids": cover_part + flood_part + fire_part + slide_part,
     }
 
 
@@ -606,9 +774,11 @@ def _pick(result: Any, suffixes: tuple[str, ...]) -> Source | None:
         return None
     files = [Path(f) for f in (getattr(result, "files", None) or [])]
     call_id = getattr(result, "call_id", None)
+    payload = getattr(result, "payload", None)
+    cell_m = payload.get("cell_m") if isinstance(payload, dict) else None
     for f in files:
         if f.suffix.lower() in suffixes:
-            return Source(f, [call_id] if call_id else [])
+            return Source(f, [call_id] if call_id else [], cell_m)
     return None
 
 
@@ -657,6 +827,7 @@ def inputs_from_import(project: str, boundary_ref: str, bbox: list[float],
         cover_grids=cover_grids,
         tree_grid=_pick(results.get("grid.cover"), GRID_SUFFIXES),
         trees=layers.get("osm.trees"),
+        catastro_parts=layers.get("catastro.parts"),
         coast_level=coast_level,
     )
 
@@ -683,6 +854,32 @@ def valencia_inputs(cfg: dict = VALENCIA) -> CityInputs:
     )
 
 
+def city_inputs(cfg: dict) -> CityInputs:
+    """CityInputs for a city whose exports cover cfg["bbox"] (a focus window)."""
+    def src(call_id: str | None) -> Source | None:
+        return Source(raw_path(call_id), [call_id]) if call_id else None
+
+    level = None
+    if cfg.get("coast_level_number"):
+        n = register_number(cfg["coast_level_number"])
+        level = CoastLevel(float(n["value"]), n["id"], n["call_id"])
+    return CityInputs(
+        project=cfg["project"],
+        boundary_ref=cfg["boundary_ref"],
+        bbox=list(cfg["bbox"]),
+        buildings=src(cfg["buildings"]),
+        roads=src(cfg.get("roads")),
+        waterways=src(cfg.get("waterways")),
+        flood_grid=src(cfg.get("flood_grid")),
+        height_grid=src(cfg.get("height_grid")),
+        cover_grids=[src(c) for c in cfg.get("wildfire_grids", [])],
+        tree_grid=src(cfg.get("cover_grid")),
+        coast_level=level,
+        zone_grid=src(cfg.get("zone_grid")),
+        more_buildings=[src(c) for c in cfg.get("more_buildings", [])],
+    )
+
+
 def write_parts(parts: dict[str, dict], out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, part in parts.items():
@@ -692,14 +889,15 @@ def write_parts(parts: dict[str, dict], out_dir: Path) -> Path:
 
 
 def build(cfg: dict = VALENCIA) -> Path:
-    return write_parts(build_parts(valencia_inputs(cfg)), REPO_ROOT / "data/city" / cfg["project"])
+    inputs = valencia_inputs(cfg) if cfg is VALENCIA else city_inputs(cfg)
+    return write_parts(build_parts(inputs), REPO_ROOT / "data/city" / cfg["project"])
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--project", default="valencia", choices=["valencia"])
-    parser.parse_args()
-    out = build(VALENCIA)
+    parser.add_argument("--project", default="valencia", choices=sorted(CITIES))
+    args = parser.parse_args()
+    out = build(CITIES[args.project])
     for path in sorted(out.iterdir()):
         print(f"{path.relative_to(REPO_ROOT)}  {path.stat().st_size / 1e6:.2f} MB")
     return 0

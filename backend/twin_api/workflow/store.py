@@ -24,6 +24,7 @@ from ..db import (
     revision_numbers,
     revisions,
 )
+from ..history.commits import record_revision
 from ..pangeai.toolkit import ToolResult
 
 FEATURE_BATCH = 2000
@@ -240,6 +241,8 @@ def publish_revision(
                 {"project_id": project_id, "revision": number, "part": part, "body": body}
                 for part, body in city_parts.items()
             ])
+        # The same transaction records the revision as a commit on the baseline branch.
+        record_revision(connection, project_id, number)
         connection.execute(update(projects).where(projects.c.id == project_id).values(
             current_revision=number, status="ready", message=None, updated_at=func.now(),
         ))
