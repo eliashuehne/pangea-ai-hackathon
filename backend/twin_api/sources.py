@@ -25,7 +25,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from .db import create_database_engine, database_url, projects
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+from .paths import REPO_ROOT
 
 
 class Project(BaseModel):
@@ -39,6 +39,19 @@ class LayerInfo(BaseModel):
     title: str
     receipt_ids: list[str]
     available: bool
+
+
+class NumberEntry(BaseModel):
+    """One number of the register (data/numbers.json), as the viewer shows it."""
+
+    id: str
+    value: float | int | str | None
+    unit: str
+    text: str
+    verified: bool
+    call_id: str | None
+    data_version: str | None = None
+    source: dict[str, Any]
 
 
 class SourceUnavailable(Exception):
@@ -58,6 +71,10 @@ class DataSource(Protocol):
 
     def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
         """A layer as a GeoJSON FeatureCollection, or None if it is unknown or not built yet."""
+        ...
+
+    def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
+        """The project's number register, or None if the project does not exist."""
         ...
 
     def close(self) -> None: ...
@@ -114,6 +131,17 @@ class FixtureSource:
             return None
         return json.loads(path.read_text(encoding="utf-8"))
 
+    def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
+        entry = self._projects.get(project_id)
+        if entry is None:
+            return None
+        relative = entry.get("numbers")
+        path = self._path(relative) if relative else None
+        if path is None or not path.is_file():
+            return []
+        register = json.loads(path.read_text(encoding="utf-8"))
+        return [NumberEntry.model_validate(n) for n in register["numbers"]]
+
     def close(self) -> None:
         pass
 
@@ -153,6 +181,12 @@ class PostGISSource:
     def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
         return None
 
+    def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
+        # The register table arrives with the import jobs; until then the list is empty.
+        if not any(p.id == project_id for p in self.list_projects()):
+            return None
+        return []
+
     def close(self) -> None:
         self.engine.dispose()
 
@@ -172,6 +206,9 @@ class UnconfiguredSource:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def close(self) -> None:
