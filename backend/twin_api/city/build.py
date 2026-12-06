@@ -110,9 +110,9 @@ NEW_YORK = {
     "boundary_ref": "5c5913cc240314cd",  # find_place dcd69cb4afb1fc00, New York, 1,219 km2
     "bbox": [-74.09, 40.6, -73.82, 40.89],  # Manhattan, Brooklyn, west Queens, the Bronx, Jersey City
     "grid_blocks": True,
-    "flood_grid": "NY_COVER",
-    "height_grid": "NY_COVER",
-    "wildfire_grids": ["NY_COVER"],
+    "flood_grid": "cb5870ae4bf08b6c",
+    "height_grid": "cb5870ae4bf08b6c",
+    "wildfire_grids": ["cb5870ae4bf08b6c"],
     "zone_grid": "53ed6351aa95eac5",
     "coast_level_number": "new_york.limits.flood_coast.level_m",
 }
@@ -120,7 +120,10 @@ SAN_FRANCISCO = {
     "project": "san_francisco",
     "boundary_ref": "f279439ff5347ad0",  # find_place e8f80a7ed2a551b1, San Francisco county, 601 km2
     "bbox": [-122.53, 37.7, -122.35, 37.84],  # the peninsula tip, the Golden Gate and the bay shore
-    "grid_blocks": True,
+    # Footprints and roads (Golden Gate Bridge, street grid): 158,634 buildings in the toolkit's four child areas.
+    "buildings": "63145d51f4d884f4",
+    "more_buildings": ["33385fe93c793432", "b2bc82c3b79bec42", "0c09b07aee079996"],
+    "roads": "ab91be6cb3642074",
     "flood_grid": "e1dbf74f11f59d6b",
     "height_grid": "e1dbf74f11f59d6b",
     "wildfire_grids": ["e1dbf74f11f59d6b"],
@@ -409,6 +412,7 @@ def footprint_centroid(pts: list[tuple[float, float]]) -> tuple[float, float]:
 # A cell becomes a block when its land_cover built-up share reaches this; the block covers that share of the cell.
 BLOCK_MIN_BUILT = 0.25
 BLOCK_MAX_COVER = 0.7
+BLOCK_DEFAULT_FLOORS = 3
 
 
 def grid_block_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
@@ -417,7 +421,11 @@ def grid_block_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
     is centred in the cell, covers min(built-up share, BLOCK_MAX_COVER) of its area and is as tall as the
     cell's building_height_100m (at least one floor). Drawn shapes, not footprints."""
     bands, meta = read_bands(inputs.height_grid)
-    height, built = bands["building_height_100m"], bands["land_cover:built-up"]
+    built = bands["land_cover:built-up"]
+    # Without a building_height_100m band (New York: the toolkit's height export did not finish in
+    # time) every block is BLOCK_DEFAULT_FLOORS floors tall, a drawn height, not a measured one.
+    height = bands.get("building_height_100m") or [float("nan")] * len(built)
+    fallback = BLOCK_DEFAULT_FLOORS * FLOOR_HEIGHT_M if "building_height_100m" not in bands else FLOOR_HEIGHT_M
     w, h, west, north, step = meta["width"], meta["height"], meta["west"], meta["north"], meta["pixel_deg"]
     rows, footprints = [], []
     for r in range(h):
@@ -427,7 +435,7 @@ def grid_block_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
             if math.isnan(b) or b < BLOCK_MIN_BUILT:
                 continue
             hm = height[k]
-            hm = FLOOR_HEIGHT_M if math.isnan(hm) or hm < FLOOR_HEIGHT_M else hm
+            hm = fallback if math.isnan(hm) or hm < FLOOR_HEIGHT_M else hm
             x0, y1 = frame.xy(west + c * step, north - r * step)
             x1, y0 = frame.xy(west + (c + 1) * step, north - (r + 1) * step)
             f = math.sqrt(min(b, BLOCK_MAX_COVER))
@@ -439,11 +447,14 @@ def grid_block_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
     out = {
         "schema": SCHEMA,
         "receipt_ids": receipts(inputs.height_grid),
-        "height_sources": {"building_height_100m": len(rows)},
+        "height_sources": ({"building_height_100m": len(rows)} if "building_height_100m" in bands
+                           else {"default": len(rows)}),
         "floor_height_m": FLOOR_HEIGHT_M,
         "note": (f"Simplified blocks for the whole-city view, not footprints: one block per 100 m cell whose "
                  f"land_cover built-up share is at least {BLOCK_MIN_BUILT}, covering that share of the cell "
-                 f"(at most {BLOCK_MAX_COVER}), as tall as the cell's building_height_100m."),
+                 f"(at most {BLOCK_MAX_COVER}), "
+                 + ("as tall as the cell's building_height_100m." if "building_height_100m" in bands
+                    else f"{BLOCK_DEFAULT_FLOORS} floors tall (no height grid; a drawn height).")),
         "count": len(rows),
         "buildings": rows,
     }
