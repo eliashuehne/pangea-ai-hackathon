@@ -54,6 +54,7 @@ from pathlib import Path
 
 from ..grid import COMPARED, num, read_grid
 from ..paths import REPO_ROOT as ROOT
+from ..register_entries import to_register
 
 SCRIPT = "backend/twin_api/systems/shade.py"
 INSET = 1e-6  # degrees, about 0.1 m
@@ -1076,9 +1077,20 @@ def main(argv=None) -> int:
         {"type": "FeatureCollection", "name": "valencia_shade_sites", "features": sites},
         indent=1, ensure_ascii=False))
     numbers = [e for e in numbers if e["value"] is not None]
+    numbers, ids, extra = to_register(
+        numbers, city="valencia", area="shade", script=SCRIPT,
+        command="uv run python -m twin_api.systems.shade (from backend/)",
+        outputs=["systems/shade.geojson", "systems/shade_meta.json"],
+        fallback=("systems/shade_meta.json", "register_values"))
+    for f in features:
+        f["properties"]["numbers"] = [ids.get(n, n) for n in f["properties"].get("numbers", [])]
+    (out_sys / "shade.geojson").write_text(json.dumps(fc, indent=1, ensure_ascii=False))
+    if extra:
+        meta["register_values"] = extra
+        (out_sys / "shade_meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
     nd = ROOT / "data/numbers.d"
     nd.mkdir(parents=True, exist_ok=True)
-    (nd / "shade.json").write_text(json.dumps(numbers, indent=1, ensure_ascii=False))
+    (nd / "shade.json").write_text(json.dumps({"area": "shade", "numbers": numbers}, indent=1, ensure_ascii=False))
     pts = sum(sum(len(r[0]) for r in f["geometry"]["coordinates"]) for f in sites)
     print(json.dumps({"totals": totals, "sites": len(sites), "site_points": pts,
                       "register_entries": len(numbers)}, indent=1))

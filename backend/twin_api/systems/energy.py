@@ -27,6 +27,7 @@ import math
 import sys
 from pathlib import Path
 
+from ..register_entries import to_register
 from .common import (  # noqa: E402
     ROOT, Grid, call_response, cells_to_multipolygon, distance_m, geom_centroid, geom_key,
     get_path, inside_fractions, load_config, percentile, plan_cells, polygon_area_m2,
@@ -709,14 +710,14 @@ def numbers(cfg, dem, roof, ground, wnd, ss, repl, totals, receipts_count) -> li
               {"script": SCRIPT, "inputs": ["systems/energy.geojson", "systems/energy_meta.json"], "step": "local supply / yearly demand x 100"}),
         entry("energy.substations_total", len(ss), "substations",
               f"The toolkit lists {len(ss)} substations in Valencia.",
-              {"call_id": cfg["inputs"]["substations"]["call_id"], "path": "features (count)"}),
+              {"call_id": cfg["inputs"]["substations"]["call_id"], "path": "payload.count"}),
         entry("energy.substations_in_zone", len(in_zone), "substations",
               f"{len(in_zone)} of {len(ss)} substations stand in a counted hazard zone and get a replacement site on safe ground.",
               {"script": SCRIPT, "inputs": [cfg["inputs"]["substations"]["call_id"]] + sorted({f['properties']['receipt'] for f in ss if f['properties'].get('receipt')}),
                "step": "read_sites zone_share > 0 at each substation point"}),
         entry("energy.power_plants_in_city", 0, "power plants",
               "The toolkit lists no power plant inside Valencia's boundary, so the city depends on the grid today.",
-              {"call_id": cfg["inputs"]["power_plants"]["call_id"], "path": "features (count)"}),
+              {"call_id": cfg["inputs"]["power_plants"]["call_id"], "path": "payload.count"}),
         entry("energy.sites_verified", receipts_count["verified"], "sites",
               f"{receipts_count['verified']} of {receipts_count['sites']} new energy sites have a read_sites receipt showing zone share 0 for every counted hazard.",
               {"script": SCRIPT, "inputs": ["data/calllog.jsonl"], "step": "match each site's geometry to a read_sites call and check zone_share"}),
@@ -780,7 +781,15 @@ def main() -> int:
         "sources": {k: v for k, v in cfg["inputs"].items()},
     }
     write_json(OUT_META, meta)
-    write_json(OUT_NUMBERS, numbers(cfg, dem, roof, ground, wnd, ss_feats, repl_feats, totals, rc))
+    entries, ids, extra = to_register(
+        numbers(cfg, dem, roof, ground, wnd, ss_feats, repl_feats, totals, rc),
+        city="valencia", area="energy", script=SCRIPT,
+        command="uv run python -m twin_api.systems.energy (from backend/)",
+        outputs=[str(OUT_GEOJSON.relative_to(ROOT)), str(OUT_META.relative_to(ROOT))],
+        fallback=(str(OUT_META.relative_to(ROOT)), "register_values"))
+    meta["register_values"] = extra
+    write_json(OUT_META, meta)
+    write_json(OUT_NUMBERS, {"area": "energy", "numbers": entries})
     if "--requests" in sys.argv:
         write_json(Path(sys.argv[sys.argv.index("--requests") + 1]), receipt_requests(feats))
     print(json.dumps({"demand": dem, "rooftop": roof, "ground": ground, "wind": wnd,
