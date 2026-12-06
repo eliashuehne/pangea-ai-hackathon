@@ -8,34 +8,14 @@
     "scenes": {
       "shot3": {
         "keys": [
-          {
-            "t": 4,
-            "longitude": -0.3552,
-            "latitude": 39.4606,
-            "zoom": 13.55,
-            "pitch": 62,
-            "bearing": -48
-          }
+          { "t": 4, "longitude": -0.3552, "latitude": 39.4606, "zoom": 13.55, "pitch": 62, "bearing": -48 }
         ],
         "end_speed": 0.45
       },
       "shot5": {
         "keys": [
-          {
-            "t": 3.2,
-            "longitude": -0.356,
-            "latitude": 39.4612,
-            "zoom": 14.0,
-            "bearing": -36
-          },
-          {
-            "t": 6,
-            "longitude": -0.3575,
-            "latitude": 39.4612,
-            "zoom": 13.1,
-            "pitch": 44,
-            "bearing": -20
-          }
+          { "t": 3.2, "longitude": -0.356, "latitude": 39.4612, "zoom": 14.0, "bearing": -36 },
+          { "t": 6, "longitude": -0.3575, "latitude": 39.4612, "zoom": 13.1, "pitch": 44, "bearing": -20 }
         ],
         "end_speed": 0.5,
         "tracks": {
@@ -47,11 +27,7 @@
       },
       "shot6": {
         "keys": [
-          {
-            "t": 7,
-            "zoom": 13.24,
-            "bearing": -16
-          }
+          { "t": 7, "zoom": 13.24, "bearing": -16 }
         ],
         "tracks": {
           "river": [
@@ -66,6 +42,75 @@
           "plan": [
             [2.4, 0],
             [6.6, 1]
+          ]
+        }
+      },
+      "film": {
+        "keys": [
+          { "t": 3, "longitude": -0.352, "latitude": 39.4585, "zoom": 13.7, "pitch": 63, "bearing": -52 },
+          { "t": 6, "longitude": -0.3665, "latitude": 39.4735, "zoom": 13.5, "pitch": 60, "bearing": -68 },
+          { "t": 11, "longitude": -0.366, "latitude": 39.468, "zoom": 12.3, "pitch": 36, "bearing": -112 },
+          { "t": 15, "longitude": -0.358, "latitude": 39.453, "zoom": 12.8, "pitch": 40, "bearing": -184 },
+          { "t": 19, "longitude": -0.354, "latitude": 39.46, "zoom": 13.75, "pitch": 62, "bearing": -222 },
+          { "t": 22, "longitude": -0.3535, "latitude": 39.4597, "zoom": 13.8, "pitch": 62, "bearing": -228 },
+          { "t": 26, "longitude": -0.3565, "latitude": 39.4585, "zoom": 13.35, "pitch": 48, "bearing": -238 },
+          { "t": 29, "longitude": -0.3567, "latitude": 39.4585, "zoom": 13.3, "pitch": 47, "bearing": -241 },
+          { "t": 34, "zoom": 13.28, "bearing": -244 },
+          { "t": 40, "zoom": 13.25, "bearing": -248 },
+          { "t": 45, "longitude": -0.368, "latitude": 39.46, "zoom": 11.95, "pitch": 46, "bearing": -262 }
+        ],
+        "start_speed": 0,
+        "end_speed": 0,
+        "tracks": {
+          "growth": [
+            [6.2, 0],
+            [11, 1],
+            [11.4, 1],
+            [13.4, 0],
+            [27.4, 0],
+            [29.4, 1],
+            [40.2, 1],
+            [41.4, 0]
+          ],
+          "river": [
+            [17, 0],
+            [19, 1],
+            [22.4, 1],
+            [24.6, 0],
+            [29.3, 0],
+            [31.3, 1]
+          ],
+          "plan": [
+            [22.8, 0],
+            [27.6, 1]
+          ],
+          "moves": [
+            [22.6, 0],
+            [27.8, 1],
+            [28.4, 1],
+            [29.4, 0]
+          ],
+          "growth_strike": [
+            [29.6, 0],
+            [34, 1]
+          ],
+          "substations": [
+            [34.4, 0],
+            [35.9, 1],
+            [40.2, 1],
+            [41, 0]
+          ],
+          "coast": [
+            [40.4, 0],
+            [42.9, 1]
+          ],
+          "fire": [
+            [40.4, 0],
+            [42.4, 1]
+          ],
+          "heat": [
+            [40.4, 0],
+            [42.2, 1]
           ]
         }
       }
@@ -126,6 +171,118 @@
           "moves": true
         }
       },
+      "moves": [
+        {
+          "from": [-0.347061, 39.454113],
+          "to": [-0.347232, 39.465436],
+          "ctrl": [-0.345108, 39.459793],
+          "radius_m": 104,
+          "marks": 6,
+          "hazard": "river"
+        },
+        {
+          "from": [-0.357116, 39.453329],
+          "to": [-0.366588, 39.456964],
+          "ctrl": [-0.361198, 39.456178],
+          "radius_m": 125,
+          "marks": 9,
+          "hazard": "river"
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "title": "One camera through the city: evening ride, the grown network, the river flood, the moves, the flood on the planned city, night, all worst cases",
+      "duration_s": 45,
+      "view": {
+        "longitude": -0.335,
+        "latitude": 39.4545,
+        "zoom": 13.6,
+        "pitch": 62,
+        "bearing": -62
+      },
+      "set": {
+        "mode": "today",
+        "all": false
+      },
+      "steps": [
+        {
+          "at_s": 6.0,
+          "set": {
+            "on": {
+              "growth": true
+            }
+          }
+        },
+        {
+          "at_s": 11.4,
+          "set": {
+            "on": {
+              "growth": false
+            }
+          }
+        },
+        {
+          "at_s": 16.8,
+          "set": {
+            "on": {
+              "river": true
+            }
+          }
+        },
+        {
+          "at_s": 22.5,
+          "set": {
+            "mode": "plan",
+            "on": {
+              "moves": true
+            }
+          }
+        },
+        {
+          "at_s": 27.4,
+          "set": {
+            "on": {
+              "growth": true
+            }
+          }
+        },
+        {
+          "at_s": 28.4,
+          "set": {
+            "on": {
+              "moves": false
+            }
+          }
+        },
+        {
+          "at_s": 29.5,
+          "set": {
+            "on": {
+              "growth_strike": true
+            }
+          }
+        },
+        {
+          "at_s": 34.3,
+          "set": {
+            "on": {
+              "substations": true
+            }
+          }
+        },
+        {
+          "at_s": 40.2,
+          "set": {
+            "all": true,
+            "on": {
+              "growth": false,
+              "growth_strike": false,
+              "substations": false
+            }
+          }
+        }
+      ],
       "moves": [
         {
           "from": [-0.347061, 39.454113],

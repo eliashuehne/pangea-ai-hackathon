@@ -13,6 +13,7 @@ import { tourOf } from "./tours";
 // ?shot=<n>            plays the shot <n> of the list "film" (its scene "shot<n>") alone
 // ?autoplay=1          the whole list
 // ?lead=<seconds>      wait on the start frame before playing (default LEAD_S)
+// ?from=<seconds>      with ?shot: start this far into the shot, with everything as it stands at that time
 function wantedStart(tour: TourEngine) {
   const q = new URLSearchParams(window.location.search);
   const shot = q.get("shot");
@@ -25,7 +26,8 @@ function wantedStart(tour: TourEngine) {
     return null;
   }
   const lead_s = q.has("lead") ? Math.max(0, Number(q.get("lead")) || 0) : LEAD_S;
-  return { index, play: !wanted || shot != null || q.get("play") === "1", only: !!wanted, own: shot != null, lead_s };
+  const from_s = shot != null ? Math.max(0, Number(q.get("from")) || 0) : 0;
+  return { index, play: !wanted || shot != null || q.get("play") === "1", only: !!wanted, own: shot != null, lead_s, from_s };
 }
 
 const INTERACTIVE = 'input, textarea, select, button, a, [contenteditable="true"], [role="switch"], [role="radio"], [role="menuitem"]';
@@ -88,7 +90,7 @@ export function Tour({ project }: { project: string }) {
     if (!begun.current && document.body.dataset.ready === "1") {
       begun.current = true;
       const wanted = wantedStart(tour);
-      if (wanted) tour.start(wanted.index, { only: wanted.only, lead_s: wanted.lead_s, own: wanted.own });
+      if (wanted) tour.start(wanted.index, { only: wanted.only, lead_s: wanted.lead_s, own: wanted.own, from_s: wanted.from_s });
     }
     const out = tour.frame(dt);
     arm.current = out.arm;

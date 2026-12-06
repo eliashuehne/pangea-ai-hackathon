@@ -383,7 +383,10 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
 
   function runStep(k: number) {
     const p = scenes[index].steps[k];
-    if (p.set) twin.set(stepPatch(p.set, twin.controls()));
+    if (p.set) {
+      twin.set(stepPatch(p.set, twin.controls()));
+      setTracks(scenes[index], sceneT, true); // a switch set by hand goes back to the store's own rise; the tracks take it again
+    }
     if (p.caption !== undefined) {
       caption = { scene: index, step: k };
       notify();
@@ -625,7 +628,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
    * Cut to the first frame of scene i as a shot of its own: its own camera, its own switches, and everything
    * the scene itself starts still at zero. Does not start the clock.
    */
-  function cueOwn(i: number) {
+  function cueOwn(i: number, from = 0) {
     pending = null;
     later = null;
     closeCard();
@@ -634,13 +637,15 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     const known = new Set(twin.controls().map((c) => c.id));
     const started = Object.entries(s.set?.on ?? {}).filter(([id, on]) => on && known.has(id));
     if (started.length) twin.set({ progress: Object.fromEntries(started.map(([id]) => [id, 0])) });
-    setTracks(s, 0, true);
-    const cam = pathAt(s, 0);
+    // A start inside the scene: everything its steps have switched until then, settled.
+    for (const p of s.steps) if (p.set && (p.at_s ?? 0) <= from) twin.set(stepPatch(p.set, twin.controls()), { instant: true });
+    setTracks(s, from, true);
+    const cam = pathAt(s, from);
     velocity = zeroVelocity();
     lastSet = null;
     putCamera(cam, 0);
     index = i;
-    sceneT = 0;
+    sceneT = from;
     fired = 0;
     endAnnounced = false;
     anchor = null;
@@ -655,16 +660,18 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
 
   /**
    * Play from scene i exactly as the full flight would reach it. With `own` the scene is a shot of its own:
-   * it starts from its own first frame, not from the end of the scene before it.
+   * it starts from its own first frame, not from the end of the scene before it, or `from_s` seconds into it
+   * with everything as it stands at that time (for a take of one stretch of a long shot).
    */
-  function start(i: number, { only = false, lead_s = 0, own = false }: { only?: boolean; lead_s?: number; own?: boolean } = {}) {
+  function start(i: number, { only = false, lead_s = 0, own = false, from_s = 0 }: { only?: boolean; lead_s?: number; own?: boolean; from_s?: number } = {}) {
     if (!scenes.length) return;
-    const from = own ? cueOwn(i) : cue(i);
+    const at = own ? Math.max(0, Math.min(scenes[i].duration_s, from_s)) : 0;
+    const from = own ? cueOwn(i, at) : cue(i);
     const begin = () => {
       const play = () => {
         single = only;
         auto = !only;
-        enter(i, { cam: from.cam, vel: from.vel, how: own ? "cut" : undefined });
+        enter(i, { cam: from.cam, vel: from.vel, how: own ? "cut" : undefined, carry: at });
         run();
         emit("start", { only });
       };
@@ -882,7 +889,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     prev,
     restart,
     go: (id: string | number) => (find(id) >= 0 ? go(find(id)) : undefined),
-    start: (id: string | number = 0, opts?: { only?: boolean; lead_s?: number; own?: boolean }) => (find(id) >= 0 ? start(find(id), opts) : undefined),
+    start: (id: string | number = 0, opts?: { only?: boolean; lead_s?: number; own?: boolean; from_s?: number }) => (find(id) >= 0 ? start(find(id), opts) : undefined),
     showEnd: (id: string | number) => (find(id) >= 0 ? showEnd(find(id)) : undefined),
     state,
   };

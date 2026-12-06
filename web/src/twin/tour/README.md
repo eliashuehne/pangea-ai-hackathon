@@ -6,7 +6,7 @@ The flight plays a list of scenes in the three.js scene: the three-minute flight
 |---|---|---|
 | `projects/<project>/tour.json` | The flight of a project: scenes in order, texts, what each scene switches, steps, camera path | the flight session (content and wording) |
 | `projects/<project>/tour.camera.json` | How the camera gets into each scene of `tour.json` | the motion session |
-| `projects/<project>/film.json` | The shots of the film, one scene each, with their camera inside the file: `shot3` from the sea to the old riverbed, `shot5` the river flood rises and the camera pulls back, `shot6` two moves of residents and the freed land | the motion session |
+| `projects/<project>/film.json` | The shots of the film, one scene each, with their camera inside the file: `film` one camera through the city in 45 seconds, and the single shots `shot3`, `shot5`, `shot6` | the motion session |
 | `engine.ts` | The player: scene clock, camera, steps, jumps, events. No DOM, no React, no city | |
 | `sceneState.ts`, `captions.ts`, `Caption.tsx` | The switches of a scene, the text of a caption, the caption on screen | the flight session |
 | `Tour.tsx` | Inside the canvas: passes the frame's `dt`, shows dissolves, keys, start from the address | |
@@ -38,7 +38,8 @@ Before `Space` was pressed once, the arrow keys step through the scenes by hand:
 | `?autoplay=1` | Plays the whole list once. |
 | `?scene=<id>` | Opens the scene in its end state: camera at the end of its path, every switch settled. |
 | `?scene=<id>&play=1` | Plays this one scene. It starts on the last frame of the scene before it, so takes cut together. |
-| `?shot=<n>` | Plays shot `<n>` of the film alone, from its own first frame. |
+| `?shot=<n>` | Plays shot `<n>` of the film alone, from its own first frame. `?shot=film` plays the film's one long shot. |
+| `&from=<seconds>` | With `?shot`: starts this far into the shot, with every switch and playback value as it stands at that time. For a take of one stretch of a long shot, for example the stretch at night. |
 | `&lead=<seconds>` | Wait on the start frame before playing. Default: one second. |
 | `&ui=0` | Hides the surface. Captions stay. |
 | `&caption=0` | Hides the captions too, for clean plates. |
@@ -77,3 +78,21 @@ For a dissolve `Tour.tsx` copies the canvas after the frame is drawn into a seco
 ## Steps that click
 
 `"pick": true` clicks the middle of the screen, `"pick": { "longitude", "latitude", "layer" }` clicks that point. A layer that answers scripted clicks publishes a function `twin.shared.pickers[<id>] = ({ longitude, latitude }) => card | null`; the flight passes the card to `twin.select`. With `layer`, only that entry is asked. While no layer has published a picker, the step does nothing and the scene runs with camera and caption.
+
+## The film's long shot
+
+`film.json` holds the scene `film`: one camera that moves through the city for 45 seconds, as Johannes asked for the film on 6 December 2026 (one camera, no visible cuts, slow moves). The camera path is one list of `keys`, soft at both ends. `steps` switch the layers at their seconds, and `tracks` set every playback value by the scene's clock, so the picture at any second is the same in every take.
+
+| Seconds | What shows |
+|---|---|
+| 0 to 6 | From the port over the Ciutat de les Arts i les Ciències along the Turia garden towards the old town, no layer |
+| 6 to 11 | The camera rises, the grown network grows (`growth`) |
+| 11 to 15 | The network leaves, the camera turns to look south |
+| 15 to 22 | Down to the old riverbed, the river flood rises over two seconds |
+| 22 to 29 | The camera pulls back, the flood recedes, the plan: buildings on freed land sink, two moves of residents (`moves`) |
+| 29 to 34 | The flood rises again over the planned city, the tubes of the network in the river zone die (`growth_strike`) |
+| 34 to 40 | The same camera, the replacement substations (`substations`); recorded at night |
+| 40 to 45 | The camera rises over the whole city, every worst case on the plan |
+
+The time of day is a setting of the page, not of the flight, so the stretch at night is a take of its own with the same camera: `?shot=film&time=golden` for the whole shot, `?shot=film&from=33&time=night` for the night, `?shot=film&from=39&time=golden` for the end; the editor dissolves between them at 34 and 40 seconds. Layers that are not in the build (`growth`, `growth_strike`, `substations`) are left out, and the shot runs without them.
+
