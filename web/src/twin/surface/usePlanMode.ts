@@ -58,13 +58,6 @@ export function usePlanMode(project: string, recording: boolean) {
     return "default";
   }, [activeRef, requestedAlgo]);
 
-  // Keep popover visible when an active Smart run is already in progress.
-  useEffect(() => {
-    if (activePlannerRun(latestRun) && latestRun?.mode === "smart") {
-      setPopoverOpen(true);
-    }
-  }, [latestRun]);
-
   // When a triggered planner run completes, auto-select its top proposal and reveal it in Plan mode.
   useEffect(() => {
     if (!latestRun || latestRun.status !== "completed") return;
