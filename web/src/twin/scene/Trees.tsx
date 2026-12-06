@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { CityTrees } from "../api";
-import { shared } from "../materials";
+import { shared, shrinkAtCityEdge } from "../materials";
 import { TREE_LIMITS, type AssetDetail, type ShadowQuality, type TreeDetail } from "../viewPreferences";
 
 const TILE = 800;
@@ -233,6 +233,9 @@ export function Trees({
       });
       disposables.push(crownDepthMat);
     }
+    shrinkAtCityEdge(trunkMat, "trunk");
+    shrinkAtCityEdge(crownMat, "crown");
+    if (crownDepthMat) shrinkAtCityEdge(crownDepthMat, "crown-depth");
     disposables.push(trunkMat, crownMat);
 
     const buckets = new Map<string, number[][]>();
