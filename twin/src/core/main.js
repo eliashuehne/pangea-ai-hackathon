@@ -342,6 +342,30 @@ try {
   ui.status('webgl', `This twin needs WebGL2. ${e.message}`, true);
   throw e;
 }
+// The shadow pass of the world looks breaks picking in deck.gl 9.4: with the lighting effect on, no
+// object is found, so no click opens a card. Picking therefore runs without the effect. The layers
+// have to drop the shadow module from their shaders first and take it back afterwards, which deck.gl
+// does on a layer update; each pick costs about half a second that way.
+if (WORLD) {
+  const pick = deckgl.pickMultipleObjects.bind(deckgl);
+  const refresh = (reason) => {
+    const lm = deckgl.layerManager;
+    if (!lm) return;
+    lm.setNeedsUpdate(reason);
+    lm.updateLayers();
+  };
+  deckgl.pickMultipleObjects = (opts) => {
+    const effects = deckgl.props.effects;
+    deckgl.setProps({ effects: [] });
+    refresh('pick without shadows');
+    try {
+      return pick(opts);
+    } finally {
+      deckgl.setProps({ effects });
+      refresh('shadows back');
+    }
+  };
+}
 ctx.deckgl = deckgl;
 window.twin = ctx; // for the console and for tests
 updateHorizon();
