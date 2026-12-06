@@ -448,12 +448,13 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
         for (const p of lod.parts) uniforms.push(...p.uniforms);
         return {
           parts: lod.parts.map((p) => {
-            const im = instanced(p.geometry, p.material, nearCap);
-            im.customDepthMaterial = p.depthMaterial;
+            // The efficient tier can reuse the mid model, but each pool writes its own animation slots.
+            const geometry = p.geometry.clone();
             const anim = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, nearCap) * 2), 2);
             anim.setUsage(THREE.DynamicDrawUsage);
-            im.geometry = p.geometry;
-            im.geometry.setAttribute("aAnim", anim);
+            geometry.setAttribute("aAnim", anim);
+            const im = instanced(geometry, p.material, nearCap);
+            im.customDepthMaterial = p.depthMaterial;
             return im;
           }),
         };
@@ -472,6 +473,29 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       for (const m of fallback.materials) m.dispose();
     };
   }, [fallback]);
+
+  useEffect(() => {
+    if (!pools || !("uniforms" in pools)) return;
+    return () => {
+      for (const pool of [...pools.near, ...pools.mid]) {
+        for (const mesh of pool.parts) {
+          mesh.dispose();
+          mesh.geometry.dispose();
+        }
+      }
+    };
+  }, [pools]);
+
+  const rendered: THREE.InstancedMesh[] = [...fallback.meshes];
+  if (pools) {
+    const tiers: { parts: THREE.InstancedMesh[]; wheelMeshes?: THREE.InstancedMesh[] }[][] = [pools.near, pools.mid];
+    for (const tier of tiers) {
+      for (const pool of tier) rendered.push(...pool.parts);
+      for (const pool of tier) {
+        if (pool.wheelMeshes) rendered.push(...pool.wheelMeshes);
+      }
+    }
+  }
 
   const tmp = useMemo(() => new Float32Array(4), []);
   // DEV lineup: ?lineup parks one of each model in a row for visual checks.
@@ -586,14 +610,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
     const showShadows = castShadow && camDist < (kind === "cars" ? 1800 : 600);
     const meshes = fallback.meshes;
     if (active === 0) {
-      for (const m of meshes) m.visible = false;
-      if (pools) {
-        for (const tier of [(pools as CarPools).near, (pools as CarPools).mid]) {
-          for (const pool of tier as { parts: THREE.InstancedMesh[] }[]) {
-            for (const im of pool.parts) im.visible = false;
-          }
-        }
-      }
+      for (const mesh of rendered) mesh.visible = false;
       return;
     }
 
@@ -1130,16 +1147,6 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
   });
 
   if (count <= 0) return null;
-
-  const rendered: THREE.InstancedMesh[] = [...fallback.meshes];
-  if (pools) {
-    for (const tier of [(pools as CarPools).near, (pools as CarPools).mid]) {
-      for (const pool of tier as { parts: THREE.InstancedMesh[] }[]) rendered.push(...pool.parts);
-      for (const pool of tier as { wheelMeshes?: THREE.InstancedMesh[] }[]) {
-        if (pool.wheelMeshes) rendered.push(...pool.wheelMeshes);
-      }
-    }
-  }
 
   return (
     <group>
