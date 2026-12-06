@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "receipt_ids": [
+    "b0896891eb575025",
+    "9800863458d2fb85"
+  ],
+  "classes": [
+    {
+      "name": "motorway",
+      "width_m": 22,
+      "drivable": true,
+      "walkable": false
+    },
+    {
+      "name": "trunk",
+      "width_m": 18,
+      "drivable": true,
+      "walkable": false
+    },
+    {
+      "name": "primary",
+      "width_m": 14,
+      "drivable": true,
+      "walkable": false
+    },
+    {
+      "name": "secondary",
+      "width_m": 11,
+      "drivable": true,
+      "walkable": false
+    },
+    {
+      "name": "tertiary",
+      "width_m": 9,
+      "drivable": true,
+      "walkable": false
+    },
+    {
+      "name": "unclassified",
+      "width_m": 7,
+      "drivable": true,
+      "walkable": false
+    },
+    {
+      "name": "residential",
+      "width_m": 7,
+      "drivable": true,
+      "walkable": false
+    },
+    {
+      "name": "living_street",
+      "width_m": 6,
+      "drivable": true,
+      "walkable": true
+    },
+    {
+      "name": "service",
+      "width_m": 4.5,
+      "drivable": true,
+      "walkable": false
+    },
+    {
+      "name": "unknown",
+      "width_m": 5,
+      "drivable": false,
+      "walkable": false
+    },
+    {
+      "name": "track",
+      "width_m": 3.5,
+      "drivable": false,
+      "walkable": false
+    },
+    {
+      "name": "pedestrian",
+      "width_m": 6,
+      "drivable": false,
+      "walkable": true
+    },
+    {
+      "name": "footway",
+      "width_m": 2.5,
+      "drivable": false,
+      "walkable": true
+    },
+    {
+      "name": "cycleway",
+      "width_m": 2.5,
+      "drivable": false,
+      "walkable": false
+    },
+    {
+      "name": "path",
+      "width_m": 2,
+      "drivable": false,
+      "walkable": true
+    },
+    {
+      "name": "steps",
+      "width_m": 2.5,
+      "drivable": false,
+      "walkable": true
+    }
+  ],
+  "note": "width_m is a drawing width per class, not a measured carriageway width.",
+  "count": 34221,
+  "roads": [
+    [
+      12,
+      935.5,
+      5020.4,
+      954.1,
+      5069.2,
+      959.5,
+      5067.1,
+      1041.1,
+      5036.5,
+      1140.1,
+      4999.4
+    ],
+    [
+      8,
+      -3116.0,
+      6514.0,
+      -3133.8,
+      6514.6,
+      -3136.2,
+      6515.1,
+      -3138.6,
+      6516.2
+    ]
+  ],
+  "waterways": [
+    [
+      -997.0,
+      -12754.1,
+      -1024.3,
+      -12918.3,
+      -1036.1,
+      -12958.5,
+      -1058.7,
+      -13030.4,
+      -1171.0,
+      -13194.9,
+      -1202.8,
+      -13229.2,
+      -1205.8,
+      -13237.0,
+      -1201.5,
+      -13362.3,
+      -1195.7,
+      -13408.8,
+      -1199.9,
+      -13419.9,
+      -1288.9,
+      -13565.4,
+      -1326.7,
+      -13602.2
+    ]
+  ]
+}

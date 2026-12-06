@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "source": "IGN Spain (Instituto Geografico Nacional), WMS https://www.ign.es/wms-inspire/pnoa-ma, layer OI.OrthoimageCoverage",
+ "licence": "CC BY 4.0 scne.es",
+ "attribution": "PNOA CC BY 4.0 scne.es",
+ "fetched": "2026-12-05",
+ "note": "Aerial photos (PNOA orthoimagery, IGN Spain) brought in by Johannes's twin world study (PR #78). They are a picture of the ground, not a data source: no number in the twin comes from them. Images are served at /api/v1/projects/{id}/city/ortho/{file}, coarsest first.",
+ "images": [
+  {
+   "file": "far.jpg",
+   "bounds_lonlat": [
+    -2.0,
+    38.2,
+    1.2,
+    40.7
+   ],
+   "width": 2039,
+   "height": 2048,
+   "m_per_px": 134.96,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=38.2,-2.0,40.7,1.2&WIDTH=2039&HEIGHT=2048&FORMAT=image/jpeg"
+  },
+  {
+   "file": "context.jpg",
+   "bounds_lonlat": [
+    -0.95,
+    39.0,
+    0.2,
+    39.9
+   ],
+   "width": 2035,
+   "height": 2048,
+   "m_per_px": 48.6,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.0,-0.95,39.9,0.2&WIDTH=2035&HEIGHT=2048&FORMAT=image/jpeg"
+  },
+  {
+   "file": "city.jpg",
+   "bounds_lonlat": [
+    -0.445,
+    39.27,
+    -0.262,
+    39.575
+   ],
+   "width": 1911,
+   "height": 4096,
+   "m_per_px": 8.23,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.27,-0.445,39.575,-0.262&WIDTH=1911&HEIGHT=4096&FORMAT=image/jpeg"
+  },
+  {
+   "file": "core.jpg",
+   "bounds_lonlat": [
+    -0.425,
+    39.435,
+    -0.295,
+    39.505
+   ],
+   "width": 4096,
+   "height": 2836,
+   "m_per_px": 2.73,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.435,-0.425,39.505,-0.295&WIDTH=4096&HEIGHT=2836&FORMAT=image/jpeg"
+  },
+  {
+   "file": "oldtown.jpg",
+   "bounds_lonlat": [
+    -0.392,
+    39.464,
+    -0.362,
+    39.486
+   ],
+   "width": 3072,
+   "height": 2897,
+   "m_per_px": 0.84,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.464,-0.392,39.486,-0.362&WIDTH=3072&HEIGHT=2897&FORMAT=image/jpeg"
+  }
+ ]
+}

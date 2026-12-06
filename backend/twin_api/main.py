@@ -2,10 +2,22 @@ from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
-from .sources import DataSource, LayerInfo, NumberEntry, Project, SourceUnavailable, create_data_source
+from .city.models import CITY_PARTS
+from .assets_api import router as assets_router
+from .projects_api import router as projects_router
+from .sources import (
+    DataSource,
+    LayerInfo,
+    NumberEntry,
+    PostGISSource,
+    Project,
+    SourceUnavailable,
+    create_data_source,
+)
 
 
 class ProjectList(BaseModel):
@@ -26,13 +38,25 @@ class LayerList(BaseModel):
 async def lifespan(app: FastAPI):
     source = create_data_source()
     app.state.source = source
+    app.state.queue = None
     try:
-        yield
+        if isinstance(source, PostGISSource):
+            # The job queue lives in the same database; the API only defers tasks.
+            from .jobs import make_app
+
+            async with make_app().open_async() as queue:
+                app.state.queue = queue
+                yield
+        else:
+            yield
     finally:
         source.close()
 
 
 app = FastAPI(title="Pangea Digital Twin", lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=5)
+app.include_router(projects_router)
+app.include_router(assets_router)
 
 
 @app.exception_handler(SourceUnavailable)
@@ -87,3 +111,29 @@ def list_numbers(project_id: str, request: Request, verified_only: bool = False)
     if verified_only:
         numbers = [n for n in numbers if n.verified]
     return NumberList(source=source.name, numbers=numbers)
+
+
+@app.get("/api/v1/projects/{project_id}/city/ortho/{name}")
+def get_city_photo(project_id: str, name: str, request: Request) -> Response:
+    """An aerial photo listed in the project's ``ortho`` city part."""
+    body = _source(request).get_city_asset(project_id, name)
+    if body is None:
+        raise HTTPException(status_code=404, detail="Unknown photo")
+    media_type = "image/png" if name.endswith(".png") else "image/jpeg"
+    return Response(content=body, media_type=media_type,
+                    headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/api/v1/projects/{project_id}/city/{part}")
+def get_city(project_id: str, part: str, request: Request) -> Response:
+    """A city part of the 3D twin: meta, buildings, roads, trees, grids or ortho.
+
+    Models: twin_api.city.models. Examples: contracts/examples/city-*.json.
+    """
+    if part not in CITY_PARTS:
+        raise HTTPException(status_code=404, detail="Unknown city part")
+    body = _source(request).get_city(project_id, part)
+    if body is None:
+        raise HTTPException(status_code=404, detail="Unknown project or unbuilt city part")
+    return Response(content=body, media_type="application/json",
+                    headers={"Cache-Control": "public, max-age=300"})

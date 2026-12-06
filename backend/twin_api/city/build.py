@@ -1,0 +1,709 @@
+"""Build the city layers of the 3D twin from a project's PangeAI exports.
+
+``build_parts`` takes one ``CityInputs``: the project's toolkit exports (buildings,
+roads and waterways from ``export_features``; flood, land cover, wildfire and
+building height grids from ``export_grid``), optional open-data layers such as OSM
+tree points, and the coastal flood level from the project's check_city numbers. It
+returns these parts as JSON-ready dicts:
+
+* ``meta``: local frame, extent, parts and their receipts.
+* ``buildings``: footprints in local metres with a height per building.
+* ``roads``: road and path centre lines by class.
+* ``trees``: tree positions and heights.
+* ``grids``: ground cover, permanent water and the worst-case hazard grids,
+  each quantised to one byte per cell and base64-encoded.
+
+Only the buildings export is required. A part whose inputs are missing is built
+from what is there: no roads export gives an empty roads part, no flood grid gives
+no flood grids, no coastal level gives no flood_coast grid.
+
+The import worker builds the inputs with ``inputs_from_import`` after the exports
+of a new revision. ``build`` writes Valencia's parts to ``data/city/valencia/`` from
+the exports in ``data/raw/``.
+
+Coordinates use a local equirectangular frame around ``origin``: x metres east,
+y metres north. Standard library only.
+
+Usage (from backend/): uv run python -m twin_api.city.build [--project valencia]
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import math
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Mapping
+
+from ..grid import read_grid
+from ..paths import REPO_ROOT
+
+SCHEMA = 1
+
+# Valencia exports, all clipped by the toolkit to boundary_ref e39384d8b7900f24.
+VALENCIA = {
+    "project": "valencia",
+    "boundary_ref": "e39384d8b7900f24",
+    "buildings": "1c93ea29099c3ea4",
+    "roads": "b0896891eb575025",
+    "waterways": "9800863458d2fb85",
+    "flood_grid": "b208de52e1b9ee72",
+    "height_grid": "e54371a0c1e50938",
+    "cover_grid": "28b471bd4bc88dc6",
+    "wildfire_grids": ["f918acca8b8e9845", "3196f065595ece15"],
+    "coast_level_number": "valencia.limits.flood_coast.level_m",
+}
+
+ROAD_CLASSES = [
+    "motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",
+    "residential", "living_street", "service", "unknown", "track",
+    "pedestrian", "footway", "cycleway", "path", "steps",
+]
+DRIVABLE = {"motorway", "trunk", "primary", "secondary", "tertiary",
+            "unclassified", "residential", "living_street", "service"}
+WALKABLE = {"pedestrian", "footway", "path", "steps", "living_street"}
+# Carriageway widths in metres for drawing; not a measured quantity.
+ROAD_WIDTH_M = {
+    "motorway": 22, "trunk": 18, "primary": 14, "secondary": 11, "tertiary": 9,
+    "unclassified": 7, "residential": 7, "living_street": 6, "service": 4.5,
+    "unknown": 5, "track": 3.5, "pedestrian": 6, "footway": 2.5, "cycleway": 2.5,
+    "path": 2, "steps": 2.5,
+}
+STREET_TREE_CLASSES = {"primary", "secondary", "tertiary"}
+
+COVER_CLASSES = ["tree cover", "shrubland", "grassland", "cropland", "built-up",
+                 "bare", "water", "wetland"]
+FLOOR_HEIGHT_M = 3.2
+DEPTH_STEP_M = 0.05  # one byte of depth covers 0 to 12.75 m
+# Drawn height of a tree without a tree_height value or OSM height tag; not a measured quantity.
+DEFAULT_TREE_HEIGHT_M = 6.0
+TREE_HEIGHT_RANGE_M = (3.0, 25.0)
+
+COAST_LEVEL_SUFFIX = ".limits.flood_coast.level_m"
+FEATURE_SUFFIXES = (".geojson", ".json")
+GRID_SUFFIXES = (".tif", ".tiff")
+
+
+# --- inputs ----------------------------------------------------------------
+
+@dataclass
+class Source:
+    """One input file and the receipt ids it came from."""
+
+    path: Path
+    receipt_ids: list[str]
+
+
+@dataclass
+class CoastLevel:
+    value_m: float
+    number_id: str  # e.g. "valencia.limits.flood_coast.level_m"
+    call_id: str
+
+
+@dataclass
+class CityInputs:
+    project: str
+    boundary_ref: str
+    bbox: list[float]  # west, south, east, north
+    buildings: Source  # export_features buildings GeoJSON (required)
+    roads: Source | None = None
+    waterways: Source | None = None
+    flood_grid: Source | None = None  # export_grid with flood_coast, flood_river, elevation bands
+    height_grid: Source | None = None  # building_height_100m grid
+    cover_grids: list[Source] = field(default_factory=list)  # 20 m land_cover+wildfire tiles, any order
+    tree_grid: Source | None = None  # optional grid with tree_height band (cover grid at 100 m)
+    trees: Source | None = None  # optional OSM natural=tree points GeoJSON (open data)
+    coast_level: CoastLevel | None = None
+
+
+class Frame:
+    """Local equirectangular frame: metres east and north of an origin."""
+
+    def __init__(self, lon0: float, lat0: float) -> None:
+        self.lon0, self.lat0 = lon0, lat0
+        self.mx = 111_320.0 * math.cos(math.radians(lat0))
+        self.my = 110_574.0
+
+    def xy(self, lon: float, lat: float) -> tuple[float, float]:
+        return (lon - self.lon0) * self.mx, (lat - self.lat0) * self.my
+
+    def as_dict(self) -> dict:
+        return {"lon": self.lon0, "lat": self.lat0,
+                "m_per_deg_lon": round(self.mx, 3), "m_per_deg_lat": self.my}
+
+
+def r1(v: float) -> float:
+    return round(v, 1)
+
+
+def raw_path(call_id: str) -> Path:
+    matches = sorted((REPO_ROOT / "data/raw").glob(f"{call_id}_*"))
+    if not matches:
+        raise FileNotFoundError(f"no export for call {call_id} in data/raw/")
+    return matches[0]
+
+
+def load_features(source: Source | None) -> list[dict]:
+    if source is None:
+        return []
+    return json.loads(Path(source.path).read_text(encoding="utf-8")).get("features") or []
+
+
+def stable_unit(key: str, salt: str = "") -> float:
+    """A deterministic number in [0, 1) from a key, for repeatable placement."""
+    digest = hashlib.blake2s(f"{salt}:{key}".encode(), digest_size=4).digest()
+    return int.from_bytes(digest, "little") / 2**32
+
+
+class Raster:
+    """One band of an export_grid GeoTIFF with lookups by lon/lat."""
+
+    def __init__(self, meta: dict, values: list[float]) -> None:
+        self.w, self.h = meta["width"], meta["height"]
+        self.west, self.north, self.step = meta["west"], meta["north"], meta["pixel_deg"]
+        self.values = values
+
+    def at(self, lon: float, lat: float) -> float:
+        c = int((lon - self.west) / self.step)
+        r = int((self.north - lat) / self.step)
+        if 0 <= c < self.w and 0 <= r < self.h:
+            v = self.values[r * self.w + c]
+            return 0.0 if math.isnan(v) else v
+        return 0.0
+
+    def covers(self, lon: float, lat: float) -> bool:
+        """True where the grid has a value: the toolkit leaves cells outside the boundary empty."""
+        c = int((lon - self.west) / self.step)
+        r = int((self.north - lat) / self.step)
+        return 0 <= c < self.w and 0 <= r < self.h and not math.isnan(self.values[r * self.w + c])
+
+
+def read_bands(source: Source) -> tuple[dict[str, list[float]], dict]:
+    names, bands, meta = read_grid(str(source.path))
+    return dict(zip(names, bands)), meta
+
+
+def band_raster(source: Source | None, band: str) -> Raster | None:
+    """The named band of a grid as a Raster, or None when the grid or the band is missing."""
+    if source is None:
+        return None
+    bands, meta = read_bands(source)
+    return Raster(meta, bands[band]) if band in bands else None
+
+
+def grid_extent(frame: Frame, meta: dict) -> list[float]:
+    west, north, step = meta["west"], meta["north"], meta["pixel_deg"]
+    x0, y1 = frame.xy(west, north)
+    x1, y0 = frame.xy(west + step * meta["width"], north - step * meta["height"])
+    return [r1(x0), r1(y0), r1(x1), r1(y1)]
+
+
+def b64(values: list[int]) -> str:
+    return base64.b64encode(bytes(values)).decode("ascii")
+
+
+def q_share(v: float) -> int:
+    return 0 if math.isnan(v) else max(0, min(255, round(v * 255)))
+
+
+def q_depth(v: float) -> int:
+    return 0 if math.isnan(v) or v <= 0 else max(1, min(255, round(v / DEPTH_STEP_M)))
+
+
+def receipts(*sources: Source | None) -> list[str]:
+    """Receipt ids of the given sources, in order, without repeats."""
+    out: list[str] = []
+    for source in sources:
+        for rid in source.receipt_ids if source else []:
+            if rid and rid not in out:
+                out.append(rid)
+    return out
+
+
+def register_number(number_id: str) -> dict:
+    register = json.loads((REPO_ROOT / "data/numbers.json").read_text(encoding="utf-8"))
+    for entry in register["numbers"]:
+        if entry["id"] == number_id:
+            return entry
+    raise KeyError(f"{number_id} is not in data/numbers.json")
+
+
+# --- buildings -------------------------------------------------------------
+
+def outer_rings(geometry: dict) -> list[list[list[float]]]:
+    if geometry["type"] == "Polygon":
+        return [geometry["coordinates"][0]]
+    if geometry["type"] == "MultiPolygon":
+        return [poly[0] for poly in geometry["coordinates"]]
+    return []
+
+
+def ring_area(ring: list[tuple[float, float]]) -> float:
+    return 0.5 * sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))
+
+
+def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
+    height_grid = band_raster(inputs.height_grid, "building_height_100m")
+    rows, footprints = [], []
+    counts = {"height_m": 0, "num_floors": 0, "building_height_100m": 0}
+    if height_grid is None:
+        counts["default"] = 0
+    for feature in load_features(inputs.buildings):
+        props = feature.get("properties") or {}
+        for ring in outer_rings(feature.get("geometry") or {"type": None}):
+            pts = [frame.xy(lon, lat) for lon, lat, *_ in ring]
+            if len(pts) > 1 and pts[0] == pts[-1]:
+                pts = pts[:-1]
+            pts = [(r1(x), r1(y)) for x, y in pts]
+            dedup = [p for i, p in enumerate(pts) if p != pts[i - 1]]
+            if len(dedup) < 3 or abs(ring_area(dedup)) < 4:
+                continue
+            if props.get("height_m"):
+                height, source = float(props["height_m"]), "height_m"
+            elif props.get("num_floors"):
+                height, source = props["num_floors"] * FLOOR_HEIGHT_M, "num_floors"
+            elif height_grid is not None:
+                lon = sum(p[0] for p in ring) / len(ring)
+                lat = sum(p[1] for p in ring) / len(ring)
+                height, source = max(height_grid.at(lon, lat), FLOOR_HEIGHT_M), "building_height_100m"
+            else:
+                height, source = FLOOR_HEIGHT_M, "default"
+            counts[source] += 1
+            flat = [c for p in dedup for c in p]
+            rows.append([r1(height)] + flat)
+            footprints.append(dedup)
+    note = ("Height is the export's height_m, else num_floors x floor_height_m, else the "
+            "building_height_100m grid cell at the footprint centre. Holes are not drawn.")
+    if height_grid is None:
+        note = ("Height is the export's height_m, else num_floors x floor_height_m, else one "
+                "floor_height_m (default): the import has no building_height_100m grid. "
+                "Holes are not drawn.")
+    out = {
+        "schema": SCHEMA,
+        "receipt_ids": receipts(inputs.buildings, inputs.height_grid if height_grid else None),
+        "height_sources": counts,
+        "floor_height_m": FLOOR_HEIGHT_M,
+        "note": note,
+        "count": len(rows),
+        "buildings": rows,
+    }
+    return out, footprints
+
+
+# --- roads -----------------------------------------------------------------
+
+def build_roads(frame: Frame, inputs: CityInputs) -> dict:
+    index = {name: i for i, name in enumerate(ROAD_CLASSES)}
+    rows = []
+    for feature in load_features(inputs.roads):
+        cls = (feature.get("properties") or {}).get("class") or "unknown"
+        geometry = feature.get("geometry") or {}
+        if cls not in index or geometry.get("type") != "LineString":
+            continue
+        pts = [frame.xy(lon, lat) for lon, lat, *_ in geometry["coordinates"]]
+        flat = [r1(c) for p in pts for c in p]
+        if len(flat) >= 4:
+            rows.append([index[cls]] + flat)
+    waterways = []
+    for feature in load_features(inputs.waterways):
+        geometry = feature.get("geometry") or {}
+        if geometry.get("type") != "LineString":
+            continue
+        pts = [frame.xy(lon, lat) for lon, lat, *_ in geometry["coordinates"]]
+        waterways.append([r1(c) for p in pts for c in p])
+    return {
+        "schema": SCHEMA,
+        "receipt_ids": receipts(inputs.roads, inputs.waterways),
+        "classes": [
+            {"name": name, "width_m": ROAD_WIDTH_M[name],
+             "drivable": name in DRIVABLE, "walkable": name in WALKABLE}
+            for name in ROAD_CLASSES
+        ],
+        "note": "width_m is a drawing width per class, not a measured carriageway width.",
+        "count": len(rows),
+        "roads": rows,
+        "waterways": waterways,
+    }
+
+
+# --- trees -----------------------------------------------------------------
+
+class FootprintIndex:
+    """Buckets building footprints on a coarse grid for point-in-building tests."""
+
+    def __init__(self, footprints: list, cell: float = 50.0) -> None:
+        self.cell = cell
+        self.buckets: dict[tuple[int, int], list] = {}
+        for ring in footprints:
+            xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+            box = (min(xs), min(ys), max(xs), max(ys))
+            for i in range(int(box[0] // cell), int(box[2] // cell) + 1):
+                for j in range(int(box[1] // cell), int(box[3] // cell) + 1):
+                    self.buckets.setdefault((i, j), []).append((box, ring))
+
+    def inside(self, x: float, y: float) -> bool:
+        for box, ring in self.buckets.get((int(x // self.cell), int(y // self.cell)), ()):
+            if not (box[0] <= x <= box[2] and box[1] <= y <= box[3]):
+                continue
+            hit = False
+            for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
+                if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+                    hit = not hit
+            if hit:
+                return True
+        return False
+
+
+def clamp_tree(h: float) -> float:
+    return r1(max(TREE_HEIGHT_RANGE_M[0], min(h, TREE_HEIGHT_RANGE_M[1])))
+
+
+def tag_height(props: dict) -> float | None:
+    """The OSM height tag of a tree in metres, if it parses as a number."""
+    tags = props.get("tags") if isinstance(props.get("tags"), dict) else {}
+    raw = props.get("height", tags.get("height"))
+    if isinstance(raw, (int, float)):
+        return float(raw) if raw > 0 else None
+    match = re.match(r"\s*([0-9]+(?:[.,][0-9]+)?)\s*(m|metres?|meters?)?\s*$", str(raw or ""))
+    return float(match.group(1).replace(",", ".")) if match else None
+
+
+def tree_points(features: list[dict]):
+    for feature in features:
+        geometry = feature.get("geometry") or {}
+        props = feature.get("properties") or {}
+        if geometry.get("type") == "Point":
+            yield geometry["coordinates"], props
+        elif geometry.get("type") == "MultiPoint":
+            for coords in geometry["coordinates"]:
+                yield coords, props
+
+
+def osm_trees(frame: Frame, inputs: CityInputs, index: FootprintIndex,
+              heights: Raster | None) -> dict:
+    west, south, east, north = inputs.bbox
+    rows: list[list[float]] = []
+    per_source = {"osm": 0}
+    for (lon, lat, *_), props in tree_points(load_features(inputs.trees)):
+        if not (west <= lon <= east and south <= lat <= north):
+            continue
+        if heights is not None and not heights.covers(lon, lat):
+            continue
+        x, y = frame.xy(lon, lat)
+        if index.inside(x, y):
+            continue
+        h = tag_height(props) or (heights.at(lon, lat) if heights else 0.0) or DEFAULT_TREE_HEIGHT_M
+        rows.append([round(x), round(y), clamp_tree(h)])
+        per_source["osm"] += 1
+    clip = ("inside the boundary (where the boundary-clipped tree_height grid has values)"
+            if heights is not None else "inside the project bbox")
+    return {
+        "schema": SCHEMA,
+        "receipt_ids": receipts(inputs.trees, inputs.tree_grid if heights else None),
+        "per_source": per_source,
+        "note": (f"osm trees are the OpenStreetMap natural=tree points {clip} and outside "
+                 "building footprints. Height is the point's OSM height tag, else the "
+                 f"tree_height grid cell, else a drawing default of {DEFAULT_TREE_HEIGHT_M} m, "
+                 f"limited to {TREE_HEIGHT_RANGE_M[0]} to {TREE_HEIGHT_RANGE_M[1]} m. "
+                 "No trees are synthesised."),
+        "count": len(rows),
+        "trees": rows,
+    }
+
+
+def build_trees(frame: Frame, inputs: CityInputs, footprints: list, roads: dict) -> dict:
+    heights = band_raster(inputs.tree_grid, "tree_height")
+    index = FootprintIndex(footprints)
+    if inputs.trees is not None:
+        return osm_trees(frame, inputs, index, heights)
+    rows: list[list[float]] = []
+    per_source = {"tree_cover": 0, "street": 0}
+    used: list[Source] = []
+
+    # Trees from the 20 m tree cover share inside the boundary: up to two per cell, in proportion.
+    for source in inputs.cover_grids:
+        bands, meta = read_bands(source)
+        share = bands.get("land_cover:tree cover")
+        if share is None:
+            continue
+        used.append(source)
+        key = source.receipt_ids[0] if source.receipt_ids else source.path.name
+        w, step = meta["width"], meta["pixel_deg"]
+        for k, s in enumerate(share):
+            if math.isnan(s) or s <= 0:
+                continue
+            r, c = divmod(k, w)
+            n = round(s * 2 + stable_unit(f"{key}:{k}", "n") - 0.5)
+            for t in range(n):
+                lon = meta["west"] + (c + stable_unit(f"{key}:{k}:{t}", "x")) * step
+                lat = meta["north"] - (r + stable_unit(f"{key}:{k}:{t}", "y")) * step
+                if heights is not None and not heights.covers(lon, lat):
+                    continue
+                x, y = frame.xy(lon, lat)
+                if index.inside(x, y):
+                    continue
+                h = (heights.at(lon, lat) if heights else 0.0) or DEFAULT_TREE_HEIGHT_M
+                rows.append([round(x), round(y), clamp_tree(h)])
+                per_source["tree_cover"] += 1
+
+    # Street trees along wide roads, for the look of the scene.
+    classes = roads["classes"]
+    for row in roads["roads"]:
+        cls = classes[row[0]]
+        if cls["name"] not in STREET_TREE_CLASSES:
+            continue
+        offset = cls["width_m"] / 2 + 2.0
+        pts = list(zip(row[1::2], row[2::2]))
+        carry = 0.0
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            seg = math.hypot(x1 - x0, y1 - y0)
+            if seg < 1e-6:
+                continue
+            ux, uy = (x1 - x0) / seg, (y1 - y0) / seg
+            d = carry
+            while d < seg:
+                for side in (-1, 1):
+                    x = x0 + ux * d - uy * offset * side
+                    y = y0 + uy * d + ux * offset * side
+                    if not index.inside(x, y):
+                        h = 7.0 + 4.0 * stable_unit(f"{x:.1f}:{y:.1f}", "h")
+                        rows.append([round(x), round(y), r1(h)])
+                        per_source["street"] += 1
+                d += 14.0
+            carry = d - seg
+    tree_grid = inputs.tree_grid if heights is not None and used else None
+    roads_used = inputs.roads if per_source["street"] else None
+    return {
+        "schema": SCHEMA,
+        "receipt_ids": receipts(*used, tree_grid, roads_used),
+        "per_source": per_source,
+        "note": ("tree_cover trees are placed in 20 m cells in proportion to the land_cover "
+                 "tree cover share (at most two per cell, only where the boundary-clipped cover grid has "
+                 "values), with the tree_height grid as height. street trees line "
+                 "primary, secondary and tertiary roads every 14 m for the look of the scene; "
+                 "they are not counted in any number."),
+        "count": len(rows),
+        "trees": rows,
+    }
+
+
+# --- grids -----------------------------------------------------------------
+
+def build_grids(frame: Frame, inputs: CityInputs) -> dict:
+    def grid(name, meta, values, unit, encoding, receipt_ids, note):
+        return {"key": name, "width": meta["width"], "height": meta["height"],
+                "extent": grid_extent(frame, meta), "unit": unit, "encoding": encoding,
+                "receipt_ids": receipt_ids, "note": note, "data": b64(values)}
+
+    # Ground cover and wildfire from the 20 m tiles, north first.
+    tiles = []
+    for source in inputs.cover_grids:
+        bands, meta = read_bands(source)
+        if all(f"land_cover:{name}" in bands for name in COVER_CLASSES):
+            tiles.append((bands, meta, source))
+    tiles.sort(key=lambda h: -h[1]["north"])
+    if tiles:
+        w = tiles[0][1]["width"]
+        tiles = [t for t in tiles if t[1]["width"] == w]
+    cover_part: list[dict] = []
+    fire_part: list[dict] = []
+    if tiles:
+        cover, water, fire = [], [], []
+        has_fire = all("wildfire:in_zone" in bands for bands, _, _ in tiles)
+        for bands, meta, _ in tiles:
+            shares = [bands[f"land_cover:{name}"] for name in COVER_CLASSES]
+            for k in range(meta["width"] * meta["height"]):
+                vals = [0.0 if math.isnan(s[k]) else s[k] for s in shares]
+                best = max(range(len(vals)), key=vals.__getitem__)
+                cover.append(best + 1 if vals[best] > 0 else 0)
+                water.append(q_share(vals[COVER_CLASSES.index("water")]))
+                if has_fire:
+                    fire.append(q_share(bands["wildfire:in_zone"][k]))
+        total_h = sum(m["height"] for _, m, _ in tiles)
+        cover_meta = dict(tiles[0][1], height=total_h)
+        wild = receipts(*(source for _, _, source in tiles))
+        cover_part = [
+            grid("cover", cover_meta, cover, "class", {"classes": ["none", *COVER_CLASSES]},
+                 wild, "Dominant land_cover class of each 20 m cell."),
+            grid("water", cover_meta, water, "share", {"scale": 1 / 255},
+                 wild, "land_cover water share of each 20 m cell."),
+        ]
+        if has_fire:
+            fire_part = [grid("wildfire", cover_meta, fire, "share", {"scale": 1 / 255},
+                              wild, "wildfire:in_zone share of each 20 m cell.")]
+
+    flood_part: list[dict] = []
+    if inputs.flood_grid is not None:
+        flood, fmeta = read_bands(inputs.flood_grid)
+        if "flood_river" in flood:
+            river = [q_depth(v) for v in flood["flood_river"]]
+            flood_part.append(
+                grid("flood_river", fmeta, river, "m", {"scale": DEPTH_STEP_M},
+                     receipts(inputs.flood_grid),
+                     "Mean depth of the 1-in-500-year river flood (flood_river band), 50 m cells."))
+        level = inputs.coast_level
+        if level is not None and "flood_coast" in flood and "elevation" in flood:
+            coast_level = level.value_m
+            coast = []
+            for share, elev in zip(flood["flood_coast"], flood["elevation"]):
+                if math.isnan(share) or share <= 0 or math.isnan(elev):
+                    coast.append(0)
+                else:
+                    coast.append(q_depth(max(coast_level - elev, DEPTH_STEP_M)))
+            flood_part.append(
+                grid("flood_coast", fmeta, coast, "m", {"scale": DEPTH_STEP_M},
+                     receipts(inputs.flood_grid) + [c for c in [level.call_id] if c],
+                     (f"Water depth drawn in the coastal flood zone: coastal flood level "
+                      f"{coast_level} m ({level.number_id}) minus the cell's mean elevation, at least "
+                      f"{DEPTH_STEP_M} m where the flood_coast zone share is above 0.")))
+
+    return {
+        "schema": SCHEMA,
+        "rows": "north to south, columns west to east",
+        "grids": cover_part + flood_part + fire_part,
+    }
+
+
+# --- parts -----------------------------------------------------------------
+
+def build_parts(inputs: CityInputs) -> dict[str, dict]:
+    """Return {"meta": ..., "buildings": ..., "roads": ..., "trees": ..., "grids": ...} as JSON-ready dicts."""
+    bbox = inputs.bbox
+    frame = Frame(round((bbox[0] + bbox[2]) / 2, 5), round((bbox[1] + bbox[3]) / 2, 5))
+
+    buildings, footprints = build_buildings(frame, inputs)
+    roads = build_roads(frame, inputs)
+    trees = build_trees(frame, inputs, footprints, roads)
+    grids = build_grids(frame, inputs)
+    x0, y0 = frame.xy(bbox[0], bbox[1])
+    x1, y1 = frame.xy(bbox[2], bbox[3])
+    parts = {"buildings": buildings, "roads": roads, "trees": trees, "grids": grids}
+    meta = {
+        "schema": SCHEMA,
+        "project": inputs.project,
+        "boundary_ref": inputs.boundary_ref,
+        "frame": {"kind": "local_equirectangular", "axes": "x east, y north, metres",
+                  "origin": frame.as_dict()},
+        "extent": [r1(x0), r1(y0), r1(x1), r1(y1)],
+        "parts": {
+            name: {"count": part.get("count", len(part.get("grids", []))),
+                   "receipt_ids": part["receipt_ids"] if "receipt_ids" in part
+                   else sorted({r for g in part["grids"] for r in g["receipt_ids"]})}
+            for name, part in parts.items()
+        },
+    }
+    return {"meta": meta, **parts}
+
+
+def _pick(result: Any, suffixes: tuple[str, ...]) -> Source | None:
+    """The first file of a step result with one of the suffixes, as a Source."""
+    if result is None:
+        return None
+    files = [Path(f) for f in (getattr(result, "files", None) or [])]
+    call_id = getattr(result, "call_id", None)
+    for f in files:
+        if f.suffix.lower() in suffixes:
+            return Source(f, [call_id] if call_id else [])
+    return None
+
+
+def inputs_from_import(project: str, boundary_ref: str, bbox: list[float],
+                       results: Mapping[str, Any], check_numbers: list[dict] | None,
+                       open_layers: Mapping[str, Source] | None) -> CityInputs:
+    """CityInputs from the step results of an import (keys of workflow/recipe.py).
+
+    ``results`` maps step keys to objects with ``.files`` and ``.call_id``;
+    ``check_numbers`` are the NumberEntry dicts of workflow/check.py; ``open_layers``
+    maps open-data layer keys (``osm.trees``) to Sources. Only the buildings export is
+    required: without it this raises ValueError.
+    """
+    buildings = _pick(results.get("features.buildings"), FEATURE_SUFFIXES)
+    if buildings is None:
+        raise ValueError(f"{project}: the import has no buildings export (features.buildings)")
+
+    def wildfire_number(key: str) -> int:
+        tail = key.rsplit(".", 1)[-1]
+        return int(tail) if tail.isdigit() else 0
+
+    wildfire_keys = sorted((k for k in results if k.startswith("grid.wildfire.")), key=wildfire_number)
+    cover_grids = [s for s in (_pick(results[k], GRID_SUFFIXES) for k in wildfire_keys) if s]
+
+    coast_level = None
+    for entry in check_numbers or []:
+        if str(entry.get("id", "")).endswith(COAST_LEVEL_SUFFIX) and entry.get("value") is not None:
+            try:
+                value = float(entry["value"])
+            except (TypeError, ValueError):
+                continue
+            coast_level = CoastLevel(value_m=value, number_id=entry["id"],
+                                     call_id=entry.get("call_id") or "")
+            break
+
+    layers = open_layers or {}
+    return CityInputs(
+        project=project,
+        boundary_ref=boundary_ref,
+        bbox=list(bbox),
+        buildings=buildings,
+        roads=_pick(results.get("features.roads"), FEATURE_SUFFIXES),
+        waterways=_pick(results.get("features.waterways"), FEATURE_SUFFIXES),
+        flood_grid=_pick(results.get("grid.flood"), GRID_SUFFIXES),
+        height_grid=_pick(results.get("grid.building_height"), GRID_SUFFIXES),
+        cover_grids=cover_grids,
+        tree_grid=_pick(results.get("grid.cover"), GRID_SUFFIXES),
+        trees=layers.get("osm.trees"),
+        coast_level=coast_level,
+    )
+
+
+def valencia_inputs(cfg: dict = VALENCIA) -> CityInputs:
+    """CityInputs for Valencia from the exports in data/raw/ and the number register."""
+    def src(call_id: str) -> Source:
+        return Source(raw_path(call_id), [call_id])
+
+    boundary = json.loads((REPO_ROOT / "data/boundary.geojson").read_text(encoding="utf-8"))
+    level = register_number(cfg["coast_level_number"])
+    return CityInputs(
+        project=cfg["project"],
+        boundary_ref=cfg["boundary_ref"],
+        bbox=boundary["features"][0]["properties"]["bbox_toolkit"],
+        buildings=src(cfg["buildings"]),
+        roads=src(cfg["roads"]),
+        waterways=src(cfg["waterways"]),
+        flood_grid=src(cfg["flood_grid"]),
+        height_grid=src(cfg["height_grid"]),
+        cover_grids=[src(c) for c in cfg["wildfire_grids"]],
+        tree_grid=src(cfg["cover_grid"]),
+        coast_level=CoastLevel(float(level["value"]), level["id"], level["call_id"]),
+    )
+
+
+def write_parts(parts: dict[str, dict], out_dir: Path) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, part in parts.items():
+        (out_dir / f"{name}.json").write_text(
+            json.dumps(part, separators=(",", ":")) + "\n", encoding="utf-8")
+    return out_dir
+
+
+def build(cfg: dict = VALENCIA) -> Path:
+    return write_parts(build_parts(valencia_inputs(cfg)), REPO_ROOT / "data/city" / cfg["project"])
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--project", default="valencia", choices=["valencia"])
+    parser.parse_args()
+    out = build(VALENCIA)
+    for path in sorted(out.iterdir()):
+        print(f"{path.relative_to(REPO_ROOT)}  {path.stat().st_size / 1e6:.2f} MB")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

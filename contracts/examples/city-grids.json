@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "rows": "north to south, columns west to east",
+  "grids": [
+    {
+      "key": "flood_river",
+      "width": 2,
+      "height": 2,
+      "extent": [
+        -6918.0,
+        -15938.5,
+        6909.6,
+        15946.5
+      ],
+      "unit": "m",
+      "encoding": {
+        "scale": 0.05
+      },
+      "receipt_ids": [
+        "b208de52e1b9ee72"
+      ],
+      "note": "Mean depth of the 1-in-500-year river flood (flood_river band), 50 m cells. (Example: 2 x 2 cells cut from the real grid shape.)",
+      "data": "AAwoAA=="
+    }
+  ]
+}

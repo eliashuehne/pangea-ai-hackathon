@@ -22,10 +22,9 @@ share above 0, in either grid. Cells are walked exactly (grid traversal), not
 sampled. Standard library only.
 
 Usage (standard library only):
-  python3 -I scripts/build_network.py [--districts plan/districts.geojson]
-  python3 -I scripts/build_network.py sites [--exact]
-  python3 -I scripts/build_network.py receipts <save_shapes or read_sites call_id> ...
-  (cd backend && uv run python -m twin_api.safe_network) works the same way.
+  (from backend/) uv run python -m twin_api.safe_network [--districts plan/districts.geojson]
+  (from backend/) uv run python -m twin_api.safe_network sites [--exact]
+  (from backend/) uv run python -m twin_api.safe_network receipts <save_shapes or read_sites call_id> ...
 """
 from __future__ import annotations
 
@@ -1002,7 +1001,7 @@ def load_receipts(path):
 
 CITY = "valencia"
 AREA = "network"
-COMMAND = "python3 -I scripts/build_network.py"
+COMMAND = "uv run python -m twin_api.safe_network (from backend/)"
 MODULE = "backend/twin_api/safe_network.py"
 
 
@@ -1601,7 +1600,7 @@ def cmd_build(ns):
                                 + plan_calls + [rel(dpath)]))
     meta = {
         "name": "The Living City, stage 1: shortest safe paths between the housing districts",
-        "generated_by": "python3 -I scripts/build_network.py --districts " + rel(dpath) + " (module backend/twin_api/safe_network.py)",
+        "generated_by": "uv run python -m twin_api.safe_network --districts " + rel(dpath) + " (from backend/)",
         "data_version": DATA_VERSION,
         "inputs": {
             "roads": {"file": str(ROADS.relative_to(ROOT)), "call_id": CALLS["roads"]},
@@ -1926,7 +1925,7 @@ def cmd_receipts(ns):
                 rec["verified"] = rec["geom"] is not None
             found[sid] = rec
     doc = {"note": "read_sites receipts for network/crossings.geojson and a sample of network/edges.geojson; "
-                   "written by scripts/build_network.py receipts <call_id> ...",
+                   "written by python -m twin_api.safe_network receipts <call_id> ...",
            "shapes": shapes, "sites": found}
     write_json(out / "receipts.json", doc, indent=1)
     edges = [v for k, v in found.items() if k.startswith("E")]
