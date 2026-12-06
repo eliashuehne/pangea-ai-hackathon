@@ -355,6 +355,23 @@ export function riverLevel(progress: number, n: number): number {
   return progress >= 1 ? n : k + smooth(Math.min(1, (seg - k) / RISE_SHARE));
 }
 
+/** The playback position at which riverLevel reaches `level` (0 to n): its inverse, for a recording that sets the level. */
+export function progressForLevel(level: number, n: number): number {
+  if (n <= 0 || level <= 0) return 0;
+  if (level >= n) return 1;
+  const k = Math.floor(level);
+  const f = level - k;
+  // smooth(x) = f, solved for x in [0, 1] by bisection
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const mid = (lo + hi) / 2;
+    if (smooth(mid) < f) lo = mid;
+    else hi = mid;
+  }
+  return (k + RISE_SHARE * ((lo + hi) / 2)) / n;
+}
+
 /** The stage of the river flood that a playback position shows (1-based), for a caption or a card. */
 export function stageAt(progress: number, stages: FloodStage[]): { index: number; of: number; label: string } | null {
   if (!stages.length || progress <= 0) return null;

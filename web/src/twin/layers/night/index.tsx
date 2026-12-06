@@ -10,8 +10,11 @@
 // fails; the substations layer (layers/substations/) follows the same flood level.
 //
 // For recordings: ?play=<seconds> holds the river flood at 0 until the page is ready (<body data-ready="1">),
-// then plays it from 0 to 1 over that many seconds on the store's clock. The surface finishes rising after
-// RISE_SHARE of that time (scene/Hazards.tsx). Example: ?time=night&on=river&substations=1&play=4.5&ui=0
+// waits PLAY_DELAY_S and then raises the surface over that many seconds on the store's clock, and it stands.
+// The level follows u³ (u = share of the time): the drawn water spreads where its depth passes the drawing
+// limit, which happens early in a linear rise, so the slow start spreads the water evenly over the time.
+// window.twin.shared.nightFlood(u) gives the playback position for a share u, for recorders that set every frame.
+// Example: ?look=model&time=night&substations=1&play=2&ui=0
 
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
@@ -19,7 +22,8 @@ import * as THREE from "three";
 import type { Grid } from "../../api";
 import { twin } from "../../core/store";
 import { shared } from "../../materials";
-import { floodStages, riverLevel } from "../../scene/Hazards";
+import { shared as exposed } from "../../core/expose";
+import { floodStages, progressForLevel, riverLevel } from "../../scene/Hazards";
 import type { LayerContext, LayerDef } from "../types";
 
 /** Same rule as the flood surface: a cell whose land cover is water above this share is standing water. */
@@ -35,13 +39,18 @@ function shareAt(g: Grid, x: number, y: number): number {
   return g.values[r * g.width + c] * (g.encoding.scale ?? 1);
 }
 
+/** Playback position of the river flood at the share u (0 to 1) of a ?play rise: level n·u³. */
+function floodAt(u: number, n: number): number {
+  return u >= 1 ? 1 : progressForLevel(n * u * u * u, n);
+}
+
 /** Seconds of the ?play parameter, or null. */
 function playSeconds(): number | null {
   if (typeof window === "undefined") return null;
   const v = new URLSearchParams(window.location.search).get("play");
   if (v === null) return null;
   const s = Number(v);
-  return Number.isFinite(s) && s > 0 ? s : 4.5;
+  return Number.isFinite(s) && s > 0 ? s : 2;
 }
 
 function Scene({ grids }: LayerContext) {
@@ -84,6 +93,10 @@ function Scene({ grids }: LayerContext) {
     };
   }, [stages, grids]);
 
+  useEffect(() => {
+    exposed.nightFlood = (u: number) => floodAt(Math.max(0, Math.min(1, u)), stages.length);
+  }, [stages]);
+
   // ?play: hold the flood until the page is ready, then play it on the store's clock.
   const play = useMemo(playSeconds, []);
   const start = useRef<number | null>(null);
@@ -96,7 +109,8 @@ function Scene({ grids }: LayerContext) {
     const s = twin.get();
     if (play !== null) {
       if (start.current === null && document.body.dataset.ready === "1") start.current = s.t + PLAY_DELAY_S;
-      const p = start.current === null ? 0 : Math.max(0, Math.min(1, (s.t - start.current) / play));
+      const u = start.current === null ? 0 : Math.max(0, Math.min(1, (s.t - start.current) / play));
+      const p = floodAt(u, stages.length);
       // The switch was set to a manual value above, so the store's clock leaves it alone; changing it in place
       // does not re-render, like the store's own playback.
       if (!done.current) s.progress.river = p;
