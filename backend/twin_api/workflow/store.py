@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 import unicodedata
 import uuid
@@ -26,6 +27,8 @@ from ..db import (
 )
 from ..history.commits import record_revision
 from ..pangeai.toolkit import ToolResult
+
+log = logging.getLogger(__name__)
 
 FEATURE_BATCH = 2000
 
@@ -178,6 +181,59 @@ def insert_feature_layer(connection: Connection, project_id: str, revision: int,
     return len(rows)
 
 
+def carry_forward(connection: Connection, project_id: str, from_revision: int,
+                  to_revision: int) -> dict[str, int]:
+    """Copy into ``to_revision`` every row of ``from_revision`` the new revision lacks.
+
+    Layers, numbers, assets and city parts carry over keyed by their identity; rows the
+    new revision wrote itself always win. Asset rows share the stored file (the storage
+    key is the file's SHA-256), so nothing is copied on disk. revision_comparisons do not
+    carry: a comparison belongs to the inputs of its own import. Returns row counts.
+    """
+    params = {"p": project_id, "old": from_revision, "new": to_revision}
+    counts: dict[str, int] = {}
+    # A layer the import produced itself wins whole: its old features do not follow it.
+    carried_layers = [r[0] for r in connection.execute(text(
+        "SELECT key FROM revision_layers WHERE project_id = :p AND revision = :old AND NOT EXISTS "
+        "(SELECT 1 FROM revision_layers t WHERE t.project_id = :p AND t.revision = :new "
+        "AND t.key = revision_layers.key)"
+    ), params)]
+    counts["layers"] = connection.execute(text(
+        "INSERT INTO revision_layers (project_id, revision, key, title, receipt_ids, feature_count) "
+        "SELECT project_id, :new, key, title, receipt_ids, feature_count FROM revision_layers "
+        "WHERE project_id = :p AND revision = :old AND key = ANY(:keys)"
+    ), {**params, "keys": carried_layers}).rowcount
+    counts["features"] = connection.execute(text(
+        "INSERT INTO features (project_id, revision, layer, seq, geom, properties) "
+        "SELECT project_id, :new, layer, seq, geom, properties FROM features "
+        "WHERE project_id = :p AND revision = :old AND layer = ANY(:keys)"
+    ), {**params, "keys": carried_layers}).rowcount
+    counts["numbers"] = connection.execute(text(
+        "INSERT INTO revision_numbers (project_id, revision, id, entry) "
+        "SELECT project_id, :new, id, entry FROM revision_numbers "
+        "WHERE project_id = :p AND revision = :old AND NOT EXISTS "
+        "(SELECT 1 FROM revision_numbers t WHERE t.project_id = :p AND t.revision = :new "
+        "AND t.id = revision_numbers.id)"
+    ), params).rowcount
+    counts["assets"] = connection.execute(text(
+        "INSERT INTO revision_assets (project_id, revision, key, kind, title, storage_key, "
+        "media_type, bytes, sha256, receipt_ids, meta) "
+        "SELECT project_id, :new, key, kind, title, storage_key, media_type, bytes, sha256, "
+        "receipt_ids, meta FROM revision_assets "
+        "WHERE project_id = :p AND revision = :old AND NOT EXISTS "
+        "(SELECT 1 FROM revision_assets t WHERE t.project_id = :p AND t.revision = :new "
+        "AND t.key = revision_assets.key)"
+    ), params).rowcount
+    counts["city_parts"] = connection.execute(text(
+        "INSERT INTO revision_city_parts (project_id, revision, part, body) "
+        "SELECT project_id, :new, part, body FROM revision_city_parts "
+        "WHERE project_id = :p AND revision = :old AND NOT EXISTS "
+        "(SELECT 1 FROM revision_city_parts t WHERE t.project_id = :p AND t.revision = :new "
+        "AND t.part = revision_city_parts.part)"
+    ), params).rowcount
+    return counts
+
+
 def publish_revision(
     engine: Engine,
     project_id: str,
@@ -198,6 +254,8 @@ def publish_revision(
     revision_assets rows without project and revision (twin_api.workflow.assets.collect).
     """
     with engine.begin() as connection:
+        previous = connection.scalar(
+            select(projects.c.current_revision).where(projects.c.id == project_id))
         number = connection.scalar(
             select(func.coalesce(func.max(revisions.c.revision), 0) + 1)
             .where(revisions.c.project_id == project_id)
@@ -241,6 +299,10 @@ def publish_revision(
                 {"project_id": project_id, "revision": number, "part": part, "body": body}
                 for part, body in city_parts.items()
             ])
+        if previous:
+            counts = carry_forward(connection, project_id, previous, number)
+            log.info("kept from revision %d: %s", previous,
+                     ", ".join(f"{v} {k}" for k, v in counts.items() if v) or "nothing")
         # The same transaction records the revision as a commit on the baseline branch.
         record_revision(connection, project_id, number)
         connection.execute(update(projects).where(projects.c.id == project_id).values(
