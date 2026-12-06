@@ -19,8 +19,9 @@ takes.json:
 
 - `use` is the stretch in scene seconds. The next take's stretch starts `dissolve_s` before this one ends;
   the dissolve runs over that overlap, so both pictures show the same scene second.
-- `hold_first_s`: the take's first scene frame is held this long before it plays, under the end of the take
-  before it (take 2: the camera stands from 6 to 7.6 s, and the network is gone from 7 s).
+- `hold_first_s`: the take's first scene frame is held this long before it plays (take 2: the camera stands
+  from 6 to 7.6 s). The dissolve into a take starts at its first scene second minus its hold and lasts
+  `dissolve_s` (per take or global); the stretch before it must end where the dissolve ends.
 - `lead_s`: seconds of lead at the head of the file. Without it the script measures it: the length of the
   still run at the head of the file, minus `still_after_from_s` (a camera that stands right after `from`).
 """
@@ -81,8 +82,11 @@ def main():
     last = "s0"
     for i in range(1, len(takes)):
         hold = takes[i].get("hold_first_s", 0)
-        offset = takes[i]["use"][0] - (hold if hold else 0)
-        dur = hold if hold else d
+        dur = takes[i].get("dissolve_s", d)
+        offset = takes[i]["use"][0] - hold
+        end_before = takes[i - 1]["use"][1]
+        if abs(offset + dur - end_before) > 1e-6:
+            sys.exit(f"take {i}: its stretch must end at {offset + dur:.3f} s (dissolve into take {i + 1}), not {end_before}")
         chains.append(f"[{last}][s{i}]xfade=transition=fade:duration={dur}:offset={offset:.4f}[x{i}]")
         last = f"x{i}"
     graph = ";".join(chains)
