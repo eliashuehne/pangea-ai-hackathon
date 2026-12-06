@@ -1,6 +1,7 @@
 // The project gallery's preview image. Draws nothing and has no switch.
 //
-// The first time a project's twin opens on its current revision without a city-center preview, this layer waits until the
+// The first time a project's twin opens on its current revision without a city-center preview, and again once per
+// deployed build (the stored thumbnail_build differs from GIT_SHA), so the preview follows the current look, this layer waits until the
 // scene is ready (<body data-ready="1">, set by Twin.tsx) and a few seconds more, copies one drawn frame of the
 // canvas right after it is rendered, crops it to 16:10 and sends it to PUT /api/v1/projects/{id}/thumbnail.
 // The API keeps it as the asset "thumbnail" of that revision; the gallery on / shows it. A link with query
@@ -8,6 +9,7 @@
 
 import { addAfterEffect, useThree } from "@react-three/fiber";
 import { useEffect } from "react";
+import { GIT_SHA } from "@/lib/buildInfo";
 import type { LayerContext, LayerDef } from "../types";
 
 const SETTLE_MS = 4000;
@@ -18,6 +20,7 @@ interface ProjectSummary {
   id: string;
   revision: number | null;
   thumbnail?: string | null;
+  thumbnail_build?: string | null;
 }
 
 async function revisionNeedingPreview(project: string, signal: AbortSignal): Promise<number | null> {
@@ -25,7 +28,9 @@ async function revisionNeedingPreview(project: string, signal: AbortSignal): Pro
   if (!response.ok) return null;
   const body = (await response.json()) as { projects: ProjectSummary[] };
   const found = body.projects.find((p) => p.id === project);
-  if (!found || found.revision == null || found.thumbnail?.includes("&view=city-center")) return null;
+  if (!found || found.revision == null) return null;
+  // A city-center preview from this build is current; anything else is recaptured.
+  if (found.thumbnail?.includes("&view=city-center") && (GIT_SHA === "dev" || found.thumbnail_build === GIT_SHA)) return null;
   return found.revision;
 }
 
@@ -82,7 +87,7 @@ function PreviewCapture({ project, target, previewPose, revision: renderedRevisi
           target.current.distanceTo(previewPose.target) > 1) return;
       const image = await encode(await grabFrame(gl.domElement));
       if (!image || abort.signal.aborted) return;
-      await fetch(`/api/v1/projects/${encodeURIComponent(project)}/thumbnail?view=city-center&revision=${revision}`, {
+      await fetch(`/api/v1/projects/${encodeURIComponent(project)}/thumbnail?view=city-center&revision=${revision}&build=${encodeURIComponent(GIT_SHA)}`, {
         method: "PUT",
         signal: abort.signal,
         headers: { "Content-Type": image.type },
