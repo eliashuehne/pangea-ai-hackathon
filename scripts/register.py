@@ -620,14 +620,25 @@ def matches(value, decimals: int, entry_value) -> bool:
     return same(round_half_up(entry_value, decimals), value)
 
 
+SKIP_PARTS = {".git", "node_modules", "vendor", "raw", "numbers.d", ".claude", ".venv"}
+
+
 def twin_ids() -> dict:
-    """Register ids quoted in the twin's source files."""
+    """Register ids quoted in the twin's code and in the repo's data files.
+
+    Data files are JSON and GeoJSON outside data/raw and data/numbers.d, for
+    example the field "numbers" in network/crossings.geojson that maps
+    feature fields to register ids.
+    """
     found: dict = {}
-    if not TWIN.is_dir():
-        return found
-    rx = re.compile(r"""['"`]((?:%s)\.[a-z0-9_.]+)['"`]""" % "|".join(CITIES))
-    for path in sorted(TWIN.rglob("*.js")):
-        if "vendor" in path.parts or "node_modules" in path.parts:
+    rx = re.compile(r"""['"`]((?:%s)\.[a-z0-9_]+(?:\.[a-z0-9_]+){2,4})['"`]""" % "|".join(CITIES))
+    paths = sorted(TWIN.rglob("*.js")) if TWIN.is_dir() else []
+    for pattern in ("*.json", "*.geojson"):
+        paths += sorted(ROOT.rglob(pattern))
+    for path in paths:
+        if SKIP_PARTS & set(path.relative_to(ROOT).parts) or path == REGISTER:
+            continue
+        if path.stat().st_size > 30_000_000:
             continue
         for m in rx.finditer(path.read_text(encoding="utf-8", errors="replace")):
             found.setdefault(m.group(1), rel(path))
