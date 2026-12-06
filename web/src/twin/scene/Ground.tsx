@@ -89,7 +89,14 @@ export function Ground({
   const packed = usePackedPhotos(mode === "photo" ? photos : []);
   const { material, coverTex } = useMemo(() => {
     const tex = coverTexture(cover);
-    const m = new THREE.MeshStandardMaterial({ roughness: 0.94, metalness: 0 });
+    const m = new THREE.MeshStandardMaterial({
+      roughness: 0.94,
+      metalness: 0,
+      // Push the ground slightly away so the sea (+12 cm) and road/overlay ribbons never Z-fight with it from afar.
+      polygonOffset: true,
+      polygonOffsetFactor: 8,
+      polygonOffsetUnits: 8,
+    });
     const extent = new THREE.Vector4(...worldExtent(cover));
     const used = mode === "photo" ? packed : [];
     const model = MODEL && mode === "map";
@@ -219,7 +226,7 @@ export function Ground({
 
   return (
     <mesh rotation-x={-Math.PI / 2} receiveShadow={shadows} material={material}>
-      <planeGeometry args={[WORLD, WORLD]} />
+      <planeGeometry args={[WORLD, WORLD, 32, 32]} />
     </mesh>
   );
 }
