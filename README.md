@@ -1,8 +1,8 @@
 <div align="center">
 
-# Valencia: The Living City
+# The Living City
 
-**Hazard-proof urban redesign, receipt-backed spatial analytics, and an interactive 3D digital twin.**
+**A plug-and-play urban planning platform for any city, from crisis simulation to a Utopia plan for a safer, more livable city.**
 
 [![Check and deploy](https://github.com/eliashuehne/pangea-ai-hackathon/actions/workflows/deploy.yml/badge.svg)](https://github.com/eliashuehne/pangea-ai-hackathon/actions/workflows/deploy.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -10,7 +10,7 @@
 ![React & Three.js](https://img.shields.io/badge/React_19-Three.js_R3F-111827?logo=react&logoColor=61DAFB)
 ![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS_17-4169E1?logo=postgresql&logoColor=white)
 
-[Live Valencia twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Play the jury flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin?autoplay=1) · [Local quickstart](#quickstart) · [Exposure by hazard](#today-and-with-the-plan) · [Verify five numbers](#five-numbers-to-check) · [Satellite finds](scripts/bonus/VERIFY.md)
+[Explore the city gallery](https://oracle-arm-vm.tailf637f4.ts.net/) · [Live Valencia twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Play the jury flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin?autoplay=1&jury=1) · [Local quickstart](#quickstart) · [Exposure by hazard](#today-and-with-the-plan) · [Verify five numbers](#five-numbers-to-check) · [Satellite finds](scripts/bonus/VERIFY.md)
 
 </div>
 
@@ -18,12 +18,24 @@
 
 Submission of **Elias Hühne**, **Peter Rohlfs**, and **Johannes Schwab** to PangeAI's *"Utopia vs the Earth"* challenge at the TUM.ai Summit Hackathon in San Francisco (December 2026). [Hackathon brief](https://show.pangeai.com/hackathon-brief/_v6-d8eb67d3/)
 
+## From crisis simulation to a more livable city
+
+The same pipeline builds a digital twin for a city selected by name and country. It imports the city boundary, hazard maps, population and buildings, then uses the available local data to compare planning choices inside that boundary. Valencia is the worked submission. The city gallery lets judges explore other imported cities.
+
+1. **Choose a city.** Open a ready city from the gallery. In a configured team workspace, choose **New project**, select a city and create the project to import its data.
+2. **Simulate a crisis.** In the 3D twin, switch on the available worst cases and compare **Today** with **Plan**. Click a verified figure to see the toolkit call behind it.
+3. **Explore Utopia.** In the twin menu, choose **Play utopia**. The planner uses the city’s stored revision to find safer housing with spare capacity, turn freed land into parks and identify sites for pocket parks. Its flight compares modeled livability and resilience before and after, including access to parks and services where data is available. The results list missing inputs and residents the draft could not rehouse.
+
+[City gallery](https://oracle-arm-vm.tailf637f4.ts.net/) · [San Francisco Utopia flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/san-francisco/twin?utopia=1) · [Utopia planner and scoring method](backend/twin_api/utopia/build.py)
+
+## Valencia submission
+
 The primary city is **Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary per `check_city` call `9924905561477caa`). Under the plan (v0f, `c473cfccb002d4f1`), 169,936 residents relocate within Valencia. The receiving cells are already built and clear of the counted worst-case zones. The plan houses all 860,025 residents inside the city. The cleared land becomes green space, flood retention parks, and wetlands, with a safe road network using existing safe segments and hardened crossings, all explorable in a multi-city 3D digital twin.
 
 > [!NOTE]
 > **How to check the proposal.** The [number register](data/numbers.json) records inputs and computation steps. A site's `verified` flag means a matching toolkit call checked that location. The [system comparison](#city-systems) identifies proposed sites that currently have grid evidence only.
 >
-> Start the Valencia flight above, or choose **Flight** in the twin. Its last scene switches on all worst cases. The [fixture quickstart](#quickstart) runs the submitted city locally.
+> The jury link plays Valencia in three minutes and finishes with all worst cases switched on. The **Flight** button plays the standard tour. The [fixture quickstart](#quickstart) runs the submitted city locally.
 
 ## Headline Outcomes
 
@@ -51,7 +63,7 @@ docker compose up --build -d --wait
 Open **[http://localhost:5173](http://localhost:5173)** (the Vite server proxies `/api` to FastAPI).
 
 - **Change port or enable Google Photorealistic 3D Tiles:** Copy [`.env.example`](.env.example) to `.env`. Set `WEB_PORT` if `5173` is busy, and optionally add a free Cesium ion token to `VITE_CESIUM_ION_TOKEN` to unlock the Photoreal 3D Tiles switch (without it, the switch stays hidden and the generated model city runs free with zero API keys).
-- **Fixture data source:** Run the Compose services on checked-in data at [localhost Valencia twin](http://localhost:5173/projects/valencia/twin):
+- **Fixture data source:** Use the checked-in fixtures to replay the submitted Valencia plan and its evidence. City import and Utopia generation use the full PostGIS setup above with a completed city revision. Open the fixture twin at [localhost Valencia twin](http://localhost:5173/projects/valencia/twin):
   ```sh
   TWIN_DATA_SOURCE=fixture docker compose up --build -d --wait
   ```

@@ -51,6 +51,8 @@ The page fires the window event `twin:tour` with `detail.type` `start`, `scene`,
 
 A list can set `rate`: it plays every scene, camera and layer playback that many times as fast as its seconds say, and the bar's clock shows real seconds. Valencia's flight (`tour.json`) plays at 1.25, so its 181 scene seconds take about 145 seconds. The film (`film.json`) has no rate and keeps its timings.
 
+The jury link `?autoplay=1&jury=1` plays the full city tour in three minutes. It adjusts the playback rate to the sum of the scene durations.
+
 ## A scene
 
 | Field | Meaning |
