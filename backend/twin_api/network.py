@@ -17,9 +17,8 @@ import json
 import math
 import sys
 from collections import Counter, defaultdict
-from pathlib import Path
 
-from .grid import COMPARED, num, read_grid
+from .grid import COMPARED, Grid, num
 
 THRESHOLDS = (0.0, 0.5)
 WALK_CLASSES = {"footway", "path", "steps", "cycleway", "pedestrian", "bridleway", "track"}
@@ -50,22 +49,102 @@ class UnionFind:
             self.parent[rb] = ra
 
 
+def metres(lon1, lat1, lon2, lat2):
+    """Distance in metres on a local flat projection at lat1."""
+    dx = (lon2 - lon1) * M_LON * math.cos(math.radians(lat1))
+    dy = (lat2 - lat1) * M_LAT
+    return math.hypot(dx, dy)
+
+
+def zone_max(grid: Grid, present) -> list:
+    """Largest counted zone share of every cell (0 where no band has data)."""
+    return [max(num(grid.bands[h][i]) for h in present) for i in range(grid.n)]
+
+
+def sample_road(coords, cell_of, zone, bands=None) -> dict:
+    """Sample one road line every STEP_M metres.
+
+    Returns the cells it touches (cells), the metres in a cell with any zone
+    share (len_any) and with at least CUT_SHARE (len_half), the largest share
+    along the line (zmax) and at its two ends (end_zone), the rounded vertex
+    keys of the graph, and for each named band in bands the metres where that
+    band reaches CUT_SHARE (band_m)."""
+    cells, len_any, len_half = set(), 0.0, 0.0
+    band_m = Counter()
+    for (lon1, lat1, *_), (lon2, lat2, *_) in zip(coords, coords[1:]):
+        dist = metres(lon1, lat1, lon2, lat2)
+        n = max(1, math.ceil(dist / STEP_M))
+        for k in range(n + 1):
+            c = cell_of(lon1 + (lon2 - lon1) * k / n, lat1 + (lat2 - lat1) * k / n)
+            if c is not None:
+                cells.add(c)
+                if k < n:
+                    len_any += dist / n if zone[c] > 0 else 0.0
+                    len_half += dist / n if zone[c] >= CUT_SHARE else 0.0
+                    for h, b in (bands or {}).items():
+                        if num(b[c]) >= CUT_SHARE:
+                            band_m[h] += dist / n
+    ends = [cell_of(*coords[0][:2]), cell_of(*coords[-1][:2])]
+    return {
+        "keys": [(round(lon, 7), round(lat, 7)) for lon, lat, *_ in coords],
+        "cells": cells,
+        "zmax": max((zone[c] for c in cells), default=0.0),
+        "end_zone": max((zone[c] for c in ends if c is not None), default=0.0),
+        "len_any": len_any,
+        "len_half": len_half,
+        "band_m": band_m,
+    }
+
+
+def is_cut(seg: dict, thr: float, rule: str) -> bool:
+    """Whether a sampled road is closed: it reaches the threshold share
+    (thr 0 means any share), and with rule "bridge" also an end lies in the
+    zone or more than BRIDGE_MAX_M run inside it."""
+    hit = (seg["zmax"] > 0) if thr == 0 else (seg["zmax"] >= thr)
+    if hit and rule == "bridge":
+        end_hit = (seg["end_zone"] > 0) if thr == 0 else (seg["end_zone"] >= thr)
+        inside_m = seg["len_any"] if thr == 0 else seg["len_half"]
+        hit = end_hit or inside_m > BRIDGE_MAX_M
+    return hit
+
+
+def connect(kept) -> tuple:
+    """Road parts of the kept roads: a UnionFind over vertex keys, and for each
+    touched cell the first vertex key of the first road that touches it."""
+    uf, cell_node = UnionFind(), {}
+    for seg in kept:
+        keys = seg["keys"]
+        for k in keys[1:]:
+            uf.union(keys[0], k)
+        for c in seg["cells"]:
+            cell_node.setdefault(c, keys[0])
+    return uf, cell_node
+
+
+def node_near(cell_node: dict, i: int, width: int, height: int):
+    """Vertex key of a road in cell i, else in the first neighbouring cell with one."""
+    node = cell_node.get(i)
+    if node is None:
+        y, x = divmod(i, width)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                j = (y + dy) * width + (x + dx)
+                if node is None and 0 <= y + dy < height and 0 <= x + dx < width:
+                    node = cell_node.get(j)
+    return node
+
+
 def main() -> int:
     grid_path, roads_path = sys.argv[1], sys.argv[2]
     out = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
-    names, bands, meta = read_grid(grid_path)
-    col = {n: i for i, n in enumerate(names)}
-    width, height = meta["width"], meta["height"]
-    px, west, north = meta["pixel_deg"], meta["west"], meta["north"]
-    present = [h for h in COMPARED if h in col]
-    pop, built = bands[col["population"]], bands[col["built_surface"]]
-    water = bands[col["wildfire:water"]] if "wildfire:water" in col else None
-    zone = [max(num(bands[col[h]][i]) for h in present) for i in range(width * height)]
+    g = Grid(grid_path)
+    width, height = g.w, g.h
+    px, west, north = g.px, g.west, g.north
+    present = [h for h in COMPARED if h in g.bands]
+    pop, built = g.band("population"), g.band("built_surface")
+    water = g.bands.get("wildfire:water")
+    zone = zone_max(g, present)
     inside = [not math.isnan(v) for v in pop]  # cells inside the boundary
-
-    def cell_of(lon, lat):
-        x, y = int((lon - west) / px), int((north - lat) / px)
-        return y * width + x if 0 <= x < width and 0 <= y < height else None
 
     def cell_ha(idx):
         lat = north - (idx // width + 0.5) * px
@@ -77,26 +156,9 @@ def main() -> int:
     # sample every segment once: cells touched, metres inside a zone, zone at both ends
     segs = []
     for f in roads:
-        coords = f["geometry"]["coordinates"]
-        cls = (f.get("properties") or {}).get("class")
-        cells, len_any, len_half = set(), 0.0, 0.0
-        for (lon1, lat1, *_), (lon2, lat2, *_) in zip(coords, coords[1:]):
-            dx = (lon2 - lon1) * M_LON * math.cos(math.radians(lat1))
-            dy = (lat2 - lat1) * M_LAT
-            dist = math.hypot(dx, dy)
-            n = max(1, math.ceil(dist / STEP_M))
-            for k in range(n + 1):
-                c = cell_of(lon1 + (lon2 - lon1) * k / n, lat1 + (lat2 - lat1) * k / n)
-                if c is not None:
-                    cells.add(c)
-                    if k < n:
-                        len_any += dist / n if zone[c] > 0 else 0.0
-                        len_half += dist / n if zone[c] >= CUT_SHARE else 0.0
-        ends = [cell_of(*coords[0][:2]), cell_of(*coords[-1][:2])]
-        end_zone = max((zone[c] for c in ends if c is not None), default=0.0)
-        keys = [(round(lon, 7), round(lat, 7)) for lon, lat, *_ in coords]
-        segs.append((cls, keys, cells, max((zone[c] for c in cells), default=0.0),
-                     end_zone, len_any, len_half))
+        seg = sample_road(f["geometry"]["coordinates"], g.cell_trunc, zone)
+        seg["cls"] = (f.get("properties") or {}).get("class")
+        segs.append(seg)
 
     safe_cells = [i for i in range(width * height)
                   if inside[i] and zone[i] == 0 and (water is None or num(water[i]) < 0.5)]
@@ -107,33 +169,13 @@ def main() -> int:
     variants = [(walk, thr, rule) for walk in (True, False) for thr in THRESHOLDS
                 for rule in ("cut", "bridge")]
     for walk, thr, rule in variants:
-            uf, cell_node, kept = UnionFind(), {}, 0
-            for cls, keys, cells, zmax, end_zone, len_any, len_half in segs:
-                if not walk and cls in WALK_CLASSES:
-                    continue
-                hit = (zmax > 0) if thr == 0 else (zmax >= thr)
-                if hit and rule == "bridge":
-                    end_hit = (end_zone > 0) if thr == 0 else (end_zone >= thr)
-                    inside_m = len_any if thr == 0 else len_half
-                    hit = end_hit or inside_m > BRIDGE_MAX_M
-                if hit:
-                    continue
-                kept += 1
-                for k in keys[1:]:
-                    uf.union(keys[0], k)
-                for c in cells:
-                    cell_node.setdefault(c, keys[0])
+            kept = [seg for seg in segs
+                    if (walk or seg["cls"] not in WALK_CLASSES) and not is_cut(seg, thr, rule)]
+            uf, cell_node = connect(kept)
             comp_pop, unassigned = defaultdict(float), 0.0
             comp_lon, comp_lat = defaultdict(float), defaultdict(float)
             for i, p in safe_pop.items():
-                node = cell_node.get(i)
-                if node is None:
-                    y, x = divmod(i, width)
-                    for dy in (-1, 0, 1):
-                        for dx in (-1, 0, 1):
-                            j = (y + dy) * width + (x + dx)
-                            if node is None and 0 <= y + dy < height and 0 <= x + dx < width:
-                                node = cell_node.get(j)
+                node = node_near(cell_node, i, width, height)
                 if node is None:
                     unassigned += p
                 else:
@@ -150,7 +192,7 @@ def main() -> int:
                         "lat": round(comp_lat[r] / comp_pop[r], 4)} for r in top]
             name = f"{'all_ways' if walk else 'without_paths'}_{rule}_at_{thr:g}"
             result["networks"][name] = {
-                "segments_kept": kept,
+                "segments_kept": len(kept),
                 "safe_residents": round(total),
                 "largest_part_residents": round(sizes[0]) if sizes else 0,
                 "largest_part_share": round(sizes[0] / total, 3) if sizes and total else None,

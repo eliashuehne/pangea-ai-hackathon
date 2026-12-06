@@ -69,4 +69,4 @@ Three things that are easy to lose in a port:
 
 ## What this scene has so far
 
-`layers/hazards/` with `river`, `coast` and `fire` (the scene's own flood and wildfire overlays; they still play with their own rise) and `layers/proposal/` (the scene's own districts and freed land, shown in the mode "plan"). The cars and people are still drawn in `Twin.tsx`, with their switch in the scene's panel.
+`layers/hazards/` with `river`, `coast`, `fire` and `heat` (the worst cases ported from the deck.gl twin, `scene/Hazards.tsx`) and `layers/plan/` (the plan ported from the deck.gl twin: freed land with planting, districts, green roofs and cards, played by the plan share). The cars and people and the planner are still drawn in `Twin.tsx`.

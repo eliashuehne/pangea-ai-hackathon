@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { toast } from "sonner";
 import { api } from "./client";
 import type { CityQuery, ProjectCreate, ProjectDetail, ProjectStatus } from "./types";
@@ -55,6 +56,22 @@ export function useNumbers(id: string, enabled: boolean) {
 
 export function useReceipts(id: string, enabled: boolean) {
   return useQuery({ queryKey: keys.receipts(id), queryFn: () => api.listReceipts(id), enabled });
+}
+
+// A status or revision change means the worker wrote new receipts, layers or
+// numbers. Runs wherever project data is shown: the setup page and the
+// viewer's project data panel.
+export function useProjectInvalidation(id: string, status: ProjectStatus | undefined, revision: number | null | undefined) {
+  const client = useQueryClient();
+  useEffect(() => {
+    if (!status) return;
+    void client.invalidateQueries({ queryKey: keys.receipts(id) });
+    void client.invalidateQueries({ queryKey: keys.layers(id) });
+    void client.invalidateQueries({ queryKey: keys.numbers(id) });
+    void client.invalidateQueries({ queryKey: keys.inventory(id) });
+    void client.invalidateQueries({ queryKey: keys.jobs(id) });
+    void client.invalidateQueries({ queryKey: keys.projects, exact: true });
+  }, [client, id, status, revision]);
 }
 
 function onError(title: string) {

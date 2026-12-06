@@ -21,6 +21,27 @@
       ],
       "note": "Mean depth of the 1-in-500-year river flood (flood_river band), 50 m cells. (Example: 2 x 2 cells cut from the real grid shape.)",
       "data": "AAwoAA=="
+    },
+    {
+      "key": "elevation",
+      "width": 2,
+      "height": 2,
+      "extent": [
+        -6918.0,
+        -15938.5,
+        6909.6,
+        15946.5
+      ],
+      "unit": "m",
+      "encoding": {
+        "scale": 0.5,
+        "offset": -20.0
+      },
+      "receipt_ids": [
+        "b208de52e1b9ee72"
+      ],
+      "note": "Mean elevation above sea level of each 50 m cell (elevation band of the flood export), in steps of 0.5 m from -20.0 m. Same cells as flood_river and flood_coast, so a flood surface is elevation plus depth. Cells outside the boundary read as the lowest step. (Example: 2 x 2 cells of the old town, 12 to 20.5 m.)",
+      "data": "QFFDSw=="
     }
   ]
 }

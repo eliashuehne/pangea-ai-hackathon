@@ -1033,6 +1033,30 @@
    "data_version": "2026-12-02b"
   },
   {
+   "id": "valencia.energy.substations.replaced_outside_zones.count",
+   "value": 6,
+   "unit": "substations",
+   "text": "Substations rebuilt outside every counted hazard zone.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/energy.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "02831327866b1b18",
+     "50389e0d4a570d75"
+    ],
+    "step": "count replacement substation sites (kind substation_new) whose read_sites receipt shows zone share 0 for every counted hazard",
+    "output": "systems/energy_meta.json",
+    "path": "register.substations_replaced_outside_zones_count"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
    "id": "valencia.energy.power_lines.count",
    "value": 117,
    "unit": "lines",
