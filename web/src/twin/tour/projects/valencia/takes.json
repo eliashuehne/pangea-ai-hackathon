@@ -1,0 +1,28 @@
+{
+  "note": "Scenes for recorded takes (scripts/record/night-takes.json), opened with ?tour=takes&shot=<id>. No captions. Zooms count for a window 1024 wide, like film.json. makeRoom is shot6 of film.json told more slowly: the flood stands and marks the homes, the two largest moves out of the river zone run one after the other, the homes on the freed land sink into park, then the water recedes.",
+  "reference_width_px": 1024,
+  "camera": {
+    "default": { "in": "cut" },
+    "scenes": {
+      "makeRoom": {
+        "keys": [{ "t": 13, "longitude": -0.3578, "latitude": 39.4606, "zoom": 12.98, "pitch": 46, "bearing": -14 }],
+        "start_speed": 0,
+        "end_speed": 0,
+        "tracks": { "river": [[0, 1], [9.5, 1], [12, 0]], "moves": [[0.5, 0], [8.5, 1]], "plan": [[4.5, 0], [11, 1]] }
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "makeRoom",
+      "title": "Make room: two moves out of the river zone, the freed land turns into park",
+      "duration_s": 13,
+      "view": { "longitude": -0.3575, "latitude": 39.4612, "zoom": 13.18, "pitch": 44, "bearing": -18 },
+      "set": { "mode": "plan", "all": false, "on": { "river": true, "moves": true } },
+      "moves": [
+        { "from": [-0.347061, 39.454113], "to": [-0.347232, 39.465436], "ctrl": [-0.345108, 39.459793], "radius_m": 104, "marks": 6, "hazard": "river" },
+        { "from": [-0.357116, 39.453329], "to": [-0.366588, 39.456964], "ctrl": [-0.361198, 39.456178], "radius_m": 125, "marks": 9, "hazard": "river" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2349 @@
+{
+ "intro": "Takes of the three.js twin recorded during the night of 6 December 2026 from a local build of main plus the open film PRs (#177, #185, #189, #200, #206, #207, #212, #213, #216, #217). Model city, no software, no traffic, 1920 x 1080, 60 frames per second, recorded frame by frame in true time.",
+ "anchors": {
+  "riverbed": [
+   -0.362,
+   39.452,
+   14.6,
+   58,
+   330
+  ],
+  "river-wide": [
+   -0.37,
+   39.46,
+   13.55,
+   52,
+   -15
+  ],
+  "coast": [
+   -0.33,
+   39.464,
+   13.5,
+   58,
+   30
+  ],
+  "oldtown": [
+   -0.3755,
+   39.4752,
+   15.6,
+   58,
+   -35
+  ],
+  "square-top": [
+   -0.3763,
+   39.4697,
+   16.9,
+   0,
+   20
+  ],
+  "square": [
+   -0.3763,
+   39.4697,
+   16.6,
+   52,
+   20
+  ],
+  "turia-a": [
+   -0.37,
+   39.479,
+   15.9,
+   70,
+   -100
+  ],
+  "turia-b": [
+   -0.362,
+   39.476,
+   15.9,
+   70,
+   -100
+  ],
+  "port": [
+   -0.33,
+   39.456,
+   14.4,
+   60,
+   -70
+  ],
+  "sea": [
+   -0.312,
+   39.456,
+   14.0,
+   64,
+   -80
+  ],
+  "city-top": [
+   -0.372,
+   39.469,
+   13.6,
+   0,
+   0
+  ],
+  "crane-low": [
+   -0.377,
+   39.4688,
+   17.0,
+   72,
+   20
+  ],
+  "crane-high": [
+   -0.372,
+   39.466,
+   13.7,
+   50,
+   15
+  ],
+  "night-south": [
+   -0.369,
+   39.447,
+   15.9,
+   64,
+   165
+  ],
+  "glow": [
+   -0.356,
+   39.466,
+   12.5,
+   35,
+   0
+  ],
+  "karachi": [
+   67.0143,
+   24.8492,
+   14.4,
+   45,
+   33
+  ]
+ },
+ "takes": [
+  {
+   "id": "a1-river-today",
+   "group": "Water, and how the city answers",
+   "title": "River flood rises in the old riverbed, today",
+   "what": "Still camera on the old Turia bed. The toolkit's 1-in-500 river flood rises over six seconds and the homes in the zone turn blue, then everything stands.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.362,
+      39.452,
+      14.6,
+      58,
+      330
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.362,
+      39.452,
+      14.6,
+      58,
+      330
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.362,
+      39.452,
+      14.72,
+      58.0,
+      333
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.362,
+      39.452,
+      14.72,
+      58.0,
+      333
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      8.5,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "riverbed, dry",
+   "out": "riverbed (pushed in), flooded today",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a2-river-plan",
+   "group": "Water, and how the city answers",
+   "title": "The same flood after the plan",
+   "what": "Same camera and timing as a1. The plan has moved the homes out of the zone and the freed land is park, so the same flood reaches no home. Cut or dissolve against a1.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.362,
+      39.452,
+      14.6,
+      58,
+      330
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.362,
+      39.452,
+      14.6,
+      58,
+      330
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.362,
+      39.452,
+      14.72,
+      58.0,
+      333
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.362,
+      39.452,
+      14.72,
+      58.0,
+      333
+     ]
+    }
+   ],
+   "start": {
+    "mode": "plan",
+    "on": {
+     "river": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      8.5,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "riverbed after the plan, dry",
+   "out": "riverbed (pushed in) after the plan, flooded",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a3-make-room",
+   "group": "Water, and how the city answers",
+   "kind": "tour",
+   "list": "takes",
+   "scene": "makeRoom",
+   "lead_s": 2.5,
+   "duration_s": 18.5,
+   "title": "Make room: residents move out, homes give way to park",
+   "what": "The flood stands and marks the homes. Two moves of residents leave the zone as circles and dots, the homes on the freed land sink, the land turns into park and the water recedes. The camera pulls back slowly.",
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "make-room view, flooded today",
+   "out": "make-room view (pulled back), after the plan, dry",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a6-wide-today-to-plan",
+   "group": "Water, and how the city answers",
+   "title": "The whole river zone: today, then the plan",
+   "what": "Wide view of the river zone with the flood standing. After three seconds the plan takes over: homes in the zone sink, the freed land turns green, the flood stays.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 3,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true
+    }
+   },
+   "steps": [
+    {
+     "t": 3.5,
+     "set": {
+      "mode": "plan"
+     }
+    }
+   ],
+   "tracks": {
+    "plan": [
+     [
+      3.5,
+      0
+     ],
+     [
+      11.5,
+      1
+     ]
+    ]
+   },
+   "duration_s": 18,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "river-wide, flooded today",
+   "out": "river-wide (drifted), flooded after the plan",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a4-river-wide-today",
+   "group": "Water, and how the city answers",
+   "title": "River flood across the city, today",
+   "what": "Wide view. The river flood spreads through the city along the old bed and the homes in the zone turn blue.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      9,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "river-wide, dry",
+   "out": "river-wide (drifted), flooded today",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a5-river-wide-plan",
+   "group": "Water, and how the city answers",
+   "title": "River flood across the city, after the plan",
+   "what": "Same camera and timing as a4, after the plan: the flood spreads over park instead of homes.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    }
+   ],
+   "start": {
+    "mode": "plan",
+    "on": {
+     "river": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      9,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "river-wide after the plan, dry",
+   "out": "river-wide (drifted) after the plan, flooded",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a7-coast-today",
+   "group": "Water, and how the city answers",
+   "title": "Coastal flood comes in from the sea, today",
+   "what": "The coast and the port. The 1-in-1000 coastal flood on the sea level of 2100 comes in from the sea as a hatched zone without depth.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.33,
+      39.464,
+      13.58,
+      58.0,
+      27
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.33,
+      39.464,
+      13.58,
+      58.0,
+      27
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "coast": true
+    }
+   },
+   "tracks": {
+    "coast": [
+     [
+      2.5,
+      0
+     ],
+     [
+      9,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "coast, dry",
+   "out": "coast (drifted), flooded today",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a8-coast-plan",
+   "group": "Water, and how the city answers",
+   "title": "Coastal flood after the plan",
+   "what": "Same camera and timing as a7, after the plan.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.33,
+      39.464,
+      13.58,
+      58.0,
+      27
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.33,
+      39.464,
+      13.58,
+      58.0,
+      27
+     ]
+    }
+   ],
+   "start": {
+    "mode": "plan",
+    "on": {
+     "coast": true
+    }
+   },
+   "tracks": {
+    "coast": [
+     [
+      2.5,
+      0
+     ],
+     [
+      9,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "coast after the plan, dry",
+   "out": "coast (drifted) after the plan, flooded",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "b1-night-flood-today",
+   "group": "Water plus one more factor",
+   "time": "night",
+   "params": {
+    "substations": "1"
+   },
+   "night_flood": true,
+   "title": "Night: the flood rises and the lights go out",
+   "what": "The south of the city at night. As the river flood spreads, the window lights of flooded homes go out and the substations in the zone go dark. Light here is a picture of the flood, not a model of the grid.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.369,
+      39.447,
+      15.9,
+      64,
+      165
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.369,
+      39.447,
+      15.9,
+      64,
+      165
+     ]
+    },
+    {
+     "t": 12,
+     "view": [
+      -0.369,
+      39.447,
+      16.0,
+      64.0,
+      162
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.369,
+      39.447,
+      16.0,
+      64.0,
+      162
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true,
+     "substations": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      10,
+      1
+     ]
+    ]
+   },
+   "ease": {
+    "river": "linear"
+   },
+   "duration_s": 15,
+   "in": "south at night, dry",
+   "out": "south at night (pushed in), flooded today, lights out",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "b2-night-flood-plan",
+   "group": "Water plus one more factor",
+   "time": "night",
+   "params": {
+    "substations": "1"
+   },
+   "night_flood": true,
+   "title": "Night after the plan: the same flood, the lights stay on",
+   "what": "Same camera and timing as b1. Homes and substations have moved out of the zone, so the flood switches off no light; the replacement substations stand on safe ground.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.369,
+      39.447,
+      15.9,
+      64,
+      165
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.369,
+      39.447,
+      15.9,
+      64,
+      165
+     ]
+    },
+    {
+     "t": 12,
+     "view": [
+      -0.369,
+      39.447,
+      16.0,
+      64.0,
+      162
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.369,
+      39.447,
+      16.0,
+      64.0,
+      162
+     ]
+    }
+   ],
+   "start": {
+    "mode": "plan",
+    "on": {
+     "river": true,
+     "substations": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      10,
+      1
+     ]
+    ]
+   },
+   "ease": {
+    "river": "linear"
+   },
+   "duration_s": 15,
+   "in": "south at night after the plan, dry",
+   "out": "south at night (pushed in) after the plan, flooded, lights on",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "b3-network-flood",
+   "group": "Water plus one more factor",
+   "title": "The grown network meets the flood",
+   "what": "The grown street network stands over the city. The river flood rises, the network's tubes inside the zone die and the network regrows around it, still connected over a few crossings.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.37,
+      39.46,
+      13.61,
+      52.0,
+      -12
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.37,
+      39.46,
+      13.61,
+      52.0,
+      -12
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "growth": true,
+     "growth_strike": true,
+     "river": true
+    }
+   },
+   "tracks": {
+    "growth": [
+     [
+      0,
+      1
+     ]
+    ],
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      7,
+      1
+     ]
+    ],
+    "growth_strike": [
+     [
+      7.5,
+      0
+     ],
+     [
+      15,
+      1
+     ]
+    ]
+   },
+   "ease": {
+    "growth_strike": "linear"
+   },
+   "duration_s": 18,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "river-wide with the network, dry",
+   "out": "river-wide (drifted), flooded, network regrown",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "b4-two-waters-today",
+   "group": "Water plus one more factor",
+   "title": "Two waters: river flood, then coastal flood",
+   "what": "The river flood rises first, then the coastal flood comes in from the sea. Homes in either zone turn their zone's hue.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 12,
+     "view": [
+      -0.33,
+      39.464,
+      13.56,
+      58.0,
+      27
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.33,
+      39.464,
+      13.56,
+      58.0,
+      27
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true,
+     "coast": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      7.5,
+      1
+     ]
+    ],
+    "coast": [
+     [
+      7,
+      0
+     ],
+     [
+      12,
+      1
+     ]
+    ]
+   },
+   "duration_s": 15,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "coast, dry",
+   "out": "coast (drifted), both floods today",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "b5-two-waters-plan",
+   "group": "Water plus one more factor",
+   "title": "Two waters after the plan",
+   "what": "Same camera and timing as b4, after the plan.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 12,
+     "view": [
+      -0.33,
+      39.464,
+      13.56,
+      58.0,
+      27
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.33,
+      39.464,
+      13.56,
+      58.0,
+      27
+     ]
+    }
+   ],
+   "start": {
+    "mode": "plan",
+    "on": {
+     "river": true,
+     "coast": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      7.5,
+      1
+     ]
+    ],
+    "coast": [
+     [
+      7,
+      0
+     ],
+     [
+      12,
+      1
+     ]
+    ]
+   },
+   "duration_s": 15,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "coast after the plan, dry",
+   "out": "coast (drifted) after the plan, both floods",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "b6-waters-then-plan",
+   "group": "Water plus one more factor",
+   "title": "Both waters over the city, then the plan",
+   "what": "Wide view. River flood, then coastal flood; when both stand, the plan takes over and the homes in both zones give way to park.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.372,
+      39.466,
+      13.7,
+      50,
+      15
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.372,
+      39.466,
+      13.7,
+      50,
+      15
+     ]
+    },
+    {
+     "t": 17,
+     "view": [
+      -0.372,
+      39.466,
+      13.76,
+      50.0,
+      19
+     ]
+    },
+    {
+     "t": 20,
+     "view": [
+      -0.372,
+      39.466,
+      13.76,
+      50.0,
+      19
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true,
+     "coast": true
+    }
+   },
+   "steps": [
+    {
+     "t": 10.5,
+     "set": {
+      "mode": "plan"
+     }
+    }
+   ],
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      6.5,
+      1
+     ]
+    ],
+    "coast": [
+     [
+      5.5,
+      0
+     ],
+     [
+      9.5,
+      1
+     ]
+    ],
+    "plan": [
+     [
+      10.5,
+      0
+     ],
+     [
+      16,
+      1
+     ]
+    ]
+   },
+   "duration_s": 20,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "city, dry",
+   "out": "city (drifted), both floods after the plan",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "c1-golden-arrival",
+   "group": "The city: 3D, light and calm",
+   "time": "golden",
+   "title": "Golden hour: from the port to the old town",
+   "what": "One long soft move at golden hour with long shadows: from the port over the City of Arts and Sciences along the Turia garden to the old town. No layers.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.456,
+      14.4,
+      60,
+      -70
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.456,
+      14.4,
+      60,
+      -70
+     ]
+    },
+    {
+     "t": 19,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.4,
+      60,
+      -50
+     ]
+    },
+    {
+     "t": 22,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.4,
+      60,
+      -50
+     ]
+    }
+   ],
+   "duration_s": 22,
+   "in": "port at golden hour",
+   "out": "old town at golden hour",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c6a-square-day",
+   "group": "The city: 3D, light and calm",
+   "title": "Time lapse over Pla\u00e7a de l'Ajuntament, day",
+   "what": "Locked camera straight down on the square. The sun crosses the sky and the shadows of the blocks sweep over the square and the streets.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.9,
+      0,
+      20
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.9,
+      0,
+      20
+     ]
+    }
+   ],
+   "sun": [
+    [
+     0,
+     18,
+     100
+    ],
+    [
+     9,
+     42,
+     175
+    ],
+    [
+     18,
+     20,
+     250
+    ]
+   ],
+   "duration_s": 18,
+   "in": "square from above",
+   "out": "square from above",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "c6b-square-golden",
+   "group": "The city: 3D, light and calm",
+   "time": "golden",
+   "title": "Time lapse over the square, golden hour",
+   "what": "Same locked camera at golden hour. The sun sinks and the shadows grow long across the square.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.9,
+      0,
+      20
+     ]
+    },
+    {
+     "t": 16,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.9,
+      0,
+      20
+     ]
+    }
+   ],
+   "sun": [
+    [
+     0,
+     20,
+     238
+    ],
+    [
+     16,
+     4,
+     266
+    ]
+   ],
+   "duration_s": 16,
+   "in": "square from above",
+   "out": "square from above",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c6c-square-night",
+   "group": "The city: 3D, light and calm",
+   "time": "night",
+   "title": "The square at night",
+   "what": "Same locked camera at night, window lights on. Dissolve from c6b for the end of the time lapse.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.9,
+      0,
+      20
+     ]
+    },
+    {
+     "t": 12,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.9,
+      0,
+      20
+     ]
+    }
+   ],
+   "duration_s": 12,
+   "in": "square from above",
+   "out": "square from above",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "d1-glow-growth-night",
+   "group": "Mycelium",
+   "time": "night",
+   "params": {
+    "growth_glow": "1"
+   },
+   "title": "The network grows, glowing at night (slow)",
+   "what": "Night, surroundings dark, the network of the growth model grows slowly from the homes along the safe streets and glows yellow. About twice as slow as the current film beat.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.356,
+      39.466,
+      12.5,
+      35,
+      0
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.356,
+      39.466,
+      12.5,
+      35,
+      0
+     ]
+    },
+    {
+     "t": 17,
+     "view": [
+      -0.356,
+      39.466,
+      12.65,
+      35.0,
+      2
+     ]
+    },
+    {
+     "t": 20,
+     "view": [
+      -0.356,
+      39.466,
+      12.65,
+      35.0,
+      2
+     ]
+    }
+   ],
+   "start": {
+    "on": {
+     "growth": true
+    }
+   },
+   "tracks": {
+    "growth": [
+     [
+      2.5,
+      0
+     ],
+     [
+      17,
+      1
+     ]
+    ]
+   },
+   "ease": {
+    "growth": "linear"
+   },
+   "duration_s": 20,
+   "in": "city at night, dark",
+   "out": "city at night (pushed in), network grown",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c3-oldtown-orbit",
+   "group": "The city: 3D, light and calm",
+   "time": "golden",
+   "title": "Slow orbit over the old town",
+   "what": "Golden hour, the camera circles slowly over the old town with its terracotta roofs, the cathedral and the green ring of the Turia garden.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.6,
+      58,
+      -35
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.6,
+      58,
+      -35
+     ]
+    },
+    {
+     "t": 17,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.7,
+      58.0,
+      10
+     ]
+    },
+    {
+     "t": 20,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.7,
+      58.0,
+      10
+     ]
+    }
+   ],
+   "duration_s": 20,
+   "in": "old town",
+   "out": "old town, turned 45 degrees",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c2-turia-glide",
+   "group": "The city: 3D, light and calm",
+   "time": "golden",
+   "title": "Low glide along the Turia garden",
+   "what": "Low camera gliding sideways along the Turia garden: the blocks in front pass faster than the city behind, so the depth reads.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.37,
+      39.479,
+      15.9,
+      70,
+      -100
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.37,
+      39.479,
+      15.9,
+      70,
+      -100
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.362,
+      39.476,
+      15.9,
+      70,
+      -100
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.362,
+      39.476,
+      15.9,
+      70,
+      -100
+     ]
+    }
+   ],
+   "duration_s": 18,
+   "in": "Turia garden west",
+   "out": "Turia garden east",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c4-tilt-reveal",
+   "group": "The city: 3D, light and calm",
+   "title": "From the map to the 3D city",
+   "what": "Straight down over the old town like a map; the camera tilts slowly to an oblique view and the city stands up.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.3,
+      0,
+      -20
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.3,
+      0,
+      -20
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.05,
+      60,
+      -20
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.05,
+      60,
+      -20
+     ]
+    }
+   ],
+   "duration_s": 18,
+   "in": "old town from above",
+   "out": "old town oblique",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "c5-crane-rise",
+   "group": "The city: 3D, light and calm",
+   "time": "golden",
+   "title": "Rising from the street to the whole city",
+   "what": "Starts low over the square between the blocks and rises slowly to a view of the whole city at golden hour.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.377,
+      39.4688,
+      17.0,
+      72,
+      20
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.377,
+      39.4688,
+      17.0,
+      72,
+      20
+     ]
+    },
+    {
+     "t": 17,
+     "view": [
+      -0.372,
+      39.466,
+      13.7,
+      50,
+      15
+     ]
+    },
+    {
+     "t": 20,
+     "view": [
+      -0.372,
+      39.466,
+      13.7,
+      50,
+      15
+     ]
+    }
+   ],
+   "duration_s": 20,
+   "in": "square, low",
+   "out": "city, high",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "e1-karachi-water",
+   "group": "Karachi",
+   "project": "karachi",
+   "params": {
+    "place": "4"
+   },
+   "title": "Karachi: river flood, then coastal flood",
+   "what": "The 8 by 8 km window over the old city, Lyari and the port in the model look. The river flood rises, then the coastal flood comes in.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      67.0143,
+      24.8492,
+      14.4,
+      45,
+      33
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      67.0143,
+      24.8492,
+      14.4,
+      45,
+      33
+     ]
+    },
+    {
+     "t": 13,
+     "view": [
+      67.0143,
+      24.8492,
+      14.5,
+      45.0,
+      38
+     ]
+    },
+    {
+     "t": 16,
+     "view": [
+      67.0143,
+      24.8492,
+      14.5,
+      45.0,
+      38
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true,
+     "coast": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      7.5,
+      1
+     ]
+    ],
+    "coast": [
+     [
+      7,
+      0
+     ],
+     [
+      12,
+      1
+     ]
+    ]
+   },
+   "duration_s": 16,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "Karachi, dry",
+   "out": "Karachi (drifted), both floods today",
+   "kind": "score",
+   "time": "day"
+  },
+  {
+   "id": "c7a-square-oblique-day",
+   "group": "The city: 3D, light and calm",
+   "title": "Time lapse over the square, oblique, day",
+   "what": "The square from an oblique angle with the sun crossing; facades light up and go into shade.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.6,
+      52,
+      20
+     ]
+    },
+    {
+     "t": 16,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.6,
+      52,
+      20
+     ]
+    }
+   ],
+   "sun": [
+    [
+     0,
+     18,
+     100
+    ],
+    [
+     8,
+     42,
+     175
+    ],
+    [
+     16,
+     20,
+     250
+    ]
+   ],
+   "duration_s": 16,
+   "in": "square oblique",
+   "out": "square oblique",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "c7b-square-oblique-golden",
+   "group": "The city: 3D, light and calm",
+   "time": "golden",
+   "title": "Time lapse over the square, oblique, golden hour",
+   "what": "Same camera at golden hour, the sun sinks.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.6,
+      52,
+      20
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.6,
+      52,
+      20
+     ]
+    }
+   ],
+   "sun": [
+    [
+     0,
+     20,
+     238
+    ],
+    [
+     14,
+     4,
+     266
+    ]
+   ],
+   "duration_s": 14,
+   "in": "square oblique",
+   "out": "square oblique",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c7c-square-oblique-night",
+   "group": "The city: 3D, light and calm",
+   "time": "night",
+   "title": "The square at night, oblique",
+   "what": "Same camera at night with window lights.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.6,
+      52,
+      20
+     ]
+    },
+    {
+     "t": 10,
+     "view": [
+      -0.3763,
+      39.4697,
+      16.6,
+      52,
+      20
+     ]
+    }
+   ],
+   "duration_s": 10,
+   "in": "square oblique",
+   "out": "square oblique",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c8-night-oldtown",
+   "group": "The city: 3D, light and calm",
+   "time": "night",
+   "title": "The old town at night",
+   "what": "Slow drift over the old town at night with window lights.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.6,
+      58,
+      -35
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.6,
+      58,
+      -35
+     ]
+    },
+    {
+     "t": 13,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.68,
+      58.0,
+      -15
+     ]
+    },
+    {
+     "t": 16,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.68,
+      58.0,
+      -15
+     ]
+    }
+   ],
+   "duration_s": 16,
+   "in": "old town at night",
+   "out": "old town at night, turned",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c9-port-drift",
+   "group": "The city: 3D, light and calm",
+   "time": "golden",
+   "title": "The port and the beach at golden hour",
+   "what": "Slow drift over the port, the marina and the beach.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.456,
+      14.4,
+      60,
+      -70
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.456,
+      14.4,
+      60,
+      -70
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.33,
+      39.456,
+      14.55,
+      60.0,
+      -55
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.33,
+      39.456,
+      14.55,
+      60.0,
+      -55
+     ]
+    }
+   ],
+   "duration_s": 18,
+   "in": "port",
+   "out": "port, turned",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c10-sea-approach",
+   "group": "The city: 3D, light and calm",
+   "time": "golden",
+   "title": "Arriving from the sea",
+   "what": "From over the sea towards the port and the city at golden hour.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.312,
+      39.456,
+      14.0,
+      64,
+      -80
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.312,
+      39.456,
+      14.0,
+      64,
+      -80
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.33,
+      39.456,
+      14.4,
+      60,
+      -70
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.33,
+      39.456,
+      14.4,
+      60,
+      -70
+     ]
+    }
+   ],
+   "duration_s": 18,
+   "in": "sea",
+   "out": "port at golden hour (same as c1 start)",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "c11-city-top-glide",
+   "group": "The city: 3D, light and calm",
+   "title": "The city from above like a map",
+   "what": "Straight down over the whole city, a slow glide and turn: streets, blocks, the green ring and the riverbed as a calm pattern.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.372,
+      39.469,
+      13.6,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.372,
+      39.469,
+      13.6,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 13,
+     "view": [
+      -0.365,
+      39.469,
+      13.75,
+      0.0,
+      8
+     ]
+    },
+    {
+     "t": 16,
+     "view": [
+      -0.365,
+      39.469,
+      13.75,
+      0.0,
+      8
+     ]
+    }
+   ],
+   "duration_s": 16,
+   "in": "city from above",
+   "out": "city from above, turned",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "d2-growth-golden",
+   "group": "Mycelium",
+   "time": "golden",
+   "title": "The network grows at golden hour",
+   "what": "Same as d1 by golden hour, without the glow: the network in its E1 hue with a white casing.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.356,
+      39.466,
+      12.5,
+      35,
+      0
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.356,
+      39.466,
+      12.5,
+      35,
+      0
+     ]
+    },
+    {
+     "t": 17,
+     "view": [
+      -0.356,
+      39.466,
+      12.65,
+      35.0,
+      2
+     ]
+    },
+    {
+     "t": 20,
+     "view": [
+      -0.356,
+      39.466,
+      12.65,
+      35.0,
+      2
+     ]
+    }
+   ],
+   "start": {
+    "on": {
+     "growth": true
+    }
+   },
+   "tracks": {
+    "growth": [
+     [
+      2.5,
+      0
+     ],
+     [
+      17,
+      1
+     ]
+    ]
+   },
+   "ease": {
+    "growth": "linear"
+   },
+   "duration_s": 20,
+   "in": "city at golden hour",
+   "out": "city (pushed in), network grown",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "e2-karachi-plan",
+   "group": "Karachi",
+   "project": "karachi",
+   "params": {
+    "place": "4"
+   },
+   "title": "Karachi: the floods stand, then the plan",
+   "what": "Both floods stand over Karachi; the plan takes over. Shows what the twin has for Karachi's plan.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      67.0143,
+      24.8492,
+      14.4,
+      45,
+      33
+     ]
+    },
+    {
+     "t": 3,
+     "view": [
+      67.0143,
+      24.8492,
+      14.4,
+      45,
+      33
+     ]
+    },
+    {
+     "t": 13,
+     "view": [
+      67.0143,
+      24.8492,
+      14.5,
+      45.0,
+      38
+     ]
+    },
+    {
+     "t": 16,
+     "view": [
+      67.0143,
+      24.8492,
+      14.5,
+      45.0,
+      38
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true,
+     "coast": true
+    }
+   },
+   "steps": [
+    {
+     "t": 3.5,
+     "set": {
+      "mode": "plan"
+     }
+    }
+   ],
+   "tracks": {
+    "plan": [
+     [
+      3.5,
+      0
+     ],
+     [
+      10,
+      1
+     ]
+    ]
+   },
+   "duration_s": 16,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "Karachi, both floods today",
+   "out": "Karachi (drifted), both floods after the plan",
+   "kind": "score",
+   "time": "day"
+  },
+  {
+   "id": "e3-karachi-golden",
+   "group": "Karachi",
+   "project": "karachi",
+   "params": {
+    "place": "4"
+   },
+   "time": "golden",
+   "title": "Karachi at golden hour",
+   "what": "Karachi in the model look at golden hour, slow orbit, no layers.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      67.0143,
+      24.8492,
+      14.4,
+      45,
+      33
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      67.0143,
+      24.8492,
+      14.4,
+      45,
+      33
+     ]
+    },
+    {
+     "t": 13,
+     "view": [
+      67.0143,
+      24.8492,
+      14.5,
+      45.0,
+      58
+     ]
+    },
+    {
+     "t": 16,
+     "view": [
+      67.0143,
+      24.8492,
+      14.5,
+      45.0,
+      58
+     ]
+    }
+   ],
+   "duration_s": 16,
+   "in": "Karachi",
+   "out": "Karachi, turned",
+   "kind": "score"
+  },
+  {
+   "id": "f1-film-move",
+   "group": "Reference",
+   "kind": "tour",
+   "list": "film",
+   "scene": "film",
+   "lead_s": 2,
+   "duration_s": 50,
+   "title": "The film's long shot as it stands tonight",
+   "what": "The one-camera film move (?shot=film) of the motion session, recorded from tonight's build with two seconds still at the start and three at the end.",
+   "in": "film start",
+   "out": "film end",
+   "time": "day",
+   "project": "valencia"
+  }
+ ]
+}

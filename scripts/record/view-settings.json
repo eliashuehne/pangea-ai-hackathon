@@ -1,0 +1,13 @@
+{
+  "model": "generated",
+  "trackpadOrbit": false,
+  "resolutionScale": 1,
+  "shadows": "ultra",
+  "ambientOcclusion": true,
+  "bloom": true,
+  "tiltShift": true,
+  "antialiasing": "smaa",
+  "trafficDensity": "off",
+  "treeDetail": "high",
+  "assetDetail": "high"
+}
