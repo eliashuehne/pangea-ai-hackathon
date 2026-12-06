@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1844,
- "verified": 1844,
+ "count": 1854,
+ "verified": 1854,
  "rejected_count": 0,
  "numbers": [
   {
@@ -1298,7 +1298,7 @@
    "id": "valencia.features.bridge_x1.soffit_level_m",
    "value": 31.9,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X1: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X1: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -1366,7 +1366,7 @@
    "id": "valencia.features.bridge_x10.soffit_level_m",
    "value": 27.8,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X10: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X10: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
@@ -1432,7 +1432,7 @@
    "id": "valencia.features.bridge_x11.soffit_level_m",
    "value": 6.97,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X11: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X11: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
@@ -1459,6 +1459,121 @@
     "inputs": {
      "a": "valencia.features.bridge_x11.ground_m",
      "b": "valencia.features.bridge_x11.depth_rp500_m"
+    }
+   }
+  },
+  {
+   "id": "valencia.features.bridge_x12.coast_level_m",
+   "value": 1.52,
+   "unit": "m",
+   "text": "Coastal flood level at crossing X12: storm tide plus sea-level rise, before the inland fall of 0.5 m per km.",
+   "verified": true,
+   "call_id": "2833e661c94e8dac",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "calc",
+    "expr": "a + b",
+    "inputs": {
+     "a": "valencia.features.bridge_x12.storm_tide_m",
+     "b": "valencia.features.bridge_x12.sea_level_rise_m"
+    }
+   }
+  },
+  {
+   "id": "valencia.features.bridge_x12.depth_rp500_m",
+   "value": 2.64,
+   "unit": "m",
+   "text": "1-in-500-year river flood depth at the deepest point of crossing X12, from read_sites.",
+   "verified": true,
+   "call_id": "456afc6bfded0152",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "456afc6bfded0152",
+    "path": "payload.sites[id=BR-X12].values.flood_river.value",
+    "round": 2
+   },
+   "raw": 2.640000104904175
+  },
+  {
+   "id": "valencia.features.bridge_x12.ground_m",
+   "value": 0,
+   "unit": "m",
+   "text": "Ground height (GLO-30 surface model) at the deepest point of crossing X12, from read_sites.",
+   "verified": true,
+   "call_id": "456afc6bfded0152",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "456afc6bfded0152",
+    "path": "payload.sites[id=BR-X12].values.elevation.value"
+   }
+  },
+  {
+   "id": "valencia.features.bridge_x12.sea_level_rise_m",
+   "value": 1.09,
+   "unit": "m",
+   "text": "Sea-level rise by 2100 (SSP5-8.5, 83rd percentile) at crossing X12, from read_sites.",
+   "verified": true,
+   "call_id": "2833e661c94e8dac",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "2833e661c94e8dac",
+    "path": "payload.sites[id=BR-X12-COAST].values.sea_level_2100.value"
+   },
+   "raw": 1.094
+  },
+  {
+   "id": "valencia.features.bridge_x12.soffit_level_m",
+   "value": 3.24,
+   "unit": "m",
+   "text": "Soffit of the bridge at crossing X12: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
+   "verified": true,
+   "call_id": "456afc6bfded0152",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "calc",
+    "expr": "a + b",
+    "inputs": {
+     "a": "valencia.features.bridge_x12.water_level_m",
+     "b": "valencia.features.bridges.freeboard_m"
+    }
+   }
+  },
+  {
+   "id": "valencia.features.bridge_x12.storm_tide_m",
+   "value": 0.43,
+   "unit": "m",
+   "text": "1-in-1000-year storm tide at the nearest station to crossing X12, from read_sites.",
+   "verified": true,
+   "call_id": "2833e661c94e8dac",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "2833e661c94e8dac",
+    "path": "payload.sites[id=BR-X12-COAST].values.storm_tide_rp1000.value"
+   },
+   "raw": 0.427
+  },
+  {
+   "id": "valencia.features.bridge_x12.water_level_m",
+   "value": 2.64,
+   "unit": "m",
+   "text": "1-in-500-year water level at crossing X12: ground plus flood depth.",
+   "verified": true,
+   "call_id": "456afc6bfded0152",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "calc",
+    "expr": "a + b",
+    "inputs": {
+     "a": "valencia.features.bridge_x12.ground_m",
+     "b": "valencia.features.bridge_x12.depth_rp500_m"
     }
    }
   },
@@ -1498,7 +1613,7 @@
    "id": "valencia.features.bridge_x2.soffit_level_m",
    "value": 20.6,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X2: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X2: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -1565,7 +1680,7 @@
    "id": "valencia.features.bridge_x3.soffit_level_m",
    "value": 13.5,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X3: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X3: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -1632,7 +1747,7 @@
    "id": "valencia.features.bridge_x4.soffit_level_m",
    "value": 11.0,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X4: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X4: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -1699,7 +1814,7 @@
    "id": "valencia.features.bridge_x5.soffit_level_m",
    "value": 8.94,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X5: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X5: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -1726,6 +1841,23 @@
     "inputs": {
      "a": "valencia.features.bridge_x5.ground_m",
      "b": "valencia.features.bridge_x5.depth_rp500_m"
+    }
+   }
+  },
+  {
+   "id": "valencia.features.bridge_x6.coast_level_m",
+   "value": 1.52,
+   "unit": "m",
+   "text": "Coastal flood level at crossing X6: storm tide plus sea-level rise, before the inland fall of 0.5 m per km.",
+   "verified": true,
+   "call_id": "a8182eafa690a5bd",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "calc",
+    "expr": "a + b",
+    "inputs": {
+     "a": "valencia.features.bridge_x6.storm_tide_m",
+     "b": "valencia.features.bridge_x6.sea_level_rise_m"
     }
    }
   },
@@ -1762,10 +1894,26 @@
    }
   },
   {
+   "id": "valencia.features.bridge_x6.sea_level_rise_m",
+   "value": 1.09,
+   "unit": "m",
+   "text": "Sea-level rise by 2100 (SSP5-8.5, 83rd percentile) at crossing X6, from read_sites.",
+   "verified": true,
+   "call_id": "a8182eafa690a5bd",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "a8182eafa690a5bd",
+    "path": "payload.sites[id=BR-X6-COAST].values.sea_level_2100.value"
+   },
+   "raw": 1.094
+  },
+  {
    "id": "valencia.features.bridge_x6.soffit_level_m",
    "value": 6.23,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X6: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X6: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -1778,6 +1926,22 @@
     }
    },
    "raw": 6.2299999999999995
+  },
+  {
+   "id": "valencia.features.bridge_x6.storm_tide_m",
+   "value": 0.43,
+   "unit": "m",
+   "text": "1-in-1000-year storm tide at the nearest station to crossing X6, from read_sites.",
+   "verified": true,
+   "call_id": "a8182eafa690a5bd",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "a8182eafa690a5bd",
+    "path": "payload.sites[id=BR-X6-COAST].values.storm_tide_rp1000.value"
+   },
+   "raw": 0.427
   },
   {
    "id": "valencia.features.bridge_x6.water_level_m",
@@ -1832,7 +1996,7 @@
    "id": "valencia.features.bridge_x7.soffit_level_m",
    "value": 22.2,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X7: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X7: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -1899,7 +2063,7 @@
    "id": "valencia.features.bridge_x8.soffit_level_m",
    "value": 15.5,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X8: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X8: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
@@ -1966,7 +2130,7 @@
    "id": "valencia.features.bridge_x9.soffit_level_m",
    "value": 8.27,
    "unit": "m",
-   "text": "Soffit of the bridge at crossing X9: 1-in-500-year water level plus the freeboard.",
+   "text": "Soffit of the bridge at crossing X9: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
@@ -1998,7 +2162,7 @@
   },
   {
    "id": "valencia.features.bridges.count",
-   "value": 11,
+   "value": 12,
    "unit": "count",
    "text": "River crossings of the network model that become bridges above the 1-in-500-year flood level.",
    "verified": true,
@@ -2008,9 +2172,12 @@
     "kind": "script",
     "script": "backend/twin_api/features/build.py",
     "command": "python3 -I backend/twin_api/features/build.py",
-    "inputs": [],
+    "inputs": [
+     "features/inputs/network_crossings.geojson"
+    ],
     "call_ids": [
      "33778160c1c1cc8e",
+     "456afc6bfded0152",
      "f46e09ab837c4cb0"
     ],
     "step": "Crossings of kind old_riverbed, river_channel or river_shallow in network/crossings.geojson (network model, branch netzmodell), each confirmed by a read_sites check at its deepest point.",
@@ -2060,7 +2227,7 @@
   },
   {
    "id": "valencia.features.early_warning.sirens_count",
-   "value": 15,
+   "value": 16,
    "unit": "count",
    "text": "Sirens at the bridges and in the larger parts of the flood park.",
    "verified": true,

@@ -542,6 +542,12 @@ def bridges(inp: Inputs) -> tuple[list, dict]:
             rec = None
         if level is None:
             continue
+        coast_rec = inp.receipts.get(f"{sid}-COAST", point) if "flood_coast" in (p.get("hazards") or []) else None
+        tide, sea = value(coast_rec, "storm_tide_rp1000"), value(coast_rec, "sea_level_2100")
+        coast_level = round(tide + sea, 3) if tide is not None and sea is not None else None
+        governing = "coast" if coast_level is not None and coast_level > level else "river"
+        if governing == "coast":
+            level, level_src = coast_level, "read_sites at the anchor: storm_tide_rp1000 plus sea_level_2100"
         soffit = round(level + fb, 2)
         num = p["id"].lower()
         props = {
@@ -559,6 +565,8 @@ def bridges(inp: Inputs) -> tuple[list, dict]:
             "water_level_rp500_m": round(level, 2), "freeboard_m": fb,
             "soffit_level_m": soffit, "clearance_above_ground_m": round(soffit - ground, 2) if ground is not None else None,
             "level_source": level_src,
+            "coastal_level_m": coast_level, "governing_flood": governing,
+            "coast_receipt": coast_rec["call_id"] if coast_rec else None,
             "trips_share": p.get("trips_share"),
             "numbers": [f"valencia.features.bridge_{num}.water_level_m", f"valencia.features.bridge_{num}.soffit_level_m"],
             "call_ids": sorted({c for c in [p.get("receipt"), p.get("receipt_anchor")] if c}),
@@ -947,9 +955,24 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
              "text": f"1-in-500-year water level at crossing {p['crossing']}: ground plus flood depth.",
              "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": f"valencia.features.bridge_{num}.ground_m",
                                                                     "b": f"valencia.features.bridge_{num}.depth_rp500_m"}}})
+        level_id = f"valencia.features.bridge_{num}.water_level_m"
+        if p.get("coast_receipt"):
+            cbase = f"payload.sites[id={p['id']}-COAST].values"
+            add({"id": f"valencia.features.bridge_{num}.storm_tide_m", "unit": "m",
+                 "text": f"1-in-1000-year storm tide at the nearest station to crossing {p['crossing']}, from read_sites.",
+                 "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["coast_receipt"], "path": f"{cbase}.storm_tide_rp1000.value"}})
+            add({"id": f"valencia.features.bridge_{num}.sea_level_rise_m", "unit": "m",
+                 "text": f"Sea-level rise by 2100 (SSP5-8.5, 83rd percentile) at crossing {p['crossing']}, from read_sites.",
+                 "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["coast_receipt"], "path": f"{cbase}.sea_level_2100.value"}})
+            add({"id": f"valencia.features.bridge_{num}.coast_level_m", "unit": "m",
+                 "text": f"Coastal flood level at crossing {p['crossing']}: storm tide plus sea-level rise, before the inland fall of 0.5 m per km.",
+                 "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": f"valencia.features.bridge_{num}.storm_tide_m",
+                                                                        "b": f"valencia.features.bridge_{num}.sea_level_rise_m"}}})
+            if p.get("governing_flood") == "coast":
+                level_id = f"valencia.features.bridge_{num}.coast_level_m"
         add({"id": f"valencia.features.bridge_{num}.soffit_level_m", "unit": "m",
-             "text": f"Soffit of the bridge at crossing {p['crossing']}: 1-in-500-year water level plus the freeboard.",
-             "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": f"valencia.features.bridge_{num}.water_level_m",
+             "text": f"Soffit of the bridge at crossing {p['crossing']}: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
+             "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": level_id,
                                                                     "b": "valencia.features.bridges.freeboard_m"}}})
     # metro
     for f in metro_f:
@@ -1037,6 +1060,8 @@ def main(argv=None) -> int:
     cfg = load_json(CONFIG)
     plan_dir = Path(args.plan_dir) if args.plan_dir else REPO_ROOT / cfg["plan_dir"]
     crossings = Path(args.crossings) if args.crossings else REPO_ROOT / cfg["crossings"]
+    if not args.crossings and not crossings.exists() and cfg.get("crossings_snapshot"):
+        crossings = REPO_ROOT / cfg["crossings_snapshot"]["path"]
     inp = Inputs(cfg, plan_dir.resolve(), crossings.resolve())
 
     park, park_sum = flood_park(inp)
