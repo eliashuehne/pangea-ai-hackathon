@@ -1,4 +1,7 @@
 import type {
+  AdminCleanupResult,
+  AdminDeleteResult,
+  AdminOverview,
   CityQuery,
   Inventory,
   JobList,
@@ -73,4 +76,8 @@ export const api = {
   listNumbers: (id: string) => request<NumberList>(`/projects/${enc(id)}/numbers`),
   listReceipts: (id: string) => request<ReceiptList>(`/projects/${enc(id)}/receipts`),
   suggestPlaces: (q: string) => request<PlaceSuggestionList>(`/places/suggest?q=${enc(q)}`),
+  // Admin: refused (403) through the public link, see backend/twin_api/admin/access.py.
+  adminOverview: () => request<AdminOverview>("/admin/overview"),
+  adminDeleteProject: (id: string) => request<AdminDeleteResult>(`/admin/projects/${enc(id)}`, { method: "DELETE" }),
+  adminCleanup: () => request<AdminCleanupResult>("/admin/storage/cleanup", { method: "POST" }),
 };

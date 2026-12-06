@@ -36,3 +36,17 @@ export const ADMIN_LEVELS: { value: number; label: string }[] = [
   { value: 9, label: "9: city district" },
   { value: 10, label: "10: neighbourhood" },
 ];
+
+const UNITS = ["B", "kB", "MB", "GB", "TB"];
+
+// Bytes in decimal units (1 MB = 1,000,000 bytes), as disks and Postgres report them.
+export function formatBytes(value: number | null | undefined): string {
+  if (value == null) return "n/a";
+  let size = value;
+  let unit = 0;
+  while (size >= 1000 && unit < UNITS.length - 1) {
+    size /= 1000;
+    unit += 1;
+  }
+  return `${unit === 0 ? integer.format(size) : oneDecimal.format(size)} ${UNITS[unit]}`;
+}
