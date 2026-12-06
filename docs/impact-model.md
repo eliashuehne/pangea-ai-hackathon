@@ -146,6 +146,8 @@ All under `/api/v1/projects/{id}/impact/`. Examples in `contracts/examples/`; Py
 
 The examples on this branch are the agreed interface between the backend and the web sessions. A change to one of them goes into the PR description and is announced to the other session.
 
+The response examples and the two request examples are written by `cd backend && python3 -m twin_api.impact.cli run` from real engine calls on named scenarios (`data/impact/scenarios.json`); the key `_generated` in each says which command and scenario made it. The same command writes every number of those scenarios to the register (`data/numbers.d/impact.json`), and `python3 -m twin_api.impact.cli check` runs them again and compares. A number from this model goes into the film or the twin only through such a scenario; `data/impact/README.md` says how to add one.
+
 ## 8. Twin
 
 A Planner mode in the twin route (`/projects/:id/twin`), in shadcn panels floating over the canvas:

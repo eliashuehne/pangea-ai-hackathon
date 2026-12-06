@@ -8,6 +8,31 @@ Data that the city impact model ([docs/impact-model.md](../../docs/impact-model.
 | `assumptions.json` | Values the model takes from published sources, one entry per value with key, value, unit, sentence, source, URL and access date | written by hand from the sources listed below |
 | `../raw/osm_services_2026-12-06.json` | The Overpass API answer exactly as downloaded | `scripts/fetch_osm_services.py` |
 | `../numbers.d/impact_assumptions.json` | Register entries for the assumptions (source kind `external`, and `calc` for converted values) | written by hand |
+| `scenarios.json` | The impact model's named scenarios: each one request to the engine, written the way the twin's planner sends it | written by hand |
+| `scenario_results.json` | Per scenario the exact request and the engine's answer, the files the engine read and the call ids of the toolkit inputs | `cd backend && python3 -m twin_api.impact.cli run` |
+| `../numbers.d/impact.json` | Register entries for every number of the scenarios (source kind `script`, read back from `scenario_results.json`) | the same command |
+
+## Scenarios, results and register
+
+A number from the impact model may appear in the film or the twin only if it belongs to a named scenario in `scenarios.json` and has its entry in `data/numbers.d/impact.json`.
+
+```
+cd backend
+python3 -m twin_api.impact.cli list                                   # the scenarios
+python3 -m twin_api.impact.cli evaluate --scenario wetland_sh_w_07_10_moved
+python3 -m twin_api.impact.cli optimize --scenario park_new_5ha
+python3 -m twin_api.impact.cli run                                    # results, register fragment, API examples
+python3 -m twin_api.impact.cli check                                  # runs again; exit code 1 on a difference
+python3 -m twin_api.register build && python3 -m twin_api.register check
+```
+
+**Scenarios.** Each entry of `scenarios.json` has a `name` (the subject of its register ids, `valencia.impact.<name>.<measure>`), a `kind` (`evaluate` or `optimize`), a `title` for the register texts, `used_in`, and the `request` body. Two short forms of action are expanded the way the planner (`web/src/twin/planner/store.ts`) builds its actions: `{"move": "<object id>", "shift_cells": {"east": 3, "north": -2}}` is a drag of a plan object by whole cells, and `{"apply_candidate": {"scenario": "<optimize scenario>", "rank": 1}}` is a click on an optimizer candidate. Missing fields get the planner's values: baseline `plan_v0e`, weight 1 for every weighted group, `include_cells` true, `top_k` 5, `min_separation_m` 500. The scenario `plan_unchanged` (no action) gives today's and the plan's value of every parameter (`valencia.impact.baseline.<parameter>.today` and `.plan`). A scenario lists only parameters that it changes; an unchanged parameter keeps the baseline's plan value.
+
+**Reproducibility.** The engine draws no random numbers, so the same inputs give the same answers and the command needs no seed. `run` records every repo file the engine opens while it runs (`sys.addaudithook`) and lists them under `inputs`; the call ids come from the parameters' receipts and from the file names of the toolkit downloads in `data/raw/`. `check` runs every scenario in a fresh process again and compares the results, the fragment and the examples; only the measured run time (`elapsed_ms`) is left out, and it has no register entry. A film or twin view should therefore not show run times.
+
+**API examples.** `run` also writes `contracts/examples/impact-*.json`, each from one engine call; the key `_generated` names the command and the scenario (`examples` in `scenarios.json` picks them). The objects example keeps the first object of each type and says so in `_generated.trimmed`.
+
+**Adding a scenario for the film.** Add an entry to `scenarios.json`, run `run`, then `register build` and `register check`, and commit the scenario, the results, the fragment, `data/numbers.json` and the examples together. To show the same numbers in the twin, the twin has to send the scenario's request from `scenario_results.json`, for example by loading the scenario instead of dragging by hand.
 
 ## Services from OpenStreetMap
 

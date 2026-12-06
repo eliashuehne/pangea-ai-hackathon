@@ -1,5 +1,9 @@
 {
-  "illustrative": true,
+  "_generated": {
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "engine_call": "engine.model_doc(state)",
+    "note": "Written by the command from a real engine call; every value is the engine's answer. elapsed_ms is the measured run time of that call and differs between runs."
+  },
   "project_id": "valencia",
   "baseline": {
     "key": "plan_v0e",
@@ -160,8 +164,106 @@
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
       "scale": null,
       "definition": "Today: residents in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.residents_in_zone). Plan and scenario: all residents of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
+    },
+    {
+      "key": "zone_residents.flood_coast",
+      "group": "safety",
+      "label": "Residents in cells that touch the coastal flood zone",
+      "unit": "residents",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "no_resident_in_zone",
+        "max": 0
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": "Today: residents in the coastal flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_coast.residents_in_zone). Plan and scenario: all residents of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
+    },
+    {
+      "key": "zone_residents.liquefaction",
+      "group": "safety",
+      "label": "Residents in cells that touch the liquefaction zone",
+      "unit": "residents",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "no_resident_in_zone",
+        "max": 0
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": "Today: residents in the liquefaction zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.liquefaction.residents_in_zone). Plan and scenario: all residents of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
+    },
+    {
+      "key": "zone_residents.landslide",
+      "group": "safety",
+      "label": "Residents in cells that touch the landslide zone",
+      "unit": "residents",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "no_resident_in_zone",
+        "max": 0
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": "Today: residents in the landslide zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.landslide.residents_in_zone). Plan and scenario: all residents of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
+    },
+    {
+      "key": "zone_residents.wildfire",
+      "group": "safety",
+      "label": "Residents in cells that touch the wildfire zone",
+      "unit": "residents",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "no_resident_in_zone",
+        "max": 0
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": "Today: residents in the wildfire zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.wildfire.residents_in_zone). Plan and scenario: all residents of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
       "scored": false
     },
     {
@@ -182,8 +284,106 @@
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
       "scale": null,
       "definition": "Today: built area (GHSL 2025 footprint) in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.built_m2_in_zone). Plan and scenario: all built area (GHSL 2025 footprint) of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
+    },
+    {
+      "key": "zone_built_m2.flood_coast",
+      "group": "safety",
+      "label": "Built area in cells that touch the coastal flood zone",
+      "unit": "m2",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "built_not_more_exposed",
+        "max": 1223483
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": "Today: built area (GHSL 2025 footprint) in the coastal flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_coast.built_m2_in_zone). Plan and scenario: all built area (GHSL 2025 footprint) of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
+    },
+    {
+      "key": "zone_built_m2.liquefaction",
+      "group": "safety",
+      "label": "Built area in cells that touch the liquefaction zone",
+      "unit": "m2",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "built_not_more_exposed",
+        "max": 0
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": "Today: built area (GHSL 2025 footprint) in the liquefaction zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.liquefaction.built_m2_in_zone). Plan and scenario: all built area (GHSL 2025 footprint) of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
+    },
+    {
+      "key": "zone_built_m2.landslide",
+      "group": "safety",
+      "label": "Built area in cells that touch the landslide zone",
+      "unit": "m2",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "built_not_more_exposed",
+        "max": 0
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": "Today: built area (GHSL 2025 footprint) in the landslide zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.landslide.built_m2_in_zone). Plan and scenario: all built area (GHSL 2025 footprint) of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
+    },
+    {
+      "key": "zone_built_m2.wildfire",
+      "group": "safety",
+      "label": "Built area in cells that touch the wildfire zone",
+      "unit": "m2",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "built_not_more_exposed",
+        "max": 2638523
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": "Today: built area (GHSL 2025 footprint) in the wildfire zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.wildfire.built_m2_in_zone). Plan and scenario: all built area (GHSL 2025 footprint) of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
       "scored": false
     },
     {
@@ -203,7 +403,10 @@
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
       "scale": null,
+      "definition": null,
       "scored": false
     },
     {
@@ -215,12 +418,59 @@
       "phase": 1,
       "lock": null,
       "receipt_ids": [
-        "6b9539797ece4388"
+        "6b9539797ece4388",
+        "28b471bd4bc88dc6"
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
       "scale": 8600.25,
+      "definition": null,
       "scored": true
+    },
+    {
+      "key": "relocation.mean_m",
+      "group": "population",
+      "label": "Mean move distance of those residents",
+      "unit": "m",
+      "better": "lower",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": null,
+      "scored": false
+    },
+    {
+      "key": "density.cells_over_cap",
+      "group": "population",
+      "label": "Receiving cells above 313.5 residents per ha",
+      "unit": "cells",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "density_cap",
+        "max": 0
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": null,
+      "definition": null,
+      "scored": false
     },
     {
       "key": "green.area_ha",
@@ -234,10 +484,13 @@
         "min": 6282.9
       },
       "receipt_ids": [
-        "28b471bd4bc88dc6"
+        "e53002a64899f76c",
+        "28b471bd4bc88dc6",
+        "6d3ee25abd3381f0"
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.plan.green_balance",
         "module_value": 7859.9,
@@ -245,6 +498,35 @@
         "note": "today from read_sites on the city boundary, the change from the 100 m land cover grid with edge cells weighted to the official city area, as plan.green_balance does"
       },
       "scale": 78.599,
+      "definition": null,
+      "scored": true
+    },
+    {
+      "key": "green.biomass_t",
+      "group": "green",
+      "label": "Carbon in above-ground biomass (t C)",
+      "unit": "t",
+      "better": "higher",
+      "phase": 1,
+      "lock": {
+        "key": "greener_than_today",
+        "min": 29228
+      },
+      "receipt_ids": [
+        "e53002a64899f76c",
+        "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": {
+        "module": "twin_api.plan.green_balance",
+        "module_value": 31215,
+        "model_value": 31216,
+        "note": "new green cells take the median biomass per green hectare of today's cells with the same use (analogs in plan/green_balance.json); cleared cells lose their biomass"
+      },
+      "scale": 312.15000000000003,
+      "definition": null,
       "scored": true
     },
     {
@@ -257,10 +539,13 @@
       "lock": null,
       "receipt_ids": [
         "6b9539797ece4388",
-        "28b471bd4bc88dc6"
+        "28b471bd4bc88dc6",
+        "f918acca8b8e9845",
+        "3196f065595ece15"
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.plan.green_access",
         "module_value": 0.7125,
@@ -268,6 +553,7 @@
         "note": "100 m cells with public green share of at least 0.5 against the module's 20 m cells; green outside the city is not in the 100 m grid; straight line between cell centres"
       },
       "scale": 0.01,
+      "definition": null,
       "scored": true
     },
     {
@@ -284,6 +570,7 @@
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.systems.shade",
         "module_value": 314398,
@@ -291,6 +578,7 @@
         "note": "rule of systems/shade_config.json on the plan's residents per cell (plan/cells.csv); the module spreads each district's residents over its cells; today is the model's value"
       },
       "scale": 8600.25,
+      "definition": null,
       "scored": true
     },
     {
@@ -304,10 +592,11 @@
       "receipt_ids": [
         "6b9539797ece4388",
         "e54371a0c1e50938",
-        "e53002a64899f76c"
+        "1c93ea29099c3ea4"
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.systems.energy",
         "module_value": 1414.8,
@@ -315,6 +604,7 @@
         "note": "H x (46.8 C - 18 C) / EER with kept and new floor area (systems/config.json); today is the same rule on today's floor area"
       },
       "scale": 14.148,
+      "definition": null,
       "scored": true
     },
     {
@@ -331,6 +621,7 @@
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.systems.transit",
         "module_value": 0.6161,
@@ -338,21 +629,30 @@
         "note": "four 50 m samples per cell against the metro and tram lines, as the module does for today; the module spreads each district's residents evenly over the district for the plan"
       },
       "scale": 0.01,
+      "definition": null,
       "scored": true
     },
     {
       "key": "shelter.share_500m",
       "group": "emergency",
-      "label": "Share of residents within a 500 m safe street walk of a shelter",
+      "label": "Share of residents within a 500 m walk of a shelter",
       "unit": "share",
       "better": "higher",
       "phase": 1,
       "lock": null,
       "receipt_ids": [
-        "6b9539797ece4388"
+        "6b9539797ece4388",
+        "b208de52e1b9ee72",
+        "b0896891eb575025",
+        "1c93ea29099c3ea4",
+        "29d29ff71207e326",
+        "50d71410cd3322b8",
+        "8d436ae289b2260d",
+        "98fef52cfe91d9c6"
       ],
       "assumption_keys": [],
       "available": true,
+      "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.systems.shelters",
         "module_value": 1.0,
@@ -360,6 +660,130 @@
         "note": "straight line from the cell centre to the nearest site on cells outside every counted zone, an upper bound of the module's walk on safe streets"
       },
       "scale": 0.01,
+      "definition": null,
+      "scored": true
+    },
+    {
+      "key": "build.new_floor_m2",
+      "group": "construction",
+      "label": "Floor area to build for residents who move",
+      "unit": "m2",
+      "better": "lower",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e54371a0c1e50938",
+        "1c93ea29099c3ea4"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": {
+        "module": "twin_api.systems.energy",
+        "module_value": 17780000,
+        "model_value": 17779369,
+        "note": "every resident who moves gets today's floor area of all uses per resident (systems.energy)"
+      },
+      "scale": 866300.0,
+      "definition": null,
+      "scored": true
+    },
+    {
+      "key": "heat.residents_near_park_cooling",
+      "group": "heat",
+      "label": "Residents within the cooling distance of a park",
+      "unit": "residents",
+      "better": "higher",
+      "phase": 2,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [
+        "park_cooling_distance_m"
+      ],
+      "available": false,
+      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "calibration": null,
+      "scale": null,
+      "definition": null,
+      "scored": true
+    },
+    {
+      "key": "energy.rooftop_pv_gwh",
+      "group": "energy",
+      "label": "Yearly rooftop solar yield",
+      "unit": "GWh",
+      "better": "higher",
+      "phase": 2,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "available": false,
+      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "calibration": null,
+      "scale": null,
+      "definition": null,
+      "scored": true
+    },
+    {
+      "key": "transit.north_south",
+      "group": "mobility",
+      "label": "Residents north and south of the river cut",
+      "unit": "residents",
+      "better": "none",
+      "phase": 2,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "available": false,
+      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "calibration": null,
+      "scale": null,
+      "definition": null,
+      "scored": false
+    },
+    {
+      "key": "shelter.capacity_gap",
+      "group": "emergency",
+      "label": "Residents in catchments without covered space",
+      "unit": "residents",
+      "better": "lower",
+      "phase": 2,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "available": false,
+      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "calibration": null,
+      "scale": null,
+      "definition": null,
+      "scored": true
+    },
+    {
+      "key": "park_exit.longest_m",
+      "group": "emergency",
+      "label": "Longest walk out of a park in the river zone",
+      "unit": "m",
+      "better": "lower",
+      "phase": 2,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "available": false,
+      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "calibration": null,
+      "scale": null,
+      "definition": null,
       "scored": true
     },
     {
@@ -377,31 +801,73 @@
         "school_walk_radius_m"
       ],
       "available": false,
-      "unavailable_reason": "data/impact/services.geojson is not built yet",
+      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "calibration": null,
       "scale": null,
+      "definition": null,
       "scored": true
     },
     {
-      "key": "build.new_floor_m2",
-      "group": "construction",
-      "label": "Floor area to build for relocated residents",
-      "unit": "m2",
-      "better": "lower",
-      "phase": 1,
+      "key": "services.health_share",
+      "group": "services",
+      "label": "Share of residents within the walk radius of a health centre",
+      "unit": "share",
+      "better": "higher",
+      "phase": 2,
       "lock": null,
       "receipt_ids": [
-        "6b9539797ece4388",
-        "e54371a0c1e50938"
+        "6b9539797ece4388"
       ],
-      "assumption_keys": [],
-      "available": true,
-      "calibration": {
-        "module": "twin_api.systems.energy",
-        "module_value": 17780000,
-        "model_value": 17779369,
-        "note": "every resident who moves gets today's floor area of all uses per resident (systems.energy)"
-      },
-      "scale": 866300.0,
+      "assumption_keys": [
+        "health_walk_radius_m"
+      ],
+      "available": false,
+      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "calibration": null,
+      "scale": null,
+      "definition": null,
+      "scored": true
+    },
+    {
+      "key": "services.fire_share",
+      "group": "services",
+      "label": "Share of residents within the response radius of a fire station",
+      "unit": "share",
+      "better": "higher",
+      "phase": 2,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [
+        "fire_response_radius_m"
+      ],
+      "available": false,
+      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "calibration": null,
+      "scale": null,
+      "definition": null,
+      "scored": true
+    },
+    {
+      "key": "build.embodied_co2_t",
+      "group": "construction",
+      "label": "Embodied carbon of the floor area to build",
+      "unit": "t",
+      "better": "lower",
+      "phase": 2,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [
+        "embodied_co2_kg_per_m2"
+      ],
+      "available": false,
+      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "calibration": null,
+      "scale": null,
+      "definition": null,
       "scored": true
     }
   ],
@@ -432,15 +898,5 @@
       "rule": "Green land at least 6,282.9 ha and biomass carbon at least 29,228 t."
     }
   ],
-  "assumptions": [
-    {
-      "key": "school_walk_radius_m",
-      "value": 0,
-      "unit": "m",
-      "sentence": "Walk radius to a primary school.",
-      "source": "to be sourced in data/impact/assumptions.json",
-      "url": null,
-      "accessed": null
-    }
-  ]
+  "assumptions": []
 }

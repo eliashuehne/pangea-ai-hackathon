@@ -331,6 +331,9 @@ def fragment(state, results: dict, model: dict) -> dict:
     decimals = {sp["key"]: sp["decimals"] for sp in state._specs}
     labels = {g["key"]: g["label"] for g in model["groups"]}
     inputs = results["inputs"]
+    # toolkit downloads the engine reads carry their call id in the file name
+    raw_calls = sorted({Path(f).name.split("_", 1)[0] for f in inputs
+                        if f.startswith("data/raw/") and len(Path(f).name.split("_", 1)[0]) == 16})
     entries = []
 
     def source(path, call_ids, step, nd):
@@ -346,15 +349,17 @@ def fragment(state, results: dict, model: dict) -> dict:
 
     def kpi_calls(key, scenario_receipts):
         own = specs.get(key, {}).get("receipt_ids") or []
-        return list(own) + sorted(set(scenario_receipts) - set(own))
+        return list(own) + sorted((set(scenario_receipts) | set(raw_calls)) - set(own))
 
-    eval_step = ("Engine evaluate (backend/twin_api/impact/engine.py) on the scenario's request in {file}: the "
-                 "actions change the plan's 100 m cells, residents who lose their home move by the plan's rule "
-                 "(plan.build.serve_order and fill_nearest), and each parameter is computed again with the rule "
-                 "of its module and anchored to the module's plan value.").format(file=SCENARIOS)
-    opt_step = ("Engine optimize (backend/twin_api/impact/optimize.py) on the scenario's request in {file}: "
-                "suitability scan of the allowed cells, greedy footprint growth and swap search; every candidate "
-                "is evaluated in full and dropped if it breaks a lock.").format(file=SCENARIOS)
+    def all_calls(scenario_receipts):
+        return [C_GRID] + sorted((set(scenario_receipts) | set(raw_calls)) - {C_GRID})
+
+    eval_step = ("engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner "
+                 "sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's "
+                 "rule, every parameter follows its module's rule.")
+    opt_step = ("optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, "
+                "footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks "
+                "a lock.")
 
     for sc in results["scenarios"]:
         name, kind, ans, used = sc["name"], sc["kind"], sc["answer"], sc.get("used_in") or []
@@ -381,6 +386,8 @@ def fragment(state, results: dict, model: dict) -> dict:
                         f"{sp['label']} in plan v0e, the impact model's baseline.",
                         source(f"{kp}.plan", calls, eval_step + " The plan's value.", nd), used)
                     continue
+                if k["scenario"] == k["plan"] and not k["delta"]:
+                    continue  # unchanged: the value is the baseline's plan value, the change 0
                 add(f"{CITY}.{AREA}.{name}.{_seg(key)}.scenario", k["scenario"], unit,
                     f"{sp['label']} in the scenario: {what}.",
                     source(f"{kp}.scenario", calls, eval_step + " The scenario's value.", nd), used)
@@ -393,7 +400,7 @@ def fragment(state, results: dict, model: dict) -> dict:
                         source(f"{kp}.delta_pct", calls, eval_step + " 100 x (scenario - plan) / plan.", 2), used)
             if unchanged:
                 continue
-            calls = [C_GRID] + sorted(set(receipts) - {C_GRID})
+            calls = all_calls(receipts)
             add(f"{CITY}.{AREA}.{name}.score.total", ans["score"]["total"], "points",
                 f"Weighted score of the scenario against plan v0e, one point per 1 % of the city: {what}.",
                 source(f"{base}.score.total", calls, eval_step + " Score of docs/impact-model.md section 5 with "
@@ -415,7 +422,7 @@ def fragment(state, results: dict, model: dict) -> dict:
                     source(f"{base}.relocations.{field}", calls, eval_step + " Moves summed over the scenario.", 0),
                     used)
         else:
-            calls = [C_GRID] + sorted(set(receipts) - {C_GRID})
+            calls = all_calls(receipts)
             add(f"{CITY}.{AREA}.{name}.candidates.count", len(ans["candidates"]), "candidates",
                 f"Candidates the optimizer proposes, each keeping every lock, in the scenario: {what}.",
                 source(f"{base}.candidates|len", calls, opt_step, 0), used)
@@ -499,8 +506,13 @@ def comparable(name: str, doc: dict) -> dict:
 
 # ---------------------------------------------------------------- outputs
 
-def dumps(obj) -> str:
-    return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+def dumps(obj, indent: int = 2) -> str:
+    return json.dumps(obj, indent=indent, ensure_ascii=False) + "\n"
+
+
+def text_of(rel: str, obj) -> str:
+    """Fragments use one space of indentation, like the other files in data/numbers.d."""
+    return dumps(obj, 1 if rel == FRAGMENT else 2)
 
 
 def build_all(only_existing_state=None):
@@ -523,7 +535,7 @@ def write_outputs(res: dict, frag: dict, ex: dict) -> list[str]:
     for rel, obj in [(RESULTS, res), (FRAGMENT, frag)] + [
             (f"{EXAMPLES}/{EXAMPLE_FILES[k]}", v) for k, v in ex.items()]:
         path = REPO_ROOT / rel
-        text = dumps(obj)
+        text = text_of(rel, obj)
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             path.write_text(text, encoding="utf-8")
             written.append(rel)
@@ -536,7 +548,7 @@ def compare_outputs(res: dict, frag: dict, ex: dict) -> list[str]:
         path = REPO_ROOT / rel
         if not path.exists():
             errors.append(f"{rel} is missing")
-        elif path.read_text(encoding="utf-8") != dumps(obj):
+        elif path.read_text(encoding="utf-8") != text_of(rel, obj):
             errors.append(f"{rel} differs from a new run")
     for k, v in ex.items():
         rel = f"{EXAMPLES}/{EXAMPLE_FILES[k]}"

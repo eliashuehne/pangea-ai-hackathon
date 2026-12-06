@@ -1,104 +1,142 @@
 {
-  "illustrative": true,
+  "_generated": {
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "engine_call": "request of the scenario",
+    "scenario": "wetland_sh_w_07_10_moved",
+    "scenarios_file": "data/impact/scenarios.json",
+    "note": "Written by the command from a real engine call; every value is the engine's answer. elapsed_ms is the measured run time of that call and differs between runs."
+  },
   "baseline": "plan_v0e",
   "actions": [
     {
       "id": "a1",
       "kind": "move",
-      "object_type": "park",
-      "object_id": "flood_park:FP-S1",
+      "object_type": "wetland",
+      "object_id": "wetland:SH-W-07-10",
       "from": {
-        "type": "Polygon",
+        "type": "MultiPolygon",
         "coordinates": [
           [
             [
-              -0.3712,
-              39.4651
-            ],
-            [
-              -0.36415,
-              39.4651
-            ],
-            [
-              -0.36415,
-              39.4678
-            ],
-            [
-              -0.3712,
-              39.4678
-            ],
-            [
-              -0.3712,
-              39.4651
+              [
+                -0.370106,
+                39.472872
+              ],
+              [
+                -0.364716,
+                39.472872
+              ],
+              [
+                -0.364716,
+                39.47377
+              ],
+              [
+                -0.368309,
+                39.47377
+              ],
+              [
+                -0.368309,
+                39.474669
+              ],
+              [
+                -0.369208,
+                39.474669
+              ],
+              [
+                -0.369208,
+                39.47377
+              ],
+              [
+                -0.370106,
+                39.47377
+              ],
+              [
+                -0.370106,
+                39.472872
+              ]
             ]
           ]
         ]
       },
       "to": {
-        "type": "Polygon",
+        "type": "MultiPolygon",
         "coordinates": [
           [
             [
-              -0.3605,
-              39.4801
-            ],
+              [
+                -0.389869,
+                39.462092
+              ],
+              [
+                -0.387174,
+                39.462092
+              ],
+              [
+                -0.387174,
+                39.46299
+              ],
+              [
+                -0.389869,
+                39.46299
+              ],
+              [
+                -0.389869,
+                39.462092
+              ]
+            ]
+          ],
+          [
             [
-              -0.35345,
-              39.4801
-            ],
+              [
+                -0.39436,
+                39.460295
+              ],
+              [
+                -0.393462,
+                39.460295
+              ],
+              [
+                -0.393462,
+                39.461194
+              ],
+              [
+                -0.39436,
+                39.461194
+              ],
+              [
+                -0.39436,
+                39.460295
+              ]
+            ]
+          ],
+          [
             [
-              -0.35345,
-              39.4828
-            ],
-            [
-              -0.3605,
-              39.4828
-            ],
-            [
-              -0.3605,
-              39.4801
+              [
+                -0.388971,
+                39.460295
+              ],
+              [
+                -0.386276,
+                39.460295
+              ],
+              [
+                -0.386276,
+                39.461194
+              ],
+              [
+                -0.388971,
+                39.461194
+              ],
+              [
+                -0.388971,
+                39.460295
+              ]
             ]
           ]
         ]
       },
       "fill_origin": "swap",
       "size": null
-    },
-    {
-      "id": "a2",
-      "kind": "place",
-      "object_type": "shelter",
-      "object_id": null,
-      "from": null,
-      "to": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -0.355,
-              39.47
-            ],
-            [
-              -0.353825,
-              39.47
-            ],
-            [
-              -0.353825,
-              39.4709
-            ],
-            [
-              -0.355,
-              39.4709
-            ],
-            [
-              -0.355,
-              39.47
-            ]
-          ]
-        ]
-      },
-      "fill_origin": null,
-      "size": 1500
     }
   ],
   "weights": {

@@ -1,5 +1,11 @@
 {
-  "illustrative": true,
+  "_generated": {
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "engine_call": "request of the scenario",
+    "scenario": "park_new_5ha",
+    "scenarios_file": "data/impact/scenarios.json",
+    "note": "Written by the command from a real engine call; every value is the engine's answer. elapsed_ms is the measured run time of that call and differs between runs."
+  },
   "baseline": "plan_v0e",
   "object_type": "park",
   "size": 5,
