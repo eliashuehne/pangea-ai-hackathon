@@ -75,7 +75,7 @@ export interface SurfaceHost {
   select?(card: null): void;
   onChange?(fn: () => void): (() => void) | void;
   receipt?(callId: string): Promise<LoggedCall | null>;
-  legends?(): string[];
+  legends?(): { section: "scene" | "hazards" | "plan"; html: string }[];
   keys?(): { key: string; description: string }[];
   notices?(): { text: string; tone?: string }[];
   /** False until the numbers are there. While false the surface shows only its notices. */

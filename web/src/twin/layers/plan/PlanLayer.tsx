@@ -342,7 +342,7 @@ export function PlanLayer({ meta, districts, freed, buildings, register, time = 
     const area = areas[owner[e.faceIndex]];
     if (!area) return;
     e.stopPropagation();
-    const card = kind === "district" ? districtCard(area.feature.properties) : freedCard(area.feature.properties, area.covers.map((c) => c.label));
+    const card = kind === "district" ? districtCard(area.feature.properties) : freedCard(area.feature.properties, area.covers.map((c) => c.label), register);
     selectedCard.current = card;
     setSelected(kind === "district" ? districtOutlines[owner[e.faceIndex]] : area.polys.map((poly) => poly[0]));
     twin.select(card);

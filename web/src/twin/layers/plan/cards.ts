@@ -7,6 +7,9 @@ import type { Numbers } from "../../core/numbers";
 const DISTRICTS = "plan.districts (API layer)";
 const FREED = "plan.freed_land (API layer)";
 const OPEN = "not verified yet";
+/** The register entry whose receipt is the grid call the freed land is computed from. */
+const FREED_GRID = "plan.freed_land.built_m2";
+const NO_GRID = "grid receipt missing";
 const COMPUTED = "computed by the plan";
 
 type Props = Record<string, unknown>;
@@ -25,7 +28,7 @@ export function districtCard(p: Props): Card {
   const computed = (label: string, v: unknown, unit: string): CardRow => ({ label, value: value(v), unit, receipt: null, status: confirmed ? COMPUTED : OPEN });
   const gaps = Array.isArray(p.data_gaps) ? p.data_gaps.filter(Boolean).map(text) : [];
   const rows: (CardRow | null)[] = [
-    { label: "Check with read_sites", value: confirmed ? "confirmed by read_sites" : receipt ? "receipt logged, result not confirmed" : OPEN },
+    confirmed ? { label: "Check with read_sites", value: "confirmed by read_sites", receipt } : null,
     read("Residents in the plan", p.residents, "residents"),
     read("Built footprint, unchanged", p.built_m2, "m²"),
     read("Area read by read_sites", p.area_m2_read_sites, "m²"),
@@ -37,7 +40,7 @@ export function districtCard(p: Props): Card {
     computed("Density on the grid cells", p.density_per_ha, "residents per ha"),
   ];
   return {
-    kicker: confirmed ? "Plan · housing district · checked with read_sites" : "Plan · housing district · declared, not verified",
+    kicker: "Plan · housing district",
     title: text(p.id) || "District",
     rows: rows.filter((r): r is CardRow => !!r && r.value != null),
     note:
@@ -53,29 +56,33 @@ export function districtCard(p: Props): Card {
   };
 }
 
-/** Freed land. `covers` are the land covers the layer draws for it. */
-export function freedCard(p: Props, covers: string[]): Card {
-  const receipt = p.receipt ? text(p.receipt) : null;
-  const confirmed = !!(p.verified && receipt);
-  const row = (label: string, v: unknown, unit: string): CardRow => ({ label, value: value(v), unit, receipt, status: confirmed ? undefined : OPEN });
+/**
+ * Freed land. `covers` are the land covers the layer draws for it. backend/twin_api/plan/build.py sums the
+ * 100 m cells of this land in the toolkit's export_grid (population, built surface); the register entry
+ * of the freed land's total footprint names that call, so every row of the card opens it as its receipt.
+ * Residents and footprint in the plan are 0 by the plan's rule: everyone on this land moves to a district.
+ */
+export function freedCard(p: Props, covers: string[], register?: Numbers): Card {
+  const grid = register?.receipt(FREED_GRID) ?? null;
+  const fromGrid = (label: string, v: unknown, unit: string): CardRow => ({ label, value: value(v), unit, receipt: grid, status: grid ? undefined : NO_GRID });
   const hazards = Array.isArray(p.hazards) ? p.hazards.map(text) : [];
   const rows: CardRow[] = [
     { label: "New use", value: text(p.new_use) },
     { label: "Land cover drawn for it", value: covers.join(", ") },
     { label: "Counted zones on this land", value: hazards.join(", ") },
-    row("Residents today", p.residents_before, "residents"),
-    row("Residents in the plan", p.residents, "residents"),
-    row("Built footprint today", p.built_m2_before, "m²"),
-    row("Built footprint in the plan", p.built_m2, "m²"),
-    row("Area", p.area_m2, "m²"),
+    fromGrid("Residents today", p.residents_before, "residents"),
+    fromGrid("Residents in the plan", p.residents, "residents"),
+    fromGrid("Built footprint today", p.built_m2_before, "m²"),
+    fromGrid("Built footprint in the plan", p.built_m2, "m²"),
+    fromGrid("Area", p.area_m2, "m²"),
   ];
   return {
-    kicker: p.id ? `Plan · freed land · ${text(p.id)}` : "Plan · freed land",
-    title: "Freed land",
+    kicker: "Plan · freed land",
+    title: text(p.new_use) ? `Freed land: ${text(p.new_use)}` : "Freed land",
     rows: rows.filter((r) => r.value != null && r.value !== ""),
     note:
-      "In the plan, the residents of this land move to housing districts. The planting illustrates the land cover of the new use and does not count trees. " +
-      "The numbers on this card are declared by the plan and not yet verified.",
+      "Today's residents and footprint are the sums of the 100 m grid cells of this land in the toolkit's export_grid; a click on a number shows that call. " +
+      "In the plan everyone here moves to a housing district, so the plan counts 0. The planting illustrates the land cover of the new use and does not count trees.",
     source: FREED,
   };
 }
