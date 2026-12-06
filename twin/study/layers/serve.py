@@ -7,6 +7,8 @@ Serves the repo like twin/serve.py and adds three routes that only the study pag
   GET  /__pnoa?bbox=<minx,miny,maxx,maxy>&size=<px>
                                      one PNOA orthophoto tile in EPSG:3857 from the IGN WMS, cached on disk
   GET  /__log?msg=<text>             prints a progress line
+  POST /__e1?name=<file>             writes the request body (png, json, geojson) into twin/e1/
+                                     (the twin posts there when opened with ?look=day&e1export=1)
 
 Usage:  python3 twin/study/layers/serve.py <port> <shot folder> <cache folder>
 
@@ -28,6 +30,8 @@ SHOTS = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "twin", "study"
 CACHE = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, "twin", "study", "layers", ".cache")
 WMS = "https://www.ign.es/wms-inspire/pnoa-ma"
 SAFE_NAME = re.compile(r"^[A-Za-z0-9._-]+\.png$")
+E1_NAME = re.compile(r"^[A-Za-z0-9._-]+\.(png|json|geojson)$")
+E1_DATA = os.path.join(ROOT, "twin", "e1")  # layers/e1/export.js posts the geometry of the look E1 here
 
 
 def pnoa(bbox, size):
@@ -112,12 +116,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         url = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(url.query)
         name = q.get("name", [""])[0]
-        if url.path != "/__shot" or not SAFE_NAME.match(name):
+        if url.path == "/__e1" and E1_NAME.match(name):
+            folder = E1_DATA
+        elif url.path == "/__shot" and SAFE_NAME.match(name):
+            folder = SHOTS
+        else:
             self._answer(400, b"bad request")
             return
         body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
-        os.makedirs(SHOTS, exist_ok=True)
-        with open(os.path.join(SHOTS, name), "wb") as fh:
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, name), "wb") as fh:
             fh.write(body)
         print(f"shot {name} {len(body)} bytes", flush=True)
         self._answer(200, b"ok")
