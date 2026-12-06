@@ -2353,6 +2353,171 @@
    "kind": "score"
   },
   {
+   "id": "c3d-oldtown-orbit-day",
+   "group": "The city: 3D, light and calm",
+   "title": "Slow orbit over the old town, by day (same move as c3)",
+   "what": "The same camera move as c3 by day. c3d, c3 and c3n share every frame of the camera, so they dissolve into each other at any second: the light changes while the camera keeps moving.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.6,
+      58,
+      -35
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.6,
+      58,
+      -35
+     ]
+    },
+    {
+     "t": 17,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.7,
+      58.0,
+      10
+     ]
+    },
+    {
+     "t": 20,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.7,
+      58.0,
+      10
+     ]
+    }
+   ],
+   "duration_s": 20,
+   "in": "old town",
+   "out": "old town, turned 45 degrees",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "c3n-oldtown-orbit-night",
+   "group": "The city: 3D, light and calm",
+   "time": "night",
+   "title": "Slow orbit over the old town, at night (same move as c3)",
+   "what": "The same camera move as c3 at night with window lights.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.6,
+      58,
+      -35
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.6,
+      58,
+      -35
+     ]
+    },
+    {
+     "t": 17,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.7,
+      58.0,
+      10
+     ]
+    },
+    {
+     "t": 20,
+     "view": [
+      -0.3755,
+      39.4752,
+      15.7,
+      58.0,
+      10
+     ]
+    }
+   ],
+   "duration_s": 20,
+   "in": "old town at night",
+   "out": "old town at night, turned 45 degrees",
+   "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "e4-karachi-top",
+   "group": "Karachi",
+   "project": "karachi",
+   "params": {
+    "place": "4"
+   },
+   "title": "Karachi from above like a map",
+   "what": "Straight down over Karachi with the same slow glide and turn as c11 over Valencia, so the two cities dissolve into each other.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      67.0143,
+      24.8492,
+      14.0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      67.0143,
+      24.8492,
+      14.0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 13,
+     "view": [
+      67.0213,
+      24.8492,
+      14.15,
+      0,
+      8
+     ]
+    },
+    {
+     "t": 16,
+     "view": [
+      67.0213,
+      24.8492,
+      14.15,
+      0,
+      8
+     ]
+    }
+   ],
+   "duration_s": 16,
+   "in": "Karachi from above",
+   "out": "Karachi from above, turned",
+   "kind": "score",
+   "time": "day"
+  },
+  {
    "id": "a8-coast-plan",
    "group": "Water, and how the city answers",
    "title": "Coastal flood after the plan",
