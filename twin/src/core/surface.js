@@ -462,6 +462,8 @@ export function createSurface({ state, controls, modules, numbers, io, keys, leg
     const sig = state.mode + '|' + controls.map((c) => (state.on[c.id] ? 1 : 0)).join('');
     if (sig !== stateSig) {
       if (stateSig && !nowFlying) view.captionOff = true;
+      // the open receipt and the open fold belong to the statement that just changed
+      if (!view.card) (view.receipt = null), (view.fold = null);
       stateSig = sig;
     }
     if (nowFlying) view.captionOff = false;

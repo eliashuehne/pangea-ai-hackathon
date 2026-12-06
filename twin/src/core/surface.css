@@ -168,7 +168,8 @@
   transform: translateX(-50%);
   width: max-content;
   max-width: min(620px, calc(100% - 48px));
-  max-height: calc(100% - 128px);
+  /* the statement stays in the upper part, so the middle of the map can be clicked */
+  max-height: min(calc(100% - 128px), 46vh);
   overflow: auto;
   padding: 16px 24px 18px;
   border-radius: 22px;
@@ -176,7 +177,7 @@
 .skin-o2 #say-body { animation: say-in 0.22s var(--ease); }
 @keyframes say-in { from { opacity: 0; transform: translateY(4px); } }
 /* an open object docks to the left, so the object in the middle of the screen stays visible */
-.skin-o2 #say.has-detail { left: 24px; transform: none; width: min(560px, calc(100% - 48px)); background: var(--surface-strong); }
+.skin-o2 #say.has-detail { left: 24px; transform: none; width: min(560px, calc(100% - 48px)); max-height: calc(100% - 128px); background: var(--surface-strong); }
 .skin-o2 #say.has-detail .lead, .skin-o2 #say.has-detail .title { font-size: 24px; }
 .skin-o2 #say-slots .slot:not(:empty):not([hidden]) { margin-top: 12px; }
 .skin-o2 #say-slots .finds-head { font: var(--t-small) !important; color: var(--ink-2) !important; }

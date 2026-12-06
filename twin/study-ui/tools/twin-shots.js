@@ -1,6 +1,6 @@
 // Drives the real twin with ?skin=o2 through the five states by keys and mouse, and takes screenshots.
 // usage: node twin-shots.js <outdir> [sizes] [grounds]
-const { chromium } = require(process.env.PLAYWRIGHT_CORE || '/Users/johannes/.npm/_npx/9833c18b2d85bc59/node_modules/playwright-core');
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const out = process.argv[2];
 const sizes = (process.argv[3] || '1920x1080,1440x900').split(',').map((s) => s.split('x').map(Number));
 const grounds = (process.argv[4] || 'light,photo').split(',');
