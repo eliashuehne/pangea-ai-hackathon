@@ -7,7 +7,7 @@
 // Every number on screen is read from the rasters at run time. The constants below are
 // display assumptions; the legend names the ones a viewer can see.
 
-import { PALETTE, rgb, mix, smooth, MATERIAL } from '../core/style.js';
+import { PALETTE, rgb, mix, smooth } from '../core/style.js';
 import { SOURCES } from '../core/sources.js';
 
 // ---- display assumptions
@@ -16,15 +16,18 @@ const DEEP_QUANTILE = 0.95; // the depth quantile (1 in 500, flood cells) at whi
 const STAGE_FROM = [0, 1 / 3, 2 / 3]; // playback position at which stage 1, 2, 3 begins
 const RISE_MS = 2600; // time the water takes to rise to the next stage
 const DRAIN_MS = 700; // time it takes to fall back
-const JUMP = 0.3; // a playback jump larger than this is shown without a transition
-const WATER_ALPHA = [150, 225]; // shallow, deep
-const COAST_FRONT = 0.07; // width of the bright advancing front, as a share of the zone cells
-const COAST_FILL_ALPHA = [26, 78]; // zone share 0 and 1
+const JUMP = 0.3; // a playback jump larger than this (a scrub or an instant set) uses the short transition
+const JUMP_MS = 160; // not 0: deck.gl 9.4 leaves the layer empty after a zero-length attribute transition
+const WATER_ALPHA = [165, 230]; // shallow, deep
+const WATER_MATERIAL = { ambient: 0.42, diffuse: 0.2, shininess: 64, specularColor: [24, 32, 48] }; // keeps the palette blue under the city lights
+const COAST_FRONT = 0.06; // width of the bright advancing front, in units of the display order
+const COAST_EASE = 0.5; // exponent on the distance from the sea: below 1 gives the first kilometres more playback time
+const COAST_FILL_ALPHA = [30, 92]; // zone share 0 and 1
 const EMBER_GROUPS = 3; // groups of cells that flicker out of phase
-const EMBER_RADIUS_M = 30; // radius of an ember dot for a cell fully in the zone
+const EMBER_RADIUS_M = 19; // radius of an ember dot for a cell fully in the zone
 const EMBER_HEIGHT_M = 8; // embers are drawn this far above the ground so water does not hide them
-const HEAT_TINT = 0.13; // opacity of the city-wide heat tint
-const HEAT_BREATH = 0.03; // slow change of that opacity
+const HEAT_TINT = 0.075; // opacity of the city-wide heat tint
+const HEAT_BREATH = 0.02; // slow change of that opacity
 
 const STAGES = [
   null,
@@ -86,45 +89,68 @@ function makeHeap() {
 }
 
 /**
- * Display order of the coastal zone: the zone fills from the sea edge (the easternmost data
- * cell of each row) along the lowest path over the elevation band. Returns rank 0..1 per cell
- * index, NaN outside the zone. This orders the drawing. It is not a flood model.
+ * Display order of the coastal zone: distance from the sea edge, walked through the cells of
+ * the zone. The sea edge is the easternmost data cell of each row (the coast of this city
+ * faces east). Returns rank 0..1 per cell index, NaN outside the zone. COAST_EASE stretches
+ * the first part, where the built city lies. This orders the drawing. It is not a flood model.
  */
-function coastOrder(g, share, elev) {
+function coastOrder(g, share) {
   const { width: W, height: H } = g;
-  const rank = new Float32Array(W * H).fill(NaN);
-  const seen = new Uint8Array(W * H);
+  const mx = g.metres.x;
+  const my = g.metres.y;
+  const md = Math.hypot(mx, my);
+  const dist = new Float32Array(W * H).fill(Infinity);
+  const done = new Uint8Array(W * H);
+  const edgeX = new Int32Array(H).fill(-1);
   const heap = makeHeap();
   const inZone = (i) => share[i] > 0;
   for (let y = 0; y < H; y++) {
     for (let x = W - 1; x >= 0; x--) {
       const i = y * W + x;
       if (Number.isNaN(share[i])) continue;
+      edgeX[y] = x;
       if (inZone(i)) {
-        seen[i] = 1;
-        heap.push([elev[i] || 0, i]);
+        dist[i] = 0;
+        heap.push([0, i]);
       }
       break;
     }
   }
-  const order = [];
   while (heap.size) {
-    const [level, i] = heap.pop();
-    order.push(i);
+    const [d, i] = heap.pop();
+    if (done[i]) continue;
+    done[i] = 1;
     const x = i % W;
     const y = (i - x) / W;
-    const next = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1];
-    for (const j of next) {
-      if (j < 0 || seen[j] || !inZone(j)) continue;
-      seen[j] = 1;
-      heap.push([Math.max(level, elev[j] || 0), j]);
+    for (let oy = -1; oy <= 1; oy++) {
+      for (let ox = -1; ox <= 1; ox++) {
+        if (!ox && !oy) continue;
+        const nx = x + ox;
+        const ny = y + oy;
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        const j = ny * W + nx;
+        if (done[j] || !inZone(j)) continue;
+        const nd = d + (ox && oy ? md : ox ? mx : my);
+        if (nd < dist[j]) {
+          dist[j] = nd;
+          heap.push([nd, j]);
+        }
+      }
     }
   }
-  const rest = [];
-  for (let i = 0; i < share.length; i++) if (inZone(i) && !seen[i]) rest.push(i);
-  rest.sort((a, b) => (elev[a] || 0) - (elev[b] || 0));
-  for (const i of rest) order.push(i);
-  order.forEach((i, k) => (rank[i] = k / order.length));
+  // zone cells with no path through the zone to the sea edge: straight distance to the edge of their row
+  let max = 0;
+  for (let i = 0; i < share.length; i++) {
+    if (!inZone(i)) continue;
+    if (!done[i]) {
+      const x = i % W;
+      const y = (i - x) / W;
+      dist[i] = edgeX[y] >= 0 ? (edgeX[y] - x) * mx : 0;
+    }
+    if (dist[i] > max) max = dist[i];
+  }
+  const rank = new Float32Array(W * H).fill(NaN);
+  for (let i = 0; i < share.length; i++) if (inZone(i)) rank[i] = Math.pow(dist[i] / (max || 1), COAST_EASE);
   return rank;
 }
 
@@ -199,8 +225,7 @@ export default {
 
     // ---- coast: 50 m cells of the zone, with the display order from the sea
     const share = g50.band('flood_coast');
-    const elev = g50.band('elevation');
-    const rank = coastOrder(g50, share, elev);
+    const rank = coastOrder(g50, share);
     const coast = [];
     const edge = [];
     const W = g50.width;
@@ -286,7 +311,7 @@ export default {
     const p = state.progress.river || 0;
     const stage = p <= 0 ? 0 : p < STAGE_FROM[1] ? 1 : p < STAGE_FROM[2] ? 2 : 3;
     if (stage !== this.stage) {
-      this.riverMs = Math.abs(p - this.lastRiver) > JUMP ? 0 : stage > this.stage ? RISE_MS : DRAIN_MS;
+      this.riverMs = Math.abs(p - this.lastRiver) > JUMP ? JUMP_MS : stage > this.stage ? RISE_MS : DRAIN_MS;
       this.stage = stage;
       this.riverBusyUntil = state.t + this.riverMs / 1000 + 0.3;
       if (ctx.ui && ctx.ui.legendChanged) ctx.ui.legendChanged();
@@ -404,7 +429,7 @@ export default {
         getFillColor: (c) => c.col[stage],
         updateTriggers: { getElevation: stage, getFillColor: stage },
         transitions: { getElevation: { duration: this.riverMs, easing: smooth }, getFillColor: { duration: this.riverMs, easing: smooth } },
-        material: MATERIAL,
+        material: WATER_MATERIAL,
         pickable: true
       }),
 
@@ -546,7 +571,7 @@ export default {
       out.push(
         `${sw(PALETTE.coast)}<b>Coastal flood zone</b> 1 in 1000 years on the sea level of 2100. Area only: the toolkit gives no water depth` +
           `${this.coastCaveat ? ` (“${this.coastCaveat}”)` : ' and models no defences'}. ` +
-          `The advance from the sea is a drawing order along the lowest path over band elevation, not a modelled flood. The line marks the inland limit.<br>` +
+          `The advance from the sea is a drawing order by distance from the sea edge, not a modelled flood. The line marks the inland limit.<br>` +
           `${receiptText(SOURCES.grid50.call_id)}`
       );
     }
@@ -564,7 +589,7 @@ export default {
     }
     if (this.zero.length) {
       out.push(
-        `<b>No zone in Valencia</b> ` +
+        `<b>${this.zero.every((z) => z.inZone === 0) ? 'No zone cell in Valencia' : 'Other zones'}</b> ` +
           this.zero.map((z) => `${z.label}: ${f(z.inZone)} of ${f(z.valid)} cells`).join(', ') +
           `. Read from the in_zone bands.<br>${receiptText(SOURCES.grid100.call_id)}`
       );
