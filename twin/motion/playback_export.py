@@ -101,6 +101,8 @@ def shot_at(cam, t, curves):
     while i < len(shots) - 1 and t >= shots[i]["to"]:
         i += 1
     s = shots[i]
+    if s.get("keys"):  # a shot that is a path of its own
+        return spline_at(s, min(t, s["to"])), i
     e = curves.get(s.get("ease", "linear"), clamp01)(clamp01((t - s["from"]) / (s["to"] - s["from"])))
     end = {**s["start"], **s.get("end", {})}
     return {ch: s["start"][ch] + (end[ch] - s["start"][ch]) * e for ch in CHANNELS}, i
@@ -166,6 +168,9 @@ def main():
         if cam["mode"] == "shots":
             entry["sections"] = []
             for s in cam["shots"]:
+                if s.get("keys"):
+                    entry["sections"].append({"from_s": s["from"], "to_s": s["to"], "duration_s": round(s["to"] - s["from"], 3), "curve": "spline", "in": s.get("in", "cut"), "in_s": s.get("in_s", 0), "start": free_camera(s["keys"][0]), "end": free_camera(s["keys"][-1])})
+                    continue
                 end = {**s["start"], **s.get("end", {})}
                 entry["sections"].append({
                     "from_s": s["from"], "to_s": s["to"], "duration_s": round(s["to"] - s["from"], 3),
@@ -188,11 +193,14 @@ def main():
             for i, s in enumerate(cam["shots"]):
                 lens = s.get("lens_mm")
                 times = [s["from"]] + [n * SAMPLE_S for n in range(int(s["from"] / SAMPLE_S) + 1, int(math.ceil(s["to"] / SAMPLE_S))) if s["from"] < n * SAMPLE_S < s["to"]] + [s["to"]]
-                end = {**s["start"], **s.get("end", {})}
+                end = {**s["start"], **s.get("end", {})} if not s.get("keys") else None
                 rows = []
                 for t in times:
-                    e = curves.get(s.get("ease", "linear"), clamp01)(clamp01((t - s["from"]) / (s["to"] - s["from"])))
-                    view = {ch: s["start"][ch] + (end[ch] - s["start"][ch]) * e for ch in CHANNELS}
+                    if s.get("keys"):
+                        view = spline_at(s, t)
+                    else:
+                        e = curves.get(s.get("ease", "linear"), clamp01)(clamp01((t - s["from"]) / (s["to"] - s["from"])))
+                        view = {ch: s["start"][ch] + (end[ch] - s["start"][ch]) * e for ch in CHANNELS}
                     c = free_camera(view, lens)
                     rows.append({"t": round(t, 4), "position": c["position"], "target": c["target"]})
                 run = {"from_s": s["from"], "to_s": s["to"], "in": s.get("in", "cut"), "in_s": s.get("in_s", 0), "samples": rows}
