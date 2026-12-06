@@ -49,6 +49,19 @@ to network/growth/meta.json under "rules"):
      preconditioner, potentials per food source warm-started from the last
      step. Pure Python standard library; --workers solve in parallel.
 
+Use as a library (for example to rebuild the Tokyo experiment on a mesh):
+
+  import sys; sys.path.insert(0, "backend")
+  from twin_api.network_growth import run_model, network_measures
+  model = {"nodes": [[x, y], ...],
+           "edges": [{"u": 0, "v": 1, "length_m": 1.0}, ...],
+           "food": [{"node": 0, "residents": 7}, {"node": 5, "residents": 1}, ...]}
+  res = run_model(model, I0=2.0, gamma=1.8, light=1.0, floor=0.0, pairs=1, dt=0.01, steps=5000)
+  res["D_tail"]  # conductance per edge; res["frames"] holds D at the frame steps
+
+  food[0] is the grounded node. pairs=1 is the paper's rule (one source and
+  sink pair per step); weights act as the number of food sources at a node.
+
 Usage (scripts/grow_network.py is the entry point; from backend/ also
 python3 -m twin_api.network_growth):
   python3 -I scripts/grow_network.py build      tube graph, model run, measures, all files
@@ -86,8 +99,11 @@ def sha256(path):
 
 # ---------------------------------------------------------------- prepare
 
-def prepare(districts_path: Path, bbox=None):
-    """Simplified tube graph for the model, from the stage 1 road graph."""
+def prepare(districts_path: Path, bbox=None, mode="safe"):
+    """Simplified tube graph for the model, from the stage 1 road graph.
+    mode "safe": safe road pieces plus the candidate links (the model domain).
+    mode "all": every vehicle road inside the city, zones open, plus the
+    candidate links; used for the worst-case scenario."""
     g100, g50 = bn.Grid(bn.GRID100), bn.Grid(bn.GRID50)
     zones = bn.Zones(g100, g50)
     g, _ = bn.build_graph(bn.ROADS, zones)
@@ -119,7 +135,10 @@ def prepare(districts_path: Path, bbox=None):
     for k, c in enumerate(cands):
         for e in c["edges"]:
             cand_of[e].add(k)
-    domain = [e for e in range(E) if cat[e] == "safe" or e in cand_of]
+    if mode == "all":
+        domain = [e for e in range(E) if cat[e] in ("safe", "zone") or e in cand_of]
+    else:
+        domain = [e for e in range(E) if cat[e] == "safe" or e in cand_of]
     if bbox:
         w, s, ea, n_ = bbox
         inb = lambda v: w <= g.lon[v] <= ea and s <= g.lat[v] <= n_
@@ -188,6 +207,8 @@ def prepare(districts_path: Path, bbox=None):
         ainc[g.ev[e]].append(e)
 
     def key(e):
+        if mode == "all":   # keep zone and safe pieces in separate tubes, so the strike cuts only zone tubes
+            return (frozenset(cand_of.get(e, ())), g.ezone_any[e] > 0)
         return frozenset(cand_of.get(e, ()))
 
     def is_node(u):
@@ -237,6 +258,7 @@ def prepare(districts_path: Path, bbox=None):
             "u": nid[verts[0]], "v": nid[verts[-1]],
             "length_m": round(length, 1),
             "zone_m": round(sum(g.ezone_any[e] for e in pieces), 1),
+            "depth_max_m": round(max(g.edepth[e] for e in pieces), 2),
             "outside_m": round(sum(g.eout[e] for e in pieces), 1),
             "hazards": {h: round(v, 1) for h, v in sorted(zone.items())},
             "class": cls.most_common(1)[0][0] if cls else None,
@@ -263,7 +285,7 @@ def prepare(districts_path: Path, bbox=None):
                          "anchor": c["detail"]["anchor"],
                          "hazards": {h: round(v, 1) for h, v in sorted(c["zone"].items())}})
     return {"nodes": nodes, "edges": edges, "food": food, "districts": dist_out,
-            "candidates": cand_out}
+            "candidates": cand_out, "mode": mode}
 
 
 # ---------------------------------------------------------------- solver
@@ -475,15 +497,27 @@ LIGHT = 10.0   # a metre of tube inside a counted zone counts as this many metre
 
 def run_model(model, I0=2.0, gamma=1.8, dt=0.1, steps=400, pairs=64, seed=1,
               jitter=0.05, thr=1e-9, n_frames=60, rebuild=0.9, on_frame=None,
-              floor=FLOOR_RESIDENTS, d0=D0, tail=0.1, quiet=False, light=LIGHT):
+              floor=FLOOR_RESIDENTS, d0=D0, tail=0.1, quiet=False, light=LIGHT,
+              strike_step=None, blocked=(), light_after=None, revive=None):
     """Tero et al. 2010 on the tube graph. Returns D per tube at the frame
-    times and the final state."""
+    times and the final state.
+
+    model needs "nodes" (list of [lon, lat]), "edges" (dicts with u, v,
+    length_m and zone_m) and "food" (dicts with node and residents, the
+    weight of a food source). With strike_step, the tubes in blocked die at
+    that step (the worst case strikes), L switches to light_after, and every
+    other tube thinner than revive gets back that conductance (a trace the
+    network can grow on again)."""
     edges = model["edges"]
     m = len(edges)
     n_full = len(model["nodes"])
     eu = [e["u"] for e in edges]
     ev = [e["v"] for e in edges]
-    L = [max(e["length_m"] + (light - 1.0) * e["zone_m"], 1.0) for e in edges]
+
+    def lengths(lt):
+        return [max(e["length_m"] + (lt - 1.0) * e.get("zone_m", 0.0), 1.0) for e in edges]
+
+    L = lengths(light)
     food = [(f["node"], max(f["residents"], floor) if f["residents"] > 0 else 0.0)
             for f in model["food"] if f["node"] is not None]
     food = [(u, w) for u, w in food if w > 0]
@@ -493,30 +527,83 @@ def run_model(model, I0=2.0, gamma=1.8, dt=0.1, steps=400, pairs=64, seed=1,
     tail_from = steps - int(round(tail * steps))
     D_tail = [0.0] * m
     n_tail = 0
-    fnodes = [u for u, _ in food]
-    cum, tot = [], 0.0
-    for _, r in food:
-        tot += r
-        cum.append(tot)
+    pool = {"nodes": [], "cum": [], "tot": 0.0}
+
+    def set_pool(allowed):
+        pool["nodes"], pool["cum"], tot = [], [], 0.0
+        for u, w in food:
+            if allowed is None or u in allowed:
+                tot += w
+                pool["nodes"].append(u)
+                pool["cum"].append(tot)
+        pool["tot"] = tot
 
     def draw():
         import bisect
+        nodes, cum, tot = pool["nodes"], pool["cum"], pool["tot"]
         while True:
-            s = fnodes[bisect.bisect_left(cum, rng.random() * tot)]
-            t = fnodes[bisect.bisect_left(cum, rng.random() * tot)]
+            s = nodes[min(len(nodes) - 1, bisect.bisect_left(cum, rng.random() * tot))]
+            t = nodes[min(len(nodes) - 1, bisect.bisect_left(cum, rng.random() * tot))]
             if s != t:
                 return s, t
 
-    frame_steps = sorted({0} | {round(steps * (k / (n_frames - 1)) ** 2) for k in range(n_frames)})
+    def ground_part(active):
+        adj = defaultdict(list)
+        for e in active:
+            adj[eu[e]].append(ev[e])
+            adj[ev[e]].append(eu[e])
+        seen, stack = {ground}, [ground]
+        while stack:
+            u = stack.pop()
+            for v in adj[u]:
+                if v not in seen:
+                    seen.add(v)
+                    stack.append(v)
+        return seen
+
+    if strike_step:
+        na = max(2, n_frames // 2)
+        nb = max(2, n_frames - na)
+        fs = {round(strike_step * (k / (na - 1)) ** 2) for k in range(na)}
+        fs |= {strike_step + round((steps - strike_step) * (k / (nb - 1)) ** 2) for k in range(nb)}
+        before_from = strike_step - int(round(tail * strike_step))
+    else:
+        fs = {round(steps * (k / (n_frames - 1)) ** 2) for k in range(n_frames)}
+        before_from = None
+    frame_steps = set(fs) | {0}
+    D_bacc = [0.0] * m
+    n_before = 0
+    D_before = None
     frames = []
     solver, n_active = None, None
+    cut_food = []
     t_start = time.time()
     stats = []
     for step in range(steps + 1):
-        if step in frame_steps:
-            frames.append({"step": step, "t": round(step * dt, 4), "D": D[:]})
+        if strike_step and step == strike_step:
+            frames.append({"step": step, "t": round(step * dt, 4), "D": D[:], "phase": "grow"})
+            D_before = [v / n_before for v in D_bacc] if n_before else D[:]
+            gone = set(blocked)
+            if revive:
+                for e in range(m):
+                    if e not in gone and D[e] < revive:
+                        D[e] = revive
+            for e in gone:
+                D[e] = 0.0
+            L = lengths(light_after if light_after is not None else light)
+            solver = None
+            frames.append({"step": step, "t": round(step * dt, 4), "D": D[:], "phase": "strike"})
+            if not quiet:
+                log(f"step {step}: the worst case strikes, {len(blocked)} tubes in counted zones die")
+        elif step in frame_steps:
+            ph = "adapt" if not strike_step else ("grow" if step < strike_step else "regrow")
+            frames.append({"step": step, "t": round(step * dt, 4), "D": D[:], "phase": ph})
             if on_frame:
                 on_frame(step, D)
+        if strike_step and before_from <= step < strike_step:
+            for e in range(m):
+                D_bacc[e] += D[e]
+            n_before += 1
         if step >= tail_from:
             for e in range(m):
                 D_tail[e] += D[e]
@@ -525,7 +612,10 @@ def run_model(model, I0=2.0, gamma=1.8, dt=0.1, steps=400, pairs=64, seed=1,
             break
         active = [e for e in range(m) if D[e] > thr]
         if solver is None or len(active) < rebuild * n_active:
-            solver = Eliminator(n_full, eu, ev, active, ground)
+            part = ground_part(active)
+            set_pool(part)
+            cut_food = sorted(u for u, _ in food if u not in part)
+            solver = Eliminator(n_full, eu, ev, [e for e in active if eu[e] in part], ground)
             n_active = len(active)
         act = solver.active
         c = [D[e] / L[e] for e in act]
@@ -561,11 +651,21 @@ def run_model(model, I0=2.0, gamma=1.8, dt=0.1, steps=400, pairs=64, seed=1,
             log(f"step {step}: {len(act)} tubes in the solve, {alive} with D > 1e-3, "
                 f"fill {solver.fill}, {time.time() - t_start:.1f} s")
     D_mean = [v / n_tail for v in D_tail] if n_tail else D[:]
-    return {"frames": frames, "D": D, "D_tail": D_mean, "tail_steps": n_tail, "stats": stats,
-            "seconds": round(time.time() - t_start, 1)}
+    return {"frames": frames, "D": D, "D_tail": D_mean, "D_before": D_before, "tail_steps": n_tail,
+            "food_cut_off": cut_food, "stats": stats, "seconds": round(time.time() - t_start, 1)}
 
 
 # ---------------------------------------------------------------- measures
+
+_CHANNEL = []
+
+
+def channel():
+    """The Turia channel line of stage 1, read once."""
+    if not _CHANNEL:
+        _CHANNEL.append(bn.channel_line())
+    return _CHANNEL[0]
+
 
 def dijkstra_tubes(adj, L, src, targets=None):
     import heapq
@@ -602,7 +702,8 @@ def network_measures(model, keep):
     res_at = defaultdict(float)
     for u, r in food:
         res_at[u] += r
-    total_res = sum(d["residents"] for d in model["districts"])
+    total_res = (sum(d["residents"] for d in model["districts"]) if model.get("districts")
+                 else sum(f["residents"] for f in model["food"]))
     adj = [[] for _ in range(n)]
     for e in keep:
         adj[eu[e]].append((ev[e], e))
@@ -676,7 +777,7 @@ def network_measures(model, keep):
     ft_len = 1.0 - sum(L[e] for e in cutting) / len_main if len_main else 0.0
     # crossings: connected runs of kept tubes that pass through a zone or
     # leave the boundary
-    hz = [e for e in keep if edges[e]["zone_m"] > 0 or edges[e]["outside_m"] > 0]
+    hz = [e for e in keep if edges[e].get("zone_m", 0) > 0 or edges[e].get("outside_m", 0) > 0]
     hz_set = set(hz)
     seen, crossings = set(), []
     node_hz = defaultdict(list)
@@ -703,7 +804,7 @@ def network_measures(model, keep):
                         seen.add(f)
                         stack.append(f)
         crossings.append(run)
-    cand_by_id = {c["id"]: c for c in model["candidates"]}
+    cand_by_id = {c["id"]: c for c in model.get("candidates", [])}
     cross_out = []
     for run in crossings:
         votes = Counter()
@@ -716,12 +817,30 @@ def network_measures(model, keep):
         for e in run:
             for h, v in edges[e]["hazards"].items():
                 hazards[h] += v
-        cross_out.append({"tubes": sorted(run), "candidate": cid, "kind": c.get("kind"),
-                          "name": c.get("name"), "zone_m": round(sum(edges[e]["zone_m"] for e in run), 1),
+        zone_run = sum(edges[e]["zone_m"] for e in run)
+        cand_zone = sum(edges[e]["zone_m"] for e in run if edges[e]["cand"])
+        if c and (zone_run <= 0 or cand_zone >= 0.5 * zone_run):
+            kind, name, depth, anchor = c.get("kind"), c.get("name"), c.get("depth_max_m"), c.get("anchor")
+        else:
+            # a run on roads that are no candidate link (zones open): classified as stage 1 classifies a link
+            deep = max(run, key=lambda e: edges[e].get("depth_max_m", 0.0))
+            co = edges[deep]["coords"]
+            anchor = co[len(co) // 2]
+            depth = max(edges[e].get("depth_max_m", 0.0) for e in run)
+            kind = bn.kind_of({"zone": dict(hazards), "zone_len": zone_run},
+                              {"anchor": anchor, "depth_max_m": depth}, channel())
+            names = Counter()
+            for e in run:
+                if edges[e]["name"]:
+                    names[edges[e]["name"]] += L[e]
+            name = names.most_common(1)[0][0] if names else None
+            cid = None
+        cross_out.append({"tubes": sorted(run), "candidate": cid, "kind": kind,
+                          "name": name, "zone_m": round(zone_run, 1),
                           "outside_m": round(sum(edges[e]["outside_m"] for e in run), 1),
                           "length_m": round(sum(L[e] for e in run), 1),
                           "hazards": {h: round(v, 1) for h, v in sorted(hazards.items())},
-                          "depth_max_m": c.get("depth_max_m"), "anchor": c.get("anchor")})
+                          "depth_max_m": depth, "anchor": anchor})
     kinds = Counter(c["kind"] for c in cross_out)
     # trips between food sources on the network (weighted by residents and
     # unweighted, as MD in the paper)
@@ -742,7 +861,7 @@ def network_measures(model, keep):
                 udist += dist[t]
     return {
         "tubes": len(keep), "length_km": round(sum(L[e] for e in keep) / 1000, 2),
-        "zone_km": round(sum(edges[e]["zone_m"] for e in keep) / 1000, 2),
+        "zone_km": round(sum(edges[e].get("zone_m", 0.0) for e in keep) / 1000, 2),
         "length_main_km": round(len_main / 1000, 2),
         "parts": len(parts), "residents_connected": round(conn_res),
         "residents_connected_share_of_model": round(conn_res / model_res, 6) if model_res else 0,
@@ -936,6 +1055,111 @@ def districts_calls(path):
     return out + [c for c in plan.get("save_shapes_calls") or [] if c not in out]
 
 
+EXPLORE_FRAMES = 12      # frames of the exploration front before the model frames
+START_DISTRICT = "D-06-10"  # start of the exploration, as the growth order of stage 1
+
+
+def reach_tubes(model, start_district=START_DISTRICT):
+    """Network distance from the start district to each tube (its nearer end)."""
+    start = next((d["node"] for d in model["districts"] if d["id"] == start_district), None)
+    if start is None:
+        start = model["food"][0]["node"]
+    n = len(model["nodes"])
+    adj = [[] for _ in range(n)]
+    for j, e in enumerate(model["edges"]):
+        adj[e["u"]].append((e["v"], j))
+        adj[e["v"]].append((e["u"], j))
+    reach, _ = dijkstra_tubes(adj, [e["length_m"] for e in model["edges"]], start)
+    return reach
+
+
+def build_frames(model, res, D_final, alive, reach_tube):
+    """Frames of format living-city-growth/1: an exploration front over the
+    starting mesh, then the model frames. The last frame is the final
+    network: r_final for the kept tubes (at least 1), 0 for all others."""
+    m = len(model["edges"])
+    dref = max(max(max(f["D"]) for f in res["frames"]), max(D_final))
+    r0 = radius_q(res["frames"][0]["D"], dref)
+    rmax = max((x for x in reach_tube if x is not None), default=1.0)
+    frames = []
+    for k in range(EXPLORE_FRAMES):
+        front = rmax * (k + 1) / EXPLORE_FRAMES
+        frames.append({"phase": "explore", "step": 0, "t_model": 0.0,
+                       "r": [r0[j] if reach_tube[j] is not None and reach_tube[j] <= front else 0
+                             for j in range(m)]})
+    for f in res["frames"][1:]:
+        frames.append({"phase": f.get("phase", "adapt"), "step": f["step"], "t_model": f["t"],
+                       "r": radius_q(f["D"], dref)})
+    rf = [max(1, q) if j in alive else 0 for j, q in enumerate(radius_q(D_final, dref))]
+    frames[-1]["r"] = rf
+    frames[-1]["phase"] = "final"
+    nf = len(frames)
+    for i, fr in enumerate(frames):
+        fr["t"] = round(i / (nf - 1), 4)
+    first = [None] * m
+    for i, fr in enumerate(frames):
+        for j, q in enumerate(fr["r"]):
+            if first[j] is None and q > 0:
+                first[j] = i
+    phases = []
+    for i, fr in enumerate(frames):
+        if not phases or phases[-1]["name"] != fr["phase"]:
+            phases.append({"name": fr["phase"], "from": i, "to": i})
+        phases[-1]["to"] = i
+    return frames, first, rf, dref, phases
+
+
+def write_tube_files(out, rel, model, res, D_final, alive, cross, s1_cross_tubes, params, events, label):
+    """tubes.geojson, final.geojson, crossings.geojson and frames.json in out."""
+    reach = reach_tubes(model)
+    reach_tube = []
+    for e in model["edges"]:
+        x = min(reach.get(e["u"], math.inf), reach.get(e["v"], math.inf))
+        reach_tube.append(round(x, 1) if x < math.inf else None)
+    frames, first, rf, dref, phases = build_frames(model, res, D_final, alive, reach_tube)
+    x_of = {}
+    for xid in sorted(s1_cross_tubes, key=lambda x: int(x[1:]) if x[1:].isdigit() else 0):
+        for e in s1_cross_tubes[xid]:
+            x_of.setdefault(e, xid)
+    g_of = {e: c["id"] for c in cross for e in c["tubes"]}
+    feats = []
+    for j, e in enumerate(model["edges"]):
+        a, b = reach.get(e["u"], math.inf), reach.get(e["v"], math.inf)
+        coords = e["coords"] if a <= b else e["coords"][::-1]
+        feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords},
+                      "properties": {"id": f"T{j:05d}", "length_m": e["length_m"], "reach_m": reach_tube[j],
+                                     "first_frame": first[j], "zone_m": e["zone_m"], "outside_m": e["outside_m"],
+                                     "hazards": sorted(e["hazards"]), "class": e["class"], "name": e["name"],
+                                     "road_ids": e["road_ids"], "candidates": e["cand"],
+                                     "crossing": x_of.get(j), "growth_crossing": g_of.get(j),
+                                     "alive": j in alive, "d_final": float(f"{D_final[j]:.4g}"), "r_final": rf[j]}})
+    bn.write_json(out / "tubes.geojson", {"type": "FeatureCollection", "name": f"{label}_tubes", "features": feats})
+    bn.write_json(out / "final.geojson", {"type": "FeatureCollection", "name": f"{label}_final",
+                                          "features": [f for f in feats if f["properties"]["alive"]]})
+    cfeats = []
+    for c in cross:
+        lines = [feats[e]["geometry"]["coordinates"] for e in c["tubes"]]
+        cfeats.append({"type": "Feature", "geometry": {"type": "MultiLineString", "coordinates": lines},
+                       "properties": {k: v for k, v in c.items() if k != "tubes"}
+                       | {"tubes": [f"T{e:05d}" for e in c["tubes"]]}})
+    bn.write_json(out / "crossings.geojson", {"type": "FeatureCollection", "name": f"{label}_crossings",
+                                              "features": cfeats})
+    doc = {"format": "living-city-growth/1", "model": PAPER,
+           "tubes": f"{rel}/tubes.geojson", "n_tubes": len(feats), "n_frames": len(frames),
+           "order": "r lists one value per tube, in the order of the features in tubes.geojson",
+           "value": "r: relative tube radius 0 to 255, r = 255 (D / d_ref)^(1/4), from D = pi r^4 / (8 eta) (eq. 1)",
+           "d_ref": float(f"{dref:.6g}"),
+           "time": "t: share of the playback from 0 to 1 (by frame); t_model: model time, step * dt",
+           "phases": phases, "events": events,
+           "final": f"the last frame is the final network: {rel}/final.geojson, equal to r_final in tubes.geojson; tubes with alive false end at 0",
+           "crossings": f"{rel}/crossings.geojson; their number is in {rel}/meta.json",
+           "params": params,
+           "frames": [{"t": fr["t"], "t_model": fr["t_model"], "step": fr["step"], "phase": fr["phase"],
+                       "r": fr["r"]} for fr in frames]}
+    bn.write_json(out / "frames.json", doc)
+    return feats, doc, dref, START_DISTRICT
+
+
 def cmd_build(ns):
     dpath = Path(ns.districts)
     dpath = dpath if dpath.is_absolute() else ROOT / dpath
@@ -1012,55 +1236,11 @@ def cmd_build(ns):
         if x is not meas["grown"]:
             x.pop("crossing_list", None)
 
-    # where the exploration reaches first: network distance from the start of stage 1
-    start_district = "D-06-10"
-    start = next((d["node"] for d in model["districts"] if d["id"] == start_district), None)
-    if start is None:
-        start = model["food"][0]["node"]
-    n = len(model["nodes"])
-    adj = [[] for _ in range(n)]
-    for j, e in enumerate(model["edges"]):
-        adj[e["u"]].append((e["v"], j))
-        adj[e["v"]].append((e["u"], j))
-    L = [e["length_m"] for e in model["edges"]]
-    reach, _ = dijkstra_tubes(adj, L, start)
-
     out.mkdir(parents=True, exist_ok=True)
-    dref = max(max(f["D"]) for f in res["frames"])
-    feats = []
-    for j, e in enumerate(model["edges"]):
-        a, b = reach.get(e["u"], math.inf), reach.get(e["v"], math.inf)
-        coords = e["coords"] if a <= b else e["coords"][::-1]
-        feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords},
-                      "properties": {"id": f"T{j:05d}", "length_m": e["length_m"],
-                                     "reach_m": round(min(a, b), 1) if min(a, b) < math.inf else None,
-                                     "zone_m": e["zone_m"], "outside_m": e["outside_m"],
-                                     "hazards": sorted(e["hazards"]), "class": e["class"], "name": e["name"],
-                                     "candidates": e["cand"], "crossing": cross_of.get(j),
-                                     "alive": j in alive, "d_final": float(f"{D[j]:.4g}"),
-                                     "r_final": radius_q([D[j]], dref)[0]}})
-    bn.write_json(out / "tubes.geojson", {"type": "FeatureCollection", "name": "valencia_living_city_growth_tubes",
-                                          "features": feats})
-    final_feats = [f for f in feats if f["properties"]["alive"]]
-    bn.write_json(out / "final.geojson", {"type": "FeatureCollection", "name": "valencia_living_city_grown_network",
-                                          "features": final_feats})
-    cfeats = []
-    for c in cross:
-        lines = [feats[e]["geometry"]["coordinates"] for e in c["tubes"]]
-        cfeats.append({"type": "Feature", "geometry": {"type": "MultiLineString", "coordinates": lines},
-                       "properties": {k: v for k, v in c.items() if k != "tubes"} | {"tubes": [f"T{e:05d}" for e in c["tubes"]]}})
-    bn.write_json(out / "crossings.geojson", {"type": "FeatureCollection", "name": "valencia_living_city_grown_crossings",
-                                              "features": cfeats})
-    frames = {"format": "living-city-growth/1",
-              "model": PAPER,
-              "tubes": "network/growth/tubes.geojson",
-              "n_tubes": m,
-              "value": "r: relative tube radius 0 to 255, r = 255 (D / d_ref)^(1/4), from D = pi r^4 / (8 eta) (eq. 1)",
-              "d_ref": float(f"{dref:.6g}"),
-              "time_unit": "model time t = step * dt (the paper's arbitrary units)",
-              "params": params,
-              "frames": [{"step": f["step"], "t": f["t"], "r": radius_q(f["D"], dref)} for f in res["frames"]]}
-    bn.write_json(out / "frames.json", frames)
+    rel = str(out.relative_to(ROOT)) if out.is_relative_to(ROOT) else str(out)
+    feats, frames_doc, dref, start_district = write_tube_files(
+        out, rel, model, res, D, alive, cross, s1_cross_tubes, params, events=[],
+        label="valencia_living_city_growth")
 
     # picture in four panels, as Fig. 4 of the paper
     fr = res["frames"]
@@ -1110,19 +1290,145 @@ def cmd_build(ns):
                           "call_ids": districts_calls(dpath)},
             "stage1": stage1_src,
         },
-        "graph": {"nodes": n, "tubes": m, "candidate_links": len(model["candidates"]),
+        "graph": {"nodes": len(model["nodes"]), "tubes": m, "candidate_links": len(model["candidates"]),
                   "food_nodes": sum(1 for f in model["food"] if f["node"] is not None),
                   "residents_on_food_nodes": round(sum(f["residents"] for f in model["food"] if f["node"] is not None)),
                   "districts_without_node": [d["id"] for d in model["districts"] if d["node"] is None],
-                  "start_district": start_district},
+                  "start_district": start_district, "exploration_frames": EXPLORE_FRAMES},
         "params": params,
         "measures": meas,
         "candidates": model["candidates"],
-        "run": {"seconds": res["seconds"], "stats": res["stats"], "frames": len(res["frames"])},
+        "run": {"seconds": res["seconds"], "stats": res["stats"], "model_frames": len(res["frames"]),
+                "frames": frames_doc["n_frames"], "food_cut_off": res["food_cut_off"]},
+        "final": {"network": "network/growth/final.geojson",
+                  "rule": "tubes whose mean D over the last tenth of the run is at least alive_rel of the largest",
+                  "crossings": "measures.grown.crossings (through zones) and measures.grown.regional_links"},
     }
     bn.write_json(out / "meta.json", meta, indent=1)
     write_fragment(ns, meta)
     log(f"wrote {out}")
+
+
+REVIVE = 1e-6   # trace conductance every tube outside the zones gets back when the worst case strikes
+
+
+def cmd_strike(ns):
+    """The worst case strikes: the network grows on all roads of the city with
+    the zones open; then the tubes in counted zones die, except the candidate
+    links of stage 1, and the network grows on and reorganises."""
+    dpath = Path(ns.districts)
+    dpath = dpath if dpath.is_absolute() else ROOT / dpath
+    out = Path(ns.out)
+    out = out if out.is_absolute() else ROOT / out
+    model = prepare(dpath, None, mode="all")
+    m = len(model["edges"])
+    edges = model["edges"]
+    blocked = [j for j, e in enumerate(edges) if e["zone_m"] > 0 and not e["cand"]]
+    steps = ns.before + ns.after
+    params = {"I0": ns.I0, "gamma": ns.gamma, "light_before": 1.0, "light_after": ns.light, "dt": ns.dt,
+              "steps_before": ns.before, "steps_after": ns.after, "pairs": ns.pairs, "seed": ns.seed,
+              "d0": D0, "jitter": 0.05, "floor_residents": FLOOR_RESIDENTS, "solve_threshold": 1e-9,
+              "revive": REVIVE, "tail_share": 0.1, "alive_rel": ns.alive, "blocked_tubes": len(blocked)}
+    log(f"worst case run: {json.dumps(params)}")
+    res = run_model(model, I0=ns.I0, gamma=ns.gamma, dt=ns.dt, steps=steps, pairs=ns.pairs, seed=ns.seed,
+                    n_frames=ns.frames, light=1.0, strike_step=ns.before, blocked=blocked,
+                    light_after=ns.light, revive=REVIVE)
+    Db, Da = res["D_before"], res["D_tail"]
+    alive_b = {j for j in range(m) if Db[j] >= ns.alive * max(Db)}
+    alive_a = {j for j in range(m) if Da[j] >= ns.alive * max(Da)}
+    before = network_measures(model, alive_b)
+    after = network_measures(model, alive_a)
+    L = [e["length_m"] for e in edges]
+    # stage 1 for the crossing ids and the official count
+    s1dir = Path(ns.stage1)
+    s1dir = s1dir if s1dir.is_absolute() else ROOT / s1dir
+    m1 = json.load(open(s1dir / "meta.json", encoding="utf-8"))
+    s1_cross_tubes = {}
+    for f in json.load(open(s1dir / "crossings.geojson", encoding="utf-8"))["features"]:
+        k, _ = tubes_on(model, [f])
+        s1_cross_tubes[f["properties"]["id"]] = k
+    # how much of the network after the strike lies on the network grown on safe roads (build)
+    gpath = ROOT / "network/growth/final.geojson"
+    if gpath.exists():
+        on_grown, _ = tubes_on(model, json.load(open(gpath, encoding="utf-8"))["features"])
+        lk = sum(L[e] for e in alive_a & on_grown) / 1000
+        after["on_grown_km"] = round(lk, 2)
+        after["on_grown_share"] = round(lk / after["length_km"], 4) if after["length_km"] else None
+    for meas, prefix in ((before, "B"), (after, "G")):
+        cl = meas["crossing_list"]
+        cl.sort(key=lambda c: (KIND_ORDER.index(c["kind"]) if c["kind"] in KIND_ORDER else 99,
+                               (c["anchor"] or [0, 0])[0]))
+        for k, c in enumerate(cl, 1):
+            c["id"] = f"{prefix}{k}"
+            ts = set(c["tubes"])
+            c["stage1"] = sorted((x for x, k1 in s1_cross_tubes.items() if ts & k1),
+                                 key=lambda x: int(x[1:]) if x[1:].isdigit() else 0)
+    river_kinds = ("old_riverbed", "river_channel", "river_shallow", "river_plain")
+    comparison = {
+        "old_riverbed_before": before["crossings_by_kind"].get("old_riverbed", 0),
+        "river_before": sum(before["crossings_by_kind"].get(k, 0) for k in river_kinds),
+        "old_riverbed_after": after["crossings_by_kind"].get("old_riverbed", 0),
+        "river_after": sum(after["crossings_by_kind"].get(k, 0) for k in river_kinds),
+        "old_riverbed_stage1": (m1.get("crossings", {}).get("by_kind") or {}).get("old_riverbed"),
+        "crossings_stage1": m1.get("crossings", {}).get("count"),
+        "zone_km_before": before["zone_km"], "zone_km_after": after["zone_km"],
+    }
+    strike_idx = next(i for i, f in enumerate(res["frames"]) if f.get("phase") == "strike")
+    out.mkdir(parents=True, exist_ok=True)
+    rel = str(out.relative_to(ROOT)) if out.is_relative_to(ROOT) else str(out)
+    events = [{"frame": EXPLORE_FRAMES + strike_idx - 1, "t_model": round(ns.before * ns.dt, 4),
+               "what": "the worst case strikes: tubes in counted zones die, except the candidate links of stage 1"}]
+    cross = after["crossing_list"]
+    feats, frames_doc, dref, start_district = write_tube_files(
+        out, rel, model, res, Da, alive_a, cross, s1_cross_tubes, params, events,
+        label="valencia_living_city_worst_case")
+    events[0]["t"] = frames_doc["frames"][events[0]["frame"]]["t"]
+    frames_doc["events"] = events
+    bn.write_json(out / "frames.json", frames_doc)
+    fr = res["frames"]
+    hit = fr[strike_idx]
+    panels = [(f"t = 0, all roads, zones open", fr[0]["D"]),
+              (f"t = {ns.before * ns.dt:g}: grown with the zones open", Db),
+              (f"t = {hit['t']:g}: the worst case strikes", hit["D"]),
+              (f"t = {steps * ns.dt:g}: reorganised", Da)]
+    render_svg(model, panels, out / "panels.svg", dref=dref, cols=4, panel_w=620,
+               title=f"Valencia: the worst case strikes (adaptive network of Tero et al. 2010, I0 = {ns.I0:g}, gamma = {ns.gamma:g})",
+               note="Yellow: tubes on safe roads. Red: tubes through a counted zone. Blue: districts of housing plan v0e. Width follows the tube radius.")
+    for meas in (before, after):
+        meas["crossing_list"] = [{k: v for k, v in c.items() if k != "tubes"} | {"tubes": len(c["tubes"])}
+                                 for c in meas["crossing_list"]]
+    meta = {
+        "name": "valencia_living_city_worst_case",
+        "generated_by": f"python3 -I {ENTRY} strike " + " ".join(sys.argv[2:]),
+        "data_version": bn.DATA_VERSION,
+        "paper": PAPER,
+        "rules": [
+            "Domain: every vehicle road inside the city from the stage 1 road graph (zones open) plus the candidate links of stage 1; road pieces leaving the boundary only where they belong to a candidate link.",
+            "Tubes are split where a road enters or leaves a counted zone, so the strike removes only road inside zones.",
+            f"Phase 1: {ns.before} steps with the zones open (every metre counts once in L).",
+            f"Strike: every tube in a counted zone that is not part of a candidate link of stage 1 dies (D = 0). Candidate links stay, with each metre inside a zone counted {ns.light:g} times in L, as in the build. Every other tube thinner than D = {REVIVE:g} gets back that conductance, so the network can grow on roads it had left; without it, tubes that died in phase 1 could not carry flow again.",
+            f"Phase 2: {ns.after} steps.",
+            "Model, food sources, parameters and measures as in the build (network/growth/meta.json). Before: mean D over the last tenth of phase 1; after: mean D over the last tenth of the run.",
+            "Crossings: connected runs of kept tubes through a zone, classified with kind_of of stage 1 (from the candidate link where the run follows one, else from the run itself).",
+        ],
+        "inputs": {"roads": {"file": str(bn.ROADS.relative_to(ROOT)), "call_id": bn.CALLS["roads"]},
+                   "grid_100m": {"file": str(bn.GRID100.relative_to(ROOT)), "call_id": bn.CALLS["grid_100m"]},
+                   "grid_50m": {"file": str(bn.GRID50.relative_to(ROOT)), "call_id": bn.CALLS["grid_50m"]},
+                   "waterways": {"file": str(bn.WATERWAYS.relative_to(ROOT)), "call_id": bn.CALLS["waterways"]},
+                   "districts": {"file": ns.districts, "sha256": sha256(dpath), "call_ids": districts_calls(dpath)},
+                   "stage1": {"dir": ns.stage1, "crossings": m1.get("crossings", {}).get("by_kind")}},
+        "graph": {"nodes": len(model["nodes"]), "tubes": m, "blocked_tubes": len(blocked),
+                  "food_nodes": sum(1 for f in model["food"] if f["node"] is not None),
+                  "start_district": start_district, "exploration_frames": EXPLORE_FRAMES},
+        "params": params,
+        "measures": {"before": before, "after": after},
+        "comparison": comparison,
+        "final": {"network": f"{rel}/final.geojson", "crossings": "measures.after.crossings"},
+        "run": {"seconds": res["seconds"], "stats": res["stats"], "frames": frames_doc["n_frames"],
+                "food_cut_off": res["food_cut_off"]},
+    }
+    bn.write_json(out / "meta.json", meta, indent=1)
+    log(f"wrote {out}: {json.dumps(comparison)}")
 
 
 def write_fragment(ns, meta):
@@ -1136,12 +1442,13 @@ def write_fragment(ns, meta):
     plan_note = (f" Districts: housing plan file with sha256 {meta['inputs']['districts']['sha256'][:12]}"
                  + (f" ({meta['inputs']['districts']['git']})." if meta["inputs"]["districts"].get("git") else "."))
 
-    def e(nid, path, unit, text, step, value=None, scale=None, rnd=None):
-        cur = meta
+    def e(nid, path, unit, text, step, value=None, scale=None, rnd=None, src_meta=None,
+          output="network/growth/meta.json", command=None):
+        cur = src_meta or meta
         for part in path.split("."):
             cur = cur[part]
-        src = {"kind": "script", "script": GEOM_SCRIPT, "command": cmd, "inputs": inputs,
-               "call_ids": call_ids, "step": step + plan_note, "output": "network/growth/meta.json", "path": path}
+        src = {"kind": "script", "script": GEOM_SCRIPT, "command": command or cmd, "inputs": inputs,
+               "call_ids": call_ids, "step": step + plan_note, "output": output, "path": path}
         if scale is not None:
             src["scale"] = scale
         if rnd is not None:
@@ -1224,6 +1531,50 @@ def write_fragment(ns, meta):
     nums.append(e("mst.length_km", "measures.mst.length_km", "km",
                   "Length of the cheapest tree that joins all districts on Valencia's safe roads and candidate crossings.",
                   "Minimum spanning tree of the district anchors over shortest road distances in the model domain, laid on the roads as the union of its paths."))
+    spath = ROOT / "network/growth/strike/meta.json"
+    if spath.exists():
+        sm = json.load(open(spath, encoding="utf-8"))
+        so = "network/growth/strike/meta.json"
+        sc = f"python3 -I {ENTRY} strike"
+
+        def se(nid, path, unit, text, step, **kw):
+            return e(nid, path, unit, text, step, src_meta=sm, output=so, command=sc, **kw)
+
+        nums += [
+            se("strike_before.length_km", "measures.before.length_km", "km",
+               "Length of the network grown on all of Valencia's roads with the hazard zones open, before the worst case strikes.",
+               "Tubes with a mean D over the last tenth of phase 1 of at least 1e-4 of the largest, summed."),
+            se("strike_before.zone_road_km", "measures.before.zone_km", "km",
+               "Road inside counted zones that the network uses before the worst case strikes.",
+               "Sum over the kept tubes of their length inside counted zones."),
+            se("strike_before.crossings.count", "measures.before.crossings", "count",
+               "Places where the network passes through a counted zone before the worst case strikes.",
+               "Connected runs of kept tubes through a zone, split where a kept safe tube or a district joins."),
+            se("strike_before.crossings_river.count", "comparison.river_before", "count",
+               "Places where the network passes through the river flood zone before the worst case strikes.",
+               "Crossings of kind old_riverbed, river_channel, river_shallow or river_plain (kind_of of stage 1)."),
+            se("strike_after.length_km", "measures.after.length_km", "km",
+               "Length of the network after the worst case struck and the network grew on.",
+               "Tubes with a mean D over the last tenth of the run of at least 1e-4 of the largest, summed."),
+            se("strike_after.crossings.count", "measures.after.crossings", "count",
+               "Places where the reorganised network passes through a counted zone after the worst case struck.",
+               "As before the strike, on the network at the end of the run."),
+            se("strike_after.crossings_old_riverbed.count", "comparison.old_riverbed_after", "count",
+               "Crossings of the old Turia riverbed in the reorganised network after the worst case struck.",
+               "Crossings of kind old_riverbed (kind_of of stage 1)."),
+            se("strike_after.crossings_river.count", "comparison.river_after", "count",
+               "Places where the reorganised network passes through the river flood zone after the worst case struck.",
+               "Crossings of kind old_riverbed, river_channel, river_shallow or river_plain."),
+            se("strike_after.residents_connected_pct", "measures.after.residents_connected_share_of_city", "%",
+               "Share of Valencia's residents in plan v0e whose district hangs on the reorganised network.",
+               "Residents of districts in the main part of the network after the strike over 860,025, times 100.",
+               value=round(100 * sm["measures"]["after"]["residents_connected_share_of_city"], 2), scale=100, rnd=2),
+        ]
+        if sm["measures"]["after"].get("on_grown_share") is not None:
+            nums.append(se("strike_after.on_grown_pct", "measures.after.on_grown_share", "%",
+                           "Share of the reorganised network's length that lies on the network grown on safe roads from the start.",
+                           "Length of the tubes on network/growth/final.geojson over the length of the reorganised network, times 100.",
+                           value=round(100 * sm["measures"]["after"]["on_grown_share"], 1), scale=100, rnd=1))
     frag = {"area": "growth", "numbers": nums}
     path = Path(ns.fragment)
     path = path if path.is_absolute() else ROOT / path
@@ -1404,6 +1755,20 @@ def main() -> int:
     p.add_argument("--light", type=float, default=LIGHT)
     p.add_argument("--workers", type=int, default=7)
     p.add_argument("--replot", action="store_true", help="only redraw sweep.svg from sweep.json")
+    p = sub.add_parser("strike", help="worst-case scenario: grow on all roads, strike, grow on")
+    p.add_argument("--districts", default="plan/districts.geojson")
+    p.add_argument("--stage1", default="network")
+    p.add_argument("--out", default="network/growth/strike")
+    p.add_argument("--I0", type=float, default=2.0)
+    p.add_argument("--gamma", type=float, default=1.8)
+    p.add_argument("--dt", type=float, default=0.1)
+    p.add_argument("--before", type=int, default=300)
+    p.add_argument("--after", type=int, default=300)
+    p.add_argument("--pairs", type=int, default=64)
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--frames", type=int, default=60)
+    p.add_argument("--alive", type=float, default=ALIVE_REL)
+    p.add_argument("--light", type=float, default=LIGHT)
     p = sub.add_parser("fragment", help="write data/numbers.d/growth.json again from network/growth/meta.json")
     p.add_argument("--stage1", default="network")
     p.add_argument("--fragment", default="data/numbers.d/growth.json")
@@ -1418,6 +1783,8 @@ def main() -> int:
         cmd_sweep(ns)
     elif ns.cmd == "fragment":
         cmd_fragment(ns)
+    elif ns.cmd == "strike":
+        cmd_strike(ns)
     return 0
 
 

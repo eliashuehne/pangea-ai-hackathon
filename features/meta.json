@@ -13,6 +13,10 @@
    "path": "plan/cells.csv",
    "sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719"
   },
+  "crossings": {
+   "path": "features/inputs/network_crossings.geojson",
+   "sha256": "68a6a16f2d087b022f7cf210fb90e386395f395c88d0d171483547cbcd71b909"
+  },
   "grid_rp500_100m": {
    "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
    "sha256": "2605571e7b4f1bd1b7d95827722a3597485677a0fe91835921d30f5aa1133c71"
@@ -43,42 +47,45 @@
   "use": "river retention park (floodable meadow and trees, like the Jardí del Túria)",
   "stages": {
    "1": {
-    "cells": 1134,
-    "area_m2": 8696963.0,
-    "water_rp500_m3": 15907752.2,
-    "d10": 11686176.02,
-    "d100": 14658650.46,
-    "d500": 15907752.2
+    "cells": 1077,
+    "area_m2": 8259884.0,
+    "water_rp500_m3": 15008655.92,
+    "d10": 11090538.65,
+    "d100": 13855747.32,
+    "d500": 15008655.92
    },
    "2": {
-    "cells": 337,
-    "area_m2": 2584568.0,
-    "water_rp500_m3": 1837512.22,
+    "cells": 322,
+    "area_m2": 2469550.0,
+    "water_rp500_m3": 1794488.17,
     "d10": 0.0,
-    "d100": 1248027.27,
-    "d500": 1837512.22
+    "d100": 1217541.69,
+    "d500": 1794488.17
    },
    "3": {
-    "cells": 285,
-    "area_m2": 2185241.0,
-    "water_rp500_m3": 2029202.78,
+    "cells": 281,
+    "area_m2": 2154574.0,
+    "water_rp500_m3": 2025240.34,
     "d10": 0.0,
     "d100": 0.0,
-    "d500": 2029202.78
+    "d500": 2025240.34
    }
   },
-  "area_m2": 13466772,
-  "water_rp500_m3": 19774467,
-  "edge_cells_left_out": 53,
+  "area_m2": 12884008,
+  "water_rp500_m3": 18828384,
+  "edge_cells_left_out": 129,
   "suspect_depth_cells": 0,
   "vertices": {
-   "FP-S1": 590,
-   "FP-S2": 462,
-   "FP-S3": 350
+   "FP-S1": 536,
+   "FP-S2": 434,
+   "FP-S3": 347
   }
  },
  "bridges": {
-  "missing": "network/crossings.geojson"
+  "count": 12,
+  "freeboard_m": 0.6,
+  "source_file": "features/inputs/network_crossings.geojson",
+  "verified": 12
  },
  "metro": {
   "candidates": 562,
@@ -239,25 +246,26 @@
    }
   ],
   "tunnel_portals_near_river_zone": 16,
-  "tunnel_gates": 10
+  "tunnel_gates": 10,
+  "tunnel_gates_in_river_zone": 3
  },
  "early_warning": {
   "gauges": 2,
-  "sirens": 6,
-  "sirens_bridge": 0,
-  "sirens_park": 6,
-  "park_parts": 32
+  "sirens": 16,
+  "sirens_bridge": 12,
+  "sirens_park": 4,
+  "park_parts": 28
  },
  "features": {
   "flood_park": 3,
-  "bridges": 0,
+  "bridges": 12,
   "metro_control": 13,
-  "early_warning": 8
+  "early_warning": 18
  },
  "verified": {
-  "flood_park": 0,
-  "bridges": 0,
-  "metro_control": 3,
-  "early_warning": 0
+  "flood_park": 3,
+  "bridges": 12,
+  "metro_control": 13,
+  "early_warning": 18
  }
 }

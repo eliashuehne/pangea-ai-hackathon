@@ -20,8 +20,12 @@ export const LOOKS = {
       upscale: 3,
       wash: { color: '#eef0f2', amount: 0.78 },
       base: '#eef0f2',
-      edgeFade: 0.035,
-      photoFade: { context: 0.02, city: 0.12, core: 0.04, oldtown: 0.04 }
+      edgeFade: 0.05,
+      photoFade: { far: 0.03, context: 0.05, city: 0.08, core: 0.04, oldtown: 0.04 },
+      // East of this longitude white pixels of the sharper aerial photos count as "no photo" (the survey ends offshore).
+      seaLon: -0.335,
+      // Open sea on the aerial ground, close to the dark water at the outer edge of the aerial photos.
+      aerialSea: '#213d4b'
     },
     roads: {
       minor: '#fbfaf6',

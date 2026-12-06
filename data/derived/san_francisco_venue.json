@@ -1,0 +1,54 @@
+{
+ "name": "Hackathon venue, 144 Townsend Street, San Francisco",
+ "location": {
+  "lon": -122.3919228,
+  "lat": 37.7801049,
+  "source": "OpenStreetMap way 129176910 (building with addr:housenumber 144, addr:street Townsend Street), centre point from Nominatim details, data of 2026-12-06T02:01 UTC",
+  "url": "https://nominatim.openstreetmap.org/ui/details.html?osmtype=W&osmid=129176910&class=building",
+  "find_place_check": "find_place (logged as error, tool_use_id toolu_01EuM33GYbGJWHRHTKqjdzqa) matched the building '144, Townsend Street, South Beach, Mission Bay, San Francisco, California, 94107, USA' and gives no coordinates for buildings."
+ },
+ "read_sites": {
+  "call_id": "dca5dee6abeb0b7d",
+  "data_version": "2026-12-02b",
+  "boundary_ref": "f279439ff5347ad0",
+  "outside_boundary": false
+ },
+ "values": {
+  "liquefaction_classes": {
+   "high": 1
+  },
+  "liquefaction_zone_share": 1,
+  "quake_pga_g": 0.4118,
+  "quake_pga_zone_share": 1,
+  "flood_river_depth_m": 0,
+  "flood_coast_depth_m": null,
+  "flood_coast_zone_share": 0,
+  "landslide_classes": {
+   "very low": 1
+  },
+  "wildfire_classes": {
+   "non-WUI dense built-up": 1
+  },
+  "hot_days_per_year": 0.5,
+  "elevation_m": 14,
+  "population_per_ha": 10.18,
+  "built_surface_m2_per_ha": 4584
+ },
+ "units": {
+  "liquefaction": "share of the site (0-1) by class",
+  "quake_pga": "g",
+  "flood_coast": "m",
+  "flood_river": "m",
+  "landslide": "share of the site (0-1) by class",
+  "wildfire": "share of the site (0-1) by class",
+  "hot_days": "days per year",
+  "elevation": "m",
+  "population": "people per hectare (GHSL 100 m Mollweide cell, resampled to lat-lon)",
+  "built_surface": "m2 per hectare (GHSL 100 m Mollweide cell, resampled to lat-lon)"
+ },
+ "notes": [
+  "Liquefaction zone rule (list_layers e4ed8844b6adfe00): class high or very high and quake_pga of at least 0.1 g; the point has class high and 0.41 g.",
+  "Elevation comes from GLO-30, a surface model that includes buildings.",
+  "An earlier read_sites call (939d30b8d981cc32) used an estimated point at 37.7802, -122.3911, 73 m from the building centre."
+ ]
+}
