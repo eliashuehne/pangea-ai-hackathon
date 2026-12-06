@@ -669,9 +669,13 @@ export default {
         row('Density in the plan', p.density_per_ha, 'residents per ha'),
         row('Area', p.area_m2, 'm²')
       ].filter((r) => r.value != null),
-      note: confirmed
-        ? 'Housing lies outside every counted hazard zone, on land that is built today.'
-        : 'These are the numbers the plan declares for this district. They count as confirmed once read_sites has checked the district.',
+      note:
+        'The plan places this district outside every counted hazard zone, on land that is built today (rules in scripts/build_plan.py). ' +
+        (confirmed
+          ? 'read_sites has checked this district. The call id next to each number opens that check.'
+          : receipt
+            ? 'A read_sites call for this district is logged, but the plan file does not mark the district as verified.'
+            : 'The check of this district with read_sites is pending, so the numbers on this card are declared by the plan and not yet verified.'),
       source: SOURCES.districts.path
     };
   },
@@ -694,7 +698,7 @@ export default {
         row('Built footprint in the plan', p.built_m2, 'm²'),
         row('Area', p.area_m2, 'm²')
       ].filter((r) => r.value != null && r.value !== ''),
-      note: 'Everyone living here moves to a housing district of the plan. The planting is a drawing of the new use, not a count of trees.',
+      note: `In the plan, the residents of this land move to housing districts (${SOURCES.moves.path}). The planting on the map illustrates the new use and does not count trees. The check with read_sites is pending.`,
       source: SOURCES.freedLand.path
     };
   },
@@ -709,7 +713,7 @@ export default {
         { label: 'From block', value: m.from_block },
         { label: 'To block', value: m.to_block }
       ],
-      note: `A block is ${BLOCK_CELLS} × ${BLOCK_CELLS} cells of the 100 m grid. The arc joins a place on the freed land of the first block and a place in the district of the second; place and shape are a drawing.`,
+      note: `A block is ${BLOCK_CELLS} × ${BLOCK_CELLS} cells of the 100 m grid. ${SOURCES.moves.path} names only the two blocks. The twin draws the arc from one piece of freed land in the first block to one piece of the district in the second block.`,
       source: SOURCES.moves.path
     };
   },
@@ -735,37 +739,44 @@ export default {
       figure('max_district_density_per_ha', 'Densest district', 'per ha')
     ].join('');
 
+    const src = (path) => esc(path);
     const out = [];
     out.push(
-      `<b>The plan</b>${meta.plan ? ` <span title="${esc(SOURCES.planMeta.path)}">${esc(meta.plan)}</span>` : ''}<br>` +
-        `Figures as declared by the plan in ${esc(SOURCES.planMeta.path)}. Receipts pending: ` +
-        `<b>${esc(fmt(this.districtsVerified))}</b> of <b>${esc(fmt(this.districtCount))}</b> districts confirmed by read_sites.` +
+      `<b>The plan</b>${meta.plan ? ` ${esc(meta.plan)}` : ''}<br>` +
+        `The plan declares the figures below in ${src(SOURCES.planMeta.path)}. ` +
+        `read_sites has confirmed <b>${esc(fmt(this.districtsVerified))}</b> of <b>${esc(fmt(this.districtCount))}</b> districts so far.` +
         (figures ? `<div style="margin-top:6px">${figures}</div>` : '') +
-        (meta.density_cap_rule ? `<div style="margin-top:4px">Cap: ${esc(meta.density_cap_rule)}.</div>` : '')
+        (meta.density_cap_rule ? `<div style="margin-top:4px">The plan defines the density cap as: ${esc(meta.density_cap_rule)}.</div>` : '')
     );
-    if (this.missing.length) out.push(`<span style="color:${PALETTE.warn}">Missing: ${esc(this.missing.join(', '))}</span>`);
+    if (this.missing.length) {
+      out.push(`<span style="color:${PALETTE.warn}">The twin could not load these plan files: ${esc(this.missing.join(', '))}.</span>`);
+    }
 
     const uses = [...this.usesSeen.values()];
     if (uses.length) {
       out.push(
-        '<b>Freed land</b> by new use. Planting is a drawing, not a count.<br>' +
+        `<b>Freed land</b> is coloured by its new use in ${src(SOURCES.freedLand.path)}. The planting illustrates the use and does not count trees.<br>` +
           uses.map((u) => `${sw(mix(u.ground, u.plant, 0.7))}${esc(u.label)}`).join('<br>')
       );
     }
     if (this.districtCount) {
       out.push(
-        '<b>Housing districts</b> residents per ha in the plan<br>' +
-          `<span style="display:inline-block;width:120px;height:8px;border-radius:2px;vertical-align:middle;background:linear-gradient(90deg,${css(DISTRICT_LOW)},${css(DISTRICT_HIGH)})"></span> ` +
-          `${esc(fmt(this.minDensity))} to ${esc(fmt(this.maxDensity))}<br>` +
-          `${sw(DISTRICT_LIGHT)}<b>Column</b> residents moving in. Display: the tallest column is ${INTAKE_COLUMN_MAX_M} m, it is not a building.`
+        `<b>Housing districts</b> are coloured by residents per ha in the plan (density_per_ha in ${src(SOURCES.districts.path)}), ` +
+          `from ${esc(fmt(this.minDensity))} to ${esc(fmt(this.maxDensity))}.<br>` +
+          `<span style="display:inline-block;width:120px;height:8px;border-radius:2px;vertical-align:middle;background:linear-gradient(90deg,${css(DISTRICT_LOW)},${css(DISTRICT_HIGH)})"></span><br>` +
+          `${sw(DISTRICT_LIGHT)}<b>Columns</b> show the residents moving into each district (residents_moved_in in the same file). ` +
+          `The twin draws the tallest column ${INTAKE_COLUMN_MAX_M} m high. The height is a display scale and does not show a building height.`
       );
     }
     if (this.flowsDrawn) {
+      const zones = ZONES.filter((z) => this.zonesSeen.has(z));
       out.push(
-        `<b>Moves</b> ${esc(fmt(this.flowsDrawn))} flows from ${esc(SOURCES.moves.path)}, ` +
-          'from the freed land of one block to the district of another. Width follows residents. Colour: a counted zone on the freed land the move leaves.<br>' +
-          ZONES.filter((z) => this.zonesSeen.has(z)).map((z) => `${sw(z.color)}${esc(z.label)}`).join(' ') +
-          ` ${sw(FLOW_COLOR)}block without freed land<br>The place inside the block and the arc are a drawing.`
+        `<b>Moves</b> The twin draws ${esc(fmt(this.flowsDrawn))} flows from ${src(SOURCES.moves.path)}. ` +
+          'Each flow runs from the freed land of one block to the district of another block, and its width follows the number of residents. ' +
+          `The colour shows a counted zone on the freed land that the flow leaves (hazards in ${src(SOURCES.freedLand.path)}).<br>` +
+          zones.map((z) => `${sw(z.color)}${esc(z.label)}`).join(' ') +
+          ` ${sw(FLOW_COLOR)}block without freed land<br>` +
+          'The file names only blocks, so the twin chooses the place inside each block and the shape of the arc.'
       );
     }
     return out.join('</div><div class="legend-block">');
