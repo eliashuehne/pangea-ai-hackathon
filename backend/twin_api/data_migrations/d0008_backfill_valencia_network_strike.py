@@ -1,4 +1,4 @@
-"""Add the Valencia strike simulation to databases seeded before it was checked in.
+"""Restore missing Valencia network playback in older PostGIS revisions.
 
 The tube rows must stay in fixture order because each frame has a radius
 for each tube at the same position. The frames are stored as one JSON
@@ -6,11 +6,12 @@ asset. Existing data and proposal refs are preserved.
 """
 
 import json
+import logging
 
 from sqlalchemy import insert, select
 from sqlalchemy.engine import Engine
 
-from ..db import projects, revision_assets, revision_layers
+from ..db import features, projects, revision_assets, revision_layers
 from ..history.commits import record_revision
 from ..paths import REPO_ROOT
 from ..storage import default_storage
@@ -18,7 +19,8 @@ from ..workflow.store import insert_feature_layer
 from . import Skip
 
 PROJECT_ID = "valencia"
-PREFIX = "network.growth_strike_"
+STRIKE_PREFIX = "network.growth_strike_"
+log = logging.getLogger(__name__)
 
 
 def upgrade(engine: Engine) -> None:
@@ -37,7 +39,7 @@ def upgrade(engine: Engine) -> None:
         )))
         changed = False
         for suffix in ("tubes", "crossings", "final"):
-            key = PREFIX + suffix
+            key = STRIKE_PREFIX + suffix
             if key in existing_layers:
                 continue
             layer = layers[key]
@@ -45,14 +47,26 @@ def upgrade(engine: Engine) -> None:
                                  layer.get("receipt_ids", []), REPO_ROOT / layer["path"])
             changed = True
 
-        frames_key = PREFIX + "frames"
-        frames_exist = connection.scalar(select(revision_assets.c.key).where(
-            revision_assets.c.project_id == PROJECT_ID, revision_assets.c.revision == revision,
-            revision_assets.c.key == frames_key,
-        ))
-        if frames_exist is None:
+        storage = default_storage()
+        for prefix in ("network.growth_", STRIKE_PREFIX):
+            frames_key, tubes_key = prefix + "frames", prefix + "tubes"
+            frames_exist = connection.scalar(select(revision_assets.c.key).where(
+                revision_assets.c.project_id == PROJECT_ID, revision_assets.c.revision == revision,
+                revision_assets.c.key == frames_key,
+            ))
+            if frames_exist is not None:
+                continue
+            fixture_tubes = json.loads((REPO_ROOT / layers[tubes_key]["path"]).read_text())
+            expected = [tube["properties"] for tube in fixture_tubes["features"]]
+            stored_tubes = list(connection.scalars(select(features.c.properties).where(
+                features.c.project_id == PROJECT_ID, features.c.revision == revision,
+                features.c.layer == tubes_key,
+            ).order_by(features.c.seq)))
+            if stored_tubes != expected:
+                log.warning("Skipping %s because the stored tubes differ from the fixture", frames_key)
+                continue
             layer = layers[frames_key]
-            stored = default_storage().put(REPO_ROOT / layer["path"])
+            stored = storage.put(REPO_ROOT / layer["path"])
             connection.execute(insert(revision_assets).values(
                 project_id=PROJECT_ID, revision=revision, key=frames_key, kind="json",
                 title=layer["title"], storage_key=stored.key, media_type="application/json",

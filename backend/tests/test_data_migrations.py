@@ -264,7 +264,7 @@ def test_valencia_original_network_frames_are_served_as_a_layer(engine):
         assert result.json() == expected
 
 
-def test_valencia_strike_backfill_serves_playback_data(engine):
+def test_valencia_network_backfill_serves_both_playbacks(engine):
     from fastapi.testclient import TestClient
 
     from twin_api.main import app
@@ -274,7 +274,8 @@ def test_valencia_strike_backfill_serves_playback_data(engine):
         connection.execute(text(
             "DELETE FROM revision_layers WHERE project_id = 'valencia' AND key LIKE 'network.growth_strike_%'"))
         connection.execute(text(
-            "DELETE FROM revision_assets WHERE project_id = 'valencia' AND key = 'network.growth_strike_frames'"))
+            "DELETE FROM revision_assets WHERE project_id = 'valencia' "
+            "AND key IN ('network.growth_frames', 'network.growth_strike_frames')"))
         connection.execute(text("DELETE FROM data_migrations WHERE id = :id"), {"id": migration_id})
 
     assert migration_id in run_pending(engine)
@@ -286,7 +287,10 @@ def test_valencia_strike_backfill_serves_playback_data(engine):
         frames = client.get(base + "frames")
         crossings = client.get(base + "crossings")
         final = client.get(base + "final")
+        normal = client.get("/api/v1/projects/valencia/layers/network.growth_frames")
 
+    assert normal.status_code == 200, normal.text
+    assert normal.json()["frames"]
     for response in (tubes, frames, crossings, final):
         assert response.status_code == 200, response.text
     frame_data = frames.json()

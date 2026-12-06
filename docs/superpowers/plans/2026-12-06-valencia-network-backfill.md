@@ -9,5 +9,5 @@
 - [x] Reproduce the hosted failure through the layers endpoint and confirm the existing normal frame document is readable through the assets endpoint.
 - [x] Confirm a PostGIS test fails for the normal frame URL and for an existing database without the strike run.
 - [x] Return stored JSON layers through the same source method as fixture mode. Keep binary assets on the asset endpoint.
-- [x] Backfill the strike tubes, frames, crossings and final network without replacing an existing layer. Record the resulting baseline.
+- [x] Backfill missing strike layers and both frame assets without replacing an existing layer. Restore frames only when stored tubes match the fixture order. Record the resulting baseline.
 - [x] Verify both frame sequences match their tube counts and rerunning the migration leaves the database unchanged.
