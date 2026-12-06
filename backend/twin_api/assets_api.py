@@ -81,6 +81,9 @@ _IMAGE_MAGIC = {
     "image/png": lambda b: b[:8] == b"\x89PNG\r\n\x1a\n",
 }
 THUMBNAIL_MAX_BYTES = 1_500_000
+# The twin tags a preview taken at the geocoded city center. v2: earlier "city-center" captures could show the first
+# place of the twin when the name lookup failed (València against Valencia), so they are taken again once.
+CITY_CENTER_VIEW = "city-center-v2"
 
 
 @router.put("/projects/{project_id}/thumbnail", status_code=204)
@@ -126,7 +129,7 @@ async def put_thumbnail(
         "bytes": stored.bytes, "sha256": stored.sha256, "receipt_ids": [],
         "meta": {
             "captured_at": datetime.now(UTC).isoformat(timespec="seconds"),
-            **({"view": "city-center"} if view == "city-center" else {}),
+            **({"view": CITY_CENTER_VIEW} if view == CITY_CENTER_VIEW else {}),
         },
     }
     statement = insert(revision_assets).values(

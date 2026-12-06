@@ -1,10 +1,10 @@
 // The project gallery's preview image. Draws nothing and has no switch.
 //
-// The first time a project's twin opens on its current revision without a city-center preview, this layer waits until the
+// The first time a project's twin opens on its current revision without a city-center preview (tag city-center-v2), this layer waits until the
 // scene is ready (<body data-ready="1">, set by Twin.tsx) and a few seconds more, copies one drawn frame of the
 // canvas right after it is rendered, crops it to 16:10 and sends it to PUT /api/v1/projects/{id}/thumbnail.
 // The API keeps it as the asset "thumbnail" of that revision; the gallery on / shows it. A link with query
-// parameters (recordings, tours, a chosen place or look) never captures, so the preview is the plain start view.
+// parameters (recordings, tours, a chosen place or look) never captures, so the preview is the plain start view. Without a geocoded city center Twin.tsx passes no previewPose and nothing is captured.
 
 import { addAfterEffect, useThree } from "@react-three/fiber";
 import { useEffect } from "react";
@@ -25,7 +25,7 @@ async function revisionNeedingPreview(project: string, signal: AbortSignal): Pro
   if (!response.ok) return null;
   const body = (await response.json()) as { projects: ProjectSummary[] };
   const found = body.projects.find((p) => p.id === project);
-  if (!found || found.revision == null || found.thumbnail?.includes("&view=city-center")) return null;
+  if (!found || found.revision == null || found.thumbnail?.includes("&view=city-center-v2")) return null;
   return found.revision;
 }
 
@@ -82,7 +82,7 @@ function PreviewCapture({ project, target, previewPose, revision: renderedRevisi
           target.current.distanceTo(previewPose.target) > 1) return;
       const image = await encode(await grabFrame(gl.domElement));
       if (!image || abort.signal.aborted) return;
-      await fetch(`/api/v1/projects/${encodeURIComponent(project)}/thumbnail?view=city-center&revision=${revision}`, {
+      await fetch(`/api/v1/projects/${encodeURIComponent(project)}/thumbnail?view=city-center-v2&revision=${revision}`, {
         method: "PUT",
         signal: abort.signal,
         headers: { "Content-Type": image.type },

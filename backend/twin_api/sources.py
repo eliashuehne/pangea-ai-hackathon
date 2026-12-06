@@ -367,7 +367,7 @@ class PostGISSource:
     @staticmethod
     def _summary(row, job, thumbnail: tuple[str, str | None] | None) -> Project:
         thumb_sha, thumb_view = thumbnail or (None, None)
-        thumb_variant = "&view=city-center" if thumb_view == "city-center" else ""
+        thumb_variant = f"&view={thumb_view}" if thumb_view == "city-center-v2" else ""
         place = row["place"] or {}
         check = row["check"] or {}
         updated = row["updated_at"]
