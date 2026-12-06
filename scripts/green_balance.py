@@ -17,7 +17,7 @@ Outputs: systems/green_balance.json, systems/parks.geojson,
 data/numbers.d/green.json; with --requests PATH also the read_sites call
 still needed for the park receipts.
 
-Usage: python3 -I scripts/green_balance.py [--requests PATH]
+Usage: python3 -I scripts/green_balance.py [--plan DIR] [--requests PATH]
 Standard library only.
 """
 from __future__ import annotations

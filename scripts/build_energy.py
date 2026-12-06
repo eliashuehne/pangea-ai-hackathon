@@ -18,7 +18,7 @@ Outputs: systems/energy.geojson, systems/energy_meta.json,
 data/numbers.d/energy.json; with --requests PATH also the read_sites calls
 still needed for receipts (at most 50 sites each).
 
-Usage: python3 -I scripts/build_energy.py [--requests PATH]
+Usage: python3 -I scripts/build_energy.py [--plan DIR] [--requests PATH]
 Standard library only.
 """
 from __future__ import annotations

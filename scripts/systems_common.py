@@ -25,8 +25,14 @@ WGS84_E2 = 0.00669437999014
 
 
 def load_config() -> dict:
+    """Read systems/config.json; '--plan DIR' on the command line points the plan inputs to another folder."""
     with open(CONFIG, encoding="utf-8") as fh:
-        return json.load(fh)
+        cfg = json.load(fh)
+    if "--plan" in sys.argv:
+        d = Path(sys.argv[sys.argv.index("--plan") + 1]).resolve()
+        cfg["inputs"]["plan_districts"] = str(d / "districts.geojson")
+        cfg["inputs"]["plan_freed_land"] = str(d / "freed_land.geojson")
+    return cfg
 
 
 def num(v) -> float:
