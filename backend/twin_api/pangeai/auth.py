@@ -8,19 +8,25 @@ It never goes into the repo, an image or GitHub.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import sys
+import threading
+import webbrowser
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from mcp.client.auth import OAuthClientProvider
 from mcp.shared.auth import OAuthClientInformationFull, OAuthClientMetadata, OAuthToken
 
-# Nothing listens here. After the browser approval, the browser shows a failed page
-# whose address carries the code; the person pastes that address into the terminal.
-# This works on a headless server without port forwarding.
-REDIRECT_URI = "http://localhost:8765/callback"
+# Two ways to receive the code. On a machine with a browser, ``listen=True`` serves
+# this address on 127.0.0.1 and takes the code from the browser's redirect. On a
+# headless server nothing listens: the browser shows a failed page whose address
+# carries the code, and the person pastes that address into the terminal.
+CALLBACK_PORT = 8765
+REDIRECT_URI = f"http://localhost:{CALLBACK_PORT}/callback"
 
 
 class FileTokenStorage:
@@ -64,12 +70,71 @@ class LoginRequired(RuntimeError):
     pass
 
 
-def oauth_provider(path: Path, *, interactive: bool, server_url: str | None = None) -> OAuthClientProvider:
+def parse_callback(address: str) -> tuple[str, str | None]:
+    query = parse_qs(urlsplit(address).query)
+    if "code" not in query:
+        raise LoginRequired("the callback address has no code parameter: " + query.get("error", ["?"])[0])
+    return query["code"][0], query.get("state", [None])[0]
+
+
+class CallbackServer:
+    """Receives the one OAuth redirect on 127.0.0.1:CALLBACK_PORT."""
+
+    def __init__(self) -> None:
+        self.result: tuple[str, str | None] | Exception | None = None
+        self.done = threading.Event()
+        outer = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):  # noqa: N802 - http.server API
+                if not self.path.startswith("/callback"):
+                    self.send_error(404)
+                    return
+                try:
+                    outer.result = parse_callback(self.path)
+                    body = b"PangeAI login received. You can close this tab."
+                    self.send_response(200)
+                except LoginRequired as exc:
+                    outer.result = exc
+                    body = str(exc).encode()
+                    self.send_response(400)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(body)
+                outer.done.set()
+
+            def log_message(self, *args):
+                pass
+
+        self.server = HTTPServer(("127.0.0.1", CALLBACK_PORT), Handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    async def wait(self, timeout: float = 600) -> tuple[str, str | None]:
+        ok = await asyncio.to_thread(self.done.wait, timeout)
+        self.server.shutdown()
+        if not ok:
+            raise LoginRequired("no browser approval within 10 minutes")
+        if isinstance(self.result, Exception):
+            raise self.result
+        assert self.result is not None
+        return self.result
+
+
+def oauth_provider(path: Path, *, interactive: bool, server_url: str | None = None,
+                   listen: bool = False, open_browser: bool = False) -> OAuthClientProvider:
     from .toolkit import MCP_URL
+
+    server = CallbackServer() if interactive and listen else None
 
     async def redirect(url: str) -> None:
         if not interactive:
             raise LoginRequired("PangeAI login missing or expired: run python -m twin_api.pangeai login")
+        if server is not None:
+            print("\nApprove the PangeAI access in the browser:\n", file=sys.stderr)
+            print(url, file=sys.stderr, flush=True)
+            if open_browser:
+                webbrowser.open(url)
+            return
         print("\n1. Open this address in a browser where you can sign in to PangeAI:\n", file=sys.stderr)
         print(url, file=sys.stderr)
         print(
@@ -79,11 +144,9 @@ def oauth_provider(path: Path, *, interactive: bool, server_url: str | None = No
         )
 
     async def callback() -> tuple[str, str | None]:
-        pasted = input("Address: ").strip()
-        query = parse_qs(urlsplit(pasted).query)
-        if "code" not in query:
-            raise LoginRequired("the pasted address has no code parameter")
-        return query["code"][0], query.get("state", [None])[0]
+        if server is not None:
+            return await server.wait()
+        return parse_callback(input("Address: ").strip())
 
     metadata = OAuthClientMetadata(
         client_name="Pangea digital twin worker",

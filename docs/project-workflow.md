@@ -54,7 +54,7 @@ docker compose -p pangea-twin -f compose.yaml -f compose.prod.yaml --env-file /s
   run --rm worker python -m twin_api.pangeai login
 ```
 
-The command prints a sign-in address. Open it in the browser on the Mac, sign in with the hackathon PangeAI account and approve. The browser then tries to open `localhost:8765` and shows an error page: copy that page's full address and paste it into the terminal. Check the login with the same command and `status` instead of `login`, then restart the worker (`... up -d worker`) so `auto` picks the live toolkit.
+The command prints a sign-in address. Open it in the browser on the Mac, sign in with the hackathon PangeAI account and approve. The browser then tries to open `localhost:8765` and shows an error page: copy that page's full address and paste it into the terminal. On a machine with a browser, `login --listen --open` opens the page and takes the redirect itself, so nothing needs pasting; the token file can then be copied into the `pangeai-auth` volume.
 
 ## Bringing the server's receipts into the repo
 
