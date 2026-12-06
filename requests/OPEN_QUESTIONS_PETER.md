@@ -1,6 +1,6 @@
 # Offene Fragen und Toolkit-Anfragen von Peter an Johannes
 
-Stand: Samstag, 05.12.2026, 19:15 PT. Alle Toolkit-Aufrufe laufen über Johannes' Konto. Hier stehen alle offenen Punkte aus Peters Arbeitspaketen an einer Stelle.
+Stand: Samstag, 05.12.2026, 18:10 PT. Alle Toolkit-Aufrufe laufen über Johannes' Konto. Hier stehen alle offenen Punkte aus Peters Arbeitspaketen an einer Stelle.
 
 **So antwortest du:** Schreib unter den Punkt eine Zeile `Antwort:` (direkt in dieser Datei auf dem Branch `peter-open-questions`) oder kommentiere im PR mit der Nummer, zum Beispiel „K1: …“. Belege (call_id) bitte wie üblich in `data/calllog.jsonl` und die Dateien in `data/raw/`.
 
