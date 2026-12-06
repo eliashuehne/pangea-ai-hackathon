@@ -166,7 +166,7 @@ function syncWorld() {
   if (!WORLD) return;
   const a = document.getElementById('attrib');
   const photoShown = state.sat || !!WORLD.wash;
-  if (a) a.textContent = photoShown ? `Aerial photo: ${PHOTO.attribution}` : '';
+  if (a) a.textContent = photoShown ? PHOTO.attribution : '';
   document.body.dataset.sat = state.sat ? '1' : '0';
 }
 if (WORLD) {
