@@ -8,16 +8,16 @@ from __future__ import annotations
 
 from functools import cache
 
-from procrastinate import App, Blueprint, PsycopgConnector
+from procrastinate import App, JobContext, PsycopgConnector
 
 from .db import create_database_engine, require_database_url
 
 QUEUE = "projects"
 LOCATE = "project:locate"
+PREPARE = "project:prepare"
 IMPORT = "project:import"
 HOUSEKEEPING = "project:housekeeping"
 
-tasks = Blueprint()
 
 
 @cache
@@ -25,22 +25,33 @@ def _engine():
     return create_database_engine(require_database_url())
 
 
-@tasks.task(name="locate", queue=QUEUE)
 async def locate(project_id: str, job_id: str) -> None:
     from .workflow.run import locate as run
 
     await run(_engine(), project_id, job_id)
 
 
-@tasks.task(name="import", queue=QUEUE)
+async def prepare(context: JobContext, project_id: str, job_id: str) -> None:
+    """Resolve the city and build it in the same queued operation."""
+    from .workflow.run import locate as run
+    from .workflow.store import claim_preparation
+
+    engine = _engine()
+    if not claim_preparation(engine, project_id, job_id):
+        return
+    queue_id = context.job.id
+    assert queue_id is not None
+    import_job = await run(engine, project_id, job_id, import_queue_id=queue_id)
+    if import_job is not None:
+        await import_city(project_id, import_job)
+
+
 async def import_city(project_id: str, job_id: str) -> None:
     from .workflow.run import import_city as run
 
     await run(_engine(), project_id, job_id)
 
 
-@tasks.periodic(cron="*/5 * * * *")
-@tasks.task(name="housekeeping", queue=QUEUE, queueing_lock="housekeeping")
 async def housekeeping(timestamp: int) -> None:
     """Fail jobs whose worker died (twin_api.workflow.housekeeping)."""
     from .workflow.housekeeping import fail_stale_jobs
@@ -51,5 +62,10 @@ async def housekeeping(timestamp: int) -> None:
 def make_app() -> App:
     url = require_database_url().set(drivername="postgresql")
     app = App(connector=PsycopgConnector(conninfo=url.render_as_string(hide_password=False)))
-    app.add_tasks_from(tasks, namespace="project")
+    app.task(name=LOCATE, queue=QUEUE)(locate)
+    app.task(name=PREPARE, queue=QUEUE, pass_context=True)(prepare)
+    app.task(name=IMPORT, queue=QUEUE)(import_city)
+    app.periodic(cron="*/5 * * * *")(
+        app.task(name=HOUSEKEEPING, queue=QUEUE, queueing_lock="housekeeping")(housekeeping)
+    )
     return app

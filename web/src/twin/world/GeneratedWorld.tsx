@@ -8,7 +8,7 @@ import { Trees } from "../scene/Trees";
 import { Sea } from "../scene/Water";
 
 export interface GeneratedWorldProps {
-  grids?: Record<string, Grid>;
+  grids?: Partial<Record<string, Grid>>;
   buildings?: MeshArrays[];
   roads?: MeshArrays[];
   trees?: CityTrees;
@@ -22,8 +22,8 @@ export interface GeneratedWorldProps {
 export function GeneratedWorld({ grids, buildings, roads, trees, photos, photoGround, time, target }: GeneratedWorldProps) {
   return (
     <>
-      {grids ? <Ground cover={grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
-      {grids ? <Sea water={grids.water} /> : null}
+      {grids?.cover ? <Ground cover={grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
+      {grids?.water ? <Sea water={grids.water} /> : null}
       {roads && !photoGround ? <Roads meshes={roads} /> : null}
       {roads && photoGround && time !== "day" ? <Roads meshes={roads} glowOnly /> : null}
       {buildings ? <Buildings tiles={buildings} /> : null}
