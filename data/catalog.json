@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 202,
+  "lines": 215,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 28,
-   "read_sites": 74,
-   "save_shapes": 17,
+   "read_sites": 83,
+   "save_shapes": 21,
    "find_scenes": 8
   },
   "status": {
-   "finished": 171,
+   "finished": 184,
    "error": 6,
    "call_again": 25
   },
@@ -441,6 +441,40 @@
     "SH-H-11-09",
     "SH-H-01-07",
     "SH-H-13-15"
+   ],
+   "append_to": null
+  },
+  "8b3290ba8e003af6": {
+   "save_shapes_call": "5518a05732506a61",
+   "feature_count": 1,
+   "first_ids": [
+    "FP-S1"
+   ],
+   "append_to": null
+  },
+  "35ca80a36c9ade61": {
+   "save_shapes_call": "442e0c551a3a879c",
+   "feature_count": 2,
+   "first_ids": [
+    "FP-S2"
+   ],
+   "append_to": "8b3290ba8e003af6"
+  },
+  "e3d5b18057ecb3f0": {
+   "save_shapes_call": "fd5dce3762eef4f5",
+   "feature_count": 3,
+   "first_ids": [
+    "FP-S3"
+   ],
+   "append_to": "35ca80a36c9ade61"
+  },
+  "9b37dae76d588e01": {
+   "save_shapes_call": "026958ddc7fcf913",
+   "feature_count": 3,
+   "first_ids": [
+    "FP-S1",
+    "FP-S2",
+    "FP-S3"
    ],
    "append_to": null
   }
@@ -1049,8 +1083,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2323672,
-   "sha256": "382fc044a4cf50c39710322685e36eb5f365c23d5a94895768eb089d565100df",
+   "bytes": 2528850,
+   "sha256": "1f02b82b366338ba59cc00f6f1f77777ff8397932dab7e063af45d1c01ae01aa",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1060,7 +1094,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 202
+    "lines": 215
    }
   },
   {
@@ -1346,8 +1380,8 @@
   },
   {
    "path": "data/numbers.d/features.json",
-   "bytes": 10010,
-   "sha256": "b22e96f9a34328855609b4d5c4922f78e932f2e9178ced40c6efff7680d45b41",
+   "bytes": 30740,
+   "sha256": "7f1fc9541ca31bb119034077a347bd76d9626c087c42467a9c5c60549ac13c18",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1493,8 +1527,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1834835,
-   "sha256": "57204b0330bbfc574d8fc035fa5332fdad1b76af13cd7398e9833c2ea754aa54",
+   "bytes": 1862892,
+   "sha256": "ba54308c7ae1fbc4aa9f47cb849ae130ff979a4c2e03446aa456d92a86e8c031",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3356,6 +3390,27 @@
      "register",
      "limits",
      "sources"
+    ]
+   }
+  },
+  {
+   "path": "systems/receipt_batches.json",
+   "bytes": 286539,
+   "sha256": "c8f06513cce54a9c6a50bb9836c48e3d65a8dd73e362cd7edeae4cefa3b04855",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "generated_by",
+     "command",
+     "boundary_ref",
+     "method",
+     "limits",
+     "summary",
+     "calls_expected",
+     "requests"
     ]
    }
   },
