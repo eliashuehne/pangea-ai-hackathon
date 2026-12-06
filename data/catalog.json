@@ -1495,10 +1495,10 @@
   },
   {
    "path": "data/impact/README.md",
-   "bytes": 11334,
-   "sha256": "51b2000f201b2916f71d363f70acdf7d64a60f9dfff446b1cc6ba34d8c65112d",
+   "bytes": 13132,
+   "sha256": "a68763996678369e671a586e5d388573ae00b3226377aa47402d2fd4e866865e",
    "format": "md",
-   "in_git": false,
+   "in_git": true,
    "category": "doc",
    "description": "Impact model data: services from OpenStreetMap (query, date, counts, attribution), the sourced assumptions and the toolkit export plan."
   },
@@ -1507,7 +1507,7 @@
    "bytes": 5718,
    "sha256": "6155ba6181365ac097e9d8b1b2c043e6d264b39b6e59ca1d680e1330678d5482",
    "format": "json",
-   "in_git": false,
+   "in_git": true,
    "category": "impact",
    "description": "Sourced assumptions of the city impact model (docs/impact-model.md, section 6): key, value, unit, sentence, source, URL and access date per value.",
    "content": {
@@ -1723,7 +1723,7 @@
    "bytes": 5921,
    "sha256": "ddacdc1c3e9b22e9c0fe008c1b67b15dbd7ac45368d4647b5e85046d484dd8e8",
    "format": "json",
-   "in_git": false,
+   "in_git": true,
    "category": "register",
    "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
    "content": {
@@ -4649,10 +4649,6 @@
    "plan/phases.json"
   ],
   "logged_downloads_missing_in_repo": [],
-  "files_not_in_git": [
-   "data/impact/README.md",
-   "data/impact/assumptions.json",
-   "data/numbers.d/impact_assumptions.json"
-  ]
+  "files_not_in_git": []
  }
 }
