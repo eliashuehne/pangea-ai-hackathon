@@ -1,0 +1,50 @@
+{
+  "note": "Skeleton scenes. Package 4 replaces them with the three-minute flight. The last scene must have every worst case on.",
+  "scenes": [
+    {
+      "id": "today",
+      "title": "Valencia today",
+      "caption": "Valencia today.",
+      "duration_s": 8,
+      "move_s": 4,
+      "view": { "longitude": -0.3745, "latitude": 39.468, "zoom": 12.3, "pitch": 52, "bearing": -16 },
+      "set": { "mode": "today", "on": { "river": false, "coast": false, "fire": false, "heat": false } }
+    },
+    {
+      "id": "river",
+      "title": "River flood",
+      "caption": "The river flood that comes once in 500 years.",
+      "duration_s": 14,
+      "move_s": 5,
+      "view": { "longitude": -0.392, "latitude": 39.476, "zoom": 13.4, "pitch": 60, "bearing": 24 },
+      "set": { "on": { "river": true } }
+    },
+    {
+      "id": "coast",
+      "title": "Coastal flood",
+      "caption": "The storm tide on the sea level of 2100.",
+      "duration_s": 10,
+      "move_s": 5,
+      "view": { "longitude": -0.335, "latitude": 39.455, "zoom": 12.9, "pitch": 56, "bearing": -62 },
+      "set": { "on": { "coast": true } }
+    },
+    {
+      "id": "plan",
+      "title": "The plan",
+      "caption": "The plan: everyone stays in Valencia, nobody lives in a zone.",
+      "duration_s": 10,
+      "move_s": 5,
+      "view": { "longitude": -0.3745, "latitude": 39.468, "zoom": 12.1, "pitch": 48, "bearing": 10 },
+      "set": { "mode": "plan" }
+    },
+    {
+      "id": "all",
+      "title": "Every worst case",
+      "caption": "Every worst case at once.",
+      "duration_s": 12,
+      "move_s": 6,
+      "view": { "longitude": -0.37, "latitude": 39.455, "zoom": 11.7, "pitch": 55, "bearing": -30 },
+      "set": { "on": { "river": true, "coast": true, "fire": true, "heat": true } }
+    }
+  ]
+}

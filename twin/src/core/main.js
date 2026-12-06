@@ -1,0 +1,411 @@
+/* global deck */
+// Boot, state, frame loop and picking. Layer modules and the tour plug in through `ctx`.
+// The contract is documented in twin/README.md.
+
+import { PALETTE, rgb, mix, clamp01, smooth, easeInOut, MATERIAL, makeLighting } from './style.js';
+import { SOURCES, CITY } from './sources.js';
+import { createIO } from './io.js';
+import { createNumbers, formatValue } from './numbers.js';
+import { createKeys } from './keys.js';
+import { createUI } from './ui.js';
+
+const MODULE_IDS = ['city', 'hazards', 'plan', 'network', 'systems']; // load list and draw order
+const HOME = { longitude: -0.3745, latitude: 39.468, zoom: 12.3, pitch: 52, bearing: -16 };
+const LIMITS = { maxPitch: 85, minZoom: 8.5, maxZoom: 19.5 };
+const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
+
+const params = new URLSearchParams(location.search);
+
+// ---------------------------------------------------------------- state
+// mode      'today' | 'plan'
+// plan      0..1, follows mode (today -> plan transition)
+// on        control id -> boolean (which worst cases are switched on)
+// progress  control id -> 0..1, follows `on` over the control's duration_s (the playback)
+// t         seconds since load, for shimmer and flicker
+const state = { mode: 'today', plan: 0, on: {}, progress: {}, t: 0, selection: null };
+const manual = {}; // id -> true while a caller scrubs progress by hand
+const config = { plan_s: 5 };
+const controls = []; // all module controls, in registration order
+const frameHooks = new Set();
+const interactionHooks = new Set();
+let dirty = true;
+let currentView = { ...HOME };
+const instantStart = params.has('on') || params.has('mode');
+
+const modules = MODULE_IDS.map((id) => {
+  const m = { id, def: null, status: 'loading', error: null };
+  m.promise = new Promise((resolve, reject) => {
+    m.resolve = resolve;
+    m.reject = reject;
+  });
+  m.promise.catch(() => {});
+  return m;
+});
+
+const io = createIO();
+const keys = createKeys();
+const numbers = await createNumbers(io);
+
+// ---------------------------------------------------------------- state changes
+function approach(cur, target, dt, upS, downS) {
+  if (cur === target) return cur;
+  const step = dt / Math.max(0.001, target > cur ? upS : downS);
+  return target > cur ? Math.min(target, cur + step) : Math.max(target, cur - step);
+}
+
+function stepProgress(dt) {
+  let moving = false;
+  for (const c of controls) {
+    if (manual[c.id]) continue;
+    const cur = state.progress[c.id] ?? 0;
+    const next = approach(cur, state.on[c.id] ? 1 : 0, dt, c.duration_s ?? 6, c.fade_s ?? 1.5);
+    if (next !== cur) {
+      state.progress[c.id] = next;
+      moving = true;
+    }
+  }
+  if (!manual.plan) {
+    const next = approach(state.plan, state.mode === 'plan' ? 1 : 0, dt, config.plan_s, config.plan_s * 0.6);
+    if (next !== state.plan) {
+      state.plan = next;
+      moving = true;
+    }
+  }
+  return moving;
+}
+
+/**
+ * Change the state.
+ *   set({mode: 'plan'})                 plays the today -> plan transition
+ *   set({on: {river: true}})            plays that worst case
+ *   set({progress: {river: 0.4}})       scrub by hand; stays until `on` is set again
+ *   set({...}, {instant: true})         jump to the end state without playing
+ */
+function set(patch = {}, { instant = false } = {}) {
+  let discrete = false;
+  if (patch.mode && patch.mode !== state.mode) {
+    state.mode = patch.mode === 'plan' ? 'plan' : 'today';
+    delete manual.plan;
+    discrete = true;
+  }
+  if (patch.on) {
+    for (const [id, v] of Object.entries(patch.on)) {
+      if (!!v !== !!state.on[id]) discrete = true;
+      state.on[id] = !!v;
+      delete manual[id];
+    }
+  }
+  if (patch.progress) {
+    for (const [id, v] of Object.entries(patch.progress)) {
+      state.progress[id] = clamp01(v);
+      manual[id] = true;
+    }
+  }
+  if (patch.plan != null) {
+    state.plan = clamp01(patch.plan);
+    manual.plan = true;
+  }
+  if (instant) {
+    for (const c of controls) if (!manual[c.id]) state.progress[c.id] = state.on[c.id] ? 1 : 0;
+    if (!manual.plan) state.plan = state.mode === 'plan' ? 1 : 0;
+  }
+  dirty = true;
+  if (discrete || instant) ui.sync();
+}
+
+const toggle = (id) => set({ on: { [id]: !state.on[id] } });
+
+function worstCaseIds() {
+  return controls.filter((c) => (c.group ?? 'worst') === 'worst').map((c) => c.id);
+}
+
+/** Switch every worst case on (true), off (false) or toggle (undefined). */
+function allWorstCases(on, opts) {
+  const ids = worstCaseIds();
+  const target = on ?? !ids.every((id) => state.on[id]);
+  set({ on: Object.fromEntries(ids.map((id) => [id, target])) }, opts);
+}
+
+function select(card) {
+  state.selection = card || null;
+  ui.card(state.selection);
+}
+
+// ---------------------------------------------------------------- deck
+function pickView(v) {
+  const out = {};
+  for (const k of VIEW_KEYS) if (Number.isFinite(v[k])) out[k] = v[k];
+  return out;
+}
+
+function fail(m, error) {
+  m.status = 'failed';
+  m.error = error;
+  console.error(`[twin] module "${m.id}" failed:`, error);
+  dirty = true;
+  if (ui) ui.sync();
+}
+
+let deckgl = null;
+let ui = null;
+
+const view = {
+  home: { ...HOME },
+  /** Current camera {longitude, latitude, zoom, pitch, bearing}. */
+  get: () => ({ ...currentView }),
+  /** Jump, no transition. Safe to call every frame for scripted camera paths. */
+  set(v) {
+    currentView = { ...currentView, ...pickView(v) };
+    deckgl.setProps({ initialViewState: { ...currentView, ...LIMITS } });
+  },
+  /** Animated move. linear: straight interpolation (good for slow pushes and orbits). */
+  flyTo(v, { duration_s = 3, linear = false, easing = easeInOut } = {}) {
+    const target = { ...currentView, ...pickView(v) };
+    deckgl.setProps({
+      initialViewState: {
+        ...target,
+        ...LIMITS,
+        transitionDuration: Math.max(0, duration_s * 1000),
+        transitionEasing: easing,
+        transitionInterpolator: linear
+          ? new deck.LinearInterpolator({ transitionProps: VIEW_KEYS })
+          : new deck.FlyToInterpolator({ curve: 1.2 })
+      }
+    });
+  }
+};
+
+function handleClick(info) {
+  if (!info || info.x == null) return select(null);
+  let picks = [];
+  try {
+    picks = deckgl.pickMultipleObjects({ x: info.x, y: info.y, radius: 3, depth: 6 });
+  } catch (e) {
+    picks = info.layer ? [info] : [];
+  }
+  for (const p of picks) {
+    if (!p.layer) continue;
+    const m = modules.find((x) => x.id === String(p.layer.id).split('-')[0]);
+    if (!m || m.status !== 'ready' || !m.def.onClick) continue;
+    try {
+      const card = m.def.onClick(p, ctx);
+      if (card) return select(card);
+    } catch (e) {
+      console.error(`[twin] ${m.id}.onClick`, e);
+    }
+  }
+  select(null);
+}
+
+// ---------------------------------------------------------------- context for modules
+const ctx = {
+  deck, // deck.gl namespace: ctx.deck.SolidPolygonLayer, ctx.deck.PathLayer, ...
+  style: { PALETTE, rgb, mix, clamp01, smooth, easeInOut, MATERIAL },
+  sources: SOURCES,
+  city: CITY,
+  params,
+  // data
+  url: io.url,
+  json: io.json,
+  text: io.text,
+  optionalJson: io.optionalJson,
+  grid: io.grid,
+  calllog: io.calllog,
+  numbers,
+  formatValue,
+  // state
+  state,
+  config,
+  set,
+  toggle,
+  allWorstCases,
+  select,
+  controls,
+  // camera
+  view,
+  // input and frame
+  keys,
+  /** fn(dt, state) is called every frame; return true while it needs frames (for example a camera path). */
+  onFrame(fn) {
+    frameHooks.add(fn);
+    return () => frameHooks.delete(fn);
+  },
+  /** fn() is called when the user drags, zooms or rotates by hand. */
+  onInteraction(fn) {
+    interactionHooks.add(fn);
+    return () => interactionHooks.delete(fn);
+  },
+  requestRender() {
+    dirty = true;
+  },
+  /** Promise of another module's definition, resolved after its load(). */
+  ready: (id) => (modules.find((m) => m.id === id) || {}).promise || Promise.reject(new Error(`no module ${id}`)),
+  /** Resolves when every module has loaded or failed. */
+  allReady: () => Promise.allSettled(modules.map((m) => m.promise)),
+  /** Scratch space for data one module publishes for others. */
+  shared: {},
+  ui: null // set below
+};
+
+ui = createUI({
+  state,
+  controls,
+  modules,
+  numbers,
+  io,
+  keys,
+  legends: () => modules.filter((m) => m.status === 'ready' && m.def.legend).map((m) => {
+    try {
+      return m.def.legend(state, ctx);
+    } catch (e) {
+      return null;
+    }
+  }),
+  actions: { set, toggle, allWorstCases, select }
+});
+ctx.ui = { legendChanged: () => ui.sync(), slot: ui.slot, caption: ui.caption, toast: ui.toast, status: ui.status, setHidden: ui.setHidden };
+
+try {
+  deckgl = new deck.Deck({
+    parent: document.getElementById('map'),
+    views: new deck.MapView({ repeat: false }),
+    initialViewState: { ...HOME, ...LIMITS },
+    controller: { inertia: 250, touchRotate: true, dragRotate: true },
+    effects: [makeLighting(deck)],
+    pickingRadius: 3,
+    useDevicePixels: params.has('dpr') ? Number(params.get('dpr')) : true,
+    layers: [],
+    onViewStateChange: ({ viewState, interactionState }) => {
+      currentView = pickView(viewState);
+      const s = interactionState || {};
+      if (!s.inTransition && (s.isDragging || s.isZooming || s.isPanning || s.isRotating)) {
+        for (const fn of interactionHooks) fn(s);
+      }
+    },
+    onClick: handleClick,
+    getCursor: ({ isDragging, isHovering }) => (isDragging ? 'grabbing' : isHovering ? 'pointer' : 'grab'),
+    onError: (error, layer) => console.error('[twin] deck error', layer ? layer.id : '', error)
+  });
+} catch (e) {
+  ui.status('webgl', `This twin needs WebGL2. ${e.message}`, true);
+  throw e;
+}
+ctx.deckgl = deckgl;
+window.twin = ctx; // for the console and for tests
+
+// ---------------------------------------------------------------- frame loop
+function render() {
+  dirty = false;
+  const layers = [];
+  for (const m of modules) {
+    if (m.status !== 'ready' || !m.def.layers) continue;
+    try {
+      const out = m.def.layers(state, ctx);
+      if (out) for (const l of out) if (l) layers.push(l);
+    } catch (e) {
+      fail(m, e);
+    }
+  }
+  deckgl.setProps({ layers });
+  ui.tick();
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.25, (now - last) / 1000);
+  last = now;
+  state.t += dt;
+  let active = stepProgress(dt);
+  for (const fn of frameHooks) {
+    try {
+      if (fn(dt, state)) active = true;
+    } catch (e) {
+      console.error('[twin] frame hook', e);
+      frameHooks.delete(fn);
+    }
+  }
+  if (!active) {
+    for (const m of modules) {
+      if (m.status === 'ready' && m.def.animated && m.def.animated(state)) {
+        active = true;
+        break;
+      }
+    }
+  }
+  if (active || dirty) render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------------------------------------------------------------- keys owned by the core
+keys.on('0', () => allWorstCases(), 'All worst cases on / off');
+keys.on('p', () => set({ mode: state.mode === 'plan' ? 'today' : 'plan' }), 'Today / plan');
+keys.on('h', () => ui.setHidden(), 'Hide / show the panels');
+keys.on('?', () => ui.help(), 'This list of keys');
+keys.on('escape', () => {
+  ui.help(false);
+  select(null);
+}, 'Close');
+keys.on('c', () => {
+  const v = view.get();
+  const txt = JSON.stringify({
+    longitude: +v.longitude.toFixed(5), latitude: +v.latitude.toFixed(5), zoom: +v.zoom.toFixed(2),
+    pitch: +v.pitch.toFixed(1), bearing: +v.bearing.toFixed(1)
+  });
+  console.log('[twin] camera', txt);
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+  ui.toast('Camera copied: ' + txt);
+}, 'Copy the camera as JSON (for tour scenes)');
+
+// ---------------------------------------------------------------- URL parameters
+// ?ui=0  ?mode=plan  ?on=river,coast  ?view=lon,lat,zoom,pitch,bearing  ?dpr=1
+if (params.get('ui') === '0') ui.setHidden(true);
+if (params.get('mode') === 'plan') state.mode = 'plan', (state.plan = 1);
+if (params.get('on')) for (const id of params.get('on').split(',')) state.on[id.trim()] = true;
+if (params.get('view')) {
+  const [longitude, latitude, zoom, pitch, bearing] = params.get('view').split(',').map(Number);
+  view.set({ longitude, latitude, zoom, pitch, bearing });
+}
+
+// ---------------------------------------------------------------- modules
+function registerControls(m) {
+  for (const c of m.def.controls || []) {
+    if (controls.some((x) => x.id === c.id)) continue;
+    controls.push({ ...c, module: m.id });
+    state.on[c.id] = !!state.on[c.id];
+    state.progress[c.id] = instantStart && state.on[c.id] ? 1 : state.progress[c.id] ?? 0;
+    if (c.key) keys.on(c.key, () => toggle(c.id), c.label);
+  }
+}
+
+async function loadModule(m) {
+  try {
+    const mod = await import(new URL(`../layers/${m.id}.js`, import.meta.url).href);
+    m.def = mod.default;
+    if (!m.def) throw new Error('module has no default export');
+    registerControls(m);
+    ui.sync();
+    if (m.def.load) await m.def.load(ctx);
+    m.status = 'ready';
+    m.resolve(m.def);
+  } catch (e) {
+    fail(m, e);
+    m.reject(e);
+  }
+  dirty = true;
+  ui.sync();
+}
+
+async function loadTour() {
+  try {
+    const mod = await import(new URL('../tour.js', import.meta.url).href);
+    if (mod.default && mod.default.init) await mod.default.init(ctx);
+  } catch (e) {
+    console.error('[twin] tour failed:', e);
+    ui.status('tour', `tour failed: ${e.message}`, true);
+  }
+}
+
+ui.sync();
+modules.forEach(loadModule);
+loadTour();

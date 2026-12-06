@@ -1,0 +1,169 @@
+# Twin: Valencia, The Living City
+
+A 3D twin of Valencia that runs in the browser. It shows the city today, plays the worst cases, switches between today and the plan, and opens the numbers and the receipt of whatever you click.
+
+No account, no API key, no build step, no map tiles from third parties. Everything it shows is read at run time from the files in this repo.
+
+## Open it
+
+```
+python3 twin/serve.py
+```
+
+Then open http://localhost:8000/twin/ . Any static host works too (for example GitHub Pages serving the repo root). Opening `index.html` by double click does not work, because browsers block file access for modules.
+
+## Keys
+
+| Key | Action |
+|---|---|
+| `1` `2` `3` `4` | River flood, coastal flood, wildfire zone, extreme heat on or off |
+| `0` | All worst cases on or off |
+| `P` | Today or plan |
+| `Space` | Flight: play or pause |
+| `←` `→` | Flight: previous or next scene |
+| `R` | Flight: back to the first scene |
+| `H` | Hide or show the panels (for recording) |
+| `C` | Copy the camera as JSON (for writing flight scenes) |
+| `?` | List of keys |
+| `Esc` | Close the card |
+
+URL parameters: `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution.
+
+## Where every layer comes from
+
+`src/core/sources.js` lists every file the twin reads, with the toolkit call that produced it. The call id is in the file name and in `data/calllog.jsonl`. Clicking a receipt chip in the twin shows that logged call: tool, arguments, data version and time.
+
+| What | File | Receipt (call id) |
+|---|---|---|
+| Buildings | `data/raw/1c93ea29099c3ea4_export-features-buildings.geojson` | `1c93ea29099c3ea4` |
+| Roads | `data/raw/b0896891eb575025_export-features-roads.geojson` | `b0896891eb575025` |
+| City boundary | preview geometry in the `find_place` answer in `data/calllog.jsonl` | `6d3ee25abd3381f0` |
+| People, built surface, all zones, river depth 1-in-500 (100 m) | `data/raw/6b9539797ece4388_…tif` | `6b9539797ece4388` |
+| Coast zone, river depth 1-in-500, elevation (50 m) | `data/raw/b208de52e1b9ee72_…tif` | `b208de52e1b9ee72` |
+| River depth 1-in-100 and 1-in-10 (100 m) | `data/raw/9c59901d217b616d_…tif` | `9c59901d217b616d` |
+| Land cover, elevation, greenness (100 m) | `data/raw/28b471bd4bc88dc6_…tif` | `28b471bd4bc88dc6` |
+| Building height per cell (100 m) | `data/raw/e54371a0c1e50938_…tif` | `e54371a0c1e50938` |
+| Plan | `plan/districts.geojson`, `plan/freed_land.geojson`, `plan/moves.json` | per district: `receipt` |
+| Numbers | `data/numbers.json` | per number: `call_id` |
+
+## Rules for numbers
+
+1. No number is typed into code, captions or scenes. A number on screen comes from `data/numbers.json` by its id, or from a data file read at run time.
+2. Every number is shown with its receipt. A number without one shows "receipt missing" or "no receipt yet" on screen.
+3. Display assumptions are constants at the top of a module and are named in the legend: storey height, default building height, vertical exaggeration of water.
+4. The toolkit gives no water depth for the coastal flood and models no defences. The twin shows the coastal zone as an area and says so.
+5. Scenario names from the brief ("1 in 500 years", "sea level of 2100") are labels.
+
+## How it is built
+
+```
+twin/
+  index.html
+  serve.py                 local server, standard library only
+  vendor/                  deck.gl 9.4.2 and geotiff.js 3.0.5 (MIT), copied from npm
+  src/core/                boot, state, panels, keys, loading   (owner: core)
+  src/layers/city.js       package 2: the city today
+  src/layers/hazards.js    package 3: the worst cases
+  src/layers/plan.js       package 5: the plan
+  src/layers/network.js    package 6: the living network
+  src/layers/systems.js    package 7: city systems and bonus-model finds
+  src/tour.js, tour/       package 4: the flight
+```
+
+The core loads each module on its own. If one fails, the twin still opens and names the failure in the panel.
+
+### State
+
+The core owns one state object. Modules read it; only `ctx.set` changes it.
+
+| Field | Meaning |
+|---|---|
+| `mode` | `'today'` or `'plan'` |
+| `plan` | 0 to 1, follows `mode` over `ctx.config.plan_s` seconds: the transition from today to the plan |
+| `on[id]` | whether a worst case is switched on |
+| `progress[id]` | 0 to 1, follows `on[id]` over the control's `duration_s`: the playback of that worst case |
+| `t` | seconds since load, for shimmer and flicker |
+
+### A layer module
+
+```js
+import { PALETTE, rgb, mix, MATERIAL } from '../core/style.js';
+import { SOURCES } from '../core/sources.js';
+
+export default {
+  id: 'hazards',                       // file name and prefix of every layer id
+  controls: [                          // optional: switches in the panel
+    { id: 'river', key: '1', label: 'River flood', note: '1 in 500 years',
+      color: PALETTE.river, duration_s: 10,
+      counter: { today: 'number id', plan: 'number id' } }   // optional, ids in data/numbers.json
+  ],
+  async load(ctx) {},                  // fetch and prepare data once
+  layers(state, ctx) { return []; },   // deck.gl layers for the current state
+  animated(state) { return false; },   // optional: true while the module needs frames (flicker, shimmer)
+  onClick(info, ctx) { return null; }, // optional: a card for the clicked object
+  legend(state, ctx) { return ''; }    // optional: HTML for the panel
+};
+```
+
+What `ctx` offers:
+
+| | |
+|---|---|
+| `ctx.deck` | the deck.gl namespace: `ctx.deck.SolidPolygonLayer`, `PathLayer`, `GeoJsonLayer`, `ColumnLayer`, `ArcLayer`, `TripsLayer`, `ScatterplotLayer`, `TextLayer`, … |
+| `ctx.json(path)`, `ctx.text(path)`, `ctx.optionalJson(path, fallback)` | cached loading; paths are relative to the repo root |
+| `ctx.grid(path)` | a GeoTIFF as a grid: `band(name)`, `index(lon, lat)`, `center(i)`, `rect(i)`, `cells(name)`, `width`, `height`, `names`, `metres` (see `src/core/io.js`) |
+| `ctx.calllog.get(call_id)` | the logged toolkit call |
+| `ctx.numbers.get(id)` | `{id, value, unit, call_id}` from `data/numbers.json`, or null |
+| `ctx.set(patch, {instant})`, `ctx.toggle(id)`, `ctx.allWorstCases(on)` | change the state |
+| `ctx.view.get()`, `ctx.view.set(view)`, `ctx.view.flyTo(view, {duration_s, linear})` | camera |
+| `ctx.keys.on(key, fn, description)` | register a key |
+| `ctx.onFrame(fn)`, `ctx.onInteraction(fn)` | per-frame hook, user-moved-the-camera hook |
+| `ctx.ui.slot(name)`, `ctx.ui.caption(html)`, `ctx.ui.toast(text)` | a place in the panel, the caption bar |
+| `ctx.ready(id)`, `ctx.allReady()` | wait for another module, or for all |
+| `ctx.shared` | scratch space to publish data for other modules |
+
+In the browser console the same object is `twin`, for example `twin.set({on: {river: true}})`.
+
+### A card
+
+`onClick` returns what the panel on the right shows:
+
+```js
+{
+  kicker: 'Plan · housing district',
+  title: 'D-09-10',
+  rows: [
+    { label: 'Residents in the plan', value: 21692, unit: 'residents', receipt: 'call id', status: 'not verified yet' },
+    { label: 'Residents in the river zone today', number: 'id in data/numbers.json' }
+  ],
+  note: 'one sentence',
+  source: 'plan/districts.geojson'
+}
+```
+
+`receipt`: a call id shows a chip that opens the logged call. `null` shows "no receipt yet". Leave it out for plain facts such as a land use. `number`: value, unit and receipt come from the registry; a missing id shows "receipt missing".
+
+### A flight scene
+
+`tour/tour.json` holds the scenes. The last scene has every worst case on.
+
+```json
+{ "id": "river", "title": "River flood", "caption": "…", "duration_s": 14, "move_s": 5,
+  "view": { "longitude": -0.392, "latitude": 39.476, "zoom": 13.4, "pitch": 60, "bearing": 24 },
+  "set": { "mode": "today", "on": { "river": true } } }
+```
+
+### Rules for module authors
+
+- Touch only your own files. Layer ids start with your module id and a dash (`hazards-river`), so the core can route clicks.
+- Take colours from `src/core/style.js`. If a colour is missing, ask the core owner to add it.
+- `layers()` runs on every frame while something animates. Prepare data once in `load()`, keep the `data` arrays identical between frames, and animate with layer props such as `opacity`, `elevationScale` or `visible`. If an accessor must depend on the state, give it an `updateTriggers` value that changes in a few steps, never every frame. 44,000 buildings must not be rebuilt per frame.
+- Set `pickable` only on layers whose click returns a card.
+- No DOM access outside a slot from `ctx.ui.slot(name)`.
+- Text on screen is English.
+
+## Known gaps
+
+- `data/numbers.json` does not exist yet. Counters in the panel stay empty and say so.
+- The districts in `plan/districts.geojson` have no `read_sites` receipt yet; the twin marks their numbers "not verified yet".
+- Heat is city-wide in the data (cells of about 28 km), so the twin tints the whole city.
