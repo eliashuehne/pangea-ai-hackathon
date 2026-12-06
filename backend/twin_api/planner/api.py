@@ -11,6 +11,8 @@ from ..sources import PostGISSource
 from .chat import run_city_chat
 from .datasets import dataset_readiness
 from .evaluate import evaluate_proposal, list_proposals
+from .flight import ProposalFlight, build_flight
+from .flight_jobs import enqueue_story, read_story
 from .models import (
     ChatRequest,
     ChatResponse,
@@ -48,6 +50,30 @@ def proposals(project_id: str, request: Request) -> ProposalListResponse:
     except LookupError:
         raise HTTPException(status_code=404, detail="Unknown project") from None
     return ProposalListResponse(selected_proposal=selected, proposals=items)
+
+
+def _proposal_flight(source: PostGISSource, project_id: str, revision: int, proposal: str | None) -> ProposalFlight:
+    try:
+        return build_flight(source.engine, project_id, proposal, revision, direct=False)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from None
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from None
+
+
+@router.get("/flight", response_model=ProposalFlight)
+def read_proposal_flight(project_id: str, request: Request, revision: int,
+                         proposal: str | None = None, smart: bool = False) -> ProposalFlight:
+    source = _require_postgis(request)
+    flight = _proposal_flight(source, project_id, revision, proposal)
+    return read_story(source.engine, project_id, flight) if smart else flight
+
+
+@router.post("/flight", response_model=ProposalFlight, dependencies=[Depends(require_admin)])
+def direct_proposal_flight(project_id: str, request: Request, revision: int, proposal: str) -> ProposalFlight:
+    source = _require_postgis(request)
+    flight = _proposal_flight(source, project_id, revision, proposal)
+    return enqueue_story(source.engine, project_id, flight)
 
 
 @router.post("/proposals/evaluate")

@@ -15,6 +15,12 @@ The flight plays a list of scenes in the three.js scene: the three-minute flight
 
 It is mounted as a layer: `layers/tour/index.tsx` draws `<Tour>` inside the canvas and hands the sentence of the current scene to the surface (`ui.caption`, `surface/ui.ts`), which shows it as `#caption` above the bar. The flight has no panel of its own: the surface shows the player from `twin.shared.tour`.
 
+## Flights from the planner
+
+Open **Flight** to choose **Default** or **Smart**. Both play a 180-second comparison with the published baseline. The player holds the camera during the plan reveal, then follows a modeled resident move or shows another mapped intervention. **Moves of residents** can also animate the selected plan on the map.
+
+The worker queues the Smart storyboard when the Smart planner publishes its ranked proposals. The worker caches the storyboard for the chosen baseline and proposal commits. A pending or unavailable Smart storyboard can use the deterministic story for the same plan. Valencia also has **Static**, which plays the authored pitch flight at its original pacing.
+
 ## A project brings its lists
 
 Camera values, places and sentences are data of the project, not code of the player. A project gets a flight by adding the folder `projects/<project>/` with a `tour.json` (and, if wanted, a `tour.camera.json`); nothing else changes. A project without a folder has no flight, and neither has the scene as an underlay (`?follow=1`). A second city uses the same camera language by writing its `tour.camera.json` the same way: a wide view, a cut to a close view, a pull back as one move, dissolves between the other shots (`docs/twin-design.md`, section 4).

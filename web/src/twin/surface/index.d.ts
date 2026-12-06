@@ -24,6 +24,8 @@ export interface SurfaceFlight {
   running: boolean;
   paused?: boolean;
   generated?: boolean;
+  proposal?: boolean;
+  holding?: boolean;
   index: number;
   scene_t: number;
   total_t: number;
@@ -74,6 +76,11 @@ export interface SurfaceHost {
   setGround?(id: string): void;
   setTime?(id: string): void;
   toggleFlight?(): void;
+  startCityFlight?(): boolean;
+  flightChoices?(): ("default" | "smart" | "static")[];
+  chooseFlight?(choice: "default" | "smart" | "static"): void;
+  closeFlight?(): void;
+  flightEvidence?(): void;
   goToScene?(index: number): void;
   select?(card: null): void;
   onChange?(fn: () => void): (() => void) | void;
