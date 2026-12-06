@@ -25,6 +25,8 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
       <h2>Worst cases</h2>
       <div id="control-list"></div>
       <button id="all" class="wide" aria-label="All worst cases on or off">All worst cases<kbd>0</kbd></button>
+      <h2 id="layer-title" hidden>Layers</h2>
+      <div id="layer-list"></div>
       <div id="slot-tour" class="slot"></div>
       <div id="legend"></div>
       <div id="status"></div>
@@ -36,7 +38,7 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
     <div id="help" hidden></div>`;
   const $ = (sel) => root.querySelector(sel);
   const el = {
-    panel: $('#panel'), mode: $('#mode'), list: $('#control-list'), all: $('#all'), legend: $('#legend'),
+    panel: $('#panel'), mode: $('#mode'), list: $('#control-list'), layers: $('#layer-list'), layerTitle: $('#layer-title'), all: $('#all'), legend: $('#legend'),
     status: $('#status'), card: $('#card'), caption: $('#caption'), toast: $('#toast'), help: $('#help')
   };
   const slots = { tour: $('#slot-tour') };
@@ -49,10 +51,12 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
     const b = e.target.closest('button[data-mode]');
     if (b) actions.set({ mode: b.dataset.mode });
   });
-  el.list.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-id]');
-    if (b) actions.toggle(b.dataset.id);
-  });
+  for (const list of [el.list, el.layers]) {
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-id]');
+      if (b) actions.toggle(b.dataset.id);
+    });
+  }
   el.all.addEventListener('click', () => actions.allWorstCases());
   $('#help-btn').addEventListener('click', () => help());
   el.help.addEventListener('click', () => help(false));
@@ -84,19 +88,22 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
     const signature = controls.map((c) => c.id).join('|') + '#' + state.mode + '#' + numbers.size;
     if (signature !== listSignature) {
       listSignature = signature;
-      el.list.innerHTML = controls
-        .map((c) => `
+      const isWorst = (c) => (c.group ?? 'worst') === 'worst';
+      const row = (c) => `
           <button class="ctl" id="ctl-${esc(c.id)}" data-id="${esc(c.id)}" aria-label="${esc(c.label)}: on or off" style="--c:${esc(c.color || PALETTE.text)}">
             <span class="dot"></span>
             <span class="lbl">${esc(c.label)}${c.note ? `<small>${esc(c.note)}</small>` : ''}</span>
             ${counterFor(c)}
             ${c.key ? `<kbd>${esc(keyLabel(c.key))}</kbd>` : ''}
             <span class="bar"><i></i></span>
-          </button>`)
-        .join('');
-      bars = controls.map((c) => ({ id: c.id, node: el.list.querySelector(`button[data-id="${CSS.escape(c.id)}"] .bar i`) }));
+          </button>`;
+      // worst cases first, then the other layers under their own heading
+      el.list.innerHTML = controls.filter(isWorst).map(row).join('');
+      el.layers.innerHTML = controls.filter((c) => !isWorst(c)).map(row).join('');
+      el.layerTitle.hidden = !controls.some((c) => !isWorst(c));
+      bars = controls.map((c) => ({ id: c.id, node: el.panel.querySelector(`button[data-id="${CSS.escape(c.id)}"] .bar i`) }));
     }
-    for (const b of el.list.querySelectorAll('button[data-id]')) {
+    for (const b of el.panel.querySelectorAll('button.ctl[data-id]')) {
       b.classList.toggle('on', !!state.on[b.dataset.id]);
       b.setAttribute('aria-pressed', String(!!state.on[b.dataset.id]));
     }

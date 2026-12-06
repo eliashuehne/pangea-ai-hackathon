@@ -376,6 +376,8 @@ function registerControls(m) {
   for (const c of m.def.controls || []) {
     if (controls.some((x) => x.id === c.id)) continue;
     controls.push({ ...c, module: m.id });
+    // modules load in parallel: keep the switches in module order, whatever loads first
+    controls.sort((a, b) => MODULE_IDS.indexOf(a.module) - MODULE_IDS.indexOf(b.module));
     state.on[c.id] = !!state.on[c.id];
     state.progress[c.id] = instantStart && state.on[c.id] ? 1 : state.progress[c.id] ?? 0;
     if (c.key) keys.on(c.key, () => toggle(c.id), c.label);
