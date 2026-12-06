@@ -8,8 +8,9 @@ import { createIO } from './io.js';
 import { createNumbers, formatValue } from './numbers.js';
 import { createKeys } from './keys.js';
 import { createUI } from './ui.js';
+import { WORLD, WORLD_ID, SAT_START, PHOTO } from './world.js'; // design study: world looks
 
-const MODULE_IDS = ['city', 'hazards', 'plan', 'network', 'systems']; // load list and draw order
+const MODULE_IDS = WORLD ? ['ground', 'city', 'hazards', 'plan', 'network', 'systems'] : ['city', 'hazards', 'plan', 'network', 'systems']; // load list and draw order
 const HOME = { longitude: -0.3745, latitude: 39.468, zoom: 12.3, pitch: 52, bearing: -16 };
 const LIMITS = { maxPitch: 85, minZoom: 8.5, maxZoom: 19.5 };
 const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
@@ -22,7 +23,8 @@ const params = new URLSearchParams(location.search);
 // on        control id -> boolean (which worst cases are switched on)
 // progress  control id -> 0..1, follows `on` over the control's duration_s (the playback)
 // t         seconds since load, for shimmer and flicker
-const state = { mode: 'today', plan: 0, on: {}, progress: {}, t: 0, selection: null };
+// sat       true: the ground is the aerial photo (world looks only)
+const state = { mode: 'today', plan: 0, on: {}, progress: {}, t: 0, selection: null, sat: !!WORLD && SAT_START };
 const manual = {}; // id -> true while a caller scrubs progress by hand
 const config = { plan_s: 5 };
 const controls = []; // all module controls, in registration order
@@ -150,6 +152,40 @@ function fail(m, error) {
 let deckgl = null;
 let ui = null;
 
+// ---------------------------------------------------------------- world look: sky, haze, attribution
+// The sky is the page background behind the transparent canvas. A band of haze sits on the horizon
+// line and fades downward, so the far ground and the far clip plane end in haze, never in an edge.
+// The horizon follows from the pitch: the camera's half field of view is atan(1/3) in deck.gl's MapView.
+function updateHorizon() {
+  if (!WORLD) return;
+  const p = (Math.max(1, Math.min(89, currentView.pitch || 0)) * Math.PI) / 180;
+  const hz = (window.innerHeight / 2) * (1 - 3 / Math.tan(p));
+  document.documentElement.style.setProperty('--hz', `${hz.toFixed(1)}px`);
+}
+function syncWorld() {
+  if (!WORLD) return;
+  const a = document.getElementById('attrib');
+  const photoShown = state.sat || !!WORLD.wash;
+  if (a) a.textContent = photoShown ? `Aerial photo: ${PHOTO.attribution}` : '';
+  document.body.dataset.sat = state.sat ? '1' : '0';
+}
+if (WORLD) {
+  document.body.dataset.world = WORLD_ID;
+  if (WORLD.tiltShift) document.body.dataset.tilt = '1';
+  const rs = document.documentElement.style;
+  rs.setProperty('--sky-zenith', WORLD.sky.zenith);
+  rs.setProperty('--sky-horizon', WORLD.sky.horizon);
+  rs.setProperty('--haze', WORLD.haze.join(', '));
+  rs.setProperty('--canvas-filter', WORLD.canvasFilter);
+  for (const id of ['haze', 'tilt-top-a', 'tilt-top-b', 'tilt-bot-a', 'tilt-bot-b', 'attrib']) {
+    const el = document.createElement('div');
+    el.id = id;
+    if (id.startsWith('tilt')) el.className = 'tilt';
+    document.body.appendChild(el);
+  }
+  window.addEventListener('resize', updateHorizon);
+}
+
 const view = {
   home: { ...HOME },
   /** Current camera {longitude, latitude, zoom, pitch, bearing}. */
@@ -157,6 +193,7 @@ const view = {
   /** Jump, no transition. Safe to call every frame for scripted camera paths. */
   set(v) {
     currentView = { ...currentView, ...pickView(v) };
+    updateHorizon();
     deckgl.setProps({ initialViewState: { ...currentView, ...LIMITS } });
   },
   /** Animated move. linear: straight interpolation (good for slow pushes and orbits). */
@@ -271,13 +308,14 @@ try {
     parent: document.getElementById('map'),
     views: new deck.MapView({ repeat: false }),
     initialViewState: { ...HOME, ...LIMITS },
-    controller: { inertia: 250, touchRotate: true, dragRotate: true },
+    controller: WORLD ? { inertia: 600, touchRotate: true, dragRotate: true, scrollZoom: { speed: 0.008, smooth: true } } : { inertia: 250, touchRotate: true, dragRotate: true },
     effects: [makeLighting(deck)],
     pickingRadius: 3,
     useDevicePixels: params.has('dpr') ? Number(params.get('dpr')) : true,
     layers: [],
     onViewStateChange: ({ viewState, interactionState }) => {
       currentView = pickView(viewState);
+      updateHorizon();
       const s = interactionState || {};
       if (!s.inTransition && (s.isDragging || s.isZooming || s.isPanning || s.isRotating)) {
         for (const fn of interactionHooks) fn(s);
@@ -293,6 +331,18 @@ try {
 }
 ctx.deckgl = deckgl;
 window.twin = ctx; // for the console and for tests
+updateHorizon();
+syncWorld();
+// Frame-rate test: turn the camera at a constant speed (degrees per second) until called with 0.
+let orbitSpeed = 0;
+window.__orbit = (degPerSecond) => {
+  orbitSpeed = Number(degPerSecond) || 0;
+};
+frameHooks.add((dt) => {
+  if (!orbitSpeed) return false;
+  view.set({ bearing: currentView.bearing + orbitSpeed * dt });
+  return true;
+});
 
 // ---------------------------------------------------------------- frame loop
 function render() {
@@ -345,6 +395,14 @@ requestAnimationFrame(frame);
 keys.on('0', () => allWorstCases(), 'All worst cases on / off');
 keys.on('p', () => set({ mode: state.mode === 'plan' ? 'today' : 'plan' }), 'Today / plan');
 keys.on('h', () => ui.setHidden(), 'Hide / show the panels');
+if (WORLD) {
+  keys.on('s', () => {
+    state.sat = !state.sat;
+    dirty = true;
+    syncWorld();
+    ui.sync();
+  }, 'Aerial photo on / off');
+}
 keys.on('?', () => ui.help(), 'This list of keys');
 keys.on('escape', () => {
   ui.help(false);

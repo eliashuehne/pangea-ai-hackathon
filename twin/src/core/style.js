@@ -1,5 +1,7 @@
 // One look for all layers. Modules take colours from here, never define their own base palette.
 
+import { WORLD } from './world.js';
+
 export const PALETTE = {
   bg: '#06080c',
   ground: '#0b1017',
@@ -34,6 +36,9 @@ export const PALETTE = {
   bad: '#ff5d5d'
 };
 
+// A world look (?world=w1 | w2 | w3) replaces the base colours before any layer module reads them.
+if (WORLD) Object.assign(PALETTE, WORLD.palette);
+
 /** '#rrggbb' -> [r, g, b, a] for deck.gl. */
 export function rgb(hex, alpha = 255) {
   const h = hex.replace('#', '');
@@ -56,10 +61,18 @@ export const smooth = (t) => t * t * (3 - 2 * t); // smoothstep for 0..1
 export const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /** Material for extruded geometry (buildings, water columns). */
-export const MATERIAL = { ambient: 0.35, diffuse: 0.6, shininess: 24, specularColor: [70, 80, 100] };
+export const MATERIAL = WORLD ? WORLD.material : { ambient: 0.35, diffuse: 0.6, shininess: 24, specularColor: [70, 80, 100] };
 
-/** Night-ish lighting: cool ambient, warm key light, blue fill. */
+/** Night-ish lighting: cool ambient, warm key light, blue fill. A world look uses daylight: one sun that casts shadows. */
 export function makeLighting(deck) {
+  if (WORLD) {
+    const L = WORLD.light;
+    const ambientLight = new deck.AmbientLight({ color: L.ambient, intensity: L.ambientIntensity });
+    const sun = new deck.DirectionalLight({ color: L.sun, intensity: L.sunIntensity, direction: L.direction, _shadow: !!L.shadow });
+    const effect = new deck.LightingEffect({ ambientLight, sun });
+    if (L.shadow) effect.shadowColor = L.shadow;
+    return effect;
+  }
   const ambient = new deck.AmbientLight({ color: [200, 215, 255], intensity: 1.5 });
   const key = new deck.DirectionalLight({ color: [255, 236, 210], intensity: 1.8, direction: [-3, -5, -8] });
   const fill = new deck.DirectionalLight({ color: [120, 160, 255], intensity: 0.7, direction: [6, 4, -3] });

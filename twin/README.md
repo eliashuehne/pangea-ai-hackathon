@@ -176,6 +176,15 @@ In the browser console the same object is `twin`, for example `twin.set({on: {ri
 - Text on screen is English. Every sentence states what is the case: who, what, how much, from which source. No slogans, no punchlines, no personification, no sentence fragments for effect. Short labels on switches and cards are fine.
 - Animate from the `dt` that `ctx.onFrame` passes, from `state.t` or with deck.gl transitions. These follow the page clock that demoreel slows for recording. Do not time animations with a clock of your own.
 
+## World looks (design study)
+
+`?world=w1` (map by day), `?world=w2` (aerial photo) or `?world=w3` (model city) replaces the night look with a daylight world: palette, land-cover colours, sunlight with shadows between buildings, sky and haze. Without the parameter nothing changes. `S` or `?sat=1` switches every world to the aerial photo; `?tiles=0` uses only the photos saved in `twin/assets/ortho/` (no network).
+
+- `src/core/world.js` holds the three worlds as data. `src/core/style.js` applies the palette before the layer modules load.
+- `src/layers/ground.js` draws the ground: the 20 m land cover painted in the colours of the world, or the aerial photo.
+- Aerial photo: PNOA, IGN Spain, licence CC BY 4.0 scne.es. Saved images come from the WMS `https://www.ign.es/wms-inspire/pnoa-ma` (requests in `assets/ortho/ortho.json`); with a network the WMTS `https://www.ign.es/wmts/pnoa-ma` sharpens them. The twin shows "PNOA CC BY 4.0 scne.es" while a photo is visible.
+- A second version of the model city runs in three.js with React Three Fiber: `design-study/world/`.
+
 ## Known gaps
 
 - `data/numbers.json` does not exist yet. Counters in the panel stay empty and say so.
