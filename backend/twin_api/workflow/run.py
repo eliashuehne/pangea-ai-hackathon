@@ -15,6 +15,7 @@ ready | failed. A failed import of a project that already has a revision keeps i
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import os
 from dataclasses import replace
@@ -37,6 +38,71 @@ MAX_WAIT_S = float(os.environ.get("PANGEAI_MAX_WAIT_S", 45 * 60))
 MIN_RETRY_S, MAX_RETRY_S = 5.0, 120.0
 # A refused export_grid is asked again at a coarser cell_m, at most this often.
 MAX_CELL_RETRIES = 2
+# A refused export_features carries children that split the area; follow this many levels.
+MAX_SPLIT_DEPTH = 3
+
+
+def _children(result: ToolResult) -> list[dict[str, Any]]:
+    """The child areas of an area_too_large refusal, or []."""
+    children = (result.extras or {}).get("children")
+    return children if isinstance(children, list) else []
+
+
+def _merge_parts(args: dict[str, Any], parts: list[ToolResult]) -> ToolResult:
+    """One finished result for a split export_features: a merged GeoJSON file and the
+    leaf parts. The children hold each feature once, so a plain concatenation is right."""
+    leaves = [leaf for part in parts for leaf in (part.parts or [part])]
+    features: list[Any] = []
+    anchor = None
+    for part in parts:
+        files = [f for f in part.files if f.suffix in (".geojson", ".json")]
+        if not files:
+            continue
+        anchor = anchor or files[0]
+        try:
+            features += json.loads(files[0].read_text(encoding="utf-8")).get("features") or []
+        except (OSError, ValueError):
+            continue
+    files = []
+    if anchor is not None:
+        merged = anchor.with_name(f"{parts[0].call_id}-merged.geojson")
+        merged.write_text(json.dumps({"type": "FeatureCollection", "features": features},
+                                     separators=(",", ":")), encoding="utf-8")
+        files = [merged]
+    first = parts[0]
+    return ToolResult(
+        tool="export_features", args=args, status="finished", call_id=first.call_id,
+        data_version=first.data_version, summary=f"{len(leaves)} parts, {len(features)} features",
+        payload=None, retry_after_s=None, message=None, files=files, file_records=[], parts=leaves,
+    )
+
+
+async def _export_parts(toolkit: Toolkit, args: dict[str, Any], children: list[dict[str, Any]], *,
+                        session: str, on_wait=None, sleep=asyncio.sleep, on_part=None,
+                        done: list[int] | None = None, depth: int = 1, prefix: str = "") -> ToolResult:
+    """Export every child of a refused export_features, splitting again on a new refusal
+    until MAX_SPLIT_DEPTH. on_part(result, done, label) fires for each finished leaf part."""
+    done = done if done is not None else [0]
+    parts: list[ToolResult] = []
+    for i, child in enumerate(children):
+        label = f"part {prefix}{i + 1}"
+        part = await call_until_done(toolkit, "export_features", {**args, "area": child},
+                                     session=session, on_wait=on_wait, sleep=sleep)
+        if not part.finished and depth < MAX_SPLIT_DEPTH and _children(part):
+            part = await _export_parts(toolkit, args, _children(part), session=session,
+                                       on_wait=on_wait, sleep=sleep, on_part=on_part, done=done,
+                                       depth=depth + 1, prefix=f"{prefix}{i + 1}.")
+            if not part.finished:
+                return part  # the message names the failed part already
+        elif not part.finished:
+            return replace(part, message=f"{label} failed: {part.message or part.status}",
+                           parts=[*parts, part])
+        parts.append(part)
+        if not part.parts:  # leaf part; nested splits fire on_part inside
+            done[0] += 1
+            if on_part:
+                on_part(part, done[0], label)
+    return _merge_parts(args, parts)
 
 
 async def call_until_done(toolkit: Toolkit, tool: str, args: dict[str, Any], *, session: str,
@@ -57,16 +123,23 @@ async def call_until_done(toolkit: Toolkit, tool: str, args: dict[str, Any], *, 
 
 
 async def call_step(toolkit: Toolkit, step: recipe.Step, *, session: str,
-                    on_wait=None, sleep=asyncio.sleep, on_retry=None) -> ToolResult:
+                    on_wait=None, sleep=asyncio.sleep, on_retry=None, on_part=None) -> ToolResult:
     """One recipe step. An export_grid refused as too large is asked again with a coarser
     cell_m (recipe.coarser_cell_m reads the limits out of the toolkit's message), at most
-    MAX_CELL_RETRIES times. on_retry(result, old_cell_m, new_cell_m) fires per retry."""
+    MAX_CELL_RETRIES times. on_retry(result, old_cell_m, new_cell_m) fires per retry.
+    An export_features refused with children exports every child and merges the parts;
+    on_part(result, done, label) fires for each finished part."""
     args = dict(step.args)
     retries = 0
     while True:
         result = await call_until_done(toolkit, step.tool, args, session=session,
                                        on_wait=on_wait, sleep=sleep)
-        if result.finished or step.tool != "export_grid" or retries >= MAX_CELL_RETRIES:
+        if result.finished:
+            return result
+        if step.tool == "export_features" and _children(result):
+            return await _export_parts(toolkit, args, _children(result), session=session,
+                                       on_wait=on_wait, sleep=sleep, on_part=on_part)
+        if step.tool != "export_grid" or retries >= MAX_CELL_RETRIES:
             return result
         coarser = recipe.coarser_cell_m(int(args.get("cell_m") or 0), result.message)
         if coarser is None:
@@ -169,8 +242,14 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                 store.update_job(engine, job_id, step=steps[i].title,
                                  message=f"The grid is too large at {old_m} m; PangeAI is asked again at {new_m} m.")
 
+            def part_done(part: ToolResult, done: int, label: str, step=step) -> None:
+                store.save_receipt(engine, project_id, job_id, part)
+                store.update_job(engine, job_id,
+                                 message=f"{step.title}: {label} exported (area split by PangeAI).")
+
             result = await call_step(toolkit, step, session=session,
-                                     on_wait=waiting, sleep=sleep, on_retry=retried)
+                                     on_wait=waiting, sleep=sleep, on_retry=retried,
+                                     on_part=part_done)
             store.save_receipt(engine, project_id, job_id, result)
             if result.finished:
                 results[step.key] = result
@@ -187,12 +266,12 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
             result = results.get(f"features.{kind}")
             files = [f for f in (result.files if result else []) if f.suffix in (".geojson", ".json")]
             if result and files:
-                feature_layers.append((f"osm.{kind}", recipe.FEATURE_TITLES[kind], [result.call_id], files[0]))
+                feature_layers.append((f"osm.{kind}", recipe.FEATURE_TITLES[kind], result.call_ids, files[0]))
         # Grid exports become revision assets; an invalid grid is skipped, not fatal.
         assets, skipped_grids = grid_assets.collect(steps, results)
         skipped += skipped_grids
 
-        receipt_ids = [r.call_id for r in results.values() if r.call_id]
+        receipt_ids = [c for r in results.values() for c in r.call_ids]
         checked = project["check"] or {}
         receipt_ids += [c for c in [place.get("call_id"), checked.get("call_id")] if c]
         versions = {r.data_version for r in results.values() if r.data_version}
