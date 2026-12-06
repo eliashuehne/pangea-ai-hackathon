@@ -124,12 +124,12 @@ def test_unchanged_plan_reproduces_the_repo(state):
     assert kpi(out, "green.area_ha")["today"] == gb["green_today_ha"]
     assert kpi(out, "green.biomass_t")["plan"] == gb["biomass_plan_mgc"]
     transit = {n["id"]: n["value"] for n in json.loads((REPO_ROOT / "data/numbers.d/transit.json").read_text())["numbers"]}
-    assert kpi(out, "transit.share_400m")["plan"] == transit["valencia.transit.metro_and_tram_400m.plan_share"] == 0.6161
+    assert kpi(out, "transit.share_400m")["plan"] == transit["valencia.transit.metro_and_tram_400m.plan_share"] == 0.633
     assert kpi(out, "transit.share_400m")["today"] == transit["valencia.transit.metro_and_tram_400m.today_share"]
     assert kpi(out, "energy.cooling_peak_mw")["plan"] == 1414.8
     assert kpi(out, "heat.residents_in_heat_cells")["plan"] == 314398
     assert kpi(out, "shelter.share_500m")["plan"] == 1.0
-    assert kpi(out, "green_access.share")["plan"] == round(612728 / 860025, 4)
+    assert kpi(out, "green_access.share")["plan"] == round(610986 / 860025, 4)  # plan v0f: valencia.green_access.plan.residents_within_300m
     for k in out["kpis"]:
         if k["effect"] != "unavailable":
             assert k["delta"] == 0 and k["effect"] == "same", k
@@ -154,11 +154,13 @@ def test_score_of_the_fp_s1_move(state):
                                         "object_id": "flood_park:FP-S1", "to": to}]})
     # phase 1 alone gave heat +1.00, energy +3.01, total -29.7 (orchestrator check, 5 December);
     # park cooling (+8.29), solar yield (-12.29), school (-5.62) and primary care (-2.25) join their groups
-    expected = {"population": -16.16, "construction": -13.90, "green": 1.23, "heat": 4.64,
-                "energy": -4.64, "mobility": -4.83, "emergency": 0.0, "services": -3.93}
+    # values on plan v0f (PR 157); on v0e they were population -16.16, green 1.23, heat 4.64,
+    # mobility -4.83, services -3.93, total -37.6
+    expected = {"population": -16.36, "construction": -13.90, "green": 1.42, "heat": 5.19,
+                "energy": -4.64, "mobility": -6.78, "emergency": 0.0, "services": -6.53}
     for grp, v in expected.items():
         assert out["score"]["by_group"][grp] == pytest.approx(v, abs=0.1), grp
-    assert out["score"]["total"] == pytest.approx(-37.6, abs=0.1)
+    assert out["score"]["total"] == pytest.approx(-41.6, abs=0.1)
     doc = {k["key"]: k for k in model_doc(state)["kpis"]}
     for key in ("relocation.mean_m", "residents.total", "density.cells_over_cap"):
         assert doc[key]["scored"] is False and doc[key]["scale"] is None
@@ -191,7 +193,7 @@ def test_model_calibration_against_modules(state):
     assert cal["energy.cooling_peak_mw"]["model_value"] == cal["energy.cooling_peak_mw"]["module_value"]
     assert abs(cal["green.area_ha"]["model_value"] - 7839.5) < 0.2  # grid basis; module plan - today = model plan - grid today
     assert abs(cal["heat.residents_in_heat_cells"]["model_value"] / 314398 - 1) < 0.03
-    assert abs(cal["transit.share_400m"]["model_value"] - 0.6161) < 0.02
+    assert abs(cal["transit.share_400m"]["model_value"] - 0.633) < 0.02
     out = evaluate(state, {"actions": []})
     assert kpi(out, "transit.share_400m")["today"] == 0.5881
 

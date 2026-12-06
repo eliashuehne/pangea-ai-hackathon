@@ -18,7 +18,7 @@
 
 Submission of **Elias Hühne**, **Peter Rohlfs**, and **Johannes Schwab** to PangeAI's *"Utopia vs the Earth"* challenge at the TUM.ai Summit Hackathon in San Francisco (December 2026). [Hackathon brief](https://show.pangeai.com/hackathon-brief/_v6-d8eb67d3/)
 
-The primary city is **Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary per `check_city` call `9924905561477caa`). Under the plan (`44e956830d55e268`), every resident moves out of the counted worst-case hazard zones onto safe land that is already built inside the same city. Nobody leaves Valencia. The cleared land becomes green space, flood retention parks, and wetlands, with a safe road network using existing safe segments and hardened crossings, all explorable in a multi-city 3D digital twin.
+The primary city is **Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary per `check_city` call `9924905561477caa`). Under the plan (v0f, `c473cfccb002d4f1`), every resident moves out of the counted worst-case hazard zones onto safe land that is already built inside the same city. Nobody leaves Valencia. The cleared land becomes green space, flood retention parks, and wetlands, with a safe road network using existing safe segments and hardened crossings, all explorable in a multi-city 3D digital twin.
 
 > [!NOTE]
 > **Every figure in this README, the 3D twin, and the film is auditable.** All reported metrics resolve to verified entries in [`data/numbers.json`](data/numbers.json), backed by PangeAI toolkit receipts in [`data/calllog.jsonl`](data/calllog.jsonl) and reproducible scripts checked by `twin_api.register check` and `twin_api.jury`.
@@ -29,9 +29,9 @@ The primary city is **Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,02
 
 | Dimension | Today | With the Plan | Key Evidence / Scope |
 |---|---:|---:|---|
-| **Residents in counted hazard zones** | 110,419 to 111,526 | **0** | All 128 housing districts verified by `read_sites` (`44e956830d55e268`) |
+| **Residents in counted hazard zones** | 110,419 to 111,526 | **0** | All 127 housing districts verified by `read_sites` (`c473cfccb002d4f1`) |
 | **Built footprint in counted zones** | `6.75 km²` across zones | **0 m²** | 40.35 km² of cleared land (6,428,291 m² built footprint today) |
-| **Green land & biomass carbon** | 6,282.9 ha · 29,228 t | **7,859.9 ha · 31,215 t** | +1,577.0 ha (+25.1 %) · +1,987 t (+6.8 %) · 300 m green access 64.0 % to 71.2 % |
+| **Green land & biomass carbon** | 6,282.9 ha · 29,228 t | **7,859.9 ha · 31,215 t** | +1,577.0 ha (+25.1 %) · +1,987 t (+6.8 %) · 300 m green access 64.0 % to 71.0 % |
 | **Safe road network (*Physarum*)** | Split north/south (51 % / 45 %) | **128.16 km · 99.51 % reached** | 15 crossings, cost ratio 1.239 vs MST, 99.76 % fault-tolerant resident link |
 | **Flood infrastructure & early warning** | Unbuffered old Turia bed | **12.95 km² park · 12 bridges** | 18,807,000 m³ retention, safe metro control centre, 10 gates, 16 sirens |
 | **Clean energy & cooling storage** | Grid-dependent | **1,238.6 GWh/yr · 5,659 MWh** | 30.0 % of 4,125.1 GWh/yr demand from rooftop & ground PV; 0 turbines |
@@ -64,11 +64,30 @@ Open **[http://localhost:5173](http://localhost:5173)** (the Vite server proxies
 
 <!-- numbers:ignore:end -->
 
+## What we found in the toolkit data for Valencia, and what we do about it
+
+We checked the toolkit layers against the map of Valencia before building on them, and found three places where they do not match the city. The code is in `backend/twin_api/datacheck/`, the results are in `data/datacheck/valencia.json`, and every number below is in the register under `valencia.datacheck.` or `valencia.plan.`.
+
+![Toolkit river zone, today's Turia channel, port land and the cells where plan v0e put people south of the channel and on port land](docs/datacheck/valencia-data-check.jpg)
+
+Map: `python -m twin_api.datacheck.map` (from `backend/`). Aerial photo PNOA CC BY 4.0 scne.es.
+
+1. **The river model runs the Turia through its old bed.** The river flood zone of the toolkit comes from the JRC global river flood hazard map v2.1 with 90 m cells (`list_layers`, call `e4ed8844b6adfe00`). Since the Plan Sur, completed in 1969, the Turia runs in a man-made channel south of the city, and its old bed is the Jardí del Túria park ([Wikipedia, Turia](https://en.wikipedia.org/wiki/Turia_(river)); [Wikipedia, Turia Garden](https://en.wikipedia.org/wiki/Turia_Garden)). The model floods the old bed already in its 1-in-10-year event: on the Pont de les Arts the water reaches 8.41 m, at the Pont de l'Exposició 9.46 m (`read_sites`, calls `2e67f4daf1d2c9e0` and `fdf69a52b75964bb`). Of the 83,230 residents in the river zone, 56,149 (67.5 %) live in the old bed and its mouth, more than 700 m from today's channel, and 36,910 of them on cells that the model floods in the 1-in-10-year event. A further 5,554 live in the port area at the old mouth and 5,115 on the beach strip of Cabanyal and Malva-rosa, where no river runs. Of the 169,936 residents who move in the plan, 91,266 move only because their cell in the old bed touches the river zone.
+2. **The river model leaves out small catchments.** The layer computes catchments of 500 km² and more (`rule_source` of `flood_river` in `list_layers`). The Rambla del Poyo drains 422.3 km² into the Albufera, south of today's Turia channel; the figure is attributed to CEDEX, and the text of the same page gives 479 km², which is also below the threshold ([Hispanopedia, Rambla del Poyo](https://es.hispanopedia.com/wiki/Rambla_del_Poyo)). In the flood of October 2024 the Poyo overflowed and flooded La Torre, a district of Valencia south of the channel, and the Policía Local closed the access to it ([Última Hora, October 2024](https://www.ultimahora.es/sucesos/ultimas/2024/10/30/2267343/valencia-todas-noticias-sobre-dana.html)). Maldita lists La Torre among the places the Poyo flood reached ([Maldita, November 2024](https://maldita.es/malditateexplica/20241108/cronologia-avisos-rio-magro-rambla-poyo/)). The toolkit puts La Torre in no zone. The previous version of the plan, v0e, moved 6,964 residents into La Torre and Sociópolis, onto cells where 1,781 live today, and 546 near Faitanar and 962 into Pinedo, all south of the channel.
+3. **The receiving rule took port land.** Plan v0e moved residents onto every safe cell that GHSL and WorldCover show as built, and that includes the port. On the PNOA aerial photo these cells are container terminals, a car terminal, a tank farm and quays. Our first rule for the port, east of `0.329° W` and south of `39.452° N`, finds 20,651 v0e residents there. On the photo that rule misses terminal and rail-yard land west of it and quays north of it, so we traced the port polygon by hand on the photo (`data/city/valencia/ortho/city.jpg`) along the landward edge of the terminals, the tank farm, the rail yard and the quays, leaving out the housing of Natzaret; its corners are in `plan/plan_meta.json`. Inside the polygon, plan v0e placed 26,185 residents on 128 cells. The toolkit's building export carries no use class for the buildings in the port (`export_features`, call `874da00d7ff2cea7`), so the polygon cannot be derived from it.
+
+**What we do about it.** The scored numbers keep the toolkit's zones, because the judging recomputes them with the toolkit layers: the table below, `plan/verification.json` and the register count the zones as the toolkit draws them. The plan goes further with two rules of its own (plan v0f, rules in `plan/plan_meta.json`):
+
+- Nobody moves onto a cell south of today's Turia channel (OSM way Riu Túria, `export_features` call `9800863458d2fb85`), where the Poyo flood came in 2024.
+- Nobody moves onto port land, a polygon traced on the aerial photo (`backend/twin_api/datacheck/geo.py`).
+
+Plan v0f places the 34,657 residents that v0e put there on other safe built cells; 0 move south of the channel or onto port land. The density cap stays at 313.5 residents per hectare, because the remaining receiving cells have room for 304,280 residents under it, more than the 169,936 who move. The freed cells in the old bed become green land joined to the Jardí del Túria (new use "floodable river park" in `plan/freed_land.geojson`). The two rules lengthen the moves, because the villages in the south can no longer move to cells south of the channel: the mean move grows from 1,798 m in v0e to 2,359 m in v0f, the longest from 16,479 m to 19,420 m, and 9,316 residents move 10 km or more (`plan/limits.json`).
+
 ## Today and with the plan
 
-The plan is saved as one shapes ref, `44e956830d55e268` (`plan/verification.json`). The declared `residents` of all 128 housing polygons add up to 860,025, matching the city's population today so everyone stays in Valencia.
+The plan (v0f) is saved as one shapes ref, `c473cfccb002d4f1` (`plan/verification.json`). The declared `residents` of all 127 housing polygons add up to 860,025, matching the city's population today so everyone stays in Valencia.
 
-The table below reports residents and built footprint (as GHSL measures it) in each counted zone of the brief. Today's values come from `check_city` for the worst cases of the brief (call `9924905561477caa`). For the plan, residents in a zone equal the declared residents of each housing polygon multiplied by that polygon's zone share from `read_sites`, summed across all 128 polygons (`plan/verification.json`), with built area counted the same way. Heat treats the whole city as one zone (`city_wide` in `check_city`), so it is neutral in the comparison and omitted here; earthquake shaking enters through the liquefaction zone.
+The table below reports residents and built footprint (as GHSL measures it) in each counted zone of the brief. Today's values come from `check_city` for the worst cases of the brief (call `9924905561477caa`). For the plan, residents in a zone equal the declared residents of each housing polygon multiplied by that polygon's zone share from `read_sites`, summed across all 127 polygons (`plan/verification.json`), with built area counted the same way. Heat treats the whole city as one zone (`city_wide` in `check_city`), so it is neutral in the comparison and omitted here; earthquake shaking enters through the liquefaction zone.
 
 <!-- numbers:table:begin -->
 | Hazard (worst case of the brief) | Residents in the zone today | Residents in the zone with the plan | Built area in the zone today (m²) | Built area in the zone with the plan (m²) |
@@ -86,7 +105,7 @@ Between 110,419 and 111,526 residents live in at least one counted zone of the b
 
 ## Plan submission
 
-The whole housing plan is saved with `save_shapes` as one shapes ref, `44e956830d55e268`, built by calls `a0b06b473997ecca`, `9b19979eb334a073`, and `59b60275c55592e9` (`plan/verification.json`). Every housing polygon carries `residents` and `built_m2` (footprint, as GHSL measures it). The GeoJSON of those shapes is [`plan/districts.geojson`](plan/districts.geojson); [`backend/twin_api/plan/verify.py`](backend/twin_api/plan/verify.py) confirms that the saved features match it, with declared `residents` totaling 860,025.
+The whole housing plan is saved with `save_shapes` as one shapes ref, `c473cfccb002d4f1`, built by calls `ea8614806adf4c12`, `5200f1631c041a38`, and `84855dc07cd99dcc` (`plan/verification.json`). Every housing polygon carries `residents` and `built_m2` (footprint, as GHSL measures it). The GeoJSON of those shapes is [`plan/districts.geojson`](plan/districts.geojson) (`plan/districts_saved.geojson` holds them exactly as sent with `save_shapes`); [`backend/twin_api/plan/verify.py`](backend/twin_api/plan/verify.py) confirms that the saved features match it, with declared `residents` totaling 860,025.
 
 A second check needs no toolkit: `uv run python -m twin_api.plan.check` (from `backend/`) recomputes the plan from the district polygons back to the 100 m grid exports in `data/raw/` (`6b9539797ece4388` for population, built surface, and zone bands; `b208de52e1b9ee72` for the finer flood and elevation grid). It confirms the total population, that no housing cell lies in a counted zone of the brief or on the city edge, and that no cell belongs to two districts.
 
@@ -98,7 +117,7 @@ Each command prints the logged toolkit call, its arguments, and the value at the
 |---|---|---|---|
 | 860,025 residents | `valencia.city.population.residents` | `check_city` `9924905561477caa` | `payload.population_2025` |
 | 83,230 residents in the river flood zone today | `valencia.today.flood_river.residents_in_zone` | `check_city` `9924905561477caa` | `payload.hazards[layer=flood_river].residents_in_zone` |
-| 0 residents in the river flood zone with the plan | `valencia.plan.flood_river.residents_in_zone` | `read_sites` on shapes `44e956830d55e268`, calls in `plan/verification.json` | `payload.sites\|sumprod:residents*exposure.flood_river.zone_share` |
+| 0 residents in the river flood zone with the plan | `valencia.plan.flood_river.residents_in_zone` | `read_sites` on shapes `c473cfccb002d4f1`, calls in `plan/verification.json` | `payload.sites\|sumprod:residents*exposure.flood_river.zone_share` |
 | 3.01 m flood depth in the old Turia bed | `valencia.today.ciutat_arts.flood_river_depth_m` | `read_sites` `ef05635ff47b6ea2` | `payload.sites[id=old_turia_ciutat_arts].values.flood_river.value` |
 | 139.5 km² inside the boundary | `valencia.city.boundary.area_km2` | `find_place` `6d3ee25abd3381f0` | `payload.candidates[ref=e39384d8b7900f24].area_km2` |
 
@@ -112,13 +131,13 @@ Each command prints the logged toolkit call, its arguments, and the value at the
 
 ## Housing plan
 
-[`plan/`](plan/) stores the complete housing plan in GeoJSON and CSV: 128 housing districts with declared residents, built area, `read_sites` receipts, freed land, inter-block moves, and three implementation phases. The allocation rules live in [`plan/plan_meta.json`](plan/plan_meta.json): every resident in a cell touching a counted zone of the brief moves; residents relocate only onto safe, already-built, non-green cells; and a density cap prevents overcrowding.
+[`plan/`](plan/) stores the complete housing plan (v0f) in GeoJSON and CSV: 127 housing districts with declared residents, built area, `read_sites` receipts, freed land, inter-block moves, and three implementation phases. The allocation rules live in [`plan/plan_meta.json`](plan/plan_meta.json): every resident in a cell touching a counted zone of the brief moves; residents relocate only onto safe, already-built, non-green cells; and plan v0f adds no receiving cell south of today's Turia channel or on port land (1,920 of the 3,731 remaining eligible cells receive residents).
 
-- **Zero hazard exposure:** All 128 housing districts hold 860,025 declared residents with 0 residents inside any counted zone of the brief.
-- **Relocation distances:** 169,936 residents move (163,279 from hazard-touching cells and 6,657 from safe cells straddling the city boundary, so no housing polygon extends outside Valencia). The mean move is 1,798 m and the longest is 16,479 m, from El Perellonet in the south. For 5,484 residents the nearest safe built cell inside the boundary is `10` to `15 km` away, and for 2,581 residents it exceeds `15 km`.
-- **Density cap:** Receiving cells are capped at 313.5 residents per hectare (the 90th percentile of Valencia's populated interior cells today). No receiving cell exceeds this cap; 924 safe cells that already exceed it today keep their residents and take nobody new.
+- **Zero hazard exposure:** All 127 housing districts hold 860,025 declared residents with 0 residents inside any counted zone of the brief.
+- **Relocation distances:** 169,936 residents move (163,279 from hazard-touching cells and 6,657 from safe cells straddling the city boundary, so no housing polygon extends outside Valencia). The mean move is 2,359 m and the longest is 19,420 m, from the south of the city. For 1,696 residents the nearest safe built cell inside the boundary is `10` to `15 km` away, and for 7,098 residents it exceeds `15 km` (because plan v0f takes no cell south of the Turia channel).
+- **Density cap:** Receiving cells are capped at 313.5 residents per hectare (the 90th percentile of Valencia's populated interior cells today), with room for 304,280 residents under it. No receiving cell exceeds this cap; 924 safe cells that already exceed it today keep their residents and take nobody new.
 - **Freed land:** The cleared footprint covers 40.35 km² (counting whole freed 100 m cells, compared with 3,768.1 ha clipped to the boundary in the green balance) and currently holds 6,428,291 m² of built footprint.
-- **Phased rollout (`twin_api.plan.phases`):** Phase 1 clears 1-in-10-year river flood cells (82,881 residents, mean move 1,560 m); Phase 2 clears 1-in-100-year cells (24,564 residents, mean move 1,340 m); Phase 3 clears remaining 1-in-500-year, coastal, wildfire, and boundary cells (62,491 residents, mean move 2,300 m).
+- **Phased rollout (`twin_api.plan.phases`):** Phase 1 clears 1-in-10-year river flood cells (82,881 residents, mean move 2,130 m); Phase 2 clears 1-in-100-year cells (24,564 residents, mean move 1,860 m); Phase 3 clears remaining 1-in-500-year, coastal, wildfire, and boundary cells (62,491 residents, mean move 2,850 m).
 
 All plan numbers sit under `valencia.plan.` and `valencia.plan_phases.` in the register (`twin_api.plan.numbers`).
 
@@ -151,7 +170,7 @@ Four modules in [`backend/twin_api/systems/`](backend/twin_api/systems/) place S
 | System | Sites that passed | Other sites | Rebuild module |
 |---|---|---|---|
 | **Power** | 60 new sites (`valencia.energy.sites.verified_count`: retained ground solar, rooftop blocks, replacement substations, wind checks) | Today's power lines use the export and grid analysis | `twin_api.systems.energy` |
-| **Transit** | 638 demand points and 132 crossing candidates (`valencia.transit.demand_points.verified_count`, `.crossings.verified_count`) | Passing checks and discrepancies in [`systems/receipts.json`](systems/receipts.json) | `twin_api.systems.transit` |
+| **Transit** | 573 demand points and 132 crossing candidates (`valencia.transit.demand_points.verified_count`, `.crossings.verified_count`) | Passing checks and discrepancies in [`systems/receipts.json`](systems/receipts.json) | `twin_api.systems.transit` |
 | **Shade** | Every heat spot, tree row, and wetland | none | `twin_api.systems.shade` |
 | **Shelters & Cool Refuges** | 354 of 354 emergency shelters | 171 proposed cool-refuge buildings (no receipt yet) | `twin_api.systems.shelters` · `cool_refuges` |
 
@@ -163,8 +182,8 @@ Four modules in [`backend/twin_api/systems/`](backend/twin_api/systems/) place S
 
 ### Transit & crossings (`valencia.transit.*`, [`systems/transit.md`](systems/transit.md))
 
-- **Connectivity across the cut:** Cutting zone-crossing roads leaves 427,003 plan residents north of the old riverbed, 362,350 south, and 70,672 outside both halves, pooled into 641 demand points. Hardening any 1 of the 14 north-south road crossing candidates (or 4 rail candidates) reconnects 789,353 residents (0.9178 of the city). Top-ranked Pont de les Flors (`X-road-a301db3c`) links 26,606 residents across 410 m of zone up to 8.03 m deep.
-- **Rapid transit proximity:** Residents within `400 m` of a metro or tram line rise from 0.5881 today to 0.6161 with the plan (0.6919 to 0.7244 including standard-gauge rail).
+- **Connectivity across the cut:** Cutting zone-crossing roads leaves 441,201 plan residents north of the old riverbed, 375,891 south, and 42,933 outside both halves, pooled into 637 demand points. Hardening any 1 of the 14 north-south road crossing candidates (or 4 rail candidates) reconnects 817,092 residents (0.9501 of the city). Top-ranked Pont de les Flors (`X-road-a301db3c`) links 31,901 residents across 410 m of zone up to 8.03 m deep.
+- **Rapid transit proximity:** Residents within `400 m` of a metro or tram line rise from 0.5881 today to 0.633 with the plan (0.6919 to 0.7297 including standard-gauge rail).
 
 ### Shade & urban cooling (`valencia.shade.*`)
 
@@ -184,9 +203,9 @@ Four modules in [`backend/twin_api/systems/`](backend/twin_api/systems/) place S
 | City green share (%) | 45.03 | 56.33 | `city_green_area.today_share_pct`, `.plan_share_pct` |
 | Above-ground biomass carbon (t) | 29,228 | 31,215 | `city_biomass.today_mgc`, `.plan_mgc` |
 | Mean greenness (MODIS NDVI) | 0.2214 | 0.2361 | `city_ndvi.today_mean`, `.plan_mean` |
-| Residents within 300 m of >=1 ha green space (%) | 64.0 | 71.2 | `valencia.green_access.*.share_within_300m_pct` |
+| Residents within 300 m of >=1 ha green space (%) | 64.0 | 71.0 | `valencia.green_access.*.share_within_300m_pct` |
 
-Inside the exact boundary, freed land covers 3,768.1 ha (1,484.8 ha built today, 1,813.9 ha already green, 208.4 ha water kept, 168.8 ha coastal dunes kept, and 1,577.0 ha newly greened). New green uses take the median biomass carbon of matching Valencian analogs (from 0.785 t/ha for city parks to 11.438 t/ha for tree stands). Even in a worst case where every receiving cell lost 100 % of its existing green cover (mean share 0.094), Valencia still gains 1,297.6 ha of green land and finishes at 29,596 t of biomass carbon. Straight-line access within 300 m of a >= 1 ha green space rises from 550,647 to 612,728 residents (+62,081).
+Inside the exact boundary, freed land covers 3,768.1 ha (1,484.8 ha built today, 1,813.9 ha already green, 208.4 ha water kept, 168.8 ha coastal dunes kept, and 1,577.0 ha newly greened). New green uses take the median biomass carbon of matching Valencian analogs (from 0.785 t/ha for city parks to 11.438 t/ha for tree stands). Even in a worst case where every receiving cell lost 100 % of its existing green cover (mean share 0.095), Valencia still gains 1,297.2 ha of green land and finishes at 29,595 t of biomass carbon. Straight-line access within 300 m of a >= 1 ha green space rises from 550,647 to 610,986 residents (+60,339).
 
 ## 3D Digital Twin and Impact Planner
 
@@ -239,7 +258,7 @@ The one-minute film is recorded from the running 3D twin via [`scripts/record/st
 - **Heat & cooling resolution:** `hot_days` and `cooling_degree_days` (2041 to 2060, SSP5-8.5) have 27.8 km cells (`valencia.limits.*.grain_km`), and `street_heat` is not yet available in the toolkit.
 - **Coastal flood without defences:** Uses 1.52 m (1.09 m sea-level rise by 2100 at SSP5-8.5 83rd percentile + 0.43 m 1-in-1000 storm tide) on a 30 m elevation model without coastal defences.
 - **Soil carbon & building heights:** `soil_carbon` is unavailable in the toolkit (green balance counts green area and 2010 above-ground biomass only); footprint heights are sparse outside the US, supplemented by GHSL 2018 (`100 m`) and Spanish Catastro data.
-- **Liquefaction & landslide (`1 km` grid):** Liquefaction requires high susceptibility and >= 0.1 g peak ground acceleration (`quake_pga`), whereas Valencia peaks at 0.085 g. Unmodeled coastal/port cells (21,453 residents today, 2.61 % in `check_city`; 31,608 declared residents across 12 plan districts) therefore remain outside the zone under the `list_layers` (`e4ed8844b6adfe00`) rule.
+- **Liquefaction & landslide (`1 km` grid):** Liquefaction requires high susceptibility and >= 0.1 g peak ground acceleration (`quake_pga`), whereas Valencia peaks at 0.085 g. Unmodeled coastal/port cells (21,453 residents today, 2.61 % in `check_city`; 5,039 declared residents across 11 plan districts) therefore remain outside the zone under the `list_layers` (`e4ed8844b6adfe00`) rule.
 - **Edge streets & data version:** The toolkit road export stops at the city boundary; exclaves and edge corners rely on neighboring municipal roads and are tracked separately in [`network/growth/README.md`](network/growth/README.md). All Valencia toolkit answers use data version `2026-12-02b`.
 
 <!-- numbers:ignore:begin -->
