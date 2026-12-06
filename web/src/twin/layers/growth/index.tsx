@@ -16,12 +16,14 @@
 // Counted zones (river flood, coastal flood, wildfire zone) show faintly while the switch is on.
 //
 // ?growth=play plays the run from an empty city once the scene is ready (data-ready) and then holds the
-// grown network. ?growth_s=<seconds> sets the length of that playback (default PLAY_S).
+// grown network. ?growth_s=<seconds> sets the length of that playback (default PLAY_S). ?growth=end opens
+// the grown network. twin.shared.growth.play() starts the playback from a recorder step.
 
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { getLayer, type CityMeta, type Feature, type Grid } from "../../api";
+import { shared } from "../../core/expose";
 import { twin, smooth } from "../../core/store";
 import { lonLatToWorld } from "../../frame";
 import { byteTexture, worldExtent } from "../../scene/textures";
@@ -35,7 +37,7 @@ const TIP = "#ffffeb"; // the exploring front
 const ZONE_TUBE = "#ff8a6a"; // a tube that runs inside a counted zone
 const CROSSING = "#fffad7"; // a crossing of a counted zone that the grown network keeps
 const ZONE_FILL = "#ff5d5d"; // the counted zones, drawn faintly
-const ZONE_OPACITY = 0.16;
+const ZONE_OPACITY = 0.085;
 const WIDTH_MAX_M = 34; // width of a tube with r = 255, as in the deck.gl twin
 const WIDTH_MIN_PX = 1.1; // a tube that is alive is at least this many pixels wide
 const GLOW_WIDTH = 3.2; // the soft band under the tubes is this many times wider
@@ -375,6 +377,18 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
 
   useEffect(() => {
     if (params.play || params.end) twin.set({ on: { growth: true } }, { instant: params.end });
+    // twin.shared.growth.play(): plays the run from the empty city, starting PLAY_HOLD_S from now on the
+    // store's clock. For recorders that start recording after data-ready.
+    shared.growth = {
+      play: (seconds?: number) => {
+        if (typeof seconds === "number" && seconds > 0) params.seconds = seconds;
+        play.current = { active: true, t0: twin.get().t + PLAY_HOLD_S };
+        twin.set({ on: { growth: true } });
+      },
+    };
+    return () => {
+      delete shared.growth;
+    };
   }, [params]);
 
   const built = useMemo(() => (data ? build(meta, data.tubes, data.frames, data.crossings, surfaceY) : null), [data, meta, surfaceY]);
