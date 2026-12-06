@@ -1,0 +1,3810 @@
+{
+ "system": "shelters",
+ "data_version": "2026-12-02b",
+ "plan": "valencia_housing_v0",
+ "command": "python3 -I scripts/build_shelters.py",
+ "inputs": {
+  "districts": {
+   "path": "plan/districts.geojson",
+   "call_id": null,
+   "sha256": "834655efca21320c720019ede7a6e43d99f46b5971153fe7145d9cb7d59fea65"
+  },
+  "freed_land": {
+   "path": "plan/freed_land.geojson",
+   "call_id": null,
+   "sha256": "ac20d66a630bffd4746145fe710cb4da41cb58d212016b218923b4f8a11bb306"
+  },
+  "grid_100m": {
+   "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+   "call_id": "6b9539797ece4388",
+   "sha256": "2605571e7b4f1bd1b7d95827722a3597485677a0fe91835921d30f5aa1133c71"
+  },
+  "grid_50m": {
+   "path": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+   "call_id": "b208de52e1b9ee72",
+   "sha256": "990d42cd720440e4ce5d2cb44ae503e2c4af07338d09f83c797972cd6abd8994"
+  },
+  "roads": {
+   "path": "data/raw/b0896891eb575025_export-features-roads.geojson",
+   "call_id": "b0896891eb575025",
+   "sha256": "3ce8384525626b8722c2e4f515b9a10105b7d902da96d7ab7bbeddbd985a380b"
+  },
+  "buildings": {
+   "path": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+   "call_id": "1c93ea29099c3ea4",
+   "sha256": "31483c201edf69090aa1eebf4d5d6e2573603e860a004616e6b520d1354cebae"
+  }
+ },
+ "config": {
+  "about": "Settings for scripts/build_shelters.py. Change a value here and run python3 -I scripts/build_shelters.py to rebuild every shelter output.",
+  "inputs": {
+   "districts": "plan/districts.geojson",
+   "freed_land": "plan/freed_land.geojson",
+   "grid_100m": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+   "grid_50m": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+   "roads": "data/raw/b0896891eb575025_export-features-roads.geojson",
+   "buildings": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+   "network_edges": null
+  },
+  "call_ids": {
+   "grid_100m": "6b9539797ece4388",
+   "grid_50m": "b208de52e1b9ee72",
+   "roads": "b0896891eb575025",
+   "buildings": "1c93ea29099c3ea4",
+   "check_city": "9924905561477caa",
+   "boundary_ref": "e39384d8b7900f24"
+  },
+  "walk_limit_m": 500,
+  "walk_limit_reason": "Every resident reaches a shelter within this walking distance on streets outside all counted zones. 500 m was proposed in the team briefing; at a slow walking pace it is a walk of about ten minutes, short enough for a flash flood without warning.",
+  "m2_per_person": 3.5,
+  "m2_per_person_source": {
+   "title": "UNHCR Emergency Handbook, Emergency Shelter Solutions and Standards, section on warm climates (based on the Sphere standards 2018)",
+   "url": "https://emergency.unhcr.org/emergency-assistance/shelter-camp-and-settlement/shelter/emergency-shelter-standard",
+   "statement": "minimum 3.5 m2 of covered living space per person in warm climates, cooking space excluded"
+  },
+  "design_share": 1.0,
+  "design_share_reason": "Each shelter holds every resident of its catchment at the same time. This is the upper bound: after the plan nobody lives in a counted zone, so a real event sends only part of the catchment to the shelter.",
+  "walk_exclude_classes": [
+   "motorway",
+   "trunk"
+  ],
+  "sample_step_m": 10,
+  "site_margin_m": 25,
+  "snap_max_m": 150,
+  "snap_k": 3,
+  "min_footprint_m2": 100,
+  "min_footprint_relaxed_m2": 20,
+  "site_margin_relaxed_m": 0,
+  "metres_per_floor": 3.0,
+  "park_exit_hazards": [
+   "flood_river",
+   "flood_coast"
+  ],
+  "park_snap_max_m": 500,
+  "sensitivity_limits_m": [
+   300,
+   400,
+   500,
+   750
+  ],
+  "data_version": "2026-12-02b"
+ },
+ "kpi": {
+  "residents_declared": 860025,
+  "residents_spread": 860025,
+  "residents_within_limit": 860025,
+  "share_within_limit_pct": 100.0,
+  "residents_beyond_limit": 0,
+  "residents_unreached": 0,
+  "walk_limit_m": 500,
+  "walk_max_m": 500,
+  "walk_mean_m": 251,
+  "sites": 356,
+  "capacity_total_persons": 860025,
+  "floor_area_total_m2": 3010086,
+  "residents_served_max": 10772,
+  "residents_served_median": 1027.0,
+  "sites_floors_known": 248,
+  "sites_verified": 0,
+  "park_exits_river": 170,
+  "park_exit_river_longest_m": 6652,
+  "park_exit_river_median_m": 1268.0,
+  "park_exit_river_within_limit": 41,
+  "park_exit_river_from_centre_median_m": 937.0,
+  "parks_river_total": 194,
+  "park_exits_coast": 161,
+  "park_exit_coast_longest_m": 6692,
+  "park_to_shelter_river_longest_m": 3834,
+  "safe_street_km": 1971.9,
+  "walkable_street_km": 3360.6
+ },
+ "graph": {
+  "segments_used": 33931,
+  "edges": 182395,
+  "edges_safe": 117130,
+  "segments_excluded": 290,
+  "nodes": 151698,
+  "nodes_safe": 95934,
+  "walkable_km": 3360.6,
+  "safe_km": 1971.9,
+  "safe_components": 282,
+  "largest_components_nodes": [
+   3697,
+   41129,
+   41131
+  ]
+ },
+ "candidates": {
+  "eligible_tier1": 22384,
+  "not_eligible": 12999,
+  "eligible_tier2": 7899,
+  "city_edge": 687,
+  "cells_tier1": 3897,
+  "cells_tier2_only": 360,
+  "tier3_new_shelter_cells": 1538,
+  "candidates": 5795
+ },
+ "sensitivity_sites_by_limit_m": {},
+ "districts": [
+  {
+   "id": "D-00-00",
+   "residents": 492,
+   "walk_max_m": 93,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-12-00",
+   "residents": 0,
+   "walk_max_m": null,
+   "share_within_limit": 0.0
+  },
+  {
+   "id": "D-13-00",
+   "residents": 13,
+   "walk_max_m": 215,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-10-01",
+   "residents": 16,
+   "walk_max_m": 229,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-02",
+   "residents": 493,
+   "walk_max_m": 475,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-02",
+   "residents": 240,
+   "walk_max_m": 195,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-10-02",
+   "residents": 230,
+   "walk_max_m": 495,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-11-02",
+   "residents": 25,
+   "walk_max_m": 261,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-03",
+   "residents": 120,
+   "walk_max_m": 409,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-03",
+   "residents": 2335,
+   "walk_max_m": 412,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-10-03",
+   "residents": 55,
+   "walk_max_m": 460,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-11-03",
+   "residents": 6,
+   "walk_max_m": 403,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-04",
+   "residents": 104,
+   "walk_max_m": 455,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-04",
+   "residents": 502,
+   "walk_max_m": 434,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-04",
+   "residents": 47,
+   "walk_max_m": 487,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-04",
+   "residents": 27,
+   "walk_max_m": 469,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-04",
+   "residents": 285,
+   "walk_max_m": 471,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-05",
+   "residents": 27,
+   "walk_max_m": 393,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-05",
+   "residents": 429,
+   "walk_max_m": 455,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-05",
+   "residents": 400,
+   "walk_max_m": 487,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-05",
+   "residents": 606,
+   "walk_max_m": 478,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-05",
+   "residents": 2,
+   "walk_max_m": 465,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-05",
+   "residents": 400,
+   "walk_max_m": 468,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-00-06",
+   "residents": 1216,
+   "walk_max_m": 486,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-01-06",
+   "residents": 1227,
+   "walk_max_m": 398,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-06",
+   "residents": 36,
+   "walk_max_m": 487,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-06",
+   "residents": 328,
+   "walk_max_m": 473,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-06",
+   "residents": 809,
+   "walk_max_m": 473,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-06",
+   "residents": 270,
+   "walk_max_m": 480,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-06",
+   "residents": 33,
+   "walk_max_m": 113,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-00-07",
+   "residents": 4393,
+   "walk_max_m": 499,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-01-07",
+   "residents": 11676,
+   "walk_max_m": 491,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-07",
+   "residents": 2839,
+   "walk_max_m": 493,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-07",
+   "residents": 5960,
+   "walk_max_m": 484,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-07",
+   "residents": 10730,
+   "walk_max_m": 499,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-07",
+   "residents": 5028,
+   "walk_max_m": 455,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-07",
+   "residents": 7540,
+   "walk_max_m": 495,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-07",
+   "residents": 4388,
+   "walk_max_m": 457,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-07",
+   "residents": 713,
+   "walk_max_m": 494,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-00-08",
+   "residents": 80,
+   "walk_max_m": 496,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-01-08",
+   "residents": 208,
+   "walk_max_m": 321,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-08",
+   "residents": 255,
+   "walk_max_m": 410,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-08",
+   "residents": 11440,
+   "walk_max_m": 445,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-08",
+   "residents": 24854,
+   "walk_max_m": 453,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-08",
+   "residents": 21977,
+   "walk_max_m": 471,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-08",
+   "residents": 26392,
+   "walk_max_m": 496,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-08",
+   "residents": 22311,
+   "walk_max_m": 497,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-08",
+   "residents": 9920,
+   "walk_max_m": 480,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-09-08",
+   "residents": 63,
+   "walk_max_m": 431,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-09",
+   "residents": 1100,
+   "walk_max_m": 323,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-09",
+   "residents": 5970,
+   "walk_max_m": 422,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-09",
+   "residents": 15964,
+   "walk_max_m": 499,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-09",
+   "residents": 10109,
+   "walk_max_m": 489,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-09",
+   "residents": 14043,
+   "walk_max_m": 455,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-09",
+   "residents": 9478,
+   "walk_max_m": 457,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-09",
+   "residents": 20718,
+   "walk_max_m": 497,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-09-09",
+   "residents": 4604,
+   "walk_max_m": 488,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-10-09",
+   "residents": 3659,
+   "walk_max_m": 497,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-11-09",
+   "residents": 9855,
+   "walk_max_m": 458,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-01-10",
+   "residents": 481,
+   "walk_max_m": 447,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-10",
+   "residents": 7752,
+   "walk_max_m": 422,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-10",
+   "residents": 11974,
+   "walk_max_m": 500,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-10",
+   "residents": 20877,
+   "walk_max_m": 483,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-10",
+   "residents": 24555,
+   "walk_max_m": 484,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-10",
+   "residents": 25350,
+   "walk_max_m": 486,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-10",
+   "residents": 8897,
+   "walk_max_m": 460,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-10",
+   "residents": 21846,
+   "walk_max_m": 470,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-09-10",
+   "residents": 21692,
+   "walk_max_m": 499,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-10-10",
+   "residents": 18233,
+   "walk_max_m": 494,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-11-10",
+   "residents": 15360,
+   "walk_max_m": 489,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-11",
+   "residents": 9742,
+   "walk_max_m": 490,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-11",
+   "residents": 18948,
+   "walk_max_m": 496,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-11",
+   "residents": 21144,
+   "walk_max_m": 499,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-11",
+   "residents": 20612,
+   "walk_max_m": 498,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-11",
+   "residents": 22577,
+   "walk_max_m": 486,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-11",
+   "residents": 20827,
+   "walk_max_m": 497,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-11",
+   "residents": 15041,
+   "walk_max_m": 488,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-09-11",
+   "residents": 25330,
+   "walk_max_m": 491,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-10-11",
+   "residents": 25326,
+   "walk_max_m": 475,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-11-11",
+   "residents": 13304,
+   "walk_max_m": 493,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-12-11",
+   "residents": 757,
+   "walk_max_m": 126,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-00-12",
+   "residents": 39,
+   "walk_max_m": 235,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-01-12",
+   "residents": 54,
+   "walk_max_m": 453,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-12",
+   "residents": 1595,
+   "walk_max_m": 441,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-12",
+   "residents": 11095,
+   "walk_max_m": 500,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-12",
+   "residents": 17760,
+   "walk_max_m": 466,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-12",
+   "residents": 14150,
+   "walk_max_m": 491,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-12",
+   "residents": 24149,
+   "walk_max_m": 475,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-12",
+   "residents": 21165,
+   "walk_max_m": 490,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-12",
+   "residents": 9071,
+   "walk_max_m": 359,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-09-12",
+   "residents": 5876,
+   "walk_max_m": 465,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-10-12",
+   "residents": 2458,
+   "walk_max_m": 458,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-11-12",
+   "residents": 1926,
+   "walk_max_m": 329,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-12-12",
+   "residents": 1204,
+   "walk_max_m": 126,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-13-12",
+   "residents": 482,
+   "walk_max_m": 0,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-00-13",
+   "residents": 124,
+   "walk_max_m": 442,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-01-13",
+   "residents": 300,
+   "walk_max_m": 470,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-13",
+   "residents": 1362,
+   "walk_max_m": 485,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-13",
+   "residents": 2784,
+   "walk_max_m": 436,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-13",
+   "residents": 10364,
+   "walk_max_m": 493,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-13",
+   "residents": 7905,
+   "walk_max_m": 497,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-13",
+   "residents": 9578,
+   "walk_max_m": 494,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-13",
+   "residents": 12122,
+   "walk_max_m": 489,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-13",
+   "residents": 796,
+   "walk_max_m": 131,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-10-13",
+   "residents": 963,
+   "walk_max_m": 421,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-11-13",
+   "residents": 4094,
+   "walk_max_m": 396,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-12-13",
+   "residents": 3371,
+   "walk_max_m": 311,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-13-13",
+   "residents": 722,
+   "walk_max_m": 256,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-14-13",
+   "residents": 3158,
+   "walk_max_m": 306,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-01-14",
+   "residents": 277,
+   "walk_max_m": 457,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-02-14",
+   "residents": 1106,
+   "walk_max_m": 497,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-14",
+   "residents": 1408,
+   "walk_max_m": 450,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-14",
+   "residents": 8819,
+   "walk_max_m": 473,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-14",
+   "residents": 5552,
+   "walk_max_m": 477,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-14",
+   "residents": 1289,
+   "walk_max_m": 356,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-07-14",
+   "residents": 26,
+   "walk_max_m": 83,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-08-14",
+   "residents": 12,
+   "walk_max_m": 0,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-11-14",
+   "residents": 5335,
+   "walk_max_m": 461,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-12-14",
+   "residents": 3612,
+   "walk_max_m": 413,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-14-14",
+   "residents": 2890,
+   "walk_max_m": 126,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-03-15",
+   "residents": 616,
+   "walk_max_m": 466,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-04-15",
+   "residents": 3835,
+   "walk_max_m": 478,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-05-15",
+   "residents": 1927,
+   "walk_max_m": 477,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-06-15",
+   "residents": 723,
+   "walk_max_m": 167,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-12-15",
+   "residents": 1204,
+   "walk_max_m": 126,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-13-15",
+   "residents": 5061,
+   "walk_max_m": 461,
+   "share_within_limit": 100.0
+  },
+  {
+   "id": "D-11-22",
+   "residents": 0,
+   "walk_max_m": null,
+   "share_within_limit": 0.0
+  },
+  {
+   "id": "D-13-25",
+   "residents": 1,
+   "walk_max_m": 0,
+   "share_within_limit": 100.0
+  }
+ ],
+ "parks": [
+  {
+   "id": "F-14-00-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 1064,
+   "from_centre_m": 715,
+   "onward_m": 648,
+   "shelter": "S-001"
+  },
+  {
+   "id": "F-14-00-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1227,
+   "from_centre_m": 1227,
+   "onward_m": 648,
+   "shelter": "S-001"
+  },
+  {
+   "id": "F-15-00-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1288,
+   "from_centre_m": 1288,
+   "onward_m": 648,
+   "shelter": "S-001"
+  },
+  {
+   "id": "F-15-00-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-14-01-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 801,
+   "from_centre_m": 801,
+   "onward_m": 683,
+   "shelter": "S-001"
+  },
+  {
+   "id": "F-14-01-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 2222,
+   "from_centre_m": 2190,
+   "onward_m": 648,
+   "shelter": "S-001"
+  },
+  {
+   "id": "F-14-01-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1156,
+   "from_centre_m": 1145,
+   "onward_m": 683,
+   "shelter": "S-001"
+  },
+  {
+   "id": "F-14-01-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2458,
+   "from_centre_m": 2458,
+   "onward_m": 648,
+   "shelter": "S-001"
+  },
+  {
+   "id": "F-15-01-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-15-01-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-15-01-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-01-08-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 635,
+   "from_centre_m": 635,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-02-08-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 592,
+   "from_centre_m": 382,
+   "onward_m": 194,
+   "shelter": "S-125"
+  },
+  {
+   "id": "F-03-08-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 476,
+   "from_centre_m": 23,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-08-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 486,
+   "from_centre_m": 363,
+   "onward_m": 438,
+   "shelter": "S-141"
+  },
+  {
+   "id": "F-11-08-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 463,
+   "from_centre_m": 398,
+   "onward_m": 155,
+   "shelter": "S-141"
+  },
+  {
+   "id": "F-01-09-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 824,
+   "from_centre_m": 612,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-02-09-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 504,
+   "from_centre_m": 55,
+   "onward_m": 234,
+   "shelter": "S-150"
+  },
+  {
+   "id": "F-03-09-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 449,
+   "from_centre_m": 223,
+   "onward_m": 350,
+   "shelter": "S-142"
+  },
+  {
+   "id": "F-04-09-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 440,
+   "from_centre_m": 213,
+   "onward_m": 302,
+   "shelter": "S-148"
+  },
+  {
+   "id": "F-05-09-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 572,
+   "from_centre_m": 258,
+   "onward_m": 284,
+   "shelter": "S-169"
+  },
+  {
+   "id": "F-06-09-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 423,
+   "from_centre_m": 217,
+   "onward_m": 45,
+   "shelter": "S-152"
+  },
+  {
+   "id": "F-07-09-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 489,
+   "from_centre_m": 268,
+   "onward_m": 51,
+   "shelter": "S-152"
+  },
+  {
+   "id": "F-10-09-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 286,
+   "from_centre_m": 134,
+   "onward_m": 438,
+   "shelter": "S-141"
+  },
+  {
+   "id": "F-11-09-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 393,
+   "from_centre_m": 59,
+   "onward_m": 155,
+   "shelter": "S-141"
+  },
+  {
+   "id": "F-11-09-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 176,
+   "from_centre_m": 131,
+   "onward_m": 265,
+   "shelter": "S-144"
+  },
+  {
+   "id": "F-12-09-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 340,
+   "from_centre_m": 340,
+   "onward_m": 279,
+   "shelter": "S-144"
+  },
+  {
+   "id": "F-02-10-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 572,
+   "from_centre_m": 552,
+   "onward_m": 258,
+   "shelter": "S-188"
+  },
+  {
+   "id": "F-03-10-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 421,
+   "from_centre_m": 311,
+   "onward_m": 264,
+   "shelter": "S-161"
+  },
+  {
+   "id": "F-04-10-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 406,
+   "from_centre_m": 193,
+   "onward_m": 128,
+   "shelter": "S-169"
+  },
+  {
+   "id": "F-06-10-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 175,
+   "from_centre_m": 60,
+   "onward_m": 556,
+   "shelter": "S-167"
+  },
+  {
+   "id": "F-07-10-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 441,
+   "from_centre_m": 208,
+   "onward_m": 149,
+   "shelter": "S-174"
+  },
+  {
+   "id": "F-08-10-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 199,
+   "from_centre_m": 16,
+   "onward_m": 521,
+   "shelter": "S-207"
+  },
+  {
+   "id": "F-11-10-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 335,
+   "from_centre_m": 132,
+   "onward_m": 406,
+   "shelter": "S-206"
+  },
+  {
+   "id": "F-11-10-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 189,
+   "from_centre_m": 127,
+   "onward_m": 473,
+   "shelter": "S-159"
+  },
+  {
+   "id": "F-12-10-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 324,
+   "from_centre_m": 199,
+   "onward_m": 223,
+   "shelter": "S-177"
+  },
+  {
+   "id": "F-12-10-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 485,
+   "from_centre_m": 206,
+   "onward_m": 479,
+   "shelter": "S-206"
+  },
+  {
+   "id": "F-02-11-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 224,
+   "from_centre_m": 122,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-07-11-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 347,
+   "from_centre_m": 137,
+   "onward_m": 405,
+   "shelter": "S-214"
+  },
+  {
+   "id": "F-08-11-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 381,
+   "from_centre_m": 54,
+   "onward_m": 268,
+   "shelter": "S-235"
+  },
+  {
+   "id": "F-09-11-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 125,
+   "from_centre_m": 125,
+   "onward_m": 330,
+   "shelter": "S-231"
+  },
+  {
+   "id": "F-10-11-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 63,
+   "from_centre_m": 46,
+   "onward_m": 433,
+   "shelter": "S-215"
+  },
+  {
+   "id": "F-11-11-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 785,
+   "from_centre_m": 785,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-11-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 484,
+   "from_centre_m": 89,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-11-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 403,
+   "from_centre_m": 336,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-11-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 612,
+   "from_centre_m": 194,
+   "onward_m": 406,
+   "shelter": "S-206"
+  },
+  {
+   "id": "F-12-11-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1056,
+   "from_centre_m": 191,
+   "onward_m": 114,
+   "shelter": "S-254"
+  },
+  {
+   "id": "F-12-11-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 1031,
+   "from_centre_m": 93,
+   "onward_m": 114,
+   "shelter": "S-254"
+  },
+  {
+   "id": "F-13-11-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 1466,
+   "from_centre_m": 1026,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-14-11-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 2053,
+   "from_centre_m": 1702,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-01-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 366,
+   "from_centre_m": 310,
+   "onward_m": 367,
+   "shelter": "S-269"
+  },
+  {
+   "id": "F-02-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 519,
+   "from_centre_m": 299,
+   "onward_m": 487,
+   "shelter": "S-244"
+  },
+  {
+   "id": "F-03-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 115,
+   "from_centre_m": 45,
+   "onward_m": 170,
+   "shelter": "S-265"
+  },
+  {
+   "id": "F-07-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 162,
+   "from_centre_m": 142,
+   "onward_m": 243,
+   "shelter": "S-273"
+  },
+  {
+   "id": "F-08-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 623,
+   "from_centre_m": 9,
+   "onward_m": 115,
+   "shelter": "S-259"
+  },
+  {
+   "id": "F-08-12-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 378,
+   "from_centre_m": 306,
+   "onward_m": 214,
+   "shelter": "S-223"
+  },
+  {
+   "id": "F-09-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1235,
+   "from_centre_m": 936,
+   "onward_m": 163,
+   "shelter": "S-252"
+  },
+  {
+   "id": "F-09-12-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 1215,
+   "from_centre_m": 413,
+   "onward_m": 163,
+   "shelter": "S-252"
+  },
+  {
+   "id": "F-10-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1488,
+   "from_centre_m": 602,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-12-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 990,
+   "from_centre_m": 583,
+   "onward_m": 109,
+   "shelter": "S-247"
+  },
+  {
+   "id": "F-11-12-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 786,
+   "from_centre_m": 515,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1058,
+   "from_centre_m": 44,
+   "onward_m": 349,
+   "shelter": "S-306"
+  },
+  {
+   "id": "F-11-12-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 1053,
+   "from_centre_m": 1053,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-12-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 688,
+   "from_centre_m": 41,
+   "onward_m": 114,
+   "shelter": "S-254"
+  },
+  {
+   "id": "F-12-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1125,
+   "from_centre_m": 81,
+   "onward_m": 114,
+   "shelter": "S-254"
+  },
+  {
+   "id": "F-12-12-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 1131,
+   "from_centre_m": 284,
+   "onward_m": 349,
+   "shelter": "S-306"
+  },
+  {
+   "id": "F-13-12-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 1283,
+   "from_centre_m": 982,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-12-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 649,
+   "from_centre_m": 649,
+   "onward_m": 48,
+   "shelter": "S-240"
+  },
+  {
+   "id": "F-13-12-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 708,
+   "from_centre_m": 708,
+   "onward_m": 48,
+   "shelter": "S-240"
+  },
+  {
+   "id": "F-14-12-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 2025,
+   "from_centre_m": 2025,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-12-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 3495,
+   "from_centre_m": 3495,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-02-13-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 217,
+   "from_centre_m": 91,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-03-13-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 557,
+   "from_centre_m": 455,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-06-13-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 488,
+   "from_centre_m": 262,
+   "onward_m": 472,
+   "shelter": "S-297"
+  },
+  {
+   "id": "F-07-13-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 517,
+   "from_centre_m": 75,
+   "onward_m": 288,
+   "shelter": "S-273"
+  },
+  {
+   "id": "F-08-13-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1401,
+   "from_centre_m": 102,
+   "onward_m": 117,
+   "shelter": "S-311"
+  },
+  {
+   "id": "F-09-13-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1578,
+   "from_centre_m": 1206,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-13-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 3625,
+   "from_centre_m": 821,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-13-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 2974,
+   "from_centre_m": 413,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-13-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 959,
+   "from_centre_m": 86,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-13-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 499,
+   "from_centre_m": 282,
+   "onward_m": 264,
+   "shelter": "S-268"
+  },
+  {
+   "id": "F-11-13-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 1040,
+   "from_centre_m": 518,
+   "onward_m": 349,
+   "shelter": "S-306"
+  },
+  {
+   "id": "F-12-13-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 1391,
+   "from_centre_m": 295,
+   "onward_m": 349,
+   "shelter": "S-306"
+  },
+  {
+   "id": "F-12-13-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 1177,
+   "from_centre_m": 1027,
+   "onward_m": 349,
+   "shelter": "S-306"
+  },
+  {
+   "id": "F-13-13-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 1083,
+   "from_centre_m": 265,
+   "onward_m": 48,
+   "shelter": "S-240"
+  },
+  {
+   "id": "F-14-13-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 600,
+   "from_centre_m": 534,
+   "onward_m": 46,
+   "shelter": "S-298"
+  },
+  {
+   "id": "F-15-13-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 4751,
+   "from_centre_m": 4751,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-03-14-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 364,
+   "from_centre_m": 115,
+   "onward_m": 200,
+   "shelter": "S-329"
+  },
+  {
+   "id": "F-04-14-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 180,
+   "from_centre_m": 56,
+   "onward_m": 804,
+   "shelter": "S-342"
+  },
+  {
+   "id": "F-05-14-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 326,
+   "from_centre_m": 119,
+   "onward_m": 344,
+   "shelter": "S-320"
+  },
+  {
+   "id": "F-06-14-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 534,
+   "from_centre_m": 532,
+   "onward_m": 184,
+   "shelter": "S-315"
+  },
+  {
+   "id": "F-06-14-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 882,
+   "from_centre_m": 476,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-07-14-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 2392,
+   "from_centre_m": 146,
+   "onward_m": 150,
+   "shelter": "S-289"
+  },
+  {
+   "id": "F-07-14-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 632,
+   "from_centre_m": 632,
+   "onward_m": 263,
+   "shelter": "S-312"
+  },
+  {
+   "id": "F-07-14-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 872,
+   "from_centre_m": 872,
+   "onward_m": 263,
+   "shelter": "S-312"
+  },
+  {
+   "id": "F-07-14-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1798,
+   "from_centre_m": 1110,
+   "onward_m": 150,
+   "shelter": "S-289"
+  },
+  {
+   "id": "F-08-14-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1797,
+   "from_centre_m": 927,
+   "onward_m": 150,
+   "shelter": "S-289"
+  },
+  {
+   "id": "F-08-14-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1777,
+   "from_centre_m": 1456,
+   "onward_m": 150,
+   "shelter": "S-289"
+  },
+  {
+   "id": "F-08-14-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1603,
+   "from_centre_m": 1328,
+   "onward_m": 150,
+   "shelter": "S-289"
+  },
+  {
+   "id": "F-09-14-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1981,
+   "from_centre_m": 1796,
+   "onward_m": 150,
+   "shelter": "S-289"
+  },
+  {
+   "id": "F-09-14-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1965,
+   "from_centre_m": 1950,
+   "onward_m": 150,
+   "shelter": "S-289"
+  },
+  {
+   "id": "F-09-14-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2422,
+   "from_centre_m": 2116,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-14-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 3579,
+   "from_centre_m": 3348,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-14-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 2829,
+   "from_centre_m": 338,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-14-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3268,
+   "from_centre_m": 1918,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-14-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 78,
+   "from_centre_m": 47,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-14-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 733,
+   "from_centre_m": 733,
+   "onward_m": 201,
+   "shelter": "S-328"
+  },
+  {
+   "id": "F-11-14-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 25,
+   "from_centre_m": 25,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-14-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 293,
+   "from_centre_m": 293,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-14-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 1044,
+   "from_centre_m": 344,
+   "onward_m": 114,
+   "shelter": "S-306"
+  },
+  {
+   "id": "F-12-14-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 887,
+   "from_centre_m": 887,
+   "onward_m": 268,
+   "shelter": "S-352"
+  },
+  {
+   "id": "F-13-14-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 258,
+   "from_centre_m": 258,
+   "onward_m": 64,
+   "shelter": "S-348"
+  },
+  {
+   "id": "F-14-14-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 505,
+   "from_centre_m": 356,
+   "onward_m": 228,
+   "shelter": "S-334"
+  },
+  {
+   "id": "F-05-15-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 69,
+   "from_centre_m": 69,
+   "onward_m": 265,
+   "shelter": "S-346"
+  },
+  {
+   "id": "F-06-15-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 43,
+   "from_centre_m": 43,
+   "onward_m": 124,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-06-15-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1050,
+   "from_centre_m": 544,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-07-15-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2118,
+   "from_centre_m": 2040,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-07-15-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1902,
+   "from_centre_m": 1315,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-08-15-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3051,
+   "from_centre_m": 3001,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-08-15-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2595,
+   "from_centre_m": 2125,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-09-15-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 2807,
+   "from_centre_m": 2807,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-09-15-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3222,
+   "from_centre_m": 2887,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-09-15-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2698,
+   "from_centre_m": 2544,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-15-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 1653,
+   "from_centre_m": 1653,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-15-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 2468,
+   "from_centre_m": 1416,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-15-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2815,
+   "from_centre_m": 1964,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-15-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2780,
+   "from_centre_m": 1631,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-15-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 2188,
+   "from_centre_m": 2171,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-15-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 2508,
+   "from_centre_m": 2091,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-15-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 2527,
+   "from_centre_m": 296,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-15-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 3076,
+   "from_centre_m": 749,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-15-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 251,
+   "from_centre_m": 238,
+   "onward_m": 268,
+   "shelter": "S-352"
+  },
+  {
+   "id": "F-07-16-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 2511,
+   "from_centre_m": 2266,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-07-16-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2539,
+   "from_centre_m": 2507,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-07-16-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2240,
+   "from_centre_m": 1985,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-08-16-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 2888,
+   "from_centre_m": 2857,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-08-16-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2981,
+   "from_centre_m": 2504,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-09-16-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3677,
+   "from_centre_m": 3241,
+   "onward_m": 157,
+   "shelter": "S-347"
+  },
+  {
+   "id": "F-09-16-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3216,
+   "from_centre_m": 3216,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-16-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3522,
+   "from_centre_m": 2830,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-16-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2923,
+   "from_centre_m": 2743,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-16-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 3377,
+   "from_centre_m": 3377,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-16-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 3497,
+   "from_centre_m": 2859,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-16-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3544,
+   "from_centre_m": 3492,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-16-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 4258,
+   "from_centre_m": 4179,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-16-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 3530,
+   "from_centre_m": 3530,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-16-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 3607,
+   "from_centre_m": 113,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-16-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 3491,
+   "from_centre_m": 3482,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-09-17-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 4705,
+   "from_centre_m": 4205,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-17-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 3948,
+   "from_centre_m": 3879,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-17-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 4363,
+   "from_centre_m": 3693,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-17-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 3832,
+   "from_centre_m": 3832,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-17-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 4119,
+   "from_centre_m": 4031,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-17-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 4191,
+   "from_centre_m": 4046,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-17-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 4179,
+   "from_centre_m": 4172,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-09-18-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 4926,
+   "from_centre_m": 4926,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-18-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 5494,
+   "from_centre_m": 5078,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-18-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 3352,
+   "from_centre_m": 3352,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-18-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 3198,
+   "from_centre_m": 3164,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-18-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3888,
+   "from_centre_m": 3250,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-19-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 5714,
+   "from_centre_m": 2471,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-19-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 2522,
+   "from_centre_m": 2522,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-19-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 2676,
+   "from_centre_m": 2343,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-19-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3080,
+   "from_centre_m": 2246,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-19-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2180,
+   "from_centre_m": 2073,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-20-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 6652,
+   "from_centre_m": 1449,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-20-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 1752,
+   "from_centre_m": 1287,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-20-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1912,
+   "from_centre_m": 1370,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-20-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1871,
+   "from_centre_m": 1036,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-20-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 1246,
+   "from_centre_m": 1246,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-20-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 1246,
+   "from_centre_m": 1246,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-20-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1065,
+   "from_centre_m": 1045,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-20-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 937,
+   "from_centre_m": 937,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-10-21-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-11-21-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 630,
+   "from_centre_m": 515,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-21-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 812,
+   "from_centre_m": 582,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-21-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 573,
+   "from_centre_m": 573,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-21-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 642,
+   "from_centre_m": 608,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-21-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 486,
+   "from_centre_m": 432,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-21-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 637,
+   "from_centre_m": 386,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-09-22-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-10-22-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-11-22-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 833,
+   "from_centre_m": 798,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-22-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 606,
+   "from_centre_m": 582,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-22-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1248,
+   "from_centre_m": 1202,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-22-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1441,
+   "from_centre_m": 1441,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-22-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 1347,
+   "from_centre_m": 1307,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-22-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1537,
+   "from_centre_m": 984,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-22-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1198,
+   "from_centre_m": 817,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-09-23-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-10-23-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-11-23-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 1465,
+   "from_centre_m": 1392,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-23-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 1904,
+   "from_centre_m": 1904,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-23-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1578,
+   "from_centre_m": 1540,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-11-23-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1778,
+   "from_centre_m": 1753,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-23-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 1882,
+   "from_centre_m": 1672,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-23-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1616,
+   "from_centre_m": 1448,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-23-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1865,
+   "from_centre_m": 1748,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-23-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 1496,
+   "from_centre_m": 1496,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-23-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 1946,
+   "from_centre_m": 1499,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-23-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1692,
+   "from_centre_m": 1510,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-05-24-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-12-24-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 800,
+   "from_centre_m": 800,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-24-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 1114,
+   "from_centre_m": 1114,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-24-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 848,
+   "from_centre_m": 848,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-24-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1050,
+   "from_centre_m": 459,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-24-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1147,
+   "from_centre_m": 415,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-05-25-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-12-25-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 867,
+   "from_centre_m": 867,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-25-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 899,
+   "from_centre_m": 899,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-25-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 962,
+   "from_centre_m": 700,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-25-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 726,
+   "from_centre_m": 595,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-25-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 61,
+   "from_centre_m": 61,
+   "onward_m": 57,
+   "shelter": "S-356"
+  },
+  {
+   "id": "F-14-25-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 151,
+   "from_centre_m": 117,
+   "onward_m": 57,
+   "shelter": "S-356"
+  },
+  {
+   "id": "F-04-26-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-12-26-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 1643,
+   "from_centre_m": 1643,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-26-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 1799,
+   "from_centre_m": 1799,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-26-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2179,
+   "from_centre_m": 1543,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-26-flood_river",
+   "hazards": [
+    "flood_river"
+   ],
+   "exit_m": 1357,
+   "from_centre_m": 1357,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-26-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 1349,
+   "from_centre_m": 1349,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-26-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 2123,
+   "from_centre_m": 1644,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-26-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 1499,
+   "from_centre_m": 1499,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-04-27-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-05-27-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-09-27-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-10-27-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-11-27-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-11-27-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-12-27-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 2310,
+   "from_centre_m": 2310,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-27-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 4753,
+   "from_centre_m": 2633,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-27-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 3270,
+   "from_centre_m": 3270,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-27-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3890,
+   "from_centre_m": 2710,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-27-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 937,
+   "from_centre_m": 937,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-14-27-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 1694,
+   "from_centre_m": 1584,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-04-28-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-06-28-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-06-28-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-07-28-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-08-28-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-10-28-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-12-28-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 4517,
+   "from_centre_m": 3474,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-12-28-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3758,
+   "from_centre_m": 3710,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-28-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 4071,
+   "from_centre_m": 4071,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-28-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 4170,
+   "from_centre_m": 4170,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-14-28-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 2737,
+   "from_centre_m": 2201,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-14-28-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": 2013,
+   "from_centre_m": 2013,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-14-28-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3548,
+   "from_centre_m": 3153,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-15-28-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 3080,
+   "from_centre_m": 2810,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-15-28-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3163,
+   "from_centre_m": 2964,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-07-29-flood_river+flood_coast",
+   "hazards": [
+    "flood_coast",
+    "flood_river"
+   ],
+   "exit_m": null
+  },
+  {
+   "id": "F-12-29-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 4446,
+   "from_centre_m": 4290,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-13-29-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3923,
+   "from_centre_m": 3884,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-14-29-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 4097,
+   "from_centre_m": 3250,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-15-29-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 3753,
+   "from_centre_m": 3481,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-15-29-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 4048,
+   "from_centre_m": 3358,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-15-29-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 3341,
+   "from_centre_m": 3341,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-29-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 4018,
+   "from_centre_m": 3952,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-15-30-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 5007,
+   "from_centre_m": 4648,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-30-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 4710,
+   "from_centre_m": 4710,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-30-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 5367,
+   "from_centre_m": 4729,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-30-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 5162,
+   "from_centre_m": 4748,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-30-flood_river+wildfire",
+   "hazards": [
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 5117,
+   "from_centre_m": 5109,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-15-31-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 5641,
+   "from_centre_m": 5405,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-31-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 6412,
+   "from_centre_m": 6412,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-31-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 5626,
+   "from_centre_m": 5374,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-31-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 6342,
+   "from_centre_m": 5731,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-17-31-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 5533,
+   "from_centre_m": 5533,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-17-31-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 6429,
+   "from_centre_m": 5912,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-17-31-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 6167,
+   "from_centre_m": 6149,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-32-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 6354,
+   "from_centre_m": 6354,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-16-32-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 6195,
+   "from_centre_m": 6195,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-17-32-flood_coast",
+   "hazards": [
+    "flood_coast"
+   ],
+   "exit_m": 6692,
+   "from_centre_m": 6692,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-17-32-flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "wildfire"
+   ],
+   "exit_m": 6489,
+   "from_centre_m": 6364,
+   "onward_m": null,
+   "shelter": null
+  },
+  {
+   "id": "F-17-32-flood_river+flood_coast+wildfire",
+   "hazards": [
+    "flood_coast",
+    "flood_river",
+    "wildfire"
+   ],
+   "exit_m": 6250,
+   "from_centre_m": 6246,
+   "onward_m": null,
+   "shelter": null
+  }
+ ],
+ "warnings": [],
+ "warnings_total": 0
+}

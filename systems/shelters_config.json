@@ -1,0 +1,43 @@
+{
+ "about": "Settings for scripts/build_shelters.py. Change a value here and run python3 -I scripts/build_shelters.py to rebuild every shelter output.",
+ "inputs": {
+  "districts": "plan/districts.geojson",
+  "freed_land": "plan/freed_land.geojson",
+  "grid_100m": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+  "grid_50m": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+  "roads": "data/raw/b0896891eb575025_export-features-roads.geojson",
+  "buildings": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+  "network_edges": null
+ },
+ "call_ids": {
+  "grid_100m": "6b9539797ece4388",
+  "grid_50m": "b208de52e1b9ee72",
+  "roads": "b0896891eb575025",
+  "buildings": "1c93ea29099c3ea4",
+  "check_city": "9924905561477caa",
+  "boundary_ref": "e39384d8b7900f24"
+ },
+ "walk_limit_m": 500,
+ "walk_limit_reason": "Every resident reaches a shelter within this walking distance on streets outside all counted zones. 500 m was proposed in the team briefing; at a slow walking pace it is a walk of about ten minutes, short enough for a flash flood without warning.",
+ "m2_per_person": 3.5,
+ "m2_per_person_source": {
+  "title": "UNHCR Emergency Handbook, Emergency Shelter Solutions and Standards, section on warm climates (based on the Sphere standards 2018)",
+  "url": "https://emergency.unhcr.org/emergency-assistance/shelter-camp-and-settlement/shelter/emergency-shelter-standard",
+  "statement": "minimum 3.5 m2 of covered living space per person in warm climates, cooking space excluded"
+ },
+ "design_share": 1.0,
+ "design_share_reason": "Each shelter holds every resident of its catchment at the same time. This is the upper bound: after the plan nobody lives in a counted zone, so a real event sends only part of the catchment to the shelter.",
+ "walk_exclude_classes": ["motorway", "trunk"],
+ "sample_step_m": 10,
+ "site_margin_m": 25,
+ "snap_max_m": 150,
+ "snap_k": 3,
+ "min_footprint_m2": 100,
+ "min_footprint_relaxed_m2": 20,
+ "site_margin_relaxed_m": 0,
+ "metres_per_floor": 3.0,
+ "park_exit_hazards": ["flood_river", "flood_coast"],
+ "park_snap_max_m": 500,
+ "sensitivity_limits_m": [300, 400, 500, 750],
+ "data_version": "2026-12-02b"
+}
