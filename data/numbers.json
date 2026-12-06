@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1216,
- "verified": 1215,
+ "count": 1217,
+ "verified": 1216,
  "rejected_count": 510,
  "numbers": [
   {
@@ -1736,6 +1736,33 @@
     "tool": "list_layers",
     "call_id": "e4ed8844b6adfe00",
     "path": "payload.layers[name=flood_river].grain_m",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.flood_river.min_catchment_km2",
+   "value": 500,
+   "unit": "km2",
+   "text": "Smallest river catchment that the river flood layer models; smaller catchments are not in the layer.",
+   "verified": true,
+   "call_id": "e4ed8844b6adfe00",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "scripts/limits_stats.py",
+    "command": "python3 -I scripts/limits_stats.py",
+    "inputs": [
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e4ed8844b6adfe00"
+    ],
+    "step": "Read the catchment threshold from the rule_source of the flood_river layer in the list_layers answer.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "flood_river_min_catchment_km2",
     "round": 0
    },
    "used_in": [

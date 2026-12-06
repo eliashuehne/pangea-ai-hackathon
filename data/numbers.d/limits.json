@@ -280,6 +280,29 @@
     "readme"
    ],
    "note": "plan/limits.json comes with branch housing-plan (PR #18); until it is merged this entry is not verified."
+  },
+  {
+   "id": "valencia.limits.flood_river.min_catchment_km2",
+   "unit": "km2",
+   "text": "Smallest river catchment that the river flood layer models; smaller catchments are not in the layer.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/limits_stats.py",
+    "command": "python3 -I scripts/limits_stats.py",
+    "inputs": [
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e4ed8844b6adfe00"
+    ],
+    "step": "Read the catchment threshold from the rule_source of the flood_river layer in the list_layers answer.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "flood_river_min_catchment_km2",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
   }
  ]
 }
