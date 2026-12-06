@@ -3,7 +3,7 @@
 // network() or growth() below.
 
 import { PALETTE } from '../../core/style.js';
-import { CODE, tone } from './code.js';
+import { CODE, tone, shortCard } from './code.js';
 
 const WHITE = tone(CODE.network.casing.color, CODE.network.casing.alpha);
 const CROSSING = tone(CODE.network.crossing);
@@ -70,3 +70,13 @@ export function legendGrowth(mod) {
   const phase = mod.phase ? `, phase ${mod.phase}` : '';
   return `${sw(PALETTE.network)}<b>Growing network</b> Model of Tero et al. 2010${phase}, model time ${mod.tAt.toFixed(1)}. Width follows the tube radius. Red tubes pass a counted zone.`;
 }
+
+const CARD_LABELS = {
+  'Deepest water on the route, 1-in-500-year river flood': 'Deepest water on the route',
+  'Length inside counted zones': 'Length inside zones',
+  'Share of resident-weighted trips that use it': 'Share of trips',
+  'Needed to connect every district': 'Needed for every district'
+};
+
+/** The card of a clicked crossing, with short labels. */
+export const card = (c) => shortCard(c, CARD_LABELS);

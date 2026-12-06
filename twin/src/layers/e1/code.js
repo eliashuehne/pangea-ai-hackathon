@@ -10,12 +10,12 @@
 // The six hues were checked with a palette validator on a light surface: every pair stays apart under
 // colour vision deficiency (separation 8.1 or more) and for normal vision (16 or more).
 
-import { PALETTE, rgb } from '../../core/style.js';
+import { PALETTE, rgb, E1_DARK } from '../../core/style.js';
 
 /** [r, g, b, a] of a palette entry or a '#rrggbb' value, alpha 0..1. */
 export const tone = (hex, alpha = 1) => rgb(hex.startsWith('#') ? hex : PALETTE[hex], Math.round(alpha * 255));
 
-export const CODE = {
+const ON_LIGHT = {
   river: {
     steps: ['#c4dbf5', '#92bbeb', '#5c93dc'], // light tints of the river hue
     breaks_m: [1, 3], // display assumption: class limits of the water depth
@@ -49,7 +49,59 @@ export const CODE = {
   }
 };
 
+// On a dark ground the same forms, with lines in the light hues of core/style.js. Areas that are large
+// and light by day (the freed land, the roofs) turn dark and green, so the night stays a night.
+const ON_DARK = {
+  river: {
+    steps: ['#6ea4ea', '#3f7fdc', '#2a5fb8'], // mid to deep blue: light steps would glare on a dark ground
+    breaks_m: [1, 3],
+    fill: 0.82,
+    depthLine: { color: '#ffffff', alpha: 0.5, px: 1.4 },
+    edge: '#a9cdf8', // lighter than the fill, so the edge shows
+    edge_px: 3.2
+  },
+  coast: {
+    line: '#a8dcf8', // the coast hue itself: it is light enough on a dark ground
+    fill: 0.18,
+    hatch: { alpha: 0.9, px: 2.8 },
+    edge_px: 3
+  },
+  fire: {
+    fill: 0.2,
+    dot: { alpha: 0.95, px: 2.6 },
+    edge_px: 3
+  },
+  heat: { fill: 0.1, edge_px: 5 },
+  plan: {
+    freed: '#1d5c4c',
+    freedFill: 0.72,
+    edge: { alpha: 0.95, px: 2.4 },
+    ghost: { color: '#8a94a0', alpha: 0.6, px: 1 },
+    roof: ['#2a7a65', '#3fd9aa']
+  },
+  network: {
+    casing: { color: '#0b1017', alpha: 0.85, extra_m: 10, min_px: 4 },
+    crossing: '#f0ccff',
+    crossingCasing_m: 18
+  }
+};
+
+export const CODE = E1_DARK ? ON_DARK : ON_LIGHT;
+
 // Hatch and stipple keep about the same size on screen: one set per zoom step, each twice as wide as the
 // next. Spacing in metres on the ground; at the zoom of its step a set is 8 to 16 pixels apart.
 export const SPACINGS_M = [480, 240, 120, 60, 30];
 export const spacingIndex = (zoom) => Math.max(0, Math.min(SPACINGS_M.length - 1, Math.floor(zoom) - 10));
+
+/**
+ * A card on click in the brevity of the legends: shorter row labels and notes. Values, units, receipts
+ * and the source stay as the module gave them. `labels` maps a long label to a short one, `notes` is a
+ * list of [long sentence, short sentence].
+ */
+export function shortCard(card, labels, notes = []) {
+  if (!card) return card;
+  const rows = (card.rows || []).map((r) => (labels[r.label] ? { ...r, label: labels[r.label] } : r));
+  let note = card.note || '';
+  for (const [long, short] of notes) note = note.replace(long, short);
+  return { ...card, rows, note };
+}

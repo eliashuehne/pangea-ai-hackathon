@@ -31,7 +31,7 @@ Then open http://localhost:8000/twin/ . Any static host works too (for example G
 | `?` | List of keys |
 | `Esc` | Close the card |
 
-URL parameters: `?network=<folder>`, `?growth=<folder>`, `?systems=<folder>`, `?finds=<file>` and `?numbers=<file>` read the network files, the grown network, the systems files, the finds or the number registry from another place (for test data), `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution, `?look=day` opens the light day look (paper ground, daylight, colours checked for colour vision deficiency; the first look stays the default).
+URL parameters: `?network=<folder>`, `?growth=<folder>`, `?systems=<folder>`, `?finds=<file>` and `?numbers=<file>` read the network files, the grown network, the systems files, the finds or the number registry from another place (for test data), `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution, `?look=day` opens the light day look (paper ground, daylight, colours checked for colour vision deficiency; the first look stays the default). `?e1=1` draws the layers in the look E1 on the night look as well, with its hues for a dark ground.
 
 ## The surface "one bar"
 

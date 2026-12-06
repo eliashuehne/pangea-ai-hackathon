@@ -706,7 +706,7 @@ export default {
   onClick(info, ctx) {
     if (!this.loaded) return null;
     const id = info.layer.id;
-    if (id === 'hazards-heat') return this.heatCard(ctx);
+    if (id === 'hazards-heat') return E1 ? e1.card(this.heatCard(ctx)) : this.heatCard(ctx);
     const c = info.object;
     if (!c || !c.pos) return null;
     if (id === 'hazards-river' && !(c.d[this.stage] > 0)) return null; // dry at the stage on screen
@@ -718,13 +718,14 @@ export default {
     const { rows, notes } = this.rowsAt(lon, lat, on);
     if (!rows.length) return null;
     const fine = id !== 'hazards-fire';
-    return {
+    const card = {
       kicker: `Worst cases · ${fine ? '50 m' : '100 m'} cell`,
       title: `${Math.abs(lat).toFixed(4)}° ${lat < 0 ? 'S' : 'N'}, ${Math.abs(lon).toFixed(4)}° ${lon < 0 ? 'W' : 'E'}`,
       rows,
       note: notes.join(' '),
       source: fine ? `${SOURCES.grid50.path} and ${SOURCES.grid100.path}` : SOURCES.grid100.path
     };
+    return E1 ? e1.card(card) : card;
   },
 
   legend(state, ctx) {

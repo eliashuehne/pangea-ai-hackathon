@@ -10,7 +10,7 @@
 
 import { PALETTE, rgb, smooth, clamp01 } from '../../core/style.js';
 import { SOURCES } from '../../core/sources.js';
-import { CODE, SPACINGS_M, spacingIndex, tone } from './code.js';
+import { CODE, SPACINGS_M, spacingIndex, tone, shortCard } from './code.js';
 import { blur, contour, chain, paintFlat, paintSteps, hatch, lattice } from './zones.js';
 
 const SCALE_50 = 4; // painted pixels per 50 m cell: about 12 m per pixel
@@ -138,7 +138,7 @@ export async function prepare(mod, ctx) {
     freed,
     // colours as fixed arrays, so a prop keeps its identity from frame to frame
     c: {
-      river: tone('river'),
+      river: tone(CODE.river.edge || 'river'),
       depthLine: tone(CODE.river.depthLine.color, CODE.river.depthLine.alpha),
       coastFill: tone('coast', CODE.coast.fill),
       coastLine: tone(CODE.coast.line),
@@ -259,4 +259,33 @@ export function legend(mod, state, ctx, stages) {
   if (state.on.fire) out.push(`${sw(PALETTE.fire)}<b>Wildfire zone</b> Stippled.`);
   if (state.on.heat) out.push(`${sw(PALETTE.heat)}<b>Extreme heat</b> The whole city, outlined.`);
   return out.join('</div><div class="legend-block">');
+}
+
+const CARD_LABELS = {
+  'River flood: water depth, 1 in 500 years (50 m cell)': 'Water depth, 1 in 500 years',
+  'Water depth, 1 in 100 years (100 m cell)': 'Water depth, 1 in 100 years',
+  'Water depth, 1 in 10 years (100 m cell)': 'Water depth, 1 in 10 years',
+  'Share of the cell in the river flood zone': 'Share in the river flood zone',
+  'Standing water: depth in the 1-in-500 raster': 'Standing water, depth',
+  'Coastal flood: share of the cell in the zone': 'Share in the coastal flood zone',
+  'Elevation of the cell': 'Elevation',
+  'Wildfire: share of the 100 m cell in the zone': 'Share in the wildfire zone',
+  'Largest wildfire class in the cell': 'Wildfire class',
+  'Residents in the 100 m cell today': 'Residents in the cell today',
+  'Hot days per year, lowest cell': 'Hot days per year, lowest',
+  'Hot days per year, highest cell': 'Hot days per year, highest'
+};
+const CARD_NOTES = [
+  ['The raster gives a depth here but no zone share. The twin draws this as standing water, not as flood.', 'Depth without a zone share: drawn as standing water, not as flood.'],
+  ['Coastal flood: the toolkit gives a zone, no water depth, and models no defences.', 'Coastal flood: a zone only, no water depth, no defences modelled.']
+];
+
+/** The card of a clicked cell, with short labels. A river card names the depth classes, which are a display assumption. */
+export function card(c) {
+  const out = shortCard(c, CARD_LABELS, CARD_NOTES);
+  if (out && (out.rows || []).some((r) => String(r.label).startsWith('Water depth'))) {
+    const [b0, b1] = CODE.river.breaks_m;
+    out.note = `${out.note ? `${out.note} ` : ''}The colour steps at ${b0} m and ${b1} m are a display assumption.`;
+  }
+  return out;
 }
