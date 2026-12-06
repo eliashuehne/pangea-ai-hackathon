@@ -942,6 +942,218 @@
     }
    ],
    "palette": "e1"
+  },
+  "SEL": {
+   "title": "Selected: shots, moves as circles and dots, the same flood again from above",
+   "duration_s": 33,
+   "palette": "e1",
+   "camera": {
+    "mode": "shots",
+    "shots": [
+     {
+      "from": 0,
+      "to": 3.2,
+      "in": "cut",
+      "ease": "linear",
+      "start": {
+       "longitude": -0.367,
+       "latitude": 39.47,
+       "zoom": 12.85,
+       "pitch": 46,
+       "bearing": -34
+      },
+      "end": {
+       "zoom": 13.0,
+       "bearing": -31
+      }
+     },
+     {
+      "from": 3.2,
+      "to": 9,
+      "in": "cut",
+      "ease": "linear",
+      "lens_mm": 60,
+      "focus": "target",
+      "start": {
+       "longitude": -0.3548,
+       "latitude": 39.46,
+       "zoom": 14.2,
+       "pitch": 66,
+       "bearing": -44
+      },
+      "end": {
+       "longitude": -0.356,
+       "latitude": 39.4612,
+       "zoom": 14.35,
+       "bearing": -36
+      }
+     },
+     {
+      "from": 9,
+      "to": 27,
+      "in": "dissolve",
+      "in_s": 0.8,
+      "ease": "linear",
+      "start": {
+       "longitude": -0.3575,
+       "latitude": 39.4612,
+       "zoom": 13.42,
+       "pitch": 44,
+       "bearing": -20
+      },
+      "end": {
+       "zoom": 13.56,
+       "bearing": -14
+      }
+     },
+     {
+      "from": 27,
+      "to": 33,
+      "in": "dissolve",
+      "in_s": 0.8,
+      "ease": "linear",
+      "start": {
+       "longitude": -0.367,
+       "latitude": 39.4705,
+       "zoom": 13.05,
+       "pitch": 40,
+       "bearing": -26
+      },
+      "end": {
+       "zoom": 13.1,
+       "bearing": -24.5
+      }
+     }
+    ]
+   },
+   "wave": {
+    "type": "none"
+   },
+   "flows": {
+    "centre": [
+     -0.357,
+     39.4635
+    ],
+    "radius_m": 2000,
+    "count": 4,
+    "min_m": 450,
+    "max_m": 3200,
+    "featured_share": 0.86,
+    "marks": "dots",
+    "residents_per_mark": 400,
+    "sweep_bearing": -17
+   },
+   "tracks": {
+    "water": [
+     {
+      "t": 3.8,
+      "v": 0
+     },
+     {
+      "t": 7,
+      "v": 1,
+      "ease": "out"
+     },
+     {
+      "t": 25.5,
+      "v": 1
+     },
+     {
+      "t": 25.51,
+      "v": 0
+     },
+     {
+      "t": 27.6,
+      "v": 0
+     },
+     {
+      "t": 30.6,
+      "v": 1,
+      "ease": "linear"
+     }
+    ],
+    "affected": [
+     {
+      "t": 9.8,
+      "v": 0
+     },
+     {
+      "t": 11.2,
+      "v": 1,
+      "ease": "inOut"
+     }
+    ],
+    "water_alpha": [
+     {
+      "t": 9.8,
+      "v": 1
+     },
+     {
+      "t": 11.2,
+      "v": 0.4,
+      "ease": "inOut"
+     },
+     {
+      "t": 23.2,
+      "v": 0.4
+     },
+     {
+      "t": 25,
+      "v": 0,
+      "ease": "inOut"
+     },
+     {
+      "t": 26.99,
+      "v": 0
+     },
+     {
+      "t": 27,
+      "v": 0.6
+     }
+    ],
+    "moves": [
+     {
+      "t": 12,
+      "v": 0
+     },
+     {
+      "t": 23,
+      "v": 1,
+      "ease": "linear"
+     }
+    ],
+    "green": [
+     {
+      "t": 23.2,
+      "v": 0
+     },
+     {
+      "t": 25.6,
+      "v": 1,
+      "ease": "out"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "from": 7.2,
+     "to": 8.8,
+     "scene": "river",
+     "count": "none",
+     "in_s": 0.3,
+     "out_s": 0.2
+    },
+    {
+     "from": 12.2,
+     "to": 26.8,
+     "scene": "plan",
+     "step": 0,
+     "follow": "moves",
+     "count": "continuous",
+     "in_s": 0.4,
+     "out_s": 0.3
+    }
+   ]
   }
  }
 }

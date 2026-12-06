@@ -4,6 +4,8 @@ A study of the design session "camera and animation" (directions B1 to B3). It i
 
 Two more scores, U1 and U2, came from Johannes' feedback on the first round (the moves were hard to read, too fast, too much at once). They show the change to the plan one step at a time over 25 seconds: the flood, the buildings in the flood zone, four moves one after another, the park. U1 moves dots along a line, U2 flies blocks over the city. Johannes chose U1. It uses the colour code of the chosen layer design E1 (`"palette": "e1"`: river blue for the origin, plan green for the destination). `U1F` is a cut of 8.5 seconds for the film: the flood stands, the buildings are marked, two moves, the park.
 
+Johannes chose the camera of B2 with the second flood of B3. `SEL` puts everything chosen into one score of 33 seconds: the wide shot and the close shot of B2 with the rising flood, a dissolve to the moves of U1, and a dissolve to the view from above, where the same flood rises again over the plan.
+
 The world is a light stand-in (light ground, light buildings, light sky) so that the motion can be judged apart from the colours. The data are the Valencia files of the repo: buildings, roads, land cover, the river flood depth of the 1-in-500-year scenario, the plan and the network.
 
 ## Open it
@@ -16,7 +18,7 @@ Then open http://localhost:8824/twin/motion/ .
 
 | URL | What it does |
 |---|---|
-| `?dir=B1`, `?dir=B2`, `?dir=B3`, `?dir=U1`, `?dir=U2`, `?dir=U1F` | Which score. |
+| `?dir=B1`, `?dir=B2`, `?dir=B3`, `?dir=U1`, `?dir=U2`, `?dir=U1F`, `?dir=SEL` | Which score. |
 | `&t=<seconds>` | A still of that moment. |
 | `&autoplay=1`, `&loop=1` | Play once, or again and again. |
 | `&hud=1` | Score time and frames per second. |
