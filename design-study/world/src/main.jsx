@@ -5,7 +5,12 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { MapControls } from '@react-three/drei';
 import { EffectComposer, N8AO, TiltShift2, HueSaturation, SMAA } from '@react-three/postprocessing';
 import { LOOKS, SCENES } from './looks.js';
-import { loadData, loadOrtho, viewToCamera, createWorld } from './world.js';
+import { loadData, loadOrtho, viewToCamera, cameraToView, createWorld, SHARP_PHOTOS } from './world.js';
+
+// Shown at the foot of the page while aerial imagery is visible. Wording from the licence conditions
+// of IGN Spain (scne.es) for a derived work: product, flight year, licence, producers.
+const ATTRIBUTION = 'Obra derivada de PNOA 2024 CC-BY 4.0 scne.es';
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 const Q = new URLSearchParams(location.search);
 const LOOK = LOOKS[Q.get('look')] || LOOKS.w3;
@@ -34,14 +39,37 @@ function Scene({ data, sat, flood }) {
   const tilt2 = useRef();
   const frames = useRef(0);
   const orbit = useRef(0);
+  const flight = useRef(null); // { from, to, t, duration_s, linear }
+  const get = useThree((s) => s.get);
 
   useEffect(() => {
     scene.fog = fog;
     window.__orbit = (deg) => { orbit.current = Number(deg) || 0; };
     window.__world = world;
+    // Camera in the same terms as the deck.gl twin: {longitude, latitude, zoom, pitch, bearing}.
+    const place = (v) => {
+      const s = get();
+      const c = viewToCamera(v, data.meta.frame, s.size.height);
+      s.camera.position.set(c.pos[0], c.pos[1], c.pos[2]);
+      s.controls.target.set(c.T[0], c.T[1], c.T[2]);
+      s.controls.update();
+    };
+    const view = {
+      get: () => { const s = get(); return cameraToView(s.camera.position, s.controls.target, data.meta.frame, s.size.height); },
+      set: (v) => { flight.current = null; place({ ...view.get(), ...v }); },
+      /** Animated move on the requestAnimationFrame clock. */
+      flyTo: (v, { duration_s = 3 } = {}) => {
+        const from = view.get();
+        const to = { ...from, ...v };
+        to.bearing = from.bearing + ((((to.bearing - from.bearing) % 360) + 540) % 360) - 180; // the short way round
+        flight.current = { from, to, t: 0, duration_s: Math.max(0.001, duration_s) };
+      },
+      place
+    };
+    window.twin = Object.assign(window.twin || {}, { view, world });
     return () => { scene.fog = null; };
-  }, [scene, fog, world]);
-  useEffect(() => { world.setSat(sat); }, [world, sat, data.tex.core, data.tex.oldtown]);
+  }, [scene, fog, world, data, get]);
+  useEffect(() => { world.setSat(sat); }, [world, sat, data.tex.city, data.tex.core, data.tex.oldtown]);
   useEffect(() => { world.setFlood(flood); }, [world, flood]);
 
   useFrame((state, delta) => {
@@ -54,6 +82,15 @@ function Scene({ data, sat, flood }) {
       cam.position.x = ctr.target.x + dx * c - dz * s;
       cam.position.z = ctr.target.z + dx * s + dz * c;
       ctr.update();
+    }
+    const fl = flight.current;
+    if (fl) {
+      fl.t = Math.min(1, fl.t + delta / fl.duration_s);
+      const k = easeInOut(fl.t);
+      const v = {};
+      for (const key of ['longitude', 'latitude', 'zoom', 'pitch', 'bearing']) v[key] = fl.from[key] + (fl.to[key] - fl.from[key]) * k;
+      window.twin.view.place(v);
+      if (fl.t >= 1) flight.current = null;
     }
     const d = cam.position.distanceTo(ctr.target);
     cam.near = d / LOOK.camera.nearDiv;
@@ -103,8 +140,17 @@ function App() {
   useEffect(() => { loadData(SAT0).then(setData).catch((e) => setError(String(e))); }, []);
   useEffect(() => {
     if (!data || !sat) return;
-    Promise.all([loadOrtho(data, 'core'), loadOrtho(data, 'oldtown')]).then(() => bump((n) => n + 1));
+    Promise.all(SHARP_PHOTOS.map((n) => loadOrtho(data, n))).then(() => bump((n) => n + 1));
   }, [data, sat]);
+  useEffect(() => {
+    // State in the same spirit as the deck.gl twin: twin.set({ sat: true, flood: 'river' }).
+    window.twin = Object.assign(window.twin || {}, {
+      set: (p = {}) => {
+        if (p.sat != null) setSat(!!p.sat);
+        if (p.flood != null) setFlood(['river', 'coast'].includes(p.flood) ? p.flood : 'none');
+      }
+    });
+  }, []);
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 's' || e.key === 'S') setSat((v) => !v);
@@ -121,12 +167,12 @@ function App() {
       {cam && (
         <Canvas
           flat
-          shadows
+          shadows="percentage"
           dpr={[1, 1.5]}
           gl={{ antialias: false, powerPreference: 'high-performance' }}
           camera={{ fov: LOOK.camera.fov, position: cam.pos, near: cam.d / LOOK.camera.nearDiv, far: cam.d * LOOK.camera.farMul }}
         >
-          <MapControls makeDefault target={cam.T} enableDamping dampingFactor={0.08} maxPolarAngle={Math.PI * 0.47} minDistance={60} maxDistance={120000} />
+          <MapControls makeDefault target={cam.T} enableDamping dampingFactor={0.08} zoomToCursor zoomSpeed={0.9} rotateSpeed={0.6} maxPolarAngle={Math.PI * 0.47} minDistance={60} maxDistance={120000} />
           <Scene data={data} sat={sat} flood={flood} />
         </Canvas>
       )}
@@ -139,7 +185,7 @@ function App() {
           </button>
         </div>
       )}
-      <div className="attribution">PNOA CC BY 4.0 scne.es</div>
+      <div className="attribution">{ATTRIBUTION}</div>
     </>
   );
 }
