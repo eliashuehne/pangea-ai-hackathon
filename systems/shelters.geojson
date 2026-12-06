@@ -41,6 +41,27 @@
   "district_routes_on_network_pct": null,
   "park_exits_river_on_network_pct": null,
   "sites_within_limit_of_network": null,
+  "regional_exits": [
+   {
+    "district": "D-08-14",
+    "reaches_safe_ground": false
+   },
+   {
+    "district": "D-11-22",
+    "reaches_safe_ground": false
+   },
+   {
+    "district": "D-13-12",
+    "reaches_safe_ground": false
+   },
+   {
+    "district": "D-13-25",
+    "reaches_safe_ground": false
+   }
+  ],
+  "regional_checked": 4,
+  "regional_reached": 0,
+  "regional_checked_residents": 494,
   "safe_street_km": 1971.9,
   "walkable_street_km": 3360.6
  },

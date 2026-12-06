@@ -1110,6 +1110,80 @@ def main() -> int:
                       "onward_m": round(onward) if onward is not None else None,
                       "shelter": sites[s]["id"] if s is not None else None})
 
+    # districts cut off from the two large parts of the safe street network
+    # inside the city: is there a road way to them through the neighbouring
+    # towns? (regional roads export; zones are only checked inside the city)
+    regional = []
+    reg_path = inp.get("roads_regional")
+    if reg_path and reg_path.exists():
+        by_d = defaultdict(list)
+        for c in housing:
+            by_d[cell_district[c]].append(c)
+        lonely = sorted({d for d, cs in by_d.items() if all(not cell_snaps[c] for c in cs)}
+                        | set(cfg.get("regional_check_districts", [])))
+        main_comps = set(sorted(range(len(csizes)), key=lambda k: csizes[k])[-2:])
+        rg = Graph()
+        rg_out = {}  # edge -> metres outside the city
+        for f in load_json(reg_path)["features"]:
+            pr = f.get("properties") or {}
+            geom = f.get("geometry") or {}
+            if pr.get("class") in set(cfg["walk_exclude_classes"]) or geom.get("type") != "LineString":
+                continue
+            prev = None
+            for pt in geom["coordinates"]:
+                n = rg.node(pt[0], pt[1])
+                if prev is not None and n != prev:
+                    a_, b_ = rg.xy(prev), rg.xy(n)
+                    w = metric.d(a_, b_)
+                    k = max(1, math.ceil(w / cfg["sample_step_m"]))
+                    ok, outside = True, 0
+                    for t in range(k + 1):
+                        x = a_[0] + (b_[0] - a_[0]) * t / k
+                        y = a_[1] + (b_[1] - a_[1]) * t / k
+                        i = g100.index(x, y)
+                        if i is None or not ground.inside[i]:
+                            outside += 1
+                        elif not ground.walk_point(x, y):
+                            ok = False
+                            break
+                    if ok:
+                        rg.adj_safe[prev].append((n, w))
+                        rg.adj_safe[n].append((prev, w))
+                        rg_out[(min(prev, n), max(prev, n))] = w * outside / (k + 1)
+                prev = n
+        seeds = []
+        for n in range(len(g.lon)):
+            if g.safe_node[n] and dist[n] < INF and comp[n] in main_comps:
+                m = rg.key.get((round(g.lon[n] * 1e7), round(g.lat[n] * 1e7)))
+                if m is not None:
+                    seeds.append((m, 0.0, n))
+        rdist, rorig, rpred = multi_source(rg.adj_safe, seeds)
+        ridx = NodeIndex(rg, metric, [n for n in range(len(rg.lon)) if rg.adj_safe[n]])
+        for did in lonely:
+            best = None
+            for c in [c for c in housing if cell_district[c] == did]:
+                x, y = g100.centre(c)
+                for d0, n in ridx.near(x, y, 5, cfg["snap_max_m"]):
+                    if rdist[n] < INF and (best is None or d0 + rdist[n] < best[0]):
+                        best = (d0 + rdist[n], n, c)
+            if best is None:
+                regional.append({"district": did, "reaches_safe_ground": False})
+                continue
+            chain = walk_back(rpred, best[1])
+            out_m = sum(rg_out.get((min(a_, b_), max(a_, b_)), 0) for a_, b_ in zip(chain, chain[1:]))
+            seed = rorig[best[1]]
+            regional.append({"district": did, "residents": sum(res[c] for c in housing if cell_district[c] == did),
+                             "reaches_safe_ground": True, "walk_to_safe_ground_m": round(best[0]),
+                             "outside_city_m": round(out_m), "onward_to_shelter_m": round(dist[seed]),
+                             "shelter": sites[label[seed]]["id"]})
+            routes.append({"type": "Feature", "id": f"X-{did}",
+                           "geometry": {"type": "LineString", "coordinates":
+                                        [[rnd(g100.centre(best[2])[0]), rnd(g100.centre(best[2])[1])]] +
+                                        [[rnd(rg.lon[n]), rnd(rg.lat[n])] for n in chain]},
+                           "properties": {"id": f"X-{did}", "kind": "district_regional_exit", "district": did,
+                                          "length_m": round(best[0]), "outside_city_m": round(out_m),
+                                          "note": "leaves the city boundary; only the part inside the boundary is judged"}})
+
     river = [q for q in parks if "flood_river" in q["hazards"] and q["exit_m"] is not None]
     coast = [q for q in parks if "flood_coast" in q["hazards"] and q["exit_m"] is not None]
 
@@ -1161,6 +1235,10 @@ def main() -> int:
         "park_exits_river_on_network_pct": (round(100 * sum(q["exit_on_network_m"] for q in river) / max(1, sum(q["exit_m"] for q in river)), 1)
                                             if net_pairs else None),
         "sites_within_limit_of_network": (sum(1 for d in to_net if d <= limit) if to_net else None),
+        "regional_exits": regional,
+        "regional_checked": len(regional),
+        "regional_reached": sum(1 for r in regional if r.get("reaches_safe_ground")),
+        "regional_checked_residents": round(sum(res[c] for c in housing if cell_district[c] in {r["district"] for r in regional})),
         "safe_street_km": gstats["safe_km"],
         "walkable_street_km": gstats["walkable_km"],
     }
@@ -1216,6 +1294,7 @@ def register_fragment(cfg, kpi, shelters, inputs):
 
     meta = "systems/shelters_meta.json"
     L = kpi["walk_limit_m"]
+    reg_calls = [cfg["call_ids"].get("roads_regional")] if cfg["call_ids"].get("roads_regional") else []
     nums = [
         entry("sites", "count", "count", "Number of shelters the plan needs so that every resident reaches one within the walk limit on streets outside every counted zone.",
               "greedy cover of the plan's residents by candidate buildings on safe ground, then redundant sites dropped", meta, "kpi.sites"),
@@ -1258,6 +1337,26 @@ def register_fragment(cfg, kpi, shelters, inputs):
                          "text": f"Share of shelter points inside the {name} zone, summed over the groups of each read_sites receipt call and the largest over all calls.",
                          "source": {"kind": "toolkit", "tool": "read_sites", "call_ids": kpi["receipt_calls"],
                                     "path": f"payload.sites|sum:exposure.{hz}.zone_share", "across": "max"}})
+    if kpi.get("regional_checked"):
+        for meas, path, txt in (("checked_count", "kpi.regional_checked", "Districts of the plan cut off from the two large parts of the safe street network inside the city, checked for a road way through the neighbouring towns."),
+                                ("reached_count", "kpi.regional_reached", "Of those districts, the ones with a road way to the main safe street network through the neighbouring towns, with every street inside the city on safe ground; outside the boundary the zones are not checked.")):
+            e = entry("regional", meas, "count", txt,
+                      "regional roads (export_features of the city plus about 5 km), street edges inside the city kept only on safe ground, multi-source shortest paths from the two largest safe street components",
+                      meta, path)
+            e["source"]["call_ids"] = sorted(set(base["call_ids"]) | set(reg_calls))
+            nums.append(e)
+    for k, r in enumerate(kpi.get("regional_exits") or []):
+        if not r.get("reaches_safe_ground"):
+            continue
+        subj = "regional_" + r["district"].lower().replace("-", "_")
+        src_extra = {"call_ids": sorted(set(base["call_ids"]) | set(reg_calls))}
+        for meas, field, txt in (("walk_m", "walk_to_safe_ground_m", "Walk from district {d} to the main safe street network of the city, on streets that may run through the neighbouring towns; such a route leaves the city boundary, and only the part inside the boundary is judged."),
+                                 ("outside_city_m", "outside_city_m", "Length of the walk from district {d} to the main safe street network that runs outside the city boundary, where the counted zones are not checked.")):
+            e = entry(subj, meas, "m", txt.format(d=r["district"]),
+                      "regional roads (export_features of the city plus about 5 km) with every edge inside the city on safe ground; multi-source shortest path from safe city nodes that lead to a shelter",
+                      meta, f"kpi.regional_exits[{k}].{field}")
+            e["source"].update(src_extra)
+            nums.append(e)
     for f in shelters:
         p = f["properties"]
         key = p["id"].lower().replace("-", "")
