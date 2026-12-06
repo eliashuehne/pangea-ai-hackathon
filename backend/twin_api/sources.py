@@ -137,6 +137,11 @@ class DataSource(Protocol):
         """A binary city asset (an aerial photo named in the ``ortho`` part), or None."""
         ...
 
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
+        """The local file of one file of a 3D Tiles tileset of the current revision
+        (asset kind ``tileset``, key ``tiles.<name>``, twin_api.lidar.tiles), or None."""
+        ...
+
     def list_assets(self, project_id: str) -> list[AssetInfo] | None:
         """Files of the project's current revision, or None if the project does not exist."""
         ...
@@ -225,6 +230,9 @@ class FixtureSource:
             return None
         path = self._path(f"{folder}/{name}")
         return path.read_bytes() if path.is_file() else None
+
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
+        return None  # tilesets come from imports only
 
     def _asset(self, key: str, asset: dict[str, Any]) -> tuple[AssetInfo, Path] | None:
         path = self._path(asset["path"])
@@ -405,6 +413,20 @@ class PostGISSource:
             return None
         return self.get_city(project_id, f"ortho/{name}")
 
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
+        try:
+            with self.engine.connect() as connection:
+                row = self._asset_rows(connection, project_id, f"tiles.{name}").first()
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+        if row is None or row["kind"] != "tileset":
+            return None
+        record = (row["meta"] or {}).get("files", {}).get(path)
+        if not record:
+            return None
+        local = default_storage().path(record["sha256"])
+        return local if local.is_file() else None
+
     def close(self) -> None:
         self.engine.dispose()
 
@@ -433,6 +455,9 @@ class UnconfiguredSource:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def list_assets(self, project_id: str) -> list[AssetInfo] | None:
