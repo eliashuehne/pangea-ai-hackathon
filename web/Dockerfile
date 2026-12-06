@@ -11,6 +11,8 @@ CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
 
 FROM deps AS build
 COPY . .
+ARG VITE_GIT_SHA=""
+ENV VITE_GIT_SHA=$VITE_GIT_SHA
 RUN npm run build
 
 # Hosted: static build behind nginx, which also proxies /api to the api service.
