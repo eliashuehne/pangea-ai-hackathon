@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 2534,
- "verified": 2534,
+ "count": 2530,
+ "verified": 2530,
  "rejected_count": 0,
  "numbers": [
   {
@@ -7802,7 +7802,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.baseline.build_embodied_co2_t.today",
@@ -7877,7 +7878,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.baseline.build_new_floor_m2.plan",
@@ -9002,7 +9004,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.baseline.heat_residents_near_park_cooling.today",
@@ -9077,7 +9080,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.baseline.relocation_mean_m.plan",
@@ -9602,7 +9606,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.baseline.services_health_share.today",
@@ -9677,7 +9682,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.baseline.services_school_share.plan",
@@ -9752,7 +9758,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption school_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.baseline.services_school_share.today",
@@ -9827,7 +9834,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption school_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.baseline.shelter_share_500m.plan",
@@ -11556,7 +11564,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.candidates.count",
-   "value": 3,
+   "value": 4,
    "unit": "candidates",
    "text": "Candidates the optimizer proposes, each keeping every lock, in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -11631,7 +11639,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.method.anchors_evaluated",
-   "value": 181,
+   "value": 121,
    "unit": "cells",
    "text": "Anchor cells the optimizer scored for the suitability surface in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -11697,156 +11705,6 @@
     "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock.",
     "output": "data/impact/scenario_results.json",
     "path": "scenarios[name=flood_park_fp_ob_better].answer.method.anchors_evaluated",
-    "round": 0
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_better.rank1.build_embodied_co2_t_delta",
-   "value": 10,
-   "unit": "t",
-   "text": "Change of embodied carbon of the floor area to build against plan v0e with the optimizer's candidate of rank 1, in the scenario: better places for flood park FP-OB, all group weights 1.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "1c93ea29099c3ea4",
-     "28b471bd4bc88dc6",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "e54371a0c1e50938",
-     "f918acca8b8e9845"
-    ],
-    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=1].kpi_deltas[key=build.embodied_co2_t].delta",
-    "round": 0
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_better.rank1.build_new_floor_m2_delta",
-   "value": 31,
-   "unit": "m2",
-   "text": "Change of floor area to build for residents who move against plan v0e with the optimizer's candidate of rank 1, in the scenario: better places for flood park FP-OB, all group weights 1.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "e54371a0c1e50938",
-     "1c93ea29099c3ea4",
-     "28b471bd4bc88dc6",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "f918acca8b8e9845"
-    ],
-    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=1].kpi_deltas[key=build.new_floor_m2].delta",
     "round": 0
    },
    "used_in": [
@@ -11931,7 +11789,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.rank1.green_biomass_t_delta",
-   "value": 2975,
+   "value": 2551,
    "unit": "t",
    "text": "Change of carbon in above-ground biomass (t C) against plan v0e with the optimizer's candidate of rank 1, in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12005,83 +11863,8 @@
    ]
   },
   {
-   "id": "valencia.impact.flood_park_fp_ob_better.rank1.relocation_mean_m_delta",
-   "value": 11699,
-   "unit": "m",
-   "text": "Change of mean move distance of those residents against plan v0e with the optimizer's candidate of rank 1, in the scenario: better places for flood park FP-OB, all group weights 1.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "1c93ea29099c3ea4",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "e54371a0c1e50938",
-     "f918acca8b8e9845"
-    ],
-    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=1].kpi_deltas[key=relocation.mean_m].delta",
-    "round": 0
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
    "id": "valencia.impact.flood_park_fp_ob_better.rank1.score",
-   "value": 3.1834,
+   "value": 2.7302,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 1 in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12155,10 +11938,10 @@
    ]
   },
   {
-   "id": "valencia.impact.flood_park_fp_ob_better.rank1.zone_built_m2_flood_river_delta",
-   "value": 30,
-   "unit": "m2",
-   "text": "Change of built area in cells that touch the 1-in-500-year river flood zone against plan v0e with the optimizer's candidate of rank 1, in the scenario: better places for flood park FP-OB, all group weights 1.",
+   "id": "valencia.impact.flood_park_fp_ob_better.rank2.build_embodied_co2_t_delta",
+   "value": 41,
+   "unit": "t",
+   "text": "Change of embodied carbon of the floor area to build against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
    "call_id": "6b9539797ece4388",
    "data_version": "2026-12-02b",
@@ -12201,8 +11984,6 @@
     ],
     "call_ids": [
      "6b9539797ece4388",
-     "e4ed8844b6adfe00",
-     "9924905561477caa",
      "1c93ea29099c3ea4",
      "28b471bd4bc88dc6",
      "29d29ff71207e326",
@@ -12211,17 +11992,95 @@
      "6d3ee25abd3381f0",
      "8d436ae289b2260d",
      "98fef52cfe91d9c6",
+     "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
      "b208de52e1b9ee72",
      "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
      "e53002a64899f76c",
      "e54371a0c1e50938",
      "f918acca8b8e9845"
     ],
     "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
     "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=1].kpi_deltas[key=zone_built_m2.flood_river].delta",
+    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=2].kpi_deltas[key=build.embodied_co2_t].delta",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "twin"
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
+  },
+  {
+   "id": "valencia.impact.flood_park_fp_ob_better.rank2.build_new_floor_m2_delta",
+   "value": 123,
+   "unit": "m2",
+   "text": "Change of floor area to build for residents who move against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for flood park FP-OB, all group weights 1.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/impact/cli.py",
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/city/valencia/meta.json",
+     "data/impact/assumptions.json",
+     "data/impact/scenarios.json",
+     "data/impact/services.geojson",
+     "data/numbers.d/transit.json",
+     "data/numbers.json",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "features/flood_park.geojson",
+     "plan/capacity.json",
+     "plan/cells.csv",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/green_access.json",
+     "plan/green_balance.json",
+     "plan/plan_meta.json",
+     "systems/config.json",
+     "systems/energy.geojson",
+     "systems/energy_meta.json",
+     "systems/shade.geojson",
+     "systems/shade_config.json",
+     "systems/shade_meta.json",
+     "systems/shelters.geojson",
+     "systems/shelters_config.json",
+     "systems/shelters_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6d3ee25abd3381f0",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
+     "e53002a64899f76c",
+     "f918acca8b8e9845"
+    ],
+    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
+    "output": "data/impact/scenario_results.json",
+    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=2].kpi_deltas[key=build.new_floor_m2].delta",
     "round": 0
    },
    "used_in": [
@@ -12231,7 +12090,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.rank2.green_area_ha_delta",
-   "value": 1.3,
+   "value": 1.2,
    "unit": "ha",
    "text": "Change of green land in the city against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12306,7 +12165,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.rank2.green_biomass_t_delta",
-   "value": 1788,
+   "value": 1737,
    "unit": "t",
    "text": "Change of carbon in above-ground biomass (t C) against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12380,8 +12239,158 @@
    ]
   },
   {
+   "id": "valencia.impact.flood_park_fp_ob_better.rank2.relocation_mean_m_delta",
+   "value": 13331,
+   "unit": "m",
+   "text": "Change of mean move distance of those residents against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for flood park FP-OB, all group weights 1.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/impact/cli.py",
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/city/valencia/meta.json",
+     "data/impact/assumptions.json",
+     "data/impact/scenarios.json",
+     "data/impact/services.geojson",
+     "data/numbers.d/transit.json",
+     "data/numbers.json",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "features/flood_park.geojson",
+     "plan/capacity.json",
+     "plan/cells.csv",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/green_access.json",
+     "plan/green_balance.json",
+     "plan/plan_meta.json",
+     "systems/config.json",
+     "systems/energy.geojson",
+     "systems/energy_meta.json",
+     "systems/shade.geojson",
+     "systems/shade_config.json",
+     "systems/shade_meta.json",
+     "systems/shelters.geojson",
+     "systems/shelters_config.json",
+     "systems/shelters_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "1c93ea29099c3ea4",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6d3ee25abd3381f0",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
+     "e53002a64899f76c",
+     "e54371a0c1e50938",
+     "f918acca8b8e9845"
+    ],
+    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
+    "output": "data/impact/scenario_results.json",
+    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=2].kpi_deltas[key=relocation.mean_m].delta",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.impact.flood_park_fp_ob_better.rank2.relocation_residents_delta",
+   "value": 1,
+   "unit": "residents",
+   "text": "Change of residents the scenario makes move against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for flood park FP-OB, all group weights 1.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/impact/cli.py",
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/city/valencia/meta.json",
+     "data/impact/assumptions.json",
+     "data/impact/scenarios.json",
+     "data/impact/services.geojson",
+     "data/numbers.d/transit.json",
+     "data/numbers.json",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "features/flood_park.geojson",
+     "plan/capacity.json",
+     "plan/cells.csv",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/green_access.json",
+     "plan/green_balance.json",
+     "plan/plan_meta.json",
+     "systems/config.json",
+     "systems/energy.geojson",
+     "systems/energy_meta.json",
+     "systems/shade.geojson",
+     "systems/shade_config.json",
+     "systems/shade_meta.json",
+     "systems/shelters.geojson",
+     "systems/shelters_config.json",
+     "systems/shelters_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "1c93ea29099c3ea4",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6d3ee25abd3381f0",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
+     "e53002a64899f76c",
+     "e54371a0c1e50938",
+     "f918acca8b8e9845"
+    ],
+    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
+    "output": "data/impact/scenario_results.json",
+    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=2].kpi_deltas[key=relocation.residents].delta",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "twin"
+   ]
+  },
+  {
    "id": "valencia.impact.flood_park_fp_ob_better.rank2.score",
-   "value": 1.915,
+   "value": 1.8589,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 2 in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12455,8 +12464,83 @@
    ]
   },
   {
+   "id": "valencia.impact.flood_park_fp_ob_better.rank2.zone_built_m2_flood_river_delta",
+   "value": 122,
+   "unit": "m2",
+   "text": "Change of built area in cells that touch the 1-in-500-year river flood zone against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for flood park FP-OB, all group weights 1.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/impact/cli.py",
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/city/valencia/meta.json",
+     "data/impact/assumptions.json",
+     "data/impact/scenarios.json",
+     "data/impact/services.geojson",
+     "data/numbers.d/transit.json",
+     "data/numbers.json",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "features/flood_park.geojson",
+     "plan/capacity.json",
+     "plan/cells.csv",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/green_access.json",
+     "plan/green_balance.json",
+     "plan/plan_meta.json",
+     "systems/config.json",
+     "systems/energy.geojson",
+     "systems/energy_meta.json",
+     "systems/shade.geojson",
+     "systems/shade_config.json",
+     "systems/shade_meta.json",
+     "systems/shelters.geojson",
+     "systems/shelters_config.json",
+     "systems/shelters_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "e4ed8844b6adfe00",
+     "9924905561477caa",
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6d3ee25abd3381f0",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e53002a64899f76c",
+     "e54371a0c1e50938",
+     "f918acca8b8e9845"
+    ],
+    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
+    "output": "data/impact/scenario_results.json",
+    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=2].kpi_deltas[key=zone_built_m2.flood_river].delta",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "twin"
+   ]
+  },
+  {
    "id": "valencia.impact.flood_park_fp_ob_better.rank3.green_area_ha_delta",
-   "value": 1.3,
+   "value": 1.4,
    "unit": "ha",
    "text": "Change of green land in the city against plan v0e with the optimizer's candidate of rank 3, in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12531,7 +12615,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.rank3.green_biomass_t_delta",
-   "value": 1633,
+   "value": 1702,
    "unit": "t",
    "text": "Change of carbon in above-ground biomass (t C) against plan v0e with the optimizer's candidate of rank 3, in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12606,7 +12690,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.rank3.score",
-   "value": 1.7492,
+   "value": 1.8237,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 3 in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12680,8 +12764,233 @@
    ]
   },
   {
+   "id": "valencia.impact.flood_park_fp_ob_better.rank4.green_area_ha_delta",
+   "value": 1.4,
+   "unit": "ha",
+   "text": "Change of green land in the city against plan v0e with the optimizer's candidate of rank 4, in the scenario: better places for flood park FP-OB, all group weights 1.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/impact/cli.py",
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/city/valencia/meta.json",
+     "data/impact/assumptions.json",
+     "data/impact/scenarios.json",
+     "data/impact/services.geojson",
+     "data/numbers.d/transit.json",
+     "data/numbers.json",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "features/flood_park.geojson",
+     "plan/capacity.json",
+     "plan/cells.csv",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/green_access.json",
+     "plan/green_balance.json",
+     "plan/plan_meta.json",
+     "systems/config.json",
+     "systems/energy.geojson",
+     "systems/energy_meta.json",
+     "systems/shade.geojson",
+     "systems/shade_config.json",
+     "systems/shade_meta.json",
+     "systems/shelters.geojson",
+     "systems/shelters_config.json",
+     "systems/shelters_meta.json"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "28b471bd4bc88dc6",
+     "6d3ee25abd3381f0",
+     "1c93ea29099c3ea4",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6b9539797ece4388",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
+     "e54371a0c1e50938",
+     "f918acca8b8e9845"
+    ],
+    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
+    "output": "data/impact/scenario_results.json",
+    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=4].kpi_deltas[key=green.area_ha].delta",
+    "round": 1
+   },
+   "used_in": [
+    "film",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.impact.flood_park_fp_ob_better.rank4.green_biomass_t_delta",
+   "value": 1379,
+   "unit": "t",
+   "text": "Change of carbon in above-ground biomass (t C) against plan v0e with the optimizer's candidate of rank 4, in the scenario: better places for flood park FP-OB, all group weights 1.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/impact/cli.py",
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/city/valencia/meta.json",
+     "data/impact/assumptions.json",
+     "data/impact/scenarios.json",
+     "data/impact/services.geojson",
+     "data/numbers.d/transit.json",
+     "data/numbers.json",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "features/flood_park.geojson",
+     "plan/capacity.json",
+     "plan/cells.csv",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/green_access.json",
+     "plan/green_balance.json",
+     "plan/plan_meta.json",
+     "systems/config.json",
+     "systems/energy.geojson",
+     "systems/energy_meta.json",
+     "systems/shade.geojson",
+     "systems/shade_config.json",
+     "systems/shade_meta.json",
+     "systems/shelters.geojson",
+     "systems/shelters_config.json",
+     "systems/shelters_meta.json"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "28b471bd4bc88dc6",
+     "1c93ea29099c3ea4",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
+     "e54371a0c1e50938",
+     "f918acca8b8e9845"
+    ],
+    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
+    "output": "data/impact/scenario_results.json",
+    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=4].kpi_deltas[key=green.biomass_t].delta",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.impact.flood_park_fp_ob_better.rank4.score",
+   "value": 1.4784,
+   "unit": "points",
+   "text": "Weighted score against plan v0e of the optimizer's candidate of rank 4 in the scenario: better places for flood park FP-OB, all group weights 1.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/impact/cli.py",
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/city/valencia/meta.json",
+     "data/impact/assumptions.json",
+     "data/impact/scenarios.json",
+     "data/impact/services.geojson",
+     "data/numbers.d/transit.json",
+     "data/numbers.json",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "features/flood_park.geojson",
+     "plan/capacity.json",
+     "plan/cells.csv",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/green_access.json",
+     "plan/green_balance.json",
+     "plan/plan_meta.json",
+     "systems/config.json",
+     "systems/energy.geojson",
+     "systems/energy_meta.json",
+     "systems/shade.geojson",
+     "systems/shade_config.json",
+     "systems/shade_meta.json",
+     "systems/shelters.geojson",
+     "systems/shelters_config.json",
+     "systems/shelters_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6d3ee25abd3381f0",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
+     "e53002a64899f76c",
+     "e54371a0c1e50938",
+     "f918acca8b8e9845"
+    ],
+    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Score of docs/impact-model.md section 5.",
+    "output": "data/impact/scenario_results.json",
+    "path": "scenarios[name=flood_park_fp_ob_better].answer.candidates[rank=4].score",
+    "round": 4
+   },
+   "used_in": [
+    "film",
+    "twin"
+   ]
+  },
+  {
    "id": "valencia.impact.flood_park_fp_ob_better.suitability.score_max",
-   "value": 3.1834,
+   "value": 2.7302,
    "unit": "points",
    "text": "Highest score on the suitability surface (score_min is the 5th percentile), in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12756,7 +13065,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.suitability.score_min",
-   "value": -7.5561,
+   "value": -7.8502,
    "unit": "points",
    "text": "Lowest score on the suitability surface (score_min is the 5th percentile), in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -12823,306 +13132,6 @@
     "output": "data/impact/scenario_results.json",
     "path": "scenarios[name=flood_park_fp_ob_better].answer.suitability.encoding.score_min",
     "round": 4
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_moved.build_embodied_co2_t.delta",
-   "value": 10,
-   "unit": "t",
-   "text": "Change of embodied carbon of the floor area to build against plan v0e in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "1c93ea29099c3ea4",
-     "28b471bd4bc88dc6",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "e54371a0c1e50938",
-     "f918acca8b8e9845"
-    ],
-    "step": "engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's rule, every parameter follows its module's rule. Scenario minus plan.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_moved].answer.kpis[key=build.embodied_co2_t].delta",
-    "round": 0
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_moved.build_embodied_co2_t.scenario",
-   "value": 5956310,
-   "unit": "t",
-   "text": "Embodied carbon of the floor area to build in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "1c93ea29099c3ea4",
-     "28b471bd4bc88dc6",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "e54371a0c1e50938",
-     "f918acca8b8e9845"
-    ],
-    "step": "engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's rule, every parameter follows its module's rule. The scenario's value.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_moved].answer.kpis[key=build.embodied_co2_t].scenario",
-    "round": 0
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_moved.build_new_floor_m2.delta",
-   "value": 31,
-   "unit": "m2",
-   "text": "Change of floor area to build for residents who move against plan v0e in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "e54371a0c1e50938",
-     "1c93ea29099c3ea4",
-     "28b471bd4bc88dc6",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "f918acca8b8e9845"
-    ],
-    "step": "engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's rule, every parameter follows its module's rule. Scenario minus plan.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_moved].answer.kpis[key=build.new_floor_m2].delta",
-    "round": 0
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_moved.build_new_floor_m2.scenario",
-   "value": 17780031,
-   "unit": "m2",
-   "text": "Floor area to build for residents who move in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "e54371a0c1e50938",
-     "1c93ea29099c3ea4",
-     "28b471bd4bc88dc6",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "f918acca8b8e9845"
-    ],
-    "step": "engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's rule, every parameter follows its module's rule. The scenario's value.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_moved].answer.kpis[key=build.new_floor_m2].scenario",
-    "round": 0
    },
    "used_in": [
     "film",
@@ -13356,7 +13365,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_moved.green_biomass_t.delta",
-   "value": 2975,
+   "value": 2551,
    "unit": "t",
    "text": "Change of carbon in above-ground biomass (t C) against plan v0e in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
    "verified": true,
@@ -13431,7 +13440,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_moved.green_biomass_t.delta_pct",
-   "value": 9.53,
+   "value": 8.17,
    "unit": "%",
    "text": "Change of carbon in above-ground biomass (t C) against plan v0e in percent of the plan's value, in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
    "verified": true,
@@ -13506,7 +13515,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_moved.green_biomass_t.scenario",
-   "value": 34190,
+   "value": 33766,
    "unit": "t",
    "text": "Carbon in above-ground biomass (t C) in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
    "verified": true,
@@ -13572,156 +13581,6 @@
     "step": "engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's rule, every parameter follows its module's rule. The scenario's value.",
     "output": "data/impact/scenario_results.json",
     "path": "scenarios[name=flood_park_fp_ob_moved].answer.kpis[key=green.biomass_t].scenario",
-    "round": 0
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_moved.relocation_mean_m.delta",
-   "value": 11699,
-   "unit": "m",
-   "text": "Change of mean move distance of those residents against plan v0e in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "1c93ea29099c3ea4",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "e54371a0c1e50938",
-     "f918acca8b8e9845"
-    ],
-    "step": "engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's rule, every parameter follows its module's rule. Scenario minus plan.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_moved].answer.kpis[key=relocation.mean_m].delta",
-    "round": 0
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_moved.relocation_mean_m.scenario",
-   "value": 11699,
-   "unit": "m",
-   "text": "Mean move distance of those residents in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "1c93ea29099c3ea4",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "e54371a0c1e50938",
-     "f918acca8b8e9845"
-    ],
-    "step": "engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's rule, every parameter follows its module's rule. The scenario's value.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_moved].answer.kpis[key=relocation.mean_m].scenario",
     "round": 0
    },
    "used_in": [
@@ -13806,7 +13665,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_moved.relocations.mean_distance_m",
-   "value": 11699,
+   "value": 0,
    "unit": "m",
    "text": "Mean move distance of the residents the scenario makes move, in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
    "verified": true,
@@ -14106,7 +13965,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_moved.score.energy",
-   "value": -0.0001,
+   "value": 0.0,
    "unit": "points",
    "text": "Score of the group energy against plan v0e in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
    "verified": true,
@@ -14181,7 +14040,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_moved.score.green",
-   "value": 3.1836,
+   "value": 2.7302,
    "unit": "points",
    "text": "Score of the group green against plan v0e in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
    "verified": true,
@@ -14556,7 +14415,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_moved.score.total",
-   "value": 3.1835,
+   "value": 2.7302,
    "unit": "points",
    "text": "Weighted score of the scenario against plan v0e, one point per 1 % of the city: flood park FP-OB moved to the optimizer's best place for it.",
    "verified": true,
@@ -14623,156 +14482,6 @@
     "output": "data/impact/scenario_results.json",
     "path": "scenarios[name=flood_park_fp_ob_moved].answer.score.total",
     "round": 4
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_moved.zone_built_m2_flood_river.delta",
-   "value": 30,
-   "unit": "m2",
-   "text": "Change of built area in cells that touch the 1-in-500-year river flood zone against plan v0e in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "e4ed8844b6adfe00",
-     "9924905561477caa",
-     "1c93ea29099c3ea4",
-     "28b471bd4bc88dc6",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e53002a64899f76c",
-     "e54371a0c1e50938",
-     "f918acca8b8e9845"
-    ],
-    "step": "engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's rule, every parameter follows its module's rule. Scenario minus plan.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_moved].answer.kpis[key=zone_built_m2.flood_river].delta",
-    "round": 0
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.impact.flood_park_fp_ob_moved.zone_built_m2_flood_river.scenario",
-   "value": 30,
-   "unit": "m2",
-   "text": "Built area in cells that touch the 1-in-500-year river flood zone in the scenario: flood park FP-OB moved to the optimizer's best place for it.",
-   "verified": true,
-   "call_id": "6b9539797ece4388",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "e4ed8844b6adfe00",
-     "9924905561477caa",
-     "1c93ea29099c3ea4",
-     "28b471bd4bc88dc6",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e53002a64899f76c",
-     "e54371a0c1e50938",
-     "f918acca8b8e9845"
-    ],
-    "step": "engine.evaluate on the scenario's request (data/impact/scenarios.json, expanded as the planner sends it): the actions change the plan's 100 m cells, displaced residents move by the plan's rule, every parameter follows its module's rule. The scenario's value.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=flood_park_fp_ob_moved].answer.kpis[key=zone_built_m2.flood_river].scenario",
-    "round": 0
    },
    "used_in": [
     "film",
@@ -15002,7 +14711,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank1.build_new_floor_m2_delta",
@@ -15452,7 +15162,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank1.relocation_mean_m_delta",
@@ -15827,7 +15538,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank2.build_new_floor_m2_delta",
@@ -16277,7 +15989,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank2.relocation_mean_m_delta",
@@ -16652,7 +16365,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank3.build_new_floor_m2_delta",
@@ -17102,7 +16816,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank3.relocation_mean_m_delta",
@@ -17402,7 +17117,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption school_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank4.build_embodied_co2_t_delta",
@@ -17477,7 +17193,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank4.build_new_floor_m2_delta",
@@ -17927,7 +17644,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank4.relocation_mean_m_delta",
@@ -18227,7 +17945,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank5.build_embodied_co2_t_delta",
@@ -18302,7 +18021,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank5.build_new_floor_m2_delta",
@@ -18827,7 +18547,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha.rank5.relocation_mean_m_delta",
@@ -19277,7 +18998,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.build_embodied_co2_t.delta_pct",
@@ -19352,7 +19074,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.build_embodied_co2_t.scenario",
@@ -19427,7 +19150,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.build_new_floor_m2.delta",
@@ -21077,7 +20801,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.heat_residents_near_park_cooling.delta_pct",
@@ -21152,7 +20877,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.heat_residents_near_park_cooling.scenario",
@@ -21227,7 +20953,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.relocation_mean_m.delta",
@@ -22502,7 +22229,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.services_health_share.delta_pct",
@@ -22577,7 +22305,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.services_health_share.scenario",
@@ -22652,7 +22381,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.services_school_share.delta",
@@ -22727,7 +22457,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption school_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.services_school_share.delta_pct",
@@ -22802,7 +22533,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption school_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.services_school_share.scenario",
@@ -22877,7 +22609,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption school_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.park_new_5ha_best.transit_share_400m.delta",
@@ -23327,7 +23060,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank1.build_new_floor_m2_delta",
@@ -23702,7 +23436,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank1.relocation_mean_m_delta",
@@ -24002,7 +23737,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank1.transit_share_400m_delta",
@@ -24152,7 +23888,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.build_new_floor_m2_delta",
@@ -24527,7 +24264,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.relocation_mean_m_delta",
@@ -24827,7 +24565,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.services_school_share_delta",
@@ -24902,7 +24641,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption school_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank3.build_embodied_co2_t_delta",
@@ -24977,7 +24717,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank3.build_new_floor_m2_delta",
@@ -25352,7 +25093,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank3.relocation_mean_m_delta",
@@ -25652,7 +25394,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank3.services_school_share_delta",
@@ -25727,7 +25470,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption school_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank4.build_embodied_co2_t_delta",
@@ -25802,7 +25546,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank4.build_new_floor_m2_delta",
@@ -26252,7 +25997,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank4.relocation_mean_m_delta",
@@ -26552,7 +26298,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank5.build_embodied_co2_t_delta",
@@ -26627,7 +26374,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank5.build_new_floor_m2_delta",
@@ -27602,7 +27350,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.build_embodied_co2_t.delta_pct",
@@ -27677,7 +27426,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.build_embodied_co2_t.scenario",
@@ -27752,7 +27502,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption embodied_co2_kg_per_m2_new_residential (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.build_new_floor_m2.delta",
@@ -29327,7 +29078,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.heat_residents_near_park_cooling.delta_pct",
@@ -29402,7 +29154,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.heat_residents_near_park_cooling.scenario",
@@ -29477,7 +29230,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumptions park_cooling_distance_m, park_cooling_min_area_ha (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.relocation_mean_m.delta",
@@ -30752,7 +30506,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.services_health_share.delta_pct",
@@ -30827,7 +30582,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.services_health_share.scenario",
@@ -30902,7 +30658,8 @@
    "used_in": [
     "film",
     "twin"
-   ]
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.transit_share_400m.delta",

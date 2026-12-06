@@ -764,7 +764,7 @@
   "method": {
     "name": "suitability scan, greedy footprint growth, swap search",
     "anchors_evaluated": 3650,
-    "elapsed_ms": 3719
+    "elapsed_ms": 4352
   },
   "receipt_ids": [
     "1c93ea29099c3ea4",

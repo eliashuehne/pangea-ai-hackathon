@@ -230,6 +230,10 @@ def expand_action(state, name: str, short: dict, actions: list, results: dict) -
 def get_engine_state(project_id: str = CITY):
     from . import kpis as K
     from .state import get_state
+    root = os.environ.get("TWIN_FIXTURE_ROOT")
+    if root and Path(root).resolve() != REPO_ROOT:
+        # the outputs are the repo's register and examples, so the engine must read the repo's files
+        raise ScenarioError(f"TWIN_FIXTURE_ROOT points to {root}, not to this repo ({REPO_ROOT}); unset it")
     state = get_state(project_id)
     if state is None:
         raise ScenarioError(f"project {project_id} has no plan cells")
@@ -341,11 +345,20 @@ def fragment(state, results: dict, model: dict) -> dict:
         return {"kind": "script", "script": SCRIPT, "command": RUN, "inputs": inputs, "call_ids": ids,
                 "step": step, "output": RESULTS, "path": path, "round": nd}
 
-    def add(rid, value, unit, text, src, used_in):
+    def add(rid, value, unit, text, src, used_in, note=None):
         e = {"id": rid, "value": value, "unit": unit, "text": text, "source": src}
         if used_in:
             e["used_in"] = list(used_in)
+        if note:
+            e["note"] = note
         entries.append(e)
+
+    def assumption_note(key):
+        keys = specs.get(key, {}).get("assumption_keys") or []
+        if not keys:
+            return None
+        return (f"Rests on the impact model's assumption{'s' if len(keys) > 1 else ''} {', '.join(keys)} "
+                "(data/impact/assumptions.json; register area impact_assumptions).")
 
     def kpi_calls(key, scenario_receipts):
         own = specs.get(key, {}).get("receipt_ids") or []
@@ -381,23 +394,28 @@ def fragment(state, results: dict, model: dict) -> dict:
                     if k["today"] is not None:
                         add(f"{CITY}.{AREA}.baseline.{_seg(key)}.today", k["today"], unit,
                             f"{sp['label']} today, as the impact model reports it next to plan v0e.",
-                            source(f"{kp}.today", calls, eval_step + " Today's value.", nd), used)
+                            source(f"{kp}.today", calls, eval_step + " Today's value.", nd), used,
+                            assumption_note(key))
                     add(f"{CITY}.{AREA}.baseline.{_seg(key)}.plan", k["plan"], unit,
                         f"{sp['label']} in plan v0e, the impact model's baseline.",
-                        source(f"{kp}.plan", calls, eval_step + " The plan's value.", nd), used)
+                        source(f"{kp}.plan", calls, eval_step + " The plan's value.", nd), used,
+                        assumption_note(key))
                     continue
                 if k["scenario"] == k["plan"] and not k["delta"]:
                     continue  # unchanged: the value is the baseline's plan value, the change 0
                 add(f"{CITY}.{AREA}.{name}.{_seg(key)}.scenario", k["scenario"], unit,
                     f"{sp['label']} in the scenario: {what}.",
-                    source(f"{kp}.scenario", calls, eval_step + " The scenario's value.", nd), used)
+                    source(f"{kp}.scenario", calls, eval_step + " The scenario's value.", nd), used,
+                    assumption_note(key))
                 add(f"{CITY}.{AREA}.{name}.{_seg(key)}.delta", k["delta"], unit,
                     f"Change of {label} against plan v0e in the scenario: {what}.",
-                    source(f"{kp}.delta", calls, eval_step + " Scenario minus plan.", nd), used)
+                    source(f"{kp}.delta", calls, eval_step + " Scenario minus plan.", nd), used,
+                    assumption_note(key))
                 if k["delta_pct"] is not None and k["delta_pct"] != 0:
                     add(f"{CITY}.{AREA}.{name}.{_seg(key)}.delta_pct", k["delta_pct"], "%",
                         f"Change of {label} against plan v0e in percent of the plan's value, in the scenario: {what}.",
-                        source(f"{kp}.delta_pct", calls, eval_step + " 100 x (scenario - plan) / plan.", 2), used)
+                        source(f"{kp}.delta_pct", calls, eval_step + " 100 x (scenario - plan) / plan.", 2), used,
+                        assumption_note(key))
             if unchanged:
                 continue
             calls = all_calls(receipts)
@@ -448,7 +466,8 @@ def fragment(state, results: dict, model: dict) -> dict:
                         f"Change of {label} against plan v0e with the optimizer's candidate of rank {r}, in the "
                         f"scenario: {what}.",
                         source(f"{cp}.kpi_deltas[key={key}].delta", kpi_calls(key, receipts),
-                               opt_step + " Scenario minus plan for the candidate.", decimals[key]), used)
+                               opt_step + " Scenario minus plan for the candidate.", decimals[key]), used,
+                        assumption_note(key))
     return {"area": AREA, "numbers": entries}
 
 
