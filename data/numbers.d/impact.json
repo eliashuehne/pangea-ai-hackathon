@@ -2811,7 +2811,7 @@
   },
   {
    "id": "valencia.impact.baseline.transit_share_400m.plan",
-   "value": 0.6161,
+   "value": 0.633,
    "unit": "share",
    "text": "Share of residents within 400 m of a metro or tram line in plan v0f, the impact model's baseline.",
    "source": {
@@ -9526,7 +9526,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha_best.transit_share_400m.scenario",
-   "value": 0.6162,
+   "value": 0.6331,
    "unit": "share",
    "text": "Share of residents within 400 m of a metro or tram line in the scenario: a new park of 5 ha on the optimizer's best place.",
    "source": {
@@ -17324,7 +17324,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.transit_share_400m.scenario",
-   "value": 0.6172,
+   "value": 0.6341,
    "unit": "share",
    "text": "Share of residents within 400 m of a metro or tram line in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "source": {

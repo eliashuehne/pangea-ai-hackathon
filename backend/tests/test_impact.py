@@ -124,7 +124,7 @@ def test_unchanged_plan_reproduces_the_repo(state):
     assert kpi(out, "green.area_ha")["today"] == gb["green_today_ha"]
     assert kpi(out, "green.biomass_t")["plan"] == gb["biomass_plan_mgc"]
     transit = {n["id"]: n["value"] for n in json.loads((REPO_ROOT / "data/numbers.d/transit.json").read_text())["numbers"]}
-    assert kpi(out, "transit.share_400m")["plan"] == transit["valencia.transit.metro_and_tram_400m.plan_share"] == 0.6161
+    assert kpi(out, "transit.share_400m")["plan"] == transit["valencia.transit.metro_and_tram_400m.plan_share"] == 0.633
     assert kpi(out, "transit.share_400m")["today"] == transit["valencia.transit.metro_and_tram_400m.today_share"]
     assert kpi(out, "energy.cooling_peak_mw")["plan"] == 1414.8
     assert kpi(out, "heat.residents_in_heat_cells")["plan"] == 314398
@@ -193,7 +193,7 @@ def test_model_calibration_against_modules(state):
     assert cal["energy.cooling_peak_mw"]["model_value"] == cal["energy.cooling_peak_mw"]["module_value"]
     assert abs(cal["green.area_ha"]["model_value"] - 7839.5) < 0.2  # grid basis; module plan - today = model plan - grid today
     assert abs(cal["heat.residents_in_heat_cells"]["model_value"] / 314398 - 1) < 0.03
-    assert abs(cal["transit.share_400m"]["model_value"] - 0.6161) < 0.02
+    assert abs(cal["transit.share_400m"]["model_value"] - 0.633) < 0.02
     out = evaluate(state, {"actions": []})
     assert kpi(out, "transit.share_400m")["today"] == 0.5881
 

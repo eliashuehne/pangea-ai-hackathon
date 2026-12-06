@@ -212,8 +212,8 @@
     {
       "key": "transit.share_400m",
       "today": 0.5881,
-      "plan": 0.6161,
-      "scenario": 0.6172,
+      "plan": 0.633,
+      "scenario": 0.6341,
       "delta": 0.0011,
       "delta_pct": 0.18,
       "effect": "better",
@@ -1419,5 +1419,5 @@
     "park_cooling_min_area_ha",
     "school_walk_radius_m"
   ],
-  "elapsed_ms": 8
+  "elapsed_ms": 7
 }

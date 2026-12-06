@@ -2,9 +2,9 @@
 
 d0004 copied the fixture layers and numbers only where they were missing, so the
 plan v0e rows stayed in the current revision after plan v0f changed the checked-in
-files. This replaces the four plan layers of the fixture manifest and upserts every
-register number of the plan, green access, capacity, long moves, phases, limits, impact model and
-data check areas from data/numbers.json, with the receipts of their call ids. It
+files. This replaces the four plan layers and the transit crossing events of the fixture manifest
+and upserts every register number of the plan, green access, capacity, long moves, phases, limits,
+impact model, transit and data check areas from data/numbers.json, with the receipts of their call ids. It
 keeps the revision and its refs. A rerun writes the same rows again.
 """
 
@@ -22,10 +22,11 @@ from ..workflow.store import insert_feature_layer
 from . import Skip
 
 PROJECT_ID = "valencia"
-LAYER_KEYS = ("plan.districts", "plan.freed_land", "plan.phases", "plan.green_access_gaps")
+LAYER_KEYS = ("plan.districts", "plan.freed_land", "plan.phases", "plan.green_access_gaps", "systems.crossings_events")
 NUMBER_PREFIXES = (
     "valencia.plan.", "valencia.plan_capacity.", "valencia.plan_long_moves.", "valencia.plan_phases.",
     "valencia.green.", "valencia.green_access.", "valencia.limits.", "valencia.datacheck.", "valencia.impact.",
+    "valencia.transit.",
 )
 
 

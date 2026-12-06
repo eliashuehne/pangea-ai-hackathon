@@ -651,7 +651,7 @@
       "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.systems.transit",
-        "module_value": 0.6161,
+        "module_value": 0.633,
         "model_value": 0.6439,
         "note": "four 50 m samples per cell against the metro and tram lines, as the module does for today; the module spreads each district's residents evenly over the district for the plan"
       },
