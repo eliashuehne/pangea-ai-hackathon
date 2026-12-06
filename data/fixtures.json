@@ -26,6 +26,16 @@
             "9924905561477caa"
           ]
         },
+        "plan.phases": {
+          "title": "Move phases of the plan by river flood return period",
+          "path": "plan/phases.geojson",
+          "receipt_ids": [
+            "28b471bd4bc88dc6",
+            "6b9539797ece4388",
+            "9c59901d217b616d",
+            "f890881da240e2da"
+          ]
+        },
         "systems.sites": {
           "title": "Sites of the four city systems",
           "path": "systems/sites.geojson",
@@ -60,6 +70,17 @@
           "path": "features/utopia.geojson",
           "receipt_ids": [],
           "receipts_per_feature": true
+        },
+        "plan.green_access_gaps": {
+          "title": "Districts with the most residents farther than 300 m from a green space of 1 ha",
+          "path": "plan/green_access_gaps.geojson",
+          "receipt_ids": [
+            "28b471bd4bc88dc6",
+            "3196f065595ece15",
+            "6b9539797ece4388",
+            "9924905561477caa",
+            "f918acca8b8e9845"
+          ]
         }
       }
     }

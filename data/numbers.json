@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1890,
- "verified": 1890,
+ "count": 1972,
+ "verified": 1972,
  "rejected_count": 0,
  "numbers": [
   {
@@ -1265,6 +1265,398 @@
    }
   },
   {
+   "id": "valencia.energy.districts.cooling_covered_residents_pct",
+   "value": 26.2,
+   "unit": "%",
+   "text": "Share of all residents who live in a district whose roofs give at least its yearly cooling electricity.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "residents of districts with rooftop yield >= cooling electricity / all residents x 100",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_cooling_covered_residents_pct"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.count",
+   "value": 128,
+   "unit": "districts",
+   "text": "Plan districts; together they hold every resident of the plan.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "features of plan/districts.geojson",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_count"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.cover_median_pct",
+   "value": 29.0,
+   "unit": "%",
+   "text": "Rooftop share of the yearly demand in the district of the median resident: half of the residents live in districts whose roofs give less.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "districts sorted by rooftop share of their demand; share of the district where the running sum of residents reaches half",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_cover_median_pct"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.cover_pct",
+   "value": 29.6,
+   "unit": "%",
+   "text": "Share of the districts' yearly demand that the roofs inside them give.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "rooftop yield in the districts / demand of the districts x 100",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_cover_pct"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.demand_gwh",
+   "value": 4103.3,
+   "unit": "GWh per year",
+   "text": "Yearly electricity demand of all plan districts: cooling of the floor area in their cells plus the other electricity of their residents.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "sum over districts of (kept floor area x 1.944 + moved residents x floor area per resident x 1.314) x cooling degree days x 24 h / SEER + residents x other electricity per resident",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_demand_gwh"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.evening_peak_mw",
+   "value": 1830.3,
+   "unit": "MW",
+   "text": "Sum of the districts' loads after sunset on the record day; the day's largest load came after sunset, so rooftop solar does not lower it.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "sum over districts of design peak (other load at the peak-to-average ratio + cooling at 46.8 C / EER) x largest load after sunset / largest load of the record day",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_evening_peak_mw"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.night_storage_mwh",
+   "value": 14731,
+   "unit": "MWh",
+   "text": "Storage all districts would need to run from sunset to sunrise of the record day on their own roofs.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "sum over districts of design peak x hours at peak from sunset to sunrise",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_night_storage_mwh"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.rooftop_gwh",
+   "value": 1214.4,
+   "unit": "GWh per year",
+   "text": "Yearly rooftop solar yield of the buildings inside the plan districts.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "sum of the rooftop solar yield of the cells in each district",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_rooftop_gwh"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.self_sufficient_count",
+   "value": 13,
+   "unit": "districts",
+   "text": "Plan districts whose roofs give at least their yearly demand.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "districts with rooftop yield >= yearly demand",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_self_sufficient_count"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.self_sufficient_night_storage_mwh",
+   "value": 129,
+   "unit": "MWh",
+   "text": "Storage the self-sufficient districts need to run from sunset to sunrise of the record day on their own roofs.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "the same sum over the self-sufficient districts",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_self_sufficient_night_storage_mwh"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.self_sufficient_residents",
+   "value": 5055,
+   "unit": "residents",
+   "text": "Residents of the plan districts whose roofs give at least their yearly demand.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "residents of districts with rooftop yield >= yearly demand",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_self_sufficient_residents"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.self_sufficient_residents_pct",
+   "value": 0.6,
+   "unit": "%",
+   "text": "Share of all residents who live in a district whose roofs give at least its yearly demand.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "residents of districts with rooftop yield >= yearly demand / all residents x 100",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_self_sufficient_residents_pct"
+   }
+  },
+  {
    "id": "valencia.energy.floor_area.cooled_km2",
    "value": 86.63,
    "unit": "km2",
@@ -1535,6 +1927,84 @@
     "round": 0
    },
    "raw": 50.19091796875
+  },
+  {
+   "id": "valencia.energy.load.night_hours_at_peak",
+   "value": 8.048,
+   "unit": "h",
+   "text": "Hours at full peak load that the night from sunset to sunrise holds on the record day: Spain's load curve of 10 and 11 August 2023, divided by the day's largest value and summed from sunset to sunrise.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "integral from sunset to next sunrise of the hourly load (linear between full hours) / largest load of the day",
+    "output": "systems/energy_meta.json",
+    "path": "register.load_night_hours_at_peak"
+   }
+  },
+  {
+   "id": "valencia.energy.load.record_day_afternoon_max_mw",
+   "value": 35067,
+   "unit": "MW",
+   "text": "Largest 5-minute load of Spain's grid in the afternoon of 10 August 2023, at 14:35; it stayed below the evening value (Red Electrica, peninsula and islands).",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T12:00&end_date=2023-08-10T17:59&time_trunc=hour",
+    "title": "Red Electrica REData, Demanda nacional en tiempo real, Demanda real, 10 August 2023 12:00 to 17:59",
+    "step": "largest 5-minute value, at 14:35 (+02:00)"
+   }
+  },
+  {
+   "id": "valencia.energy.load.record_day_max_mw",
+   "value": 35262,
+   "unit": "MW",
+   "text": "Largest 5-minute load of Spain's grid on 10 August 2023, the day of Valencia's record temperature; it came at 21:40, after sunset (Red Electrica, peninsula and islands).",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T18:00&end_date=2023-08-10T23:59&time_trunc=hour",
+    "title": "Red Electrica REData, Demanda nacional en tiempo real, Demanda real, 10 August 2023 18:00 to 23:59",
+    "step": "largest 5-minute value, at 21:40 (+02:00)"
+   }
+  },
+  {
+   "id": "valencia.energy.load.sunset_h",
+   "value": 21.095,
+   "unit": "h, local time (+02:00)",
+   "text": "Sunset in Valencia on 10 August 2023 in local summer time, in decimal hours: NOAA solar position equations at the resident-weighted centre of the plan districts.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "NOAA sunset (zenith 90.833 degrees) on 10 August 2023 at the resident-weighted centre of the plan districts",
+    "output": "systems/energy_meta.json",
+    "path": "register.load_sunset_h"
+   }
   },
   {
    "id": "valencia.energy.local.cover_pct",
@@ -2064,6 +2534,24 @@
     "url": "https://docs.nlr.gov/docs/fy19osti/74184.pdf",
     "title": "Denholm et al. 2019, NREL/TP-6A20-74184, p. 1"
    }
+  },
+  {
+   "id": "valencia.energy.storage.night_share_pct",
+   "value": 49.7,
+   "unit": "%",
+   "text": "Share of that night that a battery of 4 hours at the peak load carries.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "calc",
+    "expr": "a / b * 100",
+    "inputs": {
+     "a": "valencia.energy.storage.hours",
+     "b": "valencia.energy.load.night_hours_at_peak"
+    }
+   },
+   "raw": 49.70178926441352
   },
   {
    "id": "valencia.energy.storage.power_mw",
@@ -4902,6 +5390,931 @@
    "formula": "sum over cells with any counted zone of built surface x (1 - freed cover fraction)"
   },
   {
+   "id": "valencia.green_access.change.from_new_green",
+   "value": 102755,
+   "unit": "residents",
+   "text": "Part of the change in residents within 300 m of a green space that comes from the freed land turned green in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "plan count - plan residents against today's green spaces",
+    "output": "plan/green_access.json",
+    "path": "change.decomposition.from_new_green",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.change.from_residents_moving",
+   "value": -40674,
+   "unit": "residents",
+   "text": "Part of the change in residents within 300 m of a green space that comes from residents moving in housing plan valencia_housing_v0 v0e, with today's green spaces.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "plan residents against today's green spaces - today's residents against today's green spaces",
+    "output": "plan/green_access.json",
+    "path": "change.decomposition.from_residents_moving",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.change.residents_within_300m",
+   "value": 62081,
+   "unit": "residents",
+   "text": "Change in the number of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "plan - today",
+    "output": "plan/green_access.json",
+    "path": "change.residents_within_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.change.share_within_300m_pp",
+   "value": 7.2,
+   "unit": "percentage points",
+   "text": "Change in the share of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "plan share - today share",
+    "output": "plan/green_access.json",
+    "path": "change.share_within_300m_pp",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_01.residents_beyond_300m",
+   "value": 21965,
+   "unit": "residents",
+   "text": "Residents of plan district D-06-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-01].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_02.residents_beyond_300m",
+   "value": 17901,
+   "unit": "residents",
+   "text": "Residents of plan district D-05-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-02].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_03.residents_beyond_300m",
+   "value": 17766,
+   "unit": "residents",
+   "text": "Residents of plan district D-06-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-03].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_04.residents_beyond_300m",
+   "value": 13082,
+   "unit": "residents",
+   "text": "Residents of plan district D-03-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-04].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_05.residents_beyond_300m",
+   "value": 12960,
+   "unit": "residents",
+   "text": "Residents of plan district D-04-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-05].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_06.residents_beyond_300m",
+   "value": 12171,
+   "unit": "residents",
+   "text": "Residents of plan district D-10-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-06].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_07.residents_beyond_300m",
+   "value": 11917,
+   "unit": "residents",
+   "text": "Residents of plan district D-06-10 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-07].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_08.residents_beyond_300m",
+   "value": 10340,
+   "unit": "residents",
+   "text": "Residents of plan district D-09-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-08].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_09.residents_beyond_300m",
+   "value": 9902,
+   "unit": "residents",
+   "text": "Residents of plan district D-05-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-09].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_10.residents_beyond_300m",
+   "value": 9132,
+   "unit": "residents",
+   "text": "Residents of plan district D-07-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-10].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.plan.green_spaces_count",
+   "value": 630,
+   "unit": "count",
+   "text": "Green spaces of at least 1 ha in the same tiles in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "as today, with freed land greened by its use",
+    "output": "plan/green_access.json",
+    "path": "plan.green_spaces_counted",
+    "round": 0
+   },
+   "note": "Neighbouring green cells merge, so new green can lower the count while it adds area."
+  },
+  {
+   "id": "valencia.green_access.plan.residents_beyond_300m",
+   "value": 247297,
+   "unit": "residents",
+   "text": "Residents of Valencia who live farther than 300 m in a straight line from any green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "all residents - residents within 300 m",
+    "output": "plan/green_access.json",
+    "path": "plan.residents_beyond_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.plan.residents_within_300m",
+   "value": 612728,
+   "unit": "residents",
+   "text": "Residents of Valencia who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "residents of each 100 m cell spread over its 20 m cells by built-up share; summed over the 20 m cells within 300 m (exact distance transform) of a green space; green = WorldCover tree, shrub, grass, wetland, mangrove or moss share at least 0.5, cropland left out; only green land at least 3 cells wide (3 x 3 opening); green space = 8-connected, at least the minimum size; plan residents from plan/cells.csv; freed land greened by its use",
+    "output": "plan/green_access.json",
+    "path": "plan.residents_within_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.plan.share_within_300m_pct",
+   "value": 71.2,
+   "unit": "%",
+   "text": "Share of Valencia's residents who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "100 x residents within 300 m / all residents",
+    "output": "plan/green_access.json",
+    "path": "plan.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_cropland.plan_share_pct",
+   "value": 72.4,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e, with cropland counted as green.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count with cropland counted as green",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.with_cropland.plan.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_cropland.today_share_pct",
+   "value": 65.3,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha today, with cropland counted as green.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count with cropland counted as green",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.with_cropland.today.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_half_ha.plan_share_pct",
+   "value": 80.8,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 0.5 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count with a 0.5 ha minimum",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.half_ha.plan.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_half_ha.today_share_pct",
+   "value": 77.0,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 0.5 ha today.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count with a 0.5 ha minimum",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.half_ha.today.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_no_opening.plan_share_pct",
+   "value": 85.0,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e, with tree-lined streets and narrow strips counted as green space.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count without the 3 x 3 opening",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.without_opening.plan.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_no_opening.today_share_pct",
+   "value": 81.8,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha today, with tree-lined streets and narrow strips counted as green space.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count without the 3 x 3 opening",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.without_opening.today.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.today.green_spaces_count",
+   "value": 712,
+   "unit": "count",
+   "text": "Green spaces of at least 1 ha in the 20 m land cover tiles that cover Valencia's bounding box today.",
+   "verified": true,
+   "call_id": "f918acca8b8e9845",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "f918acca8b8e9845",
+     "3196f065595ece15"
+    ],
+    "step": "8-connected green 20 m cells; spaces of at least the minimum size",
+    "output": "plan/green_access.json",
+    "path": "today.green_spaces_counted",
+    "round": 0
+   },
+   "note": "Includes green spaces inside the tiles but outside the city boundary."
+  },
+  {
+   "id": "valencia.green_access.today.residents_beyond_300m",
+   "value": 309378,
+   "unit": "residents",
+   "text": "Residents of Valencia who live farther than 300 m in a straight line from any green space of at least 1 ha today.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "all residents - residents within 300 m",
+    "output": "plan/green_access.json",
+    "path": "today.residents_beyond_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.today.residents_within_300m",
+   "value": 550647,
+   "unit": "residents",
+   "text": "Residents of Valencia who live within 300 m in a straight line of a green space of at least 1 ha today.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "residents of each 100 m cell spread over its 20 m cells by built-up share; summed over the 20 m cells within 300 m (exact distance transform) of a green space; green = WorldCover tree, shrub, grass, wetland, mangrove or moss share at least 0.5, cropland left out; only green land at least 3 cells wide (3 x 3 opening); green space = 8-connected, at least the minimum size",
+    "output": "plan/green_access.json",
+    "path": "today.residents_within_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.today.share_within_300m_pct",
+   "value": 64.0,
+   "unit": "%",
+   "text": "Share of Valencia's residents who live within 300 m in a straight line of a green space of at least 1 ha today.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "100 x residents within 300 m / all residents",
+    "output": "plan/green_access.json",
+    "path": "today.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
    "id": "valencia.limits.cooling_degree_days.grain_km",
    "value": 27.8,
    "unit": "km",
@@ -6700,6 +8113,1179 @@
     "readme",
     "twin"
    ]
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses.floor_area_per_resident_m2",
+   "value": 104.6,
+   "unit": "m2 per resident",
+   "text": "Floor area of all uses in Valencia today per resident: GHSL built surface times storeys over all residents.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum of energy.floor_area over the 100 m grid / sum of population",
+    "output": "plan/capacity.json",
+    "path": "all_uses_floor_area_per_resident_m2",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses_newcomers.added_storeys_max",
+   "value": 3256.9,
+   "unit": "storeys",
+   "text": "Largest number of storeys added on one receiving cell of plan v0e (floor area of all uses at today's city-wide ratio per newcomer).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; floor area of all uses at today's city-wide ratio per newcomer",
+    "output": "plan/capacity.json",
+    "path": "variants.all_uses_newcomers.added_storeys.max",
+    "round": 1
+   },
+   "raw": 3256.86
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses_newcomers.added_storeys_median",
+   "value": 3.2,
+   "unit": "storeys",
+   "text": "Median of the storeys added per receiving cell of plan v0e (floor area of all uses at today's city-wide ratio per newcomer).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; floor area of all uses at today's city-wide ratio per newcomer",
+    "output": "plan/capacity.json",
+    "path": "variants.all_uses_newcomers.added_storeys.median",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses_newcomers.added_storeys_p90",
+   "value": 11.5,
+   "unit": "storeys",
+   "text": "90th percentile of the storeys added per receiving cell of plan v0e (floor area of all uses at today's city-wide ratio per newcomer).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; floor area of all uses at today's city-wide ratio per newcomer",
+    "output": "plan/capacity.json",
+    "path": "variants.all_uses_newcomers.added_storeys.p90",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses_newcomers.cells_over_2_storeys_count",
+   "value": 1199,
+   "unit": "count",
+   "text": "Receiving cells of plan v0e that need more than two added storeys (floor area of all uses at today's city-wide ratio per newcomer).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; floor area of all uses at today's city-wide ratio per newcomer",
+    "output": "plan/capacity.json",
+    "path": "variants.all_uses_newcomers.cells_over_2_added_storeys",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.floor_area_ratio_all_uses",
+   "value": 3.28,
+   "unit": "ratio",
+   "text": "Floor area of all uses per land area of a cell filled to the density cap, at today's ratio per resident.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.floor_area_ratio_at_cap_all_uses",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.floor_area_ratio_homes",
+   "value": 1.25,
+   "unit": "ratio",
+   "text": "Home floor area per land area of a cell filled to the density cap, at 39.89 m2 per resident.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.floor_area_ratio_at_cap_homes",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.lived_in_above_cap_ratio_count",
+   "value": 443,
+   "unit": "count",
+   "text": "Lived-in cells that stay and already have more floor area per land area than a cell at the cap needs.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.lived_in_cells_today_above_cap_all_uses_ratio",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.lived_in_floor_area_ratio_max",
+   "value": 7.31,
+   "unit": "ratio",
+   "text": "Largest floor area per land area today among the lived-in cells that stay.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.floor_area_ratio_today.max",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.lived_in_floor_area_ratio_p90",
+   "value": 3.14,
+   "unit": "ratio",
+   "text": "90th percentile of today's floor area per land area over the lived-in cells that stay.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.floor_area_ratio_today.p90",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes.floor_area_per_resident_m2",
+   "value": 39.89,
+   "unit": "m2 per resident",
+   "text": "Useful floor area of home per resident in Valencia (city indicator 02102360, 2020).",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://www.valencia.es/estadistica/IndSoc/F02102360.pdf",
+    "title": "Ajuntament de Valencia, indicator 02102360, useful floor area of main dwellings per resident"
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_all.added_storeys_max",
+   "value": 1241.1,
+   "unit": "storeys",
+   "text": "Largest number of storeys added on one receiving cell of plan v0e (all residents after the move at 39.89 m2 against all of today's floor area).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; all residents after the move at 39.89 m2 against all of today's floor area",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_all_residents.added_storeys.max",
+    "round": 1
+   },
+   "raw": 1241.12
+  },
+  {
+   "id": "valencia.plan_capacity.homes_all.added_storeys_median",
+   "value": 0.0,
+   "unit": "storeys",
+   "text": "Median of the storeys added per receiving cell of plan v0e (all residents after the move at 39.89 m2 against all of today's floor area).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; all residents after the move at 39.89 m2 against all of today's floor area",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_all_residents.added_storeys.median",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_all.added_storeys_p90",
+   "value": 1.6,
+   "unit": "storeys",
+   "text": "90th percentile of the storeys added per receiving cell of plan v0e (all residents after the move at 39.89 m2 against all of today's floor area).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; all residents after the move at 39.89 m2 against all of today's floor area",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_all_residents.added_storeys.p90",
+    "round": 1
+   },
+   "raw": 1.62
+  },
+  {
+   "id": "valencia.plan_capacity.homes_all.cells_over_2_storeys_count",
+   "value": 156,
+   "unit": "count",
+   "text": "Receiving cells of plan v0e that need more than two added storeys (all residents after the move at 39.89 m2 against all of today's floor area).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; all residents after the move at 39.89 m2 against all of today's floor area",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_all_residents.cells_over_2_added_storeys",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.added_storeys_max",
+   "value": 1241.8,
+   "unit": "storeys",
+   "text": "Largest number of storeys added on one receiving cell of plan v0e (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; homes of 39.89 m2 per newcomer, new storeys on today's footprint",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_newcomers.added_storeys.max",
+    "round": 1
+   },
+   "raw": 1241.75
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.added_storeys_median",
+   "value": 1.2,
+   "unit": "storeys",
+   "text": "Median of the storeys added per receiving cell of plan v0e (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; homes of 39.89 m2 per newcomer, new storeys on today's footprint",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_newcomers.added_storeys.median",
+    "round": 1
+   },
+   "raw": 1.22
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.added_storeys_p90",
+   "value": 4.4,
+   "unit": "storeys",
+   "text": "90th percentile of the storeys added per receiving cell of plan v0e (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; homes of 39.89 m2 per newcomer, new storeys on today's footprint",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_newcomers.added_storeys.p90",
+    "round": 1
+   },
+   "raw": 4.38
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.cells_over_10_storeys_count",
+   "value": 50,
+   "unit": "count",
+   "text": "Receiving cells of plan v0e whose newcomers need more than ten added storeys of homes on today's footprint.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = newcomers x 39.89 m2 / GHSL built surface",
+    "output": "plan/capacity.json",
+    "path": "receiving_cells_over_10_added_storeys_homes",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.cells_over_2_storeys_count",
+   "value": 568,
+   "unit": "count",
+   "text": "Receiving cells of plan v0e that need more than two added storeys (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; homes of 39.89 m2 per newcomer, new storeys on today's footprint",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_newcomers.cells_over_2_added_storeys",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.residents_over_10_storeys",
+   "value": 10190,
+   "unit": "residents",
+   "text": "Residents that plan v0e moves into receiving cells that would need more than ten added storeys of homes.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum of moved_in over those cells",
+    "output": "plan/capacity.json",
+    "path": "residents_moved_into_cells_over_10_homes",
+    "round": -1
+   },
+   "raw": 10189
+  },
+  {
+   "id": "valencia.plan_capacity.limit_2_storeys.all_uses_movers_fit",
+   "value": 123800,
+   "unit": "residents",
+   "text": "Movers that the eligible receiving cells of plan v0e could take with at most 2 added storeys per cell and the density cap (floor area of all uses at today's ratio per resident).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum over eligible cells of min(room under the cap, storeys x built surface / floor area per resident)",
+    "output": "plan/capacity.json",
+    "path": "movers_fit_with_storey_limit.2.all_uses.movers_fit_all_eligible_cells",
+    "round": -2
+   },
+   "raw": 123758
+  },
+  {
+   "id": "valencia.plan_capacity.limit_2_storeys.homes_movers_fit",
+   "value": 241300,
+   "unit": "residents",
+   "text": "Movers that the eligible receiving cells of plan v0e could take with at most 2 added storeys per cell and the density cap (homes of 39.89 m2 per resident).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum over eligible cells of min(room under the cap, storeys x built surface / floor area per resident)",
+    "output": "plan/capacity.json",
+    "path": "movers_fit_with_storey_limit.2.homes.movers_fit_all_eligible_cells",
+    "round": -2
+   },
+   "raw": 241342
+  },
+  {
+   "id": "valencia.plan_capacity.limit_3_storeys.all_uses_movers_fit",
+   "value": 170800,
+   "unit": "residents",
+   "text": "Movers that the eligible receiving cells of plan v0e could take with at most 3 added storeys per cell and the density cap (floor area of all uses at today's ratio per resident).",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum over eligible cells of min(room under the cap, storeys x built surface / floor area per resident)",
+    "output": "plan/capacity.json",
+    "path": "movers_fit_with_storey_limit.3.all_uses.movers_fit_all_eligible_cells",
+    "round": -2
+   },
+   "raw": 170817
+  },
+  {
+   "id": "valencia.plan_capacity.receiving.cells_count",
+   "value": 1858,
+   "unit": "count",
+   "text": "Receiving cells of plan v0e that take residents who move.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "cells.csv rows with role receive or stay_receive and moved_in > 0",
+    "output": "plan/capacity.json",
+    "path": "receiving_cells",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase1.built_area_m2",
+   "value": 2982000,
+   "unit": "m2",
+   "text": "Built surface today on the cells that phase 1 empties (wet in the 1-in-10-year river flood).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=1].built_m2",
+    "round": -3
+   },
+   "raw": 2981688
+  },
+  {
+   "id": "valencia.plan_phases.phase1.cleared_area_m2",
+   "value": 22677000,
+   "unit": "m2",
+   "text": "Land that phase 1 frees (wet in the 1-in-10-year river flood), whole 100 m cells.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=1].cleared_area_m2",
+    "round": -3
+   },
+   "raw": 22677389
+  },
+  {
+   "id": "valencia.plan_phases.phase1.move_distance_mean_m",
+   "value": 1560,
+   "unit": "m",
+   "text": "Mean straight-line move of the residents who move in phase 1 (wet in the 1-in-10-year river flood).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=1].move_distance_mean_m",
+    "round": -1
+   },
+   "raw": 1556
+  },
+  {
+   "id": "valencia.plan_phases.phase1.residents",
+   "value": 82881,
+   "unit": "residents",
+   "text": "Residents of plan v0e who move out in phase 1 (wet in the 1-in-10-year river flood).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=1].residents_moved",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase2.built_area_m2",
+   "value": 728000,
+   "unit": "m2",
+   "text": "Built surface today on the cells that phase 2 empties (wet from the 1-in-100-year river flood).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=2].built_m2",
+    "round": -3
+   },
+   "raw": 728410
+  },
+  {
+   "id": "valencia.plan_phases.phase2.cleared_area_m2",
+   "value": 3905000,
+   "unit": "m2",
+   "text": "Land that phase 2 frees (wet from the 1-in-100-year river flood), whole 100 m cells.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=2].cleared_area_m2",
+    "round": -3
+   },
+   "raw": 3904876
+  },
+  {
+   "id": "valencia.plan_phases.phase2.move_distance_mean_m",
+   "value": 1340,
+   "unit": "m",
+   "text": "Mean straight-line move of the residents who move in phase 2 (wet from the 1-in-100-year river flood).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=2].move_distance_mean_m",
+    "round": -1
+   },
+   "raw": 1337
+  },
+  {
+   "id": "valencia.plan_phases.phase2.residents",
+   "value": 24564,
+   "unit": "residents",
+   "text": "Residents of plan v0e who move out in phase 2 (wet from the 1-in-100-year river flood).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=2].residents_moved",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase3.built_area_m2",
+   "value": 2975000,
+   "unit": "m2",
+   "text": "Built surface today on the cells that phase 3 empties (wet only in the 1-in-500-year river flood, or in another zone, or an edge cell).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=3].built_m2",
+    "round": -3
+   },
+   "raw": 2975321
+  },
+  {
+   "id": "valencia.plan_phases.phase3.cleared_area_m2",
+   "value": 13763000,
+   "unit": "m2",
+   "text": "Land that phase 3 frees (wet only in the 1-in-500-year river flood, or in another zone, or an edge cell), whole 100 m cells.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=3].cleared_area_m2",
+    "round": -3
+   },
+   "raw": 13763064
+  },
+  {
+   "id": "valencia.plan_phases.phase3.move_distance_mean_m",
+   "value": 2300,
+   "unit": "m",
+   "text": "Mean straight-line move of the residents who move in phase 3 (wet only in the 1-in-500-year river flood, or in another zone, or an edge cell).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=3].move_distance_mean_m",
+    "round": -1
+   },
+   "raw": 2299
+  },
+  {
+   "id": "valencia.plan_phases.phase3.residents",
+   "value": 62491,
+   "unit": "residents",
+   "text": "Residents of plan v0e who move out in phase 3 (wet only in the 1-in-500-year river flood, or in another zone, or an edge cell).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=3].residents_moved",
+    "round": 0
+   }
   },
   {
    "id": "valencia.shade.sh_h_00_07.built_share",
