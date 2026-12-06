@@ -31,8 +31,8 @@ from . import imagery
 log = logging.getLogger(__name__)
 
 
-# Progress calls at most: three open-data adapters, city, LiDAR, image, agreement, analysis.
-STAGES = 8
+# Progress calls at most: four open-data adapters, city, LiDAR, image, agreement, analysis.
+STAGES = 9
 
 
 @dataclass
@@ -123,6 +123,9 @@ def _open_data(project, boundary, bbox, results, progress, extras: Extras, workd
                 "key": asset.key, "kind": asset.kind, "title": asset.title, "path": asset.path,
                 "media_type": asset.media_type, "receipt_ids": list(asset.receipt_ids), "meta": asset.meta,
             })
+            if asset.kind == "geojson":
+                # GeoJSON assets (catastro.parts) also feed the city build and the analysis.
+                open_layers[asset.key] = city_build.Source(asset.path, list(asset.receipt_ids))
     return open_layers
 
 
