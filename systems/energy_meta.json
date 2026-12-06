@@ -1,0 +1,173 @@
+{
+ "system": "energy",
+ "data_version": "2026-12-02b",
+ "script": "backend/twin_api/systems/energy.py",
+ "plan_files": {
+  "districts": "plan/districts.geojson",
+  "freed_land": "plan/freed_land.geojson",
+  "freed_cells": 5258,
+  "housing_cells": 5747
+ },
+ "demand": {
+  "residents": 860025,
+  "cooling_degree_days": 1816.37,
+  "cooling_degree_days_city_mean": 1797.19,
+  "hot_days_max": 50.19,
+  "floor_area_m2": 34306397,
+  "ua_mw_per_k": 30.876,
+  "cooling_heat_gwh": 1346.0,
+  "cooling_electricity_gwh": 292.6,
+  "cooling_kwh_per_resident": 340.2,
+  "other_kwh_per_resident": 3064.3,
+  "other_electricity_gwh": 2635.4,
+  "total_gwh": 2928.0,
+  "peak_ratio": 1.4503,
+  "peak_other_mw": 436.3,
+  "peak_cooling_mw": 164.0,
+  "peak_total_mw": 600.3,
+  "design_delta_k": 17.0
+ },
+ "rooftop_solar": {
+  "buildings_total": 43969,
+  "footprint_m2_total": 16464015,
+  "buildings_outside_grid": 5,
+  "buildings_on_freed_land": 10661,
+  "footprint_m2_on_freed_land": 3714475,
+  "buildings_in_zone_cells": 202,
+  "footprint_m2_in_zone_cells": 18088,
+  "buildings_in_cells_rejected_by_receipt": 14,
+  "footprint_m2_rejected_by_receipt": 1272,
+  "cells_rejected_by_receipt": [
+   3858,
+   21246
+  ],
+  "buildings_with_pv": 33087,
+  "footprint_m2_with_pv": 12714013,
+  "kwp": 747584.0,
+  "mwh_per_year": 1234442.7,
+  "blocks": 45
+ },
+ "ground_solar": {
+  "pvout_threshold": 4.496,
+  "candidate_cells": 14,
+  "cells_below_pvout_threshold": 0,
+  "sites": 13,
+  "bare_m2": 20360,
+  "paved_m2": 44646,
+  "panel_area_m2": 65006,
+  "kwp": 5623.0,
+  "mwh_per_year": 9287.3
+ },
+ "wind": {
+  "candidate_cells": 0,
+  "turbines": 0,
+  "mw": 0.0,
+  "mwh_per_year": 0,
+  "best_cell_city": {
+   "wind_power_w_m2": 243.1,
+   "wind_speed_ms": 5.361,
+   "weibull_k": 1.557,
+   "weibull_c_ms": 5.963,
+   "aep_mwh": 8072.9,
+   "capacity_factor": 0.2735,
+   "safe": false
+  },
+  "checks": [
+   {
+    "id": "WC-01",
+    "label": "windiest safe cell",
+    "wind_power_w_m2": 241.5,
+    "wind_speed_ms": 5.363,
+    "weibull_k": 1.566,
+    "aep_mwh": 8074.9,
+    "capacity_factor": 0.2735,
+    "green_share": 1.0,
+    "distance_to_plan_homes_m": 309,
+    "reason_not_built": "100 % green land"
+   },
+   {
+    "id": "WC-02",
+    "label": "windiest safe cell that is not green",
+    "wind_power_w_m2": 207.0,
+    "wind_speed_ms": 4.848,
+    "weibull_k": 1.418,
+    "aep_mwh": 6809.1,
+    "capacity_factor": 0.2307,
+    "green_share": 0.48,
+    "distance_to_plan_homes_m": 126,
+    "reason_not_built": "plan homes 126 m away, inside the 300 m clearance"
+   }
+  ]
+ },
+ "grid": {
+  "substations": 18,
+  "substations_in_zone": 6,
+  "replacements": 6,
+  "power_lines": 117,
+  "power_plants_in_city": 0
+ },
+ "totals": {
+  "supply_gwh": 1243.7,
+  "coverage_pct": 42.5,
+  "solar_mwp": 753.2,
+  "grid_import_gwh": 1684.3
+ },
+ "receipts": {
+  "sites": 66,
+  "with_receipt": 53,
+  "verified": 53
+ },
+ "limits": [
+  "Ventilation heat is not in the cooling demand; the envelope area equals the floor area (own assumption).",
+  "Other electricity includes today's cooling, so cooling is partly counted twice (errs high).",
+  "The winter-evening peak of other load and the summer cooling peak are added (errs high).",
+  "Wind speeds at 100 m are used for a 110 m hub (errs low).",
+  "Edge cells use the find_place preview boundary to estimate their inside share; sites use interior cells only.",
+  "Non-residential floor area is not in the cooling formula; its cooling sits in the other electricity at today's level."
+ ],
+ "sources": {
+  "city_read": {
+   "call_id": "e53002a64899f76c",
+   "what": "read_sites on the city boundary e39384d8b7900f24: land cover, biomass, cooling degree days, hot days, solar, wind, soil carbon, population"
+  },
+  "check_city": {
+   "call_id": "9924905561477caa",
+   "population": 860025
+  },
+  "boundary": {
+   "call_id": "6d3ee25abd3381f0",
+   "ref": "e39384d8b7900f24",
+   "note": "find_place preview geometry, used only to estimate how much of each edge cell lies inside the city"
+  },
+  "grid_people_hazards": {
+   "call_id": "6b9539797ece4388",
+   "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+  },
+  "grid_land_energy": {
+   "call_id": "28b471bd4bc88dc6",
+   "path": "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+  },
+  "grid_ghi_wind_speed": {
+   "call_id": "9c59901d217b616d",
+   "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
+  },
+  "buildings": {
+   "call_id": "1c93ea29099c3ea4",
+   "path": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"
+  },
+  "substations": {
+   "call_id": "ba6184d9d4c60671",
+   "path": "data/raw/ba6184d9d4c60671_export-features-substations.geojson"
+  },
+  "power_lines": {
+   "call_id": "9da4aea3e52ec445",
+   "path": "data/raw/9da4aea3e52ec445_export-features-power-lines.geojson"
+  },
+  "power_plants": {
+   "call_id": "030fadcaf1cfd1f3",
+   "path": "data/raw/030fadcaf1cfd1f3_export-features-power-plants.geojson"
+  },
+  "plan_districts": "plan/districts.geojson",
+  "plan_freed_land": "plan/freed_land.geojson"
+ }
+}

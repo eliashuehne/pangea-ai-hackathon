@@ -16,6 +16,15 @@ To stop the stack and keep local data, run `docker compose down`. Inspect startu
 
 The scaffold seeds Valencia without a PangeAI login. Shared examples live in [contracts/examples/](contracts/examples/). The raw assets and receipts used by future import jobs are listed in [the fixture manifest](contracts/examples/valencia-fixture.json).
 
+## Data source
+
+The web app only talks to FastAPI. Behind the API, one data-source interface ([backend/twin_api/sources.py](backend/twin_api/sources.py)) answers every request. `TWIN_DATA_SOURCE` picks the implementation:
+
+- `fixture` reads the checked-in files listed in [data/fixtures.json](data/fixtures.json). It needs no database. Add a layer by adding its file and an entry with its receipt ids.
+- `postgis` reads the database that imports and jobs write to. Compose uses it by default.
+
+Run the stack on fixtures with `TWIN_DATA_SOURCE=fixture docker compose up --build -d --wait`, or the API alone with `TWIN_DATA_SOURCE=fixture uv run --project backend uvicorn twin_api.main:app --app-dir backend`. Layers are listed at `/api/v1/projects/valencia/layers` and served as GeoJSON at `/api/v1/projects/valencia/layers/<key>`.
+
 ## Check changes
 
 ```sh
