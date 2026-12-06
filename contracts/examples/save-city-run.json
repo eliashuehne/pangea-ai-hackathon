@@ -1,0 +1,19 @@
+{
+  "id": "example-save-city-run",
+  "project_id": "valencia",
+  "baseline_revision": 2,
+  "status": "queued",
+  "steps": [
+    {
+      "key": "check-data",
+      "label": "Check city data",
+      "status": "queued",
+      "reason": null,
+      "receipt_ids": []
+    }
+  ],
+  "manifest": null,
+  "error": null,
+  "comparison": null,
+  "can_recompare": false
+}

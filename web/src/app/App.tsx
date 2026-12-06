@@ -6,8 +6,10 @@ import { ApiError } from "./api/client";
 import { Layout } from "./Layout";
 import { NotFoundRoute } from "./routes/NotFoundRoute";
 import { NewProjectRoute } from "./routes/NewProjectRoute";
-import { ProjectRoute } from "./routes/ProjectRoute";
 import { ProjectsRoute } from "./routes/ProjectsRoute";
+import { SettingsRoute } from "./routes/SettingsRoute";
+import { AppSettingsRoute } from "./routes/AppSettingsRoute";
+import { ProjectDataRoute } from "./routes/ProjectDataRoute";
 import { TwinRoute } from "./routes/TwinRoute";
 
 const queryClient = new QueryClient({
@@ -27,7 +29,9 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <ProjectsRoute /> },
       { path: "/new", element: <NewProjectRoute /> },
-      { path: "/projects/:id/data", element: <ProjectRoute /> },
+      { path: "/settings", element: <AppSettingsRoute /> },
+      { path: "/projects/:id/data", element: <ProjectDataRoute /> },
+      { path: "/projects/:id/settings", element: <SettingsRoute /> },
       { path: "*", element: <NotFoundRoute /> },
     ],
   },

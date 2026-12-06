@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# savethecity: the only commands the savethecity SSH user may run.
+# Runs as user deploy through one sudo rule. Owned by root; deploy cannot edit it.
+set -euo pipefail
+ROOT=/srv/pangea-twin
+PROJECT=pangea-twin
+cd "$ROOT/app"
+TAG_LIVE=$(cat "$ROOT/state/current" 2>/dev/null || echo unknown)
+compose() { TWIN_IMAGE_TAG=$TAG_LIVE docker compose -p "$PROJECT" -f compose.yaml -f compose.prod.yaml --env-file "$ROOT/.env" "$@"; }
+
+usage() {
+  cat <<'USAGE'
+savethecity commands (ssh savethecity@193.122.59.118 <command>):
+  status                     containers and the live release
+  logs <service> [lines]     service: api worker web migrate db; lines up to 2000, default 200
+  restart <service>          service: api worker web
+  releases                   releases kept on the server, newest first; * is live
+  rollback <release>         switch api, worker and web to a kept release (see releases)
+  diagnose                   container state and the last 80 log lines of each service
+  backups                    database dumps taken before each release
+New releases come from pushes to main through GitHub Actions.
+USAGE
+}
+
+cmd=${1:-help}; shift || true
+case "$cmd" in
+  status)
+    echo "live release: $TAG_LIVE"
+    compose ps ;;
+  logs)
+    svc=${1:-}; lines=${2:-200}
+    [[ $svc =~ ^(api|worker|web|migrate|db)$ ]] || { echo "service must be api, worker, web, migrate or db" >&2; exit 2; }
+    [[ $lines =~ ^[0-9]{1,4}$ ]] && (( lines <= 2000 )) || { echo "lines must be a number up to 2000" >&2; exit 2; }
+    compose logs --no-color --tail "$lines" "$svc" ;;
+  restart)
+    svc=${1:-}
+    [[ $svc =~ ^(api|worker|web)$ ]] || { echo "service must be api, worker or web" >&2; exit 2; }
+    compose restart "$svc" ;;
+  releases)
+    for d in $(ls -1t "$ROOT/releases"); do
+      [[ $d == *.tmp ]] && continue
+      mark=" "; [[ $d == "$TAG_LIVE" ]] && mark="*"
+      echo "$mark $d  $(date -u -r "$ROOT/releases/$d" +%Y-%m-%dT%H:%MZ)"
+    done ;;
+  rollback)
+    tag=${1:-}
+    [[ $tag =~ ^([0-9a-f]{12}|legacy)$ ]] || { echo "give a release from 'releases'" >&2; exit 2; }
+    [[ -d $ROOT/releases/$tag ]] || { echo "release $tag is not on the server" >&2; exit 2; }
+    for repo in pangea-digital-twin-backend pangea-digital-twin-web; do
+      docker image inspect "$repo:$tag" > /dev/null 2>&1 || { echo "image $repo:$tag is gone" >&2; exit 2; }
+    done
+    echo "$tag" > "$ROOT/state/current"
+    env -u SHA "$ROOT/app/.github/deploy/oc.sh" rollback ;;
+  diagnose)
+    "$ROOT/app/.github/deploy/oc.sh" diagnose ;;
+  backups)
+    ls -1t "$ROOT/backups" ;;
+  help|-h|--help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac

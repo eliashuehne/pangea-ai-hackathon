@@ -33,7 +33,52 @@ TWIN_IMAGE_TAG=<tag> docker compose -p pangea-twin -f compose.yaml -f compose.pr
 echo <tag> > /srv/pangea-twin/state/current
 ```
 
-`compose.prod.yaml` swaps the Vite dev server for the static build behind nginx, adds restart policies and publishes the web port on `127.0.0.1:8080` only. Tailscale serve puts it on https://oracle-arm-vm.tailf637f4.ts.net (tailnet only for now). The database and the API have no published ports.
+`compose.prod.yaml` serves the static build through nginx. It publishes two web listeners on loopback. The database and the API have no published ports.
+
+| Host listener | Access | Tailscale target after cutover |
+| --- | --- | --- |
+| `127.0.0.1:8080` (`WEB_PORT`) | Full team workspace | Serve on HTTPS 8443, with tailnet policy limited to the team |
+| `127.0.0.1:8082` (`JUDGE_WEB_PORT`) | Twin, evidence, and Planner evaluation and optimization | Funnel on HTTPS 443 |
+
+Deploying the two listeners keeps the existing Tailscale routing until the deployment owner switches it. If the public Funnel currently targets port 8080, project writes remain reachable there until cutover.
+
+### Switch the judge link to the restricted listener
+
+After deployment, verify the judge listener on loopback and confirm that HTTPS 8443 is free and restricted to the team by tailnet policy. The [Tailscale Serve and Funnel reference](https://tailscale.com/docs/reference/tailscale-cli/serve) describes the separate listeners.
+
+```sh
+tailscale serve status
+tailscale funnel status
+curl -fsS http://127.0.0.1:8082/healthz
+curl -fsS http://127.0.0.1:8082/api/v1/projects/valencia/numbers >/dev/null
+sudo tailscale serve --bg --https=8443 http://127.0.0.1:8080
+sudo tailscale funnel --bg --https=443 http://127.0.0.1:8082
+```
+
+Use the configured host ports if they differ from the defaults above. From outside the tailnet, verify the public Valencia route and run a Planner scenario. Check that Funnel status maps the public port to the judge listener. Team members use the same hostname on HTTPS port 8443 for project edits.
+
+## Team access: the savethecity user
+
+Teammates manage the deployment through the SSH user `savethecity`. It runs a fixed list of commands as `deploy` and nothing else: no shell, no terminal, no port forwarding, no file transfer.
+
+```sh
+ssh savethecity@193.122.59.118 help
+ssh savethecity@193.122.59.118 status
+ssh savethecity@193.122.59.118 logs api 300      # api, worker, web, migrate or db; up to 2000 lines
+ssh savethecity@193.122.59.118 restart worker    # api, worker or web
+ssh savethecity@193.122.59.118 releases          # * marks the live release
+ssh savethecity@193.122.59.118 rollback <release>
+ssh savethecity@193.122.59.118 diagnose
+ssh savethecity@193.122.59.118 backups
+```
+
+New releases still come only from pushes to `main`.
+
+Access follows GitHub: sshd asks `/usr/local/libexec/savethecity-keys.sh` (AuthorizedKeysCommand, run as the system user `savethecity-keys`) for the keys, and it serves the public keys at `https://github.com/<user>.keys` of the accounts listed in `/etc/savethecity/github-users` (now Johannes-Nick and pfrohlfs-lab), cached in `/var/cache/savethecity-keys` for GitHub outages. A teammate on the list gets in by adding an SSH key to their GitHub account; Elias removes someone by deleting their line in the list and their cache file. Keys in `/home/savethecity/.ssh/authorized_keys` (owned by root) work as well.
+
+Copies of these files live in `.github/deploy/server/`; install changes by hand. Files on the server, all owned by root: `/usr/local/libexec/savethecity` (the command list, run through the sudo rule in `/etc/sudoers.d/savethecity`), `/usr/local/bin/savethecity-ssh` (the ForceCommand) `/etc/ssh/sshd_config.d/60-savethecity.conf`, `/usr/local/libexec/savethecity-keys.sh` and `/etc/savethecity/github-users`.
+
+The runner refuses every job whose ref is not `refs/heads/main` through the job-started hook `/usr/local/libexec/oc-runner-guard.sh` (set in `/home/deploy/actions-runner/.env`). A workflow edited on a branch or in a pull request therefore cannot run code on the server as `deploy`.
 
 ## Database migrations
 
@@ -64,7 +109,8 @@ sudo -u deploy docker compose -p pangea-twin start api worker
 - The database password and any PangeAI credentials live in `/srv/pangea-twin/.env` on the server (owner `deploy`, mode 600). The api and worker containers read that file. To add a credential, ssh in and edit the file, then rerun the workflow or `docker compose ... up -d`.
 - Don't print the env file in workflow steps, and don't add PangeAI credentials as GitHub secrets.
 - The self-hosted runner only gets jobs that ask for the `oc` label. Anyone with push access can still write a workflow that does, and a job there can control Docker on the server, which is root-equivalent. So only people we trust should have write access to this repo.
-- Before the site goes public (Tailscale Funnel), any endpoint that starts PangeAI calls or writes data needs auth. Right now the API only has read endpoints.
+- The Settings page (`/settings`, API under `/api/v1/admin`) and `DELETE /api/v1/projects/{id}` work only on the team listener. nginx refuses `/api/v1/admin` on the judge listener, and the API refuses any request carrying `Tailscale-Funnel-Request`, the header Tailscale serve sets on Funnel traffic and strips from client requests (`backend/twin_api/admin/access.py`). This holds even while Funnel still targets port 8080.
+- Route public Funnel traffic to the judge listener. Use the tailnet-only team listener for operations that write project data or start PangeAI jobs.
 
 ## Useful commands on the server
 

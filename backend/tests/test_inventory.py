@@ -84,6 +84,23 @@ def test_sentinel_image_is_not_counted_as_aerial_photo():
     assert _item(by_key["aerial"], ev).status == "missing"
 
 
+def test_scene_search_receipt_does_not_make_satellite_image_available():
+    from twin_api.inventory import CATALOGUE, Evidence, _item
+
+    entry = next(e for e in CATALOGUE if e.key == "satellite")
+    evidence = Evidence(receipts={"find_scenes": ["satellite-search"]})
+    missing = _item(entry, evidence)
+    assert missing.status == "missing"
+    assert missing.summary == "No Sentinel-2 image is stored for this revision."
+    assert missing.sources[0].call_ids == ["satellite-search"]
+
+    evidence.city["ortho/sentinel2.png"] = 1000
+    cached = _item(entry, evidence)
+    assert cached.status == "available"
+    assert cached.bytes == 1000
+    assert any("satellite-search" in source.call_ids for source in cached.sources)
+
+
 class _FakeSource:
     name = "fixture"
 
@@ -127,3 +144,11 @@ def test_fixture_inventory_has_no_comparisons(monkeypatch):
         body = client.get("/api/v1/projects/valencia/inventory").json()
     items = [i for t in body["topics"] for i in t["items"]]
     assert items and all(i["comparisons"] == [] for i in items)
+
+
+def test_inventory_lists_the_checklist_categories():
+    from twin_api.city_datasets import DISCOVERY_CATEGORIES
+    from twin_api.inventory import CATEGORIES
+
+    assert [c.title for c in CATEGORIES] == list(DISCOVERY_CATEGORIES)
+    assert all(len(c.dataset_ids) == len(c.dataset_titles) for c in CATEGORIES)

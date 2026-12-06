@@ -71,6 +71,7 @@ import re
 import sys
 from pathlib import Path
 
+from ..calllog import LOG as CALLLOG, read_calls
 from ..paths import REPO_ROOT as ROOT
 from .common import distance_m, geom_key
 
@@ -84,7 +85,6 @@ FILES = {
 }
 BATCHES = SYSTEMS / "receipt_batches.json"
 LEDGER = SYSTEMS / "receipts.json"
-CALLLOG = ROOT / "data" / "calllog.jsonl"
 LAYERS_FILE = ROOT / "data" / "layers.json"
 SCRIPT = "backend/twin_api/systems/receipts.py"
 
@@ -137,7 +137,8 @@ def write_batches(path: Path, out: dict) -> None:
     head = json.dumps({k: v for k, v in out.items() if k != "requests"}, indent=1, ensure_ascii=False)
     lines = [json.dumps(r, separators=(",", ":"), ensure_ascii=False) for r in out["requests"]]
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(head[:-1].rstrip() + ',\n "requests": [\n  ' + ",\n  ".join(lines) + "\n ]\n}\n")
+        requests = "[\n  " + ",\n  ".join(lines) + "\n ]" if lines else "[]"
+        fh.write(head[:-1].rstrip() + f',\n "requests": {requests}\n}}\n')
 
 
 def fid(f) -> str:
@@ -166,16 +167,7 @@ def page_size(layers) -> int:
 
 
 def read_calllog(path: Path = CALLLOG) -> list:
-    rows = []
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if line:
-                try:
-                    rows.append(json.loads(line))
-                except ValueError:
-                    continue
-    return rows
+    return read_calls(path, skip_invalid=True)
 
 
 def response(row):

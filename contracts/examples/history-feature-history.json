@@ -1,0 +1,132 @@
+{
+  "ref": "proposals/turia-flood-park",
+  "layer": "osm.buildings",
+  "feature_id": "0001aa47-d174-42a0-9a93-f3559f9c8f7c",
+  "entries": [
+    {
+      "commit": {
+        "hash": "9d9d260ab88758cb4fd3d208a39d7cb136e684c3501b5650e12e22ff4b53b1ce",
+        "tree": "1477a7a7e990fdf1739be544afe3a7a4382055e547f06c2315119bbf572acd13",
+        "parents": [
+          "bc362493c656888e56ec219aee02b5da00da755ced7e6475bd9bf8e958329e4a"
+        ],
+        "author": {
+          "kind": "human",
+          "name": "eliashuehne"
+        },
+        "manual": true,
+        "message": "Raise the ground floor of one block, add a shelter",
+        "created_at": "2026-12-06T06:53:54.069254Z",
+        "change_count": 3,
+        "receipt_ids": [],
+        "revision": null,
+        "refs": [
+          "proposals/turia-flood-park"
+        ]
+      },
+      "op": "modify",
+      "old": "8aa58a860637aac29f888b9aab1b0d722897a0fa7451dc74cd59c1341142bf25",
+      "new": "d4e8ff9c772e5135ef54f5ddb4cded25a3fca808721d9651b69e36a2975c7239",
+      "feature": {
+        "type": "Feature",
+        "id": "0001aa47-d174-42a0-9a93-f3559f9c8f7c",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.3763,
+                39.4699
+              ],
+              [
+                -0.3761,
+                39.4699
+              ],
+              [
+                -0.3761,
+                39.4701
+              ],
+              [
+                -0.3763,
+                39.4701
+              ],
+              [
+                -0.3763,
+                39.4699
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "0001aa47-d174-42a0-9a93-f3559f9c8f7c",
+          "height_m": 21.5,
+          "num_floors": 6,
+          "height_source": "osm"
+        }
+      }
+    },
+    {
+      "commit": {
+        "hash": "bc362493c656888e56ec219aee02b5da00da755ced7e6475bd9bf8e958329e4a",
+        "tree": "cdf75f758e2ee09680bda19bf81fb11f7b76d6f4ce6bc436ca7df3543067ec43",
+        "parents": [],
+        "author": {
+          "kind": "pipeline",
+          "name": "worker"
+        },
+        "manual": false,
+        "message": "Import revision 1",
+        "created_at": "2026-12-06T06:53:53.900948Z",
+        "change_count": 4,
+        "receipt_ids": [
+          "call-a"
+        ],
+        "revision": 1,
+        "refs": [
+          "baseline",
+          "baseline/r1"
+        ]
+      },
+      "op": "add",
+      "old": null,
+      "new": "8aa58a860637aac29f888b9aab1b0d722897a0fa7451dc74cd59c1341142bf25",
+      "feature": {
+        "type": "Feature",
+        "id": "0001aa47-d174-42a0-9a93-f3559f9c8f7c",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.3763,
+                39.4699
+              ],
+              [
+                -0.3761,
+                39.4699
+              ],
+              [
+                -0.3761,
+                39.4701
+              ],
+              [
+                -0.3763,
+                39.4701
+              ],
+              [
+                -0.3763,
+                39.4699
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "id": "0001aa47-d174-42a0-9a93-f3559f9c8f7c",
+          "height_m": 18.5,
+          "num_floors": 6,
+          "height_source": "osm"
+        }
+      }
+    }
+  ]
+}

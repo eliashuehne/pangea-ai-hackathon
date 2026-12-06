@@ -1,47 +1,25 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, ArrowLeft, Download, Loader2, Search } from "lucide-react";
-import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "../api/client";
-import { keys, useLocate, useProject, useReceipts, useStartImport } from "../api/hooks";
-import type { ProjectDetail, Receipt } from "../api/types";
+import { useLocate, useProject, useProjectInvalidation, useStartImport } from "../api/hooks";
+import type { ProjectDetail } from "../api/types";
 import { StatusBadge } from "../components/StatusBadge";
-import { Stepper } from "../components/Stepper";
-import { DataOverview } from "./project/DataOverview";
-import { CheckCard } from "./project/CheckCard";
-import { CityCard } from "./project/CityCard";
+import { CityImportProgress } from "./project/CityImportProgress";
 import { LocateForm } from "./project/LocateForm";
 import { ReadyPanel } from "./project/ReadyPanel";
-import { ReceiptsSection } from "./project/ReceiptsSection";
 
-export function ProjectRoute({ setup = false }: { setup?: boolean }) {
+// Setup view for projects without a viewer yet: the worker still has to find
+// the city and import its data. Ready projects show the twin with the project
+// data side panel instead.
+export function ProjectRoute() {
   const { id = "" } = useParams();
   const project = useProject(id);
-  const status = project.data?.status;
-  const receipts = useReceipts(id, project.isSuccess);
-  const client = useQueryClient();
-
-  // A status change means the worker wrote new receipts, layers or numbers.
-  useEffect(() => {
-    if (!status) return;
-    void client.invalidateQueries({ queryKey: keys.receipts(id) });
-    void client.invalidateQueries({ queryKey: keys.layers(id) });
-    void client.invalidateQueries({ queryKey: keys.numbers(id) });
-    void client.invalidateQueries({ queryKey: keys.inventory(id) });
-    void client.invalidateQueries({ queryKey: keys.jobs(id) });
-    void client.invalidateQueries({ queryKey: keys.projects, exact: true });
-  }, [client, id, status, project.data?.revision]);
-
-  const receiptMap = useMemo(
-    () => new Map((receipts.data?.receipts ?? []).map((receipt) => [receipt.call_id, receipt])),
-    [receipts.data],
-  );
+  useProjectInvalidation(id, project.data?.status, project.data?.revision);
 
   if (project.isPending) {
     return (
@@ -57,7 +35,9 @@ export function ProjectRoute({ setup = false }: { setup?: boolean }) {
     const missing = project.error instanceof ApiError && project.error.status === 404;
     return (
       <div className="grid gap-4">
-        <BackLink />
+        <Button asChild variant="ghost" size="sm" className="justify-self-start">
+          <Link to="/"><ArrowLeft /> Projects</Link>
+        </Button>
         <Alert variant="destructive">
           <AlertCircle />
           <AlertTitle>{missing ? "Unknown project" : "Could not load the project"}</AlertTitle>
@@ -75,73 +55,32 @@ export function ProjectRoute({ setup = false }: { setup?: boolean }) {
   }
 
   const data = project.data;
-  const hasViewer = data.revision !== null || data.status === "ready";
-  const failedKind = data.status === "failed" ? data.latest_job?.kind : undefined;
+  const settingUp = data.status === "locating" || data.status === "importing";
 
   return (
     <div className="grid gap-6">
-      {setup || !hasViewer ? <BackLink /> : (
-        <Button asChild variant="ghost" size="sm" className="justify-self-start">
-          <Link to={`/projects/${encodeURIComponent(id)}`}><ArrowLeft /> Back to viewer</Link>
-        </Button>
-      )}
+      <Button asChild variant="ghost" size="sm" className="justify-self-start">
+        <Link to="/"><ArrowLeft /> Projects</Link>
+      </Button>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{setup ? data.name : `${data.name} data overview`}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{settingUp ? `Setting up ${data.name}` : data.name}</h1>
         <StatusBadge status={data.status} />
         {data.revision != null ? <Badge variant="secondary">Revision {data.revision}</Badge> : null}
-        <span className="text-muted-foreground font-mono text-xs">{data.id}</span>
+        {data.place?.country && <p className="text-muted-foreground w-full text-sm">{data.place.country}</p>}
       </div>
-      {setup ? null : <Stepper status={data.status} failedKind={failedKind} />}
 
-      <StatusPanel project={data} receipts={receiptMap} />
-
-      {!setup && (data.place || data.check) ? (
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          {data.place ? <CityCard place={data.place} receipts={receiptMap} /> : <div />}
-          {data.check ? <CheckCard check={data.check} receipts={receiptMap} /> : null}
-        </div>
-      ) : null}
-
-      {setup ? null : (
-        <>
-          <DataOverview project={data} />
-          {receipts.isError ? <p role="alert">Could not load receipts.</p> : (
-            <ReceiptsSection receipts={receipts.data?.receipts ?? []} loading={receipts.isPending} />
-          )}
-        </>
-      )}
+      <StatusPanel project={data} />
     </div>
   );
 }
 
-function BackLink() {
-  return (
-    <Button asChild variant="ghost" size="sm" className="justify-self-start">
-      <Link to="/">
-        <ArrowLeft /> Projects
-      </Link>
-    </Button>
-  );
-}
-
-function StatusPanel({ project, receipts }: { project: ProjectDetail; receipts: Map<string, Receipt> }) {
+export function StatusPanel({ project }: { project: ProjectDetail }) {
   switch (project.status) {
     case "new":
       return <NewPanel project={project} />;
     case "locating":
-      return (
-        <Card>
-          <CardContent className="flex items-center gap-3">
-            <Loader2 className="size-5 animate-spin text-info" aria-hidden />
-            <div role="status">
-              <p className="font-medium">Preparing your city</p>
-              <p className="text-muted-foreground text-sm">
-                {project.latest_job?.message ?? "Finding the city boundary and checking the available data."}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      );
+    case "importing":
+      return <CityImportProgress key={project.id} project={project} />;
     case "not_found":
       return (
         <Card>
@@ -159,12 +98,15 @@ function StatusPanel({ project, receipts }: { project: ProjectDetail; receipts: 
       );
     case "located":
       return <ImportCard project={project} />;
-    case "importing":
-      return <ImportingPanel project={project} />;
     case "ready":
-      return <ReadyPanel project={project} receipts={receipts} />;
+      return <ReadyPanel project={project} />;
     case "failed":
-      return <FailedPanel project={project} />;
+      return (
+        <>
+          <FailedPanel project={project} />
+          {project.latest_job?.import_progress && <CityImportProgress project={project} />}
+        </>
+      );
   }
 }
 
@@ -210,37 +152,6 @@ function ImportCard({ project }: { project: ProjectDetail }) {
           {start.isPending ? <Loader2 className="animate-spin" /> : <Download />}
           Import data
         </Button>
-      </CardContent>
-    </Card>
-  );
-}
-
-function ImportingPanel({ project }: { project: ProjectDetail }) {
-  const job = project.latest_job;
-  const total = job?.steps_total ?? 0;
-  const done = job?.steps_done ?? 0;
-  const percent = total > 0 ? Math.round((done / total) * 100) : 0;
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Loader2 className="size-4 animate-spin text-info" aria-hidden /> Importing data
-        </CardTitle>
-        <CardDescription>
-          {job?.state === "queued" ? "Waiting to start." : `Step ${Math.min(done + 1, total || 1)} of ${total || "?"}`}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="grid gap-3" role="status">
-        <Progress value={percent} aria-label="Import progress" />
-        <div className="flex justify-between gap-4 text-sm">
-          <span>{job?.step ?? "Preparing city data"}</span>
-          {total > 0 ? (
-            <span className="text-muted-foreground tabular-nums">
-              {done} / {total}
-            </span>
-          ) : null}
-        </div>
-        {job?.message ? <p className="text-muted-foreground text-sm">{job.message}</p> : null}
       </CardContent>
     </Card>
   );

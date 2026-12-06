@@ -1,0 +1,62 @@
+{
+ "project": "new_york",
+ "name": "New York",
+ "rule": "Make Room (plan/build.py), see twin_api.plan.city",
+ "inputs": {
+  "hazards": "53ed6351aa95eac5",
+  "cover": "cb5870ae4bf08b6c",
+  "check": "d13f33687cb14339"
+ },
+ "grid": {
+  "width": 301,
+  "height": 324,
+  "pixel_deg": 0.0008983152841195216,
+  "west": -74.09034968832577,
+  "north": 40.8904134178365,
+  "m_per_cell": [
+   75.76,
+   99.33
+  ]
+ },
+ "stats": {
+  "population": 7487050.9,
+  "residents_in_zones_lower": 1249616.9,
+  "residents_in_zones_upper": 1267865.1,
+  "residents_on_zone_cells": 1605319.9,
+  "source_cells": 17416,
+  "receiving_cells": 36224,
+  "room_up_to_cap": 6731598.2,
+  "moved": 1605319.9,
+  "not_housed": 0.0,
+  "mean_move_m": 1020.0,
+  "longest_move_m": 6661.4,
+  "density_cap_per_ha": 424.9,
+  "flows": 2382,
+  "residents_in_zones_after_plan_lower": 0.0,
+  "residents_on_zone_cells_after": 0.0,
+  "residents_out_of_zones_lower": 1249616.9,
+  "residents_in_zone_today_grid": {
+   "flood_river": 763487.9969771081,
+   "flood_coast": 136715.5516791184,
+   "liquefaction": 0.0,
+   "landslide": 484252.18100407143,
+   "wildfire": 17341.14764097672
+  },
+  "residents_in_zone_after_plan_grid": {
+   "flood_river": 0.0,
+   "flood_coast": 0.0,
+   "liquefaction": 0.0,
+   "landslide": 0.0,
+   "wildfire": 0.0
+  }
+ },
+ "focus": null,
+ "layers": {
+  "districts": 530,
+  "freed_land": 628
+ },
+ "limits": [
+  "Allocation on blocks of 5 x 5 cells; Valencia's plan allocates 100 m cells.",
+  "No partial-cell handling at the boundary and no read_sites receipts; counts are on the export grid."
+ ]
+}

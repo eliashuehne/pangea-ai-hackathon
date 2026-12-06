@@ -373,10 +373,10 @@ def test_air_quality_live_then_replay(tmp_path, fake_http):
 
 def test_registry_select():
     run, notes = select(ADAPTERS, {"air_quality", "buildings"})
-    assert [a.key for a in run] == ["osm", "open-meteo"]
+    assert [a.key for a in run] == ["osm", "osm-catalog", "open-meteo", "catastro", "pnoa"]
     assert notes == ["Open-Meteo CAMS air quality: PangeAI has air_quality"]
     run, notes = select(ADAPTERS, set())
-    assert [a.key for a in run] == ["osm", "open-meteo", "open-meteo-air"] and notes == []
+    assert [a.key for a in run] == ["osm", "osm-catalog", "open-meteo", "open-meteo-air", "catastro", "pnoa"] and notes == []
 
 
 def test_receipts_export_merges_source_receipts(tmp_path):

@@ -1,0 +1,560 @@
+{
+  "license": "CC0-1.0",
+  "source": "https://tevy.dev",
+  "models": [
+    {
+      "slug": "hatchback",
+      "title": "hatchback",
+      "version": 1,
+      "source": "https://tevy.dev/models/hatchback",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 2.03,
+        "y": 1.465,
+        "z": 4.099
+      },
+      "parts": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "steering_wheel"
+      ],
+      "animations": [],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 10512,
+          "bytes": 217424,
+          "sha256": "51816627382232b5d7f0582e2aaff6c5f63c482bd6c859e05022fa129ebdfce0"
+        },
+        {
+          "lod": 2,
+          "triangles": 4086,
+          "bytes": 77432,
+          "sha256": "a313acc6600f7b0085875695ee477c39bbf8fa78c9c2d5127759a5ffc3252600"
+        }
+      ]
+    },
+    {
+      "slug": "estate-car",
+      "title": "estate-car",
+      "version": 1,
+      "source": "https://tevy.dev/models/estate-car",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 2.08,
+        "y": 1.5,
+        "z": 4.7
+      },
+      "parts": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "steering_wheel"
+      ],
+      "animations": [],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 10330,
+          "bytes": 213348,
+          "sha256": "d6ed2916ac9b4cbeff9876a5d1f94401a21a9f37f096372ae88b505260fe3fb2"
+        },
+        {
+          "lod": 2,
+          "triangles": 3560,
+          "bytes": 71508,
+          "sha256": "dcbad162328214b8939061e020aaf3dac35b3100724e18e360155450b84514c2"
+        }
+      ]
+    },
+    {
+      "slug": "suv",
+      "title": "suv",
+      "version": 1,
+      "source": "https://tevy.dev/models/suv",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 2.14,
+        "y": 1.701,
+        "z": 4.65
+      },
+      "parts": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "steering_wheel"
+      ],
+      "animations": [],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 10902,
+          "bytes": 223020,
+          "sha256": "25b58b42925eb7b97cfdd6189b364573c6b951d35caed5ed925c7c02979ccbbc"
+        },
+        {
+          "lod": 2,
+          "triangles": 3581,
+          "bytes": 73424,
+          "sha256": "58e1dd78021bd9d10c21980ae447b686d8a79cf9b01a0735bac79a8354b395e4"
+        }
+      ]
+    },
+    {
+      "slug": "family-sedan",
+      "title": "family-sedan",
+      "version": 1,
+      "source": "https://tevy.dev/models/family-sedan",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 2.1,
+        "y": 1.445,
+        "z": 4.906
+      },
+      "parts": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "steer_FL",
+        "steer_FR",
+        "steering_wheel",
+        "door_FL",
+        "door_FR",
+        "door_RL",
+        "door_RR",
+        "bonnet",
+        "boot"
+      ],
+      "animations": [],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 60300,
+          "bytes": 1006584,
+          "sha256": "888340c9d14c2076639f40a339c4fe10913bd6afa5897538cdb6f6d58c314681"
+        },
+        {
+          "lod": 2,
+          "triangles": 5632,
+          "bytes": 122748,
+          "sha256": "5bc150a22f9363ab1551c773282bd5da286cad2534304e2b24f12fbbca1e9d38"
+        }
+      ]
+    },
+    {
+      "slug": "city-taxi",
+      "title": "city-taxi",
+      "version": 1,
+      "source": "https://tevy.dev/models/city-taxi",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 1.747,
+        "y": 1.725,
+        "z": 4.7
+      },
+      "parts": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "steer_FL",
+        "steer_FR",
+        "steering_wheel",
+        "door_FL",
+        "door_FR",
+        "door_RL",
+        "door_RR"
+      ],
+      "animations": [],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 13850,
+          "bytes": 292812,
+          "sha256": "b660abd59a7648947f9836695ca18be601d18bb2c74e199c2b74aed4174d9f2c"
+        },
+        {
+          "lod": 2,
+          "triangles": 4215,
+          "bytes": 113492,
+          "sha256": "468fd8c6b6c7356345f7db2f25f04cf06e9cfa2e8ab715c7f4d1d0ef416f8d39"
+        }
+      ]
+    },
+    {
+      "slug": "delivery-van",
+      "title": "delivery-van",
+      "version": 1,
+      "source": "https://tevy.dev/models/delivery-van",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 2.455,
+        "y": 2.55,
+        "z": 5.948
+      },
+      "parts": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "steering_wheel"
+      ],
+      "animations": [],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 12034,
+          "bytes": 196028,
+          "sha256": "5629d3762a3c91f007bcc592ee362e1ec77788714777a59449748aa0e73327b0"
+        },
+        {
+          "lod": 2,
+          "triangles": 3253,
+          "bytes": 66908,
+          "sha256": "4c6d165e7ed863c8aabba89af2b8e38ac4ec9f0529e4ee0c362161e6bc6c7d79"
+        }
+      ]
+    },
+    {
+      "slug": "police-car",
+      "title": "police-car",
+      "version": 1,
+      "source": "https://tevy.dev/models/police-car",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 2.13,
+        "y": 1.599,
+        "z": 5.224
+      },
+      "parts": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "steer_FL",
+        "steer_FR",
+        "steering_wheel",
+        "door_FL",
+        "door_FR",
+        "door_RL",
+        "door_RR",
+        "bonnet",
+        "boot"
+      ],
+      "animations": [],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 15444,
+          "bytes": 334672,
+          "sha256": "7ce4ff0759908a1eb8a6b26121c5e90e2070aa280e404c56eb7d99a23314a833"
+        },
+        {
+          "lod": 2,
+          "triangles": 5517,
+          "bytes": 138564,
+          "sha256": "0721bf7d0869159d2014742b8df077b2c096a36fec8dbea57b0ea6e01138c3cb"
+        }
+      ]
+    },
+    {
+      "slug": "pickup-truck",
+      "title": "pickup-truck",
+      "version": 1,
+      "source": "https://tevy.dev/models/pickup-truck",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 2.21,
+        "y": 1.82,
+        "z": 5.3
+      },
+      "parts": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "tailgate",
+        "steering_wheel"
+      ],
+      "animations": [],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 11702,
+          "bytes": 335284,
+          "sha256": "d3d4a6692263e82a3a05beb10bde995849a488d8e14502a033567c493d912fb5"
+        },
+        {
+          "lod": 2,
+          "triangles": 3903,
+          "bytes": 110628,
+          "sha256": "e7d540525cd730d5f92bd01298277823ae4e67a54cdaf2dffe7597649dc05fe0"
+        }
+      ]
+    },
+    {
+      "slug": "city-bus",
+      "title": "city-bus",
+      "version": 1,
+      "source": "https://tevy.dev/models/city-bus",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 2.893,
+        "y": 3.104,
+        "z": 12.4
+      },
+      "parts": [
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR",
+        "steering_wheel"
+      ],
+      "animations": [],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 11435,
+          "bytes": 251012,
+          "sha256": "b77c1ef7774139f916c35126565b2e91e8d99553b0090bdf01079bf9ed844bae"
+        },
+        {
+          "lod": 2,
+          "triangles": 4036,
+          "bytes": 95636,
+          "sha256": "39a41f717064f7f98f7d06572ccde86bd83e349373057e88b8c80968690a827a"
+        }
+      ]
+    },
+    {
+      "slug": "casual-walker",
+      "title": "casual-walker",
+      "version": 1,
+      "source": "https://tevy.dev/models/casual-walker",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 1.367,
+        "y": 1.788,
+        "z": 0.38
+      },
+      "parts": [],
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 5.033
+        },
+        {
+          "name": "look_around",
+          "duration": 5.033
+        },
+        {
+          "name": "walk",
+          "duration": 1.033
+        },
+        {
+          "name": "wave",
+          "duration": 3.633
+        }
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 8999,
+          "bytes": 671280,
+          "sha256": "ed578eebe688843f684391719158a08bf454665fd63f16df6b4745a57cffda9f"
+        },
+        {
+          "lod": 2,
+          "triangles": 1799,
+          "bytes": 250212,
+          "sha256": "9ae23cac191eb57ca75750b9af94afb0c909ab257b6868843a4de6cf16004734"
+        }
+      ]
+    },
+    {
+      "slug": "dog-walker",
+      "title": "dog-walker",
+      "version": 1,
+      "source": "https://tevy.dev/models/dog-walker",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 1.34,
+        "y": 1.754,
+        "z": 0.38
+      },
+      "parts": [],
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 5.033
+        },
+        {
+          "name": "look_around",
+          "duration": 5.033
+        },
+        {
+          "name": "walk",
+          "duration": 1.033
+        },
+        {
+          "name": "wave",
+          "duration": 3.633
+        }
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 8999,
+          "bytes": 600648,
+          "sha256": "a5408cf77434f9a74b112bc4924f07e1f86191edfac7f11eb4bb29b7d28b0ef4"
+        },
+        {
+          "lod": 2,
+          "triangles": 1800,
+          "bytes": 244032,
+          "sha256": "c150adc9c8d1add29795c8f27d5df67e188cf36e90f7c2631e40d850bf0fd82b"
+        }
+      ]
+    },
+    {
+      "slug": "hiker",
+      "title": "hiker",
+      "version": 1,
+      "source": "https://tevy.dev/models/hiker",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 1.249,
+        "y": 1.702,
+        "z": 0.568
+      },
+      "parts": [],
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 5.033
+        },
+        {
+          "name": "look_around",
+          "duration": 5.033
+        },
+        {
+          "name": "walk",
+          "duration": 1.033
+        },
+        {
+          "name": "wave",
+          "duration": 3.633
+        }
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 8999,
+          "bytes": 614708,
+          "sha256": "bbf5f07bf23991a967cd29ef6c692d852047f1fc0d6860f689108e8e485b2f6e"
+        },
+        {
+          "lod": 2,
+          "triangles": 1800,
+          "bytes": 251732,
+          "sha256": "faafc8e6a6bb577cf2f945334ce9b8e863d31eac44841fbf046f5ae7e3f33406"
+        }
+      ]
+    },
+    {
+      "slug": "cyclist",
+      "title": "cyclist",
+      "version": 1,
+      "source": "https://tevy.dev/models/cyclist",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 1.233,
+        "y": 1.688,
+        "z": 0.366
+      },
+      "parts": [],
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 5.033
+        },
+        {
+          "name": "look_around",
+          "duration": 5.033
+        },
+        {
+          "name": "walk",
+          "duration": 1.033
+        },
+        {
+          "name": "wave",
+          "duration": 3.633
+        }
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 9000,
+          "bytes": 591668,
+          "sha256": "004d368ae5c3933b77eb159f338b1023cac50eebdffc0f94ef449b940c00b3bb"
+        },
+        {
+          "lod": 2,
+          "triangles": 1799,
+          "bytes": 243888,
+          "sha256": "41f5451687bb1b4f6f3d7b8e92b99343de134a6f9c2f9e650a4ee60ae7ae563d"
+        }
+      ]
+    },
+    {
+      "slug": "road-worker",
+      "title": "road-worker",
+      "version": 1,
+      "source": "https://tevy.dev/models/road-worker",
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 1.411,
+        "y": 1.839,
+        "z": 0.396
+      },
+      "parts": [],
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 5.033
+        },
+        {
+          "name": "look_around",
+          "duration": 5.033
+        },
+        {
+          "name": "walk",
+          "duration": 1.033
+        },
+        {
+          "name": "wave",
+          "duration": 3.633
+        }
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "triangles": 8999,
+          "bytes": 628044,
+          "sha256": "a7b66ac6b58404ad4d076b25dd77412191ef2462c6f5f06e72eb9cd854d4d17b"
+        },
+        {
+          "lod": 2,
+          "triangles": 1799,
+          "bytes": 253596,
+          "sha256": "6da3901a1d681887465874c153d32b5c01b0107bf9b5fb88ea61977c87e5d3ab"
+        }
+      ]
+    }
+  ]
+}

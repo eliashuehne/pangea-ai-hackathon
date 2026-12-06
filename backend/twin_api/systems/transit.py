@@ -60,7 +60,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from ..paths import REPO_ROOT as ROOT
-from ..grid import COMPARED, num, read_grid
+from ..calllog import call_ids
+from ..grid import COMPARED, Grid, num
 
 SCRIPT = "backend/twin_api/systems/transit.py"
 COMMAND = "cd backend && uv run python -m twin_api.systems.transit"
@@ -90,10 +91,11 @@ OUT = {
     "doc": "systems/transit.md",
 }
 
-# Shared with the network check so both build the same network.
-# TODO: the network-building steps below still mirror twin_api.network.main;
-# move them into one function there and call it from both.
-from ..network import BRIDGE_MAX_M, CUT_SHARE, M_LAT, M_LON, STEP_M, WALK_CLASSES  # noqa: E402
+# The road network is built by the same functions as the network check.
+from ..network import (  # noqa: E402
+    CUT_SHARE, M_LAT, M_LON, STEP_M, WALK_CLASSES, UnionFind, connect, is_cut, metres, node_near,
+    sample_road, zone_max,
+)
 
 BIN_ROWS, BIN_COLS = 4, 5   # demand bins in 100 m grid cells
 RADIUS_M = 400.0            # team proposal (Briefing-Peter, Aufgabe 3)
@@ -120,46 +122,6 @@ DOC_END = "<!-- END GENERATED -->"
 
 
 # ---------------------------------------------------------------- helpers
-
-class Grid:
-    def __init__(self, path: Path):
-        self.names, self.bands, m = read_grid(str(path))
-        self.col = {n: i for i, n in enumerate(self.names)}
-        self.w, self.h = m["width"], m["height"]
-        self.px, self.west, self.north = m["pixel_deg"], m["west"], m["north"]
-
-    def cell(self, lon, lat):
-        """Same rounding as cell_of in network_check.py."""
-        x, y = int((lon - self.west) / self.px), int((self.north - lat) / self.px)
-        return y * self.w + x if 0 <= x < self.w and 0 <= y < self.h else None
-
-    def band(self, name):
-        return self.bands[self.col[name]]
-
-
-class UnionFind:
-    def __init__(self):
-        self.parent = {}
-
-    def find(self, a):
-        p = self.parent.setdefault(a, a)
-        while p != self.parent[p]:
-            self.parent[p] = self.parent[self.parent[p]]
-            p = self.parent[p]
-        self.parent[a] = p
-        return p
-
-    def union(self, a, b):
-        ra, rb = self.find(a), self.find(b)
-        if ra != rb:
-            self.parent[rb] = ra
-
-
-def metres(lon1, lat1, lon2, lat2):
-    dx = (lon2 - lon1) * M_LON * math.cos(math.radians(lat1))
-    dy = (lat2 - lat1) * M_LAT
-    return math.hypot(dx, dy)
-
 
 def largest_remainder(values: dict, total: int) -> dict:
     floors = {k: math.floor(v) for k, v in values.items()}
@@ -323,8 +285,8 @@ def main(argv) -> int:
     assert (grp.w, grp.h, grp.px, grp.west, grp.north) == (g.w, g.h, g.px, g.west, g.north)
     n = g.w * g.h
     pop = g.band("population")
-    present = [h for h in COMPARED if h in g.col]
-    zone = [max(num(g.bands[g.col[h]][i]) for h in present) for i in range(n)]
+    present = [h for h in COMPARED if h in g.bands]
+    zone = zone_max(g, present)
     inside = [not math.isnan(v) for v in pop]
     water = g.band("wildfire:water")
     haz100 = {"liquefaction": g.band("liquefaction:in_zone"),
@@ -345,30 +307,10 @@ def main(argv) -> int:
         coords = f["geometry"]["coordinates"]
         props = f.get("properties") or {}
         cls = props.get("class")
-        cells, len_half = set(), 0.0
-        haz_m = Counter()
-        for (lon1, lat1, *_), (lon2, lat2, *_) in zip(coords, coords[1:]):
-            dist = metres(lon1, lat1, lon2, lat2)
-            steps = max(1, math.ceil(dist / STEP_M))
-            for k in range(steps + 1):
-                c = g.cell(lon1 + (lon2 - lon1) * k / steps, lat1 + (lat2 - lat1) * k / steps)
-                if c is not None:
-                    cells.add(c)
-                    if k < steps:
-                        len_half += dist / steps if zone[c] >= CUT_SHARE else 0.0
-                        for h, b in cut_band.items():
-                            if num(b[c]) >= CUT_SHARE:
-                                haz_m[h] += dist / steps
-        ends = [g.cell(*coords[0][:2]), g.cell(*coords[-1][:2])]
-        end_zone = max((zone[c] for c in ends if c is not None), default=0.0)
-        keys = [(round(lon, 7), round(lat, 7)) for lon, lat, *_ in coords]
-        zmax = max((zone[c] for c in cells), default=0.0)
-        walk = cls in WALK_CLASSES
-        hit = zmax >= CUT_SHARE
-        if hit:
-            hit = end_zone >= CUT_SHARE or len_half > BRIDGE_MAX_M
-        segs.append({"cls": cls, "name": props.get("name"), "keys": keys, "coords": coords,
-                     "cells": cells, "walk": walk, "cut": hit, "haz_m": haz_m})
+        seg = sample_road(coords, g.cell_trunc, zone, cut_band)
+        segs.append({"cls": cls, "name": props.get("name"), "keys": seg["keys"], "coords": coords,
+                     "cells": seg["cells"], "walk": cls in WALK_CLASSES,
+                     "cut": is_cut(seg, CUT_SHARE, "bridge"), "haz_m": seg["band_m"]})
 
     def on_edge(i):
         y, x = divmod(i, g.w)
@@ -379,16 +321,9 @@ def main(argv) -> int:
                     return True
         return False
 
-    uf, cell_node, kept_keys = UnionFind(), {}, set()
-    for s in segs:
-        if s["walk"] or s["cut"]:
-            continue
-        keys = s["keys"]
-        for k in keys[1:]:
-            uf.union(keys[0], k)
-        kept_keys.update(keys)
-        for c in s["cells"]:
-            cell_node.setdefault(c, keys[0])
+    kept = [s for s in segs if not (s["walk"] or s["cut"])]
+    uf, cell_node = connect(kept)
+    kept_keys = {k for s in kept for k in s["keys"]}
 
     edge_roots = set()
     for s in segs:
@@ -400,14 +335,7 @@ def main(argv) -> int:
     def cell_root(i):
         if i in cell_root_cache:
             return cell_root_cache[i]
-        node = cell_node.get(i)
-        if node is None:
-            y, x = divmod(i, g.w)
-            for dy in (-1, 0, 1):
-                for dx in (-1, 0, 1):
-                    j = (y + dy) * g.w + (x + dx)
-                    if node is None and 0 <= y + dy < g.h and 0 <= x + dx < g.w:
-                        node = cell_node.get(j)
+        node = node_near(cell_node, i, g.w, g.h)
         r = uf.find(node) if node is not None else None
         cell_root_cache[i] = r
         return r
@@ -458,10 +386,7 @@ def main(argv) -> int:
     # ---- 1. plan samples and demand points
     plan = json.load(open(plan_path, encoding="utf-8"))
     plan_meta = plan.get("plan") or {}
-    logged = set()
-    for line in open(ROOT / "data/calllog.jsonl", encoding="utf-8"):
-        if line.strip():
-            logged.add(json.loads(line).get("call_id"))
+    logged = call_ids()
     plan_sources = plan_meta.get("sources", {})
     plan_info = {
         "file": str(plan_path.relative_to(ROOT)) if plan_path.is_absolute() and ROOT in plan_path.parents else str(plan_path),
@@ -503,7 +428,7 @@ def main(argv) -> int:
     plan_comp = defaultdict(float)
     sample_comp = []
     for lon, lat, r, did in plan_samples:
-        c = g.cell(lon, lat)
+        c = g.cell_trunc(lon, lat)
         sample_comp.append(lab(cell_root(c) if c is not None else None))
         plan_comp[sample_comp[-1]] += r
     # one point per bin and road part, so each point belongs to exactly one part
@@ -560,7 +485,7 @@ def main(argv) -> int:
             t = (k + 0.5) / steps
             lon, lat = lon1 + (lon2 - lon1) * t, lat1 + (lat2 - lat1) * t
             d = dist / steps
-            c, c50 = g.cell(lon, lat), g50.cell(lon, lat)
+            c, c50 = g.cell_trunc(lon, lat), g50.cell_trunc(lon, lat)
             hz = {}
             if c50 is not None:
                 hz["flood_river"] = num(river50[c50]) > 0
@@ -657,7 +582,7 @@ def main(argv) -> int:
     rail_adj, rail_edges = build_graph(rail_feats)
 
     def rail_comp(k):
-        c = g.cell(k[0], k[1])
+        c = g.cell_trunc(k[0], k[1])
         if c is None or not inside[c]:
             return "blocked"
         if zone[c] >= CUT_SHARE:
@@ -1031,6 +956,14 @@ def build_numbers(cov, crossings, points, plan_info, radius):
         "Demand points that the transit script hands to the network model, one per bin of about 400 m and road part.",
         plan_cids + [CALL["roads"]], [plan_file, FILES["roads"]],
         f"bins of {BIN_ROWS} x {BIN_COLS} cells of the 100 m grid, split by road part, holding plan residents")
+    for subject, features in (("demand_points", points), ("crossings", crossings)):
+        checked = [f["properties"] for f in features if f["properties"].get("receipt")]
+        if checked:
+            receipt_ids = [props["receipt"] for props in checked]
+            add(subject, "verified_count", sum(props["verified"] for props in checked), "count",
+                f"Transit {subject.replace('_', ' ')} whose toolkit receipt passes the verification checks.",
+                xc + receipt_ids, [plan_file, "systems/receipts.json", "data/calllog.jsonl"] + x_inputs,
+                "count sites with a passing read_sites receipt for the current geometry")
     ref = net["reference_reproduced"]
     add("today_north", "residents", ref["north_or_largest"], "residents",
         "Residents on safe cells today in the north half of the road network once segments in counted zones are cut.",

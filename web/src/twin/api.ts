@@ -43,7 +43,7 @@ export interface GridJson {
   height: number;
   extent: [number, number, number, number];
   unit: string;
-  encoding: { scale?: number; classes?: string[] };
+  encoding: { scale?: number; offset?: number; classes?: string[] };
   receipt_ids: string[];
   note: string;
   data: string;
@@ -85,7 +85,14 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   return (await response.json()) as T;
 }
 
-const base = (project: string) => `/api/v1/projects/${encodeURIComponent(project)}`;
+export function twinDataPath(project: string): string {
+  const path = `/api/v1/projects/${encodeURIComponent(project)}`;
+  const revision = typeof window === "undefined" ? null :
+    new URLSearchParams(window.location.search).get("save_city_baseline");
+  return revision && /^[1-9]\d*$/.test(revision) ? `${path}/save-city/baseline/${revision}` : path;
+}
+
+const base = twinDataPath;
 
 export const getCityMeta = (p: string, s?: AbortSignal) => getJson<CityMeta>(`${base(p)}/city/meta`, s);
 export const getBuildings = (p: string, s?: AbortSignal) =>

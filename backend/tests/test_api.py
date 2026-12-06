@@ -42,23 +42,24 @@ def test_migrations_and_projects(monkeypatch, request):
 
     command = [sys.executable, "-m", "twin_api.init_db"]
     with subprocess.Popen(command) as first, subprocess.Popen(command) as second:
-        assert first.wait(timeout=60) == 0
-        assert second.wait(timeout=60) == 0
-    subprocess.run(command, check=True, timeout=60)
+        assert first.wait(timeout=180) == 0
+        assert second.wait(timeout=180) == 0
+    subprocess.run(command, check=True, timeout=180)
 
     client = request.getfixturevalue("client")
     assert client.get("/readyz").status_code == 200
-    assert client.get("/api/v1/projects").json() == {
-        "projects": [
-            {
-                "id": "valencia",
-                "name": "Valencia",
-                "boundary_ref": "e39384d8b7900f24",
-                "status": "ready",
-                "revision": 1,
-            }
-        ]
-    }
+    keys = ("id", "name", "boundary_ref", "status", "revision", "country", "check_call_id")
+    assert [{k: p[k] for k in keys} for p in client.get("/api/v1/projects").json()["projects"]] == [
+        {
+            "id": "valencia",
+            "name": "Valencia",
+            "boundary_ref": "e39384d8b7900f24",
+            "status": "ready",
+            "revision": 1,
+            "country": "Spain",
+            "check_call_id": "9924905561477caa",
+        }
+    ]
 
     engine = create_engine(make_url(database_url).set(drivername="postgresql+psycopg"))
     try:

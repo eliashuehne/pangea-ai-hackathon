@@ -52,7 +52,9 @@ def test_fixture_source_is_ready_without_a_database(fixture_client):
 def test_fixture_source_lists_projects(fixture_client):
     assert fixture_client.get("/api/v1/projects").json() == {
         "projects": [{"id": "valencia", "name": "Valencia", "boundary_ref": "b",
-                      "status": "ready", "revision": None}]
+                      "status": "ready", "revision": None, "country": None, "residents": None,
+                      "hazards_passing": None, "hazards_minimum": None, "check_call_id": None,
+                      "message": None, "updated_at": None, "job": None, "thumbnail": None}]
     }
 
 
@@ -82,12 +84,14 @@ def test_repo_fixture_manifest_is_valid():
     from twin_api.sources import REPO_ROOT, FixtureSource
 
     source = FixtureSource(REPO_ROOT)
-    assert [p.id for p in source.list_projects()] == ["valencia"]
-    manifest = source._projects["valencia"]["layers"]
-    for layer in source.list_layers("valencia"):
-        if layer.key.startswith("plan."):
-            assert layer.available, layer.key
-        assert layer.receipt_ids or manifest[layer.key].get("receipts_per_feature"), layer.key
+    ids = [p.id for p in source.list_projects()]
+    assert "valencia" in ids
+    for project in ids:
+        manifest = source._projects[project]["layers"]
+        for layer in source.list_layers(project):
+            if layer.key.startswith("plan."):
+                assert layer.available, (project, layer.key)
+            assert layer.receipt_ids or manifest[layer.key].get("receipts_per_feature"), (project, layer.key)
 
 
 def test_layer_list_contract_example_matches_the_model():
