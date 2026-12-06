@@ -441,7 +441,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   // it the proposal and the worst cases fall back to the generated city.
   const worldKind: WorldKind = ionToken ? view.model : "generated";
   const elevation = useMemo(() => elevationSampler(data.grids?.elevation), [data.grids]);
-  const overlaysOn = scenario === "proposal" || Object.values(hazards).some(Boolean);
+  const overlaysOn = scenario === "proposal" || Object.values(hazards).some(Boolean) || !!switches.heat;
   const activeKind: WorldKind = worldKind === "photoreal" && (elevation || !overlaysOn) ? "photoreal" : "generated";
   const world = useMemo<World>(
     () => (activeKind === "photoreal" ? { kind: "photoreal", terrain: true, surfaceY: elevation ?? (() => 0) } : FLAT_WORLD),
@@ -648,6 +648,13 @@ export function Twin({ project, name }: { project: string; name: string }) {
               ) : null}
             </div>
           ))}
+          <div className={cn("rounded-lg border border-transparent p-3 transition-colors", switches.heat ? "border-border bg-accent" : "bg-muted/60")}>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="hz-heat" className="font-semibold">Extreme heat</Label>
+              <Switch id="hz-heat" aria-label="Extreme heat" disabled={!data.grids?.cover} checked={!!switches.heat} onCheckedChange={(c) => twin.set({ on: { heat: c } })} />
+            </div>
+            <p className="text-muted-foreground mt-1 text-xs">Applies to the whole city. The twin tints the area of the land cover grid.</p>
+          </div>
         </section>
         <Separator />
         <section className="grid gap-2">

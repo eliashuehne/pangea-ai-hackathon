@@ -4,7 +4,7 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 245,
+  "lines": 247,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
@@ -12,11 +12,11 @@
    "export_grid": 22,
    "export_features": 32,
    "read_sites": 103,
-   "save_shapes": 27,
+   "save_shapes": 29,
    "find_scenes": 8
   },
   "status": {
-   "finished": 211,
+   "finished": 213,
    "error": 6,
    "call_again": 28
   },
@@ -525,6 +525,22 @@
     "FP-S3"
    ],
    "append_to": null
+  },
+  "3780f584c2950061": {
+   "save_shapes_call": "2ac47478dbdf2332",
+   "feature_count": 1,
+   "first_ids": [
+    "FREED-01"
+   ],
+   "append_to": null
+  },
+  "c3bbdb3ddb75b8ea": {
+   "save_shapes_call": "66a281634367abe0",
+   "feature_count": 2,
+   "first_ids": [
+    "FREED-02"
+   ],
+   "append_to": "3780f584c2950061"
   }
  },
  "refs": {
@@ -1131,8 +1147,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2975047,
-   "sha256": "eb0697b48d04ec59d2665ec12ffb65e12903b58429c869b0079299ea94cdca1c",
+   "bytes": 3023581,
+   "sha256": "38e48af0b4ee26ad830abc9d3114842d6b4d09e1ac7030851890e33e874c6933",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1142,7 +1158,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 245
+    "lines": 247
    }
   },
   {
@@ -1495,8 +1511,8 @@
   },
   {
    "path": "data/impact/README.md",
-   "bytes": 13132,
-   "sha256": "a68763996678369e671a586e5d388573ae00b3226377aa47402d2fd4e866865e",
+   "bytes": 16710,
+   "sha256": "827ceff9634c6b042c0a108835cc9bafc69a0d4c26e31e7515afa3299cbcaa96",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -1514,6 +1530,67 @@
     "keys": [
      "schema",
      "assumptions"
+    ]
+   }
+  },
+  {
+   "path": "data/impact/scenario_results.json",
+   "bytes": 228519,
+   "sha256": "01d34f9ce394a921938d9a082d257a2ef6a3817b60cd82272ea5e8eb44158d72",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "provenance": {
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9924905561477caa",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
+     "e53002a64899f76c",
+     "e54371a0c1e50938",
+     "f918acca8b8e9845"
+    ]
+   },
+   "content": {
+    "keys": [
+     "schema",
+     "project_id",
+     "command",
+     "script",
+     "scenarios_file",
+     "inputs",
+     "call_ids",
+     "note",
+     "scenarios"
+    ]
+   }
+  },
+  {
+   "path": "data/impact/scenarios.json",
+   "bytes": 2594,
+   "sha256": "e1a578e0e9265f8a01acdb972fc9fe5bc15063d7b2206d87c5931c1fdf5cd34c",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "project_id",
+     "note",
+     "examples",
+     "scenarios"
     ]
    }
   },
@@ -1568,8 +1645,8 @@
   },
   {
    "path": "data/numbers.d/README.md",
-   "bytes": 6965,
-   "sha256": "86bbaccf37316ccc10ce43f251fac2f72d7b72296172c60e4faf61474104f29b",
+   "bytes": 7106,
+   "sha256": "7c52148900c6cdb6abbedb8ee6d534ac8af3e78d6136ab5283a18e8e051c039c",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -1707,6 +1784,21 @@
    "path": "data/numbers.d/growth.json",
    "bytes": 41422,
    "sha256": "4d2aa1f99f959e06e12ec4ac70b99742eb54dc06d650555f620bb6410b4b4f56",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/impact.json",
+   "bytes": 856481,
+   "sha256": "849f8dcfca441a41700c3d939790b953359e722cc239131040e99f85fcb9b355",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1904,8 +1996,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 2317784,
-   "sha256": "e60fc2a2b722db26cd1d09f68458179fa294fb026d65a1ba22fd49033f72314a",
+   "bytes": 3202528,
+   "sha256": "a82d8f690a497f2694f2e2792f29448bbc7e9750d2abde675ec8c8104cc81cae",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -4642,6 +4734,8 @@
    "data/city/valencia/ortho/oldtown.jpg",
    "data/city/valencia/roads.json",
    "data/city/valencia/trees.json",
+   "data/impact/scenario_results.json",
+   "data/impact/scenarios.json",
    "plan/capacity.json",
    "plan/green_access_gaps.geojson",
    "plan/long_moves.json",
