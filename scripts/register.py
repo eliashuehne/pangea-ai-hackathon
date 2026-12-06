@@ -659,6 +659,29 @@ def cmd_check(ns) -> int:
         elif not ids[tid]["verified"]:
             warnings.append(f"{where} shows {tid}, which is not verified")
 
+    # call log: one entry per call id, every downloaded file still on disk
+    log_lines, seen, versions = 0, {}, {}
+    if LOG.exists():
+        with open(LOG, encoding="utf-8") as fh:
+            for n, line in enumerate(fh, 1):
+                if not line.strip():
+                    continue
+                log_lines += 1
+                entry = json.loads(line)
+                cid = entry.get("call_id")
+                if cid:
+                    if cid in seen:
+                        warnings.append(f"data/calllog.jsonl line {n}: call {cid} also on line {seen[cid]}")
+                    seen.setdefault(cid, n)
+                    versions[entry.get("data_version")] = versions.get(entry.get("data_version"), 0) + 1
+                for f in entry.get("files") or []:
+                    if f.get("path") and not (ROOT / f["path"]).exists():
+                        warnings.append(f"data/calllog.jsonl line {n}: file {f['path']} is missing")
+                    elif not f.get("path"):
+                        warnings.append(f"data/calllog.jsonl line {n}: a download of call {cid} failed")
+    print(f"call log: {log_lines} entries, {len(seen)} with a call id, data versions "
+          + ", ".join(f"{v} ({c})" for v, c in sorted(versions.items(), key=lambda x: str(x[0]))))
+
     for w in warnings:
         print("warning:", w)
     for err in errors:

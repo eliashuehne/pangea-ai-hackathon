@@ -2,9 +2,9 @@
 
 Submission of team Elias Hühne, Peter Rohlfs and Johannes Schwab to PangeAI's challenge "Utopia vs the Earth" at the TUM.ai Summit hackathon in San Francisco, December 2026. Brief: https://show.pangeai.com/hackathon-brief/_v6-d8eb67d3/
 
-The city is Valencia, Spain: boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary (`check_city`, call `9924905561477caa`). The plan moves every resident out of the counted hazard zones into safe parts of the same city that are already built on, keeps the population of the city unchanged, turns the cleared land green and lays out a street network that avoids the zones.
+The city is Valencia, Spain: boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary (`check_city`, call `9924905561477caa`). The plan moves every resident out of the counted hazard zones into safe parts of the same city that are already built on. The population of the city stays the same. The cleared land becomes green land, and a street network on today's streets avoids the zones.
 
-Status of this draft: the city today, the boundary, the call log and the number register are complete. The housing plan, the street network, the systems, the twin and the film are marked as open below until their numbers have receipts.
+Status of this draft: the city today, the boundary, the call log and the number register are in place. The housing plan, the street network, the systems, the twin and the film are still open and marked as open below.
 
 ## Contents
 
@@ -24,7 +24,7 @@ Status of this draft: the city today, the boundary, the call log and the number 
 
 ## Today and with the plan
 
-Residents and built area in each counted zone. The today columns are check_city's numbers for the worst cases of the brief (call `9924905561477caa`). The plan columns stay open until every residential polygon of the plan has a `read_sites` receipt. Heat counts the whole city as one zone, so check_city does not compare it, and it is not in the table.
+The table gives the residents and the built area in each counted zone. The today columns are check_city's numbers for the worst cases of the brief (call `9924905561477caa`). For the plan, the residents in a zone are the declared residents of each housing polygon times the polygon's share in the zone, summed over all polygons; `read_sites` returns both for every polygon, and the built area is counted the same way. The plan columns stay open until every housing polygon of the plan has a `read_sites` receipt. Heat counts the whole city as one zone, so check_city does not compare it, and it is not in the table.
 
 <!-- numbers:table:begin -->
 | Hazard (worst case of the brief) | Residents in the zone today | Residents in the zone with the plan | Built area in the zone today (m²) | Built area in the zone with the plan (m²) |
@@ -38,14 +38,14 @@ Residents and built area in each counted zone. The today columns are check_city'
 
 The table is written by `python3 -I scripts/register.py readme` from the register.
 
-Between 110,419 and 111,526 residents live in at least one counted zone today, about 111,000 (`scripts/grid_stats.py` on the 100 m grid of call `6b9539797ece4388`; the two bounds differ because zones overlap within a cell). The city has 18,329,360 m² of built surface.
+Between 110,419 and 111,526 residents live in at least one counted zone today, about 111,000 (`scripts/grid_stats.py` on the 100 m grid of call `6b9539797ece4388`; the two bounds differ because zones overlap within a cell). The city has 18,329,360 m² of built surface on the same grid.
 
 ## The city today
 
 - The old bed of the Turia lies in the river flood zone. Beside the Ciutat de les Arts i les Ciències the 1-in-500-year flood stands 3.01 m deep (`read_sites`, call `ef05635ff47b6ea2`).
-- If every street that runs mostly through a counted zone is closed, today's street network splits along the old riverbed. The larger part, north of the riverbed, holds 355,624 of the 696,433 residents on safe cells (51 %); the second part, south of it, holds 312,692 (45 %). Short crossings are kept as bridges and footpaths are left out (`scripts/network_check.py`).
+- If every street segment that passes through a 100 m cell lying mostly inside a counted zone is closed, today's street network splits along the old riverbed. The larger part, north of the riverbed, holds 355,624 of the 696,433 residents on safe cells (51 %); the second part, south of it, holds 312,692 (45 %). Segments that cross a zone over a short distance with both ends outside it are kept as bridges, and footpaths are left out (`scripts/network_check.py`).
 - Built cells outside every counted zone hold 145 residents per hectare today. If all residents of the city lived on them, it would be 179 per hectare (`scripts/network_check.py`).
-- Green land today: 6,283 ha, with 29,228 t of carbon in biomass (`check_city`, call `9924905561477caa`).
+- Today the city has 6,283 ha of green land, and its biomass holds 29,228 t of carbon (`check_city`, call `9924905561477caa`).
 
 ## Housing plan (open)
 
@@ -94,7 +94,7 @@ The one-minute film is recorded in the twin and follows here as a link or as a z
 
 - **River flood and the Turia diversion.** The river flood layer is a global model with 90 m cells (JRC global river flood hazard, baseline 1979 to 2016). It puts the old Turia bed in the zone, 3.01 m deep beside the Ciutat de les Arts i les Ciències. After the flood of October 1957 the river was moved to a new channel south of the city (Plan Sur); the old bed is now the Turia Gardens. [Wikipedia, 1957 Valencia flood](https://en.wikipedia.org/wiki/1957_Valencia_flood) gives 1964 to 1973 for the works, [Wikipedia, Turia](https://en.wikipedia.org/wiki/Turia_(river)) gives 1969 for the completion. Our assumption: the global model does not include the diversion. We keep the toolkit's zone, because the judging counts with it.
 - **Heat and cooling demand.** `hot_days` and `cooling_degree_days` (2041 to 2060, SSP5-8.5) have cells of 27.8 km, so Valencia lies in only a few cells. check_city treats heat as a city-wide zone and does not compare it. The street-level heat layer `street_heat` is not available yet in the toolkit.
-- **Coastal flood without defences.** The coastal zone uses a flood level of 1.52 m: the sea level of 2100 (1.09 m) plus the 1-in-1000-year storm tide (0.43 m). The layer notes say that defences are not modelled. Its elevation model has 30 m cells.
+- **Coastal flood without defences.** The coastal zone uses a flood level of 1.52 m: the sea-level rise by 2100 (1.09 m, SSP5-8.5, 83rd percentile) plus the 1-in-1000-year storm tide (0.43 m). The layer notes say that defences are not modelled. Its elevation model has 30 m cells.
 - **Soil carbon.** The layer `soil_carbon` is not available yet; check_city returns no value for soil carbon. Green land and carbon in biomass are available.
 - **Building heights.** The toolkit notes that building heights in its footprint data are sparse outside the US. The building height grid with 100 m cells (GHSL 2018, mean per cell) is the other source of heights.
 - **Liquefaction and landslide.** Both maps have cells of 1 km. check_city has no liquefaction data for 2.61 % of Valencia's residents.
