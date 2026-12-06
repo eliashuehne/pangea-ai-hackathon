@@ -126,6 +126,7 @@ export function createSurface(root, host) {
   }
 
   const click = (e) => {
+    if (e.target.closest("[data-proposal-evidence]")) return void host.flightEvidence?.();
     const b = e.target.closest('button');
     if (b) b.blur(); // keep the keyboard on the page, so Space does not press the button again
     if (e.target.closest('.o2-tool [data-act="close-tool"]')) return void (host.closeTool && host.closeTool());
@@ -134,7 +135,7 @@ export function createSurface(root, host) {
   root.addEventListener('click', click);
   // a click outside the menu closes it
   const closeMenu = (e) => {
-    if (!S.view.menu || e.target.closest('.o2-menu, #o2-more')) return;
+    if (!S.view.menu || e.target.closest('.o2-menu, #o2-more, #o2-flight')) return;
     S.view.menu = false;
     PIECES.bar.render(S);
   };

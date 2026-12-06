@@ -244,4 +244,5 @@ def run_smart_planner(
 
     emit(total_steps, total_steps, f"Step {total_steps} of {total_steps}: Explaining strategy trade-offs", list(refs_out))
     explanation = explain_tradeoffs(solved, engine=engine, client=client)
-    return refs_out, explanation
+    ranked = sorted(enumerate(solved), key=lambda item: (item[1][2].overall_score, item[0]), reverse=True)
+    return [branch for _, (_, branch, _) in ranked], explanation

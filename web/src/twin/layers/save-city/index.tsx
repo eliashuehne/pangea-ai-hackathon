@@ -77,7 +77,7 @@ function overlayOf(scene: SaveCityScene, meta: LayerContext["meta"], ground: Gro
 
 const PROPOSAL_LAYERS = new Set(["housing", "roads", "transmission", "parks"]);
 
-function ChangeGeometry({ scene, project, meta, time, focused, commit, reason }: {
+export function ChangeGeometry({ scene, project, meta, time, focused, commit, reason }: {
   scene: SaveCityScene;
   project: string;
   meta: LayerContext["meta"];
