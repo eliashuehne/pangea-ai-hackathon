@@ -57,7 +57,12 @@ export const SOURCES = {
   networkCut: { path: 'network/cut.geojson' },
   networkMeta: { path: 'network/meta.json' },
 
-  // Registry of every number shown anywhere, built by scripts/numbers.py from data/numbers.d/.
+  // City systems (contract in systems/README.md): one merged file from scripts/systems/build_sites.py.
+  // Feature: id, system (energy, transit, shade, shelters), kind, measures with the unit in the name,
+  // call_ids, receipt, verified; optional name, why, numbers.
+  systemSites: { path: 'systems/sites.geojson' },
+
+  // Registry of every number shown anywhere, built by scripts/register.py from data/numbers.d/.
   // Entry: {id, value, unit, text, source, data_version, verified, call_id}. Ids look like
   // valencia.today.flood_river.residents_in_zone and valencia.plan.flood_river.residents_in_zone.
   numbers: { path: 'data/numbers.json' },

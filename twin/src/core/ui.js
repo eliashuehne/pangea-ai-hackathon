@@ -2,7 +2,7 @@
 // Modules do not touch the DOM, except inside a slot they asked for with ctx.ui.slot(name).
 
 import { PALETTE } from './style.js';
-import { formatValue, receiptOf, isUnverified, sourceText } from './numbers.js';
+import { formatValue, receiptOf, isUnverified, sourceText, externalUrl } from './numbers.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const keyLabel = (k) => ({ space: 'Space', left: '←', right: '→', up: '↑', down: '↓', escape: 'Esc' }[k] || String(k).toUpperCase());
@@ -130,6 +130,7 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
     let missing = false;
     let unverified = false;
     let origin = '';
+    let link = '';
     let hint = '';
     if (row.number) {
       const n = numbers.get(row.number);
@@ -139,6 +140,7 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
         receipt = receiptOf(n);
         unverified = isUnverified(n);
         hint = n.text || '';
+        link = externalUrl(n) || '';
         if (!receipt && !unverified) origin = sourceText(n);
       } else missing = true;
     }
@@ -149,6 +151,7 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
     let proof = '';
     if (!missing && !(row.number && value == null)) {
       if (receipt) proof = `<button class="receipt" data-call="${esc(receipt)}" title="Show the logged toolkit call">${esc(receipt)}</button>`;
+      else if (link) proof = `<a class="source-note" href="${esc(link)}" target="_blank" rel="noopener">external source: ${esc(origin || link)}</a>`;
       else if (unverified) proof = '<span class="badge pending">not verified yet</span>';
       else if (origin) proof = `<span class="source-note">source: ${esc(origin)}</span>`;
       else if (row.status) proof = `<span class="badge pending">${esc(row.status)}</span>`;
