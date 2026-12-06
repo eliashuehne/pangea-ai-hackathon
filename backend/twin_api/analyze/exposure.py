@@ -11,7 +11,7 @@ from __future__ import annotations
 from ..grid import COMPARED, exposure
 from .common import Context, Missing, Numbers, Out, fmt, zone_title
 
-METHOD = ("twin_api.grid.exposure: sum over 100 m cells of the population band (people per cell) "
+METHOD = ("twin_api.grid.exposure: sum over {cell} m cells of the population band (people per cell) "
           "times the zone share band, from PangeAI export_grid")
 
 
@@ -37,7 +37,8 @@ def run(ctx: Context) -> Out:
     names = list(grid.bands)
     res = exposure(names, [grid.bands[n] for n in names], present)
     name, cid = ctx.inp.name, (grid.input.receipt_ids or ["?"])[0]
-    src = f"PangeAI export_grid {cid} at 100 m"
+    cell = grid.cell_m
+    src = f"PangeAI export_grid {cid} at {cell} m"
     nums = Numbers(ctx, "exposure", out)
     inputs = {"grid.hazards": grid.input}
 
@@ -53,27 +54,28 @@ def run(ctx: Context) -> Out:
         note, extra = cross_check(ctx, f"today.{hazard}.residents_in_zone", residents, "")
         nums.add(f"{hazard}.residents", residents, "residents",
                  f"{fmt(residents)} residents of {name} live in the {title} zone, from the population and "
-                 f"{band} bands of {src}{note}.", f"{METHOD}; zone band {band}", inputs, **extra)
+                 f"{band} bands of {src}{note}.", f"{METHOD.format(cell=cell)}; zone band {band}",
+                 inputs, **extra)
         note, extra = cross_check(ctx, f"today.{hazard}.built_m2_in_zone", per["built_m2_in_zone"], " m2")
         nums.add(f"{hazard}.built_m2", per["built_m2_in_zone"], "m2",
                  f"{fmt(per['built_m2_in_zone'])} m2 of built surface in {name} lie in the {title} zone, "
                  f"from the built_surface and {band} bands of {src}{note}.",
-                 f"sum over 100 m cells of built_surface (m2 per cell) times {band}", inputs, **extra)
+                 f"sum over {cell} m cells of built_surface (m2 per cell) times {band}", inputs, **extra)
     zones = ", ".join(b.split(":")[0] for b in present)
     nums.add("any_zone.residents_lower", res["residents_in_any_zone_lower"], "residents",
              f"At least {fmt(res['residents_in_any_zone_lower'])} residents of {name} live in at least one "
-             f"of the zones {zones}, counting each 100 m cell's largest zone share, from {src}.",
+             f"of the zones {zones}, counting each {cell} m cell's largest zone share, from {src}.",
              "sum over cells of population times the largest zone share (zones fully overlapping)", inputs)
     nums.add("any_zone.residents_upper", res["residents_in_any_zone_upper"], "residents",
              f"At most {fmt(res['residents_in_any_zone_upper'])} residents of {name} live in at least one "
-             f"of the zones {zones}, counting each 100 m cell's zone shares added up to at most 1, from {src}.",
+             f"of the zones {zones}, counting each {cell} m cell's zone shares added up to at most 1, from {src}.",
              "sum over cells of population times min(1, sum of zone shares) (zones not overlapping)", inputs)
     nums.add("outside_zones.residents", res["residents_outside_all_zones"], "residents",
-             f"{fmt(res['residents_outside_all_zones'])} residents of {name} live on 100 m cells with no "
+             f"{fmt(res['residents_outside_all_zones'])} residents of {name} live on {cell} m cells with no "
              f"share in any of the zones {zones}, from {src}.",
              "sum of population over cells where every zone share is 0", inputs)
     nums.add("outside_zones.built_m2", res["built_m2_outside_all_zones"], "m2",
-             f"{fmt(res['built_m2_outside_all_zones'])} m2 of built surface in {name} lie on 100 m cells "
+             f"{fmt(res['built_m2_outside_all_zones'])} m2 of built surface in {name} lie on {cell} m cells "
              f"with no share in any of the zones {zones}, from {src}.",
              "sum of built_surface over cells where every zone share is 0", inputs)
     return out
