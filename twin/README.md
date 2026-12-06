@@ -21,6 +21,7 @@ Then open http://localhost:8000/twin/ . Any static host works too (for example G
 | `5` | The living network grows or disappears |
 | `6` | City systems (power, transit, shade, shelters) on or off; each system also has its own switch in the panel |
 | `7` | Finds of the satellite model (bonus) on or off; a click on a find shows its evidence card in the left panel |
+| `8` | The grown network: the adaptive model of Tero et al. 2010 explores the safe streets and thins out to the network |
 | `P` | Today or plan |
 | `Space` | Flight: play or pause |
 | `←` `→` | Flight: previous or next scene |
@@ -30,7 +31,7 @@ Then open http://localhost:8000/twin/ . Any static host works too (for example G
 | `?` | List of keys |
 | `Esc` | Close the card |
 
-URL parameters: `?network=<folder>`, `?systems=<folder>`, `?finds=<file>` and `?numbers=<file>` read the network files, the systems files or the number registry from another place (for test data), `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution.
+URL parameters: `?network=<folder>`, `?growth=<folder>`, `?systems=<folder>`, `?finds=<file>` and `?numbers=<file>` read the network files, the grown network, the systems files, the finds or the number registry from another place (for test data), `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution.
 
 ## Recording with demoreel
 
@@ -58,6 +59,7 @@ demoreel records frame by frame: it slows the page clock (`performance.now`, `Da
 | City systems | `systems/sites.geojson`, or the per-system files while the merged file is missing (contract in `systems/README.md`) | per site: `receipt` |
 | Satellite finds (bonus) | `data/bonus/valencia/finds.geojson`, evidence cards in `data/bonus/valencia/finds/` | per find: `read_sites_call_id` |
 | Network | `network/edges.geojson`, `network/crossings.geojson`, `network/cut.geojson`, `network/meta.json` (network format v1) | per crossing: `receipt` |
+| Grown network | `network/growth/tubes.geojson`, `network/growth/frames.json`, `network/growth/crossings.geojson`, `network/growth/meta.json` (format living-city-growth/1) | inputs in `meta.json` |
 | Numbers | `data/numbers.json` | per number: `source` |
 
 ## Rules for numbers
@@ -80,6 +82,7 @@ twin/
   src/layers/hazards.js    package 3: the worst cases
   src/layers/plan.js       package 5: the plan
   src/layers/network.js    package 6: the living network
+  src/layers/growth.js     package 6b: the grown network (Tero et al. 2010)
   src/layers/systems.js    package 7: city systems and bonus-model finds
   src/tour.js, tour/       package 4: the flight
 ```

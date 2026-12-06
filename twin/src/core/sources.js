@@ -57,6 +57,13 @@ export const SOURCES = {
   networkCut: { path: 'network/cut.geojson' },
   networkMeta: { path: 'network/meta.json' },
 
+  // The grown network (format living-city-growth/1, branch wachstum, backend/twin_api/network_growth.py):
+  // tubes with reach_m, zone_m, crossing, alive; frames with the tube radius per tube and frame.
+  growthTubes: { path: 'network/growth/tubes.geojson' },
+  growthFrames: { path: 'network/growth/frames.json' },
+  growthCrossings: { path: 'network/growth/crossings.geojson' },
+  growthMeta: { path: 'network/growth/meta.json' },
+
   // City systems (contract in systems/README.md): one merged file from scripts/systems/build_sites.py.
   // Feature: id, system (energy, transit, shade, shelters), kind, measures with the unit in the name,
   // call_ids, receipt, verified; optional name, why, numbers.
