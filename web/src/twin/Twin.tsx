@@ -357,10 +357,20 @@ export function Twin({ project }: { project: string }) {
     return t === "day" || t === "night" || t === "golden" ? t : MODEL ? "day" : "golden";
   });
   const follow = query.get("follow") === "1";
+  // In follow mode the parent page can also set the time of day: {type: "twin-time", time}.
+  useEffect(() => {
+    if (!follow) return;
+    const onMessage = (e: MessageEvent) => {
+      const t = e.data && e.data.type === "twin-time" ? e.data.time : null;
+      if (t === "day" || t === "golden" || t === "night") setTime(t);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [follow]);
   const showUi = query.get("ui") !== "0" && !follow;
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
-  const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
+  const [groundMode, setGroundMode] = useState<"map" | "photo">(() => (new URLSearchParams(window.location.search).get("ground") === "photo" ? "photo" : "map"));
   // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
   // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
   // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.

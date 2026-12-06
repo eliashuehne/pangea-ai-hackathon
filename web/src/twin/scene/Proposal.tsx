@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import type { CityMeta, FeatureCollection } from "../api";
 import { lonLatToWorld } from "../frame";
+import { MODEL, MODEL_PLAN } from "../look";
 
 type Ring = [number, number][];
 
@@ -37,13 +38,13 @@ export function Proposal({ meta, districts, freed, visible }: { meta: CityMeta; 
   return (
     <group visible={visible}>
       <mesh geometry={freedGeo} rotation-x={-Math.PI / 2} position-y={0.45} renderOrder={4}>
-        <meshStandardMaterial color="#5f9e4a" transparent opacity={0.75} roughness={0.9} depthWrite={false} polygonOffset polygonOffsetFactor={-4} />
+        <meshStandardMaterial color={MODEL ? MODEL_PLAN.freed : "#5f9e4a"} transparent opacity={0.75} roughness={0.9} depthWrite={false} polygonOffset polygonOffsetFactor={-4} />
       </mesh>
       <mesh geometry={districtGeo} rotation-x={-Math.PI / 2} position-y={0.5} renderOrder={4}>
-        <meshStandardMaterial color="#38d0c0" emissive="#1aa89a" emissiveIntensity={0.35} transparent opacity={0.28} depthWrite={false} polygonOffset polygonOffsetFactor={-4} />
+        <meshStandardMaterial color={MODEL ? MODEL_PLAN.district : "#38d0c0"} emissive={MODEL ? "#000000" : "#1aa89a"} emissiveIntensity={MODEL ? 0 : 0.35} transparent opacity={MODEL ? 0.3 : 0.28} depthWrite={false} polygonOffset polygonOffsetFactor={-4} />
       </mesh>
       {shapes.districts.map((s, i) => (
-        <Line key={i} points={s.line} color="#7fffee" lineWidth={2} transparent opacity={0.9} />
+        <Line key={i} points={s.line} color={MODEL ? MODEL_PLAN.outline : "#7fffee"} lineWidth={2} transparent opacity={0.9} />
       ))}
     </group>
   );

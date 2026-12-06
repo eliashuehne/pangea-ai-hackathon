@@ -36,6 +36,9 @@ export const MODEL_TREES = ["#5faf4c", "#6dbb58", "#55a34a", "#7cc566"];
 
 export const MODEL_SEA = "#56b6ea";
 
+/** Plan colours of the layer study E1: districts and their outline in the plan green, freed land in its light tone. */
+export const MODEL_PLAN = { district: "#009e73", outline: "#009e73", freed: "#7cc8a4" };
+
 /** Hazard colours of the layer study E1, chosen on 5 December: river, coast, wildfire. */
 export const MODEL_HAZARD = { flood_river: "#1f66c9", flood_coast: "#56b4e9", wildfire: "#d24a1e" };
 
@@ -59,6 +62,8 @@ export const MODEL_ATMOSPHERE: Record<Time, ModelAtmosphere> = {
   // adds image light from the sky; with the study's values a roof in the sun would clip to white.
   day: { sun: "#ffe4bd", sunIntensity: 1.9, elevation: 35, azimuth: 225, hemiSky: "#cfe2ff", hemiGround: "#f0e6d2", hemi: 1.45, env: 0.06, fog: "#f3ede2", zenith: "#a9cdf0", horizon: "#f3ede2" },
   // Golden hour and night: sun position and sun colour of PRESETS, sky light raised for the model look.
-  golden: { sun: "#ffad5c", sunIntensity: 2.5, hemiSky: "#ffdcc0", hemiGround: "#e6c7a4", hemi: 1.05, env: 0.08, fog: "#f3cfa6", zenith: "#8fb2dc", horizon: "#f6cfa4" },
+  // The sun colour of the preset (#ffad5c) is mixed half toward white: with the full orange the model city
+  // turned one orange tone and the hazard colours for heat and wildfire were hard to tell from it.
+  golden: { sun: "#ffd0a0", sunIntensity: 2.1, hemiSky: "#f2e8e0", hemiGround: "#e9dccb", hemi: 1.3, env: 0.08, fog: "#efdfcd", zenith: "#9db8d8", horizon: "#f2dfc8" },
   night: { sun: "#8fa6ff", sunIntensity: 0.5, hemiSky: "#5068a8", hemiGround: "#1a2238", hemi: 0.75, env: 0.03, fog: "#0c1322", zenith: "#060a14", horizon: "#16203a" },
 };
