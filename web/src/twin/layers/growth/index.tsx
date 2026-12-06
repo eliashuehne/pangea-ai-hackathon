@@ -14,6 +14,9 @@
 // phase "explore"): a tube shows once the front has passed it, metre by metre along the street. Then the
 // tubes adapt (phases "adapt" and "final"): most thin out and vanish, a few thicken into the grown network.
 // Counted zones (river flood, coastal flood, wildfire zone) show faintly while the switch is on.
+// Look: docs/twin-design.md. The network is a line in the E1 network hue with a casing, white by day and at
+// golden hour, dark at night; zones are flat tints in their E1 hues. No glow, no pulse; after the playback the
+// network stands.
 //
 // ?growth=play plays the run from an empty city once the scene is ready (data-ready) and then holds the
 // grown network. ?growth_s=<seconds> sets the length of that playback (default PLAY_S). ?growth=end opens
@@ -26,33 +29,31 @@ import { getLayer, type CityMeta, type Feature, type Grid } from "../../api";
 import { shared } from "../../core/expose";
 import { twin, smooth } from "../../core/store";
 import { lonLatToWorld } from "../../frame";
+import { e1Set, GOLDEN_CASING, GRID_KINDS, type TimeOfDay } from "../../e1/code";
 import { byteTexture, worldExtent } from "../../scene/textures";
 import { useWorld } from "../../world/context";
 import type { LayerContext, LayerDef } from "../types";
 
 // ---- display assumptions (not model values) ----------------------------------------------------
-// Colours and lifts follow the network layer of package 2 (layers of the living network).
-const NETWORK = "#f4d646"; // slime-mould yellow of the deck.gl twin
-const TIP = "#ffffeb"; // the exploring front
-const ZONE_TUBE = "#ff8a6a"; // a tube that runs inside a counted zone
-const CROSSING = "#fffad7"; // a crossing of a counted zone that the grown network keeps
-const ZONE_FILL = "#ff5d5d"; // the counted zones, drawn faintly
-const ZONE_OPACITY = 0.085;
-const WIDTH_MAX_M = 34; // width of a tube with r = 255, as in the deck.gl twin
-const WIDTH_MIN_PX = 1.1; // a tube that is alive is at least this many pixels wide
-const GLOW_WIDTH = 3.2; // the soft band under the tubes is this many times wider
-const GLOW_OPACITY = 0.18;
-const TIP_M = 420; // length of the bright front along the streets
+// Colours come from e1/code.ts (row "Network" of docs/twin-design.md); lifts follow the network layer of package 2.
+const CASING_DAY = "#ffffff"; // casing of the network line by day and at golden hour (docs/twin-design.md)
+const CASING_PX = 1.2; // the casing shows this many pixels on each side of the line
+const ZONE_OPACITY = 0.14; // the counted zones as faint flat tints in their E1 hues
+const WIDTH_MAX_M = 26; // width of a tube with r = 255
+const WIDTH_MIN_PX = 1.2; // a tube that is alive is at least this many pixels wide
+const WIDTH_MAX_PX = 5.5; // on screen a tube with r = 255 is at least this many pixels wide
 const GROUND_LIFT_M = 0.9; // the tubes lie this far above the ground, over the street surface
 const CROSSING_WIDTH_M = 16;
 const CROSSING_LIFT_M = 1.4;
 const EXPLORE_SHARE = 0.45; // share of the playback for the exploring front
 const PLAY_S = 4; // ?growth=play: seconds from the empty city to the grown network
 const PLAY_HOLD_S = 0.5; // ?growth=play: the empty city holds this long after data-ready
-const NIGHT_BOOST = 1.5; // colours are lifted at night so that the bloom of the scene catches them
 
 const LAYER = { tubes: "network.growth_tubes", frames: "network.growth_frames", crossings: "network.growth_crossings" };
 const ZONE_GRIDS = ["flood_river", "flood_coast", "wildfire"] as const;
+
+const networkHue = (time: TimeOfDay) => e1Set(time).hue.network;
+const casingColor = (time: TimeOfDay) => (time === "night" ? GOLDEN_CASING.color : CASING_DAY);
 
 interface FramesJson {
   frames: { phase?: string; step?: number; r: number[] }[];
@@ -177,7 +178,12 @@ function ribbons(
   return { geometry: g, start, count, faceLine };
 }
 
-function tubeMaterial(soft: boolean, depthTest: boolean) {
+/**
+ * Material of the tubes. One pass draws the line in the network hue, a second pass under it the casing,
+ * `uExtraPx` pixels wider on each side. A tube shows once the front has passed it and while its radius is
+ * at least 1 of 255; its width follows the radius.
+ */
+function tubeMaterial(color: string, extraPx: number, depthTest: boolean) {
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -188,47 +194,40 @@ function tubeMaterial(soft: boolean, depthTest: boolean) {
     polygonOffsetUnits: -6,
     uniforms: {
       uFront: { value: 0 },
-      uTip: { value: TIP_M },
-      uTipOn: { value: 0 },
-      uWidthMax: { value: WIDTH_MAX_M * (soft ? GLOW_WIDTH : 1) },
-      uWidthMin: { value: 1 },
+      uWidthMax: { value: WIDTH_MAX_M },
+      uMPerPx: { value: 1 },
+      uMinPx: { value: WIDTH_MIN_PX },
+      uMaxPx: { value: WIDTH_MAX_PX },
+      uExtraPx: { value: extraPx },
       uOpacity: { value: 0 },
-      uBoost: { value: 1 },
-      uSoft: { value: soft ? 1 : 0 },
-      uColor: { value: new THREE.Color(NETWORK) },
-      uZoneColor: { value: new THREE.Color(ZONE_TUBE) },
-      uTipColor: { value: new THREE.Color(TIP) },
+      uColor: { value: new THREE.Color(color) },
     },
     vertexShader: `
-      attribute vec2 aOffset; attribute float aSide; attribute float aReach; attribute float aZone; attribute float aR;
-      uniform float uFront; uniform float uWidthMax; uniform float uWidthMin;
-      varying float vR; varying float vSide; varying float vReach; varying float vZone;
+      attribute vec2 aOffset; attribute float aReach; attribute float aR;
+      uniform float uFront; uniform float uWidthMax; uniform float uMPerPx; uniform float uMinPx; uniform float uMaxPx; uniform float uExtraPx;
+      varying float vR;
       void main() {
         float alive = step(1.0, aR) * step(aReach, uFront);
-        float w = alive * max(uWidthMax * aR / 255.0, uWidthMin);
+        float k = aR / 255.0;
+        float w = alive * (max(uWidthMax * k, (uMinPx + (uMaxPx - uMinPx) * k) * uMPerPx) + 2.0 * uExtraPx * uMPerPx);
         vec3 p = position + vec3(aOffset.x, 0.0, aOffset.y) * 0.5 * w;
-        vR = alive * aR; vSide = aSide; vReach = aReach; vZone = aZone;
+        vR = alive * aR;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
       }`,
     fragmentShader: `
-      uniform float uFront; uniform float uTip; uniform float uTipOn; uniform float uOpacity; uniform float uBoost; uniform float uSoft;
-      uniform vec3 uColor; uniform vec3 uZoneColor; uniform vec3 uTipColor;
-      varying float vR; varying float vSide; varying float vReach; varying float vZone;
+      uniform float uOpacity; uniform vec3 uColor;
+      varying float vR;
       void main() {
         if (vR < 1.0) discard;
-        float front = uTipOn * smoothstep(uFront - uTip, uFront, vReach);
-        vec3 c = mix(mix(uColor, uZoneColor, step(0.5, vZone)), uTipColor, front);
-        float across = 1.0 - abs(vSide);
-        float a = uOpacity * clamp(0.35 + vR / 160.0, 0.0, 1.0) * mix(1.0, across * across, uSoft);
-        gl_FragColor = vec4(c * uBoost, a);
+        gl_FragColor = vec4(uColor, uOpacity);
         #include <colorspace_fragment>
       }`,
   });
 }
 
-function crossingMaterial(depthTest: boolean) {
+function crossingMaterial(color: string, depthTest: boolean) {
   return new THREE.MeshBasicMaterial({
-    color: new THREE.Color(CROSSING),
+    color: new THREE.Color(color),
     transparent: true,
     opacity: 0,
     depthWrite: false,
@@ -312,17 +311,21 @@ function build(meta: CityMeta, tubes: Feature[], framesJson: FramesJson, crossin
   return { tubes: t.geometry, start: t.start, count: t.count, frames, explore, reachMax: max, crossings: crossingGeometry, crossingOfFace, crossingProps };
 }
 
-/** The counted zones, faint, while the switch is on. Same mapping of the grid as the scene's HazardOverlay. */
-function zoneMaterial(grid: Grid, depthTest: boolean) {
+/**
+ * The counted zones, faint, while the switch is on. Same mapping of the grid as the scene's HazardOverlay. Drawn
+ * without depth test, because the ground of the model look lies above the flat overlay plane; a building in a
+ * zone takes the faint tint as well.
+ */
+function zoneMaterial(grid: Grid, color: string) {
   const [x0, z0, x1, z1] = worldExtent(grid);
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    depthTest,
+    depthTest: false,
     uniforms: {
       uMask: { value: byteTexture(grid) },
       uExtent: { value: new THREE.Vector4(x0, z0, x1, z1) },
-      uColor: { value: new THREE.Color(ZONE_FILL) },
+      uColor: { value: new THREE.Color(color) },
       uOpacity: { value: 0 },
     },
     vertexShader: `
@@ -352,7 +355,7 @@ function playParams() {
 }
 
 function Scene({ project, meta, grids, target, time }: LayerContext) {
-  const { surfaceY, terrain } = useWorld();
+  const { surfaceY } = useWorld();
   const { camera, size } = useThree();
   const [data, setData] = useState<{ tubes: Feature[]; frames: FramesJson; crossings: Feature[] } | null>(null);
   const params = useMemo(playParams, []);
@@ -397,13 +400,25 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
 
   const built = useMemo(() => (data ? build(meta, data.tubes, data.frames, data.crossings, surfaceY) : null), [data, meta, surfaceY]);
   const materials = useMemo(
-    () => ({ tube: tubeMaterial(false, !terrain), glow: tubeMaterial(true, !terrain), crossing: crossingMaterial(!terrain) }),
-    [terrain],
+    () => ({
+      // drawn over the buildings, so that walls do not cut the line into pieces in a view from above
+      line: tubeMaterial(networkHue(time), 0, false),
+      casing: tubeMaterial(casingColor(time), CASING_PX, false),
+      crossing: crossingMaterial(networkHue(time), false),
+    }),
+    [time],
   );
-  const zones = useMemo(
-    () => ZONE_GRIDS.map((k) => grids?.[k]).filter((g): g is Grid => !!g).map((g) => zoneMaterial(g, !terrain)),
-    [grids, terrain],
-  );
+  const zones = useMemo(() => {
+    const hue = e1Set(time).hue;
+    return ZONE_GRIDS.flatMap((k) => {
+      const g = grids?.[k];
+      return g ? [zoneMaterial(g, hue[GRID_KINDS[k] as keyof typeof hue])] : [];
+    });
+  }, [grids, time]);
+  // a new material (time of day, base world) starts from the current playback
+  useEffect(() => {
+    last.current = -1;
+  }, [materials]);
   useEffect(() => () => built?.tubes.dispose(), [built]);
   useEffect(() => () => built?.crossings?.dispose(), [built]);
 
@@ -421,19 +436,16 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
       }
     }
     const fade = smooth(Math.min(1, p * 8));
-    for (const z of zones) z.uniforms.uOpacity.value = ZONE_OPACITY * (pl.active || st.on.growth ? smooth(Math.min(1, (p + (st.on.growth ? 0.15 : 0)) * 6)) : fade);
+    for (const z of zones) z.uniforms.uOpacity.value = ZONE_OPACITY * (st.on.growth ? 1 : fade);
     if (!built) return;
-    const boost = time === "night" ? NIGHT_BOOST : 1;
     const dist = camera.position.distanceTo(target.current ?? new THREE.Vector3());
     const fov = (camera as THREE.PerspectiveCamera).fov ?? 50;
     const mPerPx = (2 * dist * Math.tan((fov * Math.PI) / 360)) / Math.max(1, size.height);
-    for (const m of [materials.tube, materials.glow]) {
-      m.uniforms.uOpacity.value = (m === materials.glow ? GLOW_OPACITY : 0.95) * fade;
-      m.uniforms.uBoost.value = boost;
-      m.uniforms.uWidthMin.value = WIDTH_MIN_PX * mPerPx * (m === materials.glow ? GLOW_WIDTH : 1);
+    for (const m of [materials.line, materials.casing]) {
+      m.uniforms.uOpacity.value = fade;
+      m.uniforms.uMPerPx.value = mPerPx;
     }
-    materials.crossing.opacity = 0.95 * smooth((p - 0.9) / 0.1);
-    materials.crossing.color.set(CROSSING).multiplyScalar(boost);
+    materials.crossing.opacity = smooth((p - 0.9) / 0.1);
 
     if (p === last.current) return;
     last.current = p;
@@ -457,10 +469,7 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
       b = built.frames[k + 1];
       w = Math.min(1, x - k);
     }
-    for (const m of [materials.tube, materials.glow]) {
-      m.uniforms.uFront.value = front;
-      m.uniforms.uTipOn.value = e < EXPLORE_SHARE ? 1 : 0;
-    }
+    for (const m of [materials.line, materials.casing]) m.uniforms.uFront.value = front;
     const attr = built.tubes.getAttribute("aR") as THREE.BufferAttribute;
     const arr = attr.array as Float32Array;
     for (let i = 0; i < built.start.length; i++) {
@@ -501,8 +510,8 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
       ))}
       {built ? (
         <>
-          <mesh geometry={built.tubes} material={materials.glow} renderOrder={6} frustumCulled={false} raycast={() => null} />
-          <mesh geometry={built.tubes} material={materials.tube} renderOrder={7} frustumCulled={false} raycast={() => null} />
+          <mesh geometry={built.tubes} material={materials.casing} renderOrder={6} frustumCulled={false} raycast={() => null} />
+          <mesh geometry={built.tubes} material={materials.line} renderOrder={7} frustumCulled={false} raycast={() => null} />
           {built.crossings ? <mesh geometry={built.crossings} material={materials.crossing} renderOrder={8} onClick={onCrossing} /> : null}
         </>
       ) : null}
@@ -514,7 +523,7 @@ const layer: LayerDef = {
   id: "growth",
   order: 60,
   controls: [
-    { id: "growth", key: "7", label: "Growing network", note: "adaptive model of Tero et al. 2010", color: NETWORK, duration_s: 24, fade_s: 2, group: "layer" },
+    { id: "growth", key: "7", label: "Growing network", note: "adaptive model of Tero et al. 2010", color: networkHue("day"), duration_s: 24, fade_s: 2, group: "layer" },
   ],
   Scene,
 };
