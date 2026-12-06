@@ -2,9 +2,11 @@ from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
+from .city.models import CITY_PARTS
 from .sources import DataSource, LayerInfo, NumberEntry, Project, SourceUnavailable, create_data_source
 
 
@@ -33,6 +35,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Pangea Digital Twin", lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=5)
 
 
 @app.exception_handler(SourceUnavailable)
@@ -87,3 +90,18 @@ def list_numbers(project_id: str, request: Request, verified_only: bool = False)
     if verified_only:
         numbers = [n for n in numbers if n.verified]
     return NumberList(source=source.name, numbers=numbers)
+
+
+@app.get("/api/v1/projects/{project_id}/city/{part}")
+def get_city(project_id: str, part: str, request: Request) -> Response:
+    """A city part of the 3D twin: meta, buildings, roads, trees or grids.
+
+    Models: twin_api.city.models. Examples: contracts/examples/city-*.json.
+    """
+    if part not in CITY_PARTS:
+        raise HTTPException(status_code=404, detail="Unknown city part")
+    body = _source(request).get_city(project_id, part)
+    if body is None:
+        raise HTTPException(status_code=404, detail="Unknown project or unbuilt city part")
+    return Response(content=body, media_type="application/json",
+                    headers={"Cache-Control": "public, max-age=300"})

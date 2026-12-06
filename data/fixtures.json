@@ -44,6 +44,13 @@
             "e39384d8b7900f24"
           ]
         }
+      },
+      "city": {
+        "meta": "data/city/valencia/meta.json",
+        "buildings": "data/city/valencia/buildings.json",
+        "roads": "data/city/valencia/roads.json",
+        "trees": "data/city/valencia/trees.json",
+        "grids": "data/city/valencia/grids.json"
       }
     }
   ]

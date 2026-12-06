@@ -77,6 +77,11 @@ class DataSource(Protocol):
         """The project's number register, or None if the project does not exist."""
         ...
 
+    def get_city(self, project_id: str, part: str) -> bytes | None:
+        """One city part of the 3D twin (see ``twin_api.city.models``) as a JSON document,
+        or None if the project or part is unknown or not built yet."""
+        ...
+
     def close(self) -> None: ...
 
 
@@ -142,6 +147,14 @@ class FixtureSource:
         register = json.loads(path.read_text(encoding="utf-8"))
         return [NumberEntry.model_validate(n) for n in register["numbers"]]
 
+    def get_city(self, project_id: str, part: str) -> bytes | None:
+        entry = self._projects.get(project_id)
+        relative = entry.get("city", {}).get(part) if entry else None
+        if relative is None:
+            return None
+        path = self._path(relative)
+        return path.read_bytes() if path.is_file() else None
+
     def close(self) -> None:
         pass
 
@@ -187,6 +200,13 @@ class PostGISSource:
             return None
         return []
 
+    def get_city(self, project_id: str, part: str) -> bytes | None:
+        # City tables arrive with the import jobs (follow-up: load twin_api.city.build
+        # output into PostGIS); until then this source has no city parts.
+        if not any(p.id == project_id for p in self.list_projects()):
+            return None
+        return None
+
     def close(self) -> None:
         self.engine.dispose()
 
@@ -209,6 +229,9 @@ class UnconfiguredSource:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def get_city(self, project_id: str, part: str) -> bytes | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def close(self) -> None:
