@@ -59,8 +59,9 @@ function GeneratedSentence({ tour }: { tour: TourEngine }) {
   const state = useTourState(tour);
   const scene = tour.scenes[state.index];
   useEffect(() => {
-    ui.caption(state.phase === "run" && !state.holding && scene?.caption ? esc(scene.caption) : "");
-  }, [scene, state.phase, state.holding]);
+    const last = state.index === tour.scenes.length - 1;
+    ui.caption(state.phase === "run" && (!state.holding || last) && scene?.caption ? esc(scene.caption) : "");
+  }, [scene, state.phase, state.holding, state.index, tour]);
   useEffect(() => () => ui.caption(""), []);
   return null;
 }

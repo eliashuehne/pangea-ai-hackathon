@@ -66,7 +66,7 @@ The page fires the window event `twin:tour` with `detail.type` `start`, `scene`,
 
 | Field | Meaning |
 |---|---|
-| `in` | `"dissolve"`: the scene starts on its own path and the last picture of the scene before fades out over it during `in_s` seconds. `"cut"`: the scene starts on its own path. `"move"`: the camera blends from where it is, with the speed it had, onto the path over the scene's `move_s`. |
+| `in` | `"dissolve"`: the scene starts on its own path and the last picture of the scene before fades out over it during `in_s` seconds. `"wipe"`: the same, but the last picture leaves from left to right behind a thin white line, for a before and after of one view (the utopia flight ends on one). `"cut"`: the scene starts on its own path. `"move"`: the camera blends from where it is, with the speed it had, onto the path over the scene's `move_s`. |
 | `view`, `end` | Camera values that replace those of the list for this scene (only the keys given). |
 | `replay` | Switches whose playback starts again from zero when the scene starts, if the scene has them on. |
 | `keys` | A path through several views in place of the drift: `[{ "t": 3.2, "zoom": 14 }, ...]`. Each key lists what changes against the view before; the camera passes every key at its time on a smooth curve. `start_speed` and `end_speed` scale the speed at the two ends: 1 keeps moving (a cut on the move), 0 starts from rest or comes to rest. |
