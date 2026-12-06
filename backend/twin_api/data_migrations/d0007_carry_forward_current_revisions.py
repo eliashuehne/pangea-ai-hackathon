@@ -1,7 +1,7 @@
 """Carry previous revision rows into the current revision of every project.
 
 Imports published before carry-forward existed in workflow.store.publish_revision
-(revision 2 of Valencia on 2026-12-07 holds only the 17 layers and 115 numbers the
+(revision 2 of Valencia on 2026-12-06 holds only the 17 layers and 115 numbers the
 import produced; revision 1's fixture layers, numbers, assets and city parts were
 lost) miss every layer, number, asset and city part the import did not write. For
 every project whose current revision has an earlier revision this copies the
