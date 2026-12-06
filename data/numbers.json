@@ -7,6 +7,7 @@
  ],
  "count": 56,
  "verified": 56,
+ "rejected_count": 0,
  "numbers": [
   {
    "id": "valencia.bonus.f01.flood_river_depth_m",
@@ -1278,5 +1279,6 @@
     "film"
    ]
   }
- ]
+ ],
+ "rejected": []
 }

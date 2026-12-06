@@ -347,31 +347,49 @@ def calc(expr: str, env: dict):
 
 # ---------------------------------------------------------------- build
 
-def validate(entries: list) -> list:
-    errors, seen = [], {}
-    for e in entries:
-        where = e.get("_file", "?")
-        for key in REQUIRED:
-            if not e.get(key):
-                errors.append(f"{where}: entry {e.get('id', '?')!r} has no {key}")
-        eid = e.get("id")
-        if not isinstance(eid, str):
-            continue
+def entry_errors(e: dict) -> list:
+    """Schema errors of one entry (ids, required fields, source kind)."""
+    errs = []
+    for key in REQUIRED:
+        if not e.get(key):
+            errs.append(f"has no {key}")
+    eid = e.get("id")
+    if isinstance(eid, str):
         if not ID_RE.match(eid):
-            errors.append(f"{where}: id {eid!r} does not match <city>.<area>.<subject>.<measure>")
+            errs.append("id does not match <city>.<area>.<subject>.<measure> "
+                        "(lower case a-z, 0-9 and _, 4 to 6 segments)")
         parts = eid.split(".")
         if parts[0] not in CITIES:
-            errors.append(f"{where}: id {eid!r} names no known city {CITIES}")
+            errs.append(f"id names no known city {CITIES}")
         if len(parts) > 1 and parts[1] != e["_area"]:
-            errors.append(f"{where}: id {eid!r} belongs to area {parts[1]!r}, "
-                          f"not to {e['_area']!r}")
-        if eid in seen:
-            errors.append(f"{where}: id {eid!r} also in {seen[eid]}")
-        seen[eid] = where
-        src = e.get("source") or {}
-        if src.get("kind") not in KINDS:
-            errors.append(f"{where}: {eid}: source.kind must be one of {KINDS}")
-    return errors
+            errs.append(f"id belongs to area {parts[1]!r}, not to {e['_area']!r} (file name)")
+    elif eid is not None:
+        errs.append("id must be a string")
+    src = e.get("source")
+    if not isinstance(src, dict) or src.get("kind") not in KINDS:
+        errs.append(f"source.kind must be one of {KINDS}")
+    return errs
+
+
+def validate(entries: list) -> tuple[list, list]:
+    """Split entries into accepted ones and rejected ones with their errors.
+
+    A rejected entry does not enter the register; the register lists it under
+    "rejected", and build and check report it, so one broken fragment does not
+    hold back the numbers of the others.
+    """
+    accepted, rejected, seen = [], [], {}
+    for e in sorted(entries, key=lambda x: (x.get("_file", ""), str(x.get("id")))):
+        errs = entry_errors(e)
+        eid = e.get("id")
+        if isinstance(eid, str) and eid in seen and not errs:
+            errs.append(f"id is already defined in {seen[eid]}")
+        if errs:
+            rejected.append({"file": e.get("_file"), "id": eid, "errors": errs})
+            continue
+        seen[eid] = e.get("_file")
+        accepted.append(e)
+    return accepted, rejected
 
 
 def resolve_entry(e: dict, calls: dict, done: dict) -> dict:
@@ -479,12 +497,11 @@ def resolve_entry(e: dict, calls: dict, done: dict) -> dict:
 
 
 def build_register(calls: dict) -> tuple[dict, list]:
-    entries, errors = load_fragments()
-    errors += validate(entries)
-    if errors:
-        return {}, errors
+    """Return (register, file_errors). Rejected entries are listed in the register."""
+    entries, file_errors = load_fragments()
+    accepted, rejected = validate(entries)
     done: dict = {}
-    pending = sorted(entries, key=lambda e: e["id"])
+    pending = sorted(accepted, key=lambda e: e["id"])
     # toolkit, script and external first; calc entries once their inputs exist
     for e in [x for x in pending if x["source"]["kind"] != "calc"]:
         done[e["id"]] = resolve_entry(e, calls, done)
@@ -507,9 +524,11 @@ def build_register(calls: dict) -> tuple[dict, list]:
         "data_versions": versions,
         "count": len(done),
         "verified": sum(1 for e in done.values() if e["verified"]),
+        "rejected_count": len(rejected),
         "numbers": [order_keys(done[k]) for k in sorted(done)],
+        "rejected": rejected,
     }
-    return register, []
+    return register, file_errors
 
 
 KEY_ORDER = ("id", "value", "unit", "text", "verified", "call_id", "data_version",
@@ -526,21 +545,35 @@ def dump(register: dict) -> str:
     return json.dumps(register, indent=1, ensure_ascii=False) + "\n"
 
 
+def report_rejected(register: dict, limit: int = 12) -> list:
+    """One line per fragment file with rejected entries, plus a few examples."""
+    lines, by_file = [], {}
+    for r in register.get("rejected", []):
+        by_file.setdefault(r["file"], []).append(r)
+    for name, rows in by_file.items():
+        lines.append(f"{name}: {len(rows)} entries rejected")
+        for r in rows[:limit]:
+            lines.append(f"  {r['id']!r}: {'; '.join(r['errors'])}")
+        if len(rows) > limit:
+            lines.append(f"  ... and {len(rows) - limit} more")
+    return lines
+
+
 def cmd_build(_ns) -> int:
     calls = load_log()
-    register, errors = build_register(calls)
-    if errors:
-        for err in errors:
-            print("error:", err)
-        print("register not written")
-        return 1
+    register, file_errors = build_register(calls)
     REGISTER.write_text(dump(register), encoding="utf-8")
     open_ = [e for e in register["numbers"] if not e["verified"]]
     print(f"wrote {rel(REGISTER)}: {register['count']} numbers, "
-          f"{register['verified']} verified, {len(open_)} not verified")
+          f"{register['verified']} verified, {len(open_)} not verified, "
+          f"{register['rejected_count']} rejected")
     for e in open_:
         print(f"  not verified: {e['id']}: {'; '.join(e.get('problems', []))}")
-    return 0
+    for err in file_errors:
+        print("error:", err)
+    for line in report_rejected(register):
+        print("rejected:", line)
+    return 1 if file_errors or register["rejected_count"] else 0
 
 
 # ---------------------------------------------------------------- check
@@ -604,11 +637,11 @@ def twin_ids() -> dict:
 def cmd_check(ns) -> int:
     errors, warnings = [], []
     calls = load_log()
-    register, build_errors = build_register(calls)
-    if build_errors:
-        for err in build_errors:
-            print("error:", err)
-        return 1
+    register, file_errors = build_register(calls)
+    errors += file_errors
+    if register["rejected_count"]:
+        errors.append(f"{register['rejected_count']} entries rejected:")
+        errors += ["  " + line for line in report_rejected(register)]
     entries = register["numbers"]
 
     # the register file matches the fragments and the call log
