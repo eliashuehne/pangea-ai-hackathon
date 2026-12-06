@@ -93,15 +93,40 @@ export const CODE = E1_DARK ? ON_DARK : ON_LIGHT;
 export const SPACINGS_M = [480, 240, 120, 60, 30];
 export const spacingIndex = (zoom) => Math.max(0, Math.min(SPACINGS_M.length - 1, Math.floor(zoom) - 10));
 
+/** The sentences of a text. A full stop inside a number or a file name does not end a sentence. */
+export const sentences = (text) =>
+  String(text || '')
+    .split(/(?<=[.!?])\s+(?=[A-Z])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
 /**
- * A card on click in the brevity of the legends: shorter row labels and notes. Values, units, receipts
- * and the source stay as the module gave them. `labels` maps a long label to a short one, `notes` is a
- * list of [long sentence, short sentence].
+ * A card on click in the brevity of the legends: shorter row labels and notes, the telling rows first.
+ * Values, units, receipts, the source and every other field (such as `lead`) stay as the module gave them,
+ * so the panel and the detail of the surface show the same text.
+ *   labels   a long label -> short label map, or a function (label, row) => short label or undefined
+ *   notes    a list of [long, short] replacements (string or RegExp), or a function (note) => note
+ *   first    short labels that move to the top, in this order; the other rows keep their order
+ *   kicker   a function (kicker) => kicker
+ * A sentence of the note that the card's `lead` already says is dropped.
  */
-export function shortCard(card, labels, notes = []) {
+export function shortCard(card, labels = {}, notes = [], { first = [], kicker } = {}) {
   if (!card) return card;
-  const rows = (card.rows || []).map((r) => (labels[r.label] ? { ...r, label: labels[r.label] } : r));
+  const short = typeof labels === 'function' ? labels : (l) => labels[l];
+  let rows = (card.rows || []).filter(Boolean).map((r) => {
+    const l = short(r.label, r);
+    return l && l !== r.label ? { ...r, label: l } : r;
+  });
+  if (first.length) {
+    const rank = (r) => (first.includes(r.label) ? first.indexOf(r.label) : first.length);
+    rows = rows
+      .map((r, i) => [r, i])
+      .sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1])
+      .map(([r]) => r);
+  }
   let note = card.note || '';
-  for (const [long, short] of notes) note = note.replace(long, short);
-  return { ...card, rows, note };
+  if (typeof notes === 'function') note = notes(note);
+  else for (const [long, s] of notes) note = note.replace(long, s);
+  if (card.lead) note = sentences(note).filter((s) => !card.lead.includes(s)).join(' ');
+  return { ...card, kicker: kicker ? kicker(card.kicker || '') : card.kicker, rows, note: note.replace(/\s+/g, ' ').trim() };
 }
