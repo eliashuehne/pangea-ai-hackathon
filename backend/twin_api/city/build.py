@@ -108,8 +108,13 @@ KARACHI = {
 NEW_YORK = {
     "project": "new_york",
     "boundary_ref": "5c5913cc240314cd",  # find_place dcd69cb4afb1fc00, New York, 1,219 km2
-    "bbox": [-74.09, 40.6, -73.82, 40.89],  # Manhattan, Brooklyn, west Queens, the Bronx, Jersey City
-    "grid_blocks": True,
+    "bbox": [-74.05, 40.68, -73.9, 40.88],  # Manhattan and its shores: the Bronx, west Queens, north Brooklyn, Jersey City
+    # Footprints over Manhattan and its shores ([-74.05, 40.68, -73.9, 40.88], 238,000 buildings in the
+    # toolkit's four child areas) and roads over the whole window (four child areas).
+    "buildings": "31d75d08d002a175",
+    "more_buildings": ["07924792c8e08057", "ae2c64e47f5e8ea2", "a5cf8f4e0cc39cf0"],
+    "roads": "563cd966486783aa",
+    "more_roads": ["ba2670b8d46821c6", "a68feee3fb32be83", "e22d6c4925219686"],
     "flood_grid": "cb5870ae4bf08b6c",
     "height_grid": "cb5870ae4bf08b6c",
     "wildfire_grids": ["cb5870ae4bf08b6c"],
@@ -206,6 +211,7 @@ class CityInputs:
     coast_level: CoastLevel | None = None
     zone_grid: Source | None = None  # optional 100 m hazard grid; its landslide:in_zone band becomes the landslide grid
     more_buildings: list[Source] = field(default_factory=list)  # further buildings exports (the toolkit's child areas)
+    more_roads: list[Source] = field(default_factory=list)  # further roads exports (the toolkit's child areas)
     # Whole-city overview without footprints: one block per 100 m cell of the height grid (grid_block_buildings).
     grid_blocks: bool = False
 
@@ -529,7 +535,7 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
 def build_roads(frame: Frame, inputs: CityInputs) -> dict:
     index = {name: i for i, name in enumerate(ROAD_CLASSES)}
     rows = []
-    for feature in load_features(inputs.roads):
+    for feature in [f for src in (inputs.roads, *inputs.more_roads) for f in load_features(src)]:
         cls = (feature.get("properties") or {}).get("class") or "unknown"
         geometry = feature.get("geometry") or {}
         if cls not in index or geometry.get("type") != "LineString":
@@ -547,7 +553,7 @@ def build_roads(frame: Frame, inputs: CityInputs) -> dict:
         waterways.append([r1(c) for p in pts for c in p])
     return {
         "schema": SCHEMA,
-        "receipt_ids": receipts(inputs.roads, inputs.waterways),
+        "receipt_ids": receipts(inputs.roads, *inputs.more_roads, inputs.waterways),
         "classes": [
             {"name": name, "width_m": ROAD_WIDTH_M[name],
              "drivable": name in DRIVABLE, "walkable": name in WALKABLE}
@@ -968,6 +974,7 @@ def city_inputs(cfg: dict) -> CityInputs:
         zone_grid=src(cfg.get("zone_grid")),
         more_buildings=[src(c) for c in cfg.get("more_buildings", [])],
         grid_blocks=bool(cfg.get("grid_blocks")),
+        more_roads=[src(c) for c in cfg.get("more_roads", [])],
     )
 
 

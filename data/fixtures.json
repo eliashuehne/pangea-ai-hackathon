@@ -258,6 +258,41 @@
         "trees": "data/city/san_francisco/trees.json",
         "grids": "data/city/san_francisco/grids.json"
       }
+    },
+    {
+      "project": {
+        "id": "new_york",
+        "name": "New York",
+        "boundary_ref": "5c5913cc240314cd"
+      },
+      "numbers": "data/numbers.json",
+      "layers": {
+        "plan.districts": {
+          "title": "Receiving districts of the Make Room rule in the 23 x 32 km window",
+          "path": "plan/new_york/districts.geojson",
+          "receipt_ids": [
+            "53ed6351aa95eac5",
+            "cb5870ae4bf08b6c",
+            "d13f33687cb14339"
+          ]
+        },
+        "plan.freed_land": {
+          "title": "Zone cells the Make Room rule empties in the 23 x 32 km window",
+          "path": "plan/new_york/freed_land.geojson",
+          "receipt_ids": [
+            "53ed6351aa95eac5",
+            "cb5870ae4bf08b6c",
+            "d13f33687cb14339"
+          ]
+        }
+      },
+      "city": {
+        "meta": "data/city/new_york/meta.json",
+        "buildings": "data/city/new_york/buildings.json",
+        "roads": "data/city/new_york/roads.json",
+        "trees": "data/city/new_york/trees.json",
+        "grids": "data/city/new_york/grids.json"
+      }
     }
   ]
 }

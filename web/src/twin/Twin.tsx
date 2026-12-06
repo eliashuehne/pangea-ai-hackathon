@@ -172,7 +172,7 @@ PLACES_BY_PROJECT.karachi = [
 ];
 // New York and San Francisco: whole-city windows for the film's closing overview, seen from above.
 PLACES_BY_PROJECT.new_york = [
-  { name: "From above", lon: -73.96, lat: 40.765, dist: 2500, height: 27500, north: true },
+  { name: "From above", lon: -73.975, lat: 40.752, dist: 1500, height: 17000, north: true },
 ];
 PLACES_BY_PROJECT.san_francisco = [
   { name: "From above", lon: -122.445, lat: 37.77, dist: 1200, height: 16000, north: true },
