@@ -4,7 +4,7 @@
 
 ## Why not demoreel's `webrec`
 
-`webrec` slows the page clock tenfold and plans one screenshot every 167 ms. On the twin a screenshot takes longer (measured on 5 December 2026: 0.3 to 0.9 s on an Apple M3 Pro), so the page runs on between the pictures and the film plays several times too fast. `steprec.mjs` owns the clock instead: time stands still, moves on by 1/60 s, the page draws, then the picture is taken. How long a screenshot takes no longer matters.
+`webrec` slows the page clock tenfold and plans one screenshot every 167 ms. On the twin a screenshot takes longer (measured on 5 December 2026: 0.3 to 0.9 s on an Apple M3 Pro), so the page runs on between the pictures and the film plays several times too fast (five to seven times in the test). `steprec.mjs` owns the clock instead: time stands still, moves on by 1/60 s, the page draws, then the picture is taken. How long a screenshot takes no longer matters.
 
 The result is an ordinary MP4 that demoreel takes as a clip (`hv.py clip`).
 
@@ -37,4 +37,9 @@ What the page must do for this to work: animate from the frame's time (the `dt` 
 
 ## Cost
 
-Measured on 5 December 2026 (Apple M3 Pro, headless Chrome): 0.3 to 0.5 s per picture at 1280 x 720 and 1920 x 1080 for the R3F twin from a built app, so 20 to 30 s of recording per second of film.
+Measured on 5 December 2026 (Apple M3 Pro, headless Chrome):
+
+- 1.0 s per picture at 1280 x 720 for the R3F twin from the Vite development server, while other work loaded the machine: a clip of 13 s took 13 minutes.
+- 0.48 s per picture at 1920 x 1080 from a built app, for the deck.gl twin with the R3F twin in a frame under it.
+
+Plan 30 to 60 s of recording per second of film, and record from a built app (`npm --prefix web run build`, then `npm --prefix web run preview`) on a machine that does nothing else.
