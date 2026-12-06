@@ -305,20 +305,46 @@ a.o2-menu-row { text-decoration: none; }
 
 .o2-about { position: absolute; inset: 0; z-index: 5; }
 .o2-scrim { position: absolute; inset: 0; background: rgba(20, 28, 38, 0.18); }
-.o2-sheet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(980px, calc(100% - 48px)); max-height: calc(100% - 96px); display: flex; flex-direction: column; border-radius: var(--o2-radius-l); background: var(--o2-surface-strong); }
-.o2-sheet header { display: flex; align-items: center; padding: 18px 22px 12px; }
-.o2-sheet header h2 { font: 600 20px/1.3 var(--o2-font); letter-spacing: -0.012em; }
+.o2-sheet { position: absolute; left: 50%; top: calc(50% - 36px); transform: translate(-50%, -50%); width: min(1000px, calc(100% - 48px)); max-height: calc(100% - 170px); display: flex; flex-direction: column; border-radius: var(--o2-radius-l); background: var(--o2-surface-strong); }
+.o2-sheet header { display: flex; align-items: flex-start; gap: 16px; padding: 22px 26px 14px; border-bottom: 1px solid var(--o2-hairline); }
+.o2-sheet header h2 { font: 600 21px/1.3 var(--o2-font); letter-spacing: -0.012em; color: var(--o2-ink); }
+.o2-sheet header p { margin: 2px 0 0; font: 400 13.5px/1.4 var(--o2-font); color: var(--o2-ink-2); }
 .o2-sheet header .o2-x { margin-left: auto; }
-.o2-about-body { display: grid; grid-template-columns: 1fr 300px; gap: 28px; padding: 0 22px 22px; overflow: auto; }
-.o2-about-body h3 { margin: 10px 0 6px; font: 600 13px/1.3 var(--o2-font); color: var(--o2-ink-2); }
-.o2-about-body p { margin: 0 0 9px; font: 400 13.5px/1.45 var(--o2-font); color: var(--o2-ink-2); }
-/* the legends are HTML of the twin's parts: they get the type of the surface */
-.o2-legend { margin: 0 0 10px; font: 400 13.5px/1.45 var(--o2-font); color: var(--o2-ink-2); }
-.o2-legend .legend-block { margin: 0; font: inherit; color: inherit; }
-.o2-legend b { color: var(--o2-ink); font-weight: 600; }
-.o2-legend * { font-family: var(--o2-font) !important; }
-.o2-legend .sw { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18); }
-.o2-key-row { display: flex; gap: 12px; align-items: baseline; padding: 4px 0; font: var(--o2-t-small); color: var(--o2-ink-2); }
-.o2-key-row kbd { min-width: 74px; color: var(--o2-ink); }
+.o2-about-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 26px; padding: 18px 26px 24px; overflow: auto; }
+.o2-about-main, .o2-about-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.o2-about-sec h3 { display: flex; align-items: center; gap: 6px; margin: 0; font: 600 11.5px/1.3 var(--o2-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--o2-ink-3); }
+.o2-about-hint { margin: 3px 0 10px; font: 400 13px/1.4 var(--o2-font); color: var(--o2-ink-3); }
+.o2-about-body p { margin: 0 0 8px; font: 400 14px/1.5 var(--o2-font); color: var(--o2-ink-2); }
+.o2-about-body p:last-child { margin-bottom: 0; }
+.o2-about-body b { color: var(--o2-ink); font-weight: 600; }
+/* one legend: a card with a title and one line per fact */
+.o2-lg { margin-top: 8px; padding: 12px 14px; border-radius: var(--o2-radius); background: var(--o2-fill); }
+.o2-lg h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 600 14.5px/1.3 var(--o2-font); color: var(--o2-ink); }
+.o2-fact { margin: 0 0 6px; font: 400 14px/1.5 var(--o2-font); color: var(--o2-ink-2); }
+.o2-fact:last-child { margin-bottom: 0; }
+.o2-val { font-variant-numeric: tabular-nums; }
+.o2-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 4px 0 8px; }
+.o2-stat { display: flex; flex-direction: column; font: 400 12.5px/1.3 var(--o2-font); color: var(--o2-ink-2); }
+.o2-stat b { font: 600 22px/1.2 var(--o2-font); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--o2-ink); }
+/* a verified number or fact: a small check in the accent colour */
+.o2-ok { display: inline-grid; place-items: center; width: 0.9em; height: 0.9em; margin-left: 0.18em; color: var(--o2-accent); vertical-align: 0.05em; }
+.o2-ok svg { width: 100%; height: 100%; }
+.o2-src { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; padding: 1px 8px 1px 5px; border-radius: 999px; background: color-mix(in srgb, var(--o2-accent) 10%, transparent); font: 500 11.5px/1.55 var(--o2-font); color: var(--o2-accent); white-space: nowrap; vertical-align: 1px; transition: background 0.15s; }
+.o2-src .o2-ok { margin: 0; width: 11px; height: 11px; }
+.o2 .o2-src:hover, .o2-src.open { background: color-mix(in srgb, var(--o2-accent) 18%, transparent); }
+.o2-src-calls { display: block; margin: 8px 0 4px; padding: 2px 12px 10px; border-radius: var(--o2-radius-s); background: var(--o2-raised); box-shadow: inset 0 0 0 1px var(--o2-hairline); }
+.o2-src-calls .o2-rc-call { margin-top: 8px; }
+.o2-src-calls .o2-rc-head { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--o2-ink); }
+/* the keys: a grid of key caps */
+.o2-caps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.o2-cap { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 5px 8px 5px 5px; border-radius: var(--o2-radius-s); background: var(--o2-fill); font: 400 12.5px/1.25 var(--o2-font); color: var(--o2-ink-2); }
+.o2 .o2-cap kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; border-radius: 6px; background: var(--o2-raised); box-shadow: 0 1px 0 var(--o2-hairline), inset 0 0 0 1px var(--o2-hairline); font: 600 12px/1 var(--o2-font); color: var(--o2-ink); text-align: center; flex: none; }
+.o2-about-note { margin-top: 10px !important; font-size: 12.5px !important; color: var(--o2-ink-3) !important; }
+.o2-about-trust { padding: 14px; border-radius: var(--o2-radius); background: color-mix(in srgb, var(--o2-accent) 7%, transparent); }
+.o2-about-trust h3 { margin-bottom: 8px; color: var(--o2-accent); }
+.o2-about-trust h3 .o2-ok { width: 13px; height: 13px; margin: 0; }
+@media (max-width: 860px) {
+  .o2-about-body { grid-template-columns: 1fr; }
+}
 
 .o2-change-list { margin-left: 13px; padding-left: 5px; border-left: 1px solid var(--o2-hairline); }

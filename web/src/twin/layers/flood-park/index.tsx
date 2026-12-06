@@ -9,7 +9,7 @@ import { e1Set } from "../../e1/code";
 import { lonLatToWorld } from "../../frame";
 import type { Geom } from "../../planner/api";
 import { flatFill, outlineSegments, ownerOf } from "../../planner/geometry";
-import { legends } from "../../surface/legends";
+import { legend, legends } from "../../surface/legends";
 import type { Picker } from "../../tour/engine";
 import { useWorld } from "../../world/context";
 import type { LayerContext, LayerDef } from "../types";
@@ -117,8 +117,8 @@ function Scene({ project, meta, numbers, time }: LayerContext) {
     const pickers = (shared.pickers ??= {}) as Record<string, Picker>;
     pickers["flood-park"] = pick;
     const removeLegend = legends.set("flood-park", () => twin.get().mode === "plan"
-      ? "<p><b>Flood park</b> · The Turia park stages follow the toolkit’s river flood extents. Click a stage to read its evidence.</p>"
-      : "");
+      ? legend("Flood park", ["The Turia park stages follow the toolkit’s river flood extents. Click a stage to read its evidence."])
+      : "", ["flood-park"], "plan");
     return () => {
       if (pickers["flood-park"] === pick) delete pickers["flood-park"];
       removeLegend();
