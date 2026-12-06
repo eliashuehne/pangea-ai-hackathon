@@ -1,0 +1,613 @@
+{
+ "summary": {
+  "plan_residents": 860025,
+  "demand_points_count": 641,
+  "today_north_residents": 355624,
+  "today_south_residents": 312692,
+  "today_outside_halves_residents": 28117,
+  "today_outside_halves_share": 0.0404,
+  "today_outside_halves_with_footways_residents": 18956,
+  "today_without_road_residents": 2016,
+  "plan_north_residents": 427003,
+  "plan_south_residents": 362350,
+  "plan_outside_halves_residents": 70672,
+  "plan_without_road_residents": 6852,
+  "crossings_road_count": 198,
+  "crossings_rail_count": 29,
+  "crossings_north_south_road_count": 14,
+  "crossings_north_south_rail_count": 4,
+  "best_crossing_length_in_zone_m": 410,
+  "best_crossing_max_depth_rp500_m": 8.03,
+  "best_crossing_residents_linked": 26606,
+  "north_south_road_crossings_min_max_depth_rp500_m": 2.96,
+  "plan_halves_joined_residents": 789353,
+  "plan_halves_joined_share": 0.9178,
+  "metro_and_tram_400m_plan_share": 0.6161,
+  "metro_and_tram_400m_today_share": 0.5881,
+  "metro_tram_rail_400m_plan_share": 0.7244,
+  "metro_tram_rail_400m_today_share": 0.6919
+ },
+ "plan": {
+  "file": "plan/districts.geojson",
+  "version": "valencia_housing_v0",
+  "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+  "districts": 128,
+  "sources": {
+   "grid_people_hazards": "6b9539797ece4388",
+   "grid_land_cover": "28b471bd4bc88dc6",
+   "grid_bbox_for_inside_share": "f890881da240e2da",
+   "check_city": "9924905561477caa",
+   "boundary_find_place": "6d3ee25abd3381f0"
+  },
+  "other_refs": {
+   "boundary_ref": "e39384d8b7900f24"
+  }
+ },
+ "generated_by": "backend/twin_api/systems/transit.py",
+ "data_version": "2026-12-02b",
+ "boundary_ref": "e39384d8b7900f24",
+ "radius_m": 400.0,
+ "sensitivity_radius_m": 800.0,
+ "residents_plan": 860025,
+ "residents_today": 860025,
+ "distance_to": "line (no station layer in the toolkit): an upper bound for access",
+ "baseline_railways": {
+  "source": "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+  "call_id": "b7d392255c5ea965",
+  "classes": {
+   "rail": 288,
+   "tram": 91,
+   "unknown": 18,
+   "metro": 135
+  },
+  "groups": {
+   "metro": {
+    "400m": {
+     "plan": {
+      "residents_within": 333403,
+      "residents_total": 860025,
+      "share": 0.3877,
+      "line_km": 97.3,
+      "lines": 135
+     },
+     "today": {
+      "residents_within": 319648,
+      "residents_total": 860025,
+      "share": 0.3717,
+      "line_km": 97.3,
+      "lines": 135
+     }
+    },
+    "800m": {
+     "plan": {
+      "residents_within": 566574,
+      "residents_total": 860025,
+      "share": 0.6588,
+      "line_km": 97.3,
+      "lines": 135
+     },
+     "today": {
+      "residents_within": 550776,
+      "residents_total": 860025,
+      "share": 0.6404,
+      "line_km": 97.3,
+      "lines": 135
+     }
+    }
+   },
+   "tram": {
+    "400m": {
+     "plan": {
+      "residents_within": 292389,
+      "residents_total": 860025,
+      "share": 0.34,
+      "line_km": 49.8,
+      "lines": 91
+     },
+     "today": {
+      "residents_within": 277940,
+      "residents_total": 860025,
+      "share": 0.3232,
+      "line_km": 49.8,
+      "lines": 91
+     }
+    },
+    "800m": {
+     "plan": {
+      "residents_within": 510462,
+      "residents_total": 860025,
+      "share": 0.5935,
+      "line_km": 49.8,
+      "lines": 91
+     },
+     "today": {
+      "residents_within": 487591,
+      "residents_total": 860025,
+      "share": 0.567,
+      "line_km": 49.8,
+      "lines": 91
+     }
+    }
+   },
+   "metro_and_tram": {
+    "400m": {
+     "plan": {
+      "residents_within": 529861,
+      "residents_total": 860025,
+      "share": 0.6161,
+      "line_km": 147.1,
+      "lines": 226
+     },
+     "today": {
+      "residents_within": 505803,
+      "residents_total": 860025,
+      "share": 0.5881,
+      "line_km": 147.1,
+      "lines": 226
+     }
+    },
+    "800m": {
+     "plan": {
+      "residents_within": 743146,
+      "residents_total": 860025,
+      "share": 0.8641,
+      "line_km": 147.1,
+      "lines": 226
+     },
+     "today": {
+      "residents_within": 735450,
+      "residents_total": 860025,
+      "share": 0.8551,
+      "line_km": 147.1,
+      "lines": 226
+     }
+    }
+   },
+   "rail": {
+    "400m": {
+     "plan": {
+      "residents_within": 180521,
+      "residents_total": 860025,
+      "share": 0.2099,
+      "line_km": 302.5,
+      "lines": 288
+     },
+     "today": {
+      "residents_within": 166170,
+      "residents_total": 860025,
+      "share": 0.1932,
+      "line_km": 302.5,
+      "lines": 288
+     }
+    },
+    "800m": {
+     "plan": {
+      "residents_within": 340128,
+      "residents_total": 860025,
+      "share": 0.3955,
+      "line_km": 302.5,
+      "lines": 288
+     },
+     "today": {
+      "residents_within": 322214,
+      "residents_total": 860025,
+      "share": 0.3747,
+      "line_km": 302.5,
+      "lines": 288
+     }
+    }
+   },
+   "metro_tram_rail": {
+    "400m": {
+     "plan": {
+      "residents_within": 622979,
+      "residents_total": 860025,
+      "share": 0.7244,
+      "line_km": 449.6,
+      "lines": 514
+     },
+     "today": {
+      "residents_within": 595020,
+      "residents_total": 860025,
+      "share": 0.6919,
+      "line_km": 449.6,
+      "lines": 514
+     }
+    },
+    "800m": {
+     "plan": {
+      "residents_within": 834653,
+      "residents_total": 860025,
+      "share": 0.9705,
+      "line_km": 449.6,
+      "lines": 514
+     },
+     "today": {
+      "residents_within": 813257,
+      "residents_total": 860025,
+      "share": 0.9456,
+      "line_km": 449.6,
+      "lines": 514
+     }
+    }
+   }
+  }
+ },
+ "proposals": {},
+ "network": {
+  "reference_variant": "without_paths_bridge_at_0.5",
+  "reference_file": "data/derived/valencia_network_check.json",
+  "reference_reproduced": {
+   "north_or_largest": 355624,
+   "second": 312692,
+   "without_road": 2016,
+   "safe_residents": 696433
+  },
+  "today_outside_two_halves": 28117,
+  "today_outside_two_halves_share": 0.0404,
+  "today_without_road": 2016,
+  "today_outside_two_halves_with_footways": 18956,
+  "today_outside_two_halves_with_footways_source": "data/derived/valencia_network_check.json all_ways_bridge_at_0.5: safe - largest - second",
+  "today_parts_1000_plus": [
+   {
+    "component": "part_03",
+    "residents_today": 2911,
+    "residents_plan": 6696,
+    "centre_lonlat": [
+     -0.3667,
+     39.4438
+    ],
+    "touches_boundary_edge": false,
+    "cut_by_m": {
+     "flood_river": 4090
+    },
+    "cut_by_share": {
+     "flood_river": 1.0
+    }
+   },
+   {
+    "component": "part_04",
+    "residents_today": 1823,
+    "residents_plan": 2060,
+    "centre_lonlat": [
+     -0.4033,
+     39.4784
+    ],
+    "touches_boundary_edge": false,
+    "cut_by_m": {
+     "flood_river": 1777
+    },
+    "cut_by_share": {
+     "flood_river": 1.0
+    }
+   },
+   {
+    "component": "part_05",
+    "residents_today": 1608,
+    "residents_plan": 1108,
+    "centre_lonlat": [
+     -0.4115,
+     39.4411
+    ],
+    "touches_boundary_edge": true,
+    "cut_by_m": {},
+    "cut_by_share": {}
+   },
+   {
+    "component": "part_06",
+    "residents_today": 1533,
+    "residents_plan": 3090,
+    "centre_lonlat": [
+     -0.3341,
+     39.45
+    ],
+    "touches_boundary_edge": false,
+    "cut_by_m": {
+     "flood_river": 2223,
+     "flood_coast": 90
+    },
+    "cut_by_share": {
+     "flood_river": 0.96,
+     "flood_coast": 0.04
+    }
+   },
+   {
+    "component": "part_07",
+    "residents_today": 1108,
+    "residents_plan": 1396,
+    "centre_lonlat": [
+     -0.4058,
+     39.4956
+    ],
+    "touches_boundary_edge": false,
+    "cut_by_m": {
+     "flood_river": 901
+    },
+    "cut_by_share": {
+     "flood_river": 1.0
+    }
+   },
+   {
+    "component": "part_08",
+    "residents_today": 1049,
+    "residents_plan": 3367,
+    "centre_lonlat": [
+     -0.3233,
+     39.4434
+    ],
+    "touches_boundary_edge": true,
+    "cut_by_m": {
+     "flood_coast": 1779,
+     "flood_river": 916
+    },
+    "cut_by_share": {
+     "flood_coast": 0.66,
+     "flood_river": 0.34
+    }
+   }
+  ],
+  "today_small_parts": {
+   "count": 124,
+   "residents": 16068,
+   "residents_by_main_cut": {
+    "none": 9286,
+    "boundary_edge": 2115,
+    "flood_coast": 1914,
+    "flood_river": 1909,
+    "wildfire": 845
+   }
+  },
+  "plan_residents_by_component_samples": {
+   "north": 426999,
+   "south": 362350,
+   "no_road": 6848,
+   "part_03": 6696,
+   "part_08": 3367,
+   "part_06": 3090,
+   "part_19": 2979,
+   "part_44": 2940,
+   "part_85": 2418,
+   "part_61": 2284,
+   "part_16": 2239,
+   "part_56": 2164,
+   "part_04": 2060,
+   "part_14": 1546,
+   "part_07": 1396,
+   "part_37": 1202,
+   "part_63": 1202,
+   "part_05": 1108,
+   "part_z52c46e": 962,
+   "part_ze60148": 962,
+   "part_30": 931,
+   "part_45": 901,
+   "part_18": 894,
+   "part_09": 783,
+   "part_13": 756,
+   "part_88": 734,
+   "part_50": 721,
+   "part_52": 703,
+   "part_20": 681,
+   "part_95": 676,
+   "part_38": 666,
+   "part_10": 655,
+   "part_25": 528,
+   "part_17": 522,
+   "part_11": 518,
+   "part_12": 517,
+   "part_z0cfafc": 481,
+   "part_79": 481,
+   "part_71": 440,
+   "part_46": 415,
+   "part_74": 406,
+   "part_36": 397,
+   "part_70": 397,
+   "part_53": 394,
+   "part_27": 392,
+   "part_39": 320,
+   "part_42": 294,
+   "part_75": 293,
+   "part_24": 267,
+   "part_84": 267,
+   "part_26": 265,
+   "part_47": 264,
+   "part_33": 264,
+   "part_43": 264,
+   "part_28": 264,
+   "part_59": 263,
+   "part_21": 258,
+   "part_23": 255,
+   "part_15": 251,
+   "part_35": 250,
+   "part_55": 249,
+   "part_76": 249,
+   "part_40": 244,
+   "part_32": 244,
+   "part_49": 242,
+   "part_z019fbb": 240,
+   "part_68": 226,
+   "part_82": 225,
+   "part_58": 222,
+   "part_60": 222,
+   "part_34": 215,
+   "part_22": 207,
+   "part_41": 183,
+   "part_64": 183,
+   "part_123": 183,
+   "part_80": 172,
+   "part_62": 160,
+   "part_73": 160,
+   "part_29": 160,
+   "part_54": 146,
+   "part_92": 125,
+   "part_78": 117,
+   "part_65": 117,
+   "part_105": 110,
+   "part_31": 106,
+   "part_77": 104,
+   "part_106": 86,
+   "part_113": 83,
+   "part_102": 63,
+   "part_111": 61,
+   "part_94": 60,
+   "part_121": 57,
+   "part_109": 57,
+   "part_110": 57,
+   "part_127": 56,
+   "part_48": 56,
+   "part_51": 56,
+   "part_87": 54,
+   "part_67": 52,
+   "part_98": 47,
+   "part_119": 47,
+   "part_91": 43,
+   "part_89": 43,
+   "part_101": 42,
+   "part_93": 39,
+   "part_66": 38,
+   "part_114": 38,
+   "part_103": 33,
+   "part_81": 29,
+   "part_120": 24,
+   "part_116": 21,
+   "part_99": 19,
+   "part_112": 18,
+   "part_107": 16,
+   "part_86": 15,
+   "part_97": 15,
+   "part_90": 13,
+   "part_118": 10,
+   "part_100": 8,
+   "part_129": 8,
+   "part_108": 6,
+   "part_117": 4,
+   "part_104": 2,
+   "part_122": 1
+  },
+  "plan_residents_by_component_points": {
+   "north": 427003,
+   "south": 362350,
+   "no_road": 6852,
+   "part_03": 6695,
+   "part_08": 3366,
+   "part_06": 3090,
+   "part_19": 2978,
+   "part_44": 2940,
+   "part_85": 2418,
+   "part_61": 2284,
+   "part_16": 2238,
+   "part_56": 2164,
+   "part_04": 2059,
+   "part_14": 1546,
+   "part_07": 1395,
+   "part_37": 1202,
+   "part_63": 1202,
+   "part_05": 1109,
+   "part_z52c46e": 962,
+   "part_ze60148": 962,
+   "part_30": 932,
+   "part_45": 900,
+   "part_18": 894,
+   "part_09": 783,
+   "part_13": 755,
+   "part_88": 734,
+   "part_50": 721,
+   "part_52": 702,
+   "part_20": 681,
+   "part_95": 676,
+   "part_38": 666,
+   "part_10": 655,
+   "part_25": 528,
+   "part_17": 522,
+   "part_11": 518,
+   "part_12": 516,
+   "part_z0cfafc": 481,
+   "part_79": 480,
+   "part_71": 440,
+   "part_46": 415,
+   "part_74": 406,
+   "part_36": 397,
+   "part_70": 397,
+   "part_53": 394,
+   "part_27": 392,
+   "part_39": 320,
+   "part_42": 294,
+   "part_75": 293,
+   "part_24": 267,
+   "part_84": 267,
+   "part_26": 265,
+   "part_47": 264,
+   "part_28": 264,
+   "part_43": 264,
+   "part_33": 264,
+   "part_59": 263,
+   "part_21": 258,
+   "part_23": 255,
+   "part_15": 251,
+   "part_35": 250,
+   "part_55": 249,
+   "part_76": 249,
+   "part_40": 244,
+   "part_32": 244,
+   "part_49": 242,
+   "part_z019fbb": 240,
+   "part_68": 226,
+   "part_82": 225,
+   "part_58": 222,
+   "part_60": 222,
+   "part_34": 215,
+   "part_22": 207,
+   "part_41": 183,
+   "part_64": 183,
+   "part_123": 183,
+   "part_80": 172,
+   "part_62": 160,
+   "part_73": 160,
+   "part_29": 160,
+   "part_54": 146,
+   "part_92": 125,
+   "part_78": 117,
+   "part_65": 116,
+   "part_105": 110,
+   "part_31": 106,
+   "part_77": 105,
+   "part_106": 85,
+   "part_113": 84,
+   "part_102": 63,
+   "part_111": 61,
+   "part_94": 60,
+   "part_121": 57,
+   "part_109": 57,
+   "part_110": 57,
+   "part_127": 56,
+   "part_48": 56,
+   "part_51": 56,
+   "part_87": 54,
+   "part_67": 52,
+   "part_98": 47,
+   "part_119": 47,
+   "part_89": 43,
+   "part_101": 42,
+   "part_91": 42,
+   "part_93": 38,
+   "part_66": 38,
+   "part_114": 38,
+   "part_103": 33,
+   "part_81": 29,
+   "part_120": 24,
+   "part_116": 21,
+   "part_99": 19,
+   "part_112": 18,
+   "part_107": 16,
+   "part_86": 15,
+   "part_97": 15,
+   "part_90": 13,
+   "part_118": 10,
+   "part_100": 8,
+   "part_129": 8,
+   "part_108": 6,
+   "part_117": 4,
+   "part_104": 2,
+   "part_122": 1
+  }
+ }
+}

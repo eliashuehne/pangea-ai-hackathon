@@ -43,7 +43,7 @@ TOOLS = (
 )
 # Two ways a session reaches the toolkit: the server "pangeai" from this
 # repo's .mcp.json, or a claude.ai custom connector, whose server name is a
-# UUID (Johannes' account: 6166c854-bfa3-4bcc-815b-b970974da69a).
+# UUID that differs from account to account.
 SERVER_RE = r"(?:pangeai|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
 TOOL_RE = re.compile(r"^mcp__" + SERVER_RE + r"__(" + "|".join(TOOLS) + r")$")
 # Only these tools return short-lived download links worth fetching at once.

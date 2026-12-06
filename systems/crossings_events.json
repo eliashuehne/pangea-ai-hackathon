@@ -1,0 +1,3359 @@
+{
+ "type": "FeatureCollection",
+ "name": "valencia_transit_crossings_by_flood_event",
+ "summary": {
+  "events_rp10_open_car": 4,
+  "events_rp10_car_plan_residents_losing_nearest": 611968,
+  "events_rp10_car_plan_residents_cut_off": 0,
+  "events_rp10_open_bus": 6,
+  "events_rp10_bus_plan_residents_losing_nearest": 444811,
+  "events_rp10_bus_plan_residents_cut_off": 0,
+  "events_rp10_open_rail": 3,
+  "events_rp10_rail_plan_residents_losing_nearest": 185154,
+  "events_rp10_rail_plan_residents_cut_off": 0,
+  "events_rp100_open_car": 2,
+  "events_rp100_car_plan_residents_losing_nearest": 754967,
+  "events_rp100_car_plan_residents_cut_off": 0,
+  "events_rp100_open_bus": 5,
+  "events_rp100_bus_plan_residents_losing_nearest": 550207,
+  "events_rp100_bus_plan_residents_cut_off": 0,
+  "events_rp100_open_rail": 3,
+  "events_rp100_rail_plan_residents_losing_nearest": 185154,
+  "events_rp100_rail_plan_residents_cut_off": 0,
+  "events_rp500_open_car": 1,
+  "events_rp500_car_plan_residents_losing_nearest": 785706,
+  "events_rp500_car_plan_residents_cut_off": 0,
+  "events_rp500_open_bus": 3,
+  "events_rp500_bus_plan_residents_losing_nearest": 693206,
+  "events_rp500_bus_plan_residents_cut_off": 0,
+  "events_rp500_open_rail": 3,
+  "events_rp500_rail_plan_residents_losing_nearest": 185154,
+  "events_rp500_rail_plan_residents_cut_off": 0,
+  "events_rp500_50m_open_car": 3,
+  "events_rp500_50m_car_plan_residents_losing_nearest": 721797,
+  "events_rp500_50m_car_plan_residents_cut_off": 0,
+  "events_rp500_50m_open_bus": 4,
+  "events_rp500_50m_bus_plan_residents_losing_nearest": 691058,
+  "events_rp500_50m_bus_plan_residents_cut_off": 0,
+  "events_rp500_50m_open_rail": 3,
+  "events_rp500_50m_rail_plan_residents_losing_nearest": 185154,
+  "events_rp500_50m_rail_plan_residents_cut_off": 0,
+  "events_hardening_car_crossings": 1,
+  "events_hardening_bus_crossings": 0,
+  "events_hardening_rail_crossings": 0
+ },
+ "plan": {
+  "file": "plan/districts.geojson",
+  "cells": "plan/cells.csv",
+  "version": "valencia_housing_v0",
+  "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+  "cells_sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719",
+  "sources": {
+   "grid_people_hazards": "6b9539797ece4388",
+   "grid_land_cover": "28b471bd4bc88dc6",
+   "grid_bbox_for_inside_share": "f890881da240e2da",
+   "check_city": "9924905561477caa",
+   "boundary_find_place": "6d3ee25abd3381f0"
+  }
+ },
+ "generated_by": "backend/twin_api/systems/transit_events.py",
+ "data_version": "2026-12-02b",
+ "boundary_ref": "e39384d8b7900f24",
+ "method": "samples every 10 m along each north-south crossing; deck = bridge-named road or is_bridge rail plus the contiguous bed at least 1.0 m deep (1-in-500, 50 m); tunnel = is_tunnel rail; a crossing is open for a vehicle when the deepest at-grade water inside the river zone is at most the vehicle's limit; events from the 100 m grids",
+ "thresholds": {
+  "car": {
+   "depth_m": 0.3,
+   "source": "Pregnolato, Ford, Wilkinson and Dawson (2017), The impact of flooding on road transport: a depth-disruption function, Transportation Research Part D 55, 67-81; conclusions: a road is taken as impassable once standing water reaches 30 cm, where passenger cars start to float",
+   "url": "https://doi.org/10.1016/j.trd.2017.06.020"
+  },
+  "bus": {
+   "depth_m": 0.5,
+   "source": "Australian Institute for Disaster Resilience (2017), Guideline 7-3 Flood Hazard, Table 2: hazard class H2 (unsafe for small vehicles) ends at a still water depth of 0.5 m; above it class H3 is unsafe for vehicles. Used as the limit for buses and other large vehicles; the guideline's velocity limit (2 m/s) is not checked because the toolkit has no flow velocity",
+   "url": "https://knowledge.aidr.org.au/media/3518/adr-guideline-7-3.pdf"
+  },
+  "rail": {
+   "depth_m": 0.17,
+   "source": "GB Rule Book as summarised by RSSB research project T1052: with water above the top of the rail head a train may not proceed without permission from operational control. 0.17 m is the height of the rail profile 60E1 (172 mm, EN 13674-1), taking the sleeper top at ground level",
+   "url": "https://www.rssb.co.uk/research-catalogue/CatalogueItem/T1052"
+  }
+ },
+ "events": {
+  "rp10": {
+   "car": {
+    "crossings": 14,
+    "open": 4,
+    "open_ids": [
+     "X-road-5be2cb42",
+     "X-road-2ced2dae",
+     "X-road-73536a54",
+     "X-road-533ed1cb"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 316165,
+     "south": 295803
+    }
+   },
+   "bus": {
+    "crossings": 14,
+    "open": 6,
+    "open_ids": [
+     "X-road-5be2cb42",
+     "X-road-2ced2dae",
+     "X-road-f2e0d767",
+     "X-road-c51bdc35",
+     "X-road-73536a54",
+     "X-road-533ed1cb"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 180067,
+     "south": 264744
+    }
+   },
+   "rail": {
+    "crossings": 4,
+    "open": 3,
+    "open_ids": [
+     "X-rail-1f21467f",
+     "X-rail-e3389fb1",
+     "X-rail-23fb8e32"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 102575,
+     "south": 82579
+    }
+   }
+  },
+  "rp100": {
+   "car": {
+    "crossings": 14,
+    "open": 2,
+    "open_ids": [
+     "X-road-73536a54",
+     "X-road-533ed1cb"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 400590,
+     "south": 354377
+    }
+   },
+   "bus": {
+    "crossings": 14,
+    "open": 5,
+    "open_ids": [
+     "X-road-a301db3c",
+     "X-road-5be2cb42",
+     "X-road-2ced2dae",
+     "X-road-73536a54",
+     "X-road-533ed1cb"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 289559,
+     "south": 260648
+    }
+   },
+   "rail": {
+    "crossings": 4,
+    "open": 3,
+    "open_ids": [
+     "X-rail-1f21467f",
+     "X-rail-e3389fb1",
+     "X-rail-23fb8e32"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 102575,
+     "south": 82579
+    }
+   }
+  },
+  "rp500": {
+   "car": {
+    "crossings": 14,
+    "open": 1,
+    "open_ids": [
+     "X-road-533ed1cb"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 425918,
+     "south": 359788
+    }
+   },
+   "bus": {
+    "crossings": 14,
+    "open": 3,
+    "open_ids": [
+     "X-road-a301db3c",
+     "X-road-73536a54",
+     "X-road-533ed1cb"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 373984,
+     "south": 319222
+    }
+   },
+   "rail": {
+    "crossings": 4,
+    "open": 3,
+    "open_ids": [
+     "X-rail-1f21467f",
+     "X-rail-e3389fb1",
+     "X-rail-23fb8e32"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 102575,
+     "south": 82579
+    }
+   }
+  },
+  "rp500_50m": {
+   "car": {
+    "crossings": 14,
+    "open": 3,
+    "open_ids": [
+     "X-road-a301db3c",
+     "X-road-533ed1cb",
+     "X-road-c1c1d8df"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 397299,
+     "south": 324498
+    }
+   },
+   "bus": {
+    "crossings": 14,
+    "open": 4,
+    "open_ids": [
+     "X-road-a301db3c",
+     "X-road-73536a54",
+     "X-road-533ed1cb",
+     "X-road-c1c1d8df"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 371971,
+     "south": 319087
+    }
+   },
+   "rail": {
+    "crossings": 4,
+    "open": 3,
+    "open_ids": [
+     "X-rail-1f21467f",
+     "X-rail-e3389fb1",
+     "X-rail-23fb8e32"
+    ],
+    "residents_cut_off": {
+     "north": {
+      "today": 0,
+      "plan": 0
+     },
+     "south": {
+      "today": 0,
+      "plan": 0
+     }
+    },
+    "plan_residents_losing_nearest": {
+     "north": 102575,
+     "south": 82579
+    }
+   }
+  }
+ },
+ "halves": {
+  "north": {
+   "today": 355624,
+   "plan": 427003
+  },
+  "south": {
+   "today": 312692,
+   "plan": 362350
+  }
+ },
+ "hardening": {
+  "car": {
+   "open_without_hardening": 1,
+   "open_ids": [
+    "X-road-533ed1cb"
+   ],
+   "harden": 1,
+   "harden_ids": [
+    "X-road-a301db3c"
+   ],
+   "harden_names": [
+    "Pont de les Flors"
+   ],
+   "harden_residents_linked": [
+    26606
+   ],
+   "harden_in_zone_m": 479
+  },
+  "bus": {
+   "open_without_hardening": 3,
+   "open_ids": [
+    "X-road-a301db3c",
+    "X-road-73536a54",
+    "X-road-533ed1cb"
+   ],
+   "harden": 0,
+   "harden_ids": [],
+   "harden_names": [],
+   "harden_residents_linked": [],
+   "harden_in_zone_m": 0
+  },
+  "rail": {
+   "open_without_hardening": 3,
+   "open_ids": [
+    "X-rail-1f21467f",
+    "X-rail-e3389fb1",
+    "X-rail-23fb8e32"
+   ],
+   "harden": 0,
+   "harden_ids": [],
+   "harden_names": [],
+   "harden_residents_linked": [],
+   "harden_in_zone_m": 0
+  }
+ },
+ "call_ids": [
+  "6b9539797ece4388",
+  "9c59901d217b616d",
+  "b0896891eb575025",
+  "b208de52e1b9ee72",
+  "b7d392255c5ea965"
+ ],
+ "features": [
+  {
+   "type": "Feature",
+   "id": "X-rail-1f21467f",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3896612,
+      39.4772795
+     ],
+     [
+      -0.3897043,
+      39.4773794
+     ],
+     [
+      -0.3897567,
+      39.4774745
+     ],
+     [
+      -0.3903513,
+      39.4783188
+     ],
+     [
+      -0.39087,
+      39.479032
+     ],
+     [
+      -0.3927407,
+      39.4816018
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-rail-1f21467f",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "rail",
+    "rank": 1,
+    "name": null,
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 172701,
+    "residents_catchment_b": 158929,
+    "residents_linked": 158929,
+    "benefit_residents_per_m": 359.9,
+    "length_in_zone_m": 453,
+    "deck_in_zone_m": 0,
+    "tunnel_in_zone_m": 453,
+    "grade_in_zone_m": 0,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     },
+     "rp100": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     },
+     "rp500": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     }
+    },
+    "open_rail_rp10": true,
+    "open_rail_rp100": true,
+    "open_rail_rp500": true,
+    "open_rail_rp500_50m": true,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.36,
+     "rp100": -0.33
+    },
+    "assumes": "tunnel stays dry: portals and station entrances are not in the toolkit",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-rail-e3389fb1",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3642845,
+      39.4688341
+     ],
+     [
+      -0.3633404,
+      39.4690528
+     ],
+     [
+      -0.361392,
+      39.4693575
+     ],
+     [
+      -0.3600187,
+      39.4695563
+     ],
+     [
+      -0.3588857,
+      39.4702852
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-rail-e3389fb1",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "rail",
+    "rank": 2,
+    "name": "Túnel passant",
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 75261,
+    "residents_catchment_b": 76647,
+    "residents_linked": 75261,
+    "benefit_residents_per_m": 171.6,
+    "length_in_zone_m": 445,
+    "deck_in_zone_m": 0,
+    "tunnel_in_zone_m": 445,
+    "grade_in_zone_m": 0,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     },
+     "rp100": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     },
+     "rp500": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     }
+    },
+    "open_rail_rp10": true,
+    "open_rail_rp100": true,
+    "open_rail_rp500": true,
+    "open_rail_rp500_50m": true,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.15,
+     "rp100": -0.15
+    },
+    "assumes": "tunnel stays dry: portals and station entrances are not in the toolkit",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-rail-23fb8e32",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3637592,
+      39.4744049
+     ],
+     [
+      -0.3638371,
+      39.4743092
+     ],
+     [
+      -0.3638979,
+      39.47425
+     ],
+     [
+      -0.3639771,
+      39.4741937
+     ],
+     [
+      -0.3640891,
+      39.4741371
+     ],
+     [
+      -0.3649689,
+      39.4737148
+     ],
+     [
+      -0.3653016,
+      39.4735551
+     ],
+     [
+      -0.3654417,
+      39.4734879
+     ],
+     [
+      -0.3660657,
+      39.4731774
+     ],
+     [
+      -0.3667784,
+      39.4728277
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-rail-23fb8e32",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "rail",
+    "rank": 3,
+    "name": null,
+    "side_a": "north",
+    "side_b": "south",
+    "residents_catchment_a": 88849,
+    "residents_catchment_b": 31809,
+    "residents_linked": 31809,
+    "benefit_residents_per_m": 111.9,
+    "length_in_zone_m": 297,
+    "deck_in_zone_m": 0,
+    "tunnel_in_zone_m": 297,
+    "grade_in_zone_m": 0,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     },
+     "rp100": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     },
+     "rp500": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 0.0,
+      "approach_wet_m": 0,
+      "open_rail": true
+     }
+    },
+    "open_rail_rp10": true,
+    "open_rail_rp100": true,
+    "open_rail_rp500": true,
+    "open_rail_rp500_50m": true,
+    "open_question": true,
+    "open_question_events": [
+     "rp10"
+    ],
+    "open_question_excess_m": {
+     "rp10": 5.02,
+     "rp100": -0.05
+    },
+    "assumes": "tunnel stays dry: portals and station entrances are not in the toolkit",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-rail-542208da",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3544026,
+      39.4522482
+     ],
+     [
+      -0.3545029,
+      39.4521976
+     ],
+     [
+      -0.3536982,
+      39.4525398
+     ],
+     [
+      -0.3533441,
+      39.4526908
+     ],
+     [
+      -0.3528695,
+      39.4528895
+     ],
+     [
+      -0.3528337,
+      39.4529052
+     ],
+     [
+      -0.352605,
+      39.453005
+     ],
+     [
+      -0.3524666,
+      39.4530677
+     ],
+     [
+      -0.3523794,
+      39.4531036
+     ],
+     [
+      -0.3522722,
+      39.4531488
+     ],
+     [
+      -0.3521496,
+      39.4531897
+     ],
+     [
+      -0.3519729,
+      39.4532761
+     ],
+     [
+      -0.3517583,
+      39.4533786
+     ],
+     [
+      -0.3471328,
+      39.4564809
+     ],
+     [
+      -0.3468311,
+      39.4566715
+     ],
+     [
+      -0.3442334,
+      39.4583199
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-rail-542208da",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "rail",
+    "rank": 4,
+    "name": null,
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 82579,
+    "residents_catchment_b": 102575,
+    "residents_linked": 82579,
+    "benefit_residents_per_m": 82.0,
+    "length_in_zone_m": 1006,
+    "deck_in_zone_m": 289,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 717,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 1.88,
+      "deck_bed_depth_m": 2.33,
+      "approach_wet_m": 717,
+      "open_rail": false
+     },
+     "rp100": {
+      "approach_depth_m": 2.25,
+      "deck_bed_depth_m": 2.96,
+      "approach_wet_m": 717,
+      "open_rail": false
+     },
+     "rp500": {
+      "approach_depth_m": 2.45,
+      "deck_bed_depth_m": 3.15,
+      "approach_wet_m": 717,
+      "open_rail": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 3.01,
+      "deck_bed_depth_m": 3.45,
+      "approach_wet_m": 708,
+      "open_rail": false
+     }
+    },
+    "open_rail_rp10": false,
+    "open_rail_rp100": false,
+    "open_rail_rp500": false,
+    "open_rail_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.24,
+     "rp100": -0.07
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-a301db3c",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3681067,
+      39.4720049
+     ],
+     [
+      -0.3680412,
+      39.4719501
+     ],
+     [
+      -0.3679581,
+      39.4718958
+     ],
+     [
+      -0.3679027,
+      39.4718595
+     ],
+     [
+      -0.3676083,
+      39.4717188
+     ],
+     [
+      -0.3673277,
+      39.4715784
+     ],
+     [
+      -0.3666527,
+      39.4712481
+     ],
+     [
+      -0.3655004,
+      39.4706842
+     ],
+     [
+      -0.3654638,
+      39.4706663
+     ],
+     [
+      -0.3654262,
+      39.4706491
+     ],
+     [
+      -0.3653805,
+      39.4706277
+     ],
+     [
+      -0.3653044,
+      39.4706481
+     ],
+     [
+      -0.3652847,
+      39.4706547
+     ],
+     [
+      -0.3652486,
+      39.4706682
+     ],
+     [
+      -0.365165,
+      39.4706989
+     ],
+     [
+      -0.3651274,
+      39.4707127
+     ],
+     [
+      -0.3650816,
+      39.4707361
+     ],
+     [
+      -0.3635674,
+      39.4714202
+     ],
+     [
+      -0.363412,
+      39.4714904
+     ],
+     [
+      -0.36337,
+      39.4715093
+     ],
+     [
+      -0.3631938,
+      39.4715855
+     ],
+     [
+      -0.3630946,
+      39.4716638
+     ],
+     [
+      -0.3628493,
+      39.471784
+     ],
+     [
+      -0.3627959,
+      39.4718061
+     ],
+     [
+      -0.3627257,
+      39.4718294
+     ],
+     [
+      -0.3627437,
+      39.4718858
+     ],
+     [
+      -0.3627601,
+      39.4719264
+     ],
+     [
+      -0.3629923,
+      39.4723472
+     ],
+     [
+      -0.3630129,
+      39.4723869
+     ],
+     [
+      -0.36304,
+      39.47243
+     ],
+     [
+      -0.3633471,
+      39.4728114
+     ],
+     [
+      -0.3632852,
+      39.4728412
+     ],
+     [
+      -0.3632305,
+      39.4728675
+     ],
+     [
+      -0.3631485,
+      39.472907
+     ],
+     [
+      -0.3631293,
+      39.4729237
+     ],
+     [
+      -0.3631163,
+      39.4729424
+     ],
+     [
+      -0.3630527,
+      39.4730668
+     ],
+     [
+      -0.36295,
+      39.473268
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-a301db3c",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 6,
+    "name": "Pont de les Flors",
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 35155,
+    "residents_catchment_b": 26606,
+    "residents_linked": 26606,
+    "benefit_residents_per_m": 64.9,
+    "length_in_zone_m": 479,
+    "deck_in_zone_m": 397,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 81,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 1.32,
+      "deck_bed_depth_m": 6.41,
+      "approach_wet_m": 32,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp100": {
+      "approach_depth_m": 0.33,
+      "deck_bed_depth_m": 7.06,
+      "approach_wet_m": 8,
+      "open_car": false,
+      "open_bus": true
+     },
+     "rp500": {
+      "approach_depth_m": 0.38,
+      "deck_bed_depth_m": 7.44,
+      "approach_wet_m": 57,
+      "open_car": false,
+      "open_bus": true
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.1,
+      "deck_bed_depth_m": 8.03,
+      "approach_wet_m": 49,
+      "open_car": true,
+      "open_bus": true
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": false,
+    "open_car_rp100": false,
+    "open_bus_rp100": true,
+    "open_car_rp500": false,
+    "open_bus_rp500": true,
+    "open_car_rp500_50m": true,
+    "open_bus_rp500_50m": true,
+    "open_question": true,
+    "open_question_events": [
+     "rp10"
+    ],
+    "open_question_excess_m": {
+     "rp10": 1.32,
+     "rp100": 0.0
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-5be2cb42",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3928211,
+      39.4810624
+     ],
+     [
+      -0.3927533,
+      39.4809673
+     ],
+     [
+      -0.3927325,
+      39.4809281
+     ],
+     [
+      -0.3926255,
+      39.480802
+     ],
+     [
+      -0.3924284,
+      39.4805269
+     ],
+     [
+      -0.3922255,
+      39.4802222
+     ],
+     [
+      -0.391459,
+      39.4791549
+     ],
+     [
+      -0.3914333,
+      39.4791189
+     ],
+     [
+      -0.3914054,
+      39.4790825
+     ],
+     [
+      -0.3912759,
+      39.4789066
+     ],
+     [
+      -0.391122,
+      39.4787051
+     ],
+     [
+      -0.3902737,
+      39.4775187
+     ],
+     [
+      -0.390263,
+      39.4774945
+     ],
+     [
+      -0.3902123,
+      39.4773799
+     ],
+     [
+      -0.3901156,
+      39.4771641
+     ],
+     [
+      -0.3897895,
+      39.4767015
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-5be2cb42",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 7,
+    "name": "Pont de les Glòries Valencianes",
+    "side_a": "north",
+    "side_b": "south",
+    "residents_catchment_a": 67955,
+    "residents_catchment_b": 25099,
+    "residents_linked": 25099,
+    "benefit_residents_per_m": 58.3,
+    "length_in_zone_m": 453,
+    "deck_in_zone_m": 235,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 218,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 2.92,
+      "approach_wet_m": 0,
+      "open_car": true,
+      "open_bus": true
+     },
+     "rp100": {
+      "approach_depth_m": 0.44,
+      "deck_bed_depth_m": 3.4,
+      "approach_wet_m": 35,
+      "open_car": false,
+      "open_bus": true
+     },
+     "rp500": {
+      "approach_depth_m": 0.85,
+      "deck_bed_depth_m": 3.74,
+      "approach_wet_m": 218,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.89,
+      "deck_bed_depth_m": 6.19,
+      "approach_wet_m": 200,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": true,
+    "open_bus_rp10": true,
+    "open_car_rp100": false,
+    "open_bus_rp100": true,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.22,
+     "rp100": -0.22
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-5c83308c",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3595607,
+      39.4679542
+     ],
+     [
+      -0.3596633,
+      39.4679851
+     ],
+     [
+      -0.3602007,
+      39.4681439
+     ],
+     [
+      -0.3602371,
+      39.4681546
+     ],
+     [
+      -0.3603344,
+      39.4681844
+     ],
+     [
+      -0.3604132,
+      39.4682086
+     ],
+     [
+      -0.3605108,
+      39.4682344
+     ],
+     [
+      -0.3605554,
+      39.4682363
+     ],
+     [
+      -0.3605972,
+      39.4682254
+     ],
+     [
+      -0.3607733,
+      39.4682023
+     ],
+     [
+      -0.3609393,
+      39.4682124
+     ],
+     [
+      -0.3610198,
+      39.4682288
+     ],
+     [
+      -0.3612341,
+      39.4683171
+     ],
+     [
+      -0.3613965,
+      39.4684565
+     ],
+     [
+      -0.3614876,
+      39.4686302
+     ],
+     [
+      -0.3615025,
+      39.4687209
+     ],
+     [
+      -0.3615865,
+      39.4687856
+     ],
+     [
+      -0.3616223,
+      39.4688005
+     ],
+     [
+      -0.361699,
+      39.4688268
+     ],
+     [
+      -0.3617716,
+      39.4688432
+     ],
+     [
+      -0.3618477,
+      39.4688499
+     ],
+     [
+      -0.3637984,
+      39.4687667
+     ],
+     [
+      -0.363813,
+      39.4687651
+     ],
+     [
+      -0.3638333,
+      39.4687628
+     ],
+     [
+      -0.3639285,
+      39.4687532
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-5c83308c",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 8,
+    "name": "Pont d'Aragó",
+    "side_a": "north",
+    "side_b": "south",
+    "residents_catchment_a": 58706,
+    "residents_catchment_b": 15200,
+    "residents_linked": 15200,
+    "benefit_residents_per_m": 44.0,
+    "length_in_zone_m": 348,
+    "deck_in_zone_m": 301,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 46,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 1.89,
+      "deck_bed_depth_m": 5.24,
+      "approach_wet_m": 46,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp100": {
+      "approach_depth_m": 2.39,
+      "deck_bed_depth_m": 6.09,
+      "approach_wet_m": 46,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500": {
+      "approach_depth_m": 2.66,
+      "deck_bed_depth_m": 6.55,
+      "approach_wet_m": 46,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.69,
+      "deck_bed_depth_m": 6.94,
+      "approach_wet_m": 46,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": false,
+    "open_car_rp100": false,
+    "open_bus_rp100": false,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.77,
+     "rp100": -0.27
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-2ced2dae",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3558335,
+      39.4566976
+     ],
+     [
+      -0.3555721,
+      39.456847
+     ],
+     [
+      -0.3554983,
+      39.456901
+     ],
+     [
+      -0.3550851,
+      39.4572324
+     ],
+     [
+      -0.3547917,
+      39.4575322
+     ],
+     [
+      -0.3545895,
+      39.4578006
+     ],
+     [
+      -0.3544554,
+      39.458032
+     ],
+     [
+      -0.353811,
+      39.4596015
+     ],
+     [
+      -0.3538069,
+      39.4596125
+     ],
+     [
+      -0.3538001,
+      39.4596286
+     ],
+     [
+      -0.3537986,
+      39.4596795
+     ],
+     [
+      -0.3538071,
+      39.4597456
+     ],
+     [
+      -0.3539194,
+      39.4598144
+     ],
+     [
+      -0.3540136,
+      39.4599024
+     ],
+     [
+      -0.3540645,
+      39.4599728
+     ],
+     [
+      -0.3541094,
+      39.4600721
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-2ced2dae",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 9,
+    "name": "Pont de Montolivet",
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 33475,
+    "residents_catchment_b": 16470,
+    "residents_linked": 16470,
+    "benefit_residents_per_m": 40.9,
+    "length_in_zone_m": 436,
+    "deck_in_zone_m": 377,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 59,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.22,
+      "deck_bed_depth_m": 2.96,
+      "approach_wet_m": 59,
+      "open_car": true,
+      "open_bus": true
+     },
+     "rp100": {
+      "approach_depth_m": 0.43,
+      "deck_bed_depth_m": 3.35,
+      "approach_wet_m": 59,
+      "open_car": false,
+      "open_bus": true
+     },
+     "rp500": {
+      "approach_depth_m": 0.55,
+      "deck_bed_depth_m": 3.57,
+      "approach_wet_m": 59,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 1.0,
+      "deck_bed_depth_m": 3.85,
+      "approach_wet_m": 25,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": true,
+    "open_bus_rp10": true,
+    "open_car_rp100": false,
+    "open_bus_rp100": true,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.2,
+     "rp100": -0.07
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-f2e0d767",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3847851,
+      39.4829692
+     ],
+     [
+      -0.3844736,
+      39.4825324
+     ],
+     [
+      -0.3844167,
+      39.4824555
+     ],
+     [
+      -0.3842096,
+      39.4821576
+     ],
+     [
+      -0.3840307,
+      39.4820025
+     ],
+     [
+      -0.3839579,
+      39.4819576
+     ],
+     [
+      -0.3839135,
+      39.4819303
+     ],
+     [
+      -0.3838768,
+      39.481909
+     ],
+     [
+      -0.383725,
+      39.4817964
+     ],
+     [
+      -0.3836946,
+      39.4817599
+     ],
+     [
+      -0.3836814,
+      39.4817441
+     ],
+     [
+      -0.3828738,
+      39.4805961
+     ],
+     [
+      -0.3828657,
+      39.4805831
+     ],
+     [
+      -0.3828562,
+      39.480552
+     ],
+     [
+      -0.3828544,
+      39.4805321
+     ],
+     [
+      -0.3828633,
+      39.4805078
+     ],
+     [
+      -0.38288,
+      39.4804803
+     ],
+     [
+      -0.3829118,
+      39.4804291
+     ],
+     [
+      -0.3829422,
+      39.48039
+     ],
+     [
+      -0.3829956,
+      39.4802747
+     ],
+     [
+      -0.3830369,
+      39.4801505
+     ],
+     [
+      -0.3830801,
+      39.4800319
+     ],
+     [
+      -0.3833026,
+      39.4794224
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-f2e0d767",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 10,
+    "name": "Pont de les Arts",
+    "side_a": "north",
+    "side_b": "south",
+    "residents_catchment_a": 59277,
+    "residents_catchment_b": 13335,
+    "residents_linked": 13335,
+    "benefit_residents_per_m": 31.4,
+    "length_in_zone_m": 448,
+    "deck_in_zone_m": 314,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 134,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.48,
+      "deck_bed_depth_m": 7.16,
+      "approach_wet_m": 110,
+      "open_car": false,
+      "open_bus": true
+     },
+     "rp100": {
+      "approach_depth_m": 1.02,
+      "deck_bed_depth_m": 8.23,
+      "approach_wet_m": 110,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500": {
+      "approach_depth_m": 1.35,
+      "deck_bed_depth_m": 2.61,
+      "approach_wet_m": 134,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 1.04,
+      "deck_bed_depth_m": 2.96,
+      "approach_wet_m": 118,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": true,
+    "open_car_rp100": false,
+    "open_bus_rp100": false,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": true,
+    "open_question_events": [
+     "rp10",
+     "rp100"
+    ],
+    "open_question_excess_m": {
+     "rp10": 4.9,
+     "rp100": 5.97
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-c51bdc35",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3539092,
+      39.4544576
+     ],
+     [
+      -0.3535175,
+      39.4542473
+     ],
+     [
+      -0.3530441,
+      39.4539054
+     ],
+     [
+      -0.3528793,
+      39.4537385
+     ],
+     [
+      -0.3528479,
+      39.4537023
+     ],
+     [
+      -0.3527758,
+      39.4536015
+     ],
+     [
+      -0.3527186,
+      39.453452
+     ],
+     [
+      -0.3526688,
+      39.4535685
+     ],
+     [
+      -0.3525815,
+      39.453682
+     ],
+     [
+      -0.3524746,
+      39.4537754
+     ],
+     [
+      -0.3523382,
+      39.453847
+     ],
+     [
+      -0.3522082,
+      39.4538831
+     ],
+     [
+      -0.3520855,
+      39.4538975
+     ],
+     [
+      -0.3519703,
+      39.4538966
+     ],
+     [
+      -0.351835,
+      39.4538886
+     ],
+     [
+      -0.3517377,
+      39.4538707
+     ],
+     [
+      -0.3516285,
+      39.4538347
+     ],
+     [
+      -0.3515144,
+      39.4537677
+     ],
+     [
+      -0.3514556,
+      39.4537661
+     ],
+     [
+      -0.3513909,
+      39.4537757
+     ],
+     [
+      -0.351326,
+      39.453813
+     ],
+     [
+      -0.351288,
+      39.4538361
+     ],
+     [
+      -0.349099,
+      39.4553086
+     ],
+     [
+      -0.3482531,
+      39.4558777
+     ],
+     [
+      -0.3482362,
+      39.4558935
+     ],
+     [
+      -0.3482156,
+      39.4559088
+     ],
+     [
+      -0.3481948,
+      39.4559283
+     ],
+     [
+      -0.3481749,
+      39.4559562
+     ],
+     [
+      -0.3482233,
+      39.456035
+     ],
+     [
+      -0.3482563,
+      39.4561177
+     ],
+     [
+      -0.348275,
+      39.4562204
+     ],
+     [
+      -0.3482707,
+      39.4563241
+     ],
+     [
+      -0.3482659,
+      39.4563502
+     ],
+     [
+      -0.3482447,
+      39.4564223
+     ],
+     [
+      -0.3482122,
+      39.4564919
+     ],
+     [
+      -0.3481484,
+      39.4565833
+     ],
+     [
+      -0.348035,
+      39.4566884
+     ],
+     [
+      -0.3478485,
+      39.4567903
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-c51bdc35",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 13,
+    "name": "Pont de l'Assut de l'Or",
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 17724,
+    "residents_catchment_b": 76821,
+    "residents_linked": 17724,
+    "benefit_residents_per_m": 25.8,
+    "length_in_zone_m": 771,
+    "deck_in_zone_m": 382,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 389,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.43,
+      "deck_bed_depth_m": 1.88,
+      "approach_wet_m": 389,
+      "open_car": false,
+      "open_bus": true
+     },
+     "rp100": {
+      "approach_depth_m": 0.76,
+      "deck_bed_depth_m": 2.25,
+      "approach_wet_m": 389,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500": {
+      "approach_depth_m": 0.92,
+      "deck_bed_depth_m": 2.45,
+      "approach_wet_m": 389,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 1.0,
+      "deck_bed_depth_m": 3.01,
+      "approach_wet_m": 334,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": true,
+    "open_car_rp100": false,
+    "open_bus_rp100": false,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.04,
+     "rp100": -0.01
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-95d5009c",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.36067,
+      39.4622491
+     ],
+     [
+      -0.3607288,
+      39.4623568
+     ],
+     [
+      -0.3608143,
+      39.462555
+     ],
+     [
+      -0.3609265,
+      39.462863
+     ],
+     [
+      -0.3610164,
+      39.4630684
+     ],
+     [
+      -0.3608078,
+      39.4631025
+     ],
+     [
+      -0.3606039,
+      39.4631495
+     ],
+     [
+      -0.3605473,
+      39.4631639
+     ],
+     [
+      -0.3591517,
+      39.4634894
+     ],
+     [
+      -0.3589866,
+      39.4635285
+     ],
+     [
+      -0.3589541,
+      39.4635344
+     ],
+     [
+      -0.3589148,
+      39.4635366
+     ],
+     [
+      -0.3588473,
+      39.4635375
+     ],
+     [
+      -0.3588028,
+      39.4635325
+     ],
+     [
+      -0.3587685,
+      39.4635231
+     ],
+     [
+      -0.3587544,
+      39.463513
+     ],
+     [
+      -0.3587253,
+      39.4634947
+     ],
+     [
+      -0.3586926,
+      39.4634788
+     ],
+     [
+      -0.3585426,
+      39.4634297
+     ],
+     [
+      -0.3585256,
+      39.4634266
+     ],
+     [
+      -0.3584294,
+      39.4634176
+     ],
+     [
+      -0.3583593,
+      39.4634198
+     ],
+     [
+      -0.3581986,
+      39.4634535
+     ],
+     [
+      -0.3580596,
+      39.4635243
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-95d5009c",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 15,
+    "name": "Pont de l'Àngel Custodi",
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 64739,
+    "residents_catchment_b": 7990,
+    "residents_linked": 7990,
+    "benefit_residents_per_m": 24.4,
+    "length_in_zone_m": 363,
+    "deck_in_zone_m": 200,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 163,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 1.85,
+      "deck_bed_depth_m": 4.53,
+      "approach_wet_m": 126,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp100": {
+      "approach_depth_m": 2.21,
+      "deck_bed_depth_m": 5.23,
+      "approach_wet_m": 163,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500": {
+      "approach_depth_m": 2.56,
+      "deck_bed_depth_m": 5.6,
+      "approach_wet_m": 163,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.59,
+      "deck_bed_depth_m": 6.43,
+      "approach_wet_m": 126,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": false,
+    "open_car_rp100": false,
+    "open_bus_rp100": false,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.14,
+     "rp100": -0.1
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-fb05b534",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3744556,
+      39.4788412
+     ],
+     [
+      -0.3745041,
+      39.4789287
+     ],
+     [
+      -0.3745532,
+      39.4790518
+     ],
+     [
+      -0.374562,
+      39.4790955
+     ],
+     [
+      -0.3745653,
+      39.4791404
+     ],
+     [
+      -0.3745602,
+      39.4792059
+     ],
+     [
+      -0.3745529,
+      39.4792555
+     ],
+     [
+      -0.3745395,
+      39.4792918
+     ],
+     [
+      -0.3745105,
+      39.4793563
+     ],
+     [
+      -0.3744798,
+      39.4794001
+     ],
+     [
+      -0.3736705,
+      39.4804194
+     ],
+     [
+      -0.3736683,
+      39.4804351
+     ],
+     [
+      -0.373674,
+      39.4804601
+     ],
+     [
+      -0.3736809,
+      39.4804758
+     ],
+     [
+      -0.3736886,
+      39.4804899
+     ],
+     [
+      -0.3737081,
+      39.4805099
+     ],
+     [
+      -0.3737352,
+      39.4805308
+     ],
+     [
+      -0.3741741,
+      39.4808232
+     ],
+     [
+      -0.374344,
+      39.48094
+     ],
+     [
+      -0.3743463,
+      39.4809697
+     ],
+     [
+      -0.374335,
+      39.4810069
+     ],
+     [
+      -0.374327,
+      39.4810236
+     ],
+     [
+      -0.3747157,
+      39.4813048
+     ],
+     [
+      -0.3747465,
+      39.4813305
+     ],
+     [
+      -0.3747627,
+      39.481343
+     ],
+     [
+      -0.3749425,
+      39.4814832
+     ],
+     [
+      -0.3749642,
+      39.4815621
+     ],
+     [
+      -0.3749662,
+      39.4816023
+     ],
+     [
+      -0.3749671,
+      39.4816533
+     ],
+     [
+      -0.3749628,
+      39.481707
+     ],
+     [
+      -0.3749594,
+      39.4818279
+     ],
+     [
+      -0.3749703,
+      39.4826775
+     ],
+     [
+      -0.3749711,
+      39.4827534
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-fb05b534",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 17,
+    "name": "Pont de Fusta",
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 8081,
+    "residents_catchment_b": 40757,
+    "residents_linked": 8081,
+    "benefit_residents_per_m": 20.1,
+    "length_in_zone_m": 504,
+    "deck_in_zone_m": 363,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 141,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 2.88,
+      "deck_bed_depth_m": 6.62,
+      "approach_wet_m": 141,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp100": {
+      "approach_depth_m": 3.49,
+      "deck_bed_depth_m": 7.36,
+      "approach_wet_m": 141,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500": {
+      "approach_depth_m": 3.82,
+      "deck_bed_depth_m": 7.76,
+      "approach_wet_m": 141,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.79,
+      "deck_bed_depth_m": 8.87,
+      "approach_wet_m": 59,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": false,
+    "open_car_rp100": false,
+    "open_bus_rp100": false,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.11,
+     "rp100": -0.04
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-9774c263",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3705373,
+      39.4821062
+     ],
+     [
+      -0.3706488,
+      39.4818901
+     ],
+     [
+      -0.3710472,
+      39.4810536
+     ],
+     [
+      -0.3710987,
+      39.4809552
+     ],
+     [
+      -0.3711699,
+      39.4808424
+     ],
+     [
+      -0.3712561,
+      39.4807333
+     ],
+     [
+      -0.3719399,
+      39.4798263
+     ],
+     [
+      -0.3719751,
+      39.4797847
+     ],
+     [
+      -0.3720032,
+      39.4797586
+     ],
+     [
+      -0.3720533,
+      39.4797275
+     ],
+     [
+      -0.3721176,
+      39.4796934
+     ],
+     [
+      -0.3721577,
+      39.4796639
+     ],
+     [
+      -0.3722049,
+      39.4796206
+     ],
+     [
+      -0.372208,
+      39.479617
+     ],
+     [
+      -0.3722166,
+      39.479607
+     ],
+     [
+      -0.3731719,
+      39.4784215
+     ],
+     [
+      -0.3731825,
+      39.4784085
+     ],
+     [
+      -0.3732222,
+      39.478371
+     ],
+     [
+      -0.3732589,
+      39.4783365
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-9774c263",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 18,
+    "name": "Pont de la Trinitat",
+    "side_a": "north",
+    "side_b": "south",
+    "residents_catchment_a": 42672,
+    "residents_catchment_b": 4753,
+    "residents_linked": 4753,
+    "benefit_residents_per_m": 16.4,
+    "length_in_zone_m": 357,
+    "deck_in_zone_m": 299,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 58,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.72,
+      "deck_bed_depth_m": 5.76,
+      "approach_wet_m": 58,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp100": {
+      "approach_depth_m": 1.2,
+      "deck_bed_depth_m": 6.4,
+      "approach_wet_m": 58,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500": {
+      "approach_depth_m": 1.46,
+      "deck_bed_depth_m": 6.75,
+      "approach_wet_m": 58,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.8,
+      "deck_bed_depth_m": 6.57,
+      "approach_wet_m": 58,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": false,
+    "open_car_rp100": false,
+    "open_bus_rp100": false,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.11,
+     "rp100": -0.04
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-73536a54",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3660319,
+      39.4776234
+     ],
+     [
+      -0.3659371,
+      39.4775913
+     ],
+     [
+      -0.3658877,
+      39.4775677
+     ],
+     [
+      -0.3658679,
+      39.4775526
+     ],
+     [
+      -0.3658606,
+      39.4775221
+     ],
+     [
+      -0.3658827,
+      39.4770504
+     ],
+     [
+      -0.3658856,
+      39.4769884
+     ],
+     [
+      -0.3661893,
+      39.4769477
+     ],
+     [
+      -0.3664141,
+      39.476893
+     ],
+     [
+      -0.3664506,
+      39.4768853
+     ],
+     [
+      -0.3666384,
+      39.4768279
+     ],
+     [
+      -0.3668224,
+      39.4769246
+     ],
+     [
+      -0.3670225,
+      39.4769997
+     ],
+     [
+      -0.367363,
+      39.4770966
+     ],
+     [
+      -0.3674004,
+      39.4771043
+     ],
+     [
+      -0.3675608,
+      39.4771279
+     ],
+     [
+      -0.3678015,
+      39.477135
+     ],
+     [
+      -0.3679718,
+      39.4771135
+     ],
+     [
+      -0.3681235,
+      39.4770658
+     ],
+     [
+      -0.3682565,
+      39.4769879
+     ],
+     [
+      -0.3694226,
+      39.4758808
+     ],
+     [
+      -0.3694584,
+      39.4758433
+     ],
+     [
+      -0.3694739,
+      39.4758321
+     ],
+     [
+      -0.3695112,
+      39.4757956
+     ],
+     [
+      -0.3695774,
+      39.475667
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-73536a54",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 21,
+    "name": "Pont del Real",
+    "side_a": "north",
+    "side_b": "south",
+    "residents_catchment_a": 25328,
+    "residents_catchment_b": 5411,
+    "residents_linked": 5411,
+    "benefit_residents_per_m": 11.2,
+    "length_in_zone_m": 482,
+    "deck_in_zone_m": 435,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 47,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.21,
+      "deck_bed_depth_m": 5.33,
+      "approach_wet_m": 47,
+      "open_car": true,
+      "open_bus": true
+     },
+     "rp100": {
+      "approach_depth_m": 0.28,
+      "deck_bed_depth_m": 6.03,
+      "approach_wet_m": 47,
+      "open_car": true,
+      "open_bus": true
+     },
+     "rp500": {
+      "approach_depth_m": 0.31,
+      "deck_bed_depth_m": 6.38,
+      "approach_wet_m": 47,
+      "open_car": false,
+      "open_bus": true
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.4,
+      "deck_bed_depth_m": 7.43,
+      "approach_wet_m": 47,
+      "open_car": false,
+      "open_bus": true
+     }
+    },
+    "open_car_rp10": true,
+    "open_bus_rp10": true,
+    "open_car_rp100": true,
+    "open_bus_rp100": true,
+    "open_car_rp500": false,
+    "open_bus_rp500": true,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": true,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.1,
+     "rp100": -0.03
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-533ed1cb",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3573717,
+      39.4616145
+     ],
+     [
+      -0.3574694,
+      39.461594
+     ],
+     [
+      -0.3575261,
+      39.4615838
+     ],
+     [
+      -0.3576559,
+      39.4615748
+     ],
+     [
+      -0.3577539,
+      39.4615794
+     ],
+     [
+      -0.3578036,
+      39.4615873
+     ],
+     [
+      -0.3578252,
+      39.461592
+     ],
+     [
+      -0.3602414,
+      39.4621196
+     ],
+     [
+      -0.3602542,
+      39.4621235
+     ],
+     [
+      -0.3602773,
+      39.4621281
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-533ed1cb",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 36,
+    "name": "Pont del Regne de València",
+    "side_a": "north",
+    "side_b": "south",
+    "residents_catchment_a": 1083,
+    "residents_catchment_b": 2563,
+    "residents_linked": 1083,
+    "benefit_residents_per_m": 5.1,
+    "length_in_zone_m": 259,
+    "deck_in_zone_m": 259,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 0,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 5.08,
+      "approach_wet_m": 0,
+      "open_car": true,
+      "open_bus": true
+     },
+     "rp100": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 5.62,
+      "approach_wet_m": 0,
+      "open_car": true,
+      "open_bus": true
+     },
+     "rp500": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 5.93,
+      "approach_wet_m": 0,
+      "open_car": true,
+      "open_bus": true
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 6.42,
+      "approach_wet_m": 0,
+      "open_car": true,
+      "open_bus": true
+     }
+    },
+    "open_car_rp10": true,
+    "open_bus_rp10": true,
+    "open_car_rp100": true,
+    "open_bus_rp100": true,
+    "open_car_rp500": true,
+    "open_bus_rp500": true,
+    "open_car_rp500_50m": true,
+    "open_bus_rp500_50m": true,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.24,
+     "rp100": -0.09
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-bec6204b",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3953191,
+      39.4742598
+     ],
+     [
+      -0.3954148,
+      39.4743908
+     ],
+     [
+      -0.3954449,
+      39.4744319
+     ],
+     [
+      -0.3955705,
+      39.4746079
+     ],
+     [
+      -0.395742,
+      39.4748481
+     ],
+     [
+      -0.3957957,
+      39.4749241
+     ],
+     [
+      -0.3958195,
+      39.4749549
+     ],
+     [
+      -0.3958812,
+      39.4750314
+     ],
+     [
+      -0.3959229,
+      39.4750892
+     ],
+     [
+      -0.395949,
+      39.475119
+     ],
+     [
+      -0.3959812,
+      39.4751589
+     ],
+     [
+      -0.3959958,
+      39.4751753
+     ],
+     [
+      -0.3968227,
+      39.4763346
+     ],
+     [
+      -0.3969483,
+      39.4764887
+     ],
+     [
+      -0.3970239,
+      39.4764499
+     ],
+     [
+      -0.3970812,
+      39.4764253
+     ],
+     [
+      -0.3972859,
+      39.4763291
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-bec6204b",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 51,
+    "name": "Pont de Campanar",
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 71680,
+    "residents_catchment_b": 682,
+    "residents_linked": 682,
+    "benefit_residents_per_m": 2.3,
+    "length_in_zone_m": 317,
+    "deck_in_zone_m": 222,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 95,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 1.91,
+      "deck_bed_depth_m": 6.5,
+      "approach_wet_m": 32,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp100": {
+      "approach_depth_m": 2.48,
+      "deck_bed_depth_m": 7.2,
+      "approach_wet_m": 95,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500": {
+      "approach_depth_m": 2.84,
+      "deck_bed_depth_m": 7.59,
+      "approach_wet_m": 95,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.76,
+      "deck_bed_depth_m": 8.0,
+      "approach_wet_m": 71,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": false,
+    "open_car_rp100": false,
+    "open_bus_rp100": false,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.32,
+     "rp100": -0.12
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-32a89756",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.4053004,
+      39.4727746
+     ],
+     [
+      -0.4054457,
+      39.472958
+     ],
+     [
+      -0.4054688,
+      39.4731916
+     ],
+     [
+      -0.4054712,
+      39.4732116
+     ],
+     [
+      -0.4057422,
+      39.4744877
+     ],
+     [
+      -0.4057638,
+      39.4745907
+     ],
+     [
+      -0.4057829,
+      39.4746965
+     ],
+     [
+      -0.4056684,
+      39.4747108
+     ],
+     [
+      -0.4056193,
+      39.4747147
+     ],
+     [
+      -0.4055784,
+      39.4747182
+     ],
+     [
+      -0.4050288,
+      39.4747867
+     ],
+     [
+      -0.4049404,
+      39.4747986
+     ],
+     [
+      -0.4048647,
+      39.4748111
+     ],
+     [
+      -0.4037966,
+      39.4750218
+     ],
+     [
+      -0.4036415,
+      39.4750545
+     ],
+     [
+      -0.4035308,
+      39.4750717
+     ],
+     [
+      -0.4034123,
+      39.4750887
+     ],
+     [
+      -0.4033363,
+      39.4750961
+     ],
+     [
+      -0.4030411,
+      39.475171
+     ],
+     [
+      -0.4029626,
+      39.4751778
+     ],
+     [
+      -0.4029062,
+      39.4751865
+     ],
+     [
+      -0.4028374,
+      39.4752013
+     ],
+     [
+      -0.4027716,
+      39.475221
+     ],
+     [
+      -0.4026804,
+      39.4752473
+     ],
+     [
+      -0.4025271,
+      39.475285
+     ],
+     [
+      -0.4022762,
+      39.4753337
+     ],
+     [
+      -0.4019221,
+      39.4754042
+     ],
+     [
+      -0.4014923,
+      39.4754883
+     ],
+     [
+      -0.4010695,
+      39.4755689
+     ],
+     [
+      -0.400993,
+      39.4755844
+     ],
+     [
+      -0.4008996,
+      39.4756034
+     ],
+     [
+      -0.4004862,
+      39.4756874
+     ],
+     [
+      -0.4003306,
+      39.475719
+     ],
+     [
+      -0.3999057,
+      39.4758053
+     ],
+     [
+      -0.3997474,
+      39.4758374
+     ],
+     [
+      -0.3995799,
+      39.4758714
+     ],
+     [
+      -0.3992936,
+      39.4759271
+     ],
+     [
+      -0.3992594,
+      39.4759337
+     ],
+     [
+      -0.3992086,
+      39.4759444
+     ],
+     [
+      -0.3991691,
+      39.4759521
+     ],
+     [
+      -0.3976829,
+      39.4762419
+     ],
+     [
+      -0.3976058,
+      39.4762553
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-32a89756",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 101,
+    "name": "Pont del Nou d'Octubre",
+    "side_a": "south",
+    "side_b": "north",
+    "residents_catchment_a": 65001,
+    "residents_catchment_b": 641,
+    "residents_linked": 641,
+    "benefit_residents_per_m": 0.8,
+    "length_in_zone_m": 942,
+    "deck_in_zone_m": 578,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 364,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 1.02,
+      "deck_bed_depth_m": 3.19,
+      "approach_wet_m": 314,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp100": {
+      "approach_depth_m": 1.49,
+      "deck_bed_depth_m": 3.98,
+      "approach_wet_m": 364,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500": {
+      "approach_depth_m": 1.83,
+      "deck_bed_depth_m": 4.43,
+      "approach_wet_m": 364,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 3.06,
+      "deck_bed_depth_m": 5.74,
+      "approach_wet_m": 264,
+      "open_car": false,
+      "open_bus": false
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": false,
+    "open_car_rp100": false,
+    "open_bus_rp100": false,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": false,
+    "open_bus_rp500_50m": false,
+    "open_question": false,
+    "open_question_events": [],
+    "open_question_excess_m": {
+     "rp10": -0.33,
+     "rp100": -0.12
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X-road-c1c1d8df",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.3649512,
+      39.4747965
+     ],
+     [
+      -0.3643503,
+      39.4740591
+     ],
+     [
+      -0.3643312,
+      39.474033
+     ],
+     [
+      -0.3642825,
+      39.4739711
+     ],
+     [
+      -0.3643981,
+      39.4739107
+     ],
+     [
+      -0.3647631,
+      39.4737284
+     ],
+     [
+      -0.3648664,
+      39.4736524
+     ],
+     [
+      -0.3650353,
+      39.4735589
+     ],
+     [
+      -0.3652205,
+      39.4734717
+     ],
+     [
+      -0.3660115,
+      39.4730889
+     ],
+     [
+      -0.366791,
+      39.4727116
+     ],
+     [
+      -0.3668031,
+      39.4727059
+     ],
+     [
+      -0.3668672,
+      39.4726754
+     ],
+     [
+      -0.3669108,
+      39.4726548
+     ]
+    ]
+   },
+   "properties": {
+    "id": "X-road-c1c1d8df",
+    "system": "transit",
+    "kind": "crossing",
+    "mode": "road",
+    "rank": 128,
+    "name": "Pont de l'Exposició",
+    "side_a": "north",
+    "side_b": "south",
+    "residents_catchment_a": 2013,
+    "residents_catchment_b": 135,
+    "residents_linked": 135,
+    "benefit_residents_per_m": 0.4,
+    "length_in_zone_m": 377,
+    "deck_in_zone_m": 308,
+    "tunnel_in_zone_m": 0,
+    "grade_in_zone_m": 69,
+    "events": {
+     "rp10": {
+      "approach_depth_m": 1.6,
+      "deck_bed_depth_m": 5.91,
+      "approach_wet_m": 69,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp100": {
+      "approach_depth_m": 1.98,
+      "deck_bed_depth_m": 3.32,
+      "approach_wet_m": 69,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500": {
+      "approach_depth_m": 2.17,
+      "deck_bed_depth_m": 3.62,
+      "approach_wet_m": 69,
+      "open_car": false,
+      "open_bus": false
+     },
+     "rp500_50m": {
+      "approach_depth_m": 0.0,
+      "deck_bed_depth_m": 3.87,
+      "approach_wet_m": 0,
+      "open_car": true,
+      "open_bus": true
+     }
+    },
+    "open_car_rp10": false,
+    "open_bus_rp10": false,
+    "open_car_rp100": false,
+    "open_bus_rp100": false,
+    "open_car_rp500": false,
+    "open_bus_rp500": false,
+    "open_car_rp500_50m": true,
+    "open_bus_rp500_50m": true,
+    "open_question": true,
+    "open_question_events": [
+     "rp10"
+    ],
+    "open_question_excess_m": {
+     "rp10": 2.29,
+     "rp100": -0.03
+    },
+    "assumes": "deck clears the water: the toolkit has no deck heights",
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "receipt": null,
+    "verified": false
+   }
+  }
+ ]
+}

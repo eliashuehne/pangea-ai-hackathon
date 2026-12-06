@@ -1,0 +1,319 @@
+{
+ "system": "energy",
+ "data_version": "2026-12-02b",
+ "script": "backend/twin_api/systems/energy.py",
+ "plan_files": {
+  "districts": "plan/districts.geojson",
+  "freed_land": "plan/freed_land.geojson",
+  "freed_cells": 5258,
+  "housing_cells": 5762
+ },
+ "demand": {
+  "residents": 860025,
+  "cooling_degree_days": 1816.37,
+  "cooling_degree_days_city_mean": 1797.19,
+  "hot_days_max": 50.19,
+  "storey_height_m": 3.2,
+  "storey_height_median_m": 3.0,
+  "storey_calibration_cells": 3378,
+  "floor_area_today_km2": 89.98,
+  "floor_area_per_resident_m2": 104.6,
+  "residents_moved_in": 169937,
+  "floor_area_kept_km2": 68.85,
+  "floor_area_new_km2": 17.78,
+  "floor_area_km2": 86.63,
+  "h_mw_per_k": 157.2,
+  "cooling_heat_gwh": 6852.7,
+  "cooling_electricity_gwh": 1489.7,
+  "cooling_electricity_today_stock_gwh": 1657.7,
+  "cooling_kwh_per_resident": 1732.2,
+  "other_kwh_per_resident": 3064.3,
+  "other_electricity_gwh": 2635.4,
+  "total_gwh": 4125.1,
+  "peak_ratio": 1.4503,
+  "peak_other_mw": 436.3,
+  "peak_cooling_mw": 1414.8,
+  "peak_total_mw": 1851.1,
+  "design_delta_k": 28.8,
+  "storage_mw": 1414.8,
+  "storage_mwh": 5659,
+  "storage_charge_mwh": 6658
+ },
+ "rooftop_pv": {
+  "buildings_total": 43969,
+  "footprint_m2_total": 16464015,
+  "buildings_outside_grid": 5,
+  "buildings_on_freed_land": 10661,
+  "footprint_m2_on_freed_land": 3714475,
+  "buildings_in_zone_cells": 202,
+  "footprint_m2_in_zone_cells": 18088,
+  "buildings_in_cells_rejected_by_receipt": 14,
+  "footprint_m2_rejected_by_receipt": 1272,
+  "cells_rejected_by_receipt": [
+   3858,
+   21246
+  ],
+  "buildings_with_pv": 33087,
+  "footprint_m2_with_pv": 12714013,
+  "kwp": 747584.0,
+  "mwh_per_year": 1234442.7,
+  "blocks": 45
+ },
+ "ground_pv": {
+  "pvout_threshold": 4.496,
+  "candidate_cells": 13,
+  "cells_below_pvout_threshold": 1,
+  "sites": 12,
+  "bare_m2": 20360,
+  "paved_m2": 41354,
+  "panel_area_m2": 61714,
+  "kwp": 5338.2,
+  "mwh_per_year": 8816.7
+ },
+ "wind": {
+  "candidate_cells": 0,
+  "turbines": 0,
+  "mw": 0.0,
+  "mwh_per_year": 0,
+  "best_cell_city": {
+   "wind_power_w_m2": 243.1,
+   "wind_speed_ms": 5.361,
+   "weibull_k": 1.557,
+   "weibull_c_ms": 5.963,
+   "aep_mwh": 8072.9,
+   "capacity_factor": 0.2735,
+   "safe": false
+  },
+  "checks": [
+   {
+    "id": "WC-01",
+    "label": "windiest safe cell",
+    "wind_power_w_m2": 241.5,
+    "wind_speed_ms": 5.363,
+    "weibull_k": 1.566,
+    "aep_mwh": 8074.9,
+    "capacity_factor": 0.2735,
+    "green_share": 1.0,
+    "distance_to_plan_homes_m": 309,
+    "reason_not_built": "100 % green land"
+   },
+   {
+    "id": "WC-02",
+    "label": "windiest safe cell that is not green",
+    "wind_power_w_m2": 178.1,
+    "wind_speed_ms": 4.761,
+    "weibull_k": 1.509,
+    "aep_mwh": 6478.3,
+    "capacity_factor": 0.2194,
+    "green_share": 0.46,
+    "distance_to_plan_homes_m": 154,
+    "reason_not_built": "plan homes 154 m away, inside the 300 m clearance"
+   }
+  ]
+ },
+ "grid": {
+  "substations": 18,
+  "substations_in_zone": 6,
+  "replacements": 6,
+  "power_lines": {
+   "lines": 117,
+   "lines_in_zone": 80,
+   "length_km": 158.55,
+   "length_in_city_km": 62.33,
+   "in_zone_km": 38.76,
+   "in_zone_km_by_hazard": {
+    "flood_coast": 22.04,
+    "flood_river": 36.27,
+    "wildfire": 24.23
+   }
+  },
+  "power_plants_in_city": 0
+ },
+ "totals": {
+  "supply_gwh": 1243.3,
+  "coverage_pct": 30.1,
+  "solar_mwp": 752.9,
+  "grid_import_gwh": 2881.8
+ },
+ "receipts": {
+  "sites": 65,
+  "with_receipt": 52,
+  "verified": 52
+ },
+ "districts": {
+  "districts": 128,
+  "residents": 860025,
+  "demand_gwh": 4103.3,
+  "cooling_gwh": 1467.9,
+  "other_gwh": 2635.4,
+  "rooftop_gwh": 1214.4,
+  "cover_pct": 29.6,
+  "cover_pct_median_by_residents": 29.0,
+  "self_sufficient_count": 13,
+  "self_sufficient_residents": 5055,
+  "self_sufficient_residents_pct": 0.6,
+  "cooling_covered_count": 41,
+  "cooling_covered_residents": 225127,
+  "cooling_covered_residents_pct": 26.2,
+  "peak_mw": 1830.3,
+  "evening_peak_mw": 1830.3,
+  "night_storage_mwh": 14731,
+  "self_sufficient_evening_peak_mw": 16.0,
+  "self_sufficient_night_storage_mwh": 129,
+  "outside_districts_cooling_gwh": 21.8,
+  "outside_districts_rooftop_gwh": 20.0,
+  "self_sufficient": [
+   "D-10-03",
+   "D-04-04",
+   "D-05-04",
+   "D-07-04",
+   "D-08-04",
+   "D-04-05",
+   "D-05-05",
+   "D-06-05",
+   "D-00-06",
+   "D-03-06",
+   "D-04-06",
+   "D-05-06",
+   "D-01-13"
+  ]
+ },
+ "load_profile": {
+  "day": "2023-08-10",
+  "sun_point": [
+   -0.37194,
+   39.4708
+  ],
+  "sunset_h": 21.095,
+  "sunrise_next_h": 7.16,
+  "night_length_h": 10.06,
+  "day_max_mw": 35262,
+  "day_max_at": "2023-08-10T21:40",
+  "day_max_after_sunset": true,
+  "afternoon_max_mw": 35067,
+  "afternoon_max_at": "2023-08-10T14:35",
+  "evening_ratio": 1.0,
+  "night_hours_at_peak": 8.048,
+  "night_mean_ratio": 0.7996
+ },
+ "register": {
+  "load_sunset_h": 21.095,
+  "load_night_hours_at_peak": 8.048,
+  "load_evening_ratio": 1.0,
+  "districts_count": 128,
+  "districts_demand_gwh": 4103.3,
+  "districts_rooftop_gwh": 1214.4,
+  "districts_cover_pct": 29.6,
+  "districts_cover_median_pct": 29.0,
+  "districts_self_sufficient_count": 13,
+  "districts_self_sufficient_residents": 5055,
+  "districts_self_sufficient_residents_pct": 0.6,
+  "districts_cooling_covered_residents_pct": 26.2,
+  "districts_evening_peak_mw": 1830.3,
+  "districts_night_storage_mwh": 14731,
+  "districts_self_sufficient_night_storage_mwh": 129,
+  "storey_height_m": 3.2,
+  "floor_area_today_km2": 89.98,
+  "floor_area_per_resident_m2": 104.6,
+  "residents_moved_in": 169937,
+  "floor_area_kept_km2": 68.85,
+  "floor_area_new_km2": 17.78,
+  "floor_area_km2": 86.63,
+  "h_mw_per_k": 157.2,
+  "cooling_heat_gwh": 6852.7,
+  "cooling_electricity_gwh": 1489.7,
+  "cooling_electricity_today_stock_gwh": 1657.7,
+  "cooling_per_resident_kwh": 1732.2,
+  "other_per_resident_kwh": 3064.3,
+  "other_electricity_gwh": 2635.4,
+  "demand_total_gwh": 4125.1,
+  "peak_other_mw": 436.3,
+  "peak_cooling_mw": 1414.8,
+  "peak_total_mw": 1851.1,
+  "storage_mw": 1414.8,
+  "storage_mwh": 5659,
+  "storage_charge_mwh": 6658,
+  "rooftop_buildings_count": 33087,
+  "rooftop_footprint_km2": 12.71,
+  "rooftop_capacity_mwp": 747.6,
+  "rooftop_yield_gwh": 1234.4,
+  "ground_sites_count": 12,
+  "ground_area_ha": 6.17,
+  "ground_capacity_mwp": 5.34,
+  "ground_yield_gwh": 8.82,
+  "wind_turbines_count": 0,
+  "wind_cell_01_gwh": 8.07,
+  "wind_cell_02_gwh": 6.48,
+  "local_supply_gwh": 1243.3,
+  "local_cover_pct": 30.1,
+  "grid_import_gwh": 2881.8,
+  "substations_count": 18,
+  "substations_in_zone_count": 6,
+  "power_lines_count": 117,
+  "power_lines_in_zone_count": 80,
+  "power_lines_in_city_km": 62.33,
+  "power_lines_in_zone_km": 38.76,
+  "sites_count": 65,
+  "sites_verified_count": 52
+ },
+ "limits": [
+  "Other electricity (Valencia's 2020 use per resident) contains today's cooling of homes and other buildings, which the cooling demand counts again; no source used here gives today's cooling electricity, so the total errs high by that amount.",
+  "The cooling peak takes the record 46.8 C with every m2 cooled at once (no diversity), an upper bound.",
+  "The winter-evening peak of other load and the summer cooling peak are added (errs high).",
+  "Solar and internal gains enter only through the 18 C base temperature of the degree days.",
+  "Wind speeds at 100 m are used for a 110 m hub (errs low).",
+  "Edge cells use the find_place preview boundary to estimate their inside share; sites use interior cells only.",
+  "Power lines are tested against the 100 m zone grid, not with read_sites.",
+  "District balances give each district the city's other electricity per resident, which includes shops, offices and industry, so a residential district's demand errs high; rooftop solar counts only today's buildings, so new homes add no roofs (errs low).",
+  "The load after sunset follows the national curve of Red Electrica on 10 August 2023 (peninsula and islands), scaled to each district's design peak; Valencia's own curve is not available here."
+ ],
+ "sources": {
+  "city_read": {
+   "call_id": "e53002a64899f76c",
+   "what": "read_sites on the city boundary e39384d8b7900f24: land cover, biomass, cooling degree days, hot days, solar, wind, soil carbon, population"
+  },
+  "check_city": {
+   "call_id": "9924905561477caa",
+   "population": 860025
+  },
+  "boundary": {
+   "call_id": "6d3ee25abd3381f0",
+   "ref": "e39384d8b7900f24",
+   "note": "find_place preview geometry, used only to estimate how much of each edge cell lies inside the city"
+  },
+  "grid_people_hazards": {
+   "call_id": "6b9539797ece4388",
+   "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+  },
+  "grid_land_energy": {
+   "call_id": "28b471bd4bc88dc6",
+   "path": "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+  },
+  "grid_ghi_wind_speed": {
+   "call_id": "9c59901d217b616d",
+   "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
+  },
+  "grid_height": {
+   "call_id": "e54371a0c1e50938",
+   "path": "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif"
+  },
+  "buildings": {
+   "call_id": "1c93ea29099c3ea4",
+   "path": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"
+  },
+  "substations": {
+   "call_id": "ba6184d9d4c60671",
+   "path": "data/raw/ba6184d9d4c60671_export-features-substations.geojson"
+  },
+  "power_lines": {
+   "call_id": "9da4aea3e52ec445",
+   "path": "data/raw/9da4aea3e52ec445_export-features-power-lines.geojson"
+  },
+  "power_plants": {
+   "call_id": "030fadcaf1cfd1f3",
+   "path": "data/raw/030fadcaf1cfd1f3_export-features-power-plants.geojson"
+  },
+  "plan_districts": "plan/districts.geojson",
+  "plan_freed_land": "plan/freed_land.geojson"
+ }
+}

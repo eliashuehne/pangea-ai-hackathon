@@ -1,0 +1,97 @@
+{
+ "about": "Settings for twin_api.systems.shade. Each value has a reason next to it. Change a value here and run `uv run python -m twin_api.systems.shade` from backend/ to rebuild every shade output.",
+ "data_version": "2026-12-02b",
+ "inputs": {
+  "grid_people_hazards": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+  "grid_land": "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+  "roads": "data/raw/b0896891eb575025_export-features-roads.geojson",
+  "network": "network/edges.geojson",
+  "districts": "plan/districts.geojson",
+  "plan_meta": "plan/plan_meta.json",
+  "freed_land": "plan/freed_land.geojson",
+  "calllog": "data/calllog.jsonl"
+ },
+ "call_ids": {
+  "grid_people_hazards": "6b9539797ece4388",
+  "grid_land": "28b471bd4bc88dc6",
+  "roads": "b0896891eb575025",
+  "check_city": "9924905561477caa",
+  "boundary_ref": "e39384d8b7900f24"
+ },
+ "heat_proxy": {
+  "why": "Heat in the toolkit (hot_days, cooling_degree_days) comes in cells of about 28 km, so it is the same for all of Valencia. The stand-in marks the 100 m cells where heat lands on many people: dense living after the plan, dense building and almost no tree canopy.",
+  "why_source": "Schwaab et al. 2021, Nature Communications 12, 6763 (https://doi.org/10.1038/s41467-021-26768-w): across European cities, the land surface in urban tree areas is on average 0 to 4 K cooler than continuous urban fabric in southern European regions and 8 to 12 K cooler in central Europe. Valencia is in the southern group, so the cooling per tree is at the lower end.",
+  "residents_rule": "plan_rule",
+  "residents_rule_why": "How a district's declared residents are spread over its cells. plan_rule follows backend/twin_api/plan/build.py: today's residents (GHSL) stay, newcomers fill each cell's free room up to the plan's density cap (plan_meta.json), in proportion to that room. If a district does not fit that rule, its residents are spread by GHSL built surface.",
+  "min_residents_per_ha": 200,
+  "min_residents_per_ha_why": "Residents after the housing plan per hectare of cell. 200 is the median of the cells the plan houses people in (201 per ha), so a heat cell is denser than half of the plan's homes.",
+  "min_built_share": 0.35,
+  "min_built_share_why": "GHSL built_surface divided by cell area. 0.35 is about the 75th percentile of today's populated cells (0.34): dense building, little open ground.",
+  "max_tree_share": 0.02,
+  "max_tree_share_why": "ESA WorldCover tree cover share of the cell (10 m pixels). At most 2 percent, i.e. at most two of the hundred pixels in a cell are trees.",
+  "group_block_cells": 10,
+  "group_block_cells_why": "Heat cells are grouped into heat spots by the housing plan's 10 x 10 cell blocks, so a heat spot H-xx-yy sits in the same square as the plan district D-xx-yy.",
+  "min_cells_per_spot": 5,
+  "min_cells_per_spot_why": "A block with fewer than 5 heat cells is listed in the meta file but gets no project, so every project has enough street length to plant and the number of receipts stays small."
+ },
+ "streets": {
+  "source": "auto",
+  "source_why": "auto: read the Living City network (network/edges.geojson) once it exists, else plant today's roads only.",
+  "plant_mode": "streets_flag_network",
+  "plant_mode_why": "streets_flag_network: plant every plantable street in the heat cells and mark the pieces that belong to the Living City network (matched by road_ids), so the network's corridors become green axes. Other modes: network (only network edges, 61.5 km and 144,952 shaded residents on plan v0) and network_then_streets (network edges where a heat cell has one, else streets, 122.6 km). streets_flag_network plants 173.5 km, 61.6 km of them on the network.",
+  "plant_classes": [
+   "primary",
+   "secondary",
+   "tertiary",
+   "residential",
+   "unclassified"
+  ],
+  "plant_classes_why": "Streets for vehicles where people live, which have room for a row of trees. Pedestrian streets and living streets are left out: in the old town (heat spot 06-10) they are mostly narrow lanes, and the roads export gives no street width. Footways are left out because they are mostly sidewalks of streets already counted; service roads, tracks, paths, steps, cycleways, trunks and motorways are left out."
+ },
+ "crown": {
+  "why": "Crown area per metre of street, from Valencia's own data: in dense built-up cells without parks, take the tenth with the most tree cover today and divide their tree cover area (WorldCover) by their street length (roads export). New tree rows plant streets in heat spots to that standard.",
+  "reference_min_builtup_share": 0.6,
+  "reference_max_other_green_share": 0.1,
+  "reference_min_street_m": 100,
+  "reference_top_share": 0.1,
+  "reference_max_tree_share": 0.5,
+  "reference_max_tree_share_why": "Cells with more than half tree cover are small parks, not streets.",
+  "cap_tree_share_after": "reference_p90",
+  "cap_tree_share_after_why": "No planted cell gets more tree cover than the 90th percentile of the reference cells."
+ },
+ "shade": {
+  "shaded_tree_share": "reference_min",
+  "shaded_tree_share_why": "A cell counts as shaded when its tree cover reaches the lowest tree cover among the reference cells, i.e. it is as shaded as Valencia's best-shaded tenth of dense blocks today.",
+  "benchmark_tree_share": 0.3,
+  "benchmark_tree_share_why": "3-30-300 rule: no less than 30 percent tree canopy in every neighbourhood (Konijnendijk 2023, Journal of Forestry Research 34, 821-830, https://doi.org/10.1007/s11676-022-01523-z). Reported for comparison only."
+ },
+ "wetlands": {
+  "why": "Retention wetlands with open water on freed flood land next to heat spots: the land is already in the river zone and empty after the plan, water collects there in the 1-in-500 flood, and wetland counts as green land cover.",
+  "hazards": [
+   "flood_river"
+  ],
+  "min_flood_depth_m": 1.0,
+  "min_flood_depth_m_why": "Only freed cells where the 1-in-500 river flood is at least 1 m deep become wetland: water collects there anyway, and the wetland holds it back.",
+  "max_distance_m": 500,
+  "max_distance_m_why": "Wetland is placed only where its nearest cell is within 500 m of a heat cell, a short walk.",
+  "min_cells": 3,
+  "nearby_radius_m": 500,
+  "nearby_radius_m_why": "Residents after the plan within 500 m of the wetland are reported as the people it serves.",
+  "min_cells_why": "A wetland needs at least 3 connected cells (about 3 ha).",
+  "max_count": 8,
+  "max_count_why": "Keep the 8 wetlands that serve the most heat-cell residents within the radius; this also keeps the receipts to one read_sites page.",
+  "max_green_share_today": 0.5,
+  "max_green_share_today_why": "Wetland goes only where WorldCover shows less than half green cover today (trees, shrubs, grass, crops, wetland), i.e. on cleared building land. Existing parks such as the Turia gardens and the farmland stay as they are."
+ },
+ "evidence": {
+  "layers": [
+   "land_cover",
+   "tree_height",
+   "greenness",
+   "built_surface",
+   "population"
+  ],
+  "layers_why": "read_sites returns zone shares for every counted hazard with any layer set; these five layers place the projects.",
+  "coordinate_decimals": 6
+ }
+}

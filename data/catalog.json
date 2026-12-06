@@ -1,0 +1,4276 @@
+{
+ "schema": 1,
+ "generated_by": "python3 -I scripts/catalog.py",
+ "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
+ "calllog": {
+  "path": "data/calllog.jsonl",
+  "lines": 215,
+  "tools": {
+   "list_layers": 1,
+   "find_place": 27,
+   "check_city": 25,
+   "export_grid": 22,
+   "export_features": 28,
+   "read_sites": 83,
+   "save_shapes": 21,
+   "find_scenes": 8
+  },
+  "status": {
+   "finished": 184,
+   "error": 6,
+   "call_again": 25
+  },
+  "data_versions": [
+   "2026-12-02b"
+  ],
+  "fields": [
+   "args",
+   "call_id",
+   "data_version",
+   "files",
+   "logged_utc",
+   "response",
+   "session",
+   "source",
+   "status",
+   "tool",
+   "tool_full",
+   "tool_use_id",
+   "ts_utc",
+   "urls"
+  ]
+ },
+ "cities": {
+  "d1fbb1b2ce684f3d": {
+   "name": "Genoa, Liguria, Italy",
+   "find_place_call": "7afe5715a020cf25",
+   "area_km2": 241.1,
+   "bbox": [
+    8.6657444,
+    44.3784709,
+    9.0955805,
+    44.5198419
+   ]
+  },
+  "1c331b09ad8f0a9a": {
+   "name": "Bilbao, Biscay, Autonomous Community of the Basque Country, Spain",
+   "find_place_call": "270674e155ffefac",
+   "area_km2": 40.6,
+   "bbox": [
+    -2.9859808,
+    43.2137176,
+    -2.8802639,
+    43.2901315
+   ]
+  },
+  "0f0a61ff857089cf": {
+   "name": "Dar es Salaam, Coastal Zone, Tanzania",
+   "find_place_call": "3ccd16093ab415aa",
+   "area_km2": 1636.0,
+   "bbox": [
+    39.0070295,
+    -7.1868448,
+    39.9280466,
+    -6.5661971
+   ]
+  },
+  "f9418c9d27a7b753": {
+   "name": "Hamburg, Germany",
+   "find_place_call": "da963c179c0d2bd7",
+   "area_km2": 980.9,
+   "bbox": [
+    8.1044993,
+    53.3951118,
+    10.3252805,
+    54.02765
+   ]
+  },
+  "e39384d8b7900f24": {
+   "name": "Valencia, Comarca de València, Valencia, Valencian Community, Spain",
+   "find_place_call": "6d3ee25abd3381f0",
+   "area_km2": 139.5,
+   "bbox": [
+    -0.4325512,
+    39.2784496,
+    -0.2725205,
+    39.566609
+   ]
+  },
+  "6d3815b15ab9566f": {
+   "name": "Nice, Maritime Alps, Provence-Alpes-Côte d'Azur, Metropolitan France, France",
+   "find_place_call": "0494a425055b35b4",
+   "area_km2": 74.2,
+   "bbox": [
+    7.1819535,
+    43.6454189,
+    7.323912,
+    43.7607635
+   ]
+  },
+  "30ee5cfa1e08d638": {
+   "name": "Marseille, Bouches-du-Rhône, Provence-Alpes-Côte d'Azur, Metropolitan France, France",
+   "find_place_call": "75825162d4acbb77",
+   "area_km2": 242.1,
+   "bbox": [
+    5.2287864,
+    43.1696228,
+    5.5324758,
+    43.3910329
+   ]
+  },
+  "67e39c0f81b45343": {
+   "name": "Prague, Czechia",
+   "find_place_call": "15a9ad59bf77fcee",
+   "area_km2": 496.3,
+   "bbox": [
+    14.2244355,
+    49.9419006,
+    14.7067867,
+    50.1774302
+   ]
+  },
+  "d9516e3cd18ba3e2": {
+   "name": "Lisbon, Portugal",
+   "find_place_call": "2d5597afc756ad8f",
+   "area_km2": 86.8,
+   "bbox": [
+    -9.2298356,
+    38.6913994,
+    -9.0863328,
+    38.7967584
+   ]
+  },
+  "3f0ba727d07dd132": {
+   "name": "Valparaíso, Provincia de Valparaíso, Valparaiso Region, Chile",
+   "find_place_call": "7d9918b612b350a3",
+   "area_km2": 317.0,
+   "bbox": [
+    -80.1215134,
+    -33.2129142,
+    -71.383093,
+    -26.2733307
+   ]
+  },
+  "0f07588f895feb84": {
+   "name": "Porto, Portugal",
+   "find_place_call": "60cf04fab88c4b95",
+   "area_km2": 41.5,
+   "bbox": [
+    -8.691289,
+    41.1383507,
+    -8.5520792,
+    41.1859353
+   ]
+  },
+  "7781969f1bfc4d67": {
+   "name": "Venice, Venezia, Veneto, 30121-30176, Italy",
+   "find_place_call": "7f76cc2a170eacc0",
+   "area_km2": 416.6,
+   "bbox": [
+    12.1668349,
+    45.2312466,
+    12.5965709,
+    45.5779981
+   ]
+  },
+  "cb8e419a384c96ef": {
+   "name": "Ravenna, Emilia-Romagna, 48121-48125, Italy",
+   "find_place_call": "8b9f13f393401461",
+   "area_km2": 651.5,
+   "bbox": [
+    12.0290531,
+    44.2131439,
+    12.3481021,
+    44.6283408
+   ]
+  },
+  "9a7b4d9920d284ef": {
+   "name": "Autonomous City of Buenos Aires, Argentina",
+   "find_place_call": "b6522954e5eca102",
+   "area_km2": 205.7,
+   "bbox": [
+    -58.5314535,
+    -34.7058155,
+    -58.3351423,
+    -34.5265535
+   ]
+  },
+  "7419bbbd6fe4f0d4": {
+   "name": "Porto Alegre, Rio Grande do Sul, South Region, Brazil",
+   "find_place_call": "3a529f948743c22c",
+   "area_km2": 494.0,
+   "bbox": [
+    -51.3034404,
+    -30.2694499,
+    -51.0188522,
+    -29.9324744
+   ]
+  },
+  "759377fdbdeda050": {
+   "name": "Koto, Tokyo, Japan",
+   "find_place_call": "d826f3c33f00dce5",
+   "area_km2": 65.4,
+   "bbox": [
+    139.7667248,
+    35.5886489,
+    139.8485431,
+    35.7080921
+   ]
+  },
+  "4313e9e122ec4094": {
+   "name": "Edogawa, Tokyo, Japan",
+   "find_place_call": "4863624e260fbe7d",
+   "area_km2": 81.4,
+   "bbox": [
+    139.797422,
+    35.5308279,
+    139.9189004,
+    35.7512132
+   ]
+  },
+  "465ccab9e8983b8e": {
+   "name": "Florence, Tuscany, Italy",
+   "find_place_call": "1a22f2b4679db4b0",
+   "area_km2": 102.4,
+   "bbox": [
+    11.1497598,
+    43.7258716,
+    11.3389044,
+    43.8354631
+   ]
+  },
+  "472d5c5a8afa13de": {
+   "name": "Cologne, North Rhine-Westphalia, Germany",
+   "find_place_call": "025324a99f654588",
+   "area_km2": 405.0,
+   "bbox": [
+    6.7725303,
+    50.8304399,
+    7.162028,
+    51.0849743
+   ]
+  },
+  "79862fe647468a5e": {
+   "name": "Dresden, Saxony, Germany",
+   "find_place_call": "d04ef6d77e87cd8d",
+   "area_km2": 328.5,
+   "bbox": [
+    13.5793237,
+    50.9749317,
+    13.9660626,
+    51.1776864
+   ]
+  },
+  "f279439ff5347ad0": {
+   "name": "San Francisco, California, USA",
+   "find_place_call": "435dd0aaa47eb23c",
+   "area_km2": 601.4,
+   "bbox": [
+    -123.173825,
+    37.6403143,
+    -122.2814578,
+    37.9296678
+   ]
+  }
+ },
+ "saved_shapes": {
+  "78e0f439e93ea910": {
+   "save_shapes_call": "cbfeb3748c7412d0",
+   "feature_count": 3,
+   "first_ids": [
+    "test_mixed_5000",
+    "test_mixed_0",
+    "test_safe_3000"
+   ],
+   "append_to": null
+  },
+  "5e8250ce279966c0": {
+   "save_shapes_call": "1beebc6858c429d9",
+   "feature_count": 50,
+   "first_ids": [
+    "D-00-00",
+    "D-12-00",
+    "D-13-00"
+   ],
+   "append_to": null
+  },
+  "d4cb73912b321c96": {
+   "save_shapes_call": "137a1610784e1270",
+   "feature_count": 100,
+   "first_ids": [
+    "D-03-09",
+    "D-04-09",
+    "D-05-09"
+   ],
+   "append_to": "5e8250ce279966c0"
+  },
+  "a22f987b97120fea": {
+   "save_shapes_call": "c3f3b16a4f8e0fb6",
+   "feature_count": 128,
+   "first_ids": [
+    "D-05-13",
+    "D-06-13",
+    "D-07-13"
+   ],
+   "append_to": "d4cb73912b321c96"
+  },
+  "1c683c08f3696ebc": {
+   "save_shapes_call": "4eca05cc7a8d7a69",
+   "feature_count": 50,
+   "first_ids": [
+    "D-00-00",
+    "D-12-00",
+    "D-13-00"
+   ],
+   "append_to": null
+  },
+  "662ed64970584be6": {
+   "save_shapes_call": "0d87dfc9cf24d50d",
+   "feature_count": 50,
+   "first_ids": [
+    "D-00-00",
+    "D-12-00",
+    "D-13-00"
+   ],
+   "append_to": null
+  },
+  "4578f0b57b028347": {
+   "save_shapes_call": "40981940628546d1",
+   "feature_count": 100,
+   "first_ids": [
+    "D-03-09",
+    "D-04-09",
+    "D-05-09"
+   ],
+   "append_to": "662ed64970584be6"
+  },
+  "34a5761b01e9b538": {
+   "save_shapes_call": "3eff42c625ef0093",
+   "feature_count": 128,
+   "first_ids": [
+    "D-05-13",
+    "D-06-13",
+    "D-07-13"
+   ],
+   "append_to": "4578f0b57b028347"
+  },
+  "0b810ec022e39d7e": {
+   "save_shapes_call": "531fcbab7177b32a",
+   "feature_count": 10,
+   "first_ids": [
+    "SH-H-06-10",
+    "SH-H-06-11",
+    "SH-H-06-08"
+   ],
+   "append_to": null
+  },
+  "28168379f0799d15": {
+   "save_shapes_call": "bfe839aa9e928a3f",
+   "feature_count": 22,
+   "first_ids": [
+    "SH-H-06-12",
+    "SH-H-05-11",
+    "SH-H-04-11"
+   ],
+   "append_to": "0b810ec022e39d7e"
+  },
+  "f87be3a970f46800": {
+   "save_shapes_call": "02b7ed209dcaabf0",
+   "feature_count": 41,
+   "first_ids": [
+    "SH-H-07-12",
+    "SH-H-11-09",
+    "SH-H-08-11"
+   ],
+   "append_to": "28168379f0799d15"
+  },
+  "44e13af23a7e5fbc": {
+   "save_shapes_call": "e5613443a223c20e",
+   "feature_count": 63,
+   "first_ids": [
+    "SH-H-03-09",
+    "SH-H-03-08",
+    "SH-H-07-13"
+   ],
+   "append_to": "f87be3a970f46800"
+  },
+  "52299519ccc74867": {
+   "save_shapes_call": "a0b06b473997ecca",
+   "feature_count": 50,
+   "first_ids": [
+    "D-00-00",
+    "D-12-00",
+    "D-13-00"
+   ],
+   "append_to": null
+  },
+  "e8a233fa334e57c5": {
+   "save_shapes_call": "9b19979eb334a073",
+   "feature_count": 100,
+   "first_ids": [
+    "D-03-09",
+    "D-04-09",
+    "D-05-09"
+   ],
+   "append_to": "52299519ccc74867"
+  },
+  "44e956830d55e268": {
+   "save_shapes_call": "59b60275c55592e9",
+   "feature_count": 128,
+   "first_ids": [
+    "D-05-13",
+    "D-06-13",
+    "D-07-13"
+   ],
+   "append_to": "e8a233fa334e57c5"
+  },
+  "174a401dd0d90cc0": {
+   "save_shapes_call": "2250eb95401e5127",
+   "feature_count": 8,
+   "first_ids": [
+    "SH-H-06-11",
+    "SH-H-04-11",
+    "SH-H-01-07"
+   ],
+   "append_to": null
+  },
+  "cd25e4490538ca73": {
+   "save_shapes_call": "6ce54223abe0177a",
+   "feature_count": 6,
+   "first_ids": [
+    "SH-H-11-09",
+    "SH-H-01-07",
+    "SH-H-13-15"
+   ],
+   "append_to": null
+  },
+  "8b3290ba8e003af6": {
+   "save_shapes_call": "5518a05732506a61",
+   "feature_count": 1,
+   "first_ids": [
+    "FP-S1"
+   ],
+   "append_to": null
+  },
+  "35ca80a36c9ade61": {
+   "save_shapes_call": "442e0c551a3a879c",
+   "feature_count": 2,
+   "first_ids": [
+    "FP-S2"
+   ],
+   "append_to": "8b3290ba8e003af6"
+  },
+  "e3d5b18057ecb3f0": {
+   "save_shapes_call": "fd5dce3762eef4f5",
+   "feature_count": 3,
+   "first_ids": [
+    "FP-S3"
+   ],
+   "append_to": "35ca80a36c9ade61"
+  },
+  "9b37dae76d588e01": {
+   "save_shapes_call": "026958ddc7fcf913",
+   "feature_count": 3,
+   "first_ids": [
+    "FP-S1",
+    "FP-S2",
+    "FP-S3"
+   ],
+   "append_to": null
+  }
+ },
+ "refs": {
+  "valencia_boundary": "e39384d8b7900f24",
+  "valencia_plan_shapes": "44e956830d55e268",
+  "superseded_plan_shapes": [
+   "a22f987b97120fea",
+   "1c683c08f3696ebc",
+   "34a5761b01e9b538"
+  ]
+ },
+ "files": [
+  {
+   "path": "data/README.md",
+   "bytes": 4480,
+   "sha256": "949cc547ae523977d0b94cfb7caeed59fec48c112ac8304d3a2284f6314713f9",
+   "format": "md",
+   "in_git": true,
+   "category": "doc",
+   "description": "Entry point to the data: where things are, how to cite and read them, how to add data."
+  },
+  {
+   "path": "data/bonus/.gitignore",
+   "bytes": 9,
+   "sha256": "9391e568de9fe30b584c8efc9636bb029eb4836094b8f65bfa5fc4f7d6b6f867",
+   "format": null,
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/F01_aerial.jpg",
+   "bytes": 420617,
+   "sha256": "14f2226b61376c9d8861e5efeacf2d20e08cfda36d911481e9acbbb59ea2691e",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/F02_aerial.jpg",
+   "bytes": 397430,
+   "sha256": "b21a917a0891588209ffe441a2bf50df1abd381e791ca99ae2e8b58294064a9a",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/F03_aerial.jpg",
+   "bytes": 389369,
+   "sha256": "b280d3630b99252a12a69f066fab2e92c1ede5d2c0097a8dc4eb8caa97845646",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/F05_aerial.jpg",
+   "bytes": 401330,
+   "sha256": "9520053c994765e130e5511390935ff923e1cfcd2fd016453250c1baa81cde42",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/F07_aerial.jpg",
+   "bytes": 435873,
+   "sha256": "1120721c046094790198727c0c68c0b7762f1d0c2684b181a21b457f7b0d34a1",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/F08_aerial.jpg",
+   "bytes": 424225,
+   "sha256": "19d8eb0019d5457229c860cd8a1b9a28e8fddbaf678dfa0db27a0ded4ad8bc1e",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/F09_aerial.jpg",
+   "bytes": 371400,
+   "sha256": "3db969b4472e8e831f1b1d6b6efa7305b58e4caf40ed24e55553482cb3f38903",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/F10_aerial.jpg",
+   "bytes": 380871,
+   "sha256": "1c689279a901efb124b4f50dd1d21fc522a71009e50ad887468330778a7e2b31",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/R03_aerial.jpg",
+   "bytes": 433486,
+   "sha256": "0eff2f38a9eca8fcd1a837553f330e79dbe5833e40391e170a157952787d3e91",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/R04_aerial.jpg",
+   "bytes": 357940,
+   "sha256": "f16d8b763c01b4ff27f0ad561117d42d5081b46e836337107d254a1de4c79ef9",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/R05_aerial.jpg",
+   "bytes": 445396,
+   "sha256": "2351643ab822de614f1cc9fe2efe28ab70c0be691898389af02d7a59319a955b",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/R06_aerial.jpg",
+   "bytes": 397454,
+   "sha256": "850e4b4f30ce11e436cff87ff08694c44d616eea6ca13ad1462b4a82310585fd",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/R07_aerial.jpg",
+   "bytes": 377155,
+   "sha256": "576c9d3114fd74e982549fe20a70890af481aefe4b27f72d9edd33ca9c97bada",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/R08_aerial.jpg",
+   "bytes": 421471,
+   "sha256": "553c26b54a0664680c82dcd3c722503e46cc7e05e4a853196f35bade362f320f",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/R09_aerial.jpg",
+   "bytes": 411184,
+   "sha256": "aeadfd61e80fa06f885bbdef5b49439a2339679f16bcadba409cdce1211ee6bb",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/check.csv",
+   "bytes": 3388,
+   "sha256": "3fa1caf8dbfdd725a6056001c0e8ea41ecbd02f03b0b7986d9fafadc8dff5555",
+   "format": "csv",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
+   "content": {
+    "columns": [
+     "id",
+     "class",
+     "verdict",
+     "reason",
+     "decision"
+    ],
+    "rows": 20
+   }
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/F04_aerial.jpg",
+   "bytes": 371353,
+   "sha256": "81d2c6500215490ec9cc1755603fa7a8f779a095fa12202096afb73888aaf0f2",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/F06_aerial.jpg",
+   "bytes": 386613,
+   "sha256": "1fcfea2d78eed881ac63f834cf23f0e5e6a2e4310bc2715463fc8a8d1231e734",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/R01_aerial.jpg",
+   "bytes": 386619,
+   "sha256": "84770c970d8e8b33fb6486c1638ab2e1f975110e4c653cfb3f4c1ef98f8ed289",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/R02_aerial.jpg",
+   "bytes": 318448,
+   "sha256": "0b6481b8b8f00eb31547e9015e9e07926b118c8420be18724aba99074d6e4c9a",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/R10_aerial.jpg",
+   "bytes": 354763,
+   "sha256": "b7692aebb0b34e2a2c184c0659d7d48455f01ddd515ea04fbbb5d762406a2abd",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/sources.json",
+   "bytes": 23399,
+   "sha256": "80a91c7a059623ea86e9904031e0a169b321a63de35767c01c75032ffccc5b12",
+   "format": "json",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
+   "content": {
+    "keys": [
+     "service",
+     "layer",
+     "mosaic_layer",
+     "licence",
+     "licence_terms",
+     "attribution_rule",
+     "fetched",
+     "finds"
+    ]
+   }
+  },
+  {
+   "path": "data/bonus/valencia/finds.csv",
+   "bytes": 3068,
+   "sha256": "d9ccec58a0c40a176aa3619a707c973ed0825f6f13143e599fde84ce1286e6c1",
+   "format": "csv",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
+   "content": {
+    "columns": [
+     "id",
+     "cls",
+     "counted",
+     "lat",
+     "lon",
+     "confidence_mean",
+     "confidence_min",
+     "area_m2",
+     "label_support",
+     "zones",
+     "toolkit_zones_at_point",
+     "point",
+     "river_depth_m_at_point",
+     "coast_depth_m_at_point",
+     "wildfire_classes_at_point",
+     "outside_boundary",
+     "read_sites_call_id"
+    ],
+    "rows": 15
+   }
+  },
+  {
+   "path": "data/bonus/valencia/finds.geojson",
+   "bytes": 143681,
+   "sha256": "e0bae00c27c0eee4f42735425e676c64e52d4aa85deef37c486e15e2db2c94dd",
+   "format": "geojson",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
+   "content": {
+    "features": 15,
+    "geometry_types": [
+     "MultiPolygon",
+     "Polygon"
+    ],
+    "property_keys": [
+     "area_m2",
+     "bbox_rc",
+     "cls",
+     "coast_depth_m_at_point",
+     "confidence_mean",
+     "confidence_min",
+     "counted",
+     "id",
+     "label_support",
+     "lat",
+     "lon",
+     "outside_boundary",
+     "point",
+     "read_sites_call_id",
+     "river_depth_m_at_point",
+     "toolkit_zones_at_point",
+     "wildfire_classes_at_point",
+     "zones"
+    ]
+   }
+  },
+  {
+   "path": "data/bonus/valencia/finds/F01_park.png",
+   "bytes": 538240,
+   "sha256": "dcf375c3df9a82ea8720ae5fd5516be41db26a5b5319506b1543075a116bf4aa",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/F02_building.png",
+   "bytes": 521894,
+   "sha256": "c7adbb8a0fbceb82efa79661d8a2ad0743af040188e20d4ddf434ef40d713f48",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/F03_liveable_area.png",
+   "bytes": 669873,
+   "sha256": "0960b22c758ea73c4c70beebac3987b222e37d25a7de176becd206d47c3507d4",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/F05_park.png",
+   "bytes": 488488,
+   "sha256": "f66993c9fd785ed524d000445912e086522849c15390653b06819f2b15d0ca93",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/F07_liveable_area.png",
+   "bytes": 497106,
+   "sha256": "70ba916169d15afa1f31b3e140c584a8bd9ea2a3e369478b0af085a09f224a27",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/F08_park.png",
+   "bytes": 525006,
+   "sha256": "6728579ff483b399a9ea04033b6c092388280649fba33513aa78de392fd59ed2",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/F09_building.png",
+   "bytes": 515384,
+   "sha256": "b71945b1c6af6681f25a71f31088b54b0059357af3925b04ecbc3ee550d1a2b3",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/F10_liveable_area.png",
+   "bytes": 515197,
+   "sha256": "c17773fca015aa6c17de681763f5e93f46d1d7d675222ab20e63fb28834fd6a5",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/R03_liveable_area.png",
+   "bytes": 484905,
+   "sha256": "646f7547c8c15fae12eb5a737d3859e712f7ebe8a7da5d8bced1722f7d096d22",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/R04_liveable_area.png",
+   "bytes": 518152,
+   "sha256": "c3b045e7e588758168b8170f02991700f35e86f317e1ce8a601be9e04f0edb10",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/R05_park.png",
+   "bytes": 516819,
+   "sha256": "3af3c990a72904383474223859adb2103756f17be4dd69e91f5d275702f54576",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/R06_park.png",
+   "bytes": 473705,
+   "sha256": "806331ee235a9e5c8b07e4635ceb192bdfb7b4fcdf874ee38f8895d6ad39eed4",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/R07_park.png",
+   "bytes": 528744,
+   "sha256": "0740ef257ea84c94cc6aeab2fd42107b6d90222da5522aa6c3bb376c69ad7bac",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/R08_park.png",
+   "bytes": 562740,
+   "sha256": "69bba2634b74d9e5b4036348ceece8067b6bf8ca635695c42c7daa91dfca4341",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/R09_park.png",
+   "bytes": 498457,
+   "sha256": "02c85b9f7811dea8eac1423ade2bce9d514d013c21b77a3aa22c50b12d7ab498",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/finds/overview.jpg",
+   "bytes": 1995641,
+   "sha256": "d853a8985ba9f08266cb5ffb2441ff9deec76bb25ceaac38d601bf95c8969520",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/metrics.json",
+   "bytes": 5717,
+   "sha256": "fb4bbcbde6c3649e5ef9516bf37485e6113fea059b0608b300c3663e8a045d79",
+   "format": "json",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
+   "content": {
+    "keys": [
+     "city",
+     "scene",
+     "validation",
+     "features",
+     "stage1",
+     "stage2_liveable",
+     "stage1_trees_or_grass"
+    ]
+   }
+  },
+  {
+   "path": "data/bonus/valencia/new/F04_timelapse.png",
+   "bytes": 594109,
+   "sha256": "f196897377d8167a8c46471a37d149ab4e36072f9e03f883d96eaa6adb522730",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/new/N01_timelapse.png",
+   "bytes": 725038,
+   "sha256": "406304c743b08e798d634bb1a95c16824ec3154a6469828af0482e45413e8770",
+   "format": "png",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/new_finds.geojson",
+   "bytes": 8603,
+   "sha256": "4532e8201d20780ddbd380b9994bee5bd13c16d3aaa84233c4074b7ae1e639d3",
+   "format": "geojson",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
+   "content": {
+    "features": 2,
+    "geometry_types": [
+     "MultiPolygon",
+     "Polygon"
+    ],
+    "property_keys": [
+     "area_m2",
+     "bbox_rc",
+     "change_curve",
+     "cls",
+     "confidence_mean",
+     "counted",
+     "first_changed",
+     "id",
+     "last_unchanged",
+     "not_in_overture_share",
+     "note",
+     "outside_boundary",
+     "point",
+     "point_rc",
+     "read_sites_call_id",
+     "story",
+     "zones"
+    ]
+   }
+  },
+  {
+   "path": "data/bonus/valencia/prediction_10m.tif",
+   "bytes": 4786293,
+   "sha256": "6afeb0e5b34bcfaccb7bfe9c4aaf4066e3c2ac12dc498762f959dfbc50d5704f",
+   "format": "tif",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
+   "content": {
+    "unreadable": "expected float32"
+   }
+  },
+  {
+   "path": "data/bonus/valencia/s2_20250628_tci.tif",
+   "bytes": 11613588,
+   "sha256": "08d4d9993b7f776f1b386d6b0043ab2db6e23863e22239fd0e22e5b9ef8a5278",
+   "format": "tif",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
+   "content": {
+    "unreadable": "expected no predictor"
+   }
+  },
+  {
+   "path": "data/bonus/valencia/s2_20260908_tci.tif",
+   "bytes": 11328491,
+   "sha256": "522c433c888fd933dd354c045ec114da98ed8e09b5ba6f52c87e0f2b47b8ebbe",
+   "format": "tif",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
+   "content": {
+    "unreadable": "expected no predictor"
+   }
+  },
+  {
+   "path": "data/boundary.geojson",
+   "bytes": 8886,
+   "sha256": "ef7d01f8c749cb5d4d109e80bddcdf9a843bcc1c186826cba54523d1d88e0bd3",
+   "format": "geojson",
+   "in_git": true,
+   "category": "boundary",
+   "description": "Valencia boundary as the simplified preview outline of find_place 6d3ee25abd3381f0 (ref e39384d8b7900f24). read_sites tests against the exact boundary behind the ref, which the preview does not reproduce; use the ref for checks and this file for drawing.",
+   "content": {
+    "features": 1,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "admin_level",
+     "area_km2_outline",
+     "area_km2_toolkit",
+     "bbox_toolkit",
+     "boundary_ref",
+     "boundary_source",
+     "call_id",
+     "country",
+     "data_version",
+     "display_name",
+     "geometry",
+     "grid_check",
+     "name",
+     "note",
+     "outline_parts",
+     "outline_vertices",
+     "tool"
+    ]
+   }
+  },
+  {
+   "path": "data/calllog.jsonl",
+   "bytes": 2528850,
+   "sha256": "1f02b82b366338ba59cc00f6f1f77777ff8397932dab7e063af45d1c01ae01aa",
+   "format": "jsonl",
+   "in_git": true,
+   "category": "log",
+   "description": "One line per PangeAI toolkit call of the eight brief tools: arguments, full response, call_id, data_version, downloaded files. Cite entries by call_id; union merges can reorder lines.",
+   "produced_by": {
+    "script": "scripts/calllog.py",
+    "command": "python3 -I scripts/calllog.py hook"
+   },
+   "content": {
+    "lines": 215
+   }
+  },
+  {
+   "path": "data/derived/san_francisco_exposure_100m.json",
+   "bytes": 1166,
+   "sha256": "6926c681af930e66657bbae780f99a81fb3770efd8691160ceb42ee53efca486",
+   "format": "json",
+   "in_git": true,
+   "category": "derived",
+   "description": "Residents and built area in each counted zone from the 100 m grid export, with bounds.",
+   "produced_by": {
+    "script": "scripts/grid_stats.py",
+    "command": "python3 -I scripts/grid_stats.py"
+   },
+   "content": {
+    "keys": [
+     "file",
+     "grid",
+     "bands_used",
+     "population_total",
+     "built_m2_total",
+     "per_hazard",
+     "residents_in_any_zone_lower",
+     "residents_in_any_zone_upper",
+     "cells_outside_all_zones",
+     "built_cells_outside_all_zones",
+     "residents_outside_all_zones",
+     "built_m2_outside_all_zones"
+    ]
+   }
+  },
+  {
+   "path": "data/derived/san_francisco_network_check.json",
+   "bytes": 5861,
+   "sha256": "eb1586fc31a1234c3840f1773c20414b3db3eae4e62e4abc1804f7fa6210711f",
+   "format": "json",
+   "in_git": true,
+   "category": "derived",
+   "description": "Street network today and with the zones removed: parts, crossings and residents per part.",
+   "produced_by": {
+    "script": "scripts/network_check.py",
+    "command": "python3 -I scripts/network_check.py"
+   },
+   "content": {
+    "keys": [
+     "grid",
+     "roads",
+     "segments",
+     "road_classes",
+     "networks",
+     "capacity"
+    ]
+   }
+  },
+  {
+   "path": "data/derived/san_francisco_venue.json",
+   "bytes": 2102,
+   "sha256": "c608e2969ac0450dd404b517f0cdc45d6c6851509c294f6068254d01eb4956cd",
+   "format": "json",
+   "in_git": true,
+   "category": "derived",
+   "description": "Hackathon venue at 144 Townsend Street, San Francisco: location of OpenStreetMap way 129176910 and the read_sites values at that point (dca5dee6abeb0b7d): liquefaction class high, quake_pga 0.41 g.",
+   "description_by_owner": "Hackathon venue, 144 Townsend Street, San Francisco",
+   "content": {
+    "keys": [
+     "name",
+     "location",
+     "read_sites",
+     "values",
+     "units",
+     "notes"
+    ]
+   }
+  },
+  {
+   "path": "data/derived/valencia_exposure_100m.json",
+   "bytes": 1150,
+   "sha256": "7306478e868bf3492fdea56c201fb451659c74da06a3e6251863dc76c5b312e1",
+   "format": "json",
+   "in_git": true,
+   "category": "derived",
+   "description": "Residents and built area in each counted zone from the 100 m grid export, with bounds.",
+   "produced_by": {
+    "script": "scripts/grid_stats.py",
+    "command": "python3 -I scripts/grid_stats.py"
+   },
+   "content": {
+    "keys": [
+     "file",
+     "grid",
+     "bands_used",
+     "population_total",
+     "built_m2_total",
+     "per_hazard",
+     "residents_in_any_zone_lower",
+     "residents_in_any_zone_upper",
+     "cells_outside_all_zones",
+     "built_cells_outside_all_zones",
+     "residents_outside_all_zones",
+     "built_m2_outside_all_zones"
+    ]
+   }
+  },
+  {
+   "path": "data/derived/valencia_limits.json",
+   "bytes": 392,
+   "sha256": "f0e8a79b3282973e5baea24da7421204a6ef467c6c27fa7f8e3a5622c843ab3e",
+   "format": "json",
+   "in_git": true,
+   "category": "derived",
+   "description": "Limits of the data for Valencia from the 100 m grid: quake_pga range, the 0.1 g needed for the liquefaction zone, and cells and residents without a liquefaction value today (twin_api.limits).",
+   "content": {
+    "keys": [
+     "grid",
+     "grid_call_id",
+     "list_layers_call_id",
+     "liquefaction_no_data_residents_today",
+     "liquefaction_no_data_cells_today",
+     "quake_pga_min_g",
+     "quake_pga_max_g",
+     "liquefaction_zone_min_pga_g",
+     "flood_river_min_catchment_km2"
+    ]
+   }
+  },
+  {
+   "path": "data/derived/valencia_network_check.json",
+   "bytes": 5806,
+   "sha256": "132207d7664e52077d963944ebf64c389e53b80b03036aa15e971beaee603557",
+   "format": "json",
+   "in_git": true,
+   "category": "derived",
+   "description": "Street network today and with the zones removed: parts, crossings and residents per part.",
+   "produced_by": {
+    "script": "scripts/network_check.py",
+    "command": "python3 -I scripts/network_check.py"
+   },
+   "content": {
+    "keys": [
+     "grid",
+     "roads",
+     "segments",
+     "road_classes",
+     "networks",
+     "capacity"
+    ]
+   }
+  },
+  {
+   "path": "data/derived/venice_exposure_100m.json",
+   "bytes": 1153,
+   "sha256": "85bc632392c583619ebc4e6c51a39fdef46ba46df03fe8ae3cc0cf8461557281",
+   "format": "json",
+   "in_git": true,
+   "category": "derived",
+   "description": "Residents and built area in each counted zone from the 100 m grid export, with bounds.",
+   "produced_by": {
+    "script": "scripts/grid_stats.py",
+    "command": "python3 -I scripts/grid_stats.py"
+   },
+   "content": {
+    "keys": [
+     "file",
+     "grid",
+     "bands_used",
+     "population_total",
+     "built_m2_total",
+     "per_hazard",
+     "residents_in_any_zone_lower",
+     "residents_in_any_zone_upper",
+     "cells_outside_all_zones",
+     "built_cells_outside_all_zones",
+     "residents_outside_all_zones",
+     "built_m2_outside_all_zones"
+    ]
+   }
+  },
+  {
+   "path": "data/fixtures.json",
+   "bytes": 2614,
+   "sha256": "0a095ce807b5d3cc0e52e8ef30462c3829ddfcafa6bbc32e762cb39261bba439",
+   "format": "json",
+   "in_git": true,
+   "category": "backend",
+   "description": "Fixture data source of the backend (twin_api): projects with the layers and files the API serves in fixture mode.",
+   "content": {
+    "keys": [
+     "projects"
+    ]
+   }
+  },
+  {
+   "path": "data/layers.json",
+   "bytes": 24731,
+   "sha256": "f358539a137ba4276ec0baf98faedd548108155055a71a2a6a4d50d905254fa3",
+   "format": "json",
+   "in_git": true,
+   "category": "toolkit_response",
+   "description": "list_layers response e4ed8844b6adfe00: every layer with unit, in-zone rule, grain and licence.",
+   "content": {
+    "keys": [
+     "ok",
+     "call_id",
+     "data_version",
+     "summary",
+     "payload",
+     "files",
+     "pending",
+     "sources",
+     "caveats",
+     "retry_after_s"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/README.md",
+   "bytes": 6965,
+   "sha256": "86bbaccf37316ccc10ce43f251fac2f72d7b72296172c60e4faf61474104f29b",
+   "format": "md",
+   "in_git": true,
+   "category": "data",
+   "description": null
+  },
+  {
+   "path": "data/numbers.d/bonus.json",
+   "bytes": 7786,
+   "sha256": "82bee085d749f55e808f8d4c5b4134462024deb7781dcfd8f30afb395e7c1a80",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/city.json",
+   "bytes": 3332,
+   "sha256": "a80cc62b8369fa2116b0961a9532dcae597234ec5d4fa9224e69defc893f3724",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/context.json",
+   "bytes": 855,
+   "sha256": "a956175ea1f68ba27f1cdd216322baacff8a15e430dc3e13787991ff107a26bf",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/cool_refuges.json",
+   "bytes": 13850,
+   "sha256": "2d5daf8af3fcad82e5121fc959aec61e7ac665e5e9277493f0ca794351bce33d",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/energy.json",
+   "bytes": 55257,
+   "sha256": "b88ecb5b840134144cbf881f6f7957a8a7b3dd4394203432953911cfaf47319a",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/features.json",
+   "bytes": 30740,
+   "sha256": "7f1fc9541ca31bb119034077a347bd76d9626c087c42467a9c5c60549ac13c18",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/green.json",
+   "bytes": 50757,
+   "sha256": "2c9718d40b352f29bb71fc2e9c44103e70d8b2d5dd653a824319cc27bec203ea",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "items": 36,
+    "item_keys": [
+     "id",
+     "value",
+     "unit",
+     "text",
+     "source",
+     "data_version",
+     "call_ids",
+     "formula",
+     "note"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/green_access.json",
+   "bytes": 32623,
+   "sha256": "50d7a19b2562ed25d8df4c93d31e981658c4e8b0dbd9b786c5a39963a97abd0f",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/limits.json",
+   "bytes": 8600,
+   "sha256": "83e35a87d67749dca309825421670f04f3b2ad3fde7683a500b55a5db16524a8",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/plan.json",
+   "bytes": 44157,
+   "sha256": "905caadcea5753e1e1b27e33d3a581be670210b83f54a5420fd431e4cbf88fff",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Plan fragment of the number register (ID schema 1); register.py build merges it.",
+   "produced_by": {
+    "script": "backend/twin_api/plan/numbers.py",
+    "command": "uv run python -m twin_api.plan.numbers (from backend/)"
+   },
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/plan_capacity.json",
+   "bytes": 26268,
+   "sha256": "e3d795e9f043b654a6a379a6dc62dabc62e5f68281f1775da0d9f903b6aba636",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/plan_long_moves.json",
+   "bytes": 12331,
+   "sha256": "35b5467b25d907c67590d6776cf1aa41d66bb35467b3f54256dbb197a3e3033b",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/plan_phases.json",
+   "bytes": 12816,
+   "sha256": "4f17c9a2790fa6c3621a1f855df60bcd4d546ea52c440cdbd088ba776197c0f7",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/shade.json",
+   "bytes": 337805,
+   "sha256": "9db203053d767a83c342814315fe38b9cfd82bcaceaefc2ec8bcfce049bc4271",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/shelters.json",
+   "bytes": 1132568,
+   "sha256": "f00f1becb09a42c0d013bf7808f84abe55115f95703cc8f4d7b77cc989b407ba",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/today.json",
+   "bytes": 15504,
+   "sha256": "8690d072aeb8d50973f9b2cc304284fc60c998ab09197839ef3c4d1c5d0f3090",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/transit.json",
+   "bytes": 115229,
+   "sha256": "96a4cc491020612a11c5c9630a06e033ca4bc8d504ca0fe1ca90c34c5f36d29b",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/venue.json",
+   "bytes": 3676,
+   "sha256": "db8c215e14d7ea6209772a051db85559a765592586042a513e9fc31e91df63bb",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.json",
+   "bytes": 2052492,
+   "sha256": "2a1a2796ae27e27a05bfdb811dd0318075b1df924ab859c2599b3c2778a7742b",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Number register built from data/numbers.d by register.py build: id, value, unit, text, source, data_version, verified, call_id.",
+   "produced_by": {
+    "script": "backend/twin_api/register.py",
+    "command": "uv run python -m twin_api.register (from backend/) build"
+   },
+   "content": {
+    "keys": [
+     "schema",
+     "about",
+     "boundary_ref",
+     "data_versions",
+     "count",
+     "verified",
+     "rejected_count",
+     "numbers",
+     "rejected"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/030fadcaf1cfd1f3_export-features-power-plants.geojson",
+   "bytes": 42,
+   "sha256": "ad37fe6278e0c7caf3b77c1c5068a56e18a6c87b78ed5a840ee22a0f961ea7a8",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: power_plants for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "030fadcaf1cfd1f3",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "kind": "power_plants"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:05:26.809Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 0,
+    "geometry_types": [],
+    "property_keys": []
+   }
+  },
+  {
+   "path": "data/raw/12d9d5511166a301_export-features-roads.geojson",
+   "bytes": 19580481,
+   "sha256": "39c470126b302f5614deb99c706e2902db6cc80c21911db06054514ecb08b577",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: roads for San Francisco (boundary f279439ff5347ad0)",
+   "provenance": {
+    "call_id": "12d9d5511166a301",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "f279439ff5347ad0"
+     },
+     "kind": "roads"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T00:12:41.305Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 53920,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "id",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+   "bytes": 24837747,
+   "sha256": "31483c201edf69090aa1eebf4d5d6e2573603e860a004616e6b520d1354cebae",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: buildings for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "1c93ea29099c3ea4",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "kind": "buildings"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:09:09.980Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 43969,
+    "geometry_types": [
+     "MultiPolygon",
+     "Polygon"
+    ],
+    "property_keys": [
+     "height_m",
+     "height_source",
+     "id",
+     "num_floors"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+   "bytes": 440262,
+   "sha256": "95240e0e9645eb8cf333a0fb2b5b0448617a080b64bd5b02f41f607676fca5eb",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of land_cover, elevation, slope, solar_pvout, wind_power_100m, cooling_degree_days, greenness, tree_height, biomass, water_occurrence for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "28b471bd4bc88dc6",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "layers": [
+      "land_cover",
+      "elevation",
+      "slope",
+      "solar_pvout",
+      "wind_power_100m",
+      "cooling_degree_days",
+      "greenness",
+      "tree_height",
+      "biomass",
+      "water_occurrence"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:04:31.644Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "land_cover:tree cover",
+     "land_cover:shrubland",
+     "land_cover:grassland",
+     "land_cover:cropland",
+     "land_cover:built-up",
+     "land_cover:bare",
+     "land_cover:snow and ice",
+     "land_cover:water",
+     "land_cover:wetland",
+     "land_cover:mangroves",
+     "land_cover:moss and lichen",
+     "elevation",
+     "slope",
+     "solar_pvout",
+     "wind_power_100m",
+     "cooling_degree_days",
+     "greenness",
+     "tree_height",
+     "biomass",
+     "water_occurrence"
+    ],
+    "width": 179,
+    "height": 322,
+    "pixel_deg": 0.0008983152841195216,
+    "west": -0.4329879669456034,
+    "north": 39.56719500432845,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+   "bytes": 727828,
+   "sha256": "496b2f4351665f5901e69ef8574280862b5987bb1bd310ee0171e44c6ecb7f2e",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 20 m grid of land_cover, wildfire for bounding box [-0.43299, 39.27794, -0.27219, 39.4226]",
+   "provenance": {
+    "call_id": "3196f065595ece15",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "bbox": [
+       -0.43299,
+       39.27794,
+       -0.27219,
+       39.4226
+      ]
+     },
+     "layers": [
+      "land_cover",
+      "wildfire"
+     ],
+     "cell_m": 20
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:47:36.934Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "land_cover:tree cover",
+     "land_cover:shrubland",
+     "land_cover:grassland",
+     "land_cover:cropland",
+     "land_cover:built-up",
+     "land_cover:bare",
+     "land_cover:snow and ice",
+     "land_cover:water",
+     "land_cover:wetland",
+     "land_cover:mangroves",
+     "land_cover:moss and lichen",
+     "wildfire:water",
+     "wildfire:WUI intermix, forest/shrubland/wetland",
+     "wildfire:WUI interface, forest/shrubland/wetland",
+     "wildfire:WUI intermix, grassland",
+     "wildfire:WUI interface, grassland",
+     "wildfire:non-WUI wildland, forest/shrubland/wetland",
+     "wildfire:non-WUI wildland, grassland",
+     "wildfire:non-WUI dense built-up",
+     "wildfire:non-WUI other land cover",
+     "wildfire:in_zone"
+    ],
+    "width": 896,
+    "height": 806,
+    "pixel_deg": 0.0001796630568239043,
+    "west": -0.4331676300024583,
+    "north": 39.422745906642035,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/376f12d44ec49e40_export-features-substations.geojson",
+   "bytes": 9814,
+   "sha256": "cb63ac30d140b46485e33c4d2077d7d201820cac30546b4652250685b04660f5",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: substations for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "376f12d44ec49e40",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "kind": "substations"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:09:25.621Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 63,
+    "geometry_types": [
+     "Point"
+    ],
+    "property_keys": [
+     "name",
+     "voltage"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/4dd14d3758fdf6d6_export-grid-flood-coast-flood-river-elev.tif",
+   "bytes": 414642,
+   "sha256": "81d96896db50b57480e297297b7ee6a34d03b98d330b487b22352d61c5828bdb",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 50 m grid of flood_coast, flood_river, elevation for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "4dd14d3758fdf6d6",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "layers": [
+      "flood_coast",
+      "flood_river",
+      "elevation"
+     ],
+     "cell_m": 50
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:08:39.423Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "flood_coast",
+     "flood_river",
+     "flood_river:in_zone",
+     "elevation"
+    ],
+    "width": 957,
+    "height": 773,
+    "pixel_deg": 0.0004491576420597608,
+    "west": 12.166782208114824,
+    "north": 45.57827172801422,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/558e0622b26fd534_export-features-waterways.geojson",
+   "bytes": 453834,
+   "sha256": "253e84224d8c297a8c419fc57652c9581a37fbde305b6db9da3833fbde207d8e",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: waterways for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "558e0622b26fd534",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "kind": "waterways"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:09:36.974Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 657,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "is_intermittent",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/59dd9b14421ec6c0_export-grid-population-built-surface-flo.tif",
+   "bytes": 422340,
+   "sha256": "15cc17844191ae8dfe1e938bbf98a6cd831015880f86a05eb8db583ae1a27758",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of population, built_surface, flood_river, flood_coast, liquefaction, landslide, wildfire, quake_pga, hot_days for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "59dd9b14421ec6c0",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "layers": [
+      "population",
+      "built_surface",
+      "flood_river",
+      "flood_coast",
+      "liquefaction",
+      "landslide",
+      "wildfire",
+      "quake_pga",
+      "hot_days"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:08:11.250Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "population",
+     "built_surface",
+     "flood_river",
+     "flood_river:in_zone",
+     "flood_coast",
+     "liquefaction:very low",
+     "liquefaction:low",
+     "liquefaction:moderate",
+     "liquefaction:high",
+     "liquefaction:very high",
+     "liquefaction:in_zone",
+     "landslide:very low",
+     "landslide:low",
+     "landslide:moderate",
+     "landslide:high",
+     "landslide:very high",
+     "landslide:in_zone",
+     "wildfire:water",
+     "wildfire:WUI intermix, forest/shrubland/wetland",
+     "wildfire:WUI interface, forest/shrubland/wetland",
+     "wildfire:WUI intermix, grassland",
+     "wildfire:WUI interface, grassland",
+     "wildfire:non-WUI wildland, forest/shrubland/wetland",
+     "wildfire:non-WUI wildland, grassland",
+     "wildfire:non-WUI dense built-up",
+     "wildfire:non-WUI other land cover",
+     "wildfire:in_zone",
+     "quake_pga",
+     "quake_pga:in_zone",
+     "hot_days",
+     "hot_days:in_zone"
+    ],
+    "width": 479,
+    "height": 387,
+    "pixel_deg": 0.0008983152841195216,
+    "west": 12.166782208114824,
+    "north": 45.57872088565628,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+   "bytes": 230734,
+   "sha256": "2605571e7b4f1bd1b7d95827722a3597485677a0fe91835921d30f5aa1133c71",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of population, built_surface, flood_river, flood_coast, liquefaction, landslide, wildfire, quake_pga, hot_days for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "6b9539797ece4388",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "layers": [
+      "population",
+      "built_surface",
+      "flood_river",
+      "flood_coast",
+      "liquefaction",
+      "landslide",
+      "wildfire",
+      "quake_pga",
+      "hot_days"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:04:14.741Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "population",
+     "built_surface",
+     "flood_river",
+     "flood_river:in_zone",
+     "flood_coast",
+     "liquefaction:very low",
+     "liquefaction:low",
+     "liquefaction:moderate",
+     "liquefaction:high",
+     "liquefaction:very high",
+     "liquefaction:in_zone",
+     "landslide:very low",
+     "landslide:low",
+     "landslide:moderate",
+     "landslide:high",
+     "landslide:very high",
+     "landslide:in_zone",
+     "wildfire:water",
+     "wildfire:WUI intermix, forest/shrubland/wetland",
+     "wildfire:WUI interface, forest/shrubland/wetland",
+     "wildfire:WUI intermix, grassland",
+     "wildfire:WUI interface, grassland",
+     "wildfire:non-WUI wildland, forest/shrubland/wetland",
+     "wildfire:non-WUI wildland, grassland",
+     "wildfire:non-WUI dense built-up",
+     "wildfire:non-WUI other land cover",
+     "wildfire:in_zone",
+     "quake_pga",
+     "quake_pga:in_zone",
+     "hot_days",
+     "hot_days:in_zone"
+    ],
+    "width": 179,
+    "height": 322,
+    "pixel_deg": 0.0008983152841195216,
+    "west": -0.4329879669456034,
+    "north": 39.56719500432845,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/7766396d128e3a25_export-features-protected-areas.geojson",
+   "bytes": 1891,
+   "sha256": "db26d165a21684b419dccd5a5961d8c38803b39c08f299c61f7f3db4de89d8b2",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: protected_areas for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "7766396d128e3a25",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "kind": "protected_areas"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:09:40.479Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 1,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "class",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/7d0b6efca888a575_export-features-railways.geojson",
+   "bytes": 401395,
+   "sha256": "8deab75fef0fef8592344dd9b9f221bde48111bc6986ba6fab9c863a7fc61754",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: railways for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "7d0b6efca888a575",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "kind": "railways"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:09:22.008Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 751,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "is_bridge",
+     "is_tunnel",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+   "bytes": 47017,
+   "sha256": "621cf55ccfedcaa0160ec44b39f7254e21c3f4f810d9ca3d6cc631c2887d7ac4",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: protected_areas for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "856950611c608c50",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "kind": "protected_areas"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:05:33.492Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 4,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "class",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+   "bytes": 47290,
+   "sha256": "774ecf006f629f5d406e510ccf9c53207470ab0a9bcfffeadf728c5d128f58d8",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: waterways for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "9800863458d2fb85",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "kind": "waterways"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:05:30.197Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 113,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "is_intermittent",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+   "bytes": 88118,
+   "sha256": "054f85576bdf74c3bf78ec20efc1893139728e7e470b6a5867a4be39703de499",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of flood_river_rp100, flood_river_rp10, solar_ghi, wind_speed_100m for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "9c59901d217b616d",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "layers": [
+      "flood_river_rp100",
+      "flood_river_rp10",
+      "solar_ghi",
+      "wind_speed_100m"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:12:42.905Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "flood_river_rp100",
+     "flood_river_rp10",
+     "solar_ghi",
+     "wind_speed_100m"
+    ],
+    "width": 179,
+    "height": 322,
+    "pixel_deg": 0.0008983152841195216,
+    "west": -0.4329879669456034,
+    "north": 39.56719500432845,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/9da4aea3e52ec445_export-features-power-lines.geojson",
+   "bytes": 51356,
+   "sha256": "8a79231727047ef7efb74efc434bc95ade85757ab445ab03d11e4836286568c8",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: power_lines for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "9da4aea3e52ec445",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "kind": "power_lines"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:05:23.773Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 117,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "name",
+     "operator",
+     "voltage_class",
+     "voltage_kv_max"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/b0896891eb575025_export-features-roads.geojson",
+   "bytes": 12437618,
+   "sha256": "3ce8384525626b8722c2e4f515b9a10105b7d902da96d7ab7bbeddbd985a380b",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: roads for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "b0896891eb575025",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "kind": "roads"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:09:15.762Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 34221,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "id",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+   "bytes": 264276,
+   "sha256": "990d42cd720440e4ce5d2cb44ae503e2c4af07338d09f83c797972cd6abd8994",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 50 m grid of flood_coast, flood_river, elevation for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "b208de52e1b9ee72",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "layers": [
+      "flood_coast",
+      "flood_river",
+      "elevation"
+     ],
+     "cell_m": 50
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:04:45.208Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "flood_coast",
+     "flood_river",
+     "flood_river:in_zone",
+     "elevation"
+    ],
+    "width": 358,
+    "height": 642,
+    "pixel_deg": 0.0004491576420597608,
+    "west": -0.4329879669456034,
+    "north": 39.56674584668639,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+   "bytes": 370232,
+   "sha256": "770357cd81e6da4ab23dd12c74ec68e55dc0f550332a9d846a3ee43b7003b836",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: railways for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "b7d392255c5ea965",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "kind": "railways"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:05:15.994Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 532,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "is_bridge",
+     "is_tunnel",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/ba6184d9d4c60671_export-features-substations.geojson",
+   "bytes": 3007,
+   "sha256": "41f3f10a396ab48f207960c1bf75ccd0e2888728d018f69aa2fb94644501fb4c",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: substations for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "ba6184d9d4c60671",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "kind": "substations"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:05:19.313Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 18,
+    "geometry_types": [
+     "Point"
+    ],
+    "property_keys": [
+     "name",
+     "voltage"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/bc2782952673d264_export-grid-population-built-surface-flo.tif",
+   "bytes": 326401,
+   "sha256": "cc9326f4845eb6dbecccb96ce6994376cd60a5ede8eed4acd61e49ee254bef6d",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of population, built_surface, flood_river, flood_coast, liquefaction, landslide, wildfire, wind_power_100m, solar_pvout for San Francisco (boundary f279439ff5347ad0)",
+   "provenance": {
+    "call_id": "bc2782952673d264",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "f279439ff5347ad0"
+     },
+     "layers": [
+      "population",
+      "built_surface",
+      "flood_river",
+      "flood_coast",
+      "liquefaction",
+      "landslide",
+      "wildfire",
+      "wind_power_100m",
+      "solar_pvout"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T00:07:21.632Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "population",
+     "built_surface",
+     "flood_river",
+     "flood_river:in_zone",
+     "flood_coast",
+     "liquefaction:very low",
+     "liquefaction:low",
+     "liquefaction:moderate",
+     "liquefaction:high",
+     "liquefaction:very high",
+     "liquefaction:in_zone",
+     "landslide:very low",
+     "landslide:low",
+     "landslide:moderate",
+     "landslide:high",
+     "landslide:very high",
+     "landslide:in_zone",
+     "wildfire:water",
+     "wildfire:WUI intermix, forest/shrubland/wetland",
+     "wildfire:WUI interface, forest/shrubland/wetland",
+     "wildfire:WUI intermix, grassland",
+     "wildfire:WUI interface, grassland",
+     "wildfire:non-WUI wildland, forest/shrubland/wetland",
+     "wildfire:non-WUI wildland, grassland",
+     "wildfire:non-WUI dense built-up",
+     "wildfire:non-WUI other land cover",
+     "wildfire:in_zone",
+     "wind_power_100m",
+     "solar_pvout"
+    ],
+    "width": 994,
+    "height": 323,
+    "pixel_deg": 0.0008983152841195216,
+    "west": -123.17429681261643,
+    "north": 37.93046455666268,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/bf69acb737502120_export-features-power-lines.geojson",
+   "bytes": 77217,
+   "sha256": "63a140299b3cbc081203eb4a628ed06e02332ce5e3f265ce9b6949645a755639",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: power_lines for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "bf69acb737502120",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "kind": "power_lines"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:09:29.628Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 149,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "name",
+     "operator",
+     "voltage_class",
+     "voltage_kv_max"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/c32bd5367ff637c8_export-features-roads.geojson",
+   "bytes": 10038358,
+   "sha256": "7da2eacaad32d8b16d22cbf385fa16b5615d47ba83d7477f017e99ba5928145c",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: roads for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "c32bd5367ff637c8",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "kind": "roads"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:12:27.045Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 28103,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "id",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/d1fb80e8ed0eb6be_export-features-power-plants.geojson",
+   "bytes": 640,
+   "sha256": "92031e139fb06dc8ad0a03f8b66a06a7eb26495134665854335042502370fcac",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: power_plants for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "d1fb80e8ed0eb6be",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "kind": "power_plants"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:09:32.910Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 3,
+    "geometry_types": [
+     "Point"
+    ],
+    "property_keys": [
+     "capacity_mw",
+     "commissioning_year",
+     "name",
+     "primary_fuel"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/d85a5ad5f1d41479_export-features-buildings.geojson",
+   "bytes": 26032797,
+   "sha256": "dea889c2f42a4da68af1cc511e8e8a15cd0396d295ebfbcc9e5761eb5d2f6da9",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: buildings for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "d85a5ad5f1d41479",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "kind": "buildings"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:14:14.291Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 58403,
+    "geometry_types": [
+     "MultiPolygon",
+     "Polygon"
+    ],
+    "property_keys": [
+     "height_m",
+     "height_source",
+     "id",
+     "num_floors"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+   "bytes": 46933,
+   "sha256": "04cc7e0fd58af1e57bb70bd53d7155c1d3a4bda972f69f2a4b2274d0d5e626c3",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of building_height_100m for Valencia (boundary e39384d8b7900f24)",
+   "provenance": {
+    "call_id": "e54371a0c1e50938",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "e39384d8b7900f24"
+     },
+     "layers": [
+      "building_height_100m"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T01:02:26.784Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "building_height_100m"
+    ],
+    "width": 179,
+    "height": 322,
+    "pixel_deg": 0.0008983152841195216,
+    "west": -0.4329879669456034,
+    "north": 39.56719500432845,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/e8f955bdf6860454_export-grid-land-cover-elevation-slope-s.tif",
+   "bytes": 828194,
+   "sha256": "f688d6487f16a2938267da10c1e0747df6ac07dca630688356a02f6c3899a778",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of land_cover, elevation, slope, solar_pvout, wind_power_100m, cooling_degree_days, greenness, tree_height, biomass, water_occurrence for Venice (boundary 7781969f1bfc4d67)",
+   "provenance": {
+    "call_id": "e8f955bdf6860454",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "7781969f1bfc4d67"
+     },
+     "layers": [
+      "land_cover",
+      "elevation",
+      "slope",
+      "solar_pvout",
+      "wind_power_100m",
+      "cooling_degree_days",
+      "greenness",
+      "tree_height",
+      "biomass",
+      "water_occurrence"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:08:32.415Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "land_cover:tree cover",
+     "land_cover:shrubland",
+     "land_cover:grassland",
+     "land_cover:cropland",
+     "land_cover:built-up",
+     "land_cover:bare",
+     "land_cover:snow and ice",
+     "land_cover:water",
+     "land_cover:wetland",
+     "land_cover:mangroves",
+     "land_cover:moss and lichen",
+     "elevation",
+     "slope",
+     "solar_pvout",
+     "wind_power_100m",
+     "cooling_degree_days",
+     "greenness",
+     "tree_height",
+     "biomass",
+     "water_occurrence"
+    ],
+    "width": 479,
+    "height": 387,
+    "pixel_deg": 0.0008983152841195216,
+    "west": 12.166782208114824,
+    "north": 45.57872088565628,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/f890881da240e2da_export-grid-population-built-surface.tif",
+   "bytes": 164459,
+   "sha256": "43a2c5b73e13e7b3c7f171f5fb60f0ee142f856e1251bae5e150ac5df3ac8142",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of population, built_surface for bounding box [-0.4335, 39.278, -0.272, 39.5675]",
+   "provenance": {
+    "call_id": "f890881da240e2da",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "bbox": [
+       -0.4335,
+       39.278,
+       -0.272,
+       39.5675
+      ]
+     },
+     "layers": [
+      "population",
+      "built_surface"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T01:16:01.684Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "population",
+     "built_surface"
+    ],
+    "width": 181,
+    "height": 323,
+    "pixel_deg": 0.0008983152841195216,
+    "west": -0.4338862822297074,
+    "north": 39.568093319612565,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+   "bytes": 787312,
+   "sha256": "b605bdd2d4d9f26102770563edf251581b374991f2fac94e20c6ce1ab06f7f94",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 20 m grid of land_cover, wildfire for bounding box [-0.43299, 39.4226, -0.27219, 39.5672]",
+   "provenance": {
+    "call_id": "f918acca8b8e9845",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "bbox": [
+       -0.43299,
+       39.4226,
+       -0.27219,
+       39.5672
+      ]
+     },
+     "layers": [
+      "land_cover",
+      "wildfire"
+     ],
+     "cell_m": 20
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-05T23:47:29.882Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "land_cover:tree cover",
+     "land_cover:shrubland",
+     "land_cover:grassland",
+     "land_cover:cropland",
+     "land_cover:built-up",
+     "land_cover:bare",
+     "land_cover:snow and ice",
+     "land_cover:water",
+     "land_cover:wetland",
+     "land_cover:mangroves",
+     "land_cover:moss and lichen",
+     "wildfire:water",
+     "wildfire:WUI intermix, forest/shrubland/wetland",
+     "wildfire:WUI interface, forest/shrubland/wetland",
+     "wildfire:WUI intermix, grassland",
+     "wildfire:WUI interface, grassland",
+     "wildfire:non-WUI wildland, forest/shrubland/wetland",
+     "wildfire:non-WUI wildland, grassland",
+     "wildfire:non-WUI dense built-up",
+     "wildfire:non-WUI other land cover",
+     "wildfire:in_zone"
+    ],
+    "width": 896,
+    "height": 806,
+    "pixel_deg": 0.0001796630568239043,
+    "west": -0.4331676300024583,
+    "north": 39.56737466738528,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/screening/screening.csv",
+   "bytes": 8604,
+   "sha256": "aac23926f74a106d277b91acee5b513e65db2b6018d9e41b4ab3c058cf59524e",
+   "format": "csv",
+   "in_git": true,
+   "category": "derived",
+   "description": "City screening: check_city exposure per counted hazard for the candidate cities.",
+   "produced_by": {
+    "script": "scripts/screening_table.py",
+    "command": "python3 -I scripts/screening_table.py"
+   },
+   "content": {
+    "columns": [
+     "rank",
+     "city",
+     "boundary_ref",
+     "admin_level",
+     "area_km2",
+     "residents_2025",
+     "lock_100k",
+     "hazards_meeting_threshold",
+     "lock_2_hazards",
+     "green_ha",
+     "biomass_carbon_t",
+     "data_version",
+     "find_place_call_id",
+     "check_city_call_id",
+     "flood_river_residents",
+     "flood_river_share",
+     "flood_river_built_m2",
+     "flood_river_meets_threshold",
+     "flood_river_city_wide",
+     "flood_river_unmodelled_share",
+     "flood_coast_residents",
+     "flood_coast_share",
+     "flood_coast_built_m2",
+     "flood_coast_meets_threshold",
+     "flood_coast_city_wide",
+     "flood_coast_unmodelled_share",
+     "liquefaction_residents",
+     "liquefaction_share",
+     "liquefaction_built_m2",
+     "liquefaction_meets_threshold",
+     "liquefaction_city_wide",
+     "liquefaction_unmodelled_share",
+     "landslide_residents",
+     "landslide_share",
+     "landslide_built_m2",
+     "landslide_meets_threshold",
+     "landslide_city_wide",
+     "landslide_unmodelled_share",
+     "wildfire_residents",
+     "wildfire_share",
+     "wildfire_built_m2",
+     "wildfire_meets_threshold",
+     "wildfire_city_wide",
+     "wildfire_unmodelled_share",
+     "quake_pga_residents",
+     "quake_pga_share",
+     "quake_pga_built_m2",
+     "quake_pga_meets_threshold",
+     "quake_pga_city_wide",
+     "quake_pga_unmodelled_share",
+     "hot_days_residents",
+     "hot_days_share",
+     "hot_days_built_m2",
+     "hot_days_meets_threshold",
+     "hot_days_city_wide",
+     "hot_days_unmodelled_share",
+     "max_compared_share",
+     "sum_compared_residents",
+     "flags",
+     "passes_locks"
+    ],
+    "rows": 21
+   }
+  },
+  {
+   "path": "plan/capacity.json",
+   "bytes": 477533,
+   "sha256": "8c436adff6d648833e5572ccf58eca80dff7bcca5fe3f09ea1034c56dff1c3b6",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "keys": [
+     "about",
+     "command",
+     "inputs",
+     "assumptions",
+     "storey_height_m",
+     "storey_calibration_cells",
+     "home_floor_area_per_resident_m2",
+     "all_uses_floor_area_per_resident_m2",
+     "receiving_cells",
+     "receiving_cells_without_height",
+     "footprint_m2",
+     "storeys_today",
+     "variants",
+     "cap_check",
+     "eligible_cells",
+     "residents_moved",
+     "movers_fit_with_storey_limit",
+     "receiving_cells_over_10_added_storeys_homes",
+     "residents_moved_into_cells_over_10_homes",
+     "cells"
+    ]
+   }
+  },
+  {
+   "path": "plan/cells.csv",
+   "bytes": 1714195,
+   "sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719",
+   "format": "csv",
+   "in_git": true,
+   "category": "plan",
+   "description": "One row per 100 m grid cell inside the boundary: position, residents and built area today, zone flags, land cover, role in the plan, residents with the plan, district.",
+   "produced_by": {
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)"
+   },
+   "content": {
+    "columns": [
+     "x",
+     "y",
+     "lon",
+     "lat",
+     "area_ha",
+     "inside_share",
+     "population_today",
+     "built_m2_today",
+     "flood_river",
+     "flood_coast",
+     "liquefaction",
+     "landslide",
+     "wildfire",
+     "builtup_share",
+     "green_share",
+     "role",
+     "moved_in",
+     "residents_plan",
+     "district",
+     "freed"
+    ],
+    "rows": 19219
+   }
+  },
+  {
+   "path": "plan/districts.geojson",
+   "bytes": 273700,
+   "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+   "format": "geojson",
+   "in_git": true,
+   "category": "plan",
+   "description": "Housing plan: 128 districts (MultiPolygon of 100 m cells), declared residents and built_m2, each with its read_sites receipt, verified flag, read_sites area and data gaps.",
+   "produced_by": {
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/), then uv run python -m twin_api.plan.verify (from backend/) --ref <ref> --saves <ids> --write"
+   },
+   "content": {
+    "features": 128,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "area_m2",
+     "area_m2_read_sites",
+     "built_m2",
+     "cells",
+     "cells_above_cap_today",
+     "cells_set_back_from_boundary",
+     "data_gaps",
+     "density_per_ha",
+     "density_per_ha_read_sites",
+     "id",
+     "receipt",
+     "residents",
+     "residents_moved_in",
+     "residents_today",
+     "verified",
+     "vertices"
+    ]
+   }
+  },
+  {
+   "path": "plan/freed_land.geojson",
+   "bytes": 577555,
+   "sha256": "9a43400431add39ede682f0937722dd461a7eac4b478b04d014f9a10c921b4ad",
+   "format": "geojson",
+   "in_git": true,
+   "category": "plan",
+   "description": "Land freed by the plan: zone cells that had residents or buildings, by block and hazard, with residents and built area before.",
+   "produced_by": {
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)"
+   },
+   "content": {
+    "features": 322,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "area_m2",
+     "built_m2",
+     "built_m2_before",
+     "cells",
+     "hazards",
+     "id",
+     "new_use",
+     "residents",
+     "residents_before"
+    ]
+   }
+  },
+  {
+   "path": "plan/freed_land_uses.json",
+   "bytes": 12826,
+   "sha256": "85fe8b6a4b6eed96ca51328d0f201b1c6ac7c6122c120d1e99b4758eae54afe3",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "New use of every freed area, by the counted hazards that cover it. On every freed area residents = 0 and built_m2 = 0; no use below allows housing.",
+   "description_by_owner": "New use of every freed area, by the counted hazards that cover it. On every freed area residents = 0 and built_m2 = 0; no use below allows housing.",
+   "content": {
+    "keys": [
+     "name",
+     "what",
+     "key_rule",
+     "fallback_priority",
+     "fallback_reason",
+     "green_accounting",
+     "uses",
+     "biomass_analogs",
+     "analog_rules_common"
+    ]
+   }
+  },
+  {
+   "path": "plan/green_access.json",
+   "bytes": 39743,
+   "sha256": "df8b66480d2a689c21c9329068adf3aa38470151106dc53ab32608c4c43247d9",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "Residents within 300 m of a green space, today and in the housing plan",
+   "description_by_owner": "Residents within 300 m of a green space, today and in the housing plan",
+   "content": {
+    "keys": [
+     "name",
+     "plan_version",
+     "rule",
+     "method",
+     "caveats",
+     "today",
+     "plan",
+     "change",
+     "sensitivity",
+     "plan_green_added_ha",
+     "districts",
+     "data_notes",
+     "inputs",
+     "call_ids"
+    ]
+   }
+  },
+  {
+   "path": "plan/green_access_gaps.geojson",
+   "bytes": 9475,
+   "sha256": "04b124165fad22e6342a71ed69ad032f16a6be95e0052c1f8a684991474f25f4",
+   "format": "geojson",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "features": 10,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "call_ids",
+     "cells",
+     "distance",
+     "district",
+     "id",
+     "max_distance_m",
+     "mean_distance_to_green_space_plan_m",
+     "min_green_space_ha",
+     "plan",
+     "rank",
+     "residents_beyond_300m_plan",
+     "residents_beyond_300m_today",
+     "residents_plan",
+     "residents_today",
+     "share_beyond_300m_plan_pct"
+    ]
+   }
+  },
+  {
+   "path": "plan/green_balance.json",
+   "bytes": 13822,
+   "sha256": "b9ffe1174426741845faa533d233f6889805e4cb86b9d0436342f415cfac27b9",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "valencia_green_balance",
+   "description_by_owner": "valencia_green_balance",
+   "content": {
+    "keys": [
+     "name",
+     "plan_version",
+     "plan_version_in_geojson",
+     "script",
+     "call_ids",
+     "units",
+     "green_classes",
+     "balance",
+     "balance_full_cells",
+     "toolkit_receipt_city",
+     "per_hazard_key",
+     "biomass_analogs",
+     "receiving_cells",
+     "hazard_proof_checks",
+     "greenness_cross_check",
+     "data_notes"
+    ]
+   }
+  },
+  {
+   "path": "plan/limits.json",
+   "bytes": 1856,
+   "sha256": "f62352737d6d6817eb3ef411361fb218827b092db436085c814b0a1e7a1226d6",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "Two limits of the data for the housing plan: grid cells without a liquefaction value and the residents with long moves, with definitions and inputs.",
+   "produced_by": {
+    "script": "backend/twin_api/plan/check.py",
+    "command": "uv run python -m twin_api.plan.check --write-limits (from backend/)"
+   },
+   "content": {
+    "keys": [
+     "plan_version",
+     "written_by",
+     "inputs",
+     "liquefaction_no_value",
+     "long_moves"
+    ]
+   }
+  },
+  {
+   "path": "plan/long_moves.json",
+   "bytes": 362385,
+   "sha256": "95059766f4bf78a745647af90506bbd8bbb652b8394fbd603e845571c7cf481b",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "keys": [
+     "about",
+     "command",
+     "inputs",
+     "rules",
+     "zone_mask",
+     "long_move_threshold_m",
+     "cells",
+     "residents",
+     "residents_could_stay_v1_cut",
+     "cells_with_a_kept_part",
+     "kept_subcells",
+     "v1_receiving_cells_citywide",
+     "cells_with_allowed_land_citywide",
+     "residents_with_nearer_v1_receiving_cell",
+     "residents_with_nearer_allowed_land",
+     "nearer_allowed_land",
+     "nearer_safe_land",
+     "residents_by_nearest_safe_land_m",
+     "residents_by_nearest_v0e_receiving_m",
+     "residents_by_nearest_v1_receiving_m",
+     "residents_by_nearest_allowed_land_m",
+     "groups",
+     "rows"
+    ]
+   }
+  },
+  {
+   "path": "plan/moves.json",
+   "bytes": 38696,
+   "sha256": "0beaef1fb4e5ee212406a82baa5b5eec590fd9d731b67501b62df8ecc2c903f9",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "Residents moved between 1 km blocks (from_block, to_block, residents).",
+   "produced_by": {
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)"
+   },
+   "content": {
+    "items": 527,
+    "item_keys": [
+     "from_block",
+     "to_block",
+     "residents"
+    ]
+   }
+  },
+  {
+   "path": "plan/phases.geojson",
+   "bytes": 175750,
+   "sha256": "5838dbfe4abceb07cd62643529603ee6b0171fbe19d8aa75ac159d1d5fa127fe",
+   "format": "geojson",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "features": 3,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "built_m2",
+     "cells",
+     "cleared_area_m2",
+     "cleared_built_m2",
+     "cleared_cells",
+     "edge_cells",
+     "edge_residents",
+     "move_distance_max_m",
+     "move_distance_mean_m",
+     "phase",
+     "receiving_cells",
+     "residents_moved",
+     "residents_over_10km",
+     "title"
+    ]
+   }
+  },
+  {
+   "path": "plan/phases.json",
+   "bytes": 3087,
+   "sha256": "df25a8a6dac562af7a77b617a61df1b3a54d661dac7bdc89b5bc60964992e831",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "keys": [
+     "about",
+     "command",
+     "inputs",
+     "rule",
+     "replay_check",
+     "wet_rp10_or_rp100_outside_river_zone",
+     "flood_park_scope_cells",
+     "phases"
+    ]
+   }
+  },
+  {
+   "path": "plan/plan_meta.json",
+   "bytes": 6535,
+   "sha256": "4f737f63314efa752ea7b09e7a9d0f383146391bf9d511b31f041af948994026",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "Plan rules in plain sentences, sources, density check, long-move check, liquefaction gap rule and the plan's totals.",
+   "produced_by": {
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)"
+   },
+   "content": {
+    "keys": [
+     "plan",
+     "version",
+     "sources",
+     "geometry",
+     "rules",
+     "liquefaction_gap_rule",
+     "density_check",
+     "long_moves",
+     "density_cap_per_ha",
+     "density_cap_rule",
+     "population_declared",
+     "population_grid",
+     "residents_moved",
+     "residents_moved_from_zone_cells",
+     "residents_moved_from_safe_edge_cells",
+     "move_distance_mean_m",
+     "move_distance_max_m",
+     "receiving_cells_used",
+     "receiving_cells_eligible",
+     "districts",
+     "district_vertices_total",
+     "cells_set_back_from_boundary",
+     "freed_features",
+     "freed_cells",
+     "freed_area_m2",
+     "freed_built_m2_before",
+     "max_district_density_per_ha"
+    ]
+   }
+  },
+  {
+   "path": "plan/verification.json",
+   "bytes": 2744,
+   "sha256": "4fb2f696a913a63b118544927d6bd565c2cfb0999410255a90c5b5b7373a751c",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "Totals from the read_sites receipts: residents and built area per hazard zone, boundary check, data gaps, quake_pga check, the save_shapes and read_sites call_ids.",
+   "produced_by": {
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref <ref> --saves <ids> --write"
+   },
+   "content": {
+    "keys": [
+     "shapes_ref",
+     "boundary_ref",
+     "save_shapes_calls",
+     "read_sites_calls",
+     "data_version",
+     "districts",
+     "districts_read",
+     "districts_outside_boundary",
+     "declared_residents",
+     "declared_built_m2",
+     "area_m2_read_sites",
+     "hazards",
+     "any_zone",
+     "quake_pga_check",
+     "data_gap_districts",
+     "data_gap_residents",
+     "data_gaps"
+    ]
+   }
+  },
+  {
+   "path": "systems/README.md",
+   "bytes": 2706,
+   "sha256": "f9fe53e4012a821c42bd22e3563be7fc93ae699e7e40dd3fc4655e2c0a1d3df7",
+   "format": "md",
+   "in_git": true,
+   "category": "doc",
+   "description": "Overview of the city systems layers in systems/."
+  },
+  {
+   "path": "systems/config.json",
+   "bytes": 18189,
+   "sha256": "b953e7969cc7158026702d5cb3ac54452e7163526268ebe47e46d1db7ca308cc",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "Configuration of a city systems layer.",
+   "content": {
+    "keys": [
+     "about",
+     "data_version",
+     "owner",
+     "inputs",
+     "zones",
+     "green_classes",
+     "demand",
+     "supply",
+     "grid"
+    ]
+   }
+  },
+  {
+   "path": "systems/cool_refuges.geojson",
+   "bytes": 235874,
+   "sha256": "14835b6b5b235cb19900606ea89148b4a90881a2d48fcdc426dbb80bb0d7e111",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 298,
+    "geometry_types": [
+     "Point"
+    ],
+    "property_keys": [
+     "building_floor_area_m2",
+     "building_floors",
+     "building_floors_source",
+     "building_footprint_m2",
+     "building_id",
+     "call_ids",
+     "heat_cells_nearest",
+     "heat_residents_nearest",
+     "heat_spots",
+     "id",
+     "kind",
+     "receipt",
+     "role",
+     "shelter_id",
+     "system",
+     "text",
+     "verified",
+     "walk_max_m",
+     "walk_to_heat_cell_m"
+    ]
+   }
+  },
+  {
+   "path": "systems/cool_refuges.md",
+   "bytes": 5150,
+   "sha256": "11789c19a6c73f50a044b13c1ea89d6e61a050ad2b7e2c6603ea8bf303c8eaac",
+   "format": "md",
+   "in_git": true,
+   "category": "doc",
+   "description": "Notes on a city systems layer."
+  },
+  {
+   "path": "systems/cool_refuges_meta.json",
+   "bytes": 18394,
+   "sha256": "56f4abe7562926b7d2471a5b1a3c6104f724df7caf9d2c7e11ce7fde43e9f30a",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "Metadata of a city systems layer: sources, method and totals.",
+   "content": {
+    "keys": [
+     "system",
+     "kind",
+     "command",
+     "data_version",
+     "plan",
+     "inputs",
+     "call_ids",
+     "settings",
+     "model",
+     "graph",
+     "summary",
+     "sensitivity_residents_within_m",
+     "sensitivity_proposals",
+     "heat_spots",
+     "largest_gaps"
+    ]
+   }
+  },
+  {
+   "path": "systems/crossings.geojson",
+   "bytes": 783760,
+   "sha256": "1e1718b19cfba345389dd7562d61292dd34bfe6ddbad67984dcc5c60db2a4343",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 227,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "benefit_residents_per_m",
+     "bridge_in_zone_m",
+     "bridge_names",
+     "call_ids",
+     "classes",
+     "crosses_river_zone",
+     "depth_suspect",
+     "id",
+     "kind",
+     "length_in_cut_cells_m",
+     "length_in_flood_coast_m",
+     "length_in_flood_river_m",
+     "length_in_landslide_m",
+     "length_in_liquefaction_m",
+     "length_in_wildfire_m",
+     "length_in_zone_m",
+     "length_m",
+     "max_depth_rp100_m",
+     "max_depth_rp10_m",
+     "max_depth_rp500_100m_m",
+     "max_depth_rp500_m",
+     "mode",
+     "names",
+     "rank",
+     "receipt",
+     "residents_catchment_a",
+     "residents_catchment_b",
+     "residents_joined",
+     "residents_linked",
+     "residents_side_a",
+     "residents_side_b",
+     "side_a",
+     "side_b",
+     "system",
+     "tunnel_in_zone_m",
+     "verified",
+     "zone_mid_lonlat"
+    ]
+   }
+  },
+  {
+   "path": "systems/crossings_events.json",
+   "bytes": 62260,
+   "sha256": "5b95767d9db794579bef4f54df29153863318b3223e13619f5a489df943d4411",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "valencia_transit_crossings_by_flood_event",
+   "description_by_owner": "valencia_transit_crossings_by_flood_event",
+   "provenance": {
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ]
+   },
+   "content": {
+    "keys": [
+     "type",
+     "name",
+     "summary",
+     "plan",
+     "generated_by",
+     "data_version",
+     "boundary_ref",
+     "method",
+     "thresholds",
+     "events",
+     "halves",
+     "hardening",
+     "call_ids",
+     "features"
+    ]
+   }
+  },
+  {
+   "path": "systems/demand_points.geojson",
+   "bytes": 499589,
+   "sha256": "43bf8066132f4116b4d0c94ada6d4052e46887d976200fc22fb9c28e3161b5e1",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 641,
+    "geometry_types": [
+     "Point"
+    ],
+    "property_keys": [
+     "call_ids",
+     "component",
+     "district_ids",
+     "housing_area_m2",
+     "id",
+     "kind",
+     "metro_tram_distance_m",
+     "rail_any_distance_m",
+     "receipt",
+     "residents",
+     "residents_near_metro_tram",
+     "residents_near_rail_any",
+     "system",
+     "verified"
+    ]
+   }
+  },
+  {
+   "path": "systems/energy.geojson",
+   "bytes": 924921,
+   "sha256": "c7e687f61aa1595ed7338b037f9edf3a404a7c7c7c34efd5a6d97996d83cdd1f",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 328,
+    "geometry_types": [
+     "LineString",
+     "MultiPolygon",
+     "Point"
+    ],
+    "property_keys": [
+     "action",
+     "aep_mwh",
+     "bare_m2",
+     "bare_share",
+     "buildings",
+     "built",
+     "built_up_share",
+     "call_ids",
+     "capacity_factor",
+     "cells",
+     "cooling_gwh",
+     "cover_pct",
+     "demand_gwh",
+     "distance_m",
+     "distance_to_plan_homes_m",
+     "district",
+     "evening_peak_mw",
+     "footprint_m2",
+     "ghi_kwh_per_m2_day",
+     "green_share",
+     "grid_cell_zone_shares",
+     "hazards",
+     "id",
+     "in_zone",
+     "kind",
+     "kwp",
+     "label",
+     "length_in_city_m",
+     "length_in_zone_m",
+     "length_in_zone_m_by_hazard",
+     "length_m",
+     "mwh_per_year",
+     "name",
+     "nearest_plan_homes_m",
+     "night_storage_mwh",
+     "operator",
+     "other_gwh",
+     "panel_area_m2",
+     "paved_m2",
+     "peak_mw",
+     "pvout_city_percentile",
+     "pvout_kwh_per_kwp_day",
+     "pvout_max",
+     "pvout_min",
+     "reason_not_built",
+     "receipt",
+     "receipt_not_modelled",
+     "receipt_point",
+     "receipt_values",
+     "receipt_zone_shares",
+     "replaces",
+     "residents",
+     "residents_today",
+     "rooftop_covers_cooling",
+     "rooftop_pv_gwh",
+     "self_sufficient",
+     "share_of_demand_pct",
+     "system",
+     "text",
+     "usable_roof_m2"
+    ]
+   }
+  },
+  {
+   "path": "systems/energy_meta.json",
+   "bytes": 9670,
+   "sha256": "d99dca6bec00d4d7bd07b03def57ae73921866378672bf9969e088e8619d1c18",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "Metadata of a city systems layer: sources, method and totals.",
+   "content": {
+    "keys": [
+     "system",
+     "data_version",
+     "script",
+     "plan_files",
+     "demand",
+     "rooftop_pv",
+     "ground_pv",
+     "wind",
+     "grid",
+     "totals",
+     "receipts",
+     "districts",
+     "load_profile",
+     "register",
+     "limits",
+     "sources"
+    ]
+   }
+  },
+  {
+   "path": "systems/receipt_batches.json",
+   "bytes": 286539,
+   "sha256": "c8f06513cce54a9c6a50bb9836c48e3d65a8dd73e362cd7edeae4cefa3b04855",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "generated_by",
+     "command",
+     "boundary_ref",
+     "method",
+     "limits",
+     "summary",
+     "calls_expected",
+     "requests"
+    ]
+   }
+  },
+  {
+   "path": "systems/shade.geojson",
+   "bytes": 965420,
+   "sha256": "fa8ae2dfbbd0d5031a2f4b40ca180bb49ce1ddf4a0767a199bfa901c48de964c",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 106,
+    "geometry_types": [
+     "MultiLineString",
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "area_m2",
+     "built_share",
+     "cells",
+     "check",
+     "crown_m2_added",
+     "crown_m2_per_street_m",
+     "distance_to_heat_m",
+     "district",
+     "flood_depth_mean_m",
+     "freed_land",
+     "green_share_today",
+     "heat_residents_within",
+     "heat_spot",
+     "id",
+     "kind",
+     "ndvi_mean",
+     "numbers",
+     "on_network_m",
+     "receipt",
+     "residents",
+     "residents_after",
+     "residents_per_ha",
+     "residents_shaded_after",
+     "residents_today_ghsl",
+     "residents_within",
+     "residents_within_m",
+     "spot",
+     "street_m",
+     "streets",
+     "title",
+     "tree_height_mean_m",
+     "tree_share_after",
+     "tree_share_before",
+     "values_from",
+     "verified",
+     "water_occurrence_mean_pct"
+    ]
+   }
+  },
+  {
+   "path": "systems/shade_config.json",
+   "bytes": 7205,
+   "sha256": "36b554d8f4ee222fe75717c1774ef69eab97be9096bcfa555e5ad47759124cd0",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "Configuration of a city systems layer.",
+   "content": {
+    "keys": [
+     "about",
+     "data_version",
+     "inputs",
+     "call_ids",
+     "heat_proxy",
+     "streets",
+     "crown",
+     "shade",
+     "wetlands",
+     "evidence"
+    ]
+   }
+  },
+  {
+   "path": "systems/shade_meta.json",
+   "bytes": 4035,
+   "sha256": "43061cc0de3fe2ac1a360fa0a0f11ac896d7a5ef17df9aa55c2eaa1096bf2b89",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "Metadata of a city systems layer: sources, method and totals.",
+   "content": {
+    "keys": [
+     "system",
+     "stand_in",
+     "limits",
+     "config",
+     "inputs",
+     "totals",
+     "small_blocks"
+    ]
+   }
+  },
+  {
+   "path": "systems/shade_sites.geojson",
+   "bytes": 126041,
+   "sha256": "0f4e1b6efa0b7c52155726961ec68d04820c4a4630872297545577e046261d7a",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 58,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "kind",
+     "note"
+    ]
+   }
+  },
+  {
+   "path": "systems/shelter_buildings.geojson",
+   "bytes": 440725,
+   "sha256": "105427e3f96c4a1c245f0448b7d453ed2d5bc3cb790121d45b9fcdda5428735b",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 330,
+    "geometry_types": [
+     "Polygon"
+    ],
+    "property_keys": [
+     "building_id",
+     "floors",
+     "floors_source",
+     "height_m",
+     "id"
+    ]
+   }
+  },
+  {
+   "path": "systems/shelter_receipts.json",
+   "bytes": 127971,
+   "sha256": "9adc12446e802bf197653563bc00df7b6ae2cf8200759f1330c8db88bae172ed",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "sites",
+     "groups",
+     "method"
+    ]
+   }
+  },
+  {
+   "path": "systems/shelter_receipts_pending.json",
+   "bytes": 34508,
+   "sha256": "cec8d64b9bbd1622d0da8be5fca1e1d132394fd28b53641af6f2cba67c10ff74",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "groups"
+    ]
+   }
+  },
+  {
+   "path": "systems/shelter_routes.geojson",
+   "bytes": 887605,
+   "sha256": "4163d7be7b9ff585f2d8755a3d00a3c752be7a0d13175f40c4fa97e2366ba7f5",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 625,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "district",
+     "district_walk_max_m",
+     "from_centre_m",
+     "hazards",
+     "id",
+     "kind",
+     "length_m",
+     "on_network_m",
+     "onward_m",
+     "onward_shelter",
+     "park",
+     "shelter",
+     "start",
+     "total_to_shelter_m"
+    ]
+   }
+  },
+  {
+   "path": "systems/shelters.geojson",
+   "bytes": 686413,
+   "sha256": "504febee2ea0c663242f9e1a44c8eb17cde77643eac1f14ab5014417c59ef79b",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 354,
+    "geometry_types": [
+     "Point"
+    ],
+    "property_keys": [
+     "building_floor_area_m2",
+     "building_floors",
+     "building_floors_source",
+     "building_footprint_m2",
+     "building_id",
+     "buildings_nearby",
+     "call_ids",
+     "capacity_people",
+     "cells_served",
+     "districts_served",
+     "elevation_m",
+     "floor_area_nearby_m2",
+     "floor_area_needed_m2",
+     "id",
+     "kind",
+     "liquefaction_data",
+     "need_covered_by_building",
+     "need_covered_nearby",
+     "numbers",
+     "receipt",
+     "receipt_group",
+     "residents_served",
+     "residents_within_limit",
+     "system",
+     "text",
+     "tier",
+     "to_network_m",
+     "verified",
+     "walk_limit_m",
+     "walk_max_m",
+     "walk_mean_m",
+     "zone_share_grid",
+     "zone_share_receipt"
+    ]
+   }
+  },
+  {
+   "path": "systems/shelters.md",
+   "bytes": 5595,
+   "sha256": "2858337a6723b02c707ebda2f25145c9e4bb33e653c30b7fbaae79beff526484",
+   "format": "md",
+   "in_git": true,
+   "category": "doc",
+   "description": "Notes on a city systems layer."
+  },
+  {
+   "path": "systems/shelters_config.json",
+   "bytes": 3059,
+   "sha256": "8e7c56e6878bb0ce00bfaa6e1b44e9d15d252bc152d2142129af74b626b2c44b",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "Configuration of a city systems layer.",
+   "content": {
+    "keys": [
+     "about",
+     "inputs",
+     "call_ids",
+     "walk_limit_m",
+     "walk_limit_reason",
+     "m2_per_person",
+     "m2_per_person_source",
+     "design_share",
+     "design_share_reason",
+     "walk_exclude_classes",
+     "street_zone_rule",
+     "street_zone_rule_reason",
+     "sample_step_m",
+     "site_margin_m",
+     "snap_max_m",
+     "snap_k",
+     "min_footprint_m2",
+     "min_footprint_relaxed_m2",
+     "site_margin_relaxed_m",
+     "metres_per_floor",
+     "cluster_radius_m",
+     "cluster_radius_reason",
+     "park_exit_hazards",
+     "park_snap_max_m",
+     "sensitivity_limits_m",
+     "data_version",
+     "network_note"
+    ]
+   }
+  },
+  {
+   "path": "systems/shelters_meta.json",
+   "bytes": 76821,
+   "sha256": "7ff54626b331a6094dc4811fa2c26fe88453b5c1474976b4a365e810ac64fbf3",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "Metadata of a city systems layer: sources, method and totals.",
+   "content": {
+    "keys": [
+     "system",
+     "data_version",
+     "plan",
+     "command",
+     "inputs",
+     "config",
+     "kpi",
+     "graph",
+     "candidates",
+     "sensitivity_sites_by_limit_m",
+     "districts",
+     "parks",
+     "warnings",
+     "warnings_total"
+    ]
+   }
+  },
+  {
+   "path": "systems/sites.geojson",
+   "bytes": 2579873,
+   "sha256": "0afe6e5a34e94b2b6e9fb54df3c523dce1ae3611c425c5cbe9d32a4cb1256f1c",
+   "format": "geojson",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
+   "content": {
+    "features": 1954,
+    "geometry_types": [
+     "LineString",
+     "MultiLineString",
+     "MultiPolygon",
+     "Point"
+    ],
+    "property_keys": [
+     "action",
+     "aep_mwh",
+     "area_m2",
+     "bare_m2",
+     "bare_share",
+     "benefit_residents_per_m",
+     "bridge_in_zone_m",
+     "bridge_names",
+     "building_floor_area_m2",
+     "building_floors",
+     "building_floors_source",
+     "building_footprint_m2",
+     "building_id",
+     "buildings",
+     "buildings_nearby",
+     "built",
+     "built_share",
+     "built_up_share",
+     "call_ids",
+     "capacity_factor",
+     "capacity_people",
+     "cells",
+     "cells_served",
+     "check",
+     "classes",
+     "component",
+     "cooling_gwh",
+     "cover_pct",
+     "crosses_river_zone",
+     "crown_m2_added",
+     "crown_m2_per_street_m",
+     "demand_gwh",
+     "depth_suspect",
+     "distance_m",
+     "distance_to_heat_m",
+     "distance_to_plan_homes_m",
+     "district",
+     "district_ids",
+     "districts_served",
+     "elevation_m",
+     "evening_peak_mw",
+     "flood_depth_mean_m",
+     "floor_area_nearby_m2",
+     "floor_area_needed_m2",
+     "footprint_m2",
+     "freed_land",
+     "ghi_kwh_per_m2_day",
+     "green_share",
+     "green_share_today",
+     "grid_cell_zone_shares",
+     "hazards",
+     "heat_cells_nearest",
+     "heat_residents_nearest",
+     "heat_residents_within",
+     "heat_spot",
+     "heat_spots",
+     "housing_area_m2",
+     "id",
+     "in_zone",
+     "kind"
+    ]
+   }
+  },
+  {
+   "path": "systems/transit.md",
+   "bytes": 29788,
+   "sha256": "2e18940f00224225781caad53556553f66e57b9fde69356cfe4fcce8ee224c39",
+   "format": "md",
+   "in_git": true,
+   "category": "doc",
+   "description": "Notes on a city systems layer."
+  },
+  {
+   "path": "systems/transit_coverage.json",
+   "bytes": 13015,
+   "sha256": "e2bd20b1a73aca85b3931f98ecb780d2181d14eeceda542fd56724e336175011",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "Transit coverage today and with the plan: residents within the walking radius of stations, network and proposals.",
+   "produced_by": {
+    "script": "backend/twin_api/systems/transit.py",
+    "command": null
+   },
+   "content": {
+    "keys": [
+     "summary",
+     "plan",
+     "generated_by",
+     "data_version",
+     "boundary_ref",
+     "radius_m",
+     "sensitivity_radius_m",
+     "residents_plan",
+     "residents_today",
+     "distance_to",
+     "baseline_railways",
+     "proposals",
+     "network"
+    ]
+   }
+  },
+  {
+   "path": "systems/transit_moves.json",
+   "bytes": 3686,
+   "sha256": "610a6b072e4987cd55d9e6ae4d0f827ac50ec6c3bdf5696ebd2e9a83705b8264",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "summary",
+     "plan",
+     "generated_by",
+     "data_version",
+     "boundary_ref",
+     "radius_m",
+     "method",
+     "city_share_district_method",
+     "groups"
+    ]
+   }
+  }
+ ],
+ "checks": {
+  "calllog_duplicate_call_ids": [
+   "02489ca30b8f9837",
+   "02831327866b1b18",
+   "486ec21dd092dbf9",
+   "50389e0d4a570d75",
+   "909dc0ec972b04b0",
+   "9aed114ea5cbf034",
+   "9b82c437606a9f12",
+   "9d80b260c590744b",
+   "b43efd2c8e287fa2",
+   "c0191159b5f68aff",
+   "e53002a64899f76c"
+  ],
+  "raw_files_without_calllog_entry": [],
+  "files_without_description": [
+   "data/numbers.d/README.md",
+   "plan/capacity.json",
+   "plan/green_access_gaps.geojson",
+   "plan/long_moves.json",
+   "plan/phases.geojson",
+   "plan/phases.json"
+  ],
+  "logged_downloads_missing_in_repo": [],
+  "files_not_in_git": []
+ }
+}

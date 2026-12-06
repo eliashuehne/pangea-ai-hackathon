@@ -94,3 +94,22 @@ def test_layer_list_contract_example_matches_the_model():
     from twin_api.sources import REPO_ROOT
 
     LayerList.model_validate_json((REPO_ROOT / "contracts/examples/layer-list.json").read_text())
+
+
+def test_number_list_contract_example_matches_the_model():
+    from twin_api.main import NumberList
+    from twin_api.sources import REPO_ROOT
+
+    NumberList.model_validate_json((REPO_ROOT / "contracts/examples/number-list.json").read_text())
+
+
+def test_repo_register_is_served(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("TWIN_DATA_SOURCE", "fixture")
+    monkeypatch.delenv("TWIN_FIXTURE_ROOT", raising=False)
+    from twin_api.main import app
+
+    with TestClient(app) as client:
+        body = client.get("/api/v1/projects/valencia/numbers?verified_only=true").json()
+        assert body["numbers"] and all(n["verified"] for n in body["numbers"])
+        assert client.get("/api/v1/projects/lisbon/numbers").status_code == 404

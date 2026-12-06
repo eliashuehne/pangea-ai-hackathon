@@ -1,0 +1,98 @@
+{
+ "about": "Move phases of plan v0e by return period of the river flood, same rule as the flood park stages. Move distances from a replay of the v0e allocation that reproduces plan/cells.csv; plan.build is not re-run.",
+ "command": "cd backend && uv run python -m twin_api.plan.phases",
+ "inputs": {
+  "grid_people_hazards": {
+   "call_id": "6b9539797ece4388",
+   "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+  },
+  "grid_land": {
+   "call_id": "28b471bd4bc88dc6",
+   "path": "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+  },
+  "grid_return_periods": {
+   "call_id": "9c59901d217b616d",
+   "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
+  },
+  "edge_shares": {
+   "call_id": "f890881da240e2da",
+   "path": "plan/cells.csv (inside_share)"
+  },
+  "plan": [
+   "plan/cells.csv",
+   "plan/plan_meta.json"
+  ]
+ },
+ "rule": {
+  "1": "wet in the 1-in-10-year river flood",
+  "2": "wet from the 1-in-100-year river flood",
+  "3": "wet only in the 1-in-500-year river flood, or in another zone, or an edge cell",
+  "note": "A cell counts for phase 1 or 2 only if it is in the river zone (flood_river in_zone > 0), as for the flood park stages. Edge cells move their residents but are not freed, so they add residents and no cleared land."
+ },
+ "replay_check": {
+  "worst_cell_difference_residents": 0.0005,
+  "density_cap_per_ha": 313.5,
+  "residents_moved": 169936,
+  "move_distance_mean_m": 1798,
+  "move_distance_max_m": 16479
+ },
+ "wet_rp10_or_rp100_outside_river_zone": 20,
+ "flood_park_scope_cells": {
+  "cells": {
+   "1": 1077,
+   "2": 322,
+   "3": 281
+  },
+  "note": "The same rule on the flood park's own set (freed, river zone only, fully inside) gives the stage cell counts of features/flood_park.geojson."
+ },
+ "phases": [
+  {
+   "phase": 1,
+   "title": "wet in the 1-in-10-year river flood",
+   "cells": 2955,
+   "residents_moved": 82881,
+   "built_m2": 2981688,
+   "cleared_cells": 2955,
+   "cleared_area_m2": 22677389,
+   "cleared_built_m2": 2981688,
+   "edge_cells": 0,
+   "edge_residents": 0,
+   "move_distance_mean_m": 1556,
+   "move_distance_max_m": 16096,
+   "residents_over_10km": 2724,
+   "receiving_cells": 1173
+  },
+  {
+   "phase": 2,
+   "title": "wet from the 1-in-100-year river flood",
+   "cells": 509,
+   "residents_moved": 24564,
+   "built_m2": 728410,
+   "cleared_cells": 509,
+   "cleared_area_m2": 3904876,
+   "cleared_built_m2": 728410,
+   "edge_cells": 0,
+   "edge_residents": 0,
+   "move_distance_mean_m": 1337,
+   "move_distance_max_m": 16259,
+   "residents_over_10km": 657,
+   "receiving_cells": 418
+  },
+  {
+   "phase": 3,
+   "title": "wet only in the 1-in-500-year river flood, or in another zone, or an edge cell",
+   "cells": 2302,
+   "residents_moved": 62491,
+   "built_m2": 2975321,
+   "cleared_cells": 1794,
+   "cleared_area_m2": 13763064,
+   "cleared_built_m2": 2718195,
+   "edge_cells": 508,
+   "edge_residents": 6657,
+   "move_distance_mean_m": 2299,
+   "move_distance_max_m": 16479,
+   "residents_over_10km": 4779,
+   "receiving_cells": 787
+  }
+ ]
+}

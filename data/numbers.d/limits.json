@@ -1,0 +1,308 @@
+{
+ "area": "limits",
+ "numbers": [
+  {
+   "id": "valencia.limits.hot_days.grain_km",
+   "unit": "km",
+   "text": "Cell size of the hot_days layer (days of 30 °C or more, 2041 to 2060).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "list_layers",
+    "call_id": "e4ed8844b6adfe00",
+    "path": "payload.layers[name=hot_days].grain_m",
+    "scale": 0.001,
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.cooling_degree_days.grain_km",
+   "unit": "km",
+   "text": "Cell size of the cooling_degree_days layer (2041 to 2060).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "list_layers",
+    "call_id": "e4ed8844b6adfe00",
+    "path": "payload.layers[name=cooling_degree_days].grain_m",
+    "scale": 0.001,
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.grain_km",
+   "unit": "km",
+   "text": "Cell size of the liquefaction layer.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "list_layers",
+    "call_id": "e4ed8844b6adfe00",
+    "path": "payload.layers[name=liquefaction].grain_m",
+    "scale": 0.001,
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.landslide.grain_km",
+   "unit": "km",
+   "text": "Cell size of the landslide layer.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "list_layers",
+    "call_id": "e4ed8844b6adfe00",
+    "path": "payload.layers[name=landslide].grain_m",
+    "scale": 0.001,
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.flood_river.grain_m",
+   "unit": "m",
+   "text": "Cell size of the river flood layer.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "list_layers",
+    "call_id": "e4ed8844b6adfe00",
+    "path": "payload.layers[name=flood_river].grain_m",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.flood_coast.grain_m",
+   "unit": "m",
+   "text": "Cell size of the elevation model behind the coastal flood layer.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "list_layers",
+    "call_id": "e4ed8844b6adfe00",
+    "path": "payload.layers[name=flood_coast].grain_m",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.population.grain_m",
+   "unit": "m",
+   "text": "Cell size of the population and built_surface layers.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "list_layers",
+    "call_id": "e4ed8844b6adfe00",
+    "path": "payload.layers[name=population].grain_m",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.unmodelled_resident_pct",
+   "unit": "%",
+   "text": "Share of Valencia's residents for whom check_city has no liquefaction data inside the boundary.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=liquefaction].unmodelled_resident_share",
+    "scale": 100,
+    "round": 2
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.flood_coast.level_m",
+   "unit": "m",
+   "text": "Coastal flood level that check_city uses for Valencia: sea level of 2100 plus the 1-in-1000-year storm tide.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.coastal.level_m",
+    "round": 2
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.flood_coast.sea_level_2100_m",
+   "unit": "m",
+   "text": "Sea level rise to 2100 (SSP5-8.5, 83rd percentile) at the nearest projection point, as check_city uses it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.coastal.sea_level_m",
+    "round": 2
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.flood_coast.storm_tide_m",
+   "unit": "m",
+   "text": "Height of the 1-in-1000-year storm tide at the nearest station, as check_city uses it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.coastal.storm_tide_m",
+    "round": 2
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.toolkit.data_version",
+   "unit": "version",
+   "text": "Data version of the toolkit answers this repo uses.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "data_version"
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.residents_without_data_today",
+   "unit": "residents",
+   "text": "Residents today on 100 m cells inside the boundary where the liquefaction map has no value.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum the population band over cells with population where every liquefaction class band and the in_zone band are empty.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "liquefaction_no_data_residents_today",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.quake_pga.max_g",
+   "unit": "g",
+   "text": "Highest peak ground acceleration of the toolkit's earthquake layer (quake_pga) on cells with population inside the boundary.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Maximum of the quake_pga band over cells with population.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "quake_pga_max_g",
+    "round": 3
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.zone_min_pga_g",
+   "unit": "g",
+   "text": "Peak ground acceleration from which list_layers counts a liquefaction zone.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
+    "inputs": [
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e4ed8844b6adfe00"
+    ],
+    "step": "Read the quake_pga threshold from the in_zone_rule of the liquefaction layer in the list_layers answer.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "liquefaction_zone_min_pga_g",
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.residents_without_data_plan",
+   "unit": "residents",
+   "text": "Residents that the housing plan places on 100 m cells inside the boundary where the liquefaction map has no value, summed per cell before the rounding to districts.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/check.py",
+    "command": "uv run python -m twin_api.plan.check (from backend/) --write-limits",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "plan/districts.geojson",
+     "plan/moves.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Spread each district's residents over its cells by the plan rule (residents of today stay, newcomers fill free room up to the density cap) and sum them over the cells where the band liquefaction:in_zone has no value.",
+    "output": "plan/limits.json",
+    "path": "liquefaction_no_value.residents_after_plan",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ],
+   "note": "plan/limits.json comes with branch housing-plan (PR #18); until it is merged this entry is not verified."
+  },
+  {
+   "id": "valencia.limits.flood_river.min_catchment_km2",
+   "unit": "km2",
+   "text": "Smallest river catchment that the river flood layer models; smaller catchments are not in the layer.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
+    "inputs": [
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e4ed8844b6adfe00"
+    ],
+    "step": "Read the catchment threshold from the rule_source of the flood_river layer in the list_layers answer.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "flood_river_min_catchment_km2",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  }
+ ]
+}
