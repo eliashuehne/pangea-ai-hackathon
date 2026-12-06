@@ -47,6 +47,9 @@ import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./worl
 import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
 import { Flood, HazardOverlay } from "./scene/Water";
+import { Tour } from "./tour/Tour";
+import { TourBar } from "./tour/TourBar";
+import { TourCaption } from "./tour/TourCaption";
 
 import { ViewerSettings } from "./ViewerSettings";
 import { readViewPreferences, saveViewPreferences, type ViewPreferences } from "./viewPreferences";
@@ -517,6 +520,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                 <CameraRig goal={goal} target={target} start={start.target} meta={data.meta} />
               )
             ) : null}
+            {data.meta && !follow ? <Tour project={project} /> : null}
             <WorldContext.Provider value={world}>
               {generated ? (
                 <GeneratedWorld
@@ -652,6 +656,9 @@ export function Twin({ project, name }: { project: string; name: string }) {
           </div>
         </section>
       </Card>
+
+      {follow ? null : <TourCaption project={project} numbers={data.numbers} raised={showUi} />}
+      {showUi ? <TourBar project={project} /> : null}
 
       {!generated ? <GoogleCredits credits={credits} /> : null}
 
