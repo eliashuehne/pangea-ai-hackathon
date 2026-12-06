@@ -38,8 +38,9 @@ MAX_WAIT_S = float(os.environ.get("PANGEAI_MAX_WAIT_S", 45 * 60))
 MIN_RETRY_S, MAX_RETRY_S = 5.0, 120.0
 # A refused export_grid is asked again at a coarser cell_m, at most this often.
 MAX_CELL_RETRIES = 2
-# A refused export_features carries children that split the area; follow this many levels.
-MAX_SPLIT_DEPTH = 3
+# A refused export_features carries children that split the area (into up to 4 parts per level);
+# dense cores such as central Karachi needed more than 3 levels. Follow this many levels.
+MAX_SPLIT_DEPTH = 8
 
 
 def _children(result: ToolResult) -> list[dict[str, Any]]:
