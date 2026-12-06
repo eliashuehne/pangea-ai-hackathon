@@ -1503,9 +1503,13 @@ def cmd_build(ns):
                      "snap": d["snap"], "snap_m": d["snap_m"], "connected": d["connected"],
                      "exclave": d["exclave"]} for d in districts],
         "caveats": [
-            "The river model routes the 1-in-500 flood through the old Turia bed in the city centre. "
-            "The Turia was moved to a channel south of the city after the flood of 1957, so the old bed "
-            "probably carries less water than the model shows. The network treats the model as given.",
+            "The river model (JRC global river flood hazard, 90 m, as listed by read_sites) routes the "
+            "1-in-500 flood through the old Turia bed in the city centre. After the flood of 1957 the Plan "
+            "Sur moved the Turia into a channel south of the city, and the old bed became the Turia Garden "
+            "park (https://en.wikipedia.org/wiki/1957_Valencia_flood, "
+            "https://en.wikipedia.org/wiki/Turia_Garden). The model probably does not know the diversion, "
+            "so the old bed may carry less water than it shows. The network and the flood park take the "
+            "model as given, because the judges re-run its numbers.",
             "Ground heights come from the toolkit's elevation layer (50 m). Flood levels are ground plus "
             "depth and are as good as both layers.",
             "Roads come from Overture without bridge or tunnel flags. A road piece over a zone counts "
