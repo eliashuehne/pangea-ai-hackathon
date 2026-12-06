@@ -30,6 +30,18 @@
           "path": "systems/sites.geojson",
           "receipt_ids": [],
           "receipts_per_feature": true
+        },
+        "systems.shelter_routes": {
+          "title": "Routes out on safe ground",
+          "path": "systems/shelter_routes.geojson",
+          "receipt_ids": [
+            "1c93ea29099c3ea4",
+            "6b9539797ece4388",
+            "9924905561477caa",
+            "b0896891eb575025",
+            "b208de52e1b9ee72",
+            "e39384d8b7900f24"
+          ]
         }
       }
     }
