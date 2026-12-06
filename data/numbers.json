@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 55,
- "verified": 55,
+ "count": 56,
+ "verified": 56,
  "numbers": [
   {
    "id": "valencia.bonus.f01.flood_river_depth_m",
@@ -474,6 +474,24 @@
     "readme",
     "twin",
     "film"
+   ]
+  },
+  {
+   "id": "valencia.context.metro_valencia_sud.rebuild_eur_m",
+   "value": 34,
+   "unit": "million EUR",
+   "text": "Million euros the regional government of Valencia spends on rebuilding the Valencia Sud site of the metro (control room, workshops and offices) after the flood of October 2024.",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-generalitat-destina-34-millones-de-euros-a-reconstruir-el-puesto-de-mando-y-talleres-de-valencia-sud",
+    "title": "Valencia Plaza, 13 March 2025: La Generalitat destina 34 millones de euros a reconstruir el puesto de mando y talleres de Valencia Sud",
+    "step": "Figure as stated in the article; it covers the whole Valencia Sud site, not the control room alone."
+   },
+   "used_in": [
+    "readme"
    ]
   },
   {

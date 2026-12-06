@@ -45,6 +45,7 @@ Between 110,419 and 111,526 residents live in at least one counted zone today, a
 - The old bed of the Turia lies in the river flood zone. Beside the Ciutat de les Arts i les Ciències the 1-in-500-year flood stands 3.01 m deep (`read_sites`, call `ef05635ff47b6ea2`).
 - If every street segment that passes through a 100 m cell lying mostly inside a counted zone is closed, today's street network splits along the old riverbed. The larger part, north of the riverbed, holds 355,624 of the 696,433 residents on safe cells (51 %); the second part, south of it, holds 312,692 (45 %). Segments that cross a zone over a short distance with both ends outside it are kept as bridges, and footpaths are left out (`scripts/network_check.py`).
 - Built cells outside every counted zone hold 145 residents per hectare today. If all residents of the city lived on them, it would be 179 per hectare (`scripts/network_check.py`).
+- In the flood of October 2024 the control room of Valencia's metro at València Sud was destroyed ([Valencia Plaza, November 2024](https://valenciaplaza.com/valenciaplaza/fgv-trabaja-en-replicar-un-puesto-de-mando-mientras-reconstruye-el-arrasado-por-la-dana)). The regional government is spending 34 million euros on rebuilding the València Sud site with its control room, workshops and offices ([Valencia Plaza, March 2025](https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-generalitat-destina-34-millones-de-euros-a-reconstruir-el-puesto-de-mando-y-talleres-de-valencia-sud)).
 - Today the city has 6,283 ha of green land, and its biomass holds 29,228 t of carbon (`check_city`, call `9924905561477caa`).
 
 ## Housing plan (open)
@@ -53,7 +54,7 @@ Between 110,419 and 111,526 residents live in at least one counted zone today, a
 
 ## Street network (open)
 
-The network model and its numbers (crossings over the old riverbed, parts after the plan, districts cut off) are being built. Today's split is described above.
+The name of the project comes from a 2010 experiment: researchers placed oat flakes for the slime mould *Physarum polycephalum* at the positions of Tokyo and the towns around it, and the mould grew a network similar to the Tokyo rail system (Tero et al., [Science, 2010](https://doi.org/10.1126/science.1177894); summary in [Wikipedia, Physarum polycephalum](https://en.wikipedia.org/wiki/Physarum_polycephalum)). The network model applies a rule of this kind to Valencia's streets, with the residents as food sources and the hazard zones as blocked ground. The model and its numbers (crossings over the old riverbed, parts after the plan, districts cut off) are being built. Today's split is described above.
 
 ## Systems (open)
 
