@@ -24,6 +24,8 @@ export interface SurfaceMountProps {
   error?: string;
   /** The verified numbers of the project as GET /numbers returns them. */
   numbers?: RegisterNumber[];
+  /** The keys of the grids the project has (GET /city/grids), undefined while they load. */
+  grids?: string[];
 }
 
 const found = import.meta.glob<{ default?: React.ComponentType<SurfaceMountProps> }>("../surface/mount.{ts,tsx}", { eager: true });

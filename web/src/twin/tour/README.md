@@ -8,11 +8,12 @@ The flight plays a list of scenes in the three.js scene: the three-minute flight
 | `projects/<project>/tour.camera.json` | How the camera gets into each scene of `tour.json` | the motion session |
 | `projects/<project>/film.json` | The shots of the film, one scene each, with their camera inside the file | the motion session |
 | `engine.ts` | The player: scene clock, camera, steps, jumps, events. No DOM, no React, no city | |
-| `sceneState.ts`, `captions.ts`, `Caption.tsx` | The switches of a scene, the text of a caption, the caption on screen | the flight session |
+| `sceneState.ts`, `captions.ts` | The switches of a scene, the text of a caption | the flight session |
+| `Caption.tsx` | A caption component of the flight session; the layer does not use it, the surface draws the caption | the flight session |
 | `Tour.tsx` | Inside the canvas: passes the frame's `dt`, shows dissolves, keys, start from the address | |
 | `tours.ts` | Finds the lists of a project and picks the one the address asks for | |
 
-It is mounted as a layer: `layers/tour/index.tsx` draws `<Tour>` inside the canvas and the caption over it (`LayerDef.Overlay`). It has no panel of its own: the surface shows the player from `twin.shared.tour`.
+It is mounted as a layer: `layers/tour/index.tsx` draws `<Tour>` inside the canvas and hands the sentence of the current scene to the surface (`ui.caption`, `surface/ui.ts`), which shows it as `#caption` above the bar. The flight has no panel of its own: the surface shows the player from `twin.shared.tour`.
 
 ## A project brings its lists
 
