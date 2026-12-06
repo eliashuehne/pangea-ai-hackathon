@@ -337,6 +337,18 @@ def outermost(features: list[Feature]) -> list[Feature]:
 
 # ---------------------------------------------------------------- adapter
 
+# Overpass answers big areas slowly or not at all; larger bboxes are queried in quadrants.
+MAX_QUERY_KM2 = 1500.0
+MAX_SPLIT_DEPTH = 3
+
+
+def bbox_km2(bbox: list[float]) -> float:
+    import math
+
+    west, south, east, north = bbox
+    return abs(east - west) * 111.32 * math.cos(math.radians((south + north) / 2)) * abs(north - south) * 110.574
+
+
 class OsmAdapter:
     """OpenStreetMap themes that PangeAI lacks, one Overpass request each."""
 
@@ -362,12 +374,39 @@ class OsmAdapter:
             raise FetchError(f"{SOURCE}: {key}: {data['remark']}")
         return data, receipt
 
+    def fetch_area(self, fetcher: Fetcher, key: str, query, bbox: list[float],
+                   depth: int = 0) -> tuple[dict[str, Any], list[SourceReceipt]]:
+        """One theme over a bbox. A bbox over MAX_QUERY_KM2, or one whose query fails
+        (Overpass timeouts and memory limits grow with the area), is split into quadrants,
+        up to MAX_SPLIT_DEPTH levels; the elements are merged once per OSM type and id."""
+        if depth < MAX_SPLIT_DEPTH and bbox_km2(bbox) > MAX_QUERY_KM2:
+            return self._split(fetcher, key, query, bbox, depth)
+        try:
+            data, receipt = self.fetch_theme(fetcher, key, query(bbox))
+            return data, [receipt]
+        except FetchError:
+            if depth >= MAX_SPLIT_DEPTH or fetcher.mode == "replay":
+                raise
+            return self._split(fetcher, key, query, bbox, depth)
+
+    def _split(self, fetcher, key, query, bbox, depth):
+        west, south, east, north = bbox
+        mx, my = (west + east) / 2, (south + north) / 2
+        elements: dict[tuple[str, Any], dict[str, Any]] = {}
+        receipts: list[SourceReceipt] = []
+        for part in ([west, my, mx, north], [mx, my, east, north], [west, south, mx, my], [mx, south, east, my]):
+            data, got = self.fetch_area(fetcher, key, query, part, depth + 1)
+            receipts += got
+            for el in data.get("elements", []):
+                elements.setdefault((el.get("type"), el.get("id")), el)
+        return {"elements": list(elements.values())}, receipts
+
     def run(self, ctx: Context) -> AdapterResult:
         result = AdapterResult()
         ctx.workdir.mkdir(parents=True, exist_ok=True)
         for key, title, query, convert in THEMES:
             try:
-                data, receipt = self.fetch_theme(ctx.fetcher, key, query(ctx.bbox))
+                data, receipts = self.fetch_area(ctx.fetcher, key, query, ctx.bbox)
             except FetchError as exc:
                 result.skipped.append(f"{key}: {exc}")
                 continue
@@ -375,9 +414,10 @@ class OsmAdapter:
             path = ctx.workdir / f"{key}.geojson"
             path.write_text(json.dumps(collection(features), separators=(",", ":"), ensure_ascii=False),
                             encoding="utf-8")
-            result.layers.append(LayerOut(key=key, title=title, receipt_ids=[receipt.call_id], path=path))
-            result.receipts.append(receipt)
-            result.numbers.extend(theme_numbers(ctx, key, features, receipt))
+            ids = [r.call_id for r in receipts]
+            result.layers.append(LayerOut(key=key, title=title, receipt_ids=ids, path=path))
+            result.receipts.extend(receipts)
+            result.numbers.extend(theme_numbers(ctx, key, features, receipts))
         return result
 
 
@@ -390,7 +430,10 @@ CATEGORY_TEXT = {
 }
 
 
-def theme_numbers(ctx: Context, key: str, features: list[Feature], receipt: SourceReceipt) -> list[dict[str, Any]]:
+def theme_numbers(ctx: Context, key: str, features: list[Feature],
+                  receipts: SourceReceipt | list[SourceReceipt]) -> list[dict[str, Any]]:
+    receipts = receipts if isinstance(receipts, list) else [receipts]
+    receipt = receipts[0]
     day = (receipt.ts_utc or "")[:10]
     where = f"within the {ctx.name} boundary" if ctx.boundary else f"within the {ctx.name} bounding box"
     via = f"from OpenStreetMap through the Overpass API on {day}"
@@ -401,7 +444,7 @@ def theme_numbers(ctx: Context, key: str, features: list[Feature], receipt: Sour
             out.append(source_number(
                 ctx.project_id, f"osm.amenities.{cat}.count", n, "count",
                 f"{n} {label} {where}: OpenStreetMap objects tagged {tag}, {via}.",
-                [receipt], "count of OSM nodes, ways and relations"))
+                receipts, "count of OSM nodes, ways and relations"))
     elif key == "osm.parks":
         top = outermost(features)
         a = round(sum(area_m2(f["geometry"]) for f in top))
@@ -409,20 +452,20 @@ def theme_numbers(ctx: Context, key: str, features: list[Feature], receipt: Sour
             ctx.project_id, "osm.parks.area_m2", a, "m2",
             f"{a} m2 of parks, gardens, playgrounds, nature reserves, grass, forest, recreation grounds and "
             f"village greens {where}, {via}. Polygons nested in a larger one are counted once.",
-            [receipt], "sum of polygon areas, local equirectangular projection, nested polygons dropped"))
+            receipts, "sum of polygon areas, local equirectangular projection, nested polygons dropped"))
     elif key == "osm.transit_stops":
         n = len(features)
         out.append(source_number(
             ctx.project_id, "osm.transit_stops.count", n, "count",
             f"{n} public transport stop positions, platforms, stations and bus, tram and subway stops {where}, "
             f"{via}. A stop mapped as both stop position and platform counts twice.",
-            [receipt], "count of OSM objects"))
+            receipts, "count of OSM objects"))
     elif key == "osm.trees":
         n = len(features)
         out.append(source_number(
             ctx.project_id, "osm.trees.count", n, "count",
             f"{n} individual trees mapped as natural=tree {where}, {via}.",
-            [receipt], "count of OSM nodes"))
+            receipts, "count of OSM nodes"))
     return out
 
 

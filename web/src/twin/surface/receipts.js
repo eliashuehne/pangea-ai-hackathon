@@ -1,7 +1,8 @@
 // Numbers and their receipts.
 // A number comes from the number register by its id, or from a row of an object's card.
-// It is a button that opens its receipt: the logged toolkit call behind it. A registry id that is
-// missing shows "receipt missing", an entry that is not verified yet shows "not verified yet".
+// A verified number carries a check and is a button that opens its receipt: the logged toolkit call
+// behind it. A number without a verified receipt shows as plain text with no mark, and a register id
+// that is missing or has no value shows "–".
 
 import { esc, ICON } from './dom.js';
 import { formatValue, receiptOf, isUnverified, sourceText, externalUrl } from './registry.js';
@@ -13,14 +14,18 @@ export const flag = (text, title = '') => `<span class="o2-flag"${title ? ` titl
 export const unitHTML = (unit) => (unit && unit !== 'count' ? ` <span class="o2-unit">${esc(unit)}</span>` : '');
 const isOpen = (S, r) => !!S.view.receipt && JSON.stringify(S.view.receipt) === JSON.stringify(r);
 
-/** A number from the registry: a button that opens its receipt. */
+/** The mark of a verified number: a check that says a logged call stands behind it. */
+export const OK = `<span class="o2-ok" aria-label="verified">${ICON.check}</span>`;
+/** A number without a verified receipt shows as plain text, without any mark (Elias, 6 December 2026). */
+const plain = (text, tone = '') => `<span class="o2-num is-plain ${tone}">${text}</span>`;
+
+/** A number from the registry: verified, a button with a check that opens its receipt; else plain text. */
 export function num(S, id, tone = '') {
   const n = S.host.numbers.get(id);
-  if (!n) return flag('receipt missing', `${id} is not in the number register`);
-  if (n.value == null || isUnverified(n)) return flag('not verified yet', `${id} is in the registry but not verified yet`);
+  if (!n || n.value == null) return plain('–', tone);
   const text = esc(formatValue(n.value));
-  if (!receiptOf(n) && !externalUrl(n)) return `<span class="o2-num ${tone}">${text}</span>${flag('no receipt')}`;
-  return `<button class="o2-num ${tone}${isOpen(S, { ids: [id] }) ? ' open' : ''}" data-nums="${esc(id)}" title="Show the receipt">${text}</button>`;
+  if (isUnverified(n) || (!receiptOf(n) && !externalUrl(n))) return plain(text, tone);
+  return `<button class="o2-num ${tone}${isOpen(S, { ids: [id] }) ? ' open' : ''}" data-nums="${esc(id)}" title="Verified: show the receipt">${text}${OK}</button>`;
 }
 
 /** The value of a verified registry number, else null. */
@@ -47,25 +52,20 @@ export function delta(S, fromId, toId, words) {
 export function rowValue(S, row, { unit = true } = {}) {
   if (row.number) {
     const n = S.host.numbers.get(row.number);
-    if (!n) return { html: flag('receipt missing', `${row.number} is not in the number register`), raw: null };
-    if (n.value == null) return { html: flag('not verified yet'), raw: null };
+    if (!n || n.value == null) return { html: '', raw: null };
     return { html: num(S, row.number) + (unit ? unitHTML(row.unit ?? n.unit) : ''), raw: n.value };
   }
   const text = esc(formatValue(row.value));
   const u = unit ? unitHTML(row.unit) : '';
-  if (row.receipt) {
+  // A row with a call id is verified: it carries the check and opens that call. Every other row is plain text.
+  if (row.receipt && !row.status) {
     const r = { call: String(row.receipt), what: row.label };
-    return { html: `<button class="o2-num${isOpen(S, r) ? ' open' : ''}" data-call="${esc(r.call)}" data-what="${esc(r.what)}" title="Show the receipt">${text}</button>${u}`, raw: row.value };
+    return { html: `<button class="o2-num${isOpen(S, r) ? ' open' : ''}" data-call="${esc(r.call)}" data-what="${esc(r.what)}" title="Verified: show the receipt">${text}${OK}</button>${u}`, raw: row.value };
   }
-  if (row.status) {
-    const r = { none: row.status, what: row.label };
-    return { html: `<button class="o2-num norec${isOpen(S, r) ? ' open' : ''}" data-none="${esc(r.none)}" data-what="${esc(r.what)}" title="No receipt: ${esc(row.status)}">${text}</button>${u}`, raw: row.value, flagText: row.status };
-  }
-  if (row.receipt === null) return { html: `${text}${u}`, raw: row.value, flagText: 'no receipt yet' };
   return { html: `${text}${u}`, raw: row.value };
 }
 
-function callHTML(callId) {
+export function callHTML(callId) {
   if (!calls.has(callId)) return `<div class="o2-rc-call">call_id ${esc(callId)} · reading the call</div>`;
   const rec = calls.get(callId);
   // The call log of the repository is data/calllog.jsonl. The host may know less than the log holds.
@@ -115,16 +115,21 @@ export function receiptHTML(S) {
   return `<div class="o2-rcpt" role="region" aria-label="Receipt"><div class="o2-rc-title">${ICON.check}Receipt${close}</div>${body}</div>`;
 }
 
-/** Open the receipt r, or close it when it is open. r: {ids: [registry ids]} | {call, what} | {none, what}. */
-export function openReceipt(S, r) {
-  S.view.receipt = isOpen(S, r) ? null : r;
-  const ids = !S.view.receipt ? [] : r.call ? [r.call] : (r.ids || []).map((id) => receiptOf(S.host.numbers.get(id))).filter(Boolean);
+/** Load the logged calls `ids` that are not loaded yet, then call `done` once each answer is in. */
+export function loadCalls(S, ids, done) {
   for (const id of ids) {
     if (calls.has(id)) continue;
     Promise.resolve(S.host.receipt(id))
       .then((rec) => calls.set(id, rec || null), () => calls.set(id, null))
-      .then(() => S.renderSay());
+      .then(done);
   }
+}
+
+/** Open the receipt r, or close it when it is open. r: {ids: [registry ids]} | {call, what} | {none, what}. */
+export function openReceipt(S, r) {
+  S.view.receipt = isOpen(S, r) ? null : r;
+  const ids = !S.view.receipt ? [] : r.call ? [r.call] : (r.ids || []).map((id) => receiptOf(S.host.numbers.get(id))).filter(Boolean);
+  loadCalls(S, ids, () => S.renderSay());
   S.renderSay();
 }
 

@@ -122,6 +122,94 @@ def test_call_step_does_not_retry_other_failures():
     assert refused.status == "refused" and len(toolkit.calls) == 2
 
 
+def test_result_from_entry_keeps_extras():
+    from twin_api.pangeai.toolkit import result_from_entry
+
+    entry = {
+        "tool": "export_features", "args": {"area": {}, "kind": "buildings"}, "status": "error",
+        "response": {"code": "area_too_large", "message": "the area is 5,840 km2",
+                     "extras": {"area_km2": 5839.9, "children": [{"shapes_ref": "c1"}, {"shapes_ref": "c2"}]}},
+    }
+    result = result_from_entry(entry, Path("/tmp"))
+    assert result.status == "refused"
+    assert result.extras["children"] == [{"shapes_ref": "c1"}, {"shapes_ref": "c2"}]
+    assert result.call_ids == []
+
+
+def _geojson(tmp_path: Path, call_id: str, count: int) -> ToolResult:
+    path = tmp_path / f"{call_id}.geojson"
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": [
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [i, 0]}, "properties": {}}
+        for i in range(count)
+    ]}))
+    return ToolResult(tool="export_features", args={}, status="finished", call_id=call_id,
+                      data_version="2026-12-06a", summary=f"{count} features", payload=None,
+                      retry_after_s=None, message=None, files=[path])
+
+
+def _refusal(args, children):
+    return ToolResult(tool="export_features", args=args, status="refused", call_id=None,
+                      data_version=None, summary=None, payload=None, retry_after_s=None,
+                      message="the area is over 2,500 km2", extras={"children": children})
+
+
+class Splitting:
+    """Refuses the root area with two children; the second child refuses again with
+    two grandchildren; the leaves finish with small GeoJSON files."""
+
+    name = "splitting"
+
+    def __init__(self, tmp_path):
+        self.tmp_path = tmp_path
+        self.areas = []
+
+    async def call(self, tool, args, *, session):
+        area = args["area"]
+        self.areas.append(area)
+        if area == {"shapes_ref": "root"}:
+            return _refusal(args, [{"shapes_ref": "a"}, {"shapes_ref": "b"}])
+        if area == {"shapes_ref": "b"}:
+            return _refusal(args, [{"shapes_ref": "b1"}, {"shapes_ref": "b2"}])
+        counts = {"a": 2, "b1": 1, "b2": 3}
+        return _geojson(self.tmp_path, f"cid-{area['shapes_ref']}", counts[area["shapes_ref"]])
+
+    async def aclose(self):
+        pass
+
+
+def test_call_step_splits_a_too_large_features_export(tmp_path):
+    toolkit = Splitting(tmp_path)
+    exported = []
+    step = recipe.Step("features.buildings", "Buildings", "export_features",
+                       {"area": {"shapes_ref": "root"}, "kind": "buildings"}, required=True)
+    result = asyncio.run(call_step(
+        toolkit, step, session="t",
+        on_part=lambda r, done, label: exported.append((r.call_id, done, label))))
+
+    assert result.finished and result.summary == "3 parts, 6 features"
+    merged = json.loads(result.files[0].read_text())
+    assert len(merged["features"]) == 6
+    assert result.call_ids == ["cid-a", "cid-b1", "cid-b2"]
+    assert [e[:2] for e in exported] == [("cid-a", 1), ("cid-b1", 2), ("cid-b2", 3)]
+    assert [e[2] for e in exported] == ["part 1", "part 2.1", "part 2.2"]
+
+
+def test_call_step_gives_up_past_the_split_depth(tmp_path):
+    class Endless:
+        name = "endless"
+
+        async def call(self, tool, args, *, session):
+            return _refusal(args, [{"shapes_ref": "x"}])
+
+        async def aclose(self):
+            pass
+
+    step = recipe.Step("features.buildings", "Buildings", "export_features",
+                       {"area": {"shapes_ref": "root"}, "kind": "buildings"}, required=True)
+    result = asyncio.run(call_step(Endless(), step, session="t"))
+    assert not result.finished and "part 1.1.1" in result.message
+
+
 def test_replay_matches_place_names_without_accents():
     result = asyncio.run(ReplayToolkit().call(
         "find_place", {"name": "valencia", "country": "Spain", "admin_level": 8}, session="t"))
@@ -279,6 +367,69 @@ def test_create_locate_import_and_read(database, monkeypatch):
         connection.execute(text("DELETE FROM procrastinate_jobs"))
 
 
+class SplitBuildings:
+    """Replays every call except the buildings root export, which is refused with two
+    children; each child finishes with a copy of the replayed buildings file."""
+
+    name = "split-buildings"
+
+    def __init__(self, inner, tmp_path):
+        self.inner = inner
+        self.tmp_path = tmp_path
+
+    async def call(self, tool, args, *, session):
+        if tool == "export_features" and args.get("kind") == "buildings":
+            area = args["area"]
+            if area == {"shapes_ref": "e39384d8b7900f24"}:
+                return _refusal(args, [{"shapes_ref": "pa"}, {"shapes_ref": "pb"}])
+            real = await self.inner.call(
+                tool, {**args, "area": {"shapes_ref": "e39384d8b7900f24"}}, session=session)
+            part_file = self.tmp_path / f"{area['shapes_ref']}.geojson"
+            part_file.write_bytes(real.files[0].read_bytes())
+            return ToolResult(tool=tool, args=args, status="finished",
+                              call_id=f"{'pa' if area['shapes_ref'] == 'pa' else 'pb'}rt000000000000",
+                              data_version=real.data_version, summary=real.summary,
+                              payload=real.payload, retry_after_s=None, message=None,
+                              files=[part_file])
+        return await self.inner.call(tool, args, session=session)
+
+    async def aclose(self):
+        pass
+
+
+def test_import_follows_area_splits(database, tmp_path, monkeypatch):
+    from twin_api.opendata import registry
+
+    monkeypatch.setattr(registry, "ADAPTERS", [])
+    from twin_api.jobs import _engine
+    from twin_api.main import app
+    from twin_api.workflow.run import import_city, locate
+
+    with TestClient(app) as client:
+        created = client.post("/api/v1/projects", json={
+            "name": "Split test", "city": {"name": "Valencia", "country": "Spain", "admin_level": 8}})
+        project = created.json()
+        project_id, job_id = project["id"], project["latest_job"]["id"]
+        asyncio.run(locate(_engine(), project_id, job_id, ReplayToolkit()))
+        started = client.post(f"/api/v1/projects/{project_id}/imports")
+        job_id = started.json()["latest_job"]["id"]
+
+        asyncio.run(import_city(_engine(), project_id, job_id, SplitBuildings(ReplayToolkit(), tmp_path)))
+
+        ready = client.get(f"/api/v1/projects/{project_id}").json()
+        assert ready["status"] == "ready", ready["message"]
+        layers = {layer["key"]: layer for layer in client.get(f"/api/v1/projects/{project_id}/layers").json()["layers"]}
+        assert layers["osm.buildings"]["receipt_ids"] == ["part000000000000", "pbrt000000000000"]
+        receipts = {r["call_id"] for r in client.get(f"/api/v1/projects/{project_id}/receipts").json()["receipts"]}
+        assert {"part000000000000", "pbrt000000000000"} <= receipts
+
+    from sqlalchemy import text
+
+    with _engine().begin() as connection:
+        connection.execute(text("DELETE FROM projects WHERE id = :id"), {"id": project_id})
+        connection.execute(text("DELETE FROM procrastinate_jobs"))
+
+
 def test_fixture_source_refuses_writes(monkeypatch):
     monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.setenv("TWIN_DATA_SOURCE", "fixture")
@@ -334,3 +485,121 @@ def test_publish_revision_stores_comparisons(database):
     with engine.begin() as connection:
         connection.execute(text("DELETE FROM projects WHERE id = 'agreement-test'"))
         connection.execute(text("DELETE FROM procrastinate_jobs"))
+
+
+def _geojson_file(tmp_path, name, n_features):
+    path = tmp_path / f"{name}.geojson"
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": [
+        {"type": "Feature",
+         "geometry": {"type": "Point", "coordinates": [-0.3763 + i * 0.001, 39.4699]},
+         "properties": {"id": f"{name}-{i}"}}
+        for i in range(n_features)
+    ]}))
+    return path
+
+
+def test_publish_keeps_what_the_new_import_lacks(database, tmp_path):
+    """A second import keeps the previous revision's layers, numbers, assets and parts."""
+    from sqlalchemy import insert, text
+
+    from twin_api.db import projects
+    from twin_api.jobs import _engine
+    from twin_api.workflow import store
+
+    engine = _engine()
+    try:
+        with engine.begin() as connection:
+            connection.execute(insert(projects).values(id="carry-test", name="Carry test"))
+            job_id = store.create_job(connection, "carry-test", "import")
+        _publish_twice(engine, "carry-test", job_id, tmp_path)
+    finally:
+        with engine.begin() as connection:
+            connection.execute(text("DELETE FROM projects WHERE id = 'carry-test'"))
+            connection.execute(text("DELETE FROM procrastinate_jobs"))
+
+
+def _publish_twice(engine, project_id, job_id, tmp_path):
+    from sqlalchemy import text
+
+    from twin_api.workflow import store
+
+    layer_a = _geojson_file(tmp_path, "a", 2)
+    layer_b = _geojson_file(tmp_path, "b", 3)
+    comparison = json.loads(
+        (Path(__file__).resolve().parents[2] / "contracts/examples/comparison.json").read_text())
+    store.publish_revision(
+        engine, project_id, job_id, data_version=None, receipt_ids=[],
+        feature_layers=[("a", "Layer A", ["call-a"], layer_a), ("b", "Layer B", ["call-b"], layer_b)],
+        numbers=[{"id": "n1", "value": 1}, {"id": "n2", "value": 2}],
+        assets=[{"key": "g", "kind": "grid", "title": "Grid g", "storage_key": "sha:g",
+                 "media_type": "image/tiff", "bytes": 10, "sha256": "0" * 64, "receipt_ids": [],
+                 "meta": {}}],
+        city_parts={"p": b"part-bytes"},
+        comparisons=[comparison],
+    )
+
+    layer_a_v2 = _geojson_file(tmp_path, "a2", 4)
+    revision = store.publish_revision(
+        engine, project_id, job_id, data_version=None, receipt_ids=[],
+        feature_layers=[("a", "Layer A", ["call-a2"], layer_a_v2)],
+        numbers=[{"id": "n1", "value": 99}],
+    )
+    assert revision == 2
+
+    with engine.connect() as connection:
+        where = {"p": project_id, "r": 2}
+        layers = dict(connection.execute(text(
+            "SELECT key, feature_count FROM revision_layers WHERE project_id=:p AND revision=:r"),
+            where).all())
+        assert layers == {"boundary": 1, "a": 4, "b": 3}
+        feature_counts = dict(connection.execute(text(
+            "SELECT layer, count(*) FROM features WHERE project_id=:p AND revision=:r "
+            "GROUP BY layer"), where).all())
+        # The project has no boundary geometry, so the boundary layer has no feature rows.
+        assert feature_counts == {"a": 4, "b": 3}
+        numbers = dict(connection.execute(text(
+            "SELECT id, entry FROM revision_numbers WHERE project_id=:p AND revision=:r"),
+            where).all())
+        assert numbers["n1"]["value"] == 99 and numbers["n2"]["value"] == 2
+        assets = connection.scalars(text(
+            "SELECT key FROM revision_assets WHERE project_id=:p AND revision=:r"), where).all()
+        assert assets == ["g"]
+        parts = dict(connection.execute(text(
+            "SELECT part, body FROM revision_city_parts WHERE project_id=:p AND revision=:r"),
+            where).all())
+        assert bytes(parts["p"]) == b"part-bytes"
+        comparisons = connection.scalars(text(
+            "SELECT key FROM revision_comparisons WHERE project_id=:p AND revision=:r"),
+            where).all()
+        assert comparisons == []
+
+        # The baseline commit of revision 2 describes the carried state.
+        from twin_api.history import query
+
+        commit = query.resolve(connection, project_id, "baseline/r2")
+        state = query.state_contents(connection, project_id, commit)
+        assert {l["key"] for l in state["layers"]} == {"boundary", "a", "b"}
+        assert {g["key"] for g in state["grids"]} == {"g"}
+
+
+def test_first_publish_carries_nothing(database, tmp_path):
+    """Without a previous revision, publish behaves as before."""
+    from sqlalchemy import insert, text
+
+    from twin_api.db import projects
+    from twin_api.jobs import _engine
+    from twin_api.workflow import store
+
+    engine = _engine()
+    try:
+        with engine.begin() as connection:
+            connection.execute(insert(projects).values(id="carry-first", name="First publish"))
+            job_id = store.create_job(connection, "carry-first", "import")
+        revision = store.publish_revision(
+            engine, "carry-first", job_id, data_version=None, receipt_ids=[],
+            feature_layers=[], numbers=[])
+        assert revision == 1
+    finally:
+        with engine.begin() as connection:
+            connection.execute(text("DELETE FROM projects WHERE id = 'carry-first'"))
+            connection.execute(text("DELETE FROM procrastinate_jobs"))

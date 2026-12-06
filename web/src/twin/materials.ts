@@ -1,6 +1,9 @@
 import * as THREE from "three";
-import { MODEL } from "./look";
+import { MODEL, MODEL_SURROUND } from "./look";
 import type { Photo } from "./scene/Ground";
+
+/** Surface of the ground plate (scene/Ground.tsx). The sea takes it on where it hands over to the ground (edgeDissolve). */
+export const GROUND_SHADING = { roughness: 0.94, metalness: 0 };
 
 // Uniforms shared by every patched material: time for waves, night for lit windows.
 const NO_MASK = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -22,6 +25,9 @@ export const shared = {
   uPlan: { value: 0 },
   uHazard: { value: new THREE.Vector3(0, 0, 0) },
   uHazardColor: { value: [new THREE.Color("#1f66c9"), new THREE.Color("#56b4e9"), new THREE.Color("#d24a1e")] },
+  // How buildings on freed land show the worst case that plays: x = strength of its colour, y = 1 for roofs only.
+  // Full colour by default; ?zonebuildings=blend|off set by layers/city.
+  uZoneTint: { value: new THREE.Vector2(1, 0) },
   // The night layer (layers/night/) sets the following. Without it every window keeps its light.
   // uFlood: red, green, blue = water depth of the river flood stages 1 to 3 (one byte per cell, uFloodDepth.x
   // metres per step) over the rectangle uFloodRect (metres east and north: west, south, east, north).
@@ -32,6 +38,25 @@ export const shared = {
   uFloodRect: { value: new THREE.Vector4(0, 0, 1, 1) },
   uFloodDepth: { value: new THREE.Vector3(0, 0, 1e9) },
 };
+
+/**
+ * Where the map ends, the city sinks into the ground instead of stopping at a wall of buildings: over the
+ * outer CITY_EDGE_SHARE of the shorter side of the city rectangle (Karachi's 8 km window: 1.6 km, Valencia:
+ * 2.8 km), with the ease of smoothstep. Buildings lower and thin out one by one (also in the shadow pass),
+ * trees shrink, roads thin out in patches. Nothing is pushed below the ground, because a far view cannot
+ * tell a few metres under the ground from the ground.
+ * A display assumption; the data inside the rectangle are drawn as before.
+ */
+export const CITY_EDGE_SHARE = 0.2;
+
+// 0 inside, rising to 1 at the edge of the city rectangle (metres east and north). 0 without a rectangle.
+const CITY_EDGE_FN = `float cityEdgeSink(vec2 en) {
+  vec2 size = uCityRect.zw - uCityRect.xy;
+  float m = min(size.x, size.y);
+  if (m < 10.0) return 0.0;
+  float d = min(min(en.x - uCityRect.x, uCityRect.z - en.x), min(en.y - uCityRect.y, uCityRect.w - en.y));
+  return 1.0 - smoothstep(0.0, ${CITY_EDGE_SHARE.toFixed(3)} * m, d);
+}`;
 
 const FLOOD_PARS = `uniform sampler2D uFlood;
 uniform vec4 uFloodRect;
@@ -52,21 +77,70 @@ const FLOOD_LIGHTS = `{
 const CITY_PARS = `attribute vec2 anchor;
 uniform sampler2D uZone;
 uniform vec4 uCityRect;
-uniform float uPlan;`;
+uniform float uPlan;
+varying float vEdge;
+varying float vEdgeDraw;
+${CITY_EDGE_FN}`;
+
+// Fragment side of the edge: a building whose draw number is below its edge value is left out, so toward the
+// edge of the map the buildings thin out one by one, in the visible pass and in the shadow pass alike.
+const CITY_EDGE_FRAG_PARS = `varying float vEdge;
+varying float vEdgeDraw;`;
+const CITY_EDGE_FRAG = `if (vEdge > 0.0 && vEdgeDraw < vEdge) discard;`;
+
+function edgeFragment(fragmentShader: string): string {
+  return fragmentShader
+    .replace("#include <common>", `#include <common>\n${CITY_EDGE_FRAG_PARS}`)
+    .replace("#include <clipping_planes_fragment>", `#include <clipping_planes_fragment>\n${CITY_EDGE_FRAG}`);
+}
 
 // A building on freed land sinks into the ground as the plan share goes from 0 to 1 (ease t²(3-2t), as in
 // the deck.gl twin), and ends three metres below the ground so that its roof does not flicker in the ground plane.
 const CITY_SINK = `vec2 cityUv = vec2((anchor.x - uCityRect.x) / (uCityRect.z - uCityRect.x), (uCityRect.w - anchor.y) / (uCityRect.w - uCityRect.y));
 float inCity = step(0.0, cityUv.x) * step(cityUv.x, 1.0) * step(0.0, cityUv.y) * step(cityUv.y, 1.0);
-vec3 zoneFlags = inCity * step(0.5, texture2D(uZone, cityUv).rgb);
-float freed = max(zoneFlags.r, max(zoneFlags.g, zoneFlags.b));
+vec3 zoneRaw = inCity * texture2D(uZone, cityUv).rgb;
+// A full channel is land freed by that hazard: it takes the hazard's colour while the hazard plays. A weak grey is
+// land freed by a hazard the scene has no playback for (liquefaction, landslide): it sinks with the plan, uncoloured.
+vec3 zoneFlags = step(0.75, zoneRaw);
+float freed = step(0.2, max(zoneRaw.r, max(zoneRaw.g, zoneRaw.b)));
 float sink = freed * uPlan * uPlan * (3.0 - 2.0 * uPlan);
-transformed.y = transformed.y * (1.0 - sink) - sink * 3.0;`;
+transformed.y = transformed.y * (1.0 - sink) - sink * 3.0;
+// Toward the edge of the map: lower (not below the ground, which far views cannot resolve) and thin out.
+vEdge = cityEdgeSink(anchor);
+vEdgeDraw = fract(sin(dot(anchor, vec2(12.9898, 78.233))) * 43758.5453);
+transformed.y *= 1.0 - vEdge;`;
 
 function cityUniforms(shader: { uniforms: Record<string, THREE.IUniform> }) {
   shader.uniforms.uZone = shared.uZone;
   shader.uniforms.uCityRect = shared.uCityRect;
   shader.uniforms.uPlan = shared.uPlan;
+}
+
+/**
+ * Upright tree instances shrink toward the ground at the edge of the city rectangle, with the buildings.
+ * Wraps the material's own shader patch, if it has one.
+ */
+export function shrinkAtCityEdge<T extends THREE.Material>(material: T, key: string): T {
+  const previous = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
+    shader.uniforms.uCityRect = shared.uCityRect;
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", `#include <common>\nuniform vec4 uCityRect;\n${CITY_EDGE_FN}`)
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+        #ifdef USE_INSTANCING
+          float treeScale = 1.0 - cityEdgeSink(vec2(instanceMatrix[3][0], -instanceMatrix[3][2]));
+          transformed *= treeScale;
+          // Scale the crown's height above the ground as well as its local geometry.
+          transformed.y += (treeScale - 1.0) * instanceMatrix[3].y / instanceMatrix[1].y;
+        #endif`,
+      );
+  };
+  const own = material.customProgramCacheKey;
+  material.customProgramCacheKey = () => `${own.call(material)}-city-edge-${key}`;
+  return material;
 }
 
 /** Depth material for the shadow pass of the buildings: lowers the same buildings as the visible material. */
@@ -77,8 +151,9 @@ export function createBuildingDepthMaterial(): THREE.MeshDepthMaterial {
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>\n${CITY_PARS}`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>\n${CITY_SINK}`);
+    shader.fragmentShader = edgeFragment(shader.fragmentShader);
   };
-  material.customProgramCacheKey = () => "building-depth-city";
+  material.customProgramCacheKey = () => "building-depth-city-edge";
   return material;
 }
 
@@ -132,6 +207,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
     shader.uniforms.uReceive = shared.uReceive;
     shader.uniforms.uHazard = shared.uHazard;
     shader.uniforms.uHazardColor = shared.uHazardColor;
+    shader.uniforms.uZoneTint = shared.uZoneTint;
     shader.uniforms.uFlood = shared.uFlood;
     shader.uniforms.uFloodRect = shared.uFloodRect;
     shader.uniforms.uFloodDepth = shared.uFloodDepth;
@@ -176,6 +252,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           uniform float uPlan;
           uniform vec3 uHazard;
           uniform vec3 uHazardColor[3];
+          uniform vec2 uZoneTint;
           varying vec4 vExtra;
           varying float vRoof;
           varying vec3 vZone;
@@ -218,7 +295,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           vec3 hz = vZone * uHazard * uHazard * (3.0 - 2.0 * uHazard);
           float hzSum = hz.r + hz.g + hz.b;
           vec3 hzColor = (hz.r * uHazardColor[0] + hz.g * uHazardColor[1] + hz.b * uHazardColor[2]) / max(hzSum, 0.0001);
-          diffuseColor.rgb = mix(diffuseColor.rgb, hzColor, 0.82 * max(hz.r, max(hz.g, hz.b)));
+          diffuseColor.rgb = mix(diffuseColor.rgb, hzColor, 0.82 * uZoneTint.x * mix(1.0, vRoof, uZoneTint.y) * max(hz.r, max(hz.g, hz.b)));
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), 0.3 * vReceive * uPlan * uPlan * (3.0 - 2.0 * uPlan));`,
         )
         .replace(
@@ -238,7 +315,8 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
           totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z) * (1.0 - vLightsOut);`,
         );
-      material.customProgramCacheKey = () => "building-v4-model-night";
+      shader.fragmentShader = edgeFragment(shader.fragmentShader);
+      material.customProgramCacheKey = () => "building-v4-model-night-edge-tint";
       return material;
     }
 
@@ -251,6 +329,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         uniform float uPlan;
         uniform vec3 uHazard;
         uniform vec3 uHazardColor[3];
+        uniform vec2 uZoneTint;
         ${photoDecls}
         varying vec4 vExtra;
         varying float vRoof;
@@ -408,7 +487,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         vec3 hz = vZone * uHazard * uHazard * (3.0 - 2.0 * uHazard);
         float hzSum = hz.r + hz.g + hz.b;
         vec3 hzColor = (hz.r * uHazardColor[0] + hz.g * uHazardColor[1] + hz.b * uHazardColor[2]) / max(hzSum, 0.0001);
-        diffuseColor.rgb = mix(diffuseColor.rgb, hzColor, 0.82 * max(hz.r, max(hz.g, hz.b)));
+        diffuseColor.rgb = mix(diffuseColor.rgb, hzColor, 0.82 * uZoneTint.x * mix(1.0, vRoof, uZoneTint.y) * max(hz.r, max(hz.g, hz.b)));
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), 0.3 * vReceive * uPlan * uPlan * (3.0 - 2.0 * uPlan));`,
       )
       .replace(
@@ -444,8 +523,9 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
         totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, bh) * (1.0 - vLightsOut);`,
       );
+    shader.fragmentShader = edgeFragment(shader.fragmentShader);
   };
-  material.customProgramCacheKey = () => `${MODEL ? "building-v3-model-night" : "building-v3-pbr"}-p${used.length}`;
+  material.customProgramCacheKey = () => `${MODEL ? "building-v3-model-night" : "building-v3-pbr"}-edge-tint-p${used.length}`;
   return material;
 }
 
@@ -462,13 +542,18 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = shared.uTime;
     shader.uniforms.uNight = shared.uNight;
+    shader.uniforms.uCityRect = shared.uCityRect;
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", `#include <common>\nattribute vec4 extra;\nvarying vec4 vExtra;\nvarying vec3 vWorldPos;`)
+      .replace(
+        "#include <common>",
+        `#include <common>\nattribute vec4 extra;\nvarying vec4 vExtra;\nvarying vec3 vWorldPos;\nvarying float vEdge;\nuniform vec4 uCityRect;\n${CITY_EDGE_FN}`,
+      )
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
         vExtra = extra;
-        vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
+        vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+        vEdge = cityEdgeSink(vec2(vWorldPos.x, -vWorldPos.z));`,
       );
     shader.fragmentShader = shader.fragmentShader
       .replace(
@@ -477,11 +562,14 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
         uniform float uNight;
         varying vec4 vExtra;
         varying vec3 vWorldPos;
+        varying float vEdge;
         ${NOISE_GLSL}`,
       )
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
+        // Toward the edge of the map the road net thins out in patches of about 9 m, with the buildings.
+        if (vEdge > 0.0 && h21(floor(vWorldPos.xz / 9.0)) < vEdge) discard;
         float across = vExtra.y;
         float w = vExtra.z;
         float kind = vExtra.w;
@@ -544,7 +632,7 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
         totalEmissiveRadiance += vec3(1.0, 0.62, 0.3) * uNight * (0.015 + 0.09 * pool) * (1.0 - isWater);`,
       );
   };
-  material.customProgramCacheKey = () => (MODEL ? "road-v3-model" : "road-v3-pbr");
+  material.customProgramCacheKey = () => (MODEL ? "road-v3-model-edge" : "road-v3-pbr-edge");
   return material;
 }
 
@@ -575,6 +663,15 @@ export function createWaterMaterial(opts: {
   glow?: number;
   /** Fade into the haze beyond `extent`, complete after this many metres (model look, see MODEL_SURROUND.fade). */
   hazeWidth?: number;
+  /**
+   * Where the surface ends at `extent` (an empty `outer`), hand over to the ground below instead of ending in a
+   * straight line. Over the zone in which the ground runs out into the surroundings (MODEL_SURROUND.edge of the
+   * grid, scene/Ground.tsx) the surface is gone; over the same width further in it takes on the ground's matte
+   * shading (no gloss, no fresnel, no waves). The ground under the sea has the sea's colour (MODEL_COVER.water,
+   * MODEL_SEA), so the handover shows no line, and the ground's run-out and its fade into the haze end the water
+   * as they end the land. `mask` must have the extent of the land cover grid.
+   */
+  edgeDissolve?: boolean;
 }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: opts.color,
@@ -663,7 +760,16 @@ export function createWaterMaterial(opts: {
           m = 0.0;
           ${outerLayers}
         }` : ""}
-        if (m <= uThreshold) discard;`,
+        if (m <= uThreshold) discard;
+        // 1 where the surface looks like the ground below it (edgeDissolve), else 0.
+        float toGround = 0.0;
+        ${opts.edgeDissolve ? `{
+          // The ground runs out into the surroundings over the outer edge of the grid (scene/Ground.tsx): there
+          // the ground alone shows; over the same width further in the surface turns into the ground's look.
+          float rim = min(min(maskUv.x, 1.0 - maskUv.x), min(maskUv.y, 1.0 - maskUv.y));
+          if (rim < ${MODEL_SURROUND.edge.toFixed(3)}) discard;
+          toGround = 1.0 - smoothstep(${MODEL_SURROUND.edge.toFixed(3)}, ${(2 * MODEL_SURROUND.edge).toFixed(3)}, rim);
+        }` : ""}`,
       )
       .replace(
         "#include <color_fragment>",
@@ -673,12 +779,22 @@ export function createWaterMaterial(opts: {
           diffuseColor.a = clamp(0.35 + 0.22 * depthM, 0.35, 0.85);
         }
         float wFres = pow(1.0 - max(dot(-normalize(vEyeDir), vec3(0.0, 1.0, 0.0)), 0.0), 4.0);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.56, 0.66), wFres * 0.45);`,
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.56, 0.66), wFres * 0.45 * (1.0 - toGround));`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+        roughnessFactor = mix(roughnessFactor, ${GROUND_SHADING.roughness.toFixed(3)}, toGround);`,
+      )
+      .replace(
+        "#include <metalnessmap_fragment>",
+        `#include <metalnessmap_fragment>
+        metalnessFactor = mix(metalnessFactor, ${GROUND_SHADING.metalness.toFixed(3)}, toGround);`,
       )
       .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
-        vec2 wg = waveGrad(vWorld.xz, uTime) * 0.065 * uWave;
+        vec2 wg = waveGrad(vWorld.xz, uTime) * 0.065 * uWave * (1.0 - toGround);
         vec3 wn = normalize(vec3(-wg.x, 1.0, -wg.y));
         normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`,
       )
@@ -696,7 +812,7 @@ export function createWaterMaterial(opts: {
         }`,
       );
   };
-  material.customProgramCacheKey = () => `water-v3-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${opts.outer ? outer.length : "edge"}`;
+  material.customProgramCacheKey = () => `water-v3-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${opts.outer ? outer.length : "edge"}-${opts.edgeDissolve ? "dissolve" : "cut"}`;
   return material;
 }
 

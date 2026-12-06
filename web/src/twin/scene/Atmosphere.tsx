@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { MODEL, MODEL_ATMOSPHERE, MODEL_SHADOW } from "../look";
+import { shared as twinShared } from "../core/expose";
 import { shared } from "../materials";
 import { SHADOW_MAP_SIZES, type ShadowQuality } from "../viewPreferences";
 
@@ -90,10 +91,11 @@ export function Atmosphere({
       : p;
   }, [time, look]);
   const sun = useRef<THREE.DirectionalLight>(null);
-  const dir = useMemo(() => sunVector(preset), [preset]);
+  const sunDir = useMemo(() => sunVector(preset), [preset]);
+  const dir = sunDir;
   const { scene, gl } = useThree();
   const shadowsOn = shadows !== "off";
-  const shadowMapSize = shadows === "off" ? 1024 : SHADOW_MAP_SIZES[shadows];
+  const shadowMapSize = shadows === "off" ? 1024 : Math.max(SHADOW_MAP_SIZES[shadows], look?.shadowMap ?? 0);
   // The model look keeps shadows in views of a whole district (MODEL_SHADOW).
   const maxShadowReach = look
     ? MODEL_SHADOW.reach[shadows === "off" ? "medium" : shadows]
@@ -121,11 +123,17 @@ export function Atmosphere({
     }
   }, [gl, shadowsOn, shadowMapSize]);
 
+  // A recorder can move the sun during a take (a time lapse over a square): window.twin.shared.sun =
+  // { elevation, azimuth } in degrees overrides the preset's position for as long as it is set. The colours stay
+  // those of the time of day.
+  const moved = useMemo(() => new THREE.Vector3(), []);
   useFrame((state, dt) => {
     shared.uTime.value += dt;
     const t = target.current;
     const light = sun.current;
     if (!t || !light) return;
+    const o = twinShared.sun as { elevation?: number; azimuth?: number } | undefined;
+    const dir = o ? moved.copy(sunVector({ ...preset, elevation: o.elevation ?? preset.elevation, azimuth: o.azimuth ?? preset.azimuth })) : sunDir;
     // Thin the haze as the camera rises, so the whole-city view stays readable.
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.density = preset.fogDensity / Math.max(1, state.camera.position.y / 900);
@@ -136,7 +144,7 @@ export function Atmosphere({
     }
     // Quantize shadow box size to 25 m steps so damping does not rebuild projection every frame,
     // while keeping street-level views crisp (~15-25 cm shadow texels).
-    const rawReach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * 0.65, 160, maxShadowReach);
+    const rawReach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * (look?.shadowReach ?? 0.65), 160, maxShadowReach);
     const reach = Math.round(rawReach / 25) * 25;
     // The light stands far enough away that the whole box lies in front of it; 3 km covers a box of up
     // to about 1.8 km, the model look's box reaches farther.
@@ -186,13 +194,20 @@ export function Atmosphere({
       ) : (
         <hemisphereLight args={[time === "night" ? "#263656" : "#d6e6ff", time === "night" ? "#0b0f16" : "#9c8a72", preset.ambient]} />
       )}
+      {look?.fill ? (
+        <directionalLight
+          color={look.fill.color}
+          intensity={look.fill.intensity}
+          position={sunVector({ ...preset, elevation: look.fill.elevation, azimuth: look.fill.azimuth }).multiplyScalar(1000)}
+        />
+      ) : null}
       <directionalLight
         ref={sun}
         color={preset.sun}
         intensity={preset.sunIntensity}
         castShadow={shadowsOn}
         shadow-mapSize={[shadowMapSize, shadowMapSize]}
-        shadow-radius={look ? MODEL_SHADOW.radius : 2.0}
+        shadow-radius={look ? (look.shadowRadius ?? MODEL_SHADOW.radius) : 2.0}
         shadow-bias={-0.0004}
         shadow-normalBias={0.6}
         shadow-camera-near={10}

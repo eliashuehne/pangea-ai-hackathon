@@ -48,7 +48,7 @@ export function createSurface(root, host) {
       menu: $('.o2-menu'), veil: $('.o2-veil'), caption: $('.o2-caption'), tool: $('.o2-tool'), toast: $('.o2-toast'), about: $('.o2-about'), hiddenSlots: $('.o2-slot-hidden')
     },
     // what the surface itself remembers: the open object, receipt, fold, menu and sheet, and the caption
-    view: { object: null, receipt: null, fold: null, menu: false, about: false, caption: '', captionOff: false },
+    view: { object: null, receipt: null, fold: null, menu: false, changes: false, about: false, caption: '', captionOff: false },
     flying: false,
     update
   };
@@ -125,12 +125,13 @@ export function createSurface(root, host) {
     PIECES.bar.frame(S, st);
   }
 
-  root.addEventListener('click', (e) => {
+  const click = (e) => {
     const b = e.target.closest('button');
     if (b) b.blur(); // keep the keyboard on the page, so Space does not press the button again
     if (e.target.closest('.o2-tool [data-act="close-tool"]')) return void (host.closeTool && host.closeTool());
     for (const piece of Object.values(PIECES)) if (piece.click && piece.click(S, e)) return;
-  });
+  };
+  root.addEventListener('click', click);
   // a click outside the menu closes it
   const closeMenu = (e) => {
     if (!S.view.menu || e.target.closest('.o2-menu, #o2-more')) return;
@@ -191,6 +192,7 @@ export function createSurface(root, host) {
     },
     /** Take the surface out of the page again (a React component unmounts). */
     destroy() {
+      root.removeEventListener('click', click);
       document.removeEventListener('pointerdown', closeMenu);
       window.removeEventListener('resize', onResize);
       if (typeof unsubscribe === 'function') unsubscribe();

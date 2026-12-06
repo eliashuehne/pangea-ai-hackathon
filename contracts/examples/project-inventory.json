@@ -11,6 +11,7 @@
    "items": [
     {
      "key": "flood_river",
+     "dataset_ids": ["river-flood-depth"],
      "title": "River flood, 1-in-500 years",
      "status": "available",
      "summary": "83,230 residents in the zone today; meets the hazard threshold",
@@ -52,6 +53,7 @@
     },
     {
      "key": "flood_coast",
+     "dataset_ids": ["coastal-flood-depth"],
      "title": "Coastal flood, worst case",
      "status": "available",
      "summary": "13,808 residents in the zone today; meets the hazard threshold",
@@ -93,6 +95,7 @@
     },
     {
      "key": "wildfire",
+     "dataset_ids": ["wildfire-zones"],
      "title": "Wildfire (wildland-urban interface)",
      "status": "available",
      "summary": "33,610 residents in the zone today; meets the hazard threshold",
@@ -131,6 +134,7 @@
     },
     {
      "key": "quake_pga",
+     "dataset_ids": ["seismic-shaking"],
      "title": "Earthquake shaking",
      "status": "available",
      "summary": "0 residents in the zone today; below the hazard threshold",
@@ -169,6 +173,7 @@
     },
     {
      "key": "liquefaction",
+     "dataset_ids": ["liquefaction"],
      "title": "Liquefaction",
      "status": "available",
      "summary": "0 residents in the zone today; below the hazard threshold",
@@ -207,6 +212,7 @@
     },
     {
      "key": "landslide",
+     "dataset_ids": ["landslides"],
      "title": "Landslide",
      "status": "available",
      "summary": "0 residents in the zone today; below the hazard threshold",
@@ -245,6 +251,7 @@
     },
     {
      "key": "hot_days",
+     "dataset_ids": ["heat-projections"],
      "title": "Heat (hot days)",
      "status": "available",
      "summary": "860,025 residents in the zone today; meets the hazard threshold",
@@ -292,6 +299,7 @@
    "items": [
     {
      "key": "population",
+     "dataset_ids": ["population"],
      "title": "Population per 100 m cell",
      "status": "available",
      "summary": null,
@@ -323,6 +331,7 @@
     },
     {
      "key": "built_surface",
+     "dataset_ids": ["built-surface"],
      "title": "Built surface",
      "status": "available",
      "summary": null,
@@ -346,6 +355,7 @@
     },
     {
      "key": "housing_plan",
+     "dataset_ids": [],
      "title": "Housing plan districts",
      "status": "missing",
      "summary": null,
@@ -363,6 +373,7 @@
    "items": [
     {
      "key": "elevation",
+     "dataset_ids": ["elevation", "slope"],
      "title": "Elevation and slope",
      "status": "available",
      "summary": null,
@@ -461,6 +472,60 @@
      ]
     }
    ]
+  },
+  {
+   "key": "dataset:water-mains",
+   "title": "Drinking water and drainage",
+   "items": [
+    {
+     "key": "storm-drains",
+     "dataset_ids": ["storm-drains"],
+     "title": "Storm drains",
+     "status": "missing",
+     "details": [],
+     "sources": [],
+     "layer_keys": [],
+     "asset_keys": []
+    }
+   ]
   }
- ]
+ ],
+  "categories": [
+    {"title": "Terrain and imagery",
+     "dataset_ids": ["elevation", "slope", "aspect", "contours", "terrain-roughness", "soil-type", "bedrock", "lidar", "aerial-imagery", "satellite-imagery"],
+     "dataset_titles": ["Elevation", "Slope", "Aspect", "Contours", "Terrain roughness", "Soil type", "Bedrock", "LiDAR", "Aerial imagery", "Satellite imagery"]},
+    {"title": "Roads and streets",
+     "dataset_ids": ["road-centerlines", "road-class", "intersections", "bridges", "tunnels", "speed-limits", "lanes", "sidewalks", "cycleways", "pedestrian-crossings"],
+     "dataset_titles": ["Road centerlines", "Road class", "Intersections", "Bridges", "Tunnels", "Speed limits", "Lanes", "Sidewalks", "Cycleways", "Pedestrian crossings"]},
+    {"title": "Public transport",
+     "dataset_ids": ["transit-stops", "bus-routes", "rail-lines", "tram-lines", "metro-lines", "stations", "timetables", "service-frequency", "ridership", "transit-depots"],
+     "dataset_titles": ["Transit stops", "Bus routes", "Rail lines", "Tram lines", "Metro lines", "Stations", "Timetables", "Service frequency", "Ridership", "Transit depots"]},
+    {"title": "Rivers and coast",
+     "dataset_ids": ["river-centerlines", "canals", "streams", "lakes", "shoreline", "tidal-extent", "catchments", "wetlands", "flood-storage", "surface-water-occurrence"],
+     "dataset_titles": ["River centerlines", "Canals", "Streams", "Lakes", "Shoreline", "Tidal extent", "Catchments", "Wetlands", "Flood storage", "Surface water occurrence"]},
+    {"title": "Drinking water and drainage",
+     "dataset_ids": ["water-mains", "water-sources", "reservoirs", "pumping-stations", "treatment-plants", "sewer-network", "storm-drains", "outfalls", "service-areas", "water-quality"],
+     "dataset_titles": ["Water mains", "Water sources", "Reservoirs", "Pumping stations", "Treatment plants", "Sewer network", "Storm drains", "Outfalls", "Service areas", "Water quality"]},
+    {"title": "Electricity and energy",
+     "dataset_ids": ["power-lines", "distribution-lines", "substations", "power-plants", "line-voltage", "grid-capacity", "solar-potential", "wind-potential", "energy-demand", "storage-sites"],
+     "dataset_titles": ["Power lines", "Distribution lines", "Substations", "Power plants", "Line voltage", "Grid capacity", "Solar potential", "Wind potential", "Energy demand", "Storage sites"]},
+    {"title": "Population and housing",
+     "dataset_ids": ["population", "housing-footprints", "building-heights", "building-parts", "households", "residential-density", "building-use", "floor-area", "housing-tenure", "vacancy", "age-distribution"],
+     "dataset_titles": ["Population", "Housing footprints", "Building heights", "Building parts", "Households", "Residential density", "Building use", "Floor area", "Housing tenure", "Vacancy", "Age distribution"]},
+    {"title": "Land use and buildings",
+     "dataset_ids": ["land-cover", "land-parcels", "cadastral-building-footprints", "zoning", "building-permits", "impervious-surface", "industrial-areas", "commercial-areas", "heritage-sites", "protected-areas", "brownfields"],
+     "dataset_titles": ["Land cover", "Land parcels", "Cadastral building footprints", "Zoning", "Building permits", "Impervious surface", "Industrial areas", "Commercial areas", "Heritage sites", "Protected areas", "Brownfields"]},
+    {"title": "Parks and ecology",
+     "dataset_ids": ["park-boundaries", "street-trees", "tree-canopy", "tree-height", "greenness", "biomass", "soil-carbon", "habitat-areas", "green-corridors", "playgrounds", "sports-facilities"],
+     "dataset_titles": ["Park boundaries", "Street trees", "Tree canopy", "Tree height", "Greenness", "Biomass", "Soil carbon", "Habitat areas", "Green corridors", "Playgrounds", "Sports facilities"]},
+    {"title": "Hazards and climate",
+     "dataset_ids": ["river-flood-depth", "coastal-flood-depth", "heat-projections", "wildfire-zones", "seismic-shaking", "liquefaction", "landslides", "rainfall", "wind-climate", "air-quality"],
+     "dataset_titles": ["River flood depth", "Coastal flood depth", "Heat projections", "Wildfire zones", "Seismic shaking", "Liquefaction", "Landslides", "Rainfall", "Wind climate", "Air quality"]},
+    {"title": "Public services",
+     "dataset_ids": ["hospitals", "clinics", "schools", "emergency-shelters", "fire-stations", "police-stations", "cooling-centers", "libraries", "emergency-routes", "service-catchments"],
+     "dataset_titles": ["Hospitals", "Clinics", "Schools", "Emergency shelters", "Fire stations", "Police stations", "Cooling centers", "Libraries", "Emergency routes", "Service catchments"]},
+    {"title": "Economy and utilities",
+     "dataset_ids": ["employment-centers", "freight-terminals", "ports", "airports", "waste-facilities", "waste-collection-routes", "telecommunications", "broadband-coverage", "district-heating", "fuel-networks"],
+     "dataset_titles": ["Employment centers", "Freight terminals", "Ports", "Airports", "Waste facilities", "Waste collection routes", "Telecommunications", "Broadband coverage", "District heating", "Fuel networks"]}
+  ]
 }

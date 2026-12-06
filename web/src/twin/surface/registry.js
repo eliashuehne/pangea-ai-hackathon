@@ -2,7 +2,7 @@
 // ../core/numbers.ts; this file passes it on to the surface and adds two helpers that only the
 // surface needs. Entry: {id, value, unit, text, source, data_version, verified, call_id}.
 
-export { receiptOf, externalUrl, formatValue } from '../core/numbers';
+export { receiptOf, externalUrl, formatValue, isBacked } from '../core/numbers.ts';
 
 /** True when the register has the entry but it is not verified yet, or has no value yet. */
 export function isUnverified(n) {
