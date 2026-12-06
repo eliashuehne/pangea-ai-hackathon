@@ -1,4 +1,4 @@
-// The number registry: data/numbers.json, built by scripts/numbers.py from data/numbers.d/.
+// The number registry: data/numbers.json, built by scripts/register.py from data/numbers.d/.
 // Entry: {id, value, unit, text, source, data_version, verified, call_id}.
 // The twin shows no number that is typed into code. A number comes from the
 // registry by id, or from a property of a data file (for example a plan district),
@@ -26,10 +26,13 @@ export async function createNumbers(io) {
     /** {id, value, unit, text, source, data_version, verified, call_id} or null */
     get: (id) => map.get(String(id)) || null,
     has: (id) => map.has(String(id)),
-    /** The entry only if it is verified and has a value, else null. Use this before putting a number into a text. */
+    /**
+     * The entry only if it has a value and is backed: verified against the call log, or resting on an
+     * external source with a URL. Else null. Use this before putting a number into a text.
+     */
     verified: (id) => {
       const n = map.get(String(id));
-      return n && n.value != null && receiptOf(n) ? n : null;
+      return n && n.value != null && n.verified !== false && (receiptOf(n) || externalUrl(n)) ? n : null;
     },
     /** The receipt (call id) of a verified entry, else null. */
     receipt: (id) => receiptOf(map.get(String(id)))
@@ -37,7 +40,7 @@ export async function createNumbers(io) {
 }
 
 /**
- * The receipt of a registry entry: the top-level call_id that scripts/numbers.py sets once the
+ * The receipt of a registry entry: the top-level call_id that scripts/register.py sets once the
  * entry is verified against data/calllog.jsonl. Null while the entry is unverified.
  * Entries from the first draft without a `verified` field fall back to call_id or a 16-digit
  * hex id found in `source`.
@@ -53,6 +56,12 @@ export function receiptOf(n) {
   }
   if (s && typeof s === 'object' && s.call_id) return String(s.call_id);
   return null;
+}
+
+/** The URL of an entry that rests on an external source (source.kind 'external'), else null. */
+export function externalUrl(n) {
+  const s = n && n.source;
+  return s && typeof s === 'object' && s.kind === 'external' && s.url ? String(s.url) : null;
 }
 
 /** True when the registry has the entry but it is not verified yet, or has no value yet. */
