@@ -26,8 +26,11 @@ const COAST_FILL_ALPHA = [30, 92]; // zone share 0 and 1
 const EMBER_GROUPS = 3; // groups of cells that flicker out of phase
 const EMBER_RADIUS_M = 19; // radius of an ember dot for a cell fully in the zone
 const OVERLAY_HEIGHT_M = 10; // embers and the coastal limit line are drawn this far above the ground so the water does not hide them
-const HEAT_ALPHA = 30; // alpha (0 to 255) of the city-wide heat tint
+const HEAT_ALPHA = 24; // alpha (0 to 255) of the city-wide heat tint
 const HEAT_BREATH = 0.25; // share of the tint that slowly comes and goes
+
+// additive blending: embers add light and never darken what lies below
+const EMBER_BLEND = { depthWriteEnabled: false, blendColorSrcFactor: 'src-alpha', blendColorDstFactor: 'one', blendAlphaSrcFactor: 'one', blendAlphaDstFactor: 'one' };
 
 const STAGES = [
   null,
@@ -451,14 +454,15 @@ export default {
             radiusMinPixels: 0.8,
             getFillColor: (c) => mix(ember, emberHot, c.tone * 0.7),
             opacity: fire * (0.62 + 0.38 * Math.sin(t * (1.7 + 0.6 * k) + 2.1 * k)),
-            parameters: { depthWriteEnabled: false, blendColorSrcFactor: 'src-alpha', blendColorDstFactor: 'one', blendAlphaSrcFactor: 'one', blendAlphaDstFactor: 'one' }
+            parameters: EMBER_BLEND
           })
       )
     ];
   },
 
   animated(state) {
-    return !!(state.on.fire || state.on.heat) || state.t < this.riverBusyUntil;
+    // half a second longer than the river transition, so one more frame hides the drained layer
+    return !!(state.on.fire || state.on.heat) || state.t < this.riverBusyUntil + 0.5;
   },
 
   /** Rows for every switched-on worst case at one point, read from the rasters. */
@@ -569,7 +573,8 @@ export default {
       );
       out.push(
         `${sw(PALETTE.waterBody)}<b>Standing water</b> ${f(this.riverStats.standing)} cells have a depth in the raster but no share in the flood zone. ` +
-          `The twin reads them as permanent water, draws them flat and does not count them as flood.`
+          `The twin reads them as permanent water, draws them flat and does not count them as flood.` +
+          (this.riverStats.zoneNoDepth ? ` ${f(this.riverStats.zoneNoDepth)} cells of the zone carry no depth and are not drawn.` : '')
       );
     }
     if (state.on.coast) {
@@ -599,6 +604,7 @@ export default {
           `. Read from the in_zone bands.<br>${receiptText(SOURCES.grid100.call_id)}`
       );
     }
+    // the core wraps the legend of a module in one .legend-block; this gives every worst case its own block
     return out.join('</div><div class="legend-block">');
   }
 };
