@@ -4,7 +4,7 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 245,
+  "lines": 247,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
@@ -12,11 +12,11 @@
    "export_grid": 22,
    "export_features": 32,
    "read_sites": 103,
-   "save_shapes": 27,
+   "save_shapes": 29,
    "find_scenes": 8
   },
   "status": {
-   "finished": 211,
+   "finished": 213,
    "error": 6,
    "call_again": 28
   },
@@ -525,6 +525,22 @@
     "FP-S3"
    ],
    "append_to": null
+  },
+  "3780f584c2950061": {
+   "save_shapes_call": "2ac47478dbdf2332",
+   "feature_count": 1,
+   "first_ids": [
+    "FREED-01"
+   ],
+   "append_to": null
+  },
+  "c3bbdb3ddb75b8ea": {
+   "save_shapes_call": "66a281634367abe0",
+   "feature_count": 2,
+   "first_ids": [
+    "FREED-02"
+   ],
+   "append_to": "3780f584c2950061"
   }
  },
  "refs": {
@@ -1131,8 +1147,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2975047,
-   "sha256": "eb0697b48d04ec59d2665ec12ffb65e12903b58429c869b0079299ea94cdca1c",
+   "bytes": 3023581,
+   "sha256": "38e48af0b4ee26ad830abc9d3114842d6b4d09e1ac7030851890e33e874c6933",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1142,7 +1158,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 245
+    "lines": 247
    }
   },
   {
