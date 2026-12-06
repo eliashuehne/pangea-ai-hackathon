@@ -460,27 +460,49 @@ export function createWorld(data, L, sources = {}) {
   const buildMs = performance.now() - tB;
 
   // trees
+  // One instanced mesh per ground cell of T.chunk_m metres, so three.js draws only the cells in view.
+  // Inside a cell the trees are in a fixed shuffled order: drawing the first part of a cell thins it
+  // evenly. Cells far from the camera draw only a share of their trees (see world.update).
   const T = L.trees;
   const src = data.trees.trees;
-  const count = Math.ceil(src.length / T.every);
   const ico = new THREE.IcosahedronGeometry(1, 0);
-  const trees = new THREE.InstancedMesh(ico, new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, flatShading: true }), count);
-  const tm = trees.instanceMatrix.array;
-  const tcol = new Float32Array(count * 3);
+  const treeMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, flatShading: true });
   const greens = T.colors.map(lin);
-  for (let i = 0, j = 0; i < src.length; i += T.every, j++) {
-    const t = src[i], h = t[2] || 6, r = h * T.radius, hs = hash(i);
-    const a = (hs % 628) / 100, c = Math.cos(a), s = Math.sin(a);
-    const o = j * 16;
-    tm[o] = c * r; tm[o + 2] = -s * r; tm[o + 5] = r * 1.12; tm[o + 8] = s * r; tm[o + 10] = c * r;
-    tm[o + 12] = t[0]; tm[o + 13] = h * T.center; tm[o + 14] = -t[1]; tm[o + 15] = 1;
-    const g = greens[(hs >> 10) % greens.length];
-    tcol[j * 3] = g[0]; tcol[j * 3 + 1] = g[1]; tcol[j * 3 + 2] = g[2];
+  const cells = new Map();
+  for (let i = 0; i < src.length; i += T.every) {
+    const t = src[i];
+    const key = Math.floor(t[0] / T.chunk_m) + ',' + Math.floor(t[1] / T.chunk_m);
+    let list = cells.get(key);
+    if (!list) cells.set(key, (list = []));
+    list.push(i);
   }
-  trees.instanceColor = new THREE.InstancedBufferAttribute(tcol, 3);
-  trees.castShadow = true;
-  trees.receiveShadow = true;
-  trees.frustumCulled = false;
+  const trees = new THREE.Group();
+  const treeChunks = [];
+  for (const list of cells.values()) {
+    list.sort((a, b) => hash(a * 7 + 3) - hash(b * 7 + 3));
+    const n = list.length;
+    const mesh = new THREE.InstancedMesh(ico, treeMat, n);
+    const tm = mesh.instanceMatrix.array;
+    const tcol = new Float32Array(n * 3);
+    let cx = 0, cz = 0;
+    for (let j = 0; j < n; j++) {
+      const i = list[j];
+      const t = src[i], h = t[2] || 6, r = h * T.radius, hs = hash(i);
+      const a = (hs % 628) / 100, c = Math.cos(a), s = Math.sin(a);
+      const o = j * 16;
+      tm[o] = c * r; tm[o + 2] = -s * r; tm[o + 5] = r * 1.12; tm[o + 8] = s * r; tm[o + 10] = c * r;
+      tm[o + 12] = t[0]; tm[o + 13] = h * T.center; tm[o + 14] = -t[1]; tm[o + 15] = 1;
+      const g = greens[(hs >> 10) % greens.length];
+      tcol[j * 3] = g[0]; tcol[j * 3 + 1] = g[1]; tcol[j * 3 + 2] = g[2];
+      cx += t[0]; cz -= t[1];
+    }
+    mesh.instanceColor = new THREE.InstancedBufferAttribute(tcol, 3);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.computeBoundingSphere(); // from all instances, before any thinning
+    trees.add(mesh);
+    treeChunks.push({ mesh, n, center: new THREE.Vector3(cx / n, 0, cz / n) });
+  }
   group.add(trees);
 
   // flood
@@ -554,8 +576,16 @@ export function createWorld(data, L, sources = {}) {
       for (const k in floods) floods[k].visible = k === mode;
     },
     tiles,
+    trees: { chunks: treeChunks, total: treeChunks.reduce((a, c) => a + c.n, 0) },
     update(camera, target, d, viewportHeight = 1080, dt = 0.016) {
       if (tiles) tiles.update({ target, distance: d, fovDeg: camera.fov, viewportHeight, on: world.sat, dt });
+      // Far cells draw a share of their trees: all up to T.thinNear_m from the camera, T.farShare from T.thinFar_m on.
+      for (const c of treeChunks) {
+        const dist = camera.position.distanceTo(c.center);
+        const k = THREE.MathUtils.smoothstep(dist, T.thinNear_m, T.thinFar_m);
+        const count = Math.max(1, Math.round(c.n * (1 - (1 - T.farShare) * k)));
+        if (c.mesh.count !== count) c.mesh.count = count;
+      }
       sky.position.copy(camera.position);
       sky.scale.setScalar(camera.far * 0.5);
       const side = Math.min(S.shadow.max, Math.max(S.shadow.min, S.shadow.sideFactor * d));

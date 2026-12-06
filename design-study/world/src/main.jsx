@@ -68,7 +68,24 @@ function Scene({ data, sat, flood }) {
       },
       place
     };
-    window.twin = Object.assign(window.twin || {}, { view, world });
+    // What the camera draws right now: triangles of the world and trees in view (for performance checks).
+    const stats = () => {
+      const s = get();
+      const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(s.camera.projectionMatrix, s.camera.matrixWorldInverse));
+      let triangles = 0, treesDrawn = 0, treeCells = 0;
+      world.group.traverse((o) => {
+        if (!o.isMesh || !o.visible) return;
+        const g = o.geometry;
+        const n = (g.index ? g.index.count : g.attributes.position.count) / 3;
+        if (o.isInstancedMesh) {
+          if (!o.boundingSphere) o.computeBoundingSphere();
+          if (o.frustumCulled && !fr.intersectsSphere(o.boundingSphere)) return;
+          triangles += n * o.count; treesDrawn += o.count; treeCells++;
+        } else triangles += n;
+      });
+      return { triangles: Math.round(triangles), treesDrawn, treeCells, treesTotal: world.trees.total };
+    };
+    window.twin = Object.assign(window.twin || {}, { view, world, stats });
     return () => { scene.fog = null; };
   }, [scene, fog, world, data, get]);
   useEffect(() => { world.setSat(sat); }, [world, sat, data.tex.city, data.tex.core, data.tex.oldtown]);
