@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 2564,
- "verified": 2564,
+ "count": 2565,
+ "verified": 2565,
  "rejected_count": 0,
  "numbers": [
   {
@@ -85914,6 +85914,26 @@
     "path": "residents_in_any_zone_upper",
     "round": 0
    },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.today.biomass.total_mgc",
+   "value": 29228,
+   "unit": "Mg C",
+   "text": "Carbon in above-ground biomass inside the city boundary today. The read_sites response stores the aggregate in mean and labels the total unit Mg C in total_units.",
+   "verified": true,
+   "call_id": "f6678848560ef8f5",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "f6678848560ef8f5",
+    "path": "payload.sites[0].values.biomass.mean",
+    "round": 0
+   },
+   "raw": 29228.362064894758,
    "used_in": [
     "readme"
    ]
