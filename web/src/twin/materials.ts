@@ -523,7 +523,9 @@ export function createWaterMaterial(opts: {
   rising?: boolean;
   /**
    * Masks for the area outside `extent`, coarsest first (alpha channel: 1 = water, row 0 north).
-   * The sea of the model look uses them to continue beyond the land cover grid (scene/surroundings.ts).
+   * When set, the surface outside `extent` exists only where one of them marks water; an empty list
+   * ends the surface at `extent`. Without it the edge of `mask` runs on. The sea of the model look
+   * uses it to continue beyond the land cover grid (scene/surroundings.ts).
    */
   outer?: { texture: THREE.Texture; extent: [number, number, number, number] }[];
   /** Share of its colour the surface gives off unlit by day (model look, see MODEL_GROUND_GLOW). */
@@ -608,7 +610,7 @@ export function createWaterMaterial(opts: {
         `#include <clipping_planes_fragment>
         vec2 maskUv = vec2((vWorld.x - uExtent.x) / (uExtent.z - uExtent.x), (vWorld.z - uExtent.y) / (uExtent.w - uExtent.y));
         float m = texture2D(uMask, maskUv).r;
-        ${outer.length ? `if (maskUv.x < 0.0 || maskUv.x > 1.0 || maskUv.y < 0.0 || maskUv.y > 1.0) {
+        ${opts.outer ? `if (maskUv.x < 0.0 || maskUv.x > 1.0 || maskUv.y < 0.0 || maskUv.y > 1.0) {
           m = 0.0;
           ${outerLayers}
         }` : ""}
@@ -637,7 +639,7 @@ export function createWaterMaterial(opts: {
         totalEmissiveRadiance += diffuseColor.rgb * uGlow * (1.0 - uNight);`,
       );
   };
-  material.customProgramCacheKey = () => `water-v2-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${outer.length}`;
+  material.customProgramCacheKey = () => `water-v2-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${opts.outer ? outer.length : "edge"}`;
   return material;
 }
 

@@ -67,10 +67,11 @@ export function usePackedPhotos(photos: Photo[], maxSamplers = 8): Photo[] {
  * FBM detail; photo mode lays aerial photos over it, coarsest first, with subtle
  * close-range micro-detail and roughness variation.
  *
- * Model look, map mode: outside the land cover grid, and in cells without a class, the ground shows
- * the surroundings (scene/surroundings.ts): the region as a faint map with the open sea in the water
- * colour, or the pale base tone where the project has no wide photos. The painted ground runs out
- * into them over MODEL_SURROUND.edge of the grid's width.
+ * Model look, map mode: outside the land cover grid the ground shows the surroundings
+ * (scene/surroundings.ts): the region as a faint map with the open sea in the water colour, or the
+ * pale base tone where the project has no wide photos. The painted ground runs out into them over
+ * MODEL_SURROUND.edge of the grid's width. A cell without a class shows the surroundings as well;
+ * where the project has none it keeps the colour of the class "none".
  */
 export function Ground({
   cover,
@@ -180,7 +181,7 @@ export function Ground({
               ? `{
             vec3 around = uBase;
             ${aroundLayers}
-            float inGrid = smoothstep(0.0, ${MODEL_SURROUND.edge.toFixed(3)}, min(min(cuv.x, 1.0 - cuv.x), min(cuv.y, 1.0 - cuv.y))) * coverTexel.a;
+            float inGrid = smoothstep(0.0, ${MODEL_SURROUND.edge.toFixed(3)}, min(min(cuv.x, 1.0 - cuv.x), min(cuv.y, 1.0 - cuv.y)))${around.length ? " * coverTexel.a" : ""};
             ground = mix(around, ground, inGrid);
           }`
               : ""

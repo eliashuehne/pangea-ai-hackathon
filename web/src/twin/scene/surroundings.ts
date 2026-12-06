@@ -15,7 +15,7 @@ import { worldExtent } from "./textures";
  * continue beyond the grid (scene/Water.tsx).
  *
  * A project without such photos has no surroundings. Its ground runs out into the pale base tone
- * and its sea continues from the cells at the edge of the grid.
+ * and its sea ends at the edge of the grid, so the city stands like a model on a plate.
  *
  * Open sea is a display rule on the photo's colours, not a data layer: every pixel that looks like
  * water or holds no data, and is connected to water of the project's own land cover grid. The

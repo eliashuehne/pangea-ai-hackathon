@@ -11,7 +11,8 @@ import { bridgeEmptyLines, byteTexture, worldExtent } from "./textures";
 /**
  * Sea, port and lagoon: an opaque surface (early-Z friendly) where water cover exceeds half. In the
  * model look the surface continues beyond the land cover grid where the surroundings mark open sea
- * (scene/surroundings.ts); without surroundings it continues from the cells at the grid's edge.
+ * (scene/surroundings.ts) and ends at the grid where the project has no surroundings: the edge cells
+ * of the grid running on drew stripes to the horizon beside a harbour. The other look lets them run on.
  */
 export function Sea({ water, shadows = true, surround = NO_SURROUND }: { water: Grid; shadows?: boolean; surround?: Surround[] }) {
   const { mask, material } = useMemo(() => {
