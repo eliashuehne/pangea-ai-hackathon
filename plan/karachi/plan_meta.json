@@ -68,7 +68,7 @@
  },
  "layers": {
   "districts": 15,
-  "freed_land": 24
+  "freed_land": 75
  },
  "limits": [
   "Allocation on blocks of 5 x 5 cells; Valencia's plan allocates 100 m cells.",

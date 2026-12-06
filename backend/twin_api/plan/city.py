@@ -328,12 +328,21 @@ def features(result: dict, cells: dict[int, float], kind: str, window: list[int]
         x0, y0, wx, wy = window
         cells = {i: v for i, v in cells.items()
                  if x0 <= i % width < x0 + wx and y0 <= i // width < y0 + wy}
-    groups: dict[tuple[int, int], set[int]] = defaultdict(set)
+    # Freed land is split by the hazards of its cells, as in Valencia's plan (F-<block>-<hazard>): the twin colours
+    # the buildings of a piece only while one of its own hazards plays (layers/city).
+    bands = result.get("zone_bands", {})
+
+    def hazards_of(i: int) -> tuple[str, ...]:
+        if kind != "freed":
+            return ()
+        return tuple(sorted(name for name, band in bands.items() if num(band[i]) > 0))
+
+    groups: dict[tuple[int, int, tuple[str, ...]], set[int]] = defaultdict(set)
     for i in cells:
         y, x = divmod(i, width)
-        groups[(x // DISTRICT, y // DISTRICT)].add(i)
+        groups[(x // DISTRICT, y // DISTRICT, hazards_of(i))].add(i)
     out = []
-    for (bx, by), group in sorted(groups.items()):
+    for (bx, by, hz), group in sorted(groups.items()):
         polys = []
         for x0_, y0_, x1_, y1_ in rectangles(group, width):
             w, e = west + x0_ * px, west + x1_ * px
@@ -342,7 +351,9 @@ def features(result: dict, cells: dict[int, float], kind: str, window: list[int]
                            [round(e, 6), round(s, 6)], [round(w, 6), round(s, 6)],
                            [round(w, 6), round(n, 6)]]])
         residents = sum(cells[i] for i in group)
-        props = {"id": f"{kind}_{bx}_{by}", "cells": len(group)}
+        props = {"id": f"{kind}_{bx}_{by}" + (f"_{'+'.join(hz)}" if hz else ""), "cells": len(group)}
+        if kind == "freed":
+            props["hazards"] = list(hz)
         if kind == "district":
             props["residents_moved_in"] = round(residents)
             props["residents_after"] = round(sum(num(pop[i]) for i in group) + residents)
