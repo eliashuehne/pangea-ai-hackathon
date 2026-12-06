@@ -1,0 +1,22 @@
+/* The twin's panels use shadcn/ui and Tailwind; this file keeps only canvas and credit rules. */
+.twin canvas {
+  display: block;
+}
+
+/* Google's logo and data credits for the photoreal tiles, clear of the receipt line. */
+.twin-credits {
+  position: absolute;
+  right: 16px;
+  bottom: 34px;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 10px;
+  color: rgb(255 255 255 / 0.85);
+  text-align: right;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.7);
+}
+.twin-credits img { max-width: 125px; display: block; }
+.twin-credits a { color: inherit; }
