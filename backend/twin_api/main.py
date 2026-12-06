@@ -3,7 +3,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel
 
 from .city.models import CITY_PARTS
@@ -122,6 +122,25 @@ def get_city_photo(project_id: str, name: str, request: Request) -> Response:
     media_type = "image/png" if name.endswith(".png") else "image/jpeg"
     return Response(content=body, media_type=media_type,
                     headers={"Cache-Control": "public, max-age=86400"})
+
+
+TILE_MEDIA_TYPES = {".json": "application/json", ".pnts": "application/octet-stream",
+                    ".b3dm": "application/octet-stream", ".glb": "model/gltf-binary"}
+
+
+@app.get("/api/v1/projects/{project_id}/city/tiles/{name}/{path:path}")
+def get_city_tile(project_id: str, name: str, path: str, request: Request) -> Response:
+    """A file of a 3D Tiles tileset of the current revision, e.g. tiles/lidar/tileset.json.
+
+    The tileset uses relative URIs, so every file it references is served under the same prefix.
+    """
+    local = _source(request).city_tile_path(project_id, name, path)
+    if local is None:
+        raise HTTPException(status_code=404, detail="Unknown tileset or file")
+    suffix = "." + path.rsplit(".", 1)[-1] if "." in path else ""
+    # The same path names a new file after a new revision, so caching stays short.
+    return FileResponse(local, media_type=TILE_MEDIA_TYPES.get(suffix, "application/octet-stream"),
+                        headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/api/v1/projects/{project_id}/city/{part}")
