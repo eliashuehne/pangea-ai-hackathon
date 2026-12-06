@@ -1064,8 +1064,10 @@ def main() -> int:
         "note": "verified is false until read_sites confirms each site (requests/energy.md)",
     }
     for f in feats:
-        f["properties"] = {"id": f["properties"]["id"], "system": "energy",
-                           **{k: v for k, v in f["properties"].items() if k != "id"}}
+        rest = {k: v for k, v in f["properties"].items() if k not in ("id", "verified")}
+        # systems/README.md contract: receipt is the read_sites call id, null until checked
+        f["properties"] = {"id": f["properties"]["id"], "system": "energy", **rest,
+                           "receipt": None, "verified": False}
     OUT_GEOJSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_GEOJSON.write_text(json.dumps({"type": "FeatureCollection", "name": "valencia_energy",
                                        **header, "features": feats}, indent=1))
