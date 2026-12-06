@@ -12,6 +12,7 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { CityMeta, Grid } from "../api";
 import { smooth, twin, type Card, type CardRow } from "../core/store";
+import { shared } from "../materials";
 import { useWorld } from "../world/context";
 import { worldExtent } from "./textures";
 
@@ -293,6 +294,7 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
         uLine: { value: new THREE.Color(RIVER.line) },
         uOpacity: { value: RIVER.opacity },
         uFade: { value: 1 },
+        uNight: shared.uNight,
       },
       vertexShader: `
         attribute float aDepth0; attribute float aDepth1; attribute float aDepth2;
@@ -307,7 +309,7 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
         }`,
       fragmentShader: `
         uniform float uMin; uniform vec2 uClass; uniform vec3 uShallow; uniform vec3 uMid; uniform vec3 uDeep; uniform vec3 uEdge; uniform vec3 uLine;
-        uniform float uOpacity; uniform float uFade;
+        uniform float uOpacity; uniform float uFade; uniform float uNight;
         varying float vDepth;
         void main() {
           if (vDepth < uMin) discard;
@@ -317,7 +319,11 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
           colour = mix(colour, uLine, line * 0.9);
           float edge = 1.0 - smoothstep(1.2, 2.4, (vDepth - uMin) / w);
           colour = mix(colour, uEdge, edge);
-          gl_FragColor = vec4(colour, mix(uOpacity, 1.0, edge) * uFade);
+          // At night the surface is not lit by the scene: the day colours would glow like snow. Dark water
+          // keeps the depth classes in its brightness and the edge in the blue of the switch.
+          vec3 nightCol = mix(colour * vec3(0.07, 0.11, 0.2), uEdge * 0.55, edge);
+          colour = mix(colour, nightCol, uNight);
+          gl_FragColor = vec4(colour, mix(mix(uOpacity, 0.92, uNight), 1.0, edge) * uFade);
           #include <colorspace_fragment>
         }`,
     });

@@ -13,6 +13,7 @@ import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { getLayer, type CityMeta, type Feature, type Grid } from "../../api";
+import { shared } from "../../core/expose";
 import { smooth, twin, type Card, type CardRow } from "../../core/store";
 import { lonLatToLocal } from "../../frame";
 import { MODEL, MODEL_PLAN } from "../../look";
@@ -25,7 +26,7 @@ const POST = { radius: 9, height: 120 }; // a post seen from across the city
 const PAD = { size: 60, height: 4 };
 const RING = { inner: 85, outer: 100 }; // marks a replacement site on the ground
 const LIT = "#ffc861";
-const OUT = "#30343b";
+const OUT = "#59606b"; // matte grey without light: visible against the night ground
 const NEW_RING = MODEL ? MODEL_PLAN.outline : "#38d0c0";
 const LIT_GLOW = { night: 3.2, day: 0.35 };
 
@@ -144,6 +145,8 @@ function Scene({ project, meta, grids, time }: LayerContext) {
     [sites],
   );
   const groups = useRef<(THREE.Group | null)[]>([]);
+  // What each marker shows now, on window.twin.shared.substations for checks and recorders.
+  const states = useMemo(() => sites.map(() => ({}) as Record<string, unknown>), [sites]);
   const lit = new THREE.Color(LIT);
   const out = new THREE.Color(OUT);
 
@@ -168,7 +171,7 @@ function Scene({ project, meta, grids, time }: LayerContext) {
       m.pad.opacity = m.post.opacity = Math.min(1, k * 1.5);
       // Dark when the drawn flood stands at the point (same interpolation and limit as the flood surface).
       let dark = 0;
-      if (site.kind === "substation_today" && site.inZone && stages.length && p > 0) {
+      if (site.kind === "substation_today" && site.inZone && stages.length && p > 0 && k > 0.01) {
         const [d0, d1, d2] = site.depth;
         const d = level <= 1 ? d0 * level : level <= 2 ? d0 + (d1 - d0) * (level - 1) : d1 + (d2 - d1) * (level - 2);
         const min = stages[0].encoding.scale ?? 0.05;
@@ -177,7 +180,9 @@ function Scene({ project, meta, grids, time }: LayerContext) {
       m.post.color.copy(lit).lerp(out, dark);
       m.post.emissive.copy(lit);
       m.post.emissiveIntensity = glow * (1 - dark);
+      states[i] = { id: site.id, kind: site.kind, in_zone: site.inZone, shown: k > 0.01, dark: dark > 0 };
     });
+    shared.substations = states;
   });
 
   const onClick = (site: Site) => (e: ThreeEvent<MouseEvent>) => {
