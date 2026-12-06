@@ -1,0 +1,974 @@
+[
+ {
+  "id": "valencia.energy.constant.h_floor_existing",
+  "value": 1.944,
+  "unit": "W/(m2 K) per m2 of floor area",
+  "text": "Specific heat transfer coefficient (transmission + ventilation) of the existing stock: Mediterranean apartment block 1960-1979.",
+  "source": "TABULA/EPISCOPE tabula-calculator.xlsx (20 Jul 2016), sheet Calc.Set.Building, row ES.ME.AB.04.Gen.ReEx.001.001 (Spain, Mediterranean, apartment block 1960-1979, existing state): h_Transmission 1.264 + h_Ventilation 0.68 W/(m2 K) per m2 of reference floor area, https://www.episcope.eu/fileadmin/tabula/public/calc/tabula-calculator.xlsx",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.h_floor_new",
+  "value": 1.314,
+  "unit": "W/(m2 K) per m2 of floor area",
+  "text": "Specific heat transfer coefficient (transmission + ventilation) of new homes for the residents who move: Mediterranean apartment block from 2007.",
+  "source": "TABULA/EPISCOPE tabula-calculator.xlsx (20 Jul 2016), sheet Calc.Set.Building, row ES.ME.AB.06.Gen.ReEx.001.001 (Spain, Mediterranean, apartment block from 2007): h_Transmission 0.889 + h_Ventilation 0.425 W/(m2 K), https://www.episcope.eu/fileadmin/tabula/public/calc/tabula-calculator.xlsx",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.degree_day_method",
+  "value": 24,
+  "unit": "h per day",
+  "text": "Hours per day in the degree-day formula Q = 24 h x H x degree days.",
+  "source": "TABULA Calculation Method (Loga and Diefenbach, IWU, January 2013), Eq. (2), p. 7: Q = 0.024 kh/d x (H_tr + H_ve) x accumulated temperature difference; the cooling base temperature is the outdoor temperature above which a building needs cooling (BizEE, https://www.degreedays.net/introduction), https://www.episcope.eu/fileadmin/tabula/public/docs/report/TABULA_CommonCalculationMethod.pdf",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.seer",
+  "value": 4.6,
+  "unit": "-",
+  "text": "Seasonal energy efficiency ratio of the air conditioners (EU legal minimum).",
+  "source": "Commission Regulation (EU) No 206/2012, Annex I point 2(c), Table 6: minimum SEER 4.60 from 1 Jan 2014 for air conditioners under 6 kW with refrigerant GWP > 150, https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32012R0206",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.eer_full_load",
+  "value": 3.3,
+  "unit": "-",
+  "text": "Energy efficiency ratio of a split air conditioner at full load and 35 C outdoor, used for the peak hour.",
+  "source": "Viegand Maagoe and ARMINES for the European Commission, Review of Regulation 206/2012 and 626/2011, Task 4 report (May 2018), section 4.1.1.5, p. 19: EER 3.3 for a 7.1 kW split unit at T1 (35 C outdoor); 3.5 for a 3.5 kW unit. The lower value is used, https://www.energimyndigheten.se/globalassets/energieffektivisering_/jag-ar-saljare-eller-tillverkare/dokument/produkter-med-krav/luftkonditionering-och-luftluftvarmepumpar/task-4---technologies.pdf",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.t_design",
+  "value": 46.8,
+  "unit": "C",
+  "text": "Design outdoor temperature for the peak hour: the highest temperature on record at Valencia airport.",
+  "source": "AEMET, Avance climatologico agosto 2023: 46.8 C at Valencia airport on 10 August 2023, https://www.aemet.es/es/noticias/2023/09/avance_agosto_2023",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.roof_usable",
+  "value": 0.4,
+  "unit": "m2 of suitable roof per m2 of ground-floor area",
+  "text": "Solar-architecturally suitable roof area per m2 of building footprint.",
+  "source": "IEA-PVPS T7-4:2002, Potential for Building Integrated Photovoltaics, Table 2, p. 6: utilisation factor 0.4 of the ground-floor area for roofs, https://iea-pvps.org/wp-content/uploads/2020/01/rep7_04.pdf",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.module_kwp_per_m2",
+  "value": 0.233,
+  "unit": "kWp per m2 of module",
+  "text": "Power of a commercial crystalline-silicon module per m2 (23.3 % efficiency at 1 kW/m2).",
+  "source": "Fraunhofer ISE, Photovoltaics Report (updated 1 Dec 2026), slide 'Current Efficiencies and Power of Commercial PV Modules', p. 33: weighted average efficiency 23.3 %, https://www.ise.fraunhofer.de/content/dam/ise/de/documents/publications/studies/Photovoltaics-Report.pdf",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.module_to_roof",
+  "value": 0.7,
+  "unit": "m2 of module per m2 of suitable roof",
+  "text": "Module area per m2 of suitable flat roof (rows need spacing).",
+  "source": "Gagnon et al. 2016, Rooftop Solar Photovoltaic Technical Potential in the United States, NREL/TP-6A20-65298, Table 1, p. 13: ratio of module area to roof area 0.70 for flat roofs, https://docs.nlr.gov/docs/fy16osti/65298.pdf",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.pv_rooftop_factor",
+  "value": 0.956,
+  "unit": "-",
+  "text": "Rooftop yield relative to the Global Solar Atlas PVOUT (12.9 % instead of 8.9 % losses).",
+  "source": "Global Solar Atlas 2.0 Technical Report (Solargis for World Bank/ESMAP, 2019), Tables 1.1 and 3.5, p. 30: PVOUT is a free-standing system with 8.9 % losses; the small residential rooftop variant has 12.9 %; factor = (1 - 0.129) / (1 - 0.089), http://documents1.worldbank.org/curated/en/529431592893043403/txt/Global-Solar-Atlas-2-0-Technical-Report.txt",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.wind_setback",
+  "value": 500,
+  "unit": "m",
+  "text": "Minimum distance from a wind turbine to housing (lower end of the range used in Spain).",
+  "source": "McKenna et al. 2022, Renewable Energy 182, 659-684, Table 3, p. 664: minimum setback to settlements in Spain 500-1,000 m, https://repository.tudelft.nl/file/File_1d7b71e7-d964-457e-9a93-f7cab595a0fe",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.wind_setback_upper",
+  "value": 1000,
+  "unit": "m",
+  "text": "Upper end of the setback range used in Spain.",
+  "source": "McKenna et al. 2022, Table 3, p. 664 (as wind_setback)",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.wind_viable_speed",
+  "value": 6.5,
+  "unit": "m/s at 80 m",
+  "text": "Annual mean wind speed generally considered suitable for a wind plant.",
+  "source": "US DOE WINDExchange, Maps and Data: 'At 80-meter heights, areas with annual average wind speeds around 6.5 meters per second or greater are generally considered to have a resource suitable for wind energy plant development', https://www.energy.gov/cmei/systems/windexchange/maps-and-data",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.storage_hours",
+  "value": 4,
+  "unit": "h",
+  "text": "Battery duration that counts as peaking capacity.",
+  "source": "Denholm et al. 2019, The Potential for Battery Energy Storage to Provide Peaking Capacity in the United States, NREL/TP-6A20-74184, p. 1: storage for peaking capacity mostly has 4 hours, https://docs.nlr.gov/docs/fy19osti/74184.pdf",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.constant.battery_rte",
+  "value": 0.85,
+  "unit": "-",
+  "text": "Round-trip efficiency of a utility Li-ion battery.",
+  "source": "NREL/NLR Annual Technology Baseline 2025, Utility-Scale Battery Storage: round-trip efficiency 85 %, https://atb.nlr.gov/electricity/2025/utility-scale_battery_storage",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "external constant",
+  "note": "used by scripts/systems/energy.py"
+ },
+ {
+  "id": "valencia.energy.cooling_degree_days.floor_weighted",
+  "value": 1809.82,
+  "unit": "K d per year",
+  "text": "Cooling degree days (base 18 C, SSP5-8.5, 2041-2060), weighted by the heat transfer coefficient of each cell after the plan.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "sum(H_i * CDD_i) / sum(H_i), H_i = h_floor_existing * floor_kept_i + h_floor_new * floor_new_i",
+  "note": "layers.json (e4ed8844b6adfe00): scenario SSP5-8.5, years 2041-2060, worst case '90th percentile of the climate models', grain 27800 m; the export carries one band and does not say which model percentile it holds (see requests/energy.md)"
+ },
+ {
+  "id": "valencia.energy.cooling_degree_days.max_cell",
+  "value": 1816.4,
+  "unit": "K d per year",
+  "text": "Highest cooling degree days of any cell in the municipality.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "max over cells",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.storey_height.measured",
+  "value": 3.21,
+  "unit": "m per storey",
+  "text": "Storey height measured in the data: GHSL building height against Overture num_floors.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "e54371a0c1e50938",
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388"
+  ],
+  "formula": "sum(built_i * height_i) / sum(built_i * mean_floors_i) over cells where >= 80% of the Overture footprint has num_floors",
+  "note": "3383 cells; median of the per-cell ratio 2.99 m"
+ },
+ {
+  "id": "valencia.energy.floor_area.today",
+  "value": 89754366,
+  "unit": "m2",
+  "text": "Floor area today: GHSL built surface x max(1, building height / storey height).",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938",
+   "1c93ea29099c3ea4"
+  ],
+  "formula": "sum(built_i * max(1, height_i / storey_m))",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.floor_area.per_resident_today",
+  "value": 104.363,
+  "unit": "m2 per resident",
+  "text": "Today's floor area per resident (all uses).",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938",
+   "9924905561477caa"
+  ],
+  "formula": "floor_area_today / 860025",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.residents.moved_in_plan",
+  "value": 170322,
+  "unit": "residents",
+  "text": "Residents who move into the housing districts (plan).",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "formula": "sum of residents_moved_in over plan/districts.geojson",
+  "note": "plan read: valencia_housing_v0"
+ },
+ {
+  "id": "valencia.energy.floor_area.kept",
+  "value": 68673044,
+  "unit": "m2",
+  "text": "Floor area of the stock that stays (outside cleared land).",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "sum(floor_i * (1 - cleared share_i))",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.floor_area.new",
+  "value": 17775231,
+  "unit": "m2",
+  "text": "New floor area for the residents who move.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "residents_moved_in * floor_area_per_resident",
+  "note": "new homes go up, not out"
+ },
+ {
+  "id": "valencia.energy.floor_area.after_plan",
+  "value": 86448276,
+  "unit": "m2",
+  "text": "Cooled floor area after the plan (all of it cooled).",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "floor_area_kept + floor_area_new",
+  "note": "design case: every m2 is cooled"
+ },
+ {
+  "id": "valencia.energy.heat_transfer.kept_stock",
+  "value": 133.5,
+  "unit": "MW/K",
+  "text": "Heat transfer coefficient of the stock that stays.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "h_floor_existing * floor_area_kept",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.heat_transfer.new_floor_area",
+  "value": 23.357,
+  "unit": "MW/K",
+  "text": "Heat transfer coefficient of the new floor area.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "h_floor_new * floor_area_new",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.heat_transfer.city",
+  "value": 156.857,
+  "unit": "MW/K",
+  "text": "Heat transfer coefficient of the whole cooled floor area after the plan.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "heat_transfer_kept + heat_transfer_new",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.cooling_thermal.annual",
+  "value": 6813191,
+  "unit": "MWh per year",
+  "text": "Cooling need (heat removed) per year.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "e54371a0c1e50938"
+  ],
+  "formula": "24 h * cdd_design * heat_transfer_city",
+  "note": "degree-day method (TABULA Eq. 2)"
+ },
+ {
+  "id": "valencia.energy.cooling_electricity.annual",
+  "value": 1481128,
+  "unit": "MWh per year",
+  "text": "Electricity for cooling per year, after the plan, 2041-2060 worst case.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "e54371a0c1e50938"
+  ],
+  "formula": "cooling_thermal / SEER",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.cooling_electricity.annual_today_stock",
+  "value": 1648410,
+  "unit": "MWh per year",
+  "text": "Same, for today's stock without the plan (comparison).",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "e54371a0c1e50938"
+  ],
+  "formula": "24 h * CDD (weighted by today's floor area) * h_floor_existing * floor_area_today / SEER",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.cooling_electricity.change_vs_today_stock",
+  "value": -10.1,
+  "unit": "%",
+  "text": "Change of the yearly cooling electricity from today's stock to the city after the plan.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "e54371a0c1e50938"
+  ],
+  "formula": "(cooling_electric_mwh_a / cooling_electric_today_stock_mwh_a - 1) * 100",
+  "note": "new homes for the residents who move are built to the 2007 standard"
+ },
+ {
+  "id": "valencia.energy.cooling_thermal.peak",
+  "value": 4517.5,
+  "unit": "MW",
+  "text": "Cooling load in the peak hour.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "heat_transfer_city * (t_design - 18 C)",
+  "note": "same balance-point model as the CDD: load = H x (T_out - T_base)"
+ },
+ {
+  "id": "valencia.energy.cooling_electricity.peak",
+  "value": 1368.9,
+  "unit": "MW",
+  "text": "Electric cooling load in the peak hour.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "cooling_peak_thermal / EER_full_load",
+  "note": "every m2 cooled at once (no diversity)"
+ },
+ {
+  "id": "valencia.energy.roof_area.outside_zones",
+  "value": 11901067,
+  "unit": "m2",
+  "text": "Roof (building footprint) of the stock outside the zones.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "formula": "sum(built_i) over kept cells outside the counted zones",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.roof_area.overture_total",
+  "value": 16360291,
+  "unit": "m2",
+  "text": "Cross-check: footprint of all Overture buildings in the municipality.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "1c93ea29099c3ea4"
+  ],
+  "formula": "sum of polygon areas",
+  "note": "GHSL built surface of all cells: 18329360 m2"
+ },
+ {
+  "id": "valencia.energy.rooftop_pv.kwp_per_m2",
+  "value": 0.1631,
+  "unit": "kWp per m2 of suitable roof",
+  "text": "Installable PV power per m2 of suitable flat roof.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [],
+  "formula": "module_kwp_per_m2 * module_to_roof",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.rooftop_pv.capacity",
+  "value": 776.43,
+  "unit": "MWp",
+  "text": "Rooftop PV capacity.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "formula": "roof_area_outside_zones * roof_usable * pv_kwp_per_m2 / 1000",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.rooftop_pv.specific_yield",
+  "value": 4.5188,
+  "unit": "kWh per kWp per day",
+  "text": "Solar yield, capacity-weighted.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "sum(kwp_i * pvout_i) / sum(kwp_i)",
+  "note": "Global Solar Atlas PVOUT"
+ },
+ {
+  "id": "valencia.energy.rooftop_pv.annual_output",
+  "value": 1224252,
+  "unit": "MWh per year",
+  "text": "Rooftop PV output per year.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "sum(kwp_i * pvout_i * 365 * pv_rooftop_factor) / 1000",
+  "note": "= pv_capacity * pvout_weighted * 365 * pv_rooftop_factor"
+ },
+ {
+  "id": "valencia.energy.rooftop_pv.annual_output_districts",
+  "value": 1186854,
+  "unit": "MWh per year",
+  "text": "Rooftop PV output on the housing districts only.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "as pv_mwh_a, district features only",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.rooftop_pv.sites_districts",
+  "value": 128,
+  "unit": "features",
+  "text": "Rooftop_pv features on housing districts.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "formula": "count",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.rooftop_pv.sites_other_stock",
+  "value": 71,
+  "unit": "features",
+  "text": "Rooftop_pv features on other stock outside the zones (10 x 10-cell blocks).",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "formula": "count",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.wind.cells_in_municipality",
+  "value": 19219,
+  "unit": "cells",
+  "text": "Wind exclusion step: in municipality.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "cells left after this and every earlier step",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.wind.cells_outside_counted_zones",
+  "value": 7154,
+  "unit": "cells",
+  "text": "Wind exclusion step: outside counted zones.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "cells left after this and every earlier step",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.wind.cells_no_green_land_cover",
+  "value": 1661,
+  "unit": "cells",
+  "text": "Wind exclusion step: no green land cover.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "cells left after this and every earlier step",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.wind.cells_outside_protected_areas",
+  "value": 1661,
+  "unit": "cells",
+  "text": "Wind exclusion step: outside protected areas.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "856950611c608c50"
+  ],
+  "formula": "cells left after this and every earlier step",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.wind.cells_at_least_500_m_from_housing",
+  "value": 1,
+  "unit": "cells",
+  "text": "Wind exclusion step: at least 500 m from housing.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "856950611c608c50"
+  ],
+  "formula": "cells left after this and every earlier step",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.wind.power_density_max",
+  "value": 243.1,
+  "unit": "W/m2",
+  "text": "Highest wind power density at 100 m in the municipality.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "max over cells",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.wind.speed_max",
+  "value": 5.39,
+  "unit": "m/s",
+  "text": "Highest mean wind speed at 100 m in the municipality.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9c59901d217b616d"
+  ],
+  "formula": "max over cells",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.wind.energy_share_of_viable_speed",
+  "value": 56.9,
+  "unit": "%",
+  "text": "Kinetic energy flux at the best cell relative to a site with the wind speed that counts as suitable.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9c59901d217b616d"
+  ],
+  "formula": "(wind_speed_max / wind_viable_speed)^3 * 100",
+  "note": "power scales with v^3; the threshold is for 80 m, the data are for 100 m, where wind is stronger, so the comparison favours wind"
+ },
+ {
+  "id": "valencia.energy.wind.cells_at_least_upper_setback",
+  "value": 0,
+  "unit": "cells",
+  "text": "Wind cells left with the upper setback of 1000 m from housing.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "856950611c608c50"
+  ],
+  "formula": "as the last wind step, with wind_setback_upper",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.substations.points",
+  "value": 18,
+  "unit": "points",
+  "text": "Substation points in the export.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "ba6184d9d4c60671"
+  ],
+  "formula": "count",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.substations.sites",
+  "value": 16,
+  "unit": "sites",
+  "text": "Substation sites after merging points < 50 m apart.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "ba6184d9d4c60671"
+  ],
+  "formula": "count",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.substations.sites_in_zone",
+  "value": 6,
+  "unit": "sites",
+  "text": "Substation sites in a counted zone (100 m cell share > 0).",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "ba6184d9d4c60671",
+   "6b9539797ece4388"
+  ],
+  "formula": "count of sites with zone share > 0",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.substations.points_in_zone",
+  "value": 7,
+  "unit": "points",
+  "text": "Substation points in a counted zone.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "ba6184d9d4c60671",
+   "6b9539797ece4388"
+  ],
+  "formula": "count",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.substations.new_sites",
+  "value": 5,
+  "unit": "sites",
+  "text": "New substation sites outside every counted zone.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "ba6184d9d4c60671",
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "b208de52e1b9ee72",
+   "856950611c608c50"
+  ],
+  "formula": "nearest eligible cell to the load centre of the area the old site serves",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.power_lines.count",
+  "value": 117,
+  "unit": "lines",
+  "text": "Power lines in the export.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445"
+  ],
+  "formula": "count",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.power_lines.count_in_zone",
+  "value": 80,
+  "unit": "lines",
+  "text": "Power lines with any length in a counted zone.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445",
+   "6b9539797ece4388"
+  ],
+  "formula": "sampled every 10 m against the 100 m zone grid",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.power_lines.length_export",
+  "value": 158.2,
+  "unit": "km",
+  "text": "Length of all power lines in the export.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445"
+  ],
+  "formula": "sum of segment lengths",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.power_lines.length_in_city",
+  "value": 62.2,
+  "unit": "km",
+  "text": "Length of the power lines inside the municipality.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445",
+   "6b9539797ece4388"
+  ],
+  "formula": "sum of segment lengths on cells inside the boundary",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.power_lines.length_in_zone",
+  "value": 38.67,
+  "unit": "km",
+  "text": "Power line length in a counted zone.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445",
+   "6b9539797ece4388"
+  ],
+  "formula": "sum",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.power_lines.length_in_flood_river",
+  "value": 36.19,
+  "unit": "km",
+  "text": "Power line length in the flood_river zone.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445",
+   "6b9539797ece4388"
+  ],
+  "formula": "sum",
+  "note": "a sample in several zones counts in each"
+ },
+ {
+  "id": "valencia.energy.power_lines.length_in_flood_coast",
+  "value": 21.96,
+  "unit": "km",
+  "text": "Power line length in the flood_coast zone.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445",
+   "6b9539797ece4388"
+  ],
+  "formula": "sum",
+  "note": "a sample in several zones counts in each"
+ },
+ {
+  "id": "valencia.energy.power_lines.length_in_wildfire",
+  "value": 24.15,
+  "unit": "km",
+  "text": "Power line length in the wildfire zone.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445",
+   "6b9539797ece4388"
+  ],
+  "formula": "sum",
+  "note": "a sample in several zones counts in each"
+ },
+ {
+  "id": "valencia.energy.power_lines.length_in_liquefaction",
+  "value": 0.0,
+  "unit": "km",
+  "text": "Power line length in the liquefaction zone.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445",
+   "6b9539797ece4388"
+  ],
+  "formula": "sum",
+  "note": "a sample in several zones counts in each"
+ },
+ {
+  "id": "valencia.energy.power_lines.length_in_landslide",
+  "value": 0.0,
+  "unit": "km",
+  "text": "Power line length in the landslide zone.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "9da4aea3e52ec445",
+   "6b9539797ece4388"
+  ],
+  "formula": "sum",
+  "note": "a sample in several zones counts in each"
+ },
+ {
+  "id": "valencia.energy.power_plants.count_in_city",
+  "value": 0,
+  "unit": "plants",
+  "text": "Power plants in the municipality (WRI database).",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "030fadcaf1cfd1f3"
+  ],
+  "formula": "count",
+  "note": "the toolkit warns that 0 does not mean no plants: the WRI database misses small and new plants"
+ },
+ {
+  "id": "valencia.energy.balance.pv_share_of_cooling_energy",
+  "value": 82.7,
+  "unit": "%",
+  "text": "Rooftop PV output as share of the yearly cooling electricity.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "e54371a0c1e50938"
+  ],
+  "formula": "pv_mwh_a / cooling_electric_mwh_a * 100",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.balance.pv_capacity_share_of_peak",
+  "value": 56.7,
+  "unit": "%",
+  "text": "Rooftop PV capacity as share of the peak electric cooling load.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6",
+   "e54371a0c1e50938"
+  ],
+  "formula": "pv_capacity_mwp / cooling_peak_electric_mw * 100",
+  "note": "capacity at standard test conditions; real output in the peak hour is lower"
+ },
+ {
+  "id": "valencia.energy.storage.power",
+  "value": 1368.9,
+  "unit": "MW",
+  "text": "Battery power: carries the full peak after sunset.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "cooling_peak_electric_mw",
+  "note": "PV gives nothing after sunset"
+ },
+ {
+  "id": "valencia.energy.storage.energy",
+  "value": 5476,
+  "unit": "MWh",
+  "text": "Battery energy.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "storage_power_mw * storage_hours",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.storage.charge_energy",
+  "value": 6442,
+  "unit": "MWh",
+  "text": "PV energy needed to fill the battery once.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "e54371a0c1e50938"
+  ],
+  "formula": "storage_energy_mwh / battery_rte",
+  "note": ""
+ },
+ {
+  "id": "valencia.energy.rooftop_pv.mean_day_output",
+  "value": 3354,
+  "unit": "MWh per day",
+  "text": "Rooftop PV output on an average day.",
+  "source": "scripts/systems/energy.py",
+  "data_version": "2026-12-02b",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "formula": "pv_mwh_a / 365",
+  "note": "a summer day yields more than the average"
+ }
+]

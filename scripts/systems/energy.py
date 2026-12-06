@@ -31,7 +31,7 @@ Method (each constant is in CONST below with its source):
    (housing districts and other stock): footprint x usable share x kWp per m2
    x solar_pvout x 365. Wind: cells outside every counted zone, with no green
    land cover, outside protected areas and at least the setback away from any
-   housing cell; the resource is compared with the lowest IEC turbine class.
+   housing cell; the resource is compared with the speed that counts as suitable.
 3. Grid. Substations and power lines are tested against the counted zones of
    the 100 m grid (any zone share > 0 counts, as in the housing plan).
    Substations in a zone move to the nearest eligible safe cell to the load
@@ -97,6 +97,7 @@ OUT_MD = ROOT / "systems/energy.md"
 OUT_REQ = ROOT / "requests/energy.md"
 
 POPULATION = 860025  # check_city 9924905561477caa
+T_BASE = 18.0        # base temperature of the cooling_degree_days layer (layers.json, TIFF metadata)
 GREEN = ("tree cover", "shrubland", "grassland", "cropland", "wetland", "mangroves",
          "moss and lichen")
 BLOCK = 10           # cells per block side for the other-stock aggregates (as build_plan)
@@ -110,56 +111,120 @@ M_PER_DEG_LON_EQ = 111320.0
 
 # External constants. Every value carries its source; data-derived values are
 # computed below and are not listed here.
+TABULA_XLSX = "https://www.episcope.eu/fileadmin/tabula/public/calc/tabula-calculator.xlsx"
 CONST = {
-    "h_floor": {
-        "value": None, "unit": "W/(m2 K) of conditioned floor area",
-        "what": "specific heat transfer coefficient (transmission + ventilation)",
-        "source": None,
+    "h_floor_existing": {
+        "value": round(1.2637771452811433 + 0.68, 3), "unit": "W/(m2 K) per m2 of floor area",
+        "what": ("specific heat transfer coefficient (transmission + ventilation) of the existing stock: "
+                 "Mediterranean apartment block 1960-1979"),
+        "source": ("TABULA/EPISCOPE tabula-calculator.xlsx (20 Jul 2016), sheet Calc.Set.Building, row "
+                   "ES.ME.AB.04.Gen.ReEx.001.001 (Spain, Mediterranean, apartment block 1960-1979, existing "
+                   "state): h_Transmission 1.264 + h_Ventilation 0.68 W/(m2 K) per m2 of reference floor "
+                   "area, " + TABULA_XLSX),
+    },
+    "h_floor_new": {
+        "value": round(0.8890892331339777 + 0.425, 3), "unit": "W/(m2 K) per m2 of floor area",
+        "what": ("specific heat transfer coefficient (transmission + ventilation) of new homes for the "
+                 "residents who move: Mediterranean apartment block from 2007"),
+        "source": ("TABULA/EPISCOPE tabula-calculator.xlsx (20 Jul 2016), sheet Calc.Set.Building, row "
+                   "ES.ME.AB.06.Gen.ReEx.001.001 (Spain, Mediterranean, apartment block from 2007): "
+                   "h_Transmission 0.889 + h_Ventilation 0.425 W/(m2 K), " + TABULA_XLSX),
+    },
+    "degree_day_method": {
+        "value": 24, "unit": "h per day",
+        "what": "hours per day in the degree-day formula Q = 24 h x H x degree days",
+        "source": ("TABULA Calculation Method (Loga and Diefenbach, IWU, January 2013), Eq. (2), p. 7: "
+                   "Q = 0.024 kh/d x (H_tr + H_ve) x accumulated temperature difference; the cooling base "
+                   "temperature is the outdoor temperature above which a building needs cooling (BizEE, "
+                   "https://www.degreedays.net/introduction), "
+                   "https://www.episcope.eu/fileadmin/tabula/public/docs/report/TABULA_CommonCalculationMethod.pdf"),
     },
     "seer": {
-        "value": None, "unit": "-",
-        "what": "seasonal energy efficiency ratio of the air conditioners",
-        "source": None,
+        "value": 4.60, "unit": "-",
+        "what": "seasonal energy efficiency ratio of the air conditioners (EU legal minimum)",
+        "source": ("Commission Regulation (EU) No 206/2012, Annex I point 2(c), Table 6: minimum SEER "
+                   "4.60 from 1 Jan 2014 for air conditioners under 6 kW with refrigerant GWP > 150, "
+                   "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32012R0206"),
     },
     "eer_full_load": {
-        "value": None, "unit": "-",
-        "what": "energy efficiency ratio at full load, used for the peak hour",
-        "source": None,
+        "value": 3.3, "unit": "-",
+        "what": "energy efficiency ratio of a split air conditioner at full load and 35 C outdoor, used for the peak hour",
+        "source": ("Viegand Maagoe and ARMINES for the European Commission, Review of Regulation 206/2012 "
+                   "and 626/2011, Task 4 report (May 2018), section 4.1.1.5, p. 19: EER 3.3 for a 7.1 kW "
+                   "split unit at T1 (35 C outdoor); 3.5 for a 3.5 kW unit. The lower value is used, "
+                   "https://www.energimyndigheten.se/globalassets/energieffektivisering_/jag-ar-saljare-eller-"
+                   "tillverkare/dokument/produkter-med-krav/luftkonditionering-och-luftluftvarmepumpar/"
+                   "task-4---technologies.pdf"),
     },
     "t_design": {
-        "value": None, "unit": "C",
-        "what": "design outdoor temperature for the peak hour",
-        "source": None,
+        "value": 46.8, "unit": "C",
+        "what": "design outdoor temperature for the peak hour: the highest temperature on record at Valencia airport",
+        "source": ("AEMET, Avance climatologico agosto 2023: 46.8 C at Valencia airport on 10 August 2023, "
+                   "https://www.aemet.es/es/noticias/2023/09/avance_agosto_2023"),
     },
     "roof_usable": {
-        "value": None, "unit": "share of building footprint",
-        "what": "roof area usable for PV",
-        "source": None,
+        "value": 0.4, "unit": "m2 of suitable roof per m2 of ground-floor area",
+        "what": "solar-architecturally suitable roof area per m2 of building footprint",
+        "source": ("IEA-PVPS T7-4:2002, Potential for Building Integrated Photovoltaics, Table 2, p. 6: "
+                   "utilisation factor 0.4 of the ground-floor area for roofs, "
+                   "https://iea-pvps.org/wp-content/uploads/2020/01/rep7_04.pdf"),
     },
-    "kwp_per_m2": {
-        "value": None, "unit": "kWp per m2 of usable roof",
-        "what": "installable PV power per m2",
-        "source": None,
+    "module_kwp_per_m2": {
+        "value": 0.233, "unit": "kWp per m2 of module",
+        "what": "power of a commercial crystalline-silicon module per m2 (23.3 % efficiency at 1 kW/m2)",
+        "source": ("Fraunhofer ISE, Photovoltaics Report (updated 1 Dec 2026), slide 'Current Efficiencies "
+                   "and Power of Commercial PV Modules', p. 33: weighted average efficiency 23.3 %, "
+                   "https://www.ise.fraunhofer.de/content/dam/ise/de/documents/publications/studies/"
+                   "Photovoltaics-Report.pdf"),
+    },
+    "module_to_roof": {
+        "value": 0.70, "unit": "m2 of module per m2 of suitable roof",
+        "what": "module area per m2 of suitable flat roof (rows need spacing)",
+        "source": ("Gagnon et al. 2016, Rooftop Solar Photovoltaic Technical Potential in the United States, "
+                   "NREL/TP-6A20-65298, Table 1, p. 13: ratio of module area to roof area 0.70 for flat "
+                   "roofs, https://docs.nlr.gov/docs/fy16osti/65298.pdf"),
+    },
+    "pv_rooftop_factor": {
+        "value": round((1 - 0.129) / (1 - 0.089), 3), "unit": "-",
+        "what": "rooftop yield relative to the Global Solar Atlas PVOUT (12.9 % instead of 8.9 % losses)",
+        "source": ("Global Solar Atlas 2.0 Technical Report (Solargis for World Bank/ESMAP, 2019), Tables 1.1 "
+                   "and 3.5, p. 30: PVOUT is a free-standing system with 8.9 % losses; the small residential "
+                   "rooftop variant has 12.9 %; factor = (1 - 0.129) / (1 - 0.089), "
+                   "http://documents1.worldbank.org/curated/en/529431592893043403/txt/"
+                   "Global-Solar-Atlas-2-0-Technical-Report.txt"),
     },
     "wind_setback": {
-        "value": None, "unit": "m",
-        "what": "minimum distance from a wind turbine to housing",
-        "source": None,
+        "value": 500, "unit": "m",
+        "what": "minimum distance from a wind turbine to housing (lower end of the range used in Spain)",
+        "source": ("McKenna et al. 2022, Renewable Energy 182, 659-684, Table 3, p. 664: minimum setback "
+                   "to settlements in Spain 500-1,000 m, "
+                   "https://repository.tudelft.nl/file/File_1d7b71e7-d964-457e-9a93-f7cab595a0fe"),
     },
-    "iec_class3_vave": {
-        "value": None, "unit": "m/s",
-        "what": "annual mean wind speed at hub height of the lowest IEC 61400-1 class (III)",
-        "source": None,
+    "wind_setback_upper": {
+        "value": 1000, "unit": "m",
+        "what": "upper end of the setback range used in Spain",
+        "source": "McKenna et al. 2022, Table 3, p. 664 (as wind_setback)",
+    },
+    "wind_viable_speed": {
+        "value": 6.5, "unit": "m/s at 80 m",
+        "what": "annual mean wind speed generally considered suitable for a wind plant",
+        "source": ("US DOE WINDExchange, Maps and Data: 'At 80-meter heights, areas with annual average "
+                   "wind speeds around 6.5 meters per second or greater are generally considered to have "
+                   "a resource suitable for wind energy plant development', "
+                   "https://www.energy.gov/cmei/systems/windexchange/maps-and-data"),
     },
     "storage_hours": {
-        "value": None, "unit": "h",
-        "what": "battery duration for peaking capacity",
-        "source": None,
+        "value": 4, "unit": "h",
+        "what": "battery duration that counts as peaking capacity",
+        "source": ("Denholm et al. 2019, The Potential for Battery Energy Storage to Provide Peaking Capacity "
+                   "in the United States, NREL/TP-6A20-74184, p. 1: storage for peaking capacity mostly has "
+                   "4 hours, https://docs.nlr.gov/docs/fy19osti/74184.pdf"),
     },
     "battery_rte": {
-        "value": None, "unit": "-",
-        "what": "round-trip efficiency of a Li-ion battery",
-        "source": None,
+        "value": 0.85, "unit": "-",
+        "what": "round-trip efficiency of a utility Li-ion battery",
+        "source": ("NREL/NLR Annual Technology Baseline 2025, Utility-Scale Battery Storage: round-trip "
+                   "efficiency 85 %, https://atb.nlr.gov/electricity/2025/utility-scale_battery_storage"),
     },
 }
 
@@ -176,9 +241,13 @@ NUMBER_IDS = {
     "floor_area_new_m2": "floor_area.new",
     "floor_area_after_m2": "floor_area.after_plan",
     "heat_transfer_city_mw_per_k": "heat_transfer.city",
+    "heat_transfer_kept_mw_per_k": "heat_transfer.kept_stock",
+    "heat_transfer_new_mw_per_k": "heat_transfer.new_floor_area",
+    "pv_kwp_per_m2": "rooftop_pv.kwp_per_m2",
     "cooling_thermal_mwh_a": "cooling_thermal.annual",
     "cooling_electric_mwh_a": "cooling_electricity.annual",
     "cooling_electric_today_stock_mwh_a": "cooling_electricity.annual_today_stock",
+    "cooling_change_vs_today_pct": "cooling_electricity.change_vs_today_stock",
     "cooling_peak_thermal_mw": "cooling_thermal.peak",
     "cooling_peak_electric_mw": "cooling_electricity.peak",
     "roof_area_outside_zones_m2": "roof_area.outside_zones",
@@ -192,7 +261,7 @@ NUMBER_IDS = {
     "pv_mean_day_mwh": "rooftop_pv.mean_day_output",
     "wind_power_max_w_m2": "wind.power_density_max",
     "wind_speed_max_m_s": "wind.speed_max",
-    "wind_energy_vs_iec3": "wind.energy_share_of_iec_class3",
+    "wind_energy_vs_viable": "wind.energy_share_of_viable_speed",
     "substation_points": "substations.points",
     "substation_sites": "substations.sites",
     "substation_sites_in_zone": "substations.sites_in_zone",
@@ -460,26 +529,29 @@ def main() -> int:
     F_after = sum(floor_after)
     F_kept = sum(floor_kept)
     F_new = sum(floor_new.values())
-    cdd_w = sum(floor_after[i] * num(cdd[i]) for i in range(g.n)) / F_after
-    H_city = C["h_floor"] * F_after                                  # W/K
+    h_cell = [C["h_floor_existing"] * floor_kept[i] + C["h_floor_new"] * floor_new.get(i, 0.0)
+              for i in range(g.n)]                                   # W/K per cell
+    H_kept = C["h_floor_existing"] * F_kept
+    H_new = C["h_floor_new"] * F_new
+    H_city = sum(h_cell)                                             # W/K
+    cdd_w = sum(h_cell[i] * num(cdd[i]) for i in range(g.n)) / H_city
     e_th_mwh = 24 * cdd_w * H_city / 1e6                             # Wh -> MWh
     e_el_mwh = e_th_mwh / C["seer"]
-    dT = C["t_design"] - 18.0
+    dT = C["t_design"] - T_BASE
     p_th_mw = H_city * dT / 1e6
     p_el_mw = p_th_mw / C["eer_full_load"]
-    cell_e_el = [24 * num(cdd[i]) * C["h_floor"] * floor_after[i] / C["seer"] / 1e6
-                 for i in range(g.n)]                                # MWh/a
-    cell_p_el = [C["h_floor"] * floor_after[i] * dT / C["eer_full_load"] / 1e6
-                 for i in range(g.n)]                                # MW
+    cell_e_el = [24 * num(cdd[i]) * h_cell[i] / C["seer"] / 1e6 for i in range(g.n)]   # MWh/a
+    cell_p_el = [h_cell[i] * dT / C["eer_full_load"] / 1e6 for i in range(g.n)]        # MW
     # for comparison: today's stock in the same climate
     cdd_today_w = sum(floor[i] * num(cdd[i]) for i in range(g.n)) / floor_today
-    e_el_today_mwh = 24 * cdd_today_w * C["h_floor"] * floor_today / C["seer"] / 1e6
+    e_el_today_mwh = 24 * cdd_today_w * C["h_floor_existing"] * floor_today / C["seer"] / 1e6
 
     # ---------------- rooftop PV ----------------
     roof = [num(built[i]) * safe_roof[i] for i in range(g.n)]
     usable = [roof[i] * C["roof_usable"] for i in range(g.n)]
-    kwp = [usable[i] * C["kwp_per_m2"] for i in range(g.n)]
-    pv_mwh = [kwp[i] * num(pvout[i]) * 365 / 1000 for i in range(g.n)]
+    kwp_per_m2 = C["module_kwp_per_m2"] * C["module_to_roof"]
+    kwp = [usable[i] * kwp_per_m2 for i in range(g.n)]
+    pv_mwh = [kwp[i] * num(pvout[i]) * 365 * C["pv_rooftop_factor"] / 1000 for i in range(g.n)]
     roof_total = sum(roof)
     kwp_total = sum(kwp)
     pv_total_mwh = sum(pv_mwh)
@@ -508,6 +580,7 @@ def main() -> int:
             new_part = floor_new.get(i, 0.0) * (s / sum(shares.values())) if key[0] == "D" else 0.0
             kept_part = floor_kept[i] * w
             fl = kept_part + new_part
+            hh = C["h_floor_existing"] * kept_part + C["h_floor_new"] * new_part
             if roof[i] * w <= 0 and fl <= 0:
                 continue
             b = bucket(key, "district" if key[0] == "D" else "block")
@@ -516,8 +589,8 @@ def main() -> int:
             b["kwp"] += kwp[i] * w
             b["pv"] += pv_mwh[i] * w
             b["floor"] += fl
-            b["e"] += 24 * num(cdd[i]) * C["h_floor"] * fl / C["seer"] / 1e6
-            b["p"] += C["h_floor"] * fl * dT / C["eer_full_load"] / 1e6
+            b["e"] += 24 * num(cdd[i]) * hh / C["seer"] / 1e6
+            b["p"] += hh * dT / C["eer_full_load"] / 1e6
 
     dist_props = {(f["properties"].get("id") or f.get("id")): f for f in districts["features"]}
     pv_call_ids = [CALL["grid_people"], CALL["grid_land"], CALL["grid_height"], CALL["buildings"]]
@@ -584,6 +657,16 @@ def main() -> int:
         return False
 
     step4 = [i for i in step3 if not near_housing(i, sb)]
+
+    def near_housing_dist(i, dist):
+        y, x = divmod(i, g.w)
+        rx, ry = int(math.ceil(dist / g.kx)) + 1, int(math.ceil(dist / g.ky)) + 1
+        for yy in range(max(0, y - ry), min(g.h, y + ry + 1)):
+            for xx in range(max(0, x - rx), min(g.w, x + rx + 1)):
+                j = yy * g.w + xx
+                if j in housing_set and ((xx - x) * g.kx) ** 2 + ((yy - y) * g.ky) ** 2 < dist ** 2:
+                    return True
+        return False
     best_all = max(cells_in, key=lambda i: num(wpd[i]))
     wind_steps = [
         ("in_municipality", len(step0)),
@@ -593,7 +676,9 @@ def main() -> int:
         (f"at_least_{int(sb)}_m_from_housing", len(step4)),
     ]
     vmax = max(num(wspd[i]) for i in cells_in)
-    wind_ratio = (vmax / C["iec_class3_vave"]) ** 3
+    wind_ratio = (vmax / C["wind_viable_speed"]) ** 3
+    sb2 = C["wind_setback_upper"]
+    step4b = [i for i in step3 if not near_housing_dist(i, sb2)]
     for i in sorted(step4, key=lambda i: -num(wpd[i])):
         lon, lat = g.centre(i)
         fid = f"WIND-{i // g.w:03d}-{i % g.w:03d}"
@@ -606,7 +691,7 @@ def main() -> int:
                 "wind_speed_m_s": r(num(wspd[i]), 2),
                 "built_m2": r(num(built[i])),
                 "reason": (f"passes every exclusion, but mean wind {num(wspd[i]):.2f} m/s at 100 m "
-                           f"is below the {C['iec_class3_vave']} m/s design mean of the lowest IEC class"),
+                           f"is below the {C['wind_viable_speed']} m/s at 80 m that counts as suitable"),
                 "call_ids": [CALL["grid_land"], CALL["grid_extra"], CALL["grid_people"],
                              CALL["protected"]],
                 "verified": False,
@@ -830,9 +915,9 @@ def main() -> int:
     for k, c in CONST.items():
         add("const_" + k, c["value"], c["unit"], c["what"], [], "external constant",
             "used by " + SCRIPT, source=c["source"])
-    add("cdd_design", r(cdd_w, 1), "K d per year",
-        "cooling degree days (base 18 C, SSP5-8.5, 2041-2060), weighted by floor area after the plan",
-        L, "sum(floor_after_i * CDD_i) / sum(floor_after_i)",
+    add("cdd_design", r(cdd_w, 2), "K d per year",
+        "cooling degree days (base 18 C, SSP5-8.5, 2041-2060), weighted by the heat transfer coefficient of each cell after the plan",
+        L, "sum(H_i * CDD_i) / sum(H_i), H_i = h_floor_existing * floor_kept_i + h_floor_new * floor_new_i",
         f"layers.json ({CALL['layers']}): scenario {cdd_layer['scenario']}, years {cdd_layer['years']}, "
         f"worst case '{cdd_layer['worst_case']}', grain {cdd_layer['grain_m']} m; the export carries one band "
         "and does not say which model percentile it holds (see requests/energy.md)")
@@ -847,7 +932,7 @@ def main() -> int:
     add("floor_area_today_m2", r(floor_today), "m2",
         "floor area today: GHSL built surface x max(1, building height / storey height)",
         G + Hh + [CALL["buildings"]], "sum(built_i * max(1, height_i / storey_m))", "")
-    add("floor_area_per_resident_m2", r(floor_per_res, 1), "m2 per resident",
+    add("floor_area_per_resident_m2", r(floor_per_res, 3), "m2 per resident",
         "today's floor area per resident (all uses)", G + Hh + [CALL["check_city"]],
         "floor_area_today / 860025", "")
     add("residents_moved_in", r(res_moved_total), "residents",
@@ -859,19 +944,29 @@ def main() -> int:
         G + Hh, "residents_moved_in * floor_area_per_resident", "new homes go up, not out")
     add("floor_area_after_m2", r(F_after), "m2", "cooled floor area after the plan (all of it cooled)",
         G + Hh, "floor_area_kept + floor_area_new", "design case: every m2 is cooled")
-    add("heat_transfer_city_mw_per_k", r(H_city / 1e6, 2), "MW/K",
-        "heat transfer coefficient of the whole cooled floor area", G + Hh,
-        "h_floor * floor_area_after", "")
+    add("heat_transfer_kept_mw_per_k", r(H_kept / 1e6, 3), "MW/K",
+        "heat transfer coefficient of the stock that stays", G + Hh,
+        "h_floor_existing * floor_area_kept", "")
+    add("heat_transfer_new_mw_per_k", r(H_new / 1e6, 3), "MW/K",
+        "heat transfer coefficient of the new floor area", G + Hh,
+        "h_floor_new * floor_area_new", "")
+    add("heat_transfer_city_mw_per_k", r(H_city / 1e6, 3), "MW/K",
+        "heat transfer coefficient of the whole cooled floor area after the plan", G + Hh,
+        "heat_transfer_kept + heat_transfer_new", "")
     add("cooling_thermal_mwh_a", r(e_th_mwh), "MWh per year", "cooling need (heat removed) per year",
-        G + L + Hh, "24 h * cdd_design * h_floor * floor_area_after", "degree-day method")
+        G + L + Hh, "24 h * cdd_design * heat_transfer_city", "degree-day method (TABULA Eq. 2)")
     add("cooling_electric_mwh_a", r(e_el_mwh), "MWh per year",
         "electricity for cooling per year, after the plan, 2041-2060 worst case",
         G + L + Hh, "cooling_thermal / SEER", "")
     add("cooling_electric_today_stock_mwh_a", r(e_el_today_mwh), "MWh per year",
         "same, for today's stock without the plan (comparison)", G + L + Hh,
-        "24 h * CDD (weighted by today's floor area) * h_floor * floor_area_today / SEER", "")
+        "24 h * CDD (weighted by today's floor area) * h_floor_existing * floor_area_today / SEER", "")
+    add("cooling_change_vs_today_pct", r(100 * (e_el_mwh / e_el_today_mwh - 1), 1), "%",
+        "change of the yearly cooling electricity from today's stock to the city after the plan",
+        G + L + Hh, "(cooling_electric_mwh_a / cooling_electric_today_stock_mwh_a - 1) * 100",
+        "new homes for the residents who move are built to the 2007 standard")
     add("cooling_peak_thermal_mw", r(p_th_mw, 1), "MW", "cooling load in the peak hour",
-        G + Hh, "h_floor * floor_area_after * (t_design - 18 C)",
+        G + Hh, "heat_transfer_city * (t_design - 18 C)",
         "same balance-point model as the CDD: load = H x (T_out - T_base)")
     add("cooling_peak_electric_mw", r(p_el_mw, 1), "MW", "electric cooling load in the peak hour",
         G + Hh, "cooling_peak_thermal / EER_full_load", "every m2 cooled at once (no diversity)")
@@ -881,12 +976,15 @@ def main() -> int:
     add("roof_area_overture_total_m2", r(overture_fp_total), "m2",
         "cross-check: footprint of all Overture buildings in the municipality", [CALL["buildings"]],
         "sum of polygon areas", f"GHSL built surface of all cells: {r(sum(num(built[i]) for i in cells_in))} m2")
-    add("pv_capacity_mwp", r(kwp_total / 1000, 1), "MWp", "rooftop PV capacity",
-        G, "roof_area_outside_zones * roof_usable * kwp_per_m2", "")
-    add("pvout_weighted", r(pvout_w, 3), "kWh per kWp per day", "solar yield, capacity-weighted",
+    add("pv_kwp_per_m2", r(kwp_per_m2, 4), "kWp per m2 of suitable roof",
+        "installable PV power per m2 of suitable flat roof", [], "module_kwp_per_m2 * module_to_roof", "")
+    add("pv_capacity_mwp", r(kwp_total / 1000, 2), "MWp", "rooftop PV capacity",
+        G, "roof_area_outside_zones * roof_usable * pv_kwp_per_m2 / 1000", "")
+    add("pvout_weighted", r(pvout_w, 4), "kWh per kWp per day", "solar yield, capacity-weighted",
         L, "sum(kwp_i * pvout_i) / sum(kwp_i)", "Global Solar Atlas PVOUT")
     add("pv_mwh_a", r(pv_total_mwh), "MWh per year", "rooftop PV output per year", G + L,
-        "sum(kwp_i * pvout_i * 365) / 1000", "")
+        "sum(kwp_i * pvout_i * 365 * pv_rooftop_factor) / 1000",
+        "= pv_capacity * pvout_weighted * 365 * pv_rooftop_factor")
     add("pv_mwh_a_housing_districts", r(pv_district_mwh), "MWh per year",
         "rooftop PV output on the housing districts only", G + L, "as pv_mwh_a, district features only", "")
     add("pv_sites_districts", n_pv_district, "features", "rooftop_pv features on housing districts",
@@ -901,9 +999,14 @@ def main() -> int:
         "highest wind power density at 100 m in the municipality", L, "max over cells", "")
     add("wind_speed_max_m_s", r(vmax, 2), "m/s", "highest mean wind speed at 100 m in the municipality",
         [CALL["grid_extra"]], "max over cells", "")
-    add("wind_energy_vs_iec3", r(100 * wind_ratio, 1), "%",
-        "kinetic energy flux at the best cell relative to a site at the IEC class III design mean",
-        [CALL["grid_extra"]], "(wind_speed_max / iec_class3_vave)^3 * 100", "power scales with v^3")
+    add("wind_energy_vs_viable", r(100 * wind_ratio, 1), "%",
+        "kinetic energy flux at the best cell relative to a site with the wind speed that counts as suitable",
+        [CALL["grid_extra"]], "(wind_speed_max / wind_viable_speed)^3 * 100",
+        "power scales with v^3; the threshold is for 80 m, the data are for 100 m, where wind is "
+        "stronger, so the comparison favours wind")
+    add("wind_cells_at_least_upper_setback", len(step4b), "cells",
+        f"wind cells left with the upper setback of {int(sb2)} m from housing",
+        G + L + [CALL["protected"]], "as the last wind step, with wind_setback_upper", "")
     n_sub_zone = sum(1 for s in sites if s["in_zone"])
     add("substation_points", len(subs), "points", "substation points in the export", [CALL["substations"]],
         "count", "")
@@ -987,7 +1090,9 @@ def main() -> int:
     retired_txt = "; ".join(
         f"{s['id']} ({s['voltage_kv'] or '?'} kV) serves {s['res_today']:,.0f} residents today and "
         f"{s['res_after']:,.0f} after the plan, so it retires" for s in retired) or "none"
-    md = f"""# Energy: sun, wind and the grid, sized for the hottest projected cooling demand
+    md = f"""# Energy system for Valencia
+
+The brief asks for "sun, wind and the grid, sized for the hottest projected cooling demand".
 
 Built by `python3 -I {SCRIPT}`. Every number below is in `data/numbers.d/energy.json`
 with its formula, call_ids and source; the sites are in `systems/energy.geojson`.
@@ -1001,7 +1106,7 @@ Degree-day method: cooling energy = 24 h × CDD × H; electricity = cooling ener
 - **CDD**: layer `cooling_degree_days` from export `{CALL['grid_land']}`. Per `data/layers.json`
   (`{CALL['layers']}`): scenario {cdd_layer['scenario']}, years {cdd_layer['years']}, base 18 °C,
   worst case "{cdd_layer['worst_case']}", cells of {cdd_layer['grain_m'] / 1000:.1f} km.
-  Weighted by floor area after the plan: **{val('cdd_design'):,} K·d per year**.
+  Weighted by each cell's heat transfer coefficient after the plan: **{val('cdd_design'):,} K·d per year**.
 - **Floor area**: GHSL built surface × storeys, storeys = max(1, GHSL building height / {val('storey_height_m')} m).
   The storey height is measured in the data: GHSL height against Overture `num_floors` over
   {len(cal_cells):,} cells (median of the cells {storey_median:.2f} m).
@@ -1009,10 +1114,16 @@ Degree-day method: cooling energy = 24 h × CDD × H; electricity = cooling ener
   each of the {val('residents_moved_in'):,} residents who move gets today's
   {val('floor_area_per_resident_m2')} m² per resident in the new district ({val('floor_area_new_m2'):,} m²).
   Cooled floor area: **{val('floor_area_after_m2'):,} m²**. Design case: all of it is cooled.
-- **H** = {C['h_floor']} W/(m²·K) × floor area = {val('heat_transfer_city_mw_per_k')} MW/K.
+- **H**: {C['h_floor_existing']} W/(m²·K) per m² for the stock that stays (TABULA, Spanish Mediterranean
+  apartment block 1960-1979) and {C['h_floor_new']} W/(m²·K) per m² for the new floor area (apartment block
+  from 2007). H = {val('heat_transfer_kept_mw_per_k')} + {val('heat_transfer_new_mw_per_k')}
+  = {val('heat_transfer_city_mw_per_k')} MW/K.
 
 **Cooling electricity: {val('cooling_electric_mwh_a'):,} MWh per year** (SEER {C['seer']}).
-Today's stock in the same climate would need {val('cooling_electric_today_stock_mwh_a'):,} MWh per year.
+Today's stock in the same climate, all of it at the 1960-1979 coefficient, would need
+{val('cooling_electric_today_stock_mwh_a'):,} MWh per year; the plan changes that by
+{val('cooling_change_vs_today_pct')} % because the cleared stock is not rebuilt as it was and the new homes
+for the residents who move follow the 2007 standard.
 
 **Peak: {val('cooling_peak_electric_mw'):,} MW electric** = H × ({C['t_design']} °C − 18 °C) / EER {C['eer_full_load']}.
 Assumption for the peak: the outdoor temperature equals the record of {C['t_design']} °C and every m²
@@ -1021,9 +1132,10 @@ is cooled at the same time. That is an upper bound; the projection for 2041-2060
 ## Supply
 
 **Rooftop PV** on the roofs of the stock that stays outside the zones (housing districts and other stock):
-{val('roof_area_outside_zones_m2'):,} m² of roof × {C['roof_usable']} usable × {C['kwp_per_m2']} kWp/m²
-= **{val('pv_capacity_mwp'):,} MWp**; × {val('pvout_weighted')} kWh/kWp per day × 365
-= **{val('pv_mwh_a'):,} MWh per year**, of which {val('pv_mwh_a_housing_districts'):,} MWh on the housing
+{val('roof_area_outside_zones_m2'):,} m² of roof × {C['roof_usable']} suitable × {val('pv_kwp_per_m2')} kWp/m²
+({C['module_kwp_per_m2']} kWp per m² of module × {C['module_to_roof']} module per m² of flat roof)
+= **{val('pv_capacity_mwp'):,} MWp**; × {val('pvout_weighted')} kWh/kWp per day × 365 × {C['pv_rooftop_factor']}
+(rooftop losses) = **{val('pv_mwh_a'):,} MWh per year**, of which {val('pv_mwh_a_housing_districts'):,} MWh on the housing
 districts. Cross-check of the roof area: all Overture buildings together cover
 {val('roof_area_overture_total_m2'):,} m².
 
@@ -1034,8 +1146,10 @@ districts. Cross-check of the roof area: all Overture buildings together cover
 {wind_rows}
 
 Even the best cell of the whole municipality has a mean wind speed of {val('wind_speed_max_m_s')} m/s at 100 m
-({val('wind_power_max_w_m2')} W/m²). The lowest IEC turbine class is designed for {C['iec_class3_vave']} m/s;
-the wind's energy at the best cell is {val('wind_energy_vs_iec3')} % of that. Cells that pass every exclusion
+({val('wind_power_max_w_m2')} W/m²). The US DOE counts about {C['wind_viable_speed']} m/s at 80 m as suitable
+for a wind plant; the wind's energy at the best cell is {val('wind_energy_vs_viable')} % of that, and wind at 80 m
+is weaker than at 100 m. With the upper Spanish setback of {C['wind_setback_upper']} m,
+{val('wind_cells_at_least_upper_setback')} cells are left. Cells that pass every exclusion
 are in the GeoJSON as `wind_cell` with `recommended: false`.
 
 ## Grid
@@ -1074,7 +1188,8 @@ each line is in its `action` field. Power plants in the municipality per the WRI
 - Storage (rough): carry the full peak for {C['storage_hours']} h after sunset:
   {val('storage_power_mw'):,} MW / **{val('storage_energy_mwh'):,} MWh**. Filling it once takes
   {val('storage_charge_mwh'):,} MWh of PV (round-trip efficiency {C['battery_rte']}); an average day yields
-  {val('pv_mean_day_mwh'):,} MWh.
+  {val('pv_mean_day_mwh'):,} MWh of rooftop PV, {100 * val('pv_mean_day_mwh') / val('storage_charge_mwh'):.0f} % of
+  one filling before any daytime cooling is served, so the rest has to come from the regional grid.
 
 ## Constants
 
