@@ -70,12 +70,96 @@ function maskOf(g: Grid, inside: (v: number) => boolean): Uint8Array {
   return out;
 }
 
+// ---- where the coastal flood comes in from (display assumptions, not a flood model)
+const SEA_EDGE_SHARE = 0.03; // share of the grid's shorter side that counts as its edge
+const SEA_EDGE_WATER = 0.5; // an edge whose mean water share reaches this is open sea
+const WATER_CELL = 0.5; // a land cover cell with at least this water share is water
+
+type SeaSide = "north" | "south" | "east" | "west";
+
+/** Mean of value() over the edge strip of each side. Rows run north to south, columns west to east. */
+function edgeMeans(g: Grid, value: (v: number) => number): Record<SeaSide, number> {
+  const { width: W, height: H, values } = g;
+  const k = Math.max(1, Math.round(SEA_EDGE_SHARE * Math.min(W, H)));
+  const mean = (x0: number, x1: number, y0: number, y1: number) => {
+    let sum = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) sum += value(values[y * W + x]);
+    return sum / ((x1 - x0) * (y1 - y0));
+  };
+  return { north: mean(0, W, 0, k), south: mean(0, W, H - k, H), west: mean(0, k, 0, H), east: mean(W - k, W, 0, H) };
+}
+
+const largest = (m: Record<SeaSide, number>) => (Object.keys(m) as SeaSide[]).reduce((a, b) => (m[b] > m[a] ? b : a));
+
+/** One seed per row (sea east or west) or column (sea north or south): its first zone cell seen from the sea. */
+function edgeSeeds(g: Grid, side: SeaSide): number[] {
+  const { width: W, height: H, values } = g;
+  const out: number[] = [];
+  const lines = side === "east" || side === "west" ? H : W;
+  const steps = side === "east" || side === "west" ? W : H;
+  for (let a = 0; a < lines; a++) {
+    for (let n = 0; n < steps; n++) {
+      const i =
+        side === "east" ? a * W + (W - 1 - n) : side === "west" ? a * W + n : side === "south" ? (H - 1 - n) * W + a : n * W + a;
+      if (values[i]) {
+        out.push(i);
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+/** Zone cells that touch water in the land cover grid (within one zone cell): where the zone meets the sea. */
+function waterSeeds(g: Grid, water: Grid): number[] {
+  const [gx0, gz0, gx1, gz1] = worldExtent(g);
+  const [wx0, wz0, wx1, wz1] = worldExtent(water);
+  const cw = (gx1 - gx0) / g.width;
+  const ch = (gz1 - gz0) / g.height;
+  const scale = water.encoding.scale ?? 1;
+  const col = (x: number) => Math.floor(((x - wx0) / (wx1 - wx0)) * water.width);
+  const row = (z: number) => Math.floor(((z - wz0) / (wz1 - wz0)) * water.height);
+  const out: number[] = [];
+  for (let r = 0; r < g.height; r++) {
+    for (let c = 0; c < g.width; c++) {
+      const i = r * g.width + c;
+      if (!g.values[i]) continue;
+      const c0 = Math.max(0, col(gx0 + (c - 1) * cw)), c1 = Math.min(water.width - 1, col(gx0 + (c + 2) * cw));
+      const r0 = Math.max(0, row(gz0 + (r - 1) * ch)), r1 = Math.min(water.height - 1, row(gz0 + (r + 2) * ch));
+      let wet = false;
+      for (let y = r0; y <= r1 && !wet; y++) for (let x = c0; x <= c1; x++) if (water.values[y * water.width + x] * scale >= WATER_CELL) { wet = true; break; }
+      if (wet) out.push(i);
+    }
+  }
+  return out;
+}
+
 /**
- * Display order of the coastal zone, 0 at the sea to 255: distance from the sea edge, walked through
- * the cells of the zone. The sea edge is the easternmost zone cell of each row (the coast of Valencia
- * faces east). This orders the drawing. It is not a flood model.
+ * Where the coastal flood starts, from the data. When one edge of the land cover grid is open sea (mean
+ * water share 0.5 or more), the zone cell nearest that edge in each row or column: Valencia, whose east
+ * edge has a water share of 0.995, keeps the order it had. Otherwise the zone cells that touch water: in
+ * the window of Karachi the sea is the harbour inside the window, with land and mangroves at its edges.
+ * Without a land cover grid, the edge the zone touches most; east when nothing decides.
  */
-function coastOrder(g: Grid): Uint8Array {
+function coastSeeds(g: Grid, water?: Grid): number[] {
+  if (water) {
+    const scale = water.encoding.scale ?? 1;
+    const means = edgeMeans(water, (v) => v * scale);
+    const side = largest(means);
+    if (means[side] >= SEA_EDGE_WATER) return edgeSeeds(g, side);
+    const wet = waterSeeds(g, water);
+    if (wet.length) return wet;
+  }
+  const touch = edgeMeans(g, (v) => (v > 0 ? 1 : 0));
+  const side = largest(touch);
+  return edgeSeeds(g, touch[side] > 0 ? side : "east");
+}
+
+/**
+ * Display order of the coastal zone, 0 at the sea to 255: distance from the seeds of `coastSeeds`,
+ * walked through the cells of the zone. This orders the drawing. It is not a flood model.
+ */
+function coastOrder(g: Grid, seeds: number[]): Uint8Array {
   const { width: W, height: H, values } = g;
   const [x0, , x1] = worldExtent(g);
   const [, y0, , y1] = g.extent;
@@ -115,14 +199,9 @@ function coastOrder(g: Grid): Uint8Array {
     }
     return top;
   };
-  for (let y = 0; y < H; y++) {
-    for (let x = W - 1; x >= 0; x--) {
-      const i = y * W + x;
-      if (!values[i]) continue;
-      dist[i] = 0;
-      push([0, i]);
-      break;
-    }
+  for (const i of seeds) {
+    dist[i] = 0;
+    push([0, i]);
   }
   let max = 0;
   while (heap.length) {
@@ -391,7 +470,7 @@ export function Hazards({ grids, meta }: { grids?: Partial<Record<string, Grid>>
   const stages = useMemo(() => floodStages(grids), [grids]);
   const coast = useMemo(() => {
     const g = grids?.flood_coast;
-    return g ? { mask: maskOf(g, (v) => v > 0), reveal: coastOrder(g), grid: g, extent: worldExtent(g) } : null;
+    return g ? { mask: maskOf(g, (v) => v > 0), reveal: coastOrder(g, coastSeeds(g, grids?.water)), grid: g, extent: worldExtent(g) } : null;
   }, [grids]);
   const fire = useMemo(() => {
     const g = grids?.wildfire;
