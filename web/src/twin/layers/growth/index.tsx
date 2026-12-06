@@ -56,10 +56,10 @@ const PLAY_HOLD_S = 0.5; // ?growth=play: the empty city holds this long after d
 const LAYER = { tubes: "network.growth_tubes", frames: "network.growth_frames", crossings: "network.growth_crossings" };
 const STRIKE_LAYER = { tubes: "network.growth_strike_tubes", frames: "network.growth_strike_frames", crossings: "network.growth_strike_crossings" };
 const STRIKE_DIE_SHARE = 0.25;
-// Glow variant, only with ?growth_glow=yellow or ?growth_glow=violet. It departs from docs/twin-design.md
-// (no glow) and is meant for a night shot; Johannes asked for it on 6 December 2026 after seeing the first
-// night probe. Yellow is the colour of the deck.gl twin, violet the E1 network hue for a dark ground.
-const GLOW_COLORS: Record<string, string> = { yellow: "#f4d646", violet: "#d9a0ee" };
+// Glow variant, only with ?growth_glow=1 (or =yellow, =violet). It departs from docs/twin-design.md (no glow)
+// and is meant for a night shot; Johannes asked for it on 6 December 2026 after seeing the first night probe
+// and chose yellow, the colour of the deck.gl twin, over the E1 network hue for a dark ground (violet).
+const GLOW_COLORS: Record<string, string> = { "1": "#f4d646", yellow: "#f4d646", violet: "#d9a0ee" };
 const GLOW_TIP = "#ffffeb"; // the exploring front
 const GLOW_TIP_M = 420; // length of the bright front along the streets
 const GLOW_WIDTH = 3.2; // the soft band under the tubes is this many times wider
