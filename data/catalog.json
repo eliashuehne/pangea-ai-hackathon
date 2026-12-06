@@ -1746,8 +1746,8 @@
   },
   {
    "path": "data/impact/scenario_results.json",
-   "bytes": 236241,
-   "sha256": "065ed884b6ccbcefa06c5f44b79d117fd8c3cbaedf039d411eb826b2064d1015",
+   "bytes": 238536,
+   "sha256": "3d6cb92ad8acffa6d3e1eeb09c0ebcdbeb1469bca75c8fe06649de5f93d58277",
    "format": "json",
    "in_git": true,
    "category": "data",
@@ -2023,8 +2023,8 @@
   },
   {
    "path": "data/numbers.d/impact.json",
-   "bytes": 853263,
-   "sha256": "a82903d9af8d5c30e0a4f0a007cacb27c1beb20a3f49d3fc4f52312d3b13f279",
+   "bytes": 864696,
+   "sha256": "f346c0783e49682d7d8e79419617c87e814535105b19c4da12078f5a9031d5cb",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -2282,8 +2282,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 3251131,
-   "sha256": "cab8af34528ff15b3fdbfcac65700734b9fd3967244a0f86615f2ee16ccfb50d",
+   "bytes": 3262920,
+   "sha256": "537abcc51f391ac7797d0cf5d404446e6fc9cdc1f7fd6d44fa1ed626261956f0",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3330,7 +3330,7 @@
    "bytes": 1520264,
    "sha256": "dd0d6f21fed711ea1afe33ca0db1b58ad9a1ee994f4d4631d50a367c52664bbb",
    "format": "geojson",
-   "in_git": false,
+   "in_git": true,
    "category": "raw_export",
    "description": "export_features: buildings for bounding box [-0.345, 39.415, -0.29, 39.4625]",
    "provenance": {
@@ -4422,7 +4422,7 @@
    "bytes": 92990,
    "sha256": "a64bb0ef35f24b6e77377f0f073636949ef16082b7ec97c9206ac8614277117e",
    "format": "geojson",
-   "in_git": false,
+   "in_git": true,
    "category": "plan",
    "description": null,
    "content": {
@@ -5738,9 +5738,6 @@
    "plan/phases.json"
   ],
   "logged_downloads_missing_in_repo": [],
-  "files_not_in_git": [
-   "data/raw/874da00d7ff2cea7_export-features-buildings.geojson",
-   "plan/districts_saved.geojson"
-  ]
+  "files_not_in_git": []
  }
 }

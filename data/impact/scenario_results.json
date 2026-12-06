@@ -248,8 +248,8 @@
           {
             "key": "green_access.share",
             "today": 0.6403,
-            "plan": 0.7125,
-            "scenario": 0.7125,
+            "plan": 0.7104,
+            "scenario": 0.7104,
             "delta": 0.0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -318,8 +318,8 @@
           {
             "key": "heat.residents_near_park_cooling",
             "today": 326719,
-            "plan": 451696,
-            "scenario": 451696,
+            "plan": 435180,
+            "scenario": 435180,
             "delta": 0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -361,8 +361,8 @@
           {
             "key": "services.school_share",
             "today": 0.7452,
-            "plan": 0.7606,
-            "scenario": 0.7606,
+            "plan": 0.7852,
+            "scenario": 0.7852,
             "delta": 0.0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -371,8 +371,8 @@
           {
             "key": "services.health_share",
             "today": 0.6938,
-            "plan": 0.7203,
-            "scenario": 0.7203,
+            "plan": 0.7499,
+            "scenario": 0.7499,
             "delta": 0.0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -427,7 +427,7 @@
             "ok": true,
             "value": 0,
             "limit": 0,
-            "detail": "Built area in cells that touch the river zone 0 m2, plan v0e 0 m2; no counted zone has more residents or built area than in plan v0e."
+            "detail": "Built area in cells that touch the river zone 0 m2, plan v0f 0 m2; no counted zone has more residents or built area than in plan v0f."
           },
           {
             "key": "density_cap",
@@ -560,7 +560,7 @@
           "unit": "score",
           "encoding": {
             "scale": 0.003922,
-            "score_min": -0.2887,
+            "score_min": -0.2835,
             "score_max": 0.774
           },
           "receipt_ids": [
@@ -582,8 +582,8 @@
             "e54371a0c1e50938",
             "f918acca8b8e9845"
           ],
-          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2887, the 5th percentile, lower scores map to 1) to score_max (0.7740). Same frame and encoding as city-grids.",
-          "data_sha256": "0b5a42b0823319885d5b65d8fe7d639720dc0f8e1a76d30fa445fcd2a7729f12"
+          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2835, the 5th percentile, lower scores map to 1) to score_max (0.7740). Same frame and encoding as city-grids.",
+          "data_sha256": "1a36a242e792fe921ad038f7548338dc753ed41a7dfae659146590bf782d4c4c"
         },
         "candidates": [
           {
@@ -810,7 +810,7 @@
           },
           {
             "rank": 2,
-            "score": 1.4873,
+            "score": 1.6259,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -818,144 +818,168 @@
                 [
                   [
                     [
-                      -0.371004,
-                      39.492635
+                      -0.356631,
+                      39.474669
                     ],
                     [
-                      -0.370106,
-                      39.492635
+                      -0.355733,
+                      39.474669
                     ],
                     [
-                      -0.370106,
-                      39.493533
+                      -0.355733,
+                      39.475567
                     ],
                     [
-                      -0.371004,
-                      39.493533
+                      -0.356631,
+                      39.475567
                     ],
                     [
-                      -0.371004,
-                      39.492635
+                      -0.356631,
+                      39.474669
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.370106,
-                      39.491737
+                      -0.355733,
+                      39.47377
                     ],
                     [
-                      -0.369208,
-                      39.491737
+                      -0.354835,
+                      39.47377
                     ],
                     [
-                      -0.369208,
-                      39.492635
+                      -0.354835,
+                      39.474669
                     ],
                     [
-                      -0.370106,
-                      39.492635
+                      -0.355733,
+                      39.474669
                     ],
                     [
-                      -0.370106,
-                      39.491737
+                      -0.355733,
+                      39.47377
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.369208,
-                      39.490838
+                      -0.354835,
+                      39.472872
                     ],
                     [
-                      -0.368309,
-                      39.490838
+                      -0.353936,
+                      39.472872
                     ],
                     [
-                      -0.368309,
-                      39.491737
+                      -0.353936,
+                      39.47377
                     ],
                     [
-                      -0.369208,
-                      39.491737
+                      -0.354835,
+                      39.47377
                     ],
                     [
-                      -0.369208,
-                      39.490838
+                      -0.354835,
+                      39.472872
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.364716,
-                      39.490838
+                      -0.353936,
+                      39.471974
                     ],
                     [
-                      -0.363818,
-                      39.490838
+                      -0.353038,
+                      39.471974
                     ],
                     [
-                      -0.363818,
-                      39.491737
+                      -0.353038,
+                      39.472872
                     ],
                     [
-                      -0.364716,
-                      39.491737
+                      -0.353936,
+                      39.472872
                     ],
                     [
-                      -0.364716,
-                      39.490838
+                      -0.353936,
+                      39.471974
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.365614,
-                      39.48994
+                      -0.353038,
+                      39.471075
                     ],
                     [
-                      -0.364716,
-                      39.48994
+                      -0.35214,
+                      39.471075
                     ],
                     [
-                      -0.364716,
-                      39.490838
+                      -0.35214,
+                      39.471974
                     ],
                     [
-                      -0.365614,
-                      39.490838
+                      -0.353038,
+                      39.471974
                     ],
                     [
-                      -0.365614,
-                      39.48994
+                      -0.353038,
+                      39.471075
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.367411,
-                      39.489042
+                      -0.35214,
+                      39.470177
                     ],
                     [
-                      -0.365614,
-                      39.489042
+                      -0.351241,
+                      39.470177
                     ],
                     [
-                      -0.365614,
-                      39.48994
+                      -0.351241,
+                      39.471075
                     ],
                     [
-                      -0.367411,
-                      39.48994
+                      -0.35214,
+                      39.471075
                     ],
                     [
-                      -0.367411,
-                      39.489042
+                      -0.35214,
+                      39.470177
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.351241,
+                      39.469279
+                    ],
+                    [
+                      -0.350343,
+                      39.469279
+                    ],
+                    [
+                      -0.350343,
+                      39.470177
+                    ],
+                    [
+                      -0.351241,
+                      39.470177
+                    ],
+                    [
+                      -0.351241,
+                      39.469279
                     ]
                   ]
                 ]
@@ -966,49 +990,49 @@
             "kpi_deltas": [
               {
                 "key": "relocation.mean_m",
-                "delta": 333
+                "delta": 914
               },
               {
                 "key": "heat.residents_near_park_cooling",
-                "delta": 25377
+                "delta": 25747
               },
               {
                 "key": "green_access.share",
-                "delta": 0.0105
+                "delta": 0.016
               },
               {
                 "key": "build.embodied_co2_t",
-                "delta": 36931
+                "delta": 42249
               },
               {
                 "key": "relocation.residents",
-                "delta": 1507
-              },
-              {
-                "key": "build.new_floor_m2",
-                "delta": 110242
+                "delta": 1732
               },
               {
                 "key": "energy.solar_yield_gwh",
-                "delta": -1.3
+                "delta": -1.9
               },
               {
-                "key": "green.area_ha",
-                "delta": 4.4
+                "key": "build.new_floor_m2",
+                "delta": 126116
               },
               {
-                "key": "services.school_share",
-                "delta": -0.0005
+                "key": "services.health_share",
+                "delta": -0.0012
               },
               {
                 "key": "energy.cooling_peak_mw",
-                "delta": -0.4
+                "delta": -0.9
+              },
+              {
+                "key": "green.area_ha",
+                "delta": 5.0
               }
             ]
           },
           {
             "rank": 3,
-            "score": 1.4206,
+            "score": 1.6095,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -1016,144 +1040,168 @@
                 [
                   [
                     [
-                      -0.354835,
-                      39.476465
+                      -0.371004,
+                      39.494431
                     ],
                     [
-                      -0.353936,
-                      39.476465
+                      -0.370106,
+                      39.494431
                     ],
                     [
-                      -0.353936,
-                      39.477363
+                      -0.370106,
+                      39.49533
                     ],
                     [
-                      -0.354835,
-                      39.477363
+                      -0.371004,
+                      39.49533
                     ],
                     [
-                      -0.354835,
-                      39.476465
+                      -0.371004,
+                      39.494431
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.356631,
-                      39.476465
+                      -0.371903,
+                      39.493533
                     ],
                     [
-                      -0.355733,
-                      39.476465
+                      -0.371004,
+                      39.493533
                     ],
                     [
-                      -0.355733,
-                      39.477363
+                      -0.371004,
+                      39.494431
                     ],
                     [
-                      -0.356631,
-                      39.477363
+                      -0.371903,
+                      39.494431
                     ],
                     [
-                      -0.356631,
-                      39.476465
+                      -0.371903,
+                      39.493533
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.354835,
-                      39.47377
+                      -0.370106,
+                      39.493533
                     ],
                     [
-                      -0.353936,
-                      39.47377
+                      -0.369208,
+                      39.493533
                     ],
                     [
-                      -0.353936,
-                      39.474669
+                      -0.369208,
+                      39.494431
                     ],
                     [
-                      -0.354835,
-                      39.474669
+                      -0.370106,
+                      39.494431
                     ],
                     [
-                      -0.354835,
-                      39.47377
+                      -0.370106,
+                      39.493533
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.355733,
-                      39.474669
+                      -0.369208,
+                      39.492635
                     ],
                     [
-                      -0.354835,
-                      39.474669
+                      -0.368309,
+                      39.492635
                     ],
                     [
-                      -0.354835,
-                      39.476465
+                      -0.368309,
+                      39.493533
                     ],
                     [
-                      -0.355733,
-                      39.476465
+                      -0.369208,
+                      39.493533
                     ],
                     [
-                      -0.355733,
-                      39.474669
+                      -0.369208,
+                      39.492635
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.353936,
-                      39.472872
+                      -0.367411,
+                      39.492635
                     ],
                     [
-                      -0.353038,
-                      39.472872
+                      -0.366513,
+                      39.492635
                     ],
                     [
-                      -0.353038,
-                      39.47377
+                      -0.366513,
+                      39.493533
                     ],
                     [
-                      -0.353936,
-                      39.47377
+                      -0.367411,
+                      39.493533
                     ],
                     [
-                      -0.353936,
-                      39.472872
+                      -0.367411,
+                      39.492635
                     ]
                   ]
                 ],
                 [
                   [
                     [
-                      -0.353038,
-                      39.471974
+                      -0.368309,
+                      39.491737
                     ],
                     [
-                      -0.35214,
-                      39.471974
+                      -0.367411,
+                      39.491737
                     ],
                     [
-                      -0.35214,
-                      39.472872
+                      -0.367411,
+                      39.492635
                     ],
                     [
-                      -0.353038,
-                      39.472872
+                      -0.368309,
+                      39.492635
                     ],
                     [
-                      -0.353038,
-                      39.471974
+                      -0.368309,
+                      39.491737
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.364716,
+                      39.490838
+                    ],
+                    [
+                      -0.363818,
+                      39.490838
+                    ],
+                    [
+                      -0.363818,
+                      39.491737
+                    ],
+                    [
+                      -0.364716,
+                      39.491737
+                    ],
+                    [
+                      -0.364716,
+                      39.490838
                     ]
                   ]
                 ]
@@ -1163,272 +1211,50 @@
             "receipt": null,
             "kpi_deltas": [
               {
-                "key": "relocation.mean_m",
-                "delta": 581
+                "key": "heat.residents_near_park_cooling",
+                "delta": 27446
               },
               {
-                "key": "heat.residents_near_park_cooling",
-                "delta": 23359
+                "key": "relocation.mean_m",
+                "delta": 214
               },
               {
                 "key": "green_access.share",
-                "delta": 0.0099
+                "delta": 0.0112
               },
               {
                 "key": "build.embodied_co2_t",
-                "delta": 29185
+                "delta": 47929
               },
               {
                 "key": "relocation.residents",
-                "delta": 1724
-              },
-              {
-                "key": "energy.solar_yield_gwh",
-                "delta": -1.4
+                "delta": 1626
               },
               {
                 "key": "build.new_floor_m2",
-                "delta": 87119
+                "delta": 143072
               },
               {
-                "key": "energy.cooling_peak_mw",
-                "delta": -1.0
+                "key": "energy.solar_yield_gwh",
+                "delta": -1.9
+              },
+              {
+                "key": "heat.residents_in_heat_cells",
+                "delta": -746
               },
               {
                 "key": "green.area_ha",
-                "delta": 4.7
+                "delta": 5.0
               },
               {
-                "key": "transit.share_400m",
-                "delta": 0.0006
+                "key": "energy.cooling_peak_mw",
+                "delta": -0.5
               }
             ]
           },
           {
             "rank": 4,
-            "score": 1.3133,
-            "locks_ok": true,
-            "geometry": {
-              "type": "MultiPolygon",
-              "coordinates": [
-                [
-                  [
-                    [
-                      -0.339563,
-                      39.478262
-                    ],
-                    [
-                      -0.338665,
-                      39.478262
-                    ],
-                    [
-                      -0.338665,
-                      39.47916
-                    ],
-                    [
-                      -0.339563,
-                      39.47916
-                    ],
-                    [
-                      -0.339563,
-                      39.478262
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.338665,
-                      39.477363
-                    ],
-                    [
-                      -0.337767,
-                      39.477363
-                    ],
-                    [
-                      -0.337767,
-                      39.478262
-                    ],
-                    [
-                      -0.338665,
-                      39.478262
-                    ],
-                    [
-                      -0.338665,
-                      39.477363
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.339563,
-                      39.476465
-                    ],
-                    [
-                      -0.338665,
-                      39.476465
-                    ],
-                    [
-                      -0.338665,
-                      39.477363
-                    ],
-                    [
-                      -0.339563,
-                      39.477363
-                    ],
-                    [
-                      -0.339563,
-                      39.476465
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.338665,
-                      39.475567
-                    ],
-                    [
-                      -0.337767,
-                      39.475567
-                    ],
-                    [
-                      -0.337767,
-                      39.476465
-                    ],
-                    [
-                      -0.338665,
-                      39.476465
-                    ],
-                    [
-                      -0.338665,
-                      39.475567
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.340461,
-                      39.475567
-                    ],
-                    [
-                      -0.339563,
-                      39.475567
-                    ],
-                    [
-                      -0.339563,
-                      39.476465
-                    ],
-                    [
-                      -0.340461,
-                      39.476465
-                    ],
-                    [
-                      -0.340461,
-                      39.475567
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.34136,
-                      39.474669
-                    ],
-                    [
-                      -0.340461,
-                      39.474669
-                    ],
-                    [
-                      -0.340461,
-                      39.475567
-                    ],
-                    [
-                      -0.34136,
-                      39.475567
-                    ],
-                    [
-                      -0.34136,
-                      39.474669
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.337767,
-                      39.474669
-                    ],
-                    [
-                      -0.336868,
-                      39.474669
-                    ],
-                    [
-                      -0.336868,
-                      39.475567
-                    ],
-                    [
-                      -0.337767,
-                      39.475567
-                    ],
-                    [
-                      -0.337767,
-                      39.474669
-                    ]
-                  ]
-                ]
-              ]
-            },
-            "verified": false,
-            "receipt": null,
-            "kpi_deltas": [
-              {
-                "key": "heat.residents_near_park_cooling",
-                "delta": 21022
-              },
-              {
-                "key": "relocation.mean_m",
-                "delta": 122
-              },
-              {
-                "key": "green_access.share",
-                "delta": 0.0052
-              },
-              {
-                "key": "energy.solar_yield_gwh",
-                "delta": -1.5
-              },
-              {
-                "key": "build.embodied_co2_t",
-                "delta": 7344
-              },
-              {
-                "key": "energy.cooling_peak_mw",
-                "delta": -1.0
-              },
-              {
-                "key": "green.area_ha",
-                "delta": 4.7
-              },
-              {
-                "key": "relocation.residents",
-                "delta": 468
-              },
-              {
-                "key": "build.new_floor_m2",
-                "delta": 21924
-              },
-              {
-                "key": "green.biomass_t",
-                "delta": 1
-              }
-            ]
-          },
-          {
-            "rank": 5,
-            "score": 1.3036,
+            "score": 1.3139,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -1608,15 +1434,15 @@
             "kpi_deltas": [
               {
                 "key": "heat.residents_near_park_cooling",
-                "delta": 17737
+                "delta": 17811
               },
               {
                 "key": "relocation.mean_m",
-                "delta": 166
+                "delta": 181
               },
               {
                 "key": "green_access.share",
-                "delta": 0.0155
+                "delta": 0.0156
               },
               {
                 "key": "build.embodied_co2_t",
@@ -1636,7 +1462,7 @@
               },
               {
                 "key": "heat.residents_in_heat_cells",
-                "delta": -672
+                "delta": -707
               },
               {
                 "key": "green.area_ha",
@@ -1645,6 +1471,228 @@
               {
                 "key": "energy.cooling_peak_mw",
                 "delta": -0.1
+              }
+            ]
+          },
+          {
+            "rank": 5,
+            "score": 0.9766,
+            "locks_ok": true,
+            "geometry": {
+              "type": "MultiPolygon",
+              "coordinates": [
+                [
+                  [
+                    [
+                      -0.385377,
+                      39.494431
+                    ],
+                    [
+                      -0.384479,
+                      39.494431
+                    ],
+                    [
+                      -0.384479,
+                      39.49533
+                    ],
+                    [
+                      -0.385377,
+                      39.49533
+                    ],
+                    [
+                      -0.385377,
+                      39.494431
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.381784,
+                      39.494431
+                    ],
+                    [
+                      -0.380886,
+                      39.494431
+                    ],
+                    [
+                      -0.380886,
+                      39.49533
+                    ],
+                    [
+                      -0.381784,
+                      39.49533
+                    ],
+                    [
+                      -0.381784,
+                      39.494431
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.387174,
+                      39.493533
+                    ],
+                    [
+                      -0.386276,
+                      39.493533
+                    ],
+                    [
+                      -0.386276,
+                      39.494431
+                    ],
+                    [
+                      -0.387174,
+                      39.494431
+                    ],
+                    [
+                      -0.387174,
+                      39.493533
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.384479,
+                      39.493533
+                    ],
+                    [
+                      -0.383581,
+                      39.493533
+                    ],
+                    [
+                      -0.383581,
+                      39.494431
+                    ],
+                    [
+                      -0.384479,
+                      39.494431
+                    ],
+                    [
+                      -0.384479,
+                      39.493533
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.382682,
+                      39.493533
+                    ],
+                    [
+                      -0.381784,
+                      39.493533
+                    ],
+                    [
+                      -0.381784,
+                      39.494431
+                    ],
+                    [
+                      -0.382682,
+                      39.494431
+                    ],
+                    [
+                      -0.382682,
+                      39.493533
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.388072,
+                      39.492635
+                    ],
+                    [
+                      -0.387174,
+                      39.492635
+                    ],
+                    [
+                      -0.387174,
+                      39.493533
+                    ],
+                    [
+                      -0.388072,
+                      39.493533
+                    ],
+                    [
+                      -0.388072,
+                      39.492635
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.383581,
+                      39.492635
+                    ],
+                    [
+                      -0.382682,
+                      39.492635
+                    ],
+                    [
+                      -0.382682,
+                      39.493533
+                    ],
+                    [
+                      -0.383581,
+                      39.493533
+                    ],
+                    [
+                      -0.383581,
+                      39.492635
+                    ]
+                  ]
+                ]
+              ]
+            },
+            "verified": false,
+            "receipt": null,
+            "kpi_deltas": [
+              {
+                "key": "relocation.mean_m",
+                "delta": 195
+              },
+              {
+                "key": "heat.residents_near_park_cooling",
+                "delta": 13967
+              },
+              {
+                "key": "green_access.share",
+                "delta": 0.0144
+              },
+              {
+                "key": "build.embodied_co2_t",
+                "delta": 39302
+              },
+              {
+                "key": "relocation.residents",
+                "delta": 1296
+              },
+              {
+                "key": "build.new_floor_m2",
+                "delta": 117320
+              },
+              {
+                "key": "energy.solar_yield_gwh",
+                "delta": -1.4
+              },
+              {
+                "key": "green.area_ha",
+                "delta": 4.6
+              },
+              {
+                "key": "heat.residents_in_heat_cells",
+                "delta": -263
+              },
+              {
+                "key": "transit.share_400m",
+                "delta": -0.0003
               }
             ]
           }
@@ -2050,8 +2098,8 @@
           {
             "key": "green_access.share",
             "today": 0.6403,
-            "plan": 0.7125,
-            "scenario": 0.7292,
+            "plan": 0.7104,
+            "scenario": 0.7271,
             "delta": 0.0167,
             "delta_pct": 2.35,
             "effect": "better",
@@ -2120,10 +2168,10 @@
           {
             "key": "heat.residents_near_park_cooling",
             "today": 326719,
-            "plan": 451696,
-            "scenario": 475837,
+            "plan": 435180,
+            "scenario": 459321,
             "delta": 24141,
-            "delta_pct": 5.34,
+            "delta_pct": 5.55,
             "effect": "better",
             "lock_ok": true
           },
@@ -2163,8 +2211,8 @@
           {
             "key": "services.school_share",
             "today": 0.7452,
-            "plan": 0.7606,
-            "scenario": 0.7607,
+            "plan": 0.7852,
+            "scenario": 0.7853,
             "delta": 0.0001,
             "delta_pct": 0.01,
             "effect": "better",
@@ -2173,8 +2221,8 @@
           {
             "key": "services.health_share",
             "today": 0.6938,
-            "plan": 0.7203,
-            "scenario": 0.7203,
+            "plan": 0.7499,
+            "scenario": 0.7499,
             "delta": 0.0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -2229,7 +2277,7 @@
             "ok": true,
             "value": 0,
             "limit": 0,
-            "detail": "Built area in cells that touch the river zone 0 m2, plan v0e 0 m2; no counted zone has more residents or built area than in plan v0e."
+            "detail": "Built area in cells that touch the river zone 0 m2, plan v0f 0 m2; no counted zone has more residents or built area than in plan v0f."
           },
           {
             "key": "density_cap",
@@ -2322,8 +2370,8 @@
         },
         "explanations": [
           "1,092 residents move, 99 m on average and 213 m at most; 1,092 of them by the plan's rule to the nearest safe, built, not green cells below 313.5 residents per ha.",
-          "Residents within 350 m of a green space of 10 ha or more improves: 451,696 residents in the plan, 475,837 residents in the scenario.",
-          "Share of residents within 300 m of a green space of at least 1 ha improves: 0.7125 in the plan, 0.7292 in the scenario.",
+          "Residents within 350 m of a green space of 10 ha or more improves: 435,180 residents in the plan, 459,321 residents in the scenario.",
+          "Share of residents within 300 m of a green space of at least 1 ha improves: 0.7104 in the plan, 0.7271 in the scenario.",
           "Embodied carbon of the floor area to build gets worse: 5,956,300 t in the plan, 5,994,575 t in the scenario.",
           "Floor area to build for residents who move gets worse: 17,780,000 m2 in the plan, 17,894,254 m2 in the scenario."
         ],
@@ -2412,7 +2460,7 @@
           "encoding": {
             "scale": 0.003922,
             "score_min": -0.2818,
-            "score_max": 0.5615
+            "score_max": 0.5309
           },
           "receipt_ids": [
             "1c93ea29099c3ea4",
@@ -2433,13 +2481,13 @@
             "e54371a0c1e50938",
             "f918acca8b8e9845"
           ],
-          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2818, the 5th percentile, lower scores map to 1) to score_max (0.5615). Same frame and encoding as city-grids.",
-          "data_sha256": "a19b52220392583cedfd60e00ede197d8f9891c5669d6dc227a3233714f2b9c7"
+          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2818, the 5th percentile, lower scores map to 1) to score_max (0.5309). Same frame and encoding as city-grids.",
+          "data_sha256": "1232aad624eca569000b65cac8971e15eb49c7e75a049d6a4e9b0aeb536498d5"
         },
         "candidates": [
           {
             "rank": 1,
-            "score": 1.5643,
+            "score": 1.1959,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -2447,7 +2495,79 @@
                 [
                   [
                     [
-                      -0.354835,
+                      -0.359326,
+                      39.480058
+                    ],
+                    [
+                      -0.358428,
+                      39.480058
+                    ],
+                    [
+                      -0.358428,
+                      39.480957
+                    ],
+                    [
+                      -0.359326,
+                      39.480957
+                    ],
+                    [
+                      -0.359326,
+                      39.480058
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.359326,
+                      39.478262
+                    ],
+                    [
+                      -0.358428,
+                      39.478262
+                    ],
+                    [
+                      -0.358428,
+                      39.47916
+                    ],
+                    [
+                      -0.359326,
+                      39.47916
+                    ],
+                    [
+                      -0.359326,
+                      39.478262
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.358428,
+                      39.47916
+                    ],
+                    [
+                      -0.357529,
+                      39.47916
+                    ],
+                    [
+                      -0.357529,
+                      39.480058
+                    ],
+                    [
+                      -0.358428,
+                      39.480058
+                    ],
+                    [
+                      -0.358428,
+                      39.47916
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.355733,
                       39.477363
                     ],
                     [
@@ -2459,11 +2579,11 @@
                       39.478262
                     ],
                     [
-                      -0.354835,
+                      -0.355733,
                       39.478262
                     ],
                     [
-                      -0.354835,
+                      -0.355733,
                       39.477363
                     ]
                   ]
@@ -2475,11 +2595,11 @@
                       39.476465
                     ],
                     [
-                      -0.354835,
+                      -0.355733,
                       39.476465
                     ],
                     [
-                      -0.354835,
+                      -0.355733,
                       39.477363
                     ],
                     [
@@ -2513,54 +2633,6 @@
                     [
                       -0.353936,
                       39.476465
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.353038,
-                      39.475567
-                    ],
-                    [
-                      -0.35214,
-                      39.475567
-                    ],
-                    [
-                      -0.35214,
-                      39.476465
-                    ],
-                    [
-                      -0.353038,
-                      39.476465
-                    ],
-                    [
-                      -0.353038,
-                      39.475567
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.35214,
-                      39.474669
-                    ],
-                    [
-                      -0.350343,
-                      39.474669
-                    ],
-                    [
-                      -0.350343,
-                      39.475567
-                    ],
-                    [
-                      -0.35214,
-                      39.475567
-                    ],
-                    [
-                      -0.35214,
-                      39.474669
                     ]
                   ]
                 ]
@@ -2571,43 +2643,43 @@
             "kpi_deltas": [
               {
                 "key": "relocation.mean_m",
-                "delta": 404
+                "delta": 557
               },
               {
                 "key": "heat.residents_near_park_cooling",
-                "delta": 27276
-              },
-              {
-                "key": "build.embodied_co2_t",
-                "delta": 28987
+                "delta": 19329
               },
               {
                 "key": "green_access.share",
-                "delta": 0.0036
+                "delta": 0.0084
+              },
+              {
+                "key": "build.embodied_co2_t",
+                "delta": 39007
               },
               {
                 "key": "relocation.residents",
                 "delta": 1683
               },
               {
-                "key": "transit.share_400m",
-                "delta": 0.0019
-              },
-              {
                 "key": "build.new_floor_m2",
-                "delta": 86529
+                "delta": 116440
               },
               {
                 "key": "energy.solar_yield_gwh",
-                "delta": -1.0
+                "delta": -1.5
               },
               {
-                "key": "services.health_share",
-                "delta": -0.0005
+                "key": "transit.share_400m",
+                "delta": 0.0011
+              },
+              {
+                "key": "services.school_share",
+                "delta": 0.0008
               },
               {
                 "key": "energy.cooling_peak_mw",
-                "delta": -0.6
+                "delta": -1.0
               }
             ]
           },
@@ -2763,7 +2835,7 @@
           },
           {
             "rank": 3,
-            "score": 0.4239,
+            "score": 0.4437,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -2823,11 +2895,11 @@
             "kpi_deltas": [
               {
                 "key": "relocation.mean_m",
-                "delta": 840
+                "delta": 1024
               },
               {
                 "key": "heat.residents_near_park_cooling",
-                "delta": 9527
+                "delta": 9595
               },
               {
                 "key": "build.embodied_co2_t",
@@ -2847,7 +2919,7 @@
               },
               {
                 "key": "green_access.share",
-                "delta": 0.0003
+                "delta": 0.0004
               },
               {
                 "key": "green.area_ha",
@@ -2865,7 +2937,7 @@
           },
           {
             "rank": 4,
-            "score": 0.2538,
+            "score": 0.2621,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -2925,7 +2997,7 @@
             "kpi_deltas": [
               {
                 "key": "relocation.mean_m",
-                "delta": 547
+                "delta": 571
               },
               {
                 "key": "green_access.share",
@@ -2949,11 +3021,11 @@
               },
               {
                 "key": "transit.share_400m",
-                "delta": 0.0012
+                "delta": 0.0013
               },
               {
                 "key": "heat.residents_in_heat_cells",
-                "delta": -543
+                "delta": -561
               },
               {
                 "key": "services.school_share",
@@ -2967,7 +3039,7 @@
           },
           {
             "rank": 5,
-            "score": 0.2473,
+            "score": 0.2445,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -3027,7 +3099,7 @@
             "kpi_deltas": [
               {
                 "key": "relocation.mean_m",
-                "delta": 961
+                "delta": 1130
               },
               {
                 "key": "green_access.share",
@@ -3042,24 +3114,24 @@
                 "delta": 1864
               },
               {
-                "key": "transit.share_400m",
-                "delta": 0.0021
-              },
-              {
                 "key": "build.new_floor_m2",
                 "delta": 179000
+              },
+              {
+                "key": "transit.share_400m",
+                "delta": 0.002
               },
               {
                 "key": "energy.solar_yield_gwh",
                 "delta": -2.4
               },
               {
-                "key": "heat.residents_in_heat_cells",
-                "delta": -1006
+                "key": "services.school_share",
+                "delta": 0.0015
               },
               {
-                "key": "services.school_share",
-                "delta": 0.0012
+                "key": "heat.residents_in_heat_cells",
+                "delta": -926
               },
               {
                 "key": "energy.cooling_peak_mw",
@@ -3165,7 +3237,79 @@
                 [
                   [
                     [
-                      -0.354835,
+                      -0.359326,
+                      39.480058
+                    ],
+                    [
+                      -0.358428,
+                      39.480058
+                    ],
+                    [
+                      -0.358428,
+                      39.480957
+                    ],
+                    [
+                      -0.359326,
+                      39.480957
+                    ],
+                    [
+                      -0.359326,
+                      39.480058
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.359326,
+                      39.478262
+                    ],
+                    [
+                      -0.358428,
+                      39.478262
+                    ],
+                    [
+                      -0.358428,
+                      39.47916
+                    ],
+                    [
+                      -0.359326,
+                      39.47916
+                    ],
+                    [
+                      -0.359326,
+                      39.478262
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.358428,
+                      39.47916
+                    ],
+                    [
+                      -0.357529,
+                      39.47916
+                    ],
+                    [
+                      -0.357529,
+                      39.480058
+                    ],
+                    [
+                      -0.358428,
+                      39.480058
+                    ],
+                    [
+                      -0.358428,
+                      39.47916
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -0.355733,
                       39.477363
                     ],
                     [
@@ -3177,11 +3321,11 @@
                       39.478262
                     ],
                     [
-                      -0.354835,
+                      -0.355733,
                       39.478262
                     ],
                     [
-                      -0.354835,
+                      -0.355733,
                       39.477363
                     ]
                   ]
@@ -3193,11 +3337,11 @@
                       39.476465
                     ],
                     [
-                      -0.354835,
+                      -0.355733,
                       39.476465
                     ],
                     [
-                      -0.354835,
+                      -0.355733,
                       39.477363
                     ],
                     [
@@ -3231,54 +3375,6 @@
                     [
                       -0.353936,
                       39.476465
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.353038,
-                      39.475567
-                    ],
-                    [
-                      -0.35214,
-                      39.475567
-                    ],
-                    [
-                      -0.35214,
-                      39.476465
-                    ],
-                    [
-                      -0.353038,
-                      39.476465
-                    ],
-                    [
-                      -0.353038,
-                      39.475567
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.35214,
-                      39.474669
-                    ],
-                    [
-                      -0.350343,
-                      39.474669
-                    ],
-                    [
-                      -0.350343,
-                      39.475567
-                    ],
-                    [
-                      -0.35214,
-                      39.475567
-                    ],
-                    [
-                      -0.35214,
-                      39.474669
                     ]
                   ]
                 ]
@@ -3428,8 +3524,8 @@
             "key": "relocation.mean_m",
             "today": 0,
             "plan": 0,
-            "scenario": 404,
-            "delta": 404,
+            "scenario": 557,
+            "delta": 557,
             "delta_pct": null,
             "effect": "worse",
             "lock_ok": true
@@ -3448,8 +3544,8 @@
             "key": "green.area_ha",
             "today": 6282.9,
             "plan": 7859.9,
-            "scenario": 7858.9,
-            "delta": -1.0,
+            "scenario": 7859.2,
+            "delta": -0.7,
             "delta_pct": -0.01,
             "effect": "worse",
             "lock_ok": true
@@ -3467,10 +3563,10 @@
           {
             "key": "green_access.share",
             "today": 0.6403,
-            "plan": 0.7125,
-            "scenario": 0.7161,
-            "delta": 0.0036,
-            "delta_pct": 0.51,
+            "plan": 0.7104,
+            "scenario": 0.7189,
+            "delta": 0.0084,
+            "delta_pct": 1.19,
             "effect": "better",
             "lock_ok": true
           },
@@ -3478,19 +3574,19 @@
             "key": "heat.residents_in_heat_cells",
             "today": 261525,
             "plan": 314398,
-            "scenario": 314412,
-            "delta": 14,
-            "delta_pct": 0.0,
-            "effect": "worse",
+            "scenario": 314165,
+            "delta": -233,
+            "delta_pct": -0.07,
+            "effect": "better",
             "lock_ok": true
           },
           {
             "key": "energy.cooling_peak_mw",
             "today": 1574.3,
             "plan": 1414.8,
-            "scenario": 1414.2,
-            "delta": -0.6,
-            "delta_pct": -0.04,
+            "scenario": 1413.8,
+            "delta": -1.0,
+            "delta_pct": -0.07,
             "effect": "better",
             "lock_ok": true
           },
@@ -3498,9 +3594,9 @@
             "key": "energy.solar_yield_gwh",
             "today": null,
             "plan": 1243.2,
-            "scenario": 1242.3,
-            "delta": -1.0,
-            "delta_pct": -0.08,
+            "scenario": 1241.7,
+            "delta": -1.5,
+            "delta_pct": -0.12,
             "effect": "worse",
             "lock_ok": true
           },
@@ -3508,9 +3604,9 @@
             "key": "transit.share_400m",
             "today": 0.5881,
             "plan": 0.6161,
-            "scenario": 0.618,
-            "delta": 0.0019,
-            "delta_pct": 0.31,
+            "scenario": 0.6172,
+            "delta": 0.0011,
+            "delta_pct": 0.18,
             "effect": "better",
             "lock_ok": true
           },
@@ -3519,8 +3615,8 @@
             "today": null,
             "plan": 1.0,
             "scenario": 1.0,
-            "delta": -0.0,
-            "delta_pct": -0.0,
+            "delta": 0.0,
+            "delta_pct": 0.0,
             "effect": "same",
             "lock_ok": true
           },
@@ -3528,19 +3624,19 @@
             "key": "build.new_floor_m2",
             "today": 0,
             "plan": 17780000,
-            "scenario": 17866529,
-            "delta": 86529,
-            "delta_pct": 0.49,
+            "scenario": 17896440,
+            "delta": 116440,
+            "delta_pct": 0.65,
             "effect": "worse",
             "lock_ok": true
           },
           {
             "key": "heat.residents_near_park_cooling",
             "today": 326719,
-            "plan": 451696,
-            "scenario": 478973,
-            "delta": 27276,
-            "delta_pct": 6.04,
+            "plan": 435180,
+            "scenario": 454509,
+            "delta": 19329,
+            "delta_pct": 4.44,
             "effect": "better",
             "lock_ok": true
           },
@@ -3580,18 +3676,18 @@
           {
             "key": "services.school_share",
             "today": 0.7452,
-            "plan": 0.7606,
-            "scenario": 0.7606,
-            "delta": 0.0,
-            "delta_pct": 0.0,
-            "effect": "same",
+            "plan": 0.7852,
+            "scenario": 0.7861,
+            "delta": 0.0008,
+            "delta_pct": 0.11,
+            "effect": "better",
             "lock_ok": true
           },
           {
             "key": "services.health_share",
             "today": 0.6938,
-            "plan": 0.7203,
-            "scenario": 0.7198,
+            "plan": 0.7499,
+            "scenario": 0.7494,
             "delta": -0.0005,
             "delta_pct": -0.07,
             "effect": "worse",
@@ -3612,9 +3708,9 @@
             "key": "build.embodied_co2_t",
             "today": 0,
             "plan": 5956300,
-            "scenario": 5985287,
-            "delta": 28987,
-            "delta_pct": 0.49,
+            "scenario": 5995307,
+            "delta": 39007,
+            "delta_pct": 0.65,
             "effect": "worse",
             "lock_ok": true
           }
@@ -3646,7 +3742,7 @@
             "ok": true,
             "value": 0,
             "limit": 0,
-            "detail": "Built area in cells that touch the river zone 0 m2, plan v0e 0 m2; no counted zone has more residents or built area than in plan v0e."
+            "detail": "Built area in cells that touch the river zone 0 m2, plan v0f 0 m2; no counted zone has more residents or built area than in plan v0f."
           },
           {
             "key": "density_cap",
@@ -3658,22 +3754,22 @@
           {
             "key": "greener_than_today",
             "ok": true,
-            "value": 7858.9,
+            "value": 7859.2,
             "limit": 6282.9,
-            "detail": "Green land 7,858.9 ha, today 6,282.9 ha; biomass 31,223 t, today 29,228 t."
+            "detail": "Green land 7,859.2 ha, today 6,282.9 ha; biomass 31,223 t, today 29,228 t."
           }
         ],
         "score": {
-          "total": 1.5643,
+          "total": 1.1959,
           "by_group": {
             "population": -0.1957,
-            "green": 0.1256,
-            "heat": 1.585,
-            "energy": -0.0178,
-            "mobility": 0.1907,
+            "green": 0.2872,
+            "heat": 1.1373,
+            "energy": -0.0265,
+            "mobility": 0.1118,
             "emergency": 0.0,
-            "services": -0.0236,
-            "construction": -0.0999
+            "services": 0.0162,
+            "construction": -0.1344
           },
           "weights": {
             "population": 1.0,
@@ -3688,51 +3784,40 @@
         },
         "relocations": {
           "residents": 1683,
-          "mean_distance_m": 404,
-          "max_distance_m": 460,
+          "mean_distance_m": 557,
+          "max_distance_m": 617,
           "flows": [
             {
               "from": [
-                -0.35349,
-                39.47691
+                -0.35528,
+                39.47781
               ],
               "to": [
-                -0.35025,
-                39.47953
+                -0.35049,
+                39.48102
               ],
-              "residents": 1127
+              "residents": 1603
             },
             {
               "from": [
-                -0.35349,
-                39.47691
+                -0.35528,
+                39.47781
               ],
               "to": [
-                -0.35323,
-                39.48039
+                -0.35439,
+                39.4832
               ],
-              "residents": 514
-            },
-            {
-              "from": [
-                -0.35349,
-                39.47691
-              ],
-              "to": [
-                -0.35169,
-                39.47602
-              ],
-              "residents": 42
+              "residents": 79
             }
           ]
         },
         "explanations": [
           "7 origin cells lie in a counted zone or at the city edge, where residents may not move; those cells become bare land.",
-          "1,683 residents move, 404 m on average and 460 m at most; 1,683 of them by the plan's rule to the nearest safe, built, not green cells below 313.5 residents per ha.",
-          "Residents within 350 m of a green space of 10 ha or more improves: 451,696 residents in the plan, 478,973 residents in the scenario.",
-          "Embodied carbon of the floor area to build gets worse: 5,956,300 t in the plan, 5,985,287 t in the scenario.",
-          "Share of residents within 300 m of a green space of at least 1 ha improves: 0.7125 in the plan, 0.7161 in the scenario.",
-          "Share of residents within 400 m of a metro or tram line improves: 0.6161 in the plan, 0.6180 in the scenario."
+          "1,683 residents move, 557 m on average and 617 m at most; 1,683 of them by the plan's rule to the nearest safe, built, not green cells below 313.5 residents per ha.",
+          "Residents within 350 m of a green space of 10 ha or more improves: 435,180 residents in the plan, 454,509 residents in the scenario.",
+          "Share of residents within 300 m of a green space of at least 1 ha improves: 0.7104 in the plan, 0.7189 in the scenario.",
+          "Embodied carbon of the floor area to build gets worse: 5,956,300 t in the plan, 5,995,307 t in the scenario.",
+          "Floor area to build for residents who move gets worse: 17,780,000 m2 in the plan, 17,896,440 m2 in the scenario."
         ],
         "receipt_ids": [
           "1c93ea29099c3ea4",
@@ -3760,8 +3845,8 @@
           "park_cooling_min_area_ha",
           "school_walk_radius_m"
         ],
-        "changed_cells_count": 27,
-        "changed_cells_sha256": "162e1bb51b674ca0cf5a69a930f408160e72731ea359354208aff743eb4d960c"
+        "changed_cells_count": 24,
+        "changed_cells_sha256": "ce221705fd74a1dfad8e31f34a71c3b60b844f737dc2a4a17207c8c4ee6d21f5"
       }
     },
     {
@@ -3818,7 +3903,7 @@
           "unit": "score",
           "encoding": {
             "scale": 0.003922,
-            "score_min": -8.2716,
+            "score_min": -8.6181,
             "score_max": 2.0765
           },
           "receipt_ids": [
@@ -3840,8 +3925,8 @@
             "e54371a0c1e50938",
             "f918acca8b8e9845"
           ],
-          "note": "Score of placing the object (145 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-8.2716, the 5th percentile, lower scores map to 1) to score_max (2.0765). Same frame and encoding as city-grids.",
-          "data_sha256": "09d66f4dbdccd5c1c5cff95a24df66adbcea72750878b73f1b4eca5ac97f93a4"
+          "note": "Score of placing the object (145 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-8.6181, the 5th percentile, lower scores map to 1) to score_max (2.0765). Same frame and encoding as city-grids.",
+          "data_sha256": "fca0d8073962f64d40dface7bb15587917dac5cb2108ff8d6065d811aeace759"
         },
         "candidates": [
           {
@@ -4146,7 +4231,7 @@
             "kpi_deltas": [
               {
                 "key": "relocation.mean_m",
-                "delta": 12295
+                "delta": 9539
               },
               {
                 "key": "green.biomass_t",
@@ -4472,7 +4557,7 @@
             "kpi_deltas": [
               {
                 "key": "relocation.mean_m",
-                "delta": 8875
+                "delta": 6240
               },
               {
                 "key": "green.biomass_t",
@@ -8450,8 +8535,8 @@
             "key": "relocation.mean_m",
             "today": 0,
             "plan": 0,
-            "scenario": 12295,
-            "delta": 12295,
+            "scenario": 9539,
+            "delta": 9539,
             "delta_pct": null,
             "effect": "worse",
             "lock_ok": true
@@ -8489,8 +8574,8 @@
           {
             "key": "green_access.share",
             "today": 0.6403,
-            "plan": 0.7125,
-            "scenario": 0.7125,
+            "plan": 0.7104,
+            "scenario": 0.7104,
             "delta": 0.0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -8559,8 +8644,8 @@
           {
             "key": "heat.residents_near_park_cooling",
             "today": 326719,
-            "plan": 451696,
-            "scenario": 451696,
+            "plan": 435180,
+            "scenario": 435180,
             "delta": 0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -8602,8 +8687,8 @@
           {
             "key": "services.school_share",
             "today": 0.7452,
-            "plan": 0.7606,
-            "scenario": 0.7606,
+            "plan": 0.7852,
+            "scenario": 0.7852,
             "delta": 0.0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -8612,8 +8697,8 @@
           {
             "key": "services.health_share",
             "today": 0.6938,
-            "plan": 0.7203,
-            "scenario": 0.7203,
+            "plan": 0.7499,
+            "scenario": 0.7499,
             "delta": 0.0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -8668,7 +8753,7 @@
             "ok": true,
             "value": 0,
             "limit": 0,
-            "detail": "Built area in cells that touch the river zone 0 m2, plan v0e 0 m2; no counted zone has more residents or built area than in plan v0e."
+            "detail": "Built area in cells that touch the river zone 0 m2, plan v0f 0 m2; no counted zone has more residents or built area than in plan v0f."
           },
           {
             "key": "density_cap",
@@ -8710,8 +8795,8 @@
         },
         "relocations": {
           "residents": 1,
-          "mean_distance_m": 12295,
-          "max_distance_m": 12295,
+          "mean_distance_m": 9539,
+          "max_distance_m": 9539,
           "flows": [
             {
               "from": [
@@ -8719,8 +8804,8 @@
                 39.33768
               ],
               "to": [
-                -0.39391,
-                39.42841
+                -0.31396,
+                39.42391
               ],
               "residents": 1
             }
@@ -8729,7 +8814,7 @@
         "explanations": [
           "145 origin cells lie in a counted zone or at the city edge, where residents may not move; those cells become bare land.",
           "152 m2 of the target's built area would go to origin cells in a counted zone, where no new building may stand; it is not rebuilt there.",
-          "1 residents move, 12,295 m on average and 12,295 m at most; 1 of them by the plan's rule to the nearest safe, built, not green cells below 313.5 residents per ha.",
+          "1 residents move, 9,539 m on average and 9,539 m at most; 1 of them by the plan's rule to the nearest safe, built, not green cells below 313.5 residents per ha.",
           "Carbon in above-ground biomass (t C) improves: 31,215 t in the plan, 33,156 t in the scenario.",
           "Green land in the city improves: 7,859.9 ha in the plan, 7,861.1 ha in the scenario."
         ],
@@ -8760,7 +8845,7 @@
           "school_walk_radius_m"
         ],
         "changed_cells_count": 291,
-        "changed_cells_sha256": "79fc0e69be9d0c3cccc988c472e10559d75bffe5531bb1a443e29d4accc9fd61"
+        "changed_cells_sha256": "b3fba8aeecf3cbb0d4a2f38b2db2cc4a9cf0e67801f85d2f1341ab7d15363102"
       }
     }
   ]
