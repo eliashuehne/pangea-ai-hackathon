@@ -75,6 +75,20 @@ BOUNDARY_REF = "e39384d8b7900f24"
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z0-9][a-z0-9_]*){3,5}$")
 CITIES = ("valencia", "san_francisco", "sao_paulo", "karachi", "venice", "new_york", "mumbai")
 KINDS = ("toolkit", "script", "calc", "external")
+
+
+def city_of(number_id: str) -> str | None:
+    """The city a register id names in its first segment (``karachi.today...``), or None."""
+    prefix = number_id.split(".", 1)[0]
+    return prefix if prefix in CITIES else None
+
+
+def for_project(numbers: list[dict], project_id: str) -> list[dict]:
+    """The entries of the shared register that belong to one project: every entry except
+    those whose id names another city. data/numbers.json holds Valencia, Karachi and San
+    Francisco side by side; a project gets only its own."""
+    own = project_id.replace("-", "_")
+    return [n for n in numbers if city_of(str(n.get("id", ""))) in (None, own)]
 REQUIRED = ("id", "unit", "text", "source")
 HAZARDS = [
     # (layer, label in the README table)

@@ -3,44 +3,44 @@
  "name": "New York",
  "rule": "Make Room (plan/build.py), see twin_api.plan.city",
  "inputs": {
-  "hazards": "a0851c7fd1d7f466",
-  "cover": "6f33f10b23cc2bfd",
+  "hazards": "53ed6351aa95eac5",
+  "cover": "cb5870ae4bf08b6c",
   "check": "d13f33687cb14339"
  },
  "grid": {
-  "width": 312,
-  "height": 246,
-  "pixel_deg": 0.0017966305682390433,
-  "west": -74.26013127702437,
-  "north": 40.918261191644206,
+  "width": 301,
+  "height": 324,
+  "pixel_deg": 0.0008983152841195216,
+  "west": -74.09034968832577,
+  "north": 40.8904134178365,
   "m_per_cell": [
-   151.63,
-   198.66
+   75.76,
+   99.33
   ]
  },
  "stats": {
-  "population": 8459932.0,
-  "residents_in_zones_lower": 1515229.7,
-  "residents_in_zones_upper": 1563373.3,
-  "residents_on_zone_cells": 2288718.4,
-  "source_cells": 8891,
-  "receiving_cells": 11323,
-  "room_up_to_cap": 5785675.4,
-  "moved": 2288718.4,
+  "population": 7487050.9,
+  "residents_in_zones_lower": 1249616.9,
+  "residents_in_zones_upper": 1267865.1,
+  "residents_on_zone_cells": 1605319.9,
+  "source_cells": 17416,
+  "receiving_cells": 36224,
+  "room_up_to_cap": 6731598.2,
+  "moved": 1605319.9,
   "not_housed": 0.0,
-  "mean_move_m": 2704.5,
-  "longest_move_m": 10925.1,
-  "density_cap_per_ha": 322.1,
-  "flows": 1208,
+  "mean_move_m": 1020.0,
+  "longest_move_m": 6661.4,
+  "density_cap_per_ha": 424.9,
+  "flows": 2382,
   "residents_in_zones_after_plan_lower": 0.0,
   "residents_on_zone_cells_after": 0.0,
-  "residents_out_of_zones_lower": 1515229.7,
+  "residents_out_of_zones_lower": 1249616.9,
   "residents_in_zone_today_grid": {
-   "flood_river": 908445.8011636536,
-   "flood_coast": 257906.0379014978,
+   "flood_river": 763487.9969771081,
+   "flood_coast": 136715.5516791184,
    "liquefaction": 0.0,
-   "landslide": 294348.36800726573,
-   "wildfire": 282261.08589271427
+   "landslide": 484252.18100407143,
+   "wildfire": 17341.14764097672
   },
   "residents_in_zone_after_plan_grid": {
    "flood_river": 0.0,
@@ -50,25 +50,10 @@
    "wildfire": 0.0
   }
  },
- "focus": {
-  "km": null,
-  "cells": [
-   116,
-   18,
-   85,
-   115
-  ],
-  "bbox": [
-   -74.05,
-   40.68,
-   -73.9,
-   40.885
-  ],
-  "residents_moving_out": 933899
- },
+ "focus": null,
  "layers": {
-  "districts": 61,
-  "freed_land": 171
+  "districts": 530,
+  "freed_land": 628
  },
  "limits": [
   "Allocation on blocks of 5 x 5 cells; Valencia's plan allocates 100 m cells.",

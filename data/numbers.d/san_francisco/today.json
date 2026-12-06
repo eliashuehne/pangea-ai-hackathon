@@ -84,18 +84,18 @@
   {
    "id": "san_francisco.today.any_zone.residents_lower",
    "unit": "residents",
-   "text": "Residents of San Francisco in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 200 m grid.",
+   "text": "Residents of San Francisco in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 100 m grid.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 707d5acddaec4779 --cover e1dbf74f11f59d6b --check 8be3bdb7e45f69b1 (from backend/)",
     "inputs": [
-     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
-     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/707d5acddaec4779_export-grid-population-built-surface-flo.tif",
+     "data/raw/e1dbf74f11f59d6b_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "3b077f72a0564f1a",
-     "af7c502d4e7ca6c4"
+     "707d5acddaec4779",
+     "e1dbf74f11f59d6b"
     ],
     "step": "Largest zone share per cell times residents, summed.",
     "output": "plan/san_francisco/plan_meta.json",
@@ -110,18 +110,18 @@
   {
    "id": "san_francisco.today.zone_cells.residents",
    "unit": "residents",
-   "text": "Residents of San Francisco on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "text": "Residents of San Francisco on cells of the 100 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 707d5acddaec4779 --cover e1dbf74f11f59d6b --check 8be3bdb7e45f69b1 (from backend/)",
     "inputs": [
-     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
-     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/707d5acddaec4779_export-grid-population-built-surface-flo.tif",
+     "data/raw/e1dbf74f11f59d6b_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "3b077f72a0564f1a",
-     "af7c502d4e7ca6c4"
+     "707d5acddaec4779",
+     "e1dbf74f11f59d6b"
     ],
     "step": "Residents of every cell with a zone share above 0, summed.",
     "output": "plan/san_francisco/plan_meta.json",

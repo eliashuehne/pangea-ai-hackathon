@@ -25,6 +25,7 @@
         "items": [
           {
             "key": "flood_river",
+            "dataset_ids": ["river-flood-depth"],
             "title": "River flood, 1-in-500 years",
             "status": "available",
             "summary": "83,230 residents in the zone today; meets the hazard threshold",
@@ -103,6 +104,28 @@
             "comparisons": []
           }
         ]
+      },
+      {
+        "key": "energy",
+        "title": "Energy and services",
+        "items": [
+          {
+            "key": "power_lines",
+            "dataset_ids": ["power-lines"],
+            "title": "Power lines",
+            "status": "available",
+            "details": ["117 features in osm.power_lines"],
+            "sources": [
+              {
+                "kind": "osm",
+                "label": "OpenStreetMap / Overture via PangeAI export_features",
+                "call_ids": ["9da4aea3e52ec445"]
+              }
+            ],
+            "layer_keys": ["osm.power_lines"],
+            "asset_keys": []
+          }
+        ]
       }
     ]
   },
@@ -117,6 +140,7 @@
         "b208de52e1b9ee72"
       ],
       "missing_inputs": [],
+      "dataset_ids": ["power-lines", "river-flood-depth"],
       "dependencies": [],
       "outputs": [
         "line_exposure"

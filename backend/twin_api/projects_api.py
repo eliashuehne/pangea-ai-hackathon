@@ -8,6 +8,7 @@ Models: below. Examples: contracts/examples/project-*.json.
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 from typing import Any
 
@@ -33,6 +34,7 @@ from .save_city.api import router as save_city_router
 from .save_city.view import router as save_city_baseline_router
 from .sources import FixtureSource, PostGISSource
 from .storage import default_storage
+from .workflow.import_status import ImportProgress
 from .workflow.store import create_job, new_project_id
 
 router = APIRouter(prefix="/api/v1")
@@ -62,6 +64,7 @@ class Job(BaseModel):
     step: str | None
     steps_done: int
     steps_total: int
+    import_progress: ImportProgress | None = None
     message: str | None
     revision: int | None
     created_at: datetime
@@ -114,6 +117,7 @@ class ProjectDetail(BaseModel):
     check: CityCheck | None
     message: str | None
     latest_job: Job | None
+    boundary_preview: dict[str, Any] | None = None
 
 
 class Receipt(BaseModel):
@@ -147,6 +151,11 @@ def _detail(engine: Engine, project_id: str) -> ProjectDetail:
         row = connection.execute(select(projects).where(projects.c.id == project_id)).mappings().first()
         if row is None:
             raise HTTPException(status_code=404, detail="Unknown project")
+        preview = None
+        if row["current_revision"] is None and row["boundary_ref"] is not None:
+            preview = connection.scalar(
+                select(func.ST_AsGeoJSON(projects.c.boundary)).where(projects.c.id == project_id)
+            )
         job = connection.execute(
             select(project_jobs).where(project_jobs.c.project_id == project_id, project_jobs.c.kind != "save_city")
             .order_by(project_jobs.c.created_at.desc()).limit(1)
@@ -158,6 +167,7 @@ def _detail(engine: Engine, project_id: str) -> ProjectDetail:
         id=row["id"], name=row["name"], boundary_ref=row["boundary_ref"], status=row["status"],
         revision=row["current_revision"], query=row["query"], place=row["place"], check=check,
         message=row["message"], latest_job=Job.model_validate(dict(job)) if job else None,
+        boundary_preview=json.loads(preview) if preview else None,
     )
 
 

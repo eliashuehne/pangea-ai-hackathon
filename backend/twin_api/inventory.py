@@ -9,7 +9,8 @@ whether the current revision has it, how much there is, and where it came from
 The evidence for an item is whatever the data source serves for the project: vector
 layers, grid bands of the stored GeoTIFFs, 3D city parts, register numbers, the
 check_city answer and the receipts of the PangeAI calls. A new kind of data shows up
-by adding a catalogue entry below. Models: below. Example:
+through the shared city dataset registry. Models and the legacy inventory
+groupings are below. Example:
 contracts/examples/project-inventory.json.
 """
 
@@ -23,6 +24,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from .agreement.models import Comparison
+from .city_datasets import DATASETS, DISCOVERY_CATEGORIES, dataset_id_for_storage
 from .db import projects, receipts, revision_city_parts, revision_layers, revisions
 from .sources import AssetInfo, DataSource, GridMeta, LayerInfo, PostGISSource
 
@@ -46,6 +48,7 @@ class InventoryItem(BaseModel):
     asset_keys: list[str] = []  # grid files (/assets/{key})
     bytes: int | None = None
     comparisons: list[Comparison] = []  # source agreement results for this item
+    dataset_ids: list[str] = []  # canonical source dataset identities
 
 
 class InventoryTopic(BaseModel):
@@ -58,6 +61,14 @@ class InventoryTopic(BaseModel):
         return sum(1 for i in self.items if i.status == "available")
 
 
+class DatasetCategory(BaseModel):
+    """One category of the shared import checklist (twin_api.city_datasets)."""
+
+    title: str
+    dataset_ids: list[str]
+    dataset_titles: list[str]
+
+
 class Inventory(BaseModel):
     project_id: str
     source: str
@@ -65,6 +76,13 @@ class Inventory(BaseModel):
     revision_created_at: datetime | None
     data_version: str | None
     topics: list[InventoryTopic]
+    categories: list[DatasetCategory] = []  # the 12 checklist categories, for coverage tiles
+
+
+CATEGORIES = [
+    DatasetCategory(title=title, dataset_ids=[d.id for d in datasets], dataset_titles=[d.title for d in datasets])
+    for title, datasets in DISCOVERY_CATEGORIES.items()
+]
 
 
 @dataclass(frozen=True)
@@ -82,6 +100,18 @@ class Entry:
     assets: tuple[str, ...] = ()  # revision asset keys (images, JSON), not grid bands
     search_tool: str | None = None  # search receipts are provenance for the stored item
     note: str | None = None  # shown when missing
+    dataset_id: str | None = None  # registry-generated entries may have no adapter yet
+
+    @property
+    def dataset_ids(self) -> list[str]:
+        if self.dataset_id:
+            return [self.dataset_id]
+        city = (*self.city, self.city_prefix.rstrip("/")) if self.city_prefix else self.city
+        return list(dict.fromkeys(
+            dataset_id for kind, keys in (("band", self.bands), ("layer", self.layers),
+                                           ("asset", self.assets), ("city", city))
+            for key in keys if (dataset_id := dataset_id_for_storage(kind, key))
+        ))
 
 
 TOPICS = [
@@ -205,7 +235,9 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
     def add_source(kind: str, label: str, ids) -> None:
         sources.setdefault((kind, label), set()).update(i for i in ids if i)
 
-    for key in entry.layers:
+    dataset_ids = entry.dataset_ids
+    public_layers = tuple(DATASETS[dataset_id].public_layer for dataset_id in dataset_ids)
+    for key in (*entry.layers, *public_layers):
         layer = ev.layers.get(key)
         if layer:
             found += 1
@@ -213,14 +245,14 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
             if layer.get("count") is not None:
                 details.append(f"{_fmt(layer['count'])} features in {key}")
             ids = [i for i in layer["receipts"] if i]
-            open_ids = [i for i in ids if i.startswith("src_")]
+            open_ids = ids if key.startswith("public.") else [i for i in ids if i.startswith("src_")]
             if open_ids:
                 for label, group in _providers(open_ids, ev).items():
                     add_source("open_data", label, group)
             if key.startswith("osm.") and len(open_ids) < len(ids):
                 add_source("osm", "OpenStreetMap / Overture via PangeAI export_features",
                            [i for i in ids if i not in open_ids])
-            elif not key.startswith("osm."):
+            elif not key.startswith(("osm.", "public.")):
                 add_source("derived", "Analysis", [i for i in ids if i not in open_ids])
     for band in entry.bands:
         assets = ev.bands.get(band)
@@ -302,7 +334,7 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
     return InventoryItem(
         key=entry.key, title=entry.title, status=status, summary=summary, details=details,
         sources=[_source(k, label, ids, ev) for (k, label), ids in sources.items()],
-        layer_keys=layer_keys, asset_keys=asset_keys, bytes=size or None,
+        layer_keys=layer_keys, asset_keys=asset_keys, bytes=size or None, dataset_ids=dataset_ids,
     )
 
 
@@ -394,6 +426,17 @@ def build(source: DataSource, project_id: str, *, layers: list[LayerInfo] | None
         InventoryTopic(key=key, title=title, items=[_item(e, ev) for e in CATALOGUE if e.topic == key])
         for key, title in TOPICS
     ]
+    represented = {dataset_id for topic in topics for item in topic.items for dataset_id in item.dataset_ids}
+    for category, datasets in DISCOVERY_CATEGORIES.items():
+        key = f"dataset:{datasets[0].id}"
+        items = [
+            _item(Entry(key, dataset.id, dataset.title, layers=dataset.storage_keys("layer"),
+                        bands=dataset.storage_keys("band"), assets=dataset.storage_keys("asset"),
+                        city=dataset.storage_keys("city"), dataset_id=dataset.id), ev)
+            for dataset in datasets if dataset.id not in represented
+        ]
+        if items:
+            topics.append(InventoryTopic(key=key, title=category, items=items))
     for topic in topics:
         for item in topic.items:
             item.comparisons = [c for c in comparisons if c.item == item.key]
@@ -405,4 +448,5 @@ def build(source: DataSource, project_id: str, *, layers: list[LayerInfo] | None
         sources=[Source(kind="derived", label="Register (data/numbers.json or check_city)")],
     ))
     return Inventory(project_id=project_id, source=source.name, revision=revision,
-                     revision_created_at=created, data_version=data_version, topics=topics)
+                     revision_created_at=created, data_version=data_version, topics=topics,
+                     categories=CATEGORIES)

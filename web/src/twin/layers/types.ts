@@ -18,6 +18,8 @@ export interface LayerContext {
   numbers: Numbers;
   /** The point the camera looks at, in scene coordinates. For level of detail. */
   target: React.RefObject<THREE.Vector3>;
+  revision?: number | null;
+  previewPose?: { pos: THREE.Vector3; target: THREE.Vector3 } | null;
   time: TimeOfDay;
   /** True while the city generated from the exports shows; false on the photoreal tiles. */
   generated: boolean;

@@ -14,6 +14,7 @@ from ..db import project_jobs, projects, save_city_runs
 from ..history.commits import PROPOSAL_PREFIX, Author, FeatureChange, commit_patch, create_ref, revision_commit
 from ..jobs import defer_save_city
 from ..workflow.store import create_job
+from .compare import COMPARISON_VERSION
 from .models import Manifest, Run, RunStep, Scene, SceneFeatures
 
 KIND = "save_city"
@@ -56,8 +57,14 @@ def _summary(row) -> Run:
             steps.append(item)
     elif status in {"running", "failed"}:
         steps[0].status = status
+    if checkpoint.get("comparison") or checkpoint.get("active") == "compare-drafts":
+        comparison_status = "completed" if checkpoint.get("comparison") else (
+            "failed" if status == "failed" else "running"
+        )
+        steps.append(RunStep(key="compare-drafts", label="Compare combined drafts", status=comparison_status))
     return Run(id=row.id, project_id=row.project_id, baseline_revision=row.revision, status=status,
-               steps=steps, manifest=row.manifest, error=row.message)
+               steps=steps, manifest=row.manifest, error=row.message, comparison=checkpoint.get("comparison"),
+               can_recompare=status == "completed" and checkpoint.get("comparison_version") != COMPARISON_VERSION)
 
 
 def get_run(engine: Engine, project_id: str, run_id: str | None = None) -> Run | None:
@@ -88,9 +95,9 @@ def start_run(engine: Engine, project_id: str) -> Run:
         previous = connection.execute(candidates.where(save_city_runs.c.baseline_commit == baseline)
                                       .order_by(project_jobs.c.created_at.desc()).limit(1)
                                       .with_for_update(of=project_jobs)).first()
-        if previous and previous.state == "succeeded":
+        if previous and previous.state == "succeeded" and not _summary(previous).can_recompare:
             return _summary(previous)
-        if previous:
+        if previous and previous.state != "succeeded":
             run_id = previous.id
         else:
             run_id = create_job(connection, project_id, KIND)
@@ -201,13 +208,17 @@ def _manifest(connection: Connection, project_id: str, job_id: str, baseline: by
 
 
 def publish(engine: Engine, project_id: str, job_id: str, queue_id: int, baseline: bytes,
-            results: list[dict[str, Any]]) -> None:
+            results: list[dict[str, Any]], *, comparison: dict[str, Any] | None = None) -> None:
     with engine.begin() as connection:
         updated = connection.execute(_owned_job(job_id, queue_id).values(
             state="succeeded", step=None, updated_at=func.now(),
         ))
         if not updated.rowcount:
             raise SupersededAttempt
-        manifest = _manifest(connection, project_id, job_id, baseline, results)
+        manifest = (_manifest(connection, project_id, job_id, baseline, results)
+                    if comparison is None or comparison.get("selected") else None)
+        if manifest and comparison:
+            count = len(comparison["candidates"])
+            manifest.warnings.append(f"Selected from {count} tested drafts. {comparison['decision']}")
         connection.execute(update(save_city_runs).where(save_city_runs.c.job_id == job_id)
                            .values(manifest=manifest.model_dump(mode="json") if manifest else None))

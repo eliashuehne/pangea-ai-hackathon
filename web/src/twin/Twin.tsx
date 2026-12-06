@@ -1,5 +1,5 @@
 import { MapControls } from "@react-three/drei";
-import { ArrowLeft, ChevronDown, ChevronUp, Compass, Database, Loader2, MapPin, Move, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Compass, Database, HeartPulse, Loader2, MapPin, Move, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
 import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -52,10 +52,12 @@ import { realCityOptions, TerrainFlood, TerrainRelief, TilesDrape, TilesReady, u
 import { tilesFrame } from "./scene/terrain";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
+import { Network } from "./scene/Network";
 import { useSurroundings } from "./scene/surroundings";
 import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
+import { HealthPanel } from "./health/HealthPanel";
 import { ViewerSettings } from "./ViewerSettings";
 import {
   applyQueryOverrides,
@@ -110,6 +112,33 @@ if (typeof window !== "undefined") {
   startFromUrl(window.location.search);
 }
 
+/**
+ * ?cue=zones-plan, for the film's closing city overviews: once the city is ready, every counted zone
+ * lights up after CUE_ZONES_S and the plan follows after CUE_PLAN_S, on the store's clock (a recorder
+ * that sets the page clock moves it too).
+ */
+const CUE_ZONES_S = 1.0;
+const CUE_PLAN_S = 3.5;
+function FilmCue({ active }: { active: boolean }) {
+  const t0 = useRef<number | null>(null);
+  const stage = useRef(0);
+  useFrame(() => {
+    if (!active) return;
+    const t = twin.get().t;
+    if (t0.current === null) t0.current = t;
+    const dt = t - t0.current;
+    if (stage.current === 0 && dt >= CUE_ZONES_S) {
+      twin.allWorstCases(true);
+      stage.current = 1;
+    }
+    if (stage.current === 1 && dt >= CUE_PLAN_S) {
+      twin.set({ mode: "plan" });
+      stage.current = 2;
+    }
+  });
+  return null;
+}
+
 /** Moves the clock of the store once per frame. Everything that plays reads the store, not a clock of its own. */
 function TwinClock() {
   useFrame((_, dt) => {
@@ -124,6 +153,8 @@ interface Place {
   lat: number;
   dist: number;
   height: number;
+  /** Look north: the camera sits due south of the target (the film's overviews from above). */
+  north?: boolean;
 }
 
 // Named viewpoints per project; any project gets "Whole city" from its extent.
@@ -140,6 +171,13 @@ PLACES_BY_PROJECT.karachi = [
   { name: "Street level", lon: 67.0354, lat: 24.8362, dist: 45, height: 9 },
   { name: "Lyari River", lon: 66.9797, lat: 24.8604, dist: 1100, height: 480 },
   { name: "Harbour coast", lon: 67.0336, lat: 24.8263, dist: 1200, height: 520 },
+];
+// New York and San Francisco: whole-city windows for the film's closing overview, seen from above.
+PLACES_BY_PROJECT.new_york = [
+  { name: "From above", lon: -73.978, lat: 40.765, dist: 6500, height: 7000, north: true },
+];
+PLACES_BY_PROJECT.san_francisco = [
+  { name: "From above", lon: -122.448, lat: 37.774, dist: 5000, height: 6200, north: true },
 ];
 PLACES_BY_PROJECT.valencia = [
   { name: "Old town", lon: -0.3763, lat: 39.4699, dist: 520, height: 300 },
@@ -303,6 +341,35 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return !!target.closest("dialog[open]");
 }
 
+/** Wheel zoom in natural-log units of the camera distance: 0.1 moves the camera about 10 percent nearer or farther. */
+const ZOOM_PER_PIXEL = 0.0025;
+/** Pinch on a trackpad arrives as ctrl + wheel in small steps; at this rate the ground follows the fingers. */
+const ZOOM_PER_PINCH_PIXEL = 0.01;
+/** One notch of a mouse wheel. */
+const ZOOM_PER_NOTCH = 0.2;
+/** The most one wheel event may zoom, so that a burst of events cannot jump. */
+const ZOOM_MAX_PER_EVENT = 0.3;
+/**
+ * Stiffness of the zoom glide (1/s). The camera follows the zoom asked for like a critically damped spring:
+ * it starts and stops without a jolt and covers 95 percent of each step in about 0.35 s.
+ */
+const ZOOM_SPRING = 14;
+/** Chrome and Safari on macOS report one mouse wheel notch as this many pixels, or a multiple of it. */
+const MAC_WHEEL_NOTCH_PX = 4.000244140625;
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+
+/** How far one wheel event zooms, in natural-log units of the camera distance. Positive zooms out. */
+function wheelZoom(e: WheelEvent, pageHeight: number): number {
+  const px = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? pageHeight : 1);
+  if (px === 0) return 0;
+  let amount: number;
+  if (e.ctrlKey) amount = px * ZOOM_PER_PINCH_PIXEL;
+  // A mouse wheel moves in whole notches: lines, steps of 50 px and more, or the macOS notch unit.
+  else if (e.deltaMode !== 0 || Math.abs(px) >= 50 || Math.abs(px) % MAC_WHEEL_NOTCH_PX === 0) amount = Math.sign(px) * ZOOM_PER_NOTCH;
+  else amount = px * ZOOM_PER_PIXEL;
+  return THREE.MathUtils.clamp(amount, -ZOOM_MAX_PER_EVENT, ZOOM_MAX_PER_EVENT);
+}
+
 /** Camera rig: map controls (pan/rotate/zoom), trackpad gestures, HUD rotation commands, keyboard orbit, and flyover flights. */
 function CameraRig({
   goal,
@@ -325,7 +392,13 @@ function CameraRig({
   const flight = useRef<Flight | null>(null);
   const heldKeys = useRef(new Set<string>());
   const trackpadDelta = useRef({ yaw: 0, pitch: 0 });
-  const { camera, gl, size } = useThree();
+  // Wheel and pinch zoom still to apply (natural-log units of the camera distance) and the cursor in
+  // normalized device coordinates, so that the glide zooms towards the point under the cursor.
+  const zoom = useRef({ pending: 0, velocity: 0, ndc: new THREE.Vector2(), muted: false });
+  const zoomScratch = useMemo(() => ({ raycaster: new THREE.Raycaster(), plane: new THREE.Plane(), anchor: new THREE.Vector3() }), []);
+  const { camera, gl, size, events } = useThree();
+  // drei's MapControls listen on the element the scene's events connect to (the canvas wrapper).
+  const wheelTarget: HTMLElement = (events.connected as HTMLElement | undefined) ?? gl.domElement;
 
   useEffect(() => {
     const c = controls.current;
@@ -345,6 +418,8 @@ function CameraRig({
     mapView.release();
     flight.current = null;
     trackpadDelta.current = { yaw: 0, pitch: 0 };
+    zoom.current.pending = 0;
+    zoom.current.velocity = 0;
     if (command.kind === "yaw") {
       c.setAzimuthalAngle(c.getAzimuthalAngle() + command.delta);
     } else if (command.kind === "pitch") {
@@ -360,16 +435,28 @@ function CameraRig({
     let twistActive = false;
 
     const onWheel = (e: WheelEvent) => {
-      // Pinch-to-zoom on macOS trackpads arrives as ctrlKey + wheel; let MapControls zoom it.
-      if (e.ctrlKey || e.metaKey) return;
-      if (!trackpadOrbit && !e.altKey && !e.shiftKey) return;
+      const c = controls.current;
+      if (!c || !c.enabled) return;
       e.preventDefault();
-      e.stopImmediatePropagation();
       mapView.release();
       flight.current = null;
-      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? size.height : 1;
-      trackpadDelta.current.yaw -= e.deltaX * unit * 0.0045;
-      trackpadDelta.current.pitch -= e.deltaY * unit * 0.0035;
+      if (!e.ctrlKey && !e.metaKey && (trackpadOrbit || e.altKey || e.shiftKey)) {
+        // Option/Shift+scroll, or trackpad-orbit mode: scrolling orbits the camera.
+        e.stopImmediatePropagation();
+        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? size.height : 1;
+        trackpadDelta.current.yaw -= e.deltaX * unit * 0.0045;
+        trackpadDelta.current.pitch -= e.deltaY * unit * 0.0035;
+        return;
+      }
+      // Scrolling and pinching zoom (pinch on a macOS trackpad arrives as ctrlKey + wheel). MapControls would
+      // zoom each event in one jump, so their wheel zoom stays off until the next frame turns it on again.
+      // The event goes on, so the other wheel listeners still see that the user moves the map. useFrame
+      // glides the zoom in over the following frames, towards the point under the cursor.
+      c.enableZoom = false;
+      zoom.current.muted = true;
+      const rect = el.getBoundingClientRect();
+      zoom.current.pending += wheelZoom(e, size.height);
+      zoom.current.ndc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
     };
 
     const onGestureStart = (e: Event) => {
@@ -401,18 +488,18 @@ function CameraRig({
       twistActive = false;
     };
 
-    // Capture phase intercepts Option/Shift+scroll or trackpad-orbit mode before MapControls zooms.
-    el.addEventListener("wheel", onWheel, { capture: true, passive: false });
+    // Capture phase on the element MapControls listen on: every wheel event they would get comes here first.
+    wheelTarget.addEventListener("wheel", onWheel, { capture: true, passive: false });
     el.addEventListener("gesturestart", onGestureStart, { passive: false });
     el.addEventListener("gesturechange", onGestureChange, { passive: false });
     el.addEventListener("gestureend", onGestureEnd, { passive: false });
     return () => {
-      el.removeEventListener("wheel", onWheel, true);
+      wheelTarget.removeEventListener("wheel", onWheel, true);
       el.removeEventListener("gesturestart", onGestureStart);
       el.removeEventListener("gesturechange", onGestureChange);
       el.removeEventListener("gestureend", onGestureEnd);
     };
-  }, [gl, size.height, trackpadOrbit]);
+  }, [gl, size.height, trackpadOrbit, wheelTarget]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -448,6 +535,8 @@ function CameraRig({
     if (!goal || !controls.current) return;
     mapView.release();
     trackpadDelta.current = { yaw: 0, pitch: 0 };
+    zoom.current.pending = 0;
+    zoom.current.velocity = 0;
     flight.current = {
       from: { pos: camera.position.clone(), target: controls.current.target.clone() },
       to: { pos: goal.pos.clone(), target: goal.target.clone() },
@@ -465,6 +554,10 @@ function CameraRig({
   useFrame((_, dt) => {
     const c = controls.current;
     if (!c) return;
+    if (zoom.current.muted) {
+      c.enableZoom = true;
+      zoom.current.muted = false;
+    }
     const held = heldKeys.current;
     if (held.size > 0) {
       let yaw = 0;
@@ -494,6 +587,35 @@ function CameraRig({
       if (stepYaw !== 0) c.setAzimuthalAngle(c.getAzimuthalAngle() + stepYaw);
       if (stepPitch !== 0) c.setPolarAngle(THREE.MathUtils.clamp(c.getPolarAngle() + stepPitch, 0.05, 1.54));
       c.enableDamping = prevDamping;
+    }
+    const z = zoom.current;
+    if ((z.pending !== 0 || z.velocity !== 0) && mapView.scripted()) z.pending = z.velocity = 0;
+    if (z.pending !== 0 || z.velocity !== 0) {
+      // Exact step of a critically damped spring over dt, stable for long frames too. The offset is how far
+      // the camera still is from the zoom asked for; each wheel event moves that goal.
+      const offset = -z.pending;
+      const decay = Math.exp(-ZOOM_SPRING * dt);
+      const drift = (z.velocity + ZOOM_SPRING * offset) * dt;
+      let nextOffset = (offset + drift) * decay;
+      z.velocity = (z.velocity - ZOOM_SPRING * drift) * decay;
+      if (Math.abs(nextOffset) < 1e-4 && Math.abs(z.velocity) < 1e-3) nextOffset = z.velocity = 0;
+      const step = nextOffset - offset;
+      z.pending = -nextOffset;
+      const distance = camera.position.distanceTo(c.target);
+      const wanted = distance * Math.exp(step);
+      const next = THREE.MathUtils.clamp(wanted, c.minDistance, c.maxDistance);
+      if (next !== wanted) z.pending = z.velocity = 0;
+      const s = next / distance;
+      // Camera and target scale about the ground point under the cursor by the same factor, so that point
+      // stays under the cursor and the view direction does not change. Near the horizon, where that point
+      // lies far away, the zoom goes towards the target instead.
+      const { raycaster, plane, anchor } = zoomScratch;
+      camera.updateMatrixWorld();
+      raycaster.setFromCamera(z.ndc, camera);
+      plane.set(WORLD_UP, -c.target.y);
+      if (!raycaster.ray.intersectPlane(plane, anchor) || anchor.distanceTo(camera.position) > distance * 4) anchor.copy(c.target);
+      camera.position.sub(anchor).multiplyScalar(s).add(anchor);
+      c.target.sub(anchor).multiplyScalar(s).add(anchor);
     }
     const scripted = mapView.scripted();
     const f = scripted ? null : flight.current;
@@ -645,7 +767,9 @@ function FollowRig({ meta, target, report }: { meta: CityMeta; target: React.Ref
 function placeGoal(meta: CityMeta, p: Place, id: number) {
   const [x, z] = lonLatToWorld(meta, p.lon, p.lat);
   const target = new THREE.Vector3(x, 0, z);
-  const pos = new THREE.Vector3(x - p.dist * 0.55, p.height, z + p.dist * 0.85);
+  const pos = p.north
+    ? new THREE.Vector3(x, p.height, z + p.dist)
+    : new THREE.Vector3(x - p.dist * 0.55, p.height, z + p.dist * 0.85);
   return { pos, target, id };
 }
 
@@ -702,7 +826,12 @@ function formatValue(n: NumberEntry) {
 }
 
 /** The 3D twin of one project. Loads every layer, number and receipt from the API. */
-export function Twin({ project, name }: { project: string; name: string }) {
+export function Twin({ project, name, center, revision }: {
+  project: string;
+  name: string;
+  center?: { lon: number; lat: number };
+  revision: number | null;
+}) {
   const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
   // Start state from the URL, so that a recorder or a link can open one view:
@@ -811,22 +940,27 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
   // For the surface: which grids this project has. A switch that names a grid shows only where the project has it.
   const gridKeys = useMemo(() => (data.grids ? Object.keys(data.grids) : undefined), [data.grids]);
-  const layerContext = useMemo<LayerContext | null>(
-    () =>
-      data.meta
-        ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
-        : null,
-    [project, data.meta, data.grids, numbers, time, generated, meshes.buildings],
-  );
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
     () => new Map((data.numbers ?? []).map((n) => [n.id.startsWith(`${project}.`) ? n.id.slice(project.length + 1) : n.id, n])),
     [data.numbers, project],
   );
   const places = useMemo(() => (data.meta ? placesFor(data.meta) : []), [data.meta]);
-  const start = useMemo(
-    () => (data.meta ? placeGoal(data.meta, places[Math.min(places.length - 1, Math.max(0, Number(query.get("place")) || 0))], 0) : null),
-    [data.meta, places, query],
+  const start = useMemo(() => {
+    if (!data.meta) return null;
+    const place = query.get("place");
+    const index = Math.min(places.length - 1, Math.max(0, Math.trunc(Number(place) || 0)));
+    const initial = place === null && center
+      ? { name: "City center", lon: center.lon, lat: center.lat, dist: 700, height: 400 }
+      : places[index];
+    return placeGoal(data.meta, initial, 0);
+  }, [center, data.meta, places, query]);
+  const layerContext = useMemo<LayerContext | null>(
+    () =>
+      data.meta
+        ? { project, meta: data.meta, grids: data.grids, numbers, target, revision, previewPose: start, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
+        : null,
+    [project, data.meta, data.grids, numbers, revision, start, time, generated, meshes.buildings],
   );
   const error = dataError ?? meshError;
 
@@ -857,7 +991,10 @@ export function Twin({ project, name }: { project: string; name: string }) {
       } else id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      delete document.body.dataset.ready;
+    };
   }, [ready]);
 
   return (
@@ -880,6 +1017,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
             <ToneMappingSync nativeFilmic={!modelLook && !hasComposer} />
             <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} model={modelLook} />
             <TwinClock />
+            <FilmCue active={ready && query.get("cue") === "zones-plan"} />
             {data.meta ? (
               follow ? (
                 <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} />
@@ -955,6 +1093,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   />
                 </>
               ) : null}
+              {data.meta ? <Network project={project} meta={data.meta} /> : null}
               {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
             {hasComposer ? (
@@ -986,7 +1125,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
       {SurfaceMount && showUi ? (
         <SurfaceMount
           project={project}
-          cityName={data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)}` : project}
+          cityName={name}
           view={view}
           changeView={changeView}
           groundMode={groundMode}
@@ -1031,9 +1170,15 @@ export function Twin({ project, name }: { project: string; name: string }) {
               <Database /> <span className="hidden sm:inline">Data overview</span>
             </Link>
           </Button>
+          <Button asChild variant="ghost" size="sm">
+            <Link to={{ search: "?panel=health" }}>
+              <HeartPulse /> <span className="hidden sm:inline">City health</span>
+            </Link>
+          </Button>
         </Card>
       </header>
       <ProjectDataPanel project={project} />
+      <HealthPanel project={project} />
 
       <Card className={cn("absolute top-20 left-4 z-10 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
         <section className="grid gap-2">

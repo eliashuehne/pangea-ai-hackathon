@@ -1,46 +1,46 @@
 {
- "shapes_ref": "44e956830d55e268",
+ "shapes_ref": "c473cfccb002d4f1",
  "boundary_ref": "e39384d8b7900f24",
  "save_shapes_calls": [
-  "a0b06b473997ecca",
-  "9b19979eb334a073",
-  "59b60275c55592e9"
+  "ea8614806adf4c12",
+  "5200f1631c041a38",
+  "84855dc07cd99dcc"
  ],
  "read_sites_calls": [
-  "6a8df832842981c4",
-  "be419d0e4084ce45",
-  "d0c78db540309135",
-  "480d3d3a5d83dcb1",
-  "d0c4e9b4cccfa7b9",
-  "c09f631b243191a0",
-  "a5b224a287a175fd",
-  "b8d74a5cbcbe2948",
-  "306602071a3c59e9",
-  "65918d89ffc7305b",
-  "9f4cd23b096bcf7c",
-  "50211c3f686b9f9e"
+  "ae55bcfbd3b71663",
+  "50df6968353374e6",
+  "464d5b6c6db1433c",
+  "c72b4e659d10305d",
+  "66e24e3c0b419845",
+  "c30694ced765637a",
+  "b72923a0d9441aac",
+  "77f1ffdb0812e901",
+  "48ca01925ab52ab2",
+  "12de3776bf2efe40",
+  "4b807f174ef2e1f9",
+  "a96af6f94ea5f522"
  ],
  "data_version": [
   "2026-12-02b"
  ],
- "districts": 128,
- "districts_read": 128,
+ "districts": 127,
+ "districts_read": 127,
  "districts_outside_boundary": 0,
  "declared_residents": 860025,
- "declared_built_m2": 11559960,
- "area_m2_read_sites": 42390107,
+ "declared_built_m2": 11386046,
+ "area_m2_read_sites": 42211692,
  "hazards": {
   "flood_river": {
    "residents_in_zone": 0,
    "built_m2_in_zone": 0,
-   "districts_modelled": 128,
+   "districts_modelled": 127,
    "districts_not_modelled": 0,
    "districts_partly_modelled": 0
   },
   "flood_coast": {
    "residents_in_zone": 0,
    "built_m2_in_zone": 0,
-   "districts_modelled": 128,
+   "districts_modelled": 127,
    "districts_not_modelled": 0,
    "districts_partly_modelled": 0
   },
@@ -48,20 +48,20 @@
    "residents_in_zone": 0,
    "built_m2_in_zone": 0,
    "districts_modelled": 118,
-   "districts_not_modelled": 10,
+   "districts_not_modelled": 9,
    "districts_partly_modelled": 2
   },
   "landslide": {
    "residents_in_zone": 0,
    "built_m2_in_zone": 0,
-   "districts_modelled": 128,
+   "districts_modelled": 127,
    "districts_not_modelled": 0,
    "districts_partly_modelled": 0
   },
   "wildfire": {
    "residents_in_zone": 0,
    "built_m2_in_zone": 0,
-   "districts_modelled": 128,
+   "districts_modelled": 127,
    "districts_not_modelled": 0,
    "districts_partly_modelled": 0
   }
@@ -72,16 +72,16 @@
   "note": "Upper bound: declared residents times the sum of the zone shares of the modelled counted hazards, capped at 1; lower bound: times the largest share."
  },
  "quake_pga_check": {
-  "districts_modelled_with_zone_share_0": 128,
-  "liquefaction_gap_districts": 12,
-  "liquefaction_gap_districts_covered_by_rule": 12,
+  "districts_modelled_with_zone_share_0": 127,
+  "liquefaction_gap_districts": 11,
+  "liquefaction_gap_districts_covered_by_rule": 11,
   "rule": "plan/plan_meta.json, liquefaction_gap_rule"
  },
- "data_gap_districts": 12,
- "data_gap_residents": 31608,
+ "data_gap_districts": 11,
+ "data_gap_residents": 5039,
  "data_gaps": {
   "D-11-13": [
-   "liquefaction not modelled on 53% of the footprint"
+   "liquefaction not modelled on 50% of the footprint"
   ],
   "D-11-14": [
    "liquefaction not modelled"
@@ -93,12 +93,9 @@
    "liquefaction not modelled"
   ],
   "D-12-13": [
-   "liquefaction not modelled on 92% of the footprint"
+   "liquefaction not modelled on 91% of the footprint"
   ],
   "D-12-14": [
-   "liquefaction not modelled"
-  ],
-  "D-12-15": [
    "liquefaction not modelled"
   ],
   "D-13-12": [

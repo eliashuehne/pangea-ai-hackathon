@@ -84,18 +84,18 @@
   {
    "id": "new_york.today.any_zone.residents_lower",
    "unit": "residents",
-   "text": "Residents of New York in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 200 m grid.",
+   "text": "Residents of New York in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 100 m grid.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
     "step": "Largest zone share per cell times residents, summed.",
     "output": "plan/new_york/plan_meta.json",
@@ -110,18 +110,18 @@
   {
    "id": "new_york.today.zone_cells.residents",
    "unit": "residents",
-   "text": "Residents of New York on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "text": "Residents of New York on cells of the 100 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
     "step": "Residents of every cell with a zone share above 0, summed.",
     "output": "plan/new_york/plan_meta.json",

@@ -34,7 +34,9 @@ def test_figures_are_consistent():
         assert 0 <= DOC[key] <= DOC["residents"]
     for r in DOC["rows"]:
         assert 0 <= r["stay_share"] <= 1
-        assert r["nearest_allowed_land_m"] > 0 and r["nearest_v1_receiving_m"] > 0
+        # 0 m: allowed land lies inside the source cell itself (kept sub-cells), as for
+        # a southern cell in plan v0f
+        assert r["nearest_allowed_land_m"] >= 0 and r["nearest_v1_receiving_m"] > 0
 
 
 def test_paint_and_count_on_a_small_lattice():

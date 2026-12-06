@@ -26,12 +26,13 @@ def _line(properties):
     }
 
 
-def _project_source(root, *, flood=(0.0, float("nan"), 0.0, 0.0), cell_m=200):
+def _project_source(root, *, flood=(0.0, float("nan"), 0.0, 0.0), cell_m=200, extra_layers=None):
     layers = {}
     for key, records in {
         "osm.power_lines": [_line({"max_voltage_kv": 110}), _line({"max_voltage_kv": None})],
         "osm.roads": [_line({"highway": "footway"})],
         "custom.survey": [_line({})],
+        **(extra_layers or {}),
     }.items():
         path = f"data/{key}.json"
         _write(root, path, {"type": "FeatureCollection", "features": records})
@@ -101,11 +102,49 @@ def test_pinned_report_exposes_source_records_and_evaluator_limits(tmp_path):
         "habitat", "stress_test",
     }
     assert steps["housing"]["status"] == "missing"
+    assert steps["parks"]["dependencies"] == ["housing", "roads"]
     assert steps["transmission"]["status"] == "limited"
     assert set(steps["transmission"]["receipt_ids"]) == {"line-evidence", "flood-evidence"}
     assert "capacity" in steps["transmission"]["reason"]
     assert steps["buildings"]["status"] == "unimplemented"
     assert steps["buildings"]["missing_inputs"]
+
+
+def test_inventory_and_readiness_share_discovery_ids_with_legacy_storage_keys(tmp_path):
+    from twin_api.workflow.discovery import checklist
+
+    report = _report(_project_source(tmp_path, extra_layers={"public.road-centerlines": [_line({})]}))
+    discovered = {dataset.id: dataset for dataset in checklist([], set(), "ES")}
+    items = {item["key"]: item for topic in report["inventory"]["topics"] for item in topic["items"]}
+    steps = {step["key"]: step for step in report["steps"]}
+
+    assert items["flood_river"]["dataset_ids"] == ["river-flood-depth"]
+    assert items["flood_river"]["asset_keys"] == ["grid.flood", "grid.hazards"]
+    assert items["roads"]["dataset_ids"] == ["road-centerlines"]
+    assert items["roads"]["layer_keys"] == ["osm.roads", "public.road-centerlines"]
+    assert steps["transmission"]["dataset_ids"] == ["power-lines", "river-flood-depth"]
+    assert set(steps["transmission"]["dataset_ids"]) <= discovered.keys()
+    assert steps["roads"]["status"] == "missing"
+    assert "Roads with drivable geometry" in steps["roads"]["missing_inputs"]
+
+
+@pytest.mark.parametrize("stored", [False, True])
+def test_discovery_match_does_not_set_baseline_status(tmp_path, stored):
+    from twin_api.workflow.discovery import _match, checklist
+
+    rows = checklist([], set(), "ES")
+    link = "https://www.arcgis.com/home/item.html?id=" + "a" * 32
+    match = _match(rows, [("Valencia Zoning", "City", link)])["zoning"]
+    assert match.status == "candidate"
+    assert match.url == link
+
+    layers = {"public.zoning": [_line({})]} if stored else {}
+    report = _report(_project_source(tmp_path, extra_layers=layers))
+    item = next(item for topic in report["inventory"]["topics"] for item in topic["items"] if item["key"] == match.id)
+    assert item["title"] == match.title
+    assert item["dataset_ids"] == [match.id]
+    assert item["status"] == ("available" if stored else "missing")
+    assert item["layer_keys"] == (["public.zoning"] if stored else [])
 
 
 def test_grid_reports_measured_zero_separately_from_no_data(tmp_path):

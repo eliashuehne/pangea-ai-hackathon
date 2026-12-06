@@ -94,6 +94,23 @@ class RunStep(BaseModel):
     receipt_ids: list[str] = Field(default_factory=list)
 
 
+class DraftCandidate(BaseModel):
+    id: str
+    label: str
+    status: Literal["modeled", "partial", "rejected"]
+    reason: str | None = None
+    metrics: dict[str, float | None]
+    exposure_regressions: list[str]
+    receipt_ids: list[str]
+
+
+class DraftComparison(BaseModel):
+    selected: str | None
+    decision: str
+    priorities: list[str]
+    candidates: list[DraftCandidate]
+
+
 class Manifest(BaseModel):
     baseline_commit: str = Field(pattern=r"^[a-f0-9]{64}$")
     proposal_commit: str = Field(pattern=r"^[a-f0-9]{64}$")
@@ -109,3 +126,5 @@ class Run(BaseModel):
     steps: list[RunStep]
     manifest: Manifest | None
     error: str | None
+    comparison: DraftComparison | None = None
+    can_recompare: bool = False

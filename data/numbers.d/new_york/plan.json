@@ -4,20 +4,20 @@
   {
    "id": "new_york.plan.flood_river.residents_in_zone",
    "unit": "residents",
-   "text": "Residents of New York in the river flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "text": "Residents of New York in the river flood zone after the Make Room rule, counted on the 100 m grid: residents per cell after the moves times the cell's zone share.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "step": "Residents per cell after the moves, times the zone band of the 100 m grid, summed.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.residents_in_zone_after_plan_grid.flood_river",
     "round": 0
@@ -30,20 +30,20 @@
   {
    "id": "new_york.plan.flood_coast.residents_in_zone",
    "unit": "residents",
-   "text": "Residents of New York in the coastal flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "text": "Residents of New York in the coastal flood zone after the Make Room rule, counted on the 100 m grid: residents per cell after the moves times the cell's zone share.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "step": "Residents per cell after the moves, times the zone band of the 100 m grid, summed.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.residents_in_zone_after_plan_grid.flood_coast",
     "round": 0
@@ -56,20 +56,20 @@
   {
    "id": "new_york.plan.liquefaction.residents_in_zone",
    "unit": "residents",
-   "text": "Residents of New York in the liquefaction zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "text": "Residents of New York in the liquefaction zone after the Make Room rule, counted on the 100 m grid: residents per cell after the moves times the cell's zone share.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "step": "Residents per cell after the moves, times the zone band of the 100 m grid, summed.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.residents_in_zone_after_plan_grid.liquefaction",
     "round": 0
@@ -82,20 +82,20 @@
   {
    "id": "new_york.plan.landslide.residents_in_zone",
    "unit": "residents",
-   "text": "Residents of New York in the landslide zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "text": "Residents of New York in the landslide zone after the Make Room rule, counted on the 100 m grid: residents per cell after the moves times the cell's zone share.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "step": "Residents per cell after the moves, times the zone band of the 100 m grid, summed.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.residents_in_zone_after_plan_grid.landslide",
     "round": 0
@@ -108,20 +108,20 @@
   {
    "id": "new_york.plan.wildfire.residents_in_zone",
    "unit": "residents",
-   "text": "Residents of New York in the wildfire zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "text": "Residents of New York in the wildfire zone after the Make Room rule, counted on the 100 m grid: residents per cell after the moves times the cell's zone share.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "step": "Residents per cell after the moves, times the zone band of the 100 m grid, summed.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.residents_in_zone_after_plan_grid.wildfire",
     "round": 0
@@ -138,16 +138,16 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "step": "Make Room allocation on 500 m blocks of the 100 m grid.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.residents_on_zone_cells_after",
     "round": 0
@@ -160,20 +160,20 @@
   {
    "id": "new_york.plan.any_zone.residents_lower",
    "unit": "residents",
-   "text": "Residents of New York in at least one counted zone after the Make Room rule, lower bound: per cell the largest zone share times the residents after the moves, summed over the 200 m grid.",
+   "text": "Residents of New York in at least one counted zone after the Make Room rule, lower bound: per cell the largest zone share times the residents after the moves, summed over the 100 m grid.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "step": "Make Room allocation on 500 m blocks of the 100 m grid.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.residents_in_zones_after_plan_lower",
     "round": 0
@@ -186,20 +186,20 @@
   {
    "id": "new_york.plan.out_of_zones.residents_lower",
    "unit": "residents",
-   "text": "Residents of New York the Make Room rule takes out of the counted zones: residents in at least one zone today minus after the moves, both as lower bounds on the 200 m grid.",
+   "text": "Residents of New York the Make Room rule takes out of the counted zones: residents in at least one zone today minus after the moves, both as lower bounds on the 100 m grid.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "step": "Make Room allocation on 500 m blocks of the 100 m grid.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.residents_out_of_zones_lower",
     "round": 0
@@ -212,20 +212,20 @@
   {
    "id": "new_york.plan.moves.residents",
    "unit": "residents",
-   "text": "Residents of New York who move off cells in a counted zone under the Make Room rule, counted on the 200 m grid.",
+   "text": "Residents of New York who move off cells in a counted zone under the Make Room rule, counted on the 100 m grid.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "step": "Make Room allocation on 500 m blocks of the 100 m grid.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.moved",
     "round": 0
@@ -242,16 +242,16 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "step": "Make Room allocation on 500 m blocks of the 100 m grid.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.not_housed",
     "round": 0
@@ -263,20 +263,20 @@
   {
    "id": "new_york.plan.moves.mean_distance_m",
    "unit": "m",
-   "text": "Mean straight-line distance of a move, between the centres of 1000 m blocks, weighted by residents.",
+   "text": "Mean straight-line distance of a move, between the centres of 500 m blocks, weighted by residents.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "step": "Make Room allocation on 500 m blocks of the 100 m grid.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.mean_move_m",
     "round": 0
@@ -288,20 +288,20 @@
   {
    "id": "new_york.plan.moves.max_distance_m",
    "unit": "m",
-   "text": "Longest straight-line distance of a move, between the centres of 1000 m blocks.",
+   "text": "Longest straight-line distance of a move, between the centres of 500 m blocks.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
-    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "step": "Make Room allocation on 500 m blocks of the 100 m grid.",
     "output": "plan/new_york/plan_meta.json",
     "path": "stats.longest_move_m",
     "round": 0
@@ -317,14 +317,14 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/city.py",
-    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards 53ed6351aa95eac5 --cover cb5870ae4bf08b6c --check d13f33687cb14339 (from backend/)",
     "inputs": [
-     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
-     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/53ed6351aa95eac5_export-grid-population-built-surface-flo.tif",
+     "data/raw/cb5870ae4bf08b6c_export-grid-land-cover-elevation-flood-r.tif"
     ],
     "call_ids": [
-     "a0851c7fd1d7f466",
-     "6f33f10b23cc2bfd"
+     "53ed6351aa95eac5",
+     "cb5870ae4bf08b6c"
     ],
     "step": "90th percentile of residents per hectare over populated cells.",
     "output": "plan/new_york/plan_meta.json",

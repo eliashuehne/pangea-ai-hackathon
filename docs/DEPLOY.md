@@ -1,5 +1,7 @@
 # Hosted deploy on the oc server
 
+[Back to README](../README.md) · [Documentation Hub](README.md) · [Architecture](../ARCHITECTURE.md)
+
 Every push to `main` runs the checks on GitHub-hosted runners and then deploys to the oc server (Oracle ARM VM, 2 cores, 11 GiB RAM). The backend tests run in two shards (`backend tests (1/2)` and `backend tests (2/2)`), next to the web build and the lint job. A single `checks` job gates the deploy. Pull requests and pushes to other branches start no CI; run the checks from the README locally before you push.
 
 Two jobs run on a self-hosted runner on the oc server. The runner runs as the system user `deploy`, which is in the `docker` group and has no sudo.
@@ -89,7 +91,7 @@ The database on the server keeps its data across deploys, so every change to it 
 
 A data migration is a module `d<NNNN>_<what>.py` with a docstring (its first line is the description) and `upgrade(engine)`. It must be idempotent, because it is recorded only after it returns. It raises when it cannot finish: `migrate` then exits non-zero, `compose --wait` reports the failure, the API and worker keep their previous containers and the release step fails, which triggers the rollback. Raising `Skip` leaves it pending without failing, for example when a setting turns it off. Never edit a migration after it is merged; add a new one. To refresh data that an earlier migration copied (for example changed files in `data/city/`), write a new migration that replaces it.
 
-The current data migrations create the Valencia project, replay its import from `data/calllog.jsonl` into revision 1 (skipped while `TWIN_SEED=0`) and copy `data/city/valencia` into PostGIS.
+The current data migrations (`d0001` to `d0011`) create the Valencia project, replay its import from `data/calllog.jsonl` into revision 1 (skipped while `TWIN_SEED=0`), copy `data/city/valencia` and fixture layers into PostGIS, record revisions in the PostGIS history, and backfill grids, network strike frames, system evidence, and city-scoped register numbers.
 
 The backend test jobs run against a fresh PostGIS service, so every push to `main` runs all migrations from an empty database before it deploys.
 
