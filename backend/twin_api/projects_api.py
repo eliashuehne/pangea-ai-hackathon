@@ -26,7 +26,7 @@ from .db import (
 )
 from .inventory import Inventory
 from .inventory import build as build_inventory
-from .jobs import IMPORT, LOCATE
+from .jobs import IMPORT, LOCATE, PREPARE
 from .sources import FixtureSource, PostGISSource
 from .workflow.store import create_job, new_project_id
 
@@ -44,6 +44,7 @@ class CityQuery(BaseModel):
 class ProjectCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     city: CityQuery
+    auto_import: bool = False
 
 
 class Job(BaseModel):
@@ -165,7 +166,7 @@ async def create_project(body: ProjectCreate, request: Request) -> ProjectDetail
             query=body.city.model_dump(exclude_none=True),
         ))
         job_id = create_job(connection, project_id, "locate")
-    await _defer(request, LOCATE, engine, project_id, job_id)
+    await _defer(request, PREPARE if body.auto_import else LOCATE, engine, project_id, job_id)
     return _detail(engine, project_id)
 
 
@@ -182,7 +183,9 @@ def get_project(project_id: str, request: Request) -> ProjectDetail:
 
 
 @router.post("/projects/{project_id}/locate", status_code=202)
-async def locate_again(project_id: str, body: CityQuery, request: Request) -> ProjectDetail:
+async def locate_again(
+    project_id: str, body: CityQuery, request: Request, auto_import: bool = False,
+) -> ProjectDetail:
     """Run find_place again with a corrected name, country or admin level."""
     engine = _engine(request)
     with engine.begin() as connection:
@@ -196,7 +199,7 @@ async def locate_again(project_id: str, body: CityQuery, request: Request) -> Pr
             boundary_ref=None, place=None, check=None, boundary=None, updated_at=func.now(),
         ))
         job_id = create_job(connection, project_id, "locate")
-    await _defer(request, LOCATE, engine, project_id, job_id)
+    await _defer(request, PREPARE if auto_import else LOCATE, engine, project_id, job_id)
     return _detail(engine, project_id)
 
 
