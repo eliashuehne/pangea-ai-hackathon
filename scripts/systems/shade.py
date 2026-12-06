@@ -467,7 +467,7 @@ def main() -> int:
                           "call_ids": [CALL["waterways"]] + cid_cells, "verified": False}})
 
     for f in feats:
-        f["properties"] = {"id": f["properties"]["id"], "system": "shade", **f["properties"]}
+        f["properties"] = {"id": f["properties"]["id"], "system": "shade", **f["properties"], "receipt": None}
 
     pop_after = sum(res.values())
     # totals over the hot cells are taken from the rounded feature values, so

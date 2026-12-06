@@ -578,7 +578,7 @@ def main() -> int:
                           "call_ids": [CALL["grid_a"], CALL["grid_50"], CALL["roads"], CALL["buildings"]],
                           "verified": False}})
     for f in feats:
-        f["properties"] = {"id": f["properties"]["id"], "system": "shelters", **f["properties"]}
+        f["properties"] = {"id": f["properties"]["id"], "system": "shelters", **f["properties"], "receipt": None}
 
     sites = [f["properties"] for f in feats if f["properties"]["kind"] == "shelter"]
     cap = sum(p["capacity_people"] for p in sites)
