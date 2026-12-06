@@ -7,8 +7,9 @@
 // Every number on screen is read from the rasters at run time. The constants below are
 // display assumptions; the legend names the ones a viewer can see.
 
-import { PALETTE, rgb, mix, smooth } from '../core/style.js';
+import { PALETTE, rgb, mix, smooth, E1 } from '../core/style.js';
 import { SOURCES } from '../core/sources.js';
+import * as e1 from './e1/hazards.js'; // the drawing of the look E1, used when E1 is on
 
 // ---- display assumptions
 const DEPTH_SCALE = 1; // vertical exaggeration of the water depth; 1 = true scale
@@ -393,6 +394,7 @@ export default {
     const place = await ctx.calllog.get(ctx.city.find_place_call_id);
     const cand = place && place.response && place.response.payload && (place.response.payload.candidates || []).find((c) => c.ref === ctx.city.boundary_ref);
     this.boundary = cand && cand.preview ? { type: 'Feature', properties: {}, geometry: cand.preview } : null;
+    if (E1) await e1.prepare(this, ctx);
     this.loaded = true;
   },
 
@@ -454,6 +456,7 @@ export default {
 
   layers(state, ctx) {
     if (!this.loaded) return [];
+    if (E1) return e1.layers(this, state, ctx);
     const { deck } = ctx;
     const p = state.progress;
     const t = state.t;
@@ -627,6 +630,7 @@ export default {
   },
 
   animated(state) {
+    if (E1) return this.riverMoving; // E1 has no flicker and no breathing
     return !!(state.on.fire || state.on.heat) || this.riverMoving;
   },
 
@@ -702,7 +706,7 @@ export default {
   onClick(info, ctx) {
     if (!this.loaded) return null;
     const id = info.layer.id;
-    if (id === 'hazards-heat') return this.heatCard(ctx);
+    if (id === 'hazards-heat') return E1 ? e1.card(this.heatCard(ctx)) : this.heatCard(ctx);
     const c = info.object;
     if (!c || !c.pos) return null;
     if (id === 'hazards-river' && !(c.d[this.stage] > 0)) return null; // dry at the stage on screen
@@ -714,17 +718,19 @@ export default {
     const { rows, notes } = this.rowsAt(lon, lat, on);
     if (!rows.length) return null;
     const fine = id !== 'hazards-fire';
-    return {
+    const card = {
       kicker: `Worst cases · ${fine ? '50 m' : '100 m'} cell`,
       title: `${Math.abs(lat).toFixed(4)}° ${lat < 0 ? 'S' : 'N'}, ${Math.abs(lon).toFixed(4)}° ${lon < 0 ? 'W' : 'E'}`,
       rows,
       note: notes.join(' '),
       source: fine ? `${SOURCES.grid50.path} and ${SOURCES.grid100.path}` : SOURCES.grid100.path
     };
+    return E1 ? e1.card(card) : card;
   },
 
   legend(state, ctx) {
     if (!this.loaded) return '';
+    if (E1) return e1.legend(this, state, ctx, STAGES);
     const f = ctx.formatValue;
     const src = (...keys) => `Source: ${SOURCES[keys[0]].tool}, ${keys.map((k) => receiptText(SOURCES[k].call_id)).join(' and ')}.`;
     const out = [];

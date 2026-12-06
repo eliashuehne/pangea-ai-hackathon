@@ -67,7 +67,11 @@ export const WORLDS = {
     outside: '#eceae5', // ground beyond the saved photos
     wash: { color: '#f1efea', amount: 0.74 }, // the aerial photo outside the city, faded toward this colour
     material: { ambient: 0.68, diffuse: 0.44, shininess: 4, specularColor: [10, 10, 10] },
-    light: { ambient: [255, 255, 255], ambientIntensity: 1.0, sun: [255, 250, 240], sunIntensity: 1.0, azimuth: 200, elevation: 50, shadow: [0.18, 0.22, 0.32, 0.4] },
+    light: { ambient: [255, 255, 255], ambientIntensity: 1.0, sun: [255, 250, 240], sunIntensity: 1.0, azimuth: 200, elevation: 50, shadow: null, shadowTint: [0.18, 0.22, 0.32, 0.4] },
+    // Roof edges instead of shadows. No world runs deck.gl's shadow pass by default: with it, deck.gl
+    // 9.4.2 does not draw LineLayers and billboard PathLayers of any module (found by the layers
+    // session), and with the roof-edge layer the frame rate fell from 60 to 5. ?shadow=1 switches the
+    // pass on with the tint in shadowTint, for comparisons.
     buildings: { low: '#e6e1d8', high: '#fbfaf7', jitter: 0.04, outline: 0.55, edge: '#c9c1b3', roofFromPhoto: false },
     roads: { alpha: 1 },
     sky: { zenith: '#9cc7ee', horizon: '#eef2f4' },
@@ -101,7 +105,7 @@ export const WORLDS = {
     outside: '#c9d3d6',
     wash: null,
     material: { ambient: 0.74, diffuse: 0.36, shininess: 4, specularColor: [10, 10, 10] },
-    light: { ambient: [255, 255, 255], ambientIntensity: 1.0, sun: [255, 248, 236], sunIntensity: 1.0, azimuth: 205, elevation: 52, shadow: [0.04, 0.07, 0.14, 0.42] },
+    light: { ambient: [255, 255, 255], ambientIntensity: 1.0, sun: [255, 248, 236], sunIntensity: 1.0, azimuth: 205, elevation: 52, shadow: null, shadowTint: [0.04, 0.07, 0.14, 0.42] },
     buildings: { low: '#d9d4ca', high: '#f2f0ec', jitter: 0.04, outline: 0.0, roofFromPhoto: true },
     roads: { alpha: 0 },
     sky: { zenith: '#7fb4ea', horizon: '#e3edf3' },
@@ -148,8 +152,8 @@ export const WORLDS = {
     outside: '#e9ecee',
     wash: { color: '#eef0f2', amount: 0.8 },
     material: { ambient: 0.64, diffuse: 0.5, shininess: 4, specularColor: [10, 10, 10] },
-    light: { ambient: [255, 250, 242], ambientIntensity: 1.0, sun: [255, 232, 200], sunIntensity: 1.0, azimuth: 240, elevation: 40, shadow: [0.24, 0.26, 0.42, 0.3] },
-    buildings: { low: '#f0e3cc', high: '#fbf8f1', jitter: 0.06, outline: 0.4, edge: '#d9ccb4', roofFromPhoto: false, roofs: ['#d9825f', '#cf7654', '#e08e69'] },
+    light: { ambient: [255, 250, 242], ambientIntensity: 1.0, sun: [255, 232, 200], sunIntensity: 1.0, azimuth: 240, elevation: 40, shadow: null, shadowTint: [0.24, 0.26, 0.42, 0.3] },
+    buildings: { low: '#f0e3cc', high: '#fbf8f1', jitter: 0.06, outline: 0.4, edge: '#d9ccb4', roofFromPhoto: false, roofs: ['#d9825f', '#cf7654', '#e08e69'] }, // roof edges instead of shadows, see w1
     roads: { alpha: 1 },
     sky: { zenith: '#a9cdf0', horizon: '#f3ede2' },
     haze: [243, 237, 226],
@@ -163,6 +167,7 @@ export const WORLDS = {
 export const WORLD_ID = (params.get('world') || '').toLowerCase();
 export const WORLD = WORLDS[WORLD_ID] || null;
 if (WORLD) {
+  if (params.get('shadow') === '1') WORLD.light.shadow = WORLD.light.shadowTint; // ?shadow=1: deck.gl's shadow pass on (see the note at w1)
   const az = (WORLD.light.azimuth * Math.PI) / 180;
   const el = (WORLD.light.elevation * Math.PI) / 180;
   // The sun stands at (sin az, cos az) * cos el, sin el. Light travels the opposite way.
@@ -178,6 +183,8 @@ export const PHOTO = {
   folder: 'twin/assets/ortho/',
   // IGN Spain, WMTS, layer OI.OrthoimageCoverage (PNOA, and Sentinel-2 at small scales). CC BY 4.0 scne.es.
   tiles: 'https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}',
-  attribution: 'PNOA CC BY 4.0 scne.es',
+  // Wording from the licence conditions of IGN (scne.es): product, flight year, licence, producers.
+  // The twin fades the photo, paints over it and takes roof colours from it, so it names a derived work.
+  attribution: 'Obra derivada de PNOA 2024 CC-BY 4.0 scne.es',
   useTiles: params.get('tiles') !== '0'
 };

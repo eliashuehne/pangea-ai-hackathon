@@ -12,7 +12,8 @@
 //
 // ?network=<folder> reads the files from another folder (for test data).
 
-import { PALETTE, rgb } from '../core/style.js';
+import { PALETTE, rgb, E1 } from '../core/style.js';
+import * as e1 from './e1/network.js'; // the look E1, used when E1 is on
 
 const LIFT_M = 6; // display assumption: a crossing is drawn this far above the 1-in-500 water depth
 const WIDTH_MIN_M = 4; // line width at flow 0
@@ -156,7 +157,7 @@ export default {
         updateTriggers: { getPath: shown.length }
       }));
     }
-    return layers;
+    return E1 ? e1.network(layers) : layers;
   },
 
   onClick(info) {
@@ -164,7 +165,7 @@ export default {
     const p = info.object.props;
     const receipt = p.verified && p.receipt ? p.receipt : null;
     const status = p.verified ? undefined : 'not verified yet';
-    return {
+    const card = {
       kicker: 'Network · hardened crossing',
       title: p.name ? `${p.id} · ${p.name}` : p.id,
       rows: [
@@ -176,11 +177,13 @@ export default {
       note: `The crossing is drawn ${LIFT_M} m above the deepest water on its route. That height is a display assumption.`,
       source: `${this.base}/crossings.geojson`
     };
+    return E1 ? e1.card(card) : card;
   },
 
   legend(state) {
     if (this.empty) return state.on.network ? '<b>Living network</b> The files in network/ are not in this checkout yet.' : '';
     if (!state.on.network) return '';
+    if (E1) return e1.legendNetwork(this);
     const fixture = this.meta && this.meta.fixture ? ' <b>These are synthetic test data, not the network model.</b>' : '';
     return `<span class="sw" style="background:${PALETTE.network}"></span><b>Living network</b> Line width follows the share of resident-weighted trips on each street. Crossings are drawn ${LIFT_M} m above the deepest water on their route (display assumption). Red streets lie inside a zone that is switched on.${fixture}`;
   }

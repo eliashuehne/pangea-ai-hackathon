@@ -1,0 +1,320 @@
+{
+ "area": "plan_long_moves",
+ "numbers": [
+  {
+   "id": "valencia.plan_long_moves.over_10km.residents",
+   "unit": "residents",
+   "text": "Residents of plan v0e whose nearest receiving cell is more than 10 km away.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/long_moves.py",
+    "command": "cd backend && uv run python -m twin_api.plan.long_moves",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "b208de52e1b9ee72",
+     "f890881da240e2da",
+     "f918acca8b8e9845"
+    ],
+    "step": "sum of population over v0e source cells with nearest receiving cell > 10 km",
+    "output": "plan/long_moves.json",
+    "path": "residents",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_long_moves.over_10km.stay_v1_residents",
+   "unit": "residents",
+   "text": "Of those residents, the ones the 20 m cut of plan v1 would let stay on the safe part of their own cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/long_moves.py",
+    "command": "cd backend && uv run python -m twin_api.plan.long_moves",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "b208de52e1b9ee72",
+     "f890881da240e2da",
+     "f918acca8b8e9845"
+    ],
+    "step": "population x v1 stay share (footprint on kept sub-cells, capped)",
+    "output": "plan/long_moves.json",
+    "path": "residents_could_stay_v1_cut",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_long_moves.over_10km.nearer_v1_receiving_residents",
+   "unit": "residents",
+   "text": "Of those residents, the ones with a plan v1 receiving cell nearer than their nearest v0e receiving cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/long_moves.py",
+    "command": "cd backend && uv run python -m twin_api.plan.long_moves",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "b208de52e1b9ee72",
+     "f890881da240e2da",
+     "f918acca8b8e9845"
+    ],
+    "step": "cell-centre distances; v1 receiving rule",
+    "output": "plan/long_moves.json",
+    "path": "residents_with_nearer_v1_receiving_cell",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_long_moves.over_10km.nearer_allowed_land_residents",
+   "unit": "residents",
+   "text": "Of those residents, the ones with allowed built land nearer than their nearest v0e receiving cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/long_moves.py",
+    "command": "cd backend && uv run python -m twin_api.plan.long_moves",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "b208de52e1b9ee72",
+     "f890881da240e2da",
+     "f918acca8b8e9845"
+    ],
+    "step": "allowed = kept 10 m sub-cell with a building footprint, 20 m land cover >= 0.5 built-up, < 0.5 green",
+    "output": "plan/long_moves.json",
+    "path": "residents_with_nearer_allowed_land",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_long_moves.over_10km.nearer_allowed_area_m2",
+   "unit": "m2",
+   "text": "Area of the allowed built land nearer to those residents than their nearest v0e receiving cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/long_moves.py",
+    "command": "cd backend && uv run python -m twin_api.plan.long_moves",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "b208de52e1b9ee72",
+     "f890881da240e2da",
+     "f918acca8b8e9845"
+    ],
+    "step": "kept sub-cells with footprint and built-up land cover",
+    "output": "plan/long_moves.json",
+    "path": "nearer_allowed_land.area_m2",
+    "round": -2
+   }
+  },
+  {
+   "id": "valencia.plan_long_moves.over_10km.nearer_allowed_capacity_residents",
+   "unit": "residents",
+   "text": "Residents that the nearer allowed built land could hold at the density cap of plan v0e.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/long_moves.py",
+    "command": "cd backend && uv run python -m twin_api.plan.long_moves",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "b208de52e1b9ee72",
+     "f890881da240e2da",
+     "f918acca8b8e9845"
+    ],
+    "step": "area x density cap",
+    "output": "plan/long_moves.json",
+    "path": "nearer_allowed_land.residents_at_density_cap",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_long_moves.over_10km.nearer_safe_area_m2",
+   "unit": "m2",
+   "text": "Safe land of any land cover nearer to those residents than their nearest v0e receiving cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/long_moves.py",
+    "command": "cd backend && uv run python -m twin_api.plan.long_moves",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "b208de52e1b9ee72",
+     "f890881da240e2da",
+     "f918acca8b8e9845"
+    ],
+    "step": "kept sub-cells of the v1 cut, any land cover",
+    "output": "plan/long_moves.json",
+    "path": "nearer_safe_land.area_m2",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.plan_long_moves.over_10km.nearer_safe_unprotected_area_m2",
+   "unit": "m2",
+   "text": "Part of that nearer safe land that lies outside the protected areas of the city export.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/long_moves.py",
+    "command": "cd backend && uv run python -m twin_api.plan.long_moves",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "b208de52e1b9ee72",
+     "f890881da240e2da",
+     "f918acca8b8e9845"
+    ],
+    "step": "sub-cell centres outside every protected area",
+    "output": "plan/long_moves.json",
+    "path": "nearer_safe_land.area_outside_protected_areas_m2",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.plan_long_moves.over_10km.nearer_safe_capacity_residents",
+   "unit": "residents",
+   "text": "Residents that the nearer safe land of any land cover could hold at the density cap of plan v0e.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/long_moves.py",
+    "command": "cd backend && uv run python -m twin_api.plan.long_moves",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/856950611c608c50_export-features-protected-areas.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "b208de52e1b9ee72",
+     "f890881da240e2da",
+     "f918acca8b8e9845"
+    ],
+    "step": "area x density cap",
+    "output": "plan/long_moves.json",
+    "path": "nearer_safe_land.residents_at_density_cap",
+    "round": -1
+   }
+  }
+ ]
+}

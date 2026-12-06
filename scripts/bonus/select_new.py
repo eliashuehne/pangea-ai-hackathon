@@ -95,13 +95,15 @@ def main() -> None:
         props["zones"] = [z for z in config.COUNTED if (exp.get(z) or {}).get("zone_share") == 1]
         if not props["zones"]:
             raise SystemExit(f"{acc['as']}: the toolkit puts the point in no counted zone")
-        props.update({"id": acc["as"], "cls": "new_in_zone", "story": acc["story"],
+        props.update({"id": acc["as"], "cls": "new_in_zone", "counted": False, "story": acc["story"],
                       "note": acc["note"], "read_sites_call_id": call_id,
                       "outside_boundary": ans.get("outside_boundary")})
         feats.append({"type": "Feature", "geometry": geometry, "properties": props})
         print(f"{acc['as']}: {acc['story']} | zones {props['zones']} | receipt {call_id}")
     out = city.out / "new_finds.geojson"
     out.write_text(json.dumps({"type": "FeatureCollection", "features": feats,
+                               "note": "Examples from the time series; not counted as finds (no "
+                                       "high-resolution image after the change to check them).",
                                "rejected": vet["rejected"]}, indent=1))
     print(f"wrote {len(feats)} new-in-zone finds to {out.relative_to(config.ROOT)}; "
           f"{len(vet['rejected'])} candidates rejected at the visual check")

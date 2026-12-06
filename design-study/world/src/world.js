@@ -1,16 +1,21 @@
 import * as THREE from 'three';
+import { createPhotoTiles } from './tiles.js';
 
 // ---------- data ----------
-export async function loadData(needSat) {
+export async function loadData(needSat, needSharp = false) {
   const j = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
   const [meta, buildings, roads, trees, grids, ortho] = await Promise.all([
     j('/city/meta.json'), j('/city/buildings.json'), j('/city/roads.json'), j('/city/trees.json'), j('/city/grids.json'), j('/ortho/ortho.json')
   ]);
   const data = { meta, buildings, roads, trees, grids, ortho, tex: {} };
-  const names = needSat ? ['context', 'city', 'core', 'oldtown'] : ['context', 'city'];
+  const names = needSat || needSharp ? [...WIDE_PHOTOS, ...SHARP_PHOTOS] : WIDE_PHOTOS;
   await Promise.all(names.map((n) => loadOrtho(data, n)));
   return data;
 }
+
+// Wide satellite images (surroundings, always loaded) and sharper aerial photos (aerial ground only).
+export const WIDE_PHOTOS = ['far', 'context'];
+export const SHARP_PHOTOS = ['city', 'core', 'oldtown'];
 
 export function loadOrtho(data, name) {
   if (data.tex[name]) return Promise.resolve(data.tex[name]);
@@ -20,6 +25,20 @@ export function loadOrtho(data, name) {
     data.tex[name] = t;
     return t;
   });
+}
+
+/** The map view state {longitude, latitude, zoom, pitch, bearing} of a camera that looks at `target` (inverse of viewToCamera). */
+export function cameraToView(position, target, frame, H) {
+  const o = frame.origin;
+  const dx = position.x - target.x, dy = position.y - target.y, dz = position.z - target.z;
+  const d = Math.hypot(dx, dy, dz);
+  const latitude = o.lat + -target.z / o.m_per_deg_lat;
+  const longitude = o.lon + target.x / o.m_per_deg_lon;
+  const pitch = Math.acos(Math.max(-1, Math.min(1, dy / d))) * 180 / Math.PI;
+  const bearing = Math.atan2(-dx, dz) * 180 / Math.PI;
+  const mpp = d / (1.5 * H);
+  const zoom = Math.log2(40075016.686 * Math.cos(latitude * Math.PI / 180) / (512 * mpp));
+  return { longitude, latitude, zoom, pitch, bearing };
 }
 
 export function viewToCamera(v, frame, H) {
@@ -38,8 +57,60 @@ const hash = (i) => (Math.imul(i + 1, 2654435761) >>> 8);
 const lin = (hex) => { const c = new THREE.Color(hex); return [c.r, c.g, c.b]; };
 const b8 = (v) => Math.max(0, Math.min(255, Math.round(v * 255)));
 
+// ---------- roof colours from the aerial photo ----------
+/**
+ * Returns (x, y) -> [r, g, b] (0..255) of the sharpest saved aerial photo at a point of the local
+ * frame, or null where no photo is loaded. The photos are read at up to 2048 pixels per side.
+ */
+function roofSampler(data, frame) {
+  const sources = [];
+  for (const name of ['oldtown', 'core', 'city']) {
+    const tex = data.tex[name];
+    const info = data.ortho.images.find((i) => i.file === name + '.jpg');
+    if (!tex || !info) continue;
+    const img = tex.image;
+    const scale = Math.min(1, 2048 / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round((img.naturalWidth || img.width) * scale);
+    c.height = Math.round((img.naturalHeight || img.height) * scale);
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    const [w, s, e, n] = info.bounds_lonlat;
+    sources.push({
+      d: ctx.getImageData(0, 0, c.width, c.height).data, W: c.width, H: c.height,
+      x0: (w - frame.lon) * frame.m_per_deg_lon, x1: (e - frame.lon) * frame.m_per_deg_lon,
+      y0: (s - frame.lat) * frame.m_per_deg_lat, y1: (n - frame.lat) * frame.m_per_deg_lat
+    });
+  }
+  if (!sources.length) return null;
+  return (x, y) => {
+    for (const s of sources) {
+      if (x < s.x0 || x > s.x1 || y < s.y0 || y > s.y1) continue;
+      const px = Math.min(s.W - 1, Math.max(0, Math.floor(((x - s.x0) / (s.x1 - s.x0)) * s.W)));
+      const py = Math.min(s.H - 1, Math.max(0, Math.floor(((s.y1 - y) / (s.y1 - s.y0)) * s.H)));
+      const k = (py * s.W + px) * 4;
+      return [s.d[k], s.d[k + 1], s.d[k + 2]];
+    }
+    return null;
+  };
+}
+
+/**
+ * Which roof group the photo shows at a building: 'tile' (warm red-brown), 'light' (bright, little
+ * colour) or 'plain'. Dark pixels (shadow, trees) give null, then the height rule decides.
+ * A display rule on the photo's colours; the thresholds are in looks.js (buildings.photo).
+ */
+function roofGroup(c, P) {
+  const [r, g, b] = c;
+  const luma = 0.3 * r + 0.59 * g + 0.11 * b;
+  if (luma < P.minLuma) return null;
+  if (r - b >= P.tileRedOverBlue && r - g >= P.tileRedOverGreen) return 'tile';
+  if (luma >= P.lightLuma && Math.max(r, g, b) - Math.min(r, g, b) <= P.lightSpread) return 'light';
+  return 'plain';
+}
+
 // ---------- buildings ----------
-function buildBuildings(list, L) {
+function buildBuildings(list, L, roofAt) {
   const B = L.buildings;
   const N = list.length;
   const lens = new Int32Array(N);
@@ -100,7 +171,17 @@ function buildBuildings(list, L) {
     }
     // roof
     const hs = hash(i);
-    const rc = h < B.lowMax ? low[hs % low.length] : h <= B.midMax ? mid[hs % mid.length] : high;
+    let rc = h < B.lowMax ? low[hs % low.length] : h <= B.midMax ? mid[hs % mid.length] : high;
+    if (roofAt) {
+      // Roof group from the aerial photo at the footprint's centre, drawn in the colours of the look.
+      let cx = 0, cy = 0;
+      for (let a = 0; a < n; a++) { cx += b[1 + 2 * a]; cy += b[2 + 2 * a]; }
+      const c = roofAt(cx / n, cy / n);
+      const group = c ? roofGroup(c, B.photo) : null;
+      if (group === 'tile') rc = low[hs % low.length];
+      else if (group === 'light') rc = high;
+      else if (group === 'plain') rc = mid[hs % mid.length];
+    }
     const contour = new Array(n);
     for (let a = 0; a < n; a++) {
       const pt = pool[a] || (pool[a] = new THREE.Vector2());
@@ -230,6 +311,12 @@ function coverTexture(grids, L) {
   const wc = srgb(L.ground.water);
   const n = cover.width * cover.height;
   const rgba = new Uint8ClampedArray(n * 4);
+  // The two halves of the export meet in the middle of the grid. A single row without a class
+  // there showed as a thin pale line across the sea, so such a cell takes the class to its north.
+  const W = cover.width;
+  for (let i = W; i < n - W; i++) {
+    if (!pal[cd[i]] && pal[cd[i - W]] && pal[cd[i + W]]) cd[i] = cd[i - W];
+  }
   for (let i = 0; i < n; i++) {
     const p = pal[cd[i]];
     if (!p) continue;
@@ -257,6 +344,77 @@ function floodTexture(grids, key, F, scale) {
   return { tex: upscaleCanvas(g.width, g.height, rgba, scale), extent: g.extent };
 }
 
+// ---------- open sea in the wide satellite images ----------
+// The wide images show the sea only near the coast (dark, nearly grey). Farther out they hold no
+// data: white, and flat grey at the east edge of the widest image. Open sea is every pixel that is
+// water or "no data" and connected to the east edge. This is a display rule on the photo's colours.
+const SEA = { lumaMax: 125, spreadMax: 22, redOverGreen: 6, emptySpread: 10 };
+function seaKind(r, g, b) {
+  const hi = Math.max(r, g, b), lo = Math.min(r, g, b);
+  const luma = 0.3 * r + 0.59 * g + 0.11 * b;
+  if (luma < SEA.lumaMax) return hi - lo <= SEA.spreadMax && r <= g + SEA.redOverGreen ? 1 : 0; // water near the coast
+  return hi - lo <= SEA.emptySpread ? 2 : 0; // no data (white or flat grey) and the blurred rim around it
+}
+
+/** Open-sea mask of a wide image and the mean colour of its real sea pixels. */
+function openSea(d, W, H) {
+  const kind = new Uint8Array(W * H);
+  for (let i = 0, k = 0; k < W * H; i += 4, k++) kind[k] = seaKind(d[i], d[i + 1], d[i + 2]);
+  const open = new Uint8Array(W * H);
+  const stack = [];
+  for (let y = 0; y < H; y++) {
+    const k = y * W + W - 1;
+    if (kind[k]) { open[k] = 1; stack.push(k); }
+  }
+  while (stack.length) {
+    const k = stack.pop();
+    const x = k % W;
+    if (x > 0 && !open[k - 1] && kind[k - 1]) { open[k - 1] = 1; stack.push(k - 1); }
+    if (x < W - 1 && !open[k + 1] && kind[k + 1]) { open[k + 1] = 1; stack.push(k + 1); }
+    if (k >= W && !open[k - W] && kind[k - W]) { open[k - W] = 1; stack.push(k - W); }
+    if (k < W * (H - 1) && !open[k + W] && kind[k + W]) { open[k + W] = 1; stack.push(k + W); }
+  }
+  let r = 0, g = 0, b = 0, c = 0;
+  for (let k = 0; k < W * H; k++) {
+    if (open[k] && kind[k] === 1) { r += d[k * 4]; g += d[k * 4 + 1]; b += d[k * 4 + 2]; c++; }
+  }
+  return { open, kind, mean: c ? [r / c, g / c, b / c] : [86, 92, 88] };
+}
+
+/**
+ * A wide image prepared for one ground.
+ *   'map'     land faded toward the wash colour, open sea in the water colour of the look
+ *   'aerial'  land as photographed, open sea in one dark sea colour (the wide images show the sea
+ *             only near the coast, and there in a flat grey-green)
+ */
+function widePhotoTexture(image, mode, L) {
+  const W = image.naturalWidth || image.width, H = image.naturalHeight || image.height;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(image, 0, 0);
+  const data = ctx.getImageData(0, 0, W, H);
+  const d = data.data;
+  const { open, mean } = openSea(d, W, H);
+  const a = L.ground.wash.amount;
+  const wash = srgb(L.ground.wash.color);
+  const water = srgb(L.ground.water);
+  const deep = L.ground.aerialSea ? srgb(L.ground.aerialSea) : mean;
+  for (let k = 0, i = 0; k < W * H; k++, i += 4) {
+    if (mode === 'map') {
+      if (open[k]) { d[i] = water[0]; d[i + 1] = water[1]; d[i + 2] = water[2]; }
+      else { d[i] += (wash[0] - d[i]) * a; d[i + 1] += (wash[1] - d[i + 1]) * a; d[i + 2] += (wash[2] - d[i + 2]) * a; }
+    } else if (open[k]) {
+      d[i] = deep[0]; d[i + 1] = deep[1]; d[i + 2] = deep[2];
+    }
+  }
+  ctx.putImageData(data, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
 function groundPlane(extent, material, order, y = 0) {
   const [x0, y0, x1, y1] = extent;
   const g = new THREE.PlaneGeometry(x1 - x0, y1 - y0);
@@ -273,45 +431,53 @@ function groundPlane(extent, material, order, y = 0) {
 const groundMat = (opts) => new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, transparent: true, depthWrite: false, ...opts });
 
 // ---------- world ----------
-export function createWorld(data, L) {
+export function createWorld(data, L, sources = {}) {
   const t0 = performance.now();
   const group = new THREE.Group();
   const frame = data.meta.frame.origin;
-  const washU = { value: L.ground.wash.amount };
-  const washColor = { value: new THREE.Color(L.ground.wash.color) };
-
-  const photoMat = (tex, fade) => {
+  // A photo on the ground: soft borders, and for the sharper photos the white "no photo" sea east of
+  // seaU made transparent (the aerial survey ends a little offshore), so the wide image below shows the sea.
+  // The test is "bright and without colour", with a soft threshold, so the blurred rim of the white area goes too.
+  const photoMat = (tex, fade, seaU) => {
     const m = groundMat({ map: tex });
     m.onBeforeCompile = (sh) => {
       sh.uniforms.uFade = { value: Math.max(1e-5, fade || 0) };
-      sh.uniforms.uWash = washU;
-      sh.uniforms.uWashColor = washColor;
+      sh.uniforms.uSeaU = { value: seaU == null ? 2 : seaU };
       sh.fragmentShader = sh.fragmentShader
-        .replace('void main() {', 'uniform float uWash;\nuniform vec3 uWashColor;\nuniform float uFade;\nvoid main() {')
-        .replace('#include <map_fragment>', '#include <map_fragment>\n\tdiffuseColor.rgb = mix( diffuseColor.rgb, uWashColor, uWash );\n\tdiffuseColor.a *= smoothstep( 0.0, uFade, vMapUv.x ) * smoothstep( 0.0, uFade, 1.0 - vMapUv.x ) * smoothstep( 0.0, uFade, vMapUv.y ) * smoothstep( 0.0, uFade, 1.0 - vMapUv.y );');
+        .replace('void main() {', 'uniform float uFade;\nuniform float uSeaU;\nvoid main() {')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n\tif ( vMapUv.x > uSeaU ) {\n\t\tfloat lo = min( min( diffuseColor.r, diffuseColor.g ), diffuseColor.b );\n\t\tfloat hi = max( max( diffuseColor.r, diffuseColor.g ), diffuseColor.b );\n\t\tdiffuseColor.a *= 1.0 - smoothstep( 0.30, 0.62, lo ) * ( 1.0 - smoothstep( 0.05, 0.10, hi - lo ) );\n\t}\n\tdiffuseColor.a *= smoothstep( 0.0, uFade, vMapUv.x ) * smoothstep( 0.0, uFade, 1.0 - vMapUv.x ) * smoothstep( 0.0, uFade, vMapUv.y ) * smoothstep( 0.0, uFade, 1.0 - vMapUv.y );');
     };
     return m;
   };
+  const photoInfo = (name) => data.ortho.images.find((i) => i.file === name + '.jpg');
   const photoExtent = (name) => {
-    const im = data.ortho.images.find((i) => i.file === name + '.jpg');
-    const [w, s, e, n] = im.bounds_lonlat;
+    const [w, s, e, n] = photoInfo(name).bounds_lonlat;
     return [(w - frame.lon) * frame.m_per_deg_lon, (s - frame.lat) * frame.m_per_deg_lat, (e - frame.lon) * frame.m_per_deg_lon, (n - frame.lat) * frame.m_per_deg_lat];
   };
 
   // base far below every layer in draw order: no empty edge anywhere
-  const base = groundPlane([-4e6, -4e6, 4e6, 4e6], groundMat({ color: L.ground.base }), -30);
+  const base = groundPlane([-4e6, -4e6, 4e6, 4e6], groundMat({ color: L.ground.base }), -31);
   base.receiveShadow = false;
   group.add(base);
 
   const photos = {};
-  const order = { context: -29, city: -28, core: -27, oldtown: -26 };
+  const order = { far: -30, context: -29, city: -28, core: -27, oldtown: -26 };
+  // Wide images: one texture per ground ('map' with the painted sea, 'aerial' as photographed), made when first needed.
+  const wide = {};
+  for (const name of WIDE_PHOTOS) {
+    if (!data.tex[name] || !photoInfo(name)) continue;
+    wide[name] = { map: widePhotoTexture(data.tex[name].image, 'map', L), aerial: null };
+    photos[name] = groundPlane(photoExtent(name), photoMat(wide[name].map, L.ground.photoFade[name]), order[name]);
+    photos[name].receiveShadow = false;
+    group.add(photos[name]);
+  }
+  // Sharper photos: only on the aerial ground.
   const addPhoto = (name) => {
-    if (photos[name] || !data.tex[name]) return;
-    photos[name] = groundPlane(photoExtent(name), photoMat(data.tex[name], L.ground.photoFade[name]), order[name]);
+    if (photos[name] || !data.tex[name] || !photoInfo(name)) return;
+    const [w, , e] = photoInfo(name).bounds_lonlat;
+    photos[name] = groundPlane(photoExtent(name), photoMat(data.tex[name], L.ground.photoFade[name], (L.ground.seaLon - w) / (e - w)), order[name]);
     group.add(photos[name]);
   };
-  addPhoto('context');
-  addPhoto('city');
 
   const cov = coverTexture(data.grids.grids, L);
   const cover = groundPlane(cov.extent, groundMat({ map: cov.tex }), -20);
@@ -351,32 +517,55 @@ export function createWorld(data, L) {
   group.add(depthPlane);
 
   const tB = performance.now();
-  const buildings = buildBuildings(data.buildings.buildings, L);
+  const roofAt = L.buildings.roofFrom === 'photo' ? roofSampler(data, frame) : null;
+  const buildings = buildBuildings(data.buildings.buildings, L, roofAt);
   group.add(buildings);
   const buildMs = performance.now() - tB;
 
   // trees
+  // One instanced mesh per ground cell of T.chunk_m metres, so three.js draws only the cells in view.
+  // Inside a cell the trees are in a fixed shuffled order: drawing the first part of a cell thins it
+  // evenly. Cells far from the camera draw only a share of their trees (see world.update).
   const T = L.trees;
   const src = data.trees.trees;
-  const count = Math.ceil(src.length / T.every);
   const ico = new THREE.IcosahedronGeometry(1, 0);
-  const trees = new THREE.InstancedMesh(ico, new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, flatShading: true }), count);
-  const tm = trees.instanceMatrix.array;
-  const tcol = new Float32Array(count * 3);
+  const treeMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, flatShading: true });
   const greens = T.colors.map(lin);
-  for (let i = 0, j = 0; i < src.length; i += T.every, j++) {
-    const t = src[i], h = t[2] || 6, r = h * T.radius, hs = hash(i);
-    const a = (hs % 628) / 100, c = Math.cos(a), s = Math.sin(a);
-    const o = j * 16;
-    tm[o] = c * r; tm[o + 2] = -s * r; tm[o + 5] = r * 1.12; tm[o + 8] = s * r; tm[o + 10] = c * r;
-    tm[o + 12] = t[0]; tm[o + 13] = h * T.center; tm[o + 14] = -t[1]; tm[o + 15] = 1;
-    const g = greens[(hs >> 10) % greens.length];
-    tcol[j * 3] = g[0]; tcol[j * 3 + 1] = g[1]; tcol[j * 3 + 2] = g[2];
+  const cells = new Map();
+  for (let i = 0; i < src.length; i += T.every) {
+    const t = src[i];
+    const key = Math.floor(t[0] / T.chunk_m) + ',' + Math.floor(t[1] / T.chunk_m);
+    let list = cells.get(key);
+    if (!list) cells.set(key, (list = []));
+    list.push(i);
   }
-  trees.instanceColor = new THREE.InstancedBufferAttribute(tcol, 3);
-  trees.castShadow = true;
-  trees.receiveShadow = true;
-  trees.frustumCulled = false;
+  const trees = new THREE.Group();
+  const treeChunks = [];
+  for (const list of cells.values()) {
+    list.sort((a, b) => hash(a * 7 + 3) - hash(b * 7 + 3));
+    const n = list.length;
+    const mesh = new THREE.InstancedMesh(ico, treeMat, n);
+    const tm = mesh.instanceMatrix.array;
+    const tcol = new Float32Array(n * 3);
+    let cx = 0, cz = 0;
+    for (let j = 0; j < n; j++) {
+      const i = list[j];
+      const t = src[i], h = t[2] || 6, r = h * T.radius, hs = hash(i);
+      const a = (hs % 628) / 100, c = Math.cos(a), s = Math.sin(a);
+      const o = j * 16;
+      tm[o] = c * r; tm[o + 2] = -s * r; tm[o + 5] = r * 1.12; tm[o + 8] = s * r; tm[o + 10] = c * r;
+      tm[o + 12] = t[0]; tm[o + 13] = h * T.center; tm[o + 14] = -t[1]; tm[o + 15] = 1;
+      const g = greens[(hs >> 10) % greens.length];
+      tcol[j * 3] = g[0]; tcol[j * 3 + 1] = g[1]; tcol[j * 3 + 2] = g[2];
+      cx += t[0]; cz -= t[1];
+    }
+    mesh.instanceColor = new THREE.InstancedBufferAttribute(tcol, 3);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.computeBoundingSphere(); // from all instances, before any thinning
+    trees.add(mesh);
+    treeChunks.push({ mesh, n, center: new THREE.Vector3(cx / n, 0, cz / n) });
+  }
   group.add(trees);
 
   // flood
@@ -423,24 +612,43 @@ export function createWorld(data, L) {
   const hemi = new THREE.HemisphereLight(S.hemi.sky, S.hemi.ground, S.hemi.intensity);
   group.add(hemi);
 
+  // Aerial photo tiles for close views on the aerial ground (optional, needs a network).
+  const tiles = sources.photoTiles ? createPhotoTiles({ origin: frame, source: sources.photoTiles, seaLon: L.ground.seaLon }) : null;
+  if (tiles) group.add(tiles.group);
+
   let lastKey = '';
   const world = {
     group, buildMs, totalMs: performance.now() - t0, sat: false,
     setSat(on) {
       world.sat = on;
-      addPhoto('core');
-      addPhoto('oldtown');
-      washU.value = on ? 0 : L.ground.wash.amount;
+      for (const name of WIDE_PHOTOS) {
+        if (!wide[name]) continue;
+        if (on && !wide[name].aerial) wide[name].aerial = widePhotoTexture(data.tex[name].image, 'aerial', L);
+        photos[name].material.map = on ? wide[name].aerial : wide[name].map;
+        photos[name].material.needsUpdate = true;
+      }
+      for (const name of SHARP_PHOTOS) {
+        if (on) addPhoto(name);
+        if (photos[name]) photos[name].visible = on;
+      }
       cover.visible = !on;
       roads.visible = !on;
       waterways.visible = !on;
-      if (photos.core) photos.core.visible = on;
-      if (photos.oldtown) photos.oldtown.visible = on;
     },
     setFlood(mode) {
       for (const k in floods) floods[k].visible = k === mode;
     },
-    update(camera, target, d) {
+    tiles,
+    trees: { chunks: treeChunks, total: treeChunks.reduce((a, c) => a + c.n, 0) },
+    update(camera, target, d, viewportHeight = 1080, dt = 0.016) {
+      if (tiles) tiles.update({ target, distance: d, fovDeg: camera.fov, viewportHeight, on: world.sat, dt });
+      // Far cells draw a share of their trees: all up to T.thinNear_m from the camera, T.farShare from T.thinFar_m on.
+      for (const c of treeChunks) {
+        const dist = camera.position.distanceTo(c.center);
+        const k = THREE.MathUtils.smoothstep(dist, T.thinNear_m, T.thinFar_m);
+        const count = Math.max(1, Math.round(c.n * (1 - (1 - T.farShare) * k)));
+        if (c.mesh.count !== count) c.mesh.count = count;
+      }
       sky.position.copy(camera.position);
       sky.scale.setScalar(camera.far * 0.5);
       const side = Math.min(S.shadow.max, Math.max(S.shadow.min, S.shadow.sideFactor * d));
