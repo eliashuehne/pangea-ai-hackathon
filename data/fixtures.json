@@ -10,12 +10,38 @@
         "plan.districts": {
           "title": "Housing districts of the plan",
           "path": "plan/districts.geojson",
-          "receipt_ids": ["6b9539797ece4388", "28b471bd4bc88dc6", "9924905561477caa"]
+          "receipt_ids": [
+            "6b9539797ece4388",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
         },
         "plan.freed_land": {
           "title": "Land freed by the plan",
           "path": "plan/freed_land.geojson",
-          "receipt_ids": ["6b9539797ece4388", "28b471bd4bc88dc6", "9924905561477caa"]
+          "receipt_ids": [
+            "6b9539797ece4388",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "systems.sites": {
+          "title": "Sites of the four city systems",
+          "path": "systems/sites.geojson",
+          "receipt_ids": [],
+          "receipts_per_feature": true
+        },
+        "systems.shelter_routes": {
+          "title": "Routes out on safe ground",
+          "path": "systems/shelter_routes.geojson",
+          "receipt_ids": [
+            "1c93ea29099c3ea4",
+            "6b9539797ece4388",
+            "9924905561477caa",
+            "b0896891eb575025",
+            "b208de52e1b9ee72",
+            "e39384d8b7900f24"
+          ]
         }
       }
     }

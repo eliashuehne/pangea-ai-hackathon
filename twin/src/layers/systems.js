@@ -104,7 +104,7 @@ const FIND_CLASSES = {
 };
 const ZONE_NAMES = { flood_river: 'river flood', flood_coast: 'coastal flood', wildfire: 'wildfire', liquefaction: 'liquefaction', landslide: 'landslide' };
 
-const SKIP = new Set(['id', 'system', 'kind', 'name', 'title', 'spot', 'why', 'receipt', 'verified', 'call_ids', 'numbers', 'note', 'reason', 'centroid_lon', 'centroid_lat', 'building_id']);
+const SKIP = new Set(['id', 'system', 'kind', 'name', 'title', 'spot', 'why', 'text', 'receipt', 'verified', 'call_ids', 'numbers', 'note', 'reason', 'centroid_lon', 'centroid_lat', 'building_id']);
 // unit suffixes of measure names, longest first
 const UNITS = [['_per_ha', 'per ha'], ['_m_s', 'm/s'], ['_w_m2', 'W/m²'], ['_mwh_a', 'MWh per year'], ['_km2', 'km²'], ['_m2', 'm²'], ['_m3', 'm³'], ['_gwh', 'GWh'], ['_mwh', 'MWh'], ['_kwh', 'kWh'], ['_kwp', 'kWp'], ['_mw', 'MW'], ['_kw', 'kW'], ['_kv', 'kV'], ['_km', 'km'], ['_ha', 'ha'], ['_pct', '%'], ['_people', 'people'], ['_m', 'm']];
 
@@ -531,7 +531,7 @@ export default {
       kicker: `City system · ${system.label} · ${kind}`,
       title: p.name || p.title || `${kind} ${p.id || ''}`.trim(),
       rows,
-      note: p.why || p.reason || p.note || (p.kind === 'shelter' ? `The ring shows ${CATCHMENT_M} m around the shelter as a straight-line circle, drawn at roof level. The walk distances in this card come from the street network.` : ''),
+      note: p.why || p.text || p.reason || p.note || (p.kind === 'shelter' ? `The ring shows ${CATCHMENT_M} m around the shelter as a straight-line circle, drawn at roof level. The walk distances in this card come from the street network.` : ''),
       source: p.__file || `${this.base}/sites.geojson`
     };
   },
