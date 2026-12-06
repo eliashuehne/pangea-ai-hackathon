@@ -10,14 +10,13 @@ Valencia mit „The Living City“. Stand: Samstag, 05.12.2026, 17:40 Ortszeit. 
 - Dichte: Zuzüge füllen eine Zelle nur bis 313,5 Einwohner je Hektar. Ein Zehntel der bewohnten Zellen ist heute dichter als dieser Wert. 924 Zellen liegen schon heute darüber, bis 960,1 je Hektar; sie behalten ihre Bewohner und bekommen niemanden dazu. Deshalb liegen 20 Bezirke über dem Wert, der dichteste bei 510,7 je Hektar.
 - Zwei Teile mit 355.624 und 312.692 Einwohnern, wenn die Straßen in den Zonen gesperrt sind (eigene Rechnung, `scripts/network_check.py`).
 - Altes Flussbett 3,01 m tief an der Ciutat de les Arts i les Ciències (`read_sites` `ef05635ff47b6ea2`, `9d918270b8249ce8`).
+- Netz: 18 gehärtete Querungen über Gefahrenzonen, davon 6 über das alte Flussbett, 3 über den Turia-Kanal, 2 in der flachen Flusszone, 6 an der Küste am Hafen und 1 in der Waldbrandzone bei Pinedo. Alle 18 sind mit `read_sites` belegt, zum Beispiel X4 Pont del Regne de València mit 6,42 m Wassertiefe (`2026-12-05-netzmodell.md`).
+- Nach dem Plan verbindet das Netz 99,50 % aller Einwohner. 16 Bezirke mit 4.335 Einwohnern sind schon heute nicht an das Straßennetz der Stadt angebunden; nur für die heute angebundenen Bezirke gilt, dass keiner abgeschnitten wird.
 - Leitstand der Metro: Valencia Plaza vom 18.11.2024 und 13.03.2025. Das ist eine Quelle, kein Toolkit-Beleg, und gehört mit Link ins README.
 
 ## Was noch fehlt
 
-- [K]: die Zahl der Querungen über das alte Flussbett aus dem Netz.
 - [N] und [D]: die Zahl der Umzüge und die mittlere Umzugsweite. Plan v0e nennt 169.936 und 1.798 m; die endgültigen Werte kommen aus `data/numbers.json`.
-- Der Nachweis, dass nach dem Plan null Einwohner in jeder Zone wohnen (`read_sites` auf allen Wohnflächen).
-- Der Nachweis, dass nach dem Plan kein Stadtteil abgeschnitten ist (Netzprüfung mit den Querungen).
 - Der Beleg für die Lage des Veranstaltungsorts, 144 Townsend St.
 
 ## Film: 60 Sekunden in der Struktur von demoreel
@@ -39,9 +38,9 @@ Für die Aufnahme gilt laut Test:
 | 17 bis 20 | Name | Titel | The Living City |
 | 20 bis 26 | Clip 1 | Die Häuser in den Zonen verblassen. Bögen führen in sichere Viertel. Die geräumten Flächen werden grün. | [N] residents move to safe land inside Valencia. |
 | 26 bis 32 | Clip 2 | Fäden wachsen aus den Vierteln entlang der heutigen Straßen und weichen vor den Zonen zurück. | The same growth rule, run on Valencia's streets: residents are the food, hazard zones are blocked. |
-| 32 bis 38 | Clip 3 | Die Fäden bündeln sich auf wenigen Brücken über dem alten Flussbett. Die Brücken leuchten, darunter steht Wasser. | The network crosses the old riverbed on [K] bridges raised above the flood level. |
+| 32 bis 38 | Clip 3 | Die Fäden bündeln sich auf wenigen Brücken über dem alten Flussbett. Die Brücken leuchten, darunter steht Wasser. | The network crosses the old riverbed on 6 bridges raised above the flood level. |
 | 38 bis 45 | Clip 4 | Klick auf eine Querung und auf einen Schutzraum: Zahl und Beleg erscheinen. Solar- und Windstandorte leuchten auf. | Each number links to its toolkit receipt. |
-| 45 bis 51 | Ergebnis | Alle Worst Cases zugleich. Das Netz bleibt hell. Zwei Zähler. | All worst cases switched on: 0 residents in a hazard zone, 0 districts cut off. |
+| 45 bis 51 | Ergebnis | Alle Worst Cases zugleich. Das Netz bleibt hell. Zwei Zahlen. | All worst cases switched on: 0 residents in a hazard zone, 99.5 percent of residents connected by the network. |
 | 51 bis 55 | Team | Teamkarte von demoreel | Elias, Peter, Johannes |
 | 55 bis 60 | Outro | Abspann von PangeAI | |
 
@@ -54,9 +53,9 @@ Eine Person fliegt, eine spricht. Jede Szene liegt auf einer Taste.
 | 0:00 bis 0:20 | 1 | San Francisco, Markierung am Veranstaltungsort, Zone eingeblendet | We are at 144 Townsend Street in San Francisco. In PangeAI's data this address lies [in the liquefaction zone]. Our project is about Valencia, where a flood in October 2024 shut down the whole metro. |
 | 0:20 bis 0:50 | 2 | Flug nach Valencia. Flussflut an, Zähler je Gefahr, die Stadt zerfällt. | Valencia has 860,025 residents. In the worst cases, 83,230 of them live in the river flood zone, 13,808 in the coastal flood zone and 33,610 in the wildfire zone. The old riverbed floods 3 metres deep. If the streets inside these zones are closed, the city splits into a northern part with 51 percent of the residents on safe land and a southern part with 45 percent. |
 | 0:50 bis 1:25 | 3 | Der Plan: Zonen leeren sich und werden grün, Viertel verdichten sich. Klick auf ein Viertel. | In our plan nobody lives in a hazard zone and nobody leaves Valencia. [N] residents move to safe land that is already built on, [D] metres on average. People who move fill a cell only up to 313.5 residents per hectare. A tenth of Valencia's populated cells is denser than that today. Cells that are already denser keep their residents and take nobody new. The cleared land becomes parkland. Each district shows a zone share of zero and the receipt for it. |
-| 1:25 bis 2:10 | 4 | Das Netz wächst. Querungen leuchten, Schutzräume an den Knoten. | The street network is designed with a rule from biology. In 2010, researchers fed a slime mould at points arranged like the cities around Tokyo, and it grew a network similar to Tokyo's rail system. We ran the same growth rule on Valencia's streets, with residents as the food and the hazard zones as blocked ground. The resulting network crosses the old riverbed on [K] bridges, which we raise above the flood level. Tram lines, tree rows, power cables and the routes to the shelters follow this network. |
+| 1:25 bis 2:10 | 4 | Das Netz wächst. Querungen leuchten, Schutzräume an den Knoten. | The street network is designed with a rule from biology. In 2010, researchers fed a slime mould at points arranged like the cities around Tokyo, and it grew a network similar to Tokyo's rail system. We ran the same growth rule on Valencia's streets, with residents as the food and the hazard zones as blocked ground. The resulting network crosses the old riverbed on 6 bridges, which we raise above the flood level. In total it uses 18 raised crossings over hazard zones. Tram lines, tree rows, power cables and the routes to the shelters follow this network. |
 | 2:10 bis 2:35 | 5 | Solar- und Windstandorte, ein Fund des Satellitenmodells | The power supply is sized for the cooling demand of 2041 to 2060. Solar and wind sites are on the cells with the highest yield outside the zones. Our own model detects buildings and parks inside the zones from satellite images. Ten finds are documented in the repo. |
-| 2:35 bis 3:00 | 6 | Alle Worst Cases zugleich, zwei Zähler | All worst cases are now switched on together. [0] residents live in a hazard zone. [0] districts are cut off. Every number on screen links to its receipt. |
+| 2:35 bis 3:00 | 6 | Alle Worst Cases zugleich, zwei Zahlen | All worst cases are now switched on together. 0 residents live in a hazard zone. The network connects 99.5 percent of the residents. The other 4,335 residents live in 16 districts that are not connected to the city's street network today either. Every number on screen links to its receipt. |
 
 ## Ausweichfassungen
 
