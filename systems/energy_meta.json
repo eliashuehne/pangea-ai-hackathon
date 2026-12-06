@@ -137,8 +137,8 @@
  },
  "receipts": {
   "sites": 65,
-  "with_receipt": 52,
-  "verified": 52
+  "with_receipt": 53,
+  "verified": 53
  },
  "districts": {
   "districts": 128,
@@ -242,6 +242,7 @@
   "ground_capacity_mwp": 5.34,
   "ground_yield_gwh": 8.82,
   "wind_turbines_count": 0,
+  "wind_cell_02_power_w_m2": 178.1,
   "wind_cell_01_gwh": 8.07,
   "wind_cell_02_gwh": 6.48,
   "local_supply_gwh": 1243.3,
@@ -254,7 +255,17 @@
   "power_lines_in_city_km": 62.33,
   "power_lines_in_zone_km": 38.76,
   "sites_count": 65,
-  "sites_verified_count": 52
+  "sites_verified_count": 53
+ },
+ "wind_decision": {
+  "cell": "WC-02",
+  "wind_power_w_m2_at_100m": 178.1,
+  "receipt": "f7fefcea294fcfca",
+  "verified": true,
+  "threshold_w_m2_at_50m": 300,
+  "threshold_source": "https://support.ul-renewables.com/windographer/def-wind-power-class.htm",
+  "below_threshold": true,
+  "readme_sentence": "The plan builds no wind turbine: the windiest cell outside every counted zone that is not green has 178 W/m2 of wind power at 100 m (Global Wind Atlas, read_sites f7fefcea294fcfca), below the 300 W/m2 at 50 m where NREL's wind power class 3 begins; classes 1 and 2 are rated poor and marginal."
  },
  "limits": [
   "Other electricity (Valencia's 2020 use per resident) contains today's cooling of homes and other buildings, which the cooling demand counts again; no source used here gives today's cooling electricity, so the total errs high by that amount.",

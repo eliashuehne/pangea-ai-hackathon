@@ -69,7 +69,7 @@ export function ReadyPanel({ project, receipts }: { project: ProjectDetail; rece
       <Card className="gap-4">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Layers className="size-4 text-sky-400" aria-hidden /> Layers
+            <Layers className="size-4 text-info" aria-hidden /> Layers
           </CardTitle>
           <CardDescription>The viewer loads each layer from /api/v1/projects/{project.id}/layers.</CardDescription>
         </CardHeader>

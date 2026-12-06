@@ -7,11 +7,11 @@ import {
 } from "lucide-react"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 
-// shadcn's generated file reads the theme from next-themes; this app is always dark.
+// shadcn's generated file reads the theme from next-themes; this app follows the system setting.
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
-      theme="dark"
+      theme="system"
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,

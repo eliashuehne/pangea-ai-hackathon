@@ -390,7 +390,15 @@
         "inside_city_only": true,
         "max_turbines": 10
       },
-      "rules_note": "own rules: outside every counted zone, not on green, nobody living on the cell, at most 50 residents within 300 m, not on plan housing or freed land, at least 5 rotor diameters between turbines"
+      "rules_note": "own rules: outside every counted zone, not on green, nobody living on the cell, at most 50 residents within 300 m, not on plan housing or freed land, at least 5 rotor diameters between turbines",
+      "threshold": {
+        "power_density_w_m2": 300,
+        "height_m": 50,
+        "rule": "wind power class 3 ('Fair') starts at 300 W/m2 at 50 m; class 1 (0-200 W/m2) is 'Poor' and class 2 (200-300 W/m2) 'Marginal'",
+        "source": "NREL Wind Energy Resource Atlas of the United States, wind power classes, as tabled by UL Windographer",
+        "url": "https://support.ul-renewables.com/windographer/def-wind-power-class.htm",
+        "note": "power density grows with height, so a cell below 300 W/m2 at 100 m is also below it at 50 m"
+      }
     }
   },
   "grid": {

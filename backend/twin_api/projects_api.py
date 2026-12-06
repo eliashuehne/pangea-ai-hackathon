@@ -24,6 +24,8 @@ from .db import (
     revision_numbers,
     revisions,
 )
+from .inventory import Inventory
+from .inventory import build as build_inventory
 from .jobs import IMPORT, LOCATE
 from .sources import FixtureSource, PostGISSource
 from .workflow.store import create_job, new_project_id
@@ -354,3 +356,12 @@ def list_revisions(project_id: str, request: Request) -> RevisionList:
         return RevisionList(revisions=[
             RevisionInfo(**dict(r), current=r["revision"] == current) for r in rows
         ])
+
+
+@router.get("/projects/{project_id}/inventory")
+def get_inventory(project_id: str, request: Request) -> Inventory:
+    """What the current revision holds, grouped by topic (twin_api.inventory)."""
+    found = build_inventory(request.app.state.source, project_id)
+    if found is None:
+        raise HTTPException(status_code=404, detail="Unknown project")
+    return found

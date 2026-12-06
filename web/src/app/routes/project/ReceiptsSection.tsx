@@ -17,7 +17,7 @@ export function ReceiptsSection({ receipts, loading }: { receipts: Receipt[]; lo
           <CollapsibleTrigger asChild>
             <Button variant="ghost" className="-mx-2 justify-between px-2">
               <CardTitle className="flex items-center gap-2">
-                <ReceiptText className="size-4 text-sky-400" aria-hidden /> Receipts
+                <ReceiptText className="size-4 text-info" aria-hidden /> Receipts
                 <span className="text-muted-foreground font-normal">
                   {loading ? "" : `${receipts.length} logged PangeAI calls`}
                 </span>
