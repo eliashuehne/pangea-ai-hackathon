@@ -55,7 +55,7 @@ const PLAY_HOLD_S = 0.5; // ?growth=play: the empty city holds this long after d
 
 const LAYER = { tubes: "network.growth_tubes", frames: "network.growth_frames", crossings: "network.growth_crossings" };
 const STRIKE_LAYER = { tubes: "network.growth_strike_tubes", frames: "network.growth_strike_frames", crossings: "network.growth_strike_crossings" };
-const STRIKE_DIE_SHARE = 0.25;
+const STRIKE_DIE_SHARE = 0.25; // share of the strike playback in which the tubes in counted zones die
 // Glow variant, only with ?growth_glow=1 (or =yellow, =violet). It departs from docs/twin-design.md (no glow)
 // and is meant for a night shot; Johannes asked for it on 6 December 2026 after seeing the first night probe
 // and chose yellow, the colour of the deck.gl twin, over the E1 network hue for a dark ground (violet).
@@ -64,7 +64,11 @@ const GLOW_TIP = "#ffffeb"; // the exploring front
 const GLOW_TIP_M = 420; // length of the bright front along the streets
 const GLOW_WIDTH = 3.2; // the soft band under the tubes is this many times wider
 const GLOW_OPACITY = 0.18;
-const GLOW_BOOST = 1.5; // colours are lifted so that the bloom of the night scene catches them // share of the strike playback in which the tubes in counted zones die
+const GLOW_BOOST = 1.5; // colours are lifted so that the bloom of the night scene catches them
+// With the glow the city around the network turns darker: a black veil over the ground and the buildings,
+// under the network. Johannes asked for darker surroundings on 6 December 2026. ?growth_dark=<0..1> sets it.
+const GLOW_DARK = 0.82;
+
 const ZONE_GRIDS = ["flood_river", "flood_coast", "wildfire"] as const;
 
 const networkHue = (time: TimeOfDay) => e1Set(time).hue.network;
@@ -387,7 +391,9 @@ function playParams() {
   const q = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
   const s = Number(q.get("growth_s"));
   const glow = GLOW_COLORS[q.get("growth_glow") ?? ""] ?? null;
-  return { play: q.get("growth") === "play", seconds: Number.isFinite(s) && s > 0 ? s : PLAY_S, end: q.get("growth") === "end", glow };
+  const d = Number(q.get("growth_dark"));
+  const dark = glow ? (q.get("growth_dark") !== null && Number.isFinite(d) ? Math.max(0, Math.min(1, d)) : GLOW_DARK) : 0;
+  return { play: q.get("growth") === "play", seconds: Number.isFinite(s) && s > 0 ? s : PLAY_S, end: q.get("growth") === "end", glow, dark };
 }
 
 type RunData = { tubes: Feature[]; frames: FramesJson; crossings: Feature[] };
@@ -508,6 +514,10 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
       return g ? [zoneMaterial(g, hue[GRID_KINDS[k] as keyof typeof hue])] : [];
     });
   }, [grids, time]);
+  const veil = useMemo(
+    () => new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0, depthWrite: false, depthTest: false }),
+    [],
+  );
   // a new material or another run starts from the current playback
   useEffect(() => {
     last.current = "";
@@ -534,7 +544,8 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
     pNow.current = g;
     const shown = Math.max(g, sp > 0 ? 1 : 0);
     const fade = smooth(Math.min(1, shown * 8));
-    for (const z of zones) z.uniforms.uOpacity.value = ZONE_OPACITY * (st.on.growth || strikeOn ? 1 : fade);
+    for (const z of zones) z.uniforms.uOpacity.value = ZONE_OPACITY * (params.glow ? 0.5 : 1) * (st.on.growth || strikeOn ? 1 : fade);
+    veil.opacity = params.dark * (st.on.growth || strikeOn ? 1 : fade);
     if (!built) return;
     const dist = camera.position.distanceTo(target.current ?? new THREE.Vector3());
     const fov = (camera as THREE.PerspectiveCamera).fov ?? 50;
@@ -591,6 +602,11 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
 
   return (
     <>
+      {params.dark > 0 ? (
+        <mesh rotation-x={-Math.PI / 2} position-y={0.4} material={veil} renderOrder={3} raycast={() => null}>
+          <planeGeometry args={[60_000, 60_000]} />
+        </mesh>
+      ) : null}
       {zones.map((m, i) => (
         <mesh key={i} rotation-x={-Math.PI / 2} position-y={0.45} material={m} renderOrder={4}>
           <planeGeometry args={[40_000, 40_000]} />
