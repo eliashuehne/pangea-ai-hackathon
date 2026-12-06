@@ -47,6 +47,7 @@ from pathlib import Path
 
 from ..grid import COMPARED, num, read_grid
 
+from ..calllog import LOG, iter_calls, response
 from ..paths import REPO_ROOT as ROOT
 PLAN = ROOT / "plan"
 RAW = ROOT / "data/raw"
@@ -57,7 +58,6 @@ POPULATION_2025 = 860025  # check_city 9924905561477caa
 PARTIAL_BELOW = 0.995
 FINE_BANDS = ("flood_river:in_zone", "flood_coast")
 FOUR = ("flood_river", "flood_coast", "landslide", "wildfire")
-LOG = ROOT / "data/calllog.jsonl"
 LIMITS = PLAN / "limits.json"
 BLOCK = 10  # cells per block side, as in build_plan.py
 FAR_M = 10000  # a move of this many metres or more counts as long
@@ -260,10 +260,8 @@ def main(argv) -> int:
     with_receipt = [f for f in feats if f["properties"].get("receipt")]
     verified = [f for f in feats if f["properties"].get("verified") is True]
     saves, reads = {}, {}
-    for line in LOG.open(encoding="utf-8"):
-        e = json.loads(line)
-        r = e.get("response")
-        r = json.loads(r) if isinstance(r, str) else r
+    for e in iter_calls(LOG):
+        r = response(e)
         if not isinstance(r, dict) or not r.get("ok"):
             continue
         if e.get("tool") == "save_shapes":

@@ -3,8 +3,7 @@
 // No backdrop blur here: it costs a recorder about 120 ms per picture.
 
 import { useMemo } from "react";
-import type { NumberEntry } from "../api";
-import { createNumbers } from "../core/numbers";
+import type { Numbers } from "../core/numbers";
 import { twin, useTwin } from "../core/store";
 import { resolveCaption, type CaptionPart } from "./captions";
 import type { TourEngine } from "./engine";
@@ -32,14 +31,13 @@ const receiptLabel = (r: string) => {
   }
 };
 
-function Shown({ tour, project, numbers, raised }: { tour: TourEngine; project: string; numbers: NumberEntry[]; raised: boolean }) {
+function Shown({ tour, numbers, raised }: { tour: TourEngine; numbers: Numbers; raised: boolean }) {
   const state = useTourState(tour);
   useTwin((s) => s.on); // a layer that registers its switches later changes what a caption can say
-  const register = useMemo(() => createNumbers(numbers, project), [numbers, project]);
   const c = state.caption;
   if (!c) return null;
   const scene = tour.scenes[c.scene];
-  const shown = resolveCaption(scene, c.step == null ? null : scene.steps[c.step], { numbers: register, controls: twin.controls() });
+  const shown = resolveCaption(scene, c.step == null ? null : scene.steps[c.step], { numbers, controls: twin.controls() });
   if (!shown) return null;
   return (
     <div className={`pointer-events-none absolute right-0 flex justify-center px-6 ${raised ? "bottom-32 left-0 md:left-84" : "bottom-8 left-0"}`}>
@@ -59,10 +57,10 @@ function Shown({ tour, project, numbers, raised }: { tour: TourEngine; project: 
 }
 
 /** `raised`: the surface is shown, so leave room for the flight bar under the caption and for the panel on the left. */
-export function TourCaption({ project, numbers, raised }: { project: string; numbers?: NumberEntry[]; raised: boolean }) {
+export function TourCaption({ project, numbers, raised }: { project: string; numbers: Numbers; raised: boolean }) {
   const tour = tourOf(project);
   const off = useMemo(() => new URLSearchParams(window.location.search).get("caption") === "0", []);
-  // Without the register no number can be shown, so the caption waits for it.
-  if (!tour || off || !numbers) return null;
-  return <Shown tour={tour} project={project} numbers={numbers} raised={raised} />;
+  // Without the register no number can be shown, so the caption waits until it is loaded.
+  if (!tour || off || !numbers.size) return null;
+  return <Shown tour={tour} numbers={numbers} raised={raised} />;
 }

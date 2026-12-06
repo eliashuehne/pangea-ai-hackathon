@@ -55,13 +55,13 @@ from pathlib import Path
 
 from ..grid import COMPARED, num, read_grid
 
+from ..calllog import LOG as CALLLOG, find_call, iter_calls
 from ..paths import REPO_ROOT as ROOT
 PLAN = ROOT / "plan"
 SCRIPT = "backend/twin_api/plan/green_balance.py"
 GRID_A = ROOT / "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
 GRID_B = ROOT / "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
 PROTECTED = ROOT / "data/raw/856950611c608c50_export-features-protected-areas.geojson"
-CALLLOG = ROOT / "data/calllog.jsonl"
 C_A, C_B, C_PA, C_PLACE = "6b9539797ece4388", "28b471bd4bc88dc6", "856950611c608c50", "6d3ee25abd3381f0"
 ALBUFERA = "Parc Natural de l'Albufera"
 DATA_VERSION = "2026-12-02b"
@@ -559,8 +559,7 @@ def read_units(path):
 def check_data_version():
     """Every input call must carry DATA_VERSION, or the cited numbers are stale."""
     seen = {}
-    for line in CALLLOG.read_text().splitlines():
-        d = json.loads(line)
+    for d in iter_calls(CALLLOG):
         if d.get("call_id") in (C_A, C_B, C_PA, C_PLACE):
             seen[d["call_id"]] = d.get("data_version")
     bad = {k: v for k, v in seen.items() if v != DATA_VERSION}
@@ -570,20 +569,18 @@ def check_data_version():
 
 
 def official_area_km2():
-    for line in CALLLOG.read_text().splitlines():
-        d = json.loads(line)
-        if d.get("call_id") == C_PLACE:
-            for c in d["response"]["payload"]["candidates"]:
-                if c["ref"] == CITY_REF:
-                    return c["area_km2"]
+    d = find_call(C_PLACE, CALLLOG)
+    if d is not None:
+        for c in d["response"]["payload"]["candidates"]:
+            if c["ref"] == CITY_REF:
+                return c["area_km2"]
     raise SystemExit("find_place 6d3ee25abd3381f0 not in the call log")
 
 
 def city_receipt():
     """Latest read_sites call on the whole city boundary with land_cover and biomass, if logged."""
     best = None
-    for line in CALLLOG.read_text().splitlines():
-        d = json.loads(line)
+    for d in iter_calls(CALLLOG):
         a = d.get("args") or {}
         if d.get("tool") != "read_sites" or d.get("data_version") != DATA_VERSION:
             continue

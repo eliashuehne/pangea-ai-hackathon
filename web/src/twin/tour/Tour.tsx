@@ -45,7 +45,8 @@ export function Tour({ project }: { project: string }) {
       tour.showEnd(wanted.index);
     }
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+      // Shift with an arrow turns the camera (camera rig), so the flight takes the keys only without modifiers.
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
       const el = e.target instanceof Element ? e.target : null;
       if (el?.closest(INTERACTIVE)) return;
       const act = (
@@ -54,11 +55,10 @@ export function Tour({ project }: { project: string }) {
           ArrowRight: tour.next,
           ArrowLeft: tour.prev,
           r: tour.restart,
-          R: tour.restart,
           PageDown: () => tour.chapterStep(1),
           PageUp: () => tour.chapterStep(-1),
         } as Record<string, () => void>
-      )[e.key];
+      )[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (!act) return;
       e.preventDefault();
       act();

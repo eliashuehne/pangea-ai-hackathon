@@ -37,14 +37,21 @@ export function coverTexture(grid: Grid): THREE.DataTexture {
   const { width, height, values } = grid;
   const rgba = new Uint8Array(width * height * 4);
   const cols = (MODEL ? MODEL_COVER : COVER_COLORS).map((hex) => new THREE.Color(hex));
+  const baseR = cols.map((c) => c.r * 255);
+  const baseG = cols.map((c) => c.g * 255);
+  const baseB = cols.map((c) => c.b * 255);
   for (let i = 0; i < values.length; i++) {
-    const c = cols[values[i]] ?? cols[0];
-    const n = Math.sin(i * 12.9898) * 43758.5453;
-    const j = MODEL ? 0.985 + (n - Math.floor(n)) * 0.03 : 0.93 + (n - Math.floor(n)) * 0.12;
-    rgba[i * 4] = Math.min(255, c.r * 255 * j);
-    rgba[i * 4 + 1] = Math.min(255, c.g * 255 * j);
-    rgba[i * 4 + 2] = Math.min(255, c.b * 255 * j);
-    rgba[i * 4 + 3] = 255;
+    const cls = values[i] < cols.length ? values[i] : 0;
+    // Fast integer hash instead of Math.sin across 1.4M+ cells.
+    let h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b);
+    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+    const unit = ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+    const j = MODEL ? 0.985 + unit * 0.03 : 0.93 + unit * 0.12;
+    const o = i * 4;
+    rgba[o] = Math.min(255, baseR[cls] * j);
+    rgba[o + 1] = Math.min(255, baseG[cls] * j);
+    rgba[o + 2] = Math.min(255, baseB[cls] * j);
+    rgba[o + 3] = 255;
   }
   const tex = new THREE.DataTexture(rgba, width, height, THREE.RGBAFormat);
   tex.colorSpace = THREE.SRGBColorSpace;

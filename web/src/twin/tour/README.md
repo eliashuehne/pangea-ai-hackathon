@@ -12,7 +12,7 @@
 | `TourCaption.tsx`, `TourBar.tsx` | The sentence on screen, and the bar with play, scenes and time | |
 | `tours.ts` | Which project has a flight (Valencia) | |
 
-`Twin.tsx` mounts `<Tour>` inside the canvas and `<TourCaption>` and `<TourBar>` over it. A project without an entry in `tours.ts` has no flight.
+The flight is mounted as a layer: `layers/tour/index.tsx` draws `<Tour>` inside the canvas and `<TourCaption>` and `<TourBar>` over it (`LayerDef.Overlay`). A project without an entry in `tours.ts` has no flight, and neither has the scene as an underlay (`?follow=1`).
 
 ## Keys
 
