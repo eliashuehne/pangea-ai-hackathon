@@ -1,0 +1,286 @@
+{
+ "grid": "data/raw/bc2782952673d264_export-grid-population-built-surface-flo.tif",
+ "roads": "data/raw/12d9d5511166a301_export-features-roads.geojson",
+ "segments": 53920,
+ "road_classes": {
+  "footway": 26499,
+  "residential": 9712,
+  "service": 6267,
+  "steps": 2486,
+  "tertiary": 2485,
+  "secondary": 2313,
+  "primary": 1388,
+  "path": 857,
+  "unclassified": 424,
+  "unknown": 402,
+  "cycleway": 334,
+  "trunk": 269,
+  "motorway": 261,
+  "pedestrian": 154,
+  "track": 49,
+  "living_street": 18,
+  "bridleway": 2
+ },
+ "networks": {
+  "all_ways_cut_at_0": {
+   "segments_kept": 19577,
+   "safe_residents": 371783,
+   "largest_part_residents": 255513,
+   "largest_part_share": 0.687,
+   "second_part_residents": 84079,
+   "parts_with_1000_plus_residents": 4,
+   "residents_without_road": 3,
+   "largest_parts_centres": [
+    {
+     "residents": 255513,
+     "lon": -122.4327,
+     "lat": 37.779
+    },
+    {
+     "residents": 84079,
+     "lon": -122.4846,
+     "lat": 37.7441
+    },
+    {
+     "residents": 11650,
+     "lon": -122.4071,
+     "lat": 37.7296
+    },
+    {
+     "residents": 10409,
+     "lon": -122.4327,
+     "lat": 37.7288
+    }
+   ]
+  },
+  "all_ways_bridge_at_0": {
+   "segments_kept": 19663,
+   "safe_residents": 371783,
+   "largest_part_residents": 255907,
+   "largest_part_share": 0.688,
+   "second_part_residents": 84092,
+   "parts_with_1000_plus_residents": 4,
+   "residents_without_road": 3,
+   "largest_parts_centres": [
+    {
+     "residents": 255907,
+     "lon": -122.4328,
+     "lat": 37.779
+    },
+    {
+     "residents": 84092,
+     "lon": -122.4846,
+     "lat": 37.7441
+    },
+    {
+     "residents": 11788,
+     "lon": -122.407,
+     "lat": 37.7296
+    },
+    {
+     "residents": 10409,
+     "lon": -122.4327,
+     "lat": 37.7288
+    }
+   ]
+  },
+  "all_ways_cut_at_0.5": {
+   "segments_kept": 21834,
+   "safe_residents": 371783,
+   "largest_part_residents": 257845,
+   "largest_part_share": 0.694,
+   "second_part_residents": 84866,
+   "parts_with_1000_plus_residents": 4,
+   "residents_without_road": 1,
+   "largest_parts_centres": [
+    {
+     "residents": 257845,
+     "lon": -122.4328,
+     "lat": 37.7789
+    },
+    {
+     "residents": 84866,
+     "lon": -122.4845,
+     "lat": 37.744
+    },
+    {
+     "residents": 11614,
+     "lon": -122.407,
+     "lat": 37.7296
+    },
+    {
+     "residents": 10634,
+     "lon": -122.4326,
+     "lat": 37.7288
+    }
+   ]
+  },
+  "all_ways_bridge_at_0.5": {
+   "segments_kept": 21945,
+   "safe_residents": 371783,
+   "largest_part_residents": 257845,
+   "largest_part_share": 0.694,
+   "second_part_residents": 84866,
+   "parts_with_1000_plus_residents": 4,
+   "residents_without_road": 1,
+   "largest_parts_centres": [
+    {
+     "residents": 257845,
+     "lon": -122.4328,
+     "lat": 37.7789
+    },
+    {
+     "residents": 84866,
+     "lon": -122.4845,
+     "lat": 37.744
+    },
+    {
+     "residents": 11734,
+     "lon": -122.4069,
+     "lat": 37.7296
+    },
+    {
+     "residents": 10634,
+     "lon": -122.4326,
+     "lat": 37.7288
+    }
+   ]
+  },
+  "without_paths_cut_at_0": {
+   "segments_kept": 8223,
+   "safe_residents": 371783,
+   "largest_part_residents": 256345,
+   "largest_part_share": 0.69,
+   "second_part_residents": 84035,
+   "parts_with_1000_plus_residents": 4,
+   "residents_without_road": 31,
+   "largest_parts_centres": [
+    {
+     "residents": 256345,
+     "lon": -122.4329,
+     "lat": 37.7789
+    },
+    {
+     "residents": 84035,
+     "lon": -122.4846,
+     "lat": 37.7442
+    },
+    {
+     "residents": 11908,
+     "lon": -122.407,
+     "lat": 37.7296
+    },
+    {
+     "residents": 10580,
+     "lon": -122.4327,
+     "lat": 37.7288
+    }
+   ]
+  },
+  "without_paths_bridge_at_0": {
+   "segments_kept": 8267,
+   "safe_residents": 371783,
+   "largest_part_residents": 256349,
+   "largest_part_share": 0.69,
+   "second_part_residents": 84035,
+   "parts_with_1000_plus_residents": 4,
+   "residents_without_road": 31,
+   "largest_parts_centres": [
+    {
+     "residents": 256349,
+     "lon": -122.4329,
+     "lat": 37.7789
+    },
+    {
+     "residents": 84035,
+     "lon": -122.4846,
+     "lat": 37.7442
+    },
+    {
+     "residents": 11925,
+     "lon": -122.4069,
+     "lat": 37.7296
+    },
+    {
+     "residents": 10580,
+     "lon": -122.4327,
+     "lat": 37.7288
+    }
+   ]
+  },
+  "without_paths_cut_at_0.5": {
+   "segments_kept": 9257,
+   "safe_residents": 371783,
+   "largest_part_residents": 258859,
+   "largest_part_share": 0.696,
+   "second_part_residents": 84855,
+   "parts_with_1000_plus_residents": 4,
+   "residents_without_road": 1,
+   "largest_parts_centres": [
+    {
+     "residents": 258859,
+     "lon": -122.4328,
+     "lat": 37.7789
+    },
+    {
+     "residents": 84855,
+     "lon": -122.4845,
+     "lat": 37.744
+    },
+    {
+     "residents": 11872,
+     "lon": -122.4069,
+     "lat": 37.7296
+    },
+    {
+     "residents": 10805,
+     "lon": -122.4326,
+     "lat": 37.7288
+    }
+   ]
+  },
+  "without_paths_bridge_at_0.5": {
+   "segments_kept": 9303,
+   "safe_residents": 371783,
+   "largest_part_residents": 258867,
+   "largest_part_share": 0.696,
+   "second_part_residents": 84855,
+   "parts_with_1000_plus_residents": 4,
+   "residents_without_road": 1,
+   "largest_parts_centres": [
+    {
+     "residents": 258867,
+     "lon": -122.4328,
+     "lat": 37.7789
+    },
+    {
+     "residents": 84855,
+     "lon": -122.4845,
+     "lat": 37.744
+    },
+    {
+     "residents": 11872,
+     "lon": -122.4069,
+     "lat": 37.7296
+    },
+    {
+     "residents": 10805,
+     "lon": -122.4326,
+     "lat": 37.7288
+    }
+   ]
+  }
+ },
+ "capacity": {
+  "residents_total": 832183,
+  "safe_land_cells": 4925,
+  "safe_land_ha": 3867,
+  "safe_built_cells": 4884,
+  "safe_built_ha": 3835,
+  "residents_on_safe_built_cells_now": 371783,
+  "density_now_per_ha": 96.9,
+  "density_needed_per_ha": 217.0,
+  "growth_factor": 2.24,
+  "built_footprint_safe_m2": 13288630
+ }
+}

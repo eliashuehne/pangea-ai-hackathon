@@ -1,0 +1,7 @@
+{
+  "id": "example-job-1",
+  "project_id": "valencia",
+  "kind": "evaluation",
+  "state": "queued",
+  "evaluation_id": null
+}
