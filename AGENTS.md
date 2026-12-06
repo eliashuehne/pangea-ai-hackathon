@@ -60,6 +60,7 @@ Elias decided the architecture on 2026-12-05. A PR that does not fit it is rewri
 - **Contracts.** Every API payload has an example in `contracts/examples/` and a Pydantic model in the backend. Change the example in the same PR as the model.
 - **Receipts.** Every number shown has a `call_id` from `data/calllog.jsonl`. PangeAI calls made by backend code (worker, CLI) write to the same call log through `scripts/calllog.py`; a derived number lists the call ids of all its inputs.
 - **Run and check.** Everything runs from the root `compose.yaml`. Before you push, run the checks in the README: `uv run --project backend --locked pytest backend/tests` and `npm --prefix web run build`.
+- **Database changes go through migrations.** Every push to `main` deploys to the oc server, whose database keeps its data between deploys. Change the schema with a new Alembic revision in `backend/alembic/versions/` (next free number, `down_revision` set to the current head). Change data that every database needs (seeding a project, backfills, copying checked-in files into PostGIS, fixes to existing rows) with a new data migration `backend/twin_api/data_migrations/d<NNNN>_<what>.py`: a docstring and `upgrade(engine)`, idempotent, raising when it cannot finish. The `migrate` service runs both on every start, after a backup of the server database. Never seed or rewrite data when the API or worker starts, and never edit a migration that is on `main`; write a new one. Details: [docs/DEPLOY.md](docs/DEPLOY.md#database-migrations).
 
 ## Data, numbers and writing
 
