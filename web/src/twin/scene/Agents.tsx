@@ -521,17 +521,8 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       // fullscreen quad, so accumulate manually to count the whole frame.
       state.gl.info.autoReset = false;
       const info = state.gl.info.render;
-      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number; tiers?: unknown; im?: unknown } };
-      const im = { carNear: 0, carMid: 0, personNear: 0, personMid: 0 };
-      state.scene.traverse((o) => {
-        if (!(o as THREE.InstancedMesh).visible) return;
-        const t = o.userData?.tier;
-        if (t === "car-near") im.carNear++;
-        else if (t === "car-mid") im.carMid++;
-        else if (t === "person-near") im.personNear++;
-        else if (t === "person-mid") im.personMid++;
-      });
-      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1, tiers: scratch.lastTiers, im };
+      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number; tiers?: unknown } };
+      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1, tiers: scratch.lastTiers };
       state.gl.info.reset();
     }
     if (count <= 0) return;
