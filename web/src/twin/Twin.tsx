@@ -30,7 +30,7 @@ import {
   type Grid,
   type NumberEntry,
 } from "./api";
-import { lonLatToWorld } from "./frame";
+import { lonLatToWorld, tilesAnchor } from "./frame";
 import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geometry.worker";
 import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
@@ -38,9 +38,10 @@ import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
 import { Buildings, Roads } from "./scene/CityMeshes";
 import { GoogleCredits, GoogleTiles, ionToken, type Credit } from "./scene/GoogleTiles";
 import { Ground, type Photo } from "./scene/Ground";
-import { Proposal } from "./scene/Proposal";
+import { createDrape, setDrapeElevation, setDrapeFire, setDrapePlan, type Drape } from "./scene/drape";
+import { Proposal, freedLandShapes } from "./scene/Proposal";
 import { Trees } from "./scene/Trees";
-import { Flood, HazardOverlay, Sea } from "./scene/Water";
+import { Flood, HazardOverlay, Sea, type Terrain } from "./scene/Water";
 
 type HazardKey = "flood_river" | "flood_coast" | "wildfire";
 
@@ -242,6 +243,16 @@ function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target
   );
 }
 
+/** Fades the hazard and plan tints on the photoreal tiles in and out. */
+function DrapeFader({ drape, fire, plan }: { drape: Drape; fire: boolean; plan: boolean }) {
+  useFrame((_, dt) => {
+    const u = drape.uniforms;
+    u.uFireFade.value += ((fire ? 1 : 0) - u.uFireFade.value) * Math.min(1, dt * 2);
+    u.uPlanFade.value += ((plan ? 1 : 0) - u.uPlanFade.value) * Math.min(1, dt * 2);
+  });
+  return null;
+}
+
 function placeGoal(meta: CityMeta, p: Place, id: number) {
   const [x, z] = lonLatToWorld(meta, p.lon, p.lat);
   const target = new THREE.Vector3(x, 0, z);
@@ -265,10 +276,26 @@ export function Twin({ project }: { project: string }) {
   const [traffic, setTraffic] = useState(true);
   const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
   // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
-  // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
-  // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.
+  // Over the tiles the flood surfaces stand on the elevation grid, the wildfire zone and the plan
+  // districts tint the tiles, and the freed land is pressed flat. Without an elevation grid from the
+  // API the worst cases and the proposal fall back to the generated city.
   const [photoreal, setPhotoreal] = useState(!!ionToken);
-  const generated = !photoreal || scenario === "proposal" || Object.values(hazards).some(Boolean);
+  const elevation = data.grids?.elevation;
+  const generated = !photoreal || (!elevation && (scenario === "proposal" || Object.values(hazards).some(Boolean)));
+  const anchor = useMemo(() => (data.meta ? tilesAnchor(data.meta) : null), [data.meta]);
+  const terrain = useMemo<Terrain | undefined>(() => (elevation && anchor ? { elevation, anchor } : undefined), [elevation, anchor]);
+  const drape = useMemo(() => createDrape(), []);
+  useEffect(() => {
+    if (terrain) setDrapeElevation(drape, terrain.elevation, terrain.anchor);
+    if (data.grids?.wildfire) setDrapeFire(drape, data.grids.wildfire);
+  }, [drape, terrain, data.grids]);
+  useEffect(() => {
+    if (data.meta) setDrapePlan(drape, data.meta, data.districts, data.freed);
+  }, [drape, data.meta, data.districts, data.freed]);
+  const freedShapes = useMemo(
+    () => (data.meta && data.freed && terrain ? freedLandShapes(data.meta, data.freed, terrain.elevation, terrain.anchor) : null),
+    [data.meta, data.freed, terrain],
+  );
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
@@ -313,12 +340,27 @@ export function Twin({ project }: { project: string }) {
               <>
                 {generated ? <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
                 {generated ? <Sea water={data.grids.water} /> : null}
-                <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
-                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
-                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
+                <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" terrain={generated ? undefined : terrain} />
+                <Flood
+                  grid={data.grids.flood_coast}
+                  visible={hazards.flood_coast}
+                  color="#2f5560"
+                  terrain={generated ? undefined : terrain}
+                  permanentWater={generated ? undefined : data.grids.water}
+                />
+                {generated ? <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" /> : null}
               </>
             ) : null}
-            {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
+            {data.meta ? (
+              <GoogleTiles
+                meta={data.meta}
+                visible={!generated}
+                onCredits={setCredits}
+                drape={drape}
+                flatten={!generated && scenario === "proposal" ? freedShapes : null}
+              />
+            ) : null}
+            <DrapeFader drape={drape} fire={!generated && hazards.wildfire} plan={!generated && scenario === "proposal"} />
             {meshes.roads && generated && !photoGround ? <Roads meshes={meshes.roads.meshes} /> : null}
             {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
             {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
@@ -328,7 +370,7 @@ export function Twin({ project }: { project: string }) {
                 <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
               </>
             ) : null}
-            {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+            {data.meta && generated ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
             <EffectComposer multisampling={0} enableNormalPass={false}>
               <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
               <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
