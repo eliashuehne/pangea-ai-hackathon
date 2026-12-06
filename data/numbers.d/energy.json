@@ -238,8 +238,8 @@
    "text": "860,025 residents x 39.89 m2 = 34.31 km2 of homes to cool.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "systems/config.json",
      "data/calllog.jsonl"
@@ -261,8 +261,8 @@
    "text": "Cooling every home through the hottest projected year takes 1,346 GWh of heat removal.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "systems/config.json",
      "data/calllog.jsonl"
@@ -283,8 +283,8 @@
    "text": "That heat costs 293 GWh of electricity a year (340 kWh per resident).",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "systems/config.json",
      "data/calllog.jsonl"
@@ -305,8 +305,8 @@
    "text": "All other electricity: 3,064 kWh per resident, as Valencia used in 2020, = 2,635 GWh.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "systems/config.json",
      "data/calllog.jsonl"
@@ -327,8 +327,8 @@
    "text": "Valencia's yearly electricity demand in the hottest projected case: 2,928 GWh.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "systems/config.json",
      "data/calllog.jsonl"
@@ -350,8 +350,8 @@
    "text": "Cooling peak on a 35 C day: 164 MW.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "systems/config.json",
      "data/calllog.jsonl"
@@ -372,8 +372,8 @@
    "text": "The grid is sized for 600 MW: 436 MW of other load at the Spanish peak-to-average ratio plus 164 MW of cooling.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "systems/config.json",
      "data/calllog.jsonl"
@@ -395,8 +395,8 @@
    "text": "Rooftop solar goes on 33,087 buildings outside the freed land and the hazard zones.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
      "plan/freed_land.geojson"
@@ -419,8 +419,8 @@
    "text": "12.71 km2 of roofs x 0.294 x 0.20 kWp per m2 = 748 MWp.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"
     ],
@@ -442,8 +442,8 @@
    "text": "Rooftop solar yields 1,234 GWh a year at each building's solar yield.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
@@ -466,8 +466,8 @@
    "text": "Ground solar on 12 sites of bare land and paved yards outside every zone: 6.17 ha, 5.34 MWp.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
@@ -489,8 +489,8 @@
    "text": "Ground solar yields 8.82 GWh a year.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
     ],
@@ -511,8 +511,8 @@
    "text": "No wind turbine fits: every safe cell is either green or close to homes, so the plan takes wind power from the grid.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
@@ -534,8 +534,8 @@
    "text": "The windiest safe cell has 242 W/m2 at 100 m; one 3.4 MW turbine there would make 8.1 GWh a year. Not built: 100 % green land.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
@@ -558,8 +558,8 @@
    "text": "The windiest safe cell that is not green has 178 W/m2 at 100 m; one 3.4 MW turbine there would make 6.5 GWh a year. Not built: plan homes 154 m away, inside the 300 m clearance.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
@@ -582,8 +582,8 @@
    "text": "Sun and wind inside the city deliver 1,243 GWh a year.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "systems/energy.geojson"
     ],
@@ -604,8 +604,8 @@
    "text": "Local sun and wind cover 42 % of the yearly demand; the grid brings the rest.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "systems/energy.geojson"
     ],
@@ -627,8 +627,8 @@
    "text": "The toolkit lists 18 substations in Valencia.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/ba6184d9d4c60671_export-features-substations.geojson"
     ],
@@ -648,8 +648,8 @@
    "text": "6 of 18 substations stand in a counted hazard zone; each gets a replacement site on safe ground.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/ba6184d9d4c60671_export-features-substations.geojson",
      "data/calllog.jsonl"
@@ -672,8 +672,8 @@
    "text": "52 of 65 new energy sites carry a read_sites receipt with zone share 0 for every counted hazard.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_energy.py",
-    "command": "python3 -I scripts/build_energy.py",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/calllog.jsonl"
     ],

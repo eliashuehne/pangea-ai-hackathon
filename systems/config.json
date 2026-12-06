@@ -1,5 +1,5 @@
 {
-  "about": "Assumptions for the energy and green systems of the Valencia plan. Every external value has a source URL; every toolkit value names its call_id. Change a value here and re-run: python3 -I scripts/build_energy.py && python3 -I scripts/green_balance.py",
+  "about": "Assumptions for the energy and green systems of the Valencia plan. Every external value has a source URL; every toolkit value names its call_id. Change a value here and re-run from backend/: uv run python -m twin_api.systems.energy",
   "data_version": "2026-12-02b",
   "owner": "Peter (pfrohlfs-lab); first set by the Claude session 'Systeme Strom und Gruen' on 2026-12-05",
   "inputs": {
