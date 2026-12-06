@@ -13,9 +13,9 @@ import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import earcut from "earcut";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import type { CityMeta, Feature, FeatureCollection, NumberEntry } from "../../api";
+import type { CityMeta, Feature, FeatureCollection } from "../../api";
 import { shared } from "../../core/expose";
-import { createNumbers } from "../../core/numbers";
+import type { Numbers } from "../../core/numbers";
 import { smooth, twin } from "../../core/store";
 import type { MeshArrays } from "../../geometry.worker";
 import { MODEL_COVER, MODEL_PLAN } from "../../look";
@@ -161,15 +161,15 @@ function greenRoofs(tiles: MeshArrays[], share: (x: number, north: number) => nu
 
 interface Props {
   meta: CityMeta;
-  project: string;
   districts?: FeatureCollection;
   freed?: FeatureCollection;
   /** The building tiles of the scene, when the generated city is shown. */
   buildings?: MeshArrays[];
-  numbers?: NumberEntry[];
+  /** The number register of the project (LayerContext.numbers). */
+  register: Numbers;
 }
 
-export function PlanLayer({ meta, project, districts, freed, buildings, numbers }: Props) {
+export function PlanLayer({ meta, districts, freed, buildings, register }: Props) {
   const world = useWorld();
   const [selected, setSelected] = useState<Pt[][] | null>(null);
   const selectedCard = useRef<unknown>(null);
@@ -276,7 +276,6 @@ export function PlanLayer({ meta, project, districts, freed, buildings, numbers 
   }, [buildings, districtAreas]);
 
   // ---- the key figures, offered to the surface and the flight: window.twin.shared.plan.figures()
-  const register = useMemo(() => createNumbers(numbers, project), [numbers, project]);
   useEffect(() => {
     shared.plan = { figuresCard: () => figuresCard(register), figures: () => twin.select(figuresCard(register)) };
     return () => {
