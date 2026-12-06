@@ -60,6 +60,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from ..paths import REPO_ROOT as ROOT
+from ..calllog import call_ids
 from ..grid import COMPARED, Grid, num
 
 SCRIPT = "backend/twin_api/systems/transit.py"
@@ -442,10 +443,7 @@ def main(argv) -> int:
     # ---- 1. plan samples and demand points
     plan = json.load(open(plan_path, encoding="utf-8"))
     plan_meta = plan.get("plan") or {}
-    logged = set()
-    for line in open(ROOT / "data/calllog.jsonl", encoding="utf-8"):
-        if line.strip():
-            logged.add(json.loads(line).get("call_id"))
+    logged = call_ids()
     plan_sources = plan_meta.get("sources", {})
     plan_info = {
         "file": str(plan_path.relative_to(ROOT)) if plan_path.is_absolute() and ROOT in plan_path.parents else str(plan_path),

@@ -53,6 +53,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from ..grid import COMPARED, Grid as BaseGrid, num, read_grid
+from ..calllog import iter_calls
 from ..paths import REPO_ROOT as ROOT
 from ..register_entries import to_register
 
@@ -372,11 +373,7 @@ def read_receipts(calllog_path, prefix="SH-"):
     if not p.exists():
         return out
     refs = {}
-    for line in p.read_text().splitlines():
-        try:
-            r = json.loads(line)
-        except json.JSONDecodeError:
-            continue
+    for r in iter_calls(p, skip_invalid=True):
         resp = r.get("response") or {}
         if not resp.get("ok"):
             continue

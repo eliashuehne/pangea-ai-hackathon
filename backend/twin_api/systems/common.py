@@ -11,11 +11,11 @@ import math
 import sys
 from pathlib import Path
 
+from ..calllog import LOG as CALLLOG, iter_calls
 from ..grid import Grid as BaseGrid
 
 from ..paths import REPO_ROOT as ROOT
 CONFIG = ROOT / "systems" / "config.json"
-CALLLOG = ROOT / "data" / "calllog.jsonl"
 INSET = 1e-6  # degrees, about 0.1 m, as in backend/twin_api/plan/build.py
 WGS84_A = 6378137.0
 WGS84_E2 = 0.00669437999014
@@ -42,19 +42,8 @@ def isnan(v) -> bool:
 
 # ---------------------------------------------------------------- call log
 
-def calllog_entries():
-    with open(CALLLOG, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if line:
-                try:
-                    yield json.loads(line)
-                except ValueError:
-                    continue
-
-
 def call_response(call_id: str) -> dict:
-    for e in calllog_entries():
+    for e in iter_calls(CALLLOG, skip_invalid=True):
         if e.get("call_id") == call_id and e.get("status") == "finished":
             return e["response"]
     raise SystemExit(f"call {call_id} not found in {CALLLOG}")
@@ -75,7 +64,7 @@ def get_path(obj, path: str):
 def read_sites_receipts() -> dict:
     """Map site id -> list of (call_id, geometry, site response) from read_sites calls with inline sites."""
     out: dict = {}
-    for e in calllog_entries():
+    for e in iter_calls(CALLLOG, skip_invalid=True):
         if e.get("tool") != "read_sites" or e.get("status") != "finished":
             continue
         args = e.get("args") or {}

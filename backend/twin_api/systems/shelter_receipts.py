@@ -26,11 +26,11 @@ import re
 import sys
 from pathlib import Path
 
+from ..calllog import LOG as CALLLOG, read_calls, response
 from ..paths import REPO_ROOT as ROOT
 SITES = ROOT / "systems/shelters.geojson"
 PENDING = ROOT / "systems/shelter_receipts_pending.json"
 RECEIPTS = ROOT / "systems/shelter_receipts.json"
-CALLLOG = ROOT / "data/calllog.jsonl"
 COUNTED = ["flood_river", "flood_coast", "liquefaction", "landslide", "wildfire"]
 GROUP = 10
 TEST_CALL = "307a98c6fa465e4b"
@@ -81,14 +81,11 @@ def ingest(call_ids):
     rec.setdefault("method", "read_sites on MultiPoint groups of shelter points; zone_share is "
                    f"the share of the group's points inside the zone (test call {TEST_CALL})")
     found = 0
-    with open(CALLLOG, encoding="utf-8") as fh:
-        rows = [json.loads(line) for line in fh if line.strip()]
+    rows = read_calls(CALLLOG)
     for row in rows:
         if row.get("call_id") not in call_ids or row.get("tool") != "read_sites":
             continue
-        resp = row.get("response")
-        if isinstance(resp, str):
-            resp = json.loads(resp)
+        resp = response(row)
         for site in (resp.get("payload") or {}).get("sites", []):
             gid = site.get("id")
             if gid not in pend:

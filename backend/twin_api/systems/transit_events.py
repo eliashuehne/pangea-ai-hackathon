@@ -49,6 +49,7 @@ import math
 import sys
 from collections import defaultdict
 
+from ..calllog import call_ids
 from ..grid import Grid, num
 from ..paths import REPO_ROOT as ROOT
 from .transit import (
@@ -184,14 +185,6 @@ class CellAccess:
         return {"residents": round(total), "residents_within": round(near),
                 "share": round(near / total, 4) if total else None,
                 "median_distance_m": None if med is None else int(round(med / 10.0) * 10)}
-
-
-def logged_call_ids():
-    ids = set()
-    for line in open(ROOT / "data/calllog.jsonl", encoding="utf-8"):
-        if line.strip():
-            ids.add(json.loads(line).get("call_id"))
-    return ids
 
 
 # ---------------------------------------------------------------- 1. crossings by event
@@ -498,7 +491,7 @@ def main(argv=None) -> int:
     coverage = json.load(open(ROOT / TRANSIT_OUT["coverage"], encoding="utf-8"))
     plan_path = ROOT / "plan/districts.geojson"
     plan = json.load(open(plan_path, encoding="utf-8"))
-    logged = logged_call_ids()
+    logged = call_ids()
     plan_info = {"file": "plan/districts.geojson", "cells": "plan/cells.csv",
                  "version": (plan.get("plan") or {}).get("plan") or plan.get("name"),
                  "sha256": sha256(plan_path), "cells_sha256": sha256(ROOT / "plan/cells.csv"),

@@ -71,6 +71,7 @@ import re
 import sys
 from pathlib import Path
 
+from ..calllog import LOG as CALLLOG, read_calls
 from ..paths import REPO_ROOT as ROOT
 from .common import distance_m, geom_key
 
@@ -84,7 +85,6 @@ FILES = {
 }
 BATCHES = SYSTEMS / "receipt_batches.json"
 LEDGER = SYSTEMS / "receipts.json"
-CALLLOG = ROOT / "data" / "calllog.jsonl"
 LAYERS_FILE = ROOT / "data" / "layers.json"
 SCRIPT = "backend/twin_api/systems/receipts.py"
 
@@ -166,16 +166,7 @@ def page_size(layers) -> int:
 
 
 def read_calllog(path: Path = CALLLOG) -> list:
-    rows = []
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if line:
-                try:
-                    rows.append(json.loads(line))
-                except ValueError:
-                    continue
-    return rows
+    return read_calls(path, skip_invalid=True)
 
 
 def response(row):

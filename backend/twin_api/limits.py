@@ -26,21 +26,19 @@ import re
 import sys
 from pathlib import Path
 
+from .calllog import LOG, find_call
 from .paths import REPO_ROOT as ROOT
 from .grid import read_grid
 
-LOG = ROOT / "data" / "calllog.jsonl"
 GRID = "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
 LIST_LAYERS = "e4ed8844b6adfe00"
 
 
 def list_layers() -> list:
-    with open(LOG, encoding="utf-8") as fh:
-        for line in fh:
-            entry = json.loads(line)
-            if entry.get("call_id") == LIST_LAYERS:
-                return entry["response"]["payload"]["layers"]
-    raise SystemExit(f"call {LIST_LAYERS} not in {LOG}")
+    entry = find_call(LIST_LAYERS, LOG)
+    if entry is None:
+        raise SystemExit(f"call {LIST_LAYERS} not in {LOG}")
+    return entry["response"]["payload"]["layers"]
 
 
 def river_min_catchment_km2() -> float:
@@ -52,17 +50,11 @@ def river_min_catchment_km2() -> float:
 
 
 def liquefaction_rule_pga() -> float:
-    with open(LOG, encoding="utf-8") as fh:
-        for line in fh:
-            entry = json.loads(line)
-            if entry.get("call_id") == LIST_LAYERS:
-                layers = entry["response"]["payload"]["layers"]
-                rule = next(l["in_zone_rule"] for l in layers if l["name"] == "liquefaction")
-                m = re.search(r"quake_pga\s*>=\s*([0-9.]+)", rule)
-                if not m:
-                    raise SystemExit(f"no quake_pga threshold in rule {rule!r}")
-                return float(m.group(1))
-    raise SystemExit(f"call {LIST_LAYERS} not in {LOG}")
+    rule = next(l["in_zone_rule"] for l in list_layers() if l["name"] == "liquefaction")
+    m = re.search(r"quake_pga\s*>=\s*([0-9.]+)", rule)
+    if not m:
+        raise SystemExit(f"no quake_pga threshold in rule {rule!r}")
+    return float(m.group(1))
 
 
 def main() -> int:
