@@ -122,6 +122,7 @@ What `ctx` offers:
 | `ctx.grid(path)` | a GeoTIFF as a grid: `band(name)`, `index(lon, lat)`, `center(i)`, `rect(i)`, `cells(name)`, `width`, `height`, `names`, `metres` (see `src/core/io.js`) |
 | `ctx.calllog.get(call_id)` | the logged toolkit call |
 | `ctx.numbers.get(id)` | `{id, value, unit, text, source, data_version, verified, call_id}` from `data/numbers.json`, or null. Ids follow `<city>.<area>.<subject>.<measure>`, for example `valencia.today.flood_river.residents_in_zone`. |
+| `ctx.numbers.verified(id)`, `ctx.numbers.receipt(id)` | the entry only if it is verified and has a value; its call id. Use `verified` before a number goes into a caption or a legend. |
 | `ctx.set(patch, {instant})`, `ctx.toggle(id)`, `ctx.allWorstCases(on)` | change the state |
 | `ctx.view.get()`, `ctx.view.set(view)`, `ctx.view.flyTo(view, {duration_s, linear})` | camera |
 | `ctx.keys.on(key, fn, description)` | register a key |
