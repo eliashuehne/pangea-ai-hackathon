@@ -73,7 +73,10 @@ TWIN = ROOT / "web" / "src"
 SCHEMA = 1
 BOUNDARY_REF = "e39384d8b7900f24"
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z0-9][a-z0-9_]*){3,5}$")
-CITIES = ("valencia", "san_francisco")
+# valencia is the submission city; the others appear only in the pitch and the film.
+# A fragment named after a city other than valencia (data/numbers.d/karachi.json)
+# holds all ids of that city, whatever their area.
+CITIES = ("valencia", "san_francisco", "karachi")
 KINDS = ("toolkit", "script", "calc", "external")
 REQUIRED = ("id", "unit", "text", "source")
 HAZARDS = [
@@ -361,7 +364,10 @@ def entry_errors(e: dict) -> list:
         parts = eid.split(".")
         if parts[0] not in CITIES:
             errs.append(f"id names no known city {CITIES}")
-        if len(parts) > 1 and parts[1] != e["_area"]:
+        if e["_area"] in CITIES:
+            if parts[0] != e["_area"]:
+                errs.append(f"id belongs to city {parts[0]!r}, not to {e['_area']!r} (file name)")
+        elif len(parts) > 1 and parts[1] != e["_area"]:
             errs.append(f"id belongs to area {parts[1]!r}, not to {e['_area']!r} (file name)")
     elif eid is not None:
         errs.append("id must be a string")
