@@ -18,7 +18,7 @@ Status of this draft: the city today, the boundary, the call log and the number 
 | Housing plan | Residential districts, cleared land and moves | `plan/` | `python3 -I scripts/build_plan.py` (open: receipts pending) |
 | Street network | Network on today's streets that avoids the zones | open | open |
 | Systems | Power for cooling demand, solar and wind sites, green land | open | open |
-| Bonus model | Satellite model that finds buildings, building sites, parks and liveable areas in the zones | `scripts/bonus/README.md`, `data/bonus/valencia/` (open: merge pending) | see `scripts/bonus/README.md` |
+| Bonus model | Satellite model that finds buildings, building sites, parks and liveable areas in the zones | `scripts/bonus/README.md`, `data/bonus/valencia/` | see `scripts/bonus/README.md` |
 | Twin | 3D twin of Valencia in the browser with all worst cases | `twin/` (open: merge pending) | `python3 twin/serve.py`, then http://localhost:8000/twin/ ; hosted address open |
 | Film | One minute, recorded in the twin | open | open |
 
@@ -61,7 +61,7 @@ Power for the cooling demand, solar and wind sites, and green land after the pla
 
 ## Bonus model
 
-`scripts/bonus/README.md` describes the model, its validation and its finds: a classifier that reads only a Sentinel-2 scene of Valencia and reports buildings, building sites, parks and liveable areas inside the counted zones. Each find has an evidence card and a `read_sites` receipt that places its evidence point in the claimed zone and inside the boundary. Open: the branch with the model is being merged.
+`scripts/bonus/README.md` describes the model, its validation and its finds: a classifier that reads only a Sentinel-2 scene of Valencia and reports buildings, building sites, parks and liveable areas inside the counted zones. It reports 10 finds, each with an evidence card in `data/bonus/valencia/finds/` and a `read_sites` receipt that places its evidence point in the claimed zone and inside the boundary (call `b9b210ba610e0c56`). On blocks the model never saw in training, its confident predictions have a precision of 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas (`data/bonus/valencia/metrics.json`; the confidence threshold and the validation are described in `scripts/bonus/README.md`).
 
 ## Twin (open)
 
@@ -73,7 +73,7 @@ The one-minute film is recorded in the twin and follows here as a link or as a z
 
 ## City boundary
 
-`data/boundary.geojson` holds the outline that `find_place` returns for boundary ref `e39384d8b7900f24` (call `6d3ee25abd3381f0`). The toolkit offers no other geometry of the boundary: `find_place` returns a simplified preview outline and `export_features` has no boundary kind. Every toolkit call in this repo passes the boundary ref, so the toolkit computes with its own full boundary; the file shows the outline of that ref. The outline covers 142.6 km², against 139.5 km² for the boundary in the toolkit, and 99.2 % of the residents on the toolkit's 100 m grid live in cells whose centre lies inside it.
+`data/boundary.geojson` holds the outline that `find_place` returns for boundary ref `e39384d8b7900f24` (call `6d3ee25abd3381f0`). The toolkit offers no other geometry of the boundary: `find_place` returns a simplified preview outline and `export_features` has no boundary kind. Every toolkit call in this repo passes the boundary ref, so the toolkit computes with the boundary it stores for that ref; the file shows the outline the toolkit returns for it. The outline covers 142.6 km², against 139.5 km² for the stored boundary, and 99.2 % of the residents on the toolkit's 100 m grid live in cells whose centre lies inside it (`scripts/boundary.py`).
 
 ## Call log
 

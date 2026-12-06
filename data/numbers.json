@@ -6,16 +6,16 @@
   "2026-12-02b"
  ],
  "count": 55,
- "verified": 40,
+ "verified": 55,
  "numbers": [
   {
    "id": "valencia.bonus.f01.flood_river_depth_m",
-   "value": null,
+   "value": 6.5,
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F01.",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -23,21 +23,19 @@
     "path": "payload.sites[id=F01].values.flood_river.value",
     "round": 1
    },
+   "raw": 6.510000228881836,
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f02.flood_river_depth_m",
-   "value": null,
+   "value": 0.9,
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F02.",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -45,21 +43,19 @@
     "path": "payload.sites[id=F02].values.flood_river.value",
     "round": 1
    },
+   "raw": 0.9020000100135803,
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f03.wildfire_zone_share",
-   "value": null,
+   "value": 1,
    "unit": "share",
    "text": "Share of the evidence point of find F03 in the wildfire zone (1 means inside).",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -69,19 +65,16 @@
    },
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f04.flood_river_depth_m",
-   "value": null,
+   "value": 0.9,
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F04.",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -89,21 +82,19 @@
     "path": "payload.sites[id=F04].values.flood_river.value",
     "round": 1
    },
+   "raw": 0.9480000138282776,
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f04.wildfire_zone_share",
-   "value": null,
+   "value": 1,
    "unit": "share",
    "text": "Share of the evidence point of find F04 in the wildfire zone (1 means inside).",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -113,19 +104,16 @@
    },
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f05.flood_river_depth_m",
-   "value": null,
+   "value": 7.1,
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F05.",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -133,21 +121,19 @@
     "path": "payload.sites[id=F05].values.flood_river.value",
     "round": 1
    },
+   "raw": 7.053999900817871,
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f06.flood_river_depth_m",
-   "value": null,
+   "value": 1.6,
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F06.",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -155,21 +141,19 @@
     "path": "payload.sites[id=F06].values.flood_river.value",
     "round": 1
    },
+   "raw": 1.6399999856948853,
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f07.flood_river_depth_m",
-   "value": null,
+   "value": 0.6,
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F07.",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -177,21 +161,19 @@
     "path": "payload.sites[id=F07].values.flood_river.value",
     "round": 1
    },
+   "raw": 0.6039999723434448,
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f08.flood_river_depth_m",
-   "value": null,
+   "value": 4.8,
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F08.",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -199,21 +181,19 @@
     "path": "payload.sites[id=F08].values.flood_river.value",
     "round": 1
    },
+   "raw": 4.797999858856201,
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f09.wildfire_zone_share",
-   "value": null,
+   "value": 1,
    "unit": "share",
    "text": "Share of the evidence point of find F09 in the wildfire zone (1 means inside).",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -223,19 +203,16 @@
    },
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.f10.flood_river_depth_m",
-   "value": null,
+   "value": 1.1,
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F10.",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -243,21 +220,19 @@
     "path": "payload.sites[id=F10].values.flood_river.value",
     "round": 1
    },
+   "raw": 1.0549999475479126,
    "used_in": [
     "twin"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.finds.count",
-   "value": null,
+   "value": 10,
    "unit": "count",
    "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites.",
-   "verified": false,
-   "call_id": null,
-   "data_version": null,
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -268,18 +243,15 @@
     "readme",
     "twin",
     "film"
-   ],
-   "problems": [
-    "call_id b9b210ba610e0c56 is not in data/calllog.jsonl"
    ]
   },
   {
    "id": "valencia.bonus.precision.building_pct",
-   "value": null,
+   "value": 94.7,
    "unit": "%",
    "text": "Held-out precision of the satellite model for buildings at a confidence of at least 0.9.",
-   "verified": false,
-   "call_id": null,
+   "verified": true,
+   "call_id": "ddcfed174bfed339",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
@@ -303,26 +275,18 @@
     "scale": 100,
     "round": 1
    },
+   "raw": 0.9466207545012134,
    "used_in": [
     "readme"
-   ],
-   "problems": [
-    "input call_id ddcfed174bfed339 is not in data/calllog.jsonl",
-    "input call_id 91475765981a8965 is not in data/calllog.jsonl",
-    "input call_id f918acca8b8e9845 is not in data/calllog.jsonl",
-    "input call_id 3196f065595ece15 is not in data/calllog.jsonl",
-    "input file data/bonus/valencia/metrics.json does not exist",
-    "script scripts/bonus/train_model.py does not exist",
-    "output file data/bonus/valencia/metrics.json does not exist"
    ]
   },
   {
    "id": "valencia.bonus.precision.liveable_pct",
-   "value": null,
+   "value": 99.1,
    "unit": "%",
    "text": "Held-out precision of the satellite model for liveable areas at a confidence of at least 0.9.",
-   "verified": false,
-   "call_id": null,
+   "verified": true,
+   "call_id": "ddcfed174bfed339",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
@@ -346,26 +310,18 @@
     "scale": 100,
     "round": 1
    },
+   "raw": 0.9908014201027641,
    "used_in": [
     "readme"
-   ],
-   "problems": [
-    "input call_id ddcfed174bfed339 is not in data/calllog.jsonl",
-    "input call_id 91475765981a8965 is not in data/calllog.jsonl",
-    "input call_id f918acca8b8e9845 is not in data/calllog.jsonl",
-    "input call_id 3196f065595ece15 is not in data/calllog.jsonl",
-    "input file data/bonus/valencia/metrics.json does not exist",
-    "script scripts/bonus/train_model.py does not exist",
-    "output file data/bonus/valencia/metrics.json does not exist"
    ]
   },
   {
    "id": "valencia.bonus.precision.park_vegetation_pct",
-   "value": null,
+   "value": 91.2,
    "unit": "%",
    "text": "Held-out precision of the satellite model for park vegetation (trees or grass) at a confidence of at least 0.9.",
-   "verified": false,
-   "call_id": null,
+   "verified": true,
+   "call_id": "ddcfed174bfed339",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
@@ -389,17 +345,9 @@
     "scale": 100,
     "round": 1
    },
+   "raw": 0.9120976184244962,
    "used_in": [
     "readme"
-   ],
-   "problems": [
-    "input call_id ddcfed174bfed339 is not in data/calllog.jsonl",
-    "input call_id 91475765981a8965 is not in data/calllog.jsonl",
-    "input call_id f918acca8b8e9845 is not in data/calllog.jsonl",
-    "input call_id 3196f065595ece15 is not in data/calllog.jsonl",
-    "input file data/bonus/valencia/metrics.json does not exist",
-    "script scripts/bonus/train_model.py does not exist",
-    "output file data/bonus/valencia/metrics.json does not exist"
    ]
   },
   {

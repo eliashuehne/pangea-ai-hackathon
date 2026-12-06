@@ -25,6 +25,9 @@ Entry
   text    one English sentence saying what the number is
   source  one of
           {"kind": "toolkit", "tool", "call_id", "path", "round"?, "scale"?}
+          {"kind": "toolkit", "tool", "call_ids": [...], "path", "across"?}
+              the same path read in several calls (read_sites in batches),
+              summed; across "max" or "min" instead of the default "sum"
           {"kind": "script", "script", "command", "inputs", "call_ids", "step",
            "output", "path", "round"?, "scale"?}
           {"kind": "calc", "expr", "inputs": {"<name>": "<id>"}, "step"?, "round"?}
@@ -371,21 +374,35 @@ def resolve_entry(e: dict, calls: dict, done: dict) -> dict:
     raw = None
     try:
         if kind == "toolkit":
-            cid = src.get("call_id")
-            if not cid or not src.get("path"):
-                raise Problem("toolkit source needs call_id and path")
-            call = calls.get(cid)
-            if call is None:
-                raise Problem(f"call_id {cid} is not in data/calllog.jsonl")
-            if src.get("tool") and call.get("tool") != src["tool"]:
-                raise Problem(f"call {cid} is a {call.get('tool')} call, not {src['tool']}")
-            if call.get("status") not in (None, "finished"):
-                raise Problem(f"call {cid} has status {call.get('status')}")
+            cids = src.get("call_ids") or ([src["call_id"]] if src.get("call_id") else [])
+            if not cids or not src.get("path"):
+                raise Problem("toolkit source needs call_id (or call_ids) and path")
+            if len(set(cids)) != len(cids):
+                raise Problem("call_ids lists a call twice")
             path = src["path"]
-            root = call.get("args") if path.startswith("args.") else call.get("response")
-            raw = resolve(root, path[5:] if path.startswith("args.") else path)
-            versions.add(call.get("data_version"))
-            receipt = cid
+            vals = []
+            for cid in cids:
+                call = calls.get(cid)
+                if call is None:
+                    raise Problem(f"call_id {cid} is not in data/calllog.jsonl")
+                if src.get("tool") and call.get("tool") != src["tool"]:
+                    raise Problem(f"call {cid} is a {call.get('tool')} call, not {src['tool']}")
+                if call.get("status") not in (None, "finished"):
+                    raise Problem(f"call {cid} has status {call.get('status')}")
+                resp = call.get("response")
+                if isinstance(resp, dict) and resp.get("pending"):
+                    raise Problem(f"call {cid} still has pending parts")
+                root = call.get("args") if path.startswith("args.") else resp
+                vals.append(resolve(root, path[5:] if path.startswith("args.") else path))
+                versions.add(call.get("data_version"))
+            if len(vals) == 1:
+                raw = vals[0]
+            else:
+                across = src.get("across", "sum")
+                if across not in ("sum", "max", "min") or not all(is_number(v) for v in vals):
+                    raise Problem("several calls need numbers and across = sum, max or min")
+                raw = {"sum": sum, "max": max, "min": min}[across](vals)
+            receipt = cids[0]
         elif kind == "script":
             for cid in src.get("call_ids", []):
                 call = calls.get(cid)
@@ -660,10 +677,14 @@ def cmd_show(ns) -> int:
             print(f"  verified: {'yes' if e['verified'] else 'no'}"
                   + ("" if e["verified"] else f" ({'; '.join(e.get('problems', []))})"))
             if src["kind"] == "toolkit":
-                call = calls.get(src["call_id"], {})
-                print(f"  receipt: {src.get('tool')} call {src['call_id']}, data version "
-                      f"{call.get('data_version')}, logged {call.get('ts_utc')}")
-                print(f"  arguments: {json.dumps(call.get('args'), ensure_ascii=False)[:300]}")
+                cids = src.get("call_ids") or [src.get("call_id")]
+                for cid in cids:
+                    call = calls.get(cid, {})
+                    print(f"  receipt: {src.get('tool')} call {cid}, data version "
+                          f"{call.get('data_version')}, logged {call.get('ts_utc')}")
+                    print(f"  arguments: {json.dumps(call.get('args'), ensure_ascii=False)[:300]}")
+                if len(cids) > 1:
+                    print(f"  the value at the path is taken from each call: {src.get('across', 'sum')}")
                 print(f"  path: {src['path']} -> {e.get('raw', e.get('value'))!r}"
                       + (f", scale {src['scale']}" if "scale" in src else "")
                       + (f", rounded to {src['round']} decimals" if "round" in src else ""))
