@@ -4,7 +4,7 @@ From the housing plan (Peter). All toolkit calls run on Johannes' account, so th
 
 ## 1. read_sites check of every district (needed before 21:00)
 
-Peter chose plan v1 (PR #23) over plan v0e (PR #11) for this check on 5 December, 18:20 PT.
+Peter chose plan v1 (PR #23) over plan v0e (PR #11) for this check on 5 December, 18:20 PT, and kept its 20 m margin from the river and coast zones at 18:22 PT.
 
 **What it proves.** Every district has a zone share of 0 in all five counted zones. That is the Hazard-proof receipt.
 
