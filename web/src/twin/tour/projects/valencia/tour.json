@@ -397,7 +397,7 @@
       "id": "district",
       "chapter": "functions",
       "title": "One district, its numbers and its receipt",
-      "caption": "{{valencia.plan.districts.count}} housing districts, every number with its toolkit receipt.",
+      "caption": "{{valencia.plan.districts.count}} housing districts, each with its own PangeAI ID.",
       "duration_s": 11,
       "move_s": 5,
       "view": {
