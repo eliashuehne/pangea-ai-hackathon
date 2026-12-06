@@ -1,5 +1,5 @@
 import { MapControls } from "@react-three/drei";
-import { ArrowLeft, Loader2, MapPin, Moon, Sun, Sunset } from "lucide-react";
+import { ArrowLeft, Database, Loader2, MapPin } from "lucide-react";
 import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -34,13 +34,18 @@ import { lonLatToWorld } from "./frame";
 import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geometry.worker";
 import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
-import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
-import { Buildings, Roads } from "./scene/CityMeshes";
-import { GoogleCredits, GoogleTiles, ionToken, type Credit } from "./scene/GoogleTiles";
-import { Ground, type Photo } from "./scene/Ground";
+import { Atmosphere } from "./scene/Atmosphere";
+import { GoogleCredits, ionToken, type Credit } from "./scene/GoogleTiles";
+import { WorldContext } from "./world/context";
+import { GeneratedWorld } from "./world/GeneratedWorld";
+import { PhotorealWorld } from "./world/PhotorealWorld";
+import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
+import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
-import { Trees } from "./scene/Trees";
-import { Flood, HazardOverlay, Sea } from "./scene/Water";
+import { Flood, HazardOverlay } from "./scene/Water";
+
+import { ViewerSettings } from "./ViewerSettings";
+import { readViewPreferences, saveViewPreferences, type ViewPreferences } from "./viewPreferences";
 
 type HazardKey = "flood_river" | "flood_coast" | "wildfire";
 
@@ -128,7 +133,7 @@ function useCityMeshes(project: string) {
 
 interface Data {
   meta?: CityMeta;
-  grids?: Record<string, Grid>;
+  grids?: Partial<Record<string, Grid>>;
   trees?: CityTrees;
   numbers?: NumberEntry[];
   districts?: FeatureCollection;
@@ -139,13 +144,18 @@ interface Data {
 function useCityData(project: string) {
   const [data, setData] = useState<Data>({});
   const [error, setError] = useState<string>();
+  const [metaFailed, setMetaFailed] = useState(false);
   useEffect(() => {
     const ctl = new AbortController();
     const put = <K extends keyof Data>(key: K) => (value: Data[K]) => setData((d) => ({ ...d, [key]: value }));
     const fail = (e: unknown) => {
       if (!ctl.signal.aborted) setError(e instanceof Error ? e.message : String(e));
     };
-    getCityMeta(project, ctl.signal).then(put("meta"), fail);
+    getCityMeta(project, ctl.signal).then(put("meta"), (error: unknown) => {
+      if (ctl.signal.aborted) return;
+      setMetaFailed(true);
+      fail(error);
+    });
     getGrids(project, ctl.signal).then(put("grids"), fail);
     getTrees(project, ctl.signal).then(put("trees"), fail);
     getNumbers(project, ctl.signal).then(put("numbers"), fail);
@@ -154,7 +164,7 @@ function useCityData(project: string) {
     getOrtho(project, ctl.signal).then(put("ortho"), () => undefined);
     return () => ctl.abort();
   }, [project]);
-  return { data, error };
+  return { data, error, metaFailed };
 }
 
 /** Loads the project's aerial photos from the API as textures, coarsest first. */
@@ -255,24 +265,37 @@ function formatValue(n: NumberEntry) {
 }
 
 /** The 3D twin of one project. Loads every layer, number and receipt from the API. */
-export function Twin({ project }: { project: string }) {
-  const { data, error: dataError } = useCityData(project);
+export function Twin({ project, name }: { project: string; name: string }) {
+  const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
   const [scenario, setScenario] = useState<"today" | "proposal">("today");
   const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: false, flood_coast: false, wildfire: false });
-  const [time, setTime] = useState<TimeOfDay>("golden");
+  const [view, setView] = useState(() => readViewPreferences(project));
+  const { time } = view;
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
   const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
-  // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
-  // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
-  // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.
-  const [photoreal, setPhotoreal] = useState(!!ionToken);
-  const generated = !photoreal || scenario === "proposal" || Object.values(hazards).some(Boolean);
+  // Base world: one provider behind one interface (web/src/twin/world). Overlays read ground heights
+  // from it. Photoreal tiles carry real terrain, so overlays need the elevation grid there; without
+  // it the proposal and the worst cases fall back to the generated city.
+  const worldKind: WorldKind = ionToken ? view.model : "generated";
+  const elevation = useMemo(() => elevationSampler(data.grids?.elevation), [data.grids]);
+  const overlaysOn = scenario === "proposal" || Object.values(hazards).some(Boolean);
+  const activeKind: WorldKind = worldKind === "photoreal" && (elevation || !overlaysOn) ? "photoreal" : "generated";
+  const world = useMemo<World>(
+    () => (activeKind === "photoreal" ? { kind: "photoreal", terrain: true, surfaceY: elevation ?? (() => 0) } : FLAT_WORLD),
+    [activeKind, elevation],
+  );
+  const generated = activeKind === "generated";
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
-  const photoGround = groundMode === "photo" && photos.length > 0;
+  const photoGround = !!data.grids?.cover && groundMode === "photo" && photos.length > 0;
+
+  function changeView(next: ViewPreferences) {
+    setView(next);
+    saveViewPreferences(project, next);
+  }
 
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
@@ -309,26 +332,39 @@ export function Twin({ project }: { project: string }) {
           <Suspense fallback={null}>
             <Atmosphere time={time} target={target} />
             <CameraRig goal={goal} target={target} start={start.target} />
-            {data.grids ? (
-              <>
-                {generated ? <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
-                {generated ? <Sea water={data.grids.water} /> : null}
+            <WorldContext.Provider value={world}>
+              {generated ? (
+                <GeneratedWorld
+                  grids={data.grids}
+                  buildings={meshes.buildings?.tiles}
+                  roads={meshes.roads?.meshes}
+                  trees={data.trees}
+                  photos={photos}
+                  photoGround={photoGround}
+                  time={time}
+                  target={target}
+                />
+              ) : data.meta ? (
+                <PhotorealWorld meta={data.meta} time={time} onCredits={setCredits} />
+              ) : null}
+              {/* Overlays: the same on every base world. */}
+              {data.grids?.flood_river ? (
                 <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
+              ) : null}
+              {data.grids?.flood_coast ? (
                 <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
+              ) : null}
+              {data.grids?.wildfire ? (
                 <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
-              </>
-            ) : null}
-            {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
-            {meshes.roads && generated && !photoGround ? <Roads meshes={meshes.roads.meshes} /> : null}
-            {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
-            {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
-            {meshes.roads && traffic && generated ? (
-              <>
-                <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
-                <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
-              </>
-            ) : null}
-            {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+              ) : null}
+              {meshes.roads && traffic && (generated || elevation) ? (
+                <>
+                  <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
+                  <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
+                </>
+              ) : null}
+              {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+            </WorldContext.Provider>
             <EffectComposer multisampling={0} enableNormalPass={false}>
               <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
               <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
@@ -342,14 +378,14 @@ export function Twin({ project }: { project: string }) {
 
       <header className="pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3">
         <Card className="pointer-events-auto mr-auto flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md">
-          <Button asChild variant="ghost" size="icon-sm" aria-label="Back to project">
-            <Link to={`/projects/${encodeURIComponent(project)}`}>
+          <Button asChild variant="ghost" size="icon-sm" aria-label="All projects">
+            <Link to="/">
               <ArrowLeft />
             </Link>
           </Button>
           <div>
             <h1 className="text-base leading-tight font-semibold">
-              {data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)} twin` : "City twin"}
+              {name}
             </h1>
             <p className="text-muted-foreground text-xs">
               {data.meta
@@ -362,29 +398,26 @@ export function Twin({ project }: { project: string }) {
           <ToggleGroupItem value="today">Today</ToggleGroupItem>
           <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
         </ToggleGroup>
-        {ionToken ? (
-          <ToggleGroup type="single" value={photoreal ? "photo" : "gen"} onValueChange={(v) => v && setPhotoreal(v === "photo")} aria-label="City model" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
-            <ToggleGroupItem value="photo" title="Google Photorealistic 3D Tiles via Cesium ion">Photoreal</ToggleGroupItem>
-            <ToggleGroupItem value="gen" title="Buildings, roads and trees from the PangeAI exports">Generated</ToggleGroupItem>
-          </ToggleGroup>
-        ) : null}
-        <ToggleGroup type="single" value={time} onValueChange={(v) => v && setTime(v as TimeOfDay)} aria-label="Time of day" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
-          <ToggleGroupItem value="day" aria-label="Day"><Sun /> Day</ToggleGroupItem>
-          <ToggleGroupItem value="golden" aria-label="Golden hour"><Sunset /> Golden hour</ToggleGroupItem>
-          <ToggleGroupItem value="night" aria-label="Night"><Moon /> Night</ToggleGroupItem>
-        </ToggleGroup>
+        <Card className="pointer-events-auto flex-row items-center gap-1 border-border/70 bg-background/85 p-1 shadow-lg backdrop-blur-md">
+          <ViewerSettings value={view} onChange={changeView} />
+          <Button asChild variant="ghost" size="sm">
+            <Link to={`/projects/${encodeURIComponent(project)}/data`}>
+              <Database /> Data overview
+            </Link>
+          </Button>
+        </Card>
       </header>
 
-      <Card className="absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md">
+      <Card className="absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md">
         <section className="grid gap-2">
           <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Worst cases</h2>
           {HAZARDS.map((h) => (
             <div key={h.key} className={cn("rounded-lg border border-transparent p-3 transition-colors", hazards[h.key] ? "border-border bg-accent" : "bg-muted/60")}>
               <div className="flex items-center justify-between gap-2">
                 <Label htmlFor={`hz-${h.key}`} className="font-semibold">{h.label}</Label>
-                <Switch id={`hz-${h.key}`} aria-label={h.label} checked={hazards[h.key]} onCheckedChange={(c) => setHazards((s) => ({ ...s, [h.key]: c }))} />
+                <Switch id={`hz-${h.key}`} aria-label={h.label} disabled={!data.grids?.[h.key]} checked={hazards[h.key]} onCheckedChange={(c) => setHazards((s) => ({ ...s, [h.key]: c }))} />
               </div>
-              <p className="text-muted-foreground mt-1 text-xs">{h.detail}</p>
+              <p className="text-muted-foreground mt-1 text-xs">{data.grids && !data.grids[h.key] ? "Unavailable for this city" : h.detail}</p>
               {hazards[h.key] ? (
                 <dl className="mt-2 grid gap-1 text-xs">
                   {h.numbers
@@ -441,7 +474,17 @@ export function Twin({ project }: { project: string }) {
         {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
       </footer>
 
-      {loading.length || error ? (
+      {metaFailed ? (
+        <Card className="absolute inset-x-4 top-1/2 mx-auto max-w-md -translate-y-1/2 gap-4 p-5">
+          <div role="alert">
+            <h2 className="font-semibold">The 3D city is unavailable</h2>
+            <p className="text-muted-foreground mt-1 text-sm">Open the data overview to check the last import or start a new one.</p>
+          </div>
+          <Button asChild variant="outline" className="self-start">
+            <Link to={`/projects/${encodeURIComponent(project)}/data`}>Check project data</Link>
+          </Button>
+        </Card>
+      ) : loading.length || error ? (
         <Card role="status" className="absolute right-4 bottom-10 flex-row items-center gap-2 border-border/70 bg-background/85 px-4 py-2.5 text-sm shadow-lg backdrop-blur-md">
           {error ? (
             <p role="alert" className="text-destructive">Could not load the city: {error}</p>
