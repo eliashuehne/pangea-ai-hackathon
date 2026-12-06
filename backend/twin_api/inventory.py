@@ -74,6 +74,7 @@ class Entry:
     city_prefix: str | None = None  # city parts by prefix (aerial photos)
     hazard: str | None = None  # check_city hazard layer
     numbers: tuple[str, ...] = ()  # register number id fragments
+    assets: tuple[str, ...] = ()  # revision asset keys (images, JSON), not grid bands
     tool: str | None = None  # PangeAI tool with receipts (find_scenes)
     note: str | None = None  # shown when missing
 
@@ -103,19 +104,24 @@ CATALOGUE = [
     Entry("hazards", "landslide", "Landslide", bands=("landslide",), hazard="landslide", numbers=(".landslide.",)),
     Entry("hazards", "hot_days", "Heat (hot days)", bands=("hot_days", "cooling_degree_days"), hazard="hot_days",
           numbers=(".hot_days.", ".heat.")),
+    Entry("hazards", "climate", "Climate and air quality", assets=("climate.openmeteo",),
+          numbers=(".climate.", ".air.")),
     Entry("people", "population", "Population per 100 m cell", bands=("population",),
           numbers=(".population.residents",)),
     Entry("people", "built_surface", "Built surface", bands=("built_surface",)),
-    Entry("people", "housing_plan", "Housing plan districts", layers=("plan.districts", "plan.freed_land"),
+    Entry("people", "housing_plan", "Housing plan districts", layers=("plan.districts", "plan.freed_land", "plan.phases"),
           numbers=(".plan.",)),
+    Entry("people", "exposure", "Residents exposed (analysis)", numbers=(".exposure.", ".today.any_zone.")),
     Entry("buildings", "footprints", "Building footprints", layers=("osm.buildings",), city=("buildings",)),
     Entry("buildings", "heights", "Building heights", bands=("building_height_100m",)),
     Entry("buildings", "land_cover", "Land cover", bands=("land_cover",)),
     Entry("buildings", "protected", "Protected areas", layers=("osm.protected_areas",)),
     Entry("mobility", "roads", "Roads and paths", layers=("osm.roads",), city=("roads",)),
     Entry("mobility", "railways", "Railways", layers=("osm.railways",)),
+    Entry("mobility", "transit", "Public transport stops and routes", layers=("osm.transit_stops", "osm.transit_routes")),
     Entry("mobility", "shelter_routes", "Routes to shelters", layers=("systems.shelter_routes",)),
-    Entry("green", "trees", "Trees and tree height", bands=("tree_height",), city=("trees",)),
+    Entry("green", "trees", "Trees and tree height", layers=("osm.trees",), bands=("tree_height",), city=("trees",)),
+    Entry("green", "parks", "Parks and green spaces", layers=("osm.parks", "plan.green_access_gaps")),
     Entry("green", "greenness", "Greenness and biomass", bands=("greenness", "biomass")),
     Entry("green", "waterways", "Rivers and canals", layers=("osm.waterways",)),
     Entry("green", "water_occurrence", "Permanent water", bands=("water_occurrence",)),
@@ -123,11 +129,13 @@ CATALOGUE = [
     Entry("energy", "substations", "Substations", layers=("osm.substations",)),
     Entry("energy", "solar_wind", "Solar and wind potential", bands=("solar_pvout", "wind_power_100m")),
     Entry("energy", "systems", "City systems sites (energy, shelters, shade)", layers=("systems.sites",)),
+    Entry("energy", "amenities", "Schools, hospitals and other services", layers=("osm.amenities",)),
     Entry("imagery", "elevation", "Elevation and slope", bands=("elevation", "slope")),
     Entry("imagery", "aerial", "Aerial photos", city_prefix="ortho",
           note="Not stored yet; the 3D twin's city seed adds them."),
-    Entry("imagery", "satellite", "Satellite scenes", tool="find_scenes",
+    Entry("imagery", "satellite", "Satellite scenes", assets=("scene.sentinel2",), tool="find_scenes",
           note="No PangeAI find_scenes call for this project yet."),
+    Entry("plan", "utopia", "Proposal features", layers=("features.utopia",)),
     Entry("city3d", "meta", "Frame and extent", city=("meta",)),
     Entry("city3d", "city_buildings", "Buildings with heights", city=("buildings",)),
     Entry("city3d", "city_roads", "Road and path network", city=("roads",)),
@@ -140,6 +148,7 @@ CATALOGUE = [
 class Evidence:
     layers: dict[str, dict[str, Any]] = field(default_factory=dict)  # key -> {title, receipts, count}
     bands: dict[str, list[dict[str, Any]]] = field(default_factory=dict)  # band -> assets
+    assets: dict[str, dict[str, Any]] = field(default_factory=dict)  # asset key -> record
     city: dict[str, int] = field(default_factory=dict)  # part -> bytes
     hazards: dict[str, dict[str, Any]] = field(default_factory=dict)
     check_call: str | None = None
@@ -189,6 +198,15 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
                     size += a["bytes"]
                     details.append(f"{band}: {a['detail']} in {a['key']}")
                 add_source("pangeai", "PangeAI export_grid", a["receipts"])
+    for key in entry.assets:
+        record = ev.assets.get(key)
+        if record:
+            found += 1
+            if key not in asset_keys:
+                asset_keys.append(key)
+                size += record["bytes"]
+            details.append(f"{key}: {_size(record['bytes'])}")
+            add_source("pangeai" if key.startswith("scene.") else "open_data", key, record["receipts"])
     for part in entry.city:
         if part in ev.city:
             found += 1
@@ -257,6 +275,7 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
     for asset in source.list_assets(project_id) or []:
         detail = f"{asset.meta.width} x {asset.meta.height} cells" + (f" of {asset.meta.cell_m:g} m" if asset.meta.cell_m else "")
         record = {"key": asset.key, "bytes": asset.bytes, "receipts": asset.receipt_ids, "detail": detail}
+        ev.assets[asset.key] = record
         for band in asset.meta.bands:
             ev.bands.setdefault(band.layer.split(":", 1)[0], [])
             if record not in ev.bands[band.layer.split(":", 1)[0]]:
