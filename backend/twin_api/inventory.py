@@ -23,7 +23,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from .db import projects, receipts, revision_city_parts, revision_layers, revisions
-from .sources import DataSource, PostGISSource
+from .sources import GridMeta, DataSource, PostGISSource
 
 
 class Source(BaseModel):
@@ -273,10 +273,13 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
         if layer.available:
             ev.layers[layer.key] = {"title": layer.title, "receipts": layer.receipt_ids, "count": None}
     for asset in source.list_assets(project_id) or []:
-        detail = f"{asset.meta.width} x {asset.meta.height} cells" + (f" of {asset.meta.cell_m:g} m" if asset.meta.cell_m else "")
-        record = {"key": asset.key, "bytes": asset.bytes, "receipts": asset.receipt_ids, "detail": detail}
+        record = {"key": asset.key, "bytes": asset.bytes, "receipts": asset.receipt_ids, "detail": asset.kind}
         ev.assets[asset.key] = record
-        for band in asset.meta.bands:
+        if not isinstance(asset.meta, GridMeta):
+            continue
+        meta = asset.meta
+        record["detail"] = f"{meta.width} x {meta.height} cells" + (f" of {meta.cell_m:g} m" if meta.cell_m else "")
+        for band in meta.bands:
             ev.bands.setdefault(band.layer.split(":", 1)[0], [])
             if record not in ev.bands[band.layer.split(":", 1)[0]]:
                 ev.bands[band.layer.split(":", 1)[0]].append(record)

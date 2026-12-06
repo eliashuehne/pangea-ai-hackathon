@@ -102,7 +102,7 @@ class AssetInfo(BaseModel):
     bytes: int
     sha256: str
     receipt_ids: list[str]
-    meta: GridMeta
+    meta: GridMeta | dict[str, Any]
 
 
 class SourceUnavailable(Exception):

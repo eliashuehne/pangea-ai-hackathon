@@ -57,3 +57,49 @@ def test_tileset_is_built_and_stored(tmp_path):
     assert body["asset"]["version"] == "1.0" and "root" in body
     manifest = store_tileset(tmp_path / "tiles", LocalStorage(tmp_path / "store"))
     assert "tileset.json" in manifest["files"] and any(k.endswith(".pnts") for k in manifest["files"])
+
+
+def test_manual_inbox_builds_versioned_assets(tmp_path):
+    from twin_api.sources import AssetInfo
+    from twin_api.workflow.pipeline import Extras, _manual_lidar
+
+    storage = LocalStorage(tmp_path / "store")
+    inbox = storage.root / "_inbox" / "valencia"
+    inbox.mkdir(parents=True)
+    tile = make_laz(inbox / "pilot.laz")
+    (inbox / "manifest.json").write_text(json.dumps({
+        "files": [{"name": tile.name, "catalog_id": "12598875"}],
+    }))
+    parts = {
+        "meta": {"frame": {"origin": ORIGIN}, "extent": [-150, -150, 350, 350], "parts": {}},
+        "grids": {"grids": []},
+    }
+    extras = Extras()
+    _manual_lidar("valencia", parts, lambda _: None, extras, tmp_path / "scratch", storage)
+    assert not extras.skipped
+    raw, tileset = extras.assets
+    terrain, = parts["grids"]["grids"]
+    receipt, = extras.receipts
+    assert raw["key"] == "lidar.raw.pilot"
+    assert storage.path(raw["storage_key"]).read_bytes() == tile.read_bytes()
+    assert tileset["key"] == "tiles.lidar"
+    assert "tileset.json" in tileset["meta"]["files"]
+    assert isinstance(AssetInfo.model_validate(tileset).meta, dict)
+    assert terrain["receipt_ids"] == [receipt.call_id]
+    assert receipt.args["url"].endswith("?sec=12598875")
+    values = np.frombuffer(base64.b64decode(terrain["data"]), dtype="<u2")
+    assert (values == 0).any()
+    assert (values > 0).any()
+
+
+def test_manual_inbox_rejects_paths_outside_the_project(tmp_path):
+    from twin_api.lidar.manual import import_tiles
+
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
+    (inbox / "manifest.json").write_text(json.dumps({
+        "files": [{"name": "../outside.laz", "catalog_id": "12598875"}],
+    }))
+    with pytest.raises(ValueError, match="file name"):
+        import_tiles(inbox, tmp_path / "scratch", LocalStorage(tmp_path / "store"),
+                     ORIGIN, [-150, -150, 350, 350])
