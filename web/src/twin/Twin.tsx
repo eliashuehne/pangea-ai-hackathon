@@ -270,6 +270,61 @@ function ModelEffects({ time, tilt }: { time: TimeOfDay; tilt: boolean }) {
   );
 }
 
+interface MapViewState {
+  longitude: number;
+  latitude: number;
+  zoom: number;
+  pitch: number;
+  bearing: number;
+}
+
+/**
+ * Camera that follows a map view sent by a parent page (?follow=1): the deck.gl twin keeps its layers
+ * and its flight in a transparent canvas above this scene and posts {type: "twin-view", view} on every
+ * change. The camera reproduces deck.gl's MapView: field of view 2 atan(1/3), camera 1.5 viewport
+ * heights from the point in the screen centre. The scene is stretched by under one percent, so that a
+ * degree of longitude and latitude covers the same distance as in the Web Mercator map above it.
+ */
+function FollowRig({ meta, target }: { meta: CityMeta; target: React.RefObject<THREE.Vector3> }) {
+  const view = useRef<MapViewState | null>(null);
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.data && e.data.type === "twin-view" && e.data.view) view.current = e.data.view as MapViewState;
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+  useFrame((state) => {
+    const v = view.current;
+    if (!v) return;
+    const cam = state.camera as THREE.PerspectiveCamera;
+    const o = meta.frame.origin;
+    const lat = (v.latitude * Math.PI) / 180;
+    const SPHERE_M_PER_DEG = 111319.49;
+    const sx = (SPHERE_M_PER_DEG * Math.cos(lat)) / o.m_per_deg_lon;
+    const sz = SPHERE_M_PER_DEG / o.m_per_deg_lat;
+    state.scene.scale.set(sx, 1, sz);
+    const [lx, lz] = lonLatToWorld(meta, v.longitude, v.latitude);
+    target.current?.set(lx, 0, lz);
+    const x = lx * sx;
+    const z = lz * sz;
+    const metresPerPixel = (40075016.686 * Math.cos(lat)) / (512 * 2 ** v.zoom);
+    const d = 1.5 * state.size.height * metresPerPixel;
+    const pitch = (Math.max(0, Math.min(89, v.pitch)) * Math.PI) / 180;
+    const bearing = (v.bearing * Math.PI) / 180;
+    cam.position.set(x - d * Math.sin(pitch) * Math.sin(bearing), d * Math.cos(pitch), z + d * Math.sin(pitch) * Math.cos(bearing));
+    // Looking straight down, "up" on screen is the compass direction of the view.
+    if (pitch < 0.02) cam.up.set(Math.sin(bearing), 0, -Math.cos(bearing));
+    else cam.up.set(0, 1, 0);
+    cam.lookAt(x, 0, z);
+    cam.fov = (2 * Math.atan(1 / 3) * 180) / Math.PI;
+    cam.near = THREE.MathUtils.clamp(d / 250, 1, 80);
+    cam.far = Math.max(120000, d * 40);
+    cam.updateProjectionMatrix();
+  });
+  return null;
+}
+
 function placeGoal(meta: CityMeta, p: Place, id: number) {
   const [x, z] = lonLatToWorld(meta, p.lon, p.lat);
   const target = new THREE.Vector3(x, 0, z);
@@ -296,7 +351,8 @@ export function Twin({ project }: { project: string }) {
     const t = query.get("time");
     return t === "day" || t === "night" || t === "golden" ? t : MODEL ? "day" : "golden";
   });
-  const showUi = query.get("ui") !== "0";
+  const follow = query.get("follow") === "1";
+  const showUi = query.get("ui") !== "0" && !follow;
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
   const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
@@ -338,8 +394,10 @@ export function Twin({ project }: { project: string }) {
     let n = 0;
     let id = 0;
     const tick = () => {
-      if (++n >= 20) document.body.dataset.ready = "1";
-      else id = requestAnimationFrame(tick);
+      if (++n >= 20) {
+        document.body.dataset.ready = "1";
+        if (window.parent !== window) window.parent.postMessage({ type: "twin-under-ready" }, "*");
+      } else id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
@@ -361,7 +419,7 @@ export function Twin({ project }: { project: string }) {
         >
           <Suspense fallback={null}>
             <Atmosphere time={time} target={target} />
-            <CameraRig goal={goal} target={target} start={start.target} />
+            {follow && data.meta ? <FollowRig meta={data.meta} target={target} /> : <CameraRig goal={goal} target={target} start={start.target} />}
             {data.grids ? (
               <>
                 {generated ? <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
