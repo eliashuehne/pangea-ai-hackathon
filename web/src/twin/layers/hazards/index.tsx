@@ -7,7 +7,9 @@ import type { LayerContext, LayerDef } from "../types";
 
 const COLOR = MODEL ? MODEL_HAZARD : { flood_river: "#8a7650", flood_coast: "#2f5560", wildfire: "#ff5a1f" };
 
-function Scene({ grids, meta }: LayerContext) {
+function Scene({ grids, meta, generated }: LayerContext) {
+  // On the photoreal tiles RealCity (Twin.tsx) draws the worst cases on real terrain.
+  if (!generated) return null;
   return <Hazards grids={grids} meta={meta} />;
 }
 

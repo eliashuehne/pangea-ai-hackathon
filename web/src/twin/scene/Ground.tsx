@@ -13,9 +13,57 @@ export interface Photo {
 }
 
 /**
- * Ground plane. Map mode colours it by the 20 m land cover grid; photo mode lays
- * the aerial photos over it, coarsest first, each finer photo fading in at its
- * edges. Everything is sampled by world position.
+ * Keeps up to `maxSamplers` textures so shaders never exceed WebGL's 16-sampler
+ * limit when an ortho set contains many 25 cm tiles: preserves the 2 coarsest
+ * overview photos and composites the rest onto one 4096x4096 CanvasTexture.
+ */
+export function usePackedPhotos(photos: Photo[], maxSamplers = 8): Photo[] {
+  const { packed, created } = useMemo(() => {
+    if (photos.length <= maxSamplers) return { packed: photos, created: null as THREE.Texture | null };
+    const overview = photos.slice(0, 2);
+    const fine = photos.slice(2);
+    let minX = Infinity;
+    let minZ = Infinity;
+    let maxX = -Infinity;
+    let maxZ = -Infinity;
+    for (const p of fine) {
+      minX = Math.min(minX, p.extent[0]);
+      minZ = Math.min(minZ, p.extent[1]);
+      maxX = Math.max(maxX, p.extent[2]);
+      maxZ = Math.max(maxZ, p.extent[3]);
+    }
+    const size = 4096;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (ctx && maxX > minX && maxZ > minZ) {
+      for (const p of fine) {
+        const img = p.texture.image as CanvasImageSource | undefined;
+        if (!img) continue;
+        const dx = ((p.extent[0] - minX) / (maxX - minX)) * size;
+        const dy = ((p.extent[1] - minZ) / (maxZ - minZ)) * size;
+        const dw = ((p.extent[2] - p.extent[0]) / (maxX - minX)) * size;
+        const dh = ((p.extent[3] - p.extent[1]) / (maxZ - minZ)) * size;
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.needsUpdate = true;
+    return { packed: [...overview, { texture: tex, extent: [minX, minZ, maxX, maxZ] as Photo["extent"] }], created: tex };
+  }, [photos, maxSamplers]);
+
+  useEffect(() => () => created?.dispose(), [created]);
+  return packed;
+}
+
+/**
+ * Ground plane. Map mode colours it by the 20 m land cover grid with smooth organic
+ * FBM detail; photo mode lays aerial photos over it, coarsest first, with subtle
+ * close-range micro-detail and roughness variation.
  */
 export function Ground({
   cover,
@@ -28,11 +76,12 @@ export function Ground({
   mode: "map" | "photo";
   shadows?: boolean;
 }) {
+  const packed = usePackedPhotos(mode === "photo" ? photos : []);
   const { material, coverTex } = useMemo(() => {
     const tex = coverTexture(cover);
-    const m = new THREE.MeshStandardMaterial({ roughness: 0.97, metalness: 0 });
+    const m = new THREE.MeshStandardMaterial({ roughness: 0.94, metalness: 0 });
     const extent = new THREE.Vector4(...worldExtent(cover));
-    const used = mode === "photo" ? photos : [];
+    const used = mode === "photo" ? packed : [];
     const uniforms: Record<string, THREE.IUniform> = { uCover: { value: tex }, uExtent: { value: extent } };
     used.forEach((p, i) => {
       uniforms[`uPhoto${i}`] = { value: p.texture };
@@ -67,21 +116,47 @@ export function Ground({
           uniform vec4 uExtent;
           ${decls}
           varying vec3 vWorld;
-          float gn(vec2 p) { return fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453); }`,
+          float gh(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+          float gn(vec2 p) { return gh(floor(p)); }
+          float gvn(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(gh(i), gh(i + vec2(1.0, 0.0)), f.x), mix(gh(i + vec2(0.0, 1.0)), gh(i + vec2(1.0, 1.0)), f.x), f.y);
+          }
+          float gfbm(vec2 p) {
+            return 0.55 * gvn(p) + 0.3 * gvn(p * 2.17 + 5.3) + 0.15 * gvn(p * 4.91 + 11.7);
+          }`,
         )
         .replace(
           "#include <map_fragment>",
           `vec2 cuv = vec2((vWorld.x - uExtent.x) / (uExtent.z - uExtent.x), (vWorld.z - uExtent.y) / (uExtent.w - uExtent.y));
           vec3 ground = texture2D(uCover, cuv).rgb;
-          // Fine variation: a 4 m and a 31 m noise so fields and lawns get texture up close.
-          ground *= ${MODEL ? "0.98 + 0.02 * gn(vWorld.xz / 4.0) + 0.02 * gn(vWorld.xz / 31.0)" : "0.9 + 0.12 * gn(vWorld.xz / 4.0) + 0.08 * gn(vWorld.xz / 31.0)"};
+          float macroVar = gfbm(vWorld.xz * 0.035);
+          float microVar = gfbm(vWorld.xz * 0.45);
+          ${
+            MODEL
+              ? `ground *= 0.98 + 0.02 * gn(vWorld.xz / 4.0) + 0.02 * gn(vWorld.xz / 31.0);`
+              : `ground *= 0.84 + 0.22 * macroVar + 0.12 * microVar;`
+          }
           ${layers}
+          ${
+            !MODEL && used.length > 0
+              ? `// Subtle close-range surface grain so 0.8-2.7 m/px aerial imagery stays crisp at street level.
+                 ground *= 0.95 + 0.10 * gvn(vWorld.xz * 1.4);`
+              : ""
+          }
           diffuseColor.rgb *= ground;`,
+        )
+        .replace(
+          "#include <roughnessmap_fragment>",
+          `#include <roughnessmap_fragment>
+          ${MODEL ? "" : "roughnessFactor = mix(0.84, 0.97, microVar);"}`,
         );
     };
-    m.customProgramCacheKey = () => `ground-${mode}-${used.length}-${MODEL ? "model" : "photoreal"}`;
+    m.customProgramCacheKey = () => `ground-v2-${mode}-${used.length}-${MODEL ? "model" : "photoreal"}`;
     return { material: m, coverTex: tex };
-  }, [cover, photos, mode]);
+  }, [cover, packed, mode]);
 
   useEffect(() => {
     return () => {

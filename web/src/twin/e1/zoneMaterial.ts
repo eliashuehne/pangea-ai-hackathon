@@ -1,7 +1,7 @@
 // One material for every zone of E1 on the ground: a flat tint inside the smoothed mask, an edge where the
 // mask crosses OUTLINE_LEVEL (width from the screen-space derivative of the mask), and the form of the
-// subject: three depth classes with depth lines (river), a hatch (coast), a stipple (wildfire), or tint and
-// edge alone (heat, freed land). Hatch and stipple are drawn in screen pixels, so they keep their size at
+// subject: three depth classes with depth lines (river), a hatch (coast), a stipple (wildfire), dashes
+// (landslide), a cross-hatch (liquefaction), or tint and edge alone (heat, freed land). Hatch and stipple are drawn in screen pixels, so they keep their size at
 // every distance. Nothing pulses. At golden hour heat and wildfire get a dark casing (code.ts).
 //
 // The layer that draws a zone keeps its data and its playback: it passes the mask (fields.ts), drives
@@ -9,7 +9,7 @@
 import * as THREE from "three";
 import { DEPTH_BREAKS_M, GOLDEN_CASING, OUTLINE_LEVEL, PATTERN_SPACING_PX, e1Set, type TimeOfDay } from "./code";
 
-export type ZoneKind = "river" | "coast" | "fire" | "heat" | "freed";
+export type ZoneKind = "river" | "coast" | "fire" | "landslide" | "liquefaction" | "heat" | "freed";
 
 export interface ZoneInputs {
   /** Smoothed mask (zoneMask or polygonMask in fields.ts). */
@@ -35,7 +35,7 @@ const fragmentShader = /* glsl */ `
   uniform sampler2D uMask; uniform vec4 uExtent; uniform float uFade; uniform float uDpr; uniform float uLevel;
   uniform vec3 uFill; uniform float uFillA;
   uniform vec3 uEdge; uniform float uEdgeA; uniform float uEdgePx;
-  uniform int uPattern; uniform vec3 uPat; uniform float uPatA; uniform float uPatPx; uniform float uSpacing;
+  uniform int uPattern; uniform vec3 uPat; uniform float uPatA; uniform float uPatPx; uniform float uSpacing; uniform float uDashPx;
   uniform vec3 uCasing; uniform float uCasingA; uniform float uCasingLinePx; uniform float uCasingDotPx;
   uniform int uSteps; uniform sampler2D uDepth; uniform float uDepthScale; uniform vec2 uBreaks;
   uniform vec3 uStep0; uniform vec3 uStep1; uniform vec3 uStep2;
@@ -83,6 +83,20 @@ const fragmentShader = /* glsl */ `
         // hatch at 45 degrees: distance to the nearest line, across the lines
         float d = abs(fract((p.x + p.y) * 0.70710678 / s + 0.5) - 0.5) * s;
         pat = 1.0 - smoothstep(r * 0.5 - 0.5, r * 0.5 + 0.5, d);
+        cas = 0.0;
+      } else if (uPattern == 3) {
+        // dashes along rows (landslide): short horizontal strokes, rows shifted by half a period
+        float row = floor(p.y / s);
+        float dy = abs(p.y - (row + 0.5) * s);
+        float x = mod(p.x + mod(row, 2.0) * 0.5 * s, s);
+        float dx = max(abs(x - 0.5 * s) - 0.5 * uDashPx * px, 0.0);
+        pat = (1.0 - smoothstep(r * 0.5 - 0.5, r * 0.5 + 0.5, dy)) * (1.0 - smoothstep(0.0, 1.0, dx));
+        cas = 0.0;
+      } else if (uPattern == 4) {
+        // cross-hatch at 45 and 135 degrees (liquefaction)
+        float d1 = abs(fract((p.x + p.y) * 0.70710678 / s + 0.5) - 0.5) * s;
+        float d2 = abs(fract((p.x - p.y) * 0.70710678 / s + 0.5) - 0.5) * s;
+        pat = 1.0 - smoothstep(r * 0.5 - 0.5, r * 0.5 + 0.5, min(d1, d2));
         cas = 0.0;
       } else {
         // stipple on a staggered lattice: distance to the nearest dot of this row
@@ -136,6 +150,7 @@ export function createZoneMaterial(kind: ZoneKind, inputs: ZoneInputs, time: Tim
       uPatA: { value: 0 },
       uPatPx: { value: 0 },
       uSpacing: { value: PATTERN_SPACING_PX },
+      uDashPx: { value: 7 },
       uCasing: { value: color(GOLDEN_CASING.color) },
       uCasingA: { value: GOLDEN_CASING.alpha },
       uCasingLinePx: { value: 0 },
@@ -172,6 +187,7 @@ export function setZoneTime(material: THREE.ShaderMaterial, kind: ZoneKind, time
   u.uCasingDotPx.value = golden && kind === "fire" ? GOLDEN_CASING.dotPx : 0;
   u.uPattern.value = 0;
   u.uEdgeA.value = 1;
+  u.uSpacing.value = PATTERN_SPACING_PX;
   if (kind === "river") {
     set("uFill", s.hue.river);
     u.uFillA.value = s.river.fill;
@@ -201,6 +217,26 @@ export function setZoneTime(material: THREE.ShaderMaterial, kind: ZoneKind, time
     set("uPat", s.hue.fire);
     u.uPatA.value = s.fire.dot.alpha;
     u.uPatPx.value = s.fire.dot.radiusPx;
+  } else if (kind === "landslide") {
+    set("uFill", s.hue.landslide);
+    u.uFillA.value = s.landslide.fill;
+    set("uEdge", s.hue.landslide);
+    u.uEdgePx.value = s.landslide.edgePx;
+    u.uPattern.value = 3;
+    set("uPat", s.hue.landslide);
+    u.uPatA.value = s.landslide.dash.alpha;
+    u.uPatPx.value = s.landslide.dash.px;
+    u.uDashPx.value = s.landslide.dash.lengthPx;
+  } else if (kind === "liquefaction") {
+    set("uFill", s.hue.liquefaction);
+    u.uFillA.value = s.liquefaction.fill;
+    set("uEdge", s.hue.liquefaction);
+    u.uEdgePx.value = s.liquefaction.edgePx;
+    u.uPattern.value = 4;
+    set("uPat", s.hue.liquefaction);
+    u.uPatA.value = s.liquefaction.cross.alpha;
+    u.uPatPx.value = s.liquefaction.cross.px;
+    u.uSpacing.value = PATTERN_SPACING_PX * 1.25;
   } else if (kind === "heat") {
     set("uFill", s.hue.heat);
     u.uFillA.value = s.heat.fill;

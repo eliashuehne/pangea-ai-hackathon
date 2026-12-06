@@ -1,0 +1,57 @@
+{
+  "base": "baseline",
+  "head": "proposals/turia-flood-park",
+  "base_commit": "bc362493c656888e56ec219aee02b5da00da755ced7e6475bd9bf8e958329e4a",
+  "head_commit": "9d9d260ab88758cb4fd3d208a39d7cb136e684c3501b5650e12e22ff4b53b1ce",
+  "layers": [
+    {
+      "key": "osm.buildings",
+      "layer": null,
+      "added": 0,
+      "modified": 1,
+      "deleted": 0
+    },
+    {
+      "key": "plan.shelters",
+      "layer": "add",
+      "added": 1,
+      "modified": 0,
+      "deleted": 0
+    }
+  ],
+  "grids": [],
+  "total": 3,
+  "changes": [
+    {
+      "path": "layers/osm.buildings/0001aa47-d174-42a0-9a93-f3559f9c8f7c",
+      "op": "modify",
+      "layer": "osm.buildings",
+      "feature_id": "0001aa47-d174-42a0-9a93-f3559f9c8f7c",
+      "old": "8aa58a860637aac29f888b9aab1b0d722897a0fa7451dc74cd59c1341142bf25",
+      "new": "d4e8ff9c772e5135ef54f5ddb4cded25a3fca808721d9651b69e36a2975c7239",
+      "old_feature": null,
+      "new_feature": null
+    },
+    {
+      "path": "layers/plan.shelters",
+      "op": "add",
+      "layer": "plan.shelters",
+      "feature_id": null,
+      "old": null,
+      "new": "639bd81861a7278a6908e563467c55cfade634804b02b97fe93600e3ad6394cf",
+      "old_feature": null,
+      "new_feature": null
+    },
+    {
+      "path": "layers/plan.shelters/3dd31dda-ab6b-493c-ae3e-c657c77d2742",
+      "op": "add",
+      "layer": "plan.shelters",
+      "feature_id": "3dd31dda-ab6b-493c-ae3e-c657c77d2742",
+      "old": null,
+      "new": "6c254bf1c7e0ac63b087c0dd3dc721f48a3566c6cfa5b52d176928840d02cb41",
+      "old_feature": null,
+      "new_feature": null
+    }
+  ],
+  "truncated": false
+}
