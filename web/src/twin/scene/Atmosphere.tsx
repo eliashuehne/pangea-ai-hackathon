@@ -2,7 +2,7 @@ import { Environment, Sky } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { MODEL, MODEL_ATMOSPHERE } from "../look";
+import { MODEL, MODEL_ATMOSPHERE, MODEL_SHADOW } from "../look";
 import { shared } from "../materials";
 import { SHADOW_MAP_SIZES, type ShadowQuality } from "../viewPreferences";
 
@@ -72,18 +72,21 @@ export function Atmosphere({
   target,
   shadows = "high",
   envResolution = 128,
+  model = MODEL,
 }: {
   time: TimeOfDay;
   target: React.RefObject<THREE.Vector3>;
   shadows?: ShadowQuality;
   envResolution?: number;
+  /** False where the model look does not apply: the other look, and the Google 3D tiles, which carry their own daylight. */
+  model?: boolean;
 }) {
   // The model look keeps the sun position of the preset (except by day) and brings its own colours and sky light.
-  const look = MODEL ? MODEL_ATMOSPHERE[time] : null;
+  const look = model ? MODEL_ATMOSPHERE[time] : null;
   const preset = useMemo<Preset>(() => {
     const p = PRESETS[time];
     return look
-      ? { ...p, elevation: look.elevation ?? p.elevation, azimuth: look.azimuth ?? p.azimuth, sun: look.sun, sunIntensity: look.sunIntensity, fog: look.fog, envIntensity: look.env }
+      ? { ...p, elevation: look.elevation ?? p.elevation, azimuth: look.azimuth ?? p.azimuth, sun: look.sun, sunIntensity: look.sunIntensity, fog: look.fog, fogDensity: look.fogDensity ?? p.fogDensity, envIntensity: look.env }
       : p;
   }, [time, look]);
   const sun = useRef<THREE.DirectionalLight>(null);
@@ -91,7 +94,10 @@ export function Atmosphere({
   const { scene, gl } = useThree();
   const shadowsOn = shadows !== "off";
   const shadowMapSize = shadows === "off" ? 1024 : SHADOW_MAP_SIZES[shadows];
-  const maxShadowReach = shadows === "ultra" ? 1600 : shadows === "high" ? 1250 : 900;
+  // The model look keeps shadows in views of a whole district (MODEL_SHADOW).
+  const maxShadowReach = look
+    ? MODEL_SHADOW.reach[shadows === "off" ? "medium" : shadows]
+    : shadows === "ultra" ? 1600 : shadows === "high" ? 1250 : 900;
 
   useEffect(() => {
     scene.fog = new THREE.FogExp2(preset.fog, preset.fogDensity);
@@ -130,20 +136,26 @@ export function Atmosphere({
     // while keeping street-level views crisp (~15-25 cm shadow texels).
     const rawReach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * 0.65, 160, maxShadowReach);
     const reach = Math.round(rawReach / 25) * 25;
+    // The light stands far enough away that the whole box lies in front of it; 3 km covers a box of up
+    // to about 1.8 km, the model look's box reaches farther.
+    const away = Math.max(3000, reach * 1.6);
     const cam = light.shadow.camera as THREE.OrthographicCamera;
     if (cam.right !== reach) {
       cam.left = -reach;
       cam.right = reach;
       cam.top = reach;
       cam.bottom = -reach;
+      cam.far = Math.max(7000, away * 2.2);
       cam.updateProjectionMatrix();
+      // A wide box has large shadow texels; the offset along the normal grows with them, so flat roofs do not shade themselves.
+      if (look) light.shadow.normalBias = Math.max(0.6, ((2 * reach) / shadowMapSize) * 1.2);
     }
     // Snap to shadow texels so edges do not shimmer while panning.
     const texel = (2 * reach) / shadowMapSize;
     const sx = Math.round(t.x / texel) * texel;
     const sz = Math.round(t.z / texel) * texel;
     light.target.position.set(sx, 0, sz);
-    light.position.set(sx + dir.x * 3000, dir.y * 3000, sz + dir.z * 3000);
+    light.position.set(sx + dir.x * away, dir.y * away, sz + dir.z * away);
     light.target.updateMatrixWorld();
   });
 
@@ -178,7 +190,7 @@ export function Atmosphere({
         intensity={preset.sunIntensity}
         castShadow={shadowsOn}
         shadow-mapSize={[shadowMapSize, shadowMapSize]}
-        shadow-radius={2.0}
+        shadow-radius={look ? MODEL_SHADOW.radius : 2.0}
         shadow-bias={-0.0004}
         shadow-normalBias={0.6}
         shadow-camera-near={10}
