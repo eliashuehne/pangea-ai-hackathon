@@ -28,6 +28,12 @@ def seed(engine, project_id: str) -> None:
         return
     if revision is not None:
         logging.info("seeded %s from the call log: revision %s", project_id, revision)
+    from .city.seed import seed_city_parts
+
+    try:
+        seed_city_parts(engine, project_id)
+    except Exception:  # noqa: BLE001 - the twin can wait; the API must still start
+        logging.exception("copying the city parts of %s failed", project_id)
 
 
 def main() -> None:
