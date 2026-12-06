@@ -53,13 +53,13 @@ projects = Table(
     Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
 
-# One row per worker job of a project: a place lookup or a data import.
+# One row per worker job of a project.
 project_jobs = Table(
     "project_jobs",
     metadata,
     Column("id", Text, primary_key=True),
     Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False),
-    Column("kind", Text, nullable=False),  # locate, import
+    Column("kind", Text, nullable=False),  # locate, import, save_city
     Column("state", Text, nullable=False),  # queued, running, succeeded, failed
     Column("step", Text),
     Column("steps_done", Integer, nullable=False, server_default="0"),
@@ -69,6 +69,15 @@ project_jobs = Table(
     Column("queue_job_id", BigInteger),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+save_city_runs = Table(
+    "save_city_runs",
+    metadata,
+    Column("job_id", Text, ForeignKey("project_jobs.id", ondelete="CASCADE"), primary_key=True),
+    Column("baseline_commit", BYTEA, nullable=False),
+    Column("checkpoint", JSONB, nullable=False, server_default="{}"),
+    Column("manifest", JSONB),
 )
 
 # An immutable, published snapshot of a project's data. projects.current_revision

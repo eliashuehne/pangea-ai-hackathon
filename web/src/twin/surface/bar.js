@@ -9,6 +9,9 @@ const keyHint = (k) => (k ? ` (${esc(keyLabel(k))})` : '');
 // The keys of the two menu rows and of the mode switch show only when the host has them in its list of keys.
 const hasKey = (S, k) => (S.host.keys ? S.host.keys().some((x) => x.key === k) : false);
 const keyOfAll = (S) => (hasKey(S, '0') ? '0' : '');
+
+const cityAction = (label, action, extra = '') =>
+  `<button class="o2-menu-row" data-act="${action}" ${extra}><span class="o2-tick"></span><span class="o2-lbl">${esc(label)}</span></button>`;
 const keyOfAbout = (S) => (hasKey(S, 'i') ? 'i' : '');
 
 /** A switch with one icon per option. Only the active option shows its name, so the bar holds one word per switch at most. */
@@ -36,12 +39,14 @@ function barHTML(S, st) {
       <button id="mode-plan" data-mode="plan" aria-pressed="${st.mode === 'plan'}" aria-label="Show the plan" title="Plan${hasKey(S, 'p') ? ' (P)' : ''}">Plan</button>
     </div>
     ${grounds || times ? `<span class="o2-sep"></span>${grounds}${times}` : ''}
-    ${st.flight ? `<button class="o2-chip primary" id="o2-flight" data-act="flight" title="Start the flight${hasKey(S, 'space') ? ' (Space)' : ''}">${ICON.play}<span>Flight</span></button>` : ''}
+    ${st.flight ? `<button class="o2-chip primary" id="o2-flight" data-act="flight" title="${st.flight.generated ? 'Play changes' : 'Start the flight'}${hasKey(S, 'space') ? ' (Space)' : ''}">${ICON.play}<span>${st.flight.generated ? (st.flight.paused ? 'Resume' : 'Play changes') : 'Flight'}</span></button>` : ''}
     <button class="o2-chip icon${S.view.menu ? ' on' : ''}" id="o2-more" data-act="menu" style="--c:var(--o2-ink-3)" aria-expanded="${S.view.menu}" aria-label="Layers and data" title="Layers and data">${ICON.more}${layersOn ? `<span class="o2-count">${layersOn}</span>` : ''}</button>`;
 }
 
 const playerHTML = (S, st) => `<button class="o2-round" id="o2-flight" data-act="flight" aria-label="Pause the flight" title="Pause${hasKey(S, 'space') ? ' (Space)' : ''}">${ICON.pause}</button>
-  <span class="o2-scenes">${st.flight.scenes.map((s, i) => `<i data-scene="${i}" style="flex:${s.duration_s}" title="${esc(s.title || '')}"><b></b></i>`).join('')}</span>
+  <span class="o2-scenes">${st.flight.scenes.map((s, i) => st.flight.generated
+    ? `<button type="button" data-scene="${i}" style="flex:${s.duration_s}" aria-label="${esc(s.title || '')}" title="${esc(s.title || '')}"><b></b></button>`
+    : `<i data-scene="${i}" style="flex:${s.duration_s}" title="${esc(s.title || '')}"><b></b></i>`).join('')}</span>
   <span class="o2-time"></span>`;
 
 function menuHTML(S, st) {
@@ -52,12 +57,20 @@ function menuHTML(S, st) {
   const links = S.host.links ? S.host.links() : [];
   // tools of the app that need more room: they open from here and are closed at the start
   const tools = S.host.tools ? S.host.tools() : [];
+  const city = S.host.saveCity?.();
   const row = (c) =>
     `<button class="o2-menu-row${st.on[c.id] ? ' on' : ''}" id="ctl-${esc(c.id)}" data-id="${esc(c.id)}" style="--c:${esc(c.color || 'var(--o2-ink)')}" aria-pressed="${!!st.on[c.id]}" aria-label="${esc(c.label)}: on or off"><span class="o2-tick">${st.on[c.id] ? ICON.check : ''}</span><span class="o2-lbl">${esc(c.label)}${c.note ? `<small>${esc(c.note)}</small>` : ''}</span>${c.key ? `<kbd>${esc(keyLabel(c.key))}</kbd>` : ''}</button>`;
   return `${layers.length ? `<div class="o2-menu-title">Layers</div>${layers.map(row).join('')}<div class="o2-menu-sep"></div>` : ''}
     <button class="o2-menu-row${worst.length && worst.every((c) => st.on[c.id]) ? ' on' : ''}" id="all" data-act="all"><span class="o2-tick"></span><span class="o2-lbl">All worst cases</span>${keyOfAll(S) ? `<kbd>${esc(keyLabel(keyOfAll(S)))}</kbd>` : ''}</button>
     ${S.pieces.about ? `<button class="o2-menu-row" data-act="about"><span class="o2-tick"></span><span class="o2-lbl">About the data</span>${keyOfAbout(S) ? `<kbd>${esc(keyLabel(keyOfAbout(S)))}</kbd>` : ''}</button>` : ''}
     ${tools.length ? `<div class="o2-menu-sep"></div>${tools.map((t) => `<button class="o2-menu-row${t.on ? ' on' : ''}" data-tool="${esc(t.id)}"><span class="o2-tick">${t.on ? ICON.check : ''}</span><span class="o2-lbl">${esc(t.label)}</span></button>`).join('')}` : ''}
+    ${city?.canStart ? cityAction(city.retry ? 'Retry Save the city' : 'Save the city', 'save-city') : ''}
+    ${city?.canPlay ? `<div class="o2-menu-sep"></div>
+      ${cityAction('Play changes', 'play-changes')}
+      ${cityAction('What changed', 'what-changed', `aria-expanded="${!!S.view.changes}"`)}
+      ${S.view.changes ? `<div class="o2-change-list">${city.warnings.map((warning) => `<p class="o2-menu-title">${esc(warning)}</p>`).join('')}${city.scenes.map((scene) =>
+        cityAction(scene.title, 'open-change', `data-change="${esc(scene.id)}"`)).join('')}</div>` : ''}
+      ${city.active ? cityAction('Close generated proposal', 'close-changes') : ''}` : ''}
     ${links.length ? `<div class="o2-menu-sep"></div>${links.map((l) => `<a class="o2-menu-row" data-link href="${esc(l.href)}"><span class="o2-tick"></span><span class="o2-lbl">${esc(l.label)}</span></a>`).join('')}` : ''}`;
 }
 
@@ -116,7 +129,7 @@ export function frame(S, st) {
     const f = st.flight;
     const time = S.el.bar.querySelector('.o2-time');
     if (time) time.textContent = `${clock(f.total_t)} / ${clock(f.total_s)}`;
-    for (const seg of S.el.bar.querySelectorAll('.o2-scenes i')) {
+    for (const seg of S.el.bar.querySelectorAll('.o2-scenes [data-scene]')) {
       const i = Number(seg.dataset.scene);
       const share = i < f.index ? 1 : i > f.index ? 0 : Math.min(1, f.scene_t / f.scenes[i].duration_s);
       seg.firstElementChild.style.transform = `scaleX(${share})`;
@@ -145,7 +158,7 @@ export function click(S, e) {
     if (host.openTool) host.openTool(tool.dataset.tool);
     return true;
   }
-  const scene = e.target.closest('.o2-scenes i');
+  const scene = e.target.closest('.o2-scenes [data-scene]');
   if (scene) return host.goToScene && host.goToScene(Number(scene.dataset.scene)), true;
   const mode = e.target.closest('button[data-mode]');
   if (mode) return host.setMode(mode.dataset.mode), true;
@@ -161,6 +174,15 @@ export function click(S, e) {
   if (act === 'all') host.setAll();
   else if (act === 'flight') host.toggleFlight && host.toggleFlight();
   else if (act === 'menu') (S.view.menu = !S.view.menu), render(S);
+  else if (act === 'what-changed') (S.view.changes = !S.view.changes), render(S);
+  else if (['save-city', 'play-changes', 'open-change', 'close-changes'].includes(act)) {
+    const city = host.saveCity?.();
+    S.view.menu = false;
+    render(S);
+    if (act === 'save-city') city?.start();
+    else if (act === 'close-changes') city?.close();
+    else city?.play(a.dataset.change);
+  }
   else if (act === 'about') (S.view.about = !S.view.about), (S.view.menu = false), S.update();
   else return false;
   return true;

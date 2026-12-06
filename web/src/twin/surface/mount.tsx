@@ -22,6 +22,7 @@ import { createSurface, type Surface } from "./index.js";
 import { keys } from "./keys";
 import { withLead } from "./leads.js";
 import { connect, ui } from "./ui";
+import { useSaveCity } from "./useSaveCity";
 import "./surface.css";
 
 // The plan colour of the look that shows: the statement and the switch "Plan" take it.
@@ -48,10 +49,11 @@ export default function SurfaceMount(props: SurfaceMountProps) {
   // statement step away and the surface keeps one way back. The viewer settings open as a side panel.
   const plannerOn = usePlanner((s) => s.on);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const saveCity = useSaveCity(props, plannerOn);
 
   // What the host reads. It always sees the latest render, so it never holds stale state.
-  const latest = useRef({ props, ortho, meta, plannerOn, navigate });
-  latest.current = { props, ortho, meta, plannerOn, navigate };
+  const latest = useRef({ props, ortho, meta, plannerOn, navigate, saveCity });
+  latest.current = { props, ortho, meta, plannerOn, navigate, saveCity };
 
   // Mount once per project.
   useEffect(() => {
@@ -64,15 +66,18 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       ortho: () => latest.current.ortho,
       meta: () => latest.current.meta,
       open: (href) => latest.current.navigate(href),
+      saveCity: () => latest.current.saveCity,
       tools: () => [
         { id: "planner", label: "Planner", on: latest.current.plannerOn },
         { id: "settings", label: "Viewer settings" },
         { id: "data", label: "Data overview" },
+        { id: "project", label: "Project details" },
       ],
       openTool(id) {
         if (id === "planner") setPlanner({ on: !latest.current.plannerOn });
         else if (id === "settings") setSettingsOpen(true);
-        else if (id === "data") latest.current.navigate({ search: "?panel=data" });
+        else if (id === "data") latest.current.navigate(`/projects/${encodeURIComponent(props.project)}/data`);
+        else if (id === "project") latest.current.navigate({ search: "?panel=data" });
       },
       plannerOn: () => latest.current.plannerOn,
       closePlanner: () => setPlanner({ on: false }),
@@ -117,7 +122,7 @@ export default function SurfaceMount(props: SurfaceMountProps) {
     };
     const offKeys = [
       keys.on("0", () => host.setAll(), "All worst cases on / off"),
-      keys.on("p", () => twin.set({ mode: twin.get().mode === "plan" ? "today" : "plan" }), "Today / plan"),
+      keys.on("p", () => host.setMode(host.state().mode === "plan" ? "today" : "plan"), "Today / plan"),
       keys.on("s", nextGround, "Next ground"),
       keys.on("h", () => ui.setHidden(), "Hide / show the bar and the statement"),
       keys.on("i", () => s.about(), "About the data"),

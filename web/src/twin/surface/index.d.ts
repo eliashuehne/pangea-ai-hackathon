@@ -22,6 +22,8 @@ export interface SurfaceOption {
 
 export interface SurfaceFlight {
   running: boolean;
+  paused?: boolean;
+  generated?: boolean;
   index: number;
   scene_t: number;
   total_t: number;
@@ -81,6 +83,20 @@ export interface SurfaceHost {
   /** Attribution lines that a ground asks for, shown under the bar. */
   credits?(): string[];
   /** Tools of the app that open from the menu (data overview, viewer settings, planner). `on` marks one that is open. */
+  saveCity?(): {
+    canStart: boolean;
+    retry: boolean;
+    text: string | null;
+    canPlay: boolean;
+    active: boolean;
+    scenes: { id: string; title: string }[];
+    warnings: string[];
+    start(): void;
+    play(scene?: string): void;
+    close(): void;
+    hasEvidence(): boolean;
+    evidence(): void;
+  };
   tools?(): { id: string; label: string; on?: boolean }[];
   openTool?(id: string): void;
   /** A tool that has the screen with controls of its own. While it does, the surface steps away and shows a way back. */

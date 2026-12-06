@@ -22,6 +22,7 @@ import {
   getOrtho,
   getTrees,
   orthoUrl,
+  twinDataPath,
   type CityOrtho,
   type CityMeta,
   type CityTrees,
@@ -183,7 +184,7 @@ function useCityMeshes(project: string) {
       };
       worker.postMessage(req);
     };
-    const base = `/api/v1/projects/${project}/city`;
+    const base = `${twinDataPath(project)}/city`;
     run({ kind: "buildings", url: `${base}/buildings`, tileSize: 1200, look: LOOK_ID });
     run({ kind: "roads", url: `${base}/roads`, look: LOOK_ID });
     return () => workers.forEach((w) => w.terminate());

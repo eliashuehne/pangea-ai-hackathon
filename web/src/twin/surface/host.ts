@@ -13,6 +13,7 @@ import { timeOptions } from "../viewPreferences";
 import type { LoggedCall, SurfaceFlight, SurfaceHost, SurfaceOption } from "./index.js";
 import { keys, showSwitches, switchKeys } from "./keys";
 import { legendBlocks } from "./legends";
+import { changeMode, compareChanges, currentChanges, resumeChanges, subscribeToChanges } from "../tour/saveCity";
 
 /** The flight as the deck.gl twin publishes it under shared.tour. */
 interface Tour {
@@ -20,7 +21,7 @@ interface Tour {
   total_s?: number;
   toggle(): void;
   go(index: number): void;
-  state(): { phase: string; index: number; scene_t?: number; total_t?: number };
+  state(): { phase: string; holding?: boolean; index: number; scene_t?: number; total_t?: number };
 }
 
 const tour = (): Tour | null => {
@@ -50,6 +51,7 @@ export interface HostInput {
   /** Opens another page of the app without a reload. */
   open(href: string): void;
   /** The tools of the app that open from the menu, and the planner as the tool that takes the screen. */
+  saveCity: NonNullable<SurfaceHost["saveCity"]>;
   tools(): { id: string; label: string; on?: boolean }[];
   openTool(id: string): void;
   plannerOn(): boolean;
@@ -71,12 +73,19 @@ export function twinHost(input: HostInput): SurfaceHost {
 
   // The logged calls the API has for this project, loaded on the first click on a number.
   let calls: Promise<Map<string, LoggedCall>> | null = null;
-  const loadCalls = () =>
-    (calls ??= api.listReceipts(input.props().project).then(
+  let receiptCommit: string | undefined;
+  const loadCalls = () => {
+    const commit = currentChanges(input.props().project)?.commit;
+    if (receiptCommit !== commit) {
+      receiptCommit = commit;
+      calls = null;
+    }
+    return (calls ??= api.listReceipts(input.props().project).then(
       (r) => new Map(r.receipts.map((c) => [c.call_id, { tool: c.tool, data_version: c.data_version, ts_utc: c.ts_utc, args: c.args, response: { summary: c.summary } }])),
       // The fixture data source serves no logged calls: the register entry then says what it knows.
       () => new Map<string, LoggedCall>(),
     ));
+  };
   /** What a register entry itself says about its call: the tool and the data version. */
   const fromRegister = (callId: string): LoggedCall | null => {
     for (const n of list ?? []) {
@@ -110,19 +119,21 @@ export function twinHost(input: HostInput): SurfaceHost {
     figures: FIGURES,
     hint: "Drag to move, right-drag or Shift-drag to rotate and tilt, scroll to zoom. R switches what a drag does, Q and E turn the view.",
     tools: () => input.tools(),
+    saveCity: () => input.saveCity(),
     openTool: (id) => input.openTool(id),
     tool: () => (input.plannerOn() ? { label: "Planner" } : null),
     closeTool: () => input.closePlanner(),
 
     state() {
       const s = twin.get();
-      const t = tour();
+      const changes = currentChanges(input.props().project);
+      const t = changes?.tour.api ?? tour();
       let flight: SurfaceFlight | null = null;
       if (t && t.scenes && t.scenes.length) {
         const f = t.state();
-        flight = { running: f.phase === "run", index: f.index, scene_t: f.scene_t ?? 0, total_t: f.total_t ?? 0, total_s: t.total_s ?? 0, scenes: t.scenes };
+        flight = { running: f.phase === "run" && !(changes && f.holding), paused: f.phase === "paused", generated: !!changes, index: f.index, scene_t: f.scene_t ?? 0, total_t: f.total_t ?? 0, total_s: t.total_s ?? 0, scenes: t.scenes };
       }
-      return { mode: s.mode, on: s.on, progress: s.progress, ground: ground(), time: input.props().view.time, flight };
+      return { mode: changes ? changeMode(changes) : s.mode, on: s.on, progress: s.progress, ground: ground(), time: input.props().view.time, flight };
     },
     // The register and the grids are there, or loading failed (then the numbers show as missing, which is the case).
     ready() {
@@ -142,7 +153,11 @@ export function twinHost(input: HostInput): SurfaceHost {
     },
     times: () => TIMES,
 
-    setMode: (mode) => twin.set({ mode }),
+    setMode(mode) {
+      const project = input.props().project;
+      if (currentChanges(project)) compareChanges(project, mode);
+      else twin.set({ mode });
+    },
     toggle: (id) => twin.toggle(id),
     // All worst cases that show for this project: one the project has no grid for stays off.
     setAll(on) {
@@ -162,10 +177,22 @@ export function twinHost(input: HostInput): SurfaceHost {
       const time = timeOptions.find((t) => t.value === id);
       if (time) p.changeView({ ...p.view, time: time.value });
     },
-    toggleFlight: () => tour()?.toggle(),
-    goToScene: (index) => tour()?.go(index),
+    toggleFlight() {
+      const project = input.props().project;
+      if (currentChanges(project)) resumeChanges(project);
+      else tour()?.toggle();
+    },
+    goToScene(index) {
+      const project = input.props().project;
+      if (currentChanges(project)) resumeChanges(project, index);
+      else tour()?.go(index);
+    },
     select: () => twin.select(null),
-    onChange: (fn) => twin.subscribe(fn),
+    onChange(fn) {
+      const offTwin = twin.subscribe(fn);
+      const offChanges = subscribeToChanges(fn);
+      return () => { offTwin(); offChanges(); };
+    },
 
     numbers: { get: (id) => numbers().get(id) },
     async receipt(callId) {

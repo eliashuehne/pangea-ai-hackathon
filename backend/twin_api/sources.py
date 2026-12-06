@@ -343,6 +343,7 @@ class PostGISSource:
                         select(project_jobs.c.project_id, project_jobs.c.kind, project_jobs.c.state,
                                project_jobs.c.step, project_jobs.c.steps_done, project_jobs.c.steps_total,
                                project_jobs.c.message, project_jobs.c.updated_at)
+                        .where(project_jobs.c.kind != "save_city")
                         .ext(distinct_on(project_jobs.c.project_id))
                         .order_by(project_jobs.c.project_id, project_jobs.c.created_at.desc())
                     ).mappings()

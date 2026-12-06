@@ -69,6 +69,8 @@ services:
       # Open data for what PangeAI lacks (twin_api.opendata): live, replay or auto.
       OPENDATA_MODE: ${OPENDATA_MODE:-auto}
       PANGEAI_TOKEN_FILE: /app/auth/pangeai.json
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      NVIDIA_NIM_MODEL: ${NVIDIA_NIM_MODEL:-}
       # The worker's receipts and downloads: <root>/data/calllog.jsonl and data/raw/.
       CALLLOG_ROOT: /app/assets/pangeai
       CALLLOG_SCRIPT: /app/repo/scripts/calllog.py

@@ -187,26 +187,55 @@ export interface Comparison {
   receipt_ids: string[];
 }
 
+export interface InventorySource {
+  kind: string;
+  label: string;
+  license: string | null;
+  attribution: string | null;
+  call_ids: string[];
+}
+
+export interface InventoryItem {
+  key: string;
+  title: string;
+  status: string;
+  summary: string | null;
+  details: string[];
+  sources: InventorySource[];
+  layer_keys: string[];
+  asset_keys: string[];
+  bytes: number | null;
+  comparisons?: Comparison[];
+}
+
 export interface Inventory {
   revision: number | null;
   data_version: string | null;
-  topics: {
-    key: string;
-    title: string;
-    items: {
-      key: string;
-      title: string;
-      status: string;
-      summary: string | null;
-      sources: {
-        label: string;
-        license: string | null;
-        attribution: string | null;
-        call_ids: string[];
-      }[];
-      comparisons?: Comparison[];
-    }[];
-  }[];
+  topics: { key: string; title: string; items: InventoryItem[] }[];
+}
+
+export interface ProjectAsset {
+  key: string;
+  kind: string;
+  title: string;
+  media_type: string;
+  bytes: number;
+  sha256: string;
+  receipt_ids: string[];
+  meta: {
+    cell_m?: number | null;
+    width?: number;
+    height?: number;
+    crs?: string;
+    nodata?: string | number | null;
+    extent?: { west: number; south: number; east: number; north: number };
+    bands?: { layer: string; unit: string | null; aggregation: string | null }[];
+  };
+  href: string;
+}
+
+export interface AssetList {
+  assets: ProjectAsset[];
 }
 
 export interface JobList {
