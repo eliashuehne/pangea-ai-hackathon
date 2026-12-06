@@ -70,6 +70,18 @@ Elias decided the architecture on 2026-12-05. A PR that does not fit it is rewri
 - Never commit audio files from demoreel. Its library tracks may be used only inside videos made with the plugin and may not be shared as audio files (plugin README). `pangeai-video/music/` is git-ignored at any depth.
 - Start demoreel recordings with `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`. Without it, demoreel records in a headless browser that renders WebGL in software: about 158 seconds per film second in the team's test on 5 December, against about 10 seconds with Chrome and the graphics card.
 
+## MCP servers
+
+The shared `.mcp.json` registers these servers for every Claude Code session in this repo. Claude Code asks once per person to approve project servers.
+
+- `pangeai`: the PangeAI toolkit. Its calls are logged by the PostToolUse hook in `.claude/settings.json`.
+- `shadcn`: the official shadcn/ui server (`npx shadcn@latest mcp`). Agents browse and add components through it instead of writing them from memory. It searches the registries without setup; installing into the app needs `web/components.json` from the shadcn init.
+- `context7`: current library docs (React Three Fiber, drei, Tailwind v4, FastAPI, Procrastinate). It runs without a key at a lower rate limit. With a free key from context7.com, add it at user scope instead of committing it: `claude mcp add --scope user --transport http --header "Authorization: Bearer <key>" context7 https://mcp.context7.com/mcp`.
+- `playwright`: Microsoft's browser server (`npx @playwright/mcp@latest`). Agents open the web app, click through flows and screenshot the twin.
+- `postgres`: Postgres MCP Pro in restricted mode: read-only transactions with a time limit. It runs from a pinned commit of the GitHub repo, because the PyPI releases do not install (0.3.0 pins a pglast version that is gone, and uvx falls back to 0.1.0, which crashes with mcp 2.x). Restricted mode also rejects any function outside its allowlist, and that list has no PostGIS `ST_*` functions. It lists schemas, tables, indexes and plans, and runs plain SELECTs. For spatial queries use `docker compose exec db psql -U twin twin`. It connects to the compose PostGIS on `127.0.0.1:55432` (the `db` service publishes it on loopback only). Set `TWIN_DB_PORT` to move the port, and `TWIN_MCP_DATABASE_URI` to point the server at another database. Never commit a connection string with a real password.
+
+Requirements: Node with `npx`, and `uv` for `uvx`. CodeGraph is registered per person at user scope, not here.
+
 ## superpowers
 
 - Worktree directory: `.claude/worktrees/`. In `finishing-a-development-branch`, choose "Push and create a Pull Request", never the local merge into `main`. The draft PR exists already, so push and run `gh pr ready <number>` instead of creating a second PR. Plans stay in `docs/superpowers/plans/`; link the plan in the PR description.
