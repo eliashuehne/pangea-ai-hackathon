@@ -40,6 +40,7 @@ export interface WheelPart {
   /** Rest position of the wheel node (pivot) in model space, +Z forward. */
   position: THREE.Vector3;
   rest: THREE.Quaternion;
+  scale: THREE.Vector3;
   front: boolean;
   radius: number;
 }
@@ -124,6 +125,7 @@ interface WheelNode {
   front: boolean;
   position: THREE.Vector3;
   rest: THREE.Quaternion;
+  scale: THREE.Vector3;
 }
 
 // Models face +Z; the agent matrices map +X onto the heading, so every baked
@@ -226,7 +228,7 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean, mode: "mate
     const rest = new THREE.Quaternion();
     const scl = new THREE.Vector3();
     tmpM.copy(FWD).multiply(o.matrixWorld).decompose(pos, rest, scl);
-    wheelNodes.push({ node: o, front: m[1][0].toUpperCase() === "F", position: pos, rest });
+    wheelNodes.push({ node: o, front: m[1][0].toUpperCase() === "F", position: pos, rest, scale: scl });
   });
   const wheelNodeSet = new Set(wheelNodes.map((w) => w.node));
 
@@ -321,7 +323,7 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean, mode: "mate
       const size = new THREE.Vector3();
       geo.boundingBox!.getSize(size);
       const radius = Math.max(size.x, size.y, size.z) / 2 || 0.35;
-      wheels.push({ geometry: geo, material: TRIM_MATERIAL, position: w.position, rest: w.rest, front: w.front, radius });
+      wheels.push({ geometry: geo, material: TRIM_MATERIAL, position: w.position, rest: w.rest, scale: w.scale, front: w.front, radius: radius * Math.max(w.scale.x, w.scale.y, w.scale.z) });
     }
   }
   return { parts, wheels };

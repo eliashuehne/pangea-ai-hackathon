@@ -303,6 +303,7 @@ interface Props {
 interface WheelTransform {
   position: THREE.Vector3;
   rest: THREE.Quaternion;
+  scale: THREE.Vector3;
   front: boolean;
   radius: number;
 }
@@ -400,7 +401,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
         for (const w of lod.wheels) {
           let g = groups.get(w.geometry);
           if (!g) groups.set(w.geometry, (g = { material: w.material, transforms: [] }));
-          g.transforms.push({ position: w.position, rest: w.rest, front: w.front, radius: w.radius });
+          g.transforms.push({ position: w.position, rest: w.rest, scale: w.scale, front: w.front, radius: w.radius });
         }
         const wheelMeshes: THREE.InstancedMesh[] = [];
         const wheelTransforms: WheelTransform[][] = [];
@@ -571,6 +572,22 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
     }
 
     const radius = Math.min(Math.max(450, camDist * 1.15), 3500);
+
+    // Per-line lookup, built before re-homing so new cars keep their distance:
+    // trailing cars slow down instead of overlapping, and a spawn spot is
+    // rejected when a car already stands there.
+    const lineCars = scratch.lineCars;
+    if (kind === "cars") {
+      for (const arr of lineCars.values()) arr.length = 0;
+      for (let i = 0; i < active; i++) {
+        const l = agents.line[i];
+        if (l < 0) continue;
+        let bucket = lineCars.get(l);
+        if (!bucket) lineCars.set(l, (bucket = []));
+        bucket.push(i);
+      }
+    }
+
     const rehomeBudget = Math.min(active, 48);
     // Re-home a few active agents per frame if unset, far from view, or outside the viewport frustum.
     for (let k = 0; k < rehomeBudget; k++) {
@@ -585,31 +602,44 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
         far = dist > radius * 1.2 || !scratch.frustum.intersectsSphere(scratch.sphere);
       }
       if (far) {
-        const l = net.nearVisible(t.x, t.z, radius, scratch.frustum, scratch.sphere);
-        if (l >= 0) {
+        // Cars keep moderate traffic: a spot within 15 m of a car on the same
+        // line and direction is rejected, and a line that is already full for
+        // its length is skipped (roughly one car per 32 m of lane on main
+        // roads, per 55 m on small streets, both directions together).
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const l = net.nearVisible(t.x, t.z, radius, scratch.frustum, scratch.sphere);
+          if (l < 0) break;
+          const dir = Math.random() < 0.5 ? 0 : 1;
+          const s = Math.random() * net.length[l];
+          if (kind === "cars") {
+            const cls0 = classes[roads.classes[l]];
+            const spacing = cls0.width_m >= 9 ? 32 : 55;
+            const bucket = lineCars.get(l);
+            const occupancy = bucket ? bucket.length : 0;
+            let crowded = occupancy >= Math.max(1, Math.floor(net.length[l] / spacing));
+            if (!crowded && bucket) {
+              for (let j = 0; j < bucket.length; j++) {
+                const o = bucket[j];
+                if (agents.dir[o] === dir && Math.abs(agents.s[o] - s) < 15) {
+                  crowded = true;
+                  break;
+                }
+              }
+            }
+            if (crowded) continue;
+            bucket?.push(i);
+          }
           agents.line[i] = l;
-          agents.dir[i] = Math.random() < 0.5 ? 0 : 1;
-          agents.s[i] = Math.random() * net.length[l];
+          agents.dir[i] = dir;
+          agents.s[i] = s;
           agents.hasHeading[i] = 0;
           const cls = classes[roads.classes[l]];
           agents.speed[i] = kind === "cars"
             ? (cls.width_m >= 14 ? 13 : cls.width_m >= 9 ? 10 : 7) * (0.8 + Math.random() * 0.4)
             : 1.1 + Math.random() * 0.5;
           assignLook(i, cls.width_m);
+          break;
         }
-      }
-    }
-
-    // Per-line lookup so trailing cars slow down instead of overlapping.
-    const lineCars = scratch.lineCars;
-    if (kind === "cars") {
-      for (const a of lineCars.values()) a.length = 0;
-      for (let i = 0; i < active; i++) {
-        const l = agents.line[i];
-        if (l < 0) continue;
-        let bucket = lineCars.get(l);
-        if (!bucket) lineCars.set(l, (bucket = []));
-        bucket.push(i);
       }
     }
 
@@ -646,8 +676,36 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       agents.dist[i] += stepSpeed * dt;
       let guard = 0;
       while (agents.s[i] > net.length[l] && guard++ < 4) {
-        agents.s[i] -= net.length[l];
         const [nl, nd] = net.next(l, agents.dir[i]);
+        if (kind === "cars") {
+          // Junction etiquette: wait instead of driving into cars that already
+          // occupy the start of the next line.
+          const nb = lineCars.get(nl);
+          let blocked = false;
+          if (nb) {
+            for (let j = 0; j < nb.length; j++) {
+              const o = nb[j];
+              if (o !== i && agents.dir[o] === nd && agents.s[o] < 10) {
+                blocked = true;
+                break;
+              }
+            }
+          }
+          if (blocked) {
+            agents.s[i] = net.length[l];
+            break;
+          }
+          // Hand the slot over: leave this line's bucket, join the next one.
+          const ob = lineCars.get(l);
+          if (ob) {
+            const idx = ob.indexOf(i);
+            if (idx >= 0) ob.splice(idx, 1);
+          }
+          let nbl = lineCars.get(nl);
+          if (!nbl) lineCars.set(nl, (nbl = []));
+          nbl.push(i);
+        }
+        agents.s[i] -= net.length[l];
         l = nl;
         agents.line[i] = nl;
         agents.dir[i] = nd;
@@ -785,13 +843,16 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
           for (let k = 0; k < transforms.length; k++) {
             const wt = transforms[k];
             const angle = agents.dist[i] / wt.radius;
-            q.setFromAxisAngle(AXES.x, angle);
+            // Spin is wheel-local: rest pose first, then steer (front axle)
+            // and roll, all inside the node's own frame.
+            q.copy(wt.rest);
             if (wt.front) {
               q2.setFromAxisAngle(AXES.y, steer);
-              q.premultiply(q2);
+              q.multiply(q2);
             }
-            q.multiply(wt.rest);
-            m2.compose(wt.position, q, ONE);
+            q2.setFromAxisAngle(AXES.x, angle);
+            q.multiply(q2);
+            m2.compose(wt.position, q, wt.scale);
             m2.premultiply(m);
             const slot2 = slot * transforms.length + k;
             m2.toArray(im.instanceMatrix.array as Float32Array, slot2 * 16);
