@@ -32,8 +32,8 @@ from . import imagery
 log = logging.getLogger(__name__)
 
 
-# Progress calls at most: four open-data adapters, city, LiDAR, image, agreement, analysis.
-STAGES = 9
+# Progress calls at most: five open-data adapters, city, LiDAR, image, agreement, analysis.
+STAGES = 10
 
 
 @dataclass
@@ -56,6 +56,32 @@ def pangeai_available(results: dict[str, ToolResult]) -> set[str]:
     listed = results.get("list_layers")
     layers = ((listed.payload or {}).get("layers") or []) if listed else []
     return {layer["name"] for layer in layers if layer.get("available") and layer.get("name")}
+
+
+def built_focus(results: dict[str, ToolResult], cell_deg: float = 0.01) -> tuple[float, float] | None:
+    """Centre of the ~1 km cell with the most building footprints in the PangeAI export,
+    or None without one. Used to centre detail such as the 25 cm orthophotos."""
+    result = results.get("features.buildings")
+    files = [f for f in (result.files if result else []) if f.suffix in (".geojson", ".json")]
+    if not files:
+        return None
+    try:
+        features = json.loads(files[0].read_text(encoding="utf-8")).get("features") or []
+    except (OSError, ValueError):
+        return None
+    counts: dict[tuple[int, int], int] = {}
+    for feature in features:
+        coords = (feature.get("geometry") or {}).get("coordinates")
+        while isinstance(coords, list) and coords and isinstance(coords[0], list):
+            coords = coords[0]
+        if not (isinstance(coords, list) and len(coords) >= 2):
+            continue
+        key = (int(coords[0] // cell_deg), int(coords[1] // cell_deg))
+        counts[key] = counts.get(key, 0) + 1
+    if not counts:
+        return None
+    (cx, cy), _ = max(counts.items(), key=lambda kv: kv[1])
+    return round((cx + 0.5) * cell_deg, 5), round((cy + 0.5) * cell_deg, 5)
 
 
 def _json_bytes(part: dict[str, Any]) -> bytes:
@@ -103,7 +129,7 @@ def _open_data(project, boundary, bbox, results, progress, extras: Extras, workd
         extras.skipped.append(f"Open data: {exc}")
         return {}
     ctx = Context(project_id=project["id"], name=project["name"], bbox=bbox, boundary=boundary,
-                  fetcher=fetcher, workdir=workdir / "opendata")
+                  fetcher=fetcher, workdir=workdir / "opendata", focus=built_focus(results))
     open_layers: dict[str, city_build.Source] = {}
     for adapter in adapters:
         progress(f"Open data: {adapter.title}")
@@ -125,6 +151,9 @@ def _open_data(project, boundary, bbox, results, progress, extras: Extras, workd
                 "key": asset.key, "kind": asset.kind, "title": asset.title, "path": asset.path,
                 "media_type": asset.media_type, "receipt_ids": list(asset.receipt_ids), "meta": asset.meta,
             })
+            if asset.kind == "geojson":
+                # GeoJSON assets (catastro.parts) also feed the city build and the analysis.
+                open_layers[asset.key] = city_build.Source(asset.path, list(asset.receipt_ids))
     return open_layers
 
 

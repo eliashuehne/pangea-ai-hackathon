@@ -210,3 +210,36 @@ def test_pipeline_uses_sentinel_without_pnoa(monkeypatch, tmp_path):
     assert len(sentinel_calls) == 1
     assert json.loads(extras.city_parts["ortho"])["source"] == "Sentinel-2"
     assert "ortho/sentinel2.png" in extras.city_parts
+
+
+def test_core_follows_the_densest_built_up_area():
+    from twin_api.opendata.pnoa import plan
+
+    images = plan([-0.4325512, 39.2784496, -0.2725205, 39.566609], 3.0, focus=(-0.3763, 39.4699))
+    core = [im for im in images if im.file.startswith("core_")]
+    west = min(im.bounds[0] for im in core)
+    east = max(im.bounds[2] for im in core)
+    south = min(im.bounds[1] for im in core)
+    north = max(im.bounds[3] for im in core)
+    assert west < -0.3763 < east and south < 39.4699 < north
+
+
+def test_built_focus_picks_the_densest_cell(tmp_path):
+    import json
+
+    from twin_api.workflow.pipeline import built_focus
+
+    def square(lon, lat):
+        return {"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [[
+            [lon, lat], [lon + 1e-4, lat], [lon + 1e-4, lat + 1e-4], [lon, lat]]]}}
+
+    feats = [square(-0.3763 + i * 1e-4, 39.4699) for i in range(20)] + [square(-0.40, 39.30)]
+    path = tmp_path / "b.geojson"
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": feats}))
+
+    class R:
+        files = [path]
+        call_id = "x"
+
+    lon, lat = built_focus({"features.buildings": R()})
+    assert abs(lon - -0.375) < 0.006 and abs(lat - 39.465) < 0.006

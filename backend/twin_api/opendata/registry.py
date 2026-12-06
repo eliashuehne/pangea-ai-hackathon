@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from .base import Adapter
+from .catastro import CatastroAdapter
 from .openmeteo import AirQualityAdapter, OpenMeteoAdapter
 from .osm import OsmAdapter
 from .pnoa import PnoaOrthoAdapter
 
-ADAPTERS: list[Adapter] = [OsmAdapter(), OpenMeteoAdapter(), AirQualityAdapter(), PnoaOrthoAdapter()]
+ADAPTERS: list[Adapter] = [OsmAdapter(), OpenMeteoAdapter(), AirQualityAdapter(), CatastroAdapter(),
+                           PnoaOrthoAdapter()]
 
 
 def select(adapters: list[Adapter], pangeai_available: set[str]) -> tuple[list[Adapter], list[str]]:

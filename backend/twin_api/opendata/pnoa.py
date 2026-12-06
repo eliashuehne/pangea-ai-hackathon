@@ -153,12 +153,16 @@ def _fit(name: str, bounds: tuple[float, float, float, float], max_px: int, mx: 
     return Image(name, (west, south, east, north), width, height, round(w_m / width, 2))
 
 
-def plan(bbox: list[float], core_km: float = 3.0) -> list[Image]:
-    """The GetMap requests for a bbox (west, south, east, north), coarsest first."""
+def plan(bbox: list[float], core_km: float = 3.0,
+         focus: tuple[float, float] | None = None) -> list[Image]:
+    """The GetMap requests for a bbox (west, south, east, north), coarsest first.
+
+    The 25 cm core is centred on ``focus`` (the densest built-up area) when given,
+    otherwise on the bbox centre."""
     west, south, east, north = bbox
     if not (east > west and north > south):
         raise ValueError(f"bbox {bbox} is empty")
-    lon0, lat0 = (west + east) / 2, (south + north) / 2
+    lon0, lat0 = focus if focus else ((west + east) / 2, (south + north) / 2)
     mx = M_PER_DEG_LON_EQUATOR * math.cos(math.radians(lat0))
     dx, dy = (east - west) * FAR_MARGIN, (north - south) * FAR_MARGIN
     images = [
@@ -204,7 +208,7 @@ class PnoaOrthoAdapter:
             return result
 
         done: list[tuple[Image, SourceReceipt]] = []
-        images = plan(ctx.bbox, self.core_km)
+        images = plan(ctx.bbox, self.core_km, ctx.focus)
         total = 0
         for i, image in enumerate(images):
             if total >= self.max_bytes:
@@ -234,12 +238,14 @@ class PnoaOrthoAdapter:
             result.skipped.append("no PNOA image could be fetched")
             return result
         core = [im for im, _ in done if im.file.startswith("core_")]
-        result.city_parts["ortho"] = (json.dumps(self._part(done, core), separators=(",", ":")) + "\n").encode()
+        result.city_parts["ortho"] = (json.dumps(self._part(done, core, ctx.focus is not None), separators=(",", ":")) + "\n").encode()
         return result
 
-    def _part(self, done: list[tuple[Image, SourceReceipt]], core: list[Image]) -> dict[str, Any]:
+    def _part(self, done: list[tuple[Image, SourceReceipt]], core: list[Image],
+              focused: bool = False) -> dict[str, Any]:
         core_note = (f" The core is {len(core)} images of {core[0].m_per_px:g} m pixels over about "
-                     f"{self.core_km:g} km x {self.core_km:g} km around the bbox centre." if core else "")
+                     f"{self.core_km:g} km x {self.core_km:g} km around "
+                     f"{'the densest built-up area' if focused else 'the bbox centre'}." if core else "")
         return {
             "schema": 1,
             "source": f"IGN Spain (Instituto Geografico Nacional), WMS {URL}, layer {LAYER}",
