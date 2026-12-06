@@ -40,10 +40,11 @@ Rules:
 
 Usage: python3 -I scripts/build_plan.py [--sample N]
 Outputs: plan/districts.geojson, plan/freed_land.geojson, plan/moves.json,
-plan/plan_meta.json (with --sample N only the first N districts are written).
+plan/plan_meta.json, plan/cells.csv (with --sample N only the first N districts are written).
 """
 from __future__ import annotations
 
+import csv
 import json
 import math
 import sys
@@ -488,6 +489,42 @@ def main(argv) -> int:
         "max_district_density_per_ha": max(f["properties"]["density_per_ha"] for f in features),
     }
     (PLAN / "plan_meta.json").write_text(json.dumps(meta, indent=1))
+
+    # One row per grid cell inside the boundary, for any later use (twin,
+    # film, network, systems): today, zones, land cover and the plan.
+    district_of = {i: f"D-{b[0]:02d}-{b[1]:02d}" for b, cs in blocks.items() for i in cs}
+    receive_set = set(receive)
+    with open(PLAN / "cells.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["x", "y", "lon", "lat", "area_ha", "inside_share", "population_today",
+                    "built_m2_today"] + [h.split(":")[0] for h in counted]
+                   + ["builtup_share", "green_share", "role", "moved_in", "residents_plan",
+                      "district", "freed"])
+        for i in range(n_cells):
+            if not inside[i]:
+                continue
+            y, x = divmod(i, width)
+            if zone[i] > 0:
+                role = "move_zone" if num(pop[i]) > 0 else "zone"
+            elif edge[i]:
+                role = "move_edge" if num(pop[i]) > 0 else "edge"
+            elif i in stay:
+                role = "stay_receive" if moved_in.get(i, 0) > 0 else "stay"
+            elif moved_in.get(i, 0) > 0:
+                role = "receive"
+            elif i in receive_set:
+                role = "eligible_unused"
+            else:
+                role = "other"
+            w.writerow([x, y, round(west + (x + 0.5) * px, 6), round(north - (y + 0.5) * px, 6),
+                        round(area_ha(i), 4),
+                        "" if shares[i] is None else round(shares[i], 2),
+                        round(num(pop[i]), 3), round(num(built[i]), 1)]
+                       + [1 if num(ba[A[h]][i]) > 0 else 0 for h in counted]
+                       + [round(num(builtup[i]), 2), round(green[i], 2), role,
+                          round(moved_in.get(i, 0.0), 3), round(cell_res.get(i, 0.0), 3),
+                          district_of.get(i, ""),
+                          1 if zone[i] > 0 and (num(pop[i]) > 0 or num(built[i]) > 0) else 0])
     print(json.dumps(meta, indent=1))
     return 0
 
