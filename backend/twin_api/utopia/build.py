@@ -424,7 +424,15 @@ def build_utopia(source, project_id: str) -> dict[str, Any]:
 
     scores = {"livability": score(livability), "resilience": score(resilience)}
     receipts = sorted(inputs.receipts | base_receipts)
-    city_box = _boundary_bbox(boundary)
+    # The view of the whole city frames where people live: a boundary can hold far islands (San Francisco).
+    homes = [grid.center(int(i)) for i in np.flatnonzero(inside & (pop > 0))]
+    if homes:
+        lons, lats = np.array([h[0] for h in homes]), np.array([h[1] for h in homes])
+        lo_lon, hi_lon = np.percentile(lons, [0.5, 99.5])
+        lo_lat, hi_lat = np.percentile(lats, [0.5, 99.5])
+        city_box = _bbox([(float(lo_lon), float(lo_lat)), (float(hi_lon), float(hi_lat))], 300.0)
+    else:
+        city_box = _boundary_bbox(boundary)
     area_ha = lambda cells_: round(sum(grid.cell_area(i) for i in cells_) / 10_000, 1)  # noqa: E731
     outputs = {
         "residents_today": round(float(pop_in.sum())), "residents_utopia": round(float(after_in.sum())),
