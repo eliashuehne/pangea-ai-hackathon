@@ -1,10 +1,10 @@
 import { TilesPlugin, TilesRenderer, TilesRendererContext } from "3d-tiles-renderer/r3f";
 import { CesiumIonAuthPlugin, GLTFExtensionsPlugin, ReorientationPlugin, TileCompressionPlugin, TilesFadePlugin } from "3d-tiles-renderer/plugins";
-import { useContext, useEffect, useMemo } from "react";
+import { useContext, useEffect, useMemo, type ReactNode } from "react";
 import * as THREE from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import type { CityMeta } from "../api";
-import { lonLatToWorld } from "../frame";
+import { tilesFrame } from "./terrain";
 
 // Google Photorealistic 3D Tiles, streamed through Cesium ion (asset 2275207) with the token in
 // web/.env (VITE_CESIUM_ION_TOKEN). The tiles are streamed per session and never stored: the Map Tiles
@@ -26,16 +26,12 @@ const draco = new DRACOLoader().setDecoderPath("https://www.gstatic.com/draco/ve
 /**
  * Photorealistic city mesh. It is re-oriented at the centre of the city extent (so the curvature of
  * the globe stays smallest where the camera flies) and moved to that point in the twin's frame.
+ * The tiles come in true metres; the twin's frame counts fewer metres per degree, so the group is
+ * scaled by 0.9986 east and 0.9959 north to keep the tiles on the hazard cells (see tilesFrame).
+ * `shift` raises or lowers the tiles; `children` are mounted inside the tiles renderer.
  */
-export function GoogleTiles({ meta, visible, onCredits }: { meta: CityMeta; visible: boolean; onCredits: (c: Credit[]) => void }) {
-  const anchor = useMemo(() => {
-    const o = meta.frame.origin;
-    const [x0, y0, x1, y1] = meta.extent;
-    const lon = o.lon + (x0 + x1) / 2 / o.m_per_deg_lon;
-    const lat = o.lat + (y0 + y1) / 2 / o.m_per_deg_lat;
-    const [x, z] = lonLatToWorld(meta, lon, lat);
-    return { lon, lat, x, z };
-  }, [meta]);
+export function GoogleTiles({ meta, visible, onCredits, shift = 0, children }: { meta: CityMeta; visible: boolean; onCredits: (c: Credit[]) => void; shift?: number; children?: ReactNode }) {
+  const anchor = useMemo(() => tilesFrame(meta), [meta]);
 
   const ion = useMemo(() => ({ apiToken: ionToken, assetId: GOOGLE_TILES_ASSET, autoRefreshToken: true }), []);
   const orient = useMemo(
@@ -47,7 +43,7 @@ export function GoogleTiles({ meta, visible, onCredits }: { meta: CityMeta; visi
   if (!ionToken) return null;
   return (
     // The plugin puts X west and Z north; the twin has X east and Z south, so turn half a circle about Y.
-    <group position={[anchor.x, 0, anchor.z]} rotation-y={Math.PI} visible={visible}>
+    <group position={[anchor.x, shift, anchor.z]} rotation-y={Math.PI} scale={[anchor.sx, 1, anchor.sz]} visible={visible}>
       <TilesRenderer key={`${ionToken}-${anchor.lon}-${anchor.lat}`} enabled={visible}>
         <TilesPlugin plugin={CesiumIonAuthPlugin} args={[ion]} />
         <TilesPlugin plugin={GLTFExtensionsPlugin} args={[gltf]} />
@@ -55,6 +51,7 @@ export function GoogleTiles({ meta, visible, onCredits }: { meta: CityMeta; visi
         <TilesPlugin plugin={TilesFadePlugin} />
         <TilesPlugin plugin={ReorientationPlugin} args={[orient]} />
         <CreditsReporter onCredits={onCredits} />
+        {children}
       </TilesRenderer>
     </group>
   );

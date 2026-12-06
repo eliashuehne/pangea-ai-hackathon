@@ -39,6 +39,7 @@ import { Buildings, Roads } from "./scene/CityMeshes";
 import { GoogleCredits, GoogleTiles, ionToken, type Credit } from "./scene/GoogleTiles";
 import { Ground, type Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
+import { realCityOptions, TerrainFlood, TerrainRelief, TilesDrape, TilesReady, useE1, type RealCityOptions, type RealCityState } from "./scene/RealCity";
 import { Trees } from "./scene/Trees";
 import { Flood, HazardOverlay, Sea } from "./scene/Water";
 
@@ -249,6 +250,42 @@ function placeGoal(meta: CityMeta, p: Place, id: number) {
   return { pos, target, id };
 }
 
+/**
+ * The real city inside the Canvas: photoreal tiles (or a relief without a token) with the worst
+ * cases and the plan on real terrain. `active` false keeps everything hidden and the tiles idle.
+ */
+function RealCity({ meta, grids, freed, districts, options, active, state, onCredits, onReady }: {
+  meta: CityMeta;
+  grids: Record<string, Grid>;
+  freed?: FeatureCollection;
+  districts?: FeatureCollection;
+  options: RealCityOptions;
+  active: boolean;
+  state: RealCityState;
+  onCredits: (c: Credit[]) => void;
+  onReady: (ready: boolean) => void;
+}) {
+  const shown: RealCityState = active ? state : { river: false, coast: false, fire: false, plan: false };
+  const uniforms = useE1(meta, grids, freed, districts, shown);
+  const surface = options.relief ? "flat" : "tiles";
+  return (
+    <>
+      {options.relief ? null : (
+        <GoogleTiles meta={meta} visible={active} onCredits={onCredits} shift={options.shift}>
+          <TilesDrape uniforms={uniforms} />
+          <TilesReady onReady={onReady} />
+        </GoogleTiles>
+      )}
+      <group scale-y={options.relief ? options.exaggeration : 1} visible={active}>
+        {options.relief ? <TerrainRelief meta={meta} elevation={grids.elevation} uniforms={uniforms} surface={surface} /> : null}
+        {options.riverSurface ? (
+          <TerrainFlood meta={meta} depth={grids.flood_river} elevation={grids.elevation} uniforms={uniforms} visible={shown.river} surface={surface} shift={options.relief ? 0 : options.shift} />
+        ) : null}
+      </group>
+    </>
+  );
+}
+
 function formatValue(n: NumberEntry) {
   if (typeof n.value === "number") return `${n.value.toLocaleString("en-US")} ${n.unit}`;
   return `${n.value ?? "?"} ${n.unit}`;
@@ -258,9 +295,16 @@ function formatValue(n: NumberEntry) {
 export function Twin({ project }: { project: string }) {
   const { data, error: dataError } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
-  const [scenario, setScenario] = useState<"today" | "proposal">("today");
-  const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: false, flood_coast: false, wildfire: false });
-  const [time, setTime] = useState<TimeOfDay>("golden");
+  // ?time=day|golden|night  ?scenario=proposal  ?on=flood_river,flood_coast,wildfire  ?place=<index>  ?ui=0
+  const query = useMemo(() => new URLSearchParams(window.location.search), []);
+  const on = useMemo(() => new Set((query.get("on") ?? "").split(",")), [query]);
+  const [scenario, setScenario] = useState<"today" | "proposal">(query.get("scenario") === "proposal" ? "proposal" : "today");
+  const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: on.has("flood_river"), flood_coast: on.has("flood_coast"), wildfire: on.has("wildfire") });
+  const [time, setTime] = useState<TimeOfDay>(() => {
+    const t = query.get("time");
+    return t === "day" || t === "night" || t === "golden" ? t : "golden";
+  });
+  const showUi = query.get("ui") !== "0";
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
   const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
@@ -268,7 +312,12 @@ export function Twin({ project }: { project: string }) {
   // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
   // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.
   const [photoreal, setPhotoreal] = useState(!!ionToken);
-  const generated = !photoreal || scenario === "proposal" || Object.values(hazards).some(Boolean);
+  // Real city: the worst cases and the plan stay on the photoreal tiles (scene/RealCity). ?real=0
+  // restores the switch to the generated city; ?terrain=relief shows a relief in place of the tiles.
+  const real = useMemo(() => realCityOptions(query), [query]);
+  const busy = scenario === "proposal" || Object.values(hazards).some(Boolean);
+  const generated = real.relief ? false : !photoreal || (busy && !real.hazardsOnTiles);
+  const [tilesReady, setTilesReady] = useState(false);
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
@@ -280,7 +329,10 @@ export function Twin({ project }: { project: string }) {
     [data.numbers, project],
   );
   const places = useMemo(() => (data.meta ? placesFor(data.meta) : []), [data.meta]);
-  const start = useMemo(() => (data.meta ? placeGoal(data.meta, places[0], 0) : null), [data.meta, places]);
+  const start = useMemo(
+    () => (data.meta ? placeGoal(data.meta, places[Math.min(places.length - 1, Math.max(0, Number(query.get("place")) || 0))], 0) : null),
+    [data.meta, places, query],
+  );
   const error = dataError ?? meshError;
 
   const loading = [
@@ -291,6 +343,21 @@ export function Twin({ project }: { project: string }) {
   ].filter(([, v]) => !v).map(([k]) => k as string);
 
   const receipts = data.meta ? [...new Set(Object.values(data.meta.parts).flatMap((p) => p.receipt_ids))] : [];
+
+  // <body data-ready="1"> once every part is built, the photoreal tiles in view are loaded and a
+  // few frames are drawn. Recorders wait for it.
+  const ready = !loading.length && !error && !!start && (generated || real.relief || tilesReady);
+  useEffect(() => {
+    if (!ready) return;
+    let n = 0;
+    let id = 0;
+    const tick = () => {
+      if (++n >= 20) document.body.dataset.ready = "1";
+      else id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [ready]);
 
   return (
     <div className="twin text-foreground bg-background fixed inset-0 overflow-hidden">
@@ -313,12 +380,26 @@ export function Twin({ project }: { project: string }) {
               <>
                 {generated ? <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
                 {generated ? <Sea water={data.grids.water} /> : null}
-                <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
-                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
-                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
+                <Flood grid={data.grids.flood_river} visible={hazards.flood_river && generated} color="#8a7650" />
+                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast && generated} color="#2f5560" />
+                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire && generated} color="#ff5a1f" />
               </>
             ) : null}
-            {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
+            {data.meta && data.grids?.elevation ? (
+              <RealCity
+                meta={data.meta}
+                grids={data.grids}
+                freed={data.freed}
+                districts={data.districts}
+                options={real}
+                active={!generated}
+                state={{ river: hazards.flood_river, coast: hazards.flood_coast, fire: hazards.wildfire, plan: scenario === "proposal" }}
+                onCredits={setCredits}
+                onReady={setTilesReady}
+              />
+            ) : data.meta ? (
+              <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} />
+            ) : null}
             {meshes.roads && generated && !photoGround ? <Roads meshes={meshes.roads.meshes} /> : null}
             {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
             {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
@@ -328,7 +409,7 @@ export function Twin({ project }: { project: string }) {
                 <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
               </>
             ) : null}
-            {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+            {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal" && generated} /> : null}
             <EffectComposer multisampling={0} enableNormalPass={false}>
               <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
               <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
@@ -340,7 +421,7 @@ export function Twin({ project }: { project: string }) {
         </Canvas>
       ) : null}
 
-      <header className="pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3">
+      <header className={`pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3 ${showUi ? "" : "hidden"}`}>
         <Card className="pointer-events-auto mr-auto flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md">
           <Button asChild variant="ghost" size="icon-sm" aria-label="Back to project">
             <Link to={`/projects/${encodeURIComponent(project)}`}>
@@ -375,7 +456,7 @@ export function Twin({ project }: { project: string }) {
         </ToggleGroup>
       </header>
 
-      <Card className="absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md">
+      <Card className={`absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md ${showUi ? "" : "hidden"}`}>
         <section className="grid gap-2">
           <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Worst cases</h2>
           {HAZARDS.map((h) => (
@@ -431,9 +512,9 @@ export function Twin({ project }: { project: string }) {
         </section>
       </Card>
 
-      {!generated ? <GoogleCredits credits={credits} /> : null}
+      {!generated && !real.relief ? <GoogleCredits credits={credits} /> : null}
 
-      <footer className="pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
+      <footer className={`pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)] ${showUi ? "" : "hidden"}`}>
         <span>Data: PangeAI toolkit exports, receipts</span>
         {receipts.map((r) => (
           <Badge key={r} variant="outline" className="border-white/15 bg-black/40 font-mono text-[10px] text-white/90">{r}</Badge>
