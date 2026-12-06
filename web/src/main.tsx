@@ -6,6 +6,6 @@ import "./twin/twin.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Twin />
+    <Twin project="valencia" />
   </StrictMode>,
 );

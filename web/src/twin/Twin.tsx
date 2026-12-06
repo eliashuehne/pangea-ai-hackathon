@@ -28,8 +28,6 @@ import { Proposal } from "./scene/Proposal";
 import { Trees } from "./scene/Trees";
 import { Flood, HazardOverlay, Sea } from "./scene/Water";
 
-const PROJECT = "valencia";
-
 type HazardKey = "flood_river" | "flood_coast" | "wildfire";
 
 const HAZARDS: { key: HazardKey; label: string; detail: string; numbers: string[] }[] = [
@@ -37,29 +35,52 @@ const HAZARDS: { key: HazardKey; label: string; detail: string; numbers: string[
     key: "flood_river",
     label: "River flood",
     detail: "1-in-500-year, water depth from the flood_river grid",
-    numbers: ["valencia.today.flood_river.residents_in_zone", "valencia.plan.flood_river.residents_in_zone"],
+    numbers: ["today.flood_river.residents_in_zone", "plan.flood_river.residents_in_zone"],
   },
   {
     key: "flood_coast",
     label: "Coastal flood",
     detail: "Sea level of 2100 plus the 1-in-1000-year storm tide",
-    numbers: ["valencia.today.flood_coast.residents_in_zone", "valencia.plan.flood_coast.residents_in_zone", "valencia.limits.flood_coast.level_m"],
+    numbers: ["today.flood_coast.residents_in_zone", "plan.flood_coast.residents_in_zone", "limits.flood_coast.level_m"],
   },
   {
     key: "wildfire",
     label: "Wildfire zone",
     detail: "wildfire:in_zone share of each 20 m cell",
-    numbers: ["valencia.today.wildfire.residents_in_zone", "valencia.plan.wildfire.residents_in_zone"],
+    numbers: ["today.wildfire.residents_in_zone", "plan.wildfire.residents_in_zone"],
   },
 ];
 
-const PLACES: { name: string; lon: number; lat: number; dist: number; height: number }[] = [
+interface Place {
+  name: string;
+  lon: number;
+  lat: number;
+  dist: number;
+  height: number;
+}
+
+// Named viewpoints per project; any project gets "Whole city" from its extent.
+const PLACES_BY_PROJECT: Record<string, Place[]> = {}
+PLACES_BY_PROJECT.valencia = [
   { name: "Old town", lon: -0.3763, lat: 39.4699, dist: 520, height: 300 },
+  { name: "Street level", lon: -0.3764, lat: 39.4697, dist: 45, height: 9 },
   { name: "Turia garden", lon: -0.3556, lat: 39.4598, dist: 900, height: 420 },
   { name: "City of Arts and Sciences", lon: -0.3527, lat: 39.4545, dist: 650, height: 260 },
   { name: "Port and beach", lon: -0.3265, lat: 39.4655, dist: 1400, height: 700 },
-  { name: "Whole city", lon: -0.36, lat: 39.44, dist: 9000, height: 9500 },
 ];
+
+function placesFor(meta: CityMeta): Place[] {
+  const o = meta.frame.origin;
+  const [x0, y0, x1, y1] = meta.extent;
+  const size = Math.max(x1 - x0, y1 - y0);
+  const centre = {
+    lon: o.lon + (x0 + x1) / 2 / o.m_per_deg_lon,
+    lat: o.lat + (y0 + y1) / 2 / o.m_per_deg_lat,
+  };
+  const whole: Place = { name: "Whole city", ...centre, dist: size * 0.45, height: size * 0.45 };
+  const named = PLACES_BY_PROJECT[meta.project];
+  return named ? [...named, whole] : [{ ...whole, name: "City centre", dist: 700, height: 400 }, whole];
+}
 
 interface Meshes {
   buildings?: { tiles: MeshArrays[]; count: number };
@@ -179,7 +200,7 @@ function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target
   );
 }
 
-function placeGoal(meta: CityMeta, p: (typeof PLACES)[number], id: number) {
+function placeGoal(meta: CityMeta, p: Place, id: number) {
   const [x, z] = lonLatToWorld(meta, p.lon, p.lat);
   const target = new THREE.Vector3(x, 0, z);
   const pos = new THREE.Vector3(x - p.dist * 0.55, p.height, z + p.dist * 0.85);
@@ -191,9 +212,10 @@ function formatValue(n: NumberEntry) {
   return `${n.value ?? "?"} ${n.unit}`;
 }
 
-export function Twin() {
-  const { data, error: dataError } = useCityData(PROJECT);
-  const { meshes, error: meshError } = useCityMeshes(PROJECT);
+/** The 3D twin of one project. Loads every layer, number and receipt from the API. */
+export function Twin({ project }: { project: string }) {
+  const { data, error: dataError } = useCityData(project);
+  const { meshes, error: meshError } = useCityMeshes(project);
   const [scenario, setScenario] = useState<"today" | "proposal">("today");
   const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: false, flood_coast: false, wildfire: false });
   const [time, setTime] = useState<TimeOfDay>("golden");
@@ -201,8 +223,13 @@ export function Twin() {
   const [traffic, setTraffic] = useState(true);
   const target = useRef(new THREE.Vector3());
 
-  const byId = useMemo(() => new Map((data.numbers ?? []).map((n) => [n.id, n])), [data.numbers]);
-  const start = useMemo(() => (data.meta ? placeGoal(data.meta, PLACES[0], 0) : null), [data.meta]);
+  // Register ids are "<project>.<rest>"; look numbers up by the rest.
+  const byId = useMemo(
+    () => new Map((data.numbers ?? []).map((n) => [n.id.startsWith(`${project}.`) ? n.id.slice(project.length + 1) : n.id, n])),
+    [data.numbers, project],
+  );
+  const places = useMemo(() => (data.meta ? placesFor(data.meta) : []), [data.meta]);
+  const start = useMemo(() => (data.meta ? placeGoal(data.meta, places[0], 0) : null), [data.meta, places]);
   const error = dataError ?? meshError;
 
   const loading = [
@@ -263,7 +290,7 @@ export function Twin() {
 
       <header className="twin-bar">
         <div className="twin-title">
-          <h1>Valencia twin</h1>
+          <h1>{data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)} twin` : "City twin"}</h1>
           <p>{data.meta ? `${data.meta.parts.buildings.count.toLocaleString("en-US")} buildings, ${data.meta.parts.roads.count.toLocaleString("en-US")} road lines, ${data.meta.parts.trees.count.toLocaleString("en-US")} trees` : "Loading the city"}</p>
         </div>
         <div className="seg" role="group" aria-label="Scenario">
@@ -304,7 +331,7 @@ export function Twin() {
         ))}
         <h2>Fly to</h2>
         <div className="places">
-          {PLACES.map((p, i) => (
+          {places.map((p, i) => (
             <button key={p.name} type="button" disabled={!data.meta} onClick={() => data.meta && setGoal(placeGoal(data.meta, p, Date.now() + i))}>
               {p.name}
             </button>

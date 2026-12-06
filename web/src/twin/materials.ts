@@ -62,7 +62,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         // Plinth and soft contact shadow at street level.
         float plinth = wall * (1.0 - smoothstep(0.0, 0.9, vExtra.y));
         float contact = mix(0.62, 1.0, smoothstep(0.0, 5.0, vExtra.y + vRoof * 10.0));
-        vec2 winId = floor(cell) + vec2(vExtra.w * 97.0);
+        vec2 winId = floor(cell) + vec2(floor(vExtra.w * 97.0 + 0.5), 0.0);
         float rnd = h21(winId);
         vec3 glassCol = mix(vec3(0.05, 0.07, 0.09), vec3(0.16, 0.2, 0.24), rnd);
         diffuseColor.rgb *= contact;
@@ -91,7 +91,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         `#include <emissivemap_fragment>
         vec3 warm = mix(vec3(1.0, 0.72, 0.38), vec3(1.0, 0.88, 0.7), h21(winId + 4.7));
         totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
-        totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * uNight * 1.2 * step(6.0, vExtra.z);`,
+        totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z);`,
       );
   };
   material.customProgramCacheKey = () => "building-v1";
@@ -110,6 +110,7 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
   });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = shared.uTime;
+    shader.uniforms.uNight = shared.uNight;
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>\nattribute vec4 extra;\nvarying vec4 vExtra;`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>\nvExtra = extra;`);
@@ -117,6 +118,7 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
       .replace(
         "#include <common>",
         `#include <common>
+        uniform float uNight;
         varying vec4 vExtra;
         float n21(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }`,
       )
@@ -143,9 +145,16 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
         roughnessFactor = mix(roughnessFactor, 0.1, isWater);`,
+      )
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+        // Street lamps at night: warm pools every 25 m along each road.
+        float pool = pow(max(0.0, 1.0 - abs(fract(vExtra.x / 25.0) - 0.5) * 2.6), 2.0);
+        totalEmissiveRadiance += vec3(1.0, 0.62, 0.3) * uNight * (0.015 + 0.09 * pool) * (1.0 - isWater);`,
       );
   };
-  material.customProgramCacheKey = () => "road-v1";
+  material.customProgramCacheKey = () => "road-v2";
   return material;
 }
 

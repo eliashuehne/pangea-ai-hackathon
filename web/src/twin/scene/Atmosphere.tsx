@@ -21,7 +21,7 @@ interface Preset {
 export const PRESETS: Record<TimeOfDay, Preset> = {
   day: { elevation: 48, azimuth: 140, sun: "#fff1dc", sunIntensity: 2.7, ambient: 0.14, fog: "#b9cad6", fogDensity: 0.00005, night: 0, envIntensity: 0.22 },
   golden: { elevation: 11, azimuth: 245, sun: "#ffad5c", sunIntensity: 4.6, ambient: 0.2, fog: "#d9b08a", fogDensity: 0.00007, night: 0.25, envIntensity: 0.3 },
-  night: { elevation: 35, azimuth: 120, sun: "#8fa6ff", sunIntensity: 0.18, ambient: 0.05, fog: "#070b14", fogDensity: 0.00008, night: 1, envIntensity: 0.04 },
+  night: { elevation: 35, azimuth: 120, sun: "#8fa6ff", sunIntensity: 0.3, ambient: 0.12, fog: "#070b14", fogDensity: 0.00008, night: 1, envIntensity: 0.04 },
 };
 
 function sunVector(p: Preset): THREE.Vector3 {
