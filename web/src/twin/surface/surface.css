@@ -142,7 +142,7 @@
 .o2-time { font: var(--o2-t-label); color: var(--o2-ink-2); font-variant-numeric: tabular-nums; }
 
 /* the menu behind the three dots: the other layers */
-.o2-menu { position: absolute; z-index: 3; width: 320px; max-height: calc(100% - 120px); overflow: auto; padding: 6px; border-radius: var(--o2-radius); background: var(--o2-surface-strong); }
+.o2-menu { position: absolute; bottom: var(--o2-menu-bottom); z-index: 3; width: min(320px, calc(100% - 24px)); max-height: calc(100% - var(--o2-menu-bottom) - 12px); overflow: auto; padding: 6px; border-radius: var(--o2-radius); background: var(--o2-surface-strong); }
 .o2-menu-title { padding: 6px 10px 4px; font: var(--o2-t-small); color: var(--o2-ink-3); }
 .o2-menu-sep { height: 1px; margin: 6px 4px; background: var(--o2-hairline); }
 .o2-menu-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px 8px 6px; border-radius: var(--o2-radius-s); font: var(--o2-t-label); color: var(--o2-ink); }
@@ -207,6 +207,17 @@ a.o2-menu-row { text-decoration: none; }
   .o2-chips .o2-chip > span:not(.o2-play):not(.o2-dot) { display: none; }
   .o2-chips .o2-chip { padding: 0 12px; }
 }
+/* Keep the same bar when its control groups need another row. */
+.o2-bar.is-wrapped {
+  width: max-content;
+  max-width: calc(100% - var(--o2-side-bottom, 0px) - 24px);
+  flex-wrap: wrap;
+  justify-content: center;
+  border-radius: var(--o2-radius-l);
+}
+.o2-bar.is-wrapped .o2-chips { flex-wrap: wrap; justify-content: center; }
+.o2-bar.is-wrapped .o2-sep,
+.o2-bar.is-wrapped .o2-option.on span { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .o2 * { transition: none !important; animation: none !important; }
 }
