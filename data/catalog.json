@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 220,
+  "lines": 245,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 32,
-   "read_sites": 84,
-   "save_shapes": 21,
+   "read_sites": 103,
+   "save_shapes": 27,
    "find_scenes": 8
   },
   "status": {
-   "finished": 186,
+   "finished": 211,
    "error": 6,
    "call_again": 28
   },
@@ -284,6 +284,26 @@
    ],
    "append_to": null
   },
+  "2a957a124d1788cc": {
+   "save_shapes_call": "52fe2b570d7e7e96",
+   "feature_count": 50,
+   "first_ids": [
+    "X1:line",
+    "X1:deep",
+    "X2:line"
+   ],
+   "append_to": null
+  },
+  "f8235fa7c09c3c97": {
+   "save_shapes_call": "58f9f5dbcd935fba",
+   "feature_count": 70,
+   "first_ids": [
+    "E00151:line",
+    "E00264:line",
+    "E00563:line"
+   ],
+   "append_to": "2a957a124d1788cc"
+  },
   "5e8250ce279966c0": {
    "save_shapes_call": "1beebc6858c429d9",
    "feature_count": 50,
@@ -354,6 +374,14 @@
    ],
    "append_to": "4578f0b57b028347"
   },
+  "214d71ea28287dd5": {
+   "save_shapes_call": "01cb89345f508a3f",
+   "feature_count": 1,
+   "first_ids": [
+    "PARK:area"
+   ],
+   "append_to": null
+  },
   "0b810ec022e39d7e": {
    "save_shapes_call": "531fcbab7177b32a",
    "feature_count": 10,
@@ -423,6 +451,26 @@
     "D-07-13"
    ],
    "append_to": "e8a233fa334e57c5"
+  },
+  "f91e503114bcd142": {
+   "save_shapes_call": "333d53b44b6b92b4",
+   "feature_count": 31,
+   "first_ids": [
+    "X8:line",
+    "X8:deep",
+    "X9:line"
+   ],
+   "append_to": null
+  },
+  "038de31b810d38be": {
+   "save_shapes_call": "0aa9a3a96ee7decc",
+   "feature_count": 21,
+   "first_ids": [
+    "X-rail-1f21467f",
+    "X-rail-e3389fb1",
+    "X-rail-23fb8e32"
+   ],
+   "append_to": null
   },
   "174a401dd0d90cc0": {
    "save_shapes_call": "2250eb95401e5127",
@@ -1083,8 +1131,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2541664,
-   "sha256": "2d7a5190d7695bb27c7f3d81bc3cae13d7dc3c2c92e8fe101bc9ee08cc2cfdcc",
+   "bytes": 2975047,
+   "sha256": "eb0697b48d04ec59d2665ec12ffb65e12903b58429c869b0079299ea94cdca1c",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1094,7 +1142,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 220
+    "lines": 245
    }
   },
   {
@@ -1433,8 +1481,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 2993,
-   "sha256": "ef942a1b9ce6073b2a1f8dab32f9ebb273afcc01228bec819bb3bc509b122e24",
+   "bytes": 4673,
+   "sha256": "2152524ca38ca7280dd57a55bb0a77c9be8414999bf9c2324d2b1a97548b2efa",
    "format": "json",
    "in_git": true,
    "category": "backend",
@@ -1539,8 +1587,8 @@
   },
   {
    "path": "data/numbers.d/energy.json",
-   "bytes": 55257,
-   "sha256": "b88ecb5b840134144cbf881f6f7957a8a7b3dd4394203432953911cfaf47319a",
+   "bytes": 56470,
+   "sha256": "dfb4d4fe45b41c3a523818320228322134b3a4e9c056fb89bd624c9688e99792",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1554,8 +1602,8 @@
   },
   {
    "path": "data/numbers.d/features.json",
-   "bytes": 30740,
-   "sha256": "7f1fc9541ca31bb119034077a347bd76d9626c087c42467a9c5c60549ac13c18",
+   "bytes": 35636,
+   "sha256": "ad7415b2a1ad2df8a953e3f496ad144102518096cae19af2919d838082184bf0",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1606,9 +1654,39 @@
    }
   },
   {
+   "path": "data/numbers.d/growth.json",
+   "bytes": 41422,
+   "sha256": "4d2aa1f99f959e06e12ec4ac70b99742eb54dc06d650555f620bb6410b4b4f56",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/limits.json",
    "bytes": 8600,
    "sha256": "83e35a87d67749dca309825421670f04f3b2ad3fde7683a500b55a5db16524a8",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/network.json",
+   "bytes": 93094,
+   "sha256": "a08637c0c48c69f210f82707a31a1666d82ffdf70734d5b84fe48e55a1659c27",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1701,8 +1779,8 @@
   },
   {
    "path": "data/numbers.d/shelters.json",
-   "bytes": 1132568,
-   "sha256": "f00f1becb09a42c0d013bf7808f84abe55115f95703cc8f4d7b77cc989b407ba",
+   "bytes": 1194472,
+   "sha256": "639e25e36fcd7209a0aaf40a7001265e92e6513de1bc3a4c0806e714562cbb36",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1761,8 +1839,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 2054131,
-   "sha256": "d17a1dbbd919175e3ac6e6319b80c5c43b6f9937be224130e3460a8bb39ff47a",
+   "bytes": 2311500,
+   "sha256": "eb2cdadf4d26c210358d5443db7f067a543141a46265c511c86a0e662762df17",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3633,8 +3711,8 @@
   },
   {
    "path": "systems/config.json",
-   "bytes": 18189,
-   "sha256": "b953e7969cc7158026702d5cb3ac54452e7163526268ebe47e46d1db7ca308cc",
+   "bytes": 18746,
+   "sha256": "f1342b1052a3166329de4a2f14233ecf01e35241fd087d36837d309d15ac18c7",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -3655,8 +3733,8 @@
   },
   {
    "path": "systems/cool_refuges.geojson",
-   "bytes": 235881,
-   "sha256": "671fafdce945983e597a2dee01c91cc7e09df4f172d2b0ce545cd1dc9869bb6a",
+   "bytes": 236219,
+   "sha256": "24d0b96ad20fe675f6e501a2dc622f923c1ed5476f956c0493c8aafeb8fcb2e1",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -3850,8 +3928,8 @@
   },
   {
    "path": "systems/energy.geojson",
-   "bytes": 924921,
-   "sha256": "c7e687f61aa1595ed7338b037f9edf3a404a7c7c7c34efd5a6d97996d83cdd1f",
+   "bytes": 925240,
+   "sha256": "28bc2bf3c148717db26c44fbbc53e55e154bca7b70fd8b60f230f1739828e58a",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -3929,8 +4007,8 @@
   },
   {
    "path": "systems/energy_meta.json",
-   "bytes": 9670,
-   "sha256": "d99dca6bec00d4d7bd07b03def57ae73921866378672bf9969e088e8619d1c18",
+   "bytes": 10311,
+   "sha256": "48ece530ade82533f1c7da1d6b422fefd7b37eb43ade9ad86301c1eed186dba0",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -3951,6 +4029,7 @@
      "districts",
      "load_profile",
      "register",
+     "wind_decision",
      "limits",
      "sources"
     ]
@@ -4117,8 +4196,8 @@
   },
   {
    "path": "systems/shelter_receipts.json",
-   "bytes": 127971,
-   "sha256": "9adc12446e802bf197653563bc00df7b6ae2cf8200759f1330c8db88bae172ed",
+   "bytes": 146879,
+   "sha256": "77becf776d1f8179f96196e7e47845fb29391058206264270b7f240e6848517a",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4133,8 +4212,8 @@
   },
   {
    "path": "systems/shelter_receipts_pending.json",
-   "bytes": 34508,
-   "sha256": "cec8d64b9bbd1622d0da8be5fca1e1d132394fd28b53641af6f2cba67c10ff74",
+   "bytes": 5110,
+   "sha256": "8f05d5ab9992779668d0ba82f3b1ebb90a7785e205d4a6f3439d69a66ef51246",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4178,8 +4257,8 @@
   },
   {
    "path": "systems/shelters.geojson",
-   "bytes": 686413,
-   "sha256": "504febee2ea0c663242f9e1a44c8eb17cde77643eac1f14ab5014417c59ef79b",
+   "bytes": 787599,
+   "sha256": "e4533d63340d1ec883e2102d774cefe8715c0a5e6b3598fccb89ff8e2cc02122",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -4206,6 +4285,7 @@
      "id",
      "kind",
      "liquefaction_data",
+     "name",
      "need_covered_by_building",
      "need_covered_nearby",
      "numbers",
@@ -4221,6 +4301,7 @@
      "walk_limit_m",
      "walk_max_m",
      "walk_mean_m",
+     "why",
      "zone_share_grid",
      "zone_share_receipt"
     ]
@@ -4237,8 +4318,8 @@
   },
   {
    "path": "systems/shelters_config.json",
-   "bytes": 3059,
-   "sha256": "8e7c56e6878bb0ce00bfaa6e1b44e9d15d252bc152d2142129af74b626b2c44b",
+   "bytes": 3238,
+   "sha256": "b91e7bbb48dc58159e41d17b7ac481e8402731d45924c0ab4b5013f182bec253",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4271,14 +4352,15 @@
      "park_snap_max_m",
      "sensitivity_limits_m",
      "data_version",
-     "network_note"
+     "network_note",
+     "regional_check_districts"
     ]
    }
   },
   {
    "path": "systems/shelters_meta.json",
-   "bytes": 76821,
-   "sha256": "7ff54626b331a6094dc4811fa2c26fe88453b5c1474976b4a365e810ac64fbf3",
+   "bytes": 77637,
+   "sha256": "0e892c0ac49450339521d2a8bb0dfc750d448f821c25a81ebd5073edc00a48c9",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4304,8 +4386,8 @@
   },
   {
    "path": "systems/sites.geojson",
-   "bytes": 2579873,
-   "sha256": "0afe6e5a34e94b2b6e9fb54df3c523dce1ae3611c425c5cbe9d32a4cb1256f1c",
+   "bytes": 2674876,
+   "sha256": "a38b28c903b356c8c2a4f258b345d6b8bccbe5521c822773d331a321f5783ffb",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -4446,10 +4528,13 @@
  ],
  "checks": {
   "calllog_duplicate_call_ids": [
+   "01cb89345f508a3f",
    "02489ca30b8f9837",
    "02831327866b1b18",
+   "377e448ca05db55d",
    "486ec21dd092dbf9",
    "50389e0d4a570d75",
+   "55801570df085ec6",
    "909dc0ec972b04b0",
    "9aed114ea5cbf034",
    "9b82c437606a9f12",

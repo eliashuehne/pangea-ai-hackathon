@@ -15,7 +15,7 @@ export function CheckCard({ check, receipts }: { check: CityCheck; receipts: Map
     <Card className="gap-4">
       <CardHeader className="max-sm:has-data-[slot=card-action]:grid-cols-1">
         <CardTitle className="flex items-center gap-2">
-          <ShieldCheck className="size-4 text-sky-400" aria-hidden /> City check
+          <ShieldCheck className="size-4 text-info" aria-hidden /> City check
         </CardTitle>
         <CardDescription>
           check_city counts residents and the residents in each hazard zone
