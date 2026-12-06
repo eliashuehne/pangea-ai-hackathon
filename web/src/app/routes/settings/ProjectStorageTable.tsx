@@ -1,4 +1,4 @@
-import { ChevronRight, ExternalLink, Loader2, RefreshCw, Trash2 } from "lucide-react";
+import { ChevronRight, Loader2, MoreHorizontal, Trash2 } from "lucide-react";
 import { Fragment, useState } from "react";
 import { Link } from "react-router";
 import { toast } from "sonner";
@@ -15,10 +15,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { isBusy, useAdminDeleteProject, useAdminStartImport } from "../../api/hooks";
-import type { ProjectStorage, StorageGroup } from "../../api/types";
+import type { ProjectStorage, ProjectSummary, StorageGroup } from "../../api/types";
 import { StatusBadge } from "../../components/StatusBadge";
 import { formatBytes, formatInt, formatTime } from "../../lib/format";
 
@@ -102,7 +102,7 @@ function Details({ project }: { project: ProjectStorage }) {
   );
 }
 
-function DeleteDialog({ project, onClose }: { project: ProjectStorage | null; onClose: () => void }) {
+function DeleteDialog({ project, onClose }: { project: ProjectSummary | null; onClose: () => void }) {
   const [typed, setTyped] = useState("");
   const remove = useAdminDeleteProject();
   const open = project !== null;
@@ -113,7 +113,7 @@ function DeleteDialog({ project, onClose }: { project: ProjectStorage | null; on
   }
 
   function confirm() {
-    if (!project) return;
+    if (!project || remove.isPending) return;
     remove.mutate(project.id, {
       onSuccess: (result) => {
         const files =
@@ -132,10 +132,8 @@ function DeleteDialog({ project, onClose }: { project: ProjectStorage | null; on
         <DialogHeader>
           <DialogTitle>Delete {project?.name}?</DialogTitle>
           <DialogDescription>
-            This removes the project with its {formatInt(project?.revisions)} revisions, {formatInt(project?.commits)}{" "}
-            history commits, layers, numbers, receipts and 3D city, about {formatBytes(project?.total_bytes)}. Stored
-            files that no other project uses are removed too. It cannot be undone. The PangeAI call log keeps its
-            calls.
+            This permanently removes the project and its revisions, history, layers, receipts and 3D city.
+            Files used by other projects and the PangeAI call log are retained.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-2">
@@ -165,132 +163,95 @@ function DeleteDialog({ project, onClose }: { project: ProjectStorage | null; on
   );
 }
 
-export function ProjectStorageTable({ projects }: { projects: ProjectStorage[] }) {
+export function ProjectStorageTable({
+  projects,
+  storage,
+  canManage,
+}: {
+  projects: ProjectSummary[];
+  storage: ProjectStorage[] | undefined;
+  canManage: boolean;
+}) {
   const [expanded, setExpanded] = useState<string | null>(null);
-  const [deleting, setDeleting] = useState<ProjectStorage | null>(null);
+  const [actions, setActions] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<ProjectSummary | null>(null);
   const reimport = useAdminStartImport();
-  const largest = [...projects].sort((a, b) => b.total_bytes - a.total_bytes);
 
   return (
     <>
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-8" />
             <TableHead>Project</TableHead>
             <TableHead>Status</TableHead>
-            <TableHead className="text-right">Revisions</TableHead>
-            <TableHead className="min-w-40">Storage</TableHead>
-            <TableHead>Last job</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead>Last import</TableHead>
+            <TableHead>Storage</TableHead>
+            {canManage && <TableHead className="text-right">Actions</TableHead>}
           </TableRow>
         </TableHeader>
         <TableBody>
-          {largest.map((project) => {
+          {projects.map((project) => {
+            const usage = storage?.find((entry) => entry.id === project.id);
             const open = expanded === project.id;
             const busy = isBusy(project.status);
             const canImport = !busy && project.status !== "new" && project.status !== "not_found";
+            const lastJob = project.job?.kind === "import" ? project.job : null;
             return (
               <Fragment key={project.id}>
-                <TableRow data-state={open ? "selected" : undefined}>
+                <TableRow>
                   <TableCell>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="size-7"
-                      aria-expanded={open}
-                      aria-label={open ? `Hide details of ${project.name}` : `Show details of ${project.name}`}
-                      onClick={() => setExpanded(open ? null : project.id)}
-                    >
-                      <ChevronRight className={cn("transition-transform", open && "rotate-90")} />
-                    </Button>
+                    <Link className="font-medium hover:underline" to={`/projects/${encodeURIComponent(project.id)}`}>
+                      {project.name}
+                    </Link>
                   </TableCell>
+                  <TableCell><StatusBadge status={project.status} /></TableCell>
+                  <TableCell className="capitalize">{lastJob?.state ?? "—"}</TableCell>
                   <TableCell>
-                    <div className="font-medium">{project.name}</div>
-                    <div className="text-muted-foreground font-mono text-xs">{project.id}</div>
+                    {usage ? (
+                      <div className="grid gap-1">
+                        <Button variant="ghost" size="sm" className="w-fit px-1" aria-expanded={open}
+                          aria-label={`${project.name} storage details, ${formatBytes(usage.total_bytes)}`}
+                          onClick={() => setExpanded(open ? null : project.id)}>
+                          <ChevronRight className={cn(open && "rotate-90")} /> {formatBytes(usage.total_bytes)}
+                        </Button>
+                        <SizeBar project={usage} />
+                      </div>
+                    ) : "—"}
                   </TableCell>
-                  <TableCell>
-                    <StatusBadge status={project.status} />
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {formatInt(project.revisions)}
-                    <div className="text-muted-foreground text-xs">{formatInt(project.commits)} commits</div>
-                  </TableCell>
-                  <TableCell>
-                    <div className="grid gap-1.5">
-                      <span className="font-mono text-sm tabular-nums">{formatBytes(project.total_bytes)}</span>
-                      <SizeBar project={project} />
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-xs">
-                    {project.last_job ? (
-                      <>
-                        <div className="first-letter:uppercase">
-                          {project.last_job.kind} {project.last_job.state}
-                        </div>
-                        <div className="text-muted-foreground">{formatTime(project.last_job.updated_at)}</div>
-                      </>
-                    ) : (
-                      <span className="text-muted-foreground">none</span>
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex justify-end gap-1">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button asChild variant="ghost" size="icon" className="size-8">
-                            <Link to={`/projects/${encodeURIComponent(project.id)}`} aria-label={`Open ${project.name}`}>
-                              <ExternalLink />
-                            </Link>
+                  {canManage && (
+                    <TableCell className="text-right">
+                      <Popover open={actions === project.id} onOpenChange={(next) => setActions(next ? project.id : null)}>
+                        <PopoverTrigger asChild>
+                          <Button variant="ghost" size="icon" aria-label={`Actions for ${project.name}`}>
+                            <MoreHorizontal />
                           </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>Open in the viewer</TooltipContent>
-                      </Tooltip>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="size-8"
-                            disabled={!canImport || reimport.isPending}
-                            aria-label={`Import ${project.name} again`}
-                            onClick={() =>
+                        </PopoverTrigger>
+                        <PopoverContent align="end" className="grid w-44 gap-1 p-1">
+                          <Button variant="ghost" className="justify-start" disabled={!canImport || reimport.isPending}
+                            onClick={() => {
+                              setActions(null);
                               reimport.mutate(project.id, {
                                 onSuccess: () => toast.success(`Import of ${project.name} started`),
-                              })
-                            }
-                          >
-                            <RefreshCw className={cn(project.status === "importing" && "animate-spin")} />
+                              });
+                            }}>
+                            Re-import
                           </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>Import again into a new revision (makes PangeAI calls)</TooltipContent>
-                      </Tooltip>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="text-destructive hover:text-destructive size-8"
-                            disabled={busy}
-                            aria-label={`Delete ${project.name}`}
-                            onClick={() => setDeleting(project)}
-                          >
-                            <Trash2 />
+                          <Button variant="ghost" className="text-destructive justify-start" disabled={busy}
+                            onClick={() => { setActions(null); setDeleting(project); }}>
+                            Delete project
                           </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>{busy ? "Wait until the job is done" : "Delete project"}</TooltipContent>
-                      </Tooltip>
-                    </div>
-                  </TableCell>
+                        </PopoverContent>
+                      </Popover>
+                    </TableCell>
+                  )}
                 </TableRow>
-                {open ? (
-                  <TableRow className="hover:bg-transparent">
-                    <TableCell />
-                    <TableCell colSpan={6} className="whitespace-normal">
-                      <Details project={project} />
+                {open && usage && (
+                  <TableRow>
+                    <TableCell colSpan={canManage ? 5 : 4} className="whitespace-normal">
+                      <Details project={usage} />
                     </TableCell>
                   </TableRow>
-                ) : null}
+                )}
               </Fragment>
             );
           })}
