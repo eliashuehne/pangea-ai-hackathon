@@ -14,7 +14,8 @@
 //
 // ?systems=<folder> reads the site files from another folder, ?finds=<file> another finds file.
 
-import { PALETTE, rgb, mix, smooth, clamp01 } from '../core/style.js';
+import { PALETTE, rgb, mix, smooth, clamp01, E1 } from '../core/style.js';
+import * as e1 from './e1/restyle.js'; // the look E1, used when E1 is on
 
 // ---- display assumptions, named in the legend
 const TREE_SPACING_M = 12; // one drawn tree per 12 m of a tree row
@@ -651,7 +652,7 @@ export default {
       out.push(new deck.LineLayer({ id: 'systems-finds-pin', data: pins, getSourcePosition: (d) => d.from, getTargetPosition: (d) => [d.to[0], d.to[1], d.to[2] * rise], getColor: (d) => d.color, getWidth: 1.5, widthMinPixels: 1, opacity: qf, updateTriggers: { getTargetPosition: Math.round(rise * 20) } }));
       out.push(new deck.TextLayer({ id: 'systems-finds-label', data: pins, getPosition: (d) => [d.to[0], d.to[1], d.to[2] * rise], getText: (d) => d.label, getColor: (d) => d.color, getSize: (d) => (d.p.jury ? 14 : 11), sizeUnits: 'pixels', getTextAnchor: 'start', getAlignmentBaseline: 'bottom', getPixelOffset: [4, -2], fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif', fontWeight: 600, outlineWidth: 2, outlineColor: [6, 8, 12, 230], fontSettings: { sdf: true }, billboard: true, opacity: qf, pickable: true, updateTriggers: { getPosition: Math.round(rise * 20) } }));
     }
-    return out;
+    return E1 ? e1.systems(this, state, ctx, out) : out;
   },
 
   onClick(info, ctx) {
