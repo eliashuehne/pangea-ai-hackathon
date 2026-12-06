@@ -191,8 +191,8 @@
    "text": "Residents today on 100 m cells inside the boundary where the liquefaction map has no value.",
    "source": {
     "kind": "script",
-    "script": "scripts/limits_stats.py",
-    "command": "python3 -I scripts/limits_stats.py",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
     ],
@@ -214,8 +214,8 @@
    "text": "Highest peak ground acceleration of the toolkit's earthquake layer (quake_pga) on cells with population inside the boundary.",
    "source": {
     "kind": "script",
-    "script": "scripts/limits_stats.py",
-    "command": "python3 -I scripts/limits_stats.py",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
     ],
@@ -237,8 +237,8 @@
    "text": "Peak ground acceleration from which list_layers counts a liquefaction zone.",
    "source": {
     "kind": "script",
-    "script": "scripts/limits_stats.py",
-    "command": "python3 -I scripts/limits_stats.py",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
     "inputs": [
      "data/calllog.jsonl"
     ],

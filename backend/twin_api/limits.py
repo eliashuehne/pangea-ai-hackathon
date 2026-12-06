@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Numbers for the README section on the limits of the data.
 
 Reads the 100 m export_grid GeoTIFF of the boundary (population, the
@@ -13,7 +12,7 @@ log, and writes data/derived/valencia_limits.json:
 - the shaking from which list_layers counts a liquefaction zone, read from
   its in_zone_rule text ("... and quake_pga >= 0.1").
 
-Usage: python3 -I scripts/limits_stats.py [--grid <grid_100m.tif>] [--out <json>]
+Usage: uv run python -m twin_api.limits (from backend/) [--grid <grid_100m.tif>] [--out <json>]
 Standard library only.
 """
 from __future__ import annotations
@@ -25,9 +24,8 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
-from grid_stats import read_grid  # noqa: E402
+from .paths import REPO_ROOT as ROOT
+from .grid import read_grid
 
 LOG = ROOT / "data" / "calllog.jsonl"
 GRID = "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
