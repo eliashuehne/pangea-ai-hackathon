@@ -13,7 +13,8 @@
 //                    depth_max_m, stage1 (ids of stage 1 crossings on the same tubes)
 // meta.json          parameters with their place in the paper, rules, measures, comparison with stage 1
 //
-// ?growth=<folder> reads the files from another folder.
+// ?growth=<folder> reads the files from another folder. network/growth/strike holds the worst-case
+// run of the same model: the same format, with an event at the frame where the worst case strikes.
 // The switch plays the frames of the file in order: the playback position maps linearly to the frame
 // index, and the radii are interpolated between two frames. The phases come from the file, not from
 // this module.
@@ -49,6 +50,9 @@ export default {
     this.times = frames.frames.map((f) => (Number.isFinite(f.t_model) ? f.t_model : f.t));
     this.phases = frames.frames.map((f) => f.phase || '');
     this.phase = '';
+    // events: [{frame, t_model, what}], for example the frame at which the worst case strikes
+    this.events = Array.isArray(frames.events) ? frames.events.filter((e) => Number.isFinite(e.frame)) : [];
+    this.at = 0;
     this.r = new Float32Array(this.n);
     this.crossings = ((crossings && crossings.features) || []).map((f) => ({ paths: f.geometry.coordinates, p: f.properties || {} }));
     this.tAt = 0;
@@ -71,6 +75,7 @@ export default {
     for (let i = 0; i < this.n; i++) this.r[i] = a[i] + (b[i] - a[i]) * w;
     this.tAt = this.times[k] + (this.times[k + 1] - this.times[k]) * w;
     this.phase = this.phases[w < 0.5 ? k : k + 1];
+    this.at = x;
   },
 
   layers(state, ctx) {
@@ -79,7 +84,7 @@ export default {
     if (p <= 0) return [];
     this.radii(p);
     // the legend names the phase and the model time: refresh it when either changes
-    const shown = `${this.phase}|${Math.round(this.tAt)}`;
+    const shown = `${this.phase}|${Math.round(this.tAt)}|${this.events.filter((e) => this.at >= e.frame).length}`;
     if (shown !== this.shown) {
       this.shown = shown;
       ctx.ui.legendChanged();
@@ -160,7 +165,12 @@ export default {
   legend(state) {
     if (this.empty) return state.on.growth ? '<b>Growing network</b> The files in network/growth/ are not in this checkout yet.' : '';
     if (!state.on.growth) return '';
+    const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const past = this.events
+      .filter((e) => this.at >= e.frame)
+      .map((e) => ` At model time ${Number(e.t_model).toFixed(1)}: ${esc(e.what)}.`)
+      .join('');
     const par = this.meta && this.meta.params ? ` I0 = ${this.meta.params.I0}, gamma = ${this.meta.params.gamma}.` : '';
-    return `<span class="sw" style="background:${PALETTE.network}"></span><b>Growing network</b> Adaptive network model of Tero et al. 2010 on today's safe streets, phase ${this.phase || 'not named in the file'}, model time t_model = ${this.tAt.toFixed(1)}.${par} Width follows the tube radius. Red tubes pass a counted zone.`;
+    return `<span class="sw" style="background:${PALETTE.network}"></span><b>Growing network</b> Adaptive network model of Tero et al. 2010 on today's safe streets, phase ${this.phase || 'not named in the file'}, model time t_model = ${this.tAt.toFixed(1)}.${par} Width follows the tube radius. Red tubes pass a counted zone.${past}`;
   }
 };
