@@ -32,12 +32,14 @@ Für die Aufnahme gilt laut Test:
 - Die Musikdatei aus der Bibliothek von demoreel darf nicht weitergegeben werden. Der Ordner `pangeai-video/music/` kommt in die `.gitignore` und nicht ins Repo.
 - Der Film wird erst aufgenommen, wenn Flug und Aussehen des Twins stehen (Johannes, gegen 18:20).
 - Vollbild ist erlaubt: Laut PangeAI (Brittany Perera in Discord, 18:44, über die Benefits-Sitzung) darf der Stil des Films geändert werden, etwa die Stadt im Vollbild statt im kleinen Fenster. Pflicht bleiben das Logo und das Intro von PangeAI. In demoreel bekommt ein Clip dafür `"frame": "full"`. Ob die Twin-Clips im Vollbild laufen, entscheidet Johannes.
+- Der Film ist eine Aufnahme des 3D-Twins (PangeAI, Brittany Perera in Discord, 19:08, über die Discord-Sitzung). Alles, was der Film zeigt, muss im Twin vorhanden sein. Eine eigene Animation des Tokio-Versuchs außerhalb des Twins entfällt deshalb; der Hook ist eine Szene des Twins. Die Markierung am Veranstaltungsort in Szene 1 des Flugs braucht ebenfalls eine Ansicht im Twin.
+- Neue Elemente und Umbauten der Stadt sind erwünscht, wenn Code oder Film begründen, dass sie sinnvoll sind, keine große Gefährdung erzeugen und einen Nutzen bringen. Die Bildtexte nennen deshalb zu jedem neuen Element den Grund, etwa die Höhe der Querungen über dem Wasserstand.
 - Die Messung stammt vom Kern des Twins ohne alle Gebäude und Straßen. Mit dem fertigen Flug einmal wiederholen.
 
 | Zeit | Abschnitt | Bild | Text im Bild |
 |---|---|---|---|
 | 0 bis 3 | Intro | Vorspann von PangeAI | |
-| 3 bis 9 | Hook | Eigene Animation: Punkte, wo die Städte um Tokio liegen. Dazwischen wächst ein Netz und wird zum Bahnnetz. | In 2010 a slime mould grew a network similar to Tokyo's rail system. |
+| 3 bis 9 | Hook | Im Twin: Valencia von oben bei Nacht. Aus den Wohnvierteln wachsen die ersten Fäden des Netzes. | This street network was grown with a rule from a slime mould experiment of 2010. |
 | 9 bis 17 | Problem | Valencia bei Nacht im Twin, ohne Markierung am Leitstand. Mit dem zweiten Text steigt die Flussflut des Toolkits, das alte Flussbett füllt sich. Die Straßen in den Zonen erlöschen, die Stadt zerfällt in zwei Farben. | October 2024: a flash flood destroys the control room of Valencia's metro. Danach: In the toolkit's worst case, closed streets split Valencia into two parts. |
 | 17 bis 20 | Name | Titel | The Living City |
 | 20 bis 26 | Clip 1 | Die Häuser in den Zonen verblassen. Bögen führen in sichere Viertel. Die geräumten Flächen werden grün. | [N] residents move to safe land inside Valencia. |
