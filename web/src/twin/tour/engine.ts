@@ -9,6 +9,8 @@
 //     "move"      the camera blends from where it is, and from how fast it was moving, onto the path over
 //                 the scene's `move_s`
 //   A jump with a key or a click is always a dissolve.
+//   A scene can also give its path as `keys` (several views with their times) and `tracks` (playback values
+//   by the scene's clock): the shots of the film are written that way.
 //
 // Time
 //   The flight has one time source: the dt that Tour.tsx passes from the frame loop, the same dt the store
@@ -80,6 +82,8 @@ export interface TourScene extends CaptionSource {
 }
 
 export interface TourFile {
+  /** The way into each scene, when the list carries it itself (otherwise a file next to the list). */
+  camera?: CameraPlan;
   target_s?: number;
   reference_width_px?: number;
   chapters?: { id: string; title: string }[];
@@ -88,23 +92,41 @@ export interface TourFile {
 
 export type Transition = "move" | "cut" | "dissolve";
 
+/** A view the camera passes at `t` seconds into the scene. It lists only what changes against the view before. */
+export interface CameraKey extends Partial<MapView> {
+  t: number;
+}
+
+/** How the camera gets into one scene, and optionally its path and playback values. */
+export interface SceneCamera {
+  in?: Transition;
+  in_s?: number;
+  /** Camera values that replace those of the scene list for this scene. */
+  view?: Partial<MapView>;
+  end?: Partial<MapView>;
+  /** Switches whose playback starts again from zero when the scene starts, if the scene has them on. */
+  replay?: string[];
+  /**
+   * The path through several views, in place of the drift from `view` to `end`. The camera passes every key at
+   * its time on a smooth curve. `start_speed` and `end_speed` scale the speed at the two ends: 1 keeps moving
+   * (a cut on the move), 0 starts from rest or comes to rest.
+   */
+  keys?: CameraKey[];
+  start_speed?: number;
+  end_speed?: number;
+  /**
+   * Playback values the scene sets by its own clock, in place of the store's own rise: per switch id, or
+   * "plan" for the plan share, a list of [seconds, value]. Between two entries the value changes evenly.
+   */
+  tracks?: Record<string, [number, number][]>;
+}
+
 /** camera.json: the way into each scene. Everything is optional; without it a scene is entered as `move_s` says. */
 export interface CameraPlan {
   default?: { in?: Transition; in_s?: number };
   /** Length of the dissolve of a jump with a key or a click. */
   jump_s?: number;
-  scenes?: Record<
-    string,
-    {
-      in?: Transition;
-      in_s?: number;
-      /** Camera values that replace those of tour.json for this scene. */
-      view?: Partial<MapView>;
-      end?: Partial<MapView>;
-      /** Switches whose playback starts again from zero when the scene starts, if the scene has them on. */
-      replay?: string[];
-    }
-  >;
+  scenes?: Record<string, SceneCamera>;
 }
 
 /** A scene as the flight plays it. */
@@ -112,6 +134,11 @@ export interface Scene extends TourScene {
   index: number;
   /** The end of the camera path, complete. */
   endView: MapView;
+  /** Change of the view per second at the end of the path. The camera coasts on with it after the scene. */
+  endVel: MapView;
+  /** The path through several views with the speed at each, or null for the even drift from view to end. */
+  path: { t: number; v: MapView; m: MapView }[] | null;
+  tracks: { id: string; points: [number, number][] }[];
   /** Seconds of the blend onto the path with the transition "move". */
   move: number;
   in: Transition;
@@ -201,6 +228,32 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
       const v = own.end?.[k] ?? raw.end?.[k];
       if (typeof v === "number" && Number.isFinite(v)) endView[k] = v;
     }
+    const D = raw.duration_s;
+    // A path through several views: every key starts from the view before it.
+    let path: Scene["path"] = null;
+    if (own.keys?.length) {
+      const points: { t: number; v: MapView }[] = [{ t: 0, v: start }];
+      for (const key of [...own.keys].sort((a, b) => a.t - b.t)) {
+        const v = { ...points[points.length - 1].v };
+        for (const k of VIEW_KEYS) if (typeof key[k] === "number" && Number.isFinite(key[k])) v[k] = key[k] as number;
+        const t = Math.max(0, Math.min(D, key.t));
+        if (t <= points[points.length - 1].t) points[points.length - 1] = { t: points[points.length - 1].t, v };
+        else points.push({ t, v });
+      }
+      if (points[points.length - 1].t < D) points.push({ t: D, v: { ...points[points.length - 1].v } });
+      const n = points.length - 1;
+      path = points.map((p, j) => {
+        const a = points[Math.max(0, j - 1)];
+        const b = points[Math.min(n, j + 1)];
+        const scale = j === 0 ? (own.start_speed ?? 1) : j === n ? (own.end_speed ?? 1) : 1;
+        const m = zeroVelocity();
+        for (const k of VIEW_KEYS) m[k] = (scale * (b.v[k] - a.v[k])) / Math.max(1e-6, b.t - a.t);
+        return { ...p, m };
+      });
+      for (const k of VIEW_KEYS) endView[k] = points[n].v[k];
+    }
+    const endVel = zeroVelocity();
+    for (const k of VIEW_KEYS) endVel[k] = path ? path[path.length - 1].m[k] : (endView[k] - start[k]) / D;
     const move = Math.min(raw.duration_s, Math.max(0, raw.move_s ?? DEFAULT_MOVE_S));
     let how: Transition = own.in ?? plan.default?.in ?? "move";
     if (how === "move" && move <= 0) how = "cut";
@@ -209,6 +262,11 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
       index: scenes.length,
       view: start,
       endView,
+      endVel,
+      path,
+      tracks: Object.entries(own.tracks ?? {})
+        .map(([id, points]) => ({ id, points: [...points].sort((a, b) => a[0] - b[0]) }))
+        .filter((track) => track.points.length > 0),
       move,
       in: how,
       in_s: Math.min(raw.duration_s, Math.max(0, own.in_s ?? plan.default?.in_s ?? DISSOLVE_S)),
@@ -278,6 +336,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
 
   // ---------------------------------------------------------------- what a scene switches on
   function applyScene(i: number, withSteps: boolean, instant: boolean) {
+    freePlan();
     twin.set(stateFor(scenes, i, withSteps, twin.controls()), { instant });
   }
 
@@ -341,20 +400,79 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
   function pathAt(s: Scene, t: number): MapView {
     const out = zeroVelocity();
     const D = s.duration_s;
-    if (t <= D) {
+    if (t > D) {
+      const x = t - D;
+      const coast = COAST_S * (1 - Math.exp(-x / COAST_S));
+      for (const k of VIEW_KEYS) out[k] = s.endView[k] + s.endVel[k] * (k === "bearing" ? x : coast);
+      return out;
+    }
+    if (!s.path) {
       for (const k of VIEW_KEYS) out[k] = lerp(s.view[k], s.endView[k], t / D);
       return out;
     }
-    const x = t - D;
-    const coast = COAST_S * (1 - Math.exp(-x / COAST_S));
-    for (const k of VIEW_KEYS) out[k] = s.endView[k] + ((s.endView[k] - s.view[k]) / D) * (k === "bearing" ? x : coast);
+    // Between two keys: the cubic curve that passes both with their speeds.
+    let j = 0;
+    while (j < s.path.length - 2 && t > s.path[j + 1].t) j++;
+    const a = s.path[j];
+    const b = s.path[j + 1];
+    const h = b.t - a.t;
+    const u = clamp01((t - a.t) / h);
+    const u2 = u * u;
+    const u3 = u2 * u;
+    for (const k of VIEW_KEYS) {
+      out[k] = (2 * u3 - 3 * u2 + 1) * a.v[k] + (u3 - 2 * u2 + u) * h * a.m[k] + (-2 * u3 + 3 * u2) * b.v[k] + (u3 - u2) * h * b.m[k];
+    }
     return out;
   }
 
-  function endVelocity(s: Scene): MapView {
-    const out = zeroVelocity();
-    for (const k of VIEW_KEYS) out[k] = (s.endView[k] - s.view[k]) / s.duration_s;
-    return out;
+  const endVelocity = (s: Scene): MapView => ({ ...s.endVel });
+
+  // ---------------------------------------------------------------- playback values a scene sets itself
+  let planHeld = false; // the plan share is held by a track
+
+  function trackValue(points: [number, number][], t: number) {
+    if (t <= points[0][0]) return points[0][1];
+    for (let j = 1; j < points.length; j++) {
+      if (t <= points[j][0]) return lerp(points[j - 1][1], points[j][1], (t - points[j - 1][0]) / Math.max(1e-6, points[j][0] - points[j - 1][0]));
+    }
+    return points[points.length - 1][1];
+  }
+
+  /**
+   * Sets the tracks of a scene for the time t. `take` hands the values to the store with twin.set, which
+   * stops the store's own rise for them. After that the values are written in place every frame, as the
+   * store does itself, so no component re-renders for it.
+   */
+  function setTracks(s: Scene, t: number, take: boolean) {
+    if (!s.tracks.length) return;
+    const known = new Set(twin.controls().map((c) => c.id));
+    const tracks = s.tracks.filter((track) => track.id === "plan" || known.has(track.id));
+    if (take) {
+      const progress: Record<string, number> = {};
+      let plan: number | undefined;
+      for (const track of tracks) {
+        if (track.id === "plan") plan = trackValue(track.points, t);
+        else progress[track.id] = trackValue(track.points, t);
+      }
+      if (plan !== undefined) planHeld = true;
+      twin.set(plan === undefined ? { progress } : { progress, plan });
+      return;
+    }
+    const state = twin.get();
+    for (const track of tracks) {
+      const v = clamp01(trackValue(track.points, t));
+      if (track.id === "plan") state.plan = v;
+      else state.progress[track.id] = v;
+    }
+  }
+
+  /** Gives the plan share back to the store after a scene held it. The store frees it when the mode changes. */
+  function freePlan() {
+    if (!planHeld) return;
+    planHeld = false;
+    const mode = twin.get().mode;
+    twin.set({ mode: mode === "plan" ? "today" : "plan" });
+    twin.set({ mode });
   }
 
   function setAnchor(cam: MapView, vel: MapView | null, blend_s: number) {
@@ -435,6 +553,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     endAnnounced = false;
     applyScene(i, false, false);
     replay(s);
+    setTracks(s, sceneT, true);
     caption = { scene: i, step: null };
     const way = how ?? s.in;
     anchor = null;
@@ -466,6 +585,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
       // everything the scenes before have switched, with its playback at the end
       if (to > 0) applyScene(to - 1, true, true);
       else applyScene(0, false, true);
+      if (to > 0) setTracks(scenes[to - 1], scenes[to - 1].duration_s, true);
       enter(to, { how: "dissolve", in_s: jumpS });
       run();
     });
@@ -479,6 +599,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     const prev = i > 0 ? scenes[i - 1] : null;
     if (prev) applyScene(i - 1, true, true);
     else applyScene(i, false, true);
+    if (prev) setTracks(prev, prev.duration_s, true);
     const cam = prev ? { ...prev.endView } : { ...scenes[i].view };
     velocity = prev ? endVelocity(prev) : zeroVelocity();
     lastSet = null;
@@ -533,6 +654,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     userMoved = false;
     phase = "paused";
     applyScene(i, true, true);
+    setTracks(s, s.duration_s, true);
     velocity = zeroVelocity();
     lastSet = null;
     putCamera({ ...s.endView }, 0);
@@ -677,6 +799,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
         }
       }
       fireSteps(sceneT);
+      setTracks(scenes[index], sceneT, false);
       putCamera(cameraAt(sceneT), dt);
     }
 

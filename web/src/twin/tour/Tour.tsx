@@ -10,11 +10,13 @@ import { tourOf } from "./tours";
 
 // ?scene=<id>          the scene in its end state
 // ?scene=<id>&play=1   plays this one scene, starting from the end of the scene before it
-// ?autoplay=1          the whole flight
+// ?shot=<n>            plays the shot <n> of the list "film" (its scene "shot<n>") alone
+// ?autoplay=1          the whole list
 // ?lead=<seconds>      wait on the start frame before playing (default LEAD_S)
 function wantedStart(tour: TourEngine) {
   const q = new URLSearchParams(window.location.search);
-  const wanted = q.get("scene");
+  const shot = q.get("shot");
+  const wanted = shot != null ? (tour.find(`shot${shot}`) >= 0 ? `shot${shot}` : shot) : q.get("scene");
   const autoplay = q.get("autoplay") === "1";
   if (!wanted && !autoplay) return null;
   const index = wanted ? tour.find(wanted) : 0;
@@ -23,7 +25,7 @@ function wantedStart(tour: TourEngine) {
     return null;
   }
   const lead_s = q.has("lead") ? Math.max(0, Number(q.get("lead")) || 0) : LEAD_S;
-  return { index, play: !wanted || q.get("play") === "1", only: !!wanted, lead_s };
+  return { index, play: !wanted || shot != null || q.get("play") === "1", only: !!wanted, lead_s };
 }
 
 const INTERACTIVE = 'input, textarea, select, button, a, [contenteditable="true"], [role="switch"], [role="radio"], [role="menuitem"]';
