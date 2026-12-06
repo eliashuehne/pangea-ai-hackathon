@@ -8,7 +8,7 @@ import { createIO } from './io.js';
 import { createNumbers, formatValue } from './numbers.js';
 import { createKeys } from './keys.js';
 import { createUI } from './ui.js';
-import { createSurfaceUI } from './surface-twin.js'; // ?skin=o2: the surface "one bar"
+import { createSurfaceUI } from './surface-twin.js'; // the surface "one bar"
 import { WORLD, WORLD_ID, SAT_START, PHOTO } from './world.js'; // design study: world looks
 
 const MODULE_IDS = WORLD
@@ -296,8 +296,9 @@ const ctx = {
   ui: null // set below
 };
 
-// ?skin=o2 selects the surface "one bar" (surface-twin.js). Without the parameter the panel of ui.js stays.
-ui = (params.get('skin') === 'o2' ? createSurfaceUI : createUI)({
+// The surface "one bar" (surface-twin.js) is the standard surface, chosen by Johannes on 5 December 2026.
+// ?skin=classic keeps the panel of ui.js, for scripts that need #panel or #card.
+ui = (params.get('skin') === 'classic' ? createUI : createSurfaceUI)({
   state,
   controls,
   modules,
