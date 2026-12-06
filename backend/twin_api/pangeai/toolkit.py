@@ -29,6 +29,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any, Protocol
 
+from ..calllog import iter_calls
 from ..paths import REPO_ROOT
 
 MCP_URL = os.environ.get("PANGEAI_MCP_URL", "https://mcp.pangeai.com/mcp")
@@ -122,19 +123,14 @@ class ReplayToolkit:
         self._calls: dict[str, dict[str, Any]] = {}
         log = root / "data/calllog.jsonl"
         if log.is_file():
-            with open(log, encoding="utf-8") as fh:
-                for line in fh:
-                    try:
-                        entry = json.loads(line)
-                    except ValueError:
-                        continue
-                    if entry.get("status") != "finished" or not entry.get("call_id"):
-                        continue
-                    files = entry.get("files", [])
-                    if any(not f.get("path") or not (root / f["path"]).is_file() for f in files):
-                        continue
-                    # The last finished call with these arguments wins.
-                    self._calls[_key(entry["tool"], entry.get("args") or {})] = entry
+            for entry in iter_calls(log, skip_invalid=True):
+                if entry.get("status") != "finished" or not entry.get("call_id"):
+                    continue
+                files = entry.get("files", [])
+                if any(not f.get("path") or not (root / f["path"]).is_file() for f in files):
+                    continue
+                # The last finished call with these arguments wins.
+                self._calls[_key(entry["tool"], entry.get("args") or {})] = entry
 
     async def call(self, tool: str, args: dict[str, Any], *, session: str) -> ToolResult:
         entry = self._calls.get(_key(tool, args))

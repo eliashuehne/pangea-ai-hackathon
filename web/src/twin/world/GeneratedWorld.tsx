@@ -3,9 +3,10 @@ import type { CityTrees, Grid } from "../api";
 import type { MeshArrays } from "../geometry.worker";
 import type { TimeOfDay } from "../scene/Atmosphere";
 import { Buildings, Roads } from "../scene/CityMeshes";
-import { Ground, type Photo } from "../scene/Ground";
+import { Ground, usePackedPhotos, type Photo } from "../scene/Ground";
 import { Trees } from "../scene/Trees";
 import { Sea } from "../scene/Water";
+import type { AssetDetail, ShadowQuality, TreeDetail } from "../viewPreferences";
 
 export interface GeneratedWorldProps {
   grids?: Partial<Record<string, Grid>>;
@@ -16,18 +17,37 @@ export interface GeneratedWorldProps {
   photoGround: boolean;
   time: TimeOfDay;
   target: React.RefObject<THREE.Vector3>;
+  shadows?: ShadowQuality;
+  treeDetail?: TreeDetail;
+  assetDetail?: AssetDetail;
 }
 
 /** The city built from the PangeAI exports: ground (land cover or aerial photo), sea, roads, buildings, trees. */
-export function GeneratedWorld({ grids, buildings, roads, trees, photos, photoGround, time, target }: GeneratedWorldProps) {
+export function GeneratedWorld({
+  grids,
+  buildings,
+  roads,
+  trees,
+  photos,
+  photoGround,
+  time,
+  target,
+  shadows = "high",
+  treeDetail = "medium",
+  assetDetail = "efficient",
+}: GeneratedWorldProps) {
+  const shadowsOn = shadows !== "off";
+  const packedPhotos = usePackedPhotos(photoGround ? photos : []);
   return (
     <>
-      {grids?.cover ? <Ground cover={grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
-      {grids?.water ? <Sea water={grids.water} /> : null}
-      {roads && !photoGround ? <Roads meshes={roads} /> : null}
+      {grids?.cover ? <Ground cover={grids.cover} photos={packedPhotos} mode={photoGround ? "photo" : "map"} shadows={shadowsOn} /> : null}
+      {grids?.water ? <Sea water={grids.water} shadows={shadowsOn} /> : null}
+      {roads && !photoGround ? <Roads meshes={roads} shadows={shadowsOn} /> : null}
       {roads && photoGround && time !== "day" ? <Roads meshes={roads} glowOnly /> : null}
-      {buildings ? <Buildings tiles={buildings} /> : null}
-      {trees ? <Trees data={trees} target={target} /> : null}
+      {buildings ? <Buildings tiles={buildings} photos={packedPhotos} shadows={shadowsOn} /> : null}
+      {trees ? (
+        <Trees data={trees} target={target} treeDetail={treeDetail} assetDetail={assetDetail} shadows={shadows} />
+      ) : null}
     </>
   );
 }
