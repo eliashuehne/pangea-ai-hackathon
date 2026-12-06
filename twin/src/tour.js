@@ -24,6 +24,8 @@ const MOMENTUM_S = 1.5; // how long the previous camera motion carries into a bl
 const COAST_S = 4; // after a scene's end, pan and zoom fade out over this time; the orbit goes on
 const LEAD_S = 1; // default wait on the start frame before ?autoplay=1 or ?play=1 begins (?lead=<s>)
 const MAX_VELOCITY_GAP_S = 1.5; // frames further apart than this give no camera velocity
+const PICK_RADIUS_PX = 3; // a scripted click looks this far around its point, like a click by hand
+const PICK_DEPTH = 8; // how many stacked objects a scripted click looks through
 const LOG_LIMIT = 200;
 
 const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
@@ -207,10 +209,15 @@ export default {
         let x = vp.width / 2;
         let y = vp.height / 2;
         if (where && Number.isFinite(where.longitude)) [x, y] = vp.project([where.longitude, where.latitude]);
-        const picks = d.pickMultipleObjects({ x, y, radius: 3, depth: 6 });
+        // "layer": "network" takes only objects of that module, so a layer drawn on top
+        // (for example freed land over a crossing) does not answer the click instead.
+        const only = where && where.layer;
+        const picks = d.pickMultipleObjects({ x, y, radius: PICK_RADIUS_PX, depth: PICK_DEPTH });
         for (const p of picks) {
           if (!p.layer) continue;
-          const def = await ctx.ready(String(p.layer.id).split('-')[0]).catch(() => null);
+          const moduleId = String(p.layer.id).split('-')[0];
+          if (only && moduleId !== only) continue;
+          const def = await ctx.ready(moduleId).catch(() => null);
           if (!def || !def.onClick) continue;
           const card = def.onClick(p, ctx);
           if (card) {

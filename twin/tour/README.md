@@ -61,7 +61,7 @@ The flight has one time source: the `dt` of the core's frame loop, which comes f
 | `move_s` | How long the camera takes to blend from the scene before onto this path. `0` cuts. |
 | `duration_s` | Length of the scene. `target_s` at the top of the file is the length of the whole flight; the panel reports a difference. |
 | `set` | What the scene switches: `mode` (`today` or `plan`), `on` (single worst cases by id), `all` (`true` or `false` for every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. `on` also takes switches that are not worst cases: the scene `network` sets `network`, which starts the growth of the network, and the scene `shade` sets `systems`, which shows the sites of the city systems. Both stay on until the end of the flight. `all` leaves such switches untouched. |
-| `steps` | Things that happen inside the scene at `at_s`: `set`, a new `caption` and `sub`, `"pick": true` (clicks the object in the middle of the screen and opens its card), `"pick": {"longitude": …, "latitude": …}`, `"select": null` (closes the card). |
+| `steps` | Things that happen inside the scene at `at_s`: `set`, a new `caption` and `sub`, `"pick": true` (clicks the object in the middle of the screen and opens its card), `"pick": {"longitude": …, "latitude": …, "layer": "network"}` (clicks that point; with `layer`, only an object of that module answers), `"select": null` (closes the card). |
 | `caption`, `sub` | The line on screen and the small line under it. |
 | `needs` | The id of a layer module the scene depends on (`network`, `systems`), or a list of ids. While that module has no data, the caption says that the files for the layer are not in this checkout yet, in place of the scene's own text. |
 
@@ -88,9 +88,9 @@ Ids the captions use:
 | `coast` | `valencia.today.flood_coast.residents_in_zone` | yes |
 | `fire` | `valencia.today.wildfire.residents_in_zone` | yes |
 | `split` | `valencia.today.any_zone.residents_about`, `valencia.limits.hot_days.grain_km`, `valencia.today.network_split.north_pct`, `valencia.today.network_split.south_pct` | yes |
-| `plan` | `valencia.plan.population.residents`, `valencia.plan.moves.residents`, `valencia.plan.moves.mean_distance_m`, `valencia.plan.freed_land.area_km2` | announced |
-| `district` | `valencia.plan.districts.count` | announced |
-| `crossings` | `valencia.network.crossings.count` | announced |
-| `all` | `valencia.plan.flood_river.residents_in_zone`, `valencia.plan.flood_coast.residents_in_zone`, `valencia.plan.wildfire.residents_in_zone` | announced |
+| `plan` | `valencia.plan.population.residents`, `valencia.plan.moves.residents`, `valencia.plan.moves.mean_distance_m`, `valencia.plan.freed_land.area_km2` | yes |
+| `district` | `valencia.plan.districts.count` | yes |
+| `crossings` | `valencia.network.crossings.count` | not yet |
+| `all` | `valencia.plan.flood_river.residents_in_zone`, `valencia.plan.flood_coast.residents_in_zone`, `valencia.plan.wildfire.residents_in_zone` | yes |
 
-"In the registry" refers to `data/numbers.json` on the branch `register-readme`. If an announced id gets another name, change it in `tour.json`; nothing else depends on it.
+"In the registry" refers to `data/numbers.json`. If an id is renamed there, change it in `tour.json`; nothing else depends on it. A placeholder whose id is missing shows "receipt missing".
