@@ -156,6 +156,27 @@ def _feature_rows(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def insert_feature_layer(connection: Connection, project_id: str, revision: int,
+                         key: str, title: str, receipt_ids: list[str], path: Path) -> int:
+    """Insert one revision layer and its features; returns the feature count."""
+    rows = _feature_rows(path)
+    connection.execute(insert(revision_layers).values(
+        project_id=project_id, revision=revision, key=key, title=title,
+        receipt_ids=receipt_ids, feature_count=len(rows),
+    ))
+    statement = text(
+        "INSERT INTO features (project_id, revision, layer, seq, geom, properties) VALUES "
+        "(:project, :rev, :layer, :seq, ST_SetSRID(ST_GeomFromGeoJSON(:g), 4326), CAST(:p AS jsonb))"
+    )
+    for start in range(0, len(rows), FEATURE_BATCH):
+        batch = [
+            {"project": project_id, "rev": revision, "layer": key, "seq": start + i, **row}
+            for i, row in enumerate(rows[start:start + FEATURE_BATCH])
+        ]
+        connection.execute(statement, batch)
+    return len(rows)
+
+
 def publish_revision(
     engine: Engine,
     project_id: str,
@@ -199,21 +220,7 @@ def publish_revision(
         ), {"rev": number, "id": project_id})
 
         for key, title, layer_receipts, path in feature_layers:
-            rows = _feature_rows(path)
-            connection.execute(insert(revision_layers).values(
-                project_id=project_id, revision=number, key=key, title=title,
-                receipt_ids=layer_receipts, feature_count=len(rows),
-            ))
-            statement = text(
-                "INSERT INTO features (project_id, revision, layer, seq, geom, properties) VALUES "
-                "(:project, :rev, :layer, :seq, ST_SetSRID(ST_GeomFromGeoJSON(:g), 4326), CAST(:p AS jsonb))"
-            )
-            for start in range(0, len(rows), FEATURE_BATCH):
-                batch = [
-                    {"project": project_id, "rev": number, "layer": key, "seq": start + i, **row}
-                    for i, row in enumerate(rows[start:start + FEATURE_BATCH])
-                ]
-                connection.execute(statement, batch)
+            insert_feature_layer(connection, project_id, number, key, title, layer_receipts, path)
 
         if numbers:
             connection.execute(insert(revision_numbers), [
