@@ -34,6 +34,7 @@ Decision: surface O2 "one bar", as the default.
 - The statement is one sentence about what is on screen, with the numbers of today and of the plan. A number is a button that opens its receipt.
 - These open on a click and close again: the detail of a clicked object, a receipt, the sheet "About the data" (legends, keys, how receipts work), the menu. Tools of the app that need more room (data overview, viewer settings, the planner) open from the menu and are closed at the start.
 - A new control does not get its own place on screen. A layer declares it in its `controls`; a worst case then shows in the bar and anything else in the menu.
+- A switch shows only where the city has data for it: no switch for a hazard without a grid, no aerial photo ground without a photo, no flight without scenes.
 - The surface is the folder that `web/src/twin/core/surface.ts` mounts (`web/src/twin/surface/`, entry `mount.tsx`). It is plain HTML and CSS scoped to that folder. The header, the left card and the footer that `web/src/twin/Twin.tsx` had before the surface give way when the surface mounts, and they get no additions.
 - Word budget: the chosen surface shows 26 words at the start (14 in the statement, 12 in the bar). The panel it replaced showed 352. A change that brings the start screen above 30 words needs Johannes' decision. The limit of 30 was set by the design lead from the chosen design. A legend is one line.
 - The surface defines no colour for a worst case, the plan or the network. It takes them from the controls of the layers.
@@ -43,7 +44,7 @@ Decision: surface O2 "one bar", as the default.
 
 Decision: layer language E1, without dots for residents.
 
-One hue per subject. The code is `web/src/twin/e1/code.ts`; a test compares it with this table.
+One hue per subject, on every ground: in the model look, in the photoreal look and on the Google tiles. The code is `web/src/twin/e1/code.ts`; a test compares it with this table and with the copies of the hues in other files.
 
 | Subject | Light ground | Dark ground | Form |
 |---|---|---|---|
@@ -59,7 +60,7 @@ One hue per subject. The code is `web/src/twin/e1/code.ts`; a test compares it w
 - No layer defines its own colour for a hazard, the plan or the network. It reads the set for the time of day from `web/src/twin/e1/code.ts`. A new subject gets a row in this table first; its hue is checked against all others for colour vision deficiency before it is proposed.
 - The form says what the data holds. Steps show only where a depth is known. A zone without depth gets a pattern of its own (hatch, stipple, dashes, cross hatch) and never a depth that was not computed.
 - Areas are flat and calm with a clear edge. No glow, no pulsing, no blinking, no gradient fill.
-- No tint over whole districts and no dots for residents. A building inside a zone takes the hue of the zone, river before coast before wildfire; the city layer does this. For landslide and liquefaction no order is set yet.
+- No tint over whole districts and no dots for residents. A building inside a zone takes the hue of the zone; the city layer does this. Where zones overlap, the order is river, coast, wildfire, landslide, liquefaction (the last two were added by the layers session for the second city).
 - At golden hour the hues stay as by day; the heat outline and the edge and stipple of the wildfire zone get a dark casing so they stay readable on the warm city. At night the layers take the set for a dark ground.
 - A legend is one line per layer and lives in the sheet "About the data", not on the start screen.
 
