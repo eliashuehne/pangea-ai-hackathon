@@ -27,7 +27,7 @@
   "peak_total_mw": 600.3,
   "design_delta_k": 17.0
  },
- "rooftop_solar": {
+ "rooftop_pv": {
   "buildings_total": 43969,
   "footprint_m2_total": 16464015,
   "buildings_outside_grid": 5,
@@ -47,7 +47,7 @@
   "mwh_per_year": 1234442.7,
   "blocks": 45
  },
- "ground_solar": {
+ "ground_pv": {
   "pvout_threshold": 4.496,
   "candidate_cells": 13,
   "cells_below_pvout_threshold": 1,
@@ -117,6 +117,36 @@
   "with_receipt": 52,
   "verified": 52
  },
+ "register": {
+  "floor_area_km2": 34.31,
+  "cooling_heat_gwh": 1346.0,
+  "cooling_electricity_gwh": 292.6,
+  "cooling_per_resident_kwh": 340.2,
+  "other_per_resident_kwh": 3064.3,
+  "other_electricity_gwh": 2635.4,
+  "demand_total_gwh": 2928.0,
+  "peak_other_mw": 436.3,
+  "peak_cooling_mw": 164.0,
+  "peak_total_mw": 600.3,
+  "rooftop_buildings_count": 33087,
+  "rooftop_footprint_km2": 12.71,
+  "rooftop_capacity_mwp": 747.6,
+  "rooftop_yield_gwh": 1234.4,
+  "ground_sites_count": 12,
+  "ground_area_ha": 6.17,
+  "ground_capacity_mwp": 5.34,
+  "ground_yield_gwh": 8.82,
+  "wind_turbines_count": 0,
+  "wind_cell_01_gwh": 8.07,
+  "wind_cell_02_gwh": 6.48,
+  "local_supply_gwh": 1243.3,
+  "local_cover_pct": 42.5,
+  "grid_import_gwh": 1684.7,
+  "substations_count": 18,
+  "substations_in_zone_count": 6,
+  "sites_count": 65,
+  "sites_verified_count": 52
+ },
  "limits": [
   "Ventilation heat is not in the cooling demand; the envelope area equals the floor area (own assumption).",
   "Other electricity includes today's cooling, so cooling is partly counted twice (errs high).",
@@ -169,18 +199,5 @@
   },
   "plan_districts": "plan/districts.geojson",
   "plan_freed_land": "plan/freed_land.geojson"
- },
- "register_values": {
-  "valencia.energy.total.demand_total_gwh": 2928.0,
-  "valencia.energy.total.rooftop_buildings": 33087,
-  "valencia.energy.total.rooftop_mwp": 747.6,
-  "valencia.energy.total.rooftop_gwh": 1234.4,
-  "valencia.energy.total.ground_solar_mwp": 5.34,
-  "valencia.energy.total.ground_solar_gwh": 8.82,
-  "valencia.energy.total.wind_turbines": 0,
-  "valencia.energy.total.wind_check_wc_01_gwh": 8.07,
-  "valencia.energy.total.wind_check_wc_02_gwh": 6.48,
-  "valencia.energy.total.supply_local_gwh": 1243.3,
-  "valencia.energy.total.sites_verified": 52
  }
 }
