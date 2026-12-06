@@ -70,6 +70,7 @@ Set `data-cap="film"` on the root element to show the caption without a box.
 | `index.js`, `dom.js` | mounting, the update cycle, helpers and icons |
 | `bar.js` | the bar, the menu of the other layers, the ground and time switches, the player of the flight, notices |
 | `receipts.js`, `statement.js` | numbers with their receipts; the statement for city, worst case and plan with the comparison of today and plan |
+| `detail.js`, `about.js` | a clicked object with its figures; the sheet "About the data" |
 | `surface.css` | the styles of all pieces |
 
 The surface imports `formatValue`, `receiptOf`, `isUnverified`, `sourceText` and `externalUrl` from `../numbers.js`. That file has no dependency of its own.
