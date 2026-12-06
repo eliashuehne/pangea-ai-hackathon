@@ -1274,8 +1274,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 2263,
-   "sha256": "2b5cb063ea2dd8d3a01dad00ba0ee4cfec32916c8c8d8200fb432528a39eff95",
+   "bytes": 2614,
+   "sha256": "0a095ce807b5d3cc0e52e8ef30462c3829ddfcafa6bbc32e762cb39261bba439",
    "format": "json",
    "in_git": true,
    "category": "backend",
@@ -1557,8 +1557,8 @@
   },
   {
    "path": "data/numbers.d/transit.json",
-   "bytes": 34383,
-   "sha256": "1750afadfc90b3ca2855f850a69ab71832f8b1a34c827534809013a38cfb5f95",
+   "bytes": 115229,
+   "sha256": "96a4cc491020612a11c5c9630a06e033ca4bc8d504ca0fe1ca90c34c5f36d29b",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1587,8 +1587,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1955598,
-   "sha256": "9ec1819f9678a935d887840ac0c16e068199d61dc59aa1504354647b68987ada",
+   "bytes": 2039180,
+   "sha256": "f7e6e4280c9dc55a45ce87e30ab48c8a7e058288f02998d3978f09800900afc0",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3533,6 +3533,43 @@
    }
   },
   {
+   "path": "systems/crossings_events.json",
+   "bytes": 62260,
+   "sha256": "5b95767d9db794579bef4f54df29153863318b3223e13619f5a489df943d4411",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "valencia_transit_crossings_by_flood_event",
+   "description_by_owner": "valencia_transit_crossings_by_flood_event",
+   "provenance": {
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ]
+   },
+   "content": {
+    "keys": [
+     "type",
+     "name",
+     "summary",
+     "plan",
+     "generated_by",
+     "data_version",
+     "boundary_ref",
+     "method",
+     "thresholds",
+     "events",
+     "halves",
+     "hardening",
+     "call_ids",
+     "features"
+    ]
+   }
+  },
+  {
    "path": "systems/demand_points.geojson",
    "bytes": 499589,
    "sha256": "43bf8066132f4116b4d0c94ada6d4052e46887d976200fc22fb9c28e3161b5e1",
@@ -4099,8 +4136,8 @@
   },
   {
    "path": "systems/transit.md",
-   "bytes": 19626,
-   "sha256": "1a0c539e86e78896d1ab8bd648232b0ec619ec93df0a28e90b3482d1a6d26d5c",
+   "bytes": 29788,
+   "sha256": "2e18940f00224225781caad53556553f66e57b9fde69356cfe4fcce8ee224c39",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -4133,6 +4170,28 @@
      "baseline_railways",
      "proposals",
      "network"
+    ]
+   }
+  },
+  {
+   "path": "systems/transit_moves.json",
+   "bytes": 3686,
+   "sha256": "610a6b072e4987cd55d9e6ae4d0f827ac50ec6c3bdf5696ebd2e9a83705b8264",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "summary",
+     "plan",
+     "generated_by",
+     "data_version",
+     "boundary_ref",
+     "radius_m",
+     "method",
+     "city_share_district_method",
+     "groups"
     ]
    }
   }
