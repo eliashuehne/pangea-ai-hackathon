@@ -21,6 +21,9 @@ VER = json.loads((ROOT / "plan/verification.json").read_text())
 OUT = ROOT / "data/numbers.d/plan.json"
 
 READS = VER["read_sites_calls"]
+_LOG = {e.get("call_id"): e for e in map(json.loads, (ROOT / "data/calllog.jsonl").open(encoding="utf-8"))}
+_SAVE = _LOG[VER["save_shapes_calls"][-1]]["response"]
+SAVE_AREA_KM2 = (json.loads(_SAVE) if isinstance(_SAVE, str) else _SAVE)["payload"]["area_km2"]
 SAVES = VER["save_shapes_calls"]
 GRIDS = ["data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
          "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -141,7 +144,7 @@ add("valencia.plan.housing.built_m2", "m2",
 add("valencia.plan.housing.area_km2", "km2",
     "Area of the housing polygons in the saved plan, as save_shapes measures it.",
     {"kind": "toolkit", "tool": "save_shapes", "call_id": SAVES[-1], "path": "payload.area_km2",
-     "round": 2}, 42.39)
+     "round": 2}, round(SAVE_AREA_KM2, 2))
 add("valencia.plan.moves.residents", "residents",
     "Residents who move in the plan.", build("residents_moved", MOVE_STEP),
     META["residents_moved"], ["readme", "twin"])

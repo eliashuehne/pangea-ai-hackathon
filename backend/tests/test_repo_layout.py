@@ -18,10 +18,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 # Top-level folders. plan/, systems/, features/ and network/ hold outputs of the
-# Valencia modules; do not add more output folders at the top level.
+# Valencia modules; pangeai-video/ holds the submission film / demoreel project.
+# Do not add more output folders at the top level.
 ROOT_FOLDERS = {
-    "backend", "contracts", "data", "docs", "features", "network", "plan",
-    "requests", "scripts", "systems", "web",
+    "backend", "contracts", "data", "docs", "features", "network", "pangeai-video",
+    "plan", "requests", "scripts", "systems", "web",
 }
 # Files in scripts/: the call-log hook and one-off repo tools. grid_stats.py and
 # network_check.py stay as entry points because register receipts name them.

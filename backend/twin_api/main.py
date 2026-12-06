@@ -9,9 +9,11 @@ from pydantic import BaseModel
 from .admin.api import router as admin_router
 from .city.models import CITY_PARTS
 from .assets_api import router as assets_router
+from .health.api import router as health_router
 from .history.api import router as history_router
 from .impact.api import router as impact_router
 from .places import router as places_router
+from .planner.api import router as planner_router
 from .projects_api import router as projects_router
 from .sources import (
     DataSource,
@@ -65,6 +67,8 @@ app.include_router(projects_router)
 app.include_router(assets_router)
 app.include_router(history_router)
 app.include_router(impact_router)
+app.include_router(health_router)
+app.include_router(planner_router)
 
 
 @app.exception_handler(SourceUnavailable)
@@ -103,8 +107,8 @@ def list_layers(project_id: str, request: Request) -> LayerList:
 
 
 @app.get("/api/v1/projects/{project_id}/layers/{key}")
-def get_layer(project_id: str, key: str, request: Request) -> dict[str, Any]:
-    layer = _source(request).get_layer(project_id, key)
+def get_layer(project_id: str, key: str, request: Request, proposal: str | None = None) -> dict[str, Any]:
+    layer = _source(request).get_layer(project_id, key, proposal=proposal)
     if layer is None:
         raise HTTPException(status_code=404, detail="Unknown or unbuilt layer")
     return layer

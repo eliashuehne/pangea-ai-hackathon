@@ -4,6 +4,8 @@ import type {
   AdminCleanupResult,
   AdminDeleteResult,
   AdminOverview,
+  SaveCityLlmSettings,
+  SaveCityLlmUpdate,
   ServerStatus,
   AssetList,
   CityQuery,
@@ -88,10 +90,14 @@ export const api = {
   listLayers: (id: string) => request<LayerList>(`/projects/${enc(id)}/layers`),
   listNumbers: (id: string) => request<NumberList>(`/projects/${enc(id)}/numbers`),
   listReceipts: (id: string) => request<ReceiptList>(`/projects/${enc(id)}/receipts`),
-  suggestPlaces: (q: string) => request<PlaceSuggestionList>(`/places/suggest?q=${enc(q)}`),
+  suggestPlaces: (q: string, includeSmall = false) =>
+    request<PlaceSuggestionList>(`/places/suggest?q=${enc(q)}${includeSmall ? "&include_small=true" : ""}`),
   // Admin: refused (403) through the public link, see backend/twin_api/admin/access.py.
   adminOverview: () => request<AdminOverview>("/admin/overview", { signal: AbortSignal.timeout(45000) }),
   serverStatus: () => request<ServerStatus>("/admin/status", { signal: AbortSignal.timeout(8000) }),
   adminDeleteProject: (id: string) => request<AdminDeleteResult>(`/admin/projects/${enc(id)}`, { method: "DELETE" }),
   adminCleanup: () => request<AdminCleanupResult>("/admin/storage/cleanup", { method: "POST" }),
+  adminLlmSettings: () => request<SaveCityLlmSettings>("/admin/llm"),
+  updateAdminLlmSettings: (body: SaveCityLlmUpdate) =>
+    request<SaveCityLlmSettings>("/admin/llm", { method: "PUT", body: JSON.stringify(body) }),
 };

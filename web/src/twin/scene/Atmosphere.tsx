@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { MODEL, MODEL_ATMOSPHERE, MODEL_SHADOW } from "../look";
+import { shared as twinShared } from "../core/expose";
 import { shared } from "../materials";
 import { SHADOW_MAP_SIZES, type ShadowQuality } from "../viewPreferences";
 
@@ -90,7 +91,8 @@ export function Atmosphere({
       : p;
   }, [time, look]);
   const sun = useRef<THREE.DirectionalLight>(null);
-  const dir = useMemo(() => sunVector(preset), [preset]);
+  const sunDir = useMemo(() => sunVector(preset), [preset]);
+  const dir = sunDir;
   const { scene, gl } = useThree();
   const shadowsOn = shadows !== "off";
   const shadowMapSize = shadows === "off" ? 1024 : Math.max(SHADOW_MAP_SIZES[shadows], look?.shadowMap ?? 0);
@@ -121,11 +123,17 @@ export function Atmosphere({
     }
   }, [gl, shadowsOn, shadowMapSize]);
 
+  // A recorder can move the sun during a take (a time lapse over a square): window.twin.shared.sun =
+  // { elevation, azimuth } in degrees overrides the preset's position for as long as it is set. The colours stay
+  // those of the time of day.
+  const moved = useMemo(() => new THREE.Vector3(), []);
   useFrame((state, dt) => {
     shared.uTime.value += dt;
     const t = target.current;
     const light = sun.current;
     if (!t || !light) return;
+    const o = twinShared.sun as { elevation?: number; azimuth?: number } | undefined;
+    const dir = o ? moved.copy(sunVector({ ...preset, elevation: o.elevation ?? preset.elevation, azimuth: o.azimuth ?? preset.azimuth })) : sunDir;
     // Thin the haze as the camera rises, so the whole-city view stays readable.
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.density = preset.fogDensity / Math.max(1, state.camera.position.y / 900);

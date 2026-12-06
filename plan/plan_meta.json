@@ -1,20 +1,22 @@
 {
  "plan": "valencia_housing_v0",
- "version": "v0e",
+ "version": "v0f",
  "sources": {
   "grid_people_hazards": "6b9539797ece4388",
   "grid_land_cover": "28b471bd4bc88dc6",
   "grid_bbox_for_inside_share": "f890881da240e2da",
   "check_city": "9924905561477caa",
   "boundary_find_place": "6d3ee25abd3381f0",
-  "boundary_ref": "e39384d8b7900f24"
+  "boundary_ref": "e39384d8b7900f24",
+  "waterways_turia_channel": "9800863458d2fb85"
  },
  "geometry": "MultiPolygon of 100 m grid cells, inset 0.1 m; sides facing the city boundary set back 10 m",
  "rules": [
   "A cell is safe when it lies outside all five counted zones: river flood, coastal flood, liquefaction, landslide and wildfire (list_layers e4ed8844b6adfe00).",
   "Everyone in a cell that touches a counted zone or lies partly outside the city boundary moves. Everyone in a safe interior cell stays.",
   "People move only onto safe interior cells that are already built (GHSL built surface above 0, WorldCover built-up share at least 0.5) and not green (green share below 0.5). No new land is built on.",
-  "The density cap of 313.5 residents per hectare is the density of the densest tenth of Valencia's populated cells today (90th percentile over 10165 cells). It limits move-ins only: a receiving cell is filled up to the cap and no further.",
+  "v0f: nobody moves onto a cell south of today's Turia channel (OSM Riu T\u00faria, export_features 9800863458d2fb85) or onto port land. South of the channel the Rambla del Poyo, a catchment of 422.3 km2 that the toolkit's river model leaves out (it computes catchments of 500 km2 and more), flooded La Torre on 29 October 2024. The port holds container terminals, a car terminal and a tank farm (PNOA aerial photo).",
+  "The density cap of 313.5 residents per hectare is the density of the densest tenth of Valencia's populated cells today (90th percentile over 10165 cells), as in v0e. Without the cells south of the channel and on port land the receiving cells still have room for 304280 residents at this cap, more than the 169936 who move; the lowest cap at which everyone fits would be 240.0. The cap limits move-ins only: a receiving cell is filled up to the cap and no further.",
   "924 safe cells are already denser than the cap today (up to 960.1 per hectare). Their residents stay and they take nobody new. A district above the cap is above it only because it contains such cells.",
   "Source cells are served by how far their nearest receiving cell is, farthest first, and each fills the nearest receiving cells that still have room.",
   "Where read_sites reports liquefaction as not modelled (the layer has no data under the polygon), the district counts as outside the liquefaction zone if quake_pga is modelled there with zone share 0: the zone needs quake_pga of at least 0.1 g, and the highest quake_pga inside Valencia is 0.0853 g.",
@@ -36,20 +38,37 @@
   "max_receiving_cell_density_after_moves_per_ha": 313.5,
   "cells_above_cap_today_kept_without_move_ins": 924,
   "max_cell_density_today_per_ha": 960.1,
-  "districts_above_cap": 20,
+  "districts_above_cap": 24,
   "districts_above_cap_without_cells_above_cap_today": 0,
   "districts_above_allowed_after_rounding": 0
  },
  "long_moves": {
   "residents_by_distance_to_nearest_receiving_cell_m": {
-   "0-1000": 142935,
-   "1000-2000": 15057,
-   "2000-5000": 2460,
-   "5000-10000": 1420,
-   "10000-15000": 5484,
-   "15000+": 2581
+   "0-1000": 128756,
+   "1000-2000": 22396,
+   "2000-5000": 8168,
+   "5000-10000": 1821,
+   "10000-15000": 1696,
+   "15000+": 7098
   },
   "longest_moves": [
+   {
+    "source_lonlat": [
+     -0.27803,
+     39.28108
+    ],
+    "residents": 52,
+    "zones": [
+     "flood_coast",
+     "wildfire"
+    ],
+    "move_m": 19278,
+    "nearest_receiving_cell_m": 19010,
+    "nearest_receiving_cell_lonlat": [
+     -0.33462,
+     39.44727
+    ]
+   },
    {
     "source_lonlat": [
      -0.27533,
@@ -60,11 +79,45 @@
      "flood_coast",
      "wildfire"
     ],
-    "move_m": 16334,
-    "nearest_receiving_cell_m": 16334,
+    "move_m": 19262,
+    "nearest_receiving_cell_m": 19262,
     "nearest_receiving_cell_lonlat": [
-     -0.31396,
-     39.42391
+     -0.33462,
+     39.44727
+    ]
+   },
+   {
+    "source_lonlat": [
+     -0.27893,
+     39.28018
+    ],
+    "residents": 20,
+    "zones": [
+     "flood_coast",
+     "wildfire"
+    ],
+    "move_m": 19259,
+    "nearest_receiving_cell_m": 19086,
+    "nearest_receiving_cell_lonlat": [
+     -0.33462,
+     39.44727
+    ]
+   },
+   {
+    "source_lonlat": [
+     -0.27893,
+     39.28108
+    ],
+    "residents": 22,
+    "zones": [
+     "flood_coast",
+     "wildfire"
+    ],
+    "move_m": 19248,
+    "nearest_receiving_cell_m": 18990,
+    "nearest_receiving_cell_lonlat": [
+     -0.33462,
+     39.44727
     ]
    },
    {
@@ -77,62 +130,11 @@
      "flood_coast",
      "wildfire"
     ],
-    "move_m": 16318,
-    "nearest_receiving_cell_m": 16318,
+    "move_m": 19241,
+    "nearest_receiving_cell_m": 19241,
     "nearest_receiving_cell_lonlat": [
-     -0.31396,
-     39.42391
-    ]
-   },
-   {
-    "source_lonlat": [
-     -0.27713,
-     39.27928
-    ],
-    "residents": 17,
-    "zones": [
-     "flood_coast",
-     "wildfire"
-    ],
-    "move_m": 16303,
-    "nearest_receiving_cell_m": 16303,
-    "nearest_receiving_cell_lonlat": [
-     -0.31396,
-     39.42391
-    ]
-   },
-   {
-    "source_lonlat": [
-     -0.27803,
-     39.27928
-    ],
-    "residents": 14,
-    "zones": [
-     "flood_coast",
-     "wildfire"
-    ],
-    "move_m": 16288,
-    "nearest_receiving_cell_m": 16288,
-    "nearest_receiving_cell_lonlat": [
-     -0.31396,
-     39.42391
-    ]
-   },
-   {
-    "source_lonlat": [
-     -0.27893,
-     39.27928
-    ],
-    "residents": 5,
-    "zones": [
-     "flood_coast",
-     "wildfire"
-    ],
-    "move_m": 16273,
-    "nearest_receiving_cell_m": 16273,
-    "nearest_receiving_cell_lonlat": [
-     -0.31396,
-     39.42391
+     -0.33462,
+     39.44727
     ]
    }
   ],
@@ -191,6 +193,1568 @@
     "builtup_share": 0.0,
     "green_share": 1.0,
     "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31396,
+     39.42391
+    ],
+    "distance_m": 16479,
+    "built_m2": 7172,
+    "builtup_share": 0.69,
+    "green_share": 0.03,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31306,
+     39.42481
+    ],
+    "distance_m": 16560,
+    "built_m2": 7212,
+    "builtup_share": 0.87,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31396,
+     39.42481
+    ],
+    "distance_m": 16576,
+    "built_m2": 7012,
+    "builtup_share": 0.99,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31486,
+     39.42481
+    ],
+    "distance_m": 16593,
+    "built_m2": 7012,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31306,
+     39.42571
+    ],
+    "distance_m": 16657,
+    "built_m2": 6765,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31396,
+     39.42571
+    ],
+    "distance_m": 16673,
+    "built_m2": 6955,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31486,
+     39.42571
+    ],
+    "distance_m": 16690,
+    "built_m2": 6955,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31576,
+     39.42571
+    ],
+    "distance_m": 16707,
+    "built_m2": 7071,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31216,
+     39.42661
+    ],
+    "distance_m": 16738,
+    "built_m2": 4404,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 26
+   },
+   {
+    "lonlat": [
+     -0.31306,
+     39.42661
+    ],
+    "distance_m": 16754,
+    "built_m2": 5583,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 5
+   },
+   {
+    "lonlat": [
+     -0.31396,
+     39.42661
+    ],
+    "distance_m": 16770,
+    "built_m2": 6138,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31486,
+     39.42661
+    ],
+    "distance_m": 16787,
+    "built_m2": 6138,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31576,
+     39.42661
+    ],
+    "distance_m": 16804,
+    "built_m2": 6843,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31306,
+     39.42751
+    ],
+    "distance_m": 16851,
+    "built_m2": 2282,
+    "builtup_share": 0.87,
+    "green_share": 0.0,
+    "residents": 56
+   },
+   {
+    "lonlat": [
+     -0.31396,
+     39.42751
+    ],
+    "distance_m": 16867,
+    "built_m2": 3151,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 37
+   },
+   {
+    "lonlat": [
+     -0.31486,
+     39.42751
+    ],
+    "distance_m": 16884,
+    "built_m2": 3151,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 37
+   },
+   {
+    "lonlat": [
+     -0.31576,
+     39.42751
+    ],
+    "distance_m": 16901,
+    "built_m2": 6861,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31666,
+     39.42751
+    ],
+    "distance_m": 16918,
+    "built_m2": 6887,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31486,
+     39.42841
+    ],
+    "distance_m": 16981,
+    "built_m2": 4787,
+    "builtup_share": 0.98,
+    "green_share": 0.0,
+    "residents": 39
+   },
+   {
+    "lonlat": [
+     -0.31576,
+     39.42841
+    ],
+    "distance_m": 16998,
+    "built_m2": 6975,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31666,
+     39.42841
+    ],
+    "distance_m": 17015,
+    "built_m2": 6673,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31755,
+     39.42841
+    ],
+    "distance_m": 17032,
+    "built_m2": 6224,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31486,
+     39.4293
+    ],
+    "distance_m": 17078,
+    "built_m2": 3637,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 90
+   },
+   {
+    "lonlat": [
+     -0.31576,
+     39.4293
+    ],
+    "distance_m": 17094,
+    "built_m2": 5530,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 12
+   },
+   {
+    "lonlat": [
+     -0.31037,
+     39.4302
+    ],
+    "distance_m": 17097,
+    "built_m2": 280,
+    "builtup_share": 0.0,
+    "green_share": 0.01,
+    "residents": 2
+   },
+   {
+    "lonlat": [
+     -0.31666,
+     39.4293
+    ],
+    "distance_m": 17111,
+    "built_m2": 5958,
+    "builtup_share": 0.95,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31755,
+     39.4293
+    ],
+    "distance_m": 17129,
+    "built_m2": 5843,
+    "builtup_share": 0.97,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31037,
+     39.4311
+    ],
+    "distance_m": 17195,
+    "built_m2": 826,
+    "builtup_share": 0.03,
+    "green_share": 0.0,
+    "residents": 1
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.43649
+    ],
+    "distance_m": 17678,
+    "built_m2": 2358,
+    "builtup_share": 0.62,
+    "green_share": 0.0,
+    "residents": 3
+   },
+   {
+    "lonlat": [
+     -0.30408,
+     39.43649
+    ],
+    "distance_m": 17690,
+    "built_m2": 448,
+    "builtup_share": 0.6,
+    "green_share": 0.0,
+    "residents": 4
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.43739
+    ],
+    "distance_m": 17777,
+    "built_m2": 2458,
+    "builtup_share": 0.8,
+    "green_share": 0.0,
+    "residents": 3
+   },
+   {
+    "lonlat": [
+     -0.30408,
+     39.43739
+    ],
+    "distance_m": 17788,
+    "built_m2": 677,
+    "builtup_share": 0.99,
+    "green_share": 0.0,
+    "residents": 7
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.43829
+    ],
+    "distance_m": 17875,
+    "built_m2": 2791,
+    "builtup_share": 0.91,
+    "green_share": 0.0,
+    "residents": 7
+   },
+   {
+    "lonlat": [
+     -0.30408,
+     39.43829
+    ],
+    "distance_m": 17886,
+    "built_m2": 940,
+    "builtup_share": 0.99,
+    "green_share": 0.0,
+    "residents": 9
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.43919
+    ],
+    "distance_m": 17973,
+    "built_m2": 3450,
+    "builtup_share": 0.83,
+    "green_share": 0.0,
+    "residents": 8
+   },
+   {
+    "lonlat": [
+     -0.30408,
+     39.43919
+    ],
+    "distance_m": 17985,
+    "built_m2": 1835,
+    "builtup_share": 0.73,
+    "green_share": 0.0,
+    "residents": 20
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.44008
+    ],
+    "distance_m": 18071,
+    "built_m2": 5565,
+    "builtup_share": 0.58,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.30408,
+     39.44008
+    ],
+    "distance_m": 18083,
+    "built_m2": 1636,
+    "builtup_share": 0.74,
+    "green_share": 0.0,
+    "residents": 23
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.44098
+    ],
+    "distance_m": 18170,
+    "built_m2": 5783,
+    "builtup_share": 0.81,
+    "green_share": 0.0,
+    "residents": 2
+   },
+   {
+    "lonlat": [
+     -0.30408,
+     39.44098
+    ],
+    "distance_m": 18181,
+    "built_m2": 3895,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 22
+   },
+   {
+    "lonlat": [
+     -0.32115,
+     39.43919
+    ],
+    "distance_m": 18263,
+    "built_m2": 3702,
+    "builtup_share": 0.96,
+    "green_share": 0.0,
+    "residents": 19
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.44188
+    ],
+    "distance_m": 18268,
+    "built_m2": 3328,
+    "builtup_share": 0.87,
+    "green_share": 0.0,
+    "residents": 16
+   },
+   {
+    "lonlat": [
+     -0.30408,
+     39.44188
+    ],
+    "distance_m": 18279,
+    "built_m2": 4014,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 26
+   },
+   {
+    "lonlat": [
+     -0.32205,
+     39.43919
+    ],
+    "distance_m": 18281,
+    "built_m2": 3702,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 19
+   },
+   {
+    "lonlat": [
+     -0.33103,
+     39.43739
+    ],
+    "distance_m": 18284,
+    "built_m2": 2994,
+    "builtup_share": 0.9,
+    "green_share": 0.0,
+    "residents": 90
+   },
+   {
+    "lonlat": [
+     -0.32294,
+     39.43919
+    ],
+    "distance_m": 18299,
+    "built_m2": 4567,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 13
+   },
+   {
+    "lonlat": [
+     -0.33193,
+     39.43739
+    ],
+    "distance_m": 18306,
+    "built_m2": 2715,
+    "builtup_share": 0.9,
+    "green_share": 0.0,
+    "residents": 78
+   },
+   {
+    "lonlat": [
+     -0.33283,
+     39.43739
+    ],
+    "distance_m": 18327,
+    "built_m2": 1663,
+    "builtup_share": 0.89,
+    "green_share": 0.0,
+    "residents": 95
+   },
+   {
+    "lonlat": [
+     -0.32025,
+     39.44008
+    ],
+    "distance_m": 18342,
+    "built_m2": 3264,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 25
+   },
+   {
+    "lonlat": [
+     -0.32115,
+     39.44008
+    ],
+    "distance_m": 18360,
+    "built_m2": 3360,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 18
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.44278
+    ],
+    "distance_m": 18366,
+    "built_m2": 2293,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 18
+   },
+   {
+    "lonlat": [
+     -0.32205,
+     39.44008
+    ],
+    "distance_m": 18377,
+    "built_m2": 3360,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 18
+   },
+   {
+    "lonlat": [
+     -0.33103,
+     39.43829
+    ],
+    "distance_m": 18380,
+    "built_m2": 1551,
+    "builtup_share": 0.81,
+    "green_share": 0.0,
+    "residents": 70
+   },
+   {
+    "lonlat": [
+     -0.32294,
+     39.44008
+    ],
+    "distance_m": 18395,
+    "built_m2": 5655,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 5
+   },
+   {
+    "lonlat": [
+     -0.33193,
+     39.43829
+    ],
+    "distance_m": 18401,
+    "built_m2": 3384,
+    "builtup_share": 0.96,
+    "green_share": 0.0,
+    "residents": 48
+   },
+   {
+    "lonlat": [
+     -0.32384,
+     39.44008
+    ],
+    "distance_m": 18414,
+    "built_m2": 7328,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.33283,
+     39.43829
+    ],
+    "distance_m": 18423,
+    "built_m2": 1513,
+    "builtup_share": 0.89,
+    "green_share": 0.0,
+    "residents": 57
+   },
+   {
+    "lonlat": [
+     -0.32474,
+     39.44008
+    ],
+    "distance_m": 18432,
+    "built_m2": 6378,
+    "builtup_share": 0.99,
+    "green_share": 0.0,
+    "residents": 7
+   },
+   {
+    "lonlat": [
+     -0.32025,
+     39.44098
+    ],
+    "distance_m": 18439,
+    "built_m2": 3614,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 24
+   },
+   {
+    "lonlat": [
+     -0.33372,
+     39.43829
+    ],
+    "distance_m": 18445,
+    "built_m2": 1513,
+    "builtup_share": 0.71,
+    "green_share": 0.0,
+    "residents": 57
+   },
+   {
+    "lonlat": [
+     -0.32564,
+     39.44008
+    ],
+    "distance_m": 18451,
+    "built_m2": 6378,
+    "builtup_share": 0.96,
+    "green_share": 0.0,
+    "residents": 7
+   },
+   {
+    "lonlat": [
+     -0.32115,
+     39.44098
+    ],
+    "distance_m": 18456,
+    "built_m2": 3447,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 18
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.44368
+    ],
+    "distance_m": 18465,
+    "built_m2": 2063,
+    "builtup_share": 0.92,
+    "green_share": 0.0,
+    "residents": 16
+   },
+   {
+    "lonlat": [
+     -0.32205,
+     39.44098
+    ],
+    "distance_m": 18474,
+    "built_m2": 3447,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 18
+   },
+   {
+    "lonlat": [
+     -0.33103,
+     39.43919
+    ],
+    "distance_m": 18476,
+    "built_m2": 2733,
+    "builtup_share": 0.89,
+    "green_share": 0.0,
+    "residents": 57
+   },
+   {
+    "lonlat": [
+     -0.32294,
+     39.44098
+    ],
+    "distance_m": 18492,
+    "built_m2": 6972,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.33193,
+     39.43919
+    ],
+    "distance_m": 18497,
+    "built_m2": 5011,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 55
+   },
+   {
+    "lonlat": [
+     -0.32384,
+     39.44098
+    ],
+    "distance_m": 18510,
+    "built_m2": 7353,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.33283,
+     39.43919
+    ],
+    "distance_m": 18518,
+    "built_m2": 1261,
+    "builtup_share": 0.93,
+    "green_share": 0.06,
+    "residents": 26
+   },
+   {
+    "lonlat": [
+     -0.32474,
+     39.44098
+    ],
+    "distance_m": 18529,
+    "built_m2": 7385,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.33372,
+     39.43919
+    ],
+    "distance_m": 18540,
+    "built_m2": 1261,
+    "builtup_share": 0.56,
+    "green_share": 0.21,
+    "residents": 26
+   },
+   {
+    "lonlat": [
+     -0.32564,
+     39.44098
+    ],
+    "distance_m": 18547,
+    "built_m2": 7385,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.33013,
+     39.44008
+    ],
+    "distance_m": 18550,
+    "built_m2": 1401,
+    "builtup_share": 0.67,
+    "green_share": 0.0,
+    "residents": 38
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.44457
+    ],
+    "distance_m": 18563,
+    "built_m2": 2565,
+    "builtup_share": 0.92,
+    "green_share": 0.0,
+    "residents": 20
+   },
+   {
+    "lonlat": [
+     -0.32654,
+     39.44098
+    ],
+    "distance_m": 18567,
+    "built_m2": 6859,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 1
+   },
+   {
+    "lonlat": [
+     -0.32205,
+     39.44188
+    ],
+    "distance_m": 18571,
+    "built_m2": 3018,
+    "builtup_share": 0.99,
+    "green_share": 0.0,
+    "residents": 23
+   },
+   {
+    "lonlat": [
+     -0.33103,
+     39.44008
+    ],
+    "distance_m": 18571,
+    "built_m2": 2839,
+    "builtup_share": 0.99,
+    "green_share": 0.0,
+    "residents": 49
+   },
+   {
+    "lonlat": [
+     -0.30408,
+     39.44457
+    ],
+    "distance_m": 18574,
+    "built_m2": 1828,
+    "builtup_share": 0.46,
+    "green_share": 0.0,
+    "residents": 28
+   },
+   {
+    "lonlat": [
+     -0.32744,
+     39.44098
+    ],
+    "distance_m": 18586,
+    "built_m2": 3946,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 42
+   },
+   {
+    "lonlat": [
+     -0.32294,
+     39.44188
+    ],
+    "distance_m": 18588,
+    "built_m2": 5536,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 16
+   },
+   {
+    "lonlat": [
+     -0.33193,
+     39.44008
+    ],
+    "distance_m": 18592,
+    "built_m2": 2280,
+    "builtup_share": 0.96,
+    "green_share": 0.01,
+    "residents": 18
+   },
+   {
+    "lonlat": [
+     -0.32384,
+     39.44188
+    ],
+    "distance_m": 18607,
+    "built_m2": 7206,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.33283,
+     39.44008
+    ],
+    "distance_m": 18614,
+    "built_m2": 3295,
+    "builtup_share": 0.29,
+    "green_share": 0.43,
+    "residents": 21
+   },
+   {
+    "lonlat": [
+     -0.32474,
+     39.44188
+    ],
+    "distance_m": 18625,
+    "built_m2": 7428,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.32923,
+     39.44098
+    ],
+    "distance_m": 18626,
+    "built_m2": 3064,
+    "builtup_share": 0.89,
+    "green_share": 0.0,
+    "residents": 64
+   },
+   {
+    "lonlat": [
+     -0.32564,
+     39.44188
+    ],
+    "distance_m": 18644,
+    "built_m2": 7428,
+    "builtup_share": 0.98,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.33013,
+     39.44098
+    ],
+    "distance_m": 18646,
+    "built_m2": 3064,
+    "builtup_share": 0.8,
+    "green_share": 0.0,
+    "residents": 64
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.44547
+    ],
+    "distance_m": 18661,
+    "built_m2": 3733,
+    "builtup_share": 0.97,
+    "green_share": 0.0,
+    "residents": 20
+   },
+   {
+    "lonlat": [
+     -0.32654,
+     39.44188
+    ],
+    "distance_m": 18663,
+    "built_m2": 5493,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 22
+   },
+   {
+    "lonlat": [
+     -0.33103,
+     39.44098
+    ],
+    "distance_m": 18667,
+    "built_m2": 2323,
+    "builtup_share": 0.97,
+    "green_share": 0.0,
+    "residents": 35
+   },
+   {
+    "lonlat": [
+     -0.32205,
+     39.44278
+    ],
+    "distance_m": 18667,
+    "built_m2": 5497,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 41
+   },
+   {
+    "lonlat": [
+     -0.30408,
+     39.44547
+    ],
+    "distance_m": 18672,
+    "built_m2": 2489,
+    "builtup_share": 0.82,
+    "green_share": 0.0,
+    "residents": 54
+   },
+   {
+    "lonlat": [
+     -0.32744,
+     39.44188
+    ],
+    "distance_m": 18682,
+    "built_m2": 4025,
+    "builtup_share": 0.96,
+    "green_share": 0.0,
+    "residents": 53
+   },
+   {
+    "lonlat": [
+     -0.30498,
+     39.44547
+    ],
+    "distance_m": 18684,
+    "built_m2": 1968,
+    "builtup_share": 0.82,
+    "green_share": 0.0,
+    "residents": 19
+   },
+   {
+    "lonlat": [
+     -0.32294,
+     39.44278
+    ],
+    "distance_m": 18685,
+    "built_m2": 3009,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 112
+   },
+   {
+    "lonlat": [
+     -0.33193,
+     39.44098
+    ],
+    "distance_m": 18688,
+    "built_m2": 2473,
+    "builtup_share": 0.47,
+    "green_share": 0.15,
+    "residents": 16
+   },
+   {
+    "lonlat": [
+     -0.32833,
+     39.44188
+    ],
+    "distance_m": 18702,
+    "built_m2": 3358,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 65
+   },
+   {
+    "lonlat": [
+     -0.32384,
+     39.44278
+    ],
+    "distance_m": 18703,
+    "built_m2": 2669,
+    "builtup_share": 0.98,
+    "green_share": 0.0,
+    "residents": 56
+   },
+   {
+    "lonlat": [
+     -0.33283,
+     39.44098
+    ],
+    "distance_m": 18709,
+    "built_m2": 3242,
+    "builtup_share": 0.8,
+    "green_share": 0.1,
+    "residents": 26
+   },
+   {
+    "lonlat": [
+     -0.32474,
+     39.44278
+    ],
+    "distance_m": 18721,
+    "built_m2": 4786,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 36
+   },
+   {
+    "lonlat": [
+     -0.32923,
+     39.44188
+    ],
+    "distance_m": 18722,
+    "built_m2": 3090,
+    "builtup_share": 0.96,
+    "green_share": 0.0,
+    "residents": 45
+   },
+   {
+    "lonlat": [
+     -0.32564,
+     39.44278
+    ],
+    "distance_m": 18740,
+    "built_m2": 4786,
+    "builtup_share": 0.99,
+    "green_share": 0.0,
+    "residents": 36
+   },
+   {
+    "lonlat": [
+     -0.33013,
+     39.44188
+    ],
+    "distance_m": 18742,
+    "built_m2": 3090,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 45
+   },
+   {
+    "lonlat": [
+     -0.32115,
+     39.44368
+    ],
+    "distance_m": 18747,
+    "built_m2": 4287,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 109
+   },
+   {
+    "lonlat": [
+     -0.32654,
+     39.44278
+    ],
+    "distance_m": 18759,
+    "built_m2": 2603,
+    "builtup_share": 0.79,
+    "green_share": 0.0,
+    "residents": 43
+   },
+   {
+    "lonlat": [
+     -0.30318,
+     39.44637
+    ],
+    "distance_m": 18760,
+    "built_m2": 3514,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 56
+   },
+   {
+    "lonlat": [
+     -0.33103,
+     39.44188
+    ],
+    "distance_m": 18762,
+    "built_m2": 2342,
+    "builtup_share": 0.88,
+    "green_share": 0.0,
+    "residents": 68
+   },
+   {
+    "lonlat": [
+     -0.32205,
+     39.44368
+    ],
+    "distance_m": 18764,
+    "built_m2": 4287,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 109
+   },
+   {
+    "lonlat": [
+     -0.32744,
+     39.44278
+    ],
+    "distance_m": 18778,
+    "built_m2": 5167,
+    "builtup_share": 0.94,
+    "green_share": 0.0,
+    "residents": 41
+   },
+   {
+    "lonlat": [
+     -0.32294,
+     39.44368
+    ],
+    "distance_m": 18782,
+    "built_m2": 4773,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 121
+   },
+   {
+    "lonlat": [
+     -0.32833,
+     39.44278
+    ],
+    "distance_m": 18798,
+    "built_m2": 4993,
+    "builtup_share": 0.99,
+    "green_share": 0.0,
+    "residents": 19
+   },
+   {
+    "lonlat": [
+     -0.32384,
+     39.44368
+    ],
+    "distance_m": 18800,
+    "built_m2": 4976,
+    "builtup_share": 0.98,
+    "green_share": 0.0,
+    "residents": 92
+   },
+   {
+    "lonlat": [
+     -0.32923,
+     39.44278
+    ],
+    "distance_m": 18818,
+    "built_m2": 3068,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 56
+   },
+   {
+    "lonlat": [
+     -0.32474,
+     39.44368
+    ],
+    "distance_m": 18818,
+    "built_m2": 3620,
+    "builtup_share": 0.99,
+    "green_share": 0.0,
+    "residents": 113
+   },
+   {
+    "lonlat": [
+     -0.32564,
+     39.44368
+    ],
+    "distance_m": 18836,
+    "built_m2": 3620,
+    "builtup_share": 0.9,
+    "green_share": 0.0,
+    "residents": 113
+   },
+   {
+    "lonlat": [
+     -0.32384,
+     39.44457
+    ],
+    "distance_m": 18896,
+    "built_m2": 4511,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 99
+   },
+   {
+    "lonlat": [
+     -0.32923,
+     39.44368
+    ],
+    "distance_m": 18914,
+    "built_m2": 1500,
+    "builtup_share": 0.81,
+    "green_share": 0.14,
+    "residents": 68
+   },
+   {
+    "lonlat": [
+     -0.30498,
+     39.44817
+    ],
+    "distance_m": 18978,
+    "built_m2": 6961,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.30588,
+     39.44817
+    ],
+    "distance_m": 18990,
+    "built_m2": 3232,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 84
+   },
+   {
+    "lonlat": [
+     -0.30677,
+     39.44817
+    ],
+    "distance_m": 19002,
+    "built_m2": 3232,
+    "builtup_share": 0.97,
+    "green_share": 0.0,
+    "residents": 84
+   },
+   {
+    "lonlat": [
+     -0.32923,
+     39.44457
+    ],
+    "distance_m": 19010,
+    "built_m2": 1750,
+    "builtup_share": 0.89,
+    "green_share": 0.06,
+    "residents": 46
+   },
+   {
+    "lonlat": [
+     -0.30767,
+     39.44817
+    ],
+    "distance_m": 19014,
+    "built_m2": 3056,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 21
+   },
+   {
+    "lonlat": [
+     -0.30857,
+     39.44817
+    ],
+    "distance_m": 19026,
+    "built_m2": 2886,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 47
+   },
+   {
+    "lonlat": [
+     -0.30677,
+     39.44907
+    ],
+    "distance_m": 19100,
+    "built_m2": 3194,
+    "builtup_share": 0.98,
+    "green_share": 0.0,
+    "residents": 35
+   },
+   {
+    "lonlat": [
+     -0.38044,
+     39.4302
+    ],
+    "distance_m": 19176,
+    "built_m2": 3671,
+    "builtup_share": 0.98,
+    "green_share": 0.02,
+    "residents": 29
+   },
+   {
+    "lonlat": [
+     -0.37864,
+     39.4311
+    ],
+    "distance_m": 19189,
+    "built_m2": 2996,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 32
+   },
+   {
+    "lonlat": [
+     -0.37684,
+     39.432
+    ],
+    "distance_m": 19204,
+    "built_m2": 1875,
+    "builtup_share": 0.99,
+    "green_share": 0.01,
+    "residents": 28
+   },
+   {
+    "lonlat": [
+     -0.37954,
+     39.4311
+    ],
+    "distance_m": 19226,
+    "built_m2": 3294,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 32
+   },
+   {
+    "lonlat": [
+     -0.37774,
+     39.432
+    ],
+    "distance_m": 19240,
+    "built_m2": 2819,
+    "builtup_share": 0.97,
+    "green_share": 0.03,
+    "residents": 24
+   },
+   {
+    "lonlat": [
+     -0.37594,
+     39.4329
+    ],
+    "distance_m": 19256,
+    "built_m2": 1553,
+    "builtup_share": 0.66,
+    "green_share": 0.34,
+    "residents": 29
+   },
+   {
+    "lonlat": [
+     -0.38044,
+     39.4311
+    ],
+    "distance_m": 19263,
+    "built_m2": 3294,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 32
+   },
+   {
+    "lonlat": [
+     -0.37684,
+     39.4329
+    ],
+    "distance_m": 19292,
+    "built_m2": 662,
+    "builtup_share": 0.26,
+    "green_share": 0.74,
+    "residents": 9
+   },
+   {
+    "lonlat": [
+     -0.38133,
+     39.4311
+    ],
+    "distance_m": 19301,
+    "built_m2": 4440,
+    "builtup_share": 0.97,
+    "green_share": 0.03,
+    "residents": 25
+   },
+   {
+    "lonlat": [
+     -0.31486,
+     39.44996
+    ],
+    "distance_m": 19316,
+    "built_m2": 4763,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 127
+   },
+   {
+    "lonlat": [
+     -0.38223,
+     39.4311
+    ],
+    "distance_m": 19338,
+    "built_m2": 4913,
+    "builtup_share": 0.54,
+    "green_share": 0.37,
+    "residents": 15
+   },
+   {
+    "lonlat": [
+     -0.37594,
+     39.4338
+    ],
+    "distance_m": 19345,
+    "built_m2": 673,
+    "builtup_share": 0.4,
+    "green_share": 0.47,
+    "residents": 8
+   },
+   {
+    "lonlat": [
+     -0.38044,
+     39.432
+    ],
+    "distance_m": 19350,
+    "built_m2": 1678,
+    "builtup_share": 0.93,
+    "green_share": 0.0,
+    "residents": 29
+   },
+   {
+    "lonlat": [
+     -0.36427,
+     39.43829
+    ],
+    "distance_m": 19357,
+    "built_m2": 629,
+    "builtup_share": 0.16,
+    "green_share": 0.68,
+    "residents": 20
+   },
+   {
+    "lonlat": [
+     -0.37684,
+     39.4338
+    ],
+    "distance_m": 19380,
+    "built_m2": 1769,
+    "builtup_share": 0.54,
+    "green_share": 0.43,
+    "residents": 24
+   },
+   {
+    "lonlat": [
+     -0.38133,
+     39.432
+    ],
+    "distance_m": 19387,
+    "built_m2": 2442,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 33
+   },
+   {
+    "lonlat": [
+     -0.35708,
+     39.44098
+    ],
+    "distance_m": 19390,
+    "built_m2": 1541,
+    "builtup_share": 0.14,
+    "green_share": 0.86,
+    "residents": 12
+   },
+   {
+    "lonlat": [
+     -0.31486,
+     39.45086
+    ],
+    "distance_m": 19414,
+    "built_m2": 5279,
+    "builtup_share": 1.0,
+    "green_share": 0.0,
+    "residents": 72
    }
   ],
   "safe_built_cells_nearer_for": [
@@ -199,19 +1763,75 @@
   ]
  },
  "density_cap_per_ha": 313.5,
- "density_cap_rule": "P90 of residents per ha over 10165 populated interior cells",
+ "density_cap_rule": "lowest cap, rounded up to 0.1, at which the receiving cells take everyone who moves; at least P90 of residents per ha over 10165 populated interior cells",
+ "density_cap_derivation": {
+  "p90_per_ha": 313.5,
+  "residents_moving": 169936,
+  "room_at_p90": 304280,
+  "residents_without_room_at_p90": 0,
+  "lowest_cap_that_fits_per_ha": 240.044,
+  "cap_per_ha": 313.5,
+  "room_at_cap": 304280,
+  "cap_percentile_of_today": 90.0,
+  "populated_interior_cells": 10165,
+  "method": "bisection on the room max(0, cap x area - residents today) summed over the receiving cells, against the residents of all source cells"
+ },
+ "receiving_cell_exclusions": {
+  "eligible_cells_by_v0e_rule": 3966,
+  "south_of_turia_channel_cells": 107,
+  "port_land_cells": 128,
+  "eligible_cells_v0f": 3731,
+  "south_of_turia_channel_rule": "cell centre south of the OSM way Riu T\u00faria at its longitude; east of the mouth, south of the mouth's latitude (export_features 9800863458d2fb85)",
+  "south_of_turia_channel_reason": "Rambla del Poyo, 422.3 km2 (CEDEX, via es.wikipedia Rambla del Poyo), below the 500 km2 the toolkit's river model computes (list_layers e4ed8844b6adfe00); it flooded La Torre on 29 October 2024 (Ultima Hora 30 October 2024; Maldita 8 November 2024)",
+  "port_land_rule": "cell centre inside port_polygon_lonlat",
+  "port_polygon_lonlat": [
+   [
+    -0.3326,
+    39.4625
+   ],
+   [
+    -0.29,
+    39.4625
+   ],
+   [
+    -0.29,
+    39.415
+   ],
+   [
+    -0.336,
+    39.415
+   ],
+   [
+    -0.336,
+    39.4417
+   ],
+   [
+    -0.3305,
+    39.4445
+   ],
+   [
+    -0.3305,
+    39.4535
+   ],
+   [
+    -0.3326,
+    39.4535
+   ]
+  ],
+  "port_polygon_source": "polygon traced on the PNOA aerial photo data/city/valencia/ortho/city.jpg (PNOA CC BY 4.0 scne.es) along the landward edge of the terminals, the tank farm, the rail yard and the quays; Natzaret lies outside"
+ },
  "population_declared": 860025,
  "population_grid": 860025.26,
  "residents_moved": 169936,
  "residents_moved_from_zone_cells": 163279,
  "residents_moved_from_safe_edge_cells": 6657,
- "move_distance_mean_m": 1798,
- "move_distance_max_m": 16479,
- "receiving_cells_used": 1858,
- "receiving_cells_eligible": 3966,
- "districts": 128,
- "district_vertices_total": 3095,
- "cells_set_back_from_boundary": 974,
+ "move_distance_mean_m": 2359,
+ "move_distance_max_m": 19420,
+ "receiving_cells_used": 1920,
+ "receiving_cells_eligible": 3731,
+ "districts": 127,
+ "district_vertices_total": 3080,
+ "cells_set_back_from_boundary": 967,
  "freed_features": 322,
  "freed_cells": 5258,
  "freed_area_m2": 40345328,

@@ -215,3 +215,82 @@ def test_pinned_reader_rejects_unknown_revision():
         assert missing.asset_path("valencia", "grid.hazards") is None
     finally:
         source.close()
+
+
+class CityChecks(PlanFixture):
+    """Grids with GridMeta so evaluators can find bands by name."""
+
+    def __init__(self, path):
+        super().__init__(path)
+        self.bands = {}
+
+    def raster(self, key, **bands):
+        super().raster(key, **bands)
+        self.bands[key] = list(bands)
+
+    def point(self, col, row, **props):
+        return {"type": "Feature", "properties": props, "geometry": {
+            "type": "Point", "coordinates": [self.west + (col + 0.5) * self.pixel, self.north - (row + 0.5) * self.pixel]}}
+
+    def list_assets(self, project):
+        from twin_api.sources import Extent, GridBand, GridMeta
+        return [AssetInfo(key=key, kind="grid", title=key, media_type="image/tiff", bytes=1, sha256="x",
+                          receipt_ids=[key + "-source"],
+                          meta=GridMeta(width=3, height=3, cell_m=70, extent=Extent(west=0, south=0, east=1, north=1),
+                                        bands=[GridBand(layer=name) for name in names]))
+                for key, names in self.bands.items()]
+
+
+def test_services_flags_critical_services_in_the_flood_zone_first(tmp_path):
+    city = CityChecks(tmp_path)
+    flood = np.zeros((3, 3), dtype=np.float32)
+    flood[1, :] = 1
+    city.raster("grid.flood", **{"flood_river:in_zone": flood, "population": np.ones((3, 3), dtype=np.float32)})
+    city.layers["osm.amenities"] = [city.point(0, 1, amenity="cafe"), city.point(2, 1, amenity="hospital", name="H"),
+                                    city.point(1, 0, amenity="school")]
+    result = evaluate_step(city, "any-city", 1, "services", prior={})
+    assert result["status"] == "limited"
+    assert result["outputs"]["services_modeled"] == 3
+    assert result["outputs"]["services_exposed"] == 2
+    assert result["outputs"]["critical_services_exposed"] == 1
+    first = result["scene"]["features"]["features"][0]["properties"]
+    assert first["action"] == "protect_service" and first["label"] == "H"
+
+
+def test_shelters_adds_a_dry_site_that_reaches_flood_zone_residents(tmp_path):
+    city = CityChecks(tmp_path)
+    flood = np.zeros((3, 3), dtype=np.float32)
+    flood[:, 0] = 1
+    people = np.full((3, 3), 10, dtype=np.float32)
+    city.raster("grid.hazards", **{"flood_river:in_zone": flood, "population": people})
+    city.layers["osm.shelters"] = [city.point(0, 0)]  # in the flood zone, so it does not count
+    result = evaluate_step(city, "any-city", 1, "shelters", prior={})
+    assert result["status"] == "limited"
+    outputs = result["outputs"]
+    assert outputs["residents_in_flood_zone"] == 30
+    assert outputs["residents_near_dry_shelter_today"] == 0
+    assert outputs["residents_near_dry_shelter_after"] == 30
+    assert outputs["shelters_flooded"] == 1 and outputs["new_sites"] == 1
+    actions = [f["properties"]["action"] for f in result["scene"]["features"]["features"]]
+    assert actions == ["shelter_candidate", "hazard_check"]
+
+
+def test_heat_picks_hot_populated_cells_without_shade(tmp_path):
+    city = CityChecks(tmp_path)
+    hot = np.array([[10, 10, 10], [10, 40, 40], [10, 10, 10]], dtype=np.float32)
+    trees = np.zeros((3, 3), dtype=np.float32)
+    trees[1, 2] = 8  # already shaded
+    people = np.full((3, 3), 5, dtype=np.float32)
+    city.raster("grid.climate", hot_days=hot, tree_height=trees)
+    city.raster("grid.hazards", population=people)
+    result = evaluate_step(city, "any-city", 1, "heat", prior={})
+    assert result["status"] == "limited"
+    assert result["outputs"]["planting_sites"] == 1
+    site = result["scene"]["features"]["features"][0]["properties"]
+    assert site["action"] == "plant_trees" and site["hot_days"] == 40 and site["tree_height_m"] == 0
+
+
+def test_new_evaluators_skip_without_their_data(tmp_path):
+    city = CityChecks(tmp_path)
+    for key in ("services", "shelters", "heat"):
+        assert evaluate_step(city, "any-city", 1, key, prior={})["status"] == "skipped"

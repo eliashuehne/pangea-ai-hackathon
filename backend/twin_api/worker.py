@@ -1,4 +1,5 @@
 import logging
+import os
 
 from .jobs import QUEUE, _engine, make_app
 
@@ -14,7 +15,8 @@ def main() -> None:
         fail_stale_jobs(_engine())
     except Exception:
         log.exception("housekeeping at worker start failed")
-    make_app().run_worker(queues=[QUEUE])
+    concurrency = max(1, int(os.environ.get("WORKER_CONCURRENCY", "4")))
+    make_app().run_worker(queues=[QUEUE], concurrency=concurrency, fetch_job_polling_interval=2.0)
 
 
 if __name__ == "__main__":

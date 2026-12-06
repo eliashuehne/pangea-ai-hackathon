@@ -6,6 +6,8 @@ the PostgreSQL database of DATABASE_URL as the queue.
 
 from __future__ import annotations
 
+import asyncio
+import logging
 from functools import cache
 
 from procrastinate import App, JobContext, PsycopgConnector, SyncPsycopgConnector
@@ -13,12 +15,15 @@ from sqlalchemy.engine import Connection
 
 from .db import create_database_engine, require_database_url
 
+log = logging.getLogger(__name__)
+
 QUEUE = "projects"
 LOCATE = "project:locate"
 PREPARE = "project:prepare"
 IMPORT = "project:import"
 HOUSEKEEPING = "project:housekeeping"
 SAVE_CITY = "project:save-city"
+PLANNER = "project:planner"
 
 
 @cache
@@ -57,7 +62,7 @@ async def housekeeping(timestamp: int) -> None:
     """Fail jobs whose worker died (twin_api.workflow.housekeeping)."""
     from .workflow.housekeeping import fail_stale_jobs
 
-    fail_stale_jobs(_engine())
+    await asyncio.to_thread(fail_stale_jobs, _engine())
 
 
 def save_city(context: JobContext, project_id: str, job_id: str) -> None:
@@ -67,11 +72,31 @@ def save_city(context: JobContext, project_id: str, job_id: str) -> None:
     run(_engine(), project_id, job_id, context.job.id)
 
 
+def planner(context: JobContext, project_id: str, job_id: str) -> None:
+    from .planner.runner import run
+
+    assert context.job.id is not None
+    run(_engine(), project_id, job_id, context.job.id)
+
+
+def _defer_on_connection(connection: Connection, task_name: str, **kwargs: str) -> int:
+    """Enqueue a Procrastinate task inside the caller's open SQLAlchemy transaction."""
+    queue = App(connector=SyncPsycopgConnector())
+    driver_conn = connection.connection.driver_connection
+    deferrer = queue.configure_task(task_name, queue=QUEUE, connection=driver_conn)
+    queue_id = deferrer.defer(**kwargs)
+    log.info("Deferred %s queue_job_id=%s (%s)", task_name, queue_id, kwargs)
+    return queue_id
+
+
 def defer_save_city(connection: Connection, project_id: str, job_id: str) -> int:
     """Enqueue using the same transaction that records the run."""
-    queue = App(connector=SyncPsycopgConnector())
-    deferrer = queue.configure_task(SAVE_CITY, queue=QUEUE, connection=connection.connection.driver_connection)
-    return deferrer.defer(project_id=project_id, job_id=job_id)
+    return _defer_on_connection(connection, SAVE_CITY, project_id=project_id, job_id=job_id)
+
+
+def defer_planner(connection: Connection, project_id: str, job_id: str) -> int:
+    """Enqueue a quick or smart planner run in the caller's transaction."""
+    return _defer_on_connection(connection, PLANNER, project_id=project_id, job_id=job_id)
 
 
 def make_app() -> App:
@@ -81,6 +106,7 @@ def make_app() -> App:
     app.task(name=PREPARE, queue=QUEUE, pass_context=True)(prepare)
     app.task(name=IMPORT, queue=QUEUE)(import_city)
     app.task(name=SAVE_CITY, queue=QUEUE, pass_context=True)(save_city)
+    app.task(name=PLANNER, queue=QUEUE, pass_context=True)(planner)
     app.periodic(cron="*/5 * * * *")(
         app.task(name=HOUSEKEEPING, queue=QUEUE, queueing_lock="housekeeping")(housekeeping)
     )

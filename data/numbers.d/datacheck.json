@@ -1,0 +1,810 @@
+{
+ "area": "datacheck",
+ "numbers": [
+  {
+   "id": "valencia.datacheck.river_zone.residents_in_zone",
+   "value": 83230,
+   "unit": "residents",
+   "text": "Residents in the toolkit's river flood zone today (population x zone share per 100 m cell).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "river_zone.total.residents_in_zone",
+    "step": "Residents in the toolkit's river flood zone today (population x zone share per 100 m cell).",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.river_zone_old_bed.residents_in_zone",
+   "value": 56149,
+   "unit": "residents",
+   "text": "Residents in the river zone in the old bed of the Turia and its mouth, more than 700 m from today's channel.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "river_zone.old_bed.residents_in_zone",
+    "step": "Residents in the river zone in the old bed of the Turia and its mouth, more than 700 m from today's channel.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.river_zone_old_bed.share_pct",
+   "value": 67.5,
+   "unit": "%",
+   "text": "Share of the river zone's residents who live in the old bed of the Turia and its mouth.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "river_zone.old_bed.share_pct",
+    "step": "Share of the river zone's residents who live in the old bed of the Turia and its mouth.",
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.river_zone_old_bed.residents_rp10_wet",
+   "value": 36910,
+   "unit": "residents",
+   "text": "Residents in the river zone in the old bed on cells that the toolkit's river model floods already in the 1-in-10-year event.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "river_zone.old_bed.residents_in_zone_on_rp10_wet_cells",
+    "step": "Residents in the river zone in the old bed on cells that the toolkit's river model floods already in the 1-in-10-year event.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.river_zone_port.residents_in_zone",
+   "value": 5554,
+   "unit": "residents",
+   "text": "Residents in the river zone in the port and at the old river mouth, east of 0.333 W and south of 39.458 N.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "river_zone.port.residents_in_zone",
+    "step": "Residents in the river zone in the port and at the old river mouth, east of 0.333 W and south of 39.458 N.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.river_zone_beach.residents_in_zone",
+   "value": 5115,
+   "unit": "residents",
+   "text": "Residents in the river zone on the beach strip of Cabanyal and Malva-rosa, where no river runs.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "river_zone.beach.residents_in_zone",
+    "step": "Residents in the river zone on the beach strip of Cabanyal and Malva-rosa, where no river runs.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.river_zone_channel.residents_in_zone",
+   "value": 6080,
+   "unit": "residents",
+   "text": "Residents in the river zone within 700 m of today's Turia channel.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "river_zone.channel.residents_in_zone",
+    "step": "Residents in the river zone within 700 m of today's Turia channel.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.river_zone_south.residents_in_zone",
+   "value": 7331,
+   "unit": "residents",
+   "text": "Residents in the river zone south of 39.43 N (Albufera and the southern pedanías).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "river_zone.south.residents_in_zone",
+    "step": "Residents in the river zone south of 39.43 N (Albufera and the southern pedanías).",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.river_zone_north.residents_in_zone",
+   "value": 3001,
+   "unit": "residents",
+   "text": "Residents in the river zone north of 39.49 N.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "river_zone.north.residents_in_zone",
+    "step": "Residents in the river zone north of 39.49 N.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.moves_old_bed.residents",
+   "value": 91266,
+   "unit": "residents",
+   "text": "Residents who move in the plan only because their cell in the old bed touches the river zone (same in v0e and v0f).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "moves.residents_leaving_old_bed_cells_with_river_zone_only",
+    "step": "Residents who move in the plan only because their cell in the old bed touches the river zone (same in v0e and v0f).",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_south_of_channel.moved_in",
+   "value": 8472,
+   "unit": "residents",
+   "text": "Residents that plan v0e moved onto cells south of today's Turia channel.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e.south_of_channel.moved_in",
+    "step": "Residents that plan v0e moved onto cells south of today's Turia channel.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_la_torre.moved_in",
+   "value": 6964,
+   "unit": "residents",
+   "text": "Residents that plan v0e moved to La Torre and Sociópolis, south of the channel.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e.south_la_torre_sociopolis.moved_in",
+    "step": "Residents that plan v0e moved to La Torre and Sociópolis, south of the channel.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_la_torre.residents_today",
+   "value": 1781,
+   "unit": "residents",
+   "text": "Residents today on the cells in La Torre and Sociópolis that took move-ins in plan v0e.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e.south_la_torre_sociopolis.residents_today",
+    "step": "Residents today on the cells in La Torre and Sociópolis that took move-ins in plan v0e.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_la_torre.residents_after",
+   "value": 8745,
+   "unit": "residents",
+   "text": "Residents on the same cells in La Torre and Sociópolis after plan v0e.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e.south_la_torre_sociopolis.residents_after",
+    "step": "Residents on the same cells in La Torre and Sociópolis after plan v0e.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_faitanar.moved_in",
+   "value": 546,
+   "unit": "residents",
+   "text": "Residents that plan v0e moved to cells south-west of the channel near Faitanar.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e.south_faitanar.moved_in",
+    "step": "Residents that plan v0e moved to cells south-west of the channel near Faitanar.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_pinedo.moved_in",
+   "value": 962,
+   "unit": "residents",
+   "text": "Residents that plan v0e moved to Pinedo, south of the channel mouth.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e.south_pinedo.moved_in",
+    "step": "Residents that plan v0e moved to Pinedo, south of the channel mouth.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_port.moved_in",
+   "value": 26185,
+   "unit": "residents",
+   "text": "Residents that plan v0e moved onto port land (container terminals, car terminal, tank farm, quays).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e.port.moved_in",
+    "step": "Residents that plan v0e moved onto port land (container terminals, car terminal, tank farm, quays).",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_port.cells",
+   "value": 128,
+   "unit": "count",
+   "text": "100 m cells on port land that took move-ins in plan v0e.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e.port.cells",
+    "step": "100 m cells on port land that took move-ins in plan v0e.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_port_box.moved_in",
+   "value": 20651,
+   "unit": "residents",
+   "text": "Residents that plan v0e moved onto cells east of 0.329 W and south of 39.452 N, the first port rule of the check before the traced polygon.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e_port_box.moved_in",
+    "step": "Residents that plan v0e moved onto cells east of 0.329 W and south of 39.452 N, the first port rule of the check before the traced polygon.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_moves.mean_distance_m",
+   "value": 1798,
+   "unit": "m",
+   "text": "Mean move of plan v0e, before the v0f rules.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "moves_v0e.mean_distance_m",
+    "step": "Mean move of plan v0e, before the v0f rules.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_moves.max_distance_m",
+   "value": 16479,
+   "unit": "m",
+   "text": "Longest move of plan v0e, before the v0f rules.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "moves_v0e.max_distance_m",
+    "step": "Longest move of plan v0e, before the v0f rules.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_south_and_port.moved_in",
+   "value": 34657,
+   "unit": "residents",
+   "text": "Residents that plan v0e moved south of the channel or onto port land, and that plan v0f places elsewhere.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e.south_and_port.moved_in",
+    "step": "Residents that plan v0e moved south of the channel or onto port land, and that plan v0f places elsewhere.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0f_south_and_port.moved_in",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents that plan v0f moves south of the channel or onto port land.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0f.south_and_port.moved_in",
+    "step": "Residents that plan v0f moves south of the channel or onto port land.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.old_bed_pont_de_les_arts.depth_rp10_m",
+   "unit": "m",
+   "text": "Deepest water of the toolkit's 1-in-10-year river flood on the Pont de les Arts crossing over the old Turia bed (crossing X-road-f2e0d767).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "2e67f4daf1d2c9e0",
+    "path": "payload.sites[id=X-road-f2e0d767].values.flood_river_rp10.max",
+    "round": 2
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.old_bed_pont_exposicio.depth_rp10_m",
+   "unit": "m",
+   "text": "Deepest water of the toolkit's 1-in-10-year river flood on a crossing of the old Turia bed at the Pont de l'Exposició (crossing X-road-c1c1d8df).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "fdf69a52b75964bb",
+    "path": "payload.sites[id=X-road-c1c1d8df].values.flood_river_rp10.max",
+    "round": 2
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.channel_band.distance_m",
+   "value": 700,
+   "unit": "m",
+   "text": "Distance from today's Turia channel within which river-zone cells count as the channel region rather than the old bed in this check.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "rules.channel_band_m",
+    "round": 0,
+    "step": "Rule of the check, set in zone_region."
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.poyo_cedex.catchment_km2",
+   "value": 422.3,
+   "unit": "km2",
+   "text": "Catchment area of the Rambla del Poyo, which drains into the Albufera south of today's Turia channel.",
+   "source": {
+    "kind": "external",
+    "url": "https://es.hispanopedia.com/wiki/Rambla_del_Poyo",
+    "title": "Hispanopedia (Spanish Wikipedia mirror), Rambla del Poyo, infobox citing CEDEX"
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.poyo_text.catchment_km2",
+   "value": 479,
+   "unit": "km2",
+   "text": "Catchment area of the Rambla del Poyo, which drains into the Albufera south of today's Turia channel.",
+   "source": {
+    "kind": "external",
+    "url": "https://es.hispanopedia.com/wiki/Rambla_del_Poyo",
+    "title": "Hispanopedia (Spanish Wikipedia mirror), Rambla del Poyo, lead text without source"
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0f_room_at_cap.residents",
+   "unit": "residents",
+   "text": "Room under the density cap of 313.5 residents per hectare on the receiving cells of plan v0f, more than the residents who move.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "python -m twin_api.plan.build (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9800863458d2fb85"
+    ],
+    "step": "Sum over receiving cells of max(0, cap x area - residents today).",
+    "output": "plan/plan_meta.json",
+    "path": "density_cap_derivation.room_at_p90",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  }
+ ]
+}

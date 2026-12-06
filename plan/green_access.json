@@ -1,6 +1,6 @@
 {
  "name": "Residents within 300 m of a green space, today and in the housing plan",
- "plan_version": "valencia_housing_v0 v0e",
+ "plan_version": "valencia_housing_v0 v0f",
  "rule": {
   "rule": "3-30-300, the 300: no more than 300 m to the nearest public green space from every residence",
   "min_green_space_ha": 1.0,
@@ -33,21 +33,21 @@
  },
  "plan": {
   "residents_total": 860025,
-  "residents_within_300m": 612728,
-  "residents_beyond_300m": 247297,
-  "share_within_300m_pct": 71.2,
+  "residents_within_300m": 610986,
+  "residents_beyond_300m": 249039,
+  "share_within_300m_pct": 71.0,
   "green_spaces_counted": 630,
   "green_space_area_ha": 11297.4
  },
  "change": {
-  "residents_within_300m": 62081,
-  "share_within_300m_pp": 7.2,
-  "residents_beyond_300m": -62081,
+  "residents_within_300m": 60339,
+  "share_within_300m_pp": 7.0,
+  "residents_beyond_300m": -60339,
   "green_spaces_counted": -82,
   "decomposition": {
-   "plan_residents_today_green_within_300m": 509973,
-   "from_residents_moving": -40674,
-   "from_new_green": 102755,
+   "plan_residents_today_green_within_300m": 526617,
+   "from_residents_moving": -24030,
+   "from_new_green": 84369,
    "how": "plan residents counted against today's green spaces give the effect of the moves; the rest of the change comes from the freed land turned green"
   }
  },
@@ -64,9 +64,9 @@
    },
    "plan": {
     "residents_total": 860025,
-    "residents_within_300m": 695214,
-    "residents_beyond_300m": 164811,
-    "share_within_300m_pct": 80.8,
+    "residents_within_300m": 692559,
+    "residents_beyond_300m": 167466,
+    "share_within_300m_pct": 80.5,
     "green_spaces_counted": 1054,
     "green_space_area_ha": 11596.8
    }
@@ -83,9 +83,9 @@
    },
    "plan": {
     "residents_total": 860025,
-    "residents_within_300m": 622930,
-    "residents_beyond_300m": 237095,
-    "share_within_300m_pct": 72.4,
+    "residents_within_300m": 621342,
+    "residents_beyond_300m": 238683,
+    "share_within_300m_pct": 72.2,
     "green_spaces_counted": 183,
     "green_space_area_ha": 21674.9
    }
@@ -102,9 +102,9 @@
    },
    "plan": {
     "residents_total": 860025,
-    "residents_within_300m": 730628,
-    "residents_beyond_300m": 129397,
-    "share_within_300m_pct": 85.0,
+    "residents_within_300m": 728394,
+    "residents_beyond_300m": 131631,
+    "share_within_300m_pct": 84.7,
     "green_spaces_counted": 418,
     "green_space_area_ha": 13363.2
    }
@@ -120,40 +120,40 @@
    "cells": 100,
    "residents_today": 21427,
    "residents_beyond_300m_today": 19925,
-   "residents_plan": 23472,
-   "residents_beyond_300m_plan": 21965,
-   "share_beyond_300m_plan_pct": 93.6,
-   "mean_distance_to_green_space_plan_m": 531
+   "residents_plan": 25956,
+   "residents_beyond_300m_plan": 23794,
+   "share_beyond_300m_plan_pct": 91.7,
+   "mean_distance_to_green_space_plan_m": 518
   },
   {
    "district": "D-05-11",
    "cells": 100,
    "residents_today": 20239,
    "residents_beyond_300m_today": 17612,
-   "residents_plan": 20731,
-   "residents_beyond_300m_plan": 17901,
-   "share_beyond_300m_plan_pct": 86.4,
-   "mean_distance_to_green_space_plan_m": 474
+   "residents_plan": 21594,
+   "residents_beyond_300m_plan": 18691,
+   "share_beyond_300m_plan_pct": 86.6,
+   "mean_distance_to_green_space_plan_m": 473
   },
   {
    "district": "D-06-08",
    "cells": 100,
    "residents_today": 24374,
    "residents_beyond_300m_today": 16742,
-   "residents_plan": 26469,
-   "residents_beyond_300m_plan": 17766,
-   "share_beyond_300m_plan_pct": 67.1,
-   "mean_distance_to_green_space_plan_m": 396
+   "residents_plan": 26543,
+   "residents_beyond_300m_plan": 17840,
+   "share_beyond_300m_plan_pct": 67.2,
+   "mean_distance_to_green_space_plan_m": 397
   },
   {
    "district": "D-03-11",
    "cells": 100,
    "residents_today": 14127,
    "residents_beyond_300m_today": 10234,
-   "residents_plan": 19046,
-   "residents_beyond_300m_plan": 13082,
-   "share_beyond_300m_plan_pct": 68.7,
-   "mean_distance_to_green_space_plan_m": 400
+   "residents_plan": 19129,
+   "residents_beyond_300m_plan": 13081,
+   "share_beyond_300m_plan_pct": 68.4,
+   "mean_distance_to_green_space_plan_m": 399
   },
   {
    "district": "D-04-08",
@@ -200,8 +200,8 @@
    "cells": 100,
    "residents_today": 19229,
    "residents_beyond_300m_today": 8909,
-   "residents_plan": 22174,
-   "residents_beyond_300m_plan": 9902,
+   "residents_plan": 22279,
+   "residents_beyond_300m_plan": 9953,
    "share_beyond_300m_plan_pct": 44.7,
    "mean_distance_to_green_space_plan_m": 269
   },
@@ -220,20 +220,30 @@
    "cells": 69,
    "residents_today": 7276,
    "residents_beyond_300m_today": 6898,
-   "residents_plan": 9301,
-   "residents_beyond_300m_plan": 8603,
-   "share_beyond_300m_plan_pct": 92.5,
-   "mean_distance_to_green_space_plan_m": 499
+   "residents_plan": 9335,
+   "residents_beyond_300m_plan": 8604,
+   "share_beyond_300m_plan_pct": 92.2,
+   "mean_distance_to_green_space_plan_m": 497
   },
   {
    "district": "D-10-10",
    "cells": 100,
    "residents_today": 15662,
    "residents_beyond_300m_today": 6739,
-   "residents_plan": 21711,
-   "residents_beyond_300m_plan": 8556,
-   "share_beyond_300m_plan_pct": 39.4,
-   "mean_distance_to_green_space_plan_m": 273
+   "residents_plan": 24656,
+   "residents_beyond_300m_plan": 8565,
+   "share_beyond_300m_plan_pct": 34.7,
+   "mean_distance_to_green_space_plan_m": 257
+  },
+  {
+   "district": "D-06-12",
+   "cells": 100,
+   "residents_today": 23306,
+   "residents_beyond_300m_today": 7577,
+   "residents_plan": 26852,
+   "residents_beyond_300m_plan": 8242,
+   "share_beyond_300m_plan_pct": 30.7,
+   "mean_distance_to_green_space_plan_m": 229
   },
   {
    "district": "D-04-10",
@@ -246,44 +256,34 @@
    "mean_distance_to_green_space_plan_m": 257
   },
   {
-   "district": "D-06-12",
-   "cells": 100,
-   "residents_today": 23306,
-   "residents_beyond_300m_today": 7577,
-   "residents_plan": 23390,
-   "residents_beyond_300m_plan": 7581,
-   "share_beyond_300m_plan_pct": 32.4,
-   "mean_distance_to_green_space_plan_m": 238
-  },
-  {
    "district": "D-08-09",
    "cells": 100,
    "residents_today": 16905,
    "residents_beyond_300m_today": 7429,
-   "residents_plan": 20423,
-   "residents_beyond_300m_plan": 7226,
-   "share_beyond_300m_plan_pct": 35.4,
-   "mean_distance_to_green_space_plan_m": 247
+   "residents_plan": 22566,
+   "residents_beyond_300m_plan": 7268,
+   "share_beyond_300m_plan_pct": 32.2,
+   "mean_distance_to_green_space_plan_m": 237
   },
   {
    "district": "D-04-11",
    "cells": 100,
    "residents_today": 20050,
    "residents_beyond_300m_today": 6415,
-   "residents_plan": 21477,
-   "residents_beyond_300m_plan": 7109,
-   "share_beyond_300m_plan_pct": 33.1,
-   "mean_distance_to_green_space_plan_m": 228
+   "residents_plan": 21552,
+   "residents_beyond_300m_plan": 7184,
+   "share_beyond_300m_plan_pct": 33.3,
+   "mean_distance_to_green_space_plan_m": 229
   },
   {
    "district": "D-09-10",
    "cells": 100,
    "residents_today": 20839,
    "residents_beyond_300m_today": 5521,
-   "residents_plan": 23634,
-   "residents_beyond_300m_plan": 6504,
-   "share_beyond_300m_plan_pct": 27.5,
-   "mean_distance_to_green_space_plan_m": 237
+   "residents_plan": 25206,
+   "residents_beyond_300m_plan": 6568,
+   "share_beyond_300m_plan_pct": 26.1,
+   "mean_distance_to_green_space_plan_m": 232
   },
   {
    "district": "D-05-10",
@@ -356,16 +356,6 @@
    "mean_distance_to_green_space_plan_m": 188
   },
   {
-   "district": "D-14-14",
-   "cells": 12,
-   "residents_today": 109,
-   "residents_beyond_300m_today": 109,
-   "residents_plan": 2886,
-   "residents_beyond_300m_plan": 2868,
-   "share_beyond_300m_plan_pct": 99.4,
-   "mean_distance_to_green_space_plan_m": 589
-  },
-  {
    "district": "D-01-07",
    "cells": 93,
    "residents_today": 11170,
@@ -386,6 +376,16 @@
    "mean_distance_to_green_space_plan_m": 147
   },
   {
+   "district": "D-09-09",
+   "cells": 99,
+   "residents_today": 4590,
+   "residents_beyond_300m_today": 1753,
+   "residents_plan": 6669,
+   "residents_beyond_300m_plan": 2179,
+   "share_beyond_300m_plan_pct": 32.7,
+   "mean_distance_to_green_space_plan_m": 248
+  },
+  {
    "district": "D-05-07",
    "cells": 90,
    "residents_today": 5028,
@@ -396,44 +396,34 @@
    "mean_distance_to_green_space_plan_m": 228
   },
   {
-   "district": "D-09-09",
-   "cells": 99,
-   "residents_today": 4590,
-   "residents_beyond_300m_today": 1753,
-   "residents_plan": 4601,
-   "residents_beyond_300m_plan": 1764,
-   "share_beyond_300m_plan_pct": 38.3,
-   "mean_distance_to_green_space_plan_m": 245
+   "district": "D-07-12",
+   "cells": 96,
+   "residents_today": 12458,
+   "residents_beyond_300m_today": 1139,
+   "residents_plan": 21555,
+   "residents_beyond_300m_plan": 1807,
+   "share_beyond_300m_plan_pct": 8.4,
+   "mean_distance_to_green_space_plan_m": 136
   },
   {
    "district": "D-07-08",
    "cells": 100,
    "residents_today": 20023,
    "residents_beyond_300m_today": 4732,
-   "residents_plan": 22760,
+   "residents_plan": 22917,
    "residents_beyond_300m_plan": 1606,
-   "share_beyond_300m_plan_pct": 7.1,
+   "share_beyond_300m_plan_pct": 7.0,
    "mean_distance_to_green_space_plan_m": 154
-  },
-  {
-   "district": "D-07-12",
-   "cells": 96,
-   "residents_today": 12458,
-   "residents_beyond_300m_today": 1139,
-   "residents_plan": 20482,
-   "residents_beyond_300m_plan": 1279,
-   "share_beyond_300m_plan_pct": 6.2,
-   "mean_distance_to_green_space_plan_m": 129
   },
   {
    "district": "D-05-12",
    "cells": 99,
    "residents_today": 14150,
    "residents_beyond_300m_today": 1214,
-   "residents_plan": 14150,
+   "residents_plan": 15149,
    "residents_beyond_300m_plan": 1214,
-   "share_beyond_300m_plan_pct": 8.6,
-   "mean_distance_to_green_space_plan_m": 156
+   "share_beyond_300m_plan_pct": 8.0,
+   "mean_distance_to_green_space_plan_m": 150
   },
   {
    "district": "D-03-12",
@@ -460,10 +450,10 @@
    "cells": 72,
    "residents_today": 9349,
    "residents_beyond_300m_today": 1278,
-   "residents_plan": 9960,
-   "residents_beyond_300m_plan": 1044,
-   "share_beyond_300m_plan_pct": 10.5,
-   "mean_distance_to_green_space_plan_m": 184
+   "residents_plan": 10192,
+   "residents_beyond_300m_plan": 1045,
+   "share_beyond_300m_plan_pct": 10.2,
+   "mean_distance_to_green_space_plan_m": 182
   },
   {
    "district": "D-01-06",
@@ -556,6 +546,16 @@
    "mean_distance_to_green_space_plan_m": 279
   },
   {
+   "district": "D-14-14",
+   "cells": 11,
+   "residents_today": 109,
+   "residents_beyond_300m_today": 109,
+   "residents_plan": 109,
+   "residents_beyond_300m_plan": 109,
+   "share_beyond_300m_plan_pct": 99.8,
+   "mean_distance_to_green_space_plan_m": 535
+  },
+  {
    "district": "D-05-06",
    "cells": 84,
    "residents_today": 809,
@@ -580,30 +580,20 @@
    "cells": 98,
    "residents_today": 10364,
    "residents_beyond_300m_today": 51,
-   "residents_plan": 10364,
-   "residents_beyond_300m_plan": 51,
+   "residents_plan": 10833,
+   "residents_beyond_300m_plan": 52,
    "share_beyond_300m_plan_pct": 0.5,
-   "mean_distance_to_green_space_plan_m": 145
+   "mean_distance_to_green_space_plan_m": 142
   },
   {
    "district": "D-10-09",
    "cells": 81,
    "residents_today": 3446,
    "residents_beyond_300m_today": 51,
-   "residents_plan": 3585,
+   "residents_plan": 8282,
    "residents_beyond_300m_plan": 51,
-   "share_beyond_300m_plan_pct": 1.4,
-   "mean_distance_to_green_space_plan_m": 145
-  },
-  {
-   "district": "D-14-13",
-   "cells": 14,
-   "residents_today": 477,
-   "residents_beyond_300m_today": 477,
-   "residents_plan": 3154,
-   "residents_beyond_300m_plan": 38,
-   "share_beyond_300m_plan_pct": 1.2,
-   "mean_distance_to_green_space_plan_m": 82
+   "share_beyond_300m_plan_pct": 0.6,
+   "mean_distance_to_green_space_plan_m": 147
   },
   {
    "district": "D-07-06",
@@ -636,14 +626,24 @@
    "mean_distance_to_green_space_plan_m": 184
   },
   {
+   "district": "D-14-13",
+   "cells": 13,
+   "residents_today": 477,
+   "residents_beyond_300m_today": 477,
+   "residents_plan": 477,
+   "residents_beyond_300m_plan": 5,
+   "share_beyond_300m_plan_pct": 0.9,
+   "mean_distance_to_green_space_plan_m": 67
+  },
+  {
    "district": "D-02-12",
    "cells": 31,
    "residents_today": 1178,
    "residents_beyond_300m_today": 2,
-   "residents_plan": 1460,
+   "residents_plan": 1954,
    "residents_beyond_300m_plan": 1,
    "share_beyond_300m_plan_pct": 0.1,
-   "mean_distance_to_green_space_plan_m": 74
+   "mean_distance_to_green_space_plan_m": 64
   },
   {
    "district": "D-00-00",
@@ -700,17 +700,17 @@
    "cells": 16,
    "residents_today": 64,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 295,
+   "residents_plan": 64,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 26
+   "mean_distance_to_green_space_plan_m": 15
   },
   {
    "district": "D-01-13",
    "cells": 68,
    "residents_today": 241,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 280,
+   "residents_plan": 241,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
    "mean_distance_to_green_space_plan_m": 34
@@ -720,10 +720,10 @@
    "cells": 27,
    "residents_today": 197,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 275,
+   "residents_plan": 197,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 141
+   "mean_distance_to_green_space_plan_m": 128
   },
   {
    "district": "D-02-02",
@@ -780,20 +780,20 @@
    "cells": 63,
    "residents_today": 1071,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 1313,
+   "residents_plan": 1071,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 58
+   "mean_distance_to_green_space_plan_m": 64
   },
   {
    "district": "D-02-14",
    "cells": 47,
    "residents_today": 1098,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 1106,
+   "residents_plan": 1098,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 107
+   "mean_distance_to_green_space_plan_m": 108
   },
   {
    "district": "D-03-02",
@@ -860,27 +860,27 @@
    "cells": 48,
    "residents_today": 1982,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 2784,
+   "residents_plan": 2951,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 60
+   "mean_distance_to_green_space_plan_m": 59
   },
   {
    "district": "D-03-14",
    "cells": 59,
    "residents_today": 1084,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 1263,
+   "residents_plan": 1084,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 53
+   "mean_distance_to_green_space_plan_m": 52
   },
   {
    "district": "D-03-15",
    "cells": 23,
    "residents_today": 396,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 432,
+   "residents_plan": 396,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
    "mean_distance_to_green_space_plan_m": 14
@@ -910,20 +910,20 @@
    "cells": 65,
    "residents_today": 5015,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 5675,
+   "residents_plan": 7220,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 104
+   "mean_distance_to_green_space_plan_m": 94
   },
   {
    "district": "D-04-15",
    "cells": 37,
    "residents_today": 1604,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 2054,
+   "residents_plan": 1604,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 43
+   "mean_distance_to_green_space_plan_m": 44
   },
   {
    "district": "D-05-03",
@@ -967,33 +967,33 @@
   },
   {
    "district": "D-05-13",
-   "cells": 96,
+   "cells": 98,
    "residents_today": 6370,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 7092,
+   "residents_plan": 13431,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 117
+   "mean_distance_to_green_space_plan_m": 95
   },
   {
    "district": "D-05-14",
    "cells": 51,
    "residents_today": 1932,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 5103,
+   "residents_plan": 3008,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 61
+   "mean_distance_to_green_space_plan_m": 62
   },
   {
    "district": "D-05-15",
    "cells": 9,
    "residents_today": 233,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 2165,
+   "residents_plan": 233,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 73
+   "mean_distance_to_green_space_plan_m": 79
   },
   {
    "district": "D-06-04",
@@ -1030,30 +1030,30 @@
    "cells": 57,
    "residents_today": 5423,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 9111,
+   "residents_plan": 10186,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 92
+   "mean_distance_to_green_space_plan_m": 93
   },
   {
    "district": "D-06-14",
    "cells": 11,
    "residents_today": 218,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 1287,
+   "residents_plan": 859,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 34
+   "mean_distance_to_green_space_plan_m": 29
   },
   {
    "district": "D-06-15",
    "cells": 3,
    "residents_today": 84,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 722,
+   "residents_plan": 84,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 61
+   "mean_distance_to_green_space_plan_m": 62
   },
   {
    "district": "D-07-04",
@@ -1240,40 +1240,40 @@
    "cells": 47,
    "residents_today": 7033,
    "residents_beyond_300m_today": 1710,
-   "residents_plan": 10668,
+   "residents_plan": 11018,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 77
+   "mean_distance_to_green_space_plan_m": 78
   },
   {
    "district": "D-11-12",
    "cells": 8,
    "residents_today": 549,
    "residents_beyond_300m_today": 52,
-   "residents_plan": 1924,
+   "residents_plan": 1351,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 37
+   "mean_distance_to_green_space_plan_m": 42
   },
   {
    "district": "D-11-13",
-   "cells": 17,
+   "cells": 16,
    "residents_today": 1031,
    "residents_beyond_300m_today": 246,
-   "residents_plan": 4089,
+   "residents_plan": 1202,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 65
+   "mean_distance_to_green_space_plan_m": 49
   },
   {
    "district": "D-11-14",
-   "cells": 24,
+   "cells": 23,
    "residents_today": 1039,
    "residents_beyond_300m_today": 383,
-   "residents_plan": 5329,
+   "residents_plan": 1039,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 89
+   "mean_distance_to_green_space_plan_m": 77
   },
   {
    "district": "D-11-22",
@@ -1300,50 +1300,40 @@
    "cells": 3,
    "residents_today": 97,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 516,
+   "residents_plan": 97,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 38
+   "mean_distance_to_green_space_plan_m": 28
   },
   {
    "district": "D-12-12",
    "cells": 5,
    "residents_today": 429,
    "residents_beyond_300m_today": 127,
-   "residents_plan": 1202,
+   "residents_plan": 429,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
    "mean_distance_to_green_space_plan_m": 28
   },
   {
    "district": "D-12-13",
-   "cells": 14,
+   "cells": 12,
    "residents_today": 927,
    "residents_beyond_300m_today": 927,
-   "residents_plan": 3367,
+   "residents_plan": 927,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 96
+   "mean_distance_to_green_space_plan_m": 68
   },
   {
    "district": "D-12-14",
-   "cells": 15,
+   "cells": 12,
    "residents_today": 184,
    "residents_beyond_300m_today": 184,
-   "residents_plan": 3608,
+   "residents_plan": 184,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 133
-  },
-  {
-   "district": "D-12-15",
-   "cells": 5,
-   "residents_today": 0,
-   "residents_beyond_300m_today": 0,
-   "residents_plan": 1203,
-   "residents_beyond_300m_plan": 0,
-   "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 130
+   "mean_distance_to_green_space_plan_m": 82
   },
   {
    "district": "D-13-00",
@@ -1360,7 +1350,7 @@
    "cells": 2,
    "residents_today": 74,
    "residents_beyond_300m_today": 0,
-   "residents_plan": 481,
+   "residents_plan": 74,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
    "mean_distance_to_green_space_plan_m": 26
@@ -1370,20 +1360,20 @@
    "cells": 3,
    "residents_today": 195,
    "residents_beyond_300m_today": 175,
-   "residents_plan": 721,
+   "residents_plan": 195,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 30
+   "mean_distance_to_green_space_plan_m": 28
   },
   {
    "district": "D-13-15",
-   "cells": 23,
+   "cells": 10,
    "residents_today": 305,
    "residents_beyond_300m_today": 305,
-   "residents_plan": 5055,
+   "residents_plan": 305,
    "residents_beyond_300m_plan": 0,
    "share_beyond_300m_plan_pct": 0.0,
-   "mean_distance_to_green_space_plan_m": 138
+   "mean_distance_to_green_space_plan_m": 55
   },
   {
    "district": "D-13-25",

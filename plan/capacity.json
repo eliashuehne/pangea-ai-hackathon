@@ -36,74 +36,74 @@
  "storey_calibration_cells": 3378,
  "home_floor_area_per_resident_m2": 39.89,
  "all_uses_floor_area_per_resident_m2": 104.6,
- "receiving_cells": 1858,
+ "receiving_cells": 1920,
  "receiving_cells_without_height": 1,
  "footprint_m2": {
-  "median": 2548.98,
-  "p90": 3528.16,
-  "max": 7427.69,
-  "mean": 2553.35
+  "median": 2454.99,
+  "p90": 3409.33,
+  "max": 6377.67,
+  "mean": 2408.27
  },
  "storeys_today": {
-  "median": 6.07,
-  "p90": 8.14,
+  "median": 6.23,
+  "p90": 8.34,
   "max": 13.28,
-  "mean": 5.79
+  "mean": 6.14
  },
  "variants": {
   "homes_newcomers": {
    "added_storeys": {
-    "median": 1.22,
-    "p90": 4.38,
+    "median": 1.2,
+    "p90": 5.04,
     "max": 1241.75,
-    "mean": 3.63
+    "mean": 3.8
    },
-   "cells_over_2_added_storeys": 568,
-   "residents_moved_into_cells_over_2": 91864,
+   "cells_over_2_added_storeys": 605,
+   "residents_moved_into_cells_over_2": 97223,
    "cells_with_no_added_storey": 2,
    "storeys_after": {
-    "median": 7.26,
-    "p90": 11.14,
+    "median": 7.6,
+    "p90": 11.92,
     "max": 1242.97,
-    "mean": 9.43
+    "mean": 9.94
    },
-   "cells_over_10_storeys_after": 297
+   "cells_over_10_storeys_after": 373
   },
   "all_uses_newcomers": {
    "added_storeys": {
-    "median": 3.2,
-    "p90": 11.5,
+    "median": 3.15,
+    "p90": 13.21,
     "max": 3256.86,
-    "mean": 9.53
+    "mean": 9.97
    },
-   "cells_over_2_added_storeys": 1199,
-   "residents_moved_into_cells_over_2": 154235,
+   "cells_over_2_added_storeys": 1244,
+   "residents_moved_into_cells_over_2": 153617,
    "cells_with_no_added_storey": 2,
    "storeys_after": {
-    "median": 9.19,
-    "p90": 17.56,
+    "median": 9.56,
+    "p90": 19.43,
     "max": 3258.08,
-    "mean": 15.32
+    "mean": 16.11
    },
-   "cells_over_10_storeys_after": 757
+   "cells_over_10_storeys_after": 871
   },
   "homes_all_residents": {
    "added_storeys": {
     "median": 0.0,
-    "p90": 1.62,
+    "p90": 1.72,
     "max": 1241.12,
-    "mean": 2.25
+    "mean": 2.33
    },
-   "cells_over_2_added_storeys": 156,
-   "residents_moved_into_cells_over_2": 29588,
-   "cells_with_no_added_storey": 1525,
+   "cells_over_2_added_storeys": 175,
+   "residents_moved_into_cells_over_2": 33532,
+   "cells_with_no_added_storey": 1603,
    "storeys_after": {
-    "median": 6.24,
-    "p90": 8.77,
+    "median": 6.47,
+    "p90": 9.18,
     "max": 1242.34,
-    "mean": 8.04
+    "mean": 8.46
    },
-   "cells_over_10_storeys_after": 114
+   "cells_over_10_storeys_after": 146
   }
  },
  "cap_check": {
@@ -134,54 +134,54 @@
   },
   "floor_area_ratio_receiving_cells_after_all_uses": {
    "median": 2.92,
-   "p90": 4.25,
+   "p90": 4.21,
    "max": 8.89,
    "mean": 3.13
   },
-  "receiving_cells_after_above_city_max_today": 9
+  "receiving_cells_after_above_city_max_today": 10
  },
- "eligible_cells": 3966,
+ "eligible_cells": 3731,
  "residents_moved": 169936,
  "movers_fit_with_storey_limit": {
   "1": {
    "homes": {
-    "movers_fit_receiving_cells": 91042,
-    "movers_fit_all_eligible_cells": 154227,
-    "share_of_movers_all_eligible": 0.908
+    "movers_fit_receiving_cells": 86255,
+    "movers_fit_all_eligible_cells": 135757,
+    "share_of_movers_all_eligible": 0.799
    },
    "all_uses": {
-    "movers_fit_receiving_cells": 40707,
-    "movers_fit_all_eligible_cells": 67363,
-    "share_of_movers_all_eligible": 0.396
+    "movers_fit_receiving_cells": 39352,
+    "movers_fit_all_eligible_cells": 60230,
+    "share_of_movers_all_eligible": 0.354
    }
   },
   "2": {
    "homes": {
-    "movers_fit_receiving_cells": 138136,
-    "movers_fit_all_eligible_cells": 241342,
+    "movers_fit_receiving_cells": 130119,
+    "movers_fit_all_eligible_cells": 210222,
     "share_of_movers_all_eligible": 1.0
    },
    "all_uses": {
-    "movers_fit_receiving_cells": 73745,
-    "movers_fit_all_eligible_cells": 123758,
-    "share_of_movers_all_eligible": 0.728
+    "movers_fit_receiving_cells": 70390,
+    "movers_fit_all_eligible_cells": 109564,
+    "share_of_movers_all_eligible": 0.645
    }
   },
   "3": {
    "homes": {
-    "movers_fit_receiving_cells": 159096,
-    "movers_fit_all_eligible_cells": 280656,
+    "movers_fit_receiving_cells": 151153,
+    "movers_fit_all_eligible_cells": 244115,
     "share_of_movers_all_eligible": 1.0
    },
    "all_uses": {
-    "movers_fit_receiving_cells": 100331,
-    "movers_fit_all_eligible_cells": 170817,
-    "share_of_movers_all_eligible": 1.0
+    "movers_fit_receiving_cells": 94613,
+    "movers_fit_all_eligible_cells": 149803,
+    "share_of_movers_all_eligible": 0.882
    }
   }
  },
- "receiving_cells_over_10_added_storeys_homes": 50,
- "residents_moved_into_cells_over_10_homes": 10189,
+ "receiving_cells_over_10_added_storeys_homes": 64,
+ "residents_moved_into_cells_over_10_homes": 12997,
  "cells": [
   {
    "x": 1,
@@ -2125,11 +2125,11 @@
    "y": 81,
    "footprint_m2": 1571,
    "storeys_today": 6.06,
-   "moved_in": 21.4,
-   "residents_after": 128.6,
+   "moved_in": 75.0,
+   "residents_after": 182.2,
    "added_storeys": {
-    "homes_newcomers": 0.54,
-    "all_uses_newcomers": 1.43,
+    "homes_newcomers": 1.9,
+    "all_uses_newcomers": 4.99,
     "homes_all_residents": 0.0
    }
   },
@@ -2138,11 +2138,11 @@
    "y": 81,
    "footprint_m2": 2507,
    "storeys_today": 7.07,
-   "moved_in": 10.0,
-   "residents_after": 189.0,
+   "moved_in": 61.3,
+   "residents_after": 240.3,
    "added_storeys": {
-    "homes_newcomers": 0.16,
-    "all_uses_newcomers": 0.42,
+    "homes_newcomers": 0.98,
+    "all_uses_newcomers": 2.56,
     "homes_all_residents": 0.0
    }
   },
@@ -2151,11 +2151,24 @@
    "y": 81,
    "footprint_m2": 3592,
    "storeys_today": 3.87,
-   "moved_in": 14.8,
-   "residents_after": 186.2,
+   "moved_in": 37.6,
+   "residents_after": 208.9,
    "added_storeys": {
-    "homes_newcomers": 0.16,
-    "all_uses_newcomers": 0.43,
+    "homes_newcomers": 0.42,
+    "all_uses_newcomers": 1.09,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 63,
+   "y": 81,
+   "footprint_m2": 3669,
+   "storeys_today": 4.16,
+   "moved_in": 50.9,
+   "residents_after": 240.3,
+   "added_storeys": {
+    "homes_newcomers": 0.55,
+    "all_uses_newcomers": 1.45,
     "homes_all_residents": 0.0
    }
   },
@@ -2866,11 +2879,11 @@
    "y": 83,
    "footprint_m2": 2518,
    "storeys_today": 5.48,
-   "moved_in": 32.6,
-   "residents_after": 209.9,
+   "moved_in": 63.1,
+   "residents_after": 240.3,
    "added_storeys": {
-    "homes_newcomers": 0.52,
-    "all_uses_newcomers": 1.36,
+    "homes_newcomers": 1.0,
+    "all_uses_newcomers": 2.62,
     "homes_all_residents": 0.0
    }
   },
@@ -3269,11 +3282,11 @@
    "y": 84,
    "footprint_m2": 1629,
    "storeys_today": 7.64,
-   "moved_in": 58.6,
-   "residents_after": 113.3,
+   "moved_in": 184.9,
+   "residents_after": 239.7,
    "added_storeys": {
-    "homes_newcomers": 1.43,
-    "all_uses_newcomers": 3.76,
+    "homes_newcomers": 4.53,
+    "all_uses_newcomers": 11.88,
     "homes_all_residents": 0.0
    }
   },
@@ -4422,6 +4435,19 @@
    }
   },
   {
+   "x": 83,
+   "y": 87,
+   "footprint_m2": 2322,
+   "storeys_today": 5.64,
+   "moved_in": 37.2,
+   "residents_after": 201.8,
+   "added_storeys": {
+    "homes_newcomers": 0.64,
+    "all_uses_newcomers": 1.67,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 36,
    "y": 88,
    "footprint_m2": 5179,
@@ -4734,6 +4760,19 @@
    }
   },
   {
+   "x": 83,
+   "y": 88,
+   "footprint_m2": 2915,
+   "storeys_today": 4.89,
+   "moved_in": 73.8,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.01,
+    "all_uses_newcomers": 2.65,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 37,
    "y": 89,
    "footprint_m2": 2624,
@@ -4998,11 +5037,24 @@
    "y": 89,
    "footprint_m2": 2593,
    "storeys_today": 4.53,
-   "moved_in": 54.9,
-   "residents_after": 179.6,
+   "moved_in": 115.7,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 0.84,
-    "all_uses_newcomers": 2.22,
+    "homes_newcomers": 1.78,
+    "all_uses_newcomers": 4.67,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 84,
+   "y": 89,
+   "footprint_m2": 3041,
+   "storeys_today": 4.95,
+   "moved_in": 59.8,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.78,
+    "all_uses_newcomers": 2.06,
     "homes_all_residents": 0.0
    }
   },
@@ -5393,6 +5445,19 @@
    "added_storeys": {
     "homes_newcomers": 0.97,
     "all_uses_newcomers": 2.55,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 84,
+   "y": 90,
+   "footprint_m2": 3148,
+   "storeys_today": 4.85,
+   "moved_in": 53.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.68,
+    "all_uses_newcomers": 1.77,
     "homes_all_residents": 0.0
    }
   },
@@ -5800,6 +5865,19 @@
    }
   },
   {
+   "x": 85,
+   "y": 91,
+   "footprint_m2": 3200,
+   "storeys_today": 5.51,
+   "moved_in": 17.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.22,
+    "all_uses_newcomers": 0.57,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 96,
    "y": 91,
    "footprint_m2": 96,
@@ -6177,6 +6255,32 @@
    }
   },
   {
+   "x": 85,
+   "y": 92,
+   "footprint_m2": 2993,
+   "storeys_today": 5.81,
+   "moved_in": 150.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.0,
+    "all_uses_newcomers": 5.26,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 86,
+   "y": 92,
+   "footprint_m2": 2993,
+   "storeys_today": 5.91,
+   "moved_in": 132.4,
+   "residents_after": 222.4,
+   "added_storeys": {
+    "homes_newcomers": 1.76,
+    "all_uses_newcomers": 4.63,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 100,
    "y": 92,
    "footprint_m2": 3806,
@@ -6480,11 +6584,24 @@
    "y": 93,
    "footprint_m2": 1804,
    "storeys_today": 6.89,
-   "moved_in": 61.1,
-   "residents_after": 146.0,
+   "moved_in": 155.5,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 1.35,
-    "all_uses_newcomers": 3.54,
+    "homes_newcomers": 3.44,
+    "all_uses_newcomers": 9.02,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 87,
+   "y": 93,
+   "footprint_m2": 2073,
+   "storeys_today": 6.33,
+   "moved_in": 98.5,
+   "residents_after": 160.9,
+   "added_storeys": {
+    "homes_newcomers": 1.89,
+    "all_uses_newcomers": 4.97,
     "homes_all_residents": 0.0
    }
   },
@@ -6749,16 +6866,55 @@
    }
   },
   {
+   "x": 86,
+   "y": 94,
+   "footprint_m2": 1786,
+   "storeys_today": 7.88,
+   "moved_in": 149.9,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.35,
+    "all_uses_newcomers": 8.78,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 87,
+   "y": 94,
+   "footprint_m2": 2646,
+   "storeys_today": 7.0,
+   "moved_in": 230.0,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.47,
+    "all_uses_newcomers": 9.09,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 88,
+   "y": 94,
+   "footprint_m2": 1135,
+   "storeys_today": 6.05,
+   "moved_in": 224.0,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 7.87,
+    "all_uses_newcomers": 20.64,
+    "homes_all_residents": 2.39
+   }
+  },
+  {
    "x": 108,
    "y": 94,
    "footprint_m2": 2561,
    "storeys_today": 3.02,
-   "moved_in": 101.7,
-   "residents_after": 179.0,
+   "moved_in": 163.1,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 1.58,
-    "all_uses_newcomers": 4.16,
-    "homes_all_residents": 0.0
+    "homes_newcomers": 2.54,
+    "all_uses_newcomers": 6.66,
+    "homes_all_residents": 0.72
    }
   },
   {
@@ -6931,6 +7087,71 @@
    }
   },
   {
+   "x": 87,
+   "y": 95,
+   "footprint_m2": 3303,
+   "storeys_today": 7.78,
+   "moved_in": 126.0,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.52,
+    "all_uses_newcomers": 3.99,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 88,
+   "y": 95,
+   "footprint_m2": 3437,
+   "storeys_today": 6.84,
+   "moved_in": 147.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.71,
+    "all_uses_newcomers": 4.49,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 89,
+   "y": 95,
+   "footprint_m2": 1088,
+   "storeys_today": 4.47,
+   "moved_in": 204.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 7.51,
+    "all_uses_newcomers": 19.69,
+    "homes_all_residents": 4.35
+   }
+  },
+  {
+   "x": 107,
+   "y": 95,
+   "footprint_m2": 3712,
+   "storeys_today": 4.64,
+   "moved_in": 4.4,
+   "residents_after": 79.2,
+   "added_storeys": {
+    "homes_newcomers": 0.05,
+    "all_uses_newcomers": 0.12,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 108,
+   "y": 95,
+   "footprint_m2": 2538,
+   "storeys_today": 3.68,
+   "moved_in": 157.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.48,
+    "all_uses_newcomers": 6.5,
+    "homes_all_residents": 0.1
+   }
+  },
+  {
    "x": 115,
    "y": 95,
    "footprint_m2": 3107,
@@ -7091,11 +7312,89 @@
    "y": 96,
    "footprint_m2": 1608,
    "storeys_today": 9.42,
-   "moved_in": 49.8,
-   "residents_after": 191.9,
+   "moved_in": 98.3,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 1.24,
-    "all_uses_newcomers": 3.24,
+    "homes_newcomers": 2.44,
+    "all_uses_newcomers": 6.4,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 88,
+   "y": 96,
+   "footprint_m2": 554,
+   "storeys_today": 8.98,
+   "moved_in": 202.8,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 14.6,
+    "all_uses_newcomers": 38.3,
+    "homes_all_residents": 8.33
+   }
+  },
+  {
+   "x": 89,
+   "y": 96,
+   "footprint_m2": 598,
+   "storeys_today": 6.56,
+   "moved_in": 195.1,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 13.01,
+    "all_uses_newcomers": 34.12,
+    "homes_all_residents": 9.47
+   }
+  },
+  {
+   "x": 90,
+   "y": 96,
+   "footprint_m2": 598,
+   "storeys_today": 4.98,
+   "moved_in": 195.1,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 13.01,
+    "all_uses_newcomers": 34.12,
+    "homes_all_residents": 11.05
+   }
+  },
+  {
+   "x": 91,
+   "y": 96,
+   "footprint_m2": 1366,
+   "storeys_today": 3.0,
+   "moved_in": 28.3,
+   "residents_after": 35.5,
+   "added_storeys": {
+    "homes_newcomers": 0.83,
+    "all_uses_newcomers": 2.17,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 108,
+   "y": 96,
+   "footprint_m2": 5043,
+   "storeys_today": 3.87,
+   "moved_in": 215.0,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.7,
+    "all_uses_newcomers": 4.46,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 109,
+   "y": 96,
+   "footprint_m2": 3266,
+   "storeys_today": 4.13,
+   "moved_in": 213.0,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.6,
+    "all_uses_newcomers": 6.82,
     "homes_all_residents": 0.0
    }
   },
@@ -7104,11 +7403,11 @@
    "y": 96,
    "footprint_m2": 2645,
    "storeys_today": 4.8,
-   "moved_in": 153.5,
-   "residents_after": 194.2,
+   "moved_in": 199.6,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 2.31,
-    "all_uses_newcomers": 6.07,
+    "homes_newcomers": 3.01,
+    "all_uses_newcomers": 7.9,
     "homes_all_residents": 0.0
    }
   },
@@ -7412,15 +7711,93 @@
    }
   },
   {
+   "x": 88,
+   "y": 97,
+   "footprint_m2": 1152,
+   "storeys_today": 12.09,
+   "moved_in": 67.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.34,
+    "all_uses_newcomers": 6.14,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 91,
+   "y": 97,
+   "footprint_m2": 902,
+   "storeys_today": 5.46,
+   "moved_in": 220.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 9.75,
+    "all_uses_newcomers": 25.57,
+    "homes_all_residents": 5.17
+   }
+  },
+  {
+   "x": 92,
+   "y": 97,
+   "footprint_m2": 3208,
+   "storeys_today": 3.42,
+   "moved_in": 227.1,
+   "residents_after": 233.2,
+   "added_storeys": {
+    "homes_newcomers": 2.82,
+    "all_uses_newcomers": 7.41,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 107,
+   "y": 97,
+   "footprint_m2": 2840,
+   "storeys_today": 4.38,
+   "moved_in": 166.5,
+   "residents_after": 214.3,
+   "added_storeys": {
+    "homes_newcomers": 2.34,
+    "all_uses_newcomers": 6.13,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 108,
+   "y": 97,
+   "footprint_m2": 2760,
+   "storeys_today": 4.19,
+   "moved_in": 209.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.03,
+    "all_uses_newcomers": 7.94,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 109,
+   "y": 97,
+   "footprint_m2": 3784,
+   "storeys_today": 5.25,
+   "moved_in": 190.5,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.01,
+    "all_uses_newcomers": 5.27,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 110,
    "y": 97,
    "footprint_m2": 2615,
    "storeys_today": 6.19,
-   "moved_in": 44.9,
-   "residents_after": 98.3,
+   "moved_in": 187.0,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 0.69,
-    "all_uses_newcomers": 1.8,
+    "homes_newcomers": 2.85,
+    "all_uses_newcomers": 7.48,
     "homes_all_residents": 0.0
    }
   },
@@ -7802,6 +8179,136 @@
    }
   },
   {
+   "x": 93,
+   "y": 98,
+   "footprint_m2": 1497,
+   "storeys_today": 4.48,
+   "moved_in": 219.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 5.86,
+    "all_uses_newcomers": 15.36,
+    "homes_all_residents": 1.93
+   }
+  },
+  {
+   "x": 94,
+   "y": 98,
+   "footprint_m2": 1497,
+   "storeys_today": 4.85,
+   "moved_in": 97.7,
+   "residents_after": 118.4,
+   "added_storeys": {
+    "homes_newcomers": 2.6,
+    "all_uses_newcomers": 6.83,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 101,
+   "y": 98,
+   "footprint_m2": 1001,
+   "storeys_today": 5.99,
+   "moved_in": 166.2,
+   "residents_after": 212.5,
+   "added_storeys": {
+    "homes_newcomers": 6.62,
+    "all_uses_newcomers": 17.36,
+    "homes_all_residents": 2.48
+   }
+  },
+  {
+   "x": 104,
+   "y": 98,
+   "footprint_m2": 3033,
+   "storeys_today": 4.92,
+   "moved_in": 202.6,
+   "residents_after": 237.8,
+   "added_storeys": {
+    "homes_newcomers": 2.67,
+    "all_uses_newcomers": 6.99,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 105,
+   "y": 98,
+   "footprint_m2": 2908,
+   "storeys_today": 4.61,
+   "moved_in": 199.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.74,
+    "all_uses_newcomers": 7.18,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 106,
+   "y": 98,
+   "footprint_m2": 4257,
+   "storeys_today": 4.45,
+   "moved_in": 193.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.82,
+    "all_uses_newcomers": 4.76,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 107,
+   "y": 98,
+   "footprint_m2": 4257,
+   "storeys_today": 4.55,
+   "moved_in": 193.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.82,
+    "all_uses_newcomers": 4.76,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 108,
+   "y": 98,
+   "footprint_m2": 1370,
+   "storeys_today": 4.65,
+   "moved_in": 192.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 5.6,
+    "all_uses_newcomers": 14.68,
+    "homes_all_residents": 2.35
+   }
+  },
+  {
+   "x": 109,
+   "y": 98,
+   "footprint_m2": 2423,
+   "storeys_today": 5.62,
+   "moved_in": 190.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.13,
+    "all_uses_newcomers": 8.22,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 110,
+   "y": 98,
+   "footprint_m2": 3466,
+   "storeys_today": 6.31,
+   "moved_in": 161.1,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.85,
+    "all_uses_newcomers": 4.86,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 111,
    "y": 98,
    "footprint_m2": 3466,
@@ -8175,6 +8682,253 @@
    "added_storeys": {
     "homes_newcomers": 0.26,
     "all_uses_newcomers": 0.69,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 91,
+   "y": 99,
+   "footprint_m2": 2307,
+   "storeys_today": 7.86,
+   "moved_in": 4.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.08,
+    "all_uses_newcomers": 0.21,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 92,
+   "y": 99,
+   "footprint_m2": 2830,
+   "storeys_today": 6.23,
+   "moved_in": 14.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.2,
+    "all_uses_newcomers": 0.53,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 93,
+   "y": 99,
+   "footprint_m2": 2193,
+   "storeys_today": 5.67,
+   "moved_in": 91.9,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.67,
+    "all_uses_newcomers": 4.38,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 94,
+   "y": 99,
+   "footprint_m2": 2193,
+   "storeys_today": 5.81,
+   "moved_in": 91.9,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.67,
+    "all_uses_newcomers": 4.38,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 95,
+   "y": 99,
+   "footprint_m2": 2114,
+   "storeys_today": 5.94,
+   "moved_in": 126.8,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.39,
+    "all_uses_newcomers": 6.27,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 96,
+   "y": 99,
+   "footprint_m2": 1924,
+   "storeys_today": 6.01,
+   "moved_in": 166.2,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.45,
+    "all_uses_newcomers": 9.04,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 97,
+   "y": 99,
+   "footprint_m2": 2164,
+   "storeys_today": 6.08,
+   "moved_in": 212.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.91,
+    "all_uses_newcomers": 10.27,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 98,
+   "y": 99,
+   "footprint_m2": 2533,
+   "storeys_today": 6.19,
+   "moved_in": 185.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.92,
+    "all_uses_newcomers": 7.67,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 99,
+   "y": 99,
+   "footprint_m2": 2533,
+   "storeys_today": 6.23,
+   "moved_in": 185.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.92,
+    "all_uses_newcomers": 7.67,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 100,
+   "y": 99,
+   "footprint_m2": 2331,
+   "storeys_today": 6.28,
+   "moved_in": 193.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.31,
+    "all_uses_newcomers": 8.69,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 101,
+   "y": 99,
+   "footprint_m2": 3745,
+   "storeys_today": 6.22,
+   "moved_in": 197.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.1,
+    "all_uses_newcomers": 5.52,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 102,
+   "y": 99,
+   "footprint_m2": 1128,
+   "storeys_today": 5.61,
+   "moved_in": 220.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 7.8,
+    "all_uses_newcomers": 20.45,
+    "homes_all_residents": 2.89
+   }
+  },
+  {
+   "x": 103,
+   "y": 99,
+   "footprint_m2": 1128,
+   "storeys_today": 5.16,
+   "moved_in": 220.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 7.8,
+    "all_uses_newcomers": 20.45,
+    "homes_all_residents": 3.34
+   }
+  },
+  {
+   "x": 104,
+   "y": 99,
+   "footprint_m2": 490,
+   "storeys_today": 4.59,
+   "moved_in": 218.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 17.78,
+    "all_uses_newcomers": 46.63,
+    "homes_all_residents": 14.97
+   }
+  },
+  {
+   "x": 105,
+   "y": 99,
+   "footprint_m2": 854,
+   "storeys_today": 4.28,
+   "moved_in": 211.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 9.87,
+    "all_uses_newcomers": 25.89,
+    "homes_all_residents": 6.94
+   }
+  },
+  {
+   "x": 106,
+   "y": 99,
+   "footprint_m2": 1286,
+   "storeys_today": 4.53,
+   "moved_in": 212.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 6.59,
+    "all_uses_newcomers": 17.3,
+    "homes_all_residents": 2.93
+   }
+  },
+  {
+   "x": 107,
+   "y": 99,
+   "footprint_m2": 1286,
+   "storeys_today": 4.82,
+   "moved_in": 212.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 6.59,
+    "all_uses_newcomers": 17.3,
+    "homes_all_residents": 2.63
+   }
+  },
+  {
+   "x": 108,
+   "y": 99,
+   "footprint_m2": 5171,
+   "storeys_today": 5.12,
+   "moved_in": 224.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.73,
+    "all_uses_newcomers": 4.54,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 109,
+   "y": 99,
+   "footprint_m2": 5371,
+   "storeys_today": 5.66,
+   "moved_in": 228.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.7,
+    "all_uses_newcomers": 4.45,
     "homes_all_residents": 0.0
    }
   },
@@ -8566,6 +9320,175 @@
     "homes_newcomers": 0.05,
     "all_uses_newcomers": 0.13,
     "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 95,
+   "y": 100,
+   "footprint_m2": 2336,
+   "storeys_today": 7.74,
+   "moved_in": 21.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.36,
+    "all_uses_newcomers": 0.96,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 96,
+   "y": 100,
+   "footprint_m2": 1262,
+   "storeys_today": 7.62,
+   "moved_in": 129.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 4.09,
+    "all_uses_newcomers": 10.72,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 97,
+   "y": 100,
+   "footprint_m2": 1240,
+   "storeys_today": 7.62,
+   "moved_in": 143.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 4.61,
+    "all_uses_newcomers": 12.09,
+    "homes_all_residents": 0.11
+   }
+  },
+  {
+   "x": 98,
+   "y": 100,
+   "footprint_m2": 672,
+   "storeys_today": 7.51,
+   "moved_in": 186.9,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 11.1,
+    "all_uses_newcomers": 29.11,
+    "homes_all_residents": 6.77
+   }
+  },
+  {
+   "x": 99,
+   "y": 100,
+   "footprint_m2": 672,
+   "storeys_today": 7.41,
+   "moved_in": 186.9,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 11.1,
+    "all_uses_newcomers": 29.11,
+    "homes_all_residents": 6.87
+   }
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "footprint_m2": 1853,
+   "storeys_today": 7.24,
+   "moved_in": 192.0,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 4.13,
+    "all_uses_newcomers": 10.84,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 101,
+   "y": 100,
+   "footprint_m2": 2290,
+   "storeys_today": 6.95,
+   "moved_in": 189.5,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.3,
+    "all_uses_newcomers": 8.66,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 102,
+   "y": 100,
+   "footprint_m2": 1839,
+   "storeys_today": 5.75,
+   "moved_in": 169.9,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.68,
+    "all_uses_newcomers": 9.66,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 103,
+   "y": 100,
+   "footprint_m2": 1839,
+   "storeys_today": 5.04,
+   "moved_in": 169.9,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.68,
+    "all_uses_newcomers": 9.66,
+    "homes_all_residents": 0.18
+   }
+  },
+  {
+   "x": 104,
+   "y": 100,
+   "footprint_m2": 1869,
+   "storeys_today": 4.14,
+   "moved_in": 184.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.93,
+    "all_uses_newcomers": 10.31,
+    "homes_all_residents": 0.99
+   }
+  },
+  {
+   "x": 105,
+   "y": 100,
+   "footprint_m2": 1412,
+   "storeys_today": 3.69,
+   "moved_in": 190.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 5.38,
+    "all_uses_newcomers": 14.1,
+    "homes_all_residents": 3.11
+   }
+  },
+  {
+   "x": 106,
+   "y": 100,
+   "footprint_m2": 895,
+   "storeys_today": 4.28,
+   "moved_in": 210.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 9.37,
+    "all_uses_newcomers": 24.58,
+    "homes_all_residents": 6.43
+   }
+  },
+  {
+   "x": 107,
+   "y": 100,
+   "footprint_m2": 895,
+   "storeys_today": 4.78,
+   "moved_in": 210.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 9.37,
+    "all_uses_newcomers": 24.58,
+    "homes_all_residents": 5.93
    }
   },
   {
@@ -9015,12 +9938,90 @@
    "y": 101,
    "footprint_m2": 1946,
    "storeys_today": 8.85,
-   "moved_in": 9.1,
-   "residents_after": 198.8,
+   "moved_in": 50.7,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 0.19,
-    "all_uses_newcomers": 0.49,
+    "homes_newcomers": 1.04,
+    "all_uses_newcomers": 2.73,
     "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 96,
+   "y": 101,
+   "footprint_m2": 2991,
+   "storeys_today": 9.75,
+   "moved_in": 163.0,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.17,
+    "all_uses_newcomers": 5.7,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 97,
+   "y": 101,
+   "footprint_m2": 1332,
+   "storeys_today": 9.9,
+   "moved_in": 204.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 6.12,
+    "all_uses_newcomers": 16.05,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 102,
+   "y": 101,
+   "footprint_m2": 956,
+   "storeys_today": 5.82,
+   "moved_in": 210.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 8.79,
+    "all_uses_newcomers": 23.05,
+    "homes_all_residents": 4.21
+   }
+  },
+  {
+   "x": 103,
+   "y": 101,
+   "footprint_m2": 956,
+   "storeys_today": 4.99,
+   "moved_in": 210.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 8.79,
+    "all_uses_newcomers": 23.05,
+    "homes_all_residents": 5.04
+   }
+  },
+  {
+   "x": 104,
+   "y": 101,
+   "footprint_m2": 1404,
+   "storeys_today": 4.01,
+   "moved_in": 214.2,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 6.08,
+    "all_uses_newcomers": 15.96,
+    "homes_all_residents": 2.82
+   }
+  },
+  {
+   "x": 105,
+   "y": 101,
+   "footprint_m2": 2820,
+   "storeys_today": 3.3,
+   "moved_in": 218.5,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.09,
+    "all_uses_newcomers": 8.11,
+    "homes_all_residents": 0.1
    }
   },
   {
@@ -9028,12 +10029,12 @@
    "y": 101,
    "footprint_m2": 1689,
    "storeys_today": 3.53,
-   "moved_in": 128.6,
-   "residents_after": 183.9,
+   "moved_in": 185.1,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 3.04,
-    "all_uses_newcomers": 7.97,
-    "homes_all_residents": 0.82
+    "homes_newcomers": 4.37,
+    "all_uses_newcomers": 11.47,
+    "homes_all_residents": 2.15
    }
   },
   {
@@ -9492,15 +10493,80 @@
    }
   },
   {
+   "x": 97,
+   "y": 102,
+   "footprint_m2": 3253,
+   "storeys_today": 10.95,
+   "moved_in": 147.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.81,
+    "all_uses_newcomers": 4.74,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 98,
+   "y": 102,
+   "footprint_m2": 2471,
+   "storeys_today": 10.86,
+   "moved_in": 162.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.63,
+    "all_uses_newcomers": 6.89,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 99,
+   "y": 102,
+   "footprint_m2": 2471,
+   "storeys_today": 10.44,
+   "moved_in": 162.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.63,
+    "all_uses_newcomers": 6.89,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 100,
+   "y": 102,
+   "footprint_m2": 1627,
+   "storeys_today": 9.3,
+   "moved_in": 113.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.79,
+    "all_uses_newcomers": 7.31,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 101,
+   "y": 102,
+   "footprint_m2": 2753,
+   "storeys_today": 8.08,
+   "moved_in": 219.8,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.18,
+    "all_uses_newcomers": 8.35,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 102,
    "y": 102,
    "footprint_m2": 3924,
    "storeys_today": 5.91,
-   "moved_in": 32.1,
-   "residents_after": 56.1,
+   "moved_in": 216.4,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 0.33,
-    "all_uses_newcomers": 0.86,
+    "homes_newcomers": 2.2,
+    "all_uses_newcomers": 5.77,
     "homes_all_residents": 0.0
    }
   },
@@ -9964,12 +11030,12 @@
    "y": 103,
    "footprint_m2": 761,
    "storeys_today": 10.51,
-   "moved_in": 123.1,
-   "residents_after": 217.2,
+   "moved_in": 146.3,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 6.45,
-    "all_uses_newcomers": 16.92,
-    "homes_all_residents": 0.87
+    "homes_newcomers": 7.67,
+    "all_uses_newcomers": 20.12,
+    "homes_all_residents": 2.09
    }
   },
   {
@@ -14917,11 +15983,11 @@
    "y": 111,
    "footprint_m2": 1283,
    "storeys_today": 8.49,
-   "moved_in": 76.7,
-   "residents_after": 211.6,
+   "moved_in": 105.5,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 2.39,
-    "all_uses_newcomers": 6.26,
+    "homes_newcomers": 3.28,
+    "all_uses_newcomers": 8.61,
     "homes_all_residents": 0.0
    }
   },
@@ -14930,11 +15996,11 @@
    "y": 111,
    "footprint_m2": 1283,
    "storeys_today": 9.0,
-   "moved_in": 86.9,
-   "residents_after": 221.8,
+   "moved_in": 105.5,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 2.7,
-    "all_uses_newcomers": 7.08,
+    "homes_newcomers": 3.28,
+    "all_uses_newcomers": 8.61,
     "homes_all_residents": 0.0
    }
   },
@@ -15628,6 +16694,58 @@
    }
   },
   {
+   "x": 48,
+   "y": 112,
+   "footprint_m2": 2076,
+   "storeys_today": 6.79,
+   "moved_in": 73.9,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.42,
+    "all_uses_newcomers": 3.72,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 49,
+   "y": 112,
+   "footprint_m2": 3340,
+   "storeys_today": 7.21,
+   "moved_in": 1.1,
+   "residents_after": 219.8,
+   "added_storeys": {
+    "homes_newcomers": 0.01,
+    "all_uses_newcomers": 0.04,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 56,
+   "y": 112,
+   "footprint_m2": 1505,
+   "storeys_today": 9.47,
+   "moved_in": 137.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.65,
+    "all_uses_newcomers": 9.57,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 57,
+   "y": 112,
+   "footprint_m2": 2063,
+   "storeys_today": 8.65,
+   "moved_in": 12.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.24,
+    "all_uses_newcomers": 0.63,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 61,
    "y": 112,
    "footprint_m2": 4227,
@@ -16217,11 +17335,11 @@
    "y": 113,
    "footprint_m2": 3190,
    "storeys_today": 5.24,
-   "moved_in": 47.0,
-   "residents_after": 137.7,
+   "moved_in": 130.7,
+   "residents_after": 221.4,
    "added_storeys": {
-    "homes_newcomers": 0.59,
-    "all_uses_newcomers": 1.54,
+    "homes_newcomers": 1.63,
+    "all_uses_newcomers": 4.29,
     "homes_all_residents": 0.0
    }
   },
@@ -16239,15 +17357,54 @@
    }
   },
   {
+   "x": 57,
+   "y": 113,
+   "footprint_m2": 907,
+   "storeys_today": 8.19,
+   "moved_in": 143.6,
+   "residents_after": 228.4,
+   "added_storeys": {
+    "homes_newcomers": 6.32,
+    "all_uses_newcomers": 16.57,
+    "homes_all_residents": 1.86
+   }
+  },
+  {
+   "x": 59,
+   "y": 113,
+   "footprint_m2": 2867,
+   "storeys_today": 6.69,
+   "moved_in": 13.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.19,
+    "all_uses_newcomers": 0.49,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 113,
+   "footprint_m2": 2867,
+   "storeys_today": 6.67,
+   "moved_in": 13.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.19,
+    "all_uses_newcomers": 0.49,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 61,
    "y": 113,
    "footprint_m2": 4268,
    "storeys_today": 7.33,
-   "moved_in": 47.4,
-   "residents_after": 138.0,
+   "moved_in": 149.9,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 0.44,
-    "all_uses_newcomers": 1.16,
+    "homes_newcomers": 1.4,
+    "all_uses_newcomers": 3.67,
     "homes_all_residents": 0.0
    }
   },
@@ -16716,6 +17873,58 @@
    "added_storeys": {
     "homes_newcomers": 0.47,
     "all_uses_newcomers": 1.23,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 58,
+   "y": 114,
+   "footprint_m2": 2437,
+   "storeys_today": 6.93,
+   "moved_in": 31.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.51,
+    "all_uses_newcomers": 1.34,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 59,
+   "y": 114,
+   "footprint_m2": 2265,
+   "storeys_today": 6.83,
+   "moved_in": 58.1,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.02,
+    "all_uses_newcomers": 2.68,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 114,
+   "footprint_m2": 2265,
+   "storeys_today": 6.9,
+   "moved_in": 58.1,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.02,
+    "all_uses_newcomers": 2.68,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 61,
+   "y": 114,
+   "footprint_m2": 2337,
+   "storeys_today": 7.35,
+   "moved_in": 34.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.59,
+    "all_uses_newcomers": 1.54,
     "homes_all_residents": 0.0
    }
   },
@@ -17266,6 +18475,71 @@
    }
   },
   {
+   "x": 58,
+   "y": 115,
+   "footprint_m2": 1400,
+   "storeys_today": 6.87,
+   "moved_in": 23.5,
+   "residents_after": 124.6,
+   "added_storeys": {
+    "homes_newcomers": 0.67,
+    "all_uses_newcomers": 1.75,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 59,
+   "y": 115,
+   "footprint_m2": 694,
+   "storeys_today": 6.86,
+   "moved_in": 181.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 10.45,
+    "all_uses_newcomers": 27.4,
+    "homes_all_residents": 6.95
+   }
+  },
+  {
+   "x": 60,
+   "y": 115,
+   "footprint_m2": 694,
+   "storeys_today": 6.94,
+   "moved_in": 181.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 10.45,
+    "all_uses_newcomers": 27.4,
+    "homes_all_residents": 6.88
+   }
+  },
+  {
+   "x": 61,
+   "y": 115,
+   "footprint_m2": 1412,
+   "storeys_today": 7.26,
+   "moved_in": 114.1,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.22,
+    "all_uses_newcomers": 8.46,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 62,
+   "y": 115,
+   "footprint_m2": 1463,
+   "storeys_today": 7.47,
+   "moved_in": 103.3,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 2.82,
+    "all_uses_newcomers": 7.39,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 67,
    "y": 115,
    "footprint_m2": 3182,
@@ -17760,6 +19034,71 @@
    }
   },
   {
+   "x": 59,
+   "y": 116,
+   "footprint_m2": 1443,
+   "storeys_today": 6.94,
+   "moved_in": 117.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.25,
+    "all_uses_newcomers": 8.51,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 116,
+   "footprint_m2": 1443,
+   "storeys_today": 6.87,
+   "moved_in": 117.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 3.25,
+    "all_uses_newcomers": 8.51,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 61,
+   "y": 116,
+   "footprint_m2": 2172,
+   "storeys_today": 6.75,
+   "moved_in": 79.9,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.47,
+    "all_uses_newcomers": 3.85,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 63,
+   "y": 116,
+   "footprint_m2": 2931,
+   "storeys_today": 6.31,
+   "moved_in": 33.8,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.46,
+    "all_uses_newcomers": 1.21,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 64,
+   "y": 116,
+   "footprint_m2": 2931,
+   "storeys_today": 6.19,
+   "moved_in": 33.8,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.46,
+    "all_uses_newcomers": 1.21,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 66,
    "y": 116,
    "footprint_m2": 3247,
@@ -18111,15 +19450,106 @@
    }
   },
   {
+   "x": 59,
+   "y": 117,
+   "footprint_m2": 791,
+   "storeys_today": 6.44,
+   "moved_in": 53.9,
+   "residents_after": 119.7,
+   "added_storeys": {
+    "homes_newcomers": 2.72,
+    "all_uses_newcomers": 7.13,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 117,
+   "footprint_m2": 791,
+   "storeys_today": 6.3,
+   "moved_in": 174.7,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 8.82,
+    "all_uses_newcomers": 23.12,
+    "homes_all_residents": 5.84
+   }
+  },
+  {
+   "x": 61,
+   "y": 117,
+   "footprint_m2": 2798,
+   "storeys_today": 6.03,
+   "moved_in": 38.8,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.55,
+    "all_uses_newcomers": 1.45,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 62,
+   "y": 117,
+   "footprint_m2": 3089,
+   "storeys_today": 5.86,
+   "moved_in": 76.6,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.99,
+    "all_uses_newcomers": 2.59,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 63,
+   "y": 117,
+   "footprint_m2": 3172,
+   "storeys_today": 5.6,
+   "moved_in": 41.1,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.52,
+    "all_uses_newcomers": 1.36,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 64,
+   "y": 117,
+   "footprint_m2": 3172,
+   "storeys_today": 5.58,
+   "moved_in": 41.1,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 0.52,
+    "all_uses_newcomers": 1.36,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 65,
+   "y": 117,
+   "footprint_m2": 3340,
+   "storeys_today": 5.56,
+   "moved_in": 144.4,
+   "residents_after": 240.4,
+   "added_storeys": {
+    "homes_newcomers": 1.72,
+    "all_uses_newcomers": 4.52,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 66,
    "y": 117,
    "footprint_m2": 2769,
    "storeys_today": 5.71,
-   "moved_in": 9.8,
-   "residents_after": 192.7,
+   "moved_in": 57.6,
+   "residents_after": 240.4,
    "added_storeys": {
-    "homes_newcomers": 0.14,
-    "all_uses_newcomers": 0.37,
+    "homes_newcomers": 0.83,
+    "all_uses_newcomers": 2.18,
     "homes_all_residents": 0.0
    }
   },
@@ -18527,6 +19957,58 @@
    }
   },
   {
+   "x": 60,
+   "y": 118,
+   "footprint_m2": 405,
+   "storeys_today": 5.79,
+   "moved_in": 211.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 20.82,
+    "all_uses_newcomers": 54.6,
+    "homes_all_residents": 17.88
+   }
+  },
+  {
+   "x": 62,
+   "y": 118,
+   "footprint_m2": 2941,
+   "storeys_today": 5.82,
+   "moved_in": 28.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.39,
+    "all_uses_newcomers": 1.01,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 65,
+   "y": 118,
+   "footprint_m2": 2720,
+   "storeys_today": 5.92,
+   "moved_in": 75.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.1,
+    "all_uses_newcomers": 2.89,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 66,
+   "y": 118,
+   "footprint_m2": 2408,
+   "storeys_today": 6.12,
+   "moved_in": 66.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.09,
+    "all_uses_newcomers": 2.87,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 70,
    "y": 118,
    "footprint_m2": 2777,
@@ -18778,11 +20260,115 @@
    "y": 119,
    "footprint_m2": 3294,
    "storeys_today": 4.22,
-   "moved_in": 19.2,
-   "residents_after": 66.3,
+   "moved_in": 52.6,
+   "residents_after": 99.7,
    "added_storeys": {
-    "homes_newcomers": 0.23,
-    "all_uses_newcomers": 0.61,
+    "homes_newcomers": 0.64,
+    "all_uses_newcomers": 1.67,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 59,
+   "y": 119,
+   "footprint_m2": 1156,
+   "storeys_today": 4.66,
+   "moved_in": 42.9,
+   "residents_after": 85.1,
+   "added_storeys": {
+    "homes_newcomers": 1.48,
+    "all_uses_newcomers": 3.88,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 119,
+   "footprint_m2": 1156,
+   "storeys_today": 4.84,
+   "moved_in": 198.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 6.84,
+    "all_uses_newcomers": 17.95,
+    "homes_all_residents": 3.46
+   }
+  },
+  {
+   "x": 61,
+   "y": 119,
+   "footprint_m2": 1788,
+   "storeys_today": 5.57,
+   "moved_in": 127.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.84,
+    "all_uses_newcomers": 7.45,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 63,
+   "y": 119,
+   "footprint_m2": 3023,
+   "storeys_today": 7.03,
+   "moved_in": 28.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.38,
+    "all_uses_newcomers": 0.99,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 64,
+   "y": 119,
+   "footprint_m2": 3023,
+   "storeys_today": 7.06,
+   "moved_in": 28.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.38,
+    "all_uses_newcomers": 0.99,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 65,
+   "y": 119,
+   "footprint_m2": 2488,
+   "storeys_today": 7.05,
+   "moved_in": 91.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.47,
+    "all_uses_newcomers": 3.86,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 66,
+   "y": 119,
+   "footprint_m2": 3865,
+   "storeys_today": 7.21,
+   "moved_in": 93.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.97,
+    "all_uses_newcomers": 2.53,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 67,
+   "y": 119,
+   "footprint_m2": 2257,
+   "storeys_today": 7.59,
+   "moved_in": 59.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.05,
+    "all_uses_newcomers": 2.75,
     "homes_all_residents": 0.0
    }
   },
@@ -18791,11 +20377,11 @@
    "y": 119,
    "footprint_m2": 2257,
    "storeys_today": 7.71,
-   "moved_in": 20.6,
-   "residents_after": 201.8,
+   "moved_in": 59.3,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.36,
-    "all_uses_newcomers": 0.96,
+    "homes_newcomers": 1.05,
+    "all_uses_newcomers": 2.75,
     "homes_all_residents": 0.0
    }
   },
@@ -19034,29 +20620,81 @@
    }
   },
   {
-   "x": 125,
-   "y": 119,
-   "footprint_m2": 2319,
-   "storeys_today": 2.49,
-   "moved_in": 207.0,
-   "residents_after": 240.5,
+   "x": 59,
+   "y": 120,
+   "footprint_m2": 1975,
+   "storeys_today": 3.26,
+   "moved_in": 52.5,
+   "residents_after": 135.2,
    "added_storeys": {
-    "homes_newcomers": 3.56,
-    "all_uses_newcomers": 9.34,
-    "homes_all_residents": 1.64
+    "homes_newcomers": 1.06,
+    "all_uses_newcomers": 2.78,
+    "homes_all_residents": 0.0
    }
   },
   {
-   "x": 126,
-   "y": 119,
-   "footprint_m2": 1507,
-   "storeys_today": 2.34,
-   "moved_in": 212.2,
+   "x": 60,
+   "y": 120,
+   "footprint_m2": 1975,
+   "storeys_today": 3.66,
+   "moved_in": 157.8,
    "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 5.62,
-    "all_uses_newcomers": 14.73,
-    "homes_all_residents": 4.02
+    "homes_newcomers": 3.19,
+    "all_uses_newcomers": 8.36,
+    "homes_all_residents": 1.2
+   }
+  },
+  {
+   "x": 61,
+   "y": 120,
+   "footprint_m2": 1239,
+   "storeys_today": 5.14,
+   "moved_in": 160.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 5.15,
+    "all_uses_newcomers": 13.51,
+    "homes_all_residents": 2.6
+   }
+  },
+  {
+   "x": 64,
+   "y": 120,
+   "footprint_m2": 2260,
+   "storeys_today": 8.89,
+   "moved_in": 5.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.1,
+    "all_uses_newcomers": 0.25,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 67,
+   "y": 120,
+   "footprint_m2": 2170,
+   "storeys_today": 9.08,
+   "moved_in": 64.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.19,
+    "all_uses_newcomers": 3.11,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 68,
+   "y": 120,
+   "footprint_m2": 2170,
+   "storeys_today": 8.68,
+   "moved_in": 64.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.19,
+    "all_uses_newcomers": 3.11,
+    "homes_all_residents": 0.0
    }
   },
   {
@@ -19281,28 +20919,54 @@
    }
   },
   {
-   "x": 126,
-   "y": 120,
-   "footprint_m2": 2910,
-   "storeys_today": 2.97,
-   "moved_in": 178.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.45,
-    "all_uses_newcomers": 6.42,
-    "homes_all_residents": 0.33
-   }
-  },
-  {
    "x": 25,
    "y": 121,
    "footprint_m2": 3333,
    "storeys_today": 3.72,
-   "moved_in": 89.9,
-   "residents_after": 181.0,
+   "moved_in": 99.5,
+   "residents_after": 190.6,
    "added_storeys": {
-    "homes_newcomers": 1.08,
-    "all_uses_newcomers": 2.82,
+    "homes_newcomers": 1.19,
+    "all_uses_newcomers": 3.12,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 62,
+   "y": 121,
+   "footprint_m2": 769,
+   "storeys_today": 6.19,
+   "moved_in": 172.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 8.93,
+    "all_uses_newcomers": 23.41,
+    "homes_all_residents": 6.28
+   }
+  },
+  {
+   "x": 65,
+   "y": 121,
+   "footprint_m2": 2096,
+   "storeys_today": 11.57,
+   "moved_in": 19.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.38,
+    "all_uses_newcomers": 0.99,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 66,
+   "y": 121,
+   "footprint_m2": 2197,
+   "storeys_today": 11.72,
+   "moved_in": 4.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.09,
+    "all_uses_newcomers": 0.23,
     "homes_all_residents": 0.0
    }
   },
@@ -19424,28 +21088,80 @@
    }
   },
   {
-   "x": 126,
-   "y": 121,
-   "footprint_m2": 3908,
-   "storeys_today": 3.36,
-   "moved_in": 145.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.49,
-    "all_uses_newcomers": 3.9,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
    "x": 26,
    "y": 122,
    "footprint_m2": 1492,
    "storeys_today": 3.61,
-   "moved_in": 13.1,
-   "residents_after": 31.1,
+   "moved_in": 34.4,
+   "residents_after": 52.3,
    "added_storeys": {
-    "homes_newcomers": 0.35,
-    "all_uses_newcomers": 0.92,
+    "homes_newcomers": 0.92,
+    "all_uses_newcomers": 2.41,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 62,
+   "y": 122,
+   "footprint_m2": 1191,
+   "storeys_today": 6.13,
+   "moved_in": 136.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 4.57,
+    "all_uses_newcomers": 11.98,
+    "homes_all_residents": 1.93
+   }
+  },
+  {
+   "x": 63,
+   "y": 122,
+   "footprint_m2": 1532,
+   "storeys_today": 9.52,
+   "moved_in": 71.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.87,
+    "all_uses_newcomers": 4.9,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 64,
+   "y": 122,
+   "footprint_m2": 1532,
+   "storeys_today": 10.55,
+   "moved_in": 71.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.87,
+    "all_uses_newcomers": 4.9,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 69,
+   "y": 122,
+   "footprint_m2": 3193,
+   "storeys_today": 6.99,
+   "moved_in": 83.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.04,
+    "all_uses_newcomers": 2.73,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 70,
+   "y": 122,
+   "footprint_m2": 3112,
+   "storeys_today": 5.25,
+   "moved_in": 38.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.49,
+    "all_uses_newcomers": 1.29,
     "homes_all_residents": 0.0
    }
   },
@@ -19541,41 +21257,119 @@
    }
   },
   {
-   "x": 127,
-   "y": 122,
-   "footprint_m2": 2204,
-   "storeys_today": 3.25,
-   "moved_in": 156.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.84,
-    "all_uses_newcomers": 7.45,
-    "homes_all_residents": 1.1
-   }
-  },
-  {
-   "x": 128,
-   "y": 122,
-   "footprint_m2": 2204,
-   "storeys_today": 3.08,
-   "moved_in": 156.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.84,
-    "all_uses_newcomers": 7.45,
-    "homes_all_residents": 1.27
-   }
-  },
-  {
    "x": 27,
    "y": 123,
    "footprint_m2": 2119,
    "storeys_today": 3.68,
-   "moved_in": 45.7,
-   "residents_after": 73.1,
+   "moved_in": 45.8,
+   "residents_after": 73.2,
    "added_storeys": {
     "homes_newcomers": 0.86,
-    "all_uses_newcomers": 2.25,
+    "all_uses_newcomers": 2.26,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 61,
+   "y": 123,
+   "footprint_m2": 1804,
+   "storeys_today": 5.77,
+   "moved_in": 127.8,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.83,
+    "all_uses_newcomers": 7.41,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 62,
+   "y": 123,
+   "footprint_m2": 2129,
+   "storeys_today": 6.9,
+   "moved_in": 108.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.03,
+    "all_uses_newcomers": 5.33,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 63,
+   "y": 123,
+   "footprint_m2": 883,
+   "storeys_today": 9.42,
+   "moved_in": 134.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 6.08,
+    "all_uses_newcomers": 15.96,
+    "homes_all_residents": 1.45
+   }
+  },
+  {
+   "x": 64,
+   "y": 123,
+   "footprint_m2": 883,
+   "storeys_today": 10.16,
+   "moved_in": 134.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 6.08,
+    "all_uses_newcomers": 15.96,
+    "homes_all_residents": 0.71
+   }
+  },
+  {
+   "x": 67,
+   "y": 123,
+   "footprint_m2": 1997,
+   "storeys_today": 9.44,
+   "moved_in": 2.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.05,
+    "all_uses_newcomers": 0.12,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 68,
+   "y": 123,
+   "footprint_m2": 1997,
+   "storeys_today": 8.17,
+   "moved_in": 2.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.05,
+    "all_uses_newcomers": 0.12,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 69,
+   "y": 123,
+   "footprint_m2": 2651,
+   "storeys_today": 6.89,
+   "moved_in": 38.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.58,
+    "all_uses_newcomers": 1.52,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 70,
+   "y": 123,
+   "footprint_m2": 3461,
+   "storeys_today": 5.55,
+   "moved_in": 178.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.05,
+    "all_uses_newcomers": 5.38,
     "homes_all_residents": 0.0
    }
   },
@@ -19584,11 +21378,11 @@
    "y": 123,
    "footprint_m2": 4474,
    "storeys_today": 5.29,
-   "moved_in": 45.9,
-   "residents_after": 79.9,
+   "moved_in": 206.4,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.41,
-    "all_uses_newcomers": 1.07,
+    "homes_newcomers": 1.84,
+    "all_uses_newcomers": 4.83,
     "homes_all_residents": 0.0
    }
   },
@@ -19697,45 +21491,6 @@
    }
   },
   {
-   "x": 112,
-   "y": 123,
-   "footprint_m2": 2952,
-   "storeys_today": 3.73,
-   "moved_in": 208.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.81,
-    "all_uses_newcomers": 7.38,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 128,
-   "y": 123,
-   "footprint_m2": 4239,
-   "storeys_today": 3.15,
-   "moved_in": 134.7,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.27,
-    "all_uses_newcomers": 3.32,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 133,
-   "y": 123,
-   "footprint_m2": 4410,
-   "storeys_today": 1.36,
-   "moved_in": 238.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.15,
-    "all_uses_newcomers": 5.65,
-    "homes_all_residents": 0.81
-   }
-  },
-  {
    "x": 28,
    "y": 124,
    "footprint_m2": 3944,
@@ -19745,6 +21500,110 @@
    "added_storeys": {
     "homes_newcomers": 0.19,
     "all_uses_newcomers": 0.49,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 58,
+   "y": 124,
+   "footprint_m2": 696,
+   "storeys_today": 6.18,
+   "moved_in": 161.7,
+   "residents_after": 208.7,
+   "added_storeys": {
+    "homes_newcomers": 9.26,
+    "all_uses_newcomers": 24.29,
+    "homes_all_residents": 5.77
+   }
+  },
+  {
+   "x": 59,
+   "y": 124,
+   "footprint_m2": 2008,
+   "storeys_today": 6.39,
+   "moved_in": 99.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.98,
+    "all_uses_newcomers": 5.19,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 124,
+   "footprint_m2": 2008,
+   "storeys_today": 6.66,
+   "moved_in": 99.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.98,
+    "all_uses_newcomers": 5.19,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 61,
+   "y": 124,
+   "footprint_m2": 2417,
+   "storeys_today": 7.39,
+   "moved_in": 36.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.6,
+    "all_uses_newcomers": 1.58,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 65,
+   "y": 124,
+   "footprint_m2": 1981,
+   "storeys_today": 9.3,
+   "moved_in": 0.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.0,
+    "all_uses_newcomers": 0.0,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 69,
+   "y": 124,
+   "footprint_m2": 687,
+   "storeys_today": 7.19,
+   "moved_in": 180.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 10.47,
+    "all_uses_newcomers": 27.47,
+    "homes_all_residents": 6.77
+   }
+  },
+  {
+   "x": 70,
+   "y": 124,
+   "footprint_m2": 2147,
+   "storeys_today": 6.62,
+   "moved_in": 87.8,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.63,
+    "all_uses_newcomers": 4.28,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 71,
+   "y": 124,
+   "footprint_m2": 2233,
+   "storeys_today": 6.5,
+   "moved_in": 206.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 3.69,
+    "all_uses_newcomers": 9.68,
     "homes_all_residents": 0.0
    }
   },
@@ -19818,11 +21677,102 @@
    "y": 125,
    "footprint_m2": 1356,
    "storeys_today": 4.96,
-   "moved_in": 25.1,
-   "residents_after": 44.6,
+   "moved_in": 33.4,
+   "residents_after": 52.9,
    "added_storeys": {
-    "homes_newcomers": 0.74,
-    "all_uses_newcomers": 1.94,
+    "homes_newcomers": 0.98,
+    "all_uses_newcomers": 2.58,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 59,
+   "y": 125,
+   "footprint_m2": 2883,
+   "storeys_today": 7.15,
+   "moved_in": 27.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.37,
+    "all_uses_newcomers": 0.98,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 125,
+   "footprint_m2": 2883,
+   "storeys_today": 7.4,
+   "moved_in": 27.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.37,
+    "all_uses_newcomers": 0.98,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 61,
+   "y": 125,
+   "footprint_m2": 1748,
+   "storeys_today": 7.92,
+   "moved_in": 69.8,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.59,
+    "all_uses_newcomers": 4.18,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 65,
+   "y": 125,
+   "footprint_m2": 1281,
+   "storeys_today": 8.76,
+   "moved_in": 102.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 3.18,
+    "all_uses_newcomers": 8.34,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 67,
+   "y": 125,
+   "footprint_m2": 2048,
+   "storeys_today": 7.9,
+   "moved_in": 41.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.8,
+    "all_uses_newcomers": 2.1,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 68,
+   "y": 125,
+   "footprint_m2": 2048,
+   "storeys_today": 7.59,
+   "moved_in": 41.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.8,
+    "all_uses_newcomers": 2.1,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 70,
+   "y": 125,
+   "footprint_m2": 2464,
+   "storeys_today": 6.95,
+   "moved_in": 29.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.47,
+    "all_uses_newcomers": 1.24,
     "homes_all_residents": 0.0
    }
   },
@@ -19831,11 +21781,11 @@
    "y": 125,
    "footprint_m2": 2104,
    "storeys_today": 6.91,
-   "moved_in": 30.3,
-   "residents_after": 81.6,
+   "moved_in": 189.2,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.57,
-    "all_uses_newcomers": 1.51,
+    "homes_newcomers": 3.59,
+    "all_uses_newcomers": 9.41,
     "homes_all_residents": 0.0
    }
   },
@@ -19970,42 +21920,81 @@
    }
   },
   {
-   "x": 113,
-   "y": 125,
-   "footprint_m2": 2604,
-   "storeys_today": 3.43,
-   "moved_in": 204.7,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.14,
-    "all_uses_newcomers": 8.22,
-    "homes_all_residents": 0.26
-   }
-  },
-  {
-   "x": 114,
-   "y": 125,
-   "footprint_m2": 2402,
-   "storeys_today": 3.48,
-   "moved_in": 160.3,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.66,
-    "all_uses_newcomers": 6.98,
-    "homes_all_residents": 0.52
-   }
-  },
-  {
    "x": 27,
    "y": 126,
    "footprint_m2": 44,
    "storeys_today": 2.71,
-   "moved_in": 33.3,
-   "residents_after": 34.9,
+   "moved_in": 238.9,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 30.22,
-    "all_uses_newcomers": 79.26,
-    "homes_all_residents": 28.91
+    "homes_newcomers": 216.56,
+    "all_uses_newcomers": 567.99,
+    "homes_all_residents": 215.25
+   }
+  },
+  {
+   "x": 28,
+   "y": 126,
+   "footprint_m2": 891,
+   "storeys_today": 3.67,
+   "moved_in": 50.0,
+   "residents_after": 76.5,
+   "added_storeys": {
+    "homes_newcomers": 2.24,
+    "all_uses_newcomers": 5.86,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 57,
+   "y": 126,
+   "footprint_m2": 1298,
+   "storeys_today": 7.13,
+   "moved_in": 23.1,
+   "residents_after": 134.9,
+   "added_storeys": {
+    "homes_newcomers": 0.71,
+    "all_uses_newcomers": 1.86,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 66,
+   "y": 126,
+   "footprint_m2": 1339,
+   "storeys_today": 9.3,
+   "moved_in": 88.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.64,
+    "all_uses_newcomers": 6.92,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 69,
+   "y": 126,
+   "footprint_m2": 1843,
+   "storeys_today": 7.5,
+   "moved_in": 73.8,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.6,
+    "all_uses_newcomers": 4.19,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 70,
+   "y": 126,
+   "footprint_m2": 1469,
+   "storeys_today": 7.15,
+   "moved_in": 189.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 5.13,
+    "all_uses_newcomers": 13.46,
+    "homes_all_residents": 0.0
    }
   },
   {
@@ -20126,28 +22115,93 @@
    }
   },
   {
-   "x": 17,
-   "y": 127,
-   "footprint_m2": 953,
-   "storeys_today": 1.0,
-   "moved_in": 231.3,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 9.68,
-    "all_uses_newcomers": 25.4,
-    "homes_all_residents": 9.07
-   }
-  },
-  {
    "x": 28,
    "y": 127,
    "footprint_m2": 2021,
    "storeys_today": 2.58,
-   "moved_in": 9.9,
-   "residents_after": 26.1,
+   "moved_in": 39.2,
+   "residents_after": 55.4,
    "added_storeys": {
-    "homes_newcomers": 0.2,
-    "all_uses_newcomers": 0.51,
+    "homes_newcomers": 0.77,
+    "all_uses_newcomers": 2.03,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 57,
+   "y": 127,
+   "footprint_m2": 1652,
+   "storeys_today": 7.28,
+   "moved_in": 99.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.4,
+    "all_uses_newcomers": 6.3,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 62,
+   "y": 127,
+   "footprint_m2": 2185,
+   "storeys_today": 8.14,
+   "moved_in": 20.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.37,
+    "all_uses_newcomers": 0.96,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 66,
+   "y": 127,
+   "footprint_m2": 1791,
+   "storeys_today": 9.81,
+   "moved_in": 17.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.39,
+    "all_uses_newcomers": 1.03,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 67,
+   "y": 127,
+   "footprint_m2": 1544,
+   "storeys_today": 8.75,
+   "moved_in": 71.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.84,
+    "all_uses_newcomers": 4.83,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 68,
+   "y": 127,
+   "footprint_m2": 1544,
+   "storeys_today": 8.06,
+   "moved_in": 71.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.84,
+    "all_uses_newcomers": 4.83,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 69,
+   "y": 127,
+   "footprint_m2": 3238,
+   "storeys_today": 7.38,
+   "moved_in": 187.8,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.31,
+    "all_uses_newcomers": 6.07,
     "homes_all_residents": 0.0
    }
   },
@@ -20156,11 +22210,11 @@
    "y": 127,
    "footprint_m2": 1695,
    "storeys_today": 7.01,
-   "moved_in": 175.5,
-   "residents_after": 215.6,
+   "moved_in": 200.4,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 4.13,
-    "all_uses_newcomers": 10.83,
+    "homes_newcomers": 4.72,
+    "all_uses_newcomers": 12.37,
     "homes_all_residents": 0.0
    }
   },
@@ -20299,11 +22353,11 @@
    "y": 128,
    "footprint_m2": 4658,
    "storeys_today": 2.33,
-   "moved_in": 21.4,
-   "residents_after": 24.0,
+   "moved_in": 191.6,
+   "residents_after": 194.1,
    "added_storeys": {
-    "homes_newcomers": 0.18,
-    "all_uses_newcomers": 0.48,
+    "homes_newcomers": 1.64,
+    "all_uses_newcomers": 4.3,
     "homes_all_residents": 0.0
    }
   },
@@ -20317,6 +22371,84 @@
    "added_storeys": {
     "homes_newcomers": 0.57,
     "all_uses_newcomers": 1.5,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 56,
+   "y": 128,
+   "footprint_m2": 1093,
+   "storeys_today": 6.19,
+   "moved_in": 164.4,
+   "residents_after": 215.6,
+   "added_storeys": {
+    "homes_newcomers": 6.0,
+    "all_uses_newcomers": 15.73,
+    "homes_all_residents": 1.67
+   }
+  },
+  {
+   "x": 57,
+   "y": 128,
+   "footprint_m2": 1979,
+   "storeys_today": 7.33,
+   "moved_in": 77.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.55,
+    "all_uses_newcomers": 4.07,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 58,
+   "y": 128,
+   "footprint_m2": 3736,
+   "storeys_today": 8.35,
+   "moved_in": 8.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.09,
+    "all_uses_newcomers": 0.23,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 67,
+   "y": 128,
+   "footprint_m2": 1611,
+   "storeys_today": 8.52,
+   "moved_in": 71.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.76,
+    "all_uses_newcomers": 4.62,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 68,
+   "y": 128,
+   "footprint_m2": 1611,
+   "storeys_today": 7.82,
+   "moved_in": 71.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.76,
+    "all_uses_newcomers": 4.62,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 69,
+   "y": 128,
+   "footprint_m2": 2296,
+   "storeys_today": 7.11,
+   "moved_in": 162.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.82,
+    "all_uses_newcomers": 7.39,
     "homes_all_residents": 0.0
    }
   },
@@ -20464,15 +22596,106 @@
    }
   },
   {
+   "x": 56,
+   "y": 129,
+   "footprint_m2": 1569,
+   "storeys_today": 5.89,
+   "moved_in": 218.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 5.55,
+    "all_uses_newcomers": 14.57,
+    "homes_all_residents": 0.22
+   }
+  },
+  {
+   "x": 57,
+   "y": 129,
+   "footprint_m2": 1993,
+   "storeys_today": 7.29,
+   "moved_in": 67.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.36,
+    "all_uses_newcomers": 3.55,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 61,
+   "y": 129,
+   "footprint_m2": 1947,
+   "storeys_today": 7.97,
+   "moved_in": 48.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.99,
+    "all_uses_newcomers": 2.6,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 62,
+   "y": 129,
+   "footprint_m2": 852,
+   "storeys_today": 7.41,
+   "moved_in": 167.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 7.82,
+    "all_uses_newcomers": 20.52,
+    "homes_all_residents": 3.84
+   }
+  },
+  {
+   "x": 63,
+   "y": 129,
+   "footprint_m2": 2659,
+   "storeys_today": 7.42,
+   "moved_in": 109.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.65,
+    "all_uses_newcomers": 4.32,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 64,
+   "y": 129,
+   "footprint_m2": 2659,
+   "storeys_today": 7.83,
+   "moved_in": 109.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.65,
+    "all_uses_newcomers": 4.32,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 67,
+   "y": 129,
+   "footprint_m2": 2191,
+   "storeys_today": 7.74,
+   "moved_in": 31.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.57,
+    "all_uses_newcomers": 1.49,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 68,
    "y": 129,
    "footprint_m2": 2191,
    "storeys_today": 7.09,
-   "moved_in": 28.7,
-   "residents_after": 238.1,
+   "moved_in": 31.1,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.52,
-    "all_uses_newcomers": 1.37,
+    "homes_newcomers": 0.57,
+    "all_uses_newcomers": 1.49,
     "homes_all_residents": 0.0
    }
   },
@@ -20607,29 +22830,133 @@
    }
   },
   {
-   "x": 131,
-   "y": 129,
-   "footprint_m2": 5279,
-   "storeys_today": 3.73,
-   "moved_in": 168.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.28,
-    "all_uses_newcomers": 3.35,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
    "x": 31,
    "y": 130,
    "footprint_m2": 3946,
    "storeys_today": 3.3,
-   "moved_in": 76.9,
-   "residents_after": 97.2,
+   "moved_in": 77.8,
+   "residents_after": 98.0,
    "added_storeys": {
-    "homes_newcomers": 0.78,
-    "all_uses_newcomers": 2.04,
+    "homes_newcomers": 0.79,
+    "all_uses_newcomers": 2.06,
     "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 56,
+   "y": 130,
+   "footprint_m2": 820,
+   "storeys_today": 5.87,
+   "moved_in": 217.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 10.58,
+    "all_uses_newcomers": 27.74,
+    "homes_all_residents": 5.83
+   }
+  },
+  {
+   "x": 57,
+   "y": 130,
+   "footprint_m2": 2114,
+   "storeys_today": 7.31,
+   "moved_in": 58.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.11,
+    "all_uses_newcomers": 2.91,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 58,
+   "y": 130,
+   "footprint_m2": 2079,
+   "storeys_today": 8.34,
+   "moved_in": 28.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.55,
+    "all_uses_newcomers": 1.43,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 59,
+   "y": 130,
+   "footprint_m2": 2079,
+   "storeys_today": 8.46,
+   "moved_in": 19.8,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.38,
+    "all_uses_newcomers": 1.0,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 130,
+   "footprint_m2": 2079,
+   "storeys_today": 8.17,
+   "moved_in": 19.8,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.38,
+    "all_uses_newcomers": 1.0,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 61,
+   "y": 130,
+   "footprint_m2": 2096,
+   "storeys_today": 6.83,
+   "moved_in": 52.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.0,
+    "all_uses_newcomers": 2.62,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 62,
+   "y": 130,
+   "footprint_m2": 1493,
+   "storeys_today": 5.81,
+   "moved_in": 132.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 3.53,
+    "all_uses_newcomers": 9.26,
+    "homes_all_residents": 0.62
+   }
+  },
+  {
+   "x": 63,
+   "y": 130,
+   "footprint_m2": 1526,
+   "storeys_today": 5.27,
+   "moved_in": 157.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 4.12,
+    "all_uses_newcomers": 10.79,
+    "homes_all_residents": 1.02
+   }
+  },
+  {
+   "x": 64,
+   "y": 130,
+   "footprint_m2": 1526,
+   "storeys_today": 5.69,
+   "moved_in": 157.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 4.12,
+    "all_uses_newcomers": 10.79,
+    "homes_all_residents": 0.6
    }
   },
   {
@@ -20841,29 +23168,81 @@
    }
   },
   {
-   "x": 131,
-   "y": 130,
-   "footprint_m2": 4763,
-   "storeys_today": 4.23,
-   "moved_in": 113.3,
-   "residents_after": 240.5,
+   "x": 54,
+   "y": 131,
+   "footprint_m2": 2871,
+   "storeys_today": 5.68,
+   "moved_in": 69.7,
+   "residents_after": 90.6,
    "added_storeys": {
-    "homes_newcomers": 0.95,
-    "all_uses_newcomers": 2.49,
+    "homes_newcomers": 0.97,
+    "all_uses_newcomers": 2.54,
     "homes_all_residents": 0.0
    }
   },
   {
-   "x": 21,
+   "x": 55,
    "y": 131,
-   "footprint_m2": 271,
-   "storeys_today": 1.0,
-   "moved_in": 189.2,
-   "residents_after": 191.8,
+   "footprint_m2": 2871,
+   "storeys_today": 5.92,
+   "moved_in": 219.5,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 27.85,
-    "all_uses_newcomers": 73.04,
-    "homes_all_residents": 27.23
+    "homes_newcomers": 3.05,
+    "all_uses_newcomers": 8.0,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 56,
+   "y": 131,
+   "footprint_m2": 2596,
+   "storeys_today": 6.15,
+   "moved_in": 187.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.87,
+    "all_uses_newcomers": 7.53,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 57,
+   "y": 131,
+   "footprint_m2": 3433,
+   "storeys_today": 7.33,
+   "moved_in": 66.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.77,
+    "all_uses_newcomers": 2.03,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 61,
+   "y": 131,
+   "footprint_m2": 2286,
+   "storeys_today": 5.51,
+   "moved_in": 68.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.2,
+    "all_uses_newcomers": 3.15,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 62,
+   "y": 131,
+   "footprint_m2": 1483,
+   "storeys_today": 4.0,
+   "moved_in": 167.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 4.51,
+    "all_uses_newcomers": 11.84,
+    "homes_all_residents": 2.47
    }
   },
   {
@@ -21049,29 +23428,68 @@
    }
   },
   {
-   "x": 140,
-   "y": 131,
-   "footprint_m2": 3194,
-   "storeys_today": 2.38,
-   "moved_in": 205.6,
+   "x": 54,
+   "y": 132,
+   "footprint_m2": 5408,
+   "storeys_today": 5.77,
+   "moved_in": 240.5,
    "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 2.57,
-    "all_uses_newcomers": 6.73,
-    "homes_all_residents": 0.63
+    "homes_newcomers": 1.77,
+    "all_uses_newcomers": 4.65,
+    "homes_all_residents": 0.0
    }
   },
   {
-   "x": 19,
+   "x": 55,
    "y": 132,
-   "footprint_m2": 108,
-   "storeys_today": 1.0,
-   "moved_in": 13.4,
-   "residents_after": 14.4,
+   "footprint_m2": 5408,
+   "storeys_today": 5.9,
+   "moved_in": 240.5,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 4.94,
-    "all_uses_newcomers": 12.95,
-    "homes_all_residents": 4.32
+    "homes_newcomers": 1.77,
+    "all_uses_newcomers": 4.65,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 56,
+   "y": 132,
+   "footprint_m2": 2800,
+   "storeys_today": 6.02,
+   "moved_in": 202.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.88,
+    "all_uses_newcomers": 7.57,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 57,
+   "y": 132,
+   "footprint_m2": 4754,
+   "storeys_today": 7.1,
+   "moved_in": 154.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.3,
+    "all_uses_newcomers": 3.41,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 58,
+   "y": 132,
+   "footprint_m2": 4257,
+   "storeys_today": 8.12,
+   "moved_in": 72.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.68,
+    "all_uses_newcomers": 1.78,
+    "homes_all_residents": 0.0
    }
   },
   {
@@ -21079,12 +23497,12 @@
    "y": 132,
    "footprint_m2": 1086,
    "storeys_today": 3.41,
-   "moved_in": 27.6,
-   "residents_after": 59.0,
+   "moved_in": 209.2,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 1.02,
-    "all_uses_newcomers": 2.66,
-    "homes_all_residents": 0.0
+    "homes_newcomers": 7.69,
+    "all_uses_newcomers": 20.16,
+    "homes_all_residents": 5.43
    }
   },
   {
@@ -21166,94 +23584,107 @@
    }
   },
   {
-   "x": 138,
-   "y": 132,
-   "footprint_m2": 2886,
-   "storeys_today": 1.72,
-   "moved_in": 193.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.68,
-    "all_uses_newcomers": 7.03,
-    "homes_all_residents": 1.61
-   }
-  },
-  {
-   "x": 139,
-   "y": 132,
-   "footprint_m2": 3056,
-   "storeys_today": 2.2,
-   "moved_in": 219.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.86,
-    "all_uses_newcomers": 7.5,
-    "homes_all_residents": 0.94
-   }
-  },
-  {
-   "x": 140,
-   "y": 132,
-   "footprint_m2": 3232,
-   "storeys_today": 2.59,
-   "moved_in": 156.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.93,
-    "all_uses_newcomers": 5.06,
-    "homes_all_residents": 0.38
-   }
-  },
-  {
-   "x": 141,
-   "y": 132,
-   "footprint_m2": 3232,
-   "storeys_today": 2.78,
-   "moved_in": 156.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.93,
-    "all_uses_newcomers": 5.06,
-    "homes_all_residents": 0.19
-   }
-  },
-  {
-   "x": 142,
-   "y": 132,
-   "footprint_m2": 6961,
-   "storeys_today": 3.04,
-   "moved_in": 240.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.38,
-    "all_uses_newcomers": 3.61,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 17,
-   "y": 133,
-   "footprint_m2": 1457,
-   "storeys_today": 1.0,
-   "moved_in": 0.0,
-   "residents_after": 14.1,
-   "added_storeys": {
-    "homes_newcomers": 0.0,
-    "all_uses_newcomers": 0.0,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
    "x": 34,
    "y": 133,
    "footprint_m2": 599,
    "storeys_today": 2.62,
-   "moved_in": 32.3,
-   "residents_after": 45.8,
+   "moved_in": 95.5,
+   "residents_after": 109.0,
    "added_storeys": {
-    "homes_newcomers": 2.15,
-    "all_uses_newcomers": 5.64,
-    "homes_all_residents": 0.43
+    "homes_newcomers": 6.36,
+    "all_uses_newcomers": 16.67,
+    "homes_all_residents": 4.64
+   }
+  },
+  {
+   "x": 53,
+   "y": 133,
+   "footprint_m2": 3688,
+   "storeys_today": 5.03,
+   "moved_in": 225.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.44,
+    "all_uses_newcomers": 6.4,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 54,
+   "y": 133,
+   "footprint_m2": 2497,
+   "storeys_today": 4.18,
+   "moved_in": 222.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 3.56,
+    "all_uses_newcomers": 9.34,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 55,
+   "y": 133,
+   "footprint_m2": 2497,
+   "storeys_today": 4.01,
+   "moved_in": 222.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 3.56,
+    "all_uses_newcomers": 9.34,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 57,
+   "y": 133,
+   "footprint_m2": 1686,
+   "storeys_today": 4.92,
+   "moved_in": 148.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 3.52,
+    "all_uses_newcomers": 9.22,
+    "homes_all_residents": 0.77
+   }
+  },
+  {
+   "x": 58,
+   "y": 133,
+   "footprint_m2": 2634,
+   "storeys_today": 6.15,
+   "moved_in": 59.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.91,
+    "all_uses_newcomers": 2.38,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 59,
+   "y": 133,
+   "footprint_m2": 2480,
+   "storeys_today": 6.27,
+   "moved_in": 39.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.64,
+    "all_uses_newcomers": 1.68,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 133,
+   "footprint_m2": 2480,
+   "storeys_today": 5.96,
+   "moved_in": 39.9,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 0.64,
+    "all_uses_newcomers": 1.68,
+    "homes_all_residents": 0.0
    }
   },
   {
@@ -21361,6 +23792,110 @@
    }
   },
   {
+   "x": 36,
+   "y": 134,
+   "footprint_m2": 3049,
+   "storeys_today": 2.83,
+   "moved_in": 2.4,
+   "residents_after": 59.4,
+   "added_storeys": {
+    "homes_newcomers": 0.03,
+    "all_uses_newcomers": 0.08,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 52,
+   "y": 134,
+   "footprint_m2": 171,
+   "storeys_today": 3.99,
+   "moved_in": 22.0,
+   "residents_after": 29.4,
+   "added_storeys": {
+    "homes_newcomers": 5.15,
+    "all_uses_newcomers": 13.5,
+    "homes_all_residents": 2.88
+   }
+  },
+  {
+   "x": 53,
+   "y": 134,
+   "footprint_m2": 378,
+   "storeys_today": 3.3,
+   "moved_in": 227.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 24.01,
+    "all_uses_newcomers": 62.97,
+    "homes_all_residents": 22.05
+   }
+  },
+  {
+   "x": 54,
+   "y": 134,
+   "footprint_m2": 1398,
+   "storeys_today": 2.04,
+   "moved_in": 232.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 6.63,
+    "all_uses_newcomers": 17.38,
+    "homes_all_residents": 4.82
+   }
+  },
+  {
+   "x": 55,
+   "y": 134,
+   "footprint_m2": 1398,
+   "storeys_today": 1.76,
+   "moved_in": 232.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 6.63,
+    "all_uses_newcomers": 17.38,
+    "homes_all_residents": 5.1
+   }
+  },
+  {
+   "x": 58,
+   "y": 134,
+   "footprint_m2": 2752,
+   "storeys_today": 3.88,
+   "moved_in": 87.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.27,
+    "all_uses_newcomers": 3.32,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 59,
+   "y": 134,
+   "footprint_m2": 2342,
+   "storeys_today": 4.55,
+   "moved_in": 97.8,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.67,
+    "all_uses_newcomers": 4.37,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 60,
+   "y": 134,
+   "footprint_m2": 2342,
+   "storeys_today": 4.78,
+   "moved_in": 97.8,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.67,
+    "all_uses_newcomers": 4.37,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
    "x": 62,
    "y": 134,
    "footprint_m2": 2215,
@@ -21387,19 +23922,6 @@
    }
   },
   {
-   "x": 144,
-   "y": 134,
-   "footprint_m2": 3514,
-   "storeys_today": 3.34,
-   "moved_in": 184.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.09,
-    "all_uses_newcomers": 5.49,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
    "x": 37,
    "y": 135,
    "footprint_m2": 3252,
@@ -21410,6 +23932,110 @@
     "homes_newcomers": 0.81,
     "all_uses_newcomers": 2.12,
     "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 51,
+   "y": 135,
+   "footprint_m2": 1549,
+   "storeys_today": 3.76,
+   "moved_in": 5.2,
+   "residents_after": 71.7,
+   "added_storeys": {
+    "homes_newcomers": 0.13,
+    "all_uses_newcomers": 0.35,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 52,
+   "y": 135,
+   "footprint_m2": 1052,
+   "storeys_today": 3.34,
+   "moved_in": 199.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 7.56,
+    "all_uses_newcomers": 19.84,
+    "homes_all_residents": 5.78
+   }
+  },
+  {
+   "x": 54,
+   "y": 135,
+   "footprint_m2": 936,
+   "storeys_today": 1.26,
+   "moved_in": 226.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 9.64,
+    "all_uses_newcomers": 25.29,
+    "homes_all_residents": 8.99
+   }
+  },
+  {
+   "x": 55,
+   "y": 135,
+   "footprint_m2": 936,
+   "storeys_today": 1.02,
+   "moved_in": 226.3,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 9.64,
+    "all_uses_newcomers": 25.29,
+    "homes_all_residents": 9.23
+   }
+  },
+  {
+   "x": 56,
+   "y": 135,
+   "footprint_m2": 327,
+   "storeys_today": 1.0,
+   "moved_in": 237.4,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 28.99,
+    "all_uses_newcomers": 76.02,
+    "homes_all_residents": 28.37
+   }
+  },
+  {
+   "x": 57,
+   "y": 135,
+   "footprint_m2": 467,
+   "storeys_today": 1.64,
+   "moved_in": 233.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 19.9,
+    "all_uses_newcomers": 52.21,
+    "homes_all_residents": 18.9
+   }
+  },
+  {
+   "x": 58,
+   "y": 135,
+   "footprint_m2": 778,
+   "storeys_today": 3.05,
+   "moved_in": 211.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 10.84,
+    "all_uses_newcomers": 28.42,
+    "homes_all_residents": 9.28
+   }
+  },
+  {
+   "x": 59,
+   "y": 135,
+   "footprint_m2": 726,
+   "storeys_today": 3.93,
+   "moved_in": 202.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 11.1,
+    "all_uses_newcomers": 29.11,
+    "homes_all_residents": 9.29
    }
   },
   {
@@ -21504,68 +24130,42 @@
    }
   },
   {
-   "x": 142,
-   "y": 135,
-   "footprint_m2": 1968,
-   "storeys_today": 2.15,
-   "moved_in": 221.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.5,
-    "all_uses_newcomers": 11.8,
-    "homes_all_residents": 2.72
-   }
-  },
-  {
-   "x": 143,
-   "y": 135,
-   "footprint_m2": 2489,
-   "storeys_today": 2.9,
-   "moved_in": 186.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.98,
-    "all_uses_newcomers": 7.83,
-    "homes_all_residents": 0.96
-   }
-  },
-  {
-   "x": 144,
-   "y": 135,
-   "footprint_m2": 3733,
-   "storeys_today": 3.2,
-   "moved_in": 220.3,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.35,
-    "all_uses_newcomers": 6.17,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 13,
-   "y": 136,
-   "footprint_m2": 819,
-   "storeys_today": 1.0,
-   "moved_in": 25.4,
-   "residents_after": 33.3,
-   "added_storeys": {
-    "homes_newcomers": 1.24,
-    "all_uses_newcomers": 3.25,
-    "homes_all_residents": 0.62
-   }
-  },
-  {
    "x": 38,
    "y": 136,
    "footprint_m2": 3931,
    "storeys_today": 2.75,
-   "moved_in": 34.4,
-   "residents_after": 37.6,
+   "moved_in": 88.2,
+   "residents_after": 91.5,
    "added_storeys": {
-    "homes_newcomers": 0.35,
-    "all_uses_newcomers": 0.91,
+    "homes_newcomers": 0.9,
+    "all_uses_newcomers": 2.35,
     "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 51,
+   "y": 136,
+   "footprint_m2": 2009,
+   "storeys_today": 4.22,
+   "moved_in": 136.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.7,
+    "all_uses_newcomers": 7.08,
+    "homes_all_residents": 0.56
+   }
+  },
+  {
+   "x": 55,
+   "y": 136,
+   "footprint_m2": 1119,
+   "storeys_today": 1.0,
+   "moved_in": 239.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 8.53,
+    "all_uses_newcomers": 22.36,
+    "homes_all_residents": 7.57
    }
   },
   {
@@ -21573,12 +24173,12 @@
    "y": 136,
    "footprint_m2": 1240,
    "storeys_today": 3.66,
-   "moved_in": 37.9,
-   "residents_after": 101.6,
+   "moved_in": 176.8,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 1.22,
-    "all_uses_newcomers": 3.2,
-    "homes_all_residents": 0.0
+    "homes_newcomers": 5.69,
+    "all_uses_newcomers": 14.91,
+    "homes_all_residents": 4.08
    }
   },
   {
@@ -21673,58 +24273,6 @@
    }
   },
   {
-   "x": 115,
-   "y": 136,
-   "footprint_m2": 1750,
-   "storeys_today": 3.13,
-   "moved_in": 194.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.44,
-    "all_uses_newcomers": 11.66,
-    "homes_all_residents": 2.35
-   }
-  },
-  {
-   "x": 121,
-   "y": 136,
-   "footprint_m2": 4511,
-   "storeys_today": 4.74,
-   "moved_in": 141.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.25,
-    "all_uses_newcomers": 3.28,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 144,
-   "y": 136,
-   "footprint_m2": 2565,
-   "storeys_today": 1.77,
-   "moved_in": 220.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.43,
-    "all_uses_newcomers": 8.99,
-    "homes_all_residents": 1.97
-   }
-  },
-  {
-   "x": 26,
-   "y": 137,
-   "footprint_m2": 591,
-   "storeys_today": 1.32,
-   "moved_in": 46.7,
-   "residents_after": 54.5,
-   "added_storeys": {
-    "homes_newcomers": 3.16,
-    "all_uses_newcomers": 8.28,
-    "homes_all_residents": 2.36
-   }
-  },
-  {
    "x": 38,
    "y": 137,
    "footprint_m2": 1283,
@@ -21735,6 +24283,58 @@
     "homes_newcomers": 6.41,
     "all_uses_newcomers": 16.81,
     "homes_all_residents": 5.25
+   }
+  },
+  {
+   "x": 39,
+   "y": 137,
+   "footprint_m2": 2832,
+   "storeys_today": 2.3,
+   "moved_in": 9.2,
+   "residents_after": 15.6,
+   "added_storeys": {
+    "homes_newcomers": 0.13,
+    "all_uses_newcomers": 0.34,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 49,
+   "y": 137,
+   "footprint_m2": 2494,
+   "storeys_today": 5.9,
+   "moved_in": 5.6,
+   "residents_after": 215.5,
+   "added_storeys": {
+    "homes_newcomers": 0.09,
+    "all_uses_newcomers": 0.23,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 50,
+   "y": 137,
+   "footprint_m2": 2318,
+   "storeys_today": 5.03,
+   "moved_in": 113.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.96,
+    "all_uses_newcomers": 5.13,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 51,
+   "y": 137,
+   "footprint_m2": 2318,
+   "storeys_today": 4.11,
+   "moved_in": 113.7,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.96,
+    "all_uses_newcomers": 5.13,
+    "homes_all_residents": 0.03
    }
   },
   {
@@ -21855,133 +24455,55 @@
    }
   },
   {
-   "x": 115,
-   "y": 137,
-   "footprint_m2": 1500,
-   "storeys_today": 4.42,
-   "moved_in": 172.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.59,
-    "all_uses_newcomers": 12.03,
-    "homes_all_residents": 1.98
-   }
-  },
-  {
-   "x": 119,
-   "y": 137,
-   "footprint_m2": 3620,
-   "storeys_today": 4.47,
-   "moved_in": 127.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.41,
-    "all_uses_newcomers": 3.7,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 120,
-   "y": 137,
-   "footprint_m2": 3620,
-   "storeys_today": 4.94,
-   "moved_in": 127.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.41,
-    "all_uses_newcomers": 3.7,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 121,
-   "y": 137,
-   "footprint_m2": 4976,
-   "storeys_today": 5.1,
-   "moved_in": 148.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.19,
-    "all_uses_newcomers": 3.13,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 122,
-   "y": 137,
-   "footprint_m2": 4773,
-   "storeys_today": 4.63,
-   "moved_in": 119.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.0,
-    "all_uses_newcomers": 2.61,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 123,
-   "y": 137,
-   "footprint_m2": 4287,
-   "storeys_today": 4.21,
-   "moved_in": 131.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.22,
-    "all_uses_newcomers": 3.2,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 124,
-   "y": 137,
-   "footprint_m2": 4287,
-   "storeys_today": 3.79,
-   "moved_in": 131.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.22,
-    "all_uses_newcomers": 3.2,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 144,
-   "y": 137,
-   "footprint_m2": 2063,
-   "storeys_today": 1.11,
-   "moved_in": 224.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.34,
-    "all_uses_newcomers": 11.39,
-    "homes_all_residents": 3.54
-   }
-  },
-  {
-   "x": 26,
-   "y": 138,
-   "footprint_m2": 3369,
-   "storeys_today": 1.57,
-   "moved_in": 6.3,
-   "residents_after": 71.7,
-   "added_storeys": {
-    "homes_newcomers": 0.07,
-    "all_uses_newcomers": 0.2,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
    "x": 39,
    "y": 138,
    "footprint_m2": 1553,
    "storeys_today": 2.04,
-   "moved_in": 164.1,
-   "residents_after": 203.1,
+   "moved_in": 201.5,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 4.22,
-    "all_uses_newcomers": 11.06,
-    "homes_all_residents": 3.18
+    "homes_newcomers": 5.18,
+    "all_uses_newcomers": 13.58,
+    "homes_all_residents": 4.14
+   }
+  },
+  {
+   "x": 48,
+   "y": 138,
+   "footprint_m2": 2744,
+   "storeys_today": 4.78,
+   "moved_in": 15.2,
+   "residents_after": 159.4,
+   "added_storeys": {
+    "homes_newcomers": 0.22,
+    "all_uses_newcomers": 0.58,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 49,
+   "y": 138,
+   "footprint_m2": 2173,
+   "storeys_today": 5.31,
+   "moved_in": 88.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.63,
+    "all_uses_newcomers": 4.27,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 50,
+   "y": 138,
+   "footprint_m2": 2077,
+   "storeys_today": 4.56,
+   "moved_in": 127.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 2.44,
+    "all_uses_newcomers": 6.4,
+    "homes_all_residents": 0.06
    }
   },
   {
@@ -21989,12 +24511,12 @@
    "y": 138,
    "footprint_m2": 1548,
    "storeys_today": 1.69,
-   "moved_in": 70.2,
-   "residents_after": 100.6,
+   "moved_in": 210.1,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 1.81,
-    "all_uses_newcomers": 4.75,
-    "homes_all_residents": 0.9
+    "homes_newcomers": 5.41,
+    "all_uses_newcomers": 14.2,
+    "homes_all_residents": 4.51
    }
   },
   {
@@ -22102,133 +24624,42 @@
    }
   },
   {
-   "x": 115,
-   "y": 138,
-   "footprint_m2": 3068,
-   "storeys_today": 4.52,
-   "moved_in": 184.4,
-   "residents_after": 240.5,
+   "x": 47,
+   "y": 139,
+   "footprint_m2": 296,
+   "storeys_today": 3.06,
+   "moved_in": 128.0,
+   "residents_after": 138.6,
    "added_storeys": {
-    "homes_newcomers": 2.4,
-    "all_uses_newcomers": 6.29,
-    "homes_all_residents": 0.0
+    "homes_newcomers": 17.26,
+    "all_uses_newcomers": 45.26,
+    "homes_all_residents": 15.63
    }
   },
   {
-   "x": 116,
-   "y": 138,
-   "footprint_m2": 4993,
-   "storeys_today": 4.64,
-   "moved_in": 221.1,
+   "x": 49,
+   "y": 139,
+   "footprint_m2": 232,
+   "storeys_today": 3.32,
+   "moved_in": 231.0,
    "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 1.77,
-    "all_uses_newcomers": 4.63,
-    "homes_all_residents": 0.0
+    "homes_newcomers": 39.65,
+    "all_uses_newcomers": 103.99,
+    "homes_all_residents": 37.96
    }
   },
   {
-   "x": 117,
-   "y": 138,
-   "footprint_m2": 5167,
-   "storeys_today": 4.37,
-   "moved_in": 199.5,
+   "x": 50,
+   "y": 139,
+   "footprint_m2": 1510,
+   "storeys_today": 2.65,
+   "moved_in": 192.9,
    "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 1.54,
-    "all_uses_newcomers": 4.04,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 118,
-   "y": 138,
-   "footprint_m2": 2603,
-   "storeys_today": 4.23,
-   "moved_in": 197.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.02,
-    "all_uses_newcomers": 7.92,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 119,
-   "y": 138,
-   "footprint_m2": 4786,
-   "storeys_today": 4.28,
-   "moved_in": 204.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.71,
-    "all_uses_newcomers": 4.47,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 120,
-   "y": 138,
-   "footprint_m2": 4786,
-   "storeys_today": 4.56,
-   "moved_in": 204.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.71,
-    "all_uses_newcomers": 4.47,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 121,
-   "y": 138,
-   "footprint_m2": 2669,
-   "storeys_today": 4.65,
-   "moved_in": 184.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.76,
-    "all_uses_newcomers": 7.24,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 122,
-   "y": 138,
-   "footprint_m2": 3009,
-   "storeys_today": 4.23,
-   "moved_in": 128.3,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.7,
-    "all_uses_newcomers": 4.46,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 123,
-   "y": 138,
-   "footprint_m2": 5497,
-   "storeys_today": 3.88,
-   "moved_in": 199.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.45,
-    "all_uses_newcomers": 3.8,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 144,
-   "y": 138,
-   "footprint_m2": 2293,
-   "storeys_today": 1.19,
-   "moved_in": 222.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.87,
-    "all_uses_newcomers": 10.15,
-    "homes_all_residents": 2.99
+    "homes_newcomers": 5.1,
+    "all_uses_newcomers": 13.37,
+    "homes_all_residents": 3.7
    }
   },
   {
@@ -22375,185 +24806,81 @@
    }
   },
   {
-   "x": 113,
-   "y": 139,
-   "footprint_m2": 2342,
-   "storeys_today": 3.64,
-   "moved_in": 172.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.94,
-    "all_uses_newcomers": 7.7,
-    "homes_all_residents": 0.46
-   }
-  },
-  {
-   "x": 114,
-   "y": 139,
-   "footprint_m2": 3090,
-   "storeys_today": 3.64,
-   "moved_in": 195.7,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.53,
-    "all_uses_newcomers": 6.63,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 115,
-   "y": 139,
-   "footprint_m2": 3090,
-   "storeys_today": 3.65,
-   "moved_in": 195.7,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.53,
-    "all_uses_newcomers": 6.63,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 116,
-   "y": 139,
-   "footprint_m2": 3358,
-   "storeys_today": 3.67,
-   "moved_in": 175.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.08,
-    "all_uses_newcomers": 5.46,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 117,
-   "y": 139,
-   "footprint_m2": 4025,
-   "storeys_today": 3.68,
-   "moved_in": 187.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.86,
-    "all_uses_newcomers": 4.87,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 118,
-   "y": 139,
-   "footprint_m2": 5493,
-   "storeys_today": 3.46,
-   "moved_in": 218.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.58,
-    "all_uses_newcomers": 4.16,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 119,
-   "y": 139,
-   "footprint_m2": 7428,
-   "storeys_today": 3.24,
-   "moved_in": 240.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.29,
-    "all_uses_newcomers": 3.39,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 120,
-   "y": 139,
-   "footprint_m2": 7428,
-   "storeys_today": 2.52,
-   "moved_in": 240.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.29,
-    "all_uses_newcomers": 3.39,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 121,
-   "y": 139,
-   "footprint_m2": 7206,
-   "storeys_today": 2.22,
-   "moved_in": 240.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.33,
-    "all_uses_newcomers": 3.49,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 122,
-   "y": 139,
-   "footprint_m2": 5536,
-   "storeys_today": 1.86,
-   "moved_in": 224.3,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.62,
-    "all_uses_newcomers": 4.24,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 123,
-   "y": 139,
-   "footprint_m2": 3018,
-   "storeys_today": 1.82,
-   "moved_in": 217.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.87,
-    "all_uses_newcomers": 7.52,
-    "homes_all_residents": 1.36
-   }
-  },
-  {
-   "x": 143,
-   "y": 139,
-   "footprint_m2": 4014,
-   "storeys_today": 2.0,
-   "moved_in": 214.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.13,
-    "all_uses_newcomers": 5.59,
-    "homes_all_residents": 0.39
-   }
-  },
-  {
-   "x": 144,
-   "y": 139,
-   "footprint_m2": 3328,
-   "storeys_today": 2.22,
-   "moved_in": 224.3,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.69,
-    "all_uses_newcomers": 7.05,
-    "homes_all_residents": 0.67
-   }
-  },
-  {
    "x": 40,
    "y": 140,
    "footprint_m2": 64,
    "storeys_today": 1.0,
-   "moved_in": 7.1,
-   "residents_after": 8.1,
+   "moved_in": 131.8,
+   "residents_after": 132.8,
    "added_storeys": {
-    "homes_newcomers": 4.42,
-    "all_uses_newcomers": 11.6,
-    "homes_all_residents": 4.03
+    "homes_newcomers": 82.05,
+    "all_uses_newcomers": 215.19,
+    "homes_all_residents": 81.65
+   }
+  },
+  {
+   "x": 45,
+   "y": 140,
+   "footprint_m2": 1775,
+   "storeys_today": 2.43,
+   "moved_in": 45.6,
+   "residents_after": 55.0,
+   "added_storeys": {
+    "homes_newcomers": 1.02,
+    "all_uses_newcomers": 2.69,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 46,
+   "y": 140,
+   "footprint_m2": 1463,
+   "storeys_today": 3.24,
+   "moved_in": 186.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 5.09,
+    "all_uses_newcomers": 13.34,
+    "homes_all_residents": 3.31
+   }
+  },
+  {
+   "x": 47,
+   "y": 140,
+   "footprint_m2": 1463,
+   "storeys_today": 3.79,
+   "moved_in": 186.6,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 5.09,
+    "all_uses_newcomers": 13.34,
+    "homes_all_residents": 2.77
+   }
+  },
+  {
+   "x": 49,
+   "y": 140,
+   "footprint_m2": 1138,
+   "storeys_today": 4.88,
+   "moved_in": 195.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 6.84,
+    "all_uses_newcomers": 17.95,
+    "homes_all_residents": 3.55
+   }
+  },
+  {
+   "x": 50,
+   "y": 140,
+   "footprint_m2": 1604,
+   "storeys_today": 4.1,
+   "moved_in": 188.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 4.68,
+    "all_uses_newcomers": 12.26,
+    "homes_all_residents": 1.88
    }
   },
   {
@@ -22570,223 +24897,93 @@
    }
   },
   {
-   "x": 111,
-   "y": 140,
-   "footprint_m2": 3242,
-   "storeys_today": 4.21,
-   "moved_in": 214.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.64,
-    "all_uses_newcomers": 6.91,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 113,
-   "y": 140,
-   "footprint_m2": 2323,
-   "storeys_today": 3.88,
-   "moved_in": 205.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.52,
-    "all_uses_newcomers": 9.24,
-    "homes_all_residents": 0.25
-   }
-  },
-  {
-   "x": 114,
-   "y": 140,
-   "footprint_m2": 3064,
-   "storeys_today": 3.48,
-   "moved_in": 177.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.3,
-    "all_uses_newcomers": 6.04,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 115,
-   "y": 140,
-   "footprint_m2": 3064,
-   "storeys_today": 3.28,
-   "moved_in": 177.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.3,
-    "all_uses_newcomers": 6.04,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 117,
-   "y": 140,
-   "footprint_m2": 3946,
-   "storeys_today": 2.98,
-   "moved_in": 198.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.01,
-    "all_uses_newcomers": 5.27,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 118,
-   "y": 140,
-   "footprint_m2": 6859,
-   "storeys_today": 2.64,
-   "moved_in": 239.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.39,
-    "all_uses_newcomers": 3.65,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 119,
-   "y": 140,
-   "footprint_m2": 7385,
-   "storeys_today": 2.32,
-   "moved_in": 240.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.3,
-    "all_uses_newcomers": 3.41,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 120,
-   "y": 140,
-   "footprint_m2": 7385,
-   "storeys_today": 1.39,
-   "moved_in": 240.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.3,
-    "all_uses_newcomers": 3.41,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 121,
-   "y": 140,
-   "footprint_m2": 7353,
-   "storeys_today": 1.01,
-   "moved_in": 240.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.3,
-    "all_uses_newcomers": 3.42,
-    "homes_all_residents": 0.29
-   }
-  },
-  {
-   "x": 122,
-   "y": 140,
-   "footprint_m2": 6972,
-   "storeys_today": 1.0,
-   "moved_in": 240.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.37,
-    "all_uses_newcomers": 3.6,
-    "homes_all_residents": 0.38
-   }
-  },
-  {
-   "x": 123,
-   "y": 140,
-   "footprint_m2": 3447,
-   "storeys_today": 1.0,
-   "moved_in": 222.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.57,
-    "all_uses_newcomers": 6.75,
-    "homes_all_residents": 1.78
-   }
-  },
-  {
-   "x": 124,
-   "y": 140,
-   "footprint_m2": 3447,
-   "storeys_today": 1.0,
-   "moved_in": 222.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.57,
-    "all_uses_newcomers": 6.75,
-    "homes_all_residents": 1.78
-   }
-  },
-  {
-   "x": 125,
-   "y": 140,
-   "footprint_m2": 3614,
-   "storeys_today": 1.0,
-   "moved_in": 216.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.39,
-    "all_uses_newcomers": 6.26,
-    "homes_all_residents": 1.65
-   }
-  },
-  {
-   "x": 143,
-   "y": 140,
-   "footprint_m2": 3895,
-   "storeys_today": 1.95,
-   "moved_in": 218.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.24,
-    "all_uses_newcomers": 5.88,
-    "homes_all_residents": 0.51
-   }
-  },
-  {
-   "x": 144,
-   "y": 140,
-   "footprint_m2": 5783,
-   "storeys_today": 2.16,
-   "moved_in": 238.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.64,
-    "all_uses_newcomers": 4.31,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 10,
-   "y": 141,
-   "footprint_m2": 3719,
-   "storeys_today": 1.63,
-   "moved_in": 78.2,
-   "residents_after": 140.2,
-   "added_storeys": {
-    "homes_newcomers": 0.84,
-    "all_uses_newcomers": 2.2,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
    "x": 44,
    "y": 141,
    "footprint_m2": 812,
    "storeys_today": 1.81,
-   "moved_in": 5.7,
-   "residents_after": 18.9,
+   "moved_in": 227.3,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.28,
-    "all_uses_newcomers": 0.74,
+    "homes_newcomers": 11.17,
+    "all_uses_newcomers": 29.3,
+    "homes_all_residents": 10.01
+   }
+  },
+  {
+   "x": 45,
+   "y": 141,
+   "footprint_m2": 4360,
+   "storeys_today": 2.99,
+   "moved_in": 191.2,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.75,
+    "all_uses_newcomers": 4.59,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 46,
+   "y": 141,
+   "footprint_m2": 4048,
+   "storeys_today": 4.49,
+   "moved_in": 153.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.51,
+    "all_uses_newcomers": 3.96,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 47,
+   "y": 141,
+   "footprint_m2": 4048,
+   "storeys_today": 5.74,
+   "moved_in": 153.1,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.51,
+    "all_uses_newcomers": 3.96,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 49,
+   "y": 141,
+   "footprint_m2": 1973,
+   "storeys_today": 9.36,
+   "moved_in": 56.0,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.13,
+    "all_uses_newcomers": 2.97,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 50,
+   "y": 141,
+   "footprint_m2": 2394,
+   "storeys_today": 8.28,
+   "moved_in": 63.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.06,
+    "all_uses_newcomers": 2.78,
+    "homes_all_residents": 0.0
+   }
+  },
+  {
+   "x": 51,
+   "y": 141,
+   "footprint_m2": 2394,
+   "storeys_today": 6.68,
+   "moved_in": 63.5,
+   "residents_after": 240.5,
+   "added_storeys": {
+    "homes_newcomers": 1.06,
+    "all_uses_newcomers": 2.78,
     "homes_all_residents": 0.0
    }
   },
@@ -22795,12 +24992,12 @@
    "y": 141,
    "footprint_m2": 1101,
    "storeys_today": 3.43,
-   "moved_in": 5.2,
-   "residents_after": 41.5,
+   "moved_in": 204.2,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.19,
-    "all_uses_newcomers": 0.49,
-    "homes_all_residents": 0.0
+    "homes_newcomers": 7.4,
+    "all_uses_newcomers": 19.4,
+    "homes_all_residents": 5.28
    }
   },
   {
@@ -22830,172 +25027,16 @@
    }
   },
   {
-   "x": 112,
-   "y": 141,
-   "footprint_m2": 2280,
-   "storeys_today": 3.91,
-   "moved_in": 222.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.9,
-    "all_uses_newcomers": 10.23,
-    "homes_all_residents": 0.3
-   }
-  },
-  {
-   "x": 113,
-   "y": 141,
-   "footprint_m2": 2839,
-   "storeys_today": 3.77,
-   "moved_in": 191.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.7,
-    "all_uses_newcomers": 7.07,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 114,
-   "y": 141,
-   "footprint_m2": 1401,
-   "storeys_today": 3.5,
-   "moved_in": 202.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 5.77,
-    "all_uses_newcomers": 15.13,
-    "homes_all_residents": 3.34
-   }
-  },
-  {
-   "x": 119,
-   "y": 141,
-   "footprint_m2": 6378,
-   "storeys_today": 1.64,
-   "moved_in": 233.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.46,
-    "all_uses_newcomers": 3.83,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 120,
-   "y": 141,
-   "footprint_m2": 6378,
-   "storeys_today": 1.24,
-   "moved_in": 233.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.46,
-    "all_uses_newcomers": 3.83,
-    "homes_all_residents": 0.27
-   }
-  },
-  {
-   "x": 121,
-   "y": 141,
-   "footprint_m2": 7328,
-   "storeys_today": 1.1,
-   "moved_in": 240.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.31,
-    "all_uses_newcomers": 3.43,
-    "homes_all_residents": 0.21
-   }
-  },
-  {
-   "x": 122,
-   "y": 141,
-   "footprint_m2": 5655,
-   "storeys_today": 1.0,
-   "moved_in": 235.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.66,
-    "all_uses_newcomers": 4.35,
-    "homes_all_residents": 0.7
-   }
-  },
-  {
-   "x": 123,
-   "y": 141,
-   "footprint_m2": 3360,
-   "storeys_today": 1.02,
-   "moved_in": 222.7,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.64,
-    "all_uses_newcomers": 6.93,
-    "homes_all_residents": 1.83
-   }
-  },
-  {
-   "x": 124,
-   "y": 141,
-   "footprint_m2": 3360,
-   "storeys_today": 1.07,
-   "moved_in": 222.7,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.64,
-    "all_uses_newcomers": 6.93,
-    "homes_all_residents": 1.79
-   }
-  },
-  {
-   "x": 125,
-   "y": 141,
-   "footprint_m2": 3264,
-   "storeys_today": 1.02,
-   "moved_in": 215.7,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.64,
-    "all_uses_newcomers": 6.91,
-    "homes_all_residents": 1.92
-   }
-  },
-  {
-   "x": 143,
-   "y": 141,
-   "footprint_m2": 1636,
-   "storeys_today": 1.1,
-   "moved_in": 217.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 5.3,
-    "all_uses_newcomers": 13.89,
-    "homes_all_residents": 4.76
-   }
-  },
-  {
-   "x": 144,
-   "y": 141,
-   "footprint_m2": 5565,
-   "storeys_today": 1.16,
-   "moved_in": 240.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.72,
-    "all_uses_newcomers": 4.52,
-    "homes_all_residents": 0.57
-   }
-  },
-  {
    "x": 45,
    "y": 142,
    "footprint_m2": 2668,
    "storeys_today": 3.08,
-   "moved_in": 3.8,
-   "residents_after": 28.0,
+   "moved_in": 216.3,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.06,
-    "all_uses_newcomers": 0.15,
-    "homes_all_residents": 0.0
+    "homes_newcomers": 3.23,
+    "all_uses_newcomers": 8.48,
+    "homes_all_residents": 0.51
    }
   },
   {
@@ -23003,11 +25044,11 @@
    "y": 142,
    "footprint_m2": 4862,
    "storeys_today": 4.69,
-   "moved_in": 5.0,
-   "residents_after": 69.9,
+   "moved_in": 175.7,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.04,
-    "all_uses_newcomers": 0.11,
+    "homes_newcomers": 1.44,
+    "all_uses_newcomers": 3.78,
     "homes_all_residents": 0.0
    }
   },
@@ -23016,11 +25057,11 @@
    "y": 142,
    "footprint_m2": 4862,
    "storeys_today": 6.05,
-   "moved_in": 5.0,
-   "residents_after": 69.9,
+   "moved_in": 175.7,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.04,
-    "all_uses_newcomers": 0.11,
+    "homes_newcomers": 1.44,
+    "all_uses_newcomers": 3.78,
     "homes_all_residents": 0.0
    }
   },
@@ -23029,11 +25070,11 @@
    "y": 142,
    "footprint_m2": 2572,
    "storeys_today": 8.73,
-   "moved_in": 22.9,
-   "residents_after": 230.4,
+   "moved_in": 33.0,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.35,
-    "all_uses_newcomers": 0.93,
+    "homes_newcomers": 0.51,
+    "all_uses_newcomers": 1.34,
     "homes_all_residents": 0.0
    }
   },
@@ -23042,168 +25083,12 @@
    "y": 142,
    "footprint_m2": 692,
    "storeys_today": 3.69,
-   "moved_in": 149.9,
-   "residents_after": 181.8,
-   "added_storeys": {
-    "homes_newcomers": 8.64,
-    "all_uses_newcomers": 22.66,
-    "homes_all_residents": 6.8
-   }
-  },
-  {
-   "x": 110,
-   "y": 142,
-   "footprint_m2": 1261,
-   "storeys_today": 3.31,
-   "moved_in": 215.0,
+   "moved_in": 208.5,
    "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 6.8,
-    "all_uses_newcomers": 17.83,
-    "homes_all_residents": 4.3
-   }
-  },
-  {
-   "x": 111,
-   "y": 142,
-   "footprint_m2": 1261,
-   "storeys_today": 3.79,
-   "moved_in": 215.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 6.8,
-    "all_uses_newcomers": 17.83,
-    "homes_all_residents": 3.81
-   }
-  },
-  {
-   "x": 112,
-   "y": 142,
-   "footprint_m2": 5011,
-   "storeys_today": 3.85,
-   "moved_in": 185.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.47,
-    "all_uses_newcomers": 3.86,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 113,
-   "y": 142,
-   "footprint_m2": 2733,
-   "storeys_today": 3.74,
-   "moved_in": 183.3,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.68,
-    "all_uses_newcomers": 7.02,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 122,
-   "y": 142,
-   "footprint_m2": 4567,
-   "storeys_today": 1.07,
-   "moved_in": 227.7,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.99,
-    "all_uses_newcomers": 5.22,
-    "homes_all_residents": 1.03
-   }
-  },
-  {
-   "x": 123,
-   "y": 142,
-   "footprint_m2": 3702,
-   "storeys_today": 1.09,
-   "moved_in": 222.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.39,
-    "all_uses_newcomers": 6.27,
-    "homes_all_residents": 1.5
-   }
-  },
-  {
-   "x": 124,
-   "y": 142,
-   "footprint_m2": 3702,
-   "storeys_today": 1.12,
-   "moved_in": 222.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.39,
-    "all_uses_newcomers": 6.27,
-    "homes_all_residents": 1.47
-   }
-  },
-  {
-   "x": 143,
-   "y": 142,
-   "footprint_m2": 1835,
-   "storeys_today": 1.0,
-   "moved_in": 220.7,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.8,
-    "all_uses_newcomers": 12.59,
-    "homes_all_residents": 4.23
-   }
-  },
-  {
-   "x": 144,
-   "y": 142,
-   "footprint_m2": 3450,
-   "storeys_today": 1.0,
-   "moved_in": 232.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.68,
-    "all_uses_newcomers": 7.04,
-    "homes_all_residents": 1.78
-   }
-  },
-  {
-   "x": 31,
-   "y": 143,
-   "footprint_m2": 2722,
-   "storeys_today": 1.06,
-   "moved_in": 12.8,
-   "residents_after": 45.8,
-   "added_storeys": {
-    "homes_newcomers": 0.19,
-    "all_uses_newcomers": 0.49,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 32,
-   "y": 143,
-   "footprint_m2": 2590,
-   "storeys_today": 1.41,
-   "moved_in": 17.8,
-   "residents_after": 62.3,
-   "added_storeys": {
-    "homes_newcomers": 0.27,
-    "all_uses_newcomers": 0.72,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 33,
-   "y": 143,
-   "footprint_m2": 2891,
-   "storeys_today": 1.51,
-   "moved_in": 139.3,
-   "residents_after": 192.4,
-   "added_storeys": {
-    "homes_newcomers": 1.92,
-    "all_uses_newcomers": 5.04,
-    "homes_all_residents": 1.15
+    "homes_newcomers": 12.02,
+    "all_uses_newcomers": 31.53,
+    "homes_all_residents": 10.18
    }
   },
   {
@@ -23224,11 +25109,11 @@
    "y": 143,
    "footprint_m2": 2066,
    "storeys_today": 5.72,
-   "moved_in": 5.7,
-   "residents_after": 192.2,
+   "moved_in": 54.1,
+   "residents_after": 240.5,
    "added_storeys": {
-    "homes_newcomers": 0.11,
-    "all_uses_newcomers": 0.29,
+    "homes_newcomers": 1.04,
+    "all_uses_newcomers": 2.74,
     "homes_all_residents": 0.0
    }
   },
@@ -23256,1085 +25141,6 @@
     "homes_newcomers": 4.24,
     "all_uses_newcomers": 11.13,
     "homes_all_residents": 3.24
-   }
-  },
-  {
-   "x": 110,
-   "y": 143,
-   "footprint_m2": 1513,
-   "storeys_today": 3.7,
-   "moved_in": 183.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.85,
-    "all_uses_newcomers": 12.71,
-    "homes_all_residents": 2.64
-   }
-  },
-  {
-   "x": 111,
-   "y": 143,
-   "footprint_m2": 1513,
-   "storeys_today": 4.46,
-   "moved_in": 183.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.85,
-    "all_uses_newcomers": 12.71,
-    "homes_all_residents": 1.88
-   }
-  },
-  {
-   "x": 112,
-   "y": 143,
-   "footprint_m2": 3384,
-   "storeys_today": 4.42,
-   "moved_in": 192.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.27,
-    "all_uses_newcomers": 5.96,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 113,
-   "y": 143,
-   "footprint_m2": 1551,
-   "storeys_today": 3.82,
-   "moved_in": 170.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.38,
-    "all_uses_newcomers": 11.5,
-    "homes_all_residents": 2.36
-   }
-  },
-  {
-   "x": 143,
-   "y": 143,
-   "footprint_m2": 940,
-   "storeys_today": 1.0,
-   "moved_in": 231.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 9.82,
-    "all_uses_newcomers": 25.77,
-    "homes_all_residents": 9.21
-   }
-  },
-  {
-   "x": 144,
-   "y": 143,
-   "footprint_m2": 2791,
-   "storeys_today": 1.0,
-   "moved_in": 233.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.34,
-    "all_uses_newcomers": 8.75,
-    "homes_all_residents": 2.44
-   }
-  },
-  {
-   "x": 21,
-   "y": 144,
-   "footprint_m2": 468,
-   "storeys_today": 1.0,
-   "moved_in": 4.2,
-   "residents_after": 8.7,
-   "added_storeys": {
-    "homes_newcomers": 0.36,
-    "all_uses_newcomers": 0.94,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 40,
-   "y": 144,
-   "footprint_m2": 100,
-   "storeys_today": 1.31,
-   "moved_in": 6.4,
-   "residents_after": 7.4,
-   "added_storeys": {
-    "homes_newcomers": 2.56,
-    "all_uses_newcomers": 6.72,
-    "homes_all_residents": 1.63
-   }
-  },
-  {
-   "x": 111,
-   "y": 144,
-   "footprint_m2": 1663,
-   "storeys_today": 5.03,
-   "moved_in": 145.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.48,
-    "all_uses_newcomers": 9.13,
-    "homes_all_residents": 0.74
-   }
-  },
-  {
-   "x": 112,
-   "y": 144,
-   "footprint_m2": 2715,
-   "storeys_today": 4.94,
-   "moved_in": 162.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.38,
-    "all_uses_newcomers": 6.25,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 113,
-   "y": 144,
-   "footprint_m2": 2994,
-   "storeys_today": 4.06,
-   "moved_in": 150.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.0,
-    "all_uses_newcomers": 5.26,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 143,
-   "y": 144,
-   "footprint_m2": 677,
-   "storeys_today": 1.0,
-   "moved_in": 234.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 13.78,
-    "all_uses_newcomers": 36.15,
-    "homes_all_residents": 13.17
-   }
-  },
-  {
-   "x": 144,
-   "y": 144,
-   "footprint_m2": 2458,
-   "storeys_today": 1.0,
-   "moved_in": 237.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.86,
-    "all_uses_newcomers": 10.13,
-    "homes_all_residents": 2.9
-   }
-  },
-  {
-   "x": 20,
-   "y": 145,
-   "footprint_m2": 1359,
-   "storeys_today": 1.0,
-   "moved_in": 3.8,
-   "residents_after": 18.8,
-   "added_storeys": {
-    "homes_newcomers": 0.11,
-    "all_uses_newcomers": 0.3,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 43,
-   "y": 145,
-   "footprint_m2": 2275,
-   "storeys_today": 2.25,
-   "moved_in": 0.1,
-   "residents_after": 53.4,
-   "added_storeys": {
-    "homes_newcomers": 0.0,
-    "all_uses_newcomers": 0.0,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 46,
-   "y": 145,
-   "footprint_m2": 626,
-   "storeys_today": 1.98,
-   "moved_in": 13.5,
-   "residents_after": 26.9,
-   "added_storeys": {
-    "homes_newcomers": 0.86,
-    "all_uses_newcomers": 2.26,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 143,
-   "y": 145,
-   "footprint_m2": 448,
-   "storeys_today": 1.0,
-   "moved_in": 236.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 21.04,
-    "all_uses_newcomers": 55.17,
-    "homes_all_residents": 20.42
-   }
-  },
-  {
-   "x": 144,
-   "y": 145,
-   "footprint_m2": 2358,
-   "storeys_today": 1.0,
-   "moved_in": 237.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.01,
-    "all_uses_newcomers": 10.52,
-    "homes_all_residents": 3.07
-   }
-  },
-  {
-   "x": 48,
-   "y": 146,
-   "footprint_m2": 2167,
-   "storeys_today": 2.72,
-   "moved_in": 5.4,
-   "residents_after": 65.0,
-   "added_storeys": {
-    "homes_newcomers": 0.1,
-    "all_uses_newcomers": 0.26,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 49,
-   "y": 146,
-   "footprint_m2": 1128,
-   "storeys_today": 2.03,
-   "moved_in": 98.1,
-   "residents_after": 114.3,
-   "added_storeys": {
-    "homes_newcomers": 3.47,
-    "all_uses_newcomers": 9.1,
-    "homes_all_residents": 2.01
-   }
-  },
-  {
-   "x": 52,
-   "y": 146,
-   "footprint_m2": 1260,
-   "storeys_today": 2.47,
-   "moved_in": 234.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 7.41,
-    "all_uses_newcomers": 19.45,
-    "homes_all_residents": 5.15
-   }
-  },
-  {
-   "x": 53,
-   "y": 146,
-   "footprint_m2": 782,
-   "storeys_today": 2.72,
-   "moved_in": 232.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 11.83,
-    "all_uses_newcomers": 31.03,
-    "homes_all_residents": 9.54
-   }
-  },
-  {
-   "x": 54,
-   "y": 146,
-   "footprint_m2": 236,
-   "storeys_today": 2.35,
-   "moved_in": 234.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 39.72,
-    "all_uses_newcomers": 104.19,
-    "homes_all_residents": 38.39
-   }
-  },
-  {
-   "x": 48,
-   "y": 147,
-   "footprint_m2": 3395,
-   "storeys_today": 3.91,
-   "moved_in": 54.9,
-   "residents_after": 216.8,
-   "added_storeys": {
-    "homes_newcomers": 0.65,
-    "all_uses_newcomers": 1.69,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 49,
-   "y": 147,
-   "footprint_m2": 1760,
-   "storeys_today": 3.01,
-   "moved_in": 186.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.21,
-    "all_uses_newcomers": 11.05,
-    "homes_all_residents": 2.44
-   }
-  },
-  {
-   "x": 50,
-   "y": 147,
-   "footprint_m2": 1469,
-   "storeys_today": 2.43,
-   "moved_in": 233.1,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 6.33,
-    "all_uses_newcomers": 16.6,
-    "homes_all_residents": 4.1
-   }
-  },
-  {
-   "x": 53,
-   "y": 147,
-   "footprint_m2": 5403,
-   "storeys_today": 3.68,
-   "moved_in": 222.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.64,
-    "all_uses_newcomers": 4.31,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 54,
-   "y": 147,
-   "footprint_m2": 4896,
-   "storeys_today": 3.16,
-   "moved_in": 228.0,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 1.86,
-    "all_uses_newcomers": 4.87,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 57,
-   "y": 147,
-   "footprint_m2": 2313,
-   "storeys_today": 1.68,
-   "moved_in": 219.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 3.79,
-    "all_uses_newcomers": 9.94,
-    "homes_all_residents": 2.47
-   }
-  },
-  {
-   "x": 47,
-   "y": 148,
-   "footprint_m2": 1837,
-   "storeys_today": 5.2,
-   "moved_in": 115.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.52,
-    "all_uses_newcomers": 6.6,
-    "homes_all_residents": 0.02
-   }
-  },
-  {
-   "x": 50,
-   "y": 148,
-   "footprint_m2": 2097,
-   "storeys_today": 2.33,
-   "moved_in": 235.5,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.48,
-    "all_uses_newcomers": 11.75,
-    "homes_all_residents": 2.24
-   }
-  },
-  {
-   "x": 54,
-   "y": 148,
-   "footprint_m2": 2638,
-   "storeys_today": 3.28,
-   "moved_in": 190.9,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 2.89,
-    "all_uses_newcomers": 7.57,
-    "homes_all_residents": 0.36
-   }
-  },
-  {
-   "x": 62,
-   "y": 148,
-   "footprint_m2": 1769,
-   "storeys_today": 1.8,
-   "moved_in": 216.2,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 4.88,
-    "all_uses_newcomers": 12.79,
-    "homes_all_residents": 3.62
-   }
-  },
-  {
-   "x": 36,
-   "y": 149,
-   "footprint_m2": 93,
-   "storeys_today": 2.3,
-   "moved_in": 9.3,
-   "residents_after": 12.1,
-   "added_storeys": {
-    "homes_newcomers": 3.98,
-    "all_uses_newcomers": 10.44,
-    "homes_all_residents": 2.85
-   }
-  },
-  {
-   "x": 47,
-   "y": 149,
-   "footprint_m2": 3024,
-   "storeys_today": 4.49,
-   "moved_in": 52.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 0.69,
-    "all_uses_newcomers": 1.81,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 53,
-   "y": 149,
-   "footprint_m2": 792,
-   "storeys_today": 2.91,
-   "moved_in": 228.8,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 11.52,
-    "all_uses_newcomers": 30.2,
-    "homes_all_residents": 9.2
-   }
-  },
-  {
-   "x": 56,
-   "y": 149,
-   "footprint_m2": 1731,
-   "storeys_today": 2.5,
-   "moved_in": 229.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 5.29,
-    "all_uses_newcomers": 13.86,
-    "homes_all_residents": 3.04
-   }
-  },
-  {
-   "x": 57,
-   "y": 149,
-   "footprint_m2": 1030,
-   "storeys_today": 2.26,
-   "moved_in": 227.4,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 8.81,
-    "all_uses_newcomers": 23.11,
-    "homes_all_residents": 7.06
-   }
-  },
-  {
-   "x": 63,
-   "y": 149,
-   "footprint_m2": 1553,
-   "storeys_today": 1.98,
-   "moved_in": 211.6,
-   "residents_after": 240.5,
-   "added_storeys": {
-    "homes_newcomers": 5.44,
-    "all_uses_newcomers": 14.26,
-    "homes_all_residents": 4.2
-   }
-  },
-  {
-   "x": 47,
-   "y": 150,
-   "footprint_m2": 2702,
-   "storeys_today": 3.53,
-   "moved_in": 73.1,
-   "residents_after": 217.8,
-   "added_storeys": {
-    "homes_newcomers": 1.08,
-    "all_uses_newcomers": 2.83,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 55,
-   "y": 150,
-   "footprint_m2": 73,
-   "storeys_today": 2.55,
-   "moved_in": 238.2,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 130.88,
-    "all_uses_newcomers": 343.26,
-    "homes_all_residents": 129.61
-   }
-  },
-  {
-   "x": 56,
-   "y": 150,
-   "footprint_m2": 3575,
-   "storeys_today": 2.67,
-   "moved_in": 202.4,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 2.26,
-    "all_uses_newcomers": 5.92,
-    "homes_all_residents": 0.01
-   }
-  },
-  {
-   "x": 57,
-   "y": 150,
-   "footprint_m2": 2442,
-   "storeys_today": 2.8,
-   "moved_in": 207.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 3.39,
-    "all_uses_newcomers": 8.89,
-    "homes_all_residents": 1.13
-   }
-  },
-  {
-   "x": 58,
-   "y": 150,
-   "footprint_m2": 1678,
-   "storeys_today": 2.79,
-   "moved_in": 211.2,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 5.02,
-    "all_uses_newcomers": 13.16,
-    "homes_all_residents": 2.93
-   }
-  },
-  {
-   "x": 61,
-   "y": 150,
-   "footprint_m2": 2819,
-   "storeys_today": 2.45,
-   "moved_in": 216.1,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 3.06,
-    "all_uses_newcomers": 8.02,
-    "homes_all_residents": 0.95
-   }
-  },
-  {
-   "x": 62,
-   "y": 150,
-   "footprint_m2": 1875,
-   "storeys_today": 2.3,
-   "moved_in": 212.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 4.52,
-    "all_uses_newcomers": 11.86,
-    "homes_all_residents": 2.82
-   }
-  },
-  {
-   "x": 35,
-   "y": 151,
-   "footprint_m2": 846,
-   "storeys_today": 1.74,
-   "moved_in": 35.7,
-   "residents_after": 56.2,
-   "added_storeys": {
-    "homes_newcomers": 1.68,
-    "all_uses_newcomers": 4.41,
-    "homes_all_residents": 0.91
-   }
-  },
-  {
-   "x": 46,
-   "y": 151,
-   "footprint_m2": 1804,
-   "storeys_today": 2.82,
-   "moved_in": 86.1,
-   "residents_after": 160.3,
-   "added_storeys": {
-    "homes_newcomers": 1.9,
-    "all_uses_newcomers": 5.0,
-    "homes_all_residents": 0.72
-   }
-  },
-  {
-   "x": 56,
-   "y": 151,
-   "footprint_m2": 4913,
-   "storeys_today": 2.92,
-   "moved_in": 226.0,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.84,
-    "all_uses_newcomers": 4.81,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 57,
-   "y": 151,
-   "footprint_m2": 4440,
-   "storeys_today": 3.33,
-   "moved_in": 216.0,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.94,
-    "all_uses_newcomers": 5.09,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 58,
-   "y": 151,
-   "footprint_m2": 3294,
-   "storeys_today": 3.33,
-   "moved_in": 209.1,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 2.53,
-    "all_uses_newcomers": 6.64,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 59,
-   "y": 151,
-   "footprint_m2": 3294,
-   "storeys_today": 3.22,
-   "moved_in": 209.1,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 2.53,
-    "all_uses_newcomers": 6.64,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 60,
-   "y": 151,
-   "footprint_m2": 2996,
-   "storeys_today": 3.11,
-   "moved_in": 209.0,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 2.78,
-    "all_uses_newcomers": 7.3,
-    "homes_all_residents": 0.1
-   }
-  },
-  {
-   "x": 42,
-   "y": 152,
-   "footprint_m2": 819,
-   "storeys_today": 2.72,
-   "moved_in": 3.4,
-   "residents_after": 30.4,
-   "added_storeys": {
-    "homes_newcomers": 0.16,
-    "all_uses_newcomers": 0.43,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 58,
-   "y": 152,
-   "footprint_m2": 3671,
-   "storeys_today": 3.47,
-   "moved_in": 212.1,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 2.3,
-    "all_uses_newcomers": 6.04,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 128,
-   "y": 153,
-   "footprint_m2": 5843,
-   "storeys_today": 4.94,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.64,
-    "all_uses_newcomers": 4.31,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 129,
-   "y": 153,
-   "footprint_m2": 5958,
-   "storeys_today": 5.56,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.61,
-    "all_uses_newcomers": 4.22,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 130,
-   "y": 153,
-   "footprint_m2": 5530,
-   "storeys_today": 5.74,
-   "moved_in": 229.0,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.65,
-    "all_uses_newcomers": 4.33,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 131,
-   "y": 153,
-   "footprint_m2": 3637,
-   "storeys_today": 5.21,
-   "moved_in": 150.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.65,
-    "all_uses_newcomers": 4.33,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 43,
-   "y": 154,
-   "footprint_m2": 1668,
-   "storeys_today": 2.99,
-   "moved_in": 83.3,
-   "residents_after": 141.6,
-   "added_storeys": {
-    "homes_newcomers": 1.99,
-    "all_uses_newcomers": 5.22,
-    "homes_all_residents": 0.39
-   }
-  },
-  {
-   "x": 44,
-   "y": 154,
-   "footprint_m2": 952,
-   "storeys_today": 3.37,
-   "moved_in": 204.2,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 8.56,
-    "all_uses_newcomers": 22.45,
-    "homes_all_residents": 6.72
-   }
-  },
-  {
-   "x": 128,
-   "y": 154,
-   "footprint_m2": 6224,
-   "storeys_today": 2.77,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.54,
-    "all_uses_newcomers": 4.04,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 129,
-   "y": 154,
-   "footprint_m2": 6673,
-   "storeys_today": 3.14,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.44,
-    "all_uses_newcomers": 3.77,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 130,
-   "y": 154,
-   "footprint_m2": 6975,
-   "storeys_today": 3.34,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.38,
-    "all_uses_newcomers": 3.61,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 131,
-   "y": 154,
-   "footprint_m2": 4787,
-   "storeys_today": 3.2,
-   "moved_in": 201.1,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.68,
-    "all_uses_newcomers": 4.39,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 129,
-   "y": 155,
-   "footprint_m2": 6887,
-   "storeys_today": 2.65,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.39,
-    "all_uses_newcomers": 3.65,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 130,
-   "y": 155,
-   "footprint_m2": 6861,
-   "storeys_today": 2.78,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.4,
-    "all_uses_newcomers": 3.67,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 131,
-   "y": 155,
-   "footprint_m2": 3151,
-   "storeys_today": 2.7,
-   "moved_in": 203.2,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 2.57,
-    "all_uses_newcomers": 6.75,
-    "homes_all_residents": 0.35
-   }
-  },
-  {
-   "x": 132,
-   "y": 155,
-   "footprint_m2": 3151,
-   "storeys_today": 2.52,
-   "moved_in": 203.2,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 2.57,
-    "all_uses_newcomers": 6.75,
-    "homes_all_residents": 0.52
-   }
-  },
-  {
-   "x": 133,
-   "y": 155,
-   "footprint_m2": 2282,
-   "storeys_today": 2.16,
-   "moved_in": 184.4,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 3.22,
-    "all_uses_newcomers": 8.46,
-    "homes_all_residents": 2.05
-   }
-  },
-  {
-   "x": 130,
-   "y": 156,
-   "footprint_m2": 6843,
-   "storeys_today": 2.03,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.4,
-    "all_uses_newcomers": 3.68,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 131,
-   "y": 156,
-   "footprint_m2": 6138,
-   "storeys_today": 1.81,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.56,
-    "all_uses_newcomers": 4.1,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 132,
-   "y": 156,
-   "footprint_m2": 6138,
-   "storeys_today": 1.85,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.56,
-    "all_uses_newcomers": 4.1,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 133,
-   "y": 156,
-   "footprint_m2": 5583,
-   "storeys_today": 2.07,
-   "moved_in": 236.0,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.69,
-    "all_uses_newcomers": 4.42,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 134,
-   "y": 156,
-   "footprint_m2": 4404,
-   "storeys_today": 2.3,
-   "moved_in": 215.0,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.95,
-    "all_uses_newcomers": 5.11,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 130,
-   "y": 157,
-   "footprint_m2": 7071,
-   "storeys_today": 1.98,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.36,
-    "all_uses_newcomers": 3.56,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 131,
-   "y": 157,
-   "footprint_m2": 6955,
-   "storeys_today": 1.63,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.38,
-    "all_uses_newcomers": 3.62,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 132,
-   "y": 157,
-   "footprint_m2": 6955,
-   "storeys_today": 1.67,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.38,
-    "all_uses_newcomers": 3.62,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 133,
-   "y": 157,
-   "footprint_m2": 6765,
-   "storeys_today": 1.99,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.42,
-    "all_uses_newcomers": 3.72,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 131,
-   "y": 158,
-   "footprint_m2": 7012,
-   "storeys_today": 1.76,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.37,
-    "all_uses_newcomers": 3.59,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 132,
-   "y": 158,
-   "footprint_m2": 7012,
-   "storeys_today": 1.74,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.37,
-    "all_uses_newcomers": 3.59,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 133,
-   "y": 158,
-   "footprint_m2": 7212,
-   "storeys_today": 1.93,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.33,
-    "all_uses_newcomers": 3.49,
-    "homes_all_residents": 0.0
-   }
-  },
-  {
-   "x": 132,
-   "y": 159,
-   "footprint_m2": 7172,
-   "storeys_today": 2.17,
-   "moved_in": 240.6,
-   "residents_after": 240.6,
-   "added_storeys": {
-    "homes_newcomers": 1.34,
-    "all_uses_newcomers": 3.51,
-    "homes_all_residents": 0.0
    }
   }
  ]

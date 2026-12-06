@@ -37,7 +37,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "sum of 25 m samples in a zone cell (river and coast 50 m, other zones 100 m)",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.best_crossing.max_depth_rp500_m",
@@ -63,11 +63,11 @@
     "b208de52e1b9ee72"
    ],
    "formula": "max of flood_river over the 50 m river-zone cells on the crossing",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.best_crossing.residents_linked",
-   "value": 26606,
+   "value": 31901,
    "unit": "residents",
    "text": "Smaller of the two plan-resident catchments of Pont de les Flors (X-road-a301db3c), counting per side the residents whose nearest north-south road crossing end it is.",
    "source": {
@@ -86,6 +86,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -102,6 +103,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -110,7 +112,7 @@
     "f890881da240e2da"
    ],
    "formula": "min(catchment north, catchment south), straight-line distance",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.crossings.verified_count",
@@ -237,7 +239,7 @@
     "eabb5329309da104"
    ],
    "formula": "count sites with a passing read_sites receipt for the current geometry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.crossings_north_south_rail.count",
@@ -260,6 +262,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -276,6 +279,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -284,7 +288,7 @@
     "f890881da240e2da"
    ],
    "formula": "rail candidates between north and south with length in flood_river above 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.crossings_north_south_road.count",
@@ -307,6 +311,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -323,6 +328,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -331,7 +337,7 @@
     "f890881da240e2da"
    ],
    "formula": "road candidates between north and south with length in flood_river above 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.crossings_rail.count",
@@ -354,6 +360,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -370,6 +377,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -378,7 +386,7 @@
     "f890881da240e2da"
    ],
    "formula": "deduplicated shortest ways along railways",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.crossings_road.count",
@@ -401,6 +409,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -417,6 +426,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -425,11 +435,11 @@
     "f890881da240e2da"
    ],
    "formula": "deduplicated shortest ways over cut road segments",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.demand_points.count",
-   "value": 641,
+   "value": 637,
    "unit": "count",
    "text": "Demand points that the transit script hands to the network model, one per bin of about 400 m and road part.",
    "source": {
@@ -444,6 +454,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b0896891eb575025",
      "f890881da240e2da"
@@ -457,16 +468,17 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b0896891eb575025",
     "f890881da240e2da"
    ],
    "formula": "bins of 4 x 5 cells of the 100 m grid, split by road part, holding plan residents",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.demand_points.verified_count",
-   "value": 638,
+   "value": 573,
    "unit": "count",
    "text": "Transit demand points whose toolkit receipt passes the verification checks.",
    "source": {
@@ -531,7 +543,7 @@
     "fa551dbd45350241"
    ],
    "formula": "count sites with a passing read_sites receipt for the current geometry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_hardening.bus_crossings",
@@ -555,6 +567,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -571,6 +584,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -579,7 +593,7 @@
     "f890881da240e2da"
    ],
    "formula": "max(0, 2 - crossings open in the 1-in-500-year flood), taken by rank",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_hardening.car_crossings",
@@ -603,6 +617,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -619,6 +634,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -627,7 +643,7 @@
     "f890881da240e2da"
    ],
    "formula": "max(0, 2 - crossings open in the 1-in-500-year flood), taken by rank",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_hardening.rail_crossings",
@@ -651,6 +667,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -667,6 +684,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -675,7 +693,7 @@
     "f890881da240e2da"
    ],
    "formula": "max(0, 2 - crossings open in the 1-in-500-year flood), taken by rank",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp10.bus_plan_residents_cut_off",
@@ -699,6 +717,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -715,6 +734,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -723,11 +743,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp10.bus_plan_residents_losing_nearest",
-   "value": 444811,
+   "value": 467218,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south road crossing closes for bus traffic in the 1-in-10-year river flood.",
    "source": {
@@ -747,6 +767,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -763,6 +784,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -771,7 +793,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp10.car_plan_residents_cut_off",
@@ -795,6 +817,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -811,6 +834,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -819,11 +843,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp10.car_plan_residents_losing_nearest",
-   "value": 611968,
+   "value": 632009,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south road crossing closes for car traffic in the 1-in-10-year river flood.",
    "source": {
@@ -843,6 +867,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -859,6 +884,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -867,7 +893,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp10.open_bus",
@@ -907,7 +933,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp10.open_car",
@@ -947,7 +973,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp10.open_rail",
@@ -987,7 +1013,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp10.rail_plan_residents_cut_off",
@@ -1011,6 +1037,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1027,6 +1054,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1035,11 +1063,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp10.rail_plan_residents_losing_nearest",
-   "value": 185154,
+   "value": 193954,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south rail crossing closes for rail traffic in the 1-in-10-year river flood.",
    "source": {
@@ -1059,6 +1087,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1075,6 +1104,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1083,7 +1113,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp100.bus_plan_residents_cut_off",
@@ -1107,6 +1137,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1123,6 +1154,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1131,11 +1163,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp100.bus_plan_residents_losing_nearest",
-   "value": 550207,
+   "value": 563324,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south road crossing closes for bus traffic in the 1-in-100-year river flood.",
    "source": {
@@ -1155,6 +1187,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1171,6 +1204,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1179,7 +1213,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp100.car_plan_residents_cut_off",
@@ -1203,6 +1237,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1219,6 +1254,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1227,11 +1263,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp100.car_plan_residents_losing_nearest",
-   "value": 754967,
+   "value": 780186,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south road crossing closes for car traffic in the 1-in-100-year river flood.",
    "source": {
@@ -1251,6 +1287,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1267,6 +1304,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1275,7 +1313,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp100.open_bus",
@@ -1315,7 +1353,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp100.open_car",
@@ -1355,7 +1393,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp100.open_rail",
@@ -1395,7 +1433,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp100.rail_plan_residents_cut_off",
@@ -1419,6 +1457,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1435,6 +1474,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1443,11 +1483,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp100.rail_plan_residents_losing_nearest",
-   "value": 185154,
+   "value": 193954,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south rail crossing closes for rail traffic in the 1-in-100-year river flood.",
    "source": {
@@ -1467,6 +1507,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1483,6 +1524,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1491,7 +1533,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500.bus_plan_residents_cut_off",
@@ -1515,6 +1557,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1531,6 +1574,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1539,11 +1583,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500.bus_plan_residents_losing_nearest",
-   "value": 693206,
+   "value": 711501,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south road crossing closes for bus traffic in the 1-in-500-year river flood.",
    "source": {
@@ -1563,6 +1607,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1579,6 +1624,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1587,7 +1633,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500.car_plan_residents_cut_off",
@@ -1611,6 +1657,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1627,6 +1674,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1635,11 +1683,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500.car_plan_residents_losing_nearest",
-   "value": 785706,
+   "value": 813412,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south road crossing closes for car traffic in the 1-in-500-year river flood.",
    "source": {
@@ -1659,6 +1707,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1675,6 +1724,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1683,7 +1733,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500.open_bus",
@@ -1723,7 +1773,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500.open_car",
@@ -1763,7 +1813,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500.open_rail",
@@ -1803,7 +1853,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500.rail_plan_residents_cut_off",
@@ -1827,6 +1877,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1843,6 +1894,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1851,11 +1903,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500.rail_plan_residents_losing_nearest",
-   "value": 185154,
+   "value": 193954,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south rail crossing closes for rail traffic in the 1-in-500-year river flood.",
    "source": {
@@ -1875,6 +1927,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1891,6 +1944,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1899,7 +1953,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500_50m.bus_plan_residents_cut_off",
@@ -1923,6 +1977,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1939,6 +1994,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1947,11 +2003,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500_50m.bus_plan_residents_losing_nearest",
-   "value": 691058,
+   "value": 709353,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south road crossing closes for bus traffic in the 1-in-500-year (50 m grid) river flood.",
    "source": {
@@ -1971,6 +2027,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -1987,6 +2044,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -1995,7 +2053,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500_50m.car_plan_residents_cut_off",
@@ -2019,6 +2077,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -2035,6 +2094,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -2043,11 +2103,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500_50m.car_plan_residents_losing_nearest",
-   "value": 721797,
+   "value": 742579,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south road crossing closes for car traffic in the 1-in-500-year (50 m grid) river flood.",
    "source": {
@@ -2067,6 +2127,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -2083,6 +2144,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -2091,7 +2153,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500_50m.open_bus",
@@ -2131,7 +2193,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500_50m.open_car",
@@ -2171,7 +2233,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500_50m.open_rail",
@@ -2211,7 +2273,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500_50m.rail_plan_residents_cut_off",
@@ -2235,6 +2297,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -2251,6 +2314,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -2259,11 +2323,11 @@
     "f890881da240e2da"
    ],
    "formula": "residents of both halves if no crossing of the mode stays open, else 0",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_rp500_50m.rail_plan_residents_losing_nearest",
-   "value": 185154,
+   "value": 193954,
    "unit": "residents",
    "text": "Plan residents of the two halves whose nearest north-south rail crossing closes for rail traffic in the 1-in-500-year (50 m grid) river flood.",
    "source": {
@@ -2283,6 +2347,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -2299,6 +2364,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -2307,7 +2373,7 @@
     "f890881da240e2da"
    ],
    "formula": "sum of the catchments, on both sides, of the crossings that close",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.events_threshold.bus_depth",
@@ -2347,7 +2413,7 @@
   },
   {
    "id": "valencia.transit.metro_and_tram_400m.plan_share",
-   "value": 0.6161,
+   "value": 0.633,
    "unit": "share",
    "text": "Share of residents of the plan who live within 400 m of a metro or tram line in today's railway data.",
    "source": {
@@ -2362,6 +2428,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2375,12 +2442,13 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents of 50 m samples within the radius of a line / all residents",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.metro_and_tram_400m.today_share",
@@ -2409,11 +2477,11 @@
     "b7d392255c5ea965"
    ],
    "formula": "residents of 50 m samples within the radius of a line / all residents",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.metro_tram_rail_400m.plan_share",
-   "value": 0.7244,
+   "value": 0.7297,
    "unit": "share",
    "text": "Share of residents of the plan who live within 400 m of a metro, tram or standard-gauge railway line in today's railway data.",
    "source": {
@@ -2428,6 +2496,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2441,12 +2510,13 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents of 50 m samples within the radius of a line / all residents",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.metro_tram_rail_400m.today_share",
@@ -2475,11 +2545,11 @@
     "b7d392255c5ea965"
    ],
    "formula": "residents of 50 m samples within the radius of a line / all residents",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.moves.metro_tram_400m_after_share",
-   "value": 0.5413,
+   "value": 0.6412,
    "unit": "share",
    "text": "Share of the residents the plan moves who live within 400 m of a metro or tram line after the move, in the cells they move to.",
    "source": {
@@ -2494,6 +2564,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2507,12 +2578,13 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents of four samples per 100 m cell within the radius of a line / all of them",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.moves.metro_tram_400m_before_share",
@@ -2531,6 +2603,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2544,16 +2617,17 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents of four samples per 100 m cell within the radius of a line / all of them",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.moves.metro_tram_median_distance_after",
-   "value": 360,
+   "value": 270,
    "unit": "m",
    "text": "Median straight-line distance from the moved residents' new homes to the nearest metro or tram line.",
    "source": {
@@ -2568,6 +2642,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2581,12 +2656,13 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents-weighted median over four samples per cell",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.moves.metro_tram_median_distance_before",
@@ -2605,6 +2681,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2618,16 +2695,17 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents-weighted median over four samples per cell",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.moves.rail_any_400m_after_share",
-   "value": 0.7439,
+   "value": 0.7814,
    "unit": "share",
    "text": "Share of the residents the plan moves who live within 400 m of a metro, tram or rail line after the move, in the cells they move to.",
    "source": {
@@ -2642,6 +2720,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2655,12 +2734,13 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents of four samples per 100 m cell within the radius of a line / all of them",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.moves.rail_any_400m_before_share",
@@ -2679,6 +2759,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2692,12 +2773,13 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents of four samples per 100 m cell within the radius of a line / all of them",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.moves.residents",
@@ -2715,6 +2797,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2728,16 +2811,17 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "population_today of the cells with role move_zone or move_edge",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.moves_city.metro_tram_400m_share",
-   "value": 0.6242,
+   "value": 0.644,
    "unit": "share",
    "text": "Share of all residents after the plan who live within 400 m of a metro or tram line (cells method).",
    "source": {
@@ -2752,6 +2836,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2765,16 +2850,17 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents of four samples per 100 m cell within the radius of a line / all of them",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.moves_city.rail_any_400m_share",
-   "value": 0.7316,
+   "value": 0.739,
    "unit": "share",
    "text": "Share of all residents after the plan who live within 400 m of a metro, tram or rail line (cells method).",
    "source": {
@@ -2789,6 +2875,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b7d392255c5ea965",
      "f890881da240e2da"
@@ -2802,12 +2889,13 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b7d392255c5ea965",
     "f890881da240e2da"
    ],
    "formula": "residents of four samples per 100 m cell within the radius of a line / all of them",
-   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.north_south_road_crossings.min_max_depth_rp500_m",
@@ -2845,7 +2933,7 @@
     "b7d392255c5ea965"
    ],
    "formula": "min over north-south road crossings of max flood_river (50 m)",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.plan.residents",
@@ -2863,6 +2951,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "f890881da240e2da"
     ],
@@ -2875,15 +2964,16 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "f890881da240e2da"
    ],
    "formula": "sum of residents over the plan districts",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.plan_halves_joined.residents",
-   "value": 789353,
+   "value": 817092,
    "unit": "residents",
    "text": "Residents of the plan in one connected road network once any one north-south crossing is hardened.",
    "source": {
@@ -2902,6 +2992,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -2918,6 +3009,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -2926,11 +3018,11 @@
     "f890881da240e2da"
    ],
    "formula": "plan north + plan south",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.plan_halves_joined.share",
-   "value": 0.9178,
+   "value": 0.9501,
    "unit": "share",
    "text": "Share of the plan residents in one connected road network once any one north-south crossing is hardened.",
    "source": {
@@ -2949,6 +3041,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "9c59901d217b616d",
      "b0896891eb575025",
@@ -2965,6 +3058,7 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "9c59901d217b616d",
     "b0896891eb575025",
@@ -2973,11 +3067,11 @@
     "f890881da240e2da"
    ],
    "formula": "(plan north + plan south) / plan total",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.plan_north.residents",
-   "value": 427003,
+   "value": 441201,
    "unit": "residents",
    "text": "Residents of the plan in the north half of the cut road network, summed over the demand points.",
    "source": {
@@ -2994,6 +3088,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b0896891eb575025",
      "f890881da240e2da"
@@ -3007,16 +3102,17 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b0896891eb575025",
     "f890881da240e2da"
    ],
    "formula": "sum of demand point residents with that component",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.plan_outside_halves.residents",
-   "value": 70672,
+   "value": 42933,
    "unit": "residents",
    "text": "Residents of the plan in neither half of the cut road network.",
    "source": {
@@ -3033,6 +3129,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b0896891eb575025",
      "f890881da240e2da"
@@ -3046,16 +3143,17 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b0896891eb575025",
     "f890881da240e2da"
    ],
    "formula": "plan total - plan north - plan south",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.plan_south.residents",
-   "value": 362350,
+   "value": 375891,
    "unit": "residents",
    "text": "Residents of the plan in the south half of the cut road network, summed over the demand points.",
    "source": {
@@ -3072,6 +3170,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b0896891eb575025",
      "f890881da240e2da"
@@ -3085,16 +3184,17 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b0896891eb575025",
     "f890881da240e2da"
    ],
    "formula": "sum of demand point residents with that component",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.plan_without_road.residents",
-   "value": 6852,
+   "value": 5626,
    "unit": "residents",
    "text": "Residents of the plan with no kept road segment in their 100 m cell or a neighbouring cell.",
    "source": {
@@ -3111,6 +3211,7 @@
      "28b471bd4bc88dc6",
      "6b9539797ece4388",
      "6d3ee25abd3381f0",
+     "9800863458d2fb85",
      "9924905561477caa",
      "b0896891eb575025",
      "f890881da240e2da"
@@ -3124,12 +3225,13 @@
     "28b471bd4bc88dc6",
     "6b9539797ece4388",
     "6d3ee25abd3381f0",
+    "9800863458d2fb85",
     "9924905561477caa",
     "b0896891eb575025",
     "f890881da240e2da"
    ],
    "formula": "sum of demand point residents with component no_road",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.today_north.residents",
@@ -3159,7 +3261,7 @@
     "b0896891eb575025"
    ],
    "formula": "without_paths_bridge_at_0.5 rebuilt from twin_api.network",
-   "note": "Equals largest_part_residents of without_paths_bridge_at_0.5 in data/derived/valencia_network_check.json. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Equals largest_part_residents of without_paths_bridge_at_0.5 in data/derived/valencia_network_check.json. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.today_outside_halves.residents",
@@ -3189,7 +3291,7 @@
     "b0896891eb575025"
    ],
    "formula": "safe residents - north - south",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.today_outside_halves.share",
@@ -3219,7 +3321,7 @@
     "b0896891eb575025"
    ],
    "formula": "(safe residents - north - south) / safe residents",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.today_outside_halves_with_footways.residents",
@@ -3249,7 +3351,7 @@
     "b0896891eb575025"
    ],
    "formula": "safe - largest - second of all_ways_bridge_at_0.5",
-   "note": "Read from data/derived/valencia_network_check.json. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Read from data/derived/valencia_network_check.json. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.today_south.residents",
@@ -3279,7 +3381,7 @@
     "b0896891eb575025"
    ],
    "formula": "without_paths_bridge_at_0.5 rebuilt from twin_api.network",
-   "note": "Equals second_part_residents of without_paths_bridge_at_0.5 in data/derived/valencia_network_check.json. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Equals second_part_residents of without_paths_bridge_at_0.5 in data/derived/valencia_network_check.json. Plan valencia_housing_v0, sha256 10f71753d129802b."
   },
   {
    "id": "valencia.transit.today_without_road.residents",
@@ -3309,7 +3411,7 @@
     "b0896891eb575025"
    ],
    "formula": "rule of twin_api.network: kept road in the cell or one of its 8 neighbours",
-   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6."
+   "note": "Plan valencia_housing_v0, sha256 10f71753d129802b."
   }
  ]
 }

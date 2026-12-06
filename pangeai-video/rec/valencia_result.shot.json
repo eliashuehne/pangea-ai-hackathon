@@ -1,0 +1,10 @@
+{
+ "project": "valencia",
+ "seconds": 5,
+ "path": "/projects/valencia/twin?look=model&time=day&ui=0&on=river,coast,fire&view=-0.368,39.455,13.6,55,330",
+ "view": {
+  "time": "day"
+ },
+ "setup": "window.twin.set({ mode: 'plan', plan: 0 }, { instant: true }); window.twin.set({ plan: 0 })",
+ "frame": "const u = Math.max(0, Math.min(1, (t - 0.5) / 2.5)), p = u * u * (3 - 2 * u); window.twin.set({ plan: p }); const k = Math.min(1, t / 5), e = k * k * (3 - 2 * k); window.twin.view.set({ longitude: -0.368, latitude: 39.455, zoom: 13.6 + 0.2 * e, pitch: 55, bearing: 330 + 4 * e });"
+}

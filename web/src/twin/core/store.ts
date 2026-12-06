@@ -57,6 +57,8 @@ export interface TwinState {
   /** Seconds since load, on the clock of the frame loop. */
   t: number;
   selection: Card | null;
+  /** Selected proposal ref/commit for plan.* layers, null to use the project default. */
+  proposal: string | null;
 }
 
 export interface TwinPatch {
@@ -68,6 +70,16 @@ export interface TwinPatch {
   plan?: number;
 }
 
+/**
+ * ?pace=N plays every playback (worst cases, layers, plan) N times as fast, for recordings that need a
+ * short take (the film's closing sequence of five cities, 6 December). Default 1.
+ */
+const PACE = (() => {
+  if (typeof window === "undefined") return 1;
+  const v = Number(new URLSearchParams(window.location.search).get("pace"));
+  return Number.isFinite(v) && v > 0 ? v : 1;
+})();
+
 export const PLAN_UP_S = 5;
 export const PLAN_DOWN_S = 3;
 export const DURATION_S = 6;
@@ -76,7 +88,7 @@ export const FADE_S = 1.5;
 const clamp01 = (v: number) => Math.max(0, Math.min(1, Number(v) || 0));
 
 export function createTwinStore() {
-  let state: TwinState = { mode: "today", plan: 0, on: {}, progress: {}, t: 0, selection: null };
+  let state: TwinState = { mode: "today", plan: 0, on: {}, progress: {}, t: 0, selection: null, proposal: null };
   const controls: Control[] = [];
   const manual: Record<string, boolean> = {};
   let manualPlan = false;
@@ -153,14 +165,20 @@ export function createTwinStore() {
       state.selection = card;
       emit();
     },
+    setProposal(proposal: string | null) {
+      if (state.proposal === proposal) return;
+      state.proposal = proposal;
+      emit();
+    },
     /**
      * One step of the clock, called once per frame with the frame's dt in seconds. Returns true while a
      * playback is under way. dt comes from the frame loop, so a recorder that slows or sets the page clock
      * moves the twin with it.
      */
     step(dt: number) {
-      const d = Math.min(0.25, Math.max(0, dt));
-      state.t += d;
+      const d0 = Math.min(0.25, Math.max(0, dt));
+      state.t += d0;
+      const d = d0 * PACE;
       let moving = false;
       if (!manualPlan) {
         const target = state.mode === "plan" ? 1 : 0;

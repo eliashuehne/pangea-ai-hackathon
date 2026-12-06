@@ -2,7 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { api } from "./client";
-import type { CityQuery, ProjectCreate, ProjectDetail, ProjectStatus } from "./types";
+import type { CityQuery, ProjectCreate, ProjectDetail, ProjectStatus, SaveCityLlmUpdate } from "./types";
 
 export const keys = {
   projects: ["projects"] as const,
@@ -43,7 +43,17 @@ export function useProjects() {
   });
 }
 
-// Polls every 2 s while the worker locates the city or imports data.
+export function useCityCenterCandidates(city: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ["city-center", city],
+    queryFn: () => api.suggestPlaces(city, true),
+    enabled: enabled && city.trim().length >= 2,
+    staleTime: Infinity,
+    retry: false,
+  });
+}
+
+// Polls every 2 s while the worker locates or imports a city.
 export function useProject(id: string) {
   return useQuery({
     queryKey: keys.project(id),
@@ -165,5 +175,23 @@ export function useAdminStartImport() {
       void client.invalidateQueries({ queryKey: keys.projects, exact: true });
     },
     onError: onError("Could not start the import"),
+  });
+}
+
+export function useAdminLlmSettings(enabled: boolean) {
+  return useQuery({
+    queryKey: ["admin", "llm"],
+    queryFn: api.adminLlmSettings,
+    enabled,
+    retry: false,
+  });
+}
+
+export function useUpdateAdminLlmSettings() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (body: SaveCityLlmUpdate) => api.updateAdminLlmSettings(body),
+    onSuccess: (data) => client.setQueryData(["admin", "llm"], data),
+    onError: onError("Could not update planner model"),
   });
 }

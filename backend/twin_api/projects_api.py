@@ -118,6 +118,7 @@ class ProjectDetail(BaseModel):
     message: str | None
     latest_job: Job | None
     boundary_preview: dict[str, Any] | None = None
+    selected_proposal: str | None = None
 
 
 class Receipt(BaseModel):
@@ -157,7 +158,10 @@ def _detail(engine: Engine, project_id: str) -> ProjectDetail:
                 select(func.ST_AsGeoJSON(projects.c.boundary)).where(projects.c.id == project_id)
             )
         job = connection.execute(
-            select(project_jobs).where(project_jobs.c.project_id == project_id, project_jobs.c.kind != "save_city")
+            select(project_jobs).where(
+                project_jobs.c.project_id == project_id,
+                project_jobs.c.kind.notin_(("save_city", "planner")),
+            )
             .order_by(project_jobs.c.created_at.desc()).limit(1)
         ).mappings().first()
     check = dict(row["check"]) if row["check"] else None
@@ -168,6 +172,7 @@ def _detail(engine: Engine, project_id: str) -> ProjectDetail:
         revision=row["current_revision"], query=row["query"], place=row["place"], check=check,
         message=row["message"], latest_job=Job.model_validate(dict(job)) if job else None,
         boundary_preview=json.loads(preview) if preview else None,
+        selected_proposal=row["selected_proposal"],
     )
 
 
@@ -280,6 +285,7 @@ class ProjectUpdate(BaseModel):
     """Fields of a project the user can change. Omitted fields stay as they are."""
 
     name: str | None = Field(default=None, min_length=1, max_length=120)
+    selected_proposal: str | None = Field(default=None, max_length=200)
 
 
 class JobList(BaseModel):
@@ -311,15 +317,25 @@ def _require_project(connection, project_id: str, *, lock: bool = False):
 
 @router.patch("/projects/{project_id}")
 def update_project(project_id: str, body: ProjectUpdate, request: Request) -> ProjectDetail:
-    """Rename a project. The id stays the same, so links keep working."""
+    """Rename a project or choose its active proposal. The id stays the same, so links keep working."""
+    from .history import query as history_query
+
     engine = _engine(request)
-    values = {}
+    values: dict[str, Any] = {}
     if body.name is not None:
         if not body.name.strip():
             raise HTTPException(status_code=422, detail="Name must not be blank")
         values["name"] = body.name.strip()
+    if "selected_proposal" in body.model_fields_set:
+        selected = body.selected_proposal.strip() if body.selected_proposal else None
+        values["selected_proposal"] = selected
     with engine.begin() as connection:
         _require_project(connection, project_id, lock=True)
+        if values.get("selected_proposal"):
+            try:
+                history_query.resolve(connection, project_id, values["selected_proposal"])
+            except (history_query.NotFound, history_query.Ambiguous) as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from None
         if values:
             connection.execute(update(projects).where(projects.c.id == project_id)
                                .values(updated_at=func.now(), **values))
@@ -350,7 +366,10 @@ def list_jobs(project_id: str, request: Request) -> JobList:
     with engine.connect() as connection:
         _require_project(connection, project_id)
         rows = connection.execute(
-            select(project_jobs).where(project_jobs.c.project_id == project_id, project_jobs.c.kind != "save_city")
+            select(project_jobs).where(
+                project_jobs.c.project_id == project_id,
+                project_jobs.c.kind.notin_(("save_city", "planner")),
+            )
             .order_by(project_jobs.c.created_at.desc(), project_jobs.c.id)
         ).mappings()
         return JobList(jobs=[Job.model_validate(dict(r)) for r in rows])

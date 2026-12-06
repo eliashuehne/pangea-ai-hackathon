@@ -226,6 +226,41 @@
     },
     {
       "project": {
+        "id": "venice",
+        "name": "Venice",
+        "boundary_ref": "7781969f1bfc4d67"
+      },
+      "numbers": "data/numbers.json",
+      "layers": {
+        "plan.districts": {
+          "title": "Receiving districts of the Make Room rule in the city window",
+          "path": "plan/venice/districts.geojson",
+          "receipt_ids": [
+            "93cac3d7cd87c624",
+            "07341e46fa9d2e1a",
+            "cfd6485b740a304d"
+          ]
+        },
+        "plan.freed_land": {
+          "title": "Zone cells the Make Room rule empties in the city window",
+          "path": "plan/venice/freed_land.geojson",
+          "receipt_ids": [
+            "93cac3d7cd87c624",
+            "07341e46fa9d2e1a",
+            "cfd6485b740a304d"
+          ]
+        }
+      },
+      "city": {
+        "meta": "data/city/venice/meta.json",
+        "buildings": "data/city/venice/buildings.json",
+        "roads": "data/city/venice/roads.json",
+        "trees": "data/city/venice/trees.json",
+        "grids": "data/city/venice/grids.json"
+      }
+    },
+    {
+      "project": {
         "id": "san_francisco",
         "name": "San Francisco",
         "boundary_ref": "f279439ff5347ad0"
@@ -292,6 +327,41 @@
         "roads": "data/city/new_york/roads.json",
         "trees": "data/city/new_york/trees.json",
         "grids": "data/city/new_york/grids.json"
+      }
+    },
+    {
+      "project": {
+        "id": "mumbai",
+        "name": "Mumbai",
+        "boundary_ref": "582d96e715e4a7b2"
+      },
+      "numbers": "data/numbers.json",
+      "layers": {
+        "plan.districts": {
+          "title": "Receiving districts of the Make Room rule in the city window",
+          "path": "plan/mumbai/districts.geojson",
+          "receipt_ids": [
+            "94f57155f32d660f",
+            "dbaf216a445990ac",
+            "d68545157903354e"
+          ]
+        },
+        "plan.freed_land": {
+          "title": "Zone cells the Make Room rule empties in the city window",
+          "path": "plan/mumbai/freed_land.geojson",
+          "receipt_ids": [
+            "94f57155f32d660f",
+            "dbaf216a445990ac",
+            "d68545157903354e"
+          ]
+        }
+      },
+      "city": {
+        "meta": "data/city/mumbai/meta.json",
+        "buildings": "data/city/mumbai/buildings.json",
+        "roads": "data/city/mumbai/roads.json",
+        "trees": "data/city/mumbai/trees.json",
+        "grids": "data/city/mumbai/grids.json"
       }
     }
   ]

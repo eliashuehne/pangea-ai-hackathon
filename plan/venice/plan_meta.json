@@ -1,0 +1,77 @@
+{
+ "project": "venice",
+ "name": "Venice",
+ "rule": "Make Room (plan/build.py), see twin_api.plan.city",
+ "inputs": {
+  "hazards": "93cac3d7cd87c624",
+  "cover": "07341e46fa9d2e1a",
+  "check": "cfd6485b740a304d"
+ },
+ "grid": {
+  "width": 240,
+  "height": 194,
+  "pixel_deg": 0.0017966305682390433,
+  "west": 12.166782208114824,
+  "north": 45.57872088565628,
+  "m_per_cell": [
+   140.42,
+   198.66
+  ]
+ },
+ "stats": {
+  "population": 261998.2,
+  "residents_in_zones_lower": 46371.8,
+  "residents_in_zones_upper": 50287.8,
+  "residents_on_zone_cells": 106639.3,
+  "source_cells": 3376,
+  "receiving_cells": 663,
+  "room_up_to_cap": 42841.1,
+  "moved": 42841.1,
+  "not_housed": 63798.3,
+  "mean_move_m": 9645.5,
+  "longest_move_m": 21401.5,
+  "density_cap_per_ha": 76.7,
+  "flows": 286,
+  "residents_in_zones_after_plan_lower": 12323.2,
+  "residents_on_zone_cells_after": 63798.3,
+  "residents_out_of_zones_lower": 34048.5,
+  "residents_in_zone_today_grid": {
+   "flood_river": 10629.861982905457,
+   "flood_coast": 35606.088767055466,
+   "liquefaction": 277.65051017641014,
+   "landslide": 0.0,
+   "wildfire": 12415.752701627396
+  },
+  "residents_in_zone_after_plan_grid": {
+   "flood_river": 2373.635438331441,
+   "flood_coast": 10457.812465927404,
+   "liquefaction": 0.0,
+   "landslide": 0.0,
+   "wildfire": 962.8966110337976
+  }
+ },
+ "focus": {
+  "km": null,
+  "cells": [
+   68,
+   67,
+   54,
+   25
+  ],
+  "bbox": [
+   12.29,
+   45.415,
+   12.385,
+   45.458
+  ],
+  "residents_moving_out": 7603
+ },
+ "layers": {
+  "districts": 7,
+  "freed_land": 32
+ },
+ "limits": [
+  "Allocation on blocks of 5 x 5 cells; Valencia's plan allocates 100 m cells.",
+  "No partial-cell handling at the boundary and no read_sites receipts; counts are on the export grid."
+ ]
+}

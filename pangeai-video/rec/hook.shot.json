@@ -1,0 +1,5 @@
+{ "project": "valencia", "seconds": 4,
+  "path": "/projects/valencia?look=model&time=golden&ui=0&view=-0.335,39.458,14.3,62,282",
+  "view": {"time": "golden"},
+  "frame": "const k = Math.min(1, t / 4), e = k * k * (3 - 2 * k); const L = (a, b) => a + (b - a) * e; window.twin.view.set({ longitude: L(-0.335, -0.362), latitude: L(39.458, 39.467), zoom: L(14.3, 15.0), pitch: L(62, 58), bearing: L(282, 290) });"
+}

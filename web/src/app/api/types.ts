@@ -239,6 +239,8 @@ export interface Inventory {
   revision: number | null;
   data_version: string | null;
   topics: { key: string; title: string; items: InventoryItem[] }[];
+  /** The checklist categories of twin_api.city_datasets, for the coverage tiles. */
+  categories?: { title: string; dataset_ids: string[]; dataset_titles: string[] }[];
 }
 
 export interface ProjectAsset {
@@ -336,4 +338,25 @@ export interface AdminCleanupResult {
   removed_files: number;
   freed_bytes: number;
   kept_files: number;
+}
+
+export type LlmProviderId = "nvidia" | "nous";
+
+export interface LlmProviderOption {
+  id: LlmProviderId;
+  label: string;
+  default_model: string;
+  models: string[];
+  key_env: string;
+}
+
+export interface SaveCityLlmSettings {
+  provider: LlmProviderId;
+  model: string;
+  providers: LlmProviderOption[];
+}
+
+export interface SaveCityLlmUpdate {
+  provider: LlmProviderId;
+  model: string;
 }
