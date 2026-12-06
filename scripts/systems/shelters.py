@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Shelters for Valencia: existing large buildings on safe ground, chosen so
-that every resident after the move reaches one within 500 m on foot.
+"""Shelters and routes out for Valencia: existing large buildings on safe
+ground, chosen so that every resident after the move reaches one within
+500 m on foot, plus the shortest ways out of each zone onto safe ground.
 
 Rules:
 - Safe point: inside the city boundary (100 m grid 6b9539797ece4388 has a
@@ -35,9 +36,19 @@ Rules:
   figure 4.5 m2 is used; the 3.5 m2 variant is reported too. Upper floors
   count only in the separate all-floors figure (Overture num_floors where
   given, else 1). Walls and stairs are not deducted.
+- Evaluation: every lived-in cell walks to its nearest shelter on the safe
+  network. Cells beyond 500 m are written out as gap cells with their cause.
+- Routes out: from every 100 m cell of each counted zone type that holds a
+  road node, the shortest way along any road (motorway and trunk included:
+  an evacuation may drive) to the nearest node of the safe walking network;
+  the cell is represented by its node nearest the cell centre. The roads
+  export ends at the city boundary, so zone areas whose roads only connect
+  through neighbouring municipalities show as "without way out". Exit points
+  are drawn where at least 20 zone nodes arrive (a display threshold).
 
 Usage: python3 -I scripts/systems/shelters.py
-Outputs: systems/shelters.geojson, data/numbers/shelters.json
+Outputs: systems/shelters.geojson, data/numbers/shelters.json and the
+"shelters" block of systems/shade_shelters.md
 """
 from __future__ import annotations
 
@@ -53,8 +64,8 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(HERE))
 from grid_stats import COMPARED, num, read_grid  # noqa: E402
-from shade import (M_PER_DEG_LAT, M_PER_DEG_LON, PLAN_FILE, plan_cells,  # noqa: E402
-                   plan_version, seg_len_m)
+from shade import (M_PER_DEG_LAT, M_PER_DEG_LON, plan_cells, plan_version,  # noqa: E402
+                   seg_len_m, write_md_block)
 
 RAW = ROOT / "data/raw"
 GRID_A = RAW / "6b9539797ece4388_export-grid-population-built-surface-flo.tif"
@@ -71,6 +82,7 @@ REACH_M = 500.0
 MARGIN_M = 30.0
 STEP_M = 25.0
 SNAP_M = 150.0
+EXIT_MIN_NODES = 20  # display threshold for exit points: a choice
 NO_WALK = {"motorway", "trunk"}
 TIERS = (1000.0, 250.0, 0.0)
 M2_PER_PERSON = 4.5
@@ -82,13 +94,14 @@ SOURCE_SPACE = ("Sphere Handbook 2018 (4th ed.), Shelter and settlement standard
 def poly_area_centroid(geom):
     """Area in m2 (outer rings minus holes) and area-weighted centroid."""
     polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
-    lat0 = polys[0][0][0][1]
+    lon0, lat0 = polys[0][0][0][:2]  # local origin keeps the cross products precise
     kx, ky = M_PER_DEG_LON * math.cos(math.radians(lat0)), M_PER_DEG_LAT
     A = cx = cy = 0.0
     for poly in polys:
         for k, ring in enumerate(poly):
             s = sx = sy = 0.0
-            for (x1, y1, *_), (x2, y2, *_) in zip(ring, ring[1:]):
+            pts = [(p[0] - lon0, p[1] - lat0) for p in ring]
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
                 c = x1 * y2 - x2 * y1
                 s += c
                 sx += (x1 + x2) * c
@@ -99,9 +112,8 @@ def poly_area_centroid(geom):
                 cy += a * sy / (3 * s)
             A += a
     if A == 0:
-        x, y = polys[0][0][0][:2]
-        return 0.0, x, y
-    return A * kx * ky, cx / A, cy / A
+        return 0.0, lon0, lat0
+    return A * kx * ky, lon0 + cx / A, lat0 + cy / A
 
 
 def bbox(geom):
@@ -182,23 +194,28 @@ def main() -> int:
             coords.append(k)
         return node_id[k]
 
+    adj_all = defaultdict(list)  # every road edge, any class, safe or not: for the routes out
     edges_kept = edges_cut = 0
     for f in json.loads(ROADS.read_text())["features"]:
-        if (f.get("properties") or {}).get("class") in NO_WALK:
-            continue
+        walkable = (f.get("properties") or {}).get("class") not in NO_WALK
         cs = f["geometry"]["coordinates"]
         for (lon1, lat1, *_), (lon2, lat2, *_) in zip(cs, cs[1:]):
             d = seg_len_m(lon1, lat1, lon2, lat2)
+            a, b = nid(lon1, lat1), nid(lon2, lat2)
+            if a == b:
+                continue
+            adj_all[a].append((b, d))
+            adj_all[b].append((a, d))
+            if not walkable:
+                continue
             n = max(1, math.ceil(d / STEP_M))
             if not all(safe_point(lon1 + (lon2 - lon1) * k / n, lat1 + (lat2 - lat1) * k / n)
                        for k in range(n + 1)):
                 edges_cut += 1
                 continue
-            a, b = nid(lon1, lat1), nid(lon2, lat2)
-            if a != b:
-                adj[a].append((b, d))
-                adj[b].append((a, d))
-                edges_kept += 1
+            adj[a].append((b, d))
+            adj[b].append((a, d))
+            edges_kept += 1
     bucket = defaultdict(list)
     for n in adj:
         c = cell_of(*coords[n])
@@ -378,22 +395,98 @@ def main() -> int:
             return "nearest shelter more than 500 m away on safe streets"
         return "safe streets here do not lead to any building on safe ground"
 
+    # ------------------------------------------------ routes out of each zone type
+    # Every node of the road network (all classes, motorway and trunk too: an
+    # evacuation may drive) inside a zone cell takes the shortest way along
+    # any road to the nearest node of the safe walking network; from there the
+    # safe network leads to a shelter. A zone cell is represented by its node
+    # nearest to the cell centre among the nodes that have a way out; a cell
+    # where no node has one counts as "without way out".
+    esc, parent = {}, {}
+    heap = [(0.0, n) for n in adj]
+    for n in adj:
+        esc[n], parent[n] = 0.0, None
+    heapq.heapify(heap)
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > esc[u]:
+            continue
+        for v, l in adj_all[u]:
+            if d + l < esc.get(v, math.inf):
+                esc[v], parent[v] = d + l, u
+                heapq.heappush(heap, (d + l, v))
+
+    def root(n):
+        while parent.get(n) is not None:
+            n = parent[n]
+        return n
+
+    zone_bands = {"flood_river": "flood_river:in_zone", "flood_coast": "flood_coast",
+                  "liquefaction": "liquefaction:in_zone", "landslide": "landslide:in_zone",
+                  "wildfire": "wildfire:in_zone"}
+    routes, exits = {}, defaultdict(lambda: defaultdict(int))
+    nodes_in_cell = defaultdict(list)
+    for n in adj_all:
+        c = cell_of(*coords[n])
+        if c is not None and inside[c]:
+            nodes_in_cell[c].append(n)
+    for zname, band in zone_bands.items():
+        zb = ba[A[band]] if band in A else None
+        zcells = [c for c in nodes_in_cell if zb is not None and num(zb[c]) > 0]
+        way_out, tree_edges = {}, set()
+        for c in zcells:
+            lon_c, lat_c = centre(c)
+            ok = [n for n in nodes_in_cell[c] if n in esc]
+            way_out[c] = esc[min(ok, key=lambda n: seg_len_m(lon_c, lat_c, *coords[n]))] if ok else math.inf
+            for n in nodes_in_cell[c]:
+                if n not in esc:
+                    continue
+                exits[root(n)][zname] += 1
+                u = n
+                while parent.get(u) is not None and (u, parent[u]) not in tree_edges:
+                    tree_edges.add((u, parent[u]))
+                    u = parent[u]
+        finite = [w for w in way_out.values() if w < math.inf]
+        stuck = len(way_out) - len(finite)
+        # chain the tree edges into polylines: start at nodes nobody walks through
+        has_child = {p for _, p in tree_edges}
+        nxt = dict(tree_edges)
+        lines, done = [], set()
+        for start in [u for u, _ in tree_edges if u not in has_child] + [u for u, _ in tree_edges]:
+            if start in done or start not in nxt:
+                continue
+            line, u = [coords[start]], start
+            while u in nxt and u not in done:
+                done.add(u)
+                u = nxt[u]
+                line.append(coords[u])
+            if len(line) >= 2:
+                lines.append(line)
+        routes[zname] = {
+            "cells": len(zcells), "cells_out_within_500m": sum(1 for w in finite if w <= REACH_M),
+            "cells_without_way_out": stuck,
+            "max_m": max(finite) if finite else None,
+            "mean_m": sum(finite) / len(finite) if finite else None,
+            "length_m": sum(seg_len_m(*coords[a], *coords[b]) for a, b in tree_edges),
+            "lines": lines}
+
     # ------------------------------------------------ outputs
     feats = []
     for k, c in enumerate(chosen):
         sid = f"SR-{k + 1:03d}"
         floors = c["floors"] if isinstance(c["floors"], (int, float)) and c["floors"] > 0 else None
-        cap = math.floor(c["footprint"] / M2_PER_PERSON)
+        fp = round(c["footprint"], 1)
+        cap = math.floor(fp / M2_PER_PERSON)
         feats.append({"type": "Feature", "id": sid, "geometry": {
             "type": c["geometry"]["type"],
             "coordinates": json.loads(json.dumps(c["geometry"]["coordinates"]))},
             "properties": {
                 "id": sid, "kind": "shelter", "building_id": c["id"], "selection_tier": c["tier"],
                 "centroid_lon": round(c["lon"], 7), "centroid_lat": round(c["lat"], 7),
-                "footprint_m2": round(c["footprint"], 1),
+                "footprint_m2": fp,
                 "floors": floors, "height_m": c["height_m"],
                 "capacity_people": cap,
-                "capacity_people_all_floors": math.floor(c["footprint"] * (floors or 1) / M2_PER_PERSON),
+                "capacity_people_all_floors": math.floor(fp * (floors or 1) / M2_PER_PERSON),
                 "residents_within_500m_walk": round(sum(res[i] for i in c["covers"])),
                 "residents_nearest": round(assigned.get(k, 0.0)),
                 "farthest_nearest_walk_m": round(far.get(k, 0.0)),
@@ -401,6 +494,39 @@ def main() -> int:
                 "zone_check": "within 30 m of the building: flood 0 on the 50 m grid, other counted zones 0 on the 100 m grid",
                 "call_ids": [CALL["buildings"], CALL["grid_a"], CALL["grid_50"], CALL["roads"]],
                 "verified": False}})
+    for zname, r in routes.items():
+        if not r["lines"]:
+            continue
+        rid = f"SR-OUT-{zname}"
+        feats.append({"type": "Feature", "id": rid,
+                      "geometry": {"type": "MultiLineString",
+                                   "coordinates": [[[round(a, 7), round(b, 7)] for a, b in ln]
+                                                   for ln in r["lines"]]},
+                      "properties": {
+                          "id": rid, "kind": "route_out", "zone": zname,
+                          "zone_cells_with_roads": r["cells"],
+                          "zone_cells_out_within_500m": r["cells_out_within_500m"],
+                          "zone_cells_without_way_out": r["cells_without_way_out"],
+                          "longest_way_out_m": round(r["max_m"]) if r["max_m"] is not None else None,
+                          "mean_way_out_m": round(r["mean_m"]) if r["mean_m"] is not None else None,
+                          "route_length_m": round(r["length_m"]),
+                          "call_ids": [CALL["roads"], CALL["grid_a"], CALL["grid_50"]],
+                          "verified": False}})
+    main_exits = sorted(((n, zs) for n, zs in exits.items() if sum(zs.values()) >= EXIT_MIN_NODES),
+                        key=lambda kv: -sum(kv[1].values()))
+    for k, (n, zs) in enumerate(main_exits, 1):
+        eid = f"SR-EXIT-{k:04d}"
+        lon, lat = coords[n]
+        feats.append({"type": "Feature", "id": eid,
+                      "geometry": {"type": "Point", "coordinates": [lon, lat]},
+                      "properties": {
+                          "id": eid, "kind": "exit_point",
+                          "zone_nodes_by_zone": dict(zs),
+                          "walk_to_nearest_shelter_m": round(dist[n]) if n in dist else None,
+                          "nearest_shelter": f"SR-{label[n] + 1:03d}" if n in label else None,
+                          "call_ids": [CALL["roads"], CALL["grid_a"], CALL["grid_50"]],
+                          "verified": False}})
+
     causes = defaultdict(float)
     for i in sorted(gap_cells, key=lambda i: -res[i]):
         y, x = divmod(i, width)
@@ -408,7 +534,7 @@ def main() -> int:
         ring = [[round(a, 7), round(b, 7)] for a, b in
                 ((l, t - px), (l + px, t - px), (l + px, t), (l, t), (l, t - px))]
         cause = gap_cause(i)
-        causes[cause] += res[i]
+        causes[cause] += round(res[i], 1)
         gid = f"SR-GAP-{y:03d}-{x:03d}"
         feats.append({"type": "Feature", "id": gid,
                       "geometry": {"type": "Polygon", "coordinates": [ring]},
@@ -431,7 +557,8 @@ def main() -> int:
 
     sites = [f["properties"] for f in feats if f["properties"]["kind"] == "shelter"]
     cap = sum(p["capacity_people"] for p in sites)
-    cap_min = sum(math.floor(c["footprint"] / M2_PER_PERSON_MIN) for c in chosen)
+    cap_min = sum(math.floor(p["footprint_m2"] / M2_PER_PERSON_MIN) for p in sites)
+    gap_res = sum(f["properties"]["residents"] for f in feats if f["properties"]["kind"] == "gap_cell")
     cap_all = sum(p["capacity_people_all_floors"] for p in sites)
     tier_n = [sum(1 for c in chosen if c["tier"] == t) for t in (1, 2, 3)]
     plan_note = f"plan read: {pv['file']} ({pv['name']}, sha256 {pv['sha256'][:12]})"
@@ -459,7 +586,7 @@ def main() -> int:
     add("shelters.capacity_people_all_floors", cap_all, "people", "shelter places counting every floor",
         [CALL["buildings"]], f"sum over sites of floor(footprint x num_floors / {M2_PER_PERSON} m2), num_floors 1 where missing",
         "Overture num_floors; walls and stairs not deducted")
-    add("shelters.footprint_m2", round(sum(c["footprint"] for c in chosen)), "m2", "ground-floor footprint of all sites",
+    add("shelters.footprint_m2", round(sum(p["footprint_m2"] for p in sites)), "m2", "ground-floor footprint of all sites",
         [CALL["buildings"]], "sum of polygon areas, lon/lat to metres with cos(latitude)")
     add("shelters.residents_within_500m_walk", round(within), "people",
         "residents with a shelter within 500 m on foot over safe streets", base,
@@ -480,7 +607,8 @@ def main() -> int:
         "sum(walk x residents) / sum(residents)")
     add("shelters.residents_beyond_500m_walk", round(gap_res), "people",
         "residents whose nearest shelter is more than 500 m away on foot (or not reachable on safe streets)", base,
-        f"sum over {len(gap_cells)} cells", f"{len(no_network)} cells have no safe street within reach")
+        f"sum of residents over the {len(gap_cells)} gap cells in systems/shelters.geojson",
+        f"{len(no_network)} of them have no route on safe streets to any shelter")
     add("shelters.residents_no_safe_route", round(no_route_res), "people",
         "residents with no route on safe streets to any shelter", base,
         f"sum over {len(no_network)} lived-in cells not reached by the walk from any site",
@@ -491,13 +619,45 @@ def main() -> int:
                "nearest shelter more than 500 m away on safe streets": "detour",
                "safe streets here do not lead to any building on safe ground": "street_island"}[cause]
         add(f"shelters.gap_residents_{key}", round(v), "people",
-            f"residents beyond 500 m on foot because: {cause}", base, "sum over gap cells with this cause")
+            f"residents beyond 500 m on foot because: {cause}", base,
+            "sum of residents over gap cells with this cause in systems/shelters.geojson",
+            "each cause is rounded on its own, so the causes can differ from the total by 1 or 2")
+    for zname, r in routes.items():
+        z = f"shelters.out_{zname}"
+        add(f"{z}_cells", r["cells"], "cells", f"100 m cells in the {zname} zone with a road node",
+            [CALL["roads"], CALL["grid_a"]], f"cells with {zone_bands[zname]} > 0 holding a network node")
+        if not r["cells"]:
+            continue
+        add(f"{z}_share_within_500m", round(r["cells_out_within_500m"] / r["cells"], 4), "share",
+            f"share of those {zname} cells from which safe ground is within 500 m along roads",
+            [CALL["roads"], CALL["grid_a"], CALL["grid_50"]],
+            f"{r['cells_out_within_500m']} / {r['cells']}; per cell the node nearest its centre, multi-source Dijkstra from the safe network")
+        add(f"{z}_longest_m", round(r["max_m"]) if r["max_m"] is not None else None, "m",
+            f"longest way along roads from a {zname} zone cell to safe ground",
+            [CALL["roads"], CALL["grid_a"], CALL["grid_50"]],
+            "max over zone cells of the walk from the node nearest the cell centre",
+            f"{r['cells_without_way_out']} cells have no street link to safe ground at all")
+        add(f"{z}_without_way_out", r["cells_without_way_out"], "cells",
+            f"{zname} zone cells whose streets do not connect to safe ground",
+            [CALL["roads"], CALL["grid_a"], CALL["grid_50"]], "zone cells without any node reaching the safe network")
+        add(f"{z}_mean_m", round(r["mean_m"]) if r["mean_m"] is not None else None, "m",
+            f"mean way along roads from a {zname} zone cell to safe ground",
+            [CALL["roads"], CALL["grid_a"], CALL["grid_50"]], "mean over zone cells with a way out")
+    zone_nodes = sum(sum(zs.values()) for zs in exits.values())
+    main_nodes = sum(sum(zs.values()) for _, zs in main_exits)
+    add("shelters.exit_points", len(exits), "points", "nodes where routes out of a zone reach safe ground",
+        [CALL["roads"], CALL["grid_a"], CALL["grid_50"]], "roots of the shortest-path forest")
+    add("shelters.main_exit_points", len(main_exits), "points",
+        f"exit points reached from at least {EXIT_MIN_NODES} street nodes in a zone (shown in the GeoJSON)",
+        [CALL["roads"], CALL["grid_a"], CALL["grid_50"]], f"roots with >= {EXIT_MIN_NODES} zone nodes",
+        f"they take {main_nodes} of {zone_nodes} zone nodes ({main_nodes / zone_nodes:.1%}); a node in two zones counts twice")
     add("shelters.safe_buildings", n_safe_buildings, "buildings", "buildings on safe ground (30 m margin)",
         [CALL["buildings"], CALL["grid_a"], CALL["grid_50"]], f"of {n_buildings} buildings")
     add("shelters.walk_edges_kept", edges_kept, "edges", "street edges on safe ground used for walking",
         [CALL["roads"], CALL["grid_a"]], f"{edges_cut} edges cut (zone, outside boundary, motorway/trunk excluded before)")
     OUT_NUMBERS.parent.mkdir(parents=True, exist_ok=True)
     OUT_NUMBERS.write_text(json.dumps(N, indent=1, ensure_ascii=False) + "\n")
+    write_md_block("shelters", N, pv)
 
     summary = {n["id"]: n["value"] for n in N}
     summary["plan_read"] = {k: pv[k] for k in ("file", "name", "plan", "districts", "residents")}

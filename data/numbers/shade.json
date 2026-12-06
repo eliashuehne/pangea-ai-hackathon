@@ -29,7 +29,7 @@
  },
  {
   "id": "shade.hot_cells_residents",
-  "value": 144402,
+  "value": 144399,
   "unit": "people",
   "what": "residents after the move living in the hot cells",
   "call_ids": [
@@ -52,7 +52,7 @@
    "e54371a0c1e50938"
   ],
   "script": "scripts/systems/shade.py",
-  "formula": "144402 / 860025",
+  "formula": "144399 / 860025",
   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
  },
  {
@@ -148,7 +148,7 @@
   ],
   "script": "scripts/systems/shade.py",
   "formula": "per hot cell min(row metres x 9.144 m, (1 - tree share) x cell area), summed",
-  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  "note": "141999.9 m2 before rounding; rows can add less canopy than length x crown when a cell would pass a tree share of 1; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
  },
  {
   "id": "shade.tree_share_hot_before",
@@ -161,7 +161,7 @@
    "e54371a0c1e50938"
   ],
   "script": "scripts/systems/shade.py",
-  "formula": "area-weighted mean of WorldCover tree cover share over hot cells",
+  "formula": "sum of tree_m2_before / sum of area_m2 over hot cells = 86649 / 4401329",
   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
  },
  {
@@ -176,7 +176,7 @@
    "e54371a0c1e50938"
   ],
   "script": "scripts/systems/shade.py",
-  "formula": "(86647 m2 + 142000 m2) / 4401337 m2",
+  "formula": "(86649 m2 + 142000 m2) / 4401329 m2",
   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
  },
  {

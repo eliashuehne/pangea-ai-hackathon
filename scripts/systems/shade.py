@@ -45,7 +45,8 @@ height), e54371a0c1e50938 (building height), b0896891eb575025 (roads),
 move; the plan version read is printed and written to the outputs).
 
 Usage: python3 -I scripts/systems/shade.py
-Outputs: systems/shade.geojson, data/numbers/shade.json
+Outputs: systems/shade.geojson, data/numbers/shade.json and the "shade"
+block of systems/shade_shelters.md
 """
 from __future__ import annotations
 
@@ -163,6 +164,33 @@ def plan_cells(meta: dict, path: Path = PLAN_FILE) -> dict:
         for i, v in w.items():
             out[i] += res * v / tot
     return dict(out)
+
+
+# ---------------------------------------------------------------- report
+MD_FILE = ROOT / "systems/shade_shelters.md"
+
+
+def write_md_block(tag: str, numbers: list, pv: dict) -> None:
+    """Replace the block between <!-- {tag}:start --> and <!-- {tag}:end -->
+    in systems/shade_shelters.md with a table of the register entries."""
+    lines = [f"<!-- {tag}:start -->",
+             f"Written by `{numbers[0]['script']}` from `data/numbers/{tag}.json`. "
+             f"Plan read: `{pv['file']}` ({pv['name']}, {pv['districts']} districts, "
+             f"{pv['residents']} residents, sha256 `{pv['sha256'][:12]}`).", "",
+             "| id | value | unit | what |", "|---|---|---|---|"]
+    for n in numbers:
+        v = n["value"]
+        v = "n/a" if v is None else f"{v:,}"  # the register value as stored, with thousands commas
+        lines.append(f"| `{n['id']}` | {v} | {n['unit']} | {n['what']} |")
+    lines.append(f"<!-- {tag}:end -->")
+    block = "\n".join(lines)
+    text = MD_FILE.read_text() if MD_FILE.exists() else ""
+    a, b = f"<!-- {tag}:start -->", f"<!-- {tag}:end -->"
+    if a in text and b in text:
+        text = text[:text.index(a)] + block + text[text.index(b) + len(b):]
+    else:
+        text = text.rstrip() + "\n\n" + block + "\n"
+    MD_FILE.write_text(text)
 
 
 # ---------------------------------------------------------------- geometry
@@ -302,11 +330,7 @@ def main() -> int:
         return t / a, a, t
 
     city = [i for i in range(n_cells) if inside[i]]
-    hot_before, hot_area, hot_tree_m2 = share(hot)
-    hot_after, _, _ = share(hot, canopy_cell)
     city_before, city_area, city_tree_m2 = share(city)
-    city_after, _, _ = share(city, canopy_cell)
-    canopy_total = sum(canopy_cell.values())
 
     # water points: non-intermittent waterways through warm lived-in cells
     by_proxy = sorted(proxy[i] for i in lived)
@@ -348,8 +372,9 @@ def main() -> int:
                           "built_m2_per_ha": round(num(built[c]), 1),
                           "building_height_m": round(num(bheight[c]), 2),
                           "built_volume_m3_per_m2": round(num(built[c]) / 10000 * num(bheight[c]), 3),
-                          "tree_share_before": round(tb, 3),
-                          "tree_share_after": round(tb + canopy_cell[c] / area, 3),
+                          "tree_share_before": round(tb, 4),
+                          "tree_share_after": round(tb + canopy_cell[c] / area, 4),
+                          "tree_m2_before": round(tb * area, 1),
                           "tree_height_m": None if math.isnan(tree_h[c]) else round(tree_h[c], 2),
                           "ndvi": None if math.isnan(ndvi[c]) else round(ndvi[c], 3),
                           "heat_proxy_m3_per_m2": round(proxy[c], 4),
@@ -357,7 +382,7 @@ def main() -> int:
                           "score": round(score[c], 1),
                           "tree_row_m": round(row_len_cell.get(c, 0.0), 1),
                           "canopy_added_m2": round(canopy_cell[c], 1),
-                          "area_m2": round(area),
+                          "area_m2": round(area, 1),
                           "call_ids": cid_cells, "verified": False}})
     for k, r in enumerate(sorted(rows, key=lambda r: -r["length"]), 1):
         rid = f"SH-R-{k:04d}"
@@ -402,7 +427,16 @@ def main() -> int:
         "features": feats}, ensure_ascii=False))
 
     pop_after = sum(res.values())
-    hot_res = sum(res[c] for c in hot)
+    # totals over the hot cells are taken from the rounded feature values, so
+    # they can be recomputed exactly from systems/shade.geojson
+    hp = [f["properties"] for f in feats if f["properties"]["kind"] == "hot_cell"]
+    hot_res = sum(p["residents"] for p in hp)
+    hot_area = sum(p["area_m2"] for p in hp)
+    hot_tree_m2 = sum(p["tree_m2_before"] for p in hp)
+    canopy_total = sum(p["canopy_added_m2"] for p in hp)
+    hot_before = hot_tree_m2 / hot_area
+    hot_after = (hot_tree_m2 + canopy_total) / hot_area
+    city_after = (city_tree_m2 + canopy_total) / city_area
     total_len = sum(r["length"] for r in rows)
     total_trees = sum(r["trees"] for r in rows)
     cells_with_rows = sum(1 for c in hot if row_len_cell.get(c, 0) > 0)
@@ -439,9 +473,11 @@ def main() -> int:
     add("shade.hot_cells_with_rows", cells_with_rows, "cells", "hot cells crossed by at least one tree row",
         [CALL["roads"]] + base, "count")
     add("shade.canopy_added_m2", round(canopy_total), "m2", "tree canopy added by the rows at maturity",
-        [CALL["roads"]] + base, f"per hot cell min(row metres x {CROWN_M:.3f} m, (1 - tree share) x cell area), summed")
+        [CALL["roads"]] + base, f"per hot cell min(row metres x {CROWN_M:.3f} m, (1 - tree share) x cell area), summed",
+        f"{canopy_total:.1f} m2 before rounding; rows can add less canopy than length x crown "
+        "when a cell would pass a tree share of 1")
     add("shade.tree_share_hot_before", round(hot_before, 4), "share", "tree cover share in the hot cells today",
-        base, "area-weighted mean of WorldCover tree cover share over hot cells")
+        base, f"sum of tree_m2_before / sum of area_m2 over hot cells = {round(hot_tree_m2)} / {round(hot_area)}")
     add("shade.tree_share_hot_after", round(hot_after, 4), "share", "tree cover share in the hot cells with the rows",
         [CALL["roads"]] + base, f"({round(hot_tree_m2)} m2 + {round(canopy_total)} m2) / {round(hot_area)} m2")
     add("shade.tree_share_city_before", round(city_before, 4), "share", "tree cover share of the whole city today",
@@ -462,6 +498,7 @@ def main() -> int:
         base, "score of the last selected cell")
     OUT_NUMBERS.parent.mkdir(parents=True, exist_ok=True)
     OUT_NUMBERS.write_text(json.dumps(N, indent=1, ensure_ascii=False) + "\n")
+    write_md_block("shade", N, pv)
 
     summary = {n["id"]: n["value"] for n in N}
     summary["plan_read"] = {k: pv[k] for k in ("file", "name", "plan", "districts", "residents")}
