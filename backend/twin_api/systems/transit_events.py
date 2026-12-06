@@ -51,10 +51,11 @@ from collections import defaultdict
 
 from ..calllog import call_ids
 from ..grid import Grid, num
+from ..network import metres
 from ..paths import REPO_ROOT as ROOT
 from .transit import (
     BASELINE_GROUPS, BRIDGE_WORDS, CALL, FILES, OUT as TRANSIT_OUT, RADIUS_M, LineIndex,
-    lines_of, merge_fragment, metres, sha256,
+    lines_of, merge_fragment, sha256,
 )
 
 SCRIPT = "backend/twin_api/systems/transit_events.py"

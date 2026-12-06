@@ -91,10 +91,11 @@ OUT = {
     "doc": "systems/transit.md",
 }
 
-# Shared with the network check so both build the same network.
-# TODO: the network-building steps below still mirror twin_api.network.main;
-# move them into one function there and call it from both.
-from ..network import BRIDGE_MAX_M, CUT_SHARE, M_LAT, M_LON, STEP_M, WALK_CLASSES  # noqa: E402
+# The road network is built by the same functions as the network check.
+from ..network import (  # noqa: E402
+    CUT_SHARE, M_LAT, M_LON, STEP_M, WALK_CLASSES, UnionFind, connect, is_cut, metres, node_near,
+    sample_road, zone_max,
+)
 
 BIN_ROWS, BIN_COLS = 4, 5   # demand bins in 100 m grid cells
 RADIUS_M = 400.0            # team proposal (Briefing-Peter, Aufgabe 3)
@@ -121,30 +122,6 @@ DOC_END = "<!-- END GENERATED -->"
 
 
 # ---------------------------------------------------------------- helpers
-
-class UnionFind:
-    def __init__(self):
-        self.parent = {}
-
-    def find(self, a):
-        p = self.parent.setdefault(a, a)
-        while p != self.parent[p]:
-            self.parent[p] = self.parent[self.parent[p]]
-            p = self.parent[p]
-        self.parent[a] = p
-        return p
-
-    def union(self, a, b):
-        ra, rb = self.find(a), self.find(b)
-        if ra != rb:
-            self.parent[rb] = ra
-
-
-def metres(lon1, lat1, lon2, lat2):
-    dx = (lon2 - lon1) * M_LON * math.cos(math.radians(lat1))
-    dy = (lat2 - lat1) * M_LAT
-    return math.hypot(dx, dy)
-
 
 def largest_remainder(values: dict, total: int) -> dict:
     floors = {k: math.floor(v) for k, v in values.items()}
@@ -309,7 +286,7 @@ def main(argv) -> int:
     n = g.w * g.h
     pop = g.band("population")
     present = [h for h in COMPARED if h in g.bands]
-    zone = [max(num(g.bands[h][i]) for h in present) for i in range(n)]
+    zone = zone_max(g, present)
     inside = [not math.isnan(v) for v in pop]
     water = g.band("wildfire:water")
     haz100 = {"liquefaction": g.band("liquefaction:in_zone"),
@@ -330,30 +307,10 @@ def main(argv) -> int:
         coords = f["geometry"]["coordinates"]
         props = f.get("properties") or {}
         cls = props.get("class")
-        cells, len_half = set(), 0.0
-        haz_m = Counter()
-        for (lon1, lat1, *_), (lon2, lat2, *_) in zip(coords, coords[1:]):
-            dist = metres(lon1, lat1, lon2, lat2)
-            steps = max(1, math.ceil(dist / STEP_M))
-            for k in range(steps + 1):
-                c = g.cell_trunc(lon1 + (lon2 - lon1) * k / steps, lat1 + (lat2 - lat1) * k / steps)
-                if c is not None:
-                    cells.add(c)
-                    if k < steps:
-                        len_half += dist / steps if zone[c] >= CUT_SHARE else 0.0
-                        for h, b in cut_band.items():
-                            if num(b[c]) >= CUT_SHARE:
-                                haz_m[h] += dist / steps
-        ends = [g.cell_trunc(*coords[0][:2]), g.cell_trunc(*coords[-1][:2])]
-        end_zone = max((zone[c] for c in ends if c is not None), default=0.0)
-        keys = [(round(lon, 7), round(lat, 7)) for lon, lat, *_ in coords]
-        zmax = max((zone[c] for c in cells), default=0.0)
-        walk = cls in WALK_CLASSES
-        hit = zmax >= CUT_SHARE
-        if hit:
-            hit = end_zone >= CUT_SHARE or len_half > BRIDGE_MAX_M
-        segs.append({"cls": cls, "name": props.get("name"), "keys": keys, "coords": coords,
-                     "cells": cells, "walk": walk, "cut": hit, "haz_m": haz_m})
+        seg = sample_road(coords, g.cell_trunc, zone, cut_band)
+        segs.append({"cls": cls, "name": props.get("name"), "keys": seg["keys"], "coords": coords,
+                     "cells": seg["cells"], "walk": cls in WALK_CLASSES,
+                     "cut": is_cut(seg, CUT_SHARE, "bridge"), "haz_m": seg["band_m"]})
 
     def on_edge(i):
         y, x = divmod(i, g.w)
@@ -364,16 +321,9 @@ def main(argv) -> int:
                     return True
         return False
 
-    uf, cell_node, kept_keys = UnionFind(), {}, set()
-    for s in segs:
-        if s["walk"] or s["cut"]:
-            continue
-        keys = s["keys"]
-        for k in keys[1:]:
-            uf.union(keys[0], k)
-        kept_keys.update(keys)
-        for c in s["cells"]:
-            cell_node.setdefault(c, keys[0])
+    kept = [s for s in segs if not (s["walk"] or s["cut"])]
+    uf, cell_node = connect(kept)
+    kept_keys = {k for s in kept for k in s["keys"]}
 
     edge_roots = set()
     for s in segs:
@@ -385,14 +335,7 @@ def main(argv) -> int:
     def cell_root(i):
         if i in cell_root_cache:
             return cell_root_cache[i]
-        node = cell_node.get(i)
-        if node is None:
-            y, x = divmod(i, g.w)
-            for dy in (-1, 0, 1):
-                for dx in (-1, 0, 1):
-                    j = (y + dy) * g.w + (x + dx)
-                    if node is None and 0 <= y + dy < g.h and 0 <= x + dx < g.w:
-                        node = cell_node.get(j)
+        node = node_near(cell_node, i, g.w, g.h)
         r = uf.find(node) if node is not None else None
         cell_root_cache[i] = r
         return r
