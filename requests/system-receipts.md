@@ -4,7 +4,7 @@ From Peter's systems (issue #52, PR #56, branch `claude/system-receipts-9692f5`)
 
 ## What it proves
 
-Every site in `systems/sites.geojson` gets `receipt` (the call_id of a `read_sites` answer in `data/calllog.jsonl`) and `verified: true` only if that answer confirms the site. On `main` 2f17170, 478 of 1,411 sites are verified. These calls cover the remaining 933:
+Every site in `systems/sites.geojson` gets `receipt` (the call_id of a `read_sites` answer in `data/calllog.jsonl`) and `verified: true` only if that answer confirms the site. On `main` 1ca4636, 478 of 1,528 sites are verified. These calls cover 933 of the remaining 1,050:
 
 | System | Kind | Sites | Read as | Calls (estimate) |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ Every site in `systems/sites.geojson` gets `receipt` (the call_id of a `read_sit
 | transit | `crossing` | 227 | each line as points 25 m apart (9,354 points in all), in order of rank | 23 |
 | | | **933** | | **33** |
 
-Shade is complete (106 of 106; each tree row carries the receipt of the heat spot it lies in).
+Shade is complete (106 of 106; each tree row carries the receipt of the heat spot it lies in). Not planned: the 117 `power_line_today` lines. `twin_api.systems.energy` keeps them at `verified: false` on purpose, as existing assets measured on the export grid (`9da4aea3e52ec445`, `6b9539797ece4388`); reading their 62 km inside the city would need about 2,550 more points (see the open question at the end).
 
 ## Before the calls
 
@@ -43,6 +43,8 @@ For every request: `uv run python -m twin_api.systems.receipts show <N>` prints 
 | 3 | `wind_cell` | 1, WC-02 | wind_power_100m, wind_speed_100m, land_cover, population |
 
 The counted zone layers are left out: every answer carries the exposure block for all hazards whatever the layers (call `80c57338d4b30dcc`).
+
+`requests/energy.md` (written by `twin_api.systems.energy`) asks for the same reads: its section 1 is request 3 with the zone layers added, its section 2 is requests 1 and 2. Run each read once. An answer from `requests/energy.md` counts for these requests too, and `batch` leaves out any energy site whose answer is already logged.
 
 ### B. Shelters, existing flow (1 call)
 
@@ -98,3 +100,7 @@ A trial run against the team's own exported grids (`6b9539797ece4388`, `b208de52
 - The distance from each demand point to the nearest line (`metro_tram_distance_m`, `rail_any_distance_m`): a group read gives no distance per point. These numbers rest on the railway export `b7d392255c5ea965`.
 - Tree rows: the street lines are not read themselves. They lie inside their heat spot, whose read confirms zone share 0.
 - Today's substations: their receipt confirms the zone status that places a replacement, not zone share 0 (rule in `twin_api.systems.energy`).
+
+## Open question for Peter
+
+The 117 `power_line_today` lines claim their length in each zone (`length_in_zone_m_by_hazard`). They could be read like the crossings, as points 25 m apart, but only for the part inside the city. `twin_api.systems.receipts` would need a line reader for energy, and the energy module would have to accept the receipt. Until then they stay unverified, with the export receipts in `call_ids`.
