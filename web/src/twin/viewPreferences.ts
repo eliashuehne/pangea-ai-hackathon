@@ -26,6 +26,7 @@ export interface GraphicsSettings {
 export interface ViewPreferences extends GraphicsSettings {
   time: TimeOfDay;
   model: CityModel;
+  trackpadOrbit: boolean;
 }
 
 export const timeOptions: { value: TimeOfDay; label: string }[] = [
@@ -49,7 +50,7 @@ export const QUALITY_PRESETS: Record<NamedQualityPreset, Omit<GraphicsSettings, 
   balanced: {
     resolutionScale: 1.5,
     shadows: "high",
-    ambientOcclusion: false,
+    ambientOcclusion: true,
     bloom: true,
     tiltShift: false,
     antialiasing: "smaa",
@@ -97,7 +98,7 @@ export const QUALITY_PRESET_INFO: {
     id: "balanced",
     label: "Balanced",
     tagline: "Recommended default",
-    summary: "Up to 1.5x DPR, 2048px shadows, SMAA, bloom, efficient meshes, and smart viewport culling.",
+    summary: "Up to 1.5x DPR, 2048px soft shadows, N8AO contact occlusion, SMAA, bloom, and smart viewport culling.",
   },
   {
     id: "high",
@@ -168,6 +169,7 @@ export function defaultViewPreferences(): ViewPreferences {
   return {
     time: "golden",
     model: import.meta.env?.VITE_CESIUM_ION_TOKEN ? "photoreal" : "generated",
+    trackpadOrbit: false,
     preset: "balanced",
     ...QUALITY_PRESETS.balanced,
   };
@@ -188,6 +190,7 @@ export function readViewPreferences(project: string): ViewPreferences {
       model: saved.model === "generated" || saved.model === "photoreal"
         ? (saved.model === "photoreal" && !import.meta.env?.VITE_CESIUM_ION_TOKEN ? "generated" : saved.model)
         : defaults.model,
+      trackpadOrbit: typeof saved.trackpadOrbit === "boolean" ? saved.trackpadOrbit : defaults.trackpadOrbit,
       preset: defaults.preset,
       resolutionScale: VALID_RES.includes(saved.resolutionScale) ? saved.resolutionScale : defaults.resolutionScale,
       shadows: VALID_SHADOWS.includes(saved.shadows) ? saved.shadows : defaults.shadows,

@@ -56,7 +56,9 @@ export function SettingsRoute() {
             type="button"
             variant="ghost"
             size="sm"
-            onClick={() => handleChange({ ...defaultViewPreferences(), time: view.time, model: view.model })}
+            onClick={() =>
+              handleChange({ ...defaultViewPreferences(), time: view.time, model: view.model, trackpadOrbit: view.trackpadOrbit })
+            }
           >
             <RotateCcw /> Reset to Balanced
           </Button>
@@ -82,7 +84,10 @@ export function SettingsRoute() {
               <Sparkles className="size-4" /> Always-on smart optimizations
             </CardTitle>
             <CardDescription className="text-xs leading-relaxed">
-              Every preset uses frustum-aware agent spawning (cars and pedestrians recycle into the visible viewport and scale off at city-wide altitude), tile frustum culling for buildings, roads, and trees, opaque early-Z sea rendering, batched district outlines, and lazy wet-cell-only flood meshes.
+              Every preset uses frustum-aware agent spawning (cars and pedestrians recycle into the visible viewport and scale off at city-wide altitude), tile frustum culling for buildings, roads, and trees, opaque early-Z sea rendering, batched district outlines, and lazy wet-cell-only flood meshes. Aerial orthophotos map onto both ground and 3D building roofs; set{" "}
+              <code className="bg-muted rounded px-1 py-0.5 font-mono text-[11px]">VITE_CESIUM_ION_TOKEN</code> in{" "}
+              <code className="bg-muted rounded px-1 py-0.5 font-mono text-[11px]">.env</code> or{" "}
+              <code className="bg-muted rounded px-1 py-0.5 font-mono text-[11px]">web/.env</code> to also unlock Google Photorealistic 3D Tiles ({import.meta.env.VITE_CESIUM_ION_TOKEN ? "enabled" : "not configured"}).
             </CardDescription>
           </CardHeader>
         </Card>

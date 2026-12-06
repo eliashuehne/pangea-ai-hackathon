@@ -50,7 +50,9 @@ export function ViewerSettings({
             type="button"
             variant="ghost"
             size="sm"
-            onClick={() => onChange({ ...defaultViewPreferences(), time: value.time, model: value.model })}
+            onClick={() =>
+              onChange({ ...defaultViewPreferences(), time: value.time, model: value.model, trackpadOrbit: value.trackpadOrbit })
+            }
           >
             <RotateCcw /> Reset
           </Button>
