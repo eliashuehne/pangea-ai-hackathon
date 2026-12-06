@@ -52,6 +52,7 @@ import { realCityOptions, TerrainFlood, TerrainRelief, TilesDrape, TilesReady, u
 import { tilesFrame } from "./scene/terrain";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
+import { Network } from "./scene/Network";
 import { useSurroundings } from "./scene/surroundings";
 import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
@@ -1008,6 +1009,7 @@ export function Twin({ project, name, center, revision }: {
                   />
                 </>
               ) : null}
+              {data.meta ? <Network project={project} meta={data.meta} /> : null}
               {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
             {hasComposer ? (
