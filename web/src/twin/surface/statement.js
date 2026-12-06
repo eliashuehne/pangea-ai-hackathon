@@ -2,16 +2,19 @@
 // today and the plan as two bars. The numbers are registry ids; no number is typed here.
 
 import { esc, ICON } from './dom.js';
+import { isBacked } from './registry.js';
 import { num, value, delta, flag, receiptHTML, click as receiptClick } from './receipts.js';
 
 // Ids in data/numbers.json that the statements use. A host may bring its own in host.figures.
 const FIG = {
-  population: 'valencia.city.population.residents',
-  anyToday: 'valencia.today.any_zone.residents_about',
-  anyPlan: 'valencia.plan.any_zone.residents',
-  moves: 'valencia.plan.moves.residents',
-  moveMean: 'valencia.plan.moves.mean_distance_m',
-  heatGrain: 'valencia.limits.hot_days.grain_km'
+  population: 'today.population.residents',
+  gridPopulation: 'analysis.exposure.population.residents',
+  zoneLower: 'analysis.exposure.any_zone.residents_lower',
+  zoneUpper: 'analysis.exposure.any_zone.residents_upper',
+  anyPlan: 'plan.any_zone.residents',
+  moves: 'plan.moves.residents',
+  moveMean: 'plan.moves.mean_distance_m',
+  heatGrain: 'limits.hot_days.grain_km'
 };
 
 const isWorst = (c) => (c.group ?? 'worst') === 'worst';
@@ -38,6 +41,22 @@ const todayPlan = (S, ids, plan, color, words) =>
     color
   );
 
+function hasNumber(S, id) {
+  const entry = id == null ? null : S.host.numbers.get(id);
+  return isBacked(entry) && Number.isFinite(entry.value);
+}
+
+/** The import gives bounds for the union of hazard zones because their overlap within each cell is unknown. */
+function baselineExposure(S, fig) {
+  if (!hasNumber(S, fig.zoneLower) || !hasNumber(S, fig.zoneUpper)) return null;
+  const lower = value(S, fig.zoneLower);
+  const upper = value(S, fig.zoneUpper);
+  if (lower > upper) return null;
+  const exact = lower === upper;
+  const count = exact ? num(S, fig.zoneLower) : `${num(S, fig.zoneLower)}–${num(S, fig.zoneUpper)}`;
+  return { exact, lead: `${count} live in modeled hazard zones.` };
+}
+
 /** The topic of the current selection: city, one worst case, several worst cases, or the plan. */
 export function topic(S) {
   const city = S.host.saveCity?.();
@@ -61,49 +80,63 @@ export function topic(S) {
     const c = on[0];
     const ids = counterIds(c);
     const head = { color: c.color, kicker: c.label, sub: c.note };
-    if (!ids.today) {
+    if (!hasNumber(S, ids.today)) {
       // A worst case without a count of residents. The heat layer has one cell size for the whole city.
-      const lead = c.id === 'heat' && S.host.numbers.get(fig.heatGrain) ? `The heat layer covers the whole city. Its cells are ${num(S, fig.heatGrain)} km wide.` : `${esc(c.label)}: ${esc(c.note || 'no count of residents')}.`;
+      const lead = c.id === 'heat' && hasNumber(S, fig.heatGrain) ? `The heat layer covers the whole city. Its cells are ${num(S, fig.heatGrain)} km wide.` : `${esc(c.label)}: ${esc(c.note || 'no count of residents')}.`;
       return { ...head, lead };
     }
+    const hasPlan = hasNumber(S, ids.plan);
     return {
       ...head,
-      lead: plan && ids.plan ? `In the plan, ${num(S, ids.plan, 'is-plan')} residents live in the ${esc(zoneOf(c))}. Today ${num(S, ids.today)} do.` : `${num(S, ids.today)} residents live in the ${esc(zoneOf(c))} today.`,
-      cmp: ids.plan ? todayPlan(S, ids, plan, c.color, 'residents in the zone with the plan') : ''
+      lead: plan && hasPlan ? `In the plan, ${num(S, ids.plan, 'is-plan')} residents live in the ${esc(zoneOf(c))}. Today ${num(S, ids.today)} do.` : `${num(S, ids.today)} residents live in the ${esc(zoneOf(c))} today.`,
+      cmp: hasPlan ? todayPlan(S, ids, plan, c.color, 'residents in the zone with the plan') : ''
     };
   }
+  const baseline = baselineExposure(S, fig);
+  const planAvailable = hasNumber(S, fig.anyPlan);
+  const planLead = planAvailable ? `In the plan, ${num(S, fig.anyPlan, 'is-plan')} residents live in a modeled hazard zone.` : '';
+  const comparison = baseline?.exact && planAvailable
+    ? todayPlan(S, { today: fig.zoneLower, plan: fig.anyPlan }, plan, null, 'residents in a hazard zone with the plan')
+    : '';
   if (on.length > 1) {
     const counted = worst.filter((c) => counterIds(c).today);
     const all = counted.length > 0 && counted.every((c) => st.on[c.id]);
     const names = on.map((c) => c.label);
     const lines = on
-      .filter((c) => counterIds(c).today)
+      .filter((c) => hasNumber(S, counterIds(c).today))
       .map((c) => {
         const ids = counterIds(c);
-        return `<span class="o2-dot" style="--c:${esc(c.color)}"></span><b>${esc(c.label)}</b> ${num(S, ids.today)} residents in the zone today${ids.plan ? `, <span class="is-plan">${num(S, ids.plan)} in the plan</span>` : ''}`;
+        return `<span class="o2-dot" style="--c:${esc(c.color)}"></span><b>${esc(c.label)}</b> ${num(S, ids.today)} residents in the zone today${hasNumber(S, ids.plan) ? `, <span class="is-plan">${num(S, ids.plan)} in the plan</span>` : ''}`;
       });
-    if (!all) return { color: 'var(--o2-ink-3)', kicker: 'Worst cases', sub: '', lead: `${esc(names.slice(0, -1).join(', '))} and ${esc(names[names.length - 1])} are on.`, lines };
+    if (!all || !baseline) return { color: 'var(--o2-ink-3)', kicker: 'Worst cases', sub: '', lead: `${esc(names.slice(0, -1).join(', '))} and ${esc(names[names.length - 1])} are on.`, lines };
     return {
       color: 'var(--o2-ink-3)', kicker: 'All counted zones', sub: '',
-      lead: plan ? `In the plan, ${num(S, fig.anyPlan, 'is-plan')} residents live in a hazard zone. Today about ${num(S, fig.anyToday)} do.` : `About ${num(S, fig.anyToday)} residents live in at least one of these zones today.`,
-      cmp: todayPlan(S, { today: fig.anyToday, plan: fig.anyPlan }, plan, null, 'residents in a hazard zone with the plan'),
+      lead: [plan && planLead, `Today, ${baseline.lead}`].filter(Boolean).join(' '),
+      cmp: comparison,
       lines
     };
   }
-  if (plan) {
+  if (plan && planAvailable) {
+    const moves = hasNumber(S, fig.moves) && hasNumber(S, fig.moveMean)
+      ? [`${num(S, fig.moves)} residents move, ${num(S, fig.moveMean)} m on average.`]
+      : [];
     return {
       color: 'var(--o2-plan)', kicker: 'Plan', sub: '',
-      lead: `In the plan, ${num(S, fig.anyPlan, 'is-plan')} residents live in a hazard zone. Today about ${num(S, fig.anyToday)} do.`,
-      cmp: todayPlan(S, { today: fig.anyToday, plan: fig.anyPlan }, true, null, 'residents in a hazard zone with the plan'),
-      lines: [`${num(S, fig.moves)} residents move, ${num(S, fig.moveMean)} m on average.`]
+      lead: [planLead, baseline && `Today, ${baseline.lead}`].filter(Boolean).join(' '),
+      cmp: comparison,
+      lines: moves
     };
   }
-  const part = value(S, fig.anyToday);
-  const whole = value(S, fig.population);
+  const name = esc(S.host.cityName);
+  const population = [fig.population, fig.gridPopulation].find((id) => hasNumber(S, id));
+  const whole = population ? value(S, population) : null;
   return {
     city: true, color: 'var(--o2-ink-3)', kicker: '', sub: '',
-    lead: `${esc(S.host.cityName || 'Valencia')} has ${num(S, fig.population)} residents. About ${num(S, fig.anyToday)} of them live in a hazard zone today.`,
-    share: part != null && whole ? (100 * part) / whole : null
+    lead: [
+      population ? `${name} has ${num(S, population)} residents.` : name,
+      baseline?.lead
+    ].filter(Boolean).join(population ? ' ' : '. '),
+    share: baseline?.exact && whole ? (100 * value(S, fig.zoneLower)) / whole : null
   };
 }
 
