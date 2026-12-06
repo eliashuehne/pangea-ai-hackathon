@@ -204,7 +204,7 @@ export function ViewOptions({
             <div className="flex items-center justify-between gap-2">
               <div>
                 <Label htmlFor={`${id}-tilt`}>Tilt-shift blur (model look)</Label>
-                {isPage ? <p className="text-muted-foreground text-xs">Miniature depth blur when using ?look=model.</p> : null}
+                {isPage ? <p className="text-muted-foreground text-xs">Miniature depth blur in the model look.</p> : null}
               </div>
               <Switch
                 id={`${id}-tilt`}

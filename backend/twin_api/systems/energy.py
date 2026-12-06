@@ -1104,6 +1104,7 @@ TEXTS = {
     "local.cover_pct": "Share of the yearly demand that sun and wind inside the city cover; the grid brings the rest.",
     "substations.count": "Substations the toolkit lists in Valencia.",
     "substations.in_zone_count": "Substations that stand in a counted hazard zone at their point; each gets a replacement site on safe ground.",
+    "substations.replaced_outside_zones.count": "Substations rebuilt outside every counted hazard zone.",
     "power_lines.count": "Power lines the toolkit lists in Valencia.",
     "power_lines.in_zone_count": "Power lines with any length in a counted hazard zone.",
     "power_lines.in_zone_km": "Length of power lines inside the city that lies in a counted hazard zone.",
@@ -1194,7 +1195,7 @@ def register_values(cfg, dem, roof, ground, wnd, ss, lines, totals, rc, dist, pr
     }
 
 
-def numbers(cfg, reg, ss, wnd, verified_receipts, wind_decision_receipt=None) -> dict:
+def numbers(cfg, reg, ss, wnd, verified_receipts, wind_decision_receipt=None, repl_receipts=()) -> dict:
     d, s_, g = cfg["demand"], cfg["supply"], cfg["grid"]
     city = cfg["inputs"]["city_read"]["call_id"]
     inp = cfg["inputs"]
@@ -1350,6 +1351,10 @@ def numbers(cfg, reg, ss, wnd, verified_receipts, wind_decision_receipt=None) ->
         e("substations.in_zone_count", reg["substations_in_zone_count"], "substations",
           sc("substations_in_zone_count", "read_sites zone_share above 0 at each substation point", [inp["substations"]["path"], "data/calllog.jsonl"],
              [inp["substations"]["call_id"]] + receipts)),
+        e("substations.replaced_outside_zones.count", reg["substations_replaced_outside_zones_count"], "substations",
+          sc("substations_replaced_outside_zones_count",
+             "count replacement substation sites (kind substation_new) whose read_sites receipt shows zone share 0 for every counted hazard",
+             ["systems/energy.geojson", "data/calllog.jsonl"], [inp["substations"]["call_id"]] + list(repl_receipts))),
         e("power_lines.count", reg["power_lines_count"], "lines",
           sc("power_lines_count", "features in the power lines export", [inp["power_lines"]["path"]], [inp["power_lines"]["call_id"]])),
         e("power_lines.in_zone_count", reg["power_lines_in_zone_count"], "lines",
@@ -1516,9 +1521,13 @@ def main() -> int:
         ],
         "sources": {k: v for k, v in cfg["inputs"].items()},
     }
+    repl_ok = [f["properties"] for f in repl_feats if f["properties"].get("verified")]
+    repl_receipts = sorted({p_["receipt"] for p_ in repl_ok})
+    meta["register"]["substations_replaced_outside_zones_count"] = len(repl_ok)
     write_json(OUT_META, meta)
     write_json(OUT_NUMBERS, numbers(cfg, meta["register"], ss_feats, wnd, verified_receipts,
-                                      wind_decision["receipt"] if wind_decision and wind_decision.get("verified") else None))
+                                      wind_decision["receipt"] if wind_decision and wind_decision.get("verified") else None,
+                                      repl_receipts))
     write_requests(feats, receipts)
     if "--requests" in sys.argv:
         write_json(Path(sys.argv[sys.argv.index("--requests") + 1]), receipt_requests(feats))

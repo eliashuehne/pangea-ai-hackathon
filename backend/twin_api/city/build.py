@@ -142,6 +142,13 @@ class Source:
 
     path: Path
     receipt_ids: list[str]
+    # cell size in m of an export_grid file, from the toolkit payload when known
+    cell_m: float | None = None
+
+
+def cell_label(source: Source | None, default: int) -> str:
+    """The grid's cell size in metres for note text; default when the payload did not say."""
+    return str(int((source.cell_m if source else None) or default))
 
 
 @dataclass
@@ -617,7 +624,8 @@ def build_trees(frame: Frame, inputs: CityInputs, footprints: list, roads: dict)
         "schema": SCHEMA,
         "receipt_ids": receipts(*used, tree_grid, roads_used),
         "per_source": per_source,
-        "note": ("tree_cover trees are placed in 20 m cells in proportion to the land_cover "
+        "note": (f"tree_cover trees are placed in {cell_label(used[0], 20) if used else '20'} m cells "
+                 "in proportion to the land_cover "
                  "tree cover share (at most two per cell, only where the boundary-clipped cover grid has "
                  "values), with the tree_height grid as height. street trees line "
                  "primary, secondary and tertiary roads every 14 m for the look of the scene; "
@@ -662,15 +670,16 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
         total_h = sum(m["height"] for _, m, _ in tiles)
         cover_meta = dict(tiles[0][1], height=total_h)
         wild = receipts(*(source for _, _, source in tiles))
+        cover_cell = cell_label(tiles[0][2], 20)
         cover_part = [
             grid("cover", cover_meta, cover, "class", {"classes": ["none", *COVER_CLASSES]},
-                 wild, "Dominant land_cover class of each 20 m cell."),
+                 wild, f"Dominant land_cover class of each {cover_cell} m cell."),
             grid("water", cover_meta, water, "share", {"scale": 1 / 255},
-                 wild, "land_cover water share of each 20 m cell."),
+                 wild, f"land_cover water share of each {cover_cell} m cell."),
         ]
         if has_fire:
             fire_part = [grid("wildfire", cover_meta, fire, "share", {"scale": 1 / 255},
-                              wild, "wildfire:in_zone share of each 20 m cell.")]
+                              wild, f"wildfire:in_zone share of each {cover_cell} m cell.")]
 
     flood_part: list[dict] = []
     if inputs.flood_grid is not None:
@@ -680,7 +689,8 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
             flood_part.append(
                 grid("flood_river", fmeta, river, "m", {"scale": DEPTH_STEP_M},
                      receipts(inputs.flood_grid),
-                     "Mean depth of the 1-in-500-year river flood (flood_river band), 50 m cells."))
+                     f"Mean depth of the 1-in-500-year river flood (flood_river band), "
+                     f"{cell_label(inputs.flood_grid, 50)} m cells."))
         level = inputs.coast_level
         if level is not None and "flood_coast" in flood and "elevation" in flood:
             coast_level = level.value_m
@@ -700,7 +710,8 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
             flood_part.append(
                 grid("elevation", fmeta, [q_elev(v) for v in flood["elevation"]], "m",
                      {"scale": ELEV_STEP_M, "offset": ELEV_OFFSET_M}, receipts(inputs.flood_grid),
-                     (f"Mean elevation above sea level of each 50 m cell (elevation band of the flood "
+                     (f"Mean elevation above sea level of each {cell_label(inputs.flood_grid, 50)} m cell "
+                      f"(elevation band of the flood "
                       f"export), in steps of {ELEV_STEP_M} m from {ELEV_OFFSET_M} m. Same cells as "
                       "flood_river and flood_coast, so a flood surface is elevation plus depth. "
                       "Cells outside the boundary read as the lowest step.")))
@@ -708,9 +719,10 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
     slide_part: list[dict] = []
     if inputs.zone_grid is not None:
         zones, zmeta = read_bands(inputs.zone_grid)
+        zone_cell = cell_label(inputs.zone_grid, 100)
         notes = {
-            "landslide": "landslide:in_zone share of each 100 m cell (susceptibility moderate or higher).",
-            "liquefaction": "liquefaction:in_zone share of each 100 m cell (class high and quake_pga at least 0.1 g).",
+            "landslide": f"landslide:in_zone share of each {zone_cell} m cell (susceptibility moderate or higher).",
+            "liquefaction": f"liquefaction:in_zone share of each {zone_cell} m cell (class high and quake_pga at least 0.1 g).",
         }
         for key, note in notes.items():
             band = zones.get(f"{key}:in_zone")
@@ -762,9 +774,11 @@ def _pick(result: Any, suffixes: tuple[str, ...]) -> Source | None:
         return None
     files = [Path(f) for f in (getattr(result, "files", None) or [])]
     call_id = getattr(result, "call_id", None)
+    payload = getattr(result, "payload", None)
+    cell_m = payload.get("cell_m") if isinstance(payload, dict) else None
     for f in files:
         if f.suffix.lower() in suffixes:
-            return Source(f, [call_id] if call_id else [])
+            return Source(f, [call_id] if call_id else [], cell_m)
     return None
 
 

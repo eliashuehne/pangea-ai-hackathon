@@ -10,7 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Bloom, EffectComposer, HueSaturation, N8AO, SMAA, TiltShift2, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -42,6 +42,7 @@ import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
 import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
 import { GoogleCredits, ionToken, type Credit } from "./scene/GoogleTiles";
+import { ModelEffects } from "./scene/ModelEffects";
 import { WorldContext } from "./world/context";
 import { GeneratedWorld } from "./world/GeneratedWorld";
 import { PhotorealWorld } from "./world/PhotorealWorld";
@@ -50,6 +51,7 @@ import { realCityOptions, TerrainFlood, TerrainRelief, TilesDrape, TilesReady, u
 import { tilesFrame } from "./scene/terrain";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
+import { useSurroundings } from "./scene/surroundings";
 import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
@@ -540,50 +542,6 @@ function ToneMappingSync({ nativeFilmic }: { nativeFilmic: boolean }) {
   return null;
 }
 
-/**
- * Post-processing of the model look: bluish contact shade, no film tone curve, no vignette, and frame
- * edges that blur more the flatter the camera looks (values of design-study/world/src/looks.js, post).
- */
-function ModelEffects({
-  time,
-  tilt,
-  ambientOcclusion,
-  bloom,
-  antialiasing,
-  assetDetail,
-}: {
-  time: TimeOfDay;
-  tilt: boolean;
-  ambientOcclusion: boolean;
-  bloom: boolean;
-  antialiasing: AntialiasingMode;
-  assetDetail: AssetDetail;
-}) {
-  const across = useRef<React.ComponentRef<typeof TiltShift2>>(null);
-  const down = useRef<React.ComponentRef<typeof TiltShift2>>(null);
-  useFrame((state) => {
-    if (!tilt) return;
-    const controls = state.controls as unknown as { getPolarAngle?: () => number } | null;
-    if (!controls?.getPolarAngle) return;
-    const pitch = (controls.getPolarAngle() * 180) / Math.PI;
-    const blur = 0.025 + 0.085 * THREE.MathUtils.smoothstep(pitch, 45, 72);
-    if (across.current) across.current.blur = blur;
-    if (down.current) down.current.blur = blur;
-  });
-  const samples = assetDetail === "high" ? 12 : 6;
-  const activeBloom = bloom && time === "night";
-  return (
-    <EffectComposer multisampling={0} enableNormalPass={false}>
-      {ambientOcclusion ? <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={1.5} color="#566283" quality="medium" /> : <></>}
-      {activeBloom ? <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.55} luminanceSmoothing={0.2} /> : <></>}
-      {tilt ? <TiltShift2 ref={across} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={samples} direction={[1, 0]} /> : <></>}
-      {tilt ? <TiltShift2 ref={down} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={samples} direction={[0, 1]} /> : <></>}
-      <HueSaturation saturation={0.14} />
-      {antialiasing === "smaa" ? <SMAA /> : <></>}
-    </EffectComposer>
-  );
-}
-
 function PhotorealEffects({
   time,
   ambientOcclusion,
@@ -802,6 +760,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const activeKind: WorldKind =
     worldKind === "photoreal" && (!overlaysOn || (real.hazardsOnTiles && hasTerrain && onlyTileOverlays)) ? "photoreal" : "generated";
   const generated = !relief && activeKind === "generated";
+  // The model look is the look of the generated city. The real city (Google 3D tiles, relief) keeps its own light and post-processing.
+  const modelLook = MODEL && generated;
   const showTiles = !generated && !relief;
   // The tiles stay mounted (idle) once shown, so switching back does not stream them again.
   const [tilesMounted, setTilesMounted] = useState(false);
@@ -827,6 +787,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
   const photoGround = !!data.grids?.cover && groundMode === "photo" && photos.length > 0;
+  const surround = useSurroundings(project, data.meta, data.grids?.water); // model look: the region outside the land cover grid
 
   function changeView(next: ViewPreferences) {
     setView(next);
@@ -834,6 +795,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
   }
 
   const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
+  // For the surface: which grids this project has. A switch that names a grid shows only where the project has it.
+  const gridKeys = useMemo(() => (data.grids ? Object.keys(data.grids) : undefined), [data.grids]);
   const layerContext = useMemo<LayerContext | null>(
     () =>
       data.meta
@@ -858,6 +821,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
     ["roads", meshes.roads],
     ["ground and hazard grids", data.grids],
     ["trees", data.trees],
+    ["surroundings", !surround.pending], // model look: wide photos still being prepared
   ].filter(([, v]) => !v).map(([k]) => k as string);
 
   const receipts = data.meta ? [...new Set(Object.values(data.meta.parts).flatMap((p) => p.receipt_ids))] : [];
@@ -865,7 +829,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   // <body data-ready="1"> once every part is built and a few frames are drawn. Recorders wait for it.
   const ready = !loading.length && !error && !!start && (!showTiles || tilesReady);
   const trafficCounts = TRAFFIC_COUNTS[view.trafficDensity];
-  const activeTilt = MODEL && view.tiltShift;
+  const activeTilt = modelLook && view.tiltShift;
   const hasComposer = view.ambientOcclusion || view.bloom || view.antialiasing === "smaa" || activeTilt;
   const envResolution = view.assetDetail === "high" ? 256 : 128;
   useEffect(() => {
@@ -887,7 +851,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
       {start ? (
         <Canvas
           shadows={{ type: THREE.PCFShadowMap }}
-          flat={MODEL || hasComposer}
+          flat={modelLook || hasComposer}
           dpr={[Math.min(1, view.resolutionScale), view.resolutionScale]}
           gl={{ antialias: false, powerPreference: "high-performance", logarithmicDepthBuffer: false }}
           camera={{ position: start.pos.toArray(), fov: 42, near: 2, far: 120000 }}
@@ -895,12 +859,12 @@ export function Twin({ project, name }: { project: string; name: string }) {
             camera.lookAt(start.target);
             target.current.copy(start.target);
             gl.shadowMap.enabled = view.shadows !== "off";
-            gl.toneMapping = !MODEL && !hasComposer ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+            gl.toneMapping = !modelLook && !hasComposer ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
           }}
         >
           <Suspense fallback={null}>
-            <ToneMappingSync nativeFilmic={!MODEL && !hasComposer} />
-            <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} />
+            <ToneMappingSync nativeFilmic={!modelLook && !hasComposer} />
+            <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} model={modelLook} />
             <TwinClock />
             {data.meta ? (
               follow ? (
@@ -926,6 +890,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   trees={data.trees}
                   photos={photos}
                   photoGround={photoGround}
+                  surround={surround.list}
                   time={time}
                   target={target}
                   shadows={view.shadows}
@@ -978,7 +943,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
               {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
             {hasComposer ? (
-              MODEL ? (
+              modelLook ? (
                 <ModelEffects
                   time={time}
                   tilt={activeTilt}
@@ -986,6 +951,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   bloom={view.bloom}
                   antialiasing={view.antialiasing}
                   assetDetail={view.assetDetail}
+                  target={target}
                 />
               ) : (
                 <PhotorealEffects
@@ -1016,6 +982,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
           loading={loading}
           error={error}
           numbers={data.numbers}
+          grids={gridKeys}
         />
       ) : null}
 
@@ -1124,7 +1091,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
         {receipts.map((r) => (
           <Badge key={r} variant="outline" className="border-white/15 bg-black/40 font-mono text-[10px] text-white/90">{r}</Badge>
         ))}
-        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
+        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : surround.attribution ? <span>· Surroundings: {surround.attribution}</span> : null}
       </footer>
 
       <div className={`pointer-events-none absolute right-4 bottom-10 z-10 flex flex-col items-end gap-2 ${showPanels ? "" : "hidden"}`}>
