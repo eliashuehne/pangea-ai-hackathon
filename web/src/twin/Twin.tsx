@@ -1,5 +1,5 @@
 import { MapControls } from "@react-three/drei";
-import { ArrowLeft, ChevronDown, ChevronUp, Compass, Database, Loader2, MapPin, Move, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Compass, Database, HeartPulse, Loader2, MapPin, Move, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
 import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,9 @@ import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Bloom, EffectComposer, HueSaturation, N8AO, SMAA, TiltShift2, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MapControls as MapControlsImpl } from "three-stdlib";
 import {
@@ -22,6 +22,7 @@ import {
   getOrtho,
   getTrees,
   orthoUrl,
+  twinDataPath,
   type CityOrtho,
   type CityMeta,
   type CityTrees,
@@ -42,6 +43,7 @@ import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
 import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
 import { GoogleCredits, ionToken, type Credit } from "./scene/GoogleTiles";
+import { ModelEffects } from "./scene/ModelEffects";
 import { WorldContext } from "./world/context";
 import { GeneratedWorld } from "./world/GeneratedWorld";
 import { PhotorealWorld } from "./world/PhotorealWorld";
@@ -50,10 +52,12 @@ import { realCityOptions, TerrainFlood, TerrainRelief, TilesDrape, TilesReady, u
 import { tilesFrame } from "./scene/terrain";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
+import { Network } from "./scene/Network";
 import { useSurroundings } from "./scene/surroundings";
 import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
+import { HealthPanel } from "./health/HealthPanel";
 import { ViewerSettings } from "./ViewerSettings";
 import {
   applyQueryOverrides,
@@ -108,6 +112,33 @@ if (typeof window !== "undefined") {
   startFromUrl(window.location.search);
 }
 
+/**
+ * ?cue=zones-plan, for the film's closing city overviews: once the city is ready, every counted zone
+ * lights up after CUE_ZONES_S and the plan follows after CUE_PLAN_S, on the store's clock (a recorder
+ * that sets the page clock moves it too).
+ */
+const CUE_ZONES_S = 1.0;
+const CUE_PLAN_S = 3.5;
+function FilmCue({ active }: { active: boolean }) {
+  const t0 = useRef<number | null>(null);
+  const stage = useRef(0);
+  useFrame(() => {
+    if (!active) return;
+    const t = twin.get().t;
+    if (t0.current === null) t0.current = t;
+    const dt = t - t0.current;
+    if (stage.current === 0 && dt >= CUE_ZONES_S) {
+      twin.allWorstCases(true);
+      stage.current = 1;
+    }
+    if (stage.current === 1 && dt >= CUE_PLAN_S) {
+      twin.set({ mode: "plan" });
+      stage.current = 2;
+    }
+  });
+  return null;
+}
+
 /** Moves the clock of the store once per frame. Everything that plays reads the store, not a clock of its own. */
 function TwinClock() {
   useFrame((_, dt) => {
@@ -122,6 +153,8 @@ interface Place {
   lat: number;
   dist: number;
   height: number;
+  /** Look north: the camera sits due south of the target (the film's overviews from above). */
+  north?: boolean;
 }
 
 // Named viewpoints per project; any project gets "Whole city" from its extent.
@@ -138,6 +171,13 @@ PLACES_BY_PROJECT.karachi = [
   { name: "Street level", lon: 67.0354, lat: 24.8362, dist: 45, height: 9 },
   { name: "Lyari River", lon: 66.9797, lat: 24.8604, dist: 1100, height: 480 },
   { name: "Harbour coast", lon: 67.0336, lat: 24.8263, dist: 1200, height: 520 },
+];
+// New York and San Francisco: whole-city windows for the film's closing overview, seen from above.
+PLACES_BY_PROJECT.new_york = [
+  { name: "From above", lon: -73.978, lat: 40.765, dist: 6500, height: 7000, north: true },
+];
+PLACES_BY_PROJECT.san_francisco = [
+  { name: "From above", lon: -122.448, lat: 37.774, dist: 5000, height: 6200, north: true },
 ];
 PLACES_BY_PROJECT.valencia = [
   { name: "Old town", lon: -0.3763, lat: 39.4699, dist: 520, height: 300 },
@@ -182,7 +222,7 @@ function useCityMeshes(project: string) {
       };
       worker.postMessage(req);
     };
-    const base = `/api/v1/projects/${project}/city`;
+    const base = `${twinDataPath(project)}/city`;
     run({ kind: "buildings", url: `${base}/buildings`, tileSize: 1200, look: LOOK_ID });
     run({ kind: "roads", url: `${base}/roads`, look: LOOK_ID });
     return () => workers.forEach((w) => w.terminate());
@@ -265,6 +305,15 @@ function usePhotos(project: string, meta?: CityMeta, ortho?: CityOrtho, wanted =
   }, [project]);
 
   return photos;
+}
+
+/**
+ * Largest distance of the free camera: about the mean side of the city, so the area with data fills
+ * most of the frame and the surroundings stay a margin (Valencia 22 km, Karachi 8 km; it was 30 km for every city).
+ */
+function maxCameraDistance(meta: CityMeta): number {
+  const [x0, y0, x1, y1] = meta.extent;
+  return THREE.MathUtils.clamp(1.05 * Math.sqrt((x1 - x0) * (y1 - y0)), 6000, 30000);
 }
 
 interface Flight {
@@ -444,6 +493,13 @@ function CameraRig({
     };
   }, [goal, camera]);
 
+  // drei's MapControls reconnects (and drops a drag in progress) whenever onStart changes, so it
+  // must stay the same function across renders; the twin re-renders often while tiles stream in.
+  const onStart = useCallback(() => {
+    mapView.release();
+    trackpadDelta.current = { yaw: 0, pitch: 0 };
+  }, []);
+
   useFrame((_, dt) => {
     const c = controls.current;
     if (!c) return;
@@ -522,12 +578,9 @@ function CameraRig({
       minPolarAngle={0.05}
       maxPolarAngle={1.54}
       minDistance={15}
-      maxDistance={30000}
+      maxDistance={maxCameraDistance(meta)}
       screenSpacePanning={false}
-      onStart={() => {
-        mapView.release();
-        trackpadDelta.current = { yaw: 0, pitch: 0 };
-      }}
+      onStart={onStart}
     />
   );
 }
@@ -539,50 +592,6 @@ function ToneMappingSync({ nativeFilmic }: { nativeFilmic: boolean }) {
     gl.toneMapping = nativeFilmic ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
   }, [gl, nativeFilmic]);
   return null;
-}
-
-/**
- * Post-processing of the model look: bluish contact shade, no film tone curve, no vignette, and frame
- * edges that blur more the flatter the camera looks (values of design-study/world/src/looks.js, post).
- */
-function ModelEffects({
-  time,
-  tilt,
-  ambientOcclusion,
-  bloom,
-  antialiasing,
-  assetDetail,
-}: {
-  time: TimeOfDay;
-  tilt: boolean;
-  ambientOcclusion: boolean;
-  bloom: boolean;
-  antialiasing: AntialiasingMode;
-  assetDetail: AssetDetail;
-}) {
-  const across = useRef<React.ComponentRef<typeof TiltShift2>>(null);
-  const down = useRef<React.ComponentRef<typeof TiltShift2>>(null);
-  useFrame((state) => {
-    if (!tilt) return;
-    const controls = state.controls as unknown as { getPolarAngle?: () => number } | null;
-    if (!controls?.getPolarAngle) return;
-    const pitch = (controls.getPolarAngle() * 180) / Math.PI;
-    const blur = 0.025 + 0.085 * THREE.MathUtils.smoothstep(pitch, 45, 72);
-    if (across.current) across.current.blur = blur;
-    if (down.current) down.current.blur = blur;
-  });
-  const samples = assetDetail === "high" ? 12 : 6;
-  const activeBloom = bloom && time === "night";
-  return (
-    <EffectComposer multisampling={0} enableNormalPass={false}>
-      {ambientOcclusion ? <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={1.5} color="#566283" quality="medium" /> : <></>}
-      {activeBloom ? <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.55} luminanceSmoothing={0.2} /> : <></>}
-      {tilt ? <TiltShift2 ref={across} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={samples} direction={[1, 0]} /> : <></>}
-      {tilt ? <TiltShift2 ref={down} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={samples} direction={[0, 1]} /> : <></>}
-      <HueSaturation saturation={0.14} />
-      {antialiasing === "smaa" ? <SMAA /> : <></>}
-    </EffectComposer>
-  );
 }
 
 function PhotorealEffects({
@@ -674,7 +683,9 @@ function FollowRig({ meta, target, report }: { meta: CityMeta; target: React.Ref
 function placeGoal(meta: CityMeta, p: Place, id: number) {
   const [x, z] = lonLatToWorld(meta, p.lon, p.lat);
   const target = new THREE.Vector3(x, 0, z);
-  const pos = new THREE.Vector3(x - p.dist * 0.55, p.height, z + p.dist * 0.85);
+  const pos = p.north
+    ? new THREE.Vector3(x, p.height, z + p.dist)
+    : new THREE.Vector3(x - p.dist * 0.55, p.height, z + p.dist * 0.85);
   return { pos, target, id };
 }
 
@@ -731,7 +742,12 @@ function formatValue(n: NumberEntry) {
 }
 
 /** The 3D twin of one project. Loads every layer, number and receipt from the API. */
-export function Twin({ project, name }: { project: string; name: string }) {
+export function Twin({ project, name, center, revision }: {
+  project: string;
+  name: string;
+  center?: { lon: number; lat: number };
+  revision: number | null;
+}) {
   const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
   // Start state from the URL, so that a recorder or a link can open one view:
@@ -774,7 +790,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [dragMode, setDragMode] = useState<DragMode>("pan");
   const [cameraCommand, setCameraCommand] = useState<CameraCommand | null>(null);
-  const [traffic, setTraffic] = useState(true);
+  const [traffic, setTraffic] = useState(() => query.get("film") !== "1"); // ?film=1 keeps cars and people out of the recording
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -838,22 +854,29 @@ export function Twin({ project, name }: { project: string; name: string }) {
   }
 
   const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
-  const layerContext = useMemo<LayerContext | null>(
-    () =>
-      data.meta
-        ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
-        : null,
-    [project, data.meta, data.grids, numbers, time, generated, meshes.buildings],
-  );
+  // For the surface: which grids this project has. A switch that names a grid shows only where the project has it.
+  const gridKeys = useMemo(() => (data.grids ? Object.keys(data.grids) : undefined), [data.grids]);
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
     () => new Map((data.numbers ?? []).map((n) => [n.id.startsWith(`${project}.`) ? n.id.slice(project.length + 1) : n.id, n])),
     [data.numbers, project],
   );
   const places = useMemo(() => (data.meta ? placesFor(data.meta) : []), [data.meta]);
-  const start = useMemo(
-    () => (data.meta ? placeGoal(data.meta, places[Math.min(places.length - 1, Math.max(0, Number(query.get("place")) || 0))], 0) : null),
-    [data.meta, places, query],
+  const start = useMemo(() => {
+    if (!data.meta) return null;
+    const place = query.get("place");
+    const index = Math.min(places.length - 1, Math.max(0, Math.trunc(Number(place) || 0)));
+    const initial = place === null && center
+      ? { name: "City center", lon: center.lon, lat: center.lat, dist: 700, height: 400 }
+      : places[index];
+    return placeGoal(data.meta, initial, 0);
+  }, [center, data.meta, places, query]);
+  const layerContext = useMemo<LayerContext | null>(
+    () =>
+      data.meta
+        ? { project, meta: data.meta, grids: data.grids, numbers, target, revision, previewPose: start, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
+        : null,
+    [project, data.meta, data.grids, numbers, revision, start, time, generated, meshes.buildings],
   );
   const error = dataError ?? meshError;
 
@@ -884,7 +907,10 @@ export function Twin({ project, name }: { project: string; name: string }) {
       } else id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      delete document.body.dataset.ready;
+    };
   }, [ready]);
 
   return (
@@ -907,6 +933,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
             <ToneMappingSync nativeFilmic={!modelLook && !hasComposer} />
             <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} model={modelLook} />
             <TwinClock />
+            <FilmCue active={ready && query.get("cue") === "zones-plan"} />
             {data.meta ? (
               follow ? (
                 <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} />
@@ -969,6 +996,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                     count={trafficCounts.cars}
                     assetDetail={view.assetDetail}
                     castShadow={view.shadows === "high" || view.shadows === "ultra"}
+                    time={time}
                   />
                   <Agents
                     kind="people"
@@ -981,6 +1009,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   />
                 </>
               ) : null}
+              {data.meta ? <Network project={project} meta={data.meta} /> : null}
               {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
             {hasComposer ? (
@@ -992,6 +1021,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   bloom={view.bloom}
                   antialiasing={view.antialiasing}
                   assetDetail={view.assetDetail}
+                  target={target}
                 />
               ) : (
                 <PhotorealEffects
@@ -1011,7 +1041,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
       {SurfaceMount && showUi ? (
         <SurfaceMount
           project={project}
-          cityName={data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)}` : project}
+          cityName={name}
           view={view}
           changeView={changeView}
           groundMode={groundMode}
@@ -1022,6 +1052,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
           loading={loading}
           error={error}
           numbers={data.numbers}
+          grids={gridKeys}
         />
       ) : null}
 
@@ -1055,9 +1086,15 @@ export function Twin({ project, name }: { project: string; name: string }) {
               <Database /> <span className="hidden sm:inline">Data overview</span>
             </Link>
           </Button>
+          <Button asChild variant="ghost" size="sm">
+            <Link to={{ search: "?panel=health" }}>
+              <HeartPulse /> <span className="hidden sm:inline">City health</span>
+            </Link>
+          </Button>
         </Card>
       </header>
       <ProjectDataPanel project={project} />
+      <HealthPanel project={project} />
 
       <Card className={cn("absolute top-20 left-4 z-10 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
         <section className="grid gap-2">

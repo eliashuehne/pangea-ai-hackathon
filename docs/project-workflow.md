@@ -32,7 +32,7 @@ sequenceDiagram
 | `ready` | A revision is published | Open 3D twin, import again |
 | `failed` | The job failed; a project with a revision keeps it and stays `ready` | retry |
 
-A revision is written in one transaction and the project points at it only afterwards, so a failed import never leaves partial data. Every layer, grid file and number of a revision lists the call ids of the PangeAI calls it came from.
+A revision is written in one transaction and the project points at it only afterwards, so a failed import never leaves partial data. Every layer, grid file and number of a revision lists the call ids of the PangeAI calls it came from. A new revision keeps every layer, number, asset and city part of the previous revision that the import did not produce itself; only comparisons are not kept, they belong to the inputs of their own import.
 
 ## After the PangeAI exports: open data, 3D city, analysis
 

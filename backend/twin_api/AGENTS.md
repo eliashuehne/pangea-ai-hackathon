@@ -7,6 +7,7 @@ The root [AGENTS.md](../../AGENTS.md) and [docs/decisions.md](../../docs/decisio
 | Part | Folder or module | What it does |
 |---|---|---|
 | API | `main.py`, `projects_api.py`, `assets_api.py`, `sources.py` | FastAPI routes. They read through the `DataSource` in `sources.py` (fixture files or PostGIS), never from repo paths directly. |
+| Admin | `admin/` | Settings page API under `/api/v1/admin`: storage per project, project deletion with its files, clean-up of unused files, server status. `admin/access.py` refuses Tailscale Funnel traffic; use `require_admin` on any new destructive route. |
 | Schema | `db.py`, `../alembic/versions/` | SQLAlchemy Core tables and Alembic revisions. |
 | Data migrations | `data_migrations/d<NNNN>_<what>.py` | Data that every database needs. Idempotent, never edited once on `main`. |
 | Worker | `worker.py`, `jobs.py`, `workflow/` | Procrastinate jobs: locate, import (`workflow/recipe.py`), store and publish one revision (`workflow/store.py`). |
@@ -16,6 +17,7 @@ The root [AGENTS.md](../../AGENTS.md) and [docs/decisions.md](../../docs/decisio
 | 3D city | `city/`, `lidar/` | Buildings, roads, trees, water and terrain for the R3F twin. |
 | Valencia analysis | `plan/`, `systems/`, `features/`, `network.py`, `safe_network.py`, `network_growth.py`, `boundary.py`, `limits.py` | Command-line modules for the submission. Run from `backend/` with `uv run python -m twin_api.<module>`. They write files in the repo and register fragments in `data/numbers.d/`. |
 | Register and jury | `register.py`, `register_entries.py`, `jury.py` | Build and check `data/numbers.json`; re-run the commands behind each number. |
+| City health | `health/` | City Health engine (locks and pillars), auto-utopia proposal generator and derivation cache behind `/api/v1/projects/{id}/evaluations` and `proposals/auto`. |
 
 ## Reuse these, do not copy them
 

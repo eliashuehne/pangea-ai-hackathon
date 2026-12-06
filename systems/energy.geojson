@@ -28556,204 +28556,6 @@
   },
   {
    "type": "Feature",
-   "id": "GS-01",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.4266988,
-        39.4944325
-       ],
-       [
-        -0.4258024,
-        39.4944325
-       ],
-       [
-        -0.4258024,
-        39.4953288
-       ],
-       [
-        -0.4266988,
-        39.4953288
-       ],
-       [
-        -0.4266988,
-        39.4944325
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4266988,
-        39.4935342
-       ],
-       [
-        -0.4258024,
-        39.4935342
-       ],
-       [
-        -0.4258024,
-        39.4944305
-       ],
-       [
-        -0.4266988,
-        39.4944305
-       ],
-       [
-        -0.4266988,
-        39.4935342
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "GS-01",
-    "kind": "ground_pv",
-    "cells": 2,
-    "bare_m2": 0,
-    "paved_m2": 9569,
-    "panel_area_m2": 9569,
-    "kwp": 827.8,
-    "mwh_per_year": 1364.5,
-    "pvout_kwh_per_kwp_day": 4.513,
-    "pvout_city_percentile": 57.9,
-    "ghi_kwh_per_m2_day": 4.725,
-    "green_share": 0.377,
-    "residents_today": 0.4,
-    "zone_share_max": 0,
-    "text": "Ground solar on 9,569 m2 of paved yards under solar canopies, 0.83 MWp, 1.36 GWh a year; solar yield 4.513 kWh per kWp a day (at or above 58 % of the city's cells); outside every counted hazard zone, nobody lives there.",
-    "system": "energy",
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "9c59901d217b616d"
-    ],
-    "receipt": null,
-    "verified": false
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "GS-02",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.4024442,
-        39.498924
-       ],
-       [
-        -0.4015479,
-        39.498924
-       ],
-       [
-        -0.4015479,
-        39.4998204
-       ],
-       [
-        -0.4024442,
-        39.4998204
-       ],
-       [
-        -0.4024442,
-        39.498924
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "GS-02",
-    "kind": "ground_pv",
-    "cells": 1,
-    "bare_m2": 0,
-    "paved_m2": 7688,
-    "panel_area_m2": 7688,
-    "kwp": 665.0,
-    "mwh_per_year": 1097.7,
-    "pvout_kwh_per_kwp_day": 4.519,
-    "pvout_city_percentile": 70.5,
-    "ghi_kwh_per_m2_day": 4.729,
-    "green_share": 0.0,
-    "residents_today": 0.8,
-    "zone_share_max": 0,
-    "text": "Ground solar on 7,688 m2 of paved yards under solar canopies, 0.67 MWp, 1.10 GWh a year; solar yield 4.519 kWh per kWp a day (at or above 70 % of the city's cells); outside every counted hazard zone, nobody lives there.",
-    "system": "energy",
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "9c59901d217b616d"
-    ],
-    "receipt": null,
-    "verified": false
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "GS-03",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.3539352,
-        39.4899409
-       ],
-       [
-        -0.3530389,
-        39.4899409
-       ],
-       [
-        -0.3530389,
-        39.4908372
-       ],
-       [
-        -0.3539352,
-        39.4908372
-       ],
-       [
-        -0.3539352,
-        39.4899409
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "GS-03",
-    "kind": "ground_pv",
-    "cells": 1,
-    "bare_m2": 6485,
-    "paved_m2": 0,
-    "panel_area_m2": 6485,
-    "kwp": 561.0,
-    "mwh_per_year": 927.2,
-    "pvout_kwh_per_kwp_day": 4.525,
-    "pvout_city_percentile": 86.2,
-    "ghi_kwh_per_m2_day": 4.742,
-    "green_share": 0.159,
-    "residents_today": 1.0,
-    "zone_share_max": 0,
-    "text": "Ground solar on 6,485 m2 of bare land, 0.56 MWp, 0.93 GWh a year; solar yield 4.525 kWh per kWp a day (at or above 86 % of the city's cells); outside every counted hazard zone, nobody lives there.",
-    "system": "energy",
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "9c59901d217b616d"
-    ],
-    "receipt": null,
-    "verified": false
-   }
-  },
-  {
-   "type": "Feature",
    "id": "GS-04",
    "geometry": {
     "type": "MultiPolygon",
@@ -28806,8 +28608,37 @@
      "28b471bd4bc88dc6",
      "9c59901d217b616d"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "41d804a037997991",
+    "verified": true,
+    "receipt_zone_shares": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "receipt_values": {
+     "solar_pvout": {
+      "min": 4.5279998779296875,
+      "mean": 4.5279998779296875,
+      "max": 4.5279998779296875
+     },
+     "solar_ghi": {
+      "min": 4.736999988555908,
+      "mean": 4.73839988708496,
+      "max": 4.738999843597412
+     },
+     "land_cover": {
+      "tree cover": 0.01,
+      "grassland": 0.26,
+      "built-up": 0.73
+     },
+     "population": {
+      "min": 0,
+      "mean": 0,
+      "max": 0
+     }
+    }
    }
   },
   {
@@ -28864,124 +28695,36 @@
      "28b471bd4bc88dc6",
      "9c59901d217b616d"
     ],
-    "receipt": null,
-    "verified": false
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "GS-06",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.3566302,
-        39.4926358
-       ],
-       [
-        -0.3557339,
-        39.4926358
-       ],
-       [
-        -0.3557339,
-        39.4935322
-       ],
-       [
-        -0.3566302,
-        39.4935322
-       ],
-       [
-        -0.3566302,
-        39.4926358
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "GS-06",
-    "kind": "ground_pv",
-    "cells": 1,
-    "bare_m2": 0,
-    "paved_m2": 4552,
-    "panel_area_m2": 4552,
-    "kwp": 393.7,
-    "mwh_per_year": 651.3,
-    "pvout_kwh_per_kwp_day": 4.529,
-    "pvout_city_percentile": 94.5,
-    "ghi_kwh_per_m2_day": 4.741,
-    "green_share": 0.4,
-    "residents_today": 0.5,
-    "zone_share_max": 0,
-    "text": "Ground solar on 4,552 m2 of paved yards under solar canopies, 0.39 MWp, 0.65 GWh a year; solar yield 4.529 kWh per kWp a day (at or above 94 % of the city's cells); outside every counted hazard zone, nobody lives there.",
-    "system": "energy",
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "9c59901d217b616d"
-    ],
-    "receipt": null,
-    "verified": false
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "GS-07",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.4096308,
-        39.436042
-       ],
-       [
-        -0.4087345,
-        39.436042
-       ],
-       [
-        -0.4087345,
-        39.4369383
-       ],
-       [
-        -0.4096308,
-        39.4369383
-       ],
-       [
-        -0.4096308,
-        39.436042
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "GS-07",
-    "kind": "ground_pv",
-    "cells": 1,
-    "bare_m2": 3085,
-    "paved_m2": 1350,
-    "panel_area_m2": 4435,
-    "kwp": 383.6,
-    "mwh_per_year": 633.1,
-    "pvout_kwh_per_kwp_day": 4.518,
-    "pvout_city_percentile": 68.0,
-    "ghi_kwh_per_m2_day": 4.73,
-    "green_share": 0.425,
-    "residents_today": 0.0,
-    "zone_share_max": 0,
-    "text": "Ground solar on 4,435 m2 of bare land, 0.38 MWp, 0.63 GWh a year; solar yield 4.518 kWh per kWp a day (at or above 68 % of the city's cells); outside every counted hazard zone, nobody lives there.",
-    "system": "energy",
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "9c59901d217b616d"
-    ],
-    "receipt": null,
-    "verified": false
+    "receipt": "41d804a037997991",
+    "verified": true,
+    "receipt_zone_shares": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "receipt_values": {
+     "solar_pvout": {
+      "min": 4.521999835968018,
+      "mean": 4.521999835968018,
+      "max": 4.521999835968018
+     },
+     "solar_ghi": {
+      "min": 4.7270002365112305,
+      "mean": 4.7270002365112305,
+      "max": 4.7270002365112305
+     },
+     "land_cover": {
+      "grassland": 0.4,
+      "built-up": 0.6
+     },
+     "population": {
+      "min": 0,
+      "mean": 0,
+      "max": 0
+     }
+    }
    }
   },
   {
@@ -29038,8 +28781,37 @@
      "28b471bd4bc88dc6",
      "9c59901d217b616d"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "41d804a037997991",
+    "verified": true,
+    "receipt_zone_shares": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "receipt_values": {
+     "solar_pvout": {
+      "min": 4.525000095367432,
+      "mean": 4.525000095367432,
+      "max": 4.525000095367432
+     },
+     "solar_ghi": {
+      "min": 4.732999801635742,
+      "mean": 4.7338001251220705,
+      "max": 4.734000205993652
+     },
+     "land_cover": {
+      "grassland": 0.1,
+      "cropland": 0.36,
+      "bare": 0.54
+     },
+     "population": {
+      "min": 0,
+      "mean": 0,
+      "max": 0
+     }
+    }
    }
   },
   {
@@ -29096,8 +28868,36 @@
      "28b471bd4bc88dc6",
      "9c59901d217b616d"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "251604715d625edc",
+    "verified": true,
+    "receipt_zone_shares": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "receipt_values": {
+     "solar_pvout": {
+      "min": 4.5279998779296875,
+      "mean": 4.5279998779296875,
+      "max": 4.5279998779296875
+     },
+     "solar_ghi": {
+      "min": 4.736999988555908,
+      "mean": 4.737699937820435,
+      "max": 4.73799991607666
+     },
+     "land_cover": {
+      "built-up": 0.53,
+      "grassland": 0.47
+     },
+     "population": {
+      "min": 0,
+      "mean": 0,
+      "max": 0
+     }
+    }
    }
   },
   {
@@ -29154,8 +28954,37 @@
      "28b471bd4bc88dc6",
      "9c59901d217b616d"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "9da36825031fc4ba",
+    "verified": true,
+    "receipt_zone_shares": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "receipt_values": {
+     "solar_pvout": {
+      "min": 4.51800012588501,
+      "mean": 4.51800012588501,
+      "max": 4.51800012588501
+     },
+     "solar_ghi": {
+      "min": 4.7270002365112305,
+      "mean": 4.728500127792358,
+      "max": 4.729000091552734
+     },
+     "land_cover": {
+      "grassland": 0.05,
+      "cropland": 0.44,
+      "bare": 0.51
+     },
+     "population": {
+      "min": 0,
+      "mean": 0,
+      "max": 0
+     }
+    }
    }
   },
   {
@@ -29212,8 +29041,36 @@
      "28b471bd4bc88dc6",
      "9c59901d217b616d"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "9da36825031fc4ba",
+    "verified": true,
+    "receipt_zone_shares": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "receipt_values": {
+     "solar_pvout": {
+      "min": 4.521999835968018,
+      "mean": 4.521999835968018,
+      "max": 4.521999835968018
+     },
+     "solar_ghi": {
+      "min": 4.7270002365112305,
+      "mean": 4.7270002365112305,
+      "max": 4.7270002365112305
+     },
+     "land_cover": {
+      "grassland": 0.5,
+      "built-up": 0.5
+     },
+     "population": {
+      "min": 0,
+      "mean": 0,
+      "max": 0
+     }
+    }
    }
   },
   {
@@ -29270,8 +29127,36 @@
      "28b471bd4bc88dc6",
      "9c59901d217b616d"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "9da36825031fc4ba",
+    "verified": true,
+    "receipt_zone_shares": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "receipt_values": {
+     "solar_pvout": {
+      "min": 4.5229997634887695,
+      "mean": 4.5229997634887695,
+      "max": 4.5229997634887695
+     },
+     "solar_ghi": {
+      "min": 4.73199987411499,
+      "mean": 4.732399845123291,
+      "max": 4.732999801635742
+     },
+     "land_cover": {
+      "built-up": 0.65,
+      "bare": 0.35
+     },
+     "population": {
+      "min": 0,
+      "mean": 0,
+      "max": 0
+     }
+    }
    }
   },
   {
@@ -29357,7 +29242,7 @@
      "28b471bd4bc88dc6",
      "9c59901d217b616d"
     ],
-    "receipt": "f7fefcea294fcfca",
+    "receipt": "84580b952ca33597",
     "verified": true,
     "receipt_zone_shares": {
      "flood_river": 0,
@@ -29371,7 +29256,8 @@
      "wind_speed_100m": 4.76069974899292,
      "land_cover": {
       "bare": 1
-     }
+     },
+     "population": 0
     }
    }
   },

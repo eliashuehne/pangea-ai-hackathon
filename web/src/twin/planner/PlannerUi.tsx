@@ -54,7 +54,7 @@ import {
   usePlanner,
   withMove,
 } from "./store";
-import { EFFECT_CLASS, formatDelta, formatScore, formatValue, scoreClass, typeStyle, unitLabel } from "./style";
+import { EFFECT_CLASS, formatDelta, formatScore, formatValue, RAMP, RAMP_STOPS, scoreClass, typeStyle, unitLabel } from "./style";
 
 const EMPTY: ImpactObject[] = [];
 const glass = "border-border/70 bg-background/80 shadow-lg backdrop-blur-md";
@@ -257,9 +257,6 @@ function Toolbar({ model, objects, optimizing }: { model?: ImpactModel; objects:
 
 // ---- Results ---------------------------------------------------------------
 
-/** Colours of the heat map ramp, the same stops as the shader in PlannerScene. */
-const RAMP = "linear-gradient(90deg, rgb(41 13 92), rgb(158 31 133) 33%, rgb(245 107 51) 66%, rgb(255 235 107))";
-
 function HeatLegend({ encoding }: { encoding: { score_min?: number; score_max?: number } }) {
   return (
     <div className="grid gap-1">
@@ -281,13 +278,10 @@ function OptimizerProgress() {
     return () => clearInterval(t);
   }, []);
   return (
-    <section className="grid gap-2 rounded-md border border-yellow-300/30 bg-yellow-300/5 px-3 py-2">
+    <section className="grid gap-2 rounded-md border border-border bg-muted/40 px-3 py-2">
       <p className="flex items-center gap-2 text-xs font-medium">
         <Loader2 className="size-3.5 animate-spin" /> Searching the best place, {seconds} s
       </p>
-      <div className="bg-muted h-1 overflow-hidden rounded-full">
-        <div className="h-full w-1/3 animate-pulse rounded-full" style={{ background: RAMP }} />
-      </div>
       <p className="text-muted-foreground text-[11px]">The optimizer scores every allowed cell, grows the best footprints and improves them by swaps. This takes 1 to 10 s; the city stays usable.</p>
     </section>
   );
@@ -360,7 +354,7 @@ function Results({
                     tabIndex={0}
                     className={cn(
                       "border",
-                      l.ok ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300" : "border-rose-500/50 bg-rose-500/20 text-rose-300",
+                      l.ok ? "border-success/40 bg-success/15 text-success" : "border-destructive/50 bg-destructive/20 text-destructive",
                     )}
                   >
                     {l.ok ? <ShieldCheck /> : <ShieldAlert />} {lockDefs.get(l.key)?.label ?? l.key}
@@ -374,7 +368,7 @@ function Results({
             ))}
           </div>
           {failing.map((l) => (
-            <p key={l.key} className="text-xs text-rose-300">
+            <p key={l.key} className="text-xs text-destructive">
               {lockDefs.get(l.key)?.label ?? l.key}: {l.detail}
             </p>
           ))}
@@ -456,7 +450,7 @@ function KpiRow({ def, result, model }: { def: KpiDef; result?: KpiResult; model
   const effect = result?.effect ?? (def.available ? "same" : "unavailable");
   const assumptions = def.assumption_keys.map((k) => model.assumptions.find((a) => a.key === k)).filter((a) => !!a);
   return (
-    <div className={cn("rounded-md px-2 py-1.5", result && !result.lock_ok ? "bg-rose-500/10 ring-1 ring-rose-500/50" : "bg-muted/40")}>
+    <div className={cn("rounded-md px-2 py-1.5", result && !result.lock_ok ? "bg-destructive/10 ring-1 ring-destructive/50" : "bg-muted/40")}>
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs leading-snug">
           {def.label}
@@ -596,12 +590,13 @@ function Candidates({
           onClick={() => applyCandidate(c.geometry, objects)}
           onPointerEnter={() => setPlanner({ hoverCandidate: c.rank })}
           onPointerLeave={() => setPlanner({ hoverCandidate: null })}
-          className={cn("grid gap-1 rounded-md border px-2 py-1.5 text-left transition-colors", hover === c.rank ? "border-yellow-300/60 bg-yellow-300/10" : "bg-muted/40 border-transparent")}
+          className={cn("grid gap-1 rounded-md border px-2 py-1.5 text-left transition-colors", hover === c.rank ? "bg-muted/60" : "bg-muted/40 border-transparent")}
+          style={hover === c.rank ? { borderColor: RAMP_STOPS[1] } : undefined}
         >
           <span className="flex items-center justify-between text-xs">
             <span className="font-medium">#{c.rank}</span>
             <span className="flex items-center gap-1.5">
-              {c.locks_ok ? <ShieldCheck className="size-3.5 text-emerald-400" /> : <ShieldAlert className="size-3.5 text-rose-400" />}
+              {c.locks_ok ? <ShieldCheck className="size-3.5 text-success" /> : <ShieldAlert className="size-3.5 text-destructive" />}
               {c.verified ? <Badge variant="secondary" className="font-mono text-[10px]">{c.receipt}</Badge> : <span className="text-muted-foreground text-[10px]">not verified</span>}
               <span className={cn("font-mono", scoreClass(c.score))}>{formatScore(c.score)}</span>
             </span>

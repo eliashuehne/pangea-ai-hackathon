@@ -11,6 +11,8 @@ density.cells_over_cap) and relocation.mean_m (relocation.residents scores the m
 """
 from __future__ import annotations
 
+import math
+
 from .kpis import WEIGHTED, register_value
 
 SIGN = {"higher": 1.0, "lower": -1.0}
@@ -58,11 +60,23 @@ def d_k(state, row: dict) -> float | None:
     return SIGN[sp["better"]] * diff / sc
 
 
-def score(state, rows: list[dict], weights: dict | None) -> dict:
+def group_weights(weights: dict | None) -> dict:
+    """Weight 1 for every scored group, replaced by the request's weights. A weight that is NaN
+    or infinite is an ``ActionError`` (HTTP 422): it would make every score NaN. The request
+    models leave such values to this check, because the API's own answer to a rejected NaN
+    repeats the value and cannot be written as JSON."""
+    from .actions import ActionError
     w = {g: 1.0 for g in WEIGHTED}
     for g, v in (weights or {}).items():
         if g in w and v is not None:
+            if not math.isfinite(float(v)):
+                raise ActionError(f"the weight of {g} is not a finite number")
             w[g] = float(v)
+    return w
+
+
+def score(state, rows: list[dict], weights: dict | None) -> dict:
+    w = group_weights(weights)
     groups = {g: [] for g in WEIGHTED}
     for row in rows:
         g = row["spec"]["group"]

@@ -1,0 +1,350 @@
+/* The surface "one bar" (design O2): one bar at the bottom, one statement at the top.
+   Every rule is scoped to .o2, the element the surface is mounted in, and every class and variable
+   starts with o2, so the surface can lie over any map without touching the styles of its host.
+   Colours of worst cases come from the host with each switch (--c); the plan colour is --o2-plan. */
+
+.o2 {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  color-scheme: light;
+
+  /* the font of the app (--font-sans of web/src/index.css), so the twin has one font */
+  --o2-font: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif);
+  /* The surface is light in every theme of the app: Johannes chose the light look on 5 December 2026. */
+  --o2-ink: #1b1f24;
+  --o2-ink-2: rgba(27, 31, 36, 0.66);
+  --o2-ink-3: rgba(27, 31, 36, 0.46);
+  --o2-base: #fff;
+  --o2-raised: #fff;
+  --o2-surface: rgba(255, 255, 255, 0.84);
+  --o2-surface-strong: rgba(255, 255, 255, 0.93);
+  --o2-fill: rgba(118, 118, 128, 0.13);
+  --o2-fill-hover: rgba(118, 118, 128, 0.2);
+  --o2-hairline: rgba(0, 0, 0, 0.08);
+  --o2-blur: saturate(1.7) blur(26px);
+  --o2-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 30px rgba(15, 23, 42, 0.16);
+  --o2-radius-l: 20px;
+  --o2-radius: 14px;
+  --o2-radius-s: 9px;
+  --o2-accent: #0a6cff;
+  --o2-plan: #1a9655; /* the host sets the plan colour of its palette */
+  --o2-plan-ink: color-mix(in srgb, var(--o2-plan) 78%, #000);
+  --o2-plan-soft: color-mix(in srgb, var(--o2-plan) 14%, transparent);
+  --o2-warn: #a85a00;
+  --o2-warn-soft: rgba(168, 90, 0, 0.11);
+  --o2-bad: #c0392b;
+  --o2-t-statement: 600 27px/1.25 var(--o2-font);
+  --o2-t-label: 500 14px/1.3 var(--o2-font);
+  --o2-t-small: 400 12.5px/1.4 var(--o2-font);
+  --o2-ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+  color: var(--o2-ink);
+  font: 400 15px/1.4 var(--o2-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@media (max-width: 1500px) {
+  .o2 { --o2-t-statement: 600 24px/1.25 var(--o2-font); }
+}
+.o2 > * { pointer-events: auto; }
+.o2 * { box-sizing: border-box; }
+/* resets with no weight of their own (:where), so every rule below wins over them */
+:where(.o2) :is(h2, h3, p) { margin: 0; }
+:where(.o2) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; }
+.o2 svg { display: block; flex: none; }
+.o2 button:focus-visible { outline: 2px solid var(--o2-accent); outline-offset: 2px; }
+.o2 [hidden] { display: none !important; }
+/* hidden for recording (key H): only the caption of the flight stays */
+.o2.is-hidden > :not(.o2-caption):not(.o2-veil) { display: none !important; }
+/* away while a tool of the app has the screen (the planner): only the caption and the way back stay */
+.o2.is-away > :not(.o2-caption):not(.o2-veil):not(.o2-tool) { display: none !important; }
+.o2-tool { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; font: var(--o2-t-label); }
+.o2:not(.is-away) > .o2-tool { display: none; }
+
+.o2-material {
+  background: var(--o2-surface);
+  -webkit-backdrop-filter: var(--o2-blur);
+  backdrop-filter: var(--o2-blur);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--o2-shadow), 0 0 0 0.5px var(--o2-hairline);
+}
+.o2 kbd { min-width: 0; padding: 0; border: 0; font: 600 12px/1.4 var(--o2-font); color: var(--o2-ink-3); text-align: left; }
+.o2-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--o2-ink-3)); flex: none; }
+.o2-x { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--o2-fill); color: var(--o2-ink-2); flex: none; }
+.o2-x:hover { background: var(--o2-fill-hover); color: var(--o2-ink); }
+.o2-x.small { width: 22px; height: 22px; background: none; }
+.o2-x.small svg { width: 13px; height: 13px; }
+
+/* ---------------------------------------------------------------- the bar at the bottom */
+.o2-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.o2-chips { display: flex; gap: 2px; }
+.o2-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  font: var(--o2-t-label);
+  color: var(--o2-ink-2);
+  transition: background 0.2s var(--o2-ease), color 0.2s;
+}
+.o2-chip svg { color: var(--c, currentColor); }
+.o2-chip:hover { background: var(--o2-fill); color: var(--o2-ink); }
+.o2-chip.on { background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--o2-ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent); }
+/* how far the worst case has played */
+.o2-play { position: absolute; left: 16px; right: 16px; bottom: 5px; height: 2px; border-radius: 1px; overflow: hidden; }
+.o2-play i { display: block; height: 100%; background: var(--c); transform-origin: left; transform: scaleX(0); }
+.o2-chip.primary { margin-left: 4px; padding-left: 12px; background: var(--o2-ink); color: var(--o2-base); }
+.o2-chip.primary svg { color: var(--o2-base); }
+.o2-chip.primary:hover { background: #000; }
+.o2-chip.icon { width: 40px; padding: 0; justify-content: center; }
+.o2-chip.icon svg { color: var(--o2-ink-2); }
+.o2-count { position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--o2-ink); color: var(--o2-base); font: 600 10.5px/16px var(--o2-font); text-align: center; }
+.o2-sep { width: 1px; align-self: stretch; margin: 6px 4px; background: var(--o2-hairline); }
+
+/* today and plan */
+.o2-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; margin: 0 2px; padding: 2px; border-radius: 999px; background: var(--o2-fill); }
+.o2-seg button { padding: 8px 16px; border-radius: 999px; text-align: center; font: var(--o2-t-label); color: var(--o2-ink-2); transition: background 0.2s var(--o2-ease), color 0.2s; }
+.o2-seg button:hover { color: var(--o2-ink); }
+.o2-seg button[aria-pressed="true"] { background: var(--o2-raised); color: var(--o2-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.13), 0 0 0 0.5px rgba(0, 0, 0, 0.05); }
+.o2-seg button[data-mode="plan"][aria-pressed="true"] { color: var(--o2-plan-ink); }
+
+/* ground and time of day: one icon per option, only the active ground shows its name */
+.o2-options { display: flex; gap: 0; margin: 0 2px; padding: 2px; border-radius: 999px; background: var(--o2-fill); }
+.o2-option { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; min-width: 36px; padding: 0 9px; border-radius: 999px; font: var(--o2-t-label); color: var(--o2-ink-2); transition: background 0.2s var(--o2-ease), color 0.2s; }
+.o2-option:hover { color: var(--o2-ink); }
+.o2-option span { display: none; }
+.o2-option.on { background: var(--o2-raised); color: var(--o2-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.13), 0 0 0 0.5px rgba(0, 0, 0, 0.05); }
+.o2-option.on span { display: inline; padding-right: 3px; }
+
+/* while the flight runs, the bar is the player: pause, the scenes, the time */
+.o2-bar.is-player { gap: 14px; width: min(560px, calc(100% - 48px)); padding: 6px 18px 6px 6px; }
+.o2-round { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--o2-ink); color: var(--o2-base); flex: none; }
+.o2-scenes { display: flex; flex: 1; align-items: center; gap: 3px; height: 24px; }
+.o2-scenes [data-scene] { position: relative; min-width: 3px; height: 4px; border-radius: 2px; background: rgba(60, 60, 67, 0.22); overflow: hidden; cursor: pointer; transition: height 0.15s var(--o2-ease); }
+.o2-scenes [data-scene]:hover { height: 8px; }
+.o2-scenes b { position: absolute; inset: 0; background: var(--o2-ink); transform-origin: left; transform: scaleX(0); }
+.o2-time { font: var(--o2-t-label); color: var(--o2-ink-2); font-variant-numeric: tabular-nums; }
+
+/* the menu behind the three dots: the other layers */
+.o2-menu { position: absolute; bottom: var(--o2-menu-bottom); z-index: 3; width: min(320px, calc(100% - 24px)); max-height: calc(100% - var(--o2-menu-bottom) - 12px); overflow: auto; padding: 6px; border-radius: var(--o2-radius); background: var(--o2-surface-strong); }
+.o2-menu-title { padding: 6px 10px 4px; font: var(--o2-t-small); color: var(--o2-ink-3); }
+.o2-menu-sep { height: 1px; margin: 6px 4px; background: var(--o2-hairline); }
+.o2-menu-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px 8px 6px; border-radius: var(--o2-radius-s); font: var(--o2-t-label); color: var(--o2-ink); }
+.o2-menu-row:hover { background: var(--o2-fill); }
+a.o2-menu-row { text-decoration: none; }
+.o2-tick { display: grid; place-items: center; width: 18px; height: 18px; color: var(--c, var(--o2-ink)); flex: none; }
+.o2-lbl { flex: 1; min-width: 0; }
+.o2-lbl small { display: block; font: var(--o2-t-small); color: var(--o2-ink-2); white-space: normal; }
+
+/* loading and failures, named in the lower left corner */
+.o2-notices { position: absolute; left: 16px; bottom: 24px; display: grid; gap: 6px; justify-items: start; max-width: 360px; pointer-events: none; }
+.o2-notice { padding: 5px 11px; border-radius: 999px; background: var(--o2-surface-strong); box-shadow: var(--o2-shadow); font: var(--o2-t-small); color: var(--o2-ink-2); }
+.o2-notice.is-bad { color: var(--o2-bad); border-radius: var(--o2-radius-s); }
+.o2-notice.is-warn { color: var(--o2-warn); border-radius: var(--o2-radius-s); }
+
+/* the attribution a ground asks for: one line under the bar, readable on a photo */
+.o2-credits { position: absolute; left: 16px; right: 16px; bottom: 5px; display: flex; gap: 12px; pointer-events: none; font: 400 11px/1.25 var(--o2-font); color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+
+/* the caption of the flight */
+.o2-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(880px, calc(100% - 64px));
+  padding: 14px 22px;
+  border-radius: var(--o2-radius-l);
+  font: var(--o2-t-statement);
+  letter-spacing: -0.018em;
+  text-align: center;
+  text-wrap: balance;
+}
+.o2-caption b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.o2-caption small { display: block; margin-top: 5px; font: var(--o2-t-small); letter-spacing: 0; color: var(--o2-ink-2); font-variant-numeric: tabular-nums; }
+.o2-caption .badge { display: inline-block; padding: 1px 8px; border: 0; border-radius: 999px; font: 500 11.5px/1.5 var(--o2-font); color: var(--o2-warn); background: var(--o2-warn-soft); }
+/* for recording without the bar, the caption sits lower */
+.o2.is-hidden .o2-caption { bottom: 40px; }
+/* data-cap="film": the caption without a box. Dark ink on a light veil over a map, white on a dark
+   veil over the aerial photo, so it reads on both grounds. */
+.o2-veil { display: none; }
+.o2[data-cap="film"] .o2-veil { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; pointer-events: none; background: linear-gradient(180deg, rgba(244, 247, 250, 0) 0%, rgba(244, 247, 250, 0.78) 58%, rgba(244, 247, 250, 0.94) 100%); }
+.o2[data-cap="film"]:is([data-ground="aerial"], [data-ground="city3d"]) .o2-veil { background: linear-gradient(180deg, rgba(8, 14, 22, 0) 0%, rgba(8, 14, 22, 0.5) 58%, rgba(8, 14, 22, 0.72) 100%); }
+.o2[data-cap="film"] .o2-caption { padding: 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; font-size: 28px; text-shadow: 0 0 14px rgba(255, 255, 255, 0.9), 0 0 3px rgba(255, 255, 255, 0.9); }
+.o2[data-cap="film"] .o2-caption small { font-size: 13.5px; }
+.o2[data-cap="film"]:is([data-ground="aerial"], [data-ground="city3d"]) .o2-caption { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 0, 0, 0.4); }
+.o2[data-cap="film"]:is([data-ground="aerial"], [data-ground="city3d"]) .o2-caption small { color: rgba(255, 255, 255, 0.84); }
+
+.o2-toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); max-width: 80%; padding: 7px 12px; border-radius: var(--o2-radius-s); background: var(--o2-surface-strong); box-shadow: var(--o2-shadow); font: var(--o2-t-small); color: var(--o2-ink-2); }
+
+/* bar.js measures the bar and keeps it inside the window (less --o2-side-bottom, if a host reserves room at
+   the bottom right): it stays centred while it fits, then it centres in the room that is left (is-shifted),
+   then the worst cases drop their names (is-compact). */
+.o2-bar.is-shifted { left: calc((100% - var(--o2-side-bottom, 0px)) / 2); }
+.o2-bar.is-compact .o2-chips .o2-chip > span:not(.o2-play):not(.o2-dot) { display: none; }
+.o2-bar.is-compact .o2-chips .o2-chip { padding: 0 12px; }
+/* until the host has its numbers, only the notices show (and a caption, if one is set) */
+.o2.is-waiting > :not(.o2-notices):not(.o2-caption):not(.o2-veil) { display: none !important; }
+
+/* on a narrow window the worst cases keep their icons and drop their names; the names stay in the tooltips */
+@media (max-width: 1180px) {
+  .o2-chips .o2-chip > span:not(.o2-play):not(.o2-dot) { display: none; }
+  .o2-chips .o2-chip { padding: 0 12px; }
+}
+/* Keep the same bar when its control groups need another row. */
+.o2-bar.is-wrapped {
+  width: max-content;
+  max-width: calc(100% - var(--o2-side-bottom, 0px) - 24px);
+  flex-wrap: wrap;
+  justify-content: center;
+  border-radius: var(--o2-radius-l);
+}
+.o2-bar.is-wrapped .o2-chips { flex-wrap: wrap; justify-content: center; }
+.o2-bar.is-wrapped .o2-sep,
+.o2-bar.is-wrapped .o2-option.on span { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .o2 * { transition: none !important; animation: none !important; }
+}
+
+/* ---------------------------------------------------------------- the statement at the top */
+/* the statement sits in the top left corner, so the middle of the map stays free */
+.o2-say {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  width: max-content;
+  max-width: min(620px, calc(100% - 48px));
+  /* the statement stays in the upper part, so the middle of the map can be clicked */
+  max-height: min(calc(100% - 128px), 46vh);
+  overflow: auto;
+  padding: 16px 24px 18px;
+  border-radius: 22px;
+}
+.o2-say-body { animation: o2-say-in 0.22s var(--o2-ease); }
+@keyframes o2-say-in { from { opacity: 0; transform: translateY(4px); } }
+.o2-head { display: flex; align-items: center; gap: 8px; min-height: 24px; margin-bottom: 6px; font: var(--o2-t-label); color: var(--o2-ink-2); }
+.o2-head b { color: var(--o2-ink); font-weight: 600; }
+.o2-head .o2-x { margin-left: auto; }
+.o2-lead, .o2-title { font: var(--o2-t-statement); letter-spacing: -0.018em; text-wrap: balance; }
+.o2-line { margin-top: 10px; color: var(--o2-ink-2); }
+.o2-line .o2-num, .o2-line b { color: var(--o2-ink); font-weight: 600; }
+.o2-line .o2-dot { margin-right: 8px; }
+.o2-num.is-plan, .o2-line .is-plan, .o2-line .is-plan .o2-num { color: var(--o2-plan-ink); }
+.o2-share { max-width: 520px; height: 6px; margin-top: 12px; border-radius: 3px; background: var(--o2-fill); overflow: hidden; }
+.o2-share i { display: block; height: 100%; border-radius: 3px; background: var(--o2-ink-2); }
+
+/* numbers, flags, receipts */
+.o2-num { font-variant-numeric: tabular-nums; font-weight: inherit; border-radius: 6px; padding: 0 3px; margin: 0 -3px; transition: background 0.15s; }
+.o2-lead .o2-num, .o2-line .o2-num { text-decoration: underline dotted 1.5px; text-decoration-color: var(--o2-ink-3); text-underline-offset: 4px; }
+.o2 button.o2-num:hover, .o2-num.open { background: color-mix(in srgb, var(--o2-accent) 13%, transparent); text-decoration-color: transparent; }
+.o2-lead .o2-num.norec, .o2-line .o2-num.norec { text-decoration-color: color-mix(in srgb, var(--o2-warn) 70%, transparent); }
+.o2 .o2-num.norec:hover, .o2-num.norec.open { background: var(--o2-warn-soft); }
+.o2-unit { color: var(--o2-ink-2); font-weight: 400; }
+.o2-lead .o2-unit { color: inherit; font-weight: inherit; }
+.o2-flag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font: 500 11.5px/1.5 var(--o2-font); color: var(--o2-warn); background: var(--o2-warn-soft); white-space: nowrap; vertical-align: 1px; }
+
+.o2-cmp { display: grid; gap: 7px; max-width: 520px; margin-top: 14px; }
+.o2-cmp-row { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 12px; font: var(--o2-t-label); color: var(--o2-ink-2); }
+.o2-cmp-bar { height: 8px; border-radius: 4px; background: var(--o2-fill); overflow: hidden; }
+.o2-cmp-bar i { display: block; height: 100%; min-width: 3px; border-radius: 4px; background: var(--c, var(--o2-ink-3)); }
+.o2-cmp-row.is-plan .o2-cmp-bar i { background: var(--o2-plan); }
+.o2-cmp-v { min-width: 62px; text-align: right; font-weight: 600; color: var(--o2-ink-2); font-variant-numeric: tabular-nums; }
+.o2-cmp-row.is-active .o2-cmp-l, .o2-cmp-row.is-active .o2-cmp-v { color: var(--o2-ink); }
+.o2-cmp-row.is-plan .o2-cmp-v .o2-num { color: var(--o2-plan-ink); }
+.o2-cmp-delta { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 2px; font: var(--o2-t-small); color: var(--o2-ink-2); }
+.o2-delta { padding: 2px 10px; border-radius: 999px; font: 600 14px/1.45 var(--o2-font); font-variant-numeric: tabular-nums; color: var(--o2-plan-ink); background: var(--o2-plan-soft); }
+.o2 button.o2-delta:hover { background: color-mix(in srgb, var(--o2-plan) 24%, transparent); }
+
+.o2-rcpt { margin-top: 14px; padding: 12px 14px; border-radius: var(--o2-radius); background: rgba(255, 255, 255, 0.72); box-shadow: inset 0 0 0 1px var(--o2-hairline); }
+.o2-rc-title { display: flex; align-items: center; gap: 6px; font: 600 13px/1.3 var(--o2-font); color: var(--o2-plan-ink); }
+.o2-rcpt.is-none .o2-rc-title { color: var(--o2-warn); }
+.o2-rc-title .o2-x { margin-left: auto; }
+.o2-rc-item + .o2-rc-item { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--o2-hairline); }
+.o2-rc-what { margin-top: 6px; font: var(--o2-t-small); color: var(--o2-ink); }
+.o2-rc-what b { font-weight: 600; }
+.o2-rc-call { margin-top: 6px; font: var(--o2-t-small); color: var(--o2-ink-2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.o2-rc-call a { color: var(--o2-accent); }
+.o2-rc-head { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--o2-ink); }
+.o2-rc-head b { font-weight: 600; }
+
+.o2-folds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.o2-fold { display: inline-flex; align-items: center; gap: 2px; padding: 5px 6px 5px 11px; border-radius: 999px; background: var(--o2-fill); font: 500 13px/1.3 var(--o2-font); color: var(--o2-ink-2); }
+.o2-fold:hover { background: var(--o2-fill-hover); color: var(--o2-ink); }
+.o2-fold.open svg { transform: rotate(90deg); }
+.o2-note { margin: 10px 0 0; font: var(--o2-t-small); color: var(--o2-ink-2); }
+
+/* ---------------------------------------------------------------- an open object, and the sheet "About the data" */
+/* an open object docks to the left, so the object in the middle of the screen stays visible */
+.o2-say.has-detail { left: 24px; transform: none; width: min(560px, calc(100% - 48px)); max-height: calc(100% - 128px); background: var(--o2-surface-strong); }
+.o2-say.has-detail .o2-lead, .o2-say.has-detail .o2-title { font-size: 24px; }
+.o2-figs { margin-top: 10px; }
+.o2-fig { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px solid var(--o2-hairline); font: var(--o2-t-label); color: var(--o2-ink-2); }
+.o2-fig-v { color: var(--o2-ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* places where parts of the twin put their own buttons and pictures */
+.o2-say-slots .slot:not(:empty):not([hidden]) { margin-top: 12px; }
+.o2-say-slots .wide { display: inline-flex; width: auto; margin: 0; padding: 5px 11px; border: 0; border-radius: 999px; background: var(--o2-fill); font: 500 13px/1.3 var(--o2-font); color: var(--o2-ink-2); }
+.o2-say-slots .wide:hover { background: var(--o2-fill-hover); color: var(--o2-ink); }
+.o2-say-slots .finds-head { font: var(--o2-t-small) !important; color: var(--o2-ink-2) !important; }
+.o2-say-slots img { border: 0 !important; border-radius: 10px !important; box-shadow: inset 0 0 0 1px var(--o2-hairline); }
+
+.o2-about { position: absolute; inset: 0; z-index: 5; }
+.o2-scrim { position: absolute; inset: 0; background: rgba(20, 28, 38, 0.18); }
+.o2-sheet { position: absolute; left: 50%; top: calc(50% - 36px); transform: translate(-50%, -50%); width: min(1000px, calc(100% - 48px)); max-height: calc(100% - 170px); display: flex; flex-direction: column; border-radius: var(--o2-radius-l); background: var(--o2-surface-strong); }
+.o2-sheet header { display: flex; align-items: flex-start; gap: 16px; padding: 22px 26px 14px; border-bottom: 1px solid var(--o2-hairline); }
+.o2-sheet header h2 { font: 600 21px/1.3 var(--o2-font); letter-spacing: -0.012em; color: var(--o2-ink); }
+.o2-sheet header p { margin: 2px 0 0; font: 400 13.5px/1.4 var(--o2-font); color: var(--o2-ink-2); }
+.o2-sheet header .o2-x { margin-left: auto; }
+.o2-about-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 26px; padding: 18px 26px 24px; overflow: auto; }
+.o2-about-main, .o2-about-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.o2-about-sec h3 { display: flex; align-items: center; gap: 6px; margin: 0; font: 600 11.5px/1.3 var(--o2-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--o2-ink-3); }
+.o2-about-hint { margin: 3px 0 10px; font: 400 13px/1.4 var(--o2-font); color: var(--o2-ink-3); }
+.o2-about-body p { margin: 0 0 8px; font: 400 14px/1.5 var(--o2-font); color: var(--o2-ink-2); }
+.o2-about-body p:last-child { margin-bottom: 0; }
+.o2-about-body b { color: var(--o2-ink); font-weight: 600; }
+/* one legend: a card with a title and one line per fact */
+.o2-lg { margin-top: 8px; padding: 12px 14px; border-radius: var(--o2-radius); background: var(--o2-fill); }
+.o2-lg h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 600 14.5px/1.3 var(--o2-font); color: var(--o2-ink); }
+.o2-fact { margin: 0 0 6px; font: 400 14px/1.5 var(--o2-font); color: var(--o2-ink-2); }
+.o2-fact:last-child { margin-bottom: 0; }
+.o2-val { font-variant-numeric: tabular-nums; }
+.o2-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 4px 0 8px; }
+.o2-stat { display: flex; flex-direction: column; font: 400 12.5px/1.3 var(--o2-font); color: var(--o2-ink-2); }
+.o2-stat b { font: 600 22px/1.2 var(--o2-font); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--o2-ink); }
+/* a verified number or fact: a small check in the accent colour */
+.o2-ok { display: inline-grid; place-items: center; width: 0.9em; height: 0.9em; margin-left: 0.18em; color: var(--o2-accent); vertical-align: 0.05em; }
+.o2-ok svg { width: 100%; height: 100%; }
+.o2-src { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; padding: 1px 8px 1px 5px; border-radius: 999px; background: color-mix(in srgb, var(--o2-accent) 10%, transparent); font: 500 11.5px/1.55 var(--o2-font); color: var(--o2-accent); white-space: nowrap; vertical-align: 1px; transition: background 0.15s; }
+.o2-src .o2-ok { margin: 0; width: 11px; height: 11px; }
+.o2 .o2-src:hover, .o2-src.open { background: color-mix(in srgb, var(--o2-accent) 18%, transparent); }
+.o2-src-calls { display: block; margin: 8px 0 4px; padding: 2px 12px 10px; border-radius: var(--o2-radius-s); background: var(--o2-raised); box-shadow: inset 0 0 0 1px var(--o2-hairline); }
+.o2-src-calls .o2-rc-call { margin-top: 8px; }
+.o2-src-calls .o2-rc-head { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--o2-ink); }
+/* the keys: a grid of key caps */
+.o2-caps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.o2-cap { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 5px 8px 5px 5px; border-radius: var(--o2-radius-s); background: var(--o2-fill); font: 400 12.5px/1.25 var(--o2-font); color: var(--o2-ink-2); }
+.o2 .o2-cap kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; border-radius: 6px; background: var(--o2-raised); box-shadow: 0 1px 0 var(--o2-hairline), inset 0 0 0 1px var(--o2-hairline); font: 600 12px/1 var(--o2-font); color: var(--o2-ink); text-align: center; flex: none; }
+.o2-about-note { margin-top: 10px !important; font-size: 12.5px !important; color: var(--o2-ink-3) !important; }
+.o2-about-trust { padding: 14px; border-radius: var(--o2-radius); background: color-mix(in srgb, var(--o2-accent) 7%, transparent); }
+.o2-about-trust h3 { margin-bottom: 8px; color: var(--o2-accent); }
+.o2-about-trust h3 .o2-ok { width: 13px; height: 13px; margin: 0; }
+@media (max-width: 860px) {
+  .o2-about-body { grid-template-columns: 1fr; }
+}
+
+.o2-change-list { margin-left: 13px; padding-left: 5px; border-left: 1px solid var(--o2-hairline); }

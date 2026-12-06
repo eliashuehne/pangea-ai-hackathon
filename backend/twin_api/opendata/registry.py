@@ -6,9 +6,10 @@ from .base import Adapter
 from .catastro import CatastroAdapter
 from .openmeteo import AirQualityAdapter, OpenMeteoAdapter
 from .osm import OsmAdapter
+from .osm_catalog import OsmCatalogAdapter
 from .pnoa import PnoaOrthoAdapter
 
-ADAPTERS: list[Adapter] = [OsmAdapter(), OpenMeteoAdapter(), AirQualityAdapter(), CatastroAdapter(),
+ADAPTERS: list[Adapter] = [OsmAdapter(), OsmCatalogAdapter(), OpenMeteoAdapter(), AirQualityAdapter(), CatastroAdapter(),
                            PnoaOrthoAdapter()]
 
 

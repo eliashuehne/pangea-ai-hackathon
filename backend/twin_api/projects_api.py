@@ -8,14 +8,17 @@ Models: below. Examples: contracts/examples/project-*.json.
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, insert, select, update
 from sqlalchemy.engine import Engine
 
+from .admin import usage as admin_usage
+from .admin.access import require_admin
 from .db import (
     project_jobs,
     projects,
@@ -27,10 +30,16 @@ from .db import (
 from .inventory import Inventory
 from .inventory import build as build_inventory
 from .jobs import IMPORT, LOCATE, PREPARE
+from .save_city.api import router as save_city_router
+from .save_city.view import router as save_city_baseline_router
 from .sources import FixtureSource, PostGISSource
+from .storage import default_storage
+from .workflow.import_status import ImportProgress
 from .workflow.store import create_job, new_project_id
 
 router = APIRouter(prefix="/api/v1")
+router.include_router(save_city_router)
+router.include_router(save_city_baseline_router)
 
 
 class CityQuery(BaseModel):
@@ -55,6 +64,7 @@ class Job(BaseModel):
     step: str | None
     steps_done: int
     steps_total: int
+    import_progress: ImportProgress | None = None
     message: str | None
     revision: int | None
     created_at: datetime
@@ -107,6 +117,7 @@ class ProjectDetail(BaseModel):
     check: CityCheck | None
     message: str | None
     latest_job: Job | None
+    boundary_preview: dict[str, Any] | None = None
 
 
 class Receipt(BaseModel):
@@ -116,6 +127,12 @@ class Receipt(BaseModel):
     data_version: str | None
     summary: str | None
     ts_utc: str | None
+    # "pangeai" for toolkit calls; the provider (osm-overpass, catastro-inspire, ign-pnoa,
+    # open-meteo, ...) for open-data requests, whose call ids start with "src_".
+    source: str = "pangeai"
+    license: str | None = None
+    attribution: str | None = None
+    sha256: str | None = None
 
 
 class ReceiptList(BaseModel):
@@ -134,8 +151,13 @@ def _detail(engine: Engine, project_id: str) -> ProjectDetail:
         row = connection.execute(select(projects).where(projects.c.id == project_id)).mappings().first()
         if row is None:
             raise HTTPException(status_code=404, detail="Unknown project")
+        preview = None
+        if row["current_revision"] is None and row["boundary_ref"] is not None:
+            preview = connection.scalar(
+                select(func.ST_AsGeoJSON(projects.c.boundary)).where(projects.c.id == project_id)
+            )
         job = connection.execute(
-            select(project_jobs).where(project_jobs.c.project_id == project_id)
+            select(project_jobs).where(project_jobs.c.project_id == project_id, project_jobs.c.kind != "save_city")
             .order_by(project_jobs.c.created_at.desc()).limit(1)
         ).mappings().first()
     check = dict(row["check"]) if row["check"] else None
@@ -145,6 +167,7 @@ def _detail(engine: Engine, project_id: str) -> ProjectDetail:
         id=row["id"], name=row["name"], boundary_ref=row["boundary_ref"], status=row["status"],
         revision=row["current_revision"], query=row["query"], place=row["place"], check=check,
         message=row["message"], latest_job=Job.model_validate(dict(job)) if job else None,
+        boundary_preview=json.loads(preview) if preview else None,
     )
 
 
@@ -177,8 +200,8 @@ def get_project(project_id: str, request: Request) -> ProjectDetail:
         project = next((p for p in source.list_projects() if p.id == project_id), None)
         if project is None:
             raise HTTPException(status_code=404, detail="Unknown project")
-        return ProjectDetail(**project.model_dump(), query=None, place=None, check=None,
-                             message=None, latest_job=None)
+        return ProjectDetail(**project.model_dump(include={"id", "name", "boundary_ref", "status", "revision"}),
+                             query=None, place=None, check=None, message=None, latest_job=None)
     return _detail(_engine(request), project_id)
 
 
@@ -303,18 +326,20 @@ def update_project(project_id: str, body: ProjectUpdate, request: Request) -> Pr
     return _detail(engine, project_id)
 
 
-@router.delete("/projects/{project_id}", status_code=204)
+@router.delete("/projects/{project_id}", status_code=204, dependencies=[Depends(require_admin)])
 def delete_project(project_id: str, request: Request) -> Response:
-    """Delete a project with its jobs, revisions, features and receipts.
+    """Delete a project with its jobs, revisions, features, receipts and unused files.
 
-    Refused while a worker job runs for it. The call log keeps its PangeAI calls.
+    Same as ``DELETE /api/v1/admin/projects/{id}`` (twin_api.admin), without the summary.
+    Refused through Tailscale Funnel and while a worker job runs. The call log keeps its PangeAI calls.
     """
     engine = _engine(request)
-    with engine.begin() as connection:
-        row = _require_project(connection, project_id, lock=True)
-        if row.status in {"locating", "importing"}:
-            raise HTTPException(status_code=409, detail=f"Project is {row.status}")
-        connection.execute(projects.delete().where(projects.c.id == project_id))
+    try:
+        admin_usage.delete_project(engine, default_storage(), project_id)
+    except admin_usage.UnknownProject:
+        raise HTTPException(status_code=404, detail="Unknown project") from None
+    except admin_usage.ProjectBusy as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from None
     return Response(status_code=204)
 
 
@@ -325,7 +350,7 @@ def list_jobs(project_id: str, request: Request) -> JobList:
     with engine.connect() as connection:
         _require_project(connection, project_id)
         rows = connection.execute(
-            select(project_jobs).where(project_jobs.c.project_id == project_id)
+            select(project_jobs).where(project_jobs.c.project_id == project_id, project_jobs.c.kind != "save_city")
             .order_by(project_jobs.c.created_at.desc(), project_jobs.c.id)
         ).mappings()
         return JobList(jobs=[Job.model_validate(dict(r)) for r in rows])

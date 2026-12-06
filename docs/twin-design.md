@@ -23,7 +23,7 @@ Decision: world W3 "model city" as a three.js scene.
 - The twin starts by day. Day, golden hour and night are times of day of the same city, set by the time switch. They are not themes, and the scene does not follow the light or dark setting of the system.
 - The aerial photo is a ground the user switches to. The photoreal look (textured facades, the photo on roofs) and the Google 3D tiles are worlds behind a switch. None of them is the default.
 - The model look keeps its picture calm: contact shade by distance and a soft blur at the upper and lower edge of the frame; no film tone curve and no vignette.
-- Credits stay on screen while their source shows: "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es" for the aerial photo, Google's credits on the 3D tiles.
+- Credits stay on screen while their source shows: "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es" for the aerial photo and for the surroundings of the model city that are drawn from it, Google's credits on the 3D tiles.
 
 ## 2. Surface: one bar and one statement
 
@@ -36,7 +36,7 @@ Decision: surface O2 "one bar", as the default.
 - A new control does not get its own place on screen. A layer declares it in its `controls`; a worst case then shows in the bar and anything else in the menu.
 - A switch shows only where the city has data for it: no switch for a hazard without a grid, no aerial photo ground without a photo, no flight without scenes.
 - The surface is the folder that `web/src/twin/core/surface.ts` mounts (`web/src/twin/surface/`, entry `mount.tsx`). It is plain HTML and CSS scoped to that folder. The header, the left card and the footer that `web/src/twin/Twin.tsx` had before the surface give way when the surface mounts, and they get no additions.
-- Word budget: the chosen surface shows 26 words at the start (14 in the statement, 12 in the bar). The panel it replaced showed 352. A change that brings the start screen above 30 words needs Johannes' decision. The limit of 30 was set by the design lead from the chosen design. A legend is one line.
+- Word budget: the chosen surface shows 26 words at the start (14 in the statement, 12 in the bar). The panel it replaced showed 352. A change that brings the start screen above 30 words needs Johannes' decision. The limit of 30 was set by the design lead from the chosen design. A credit line that a licence requires does not count. A legend is one line.
 - The surface defines no colour for a worst case, the plan or the network. It takes them from the controls of the layers.
 - `?ui=0` hides the whole surface for recordings. The surface can show a caption as `#caption`.
 
@@ -67,9 +67,10 @@ One hue per subject, on every ground: in the model look, in the photoreal look a
 
 ## 4. Motion
 
-Decisions: camera language B2 with the second flood from B3, moves of residents as U1 "circles and dots".
+Decisions: camera language B2 with the second flood from B3, moves of residents as U1 "circles and dots". For the film Johannes replaced the composed shots on 2026-12-06 by one continuous camera move.
 
-- The flight and the film use composed shots. A shot has a standing camera or one slow move. Shots change by a cut or a dissolve. The chosen sequence is: a wide view, a cut to a close view while the flood rises, a pull back, a dissolve to the view from above.
+- The film is one camera that moves through the city without a visible cut. Every move starts and ends softly, a long way takes at least 6 seconds, and the direction does not change without a transition. A dissolve stands only where the twin has to jump: at a change of the time of day with the camera held, and from one city to the next.
+- The flight in the twin uses composed shots. A shot has a standing camera or one slow move. Shots change by a cut or a dissolve. The chosen sequence is: a wide view, a cut to a close view while the flood rises, a pull back, a dissolve to the view from above.
 - A layer animates when its state changes and then stands still: a flood rises and stays, buildings sink and stay down. A mark does not pulse to draw attention.
 - A move of residents is drawn as a circle at the origin that shrinks, a line with an arrow, a few dots that travel along the line, and a circle at the destination; afterwards the freed land turns into a park. The dots show only during the moves that are being told and then leave the screen.
 - Every animation reads the clock and the camera of `web/src/twin/core/`. A layer keeps no clock of its own, so a recording keeps true time.
@@ -82,12 +83,13 @@ Decisions: camera language B2 with the second flood from B3, moves of residents 
 
 ## 6. Film shots
 
-The film lead set these rules on 2026-12-05 after Johannes rejected the first test clips as cluttered. A shot recorded from the twin keeps the rules above and these:
+The film lead set these rules on 2026-12-05 after Johannes rejected the first test clips as cluttered, and added to them on 2026-12-06 after his notes on the first working cut. A shot recorded from the twin keeps the rules above and these:
 
 - The model city by day or at golden hour. No shot is mostly dark. A night shot is light enough that the city and the water read clearly.
 - No software in the picture: no bar, no card, no tooltip, no legend, no counter, no label, no mouse pointer. `?ui=0` hides the surface; the film switch `?film=1` also hides traffic, cards, hover and labels.
 - No cars and no pedestrians. Moving dots show only as the marks of a move of residents while the move runs.
-- One thought per shot, at a calm pace. The subject of the shot fills the frame.
+- One thought per section of the move, at a calm pace. The data area fills the frame.
+- The film opens with a slow move over the city at golden hour, with a low sun and long, soft shadows, and without layers.
 - Film shots use the model city, because the aerial photo and the Google tiles need their credits in the picture.
 - Whether captions come from the film tool or from `#caption` is open with Johannes. Until he decides, the film tool sets them.
 - Every clip is checked on a contact sheet against these rules before it goes to Johannes. A clip with software, traffic or a mostly dark frame is not used.
@@ -111,4 +113,4 @@ All made by Johannes on 2026-12-05 (Pacific) from rendered variants.
 | World | W3 "model city" as a three.js scene; roof colour by building height | a dark world; roof colours from the aerial photo as the default |
 | Surface | O2 "one bar", as the default surface | the side panel with 352 words at the start |
 | Layers | E1 "area and edge", without dots for residents | dots per 100 residents on the roofs; a tint over whole districts |
-| Motion | camera B2 with the second flood from B3; moves U1 "circles and dots" | a continuous overflight as the only camera |
+| Motion | in the twin: camera B2 with the second flood from B3; moves U1 "circles and dots". In the film (2026-12-06): one continuous, slow camera move | fast pans; visible cuts between the shots of the film |

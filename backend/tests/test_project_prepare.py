@@ -31,6 +31,13 @@ def test_create_prepares_the_city_without_a_second_api_request(database, monkeyp
             assert project["status"] == "ready"
             assert project["latest_job"]["kind"] == "import"
             assert project["latest_job"]["state"] == "succeeded"
+            progress = project["latest_job"]["import_progress"]
+            assert progress["phase"] == "complete"
+            assert len(progress["datasets"]) >= 100
+            assert progress["preview_lines"]["features.roads"]
+            datasets = {dataset["id"]: dataset for dataset in progress["datasets"]}
+            assert datasets["population"]["status"] == "imported"
+            assert datasets["street-trees"]["receipt_ids"] == ["src_00000000000000aa"]
             assert client.get(f"{project_path}/city/meta").status_code == 200
         finally:
             client.delete(project_path)

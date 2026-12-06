@@ -129,6 +129,54 @@
             "28b471bd4bc88dc6",
             "9924905561477caa"
           ]
+        },
+        "network.growth_strike_tubes": {
+          "title": "Tubes of the growth model run with the worst case strike, on all roads with zone pieces split; their radius over time is in network.growth_strike_frames",
+          "path": "network/growth/strike/tubes.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_frames": {
+          "title": "Tube radius per tube and frame of the strike run: growth on all roads, the worst case strikes (tubes in counted zones die), regrowth (format living-city-growth/1)",
+          "path": "network/growth/strike/frames.json",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_final": {
+          "title": "Network grown by the adaptive model of Tero et al. 2010 after the worst case strike",
+          "path": "network/growth/strike/final.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_crossings": {
+          "title": "Crossings of counted zones on the network grown after the worst case strike",
+          "path": "network/growth/strike/crossings.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
         }
       },
       "city": {
@@ -174,6 +222,76 @@
         "roads": "data/city/karachi/roads.json",
         "trees": "data/city/karachi/trees.json",
         "grids": "data/city/karachi/grids.json"
+      }
+    },
+    {
+      "project": {
+        "id": "san_francisco",
+        "name": "San Francisco",
+        "boundary_ref": "f279439ff5347ad0"
+      },
+      "numbers": "data/numbers.json",
+      "layers": {
+        "plan.districts": {
+          "title": "Receiving districts of the Make Room rule in the 16 x 15 km window",
+          "path": "plan/san_francisco/districts.geojson",
+          "receipt_ids": [
+            "707d5acddaec4779",
+            "e1dbf74f11f59d6b",
+            "8be3bdb7e45f69b1"
+          ]
+        },
+        "plan.freed_land": {
+          "title": "Zone cells the Make Room rule empties in the 16 x 15 km window",
+          "path": "plan/san_francisco/freed_land.geojson",
+          "receipt_ids": [
+            "707d5acddaec4779",
+            "e1dbf74f11f59d6b",
+            "8be3bdb7e45f69b1"
+          ]
+        }
+      },
+      "city": {
+        "meta": "data/city/san_francisco/meta.json",
+        "buildings": "data/city/san_francisco/buildings.json",
+        "roads": "data/city/san_francisco/roads.json",
+        "trees": "data/city/san_francisco/trees.json",
+        "grids": "data/city/san_francisco/grids.json"
+      }
+    },
+    {
+      "project": {
+        "id": "new_york",
+        "name": "New York",
+        "boundary_ref": "5c5913cc240314cd"
+      },
+      "numbers": "data/numbers.json",
+      "layers": {
+        "plan.districts": {
+          "title": "Receiving districts of the Make Room rule in the 23 x 32 km window",
+          "path": "plan/new_york/districts.geojson",
+          "receipt_ids": [
+            "53ed6351aa95eac5",
+            "cb5870ae4bf08b6c",
+            "d13f33687cb14339"
+          ]
+        },
+        "plan.freed_land": {
+          "title": "Zone cells the Make Room rule empties in the 23 x 32 km window",
+          "path": "plan/new_york/freed_land.geojson",
+          "receipt_ids": [
+            "53ed6351aa95eac5",
+            "cb5870ae4bf08b6c",
+            "d13f33687cb14339"
+          ]
+        }
+      },
+      "city": {
+        "meta": "data/city/new_york/meta.json",
+        "buildings": "data/city/new_york/buildings.json",
+        "roads": "data/city/new_york/roads.json",
+        "trees": "data/city/new_york/trees.json",
+        "grids": "data/city/new_york/grids.json"
       }
     }
   ]
