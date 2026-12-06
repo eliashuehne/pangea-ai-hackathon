@@ -1,0 +1,102 @@
+import { Environment, Sky } from "@react-three/drei";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { shared } from "../materials";
+
+export type TimeOfDay = "day" | "golden" | "night";
+
+interface Preset {
+  elevation: number; // degrees above the horizon
+  azimuth: number; // degrees, 0 = north, clockwise
+  sun: string;
+  sunIntensity: number;
+  ambient: number;
+  fog: string;
+  fogDensity: number;
+  night: number;
+  envIntensity: number;
+}
+
+export const PRESETS: Record<TimeOfDay, Preset> = {
+  day: { elevation: 48, azimuth: 140, sun: "#fff1dc", sunIntensity: 2.7, ambient: 0.14, fog: "#b9cad6", fogDensity: 0.00005, night: 0, envIntensity: 0.22 },
+  golden: { elevation: 11, azimuth: 245, sun: "#ffad5c", sunIntensity: 4.6, ambient: 0.2, fog: "#d9b08a", fogDensity: 0.00007, night: 0.25, envIntensity: 0.3 },
+  night: { elevation: 35, azimuth: 120, sun: "#8fa6ff", sunIntensity: 0.18, ambient: 0.05, fog: "#070b14", fogDensity: 0.00008, night: 1, envIntensity: 0.04 },
+};
+
+function sunVector(p: Preset): THREE.Vector3 {
+  const el = THREE.MathUtils.degToRad(p.elevation);
+  const az = THREE.MathUtils.degToRad(p.azimuth);
+  // North is -Z, east is +X.
+  return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+}
+
+/**
+ * Sun, sky, image-based light from the sky, fog and a shadow frustum that
+ * follows the point the camera looks at.
+ */
+export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.RefObject<THREE.Vector3> }) {
+  const preset = PRESETS[time];
+  const sun = useRef<THREE.DirectionalLight>(null);
+  const dir = useMemo(() => sunVector(preset), [preset]);
+  const { scene } = useThree();
+
+  useEffect(() => {
+    scene.fog = new THREE.FogExp2(preset.fog, preset.fogDensity);
+    scene.background = time === "night" ? new THREE.Color("#060a14") : null;
+    scene.environmentIntensity = preset.envIntensity;
+    shared.uNight.value = preset.night;
+  }, [scene, preset, time]);
+
+  useFrame((state, dt) => {
+    shared.uTime.value += dt;
+    const t = target.current;
+    const light = sun.current;
+    if (!t || !light) return;
+    // Thin the haze as the camera rises, so the whole-city view stays readable.
+    if (scene.fog instanceof THREE.FogExp2) {
+      scene.fog.density = preset.fogDensity / Math.max(1, state.camera.position.y / 900);
+    }
+    // Size the shadow box to the view, from street level up to a district view.
+    const reach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * 0.9, 250, 1600);
+    const cam = light.shadow.camera as THREE.OrthographicCamera;
+    if (cam.right !== reach) {
+      cam.left = -reach;
+      cam.right = reach;
+      cam.top = reach;
+      cam.bottom = -reach;
+      cam.updateProjectionMatrix();
+    }
+    // Snap to shadow texels so edges do not shimmer while panning.
+    const texel = (2 * reach) / light.shadow.mapSize.x;
+    const sx = Math.round(t.x / texel) * texel;
+    const sz = Math.round(t.z / texel) * texel;
+    light.target.position.set(sx, 0, sz);
+    light.position.set(sx + dir.x * 3000, dir.y * 3000, sz + dir.z * 3000);
+    light.target.updateMatrixWorld();
+  });
+
+  const skySun = time === "night" ? new THREE.Vector3(0, -0.3, -1) : dir.clone().multiplyScalar(1000);
+
+  return (
+    <>
+      <Sky key={`sky-${time}`} distance={450000} sunPosition={skySun} turbidity={time === "golden" ? 6 : 3.5} rayleigh={time === "golden" ? 2.2 : 1.2} mieCoefficient={0.004} mieDirectionalG={0.85} />
+      <Environment key={`env-${time}`} frames={1} resolution={256} environmentIntensity={preset.envIntensity}>
+        <Sky sunPosition={skySun} turbidity={4} rayleigh={1.5} />
+        {time === "night" ? <ambientLight intensity={0.2} color="#203050" /> : null}
+      </Environment>
+      <hemisphereLight args={[time === "night" ? "#22304a" : "#cfe3ff", time === "night" ? "#0a0d12" : "#8a7a62", preset.ambient]} />
+      <directionalLight
+        ref={sun}
+        color={preset.sun}
+        intensity={preset.sunIntensity}
+        castShadow
+        shadow-mapSize={[4096, 4096]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.6}
+        shadow-camera-near={10}
+        shadow-camera-far={7000}
+      />
+    </>
+  );
+}
