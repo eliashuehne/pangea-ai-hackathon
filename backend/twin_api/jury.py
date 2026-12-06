@@ -58,6 +58,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import register as R
+from .calllog import calls_by_id
 from .paths import REPO_ROOT
 
 OK, MISMATCH, CANNOT = "ok", "mismatch", "cannot check"
@@ -102,17 +103,7 @@ class Repo:
 
 def load_calls(path: Path) -> dict:
     """call_id -> first logged entry with that id."""
-    calls: dict = {}
-    if not path.exists():
-        return calls
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        entry = json.loads(line)
-        cid = entry.get("call_id")
-        if cid and cid not in calls:
-            calls[cid] = entry
-    return calls
+    return calls_by_id(path, missing_ok=True)
 
 
 def load_output(path: Path):

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { MODEL, MODEL_ATMOSPHERE } from "../look";
 import { shared } from "../materials";
+import { SHADOW_MAP_SIZES, type ShadowQuality } from "../viewPreferences";
 
 export type TimeOfDay = "day" | "golden" | "night";
 
@@ -58,6 +59,7 @@ function GradientSky({ zenith, horizon }: { zenith: string; horizon: string }) {
       }),
     [zenith, horizon],
   );
+  useEffect(() => () => material.dispose(), [material]);
   return (
     <mesh material={material} scale={50000} frustumCulled={false} renderOrder={-1}>
       <sphereGeometry args={[1, 32, 16]} />
@@ -65,7 +67,17 @@ function GradientSky({ zenith, horizon }: { zenith: string; horizon: string }) {
   );
 }
 
-export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.RefObject<THREE.Vector3> }) {
+export function Atmosphere({
+  time,
+  target,
+  shadows = "high",
+  envResolution = 128,
+}: {
+  time: TimeOfDay;
+  target: React.RefObject<THREE.Vector3>;
+  shadows?: ShadowQuality;
+  envResolution?: number;
+}) {
   // The model look keeps the sun position of the preset (except by day) and brings its own colours and sky light.
   const look = MODEL ? MODEL_ATMOSPHERE[time] : null;
   const preset = useMemo<Preset>(() => {
@@ -76,14 +88,30 @@ export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.Re
   }, [time, look]);
   const sun = useRef<THREE.DirectionalLight>(null);
   const dir = useMemo(() => sunVector(preset), [preset]);
-  const { scene } = useThree();
+  const { scene, gl } = useThree();
+  const shadowsOn = shadows !== "off";
+  const shadowMapSize = shadows === "off" ? 1024 : SHADOW_MAP_SIZES[shadows];
+  const maxShadowReach = shadows === "ultra" ? 1600 : shadows === "high" ? 1250 : 900;
 
   useEffect(() => {
     scene.fog = new THREE.FogExp2(preset.fog, preset.fogDensity);
     scene.background = look ? new THREE.Color(look.horizon) : time === "night" ? new THREE.Color("#060a14") : null;
     scene.environmentIntensity = preset.envIntensity;
     shared.uNight.value = preset.night;
-  }, [scene, preset, time]);
+  }, [scene, preset, time, look]);
+
+  useEffect(() => {
+    gl.shadowMap.enabled = shadowsOn;
+    gl.shadowMap.needsUpdate = true;
+    const light = sun.current;
+    if (light) {
+      light.shadow.mapSize.set(shadowMapSize, shadowMapSize);
+      if (light.shadow.map) {
+        light.shadow.map.dispose();
+        light.shadow.map = null;
+      }
+    }
+  }, [gl, shadowsOn, shadowMapSize]);
 
   useFrame((state, dt) => {
     shared.uTime.value += dt;
@@ -94,8 +122,13 @@ export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.Re
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.density = preset.fogDensity / Math.max(1, state.camera.position.y / 900);
     }
-    // Size the shadow box to the view, from street level up to a district view.
-    const reach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * 0.9, 250, 1600);
+    if (!shadowsOn) {
+      light.position.set(t.x + dir.x * 3000, dir.y * 3000, t.z + dir.z * 3000);
+      return;
+    }
+    // Quantize shadow box size to 50 m steps so damping does not rebuild projection every frame.
+    const rawReach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * 0.9, 250, maxShadowReach);
+    const reach = Math.round(rawReach / 50) * 50;
     const cam = light.shadow.camera as THREE.OrthographicCamera;
     if (cam.right !== reach) {
       cam.left = -reach;
@@ -105,7 +138,7 @@ export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.Re
       cam.updateProjectionMatrix();
     }
     // Snap to shadow texels so edges do not shimmer while panning.
-    const texel = (2 * reach) / light.shadow.mapSize.x;
+    const texel = (2 * reach) / shadowMapSize;
     const sx = Math.round(t.x / texel) * texel;
     const sz = Math.round(t.z / texel) * texel;
     light.target.position.set(sx, 0, sz);
@@ -113,7 +146,10 @@ export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.Re
     light.target.updateMatrixWorld();
   });
 
-  const skySun = time === "night" ? new THREE.Vector3(0, -0.3, -1) : dir.clone().multiplyScalar(1000);
+  const skySun = useMemo(
+    () => (time === "night" ? new THREE.Vector3(0, -0.3, -1) : dir.clone().multiplyScalar(1000)),
+    [time, dir],
+  );
 
   return (
     <>
@@ -122,7 +158,7 @@ export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.Re
       ) : (
         <Sky key={`sky-${time}`} distance={450000} sunPosition={skySun} turbidity={time === "golden" ? 6 : 3.5} rayleigh={time === "golden" ? 2.2 : 1.2} mieCoefficient={0.004} mieDirectionalG={0.85} />
       )}
-      <Environment key={`env-${time}`} frames={1} resolution={256} environmentIntensity={preset.envIntensity}>
+      <Environment key={`env-${time}-${envResolution}`} frames={1} resolution={envResolution} environmentIntensity={preset.envIntensity}>
         <Sky sunPosition={skySun} turbidity={4} rayleigh={1.5} />
         {time === "night" ? <ambientLight intensity={0.2} color="#203050" /> : null}
       </Environment>
@@ -135,8 +171,8 @@ export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.Re
         ref={sun}
         color={preset.sun}
         intensity={preset.sunIntensity}
-        castShadow
-        shadow-mapSize={[4096, 4096]}
+        castShadow={shadowsOn}
+        shadow-mapSize={[shadowMapSize, shadowMapSize]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.6}
         shadow-camera-near={10}
