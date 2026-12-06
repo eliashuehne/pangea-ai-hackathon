@@ -18,21 +18,16 @@ import json
 import sys
 from pathlib import Path
 
+from ..calllog import LOG, read_calls, response
 from ..paths import REPO_ROOT as ROOT
-LOG = ROOT / "data/calllog.jsonl"
 DISTRICTS = ROOT / "plan/districts.geojson"
 COUNTED = ("flood_river", "flood_coast", "liquefaction", "landslide", "wildfire")
-
-
-def response(entry):
-    r = entry.get("response")
-    return json.loads(r) if isinstance(r, str) else r
 
 
 def main(argv) -> int:
     ref = argv[argv.index("--ref") + 1]
     saves = argv[argv.index("--saves") + 1].split(",")
-    entries = [json.loads(line) for line in LOG.open(encoding="utf-8")]
+    entries = read_calls(LOG)
     by_id = {e.get("call_id"): e for e in entries}
     plan = json.loads(DISTRICTS.read_text())
     feats = {f["id"]: f for f in plan["features"]}

@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from .city.models import CITY_PARTS
 from .assets_api import router as assets_router
 from .history.api import router as history_router
+from .impact.api import router as impact_router
 from .places import router as places_router
 from .projects_api import router as projects_router
 from .sources import (
@@ -61,6 +62,7 @@ app.include_router(places_router)
 app.include_router(projects_router)
 app.include_router(assets_router)
 app.include_router(history_router)
+app.include_router(impact_router)
 
 
 @app.exception_handler(SourceUnavailable)

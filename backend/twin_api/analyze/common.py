@@ -58,7 +58,7 @@ class Raster:
     idx = Grid.idx
     cell_of = Grid.cell_of
     bounds = Grid.bounds
-    center = Grid.center
+    center = Grid.centre
     cell_area = Grid.cell_area
 
     def __init__(self, key: str, inp: Input, keep: set[str] | None = None):

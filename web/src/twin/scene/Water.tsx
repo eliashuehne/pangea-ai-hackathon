@@ -1,5 +1,5 @@
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { Grid } from "../api";
 import { MODEL, MODEL_SEA } from "../look";
@@ -7,15 +7,17 @@ import { createWaterMaterial } from "../materials";
 import { useWorld } from "../world/context";
 import { byteTexture, worldExtent } from "./textures";
 
-/** Sea, port and lagoon: a flat surface where the land cover water share is above half. */
-export function Sea({ water }: { water: Grid }) {
-  const material = useMemo(() => {
+/** Sea, port and lagoon: an opaque surface (early-Z friendly) where water cover exceeds half. */
+export function Sea({ water, shadows = true }: { water: Grid; shadows?: boolean }) {
+  const { mask, material } = useMemo(() => {
+    const tex = byteTexture(water);
     const m = createWaterMaterial({
       color: MODEL ? MODEL_SEA : "#1d4d5c",
-      mask: byteTexture(water),
+      mask: tex,
       extent: worldExtent(water),
       threshold: 0.5,
       opacity: 1,
+      transparent: false,
       waveScale: 1,
     });
     if (MODEL) {
@@ -25,55 +27,109 @@ export function Sea({ water }: { water: Grid }) {
       m.polygonOffsetFactor = -8;
       m.polygonOffsetUnits = -8;
     }
-    return m;
+    return { mask: tex, material: m };
   }, [water]);
+
+  useEffect(() => {
+    return () => {
+      material.dispose();
+      mask.dispose();
+    };
+  }, [material, mask]);
+
   return (
-    <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={material} receiveShadow>
+    <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={material} receiveShadow={shadows}>
       <planeGeometry args={[90_000, 90_000]} />
     </mesh>
   );
 }
 
 /**
- * Worst-case flood water. Each vertex sits on a grid cell centre at the cell's
- * water depth (from the API grid, metres = byte x scale). `rise` animates from
- * 0 to 1 when the scenario is switched on.
+ * Worst-case flood water. Built lazily on first display and emitted only for
+ * wet cells (plus a 1-cell border so flood edges stay level) instead of meshing
+ * the entire city grid.
  */
 export function Flood({ grid, visible, color }: { grid: Grid; visible: boolean; color: string }) {
   const mesh = useRef<THREE.Mesh>(null);
   const rise = useRef(0);
   const world = useWorld();
-  const { geometry, material } = useMemo(() => {
+  const [activated, setActivated] = useState(visible);
+
+  useEffect(() => {
+    if (visible && !activated) setActivated(true);
+  }, [visible, activated]);
+
+  const { geometry, material, mask } = useMemo(() => {
+    if (!activated) return { geometry: null, material: null, mask: null };
     const [x0, z0, x1, z1] = worldExtent(grid);
-    const cw = (x1 - x0) / grid.width;
-    const ch = (z1 - z0) / grid.height;
-    const g = new THREE.PlaneGeometry(cw * (grid.width - 1), ch * (grid.height - 1), grid.width - 1, grid.height - 1);
-    g.rotateX(-Math.PI / 2);
-    g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
-    const pos = g.attributes.position as THREE.BufferAttribute;
-    const depth = new Float32Array(pos.count);
+    const w = grid.width;
+    const h = grid.height;
+    const cw = (x1 - x0) / w;
+    const ch = (z1 - z0) / h;
     const scale = grid.encoding.scale ?? 1;
-    // Rows of PlaneGeometry run from -Z (north) to +Z, like the grid rows.
-    // Dry cells take the depth of their wettest neighbour so the surface stays level at the edge.
-    for (let r = 0; r < grid.height; r++) {
-      for (let c = 0; c < grid.width; c++) {
-        const i = r * grid.width + c;
+
+    // Dilate wet cells by 1 cell so edge vertices sit at the wet neighbour's level.
+    const dilated = new Uint8Array(w * h);
+    for (let r = 0; r < h; r++) {
+      for (let c = 0; c < w; c++) {
+        const i = r * w + c;
         let d = grid.values[i];
         if (d === 0) {
-          for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
-            const rr = r + dr, cc = c + dc;
-            if (rr >= 0 && rr < grid.height && cc >= 0 && cc < grid.width) d = Math.max(d, grid.values[rr * grid.width + cc]);
-          }
+          if (r > 0) d = Math.max(d, grid.values[i - w]);
+          if (r + 1 < h) d = Math.max(d, grid.values[i + w]);
+          if (c > 0) d = Math.max(d, grid.values[i - 1]);
+          if (c + 1 < w) d = Math.max(d, grid.values[i + 1]);
         }
-        // The surface stands on the base world's ground (0 on the flat generated city).
-        pos.setY(i, world.surfaceY(pos.getX(i), pos.getZ(i)) + 0.25);
-        depth[i] = d * scale;
+        dilated[i] = d;
       }
     }
-    g.setAttribute("aDepth", new THREE.BufferAttribute(depth, 1));
+
+    const vertIndex = new Int32Array(w * h).fill(-1);
+    const pos: number[] = [];
+    const nor: number[] = [];
+    const depth: number[] = [];
+    const idx: number[] = [];
+
+    const ensureVert = (r: number, c: number) => {
+      const cell = r * w + c;
+      const existing = vertIndex[cell];
+      if (existing >= 0) return existing;
+      const x = x0 + (c + 0.5) * cw;
+      const z = z0 + (r + 0.5) * ch;
+      const y = world.surfaceY(x, z) + 0.25;
+      const v = pos.length / 3;
+      vertIndex[cell] = v;
+      pos.push(x, y, z);
+      nor.push(0, 1, 0);
+      depth.push(dilated[cell] * scale);
+      return v;
+    };
+
+    for (let r = 0; r < h - 1; r++) {
+      for (let c = 0; c < w - 1; c++) {
+        const i = r * w + c;
+        if (dilated[i] === 0 && dilated[i + 1] === 0 && dilated[i + w] === 0 && dilated[i + w + 1] === 0) {
+          continue;
+        }
+        const a = ensureVert(r, c);
+        const b = ensureVert(r, c + 1);
+        const d = ensureVert(r + 1, c);
+        const e = ensureVert(r + 1, c + 1);
+        idx.push(a, d, b, b, d, e);
+      }
+    }
+
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+    g.setAttribute("aDepth", new THREE.Float32BufferAttribute(depth, 1));
+    g.setIndex(idx);
+    g.computeBoundingSphere();
+
+    const tex = byteTexture(grid);
     const m = createWaterMaterial({
       color,
-      mask: byteTexture(grid),
+      mask: tex,
       extent: [x0, z0, x1, z1],
       threshold: 0.002,
       opacity: 1,
@@ -81,34 +137,53 @@ export function Flood({ grid, visible, color }: { grid: Grid; visible: boolean; 
       depthStep: scale,
       rising: true,
     });
-    return { geometry: g, material: m };
-  }, [grid, color, world]);
+    return { geometry: g, material: m, mask: tex };
+  }, [activated, grid, color, world]);
+
+  useEffect(() => {
+    return () => {
+      geometry?.dispose();
+      material?.dispose();
+      mask?.dispose();
+    };
+  }, [geometry, material, mask]);
 
   useFrame((_, dt) => {
+    if (!material || !mesh.current) return;
     const target = visible ? 1 : 0;
     rise.current += (target - rise.current) * Math.min(1, dt * 0.9);
-    if (mesh.current) {
-      mesh.current.visible = rise.current > 0.01;
-      material.userData.uniforms.uRise.value = rise.current;
-    }
+    mesh.current.visible = rise.current > 0.01;
+    material.userData.uniforms.uRise.value = rise.current;
   });
 
+  if (!activated || !geometry || !material) return null;
   return <mesh ref={mesh} geometry={geometry} material={material} visible={false} renderOrder={2} />;
 }
 
 /** A pulsing tinted overlay on the ground where a hazard grid share is above 0 (wildfire). */
 export function HazardOverlay({ grid, visible, color }: { grid: Grid; visible: boolean; color: string }) {
+  const mesh = useRef<THREE.Mesh>(null);
   const fade = useRef(0);
   const { terrain } = useWorld();
-  const material = useMemo(() => {
-    const [x0, z0, x1, z1] = worldExtent(grid);
-    return new THREE.ShaderMaterial({
+  const [activated, setActivated] = useState(visible);
+
+  useEffect(() => {
+    if (visible && !activated) setActivated(true);
+  }, [visible, activated]);
+
+  const extent = useMemo(() => worldExtent(grid), [grid]);
+
+  const { material, mask } = useMemo(() => {
+    if (!activated) return { material: null, mask: null };
+    const [x0, z0, x1, z1] = extent;
+    const tex = byteTexture(grid);
+    const mat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
       // On a base world with terrain the flat overlay would sit under the ground, so it draws on top.
       depthTest: !terrain,
       uniforms: {
-        uMask: { value: byteTexture(grid) },
+        uMask: { value: tex },
         uExtent: { value: new THREE.Vector4(x0, z0, x1, z1) },
         uColor: { value: new THREE.Color(color) },
         uTime: { value: 0 },
@@ -133,15 +208,38 @@ export function HazardOverlay({ grid, visible, color }: { grid: Grid; visible: b
           gl_FragColor = vec4(uColor * (1.4 + pulse), m * 0.55 * pulse * uFade);
         }`,
     });
-  }, [grid, color, terrain]);
+    return { material: mat, mask: tex };
+  }, [activated, extent, grid, color, terrain]);
+
+  useEffect(() => {
+    return () => {
+      material?.dispose();
+      mask?.dispose();
+    };
+  }, [material, mask]);
+
   useFrame((state, dt) => {
+    if (!material || !mesh.current) return;
     fade.current += ((visible ? 1 : 0) - fade.current) * Math.min(1, dt * 2);
+    const isVisible = fade.current > 0.01;
+    mesh.current.visible = isVisible;
+    if (!isVisible) return;
     material.uniforms.uTime.value = state.clock.elapsedTime;
     material.uniforms.uFade.value = fade.current;
   });
+
+  if (!activated || !material) return null;
+  const [x0, z0, x1, z1] = extent;
   return (
-    <mesh rotation-x={-Math.PI / 2} position-y={0.4} material={material} renderOrder={3}>
-      <planeGeometry args={[40_000, 40_000]} />
+    <mesh
+      ref={mesh}
+      position={[(x0 + x1) / 2, 0.4, (z0 + z1) / 2]}
+      rotation-x={-Math.PI / 2}
+      material={material}
+      visible={false}
+      renderOrder={3}
+    >
+      <planeGeometry args={[x1 - x0, z1 - z0]} />
     </mesh>
   );
 }
