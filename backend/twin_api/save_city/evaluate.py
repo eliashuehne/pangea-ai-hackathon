@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import heapq
 import itertools
 import math
 from collections import Counter, defaultdict
@@ -21,6 +20,7 @@ from ..safe_network import dijkstra
 from ..sources import DataSource, GridMeta, PostGISSource
 from ..workflow.store import get_boundary
 from ..workflow.tiling import boundary_mask
+from .spatial import ReceivingCells
 
 PARK_ACCESS_M = 300
 CAP_PERCENTILE = 90
@@ -122,31 +122,6 @@ def _scene(key, title, caption, features, *, on=()):
     }
 
 
-def _ordered_cells(origin, eligible, width, height, kx, ky, room=None):
-    """Yield eligible cells by exact distance, searching nearby rows before more distant ones."""
-    y, x = divmod(origin, width)
-    pending = []
-    floor_step = min(kx, ky)
-    last = max(y, x, height - 1 - y, width - 1 - x)
-    for radius in range(last + 1):
-        left, right = x - radius, x + radius
-        top, bottom = y - radius, y + radius
-        rows = range(max(0, top), min(height - 1, bottom) + 1)
-        cols = range(max(0, left), min(width - 1, right) + 1)
-        ring = itertools.chain(
-            ((r, c) for r in set((top, bottom)) if 0 <= r < height for c in cols),
-            ((r, c) for r in rows if r != top and r != bottom
-             for c in set((left, right)) if 0 <= c < width),
-        )
-        for r, c in ring:
-            i = r * width + c
-            if i in eligible and (room is None or room[i] > 1e-9):
-                heapq.heappush(pending, (((r - y) * ky) ** 2 + ((c - x) * kx) ** 2, i))
-        bound = ((radius + 1) * floor_step) ** 2
-        while pending and (pending[0][0] < bound or radius == last):
-            yield heapq.heappop(pending)
-
-
 def _area_changes(grid, moves):
     departures, arrivals = Counter(), Counter()
     for origin, target, count, _ in moves:
@@ -221,11 +196,9 @@ def _housing(inputs: Inputs, _prior: dict) -> dict:
     lat = math.radians(grid.north - grid.px * grid.h / 2)
     kx, ky = grid.px * M_LON * math.cos(lat), grid.px * M_LAT
 
-    def candidates(i, room=None):
-        return _ordered_cells(i, receive, grid.w, grid.h, kx, ky, room)
-
+    candidates = ReceivingCells(receive, grid.w, kx, ky)
     order, _ = serve_order(demand, demand, receive, grid.w, kx, ky,
-                           nearest_fn=lambda i: next(candidates(i)))
+                           nearest_fn=lambda i: next(candidates.ordered(i)))
     room = {i: float(cap * areas[i] - resident[i]) for i in receive}
     capacity = sum(room.values())
     # Avoid repeatedly searching an exhausted city after the last vacancy.
@@ -236,7 +209,7 @@ def _housing(inputs: Inputs, _prior: dict) -> dict:
         served.append(i)
         running_need += demand[i]
     moves, unplaced = fill_nearest(served, demand, receive, room, grid.w, kx, ky,
-                                   candidates=lambda i: candidates(i, room))
+                                   candidates=lambda i: candidates.ordered(i, room))
     remainder = sum(unplaced.values()) + sum(demand[i] for i in order[len(served):])
     moved = sum(amount for _, _, amount, _ in moves)
     total = float(resident[occupied].sum())
@@ -259,9 +232,13 @@ def _housing(inputs: Inputs, _prior: dict) -> dict:
         },
     }
     if features:
+        caption = (
+            "We propose moving residents from exposed blocks to areas with spare capacity."
+            if result["status"] == "completed" else
+            "We identify receiving areas for some moves. This draft still has housing or hazard coverage gaps."
+        )
         result["changes"] = _area_changes(grid, moves)
-        result["scene"] = _scene("housing", "Locate safe housing",
-                                 "We move residents from exposed blocks into safe built areas with spare capacity.", features)
+        result["scene"] = _scene("housing", "Locate safe housing", caption, features)
     return result
 
 
@@ -499,9 +476,18 @@ def _stress(inputs, prior):
                 visible.append(control)
     if grid.has("hot_days") and np.isfinite(_band(grid, "hot_days")).any():
         visible.append("heat")
-    modelled = np.flatnonzero(np.isfinite(band) & (band > 0))
+    if not compared:
+        raise MissingInputs("The stored grids contain no modeled worst-case coverage.")
+    modelled = np.flatnonzero(np.isfinite(band))
     if not len(modelled):
-        raise MissingInputs("No exposed cells are recorded in the modeled river flood grid.")
+        return {"status": "limited", "reason": "The river flood grid has no modeled coverage.",
+                "outputs": {"exposure": compared}}
+    exposed = np.flatnonzero(np.isfinite(band) & (band > 0))
+    if len(exposed):
+        modelled = exposed
+    else:
+        return {"status": "completed", "reason": "The modeled river flood grid records zero exposure.",
+                "outputs": {"exposure": compared}}
     # Frame the modeled test on populated affected areas when possible.
     preview = sorted(modelled, key=lambda i: (-float(np.nan_to_num(population[i])), i))[:12]
     features = [_feature(_polygon(grid, i), "hazard_check", "Modeled river flood cell",

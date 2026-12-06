@@ -7,20 +7,25 @@ import pytest
 
 from twin_api.db import create_database_engine
 from twin_api.grid import write_geotiff
-from twin_api.save_city.evaluate import _ordered_cells, evaluate_step
+from twin_api.save_city.evaluate import evaluate_step
+from twin_api.save_city.spatial import ReceivingCells
 from twin_api.save_city.snapshot import RevisionSource
 from twin_api.sources import AssetInfo, LayerInfo
 
 
 def test_receiving_cell_search_preserves_nearest_order_on_non_square_grid():
     eligible = {2, 5, 7, 9, 11, 13, 14, 18}
+    tree = ReceivingCells(eligible, 5, 2, 3)
+    room = dict.fromkeys(eligible, 1)
+    room[7] = 0
     for origin in range(20):
         y, x = divmod(origin, 5)
         candidates = [
             (((c - x) * 2) ** 2 + ((r - y) * 3) ** 2, i)
             for r, c in itertools.product(range(4), range(5)) if (i := r * 5 + c) in eligible
         ]
-        assert list(_ordered_cells(origin, eligible, 5, 4, 2, 3)) == sorted(candidates)
+        assert list(tree.ordered(origin)) == sorted(candidates)
+        assert list(tree.ordered(origin, room)) == sorted(row for row in candidates if room[row[1]])
 
 
 class FloodLineFixture:
