@@ -66,6 +66,17 @@
    "districts_partly_modelled": 0
   }
  },
+ "any_zone": {
+  "residents_in_zone_upper": 0,
+  "residents_in_zone_lower": 0,
+  "note": "Upper bound: declared residents times the sum of the zone shares of the modelled counted hazards, capped at 1; lower bound: times the largest share."
+ },
+ "quake_pga_check": {
+  "districts_modelled_with_zone_share_0": 128,
+  "liquefaction_gap_districts": 12,
+  "liquefaction_gap_districts_covered_by_rule": 12,
+  "rule": "plan/plan_meta.json, liquefaction_gap_rule"
+ },
  "data_gap_districts": 12,
  "data_gap_residents": 31608,
  "data_gaps": {

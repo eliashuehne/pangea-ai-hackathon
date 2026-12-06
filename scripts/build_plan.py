@@ -385,6 +385,8 @@ def main(argv) -> int:
         indent=1))
     block_ha = {b: sum(area_ha(i) for i in cs) for b, cs in blocks.items()}
     over_cap = [b for b in blocks if res_int[b] > cap * block_ha[b] + 1e-9]
+    pga_max = max(v for i, v in enumerate(ba[A["quake_pga"]])
+                  if inside[i] and not math.isnan(v))
     bands = [(0, 1000), (1000, 2000), (2000, 5000), (5000, 10000), (10000, 15000), (15000, None)]
     far = max(sources, key=lambda s: (leg[s], num(pop[s])))
     safe_built = [i for i in range(n_cells)
@@ -412,10 +414,26 @@ def main(argv) -> int:
             "contains such cells.",
             "Source cells are served by how far their nearest receiving cell is, farthest first, "
             "and each fills the nearest receiving cells that still have room.",
+            "Where read_sites reports liquefaction as not modelled (the layer has no data under "
+            "the polygon), the district counts as outside the liquefaction zone if quake_pga is "
+            "modelled there with zone share 0: the zone needs quake_pga of at least 0.1 g, and "
+            f"the highest quake_pga inside Valencia is {pga_max:.4f} g.",
             "Housing polygons are the district's 100 m grid cells. A cell side that faces a cell "
             "not surely inside the city boundary is set back 10 m, so that no polygon reaches "
             "outside the boundary that read_sites tests against.",
         ],
+        "liquefaction_gap_rule": {
+            "rule": "A district where read_sites reports liquefaction as not modelled counts as "
+                    "outside the liquefaction zone if quake_pga is modelled there with zone share 0.",
+            "in_zone_rule": "liquefaction is high or very high (codes 4, 5) and quake_pga >= 0.1",
+            "in_zone_rule_source": "list_layers e4ed8844b6adfe00",
+            "max_quake_pga_g_in_city": round(pga_max, 4),
+            "max_quake_pga_source": "export_grid 6b9539797ece4388, band quake_pga, cells inside the boundary",
+            "check_city": "9924905561477caa: quake_pga zone share 0; liquefaction not modelled "
+                          "for 2.61% of residents",
+            "read_sites": "plan/verification.json, quake_pga_check",
+            "decision": "Orchestration, 5 December 2026, provisional (Peter and Johannes can overturn it)",
+        },
         "density_check": {
             "cap_per_ha": round(cap, 1),
             "receiving_cells_above_cap_after_moves": len(pushed),

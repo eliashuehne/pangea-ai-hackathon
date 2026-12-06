@@ -127,6 +127,18 @@ def main(argv) -> int:
                 "districts_partly_modelled": sum(
                     1 for _, s in mod if s["exposure"][h].get("unmodelled_share")),
             }
+        quake_ok = {fid for fid, (_, s) in seen.items()
+                    if (s["exposure"].get("quake_pga") or {}).get("modelled")
+                    and (s["exposure"]["quake_pga"].get("zone_share") or 0) == 0}
+        liq_gap = {fid for fid, (_, s) in seen.items()
+                   if not (s["exposure"].get("liquefaction") or {}).get("modelled")
+                   or s["exposure"]["liquefaction"].get("unmodelled_share")}
+
+        def shares(s):
+            return [(s["exposure"].get(h) or {}).get("zone_share") or 0 for h in COUNTED
+                    if (s["exposure"].get(h) or {}).get("modelled")]
+        any_upper = sum(s["residents"] * min(1.0, sum(shares(s))) for _, s in seen.values())
+        any_lower = sum(s["residents"] * max(shares(s) or [0]) for _, s in seen.values())
         out = {
             "shapes_ref": ref,
             "boundary_ref": "e39384d8b7900f24",
@@ -142,6 +154,18 @@ def main(argv) -> int:
             "declared_built_m2": sum(s["built_m2"] for _, s in seen.values()),
             "area_m2_read_sites": round(area_server),
             "hazards": hazards,
+            "any_zone": {
+                "residents_in_zone_upper": round(any_upper),
+                "residents_in_zone_lower": round(any_lower),
+                "note": "Upper bound: declared residents times the sum of the zone shares of the "
+                        "modelled counted hazards, capped at 1; lower bound: times the largest share.",
+            },
+            "quake_pga_check": {
+                "districts_modelled_with_zone_share_0": len(quake_ok),
+                "liquefaction_gap_districts": len(liq_gap),
+                "liquefaction_gap_districts_covered_by_rule": len(liq_gap & quake_ok),
+                "rule": "plan/plan_meta.json, liquefaction_gap_rule",
+            },
             "data_gap_districts": len(gaps),
             "data_gap_residents": sum(feats[f]["properties"]["residents"] for f in gaps),
             "data_gaps": {f: gaps[f] for f in sorted(gaps)},
