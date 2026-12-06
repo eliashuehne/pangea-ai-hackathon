@@ -108,7 +108,7 @@ function cityUniforms(shader: { uniforms: Record<string, THREE.IUniform> }) {
 }
 
 /**
- * Instanced objects (trees) shrink to nothing toward the edge of the city rectangle, with the buildings.
+ * Upright tree instances shrink toward the ground at the edge of the city rectangle, with the buildings.
  * Wraps the material's own shader patch, if it has one.
  */
 export function shrinkAtCityEdge<T extends THREE.Material>(material: T, key: string): T {
@@ -122,7 +122,10 @@ export function shrinkAtCityEdge<T extends THREE.Material>(material: T, key: str
         "#include <begin_vertex>",
         `#include <begin_vertex>
         #ifdef USE_INSTANCING
-          transformed *= 1.0 - cityEdgeSink(vec2(instanceMatrix[3][0], -instanceMatrix[3][2]));
+          float treeScale = 1.0 - cityEdgeSink(vec2(instanceMatrix[3][0], -instanceMatrix[3][2]));
+          transformed *= treeScale;
+          // Scale the crown's height above the ground as well as its local geometry.
+          transformed.y += (treeScale - 1.0) * instanceMatrix[3].y / instanceMatrix[1].y;
         #endif`,
       );
   };

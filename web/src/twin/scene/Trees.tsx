@@ -188,9 +188,10 @@ export function Trees({
     const crownGeo = MODEL ? modelCrownGeometry(assetDetail) : foliageCrownGeometry(assetDetail);
     const disposables: { dispose: () => void }[] = [trunkGeo, crownGeo];
 
+    const opaqueDepthMat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
     let trunkMat: THREE.MeshStandardMaterial;
     let crownMat: THREE.MeshStandardMaterial;
-    let crownDepthMat: THREE.MeshDepthMaterial | null = null;
+    let crownDepthMat = opaqueDepthMat;
 
     if (MODEL) {
       trunkMat = new THREE.MeshStandardMaterial({ color: "#b08a66", roughness: 0.95 });
@@ -235,8 +236,9 @@ export function Trees({
     }
     shrinkAtCityEdge(trunkMat, "trunk");
     shrinkAtCityEdge(crownMat, "crown");
-    if (crownDepthMat) shrinkAtCityEdge(crownDepthMat, "crown-depth");
-    disposables.push(trunkMat, crownMat);
+    shrinkAtCityEdge(opaqueDepthMat, "opaque-depth");
+    if (crownDepthMat !== opaqueDepthMat) shrinkAtCityEdge(crownDepthMat, "crown-depth");
+    disposables.push(trunkMat, crownMat, opaqueDepthMat);
 
     const buckets = new Map<string, number[][]>();
     for (const t of data.trees) {
@@ -257,7 +259,8 @@ export function Trees({
       const [i, j] = key.split(":").map(Number);
       const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, list.length);
       const crowns = new THREE.InstancedMesh(crownGeo, crownMat, list.length);
-      if (crownDepthMat) crowns.customDepthMaterial = crownDepthMat;
+      trunks.customDepthMaterial = opaqueDepthMat;
+      crowns.customDepthMaterial = crownDepthMat;
       for (let k = 0; k < list.length; k++) {
         const [x, y, h] = list[k];
         const z = -y;
