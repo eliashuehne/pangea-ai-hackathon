@@ -4,6 +4,8 @@
 // Chrome named in CHROME_PATH, headless, in a process of its own.
 //
 // usage: node twin/motion/record.mjs <score id> <outfile.mp4> [extraQuery] [port]     (CRF and PRESET set the encoding)
+// BASE names another page with the same handles (window.study.step, body[data-ready]), for example the
+// three.js trial: BASE=http://127.0.0.1:8824/ node twin/motion/record.mjs B2 out.mp4
 import { createRequire } from 'module';
 import { spawnSync } from 'child_process';
 import fs from 'fs';
@@ -21,7 +23,7 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH
 const page = await browser.newPage();
 await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1.5 });
 page.on('pageerror', (e) => console.log(`pageerror: ${String(e).slice(0, 400)}`));
-await page.goto(`http://localhost:${port}/twin/motion/?dir=${dir}${extra}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+await page.goto(`${process.env.BASE || `http://localhost:${port}/twin/motion/`}?dir=${dir}${extra}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
 await page.waitForSelector('body[data-ready="1"]', { timeout: 120000 });
 const duration = await page.evaluate(() => window.study.scores[window.study.state().dir].duration_s);
 const cdp = await page.createCDPSession();
