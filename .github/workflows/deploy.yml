@@ -144,7 +144,11 @@ jobs:
   # Only pushes to main deploy; pull requests stop after the checks.
   deploy:
     needs: [checks, build-oc]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Explicit results: the implicit success() also looks at jobs further up,
+    # and the PR-only images job is always skipped on main.
+    if: >-
+      !cancelled() && needs.checks.result == 'success' && needs.build-oc.result == 'success'
+      && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: [self-hosted, oc]
     timeout-minutes: 20
     environment:
