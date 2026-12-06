@@ -5,6 +5,8 @@ const out = process.argv[2];
 const sizes = (process.argv[3] || '1920x1080,1440x900').split(',').map((s) => s.split('x').map(Number));
 const grounds = (process.argv[4] || 'light,photo').split(',');
 const BASE = process.env.TWIN_URL || 'http://localhost:8823/twin/';
+const WORLD = process.env.TWIN_WORLD || 'w3';
+const PREFIX = process.env.PREFIX || `O2-${WORLD}`;
 
 (async () => {
   const browser = await chromium.launch({
@@ -20,16 +22,10 @@ const BASE = process.env.TWIN_URL || 'http://localhost:8823/twin/';
       page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) problems.push(`console ${m.text().slice(0, 200)}`); });
       const tag = `${ground === 'photo' ? '-luftbild' : ''}-${w}`;
       const shot = async (name) => {
-        if (ground === 'photo') {
-          await page.waitForFunction(() => {
-            const l = window.twin.deckgl.props.layers.find((x) => x.id === 'photo-pnoa');
-            return l && l.isLoaded;
-          }, null, { timeout: 90000 }).catch(() => problems.push(`photo tiles timeout ${name}`));
-          await page.evaluate(() => window.twin.requestRender());
-        }
-        await page.waitForTimeout(700);
-        await page.screenshot({ path: `${out}/O2-twin-${name}${tag}.png` });
-        console.log('ok', `O2-twin-${name}${tag}.png`);
+        // the aerial photo sharpens from tiles of the IGN after the view has settled
+        await page.waitForTimeout(ground === 'photo' ? 3200 : 900);
+        await page.screenshot({ path: `${out}/${PREFIX}-${name}${tag}.png` });
+        console.log('ok', `${PREFIX}-${name}${tag}.png`);
       };
       const view = (id, end = true) => page.evaluate(([sid, e]) => {
         const s = window.twin.shared.tour.scenes.find((x) => x.id === sid);
@@ -37,10 +33,10 @@ const BASE = process.env.TWIN_URL || 'http://localhost:8823/twin/';
         window.twin.requestRender();
       }, [id, end]);
 
-      await page.goto(`${BASE}?skin=o2`);
+      await page.goto(`${BASE}?skin=o2&world=${WORLD}`);
       await page.waitForSelector('body[data-ready="1"]', { timeout: 120000 });
       await page.waitForTimeout(800);
-      if (ground === 'photo') await page.keyboard.press('a');
+      if (ground === 'photo') await page.keyboard.press('s');
 
       // 1 start
       await view('today');
@@ -69,8 +65,12 @@ const BASE = process.env.TWIN_URL || 'http://localhost:8823/twin/';
         if (open) break;
         if (attempt === 5) problems.push('the click on the district opened no object');
       }
-      await page.click('#say .lead .num[data-call]');
-      await page.waitForSelector('#say .rcpt .rc-head', { timeout: 10000 });
+      await page.click('.o2-say .o2-lead .o2-num[data-call]', { timeout: 8000 }).catch(async (e) => {
+        const d = await page.evaluate(() => ({ say: document.querySelector('.o2-say').innerText.replace(/\s+/g, ' ').slice(0, 200), hidden: document.querySelector('.o2-say').hidden, sel: window.twin.state.selection && window.twin.state.selection.title, n: document.querySelectorAll('.o2-say .o2-lead .o2-num[data-call]').length, box: JSON.stringify(document.querySelector('.o2-say').getBoundingClientRect()) }));
+        console.log('DETAIL CLICK FAILED', JSON.stringify(d), e.message.split('\n').slice(0, 12).join(' | '));
+        throw e;
+      });
+      await page.waitForSelector('.o2-say .o2-rcpt .o2-rc-head', { timeout: 10000 });
       await shot('4-detail');
 
       // 5 flight: Esc closes the object, the flight jumps to the scene "coast" and runs
@@ -83,19 +83,19 @@ const BASE = process.env.TWIN_URL || 'http://localhost:8823/twin/';
         // pause: the bar comes back and the caption stays
         await page.keyboard.press('Space');
         await page.waitForTimeout(500);
-        await page.screenshot({ path: `${out}/O2-twin-6-flight-paused-1920.png` });
+        await page.screenshot({ path: `${out}/${PREFIX}-6-flight-paused-1920.png` });
         // the menu with the layers
-        await page.click('#more');
-        await page.waitForSelector('#menu:not([hidden])');
-        await page.screenshot({ path: `${out}/O2-twin-7-layers-menu-1920.png` });
+        await page.click('#o2-more');
+        await page.waitForSelector('.o2-menu:not([hidden])');
+        await page.screenshot({ path: `${out}/${PREFIX}-7-layers-menu-1920.png` });
         await page.keyboard.press('Escape');
         // about the data
         await page.keyboard.press('i');
-        await page.waitForSelector('#about .sheet');
-        await page.screenshot({ path: `${out}/O2-twin-8-about-the-data-1920.png` });
+        await page.waitForSelector('.o2-about .o2-sheet');
+        await page.screenshot({ path: `${out}/${PREFIX}-8-about-the-data-1920.png` });
         await page.keyboard.press('Escape');
         const facts = await page.evaluate(() => ({
-          selectors: ['#mode-today', '#mode-plan', '#ctl-river', '#ctl-coast', '#ctl-fire', '#ctl-heat', '#flight', '#aerial', '#more'].map((s) => `${s}:${!!document.querySelector(s)}`).join(' '),
+          selectors: ['#mode-today', '#mode-plan', '#ctl-river', '#ctl-coast', '#ctl-fire', '#ctl-heat', '#o2-flight', '#o2-more', 'button[data-ground="aerial"]'].map((s) => `${s}:${!!document.querySelector(s)}`).join(' '),
           keys: window.twin.keys.list().map((k) => k.key).join(' ')
         }));
         console.log(JSON.stringify(facts));
@@ -106,15 +106,15 @@ const BASE = process.env.TWIN_URL || 'http://localhost:8823/twin/';
   // recording mode and the old panel still work
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.on('pageerror', (e) => problems.push(`pageerror ${e.message.slice(0, 200)}`));
-  await page.goto(`${BASE}?skin=o2&ui=0&scene=coast`);
+  await page.goto(`${BASE}?skin=o2&world=${WORLD}&ui=0&scene=coast`);
   await page.waitForSelector('body[data-ready="1"]', { timeout: 120000 });
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: `${out}/O2-twin-9-recording-ui0-1920.png` });
-  const hidden = await page.evaluate(() => ['#say', '#bar'].map((s) => getComputedStyle(document.querySelector(s)).display).join(','));
-  console.log('ui=0 display of #say,#bar:', hidden, '| caption shown:', await page.evaluate(() => !document.querySelector('#caption').hidden));
+  await page.screenshot({ path: `${out}/${PREFIX}-9-recording-ui0-1920.png` });
+  const hidden = await page.evaluate(() => ['.o2-say', '.o2-bar'].map((s) => getComputedStyle(document.querySelector(s)).display).join(','));
+  console.log('ui=0 display of statement and bar:', hidden, '| caption shown:', await page.evaluate(() => !document.querySelector('.o2-caption').hidden));
   await page.goto(`${BASE}`);
   await page.waitForSelector('body[data-ready="1"]', { timeout: 120000 });
-  console.log('old panel without the parameter:', await page.evaluate(() => !!document.querySelector('#panel') && !document.body.classList.contains('skin-o2')));
+  console.log('old panel without the parameter:', await page.evaluate(() => !!document.querySelector('#panel') && !document.querySelector('.o2')));
   await page.close();
   await browser.close();
   console.log('problems:', problems.length, problems.slice(0, 6));

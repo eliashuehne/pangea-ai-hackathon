@@ -8,6 +8,7 @@ import { createIO } from './io.js';
 import { createNumbers, formatValue } from './numbers.js';
 import { createKeys } from './keys.js';
 import { createUI } from './ui.js';
+import { createSurfaceUI } from './surface-twin.js'; // ?skin=o2: the surface "one bar"
 import { WORLD, WORLD_ID, SAT_START, PHOTO } from './world.js'; // design study: world looks
 
 const MODULE_IDS = WORLD
@@ -164,6 +165,14 @@ function updateHorizon() {
   const hz = (window.innerHeight / 2) * (1 - 3 / Math.tan(p));
   document.documentElement.style.setProperty('--hz', `${hz.toFixed(1)}px`);
 }
+/** The aerial photo as ground: on (true), off (false) or toggle (undefined). World looks only. */
+function setSat(on) {
+  if (!WORLD) return;
+  state.sat = on ?? !state.sat;
+  dirty = true;
+  syncWorld();
+  if (ui) ui.sync();
+}
 function syncWorld() {
   if (!WORLD) return;
   const a = document.getElementById('attrib');
@@ -287,7 +296,8 @@ const ctx = {
   ui: null // set below
 };
 
-ui = createUI({
+// ?skin=o2 selects the surface "one bar" (surface-twin.js). Without the parameter the panel of ui.js stays.
+ui = (params.get('skin') === 'o2' ? createSurfaceUI : createUI)({
   state,
   controls,
   modules,
@@ -301,7 +311,8 @@ ui = createUI({
       return null;
     }
   }),
-  actions: { set, toggle, allWorstCases, select }
+  actions: { set, toggle, allWorstCases, select, sat: setSat },
+  shared: ctx.shared
 });
 ctx.ui = { legendChanged: () => ui.sync(), slot: ui.slot, caption: ui.caption, toast: ui.toast, status: ui.status, setHidden: ui.setHidden };
 
@@ -330,6 +341,30 @@ try {
 } catch (e) {
   ui.status('webgl', `This twin needs WebGL2. ${e.message}`, true);
   throw e;
+}
+// The shadow pass of the world looks breaks picking in deck.gl 9.4: with the lighting effect on, no
+// object is found, so no click opens a card. Picking therefore runs without the effect. The layers
+// have to drop the shadow module from their shaders first and take it back afterwards, which deck.gl
+// does on a layer update; each pick costs about half a second that way.
+if (WORLD) {
+  const pick = deckgl.pickMultipleObjects.bind(deckgl);
+  const refresh = (reason) => {
+    const lm = deckgl.layerManager;
+    if (!lm) return;
+    lm.setNeedsUpdate(reason);
+    lm.updateLayers();
+  };
+  deckgl.pickMultipleObjects = (opts) => {
+    const effects = deckgl.props.effects;
+    deckgl.setProps({ effects: [] });
+    refresh('pick without shadows');
+    try {
+      return pick(opts);
+    } finally {
+      deckgl.setProps({ effects });
+      refresh('shadows back');
+    }
+  };
 }
 ctx.deckgl = deckgl;
 window.twin = ctx; // for the console and for tests
@@ -453,14 +488,7 @@ requestAnimationFrame(frame);
 keys.on('0', () => allWorstCases(), 'All worst cases on / off');
 keys.on('p', () => set({ mode: state.mode === 'plan' ? 'today' : 'plan' }), 'Today / plan');
 keys.on('h', () => ui.setHidden(), 'Hide / show the panels');
-if (WORLD) {
-  keys.on('s', () => {
-    state.sat = !state.sat;
-    dirty = true;
-    syncWorld();
-    ui.sync();
-  }, 'Aerial photo on / off');
-}
+if (WORLD) keys.on('s', () => setSat(), 'Aerial photo on / off');
 keys.on('?', () => ui.help(), 'This list of keys');
 keys.on('escape', () => {
   ui.help(false);

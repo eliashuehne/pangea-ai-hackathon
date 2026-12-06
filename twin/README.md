@@ -35,15 +35,15 @@ URL parameters: `?network=<folder>`, `?growth=<folder>`, `?systems=<folder>`, `?
 
 ## The surface "one bar"
 
-`?skin=o2` replaces the panel by the surface that Johannes chose on 5 December (design study O2): one bar at the bottom with the worst cases, today and plan, the aerial photo and the flight, and one statement at the top that changes with the selection. It takes the light ground unless `?theme=` says otherwise. Without the parameter the panel stays as it is.
+`?skin=o2` replaces the panel by the surface that Johannes chose on 5 December (design O2): one bar at the bottom with the worst cases, today and plan, the ground, the time of day and the flight, and one statement at the top that changes with the selection. Use it with a world look, for example `?skin=o2&world=w3`. Without the parameter the panel stays as it is.
 
 - A click on a number opens its receipt. A missing registry id shows "receipt missing".
+- The ground switch of the bar changes between the drawn world and the aerial photo (key `S`). A switch for the time of day appears as soon as a part of the twin offers times of day (`ctx.shared.time`).
 - The button with three dots opens the other layers. "About the data" (key `I`) holds the legends of the modules and the list of keys.
-- Key `A` or `?aerial=1` puts the PNOA orthophoto of the IGN under the city (CC BY 4.0, "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es", read from the WMS at run time). The ground of this branch is a stand-in until the world study is decided.
 - While the flight runs, the bar shows pause, the scenes and the time. `?cap=film` shows the caption without a box.
-- `?ui=0`, the key `H` and the selectors below work as before. `#all` sits in the menu behind `#more`; the key `0` does the same.
+- `?ui=0`, the key `H` and the selectors below work as before. `#all` sits in the menu behind `#o2-more`; the key `0` does the same.
 
-Files: `src/core/surface.js`, `src/core/surface.css`. `src/core/ui.js` and the panel rules of `style.css` are unchanged.
+The surface is separate from the twin: `src/core/surface/` holds it and its interface (`src/core/surface/README.md`), `src/core/surface-twin.js` connects it to this twin. `src/core/ui.js` is unchanged.
 
 ## Recording with demoreel
 
