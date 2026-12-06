@@ -20,6 +20,8 @@ const OUTLINE_LIFT_M = 0.6; // roof outline sits this much above the roof, above
 const OUTLINE_WIDTH_M = 0.7; // roof outline width
 const OUTLINE_OPACITY = 0.55;
 const OUTLINE_MIN_PX = 0.6;
+const NETWORK_DIM = 0.45; // share by which the roof outlines fade while the living network is shown, so the network stays the brightest layer
+const RECEIVING_LIFT = 0.34; // extra ambient light on buildings in districts that take in residents, at plan = 1
 // Night look: little direct light, so roofs stay dark and only catch a soft sheen.
 const CITY_MATERIAL = { ambient: 0.26, diffuse: 0.34, shininess: 18, specularColor: [26, 32, 46] };
 const HAZARD_TINT = 0.82; // strongest share of the hazard colour on a building
@@ -35,8 +37,9 @@ const WATERWAY_WIDTH_M = { river: 26, canal: 4 };
 const RAIL_WIDTH_M = 3;
 const RAIL_ALPHA = 210; // opacity 0..255 of rail above ground
 const RAIL_TUNNEL_ALPHA = 90; // tunnels and subway
-const OUTSIDE_DIM = 0.3; // streets and rail outside the city boundary are drawn this much fainter
+const OUTSIDE_DIM = 0.3; // streets, rail and waterways outside the city grid are drawn this much fainter
 
+const CELLS_PATH = 'plan/cells.csv'; // one row per 100 m cell with its role in the plan (written by the data session)
 const UNIT_TEXT = { m2: 'm²', km2: 'km²' }; // how registry units are written on screen
 
 // ---- zones, same rule as scripts/build_plan.py -------------------------------
@@ -179,8 +182,10 @@ export default {
 
   async load(ctx) {
     const t0 = performance.now();
-    const [boundaryFile, zones, heights, land, buildings, roads, waterways, railways] = await Promise.all([
+    const [boundaryFile, districts, cellsCsv, zones, heights, land, buildings, roads, waterways, railways] = await Promise.all([
       SOURCES.boundary ? ctx.optionalJson(SOURCES.boundary.path, null) : null,
+      SOURCES.districts ? ctx.optionalJson(SOURCES.districts.path, null) : null,
+      ctx.text(SOURCES.cells ? SOURCES.cells.path : CELLS_PATH).catch(() => null), // optional: arrives with main
       ctx.grid(SOURCES.grid100.path),
       ctx.grid(SOURCES.gridHeight.path).catch(() => null),
       ctx.grid(SOURCES.gridLand.path).catch(() => null),
@@ -196,6 +201,9 @@ export default {
       boundaryFile && (boundaryFile.features || boundaryFile.geometry)
         ? boundaryFile
         : boundaryFrom(await ctx.calllog.get(ctx.city.find_place_call_id), ctx.city.boundary_ref);
+    // Properties of the boundary file (areas, call id). Empty when the outline comes from the call log.
+    const bf = this.boundary && this.boundary.features ? this.boundary.features[0] : this.boundary;
+    this.boundaryInfo = (bf && bf.properties) || {};
     this.zones = zones;
     this.ground = land ? groundImage(land) : null;
     const tGround = performance.now();
@@ -209,7 +217,55 @@ export default {
     const edgeLow = rgb(PALETTE.roadMajor);
     const edgeLit = rgb(PALETTE.muted);
 
+    // Cells that take in residents in the plan. First choice: plan/cells.csv, one row per 100 m cell
+    // with the columns x, y and moved_in. Fallback while that file is missing: the plan districts with
+    // residents_moved_in above 0. A district is a MultiPolygon of rectangles on the 100 m grid, so each
+    // rectangle maps to a block of cells.
+    const receivingCells = new Set();
+    const cellsPath = SOURCES.cells ? SOURCES.cells.path : CELLS_PATH;
+    let receivingSource = null;
+    if (cellsCsv) {
+      const rows = cellsCsv.split('\n');
+      const head = rows[0].trim().split(',');
+      const ix = head.indexOf('x');
+      const iy = head.indexOf('y');
+      const im = head.indexOf('moved_in');
+      if (ix >= 0 && iy >= 0 && im >= 0) {
+        for (let r = 1; r < rows.length; r++) {
+          const c = rows[r].split(',');
+          if (Number(c[im]) > 0) receivingCells.add(Number(c[iy]) * zones.width + Number(c[ix]));
+        }
+        receivingSource = cellsPath;
+      }
+    }
+    const districtFeatures = receivingSource ? [] : (districts && districts.features) || [];
+    if (!receivingSource && districts) receivingSource = SOURCES.districts.path;
+    for (const f of districtFeatures) {
+      if (!f.geometry || !(Number(f.properties && f.properties.residents_moved_in) > 0)) continue;
+      const polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : [];
+      for (const poly of polys) {
+        let w = Infinity;
+        let e = -Infinity;
+        let so = Infinity;
+        let no = -Infinity;
+        for (const [x, y] of poly[0]) {
+          if (x < w) w = x;
+          if (x > e) e = x;
+          if (y < so) so = y;
+          if (y > no) no = y;
+        }
+        const x0 = Math.round((w - zones.west) / zones.dx);
+        const x1 = Math.round((e - zones.west) / zones.dx) - 1;
+        const y0 = Math.round((zones.north - no) / zones.dy);
+        const y1 = Math.round((zones.north - so) / zones.dy) - 1;
+        for (let y = Math.max(0, y0); y <= Math.min(zones.height - 1, y1); y++) {
+          for (let x = Math.max(0, x0); x <= Math.min(zones.width - 1, x1); x++) receivingCells.add(y * zones.width + x);
+        }
+      }
+    }
+
     const safe = [];
+    const receiving = [];
     const zoned = [];
     const byHazard = HAZARDS.map(() => []);
     const heightSources = { height_m: 0, num_floors: 0, cell: 0, fallback: 0 };
@@ -260,7 +316,7 @@ export default {
         n++;
         let inZone = false;
         if (cell >= 0) for (const c of counted) if (c.band[cell] > 0) inZone = true;
-        (inZone ? zoned : safe).push(b);
+        (inZone ? zoned : receivingCells.has(cell) ? receiving : safe).push(b);
         if (cell >= 0) hazardBands.forEach((band, i) => band && band[cell] > 0 && byHazard[i].push(b));
       }
     }
@@ -301,15 +357,18 @@ export default {
       };
     };
     this.safe = safe;
+    this.receiving = receiving;
     this.zoned = zoned;
     const tBuildings = performance.now();
-    this.safeOutline = outlines(safe);
+    this.safeOutline = outlines(safe.concat(receiving));
     this.zonedOutline = outlines(zoned);
     const tOutlines = performance.now();
     this.byHazard = byHazard;
     this.counts = {
       buildings: n,
-      safe: safe.length,
+      safe: safe.length + receiving.length,
+      receiving: receiving.length,
+      receivingSource,
       zoned: zoned.length,
       inHazard: Object.fromEntries(HAZARDS.map((h, i) => [h.id, byHazard[i].length])),
       heightSources
@@ -334,14 +393,22 @@ export default {
       const group = ROAD_GROUPS[g];
       this.roads[g].push({ path, color: rgb(group.color, inside(path) ? group.alpha : group.alpha * OUTSIDE_DIM) });
     }
-    this.waterways = lines(waterways).map((f) => ({ path: f.geometry.coordinates, width: WATERWAY_WIDTH_M[f.properties.class] || WATERWAY_WIDTH_M.canal }));
+    const waterColor = mix(rgb(PALETTE.waterBody), rgb(PALETTE.river), 0.3);
+    this.waterways = lines(waterways).map((f) => {
+      const path = f.geometry.coordinates;
+      return {
+        path,
+        width: WATERWAY_WIDTH_M[f.properties.class] || WATERWAY_WIDTH_M.canal,
+        color: [waterColor[0], waterColor[1], waterColor[2], inside(path) ? 255 : 255 * OUTSIDE_DIM]
+      };
+    });
     this.railways = lines(railways).map((f) => {
       const path = f.geometry.coordinates;
       const alpha = (f.properties.is_tunnel || f.properties.class === 'subway' ? RAIL_TUNNEL_ALPHA : RAIL_ALPHA) * (inside(path) ? 1 : OUTSIDE_DIM);
       return { path, color: rgb(PALETTE.rail, alpha) };
     });
 
-    ctx.shared.city = { counts: this.counts, zoned: this.zoned, safe: this.safe };
+    ctx.shared.city = { counts: this.counts, zoned: this.zoned, safe: this.safe, receiving: this.receiving };
     // Timing for the load report: fetch and parse, prepare, and the time from page start to the second
     // frame after load (by then deck.gl has built the geometry).
     this.timing = {
@@ -363,10 +430,21 @@ export default {
     const sink = 1 - smooth(plan); // zoned buildings sink into the ground with the plan
     const zonedVisible = plan < 1;
     const zonedOpacity = plan < 0.5 ? 1 : Math.max(0, 1 - (plan - 0.5) * 2);
+    // Roof outlines fade while the living network is shown.
+    const outlineOpacity = OUTLINE_OPACITY * (1 - NETWORK_DIM * clamp01(state.progress.network));
+    // Buildings in receiving districts get lighter with the plan. The material is a uniform, and the
+    // object is reused while the value stays the same.
+    const lift = Math.round(RECEIVING_LIFT * smooth(plan) * 100) / 100;
+    if (!this._receivingMaterial || this._receivingLift !== lift) {
+      this._receivingLift = lift;
+      this._receivingMaterial = lift > 0 ? { ...CITY_MATERIAL, ambient: CITY_MATERIAL.ambient + lift } : CITY_MATERIAL;
+    }
     const out = [];
 
     // ground
-    if (this.boundary) {
+    // The ground follows the filled grid cells. The outline is coarser than the grid, so it is only
+    // used as a fill when the land-cover grid could not be loaded.
+    if (this.boundary && !this.ground) {
       out.push(
         new deck.GeoJsonLayer({
           id: 'city-ground',
@@ -407,7 +485,7 @@ export default {
         data: this.waterways,
         getPath: (d) => d.path,
         getWidth: (d) => d.width,
-        getColor: mix(rgb(PALETTE.waterBody), rgb(PALETTE.river), 0.3),
+        getColor: (d) => d.color,
         widthUnits: 'meters',
         widthMinPixels: 0.8,
         capRounded: true,
@@ -455,12 +533,23 @@ export default {
     );
 
     out.push(
+      new deck.SolidPolygonLayer({
+        id: 'city-buildings-receiving',
+        data: this.receiving,
+        getPolygon: (b) => b.polygon,
+        extruded: true,
+        getElevation: (b) => b.h,
+        getFillColor: (b) => b.color,
+        material: this._receivingMaterial
+      })
+    );
+    out.push(
       new deck.LineLayer({
         id: 'city-outline-safe',
         data: this.safeOutline,
         getWidth: OUTLINE_WIDTH_M,
         widthUnits: 'meters',
-        opacity: OUTLINE_OPACITY,
+        opacity: outlineOpacity,
         widthMinPixels: OUTLINE_MIN_PX
       })
     );
@@ -491,7 +580,7 @@ export default {
           data: this.zonedOutline,
           getWidth: OUTLINE_WIDTH_M,
           widthUnits: 'meters',
-          opacity: OUTLINE_OPACITY * zonedOpacity,
+          opacity: outlineOpacity * zonedOpacity,
           widthMinPixels: OUTLINE_MIN_PX,
           modelMatrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, sink, 0, 0, 0, 0, 1] // scales z only, so the outline sinks with its building
         })
@@ -567,6 +656,17 @@ export default {
       `${sw(PALETTE.green)}<b>Ground</b> The ground shows the land cover shares and the water occurrence of each 100 m cell (${src('gridLand')}). ` +
         `${sw(PALETTE.roadMajor)}Streets are drawn by road class (${src('roads')}). ${sw(PALETTE.rail)}Rail lines come from ${src('railways')}.`
     ];
+    // City boundary: the areas come from the properties of data/boundary.geojson at run time.
+    const bi = this.boundaryInfo || {};
+    const fmt = (v) => (ctx && ctx.formatValue ? ctx.formatValue(v) : String(v));
+    const boundaryCall = bi.call_id || (SOURCES.boundary && SOURCES.boundary.call_id) || '';
+    let boundaryText =
+      `${sw(PALETTE.boundary)}<b>City boundary</b> The line is the simplified outline that find_place returns for ${bi.name || (ctx && ctx.city && ctx.city.name) || 'the city'} (find_place ${boundaryCall}). ` +
+      'The toolkit computes its numbers on its own full boundary, so 100 m cells can reach past the line.';
+    if (bi.area_km2_outline > 0 && bi.area_km2_toolkit > 0) {
+      boundaryText += ` The outline covers ${fmt(bi.area_km2_outline)} km², and the toolkit reports ${fmt(bi.area_km2_toolkit)} km² for the full boundary.`;
+    }
+    out.push(boundaryText);
     const active = HAZARDS.filter((h) => state.on[h.id]);
     if (active.length) {
       out.push(
@@ -586,6 +686,12 @@ export default {
         `<b>Plan</b> The twin removes every building whose 100 m cell touches a counted zone (${src('grid100')}). ` +
           'The counted zones are river flood, coastal flood, soft ground, landslide and wildfire.'
       );
+      if (this.receiving && this.receiving.length) {
+        out.push(
+          `${sw(PALETTE.buildingLit)}Buildings in 100 m cells that take in residents are drawn lighter. ` +
+            `The intake per cell comes from ${this.counts.receivingSource}.`
+        );
+      }
     }
     return out.join('<br>');
   }

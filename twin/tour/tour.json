@@ -1,11 +1,12 @@
 {
   "note": "The three-minute flight. Format and recording URLs: twin/tour/README.md. Every caption is a full sentence that says what the picture shows. Texts hold no typed number: {{id}} is filled from data/numbers.json, {{control:<id>.note}} from the worst-case switch. The last scene has every worst case on.",
   "target_s": 180,
+  "reference_width_px": 1024,
   "chapters": [
     { "id": "today", "title": "Valencia today and its worst cases" },
     { "id": "plan", "title": "The plan" },
     { "id": "network", "title": "The living network" },
-    { "id": "systems", "title": "City systems and finds" },
+    { "id": "systems", "title": "City systems" },
     { "id": "finale", "title": "Every worst case on the planned city" }
   ],
   "scenes": [
@@ -99,7 +100,7 @@
         {
           "at_s": 10,
           "caption": "{{valencia.plan.moves.residents}} residents move to safe land that is already built on, {{valencia.plan.moves.mean_distance_m}} metres on average.",
-          "sub": "The cleared land, {{valencia.plan.freed_land.area_km2}} square kilometres, becomes parkland."
+          "sub": "The cleared land, {{valencia.plan.freed_land.area_km2}} square kilometres, becomes floodable river park, tidal shoreline and dune park, or irrigated fire break with orchards, depending on the hazard."
         }
       ]
     },
@@ -121,64 +122,96 @@
       "id": "network",
       "chapter": "network",
       "title": "The living network",
-      "caption": "The street network is grown with the growth rule of a slime mould: residents count as food and the hazard zones as blocked ground.",
+      "caption": "The network runs on today's streets outside every counted hazard zone. It joins the shortest routes between the housing districts, weighted by their residents.",
       "duration_s": 20,
       "move_s": 6,
       "view": { "longitude": -0.376, "latitude": 39.472, "zoom": 12.5, "pitch": 48, "bearing": -62 },
       "end": { "zoom": 12.7, "bearing": -80 },
-      "set": { "on": { "network": true } }
+      "set": { "on": { "network": true } },
+      "sub": "On screen it grows from the district nearest to the centre of all residents, in order of distance along the network.",
+      "needs": "network"
     },
     {
       "id": "crossings",
       "chapter": "network",
-      "title": "Crossings over the old riverbed",
-      "caption": "The network crosses the old riverbed on {{valencia.network.crossings.count}} bridges, which the plan raises above the flood level.",
+      "title": "Crossings through the hazard zones",
+      "caption": "The network passes through the hazard zones at {{valencia.network.crossings.count}} crossings. This one crosses the old bed of the Turia, and the twin draws it above the water level of the river flood.",
       "duration_s": 13,
       "move_s": 5,
-      "view": { "longitude": -0.368, "latitude": 39.4765, "zoom": 14.2, "pitch": 64, "bearing": -98 },
-      "end": { "longitude": -0.376, "latitude": 39.478, "bearing": -112 },
-      "set": { "on": { "river": true } }
+      "view": { "longitude": -0.3587, "latitude": 39.4617, "zoom": 14.9, "pitch": 60, "bearing": -98 },
+      "end": { "bearing": -112 },
+      "set": { "on": { "river": true } },
+      "needs": "network",
+      "steps": [
+        { "at_s": 6, "pick": { "longitude": -0.358701, "latitude": 39.46168, "layer": "network" } }
+      ],
+      "alt": "The network passes through the hazard zones at hardened crossings. This one crosses the old bed of the Turia, and the twin draws it above the water level of the river flood."
     },
     {
-      "id": "lines",
-      "chapter": "network",
-      "title": "What follows the network",
-      "caption": "Tram lines, tree rows, power cables and the routes to the shelters follow this network.",
+      "id": "power",
+      "chapter": "systems",
+      "title": "Power sites",
+      "caption": "The power sites are solar panels on roofs and over paved yards, all outside every counted hazard zone. A substation that stands inside a zone gets a replacement on safe ground.",
+      "needs": "systems",
+      "duration_s": 10,
+      "move_s": 5,
+      "view": { "longitude": -0.3635, "latitude": 39.4845, "zoom": 13.85, "pitch": 54, "bearing": -124 },
+      "end": { "zoom": 13.95, "bearing": -134 },
+      "set": { "on": { "river": false, "systems": true } }
+    },
+    {
+      "id": "shade",
+      "chapter": "systems",
+      "title": "Shade plan",
+      "caption": "The shade plan marks heat spots, tree rows along their streets and retention wetlands on freed land.",
+      "needs": "systems",
+      "duration_s": 8,
+      "move_s": 4,
+      "view": { "longitude": -0.376, "latitude": 39.472, "zoom": 13.3, "pitch": 56, "bearing": -144 },
+      "end": { "zoom": 13.4, "bearing": -152 }
+    },
+    {
+      "id": "shelters",
+      "chapter": "systems",
+      "title": "Shelters",
+      "caption": "{{valencia.shelters.all.sites}} shelters stand on safe ground. {{valencia.shelters.residents.share_within_limit}} percent of the plan's residents reach one within a walk of {{valencia.shelters.walk.limit_m}} metres on streets outside every counted zone.",
+      "sub": "A click on a shelter opens its numbers.",
+      "needs": "systems",
       "duration_s": 12,
       "move_s": 5,
-      "view": { "longitude": -0.364, "latitude": 39.483, "zoom": 13.4, "pitch": 58, "bearing": -122 },
-      "end": { "zoom": 13.55, "bearing": -136 },
-      "set": { "on": { "river": false } }
+      "view": { "longitude": -0.380404, "latitude": 39.470836, "zoom": 14.4, "pitch": 58, "bearing": -160 },
+      "end": { "bearing": -172 },
+      "steps": [
+        { "at_s": 6, "pick": { "longitude": -0.380404, "latitude": 39.4708359, "layer": "systems" } }
+      ]
     },
     {
-      "id": "energy",
-      "chapter": "systems",
-      "title": "Solar and wind sites",
-      "caption": "The solar and wind sites lie on the cells with the highest yield outside the hazard zones.",
-      "duration_s": 13,
-      "move_s": 5,
-      "view": { "longitude": -0.372, "latitude": 39.5, "zoom": 12.2, "pitch": 52, "bearing": -160 },
-      "end": { "zoom": 12.35, "bearing": -172 }
-    },
-    {
-      "id": "finds",
-      "chapter": "systems",
-      "title": "Finds of the satellite model",
-      "caption": "Our own model detects buildings and parks inside the hazard zones from satellite images.",
+      "id": "cut",
+      "chapter": "finale",
+      "title": "Today's streets inside the zones",
+      "caption": "The red streets are today's streets inside the switched-on hazard zones. The network avoids them and passes through the zones only at its crossings.",
+      "needs": "network",
       "duration_s": 12,
       "move_s": 5,
-      "view": { "longitude": -0.345, "latitude": 39.448, "zoom": 13.3, "pitch": 56, "bearing": -190 },
-      "end": { "bearing": -204 }
+      "view": { "longitude": -0.366, "latitude": 39.466, "zoom": 13.0, "pitch": 56, "bearing": -185 },
+      "end": { "zoom": 13.1, "bearing": -200 },
+      "set": {
+        "mode": "plan",
+        "all": true,
+        "on": {
+          "systems": false
+        }
+      }
     },
     {
       "id": "all",
       "chapter": "finale",
-      "title": "Every worst case on the planned city",
+      "title": "All worst cases together",
       "caption": "All worst cases are switched on together. In the plan {{valencia.plan.flood_river.residents_in_zone}} residents live in the river flood zone, {{valencia.plan.flood_coast.residents_in_zone}} in the coastal flood zone and {{valencia.plan.wildfire.residents_in_zone}} in the wildfire zone.",
-      "duration_s": 25,
+      "duration_s": 20,
       "move_s": 7,
-      "view": { "longitude": -0.368, "latitude": 39.458, "zoom": 11.75, "pitch": 52, "bearing": -228 },
-      "end": { "zoom": 11.9, "bearing": -262 },
+      "view": { "longitude": -0.37, "latitude": 39.468, "zoom": 12.35, "pitch": 54, "bearing": -235 },
+      "end": { "zoom": 12.6, "bearing": -255 },
       "set": { "mode": "plan", "all": true }
     }
   ]

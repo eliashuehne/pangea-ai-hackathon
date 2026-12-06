@@ -6,6 +6,7 @@
         "name": "Valencia",
         "boundary_ref": "e39384d8b7900f24"
       },
+      "numbers": "data/numbers.json",
       "layers": {
         "plan.districts": {
           "title": "Housing districts of the plan",
@@ -42,6 +43,12 @@
             "b208de52e1b9ee72",
             "e39384d8b7900f24"
           ]
+        },
+        "features.utopia": {
+          "title": "Utopia features beyond the minimum",
+          "path": "features/utopia.geojson",
+          "receipt_ids": [],
+          "receipts_per_feature": true
         }
       }
     }

@@ -10,10 +10,10 @@
 //   as the scripted flight.
 //
 // Time
-//   The flight follows the page clock (performance.now), the same clock the core's frame loop and
-//   deck.gl use, so a recorder that slows the page clock records it at the right speed. It does
-//   not use the dt of ctx.onFrame, because the core caps that at a quarter of a second: below four
-//   frames per second the flight would run long. It counts no frames.
+//   The flight has one time source: the dt that ctx.onFrame passes, which the core takes from the
+//   requestAnimationFrame timestamp. A recorder that slows the page clock therefore records the
+//   flight at the right speed. The module starts no timer and counts no frames. The core caps dt
+//   at a quarter of a second, so below four frames per second the flight runs longer than scripted.
 
 // ---------------------------------------------------------------- display and timing assumptions
 const DEFAULT_MOVE_S = 4; // blend onto a scene's path when the scene gives no move_s
@@ -24,6 +24,11 @@ const MOMENTUM_S = 1.5; // how long the previous camera motion carries into a bl
 const COAST_S = 4; // after a scene's end, pan and zoom fade out over this time; the orbit goes on
 const LEAD_S = 1; // default wait on the start frame before ?autoplay=1 or ?play=1 begins (?lead=<s>)
 const MAX_VELOCITY_GAP_S = 1.5; // frames further apart than this give no camera velocity
+const PICK_RADIUS_PX = 3; // a scripted click looks this far around its point, like a click by hand
+const PICK_DEPTH = 8; // how many stacked objects a scripted click looks through
+const DEFAULT_REFERENCE_WIDTH_PX = 1024; // window width the scene cameras were framed at, unless tour.json says otherwise
+const ZOOM_FIT_MIN = -1; // limits of the zoom correction for narrow and wide windows
+const ZOOM_FIT_MAX = 1.6;
 const LOG_LIMIT = 200;
 
 const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
@@ -96,19 +101,18 @@ export default {
     let sceneT = 0; // seconds into the current scene
     let fired = 0; // how many steps of the current scene have run
     let anchor = null; // { cam, vel, t0, blend_s }: where the blend onto the scene's path starts
-    let lastNow = 0;
     let lastSet = null; // the camera this module set last (bearing not wrapped)
     let velocity = zeroVelocity();
     let userMoved = false;
     let openedCard = false;
     let endAnnounced = false;
-    let startTimer = 0;
+    let pending = null; // { left, begin }: the wait on the start frame before a take begins, counted in dt
     let cued = false; // true after cue(): the start frame is shown, the scene has not begun
     const captionsOn = ctx.params.get('caption') !== '0'; // ?caption=0 records clean plates without text
     const log = [];
 
     function emit(type, extra = {}) {
-      const detail = { type, scene: index >= 0 ? scenes[index].id : null, at_ms: performance.now(), ...extra };
+      const detail = { type, scene: index >= 0 ? scenes[index].id : null, at_ms: performance.now(), ...extra }; // a stamp for the log only
       log.push(detail);
       if (log.length > LOG_LIMIT) log.shift();
       try {
@@ -162,6 +166,7 @@ export default {
       // Only a verified registry entry with a value becomes a number on screen.
       const n = ctx.numbers.verified ? ctx.numbers.verified(key) : ctx.numbers.get(key);
       if (!n) {
+        receipts.missing = true;
         const why = ctx.numbers.has && ctx.numbers.has(key) ? 'is not verified yet' : 'is not in data/numbers.json';
         return `<span class="badge missing" title="${esc(key)} ${why}">receipt missing</span>`;
       }
@@ -170,19 +175,43 @@ export default {
       return `<b>${esc(ctx.formatValue(n.value))}</b>`;
     }
 
-    function showCaption(text, sub) {
+    // A scene can name the modules it needs ("needs": "network"). While such a module has no data,
+    // the caption says so instead of describing something the picture does not show.
+    const missing = {};
+    for (const id of new Set(scenes.flatMap((s) => [].concat(s.needs || [])))) {
+      ctx.ready(id).then((def) => (missing[id] = !!(def && def.empty)), () => (missing[id] = true));
+    }
+    function missingNote(s) {
+      const id = [].concat((s && s.needs) || []).find((x) => missing[x]);
+      if (!id) return null;
+      const c = ctx.controls.find((x) => x.id === id);
+      return `The files for the layer "${c ? c.label : id}" are not in this checkout yet, so this scene shows the city without it.`;
+    }
+
+    /**
+     * alt: the same statement without its number. It is shown while a number of the caption has no
+     * verified registry entry, so the audience does not read "receipt missing" in a finished sentence.
+     */
+    function showCaption(text, sub, scene = scenes[index], alt = scene && scene.alt) {
+      const gap = missingNote(scene);
+      if (gap) [text, sub] = [gap, null];
       if (!text || !captionsOn) return ctx.ui.caption(null);
-      const receipts = new Set();
-      const fill = (t) => esc(t).replace(/\{\{\s*([^}]+?)\s*\}\}/g, (m, key) => token(key, receipts));
-      const main = fill(text);
-      const small = [sub ? fill(sub) : '', ...receipts].filter(Boolean).join(' · ');
-      ctx.ui.caption(main + (small ? `<small>${small}</small>` : ''));
+      const render = (t) => {
+        const receipts = new Set();
+        const fill = (x) => esc(x).replace(/\{\{\s*([^}]+?)\s*\}\}/g, (m, key) => token(key, receipts));
+        const main = fill(t);
+        const small = [sub ? fill(sub) : '', ...receipts].filter(Boolean).join(' · ');
+        return { html: main + (small ? `<small>${small}</small>` : ''), missing: !!receipts.missing };
+      };
+      let out = render(text);
+      if (out.missing && alt && !gap) out = render(alt);
+      ctx.ui.caption(out.html);
     }
 
     function lastCaption(s) {
       const withText = s._steps.filter((p) => p.caption !== undefined);
       const p = withText[withText.length - 1];
-      return p ? [p.caption, p.sub] : [s.caption, s.sub];
+      return p ? [p.caption, p.sub, s, p.alt] : [s.caption, s.sub, s, s.alt];
     }
 
     // ---------------------------------------------------------------- clicking for the audience
@@ -193,10 +222,15 @@ export default {
         let x = vp.width / 2;
         let y = vp.height / 2;
         if (where && Number.isFinite(where.longitude)) [x, y] = vp.project([where.longitude, where.latitude]);
-        const picks = d.pickMultipleObjects({ x, y, radius: 3, depth: 6 });
+        // "layer": "network" takes only objects of that module, so a layer drawn on top
+        // (for example freed land over a crossing) does not answer the click instead.
+        const only = where && where.layer;
+        const picks = d.pickMultipleObjects({ x, y, radius: PICK_RADIUS_PX, depth: PICK_DEPTH });
         for (const p of picks) {
           if (!p.layer) continue;
-          const def = await ctx.ready(String(p.layer.id).split('-')[0]).catch(() => null);
+          const moduleId = String(p.layer.id).split('-')[0];
+          if (only && moduleId !== only) continue;
+          const def = await ctx.ready(moduleId).catch(() => null);
           if (!def || !def.onClick) continue;
           const card = def.onClick(p, ctx);
           if (card) {
@@ -216,7 +250,7 @@ export default {
 
     function runStep(p) {
       if (p.set) ctx.set(stepState(p.set));
-      if (p.caption !== undefined) showCaption(p.caption, p.sub);
+      if (p.caption !== undefined) showCaption(p.caption, p.sub, scenes[index], p.alt);
       if (p.pick) pickAt(p.pick);
       if (p.select === null) closeCard();
     }
@@ -271,12 +305,29 @@ export default {
       };
     }
 
+    // The same zoom level shows twice as much ground in a window twice as wide. The scenes are framed
+    // at a reference width; the flight adds the difference, so a scene shows the same stretch of the
+    // city from left to right on a laptop, a projector and in the film.
+    const referenceWidth = (data && Number(data.reference_width_px)) || DEFAULT_REFERENCE_WIDTH_PX;
+    function zoomFit() {
+      // The map fills the window. The window width is known from the first moment; the size deck.gl
+      // reports can still be the canvas default while the page is laid out.
+      const w = window.innerWidth || (ctx.deckgl && ctx.deckgl.width);
+      if (!(w > 0)) return 0;
+      return Math.max(ZOOM_FIT_MIN, Math.min(ZOOM_FIT_MAX, Math.log2(w / referenceWidth)));
+    }
+    /** The camera as the scenes count it: the real zoom minus the correction for the window width. */
+    function currentCam() {
+      const v = ctx.view.get();
+      return { ...v, zoom: v.zoom - zoomFit() };
+    }
+
     function putCamera(cam, dt) {
       if (lastSet && dt > 0 && dt < MAX_VELOCITY_GAP_S) {
         velocity = Object.fromEntries(VIEW_KEYS.map((k) => [k, (cam[k] - lastSet[k]) / dt]));
       } else if (dt !== 0) velocity = zeroVelocity();
       lastSet = cam;
-      ctx.view.set({ ...cam, bearing: wrap180(cam.bearing) });
+      ctx.view.set({ ...cam, zoom: cam.zoom + zoomFit(), bearing: wrap180(cam.bearing) });
     }
 
     // ---------------------------------------------------------------- moving between scenes
@@ -292,7 +343,7 @@ export default {
       endAnnounced = false;
       ctx.set(stateFor(i, false));
       showCaption(s.caption, s.sub);
-      setAnchor(cam || ctx.view.get(), vel || velocity, jump ? Math.min(s.duration_s, Math.max(s._move, JUMP_MOVE_MIN_S)) : s._move);
+      setAnchor(cam || currentCam(), vel || velocity, jump ? Math.min(s.duration_s, Math.max(s._move, JUMP_MOVE_MIN_S)) : s._move);
       anchor.t0 -= age; // the camera was at the anchor one frame ago, so the first frame already moves
       lastSet = null;
       cued = false;
@@ -303,14 +354,13 @@ export default {
 
     function run() {
       phase = 'run';
-      lastNow = performance.now();
       ctx.requestRender();
       drawState();
     }
 
     function go(i, { jump = true } = {}) {
       if (!scenes.length) return;
-      clearTimeout(startTimer);
+      pending = null;
       single = false;
       enter(Math.max(0, Math.min(scenes.length - 1, i)), { jump });
       run();
@@ -318,7 +368,7 @@ export default {
 
     /** Cut to the first frame of scene i: the end of the scene before it. Does not start the clock. */
     function cue(i) {
-      clearTimeout(startTimer);
+      pending = null;
       closeCard();
       const prev = scenes[i - 1];
       ctx.set(prev ? stateFor(i - 1, true) : stateFor(i, false), { instant: true });
@@ -351,13 +401,13 @@ export default {
         run();
         emit('start', { only });
       };
-      if (lead_s > 0) startTimer = setTimeout(begin, lead_s * 1000);
+      if (lead_s > 0) pending = { left: lead_s, begin };
       else begin();
     }
 
     /** Open scene i in its end state. */
     function showEnd(i) {
-      clearTimeout(startTimer);
+      pending = null;
       closeCard();
       const s = scenes[i];
       index = i;
@@ -390,19 +440,19 @@ export default {
       auto = true;
       single = false;
       if (cued) {
-        enter(index, { cam: lastSet || ctx.view.get(), vel: velocity });
+        enter(index, { cam: lastSet || currentCam(), vel: velocity });
         run();
         return emit('start', { only: false });
       }
       lastSet = null;
-      setAnchor(ctx.view.get(), zeroVelocity(), userMoved ? REJOIN_S : RESUME_S);
+      setAnchor(currentCam(), zeroVelocity(), userMoved ? REJOIN_S : RESUME_S);
       userMoved = false;
       run();
       emit('resume');
     }
 
     function toggle() {
-      clearTimeout(startTimer);
+      pending = null;
       if (!scenes.length) return;
       if (phase === 'run' && holding()) {
         // The scene is over and waits: Space continues the flight, or starts it again after the last scene.
@@ -447,11 +497,18 @@ export default {
     }
 
     // ---------------------------------------------------------------- frame
-    ctx.onFrame(() => {
+    ctx.onFrame((frameDt) => {
+      const dt = Math.max(0, Number(frameDt) || 0);
+      if (pending) {
+        pending.left -= dt;
+        if (pending.left <= 0) {
+          const { begin } = pending;
+          pending = null;
+          begin();
+        }
+        return true;
+      }
       if (phase !== 'run' || index < 0) return false;
-      const now = performance.now();
-      const dt = Math.max(0, (now - lastNow) / 1000);
-      lastNow = now;
       sceneT += dt;
       for (let guard = scenes.length; guard >= 0; guard--) {
         const s = scenes[index];
@@ -473,6 +530,14 @@ export default {
       putCamera(cameraAt(sceneT), dt);
       drawTime();
       return true;
+    });
+
+    // A standing frame (start frame, end state, pause) is framed again when the window changes size.
+    window.addEventListener('resize', () => {
+      if (phase !== 'run' && lastSet && !userMoved) {
+        putCamera(lastSet, 0);
+        ctx.requestRender();
+      }
     });
 
     ctx.onInteraction(() => {

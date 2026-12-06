@@ -35,7 +35,7 @@ The scene ids are the `id` fields in `tour.json`. After a scene or the flight ha
 
 For a tool that needs to know when a take is over: the page fires the window event `twin:tour` with `detail.type` `start`, `scene`, `hold` (a single scene ended) and `end` (the flight ended). The same list is in `twin.shared.tour.log`. `twin.shared.tour` also has `start(id)`, `go(id)`, `showEnd(id)`, `pause()`, `state()`.
 
-The flight follows the page clock (`performance.now`), the same clock the core's frame loop uses. A recorder that slows the page clock, as demoreel does, records it at the right speed. On a slow machine the flight drops frames and still takes exactly the scripted time. A recorder can wait for `body[data-ready="1"]`, which the core sets after loading; the take then starts after the lead time.
+The flight has one time source: the `dt` of the core's frame loop, which comes from the `requestAnimationFrame` timestamp. A recorder that slows the page clock, as demoreel does, records it at the right speed. The core caps `dt` at a quarter of a second, so the flight keeps its scripted length down to four frames per second and runs longer below that. A recorder can wait for `body[data-ready="1"]`, which the core sets after loading; the take then starts after the lead time.
 
 ## A scene
 
@@ -57,18 +57,26 @@ The flight follows the page clock (`performance.now`), the same clock the core's
 
 | Field | Meaning |
 |---|---|
-| `view`, `end` | The camera drifts at constant speed from `view` to `end` during the whole scene. `end` lists only what changes. Press `C` in the twin to copy the current camera. |
+| `view`, `end` | The camera drifts at constant speed from `view` to `end` during the whole scene. `end` lists only what changes. Press `C` in the twin to copy the current camera. The zoom is the zoom in a window that is `reference_width_px` wide (see below). |
 | `move_s` | How long the camera takes to blend from the scene before onto this path. `0` cuts. |
 | `duration_s` | Length of the scene. `target_s` at the top of the file is the length of the whole flight; the panel reports a difference. |
-| `set` | What the scene switches: `mode` (`today` or `plan`), `on` (single worst cases by id), `all` (`true` or `false` for every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. `on` also takes switches that are not worst cases: the scene `network` sets `network`, which starts the growth of the network and stays on until the end of the flight. `all` leaves such switches untouched. |
-| `steps` | Things that happen inside the scene at `at_s`: `set`, a new `caption` and `sub`, `"pick": true` (clicks the object in the middle of the screen and opens its card), `"pick": {"longitude": …, "latitude": …}`, `"select": null` (closes the card). |
+| `set` | What the scene switches: `mode` (`today` or `plan`), `on` (single worst cases by id), `all` (`true` or `false` for every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. `on` also takes switches that are not worst cases: the scene `network` sets `network`, which starts the growth of the network, and the scene `power` sets `systems`, which shows the sites of the city systems. The network stays on until the end of the flight; the scene `cut` switches the city systems off again, so the last pictures show water, freed land and the network. `all` leaves such switches untouched. |
+| `steps` | Things that happen inside the scene at `at_s`: `set`, a new `caption` and `sub`, `"pick": true` (clicks the object in the middle of the screen and opens its card), `"pick": {"longitude": …, "latitude": …, "layer": "network"}` (clicks that point; with `layer`, only an object of that module answers), `"select": null` (closes the card). |
 | `caption`, `sub` | The line on screen and the small line under it. |
+| `alt` | The caption without its number. It is shown while a number of the caption has no verified entry in the registry, so a finished sentence never reads "receipt missing". Without `alt` the placeholder shows "receipt missing". |
+| `needs` | The id of a layer module the scene depends on (`network`, `systems`), or a list of ids. While that module has no data, the caption says that the files for the layer are not in this checkout yet, in place of the scene's own text. |
+
+**Window width.** The same zoom level shows twice as much ground in a window twice as wide. `reference_width_px` at the top of `tour.json` is the window width the cameras were framed at. The flight adds the difference, so every scene shows the same stretch of the city from left to right on a laptop, on a projector and in the film at 1600 by 900. In a wider format the picture loses a strip at the top and at the bottom. When you copy a camera with `C` in a window of another width, subtract log2(window width / reference width) from its zoom.
+
+**Data edges.** With a flat camera the upper part of the picture reaches far. Aim such a camera into the city, never across the city boundary, and check the scene at 1600 by 900.
 
 Keep bearings close between neighbouring scenes. The camera turns the short way, and a turn of more than about 40 degrees within one `move_s` reads as a swing. Bearings may run past 180 or below minus 180 to keep an orbit going in one direction.
 
 ## Texts and numbers
 
 Every caption is a full sentence that says what the picture shows and, where it holds a number, where the number comes from. No slogans, no fragments. Scene titles in the panel may be short.
+
+A caption claims only what is built. Sources the captions were checked against: the method of the network in `network/meta.json` and the notes of the network model (today's streets outside every counted zone, shortest safe paths between the districts weighted by residents), the uses of the cleared land in `new_use` of `plan/freed_land.geojson`, and the kinds and `text` of the sites in `systems/sites.geojson` (solar on roofs and paved yards, substations and their replacements, heat spots, tree rows, wetlands, shelters). The power sites have no ids in the registry yet, so their caption holds no number. The twin has no layer yet for the finds of the satellite model, so the flight has no scene for them.
 
 No number is typed into a caption. The module reports a typed digit in the panel.
 
@@ -85,9 +93,10 @@ Ids the captions use:
 | `coast` | `valencia.today.flood_coast.residents_in_zone` | yes |
 | `fire` | `valencia.today.wildfire.residents_in_zone` | yes |
 | `split` | `valencia.today.any_zone.residents_about`, `valencia.limits.hot_days.grain_km`, `valencia.today.network_split.north_pct`, `valencia.today.network_split.south_pct` | yes |
-| `plan` | `valencia.plan.population.residents`, `valencia.plan.moves.residents`, `valencia.plan.moves.mean_distance_m`, `valencia.plan.freed_land.area_km2` | announced |
-| `district` | `valencia.plan.districts.count` | announced |
-| `crossings` | `valencia.network.crossings.count` | announced |
-| `all` | `valencia.plan.flood_river.residents_in_zone`, `valencia.plan.flood_coast.residents_in_zone`, `valencia.plan.wildfire.residents_in_zone` | announced |
+| `plan` | `valencia.plan.population.residents`, `valencia.plan.moves.residents`, `valencia.plan.moves.mean_distance_m`, `valencia.plan.freed_land.area_km2` | yes |
+| `district` | `valencia.plan.districts.count` | yes |
+| `crossings` | `valencia.network.crossings.count` | not yet |
+| `shelters` | `valencia.shelters.all.sites`, `valencia.shelters.residents.share_within_limit`, `valencia.shelters.walk.limit_m` | yes |
+| `all` | `valencia.plan.flood_river.residents_in_zone`, `valencia.plan.flood_coast.residents_in_zone`, `valencia.plan.wildfire.residents_in_zone` | yes |
 
-"In the registry" refers to `data/numbers.json` on the branch `register-readme`. If an announced id gets another name, change it in `tour.json`; nothing else depends on it.
+"In the registry" refers to `data/numbers.json`. If an id is renamed there, change it in `tour.json`; nothing else depends on it. A placeholder whose id is missing shows "receipt missing".

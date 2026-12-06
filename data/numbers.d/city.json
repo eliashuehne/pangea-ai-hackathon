@@ -62,8 +62,8 @@
    "text": "Area of the simplified outline in data/boundary.geojson, computed on a sphere with the authalic Earth radius.",
    "source": {
     "kind": "script",
-    "script": "scripts/boundary.py",
-    "command": "python3 -I scripts/boundary.py",
+    "script": "backend/twin_api/boundary.py",
+    "command": "uv run python -m twin_api.boundary (from backend/)",
     "inputs": [
      "data/calllog.jsonl"
     ],
@@ -85,8 +85,8 @@
    "text": "Share of the residents on the toolkit's 100 m grid who live in cells whose centre lies inside the outline in data/boundary.geojson.",
    "source": {
     "kind": "script",
-    "script": "scripts/boundary.py",
-    "command": "python3 -I scripts/boundary.py",
+    "script": "backend/twin_api/boundary.py",
+    "command": "uv run python -m twin_api.boundary (from backend/)",
     "inputs": [
      "data/calllog.jsonl",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"

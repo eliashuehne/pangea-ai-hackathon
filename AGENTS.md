@@ -7,6 +7,13 @@ These rules apply to every coding agent that works in this repo for Elias, Johan
 - Run `python3 scripts/workboard.py`. It lists open PRs with person, branch, folders and last activity, pushed branches without a PR, folders touched by two PRs, and the next sync. Claude Code gets the workboard at session start and the changes at most every 20 minutes through the hooks in `.claude/settings.json`. Codex and other agents run it themselves at session start, before creating files and at least every 30 minutes.
 - If the workboard shows that someone already works on your task or folder, do not build a second version. Tell your person and wait for their decision.
 
+## Claim work before editing
+
+1. **Scan.** Check the [shared GitHub board](https://github.com/users/eliashuehne/projects/1/views/2), open issues, and open PRs for overlapping work. Use the existing workboard report to check branches and files. If Projects access is unavailable, check issues and PRs directly and record the claim on the issue.
+2. **Claim.** Use one issue per task. Assign it to your GitHub account and move the card to **In Progress** when the board is available. Post your agent or session ID, branch name, and expected files in the issue so sessions sharing a GitHub account can tell their claims apart.
+3. **Recheck.** Confirm your claim before editing. If claims overlap, the first active posted claim keeps the task. Pick a different issue or agree on a file split with the other session before editing shared files.
+4. **Hand off.** Link the PR with `Closes #123` using the actual issue number. Move the card to **PR Open** when the PR is ready and **Done** after merge. If you stop early, post a handoff and release the claim.
+
 ## One task: one worktree, one branch, one draft PR
 
 - Every writing session works in its own worktree on a branch of the same name: `git worktree add .claude/worktrees/<name> -b <name> origin/main`. Never write in the main checkout or in another session's worktree. `.claude/worktrees/` must be git-ignored: if `git check-ignore -q .claude/worktrees/x` fails, add the line `.claude/worktrees/` to `.git/info/exclude`.
@@ -44,6 +51,7 @@ These rules apply to every coding agent that works in this repo for Elias, Johan
 Elias decided the architecture on 2026-12-05. A PR that does not fit it is rewritten before it is merged. Read [ARCHITECTURE.md](ARCHITECTURE.md) first.
 
 - **One web app.** The viewer lives in `web/` (React 19, TypeScript, Vite). Libraries come from npm through `web/package.json`; nothing is vendored. Do not start a second frontend folder or a separate static server.
+- **Renderer: three.js through React Three Fiber.** Elias decided on 2026-12-06. The twin is one R3F scene in `web/` that looks like a professionally rendered real city: buildings, roads, trees and water generated from OpenStreetMap by the backend and served through the API; cars and people from CC0 asset packs (Kenney, Quaternius) animated along the OSM road and sidewalk graph with GPU instancing; soft shadows, SSAO, sky and sun, bloom, and a water shader for the worst-case floods. Everything is free: no API keys and no paid tiles (no Google 3D tiles, no Cesium ion), and no deck.gl or MapLibre. Hazard and plan logic from the earlier `twin/` work is kept and ported into R3F components; `twin/` and its vendored libraries are not merged.
 - **The viewer only talks to the API.** The browser gets every layer, number and receipt from FastAPI (`/api/v1/...`). It never reads files from `data/`, `plan/` or `systems/` directly.
 - **One data source behind the API.** The backend reads data through one data-source interface in `backend/twin_api/`. It has two implementations: fixture files checked into the repo, and PostGIS. A setting chooses which one runs. New data gets added to both, or to the fixture source with a PostGIS follow-up noted in the PR.
 - **Analysis code lives in the backend package.** Computations that produce sites, exposure or numbers go in a module under `backend/twin_api/` (Python 3.12, managed with uv) so the API, the worker and the command line share one implementation. `scripts/` keeps only the call-log hook and one-off tools; do not add new analysis scripts there, and do not copy exposure math between files.

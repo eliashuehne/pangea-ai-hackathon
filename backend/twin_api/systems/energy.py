@@ -166,7 +166,7 @@ def rooftop(cfg: dict, grid: Grid, freed: set, rejected: set = frozenset()) -> t
             "id": fid,
             "geometry": cells_to_multipolygon(grid, b["cells"]),
             "properties": {
-                "id": fid, "kind": "rooftop_solar",
+                "id": fid, "kind": "rooftop_pv",
                 "buildings": b["buildings"], "cells": len(b["cells"]),
                 "footprint_m2": round(b["footprint_m2"]),
                 "usable_roof_m2": round(b["footprint_m2"] * usable),
@@ -274,7 +274,7 @@ def ground_solar(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) ->
             "type": "Feature", "id": fid,
             "geometry": cells_to_multipolygon(grid, comp),
             "properties": {
-                "id": fid, "kind": "ground_solar", "cells": len(comp),
+                "id": fid, "kind": "ground_pv", "cells": len(comp),
                 "bare_m2": round(bare), "paved_m2": round(paved), "panel_area_m2": round(bare + paved),
                 "kwp": round(kwp, 1), "mwh_per_year": round(mwh, 1),
                 "pvout_kwh_per_kwp_day": round(pv_mean, 3),
@@ -436,7 +436,7 @@ def wind(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
                 "type": "Feature", "id": fid,
                 "geometry": {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]},
                 "properties": {
-                    "id": fid, "kind": "wind_check", "built": False, "label": label,
+                    "id": fid, "kind": "wind_cell", "built": False, "label": label,
                     "wind_power_w_m2": round(p, 1), "wind_speed_ms": round(v, 3), **a,
                     "share_of_demand_pct": None, "green_share": round(green, 3),
                     "distance_to_plan_homes_m": round(d_home) if d_home is not None else None,
@@ -480,7 +480,7 @@ def substations(cfg: dict, grid: Grid, frac: list, freed: set, housing: set, rec
             hazards = [z.split(":")[0] for z, v in grid_zones.items() if v > 0]
             source = "grid cell (no receipt yet)"
         props = {
-            "id": sid, "kind": "substation_existing", "name": f["properties"].get("name"),
+            "id": sid, "kind": "substation_today", "name": f["properties"].get("name"),
             "voltage": f["properties"].get("voltage"), "in_zone": bool(hazards), "hazards": hazards,
             "zone_source": source, "grid_cell_zone_shares": grid_zones,
             "receipt": rec["call_id"] if rec else None,
@@ -517,7 +517,7 @@ def substations(cfg: dict, grid: Grid, frac: list, freed: set, housing: set, rec
             "type": "Feature", "id": rid,
             "geometry": {"type": "Point", "coordinates": [round(x, 6), round(y, 6)]},
             "properties": {
-                "id": rid, "kind": "substation_replacement", "replaces": sid, "voltage": props["voltage"],
+                "id": rid, "kind": "substation_new", "replaces": sid, "voltage": props["voltage"],
                 "distance_m": round(dist), "green_share": round(grid.green_share(j), 3),
                 "built_up_share": round(grid.v("land_cover:built-up", j), 3),
                 "bare_share": round(grid.v("land_cover:bare", j), 3), "zone_share_max": 0,
@@ -555,7 +555,9 @@ def attach_receipts(feats: list, receipts: dict) -> dict:
     counts = {"sites": 0, "with_receipt": 0, "verified": 0}
     for f in feats:
         p = f["properties"]
-        if p["kind"] == "substation_existing":
+        if p["kind"] == "substation_today":
+            # The receipt confirms the zone status of today's substation (not a zone share of 0).
+            p["verified"] = bool(p.get("receipt"))
             continue
         counts["sites"] += 1
         rec = None
@@ -610,12 +612,12 @@ def attach_receipts(feats: list, receipts: dict) -> dict:
 def receipt_requests(feats: list) -> list:
     """read_sites calls still needed: sites without a matching receipt, by kind, 50 per call."""
     layers = {
-        "rooftop_solar": ["solar_pvout", "built_surface", "population"] + ZONE_LAYERS,
-        "ground_solar": ["solar_pvout", "solar_ghi", "land_cover", "population"] + ZONE_LAYERS,
+        "rooftop_pv": ["solar_pvout", "built_surface", "population"] + ZONE_LAYERS,
+        "ground_pv": ["solar_pvout", "solar_ghi", "land_cover", "population"] + ZONE_LAYERS,
         "wind_turbine": ["wind_power_100m", "wind_speed_100m", "land_cover", "population"] + ZONE_LAYERS,
-        "wind_check": ["wind_power_100m", "wind_speed_100m", "land_cover", "population"] + ZONE_LAYERS,
-        "substation_existing": ZONE_LAYERS + ["distance_to:power_lines"],
-        "substation_replacement": ["land_cover", "distance_to:power_lines", "distance_to:substations"] + ZONE_LAYERS,
+        "wind_cell": ["wind_power_100m", "wind_speed_100m", "land_cover", "population"] + ZONE_LAYERS,
+        "substation_today": ZONE_LAYERS + ["distance_to:power_lines"],
+        "substation_new": ["land_cover", "distance_to:power_lines", "distance_to:substations"] + ZONE_LAYERS,
     }
     calls = []
     for kind, lay in layers.items():
@@ -629,99 +631,236 @@ def receipt_requests(feats: list) -> list:
 
 # ---------------------------------------------------------------- numbers
 
-def entry(eid, value, unit, text, source):
-    return {"id": eid, "value": value, "unit": unit, "text": text, "source": source, "data_version": "2026-12-02b"}
+CMD = "cd backend && python3 -m twin_api.systems.energy"
 
 
-def numbers(cfg, dem, roof, ground, wnd, ss, repl, totals, receipts_count) -> list:
+
+# Register texts name what a number is, not the number itself (the register and the twin show the value).
+TEXTS = {
+    "cooling.degree_days": "Cooling degree days a year in Valencia's hottest projected cell, 2041-2060 (SSP5-8.5, 90th percentile of the climate models, base 18 C); the energy system is sized on it.",
+    "hot_days.max_days": "Days a year above 35 C in Valencia in 2041-2060 at most; the cooling peak is sized for a 35 C day.",
+    "solar.pvout_max_kwh_per_kwp_day": "Solar yield of Valencia's sunniest cell per installed kWp and day (Global Solar Atlas).",
+    "wind.power_max_w_m2": "Wind power density at 100 m in Valencia's windiest cell (Global Wind Atlas).",
+    "formula.hours_per_degree_day": "Hours per degree day in the degree-day method: yearly cooling heat equals UA times cooling degree days times this factor.",
+    "homes.floor_area_per_resident_m2": "Useful floor area of home per resident in Valencia (city indicator 02102360, 2020).",
+    "envelope.u_w_per_m2k": "Heat transfer through a home's envelope per m2 and kelvin, at the Spanish code limit for renovations in climate zone B.",
+    "ac.seer": "Seasonal efficiency of air conditioners, the EU minimum for units under 6 kW.",
+    "ac.eer": "Efficiency of air conditioners at the hottest hour, the class A threshold of the EU label.",
+    "city_2020.electricity_gwh": "Electricity Valencia used in 2020 (city statistical yearbook).",
+    "city_2021.residents": "Registered residents of Valencia on 1 January 2021 (city statistical yearbook).",
+    "spain_grid.peak_mw": "Highest load of Spain's peninsular grid in 2024 (Red Electrica).",
+    "spain_grid.demand_gwh": "Electricity delivered by Spain's peninsular grid in 2024 (Red Electrica).",
+    "spain_grid.peak_to_average": "Ratio of the Spanish grid's peak to its average load in 2024.",
+    "spain_grid.renewable_pct": "Share of renewable power in Spain's electricity in 2024 (Red Electrica).",
+    "rooftop.usable_share": "Share of a building's footprint that carries rooftop panels: suitable roofs times the area left after spacing and walkways.",
+    "rooftop.kwp_per_m2": "Installed solar power per m2 of panel area.",
+    "ground.kwp_per_m2": "Installed solar power per m2 of land in a fixed-tilt ground plant (2019 median).",
+    "homes.floor_area_km2": "Floor area of all homes to cool: residents times floor area per resident.",
+    "cooling.heat_gwh": "Heat that air conditioning removes from all homes in the hottest projected year.",
+    "cooling.electricity_gwh": "Electricity for cooling all homes in the hottest projected year.",
+    "other.electricity_gwh": "Electricity for everything except the new cooling demand, at Valencia's 2020 use per resident.",
+    "demand.total_gwh": "Valencia's yearly electricity demand in the hottest projected case: cooling plus all other uses.",
+    "peak.cooling_mw": "Electric load of cooling on a 35 C day.",
+    "peak.total_mw": "Peak load the grid is sized for: other load at the Spanish peak-to-average ratio plus the cooling peak.",
+    "rooftop.buildings_count": "Buildings that get rooftop solar: outside the freed land and outside every counted hazard zone.",
+    "rooftop.capacity_mwp": "Installed rooftop solar power on those buildings.",
+    "rooftop.yield_gwh": "Yearly rooftop solar yield at the solar yield of each building's cell.",
+    "ground.capacity_mwp": "Installed ground solar power on bare land and paved yards outside every counted zone.",
+    "ground.yield_gwh": "Yearly ground solar yield.",
+    "wind.turbines_count": "Wind turbines that fit on safe land that is not green and away from homes.",
+    "wind_cell_01.turbine_gwh": "Yearly yield one 3.4 MW turbine would have on Valencia's windiest safe cell, which is green land and therefore not used.",
+    "wind_cell_02.turbine_gwh": "Yearly yield one 3.4 MW turbine would have on the windiest safe cell that is not green, which lies too close to plan homes and is therefore not used.",
+    "local.supply_gwh": "Yearly electricity from sun and wind inside the city.",
+    "local.cover_pct": "Share of the yearly demand that sun and wind inside the city cover; the grid brings the rest.",
+    "substations.count": "Substations the toolkit lists in Valencia.",
+    "substations.in_zone_count": "Substations that stand in a counted hazard zone at their point; each gets a replacement site on safe ground.",
+    "sites.verified_count": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
+}
+
+def register_values(cfg, dem, roof, ground, wnd, ss, totals, rc) -> dict:
+    """Values the register reads from systems/energy_meta.json (path register.<key>)."""
+    checks = {c["id"]: c for c in wnd.get("checks", [])}
+    return {
+        "floor_area_km2": round(dem["floor_area_m2"] / 1e6, 2),
+        "cooling_heat_gwh": dem["cooling_heat_gwh"],
+        "cooling_electricity_gwh": dem["cooling_electricity_gwh"],
+        "cooling_per_resident_kwh": dem["cooling_kwh_per_resident"],
+        "other_per_resident_kwh": dem["other_kwh_per_resident"],
+        "other_electricity_gwh": dem["other_electricity_gwh"],
+        "demand_total_gwh": dem["total_gwh"],
+        "peak_other_mw": dem["peak_other_mw"],
+        "peak_cooling_mw": dem["peak_cooling_mw"],
+        "peak_total_mw": dem["peak_total_mw"],
+        "rooftop_buildings_count": roof["buildings_with_pv"],
+        "rooftop_footprint_km2": round(roof["footprint_m2_with_pv"] / 1e6, 2),
+        "rooftop_capacity_mwp": round(roof["kwp"] / 1000, 1),
+        "rooftop_yield_gwh": round(roof["mwh_per_year"] / 1000, 1),
+        "ground_sites_count": ground["sites"],
+        "ground_area_ha": round(ground["panel_area_m2"] / 1e4, 2),
+        "ground_capacity_mwp": round(ground["kwp"] / 1000, 2),
+        "ground_yield_gwh": round(ground["mwh_per_year"] / 1000, 2),
+        "wind_turbines_count": wnd["turbines"],
+        "wind_cell_01_gwh": round(checks["WC-01"]["aep_mwh"] / 1000, 2) if "WC-01" in checks else None,
+        "wind_cell_02_gwh": round(checks["WC-02"]["aep_mwh"] / 1000, 2) if "WC-02" in checks else None,
+        "local_supply_gwh": totals["supply_gwh"],
+        "local_cover_pct": totals["coverage_pct"],
+        "grid_import_gwh": totals["grid_import_gwh"],
+        "substations_count": len(ss),
+        "substations_in_zone_count": sum(1 for f in ss if f["properties"]["in_zone"]),
+        "sites_count": rc["sites"],
+        "sites_verified_count": rc["verified"],
+    }
+
+
+def numbers(cfg, reg, ss, wnd) -> dict:
+    d, s_, g = cfg["demand"], cfg["supply"], cfg["grid"]
     city = cfg["inputs"]["city_read"]["call_id"]
-    d = cfg["demand"]
-    inputs_demand = [city, "systems/config.json"]
-    step = lambda s: {"script": SCRIPT, "inputs": inputs_demand, "step": s}  # noqa: E731
-    in_zone = [f for f in ss if f["properties"]["in_zone"]]
+    inp = cfg["inputs"]
+    grids = [inp["grid_people_hazards"]["call_id"], inp["grid_land_energy"]["call_id"]]
+    receipts = sorted({f["properties"]["receipt"] for f in ss if f["properties"].get("receipt")})
+
+    def tk(path, rnd):
+        return {"kind": "toolkit", "tool": "read_sites", "call_id": city, "path": path, "round": rnd}
+
+    def ext(url, title, step=None):
+        o = {"kind": "external", "url": url, "title": title}
+        if step:
+            o["step"] = step
+        return o
+
+    def sc(key, step, inputs, call_ids):
+        return {"kind": "script", "script": SCRIPT, "command": CMD, "inputs": inputs, "call_ids": call_ids,
+                "step": step, "output": "systems/energy_meta.json", "path": f"register.{key}"}
+
+    def e(eid, value, unit, text, source):
+        return {"id": f"valencia.energy.{eid}", "value": value, "unit": unit, "text": text, "source": source,
+                "data_version": cfg["data_version"]}
+
+    demand_in = ["systems/config.json", "data/calllog.jsonl"]
     out = [
-        entry("energy.cooling_degree_days_design", dem["cooling_degree_days"], "degree days per year (base 18 C)",
-              "The hottest projected cell of Valencia has 1,816 cooling degree days a year in 2041-2060 (SSP5-8.5, 90th percentile of the climate models); the energy system is sized on it.",
-              {"call_id": city, "path": d["cooling_degree_days"]["path"]}),
-        entry("energy.hot_days_max", dem["hot_days_max"], "days per year above 35 C",
-              f"Valencia will see up to {dem['hot_days_max']:.0f} days a year above 35 C in 2041-2060, so the cooling peak is sized for a 35 C day.",
-              {"call_id": city, "path": d["cooling_peak"]["hot_days_path"]}),
-        entry("energy.floor_area_m2", dem["floor_area_m2"], "m2",
-              f"{dem['residents']:,} residents x {d['floor_area_m2_per_resident']['value']} m2 of home each = {dem['floor_area_m2'] / 1e6:.1f} million m2 to cool.",
-              step("residents (check_city 9924905561477caa) x floor area per resident (Ajuntament de Valencia indicator 02102360)")),
-        entry("energy.cooling_electricity_gwh", dem["cooling_electricity_gwh"], "GWh per year",
-              f"Cooling every home through the hottest projected year takes {dem['cooling_electricity_gwh']:,.0f} GWh of electricity ({dem['cooling_kwh_per_resident']:.0f} kWh per resident).",
-              step("floor area x envelope U 0.90 W/m2K (CTE DB-HE Table 3.1.1.b-HE1) x 1,816 degree days x 24 h / SEER 4.6 (Regulation (EU) 206/2012)")),
-        entry("energy.other_electricity_gwh", dem["other_electricity_gwh"], "GWh per year",
-              f"All other electricity: {dem['other_kwh_per_resident']:,.0f} kWh per resident, as Valencia used in 2020, x {dem['residents']:,} residents = {dem['other_electricity_gwh']:,.0f} GWh.",
-              step("2,444.31 GWh / 797,665 residents (Ajuntament de Valencia, Recull 2022) x residents")),
-        entry("energy.demand_total_gwh", dem["total_gwh"], "GWh per year",
-              f"Valencia's yearly electricity demand in the hottest projected case: {dem['total_gwh']:,.0f} GWh.",
-              step("cooling electricity + other electricity")),
-        entry("energy.peak_cooling_mw", dem["peak_cooling_mw"], "MW",
-              f"Cooling peak on a 35 C day: {dem['peak_cooling_mw']:.0f} MW.",
-              step("UA (floor area x 0.90 W/m2K) x (35 C - 18 C) / EER 3.2 (Directive 2002/31/EC, class A)")),
-        entry("energy.peak_total_mw", dem["peak_total_mw"], "MW",
-              f"The grid is sized for {dem['peak_total_mw']:.0f} MW: {dem['peak_other_mw']:.0f} MW of other load at the Spanish peak-to-average ratio of {dem['peak_ratio']:.2f} plus {dem['peak_cooling_mw']:.0f} MW of cooling.",
-              step("other electricity / 8,760 h x (38,272 MW / (231,808 GWh / 8,784 h), Red Electrica 2024) + cooling peak")),
-        entry("energy.rooftop_buildings", roof["buildings_with_pv"], "buildings",
-              f"Rooftop solar goes on {roof['buildings_with_pv']:,} buildings outside the freed land and the hazard zones.",
-              {"script": SCRIPT, "inputs": [cfg["inputs"]["buildings"]["call_id"], "plan/freed_land.geojson", cfg["inputs"]["grid_people_hazards"]["call_id"]],
-               "step": "count buildings whose centroid lies in a cell outside every counted zone and outside freed land"}),
-        entry("energy.rooftop_mwp", round(roof["kwp"] / 1000, 1), "MWp",
-              f"{roof['footprint_m2_with_pv'] / 1e6:.2f} km2 of roofs x 0.294 usable x 0.20 kWp per m2 = {roof['kwp'] / 1000:,.0f} MWp of rooftop solar.",
-              {"script": SCRIPT, "inputs": [cfg["inputs"]["buildings"]["call_id"], "systems/config.json"],
-               "step": "footprint area x 0.294 (Bodis et al. 2019) x 0.20 kWp/m2"}),
-        entry("energy.rooftop_gwh", round(roof["mwh_per_year"] / 1000, 1), "GWh per year",
-              f"Rooftop solar yields {roof['mwh_per_year'] / 1000:,.0f} GWh a year at the toolkit's solar yield of each building's cell.",
-              {"script": SCRIPT, "inputs": [cfg["inputs"]["buildings"]["call_id"], cfg["inputs"]["grid_land_energy"]["call_id"]],
-               "step": "sum over buildings of kWp x solar_pvout (kWh per kWp per day) x 365.25"}),
-        entry("energy.ground_solar_mwp", round(ground["kwp"] / 1000, 2), "MWp",
-              f"Ground solar on {ground['sites']} sites of bare land outside every zone: {ground['panel_area_m2'] / 1e4:.1f} ha, {ground['kwp'] / 1000:.1f} MWp.",
-              {"script": SCRIPT, "inputs": [cfg["inputs"]["grid_land_energy"]["call_id"], cfg["inputs"]["grid_people_hazards"]["call_id"]],
-               "step": "bare area of eligible cells x 0.0865 kWp per m2 of land (Bolinger and Bolinger 2022)"}),
-        entry("energy.ground_solar_gwh", round(ground["mwh_per_year"] / 1000, 2), "GWh per year",
-              f"Ground solar yields {ground['mwh_per_year'] / 1000:.1f} GWh a year.",
-              {"script": SCRIPT, "inputs": [cfg["inputs"]["grid_land_energy"]["call_id"]],
-               "step": "kWp x solar_pvout x 365.25 per site"}),
-        entry("energy.wind_best_power_w_m2", round(wnd["best_cell_city"]["wind_power_w_m2"], 1), "W/m2",
-              f"Valencia's windiest cell has {wnd['best_cell_city']['wind_power_w_m2']:.0f} W/m2 of wind power at 100 m ({wnd['best_cell_city']['wind_speed_ms']:.2f} m/s); a 3.4 MW turbine there would run at a capacity factor of {100 * wnd['best_cell_city']['capacity_factor']:.0f} %.",
-              {"call_id": city, "path": "payload.sites[0].values.wind_power_100m.max"}),
-        entry("energy.wind_turbines", wnd["turbines"], "turbines",
-              (f"{wnd['turbines']} wind turbines fit on safe, non-green land away from homes; together {wnd['mw']:.1f} MW and {wnd['mwh_per_year'] / 1000:.1f} GWh a year."
-               if wnd["turbines"] else
-               "No wind turbine fits: every safe cell is either green or close to homes, so the plan takes wind power from the grid."),
-              {"script": SCRIPT, "inputs": [cfg["inputs"]["grid_land_energy"]["call_id"], cfg["inputs"]["grid_people_hazards"]["call_id"], "systems/config.json"],
-               "step": "cells outside every counted zone, not green, nobody living there, at most 50 residents and no plan homes within 300 m, 5 rotor diameters apart"}),
+        e("cooling.degree_days", round(get_path(call_response(city), d["cooling_degree_days"]["path"])), "degree days per year (base 18 C)",
+          "The hottest projected cell of Valencia has 1,816 cooling degree days a year in 2041-2060 (SSP5-8.5, 90th percentile of the climate models); the energy system is sized on it.",
+          tk(d["cooling_degree_days"]["path"], 0)),
+        e("hot_days.max_days", round(get_path(call_response(city), d["cooling_peak"]["hot_days_path"])), "days per year above 35 C",
+          "Valencia will see up to 50 days a year above 35 C in 2041-2060, so the cooling peak is sized for a 35 C day.",
+          tk(d["cooling_peak"]["hot_days_path"], 0)),
+        e("solar.pvout_max_kwh_per_kwp_day", round(get_path(call_response(city), "payload.sites[0].values.solar_pvout.max"), 3), "kWh per kWp per day",
+          "Valencia's sunniest cell yields 4.538 kWh per installed kWp a day (Global Solar Atlas).",
+          tk("payload.sites[0].values.solar_pvout.max", 3)),
+        e("wind.power_max_w_m2", round(get_path(call_response(city), "payload.sites[0].values.wind_power_100m.max"), 1), "W/m2",
+          "Valencia's windiest cell has 243 W/m2 of wind power at 100 m (Global Wind Atlas).",
+          tk("payload.sites[0].values.wind_power_100m.max", 1)),
+        e("formula.hours_per_degree_day", 24, "h per degree day",
+          "Cooling heat follows the degree-day method: UA times cooling degree days times 24 hours.",
+          ext(d["formula"]["url"], "Heating and Cooling Degree Days (degree-day method, E = UA x sum of dT x dt)", "24 h per day turns degree days into degree hours")),
+        e("homes.floor_area_per_resident_m2", d["floor_area_m2_per_resident"]["value"], "m2 per resident",
+          "A Valencia resident lives in 39.89 m2 of home on average (city indicator 02102360, 2020).",
+          ext(d["floor_area_m2_per_resident"]["url"], "Ajuntament de Valencia, indicator 02102360, useful floor area of main dwellings per resident")),
+        e("envelope.u_w_per_m2k", d["envelope_u_w_per_m2k"]["value"], "W per m2 and K",
+          "Homes are taken at the Spanish code limit for renovated envelopes in climate zone B: 0.90 W per m2 and K.",
+          ext(d["envelope_u_w_per_m2k"]["url"], "CTE DB-HE (2022), Table 3.1.1.b-HE1, Klim, zone B, renovation, V/A >= 4")),
+        e("ac.seer", d["seer"]["value"], "ratio",
+          "Air conditioners convert electricity to cooling at the EU minimum seasonal efficiency of 4.6.",
+          ext(d["seer"]["url"], "Commission Regulation (EU) No 206/2012, Annex I, Table 6")),
+        e("ac.eer", d["cooling_peak"]["eer"]["value"], "ratio",
+          "At the hottest hour they convert at 3.2, the class A threshold of the EU label.",
+          ext(d["cooling_peak"]["eer"]["url"], "Commission Directive 2002/31/EC, Annex IV, Table 1.1")),
+        e("city_2020.electricity_gwh", d["other_electricity"]["city_electricity_gwh"], "GWh per year",
+          "Valencia used 2,444 GWh of electricity in 2020.",
+          ext(d["other_electricity"]["url"], "Ajuntament de Valencia, Recull 2022, Abastecimientos basicos 2020")),
+        e("city_2021.residents", d["other_electricity"]["city_population"], "residents",
+          "Valencia had 797,665 registered residents on 1 January 2021.",
+          ext(d["other_electricity"]["url"], "Ajuntament de Valencia, Recull 2022, Poblacion a 1/1/2021")),
+        e("spain_grid.peak_mw", d["peak"]["peak_mw"], "MW",
+          "Spain's peninsular grid peaked at 38,272 MW in 2024.",
+          ext(d["peak"]["peak_url"], "Red Electrica, year-end press release 2024")),
+        e("spain_grid.demand_gwh", d["peak"]["demand_gwh"], "GWh per year",
+          "Spain's peninsular grid delivered 231,808 GWh in 2024.",
+          ext(d["peak"]["demand_url"], "Red Electrica, demand press release January 2025")),
+        e("spain_grid.peak_to_average", round(d["peak"]["peak_mw"] / (d["peak"]["demand_gwh"] * 1000 / d["peak"]["hours"]), 4), "ratio",
+          "The Spanish grid's peak is 1.45 times its average load.",
+          {"kind": "calc", "expr": "a / (b * 1000 / 8784)", "inputs": {"a": "valencia.energy.spain_grid.peak_mw", "b": "valencia.energy.spain_grid.demand_gwh"}}),
+        e("spain_grid.renewable_pct", g["spain_mix_2024"]["renewable_share_pct"], "%",
+          "Power from the grid was 56.8 % renewable in 2024, with wind the largest source at 23.2 %.",
+          ext(g["spain_mix_2024"]["url"], "Red Electrica, press release on the Informe del sistema electrico espanol 2024")),
+        e("rooftop.usable_share", s_["rooftop"]["usable_share_of_footprint"], "share of footprint",
+          "0.294 of each roof carries panels: half of roofs suit PV, and 60 % of that is left after spacing and walkways.",
+          ext(s_["rooftop"]["url"], "Bodis et al. 2019, Renewable and Sustainable Energy Reviews 114, 109309, section 2.1", "0.49 x 0.60")),
+        e("rooftop.kwp_per_m2", s_["rooftop"]["kwp_per_m2"], "kWp per m2",
+          "Panels deliver 0.20 kWp per m2, below the 22 % efficiency of today's commercial modules.",
+          ext(s_["rooftop"]["kwp_per_m2_url"], "Fraunhofer ISE, Photovoltaics Report")),
+        e("ground.kwp_per_m2", s_["ground"]["kwp_per_m2_land"], "kWp per m2 of land",
+          "Ground solar packs 0.0865 kWp per m2 of land, the 2019 median of fixed-tilt plants.",
+          ext(s_["ground"]["url"], "Bolinger and Bolinger 2022, Land Requirements for Utility-Scale PV", "0.35 MWdc per acre / 4,046.86 m2")),
+        e("homes.floor_area_km2", reg["floor_area_km2"], "km2",
+          f"860,025 residents x 39.89 m2 = {reg['floor_area_km2']} km2 of homes to cool.",
+          sc("floor_area_km2", "residents (check_city 9924905561477caa) x floor area per resident", demand_in, [city, "9924905561477caa"])),
+        e("cooling.heat_gwh", reg["cooling_heat_gwh"], "GWh per year",
+          f"Cooling every home through the hottest projected year takes {reg['cooling_heat_gwh']:,.0f} GWh of heat removal.",
+          sc("cooling_heat_gwh", "floor area x 0.90 W/m2K x 1,816.37 degree days x 24 h", demand_in, [city])),
+        e("cooling.electricity_gwh", reg["cooling_electricity_gwh"], "GWh per year",
+          f"That heat costs {reg['cooling_electricity_gwh']:,.0f} GWh of electricity a year ({reg['cooling_per_resident_kwh']:.0f} kWh per resident).",
+          sc("cooling_electricity_gwh", "cooling heat / SEER 4.6", demand_in, [city])),
+        e("other.electricity_gwh", reg["other_electricity_gwh"], "GWh per year",
+          f"All other electricity: {reg['other_per_resident_kwh']:,.0f} kWh per resident, as Valencia used in 2020, = {reg['other_electricity_gwh']:,.0f} GWh.",
+          sc("other_electricity_gwh", "2,444.31 GWh / 797,665 residents x 860,025 residents", demand_in, ["9924905561477caa"])),
+        e("demand.total_gwh", reg["demand_total_gwh"], "GWh per year",
+          f"Valencia's yearly electricity demand in the hottest projected case: {reg['demand_total_gwh']:,.0f} GWh.",
+          sc("demand_total_gwh", "cooling electricity + other electricity", demand_in, [city, "9924905561477caa"])),
+        e("peak.cooling_mw", reg["peak_cooling_mw"], "MW",
+          f"Cooling peak on a 35 C day: {reg['peak_cooling_mw']:.0f} MW.",
+          sc("peak_cooling_mw", "floor area x 0.90 W/m2K x (35 C - 18 C) / EER 3.2", demand_in, [city])),
+        e("peak.total_mw", reg["peak_total_mw"], "MW",
+          f"The grid is sized for {reg['peak_total_mw']:.0f} MW: {reg['peak_other_mw']:.0f} MW of other load at the Spanish peak-to-average ratio plus {reg['peak_cooling_mw']:.0f} MW of cooling.",
+          sc("peak_total_mw", "other electricity / 8,760 h x peak-to-average ratio + cooling peak", demand_in, [city, "9924905561477caa"])),
+        e("rooftop.buildings_count", reg["rooftop_buildings_count"], "buildings",
+          f"Rooftop solar goes on {reg['rooftop_buildings_count']:,} buildings outside the freed land and the hazard zones.",
+          sc("rooftop_buildings_count", "buildings whose centre lies in a cell outside every counted zone and outside freed land",
+             [inp["buildings"]["path"], cfg["inputs"]["plan_freed_land"]], [inp["buildings"]["call_id"]] + grids)),
+        e("rooftop.capacity_mwp", reg["rooftop_capacity_mwp"], "MWp",
+          f"{reg['rooftop_footprint_km2']} km2 of roofs x 0.294 x 0.20 kWp per m2 = {reg['rooftop_capacity_mwp']:,.0f} MWp.",
+          sc("rooftop_capacity_mwp", "footprint area x usable share x kWp per m2", [inp["buildings"]["path"]], [inp["buildings"]["call_id"]] + grids)),
+        e("rooftop.yield_gwh", reg["rooftop_yield_gwh"], "GWh per year",
+          f"Rooftop solar yields {reg['rooftop_yield_gwh']:,.0f} GWh a year at each building's solar yield.",
+          sc("rooftop_yield_gwh", "sum over buildings of kWp x solar_pvout x 365.25", [inp["buildings"]["path"], inp["grid_land_energy"]["path"]], [inp["buildings"]["call_id"]] + grids)),
+        e("ground.capacity_mwp", reg["ground_capacity_mwp"], "MWp",
+          f"Ground solar on {reg['ground_sites_count']} sites of bare land and paved yards outside every zone: {reg['ground_area_ha']} ha, {reg['ground_capacity_mwp']} MWp.",
+          sc("ground_capacity_mwp", "open (bare or paved) area of eligible cells x 0.0865 kWp per m2", [inp["grid_land_energy"]["path"], inp["grid_people_hazards"]["path"]], grids)),
+        e("ground.yield_gwh", reg["ground_yield_gwh"], "GWh per year",
+          f"Ground solar yields {reg['ground_yield_gwh']} GWh a year.",
+          sc("ground_yield_gwh", "kWp x solar_pvout x 365.25 per site", [inp["grid_land_energy"]["path"]], grids)),
+        e("wind.turbines_count", reg["wind_turbines_count"], "turbines",
+          ("No wind turbine fits: every safe cell is either green or close to homes, so the plan takes wind power from the grid."
+           if not reg["wind_turbines_count"] else f"{reg['wind_turbines_count']} wind turbines fit on safe, non-green land away from homes."),
+          sc("wind_turbines_count", "cells outside every zone, not green, nobody living there, no plan homes and at most 50 residents within 300 m",
+             [inp["grid_land_energy"]["path"], inp["grid_people_hazards"]["path"]], grids)),
     ]
-    for c in wnd.get("checks", []):
-        out.append(entry(f"energy.wind_check_{c['id'].lower().replace('-', '_')}_gwh", round(c["aep_mwh"] / 1000, 2), "GWh per year",
-                         f"The {c['label']} has {c['wind_power_w_m2']:.0f} W/m2 at 100 m; one 3.4 MW turbine there would make {c['aep_mwh'] / 1000:.1f} GWh a year, "
-                         f"{100 * c['aep_mwh'] / 1000 / dem['total_gwh']:.2f} % of the demand. Not built: {c['reason_not_built']}.",
-                         {"script": SCRIPT, "inputs": [cfg["inputs"]["grid_land_energy"]["call_id"], cfg["inputs"]["grid_ghi_wind_speed"]["call_id"], "systems/config.json"],
-                          "step": "Weibull k from wind_power_100m and wind_speed_100m (air 1.225 kg/m3), IEA 3.4 MW 130 m power curve, 8,760 h"}))
+    for k, c in enumerate(wnd.get("checks", []), 1):
+        key = f"wind_cell_{k:02d}_gwh"
+        out.append(e(f"wind_cell_{k:02d}.turbine_gwh", reg[key], "GWh per year",
+                     f"The {c['label']} has {c['wind_power_w_m2']:.0f} W/m2 at 100 m; one 3.4 MW turbine there would make {c['aep_mwh'] / 1000:.1f} GWh a year. Not built: {c['reason_not_built']}.",
+                     sc(key, "Weibull k from wind_power_100m and wind_speed_100m (air 1.225 kg/m3), IEA 3.4 MW 130 m power curve, 8,760 h",
+                        [inp["grid_land_energy"]["path"], inp["grid_ghi_wind_speed"]["path"]], grids + [inp["grid_ghi_wind_speed"]["call_id"]])))
     out += [
-        entry("energy.supply_local_gwh", totals["supply_gwh"], "GWh per year",
-              f"Sun and wind inside the city deliver {totals['supply_gwh']:,.0f} GWh a year.",
-              {"script": SCRIPT, "inputs": ["systems/energy.geojson"], "step": "rooftop + ground solar + wind"}),
-        entry("energy.coverage_pct", totals["coverage_pct"], "%",
-              f"Local sun and wind cover {totals['coverage_pct']:.0f} % of the yearly demand; the grid brings the rest.",
-              {"script": SCRIPT, "inputs": ["systems/energy.geojson", "systems/energy_meta.json"], "step": "local supply / yearly demand x 100"}),
-        entry("energy.substations_total", len(ss), "substations",
-              f"The toolkit lists {len(ss)} substations in Valencia.",
-              {"call_id": cfg["inputs"]["substations"]["call_id"], "path": "features (count)"}),
-        entry("energy.substations_in_zone", len(in_zone), "substations",
-              f"{len(in_zone)} of {len(ss)} substations stand in a counted hazard zone and get a replacement site on safe ground.",
-              {"script": SCRIPT, "inputs": [cfg["inputs"]["substations"]["call_id"]] + sorted({f['properties']['receipt'] for f in ss if f['properties'].get('receipt')}),
-               "step": "read_sites zone_share > 0 at each substation point"}),
-        entry("energy.power_plants_in_city", 0, "power plants",
-              "The toolkit lists no power plant inside Valencia's boundary, so the city depends on the grid today.",
-              {"call_id": cfg["inputs"]["power_plants"]["call_id"], "path": "features (count)"}),
-        entry("energy.sites_verified", receipts_count["verified"], "sites",
-              f"{receipts_count['verified']} of {receipts_count['sites']} new energy sites have a read_sites receipt showing zone share 0 for every counted hazard.",
-              {"script": SCRIPT, "inputs": ["data/calllog.jsonl"], "step": "match each site's geometry to a read_sites call and check zone_share"}),
+        e("local.supply_gwh", reg["local_supply_gwh"], "GWh per year",
+          f"Sun and wind inside the city deliver {reg['local_supply_gwh']:,.0f} GWh a year.",
+          sc("local_supply_gwh", "rooftop + ground solar + wind", ["systems/energy.geojson"], grids)),
+        e("local.cover_pct", reg["local_cover_pct"], "%",
+          f"Local sun and wind cover {reg['local_cover_pct']:.0f} % of the yearly demand; the grid brings the rest.",
+          sc("local_cover_pct", "local supply / yearly demand x 100", ["systems/energy.geojson"], grids + [city])),
+        e("substations.count", reg["substations_count"], "substations",
+          f"The toolkit lists {reg['substations_count']} substations in Valencia.",
+          sc("substations_count", "features in the substations export", [inp["substations"]["path"]], [inp["substations"]["call_id"]])),
+        e("substations.in_zone_count", reg["substations_in_zone_count"], "substations",
+          f"{reg['substations_in_zone_count']} of {reg['substations_count']} substations stand in a counted hazard zone; each gets a replacement site on safe ground.",
+          sc("substations_in_zone_count", "read_sites zone_share above 0 at each substation point", [inp["substations"]["path"], "data/calllog.jsonl"], [inp["substations"]["call_id"]] + receipts)),
+        e("sites.verified_count", reg["sites_verified_count"], "sites",
+          f"{reg['sites_verified_count']} of {reg['sites_count']} new energy sites carry a read_sites receipt with zone share 0 for every counted hazard.",
+          sc("sites_verified_count", "match each site's geometry to a read_sites call and check zone_share", ["data/calllog.jsonl"], grids)),
     ]
-    return out
+    for n in out:
+        n["text"] = TEXTS.get(n["id"].replace("valencia.energy.", ""), n["text"])
+    return {"area": "energy", "numbers": out}
 
 
 # ---------------------------------------------------------------- main
@@ -744,6 +883,18 @@ def main() -> int:
     ss_feats, repl_feats = substations(cfg, grid, frac, freed, housing, receipts)
 
     feats = roof_feats + ground_feats + wind_feats + ss_feats + repl_feats
+    inp = cfg["inputs"]
+    grids = [inp["grid_people_hazards"]["call_id"], inp["grid_land_energy"]["call_id"]]
+    call_ids = {
+        "rooftop_pv": [inp["buildings"]["call_id"]] + grids,
+        "ground_pv": grids + [inp["grid_ghi_wind_speed"]["call_id"]],
+        "wind_cell": grids + [inp["grid_ghi_wind_speed"]["call_id"]],
+        "substation_today": [inp["substations"]["call_id"]] + grids,
+        "substation_new": [inp["substations"]["call_id"]] + grids,
+    }
+    for f in feats:
+        f["properties"]["system"] = "energy"
+        f["properties"]["call_ids"] = call_ids[f["properties"]["kind"]]
     rc = attach_receipts(feats, receipts)
     supply_mwh = roof["mwh_per_year"] + ground["mwh_per_year"] + wnd["mwh_per_year"]
     totals = {
@@ -765,10 +916,11 @@ def main() -> int:
         "system": "energy", "data_version": cfg["data_version"], "script": SCRIPT,
         "plan_files": {"districts": cfg["inputs"]["plan_districts"], "freed_land": cfg["inputs"]["plan_freed_land"],
                        "freed_cells": len(freed), "housing_cells": len(housing)},
-        "demand": dem, "rooftop_solar": roof, "ground_solar": ground, "wind": wnd,
+        "demand": dem, "rooftop_pv": roof, "ground_pv": ground, "wind": wnd,
         "grid": {"substations": len(ss_feats), "substations_in_zone": sum(1 for f in ss_feats if f["properties"]["in_zone"]),
                  "replacements": len(repl_feats), "power_lines": n_lines, "power_plants_in_city": n_plants},
         "totals": totals, "receipts": rc,
+        "register": register_values(cfg, dem, roof, ground, wnd, ss_feats, totals, rc),
         "limits": [
             "Ventilation heat is not in the cooling demand; the envelope area equals the floor area (own assumption).",
             "Other electricity includes today's cooling, so cooling is partly counted twice (errs high).",
@@ -780,7 +932,7 @@ def main() -> int:
         "sources": {k: v for k, v in cfg["inputs"].items()},
     }
     write_json(OUT_META, meta)
-    write_json(OUT_NUMBERS, numbers(cfg, dem, roof, ground, wnd, ss_feats, repl_feats, totals, rc))
+    write_json(OUT_NUMBERS, numbers(cfg, meta["register"], ss_feats, wnd))
     if "--requests" in sys.argv:
         write_json(Path(sys.argv[sys.argv.index("--requests") + 1]), receipt_requests(feats))
     print(json.dumps({"demand": dem, "rooftop": roof, "ground": ground, "wind": wnd,

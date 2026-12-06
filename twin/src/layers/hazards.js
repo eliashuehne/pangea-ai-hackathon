@@ -16,9 +16,11 @@ const DEEP_QUANTILE = 0.95; // the depth quantile (1 in 500, flood cells) at whi
 const STAGE_FROM = [0, 1 / 3, 2 / 3]; // playback position at which stage 1, 2, 3 begins
 const RISE_MS = 2600; // time the water takes to rise to the next stage
 const DRAIN_MS = 700; // time it takes to fall back
-const JUMP = 0.3; // a playback jump larger than this (a scrub or an instant set) uses the short transition
-const JUMP_MS = 160; // not 0: deck.gl 9.4 leaves the layer empty after a zero-length attribute transition
-const WATER_ALPHA = [165, 230]; // shallow, deep
+const JUMP = 0.3; // a playback jump larger than this (a scrub or an instant set) uses the short change
+const JUMP_MS = 160;
+const RISE_FROM = 0.8; // the surface of the next stage starts at this share of its depth and rises to 1
+const FADE_SHARE = 0.5; // first share of a stage change: the new surface fades in; the rest: the old one fades out
+const WATER_ALPHA = 208; // alpha (0 to 255) of the water surface
 const WATER_MATERIAL = { ambient: 0.42, diffuse: 0.2, shininess: 64, specularColor: [24, 32, 48] }; // keeps the palette blue under the city lights
 const COAST_FRONT = 0.06; // width of the bright advancing front, in units of the display order
 const COAST_EASE = 0.5; // exponent on the distance from the sea: below 1 gives the first kilometres more playback time
@@ -163,6 +165,94 @@ function coastOrder(g, share) {
   return rank;
 }
 
+/**
+ * The water surface of one stage as a mesh. It runs through the modelled depth of every wet cell
+ * at the cell centre. A cell corner takes the mean depth of the wet cells that meet there, so the
+ * surface is continuous instead of stepped. Where a wet cell borders a dry one, a wall goes down
+ * to the ground. Colour follows the depth at each vertex. Positions are [lon, lat, depth in m].
+ */
+function waterSurface(g, cells, stage, deepM) {
+  const { width: W, height: H } = g;
+  const depth = new Float32Array(W * H);
+  for (const c of cells) depth[c.i] = c.d[stage] > 0 ? c.d[stage] : 0;
+  const wet = (x, y) => x >= 0 && y >= 0 && x < W && y < H && depth[y * W + x] > 0;
+  const shallow = rgb(PALETTE.river);
+  const deep = rgb(PALETTE.riverDeep);
+  const pos = [];
+  const col = [];
+  const nor = [];
+  const idx = [];
+  const vert = (lon, lat, z, n, tone = z) => {
+    const k = Math.min(1, tone / deepM);
+    pos.push(lon, lat, z);
+    col.push((shallow[0] + (deep[0] - shallow[0]) * k) / 255, (shallow[1] + (deep[1] - shallow[1]) * k) / 255, (shallow[2] + (deep[2] - shallow[2]) * k) / 255);
+    nor.push(n[0], n[1], n[2]);
+    return pos.length / 3 - 1;
+  };
+  const UP = [0, 0, 1];
+  const corners = new Map();
+  const corner = (cx, cy) => {
+    const key = cy * (W + 1) + cx;
+    let v = corners.get(key);
+    if (v === undefined) {
+      let sum = 0;
+      let n = 0;
+      for (const [ox, oy] of [[-1, -1], [0, -1], [-1, 0], [0, 0]]) {
+        if (!wet(cx + ox, cy + oy)) continue;
+        sum += depth[(cy + oy) * W + cx + ox];
+        n++;
+      }
+      v = vert(g.west + cx * g.dx, g.north - cy * g.dy, n ? sum / n : 0, UP);
+      corners.set(key, v);
+    }
+    return v;
+  };
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (!wet(x, y)) continue;
+      const c = vert(g.west + (x + 0.5) * g.dx, g.north - (y + 0.5) * g.dy, depth[y * W + x], UP);
+      const nw = corner(x, y);
+      const ne = corner(x + 1, y);
+      const se = corner(x + 1, y + 1);
+      const sw = corner(x, y + 1);
+      idx.push(c, nw, sw, c, sw, se, c, se, ne, c, ne, nw);
+      const sides = [
+        [x - 1, y, nw, sw, [-1, 0, 0]],
+        [x + 1, y, se, ne, [1, 0, 0]],
+        [x, y - 1, ne, nw, [0, 1, 0]],
+        [x, y + 1, sw, se, [0, -1, 0]]
+      ];
+      for (const [nx, ny, a, b, n] of sides) {
+        if (wet(nx, ny)) continue;
+        const za = pos[a * 3 + 2];
+        const zb = pos[b * 3 + 2];
+        const a1 = vert(pos[a * 3], pos[a * 3 + 1], za, n);
+        const b1 = vert(pos[b * 3], pos[b * 3 + 1], zb, n);
+        const a0 = vert(pos[a * 3], pos[a * 3 + 1], 0, n, za);
+        const b0 = vert(pos[b * 3], pos[b * 3 + 1], 0, n, zb);
+        idx.push(a1, a0, b0, a1, b0, b1);
+      }
+    }
+  }
+  return {
+    topology: 'triangle-list',
+    attributes: {
+      POSITION: { value: new Float32Array(pos), size: 3 },
+      NORMAL: { value: new Float32Array(nor), size: 3 },
+      COLOR_0: { value: new Float32Array(col), size: 3 }
+    },
+    indices: { value: new Uint32Array(idx), size: 1 }
+  };
+}
+
+const ONE = [0]; // the mesh layers draw one object
+const ORIGIN = [0, 0, 0];
+const WATER_TINT = [255, 255, 255, WATER_ALPHA];
+const CLEAR = [0, 0, 0, 0];
+const DEPTH_WRITE = { depthWriteEnabled: true };
+const NO_DEPTH_WRITE = { depthWriteEnabled: false };
+const zScale = (z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, z, 0, 0, 0, 0, 1];
+
 export default {
   id: 'hazards',
 
@@ -177,7 +267,9 @@ export default {
   stage: 0,
   lastRiver: 0,
   riverMs: RISE_MS,
-  riverBusyUntil: 0,
+  riverMoving: false,
+  lastT: 0,
+  surf: [null, 1, 2, 3].map((st) => (st ? { a: 0, ph: 0, z0: 0, z: -1, matrix: null } : null)),
 
   async load(ctx) {
     const [g100, g50, gRP] = await Promise.all([
@@ -212,18 +304,7 @@ export default {
     }
     const sorted = flood.map((c) => c.d[3]).sort((a, b) => a - b);
     this.deepM = sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(DEEP_QUANTILE * sorted.length))] : 1;
-    const shallow = rgb(PALETTE.river);
-    const deep = rgb(PALETTE.riverDeep);
-    const dry = [shallow[0], shallow[1], shallow[2], 0];
-    for (const c of flood) {
-      c.col = c.d.map((d) => {
-        if (!(d > 0)) return dry;
-        const k = Math.min(1, d / this.deepM);
-        const col = mix(shallow, deep, k);
-        col[3] = Math.round(WATER_ALPHA[0] + (WATER_ALPHA[1] - WATER_ALPHA[0]) * k);
-        return col;
-      });
-    }
+    this.surfaces = [null, 1, 2, 3].map((st) => (st ? waterSurface(g50, flood, st, this.deepM) : null));
     this.river = flood;
     this.standing = standing;
     this.riverStats = {
@@ -315,18 +396,60 @@ export default {
     this.loaded = true;
   },
 
-  /** Which stage of the river flood the playback position shows, and how fast the water moves there. */
+  /** Which stage of the river flood the playback position shows. A change starts the surfaces moving. */
   trackRiver(state, ctx) {
     const p = state.progress.river || 0;
     const stage = p <= 0 ? 0 : p < STAGE_FROM[1] ? 1 : p < STAGE_FROM[2] ? 2 : 3;
     if (stage !== this.stage) {
       this.riverMs = Math.abs(p - this.lastRiver) > JUMP ? JUMP_MS : stage > this.stage ? RISE_MS : DRAIN_MS;
+      if (stage) {
+        const f = this.surf[stage];
+        if (f.a <= 0) {
+          // a surface that comes in over a lower one starts a little below its depth and rises;
+          // the first surface rises from the ground; a lower surface after a higher one stands at once
+          const any = this.surf.some((x) => x && x.a > 0);
+          f.z0 = !any ? 0 : stage > this.stage ? RISE_FROM : 1;
+          f.ph = f.z0 === 1 ? 1 : 0;
+        }
+      }
       this.stage = stage;
-      this.riverBusyUntil = state.t + this.riverMs / 1000 + 0.3;
+      if (!this.riverMoving) this.lastT = state.t;
+      this.riverMoving = true;
       if (ctx.ui && ctx.ui.legendChanged) ctx.ui.legendChanged();
     }
     this.lastRiver = p;
     return p;
+  },
+
+  /**
+   * Moves the three water surfaces towards the current stage: opacity `a` and rise phase `ph`
+   * per surface, three numbers per frame, nothing per cell. Time comes from state.t.
+   */
+  stepSurfaces(state) {
+    const dt = this.riverMoving ? Math.min(0.25, Math.max(0, state.t - this.lastT)) : 0;
+    this.lastT = state.t;
+    const dur = Math.max(0.001, this.riverMs / 1000);
+    const cur = this.stage;
+    let moving = false;
+    for (let st = 1; st < this.surf.length; st++) {
+      const f = this.surf[st];
+      if (st === cur) {
+        f.a = Math.min(1, f.a + dt / (dur * FADE_SHARE));
+        f.ph = Math.min(1, f.ph + dt / dur);
+        if (f.a < 1 || f.ph < 1) moving = true;
+      } else if (f.a > 0) {
+        if (cur === 0) {
+          // draining: the surface sinks and fades
+          f.z0 = 0;
+          f.ph = Math.max(0, f.ph - dt / dur);
+          f.a = Math.min(f.a, f.ph);
+        } else if (this.surf[cur].a >= 1) {
+          f.a = Math.max(0, f.a - dt / (dur * (1 - FADE_SHARE)));
+        }
+        if (f.a > 0) moving = true;
+      }
+    }
+    this.riverMoving = moving;
   },
 
   layers(state, ctx) {
@@ -335,6 +458,7 @@ export default {
     const p = state.progress;
     const t = state.t;
     const river = this.trackRiver(state, ctx);
+    this.stepSurfaces(state);
     const stage = this.stage;
     const coast = p.coast || 0;
     const fire = p.fire || 0;
@@ -444,18 +568,42 @@ export default {
         opacity: smooth(Math.min(1, river / 0.08)),
         pickable: true
       }),
+      // one smooth surface per stage; only opacity and the height share change per frame
+      ...[1, 2, 3].map((st) => {
+        const f = this.surf[st];
+        const z = (f.z0 + (1 - f.z0) * smooth(f.ph)) * DEPTH_SCALE;
+        if (z !== f.z) {
+          f.z = z;
+          f.matrix = zScale(z);
+        }
+        return new deck.SimpleMeshLayer({
+          id: `hazards-river-surface-${st}`,
+          data: ONE,
+          mesh: this.surfaces[st],
+          _instanced: false,
+          _useMeshColors: true,
+          getPosition: ORIGIN,
+          getColor: WATER_TINT,
+          visible: f.a > 0,
+          opacity: f.a,
+          modelMatrix: f.matrix,
+          parameters: st === stage ? DEPTH_WRITE : NO_DEPTH_WRITE,
+          material: WATER_MATERIAL
+        });
+      }),
+      // the cells themselves, invisible: they take the clicks and give the card its cell
       new deck.SolidPolygonLayer({
         id: 'hazards-river',
         data: this.river,
-        visible: river > 0 || t < this.riverBusyUntil,
+        visible: river > 0 && stage > 0,
         getPolygon: (c) => c.ring,
         extruded: true,
         getElevation: (c) => c.d[stage],
         elevationScale: DEPTH_SCALE,
-        getFillColor: (c) => c.col[stage],
-        updateTriggers: { getElevation: stage, getFillColor: stage },
-        transitions: { getElevation: { duration: this.riverMs, easing: smooth }, getFillColor: { duration: this.riverMs, easing: smooth } },
-        material: WATER_MATERIAL,
+        getFillColor: CLEAR,
+        updateTriggers: { getElevation: stage },
+        parameters: NO_DEPTH_WRITE,
+        material: false,
         pickable: true
       }),
 
@@ -479,8 +627,7 @@ export default {
   },
 
   animated(state) {
-    // half a second longer than the river transition, so one more frame hides the drained layer
-    return !!(state.on.fire || state.on.heat) || state.t < this.riverBusyUntil + 0.5;
+    return !!(state.on.fire || state.on.heat) || this.riverMoving;
   },
 
   /** Rows for every switched-on worst case at one point, read from the rasters. */
@@ -587,6 +734,7 @@ export default {
       out.push(
         `${sw(PALETTE.river)}<b>River flood · stage ${n} of ${STAGES.length - 1}: ${st.label}</b><br>` +
           `The water stands at its modelled depth, ${DEPTH_SCALE === 1 ? 'at true scale' : `drawn ${DEPTH_SCALE} times as high`}. ` +
+          `The surface runs through the depth of each 50 m cell at the centre of the cell and is interpolated between the centres. ` +
           `Light blue is shallow water, the darkest blue is water of ${f(this.deepM)} m or deeper. ` +
           `${f(this.riverStats.wet[n])} cells of 50 m are wet at this stage. ` +
           `The depths for 1 in 10 and 1 in 100 years exist only at 100 m, so the twin draws them inside the 50 m footprint of the 1-in-500 flood. ` +
