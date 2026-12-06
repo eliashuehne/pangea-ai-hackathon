@@ -176,6 +176,15 @@ receipts = Table(
 )
 
 
+# Data migrations that have run, by id (see twin_api/data_migrations/).
+data_migrations = Table(
+    "data_migrations",
+    metadata,
+    Column("id", Text, primary_key=True),
+    Column("description", Text, nullable=False),
+    Column("applied_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
 def database_url() -> URL | None:
     value = os.environ.get("DATABASE_URL")
     if not value:
