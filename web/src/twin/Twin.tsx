@@ -34,7 +34,7 @@ import { exposeTwin, startFromUrl } from "./core/expose";
 import { twin, useTwin } from "./core/store";
 import { applyMapView, mapViewOf, view as mapView } from "./core/view";
 import { lonLatToWorld } from "./frame";
-import { LOOK_ID, MODEL, MODEL_HAZARD } from "./look";
+import { LOOK_ID, MODEL } from "./look";
 import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geometry.worker";
 import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
@@ -46,7 +46,7 @@ import { PhotorealWorld } from "./world/PhotorealWorld";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
-import { Flood, HazardOverlay } from "./scene/Water";
+import { Hazards } from "./scene/Hazards";
 
 import { ViewerSettings } from "./ViewerSettings";
 import { readViewPreferences, saveViewPreferences, type ViewPreferences } from "./viewPreferences";
@@ -81,6 +81,7 @@ twin.register([
   { id: "river", label: "River flood", note: "1 in 500 years", duration_s: 12, counter: { today: "today.flood_river.residents_in_zone", plan: "plan.flood_river.residents_in_zone" } },
   { id: "coast", label: "Coastal flood", note: "1 in 1000 years on the sea level of 2100", duration_s: 8, counter: { today: "today.flood_coast.residents_in_zone", plan: "plan.flood_coast.residents_in_zone" } },
   { id: "fire", label: "Wildfire zone", note: "wildland-urban interface or burned since 2017", duration_s: 4, counter: { today: "today.wildfire.residents_in_zone", plan: "plan.wildfire.residents_in_zone" } },
+  { id: "heat", label: "Extreme heat", note: "city-wide, 2041 to 2060", duration_s: 3 },
 ]);
 if (typeof window !== "undefined") {
   exposeTwin();
@@ -439,7 +440,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   // it the proposal and the worst cases fall back to the generated city.
   const worldKind: WorldKind = ionToken ? view.model : "generated";
   const elevation = useMemo(() => elevationSampler(data.grids?.elevation), [data.grids]);
-  const overlaysOn = scenario === "proposal" || Object.values(hazards).some(Boolean);
+  const overlaysOn = scenario === "proposal" || Object.values(hazards).some(Boolean) || !!switches.heat;
   const activeKind: WorldKind = worldKind === "photoreal" && (elevation || !overlaysOn) ? "photoreal" : "generated";
   const world = useMemo<World>(
     () => (activeKind === "photoreal" ? { kind: "photoreal", terrain: true, surfaceY: elevation ?? (() => 0) } : FLAT_WORLD),
@@ -533,15 +534,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
                 <PhotorealWorld meta={data.meta} time={time} onCredits={setCredits} />
               ) : null}
               {/* Overlays: the same on every base world. */}
-              {data.grids?.flood_river ? (
-                <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color={MODEL ? MODEL_HAZARD.flood_river : "#8a7650"} />
-              ) : null}
-              {data.grids?.flood_coast ? (
-                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color={MODEL ? MODEL_HAZARD.flood_coast : "#2f5560"} />
-              ) : null}
-              {data.grids?.wildfire ? (
-                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color={MODEL ? MODEL_HAZARD.wildfire : "#ff5a1f"} />
-              ) : null}
+              {/* The worst cases (scene/Hazards.tsx) play from the store: river, coast, fire, heat. */}
+              <Hazards grids={data.grids} meta={data.meta} />
               {meshes.roads && traffic && (generated || elevation) ? (
                 <>
                   <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
@@ -626,6 +620,13 @@ export function Twin({ project, name }: { project: string; name: string }) {
               ) : null}
             </div>
           ))}
+          <div className={cn("rounded-lg border border-transparent p-3 transition-colors", switches.heat ? "border-border bg-accent" : "bg-muted/60")}>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="hz-heat" className="font-semibold">Extreme heat</Label>
+              <Switch id="hz-heat" aria-label="Extreme heat" disabled={!data.grids?.cover} checked={!!switches.heat} onCheckedChange={(c) => twin.set({ on: { heat: c } })} />
+            </div>
+            <p className="text-muted-foreground mt-1 text-xs">Applies to the whole city. The twin tints the area of the land cover grid.</p>
+          </div>
         </section>
         <Separator />
         <section className="grid gap-2">
