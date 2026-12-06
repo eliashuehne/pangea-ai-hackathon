@@ -170,6 +170,8 @@ export function createWaterMaterial(opts: {
   threshold: number;
   opacity: number;
   waveScale: number;
+  /** Metres per mask byte; when set, opacity grows with water depth (deeper reads darker). */
+  depthStep?: number;
 }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: opts.color,
@@ -184,6 +186,7 @@ export function createWaterMaterial(opts: {
     uExtent: { value: new THREE.Vector4(...opts.extent) },
     uThreshold: { value: opts.threshold },
     uWave: { value: opts.waveScale },
+    uDepthStep: { value: opts.depthStep ?? 0 },
   };
   material.userData.uniforms = uniforms;
   material.onBeforeCompile = (shader) => {
@@ -202,6 +205,7 @@ export function createWaterMaterial(opts: {
         uniform vec4 uExtent;
         uniform float uThreshold;
         uniform float uWave;
+        uniform float uDepthStep;
         uniform float uTime;
         varying vec3 vWorld;
         vec2 waveGrad(vec2 p, float t) {
@@ -221,6 +225,14 @@ export function createWaterMaterial(opts: {
         if (m <= uThreshold) discard;`,
       )
       .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        if (uDepthStep > 0.0) {
+          float depthM = m * 255.0 * uDepthStep;
+          diffuseColor.a = clamp(0.35 + 0.22 * depthM, 0.35, 0.85);
+        }`,
+      )
+      .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
         vec2 wg = waveGrad(vWorld.xz, uTime) * 0.06 * uWave;
@@ -228,6 +240,6 @@ export function createWaterMaterial(opts: {
         normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`,
       );
   };
-  material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}`;
+  material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}`;
   return material;
 }

@@ -1,4 +1,14 @@
 import { MapControls } from "@react-three/drei";
+import { ArrowLeft, Loader2, MapPin, Moon, Sun, Sunset } from "lucide-react";
+import { Link } from "react-router";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { Switch } from "@/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
@@ -10,7 +20,10 @@ import {
   getGrids,
   getLayer,
   getNumbers,
+  getOrtho,
   getTrees,
+  orthoUrl,
+  type CityOrtho,
   type CityMeta,
   type CityTrees,
   type FeatureCollection,
@@ -24,7 +37,7 @@ import { Agents } from "./scene/Agents";
 import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
 import { Buildings, Roads } from "./scene/CityMeshes";
 import { GoogleCredits, GoogleTiles, ionToken, type Credit } from "./scene/GoogleTiles";
-import { Ground } from "./scene/Ground";
+import { Ground, type Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
 import { Trees } from "./scene/Trees";
 import { Flood, HazardOverlay, Sea } from "./scene/Water";
@@ -120,6 +133,7 @@ interface Data {
   numbers?: NumberEntry[];
   districts?: FeatureCollection;
   freed?: FeatureCollection;
+  ortho?: CityOrtho;
 }
 
 function useCityData(project: string) {
@@ -137,9 +151,36 @@ function useCityData(project: string) {
     getNumbers(project, ctl.signal).then(put("numbers"), fail);
     getLayer(project, "plan.districts", ctl.signal).then(put("districts"), () => undefined);
     getLayer(project, "plan.freed_land", ctl.signal).then(put("freed"), () => undefined);
+    getOrtho(project, ctl.signal).then(put("ortho"), () => undefined);
     return () => ctl.abort();
   }, [project]);
   return { data, error };
+}
+
+/** Loads the project's aerial photos from the API as textures, coarsest first. */
+function usePhotos(project: string, meta?: CityMeta, ortho?: CityOrtho, wanted = false): Photo[] {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  useEffect(() => {
+    if (!meta || !ortho || !wanted || photos.length) return;
+    let live = true;
+    const loader = new THREE.TextureLoader();
+    Promise.all(
+      ortho.images.map(async (im) => {
+        const texture = await loader.loadAsync(orthoUrl(project, im.file));
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 8;
+        texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping;
+        const [w, s, e, n] = im.bounds_lonlat;
+        const [x0, zN] = lonLatToWorld(meta, w, n);
+        const [x1, zS] = lonLatToWorld(meta, e, s);
+        return { texture, extent: [x0, zN, x1, zS] as Photo["extent"] };
+      }),
+    ).then((list) => live && setPhotos(list), () => undefined);
+    return () => {
+      live = false;
+    };
+  }, [project, meta, ortho, wanted, photos.length]);
+  return photos;
 }
 
 interface Flight {
@@ -222,6 +263,7 @@ export function Twin({ project }: { project: string }) {
   const [time, setTime] = useState<TimeOfDay>("golden");
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
+  const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
   // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
   // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
   // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.
@@ -229,6 +271,8 @@ export function Twin({ project }: { project: string }) {
   const generated = !photoreal || scenario === "proposal" || Object.values(hazards).some(Boolean);
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
+  const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
+  const photoGround = groundMode === "photo" && photos.length > 0;
 
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
@@ -249,7 +293,7 @@ export function Twin({ project }: { project: string }) {
   const receipts = data.meta ? [...new Set(Object.values(data.meta.parts).flatMap((p) => p.receipt_ids))] : [];
 
   return (
-    <div className="twin">
+    <div className="twin dark text-foreground fixed inset-0 overflow-hidden bg-neutral-950">
       {start ? (
         <Canvas
           shadows={{ type: THREE.PCFShadowMap }}
@@ -267,7 +311,7 @@ export function Twin({ project }: { project: string }) {
             <CameraRig goal={goal} target={target} start={start.target} />
             {data.grids ? (
               <>
-                {generated ? <Ground cover={data.grids.cover} /> : null}
+                {generated ? <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
                 {generated ? <Sea water={data.grids.water} /> : null}
                 <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
                 <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
@@ -275,7 +319,7 @@ export function Twin({ project }: { project: string }) {
               </>
             ) : null}
             {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
-            {meshes.roads && generated ? <Roads meshes={meshes.roads.meshes} /> : null}
+            {meshes.roads && generated && !photoGround ? <Roads meshes={meshes.roads.meshes} /> : null}
             {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
             {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
             {meshes.roads && traffic && generated ? (
@@ -296,76 +340,117 @@ export function Twin({ project }: { project: string }) {
         </Canvas>
       ) : null}
 
-      <header className="twin-bar">
-        <div className="twin-title">
-          <h1>{data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)} twin` : "City twin"}</h1>
-          <p>{data.meta ? `${data.meta.parts.buildings.count.toLocaleString("en-US")} buildings, ${data.meta.parts.roads.count.toLocaleString("en-US")} road lines, ${data.meta.parts.trees.count.toLocaleString("en-US")} trees` : "Loading the city"}</p>
-        </div>
-        <div className="seg" role="group" aria-label="Scenario">
-          <button type="button" aria-pressed={scenario === "today"} onClick={() => setScenario("today")}>Today</button>
-          <button type="button" aria-pressed={scenario === "proposal"} onClick={() => setScenario("proposal")}>Proposal</button>
-        </div>
-        {ionToken ? (
-          <div className="seg" role="group" aria-label="City model">
-            <button type="button" aria-pressed={photoreal} onClick={() => setPhotoreal(true)} title="Google Photorealistic 3D Tiles via Cesium ion">Photoreal</button>
-            <button type="button" aria-pressed={!photoreal} onClick={() => setPhotoreal(false)} title="Buildings, roads and trees from the PangeAI exports">Generated</button>
+      <header className="pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3">
+        <Card className="pointer-events-auto mr-auto flex-row items-center gap-3 border-white/10 bg-background/70 px-3 py-2 backdrop-blur-md">
+          <Button asChild variant="ghost" size="icon-sm" aria-label="Back to project">
+            <Link to={`/projects/${encodeURIComponent(project)}`}>
+              <ArrowLeft />
+            </Link>
+          </Button>
+          <div>
+            <h1 className="text-base leading-tight font-semibold">
+              {data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)} twin` : "City twin"}
+            </h1>
+            <p className="text-muted-foreground text-xs">
+              {data.meta
+                ? `${data.meta.parts.buildings.count.toLocaleString("en-US")} buildings, ${data.meta.parts.roads.count.toLocaleString("en-US")} road lines, ${data.meta.parts.trees.count.toLocaleString("en-US")} trees`
+                : "Loading the city"}
+            </p>
           </div>
+        </Card>
+        <ToggleGroup type="single" value={scenario} onValueChange={(v) => v && setScenario(v as "today" | "proposal")} aria-label="Scenario" className="pointer-events-auto bg-background/70 backdrop-blur-md">
+          <ToggleGroupItem value="today">Today</ToggleGroupItem>
+          <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
+        </ToggleGroup>
+        {ionToken ? (
+          <ToggleGroup type="single" value={photoreal ? "photo" : "gen"} onValueChange={(v) => v && setPhotoreal(v === "photo")} aria-label="City model" className="pointer-events-auto bg-background/70 backdrop-blur-md">
+            <ToggleGroupItem value="photo" title="Google Photorealistic 3D Tiles via Cesium ion">Photoreal</ToggleGroupItem>
+            <ToggleGroupItem value="gen" title="Buildings, roads and trees from the PangeAI exports">Generated</ToggleGroupItem>
+          </ToggleGroup>
         ) : null}
-        <div className="seg" role="group" aria-label="Time of day">
-          {(["day", "golden", "night"] as const).map((t) => (
-            <button key={t} type="button" aria-pressed={time === t} onClick={() => setTime(t)}>
-              {t === "golden" ? "Golden hour" : t[0].toUpperCase() + t.slice(1)}
-            </button>
-          ))}
-        </div>
+        <ToggleGroup type="single" value={time} onValueChange={(v) => v && setTime(v as TimeOfDay)} aria-label="Time of day" className="pointer-events-auto bg-background/70 backdrop-blur-md">
+          <ToggleGroupItem value="day" aria-label="Day"><Sun /> Day</ToggleGroupItem>
+          <ToggleGroupItem value="golden" aria-label="Golden hour"><Sunset /> Golden hour</ToggleGroupItem>
+          <ToggleGroupItem value="night" aria-label="Night"><Moon /> Night</ToggleGroupItem>
+        </ToggleGroup>
       </header>
 
-      <aside className="twin-panel">
-        <h2>Worst cases</h2>
-        {HAZARDS.map((h) => (
-          <div key={h.key} className={`hazard ${hazards[h.key] ? "on" : ""}`}>
-            <label>
-              <input type="checkbox" checked={hazards[h.key]} onChange={(e) => setHazards((s) => ({ ...s, [h.key]: e.target.checked }))} />
-              <span>{h.label}</span>
-            </label>
-            <p className="detail">{h.detail}</p>
-            {hazards[h.key] ? (
-              <dl>
-                {h.numbers.map((id) => byId.get(id)).filter((n): n is NumberEntry => !!n).filter((n) => scenario === "proposal" || !n.id.includes(".plan.")).map((n) => (
-                  <div key={n.id} title={n.text}>
-                    <dt>{n.id.includes(".plan.") ? "Proposal" : n.id.includes(".limits.") ? "Level" : "Today"}</dt>
-                    <dd>
-                      {formatValue(n)} <code>{n.call_id}</code>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-          </div>
-        ))}
-        <h2>Fly to</h2>
-        <div className="places">
-          {places.map((p, i) => (
-            <button key={p.name} type="button" disabled={!data.meta} onClick={() => data.meta && setGoal(placeGoal(data.meta, p, Date.now() + i))}>
-              {p.name}
-            </button>
+      <Card className="absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 gap-4 overflow-y-auto border-white/10 bg-background/70 px-4 py-4 backdrop-blur-md">
+        <section className="grid gap-2">
+          <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Worst cases</h2>
+          {HAZARDS.map((h) => (
+            <div key={h.key} className={cn("rounded-lg border border-transparent p-3 transition-colors", hazards[h.key] ? "border-white/10 bg-white/10" : "bg-white/5")}>
+              <div className="flex items-center justify-between gap-2">
+                <Label htmlFor={`hz-${h.key}`} className="font-semibold">{h.label}</Label>
+                <Switch id={`hz-${h.key}`} aria-label={h.label} checked={hazards[h.key]} onCheckedChange={(c) => setHazards((s) => ({ ...s, [h.key]: c }))} />
+              </div>
+              <p className="text-muted-foreground mt-1 text-xs">{h.detail}</p>
+              {hazards[h.key] ? (
+                <dl className="mt-2 grid gap-1 text-xs">
+                  {h.numbers
+                    .map((id) => byId.get(id))
+                    .filter((n): n is NumberEntry => !!n)
+                    .filter((n) => scenario === "proposal" || !n.id.includes(".plan."))
+                    .map((n) => (
+                      <div key={n.id} title={n.text} className="flex items-center justify-between gap-2">
+                        <dt className="text-muted-foreground">{n.id.includes(".plan.") ? "Proposal" : n.id.includes(".limits.") ? "Level" : "Today"}</dt>
+                        <dd className="flex items-center gap-1.5">
+                          {formatValue(n)}
+                          <Badge variant="secondary" className="font-mono text-[10px]">{n.call_id}</Badge>
+                        </dd>
+                      </div>
+                    ))}
+                </dl>
+              ) : null}
+            </div>
           ))}
-        </div>
-        <label className="toggle">
-          <input type="checkbox" checked={traffic} onChange={(e) => setTraffic(e.target.checked)} /> Cars and people
-        </label>
-      </aside>
+        </section>
+        <Separator />
+        <section className="grid gap-2">
+          <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Fly to</h2>
+          <div className="flex flex-wrap gap-1.5">
+            {places.map((p, i) => (
+              <Button key={p.name} variant="outline" size="sm" className="h-7 rounded-full" disabled={!data.meta} onClick={() => data.meta && setGoal(placeGoal(data.meta, p, Date.now() + i))}>
+                <MapPin /> {p.name}
+              </Button>
+            ))}
+          </div>
+        </section>
+        <Separator />
+        <section className="grid gap-3">
+          {data.ortho ? (
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="opt-photo">Aerial photo ground</Label>
+              <Switch id="opt-photo" aria-label="Aerial photo ground" checked={groundMode === "photo"} onCheckedChange={(c) => setGroundMode(c ? "photo" : "map")} />
+            </div>
+          ) : null}
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor="opt-traffic">Cars and people</Label>
+            <Switch id="opt-traffic" aria-label="Cars and people" checked={traffic} onCheckedChange={setTraffic} />
+          </div>
+        </section>
+      </Card>
 
       {!generated ? <GoogleCredits credits={credits} /> : null}
 
-      <footer className="twin-receipts">
-        Data: PangeAI toolkit exports, receipts {receipts.map((r) => <code key={r}>{r}</code>)}
+      <footer className="pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
+        <span>Data: PangeAI toolkit exports, receipts</span>
+        {receipts.map((r) => (
+          <Badge key={r} variant="secondary" className="bg-black/40 font-mono text-[10px]">{r}</Badge>
+        ))}
+        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
       </footer>
 
       {loading.length || error ? (
-        <div className="twin-loading" role="status">
-          {error ? <p role="alert">Could not load the city: {error}</p> : <p>Building {loading.join(", ")}…</p>}
-        </div>
+        <Card role="status" className="absolute right-4 bottom-10 flex-row items-center gap-2 border-white/10 bg-background/80 px-4 py-2.5 text-sm backdrop-blur-md">
+          {error ? (
+            <p role="alert" className="text-destructive">Could not load the city: {error}</p>
+          ) : (
+            <>
+              <Loader2 className="size-4 animate-spin" /> Building {loading.join(", ")}…
+            </>
+          )}
+        </Card>
       ) : null}
     </div>
   );

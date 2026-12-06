@@ -1,0 +1,137 @@
+// Mirrors backend/twin_api/projects_api.py and backend/twin_api/sources.py.
+// Examples: contracts/examples/project-*.json, receipt-list.json, layer-list.json, number-list.json.
+
+export type ProjectStatus =
+  | "new"
+  | "locating"
+  | "not_found"
+  | "located"
+  | "importing"
+  | "ready"
+  | "failed";
+
+export type JobState = "queued" | "running" | "succeeded" | "failed";
+
+export interface ProjectSummary {
+  id: string;
+  name: string;
+  boundary_ref: string | null;
+  status: ProjectStatus;
+  revision: number | null;
+}
+
+export interface ProjectList {
+  projects: ProjectSummary[];
+}
+
+export interface CityQuery {
+  name: string;
+  country?: string | null;
+  admin_level?: number | null;
+}
+
+export interface ProjectCreate {
+  name: string;
+  city: CityQuery;
+}
+
+export interface Job {
+  id: string;
+  project_id: string;
+  kind: "locate" | "import" | string;
+  state: JobState;
+  step: string | null;
+  steps_done: number;
+  steps_total: number;
+  message: string | null;
+  revision: number | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Place {
+  ref: string;
+  display_name: string;
+  country?: string | null;
+  admin_level?: number | null;
+  area_km2?: number | null;
+  bbox?: number[] | null;
+  call_id?: string | null;
+}
+
+export interface HazardCheck {
+  layer: string;
+  title: string;
+  modelled: boolean | null;
+  meets_threshold: boolean | null;
+  city_wide: boolean | null;
+  residents_in_zone: number | null;
+  zone_share: number | null;
+  reason: string | null;
+}
+
+export interface CityCheck {
+  call_id: string;
+  data_version: string | null;
+  residents: number | null;
+  population_passes: boolean | null;
+  population_minimum: number | null;
+  hazards_passing: number | null;
+  hazards_minimum: number | null;
+  hazards_pass: boolean | null;
+  hazards: HazardCheck[];
+}
+
+export interface ProjectDetail {
+  id: string;
+  name: string;
+  boundary_ref: string | null;
+  status: ProjectStatus;
+  revision: number | null;
+  query: CityQuery | null;
+  place: Place | null;
+  check: CityCheck | null;
+  message: string | null;
+  latest_job: Job | null;
+}
+
+export interface Receipt {
+  call_id: string;
+  tool: string;
+  args: Record<string, unknown>;
+  data_version: string | null;
+  summary: string | null;
+  ts_utc: string | null;
+}
+
+export interface ReceiptList {
+  receipts: Receipt[];
+}
+
+export interface LayerInfo {
+  key: string;
+  title: string;
+  receipt_ids: string[];
+  available: boolean;
+}
+
+export interface LayerList {
+  source: string;
+  layers: LayerInfo[];
+}
+
+export interface NumberEntry {
+  id: string;
+  value: number | string | null;
+  unit: string;
+  text: string;
+  verified: boolean;
+  call_id: string | null;
+  data_version?: string | null;
+  source: Record<string, unknown>;
+}
+
+export interface NumberList {
+  source: string;
+  numbers: NumberEntry[];
+}

@@ -1,0 +1,19 @@
+{
+  "revisions": [
+    {
+      "revision": 1,
+      "job_id": "3b42099921d341fabd88c6e1b45b8510",
+      "data_version": "2026-12-02b",
+      "receipt_ids": [
+        "1c93ea29099c3ea4",
+        "6b9539797ece4388",
+        "6d3ee25abd3381f0",
+        "9924905561477caa"
+      ],
+      "created_at": "2026-12-06T03:24:39.391204Z",
+      "layer_count": 12,
+      "number_count": 9,
+      "current": true
+    }
+  ]
+}

@@ -1,0 +1,4240 @@
+{
+ "name": "valencia_living_city_growth",
+ "generated_by": "python3 -I scripts/grow_network.py build ",
+ "data_version": "2026-12-02b",
+ "paper": {
+  "source": "Tero et al. 2010, Rules for biologically inspired adaptive network design, Science 327:439-442, doi:10.1126/science.1177894",
+  "copy_read": "https://pdodds.w3.uvm.edu/files/papers/others/2010/tero2010a.pdf",
+  "flux": "Q_ij = D_ij (p_i - p_j) / L_ij (eq. 1, p. 441)",
+  "driving": "each time step a random food source is the source with inflow I0 and a second one the sink with outflow I0; inflow equals outflow at every other node (p. 441)",
+  "adaptation": "dD_ij/dt = f(|Q_ij|) - D_ij, f(Q) = Q^gamma / (1 + Q^gamma) (p. 441)",
+  "values": {
+   "typical_run": {
+    "I0": 2.0,
+    "gamma": 1.8,
+    "where": "Fig. 4 and p. 441"
+   },
+   "range_fig3": {
+    "I0": [
+     0.2,
+     7.19
+    ],
+    "gamma": 1.8,
+    "where": "Fig. 3"
+   },
+   "closest_to_tokyo_rail": {
+    "I0": 0.2,
+    "gamma": 1.15,
+    "where": "p. 441, fig. S2B"
+   }
+  },
+  "measures": "TL_MST, MD_MST and FT as in Fig. 3; FT read as the share of single-link failures that leave all food sources connected (Fig. 3B puts the MST at 0; p. 440: 4 % of faults isolate a part of the rail network)",
+  "reported": {
+   "rail": {
+    "TL_MST": 1.8,
+    "MD_MST": 0.85,
+    "faults_isolating": 0.04
+   },
+   "physarum": {
+    "TL_MST": [
+     1.75,
+     0.3
+    ],
+    "faults_isolating_illuminated": [
+     0.14,
+     0.04
+    ]
+   },
+   "model_I0_2_gamma_1_8": {
+    "alpha": 0.7,
+    "MD_MST": 0.85
+   }
+  },
+  "not_read": "supporting online material (time step, starting values, mesh)"
+ },
+ "rules": [
+  "Domain: the stage 1 road graph (vehicle roads; zones read cell by cell from the 100 m and 50 m grids). Tubes are the safe road pieces and every candidate link of stage 1 (shortest paths through a zone or outside the boundary between road parts that hold districts, up to 15 per pair of parts). All other road pieces in counted zones are blocked, as the authors blocked sea and lakes with strong light (Fig. 2B).",
+  "Graph: junctions, district anchors and the ends of candidate links are nodes; chains of road pieces between them are tubes; dead ends without a district are left out because they carry no flow.",
+  "Food sources: the district anchors of stage 1; a district is drawn as source or sink with probability proportional to its residents, at least 1000 for every inhabited district (without the floor, tubes to districts with 1 to 30 residents die because they are almost never drawn).",
+  "Each time step draws 64 source and sink pairs and averages f over them; with 1 pair this is the paper's rule.",
+  "Light: a metre of tube inside a counted zone counts as 10 metres of L in the model, so the network crosses zones on short paths. The authors kept the plasmodium off lit areas (Fig. 2B); here the candidate links stay passable but cost more. Lengths in the measures are real metres.",
+  "Explicit Euler steps dt = 0.1, 500 steps, start D = 0.01 with random fluctuations of +-5 % (seed 1). Tubes below D = 1e-9 leave the pressure solve.",
+  "Pressure: grounded Laplacian solved by direct elimination in minimum degree order, pure Python.",
+  "Grown network: tubes whose mean D over the last 51 steps is at least 0.0001 of the largest mean D.",
+  "Cost reference: minimum spanning tree of the food sources over road distances in the domain, laid on the roads as the union of its shortest paths.",
+  "Fault tolerance: share of single-tube failures in the main part that leave all food sources connected (links), the same weighted by tube length (length), and the mean share of connected residents that stay connected after a single tube failure (residents)."
+ ],
+ "inputs": {
+  "roads": {
+   "file": "data/raw/b0896891eb575025_export-features-roads.geojson",
+   "call_id": "b0896891eb575025"
+  },
+  "grid_100m": {
+   "file": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+   "call_id": "6b9539797ece4388"
+  },
+  "grid_50m": {
+   "file": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+   "call_id": "b208de52e1b9ee72"
+  },
+  "waterways": {
+   "file": "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+   "call_id": "9800863458d2fb85"
+  },
+  "districts": {
+   "file": "plan/districts.geojson",
+   "git": null,
+   "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "f890881da240e2da",
+    "9924905561477caa",
+    "6d3ee25abd3381f0",
+    "a0b06b473997ecca",
+    "9b19979eb334a073",
+    "59b60275c55592e9"
+   ]
+  },
+  "stage1": {
+   "dir": "network",
+   "districts": {
+    "file": "plan/districts.geojson",
+    "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+    "name": "valencia_housing_v0_districts",
+    "features": 128
+   },
+   "length_km": 323.0,
+   "crossings": {
+    "old_riverbed": 6,
+    "river_channel": 3,
+    "river_shallow": 2,
+    "river_plain": 1,
+    "coast": 5,
+    "wildfire": 1
+   },
+   "trip_mean_today_m": 4310.6
+  }
+ },
+ "graph": {
+  "nodes": 6439,
+  "tubes": 10248,
+  "candidate_links": 169,
+  "food_nodes": 111,
+  "residents_on_food_nodes": 855825,
+  "districts_without_node": [
+   "D-00-00",
+   "D-12-00",
+   "D-13-00",
+   "D-10-01",
+   "D-10-02",
+   "D-11-02",
+   "D-10-03",
+   "D-07-04",
+   "D-08-04",
+   "D-07-05",
+   "D-08-05",
+   "D-00-12",
+   "D-02-13",
+   "D-01-14",
+   "D-02-14",
+   "D-11-22",
+   "D-13-25"
+  ],
+  "start_district": "D-06-10",
+  "exploration_frames": 12
+ },
+ "params": {
+  "I0": 2.0,
+  "gamma": 1.8,
+  "light": 10.0,
+  "dt": 0.1,
+  "steps": 500,
+  "pairs": 64,
+  "seed": 1,
+  "d0": 0.01,
+  "jitter": 0.05,
+  "floor_residents": 1000.0,
+  "solve_threshold": 1e-09,
+  "tail_share": 0.1,
+  "alive_rel": 0.0001
+ },
+ "measures": {
+  "grown": {
+   "tubes": 1448,
+   "length_km": 128.16,
+   "zone_km": 15.24,
+   "length_main_km": 128.16,
+   "parts": 1,
+   "residents_connected": 855825,
+   "residents_connected_share_of_model": 1.0,
+   "residents_connected_share_of_city": 0.995116,
+   "fault_tolerance_links": 0.7189,
+   "fault_tolerance_length": 0.6296,
+   "fault_tolerance_residents": 0.997639,
+   "cutting_tubes": 407,
+   "crossings": 15,
+   "regional_links": 2,
+   "crossings_by_kind": {
+    "coast": 3,
+    "old_riverbed": 5,
+    "river_channel": 3,
+    "river_shallow": 2,
+    "wildfire": 2
+   },
+   "crossing_list": [
+    {
+     "tubes": [
+      5099,
+      5411,
+      5412
+     ],
+     "candidate": "C021",
+     "kind": "old_riverbed",
+     "name": "Avinguda del General Avilés",
+     "zone_m": 588.4,
+     "outside_m": 0.0,
+     "length_m": 618.1,
+     "hazards": {
+      "flood_river": 588.4
+     },
+     "depth_max_m": 5.33,
+     "anchor": [
+      -0.403574,
+      39.482659
+     ],
+     "id": "G1",
+     "stage1": []
+    },
+    {
+     "tubes": [
+      3391,
+      3392,
+      3999,
+      5648
+     ],
+     "candidate": "C018",
+     "kind": "old_riverbed",
+     "name": "Avinguda del Mestre Rodrigo",
+     "zone_m": 365.8,
+     "outside_m": 0.0,
+     "length_m": 525.1,
+     "hazards": {
+      "flood_river": 365.8
+     },
+     "depth_max_m": 7.99,
+     "anchor": [
+      -0.396016,
+      39.475385
+     ],
+     "id": "G2",
+     "stage1": []
+    },
+    {
+     "tubes": [
+      6356,
+      6357,
+      9196,
+      9197,
+      10085
+     ],
+     "candidate": "C007",
+     "kind": "old_riverbed",
+     "name": "Pont del Regne de València",
+     "zone_m": 268.2,
+     "outside_m": 0.0,
+     "length_m": 310.3,
+     "hazards": {
+      "flood_river": 268.2
+     },
+     "depth_max_m": 6.42,
+     "anchor": [
+      -0.358701,
+      39.46168
+     ],
+     "id": "G3",
+     "stage1": [
+      "X4"
+     ]
+    },
+    {
+     "tubes": [
+      5898
+     ],
+     "candidate": "C005",
+     "kind": "old_riverbed",
+     "name": "Avinguda d'Antonio Ferrandis (Actor)",
+     "zone_m": 174.0,
+     "outside_m": 0.0,
+     "length_m": 271.8,
+     "hazards": {
+      "flood_river": 174.0
+     },
+     "depth_max_m": 2.16,
+     "anchor": [
+      -0.358428,
+      39.450664
+     ],
+     "id": "G4",
+     "stage1": [
+      "X5"
+     ]
+    },
+    {
+     "tubes": [
+      7542,
+      7543
+     ],
+     "candidate": "C028",
+     "kind": "old_riverbed",
+     "name": "Avinguda de l'Enginyer Manuel Soto",
+     "zone_m": 555.8,
+     "outside_m": 0.0,
+     "length_m": 569.9,
+     "hazards": {
+      "flood_river": 555.8
+     },
+     "depth_max_m": 1.63,
+     "anchor": [
+      -0.331851,
+      39.457712
+     ],
+     "id": "G5",
+     "stage1": [
+      "X6"
+     ]
+    },
+    {
+     "tubes": [
+      4026,
+      9611
+     ],
+     "candidate": "C024",
+     "kind": "river_channel",
+     "name": "Radial València - Torrent",
+     "zone_m": 420.9,
+     "outside_m": 0.0,
+     "length_m": 738.8,
+     "hazards": {
+      "flood_river": 420.9
+     },
+     "depth_max_m": 1.69,
+     "anchor": [
+      -0.409433,
+      39.452512
+     ],
+     "id": "G6",
+     "stage1": [
+      "X7"
+     ]
+    },
+    {
+     "tubes": [
+      8628
+     ],
+     "candidate": "C010",
+     "kind": "river_channel",
+     "name": "Camí Real de Madrid",
+     "zone_m": 302.8,
+     "outside_m": 0.0,
+     "length_m": 367.9,
+     "hazards": {
+      "flood_river": 302.8
+     },
+     "depth_max_m": 3.92,
+     "anchor": [
+      -0.389893,
+      39.43745
+     ],
+     "id": "G7",
+     "stage1": [
+      "X8"
+     ]
+    },
+    {
+     "tubes": [
+      2351,
+      2352,
+      2355,
+      9306,
+      10106
+     ],
+     "candidate": "C034",
+     "kind": "river_channel",
+     "name": "Camí del Molí de les Fonts",
+     "zone_m": 929.6,
+     "outside_m": 0.0,
+     "length_m": 1028.8,
+     "hazards": {
+      "flood_river": 929.6
+     },
+     "depth_max_m": 2.67,
+     "anchor": [
+      -0.366571,
+      39.43907
+     ],
+     "id": "G8",
+     "stage1": [
+      "X9"
+     ]
+    },
+    {
+     "tubes": [
+      10174
+     ],
+     "candidate": "C002",
+     "kind": "river_shallow",
+     "name": "Avinguda de les Corts Valencianes",
+     "zone_m": 112.0,
+     "outside_m": 0.0,
+     "length_m": 165.6,
+     "hazards": {
+      "flood_river": 112.0
+     },
+     "depth_max_m": 0.16,
+     "anchor": [
+      -0.402908,
+      39.494918
+     ],
+     "id": "G9",
+     "stage1": [
+      "X10"
+     ]
+    },
+    {
+     "tubes": [
+      9283,
+      9284
+     ],
+     "candidate": "C003",
+     "kind": "river_shallow",
+     "name": "Carrera de la Fonteta de Sant Lluís",
+     "zone_m": 167.0,
+     "outside_m": 0.0,
+     "length_m": 167.5,
+     "hazards": {
+      "flood_river": 167.0
+     },
+     "depth_max_m": 0.62,
+     "anchor": [
+      -0.36741,
+      39.446823
+     ],
+     "id": "G10",
+     "stage1": [
+      "X11"
+     ]
+    },
+    {
+     "tubes": [
+      106,
+      1481,
+      1483,
+      3583,
+      3584,
+      3833,
+      3834,
+      4818,
+      4819,
+      5327,
+      5328,
+      5329,
+      6049,
+      6050,
+      6051,
+      6593,
+      6799,
+      6974,
+      7285,
+      7286,
+      7287,
+      7288,
+      7289,
+      7967,
+      7970,
+      7971,
+      8195,
+      8575,
+      9042,
+      9576,
+      9600,
+      9601,
+      9603,
+      9623,
+      9624,
+      9840,
+      9841,
+      9898,
+      10156,
+      10227
+     ],
+     "candidate": "C168",
+     "kind": "coast",
+     "name": null,
+     "zone_m": 8784.4,
+     "outside_m": 0.0,
+     "length_m": 10185.7,
+     "hazards": {
+      "flood_coast": 7404.2,
+      "flood_river": 4138.0
+     },
+     "depth_max_m": 0.0,
+     "anchor": [
+      -0.306332,
+      39.450288
+     ],
+     "id": "G11",
+     "stage1": [
+      "X6",
+      "X12",
+      "X13",
+      "X14",
+      "X15",
+      "X16"
+     ]
+    },
+    {
+     "tubes": [
+      3876,
+      9629
+     ],
+     "candidate": "C025",
+     "kind": "coast",
+     "name": null,
+     "zone_m": 361.0,
+     "outside_m": 0.0,
+     "length_m": 604.0,
+     "hazards": {
+      "flood_coast": 361.0
+     },
+     "depth_max_m": 0.0,
+     "anchor": [
+      -0.302554,
+      39.442632
+     ],
+     "id": "G12",
+     "stage1": [
+      "X17"
+     ]
+    },
+    {
+     "tubes": [
+      9630
+     ],
+     "candidate": "C025",
+     "kind": "coast",
+     "name": null,
+     "zone_m": 38.4,
+     "outside_m": 0.0,
+     "length_m": 163.6,
+     "hazards": {
+      "flood_coast": 38.4
+     },
+     "depth_max_m": 0.0,
+     "anchor": [
+      -0.302554,
+      39.442632
+     ],
+     "id": "G13",
+     "stage1": [
+      "X16",
+      "X17"
+     ]
+    },
+    {
+     "tubes": [
+      3543,
+      3545
+     ],
+     "candidate": "C137",
+     "kind": "wildfire",
+     "name": null,
+     "zone_m": 313.0,
+     "outside_m": 0.0,
+     "length_m": 798.2,
+     "hazards": {
+      "flood_coast": 313.0
+     },
+     "depth_max_m": 0.0,
+     "anchor": [
+      -0.32921,
+      39.432397
+     ],
+     "id": "G14",
+     "stage1": []
+    },
+    {
+     "tubes": [
+      6527,
+      6528,
+      8046
+     ],
+     "candidate": "C054",
+     "kind": "wildfire",
+     "name": null,
+     "zone_m": 1861.8,
+     "outside_m": 0.0,
+     "length_m": 2063.2,
+     "hazards": {
+      "wildfire": 1861.8
+     },
+     "depth_max_m": 0.0,
+     "anchor": [
+      -0.328996,
+      39.432327
+     ],
+     "id": "G15",
+     "stage1": [
+      "X18"
+     ]
+    },
+    {
+     "tubes": [
+      7066
+     ],
+     "candidate": "C001",
+     "kind": "outside",
+     "name": null,
+     "zone_m": 0.0,
+     "outside_m": 80.4,
+     "length_m": 92.2,
+     "hazards": {},
+     "depth_max_m": 0.0,
+     "anchor": [
+      -0.405233,
+      39.49892
+     ],
+     "id": "G16",
+     "stage1": []
+    },
+    {
+     "tubes": [
+      5266
+     ],
+     "candidate": "C026",
+     "kind": "outside",
+     "name": "Camí Fondo de Borbotó a Massarrojos",
+     "zone_m": 0.0,
+     "outside_m": 746.5,
+     "length_m": 791.2,
+     "hazards": {},
+     "depth_max_m": 0.0,
+     "anchor": [
+      -0.398935,
+      39.533696
+     ],
+     "id": "G17",
+     "stage1": []
+    }
+   ],
+   "trip_mean_m_weighted": 5693.0,
+   "trip_mean_m": 8284.3,
+   "pairs": 6105,
+   "on_stage1_km": 113.08,
+   "on_stage1_share": 0.8824,
+   "cost_tl_mst": 1.239,
+   "transport_md_mst": 0.535,
+   "transport_md_mst_weighted": 0.499,
+   "benefit_cost_alpha": 0.58
+  },
+  "mst": {
+   "tubes": 1157,
+   "length_km": 103.44,
+   "zone_km": 13.18,
+   "length_main_km": 103.44,
+   "parts": 1,
+   "residents_connected": 855825,
+   "residents_connected_share_of_model": 1.0,
+   "residents_connected_share_of_city": 0.995116,
+   "fault_tolerance_links": 0.0,
+   "fault_tolerance_length": 0.0,
+   "fault_tolerance_residents": 0.896962,
+   "cutting_tubes": 1157,
+   "crossings": 15,
+   "regional_links": 1,
+   "crossings_by_kind": {
+    "coast": 4,
+    "old_riverbed": 6,
+    "river_channel": 3,
+    "river_shallow": 1,
+    "wildfire": 1
+   },
+   "trip_mean_m_weighted": 11415.6,
+   "trip_mean_m": 15493.0,
+   "pairs": 6105,
+   "cost_tl_mst": 1.0,
+   "transport_md_mst": 1.0,
+   "transport_md_mst_weighted": 1.0,
+   "benefit_cost_alpha": 0.0
+  },
+  "domain": {
+   "tubes": 10248,
+   "length_km": 854.86,
+   "zone_km": 98.02,
+   "length_main_km": 854.86,
+   "parts": 1,
+   "residents_connected": 855825,
+   "residents_connected_share_of_model": 1.0,
+   "residents_connected_share_of_city": 0.995116,
+   "fault_tolerance_links": 0.9948,
+   "fault_tolerance_length": 0.9832,
+   "fault_tolerance_residents": 0.999972,
+   "cutting_tubes": 53,
+   "crossings": 19,
+   "regional_links": 3,
+   "crossings_by_kind": {
+    "coast": 3,
+    "old_riverbed": 10,
+    "river_channel": 3,
+    "river_plain": 1,
+    "river_shallow": 2
+   },
+   "trip_mean_m_weighted": 4484.3,
+   "trip_mean_m": 6885.7,
+   "pairs": 6105,
+   "cost_tl_mst": 8.264,
+   "transport_md_mst": 0.444,
+   "transport_md_mst_weighted": 0.393,
+   "benefit_cost_alpha": 0.12
+  },
+  "stage1": {
+   "tubes": 4177,
+   "length_km": 323.05,
+   "zone_km": 12.86,
+   "length_main_km": 323.05,
+   "parts": 1,
+   "residents_connected": 855825,
+   "residents_connected_share_of_model": 1.0,
+   "residents_connected_share_of_city": 0.995116,
+   "fault_tolerance_links": 0.9392,
+   "fault_tolerance_length": 0.8796,
+   "fault_tolerance_residents": 0.999464,
+   "cutting_tubes": 254,
+   "crossings": 18,
+   "regional_links": 2,
+   "crossings_by_kind": {
+    "old_riverbed": 6,
+    "river_channel": 3,
+    "river_shallow": 2,
+    "river_plain": 1,
+    "coast": 5,
+    "wildfire": 1
+   },
+   "trip_mean_m_weighted": 4793.7,
+   "trip_mean_m": 7485.0,
+   "pairs": 6105,
+   "tubes_partly_on_stage1": 0,
+   "crossings_tube_groups": 18,
+   "crossings_by_kind_tube_groups": {
+    "coast": 5,
+    "old_riverbed": 7,
+    "river_channel": 3,
+    "river_shallow": 2,
+    "wildfire": 1
+   },
+   "cost_tl_mst": 3.123,
+   "transport_md_mst": 0.483,
+   "transport_md_mst_weighted": 0.42,
+   "benefit_cost_alpha": 0.301
+  }
+ },
+ "candidates": [
+  {
+   "id": "C001",
+   "kind": "outside",
+   "name": null,
+   "length_m": 92.2,
+   "zone_m": 0.0,
+   "outside_m": 80.4,
+   "depth_max_m": 0.0,
+   "ground_m": 0.0,
+   "flood_level_m": null,
+   "anchor": [
+    -0.405233,
+    39.49892
+   ],
+   "hazards": {}
+  },
+  {
+   "id": "C002",
+   "kind": "river_shallow",
+   "name": "Avinguda de les Corts Valencianes",
+   "length_m": 165.6,
+   "zone_m": 112.0,
+   "outside_m": 0.0,
+   "depth_max_m": 0.16,
+   "ground_m": 27.3,
+   "flood_level_m": 27.4,
+   "anchor": [
+    -0.402908,
+    39.494918
+   ],
+   "hazards": {
+    "flood_river": 112.0
+   }
+  },
+  {
+   "id": "C003",
+   "kind": "river_shallow",
+   "name": "Carrera de la Fonteta de Sant Lluís",
+   "length_m": 167.6,
+   "zone_m": 167.0,
+   "outside_m": 0.0,
+   "depth_max_m": 0.62,
+   "ground_m": 6.4,
+   "flood_level_m": 7.0,
+   "anchor": [
+    -0.36741,
+    39.446823
+   ],
+   "hazards": {
+    "flood_river": 167.0
+   }
+  },
+  {
+   "id": "C004",
+   "kind": "outside",
+   "name": "Ronda Nord",
+   "length_m": 189.5,
+   "zone_m": 0.0,
+   "outside_m": 94.0,
+   "depth_max_m": 0.0,
+   "ground_m": 0.0,
+   "flood_level_m": null,
+   "anchor": [
+    -0.39788,
+    39.500697
+   ],
+   "hazards": {}
+  },
+  {
+   "id": "C005",
+   "kind": "old_riverbed",
+   "name": "Avinguda d'Antonio Ferrandis (Actor)",
+   "length_m": 271.8,
+   "zone_m": 174.0,
+   "outside_m": 0.0,
+   "depth_max_m": 2.16,
+   "ground_m": 5.6,
+   "flood_level_m": 7.8,
+   "anchor": [
+    -0.358428,
+    39.450664
+   ],
+   "hazards": {
+    "flood_river": 174.0
+   }
+  },
+  {
+   "id": "C006",
+   "kind": "river_channel",
+   "name": "Avinguda del Sud",
+   "length_m": 305.9,
+   "zone_m": 266.5,
+   "outside_m": 0.0,
+   "depth_max_m": 5.09,
+   "ground_m": 11.9,
+   "flood_level_m": 17.0,
+   "anchor": [
+    -0.39627,
+    39.438904
+   ],
+   "hazards": {
+    "flood_river": 266.5
+   }
+  },
+  {
+   "id": "C007",
+   "kind": "old_riverbed",
+   "name": "Pont del Regne de València",
+   "length_m": 310.3,
+   "zone_m": 268.3,
+   "outside_m": 0.0,
+   "depth_max_m": 6.42,
+   "ground_m": 6.5,
+   "flood_level_m": 12.9,
+   "anchor": [
+    -0.358701,
+    39.46168
+   ],
+   "hazards": {
+    "flood_river": 268.3
+   }
+  },
+  {
+   "id": "C008",
+   "kind": "old_riverbed",
+   "name": "Carrer d'Alboraia",
+   "length_m": 345.0,
+   "zone_m": 295.7,
+   "outside_m": 0.0,
+   "depth_max_m": 6.57,
+   "ground_m": 13.6,
+   "flood_level_m": 20.2,
+   "anchor": [
+    -0.372211,
+    39.479613
+   ],
+   "hazards": {
+    "flood_river": 295.7
+   }
+  },
+  {
+   "id": "C009",
+   "kind": "old_riverbed",
+   "name": "Pont d'Aragó",
+   "length_m": 350.3,
+   "zone_m": 346.7,
+   "outside_m": 0.0,
+   "depth_max_m": 6.94,
+   "ground_m": 9.4,
+   "flood_level_m": 16.4,
+   "anchor": [
+    -0.362174,
+    39.468836
+   ],
+   "hazards": {
+    "flood_river": 346.7
+   }
+  },
+  {
+   "id": "C010",
+   "kind": "river_channel",
+   "name": "Camí Real de Madrid",
+   "length_m": 367.9,
+   "zone_m": 302.8,
+   "outside_m": 0.0,
+   "depth_max_m": 3.92,
+   "ground_m": 9.6,
+   "flood_level_m": 13.5,
+   "anchor": [
+    -0.389893,
+    39.43745
+   ],
+   "hazards": {
+    "flood_river": 302.8
+   }
+  },
+  {
+   "id": "C011",
+   "kind": "old_riverbed",
+   "name": null,
+   "length_m": 379.4,
+   "zone_m": 275.7,
+   "outside_m": 0.0,
+   "depth_max_m": 2.58,
+   "ground_m": 7.8,
+   "flood_level_m": 10.4,
+   "anchor": [
+    -0.373025,
+    39.442076
+   ],
+   "hazards": {
+    "flood_river": 275.7
+   }
+  },
+  {
+   "id": "C012",
+   "kind": "old_riverbed",
+   "name": "Avinguda d'Antonio Ferrandis (Actor)",
+   "length_m": 398.3,
+   "zone_m": 277.5,
+   "outside_m": 0.0,
+   "depth_max_m": 1.65,
+   "ground_m": 5.2,
+   "flood_level_m": 6.9,
+   "anchor": [
+    -0.366819,
+    39.446836
+   ],
+   "hazards": {
+    "flood_river": 277.5
+   }
+  },
+  {
+   "id": "C013",
+   "kind": "old_riverbed",
+   "name": "Pont de l'Exposició",
+   "length_m": 422.5,
+   "zone_m": 369.0,
+   "outside_m": 0.0,
+   "depth_max_m": 3.87,
+   "ground_m": 9.4,
+   "flood_level_m": 13.2,
+   "anchor": [
+    -0.3651,
+    39.473528
+   ],
+   "hazards": {
+    "flood_river": 369.0
+   }
+  },
+  {
+   "id": "C014",
+   "kind": "old_riverbed",
+   "name": "Avinguda de Pius XII",
+   "length_m": 460.3,
+   "zone_m": 454.3,
+   "outside_m": 0.0,
+   "depth_max_m": 6.19,
+   "ground_m": 15.0,
+   "flood_level_m": 21.2,
+   "anchor": [
+    -0.390841,
+    39.478608
+   ],
+   "hazards": {
+    "flood_river": 454.3
+   }
+  },
+  {
+   "id": "C015",
+   "kind": "old_riverbed",
+   "name": "Pont de les Arts",
+   "length_m": 485.9,
+   "zone_m": 455.0,
+   "outside_m": 0.0,
+   "depth_max_m": 2.96,
+   "ground_m": 19.0,
+   "flood_level_m": 22.0,
+   "anchor": [
+    -0.38403,
+    39.482002
+   ],
+   "hazards": {
+    "flood_river": 455.0
+   }
+  },
+  {
+   "id": "C016",
+   "kind": "old_riverbed",
+   "name": "Avinguda d'Antonio Ferrandis (Actor)",
+   "length_m": 490.6,
+   "zone_m": 369.5,
+   "outside_m": 0.0,
+   "depth_max_m": 1.65,
+   "ground_m": 5.3,
+   "flood_level_m": 7.0,
+   "anchor": [
+    -0.365926,
+    39.447212
+   ],
+   "hazards": {
+    "flood_river": 369.5
+   }
+  },
+  {
+   "id": "C017",
+   "kind": "outside",
+   "name": "Camino de Mahuella dels Sorells",
+   "length_m": 504.8,
+   "zone_m": 0.0,
+   "outside_m": 442.8,
+   "depth_max_m": 0.0,
+   "ground_m": 16.3,
+   "flood_level_m": null,
+   "anchor": [
+    -0.340629,
+    39.546085
+   ],
+   "hazards": {}
+  },
+  {
+   "id": "C018",
+   "kind": "old_riverbed",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 525.1,
+   "zone_m": 365.8,
+   "outside_m": 0.0,
+   "depth_max_m": 7.99,
+   "ground_m": 16.6,
+   "flood_level_m": 24.5,
+   "anchor": [
+    -0.396016,
+    39.475385
+   ],
+   "hazards": {
+    "flood_river": 365.8
+   }
+  },
+  {
+   "id": "C019",
+   "kind": "river_shallow",
+   "name": "Carrer de Mossén Palanca",
+   "length_m": 561.5,
+   "zone_m": 344.2,
+   "outside_m": 0.0,
+   "depth_max_m": 0.97,
+   "ground_m": 2.0,
+   "flood_level_m": 3.0,
+   "anchor": [
+    -0.36016,
+    39.444146
+   ],
+   "hazards": {
+    "flood_river": 344.2
+   }
+  },
+  {
+   "id": "C020",
+   "kind": "old_riverbed",
+   "name": "Pont del Real",
+   "length_m": 602.2,
+   "zone_m": 592.8,
+   "outside_m": 0.0,
+   "depth_max_m": 7.43,
+   "ground_m": 12.0,
+   "flood_level_m": 19.4,
+   "anchor": [
+    -0.367916,
+    39.477121
+   ],
+   "hazards": {
+    "flood_river": 592.8
+   }
+  },
+  {
+   "id": "C021",
+   "kind": "old_riverbed",
+   "name": "Avinguda del General Avilés",
+   "length_m": 618.1,
+   "zone_m": 588.4,
+   "outside_m": 0.0,
+   "depth_max_m": 5.33,
+   "ground_m": 26.5,
+   "flood_level_m": 31.8,
+   "anchor": [
+    -0.403574,
+    39.482659
+   ],
+   "hazards": {
+    "flood_river": 588.4
+   }
+  },
+  {
+   "id": "C022",
+   "kind": "old_riverbed",
+   "name": "Pont de Montolivet",
+   "length_m": 643.2,
+   "zone_m": 502.1,
+   "outside_m": 0.0,
+   "depth_max_m": 3.85,
+   "ground_m": 8.0,
+   "flood_level_m": 11.8,
+   "anchor": [
+    -0.354452,
+    39.458041
+   ],
+   "hazards": {
+    "flood_coast": 73.5,
+    "flood_river": 484.3
+   }
+  },
+  {
+   "id": "C023",
+   "kind": "old_riverbed",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 721.4,
+   "zone_m": 599.8,
+   "outside_m": 0.0,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408323,
+    39.492609
+   ],
+   "hazards": {
+    "flood_river": 599.8
+   }
+  },
+  {
+   "id": "C024",
+   "kind": "river_channel",
+   "name": "Radial València - Torrent",
+   "length_m": 738.8,
+   "zone_m": 421.0,
+   "outside_m": 0.0,
+   "depth_max_m": 1.69,
+   "ground_m": 19.7,
+   "flood_level_m": 21.4,
+   "anchor": [
+    -0.409433,
+    39.452512
+   ],
+   "hazards": {
+    "flood_river": 421.0
+   }
+  },
+  {
+   "id": "C025",
+   "kind": "coast",
+   "name": null,
+   "length_m": 767.6,
+   "zone_m": 399.4,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 3.1,
+   "flood_level_m": null,
+   "anchor": [
+    -0.302554,
+    39.442632
+   ],
+   "hazards": {
+    "flood_coast": 399.4
+   }
+  },
+  {
+   "id": "C026",
+   "kind": "outside",
+   "name": "Camí Fondo de Borbotó a Massarrojos",
+   "length_m": 791.2,
+   "zone_m": 0.0,
+   "outside_m": 746.5,
+   "depth_max_m": 0.0,
+   "ground_m": 24.9,
+   "flood_level_m": null,
+   "anchor": [
+    -0.398935,
+    39.533696
+   ],
+   "hazards": {}
+  },
+  {
+   "id": "C027",
+   "kind": "old_riverbed",
+   "name": "Avinguda de Pio Baroja",
+   "length_m": 915.2,
+   "zone_m": 808.8,
+   "outside_m": 0.0,
+   "depth_max_m": 4.8,
+   "ground_m": 27.7,
+   "flood_level_m": 32.5,
+   "anchor": [
+    -0.4041,
+    39.487406
+   ],
+   "hazards": {
+    "flood_river": 808.8
+   }
+  },
+  {
+   "id": "C028",
+   "kind": "old_riverbed",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 935.1,
+   "zone_m": 758.1,
+   "outside_m": 0.0,
+   "depth_max_m": 1.63,
+   "ground_m": 2.8,
+   "flood_level_m": 4.4,
+   "anchor": [
+    -0.331851,
+    39.457712
+   ],
+   "hazards": {
+    "flood_coast": 142.0,
+    "flood_river": 697.0
+   }
+  },
+  {
+   "id": "C029",
+   "kind": "old_riverbed",
+   "name": "Pont de l'Assut de l'Or",
+   "length_m": 942.9,
+   "zone_m": 844.3,
+   "outside_m": 0.0,
+   "depth_max_m": 3.01,
+   "ground_m": 6.6,
+   "flood_level_m": 9.6,
+   "anchor": [
+    -0.350579,
+    39.454313
+   ],
+   "hazards": {
+    "flood_river": 844.3
+   }
+  },
+  {
+   "id": "C030",
+   "kind": "old_riverbed",
+   "name": "Avinguda de Pio Baroja",
+   "length_m": 951.3,
+   "zone_m": 791.8,
+   "outside_m": 0.0,
+   "depth_max_m": 6.75,
+   "ground_m": 23.8,
+   "flood_level_m": 30.5,
+   "anchor": [
+    -0.406303,
+    39.475342
+   ],
+   "hazards": {
+    "flood_river": 791.8
+   }
+  },
+  {
+   "id": "C031",
+   "kind": "old_riverbed",
+   "name": "Carrer del Camp de Túria",
+   "length_m": 992.1,
+   "zone_m": 887.3,
+   "outside_m": 0.0,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408323,
+    39.492609
+   ],
+   "hazards": {
+    "flood_river": 887.3
+   }
+  },
+  {
+   "id": "C032",
+   "kind": "old_riverbed",
+   "name": "Avinguda d'Antonio Ferrandis (Actor)",
+   "length_m": 996.1,
+   "zone_m": 858.3,
+   "outside_m": 0.0,
+   "depth_max_m": 3.56,
+   "ground_m": 3.8,
+   "flood_level_m": 7.4,
+   "anchor": [
+    -0.355223,
+    39.451735
+   ],
+   "hazards": {
+    "flood_river": 858.3
+   }
+  },
+  {
+   "id": "C033",
+   "kind": "coast",
+   "name": null,
+   "length_m": 1000.6,
+   "zone_m": 810.4,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 1.0,
+   "flood_level_m": null,
+   "anchor": [
+    -0.315462,
+    39.455658
+   ],
+   "hazards": {
+    "flood_coast": 810.4
+   }
+  },
+  {
+   "id": "C034",
+   "kind": "river_channel",
+   "name": "Camí del Molí de les Fonts",
+   "length_m": 1028.8,
+   "zone_m": 929.5,
+   "outside_m": 0.0,
+   "depth_max_m": 2.67,
+   "ground_m": 4.5,
+   "flood_level_m": 7.2,
+   "anchor": [
+    -0.366571,
+    39.43907
+   ],
+   "hazards": {
+    "flood_river": 929.5
+   }
+  },
+  {
+   "id": "C035",
+   "kind": "old_riverbed",
+   "name": "Carrer de la Vall de la Ballestera",
+   "length_m": 1110.0,
+   "zone_m": 570.6,
+   "outside_m": 0.0,
+   "depth_max_m": 5.33,
+   "ground_m": 24.9,
+   "flood_level_m": 30.2,
+   "anchor": [
+    -0.404687,
+    39.479576
+   ],
+   "hazards": {
+    "flood_river": 570.6
+   }
+  },
+  {
+   "id": "C036",
+   "kind": "river_channel",
+   "name": "Camí de l'Alqueria de Xirivelleta",
+   "length_m": 1137.4,
+   "zone_m": 818.9,
+   "outside_m": 0.0,
+   "depth_max_m": 3.48,
+   "ground_m": 17.2,
+   "flood_level_m": 20.7,
+   "anchor": [
+    -0.407938,
+    39.447127
+   ],
+   "hazards": {
+    "flood_river": 818.9
+   }
+  },
+  {
+   "id": "C037",
+   "kind": "old_riverbed",
+   "name": "Bulevard Perifèric Sud",
+   "length_m": 1174.1,
+   "zone_m": 983.2,
+   "outside_m": 0.0,
+   "depth_max_m": 2.58,
+   "ground_m": 6.9,
+   "flood_level_m": 9.5,
+   "anchor": [
+    -0.371957,
+    39.444794
+   ],
+   "hazards": {
+    "flood_river": 983.2
+   }
+  },
+  {
+   "id": "C038",
+   "kind": "old_riverbed",
+   "name": "Avinguda de Manuel de Falla",
+   "length_m": 1302.5,
+   "zone_m": 978.5,
+   "outside_m": 0.0,
+   "depth_max_m": 5.74,
+   "ground_m": 21.7,
+   "flood_level_m": 27.4,
+   "anchor": [
+    -0.403294,
+    39.475107
+   ],
+   "hazards": {
+    "flood_river": 978.5
+   }
+  },
+  {
+   "id": "C039",
+   "kind": "river_plain",
+   "name": "Avinguda d'Antonio Ferrandis (Actor)",
+   "length_m": 1428.3,
+   "zone_m": 1283.8,
+   "outside_m": 0.0,
+   "depth_max_m": 3.56,
+   "ground_m": 3.8,
+   "flood_level_m": 7.4,
+   "anchor": [
+    -0.355223,
+    39.451735
+   ],
+   "hazards": {
+    "flood_river": 1283.8
+   }
+  },
+  {
+   "id": "C040",
+   "kind": "river_plain",
+   "name": "Avinguda de Pio Baroja",
+   "length_m": 1439.8,
+   "zone_m": 1314.3,
+   "outside_m": 0.0,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.404338,
+    39.488185
+   ],
+   "hazards": {
+    "flood_river": 1314.3
+   }
+  },
+  {
+   "id": "C041",
+   "kind": "coast",
+   "name": null,
+   "length_m": 1486.7,
+   "zone_m": 1012.3,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 3.7,
+   "flood_level_m": null,
+   "anchor": [
+    -0.303618,
+    39.449426
+   ],
+   "hazards": {
+    "flood_coast": 1012.3
+   }
+  },
+  {
+   "id": "C042",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 1516.8,
+   "zone_m": 1275.7,
+   "outside_m": 0.0,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408323,
+    39.492609
+   ],
+   "hazards": {
+    "flood_river": 1275.7
+   }
+  },
+  {
+   "id": "C043",
+   "kind": "old_riverbed",
+   "name": "Carrer de la Vall de la Ballestera",
+   "length_m": 1522.9,
+   "zone_m": 928.7,
+   "outside_m": 0.0,
+   "depth_max_m": 7.99,
+   "ground_m": 16.6,
+   "flood_level_m": 24.5,
+   "anchor": [
+    -0.396016,
+    39.475385
+   ],
+   "hazards": {
+    "flood_river": 928.7
+   }
+  },
+  {
+   "id": "C044",
+   "kind": "river_plain",
+   "name": "Carrer de la Reina Violant",
+   "length_m": 1527.9,
+   "zone_m": 1470.5,
+   "outside_m": 0.0,
+   "depth_max_m": 4.8,
+   "ground_m": 25.4,
+   "flood_level_m": 30.2,
+   "anchor": [
+    -0.403897,
+    39.491333
+   ],
+   "hazards": {
+    "flood_river": 1470.5
+   }
+  },
+  {
+   "id": "C045",
+   "kind": "river_plain",
+   "name": "Carrer del Pare Barranco",
+   "length_m": 1597.8,
+   "zone_m": 1243.5,
+   "outside_m": 0.0,
+   "depth_max_m": 4.8,
+   "ground_m": 23.7,
+   "flood_level_m": 28.5,
+   "anchor": [
+    -0.40806,
+    39.488324
+   ],
+   "hazards": {
+    "flood_river": 1243.5
+   }
+  },
+  {
+   "id": "C046",
+   "kind": "coast",
+   "name": null,
+   "length_m": 1605.5,
+   "zone_m": 1280.2,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 0.8,
+   "flood_level_m": null,
+   "anchor": [
+    -0.309415,
+    39.450779
+   ],
+   "hazards": {
+    "flood_coast": 1280.2
+   }
+  },
+  {
+   "id": "C047",
+   "kind": "river_channel",
+   "name": "Pista de Silla",
+   "length_m": 1692.1,
+   "zone_m": 1153.1,
+   "outside_m": 0.0,
+   "depth_max_m": 3.46,
+   "ground_m": 4.9,
+   "flood_level_m": 8.3,
+   "anchor": [
+    -0.370334,
+    39.435816
+   ],
+   "hazards": {
+    "flood_river": 1153.1,
+    "wildfire": 281.2
+   }
+  },
+  {
+   "id": "C048",
+   "kind": "coast",
+   "name": null,
+   "length_m": 1726.7,
+   "zone_m": 1439.7,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 0.8,
+   "flood_level_m": null,
+   "anchor": [
+    -0.309415,
+    39.450779
+   ],
+   "hazards": {
+    "flood_coast": 1439.7
+   }
+  },
+  {
+   "id": "C049",
+   "kind": "river_channel",
+   "name": "Pista de Silla",
+   "length_m": 1735.5,
+   "zone_m": 1106.4,
+   "outside_m": 0.0,
+   "depth_max_m": 2.56,
+   "ground_m": 6.3,
+   "flood_level_m": 8.9,
+   "anchor": [
+    -0.369849,
+    39.439147
+   ],
+   "hazards": {
+    "flood_river": 1106.4
+   }
+  },
+  {
+   "id": "C050",
+   "kind": "coast",
+   "name": null,
+   "length_m": 1832.0,
+   "zone_m": 1429.8,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 4.0,
+   "flood_level_m": null,
+   "anchor": [
+    -0.303715,
+    39.449457
+   ],
+   "hazards": {
+    "flood_coast": 1429.8
+   }
+  },
+  {
+   "id": "C051",
+   "kind": "river_channel",
+   "name": "Circumval·lació de València",
+   "length_m": 1864.6,
+   "zone_m": 1626.3,
+   "outside_m": 0.0,
+   "depth_max_m": 3.48,
+   "ground_m": 13.9,
+   "flood_level_m": 17.4,
+   "anchor": [
+    -0.407385,
+    39.446821
+   ],
+   "hazards": {
+    "flood_river": 1626.3
+   }
+  },
+  {
+   "id": "C052",
+   "kind": "river_plain",
+   "name": "Carrer del Pare Barranco",
+   "length_m": 2010.8,
+   "zone_m": 1481.8,
+   "outside_m": 0.0,
+   "depth_max_m": 4.8,
+   "ground_m": 25.4,
+   "flood_level_m": 30.2,
+   "anchor": [
+    -0.407394,
+    39.493523
+   ],
+   "hazards": {
+    "flood_river": 1481.8
+   }
+  },
+  {
+   "id": "C053",
+   "kind": "old_riverbed",
+   "name": "Ronda Nord",
+   "length_m": 2048.5,
+   "zone_m": 594.5,
+   "outside_m": 50.0,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408323,
+    39.492609
+   ],
+   "hazards": {
+    "flood_river": 594.5
+   }
+  },
+  {
+   "id": "C054",
+   "kind": "wildfire",
+   "name": null,
+   "length_m": 2063.2,
+   "zone_m": 1861.8,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 3.0,
+   "flood_level_m": null,
+   "anchor": [
+    -0.328996,
+    39.432327
+   ],
+   "hazards": {
+    "wildfire": 1861.8
+   }
+  },
+  {
+   "id": "C055",
+   "kind": "coast",
+   "name": "Pont de les Drassanes",
+   "length_m": 2184.4,
+   "zone_m": 2087.4,
+   "outside_m": 0.0,
+   "depth_max_m": 1.18,
+   "ground_m": 1.4,
+   "flood_level_m": 2.6,
+   "anchor": [
+    -0.326917,
+    39.447426
+   ],
+   "hazards": {
+    "flood_coast": 1783.2,
+    "flood_river": 1518.3
+   }
+  },
+  {
+   "id": "C056",
+   "kind": "river_plain",
+   "name": "Pont de les Drassanes",
+   "length_m": 2200.6,
+   "zone_m": 2152.7,
+   "outside_m": 0.0,
+   "depth_max_m": 2.64,
+   "ground_m": 0.9,
+   "flood_level_m": 3.5,
+   "anchor": [
+    -0.328659,
+    39.452177
+   ],
+   "hazards": {
+    "flood_coast": 1757.0,
+    "flood_river": 1762.6
+   }
+  },
+  {
+   "id": "C057",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 2277.6,
+   "zone_m": 1989.4,
+   "outside_m": 0.0,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408323,
+    39.492609
+   ],
+   "hazards": {
+    "flood_river": 1989.4
+   }
+  },
+  {
+   "id": "C058",
+   "kind": "river_plain",
+   "name": "Carretera dels Rocs",
+   "length_m": 2291.3,
+   "zone_m": 2145.9,
+   "outside_m": 0.0,
+   "depth_max_m": 3.35,
+   "ground_m": 1.5,
+   "flood_level_m": 4.9,
+   "anchor": [
+    -0.348033,
+    39.448005
+   ],
+   "hazards": {
+    "flood_river": 2145.9
+   }
+  },
+  {
+   "id": "C059",
+   "kind": "river_plain",
+   "name": "Carrer d'Eduardo Primo Yúfera",
+   "length_m": 2309.6,
+   "zone_m": 2244.7,
+   "outside_m": 0.0,
+   "depth_max_m": 2.77,
+   "ground_m": 5.0,
+   "flood_level_m": 7.8,
+   "anchor": [
+    -0.347978,
+    39.452246
+   ],
+   "hazards": {
+    "flood_coast": 78.0,
+    "flood_river": 2244.7
+   }
+  },
+  {
+   "id": "C060",
+   "kind": "river_channel",
+   "name": "Pista de Silla",
+   "length_m": 2324.1,
+   "zone_m": 1953.5,
+   "outside_m": 0.0,
+   "depth_max_m": 3.46,
+   "ground_m": 4.9,
+   "flood_level_m": 8.3,
+   "anchor": [
+    -0.370334,
+    39.435816
+   ],
+   "hazards": {
+    "flood_river": 1953.5,
+    "wildfire": 281.2
+   }
+  },
+  {
+   "id": "C061",
+   "kind": "river_plain",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 2334.2,
+   "zone_m": 1839.5,
+   "outside_m": 0.0,
+   "depth_max_m": 2.33,
+   "ground_m": 3.8,
+   "flood_level_m": 6.1,
+   "anchor": [
+    -0.331448,
+    39.461168
+   ],
+   "hazards": {
+    "flood_coast": 142.0,
+    "flood_river": 1778.5
+   }
+  },
+  {
+   "id": "C062",
+   "kind": "river_channel",
+   "name": "Carrer dels Forners de Castellar",
+   "length_m": 2344.9,
+   "zone_m": 1860.8,
+   "outside_m": 0.0,
+   "depth_max_m": 2.67,
+   "ground_m": 4.5,
+   "flood_level_m": 7.2,
+   "anchor": [
+    -0.366571,
+    39.43907
+   ],
+   "hazards": {
+    "flood_river": 1860.8
+   }
+  },
+  {
+   "id": "C063",
+   "kind": "old_riverbed",
+   "name": "Ronda Nord",
+   "length_m": 2345.7,
+   "zone_m": 594.5,
+   "outside_m": 233.9,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408323,
+    39.492609
+   ],
+   "hazards": {
+    "flood_river": 594.5
+   }
+  },
+  {
+   "id": "C064",
+   "kind": "river_plain",
+   "name": "Avinguda de Tirso de Molina",
+   "length_m": 2434.5,
+   "zone_m": 1767.4,
+   "outside_m": 0.0,
+   "depth_max_m": 8.46,
+   "ground_m": 15.8,
+   "flood_level_m": 24.3,
+   "anchor": [
+    -0.387143,
+    39.480362
+   ],
+   "hazards": {
+    "flood_river": 1767.4
+   }
+  },
+  {
+   "id": "C065",
+   "kind": "river_plain",
+   "name": "Carrer d'Eduardo Primo Yúfera",
+   "length_m": 2484.8,
+   "zone_m": 2464.5,
+   "outside_m": 0.0,
+   "depth_max_m": 3.01,
+   "ground_m": 6.6,
+   "flood_level_m": 9.6,
+   "anchor": [
+    -0.350459,
+    39.454083
+   ],
+   "hazards": {
+    "flood_coast": 78.0,
+    "flood_river": 2464.5
+   }
+  },
+  {
+   "id": "C066",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 2626.8,
+   "zone_m": 2399.3,
+   "outside_m": 0.0,
+   "depth_max_m": 7.99,
+   "ground_m": 16.6,
+   "flood_level_m": 24.5,
+   "anchor": [
+    -0.395856,
+    39.47516
+   ],
+   "hazards": {
+    "flood_river": 2399.3
+   }
+  },
+  {
+   "id": "C067",
+   "kind": "coast",
+   "name": "Pont de les Drassanes",
+   "length_m": 2658.1,
+   "zone_m": 2379.1,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 1.6,
+   "flood_level_m": null,
+   "anchor": [
+    -0.326069,
+    39.456905
+   ],
+   "hazards": {
+    "flood_coast": 1884.5,
+    "flood_river": 1700.5
+   }
+  },
+  {
+   "id": "C068",
+   "kind": "river_plain",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 2670.4,
+   "zone_m": 2508.1,
+   "outside_m": 0.0,
+   "depth_max_m": 2.64,
+   "ground_m": 1.5,
+   "flood_level_m": 4.2,
+   "anchor": [
+    -0.328793,
+    39.45219
+   ],
+   "hazards": {
+    "flood_coast": 1517.7,
+    "flood_river": 2023.2
+   }
+  },
+  {
+   "id": "C069",
+   "kind": "river_plain",
+   "name": "Carretera dels Rocs",
+   "length_m": 2673.5,
+   "zone_m": 2521.4,
+   "outside_m": 0.0,
+   "depth_max_m": 3.35,
+   "ground_m": 1.5,
+   "flood_level_m": 4.9,
+   "anchor": [
+    -0.348033,
+    39.448005
+   ],
+   "hazards": {
+    "flood_river": 2521.4
+   }
+  },
+  {
+   "id": "C070",
+   "kind": "river_plain",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 2686.5,
+   "zone_m": 2573.4,
+   "outside_m": 0.0,
+   "depth_max_m": 2.64,
+   "ground_m": 1.5,
+   "flood_level_m": 4.2,
+   "anchor": [
+    -0.328793,
+    39.45219
+   ],
+   "hazards": {
+    "flood_coast": 1491.5,
+    "flood_river": 2267.6
+   }
+  },
+  {
+   "id": "C071",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 2703.8,
+   "zone_m": 2360.6,
+   "outside_m": 0.0,
+   "depth_max_m": 7.99,
+   "ground_m": 16.6,
+   "flood_level_m": 24.5,
+   "anchor": [
+    -0.396016,
+    39.475385
+   ],
+   "hazards": {
+    "flood_river": 2360.6
+   }
+  },
+  {
+   "id": "C072",
+   "kind": "river_plain",
+   "name": "Avinguda de Menéndez Pidal",
+   "length_m": 2751.0,
+   "zone_m": 2138.3,
+   "outside_m": 0.0,
+   "depth_max_m": 8.46,
+   "ground_m": 15.8,
+   "flood_level_m": 24.3,
+   "anchor": [
+    -0.386959,
+    39.480366
+   ],
+   "hazards": {
+    "flood_river": 2138.3
+   }
+  },
+  {
+   "id": "C073",
+   "kind": "coast",
+   "name": null,
+   "length_m": 2778.9,
+   "zone_m": 2106.3,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 0.9,
+   "flood_level_m": null,
+   "anchor": [
+    -0.306332,
+    39.450288
+   ],
+   "hazards": {
+    "flood_coast": 2106.3
+   }
+  },
+  {
+   "id": "C074",
+   "kind": "river_plain",
+   "name": "Carrer d'Eduardo Primo Yúfera",
+   "length_m": 2821.0,
+   "zone_m": 2690.1,
+   "outside_m": 0.0,
+   "depth_max_m": 3.56,
+   "ground_m": 3.8,
+   "flood_level_m": 7.4,
+   "anchor": [
+    -0.355223,
+    39.451735
+   ],
+   "hazards": {
+    "flood_coast": 78.0,
+    "flood_river": 2690.1
+   }
+  },
+  {
+   "id": "C075",
+   "kind": "river_plain",
+   "name": "Ronda Nord",
+   "length_m": 2843.9,
+   "zone_m": 1270.4,
+   "outside_m": 50.0,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408323,
+    39.492609
+   ],
+   "hazards": {
+    "flood_river": 1270.4
+   }
+  },
+  {
+   "id": "C076",
+   "kind": "river_plain",
+   "name": "Passeig de l'Albereda",
+   "length_m": 2862.3,
+   "zone_m": 2523.9,
+   "outside_m": 0.0,
+   "depth_max_m": 6.41,
+   "ground_m": 8.7,
+   "flood_level_m": 15.1,
+   "anchor": [
+    -0.357704,
+    39.461663
+   ],
+   "hazards": {
+    "flood_coast": 73.5,
+    "flood_river": 2506.2
+   }
+  },
+  {
+   "id": "C077",
+   "kind": "coast",
+   "name": "Passeig de la Calma",
+   "length_m": 2877.3,
+   "zone_m": 2517.6,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 0.9,
+   "flood_level_m": null,
+   "anchor": [
+    -0.325064,
+    39.458512
+   ],
+   "hazards": {
+    "flood_coast": 1808.5,
+    "flood_river": 1118.0
+   }
+  },
+  {
+   "id": "C078",
+   "kind": "river_channel",
+   "name": "Camino Molí de Bonjoch",
+   "length_m": 2881.4,
+   "zone_m": 2805.6,
+   "outside_m": 0.0,
+   "depth_max_m": 3.62,
+   "ground_m": 3.4,
+   "flood_level_m": 7.0,
+   "anchor": [
+    -0.366724,
+    39.436915
+   ],
+   "hazards": {
+    "flood_river": 2715.6,
+    "wildfire": 1332.7
+   }
+  },
+  {
+   "id": "C079",
+   "kind": "coast",
+   "name": null,
+   "length_m": 2891.6,
+   "zone_m": 2351.3,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 1.1,
+   "flood_level_m": null,
+   "anchor": [
+    -0.306121,
+    39.45022
+   ],
+   "hazards": {
+    "flood_coast": 2351.3
+   }
+  },
+  {
+   "id": "C080",
+   "kind": "coast",
+   "name": null,
+   "length_m": 2909.6,
+   "zone_m": 2774.9,
+   "outside_m": 0.0,
+   "depth_max_m": 1.18,
+   "ground_m": 1.4,
+   "flood_level_m": 2.6,
+   "anchor": [
+    -0.326925,
+    39.447349
+   ],
+   "hazards": {
+    "flood_coast": 2216.6,
+    "flood_river": 1984.1
+   }
+  },
+  {
+   "id": "C081",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 2938.3,
+   "zone_m": 2669.8,
+   "outside_m": 0.0,
+   "depth_max_m": 7.9,
+   "ground_m": 18.9,
+   "flood_level_m": 26.8,
+   "anchor": [
+    -0.395137,
+    39.477286
+   ],
+   "hazards": {
+    "flood_river": 2669.8
+   }
+  },
+  {
+   "id": "C082",
+   "kind": "old_riverbed",
+   "name": "Ronda Nord",
+   "length_m": 3019.9,
+   "zone_m": 699.9,
+   "outside_m": 331.8,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408317,
+    39.492502
+   ],
+   "hazards": {
+    "flood_river": 699.9
+   }
+  },
+  {
+   "id": "C083",
+   "kind": "river_channel",
+   "name": "Carretera de la Font d'en Corts",
+   "length_m": 3054.5,
+   "zone_m": 2882.9,
+   "outside_m": 0.0,
+   "depth_max_m": 3.62,
+   "ground_m": 3.4,
+   "flood_level_m": 7.0,
+   "anchor": [
+    -0.366724,
+    39.436915
+   ],
+   "hazards": {
+    "flood_river": 2792.9,
+    "wildfire": 1332.7
+   }
+  },
+  {
+   "id": "C084",
+   "kind": "coast",
+   "name": null,
+   "length_m": 3124.2,
+   "zone_m": 2523.7,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 0.9,
+   "flood_level_m": null,
+   "anchor": [
+    -0.306332,
+    39.450288
+   ],
+   "hazards": {
+    "flood_coast": 2523.7
+   }
+  },
+  {
+   "id": "C085",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 3141.1,
+   "zone_m": 1270.4,
+   "outside_m": 233.9,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408323,
+    39.492609
+   ],
+   "hazards": {
+    "flood_river": 1270.4
+   }
+  },
+  {
+   "id": "C086",
+   "kind": "river_plain",
+   "name": "Carrer d'Eduardo Primo Yúfera",
+   "length_m": 3146.1,
+   "zone_m": 3119.9,
+   "outside_m": 0.0,
+   "depth_max_m": 4.03,
+   "ground_m": 7.8,
+   "flood_level_m": 11.8,
+   "anchor": [
+    -0.357156,
+    39.458117
+   ],
+   "hazards": {
+    "flood_coast": 78.0,
+    "flood_river": 3119.9
+   }
+  },
+  {
+   "id": "C087",
+   "kind": "river_channel",
+   "name": "Carrer dels Forners de Castellar",
+   "length_m": 3189.0,
+   "zone_m": 2241.9,
+   "outside_m": 0.0,
+   "depth_max_m": 2.67,
+   "ground_m": 4.5,
+   "flood_level_m": 7.2,
+   "anchor": [
+    -0.366571,
+    39.43907
+   ],
+   "hazards": {
+    "flood_river": 2241.9
+   }
+  },
+  {
+   "id": "C088",
+   "kind": "coast",
+   "name": null,
+   "length_m": 3236.9,
+   "zone_m": 2768.8,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 1.1,
+   "flood_level_m": null,
+   "anchor": [
+    -0.306121,
+    39.45022
+   ],
+   "hazards": {
+    "flood_coast": 2768.8
+   }
+  },
+  {
+   "id": "C089",
+   "kind": "river_plain",
+   "name": "Passeig de l'Albereda",
+   "length_m": 3239.4,
+   "zone_m": 3031.8,
+   "outside_m": 0.0,
+   "depth_max_m": 6.94,
+   "ground_m": 9.4,
+   "flood_level_m": 16.4,
+   "anchor": [
+    -0.362174,
+    39.468836
+   ],
+   "hazards": {
+    "flood_coast": 73.5,
+    "flood_river": 3014.0
+   }
+  },
+  {
+   "id": "C090",
+   "kind": "old_riverbed",
+   "name": "Ronda Nord",
+   "length_m": 3290.7,
+   "zone_m": 987.5,
+   "outside_m": 331.8,
+   "depth_max_m": 4.8,
+   "ground_m": 25.8,
+   "flood_level_m": 30.6,
+   "anchor": [
+    -0.408317,
+    39.492502
+   ],
+   "hazards": {
+    "flood_river": 987.5
+   }
+  },
+  {
+   "id": "C091",
+   "kind": "coast",
+   "name": null,
+   "length_m": 3330.0,
+   "zone_m": 2964.2,
+   "outside_m": 0.0,
+   "depth_max_m": 1.18,
+   "ground_m": 1.4,
+   "flood_level_m": 2.6,
+   "anchor": [
+    -0.326917,
+    39.447426
+   ],
+   "hazards": {
+    "flood_coast": 2372.6,
+    "flood_river": 1936.7
+   }
+  },
+  {
+   "id": "C092",
+   "kind": "river_channel",
+   "name": "Circumval·lació de València",
+   "length_m": 3465.6,
+   "zone_m": 3372.3,
+   "outside_m": 0.0,
+   "depth_max_m": 3.48,
+   "ground_m": 6.0,
+   "flood_level_m": 9.4,
+   "anchor": [
+    -0.366737,
+    39.434121
+   ],
+   "hazards": {
+    "flood_coast": 218.5,
+    "flood_river": 3079.9,
+    "wildfire": 2291.2
+   }
+  },
+  {
+   "id": "C093",
+   "kind": "coast",
+   "name": "Passeig de la Calma",
+   "length_m": 3493.5,
+   "zone_m": 2796.5,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 1.1,
+   "flood_level_m": null,
+   "anchor": [
+    -0.325281,
+    39.458231
+   ],
+   "hazards": {
+    "flood_coast": 2611.3,
+    "flood_river": 706.6
+   }
+  },
+  {
+   "id": "C094",
+   "kind": "river_plain",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 3544.3,
+   "zone_m": 2626.1,
+   "outside_m": 0.0,
+   "depth_max_m": 2.33,
+   "ground_m": 3.8,
+   "flood_level_m": 6.1,
+   "anchor": [
+    -0.331448,
+    39.461168
+   ],
+   "hazards": {
+    "flood_coast": 142.0,
+    "flood_river": 2565.0
+   }
+  },
+  {
+   "id": "C095",
+   "kind": "river_plain",
+   "name": "Carrer d'Eduardo Primo Yúfera",
+   "length_m": 3589.7,
+   "zone_m": 3456.9,
+   "outside_m": 0.0,
+   "depth_max_m": 6.41,
+   "ground_m": 8.7,
+   "flood_level_m": 15.1,
+   "anchor": [
+    -0.357541,
+    39.461674
+   ],
+   "hazards": {
+    "flood_coast": 151.5,
+    "flood_river": 3439.2
+   }
+  },
+  {
+   "id": "C096",
+   "kind": "coast",
+   "name": "Passeig de la Calma",
+   "length_m": 3603.4,
+   "zone_m": 3146.8,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 0.9,
+   "flood_level_m": null,
+   "anchor": [
+    -0.325064,
+    39.458512
+   ],
+   "hazards": {
+    "flood_coast": 2437.7,
+    "flood_river": 1118.0
+   }
+  },
+  {
+   "id": "C097",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 3615.3,
+   "zone_m": 3199.3,
+   "outside_m": 0.0,
+   "depth_max_m": 8.46,
+   "ground_m": 15.8,
+   "flood_level_m": 24.3,
+   "anchor": [
+    -0.387143,
+    39.480362
+   ],
+   "hazards": {
+    "flood_river": 3199.3
+   }
+  },
+  {
+   "id": "C098",
+   "kind": "river_plain",
+   "name": "Avinguda de Menéndez Pidal",
+   "length_m": 3651.6,
+   "zone_m": 3053.1,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 12.8,
+   "flood_level_m": 21.7,
+   "anchor": [
+    -0.373553,
+    39.480503
+   ],
+   "hazards": {
+    "flood_river": 3053.1
+   }
+  },
+  {
+   "id": "C099",
+   "kind": "river_plain",
+   "name": "Avinguda de Menéndez Pidal",
+   "length_m": 3735.8,
+   "zone_m": 3115.1,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 10.0,
+   "flood_level_m": 18.9,
+   "anchor": [
+    -0.373702,
+    39.480504
+   ],
+   "hazards": {
+    "flood_river": 3115.1
+   }
+  },
+  {
+   "id": "C100",
+   "kind": "river_plain",
+   "name": "Ronda Nord",
+   "length_m": 3741.4,
+   "zone_m": 1333.0,
+   "outside_m": 331.8,
+   "depth_max_m": 4.8,
+   "ground_m": 24.8,
+   "flood_level_m": 29.6,
+   "anchor": [
+    -0.408812,
+    39.492189
+   ],
+   "hazards": {
+    "flood_river": 1333.0
+   }
+  },
+  {
+   "id": "C101",
+   "kind": "river_channel",
+   "name": "Carrer dels Forners de Castellar",
+   "length_m": 3756.4,
+   "zone_m": 3065.0,
+   "outside_m": 0.0,
+   "depth_max_m": 3.46,
+   "ground_m": 4.9,
+   "flood_level_m": 8.3,
+   "anchor": [
+    -0.370334,
+    39.435816
+   ],
+   "hazards": {
+    "flood_river": 3065.0,
+    "wildfire": 281.2
+   }
+  },
+  {
+   "id": "C102",
+   "kind": "river_channel",
+   "name": "Carrer dels Forners de Castellar",
+   "length_m": 3777.5,
+   "zone_m": 3089.0,
+   "outside_m": 0.0,
+   "depth_max_m": 3.46,
+   "ground_m": 4.9,
+   "flood_level_m": 8.3,
+   "anchor": [
+    -0.370334,
+    39.435816
+   ],
+   "hazards": {
+    "flood_river": 3089.0,
+    "wildfire": 281.2
+   }
+  },
+  {
+   "id": "C103",
+   "kind": "wildfire",
+   "name": "Pista de Silla",
+   "length_m": 3825.1,
+   "zone_m": 3174.9,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 7.4,
+   "flood_level_m": null,
+   "anchor": [
+    -0.37211,
+    39.427757
+   ],
+   "hazards": {
+    "flood_river": 1470.6,
+    "wildfire": 2680.5
+   }
+  },
+  {
+   "id": "C104",
+   "kind": "coast",
+   "name": null,
+   "length_m": 3853.2,
+   "zone_m": 3082.7,
+   "outside_m": 0.0,
+   "depth_max_m": 1.18,
+   "ground_m": 1.4,
+   "flood_level_m": 2.6,
+   "anchor": [
+    -0.326925,
+    39.447349
+   ],
+   "hazards": {
+    "flood_coast": 2735.7,
+    "flood_river": 1662.8
+   }
+  },
+  {
+   "id": "C105",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 3854.9,
+   "zone_m": 3608.8,
+   "outside_m": 0.0,
+   "depth_max_m": 8.46,
+   "ground_m": 15.8,
+   "flood_level_m": 24.3,
+   "anchor": [
+    -0.386959,
+    39.480366
+   ],
+   "hazards": {
+    "flood_river": 3608.8
+   }
+  },
+  {
+   "id": "C106",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 3923.2,
+   "zone_m": 3649.3,
+   "outside_m": 0.0,
+   "depth_max_m": 8.46,
+   "ground_m": 15.8,
+   "flood_level_m": 24.3,
+   "anchor": [
+    -0.387143,
+    39.480362
+   ],
+   "hazards": {
+    "flood_river": 3649.3
+   }
+  },
+  {
+   "id": "C107",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 3931.8,
+   "zone_m": 3570.2,
+   "outside_m": 0.0,
+   "depth_max_m": 8.46,
+   "ground_m": 15.8,
+   "flood_level_m": 24.3,
+   "anchor": [
+    -0.386959,
+    39.480366
+   ],
+   "hazards": {
+    "flood_river": 3570.2
+   }
+  },
+  {
+   "id": "C108",
+   "kind": "river_plain",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 4044.4,
+   "zone_m": 3625.4,
+   "outside_m": 0.0,
+   "depth_max_m": 2.64,
+   "ground_m": 0.9,
+   "flood_level_m": 3.5,
+   "anchor": [
+    -0.328658,
+    39.451785
+   ],
+   "hazards": {
+    "flood_coast": 1517.7,
+    "flood_river": 3140.5
+   }
+  },
+  {
+   "id": "C109",
+   "kind": "river_plain",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 4060.6,
+   "zone_m": 3690.7,
+   "outside_m": 0.0,
+   "depth_max_m": 2.64,
+   "ground_m": 0.9,
+   "flood_level_m": 3.5,
+   "anchor": [
+    -0.328659,
+    39.452177
+   ],
+   "hazards": {
+    "flood_coast": 1491.5,
+    "flood_river": 3384.8
+   }
+  },
+  {
+   "id": "C110",
+   "kind": "river_plain",
+   "name": "Passeig de la Calma",
+   "length_m": 4234.2,
+   "zone_m": 3617.7,
+   "outside_m": 0.0,
+   "depth_max_m": 2.33,
+   "ground_m": 3.8,
+   "flood_level_m": 6.1,
+   "anchor": [
+    -0.331448,
+    39.461168
+   ],
+   "hazards": {
+    "flood_coast": 1808.5,
+    "flood_river": 2218.1
+   }
+  },
+  {
+   "id": "C111",
+   "kind": "coast",
+   "name": null,
+   "length_m": 4273.6,
+   "zone_m": 3271.9,
+   "outside_m": 0.0,
+   "depth_max_m": 1.18,
+   "ground_m": 1.4,
+   "flood_level_m": 2.6,
+   "anchor": [
+    -0.326917,
+    39.447426
+   ],
+   "hazards": {
+    "flood_coast": 2891.7,
+    "flood_river": 1615.3
+   }
+  },
+  {
+   "id": "C112",
+   "kind": "river_plain",
+   "name": "Passeig de l'Albereda",
+   "length_m": 4290.8,
+   "zone_m": 3994.8,
+   "outside_m": 0.0,
+   "depth_max_m": 8.03,
+   "ground_m": 8.5,
+   "flood_level_m": 16.6,
+   "anchor": [
+    -0.363369,
+    39.47151
+   ],
+   "hazards": {
+    "flood_coast": 73.5,
+    "flood_river": 3977.0
+   }
+  },
+  {
+   "id": "C113",
+   "kind": "river_plain",
+   "name": "Carrer d'Eduardo Primo Yúfera",
+   "length_m": 4327.5,
+   "zone_m": 4123.1,
+   "outside_m": 0.0,
+   "depth_max_m": 3.56,
+   "ground_m": 3.8,
+   "flood_level_m": 7.4,
+   "anchor": [
+    -0.355223,
+    39.451735
+   ],
+   "hazards": {
+    "flood_coast": 108.6,
+    "flood_river": 4123.1
+   }
+  },
+  {
+   "id": "C114",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 4328.1,
+   "zone_m": 2355.4,
+   "outside_m": 233.9,
+   "depth_max_m": 7.99,
+   "ground_m": 16.6,
+   "flood_level_m": 24.5,
+   "anchor": [
+    -0.395856,
+    39.47516
+   ],
+   "hazards": {
+    "flood_river": 2355.4
+   }
+  },
+  {
+   "id": "C115",
+   "kind": "river_channel",
+   "name": "Circumval·lació de València",
+   "length_m": 4382.3,
+   "zone_m": 3352.3,
+   "outside_m": 0.0,
+   "depth_max_m": 7.0,
+   "ground_m": 18.4,
+   "flood_level_m": 25.4,
+   "anchor": [
+    -0.402046,
+    39.444222
+   ],
+   "hazards": {
+    "flood_river": 3352.3
+   }
+  },
+  {
+   "id": "C116",
+   "kind": "river_plain",
+   "name": "Passeig de l'Albereda",
+   "length_m": 4395.5,
+   "zone_m": 4260.7,
+   "outside_m": 0.0,
+   "depth_max_m": 6.94,
+   "ground_m": 9.4,
+   "flood_level_m": 16.4,
+   "anchor": [
+    -0.362174,
+    39.468836
+   ],
+   "hazards": {
+    "flood_coast": 151.5,
+    "flood_river": 4243.0
+   }
+  },
+  {
+   "id": "C117",
+   "kind": "river_plain",
+   "name": "Passeig de l'Albereda",
+   "length_m": 4434.6,
+   "zone_m": 4101.5,
+   "outside_m": 0.0,
+   "depth_max_m": 8.04,
+   "ground_m": 9.1,
+   "flood_level_m": 17.1,
+   "anchor": [
+    -0.363389,
+    39.472031
+   ],
+   "hazards": {
+    "flood_coast": 73.5,
+    "flood_river": 4083.8
+   }
+  },
+  {
+   "id": "C118",
+   "kind": "wildfire",
+   "name": "Pista de Silla",
+   "length_m": 4457.0,
+   "zone_m": 3975.3,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 7.4,
+   "flood_level_m": null,
+   "anchor": [
+    -0.37211,
+    39.427757
+   ],
+   "hazards": {
+    "flood_river": 2271.0,
+    "wildfire": 2680.5
+   }
+  },
+  {
+   "id": "C119",
+   "kind": "wildfire",
+   "name": "Pont de les Drassanes",
+   "length_m": 4466.3,
+   "zone_m": 4135.7,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 3.4,
+   "flood_level_m": null,
+   "anchor": [
+    -0.329317,
+    39.432432
+   ],
+   "hazards": {
+    "flood_coast": 1831.6,
+    "flood_river": 1538.5,
+    "wildfire": 1920.3
+   }
+  },
+  {
+   "id": "C120",
+   "kind": "river_plain",
+   "name": "Avinguda de Menéndez Pidal",
+   "length_m": 4470.6,
+   "zone_m": 3877.7,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 10.0,
+   "flood_level_m": 18.9,
+   "anchor": [
+    -0.373702,
+    39.480504
+   ],
+   "hazards": {
+    "flood_river": 3877.7
+   }
+  },
+  {
+   "id": "C121",
+   "kind": "coast",
+   "name": "Passeig de la Calma",
+   "length_m": 4619.9,
+   "zone_m": 3669.6,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 1.1,
+   "flood_level_m": null,
+   "anchor": [
+    -0.306121,
+    39.45022
+   ],
+   "hazards": {
+    "flood_coast": 3484.4,
+    "flood_river": 706.6
+   }
+  },
+  {
+   "id": "C122",
+   "kind": "river_channel",
+   "name": "Circumval·lació de València",
+   "length_m": 4630.3,
+   "zone_m": 4268.9,
+   "outside_m": 0.0,
+   "depth_max_m": 3.48,
+   "ground_m": 6.0,
+   "flood_level_m": 9.4,
+   "anchor": [
+    -0.366737,
+    39.434121
+   ],
+   "hazards": {
+    "flood_coast": 218.5,
+    "flood_river": 3976.5,
+    "wildfire": 2254.5
+   }
+  },
+  {
+   "id": "C123",
+   "kind": "river_plain",
+   "name": "Passeig de l'Albereda",
+   "length_m": 4728.3,
+   "zone_m": 4449.2,
+   "outside_m": 0.0,
+   "depth_max_m": 6.41,
+   "ground_m": 8.7,
+   "flood_level_m": 15.1,
+   "anchor": [
+    -0.357704,
+    39.461663
+   ],
+   "hazards": {
+    "flood_coast": 151.5,
+    "flood_river": 4431.5
+   }
+  },
+  {
+   "id": "C124",
+   "kind": "coast",
+   "name": "Passeig de la Calma",
+   "length_m": 4729.8,
+   "zone_m": 4020.0,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 1.1,
+   "flood_level_m": null,
+   "anchor": [
+    -0.306121,
+    39.45022
+   ],
+   "hazards": {
+    "flood_coast": 3310.8,
+    "flood_river": 1118.0
+   }
+  },
+  {
+   "id": "C125",
+   "kind": "wildfire",
+   "name": "Circumval·lació de València",
+   "length_m": 4793.3,
+   "zone_m": 4733.5,
+   "outside_m": 0.0,
+   "depth_max_m": 0.09,
+   "ground_m": 2.9,
+   "flood_level_m": 3.0,
+   "anchor": [
+    -0.343135,
+    39.4293
+   ],
+   "hazards": {
+    "flood_coast": 1298.0,
+    "flood_river": 2869.5,
+    "wildfire": 4003.4
+   }
+  },
+  {
+   "id": "C126",
+   "kind": "coast",
+   "name": null,
+   "length_m": 4804.6,
+   "zone_m": 4120.2,
+   "outside_m": 0.0,
+   "depth_max_m": 1.18,
+   "ground_m": 1.4,
+   "flood_level_m": 2.6,
+   "anchor": [
+    -0.326917,
+    39.447426
+   ],
+   "hazards": {
+    "flood_coast": 3528.6,
+    "flood_river": 1936.7
+   }
+  },
+  {
+   "id": "C127",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 4832.4,
+   "zone_m": 4485.0,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 12.8,
+   "flood_level_m": 21.7,
+   "anchor": [
+    -0.373553,
+    39.480503
+   ],
+   "hazards": {
+    "flood_river": 4485.0
+   }
+  },
+  {
+   "id": "C128",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 4839.7,
+   "zone_m": 4585.6,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 10.0,
+   "flood_level_m": 18.9,
+   "anchor": [
+    -0.373702,
+    39.480504
+   ],
+   "hazards": {
+    "flood_river": 4585.6
+   }
+  },
+  {
+   "id": "C129",
+   "kind": "river_plain",
+   "name": "Avinguda de Menéndez Pidal",
+   "length_m": 4850.8,
+   "zone_m": 4210.3,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 10.0,
+   "flood_level_m": 18.9,
+   "anchor": [
+    -0.373702,
+    39.480504
+   ],
+   "hazards": {
+    "flood_river": 4210.3
+   }
+  },
+  {
+   "id": "C130",
+   "kind": "river_plain",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 4909.0,
+   "zone_m": 4101.7,
+   "outside_m": 0.0,
+   "depth_max_m": 2.64,
+   "ground_m": 0.9,
+   "flood_level_m": 3.5,
+   "anchor": [
+    -0.328658,
+    39.451785
+   ],
+   "hazards": {
+    "flood_coast": 1517.7,
+    "flood_river": 3616.8
+   }
+  },
+  {
+   "id": "C131",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 4916.6,
+   "zone_m": 4547.0,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 10.0,
+   "flood_level_m": 18.9,
+   "anchor": [
+    -0.373702,
+    39.480504
+   ],
+   "hazards": {
+    "flood_river": 4547.0
+   }
+  },
+  {
+   "id": "C132",
+   "kind": "river_plain",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 4925.2,
+   "zone_m": 4167.0,
+   "outside_m": 0.0,
+   "depth_max_m": 2.64,
+   "ground_m": 0.9,
+   "flood_level_m": 3.5,
+   "anchor": [
+    -0.328659,
+    39.452177
+   ],
+   "hazards": {
+    "flood_coast": 1491.5,
+    "flood_river": 3861.2
+   }
+  },
+  {
+   "id": "C133",
+   "kind": "river_plain",
+   "name": "Avinguda de l'Enginyer Manuel Soto",
+   "length_m": 4952.2,
+   "zone_m": 4556.4,
+   "outside_m": 0.0,
+   "depth_max_m": 2.64,
+   "ground_m": 1.0,
+   "flood_level_m": 3.6,
+   "anchor": [
+    -0.327813,
+    39.446832
+   ],
+   "hazards": {
+    "flood_coast": 1566.1,
+    "flood_river": 2043.5,
+    "wildfire": 1920.3
+   }
+  },
+  {
+   "id": "C134",
+   "kind": "coast",
+   "name": "Passeig de la Calma",
+   "length_m": 4960.3,
+   "zone_m": 4246.9,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 0.9,
+   "flood_level_m": null,
+   "anchor": [
+    -0.325007,
+    39.45858
+   ],
+   "hazards": {
+    "flood_coast": 2437.7,
+    "flood_river": 2218.1
+   }
+  },
+  {
+   "id": "C135",
+   "kind": "coast",
+   "name": "Passeig de la Calma",
+   "length_m": 4965.2,
+   "zone_m": 4087.1,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 1.1,
+   "flood_level_m": null,
+   "anchor": [
+    -0.306121,
+    39.45022
+   ],
+   "hazards": {
+    "flood_coast": 3901.8,
+    "flood_river": 706.6
+   }
+  },
+  {
+   "id": "C136",
+   "kind": "river_channel",
+   "name": "Camí del Caminot",
+   "length_m": 4973.2,
+   "zone_m": 4789.8,
+   "outside_m": 0.0,
+   "depth_max_m": 3.62,
+   "ground_m": 3.4,
+   "flood_level_m": 7.0,
+   "anchor": [
+    -0.366724,
+    39.436915
+   ],
+   "hazards": {
+    "flood_coast": 157.3,
+    "flood_river": 4699.8,
+    "wildfire": 1974.6
+   }
+  },
+  {
+   "id": "C137",
+   "kind": "wildfire",
+   "name": null,
+   "length_m": 4980.9,
+   "zone_m": 4092.5,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 3.0,
+   "flood_level_m": null,
+   "anchor": [
+    -0.32921,
+    39.432397
+   ],
+   "hazards": {
+    "flood_coast": 1837.2,
+    "flood_river": 960.7,
+    "wildfire": 1920.3
+   }
+  },
+  {
+   "id": "C138",
+   "kind": "river_channel",
+   "name": "Circumval·lació de València",
+   "length_m": 4987.6,
+   "zone_m": 4030.8,
+   "outside_m": 0.0,
+   "depth_max_m": 3.46,
+   "ground_m": 4.9,
+   "flood_level_m": 8.3,
+   "anchor": [
+    -0.370334,
+    39.435816
+   ],
+   "hazards": {
+    "flood_river": 4030.8,
+    "wildfire": 281.2
+   }
+  },
+  {
+   "id": "C139",
+   "kind": "river_channel",
+   "name": "Camí del Caminot",
+   "length_m": 5060.4,
+   "zone_m": 4598.7,
+   "outside_m": 0.0,
+   "depth_max_m": 3.47,
+   "ground_m": 6.1,
+   "flood_level_m": 9.6,
+   "anchor": [
+    -0.368213,
+    39.436996
+   ],
+   "hazards": {
+    "flood_coast": 157.3,
+    "flood_river": 4514.1,
+    "wildfire": 1997.3
+   }
+  },
+  {
+   "id": "C140",
+   "kind": "coast",
+   "name": "Passeig de la Calma",
+   "length_m": 5075.1,
+   "zone_m": 4437.4,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 1.1,
+   "flood_level_m": null,
+   "anchor": [
+    -0.306121,
+    39.45022
+   ],
+   "hazards": {
+    "flood_coast": 3728.3,
+    "flood_river": 1118.0
+   }
+  },
+  {
+   "id": "C141",
+   "kind": "wildfire",
+   "name": "Circumval·lació de València",
+   "length_m": 5119.4,
+   "zone_m": 4811.4,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 3.8,
+   "flood_level_m": null,
+   "anchor": [
+    -0.343754,
+    39.429521
+   ],
+   "hazards": {
+    "flood_coast": 1312.5,
+    "flood_river": 2866.3,
+    "wildfire": 4229.7
+   }
+  },
+  {
+   "id": "C142",
+   "kind": "river_channel",
+   "name": "Camí del Caminot",
+   "length_m": 5146.3,
+   "zone_m": 4867.1,
+   "outside_m": 0.0,
+   "depth_max_m": 3.62,
+   "ground_m": 3.4,
+   "flood_level_m": 7.0,
+   "anchor": [
+    -0.366724,
+    39.436915
+   ],
+   "hazards": {
+    "flood_coast": 157.3,
+    "flood_river": 4777.1,
+    "wildfire": 1974.6
+   }
+  },
+  {
+   "id": "C143",
+   "kind": "river_plain",
+   "name": "Carrer d'Eduardo Primo Yúfera",
+   "length_m": 5158.2,
+   "zone_m": 4787.0,
+   "outside_m": 0.0,
+   "depth_max_m": 3.56,
+   "ground_m": 3.8,
+   "flood_level_m": 7.4,
+   "anchor": [
+    -0.355223,
+    39.451735
+   ],
+   "hazards": {
+    "flood_coast": 250.7,
+    "flood_river": 4725.9
+   }
+  },
+  {
+   "id": "C144",
+   "kind": "river_plain",
+   "name": "Carretera València - Sueca (pel Saler)",
+   "length_m": 5166.0,
+   "zone_m": 4984.4,
+   "outside_m": 0.0,
+   "depth_max_m": 2.99,
+   "ground_m": 3.4,
+   "flood_level_m": 6.4,
+   "anchor": [
+    -0.338665,
+    39.441881
+   ],
+   "hazards": {
+    "flood_coast": 220.6,
+    "flood_river": 3614.6,
+    "wildfire": 2760.1
+   }
+  },
+  {
+   "id": "C145",
+   "kind": "coast",
+   "name": null,
+   "length_m": 5191.5,
+   "zone_m": 4823.2,
+   "outside_m": 0.0,
+   "depth_max_m": 0.53,
+   "ground_m": 1.2,
+   "flood_level_m": 1.8,
+   "anchor": [
+    -0.327817,
+    39.446804
+   ],
+   "hazards": {
+    "flood_coast": 2265.0,
+    "flood_river": 2004.4,
+    "wildfire": 1920.3
+   }
+  },
+  {
+   "id": "C146",
+   "kind": "wildfire",
+   "name": "Circumval·lació de València",
+   "length_m": 5213.4,
+   "zone_m": 5166.3,
+   "outside_m": 0.0,
+   "depth_max_m": 2.57,
+   "ground_m": 2.8,
+   "flood_level_m": 5.4,
+   "anchor": [
+    -0.344768,
+    39.427515
+   ],
+   "hazards": {
+    "flood_coast": 741.8,
+    "flood_river": 3150.2,
+    "wildfire": 4758.3
+   }
+  },
+  {
+   "id": "C147",
+   "kind": "river_plain",
+   "name": "Passeig de l'Albereda",
+   "length_m": 5277.8,
+   "zone_m": 5028.5,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 12.8,
+   "flood_level_m": 21.7,
+   "anchor": [
+    -0.373275,
+    39.48029
+   ],
+   "hazards": {
+    "flood_coast": 73.5,
+    "flood_river": 5010.8
+   }
+  },
+  {
+   "id": "C148",
+   "kind": "river_plain",
+   "name": "Carretera València - Sueca (pel Saler)",
+   "length_m": 5364.9,
+   "zone_m": 5276.6,
+   "outside_m": 0.0,
+   "depth_max_m": 3.01,
+   "ground_m": 6.6,
+   "flood_level_m": 9.6,
+   "anchor": [
+    -0.350459,
+    39.454083
+   ],
+   "hazards": {
+    "flood_coast": 220.6,
+    "flood_river": 3906.9,
+    "wildfire": 2760.1
+   }
+  },
+  {
+   "id": "C149",
+   "kind": "river_plain",
+   "name": "Passeig de l'Albereda",
+   "length_m": 5370.7,
+   "zone_m": 4775.5,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 10.0,
+   "flood_level_m": 18.9,
+   "anchor": [
+    -0.373702,
+    39.480504
+   ],
+   "hazards": {
+    "flood_river": 4775.5
+   }
+  },
+  {
+   "id": "C150",
+   "kind": "river_channel",
+   "name": "Circumval·lació de València",
+   "length_m": 5424.6,
+   "zone_m": 4273.4,
+   "outside_m": 0.0,
+   "depth_max_m": 3.48,
+   "ground_m": 17.1,
+   "flood_level_m": 20.6,
+   "anchor": [
+    -0.407549,
+    39.447046
+   ],
+   "hazards": {
+    "flood_river": 4273.4
+   }
+  },
+  {
+   "id": "C151",
+   "kind": "river_plain",
+   "name": "Passeig de la Calma",
+   "length_m": 5444.4,
+   "zone_m": 4404.2,
+   "outside_m": 0.0,
+   "depth_max_m": 2.33,
+   "ground_m": 3.8,
+   "flood_level_m": 6.1,
+   "anchor": [
+    -0.331448,
+    39.461168
+   ],
+   "hazards": {
+    "flood_coast": 1808.5,
+    "flood_river": 3004.6
+   }
+  },
+  {
+   "id": "C152",
+   "kind": "wildfire",
+   "name": "Circumval·lació de València",
+   "length_m": 5522.4,
+   "zone_m": 5492.7,
+   "outside_m": 0.0,
+   "depth_max_m": 2.6,
+   "ground_m": 6.8,
+   "flood_level_m": 9.4,
+   "anchor": [
+    -0.346962,
+    39.43068
+   ],
+   "hazards": {
+    "flood_coast": 1298.0,
+    "flood_river": 3538.7,
+    "wildfire": 4697.0
+   }
+  },
+  {
+   "id": "C153",
+   "kind": "river_channel",
+   "name": "Camí del Caminot",
+   "length_m": 5557.3,
+   "zone_m": 5356.5,
+   "outside_m": 0.0,
+   "depth_max_m": 3.48,
+   "ground_m": 6.0,
+   "flood_level_m": 9.4,
+   "anchor": [
+    -0.366737,
+    39.434121
+   ],
+   "hazards": {
+    "flood_coast": 375.8,
+    "flood_river": 5064.1,
+    "wildfire": 2933.0
+   }
+  },
+  {
+   "id": "C154",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 5574.4,
+   "zone_m": 5348.3,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 10.0,
+   "flood_level_m": 18.9,
+   "anchor": [
+    -0.373702,
+    39.480504
+   ],
+   "hazards": {
+    "flood_river": 5348.3
+   }
+  },
+  {
+   "id": "C155",
+   "kind": "wildfire",
+   "name": "Circumval·lació de València",
+   "length_m": 5585.5,
+   "zone_m": 5273.2,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 3.8,
+   "flood_level_m": null,
+   "anchor": [
+    -0.343651,
+    39.429484
+   ],
+   "hazards": {
+    "flood_coast": 1312.5,
+    "flood_river": 3328.1,
+    "wildfire": 4228.0
+   }
+  },
+  {
+   "id": "C156",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 5651.4,
+   "zone_m": 5309.6,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 10.0,
+   "flood_level_m": 18.9,
+   "anchor": [
+    -0.373702,
+    39.480504
+   ],
+   "hazards": {
+    "flood_river": 5309.6
+   }
+  },
+  {
+   "id": "C157",
+   "kind": "river_channel",
+   "name": "Circumval·lació de València",
+   "length_m": 5652.0,
+   "zone_m": 4506.5,
+   "outside_m": 0.0,
+   "depth_max_m": 3.46,
+   "ground_m": 4.9,
+   "flood_level_m": 8.3,
+   "anchor": [
+    -0.370334,
+    39.435816
+   ],
+   "hazards": {
+    "flood_river": 4506.5,
+    "wildfire": 281.2
+   }
+  },
+  {
+   "id": "C158",
+   "kind": "river_plain",
+   "name": "Avinguda d'Antonio Ferrandis (Actor)",
+   "length_m": 5673.2,
+   "zone_m": 5476.9,
+   "outside_m": 0.0,
+   "depth_max_m": 3.56,
+   "ground_m": 3.8,
+   "flood_level_m": 7.4,
+   "anchor": [
+    -0.355223,
+    39.451735
+   ],
+   "hazards": {
+    "flood_coast": 220.6,
+    "flood_river": 4107.2,
+    "wildfire": 2760.1
+   }
+  },
+  {
+   "id": "C159",
+   "kind": "coast",
+   "name": null,
+   "length_m": 5677.2,
+   "zone_m": 5077.8,
+   "outside_m": 0.0,
+   "depth_max_m": 2.64,
+   "ground_m": 1.0,
+   "flood_level_m": 3.6,
+   "anchor": [
+    -0.327769,
+    39.447225
+   ],
+   "hazards": {
+    "flood_coast": 2486.4,
+    "flood_river": 2022.3,
+    "wildfire": 1920.3
+   }
+  },
+  {
+   "id": "C160",
+   "kind": "river_channel",
+   "name": "Circumval·lació de València",
+   "length_m": 5711.5,
+   "zone_m": 4667.8,
+   "outside_m": 0.0,
+   "depth_max_m": 7.0,
+   "ground_m": 18.4,
+   "flood_level_m": 25.4,
+   "anchor": [
+    -0.402046,
+    39.444222
+   ],
+   "hazards": {
+    "flood_river": 4667.8
+   }
+  },
+  {
+   "id": "C161",
+   "kind": "wildfire",
+   "name": "Pista de Silla",
+   "length_m": 5722.0,
+   "zone_m": 5335.9,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 7.4,
+   "flood_level_m": null,
+   "anchor": [
+    -0.37211,
+    39.427757
+   ],
+   "hazards": {
+    "flood_river": 3547.1,
+    "wildfire": 4032.4
+   }
+  },
+  {
+   "id": "C162",
+   "kind": "coast",
+   "name": null,
+   "length_m": 5748.2,
+   "zone_m": 4427.9,
+   "outside_m": 0.0,
+   "depth_max_m": 1.18,
+   "ground_m": 1.4,
+   "flood_level_m": 2.6,
+   "anchor": [
+    -0.326917,
+    39.447426
+   ],
+   "hazards": {
+    "flood_coast": 4047.7,
+    "flood_river": 1615.3
+   }
+  },
+  {
+   "id": "C163",
+   "kind": "river_plain",
+   "name": "Carrer d'Eduardo Primo Yúfera",
+   "length_m": 5896.1,
+   "zone_m": 5670.9,
+   "outside_m": 0.0,
+   "depth_max_m": 2.77,
+   "ground_m": 5.0,
+   "flood_level_m": 7.8,
+   "anchor": [
+    -0.347978,
+    39.452246
+   ],
+   "hazards": {
+    "flood_coast": 1891.8,
+    "flood_river": 5101.8
+   }
+  },
+  {
+   "id": "C164",
+   "kind": "river_channel",
+   "name": "Camí del Caminot",
+   "length_m": 5897.5,
+   "zone_m": 5686.4,
+   "outside_m": 0.0,
+   "depth_max_m": 3.62,
+   "ground_m": 3.4,
+   "flood_level_m": 7.0,
+   "anchor": [
+    -0.366724,
+    39.436915
+   ],
+   "hazards": {
+    "flood_coast": 187.9,
+    "flood_river": 5596.4,
+    "wildfire": 1974.6
+   }
+  },
+  {
+   "id": "C165",
+   "kind": "river_plain",
+   "name": "Carrer d'Eduardo Primo Yúfera",
+   "length_m": 5912.3,
+   "zone_m": 5736.2,
+   "outside_m": 0.0,
+   "depth_max_m": 2.77,
+   "ground_m": 5.0,
+   "flood_level_m": 7.8,
+   "anchor": [
+    -0.347978,
+    39.452246
+   ],
+   "hazards": {
+    "flood_coast": 1865.6,
+    "flood_river": 5346.1
+   }
+  },
+  {
+   "id": "C166",
+   "kind": "river_plain",
+   "name": "Passeig de l'Albereda",
+   "length_m": 5946.8,
+   "zone_m": 5773.8,
+   "outside_m": 0.0,
+   "depth_max_m": 8.79,
+   "ground_m": 14.7,
+   "flood_level_m": 23.5,
+   "anchor": [
+    -0.371682,
+    39.479267
+   ],
+   "hazards": {
+    "flood_coast": 151.5,
+    "flood_river": 5756.1
+   }
+  },
+  {
+   "id": "C167",
+   "kind": "river_plain",
+   "name": "Avinguda del Mestre Rodrigo",
+   "length_m": 5954.6,
+   "zone_m": 5680.9,
+   "outside_m": 0.0,
+   "depth_max_m": 8.87,
+   "ground_m": 10.0,
+   "flood_level_m": 18.9,
+   "anchor": [
+    -0.373702,
+    39.480504
+   ],
+   "hazards": {
+    "flood_river": 5680.9
+   }
+  },
+  {
+   "id": "C168",
+   "kind": "coast",
+   "name": null,
+   "length_m": 5978.1,
+   "zone_m": 4946.2,
+   "outside_m": 0.0,
+   "depth_max_m": 0.0,
+   "ground_m": 0.9,
+   "flood_level_m": null,
+   "anchor": [
+    -0.306332,
+    39.450288
+   ],
+   "hazards": {
+    "flood_coast": 4354.6,
+    "flood_river": 1936.7
+   }
+  },
+  {
+   "id": "C169",
+   "kind": "river_channel",
+   "name": "Camí del Caminot",
+   "length_m": 5984.8,
+   "zone_m": 5495.3,
+   "outside_m": 0.0,
+   "depth_max_m": 3.47,
+   "ground_m": 6.1,
+   "flood_level_m": 9.6,
+   "anchor": [
+    -0.368213,
+    39.436996
+   ],
+   "hazards": {
+    "flood_coast": 187.9,
+    "flood_river": 5410.7,
+    "wildfire": 1997.3
+   }
+  }
+ ],
+ "run": {
+  "seconds": 148.1,
+  "stats": [
+   {
+    "step": 0,
+    "active": 10248,
+    "alive_1e-3": 10248,
+    "fill": 39266,
+    "s": 0.5
+   },
+   {
+    "step": 10,
+    "active": 10248,
+    "alive_1e-3": 10248,
+    "fill": 39266,
+    "s": 5.4
+   },
+   {
+    "step": 20,
+    "active": 10248,
+    "alive_1e-3": 10248,
+    "fill": 39266,
+    "s": 10.6
+   },
+   {
+    "step": 30,
+    "active": 10248,
+    "alive_1e-3": 5632,
+    "fill": 39266,
+    "s": 16.0
+   },
+   {
+    "step": 40,
+    "active": 10248,
+    "alive_1e-3": 3883,
+    "fill": 39266,
+    "s": 23.2
+   },
+   {
+    "step": 50,
+    "active": 10248,
+    "alive_1e-3": 2953,
+    "fill": 39266,
+    "s": 29.1
+   },
+   {
+    "step": 60,
+    "active": 10248,
+    "alive_1e-3": 2425,
+    "fill": 39266,
+    "s": 34.2
+   },
+   {
+    "step": 70,
+    "active": 10248,
+    "alive_1e-3": 2093,
+    "fill": 39266,
+    "s": 38.7
+   },
+   {
+    "step": 80,
+    "active": 10248,
+    "alive_1e-3": 1847,
+    "fill": 39266,
+    "s": 43.4
+   },
+   {
+    "step": 90,
+    "active": 10248,
+    "alive_1e-3": 1754,
+    "fill": 39266,
+    "s": 48.1
+   },
+   {
+    "step": 100,
+    "active": 10248,
+    "alive_1e-3": 1638,
+    "fill": 39266,
+    "s": 52.8
+   },
+   {
+    "step": 110,
+    "active": 10248,
+    "alive_1e-3": 1552,
+    "fill": 39266,
+    "s": 58.2
+   },
+   {
+    "step": 120,
+    "active": 10248,
+    "alive_1e-3": 1566,
+    "fill": 39266,
+    "s": 63.6
+   },
+   {
+    "step": 130,
+    "active": 10248,
+    "alive_1e-3": 1543,
+    "fill": 39266,
+    "s": 68.6
+   },
+   {
+    "step": 140,
+    "active": 10248,
+    "alive_1e-3": 1522,
+    "fill": 39266,
+    "s": 73.8
+   },
+   {
+    "step": 150,
+    "active": 10248,
+    "alive_1e-3": 1500,
+    "fill": 39266,
+    "s": 81.6
+   },
+   {
+    "step": 160,
+    "active": 7944,
+    "alive_1e-3": 1484,
+    "fill": 28446,
+    "s": 101.9
+   },
+   {
+    "step": 170,
+    "active": 5546,
+    "alive_1e-3": 1447,
+    "fill": 12942,
+    "s": 107.3
+   },
+   {
+    "step": 180,
+    "active": 3803,
+    "alive_1e-3": 1444,
+    "fill": 7199,
+    "s": 110.5
+   },
+   {
+    "step": 190,
+    "active": 3006,
+    "alive_1e-3": 1441,
+    "fill": 5533,
+    "s": 112.5
+   },
+   {
+    "step": 200,
+    "active": 2446,
+    "alive_1e-3": 1437,
+    "fill": 4470,
+    "s": 114.4
+   },
+   {
+    "step": 210,
+    "active": 2178,
+    "alive_1e-3": 1434,
+    "fill": 3920,
+    "s": 116.7
+   },
+   {
+    "step": 220,
+    "active": 1958,
+    "alive_1e-3": 1441,
+    "fill": 3572,
+    "s": 118.5
+   },
+   {
+    "step": 230,
+    "active": 1958,
+    "alive_1e-3": 1433,
+    "fill": 3572,
+    "s": 119.5
+   },
+   {
+    "step": 240,
+    "active": 1762,
+    "alive_1e-3": 1450,
+    "fill": 3141,
+    "s": 120.1
+   },
+   {
+    "step": 250,
+    "active": 1762,
+    "alive_1e-3": 1407,
+    "fill": 3141,
+    "s": 120.6
+   },
+   {
+    "step": 260,
+    "active": 1762,
+    "alive_1e-3": 1395,
+    "fill": 3141,
+    "s": 121.5
+   },
+   {
+    "step": 270,
+    "active": 1762,
+    "alive_1e-3": 1412,
+    "fill": 3141,
+    "s": 122.4
+   },
+   {
+    "step": 280,
+    "active": 1585,
+    "alive_1e-3": 1427,
+    "fill": 2794,
+    "s": 124.2
+   },
+   {
+    "step": 290,
+    "active": 1585,
+    "alive_1e-3": 1412,
+    "fill": 2794,
+    "s": 124.7
+   },
+   {
+    "step": 300,
+    "active": 1585,
+    "alive_1e-3": 1433,
+    "fill": 2794,
+    "s": 125.3
+   },
+   {
+    "step": 310,
+    "active": 1585,
+    "alive_1e-3": 1410,
+    "fill": 2794,
+    "s": 126.3
+   },
+   {
+    "step": 320,
+    "active": 1585,
+    "alive_1e-3": 1406,
+    "fill": 2794,
+    "s": 126.9
+   },
+   {
+    "step": 330,
+    "active": 1585,
+    "alive_1e-3": 1405,
+    "fill": 2794,
+    "s": 128.6
+   },
+   {
+    "step": 340,
+    "active": 1585,
+    "alive_1e-3": 1405,
+    "fill": 2794,
+    "s": 129.2
+   },
+   {
+    "step": 350,
+    "active": 1585,
+    "alive_1e-3": 1394,
+    "fill": 2794,
+    "s": 130.4
+   },
+   {
+    "step": 360,
+    "active": 1585,
+    "alive_1e-3": 1388,
+    "fill": 2794,
+    "s": 131.4
+   },
+   {
+    "step": 370,
+    "active": 1585,
+    "alive_1e-3": 1386,
+    "fill": 2794,
+    "s": 132.4
+   },
+   {
+    "step": 380,
+    "active": 1585,
+    "alive_1e-3": 1439,
+    "fill": 2794,
+    "s": 133.4
+   },
+   {
+    "step": 390,
+    "active": 1585,
+    "alive_1e-3": 1379,
+    "fill": 2794,
+    "s": 134.5
+   },
+   {
+    "step": 400,
+    "active": 1585,
+    "alive_1e-3": 1369,
+    "fill": 2794,
+    "s": 135.1
+   },
+   {
+    "step": 410,
+    "active": 1585,
+    "alive_1e-3": 1388,
+    "fill": 2794,
+    "s": 136.1
+   },
+   {
+    "step": 420,
+    "active": 1585,
+    "alive_1e-3": 1374,
+    "fill": 2794,
+    "s": 137.4
+   },
+   {
+    "step": 430,
+    "active": 1585,
+    "alive_1e-3": 1373,
+    "fill": 2794,
+    "s": 139.4
+   },
+   {
+    "step": 440,
+    "active": 1585,
+    "alive_1e-3": 1393,
+    "fill": 2794,
+    "s": 143.7
+   },
+   {
+    "step": 450,
+    "active": 1585,
+    "alive_1e-3": 1372,
+    "fill": 2794,
+    "s": 144.8
+   },
+   {
+    "step": 460,
+    "active": 1585,
+    "alive_1e-3": 1362,
+    "fill": 2794,
+    "s": 145.4
+   },
+   {
+    "step": 470,
+    "active": 1585,
+    "alive_1e-3": 1383,
+    "fill": 2794,
+    "s": 146.1
+   },
+   {
+    "step": 480,
+    "active": 1585,
+    "alive_1e-3": 1374,
+    "fill": 2794,
+    "s": 146.7
+   },
+   {
+    "step": 490,
+    "active": 1585,
+    "alive_1e-3": 1346,
+    "fill": 2794,
+    "s": 147.4
+   }
+  ],
+  "model_frames": 58,
+  "frames": 69,
+  "food_cut_off": []
+ },
+ "final": {
+  "network": "network/growth/final.geojson",
+  "rule": "tubes whose mean D over the last tenth of the run is at least alive_rel of the largest",
+  "crossings": "measures.grown.crossings (through zones) and measures.grown.regional_links"
+ }
+}

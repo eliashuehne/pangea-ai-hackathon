@@ -238,6 +238,9 @@ class Ground:
             return False
 
         self.edge = [self.inside[i] and is_edge(i) for i in range(n)]
+        dry = [g100.band(h) for h in self.counted if h not in ("flood_river:in_zone", "flood_coast")]
+        self.safe100_dry = [self.inside[i] and max([num(b[i]) for b in dry] or [0]) == 0 for i in range(n)]
+        self.street_rule = "both_grids"
         self.elev = g50.band("elevation")
         fc, fr = g50.band("flood_coast"), g50.band("flood_river:in_zone")
         m = g50.w * g50.h
@@ -247,6 +250,18 @@ class Ground:
     def point(self, lon, lat):
         i = self.g100.index(lon, lat)
         if i is None or not self.safe100[i]:
+            return False
+        j = self.g50.index(lon, lat)
+        return j is not None and self.safe50[j]
+
+    def walk_point(self, lon, lat):
+        """Safe ground for walking. "both_grids": as point(). "flood_from_50m":
+        river and coast from the 50 m grid only, the other hazards from the
+        100 m grid (the rule of the network model)."""
+        if self.street_rule == "both_grids":
+            return self.point(lon, lat)
+        i = self.g100.index(lon, lat)
+        if i is None or not self.safe100_dry[i]:
             return False
         j = self.g50.index(lon, lat)
         return j is not None and self.safe50[j]
@@ -312,10 +327,14 @@ class Graph:
 
 def build_graph(roads, exclude, ground, metric, step):
     g = Graph()
+    g.road_pairs = defaultdict(list)
+    g.name_of = {}
     st = Counter()
     km = Counter()
     for f in roads:
         cls = (f.get("properties") or {}).get("class")
+        rid = (f.get("properties") or {}).get("id")
+        rname = (f.get("properties") or {}).get("name")
         geom = f.get("geometry") or {}
         if geom.get("type") == "LineString":
             lines = [geom["coordinates"]]
@@ -331,14 +350,17 @@ def build_graph(roads, exclude, ground, metric, step):
             prev = None
             for pt in line:
                 n = g.node(pt[0], pt[1])
+                if rname and n not in g.name_of:
+                    g.name_of[n] = rname
                 if prev is not None and n != prev:
                     a, b = g.xy(prev), g.xy(n)
                     w = metric.d(a, b)
                     k = max(1, math.ceil(w / step))
-                    safe = all(ground.point(a[0] + (b[0] - a[0]) * t / k, a[1] + (b[1] - a[1]) * t / k)
+                    safe = all(ground.walk_point(a[0] + (b[0] - a[0]) * t / k, a[1] + (b[1] - a[1]) * t / k)
                                for t in range(k + 1))
                     g.adj_all[prev].append((n, w))
                     g.adj_all[n].append((prev, w))
+                    g.road_pairs[rid].append((min(prev, n), max(prev, n)))
                     st["edges"] += 1
                     km["walkable"] += w / 1000
                     if safe:
@@ -347,7 +369,7 @@ def build_graph(roads, exclude, ground, metric, step):
                         st["edges_safe"] += 1
                         km["safe"] += w / 1000
                 prev = n
-    g.safe_node = [bool(g.adj_safe[i]) and ground.point(g.lon[i], g.lat[i]) for i in range(len(g.lon))]
+    g.safe_node = [bool(g.adj_safe[i]) and ground.walk_point(g.lon[i], g.lat[i]) for i in range(len(g.lon))]
     stats = dict(st)
     stats["nodes"] = len(g.lon)
     stats["nodes_safe"] = sum(g.safe_node)
@@ -702,6 +724,7 @@ def main() -> int:
     g100, g50 = Grid(inp["grid_100m"]), Grid(inp["grid_50m"])
     metric = Metric(g100.north - g100.h * g100.px / 2)
     ground = Ground(g100, g50)
+    ground.street_rule = cfg.get("street_zone_rule", "both_grids")
     log(f"grids: {sum(ground.safe100)} safe of {sum(ground.inside)} inside 100 m cells")
 
     roads = load_json(inp["roads"])["features"]
@@ -713,6 +736,28 @@ def main() -> int:
     gstats["safe_components"] = len(csizes)
     gstats["largest_components_nodes"] = sorted(csizes)[-3:]
     snap = Snapper(g, metric, ground, comp, cfg)
+
+    # Living City network (network/edges.geojson): graph edges it runs on
+    net_pairs, net_nodes = set(), set()
+    net_path = inp.get("network_edges")
+    if net_path and net_path.exists():
+        net_feats = load_json(net_path)["features"]
+        for f in net_feats:  # matched by Overture road id; the edges carry road_ids
+            for rid in (f.get("properties") or {}).get("road_ids") or []:
+                for pair in g.road_pairs.get(rid, ()):
+                    net_pairs.add(pair)
+                    net_nodes.update(pair)
+        gstats["network_edges"] = len(net_feats)
+        gstats["network_edges_matched"] = sum(1 for f in net_feats if any(
+            rid in g.road_pairs for rid in (f.get("properties") or {}).get("road_ids") or []))
+        gstats["network_km_matched"] = round(sum(metric.d(g.xy(a), g.xy(b)) for a, b in net_pairs) / 1000, 1)
+
+    def on_network(nodes):
+        tot = 0.0
+        for a, b in zip(nodes, nodes[1:]):
+            if (min(a, b), max(a, b)) in net_pairs:
+                tot += metric.d(g.xy(a), g.xy(b))
+        return tot
 
     districts = load_json(inp["districts"])
     dfeat = districts["features"]
@@ -830,10 +875,19 @@ def main() -> int:
     share = cfg["design_share"]
     m2pp = cfg["m2_per_person"]
 
+    # walk from each shelter to the Living City network on safe streets
+    to_net = None
+    if net_nodes:
+        nd, _, _ = multi_source(g.adj_safe, [(n, 0.0, 0) for n in net_nodes if g.safe_node[n]])
+        to_net = [min((d0 + nd[n] for n, d0 in site["access"]), default=INF) for site in sites]
+
     # receipts from read_sites, merged when present
     rpath = ROOT / "systems/shelter_receipts.json"
     receipts = load_json(rpath) if rpath.exists() else {}
     rsites = receipts.get("sites", {})
+    receipt_calls = sorted({v["call_id"] for v in receipts.get("groups", {}).values()})
+    named_idx = NodeIndex(g, metric, list(g.name_of))
+    liq_classes = [b for b in g100.col if b.startswith("liquefaction:") and b != "liquefaction:in_zone"]
 
     # floor area of the buildings on safe ground near each site (a shelter can
     # spread over its neighbours when one building is too small)
@@ -868,6 +922,8 @@ def main() -> int:
         elev = None if j is None or math.isnan(ground.elev[j]) else round(ground.elev[j], 1)
         rec = rsites.get(f"{rnd(site['lon']):.7f},{rnd(site['lat']):.7f}")
         near_fa, near_n = nearby_floor_area(site["lon"], site["lat"])
+        ci = g100.index(site["lon"], site["lat"])
+        liq_data = ci is not None and sum(num(g100.band(b)[ci]) for b in liq_classes) > 0
         if site["tier"] == 3:
             what = "a new shelter inside a home block"
         elif site["floors_source"] != "assumed":
@@ -875,12 +931,31 @@ def main() -> int:
         else:
             what = "an existing building"
         wmax = round(ps["wmax"])
+        street = None
+        near_named = named_idx.near(site["lon"], site["lat"], 1, cfg["snap_max_m"])
+        if near_named:
+            street = g.name_of[near_named[0][1]]
+        word = "New shelter" if site["tier"] == 3 else "Shelter"
+        name = f"{word} {sid}, {street}" if street else f"{word} {sid}"
+        within_n = round(within_any[s])
+        if site["tier"] == 1:
+            why = (f"{sid} is the existing building with the most floor area ({round(site['floor_area_m2']):,} m2) "
+                   f"in its 100 m cell, its footprint lies outside every counted zone with {site['margin_m']:g} m "
+                   f"to spare, and {within_n:,} residents of the plan live within a {limit:.0f} m walk of it.")
+        elif site["tier"] == 2:
+            why = (f"{sid} is the largest building on safe ground in its 100 m cell, where no building of at least "
+                   f"{cfg['min_footprint_m2']:g} m2 has {cfg['site_margin_m']:g} m to spare from every counted zone, "
+                   f"and {within_n:,} residents of the plan live within a {limit:.0f} m walk of it.")
+        else:
+            why = (f"{sid} is a new shelter on safe ground because no existing building on safe ground reaches "
+                   f"the {within_n:,} residents of the plan who live within a {limit:.0f} m walk of this place.")
         text = (f"Shelter {sid} is {what} on safe ground, outside every counted zone. "
                 f"It serves {served_int[s]:,} residents within a {limit:.0f} m walk on safe streets, "
                 f"and the longest walk to it is {wmax} m. At {m2pp:g} m2 per person it needs "
                 f"{fa_need:,} m2 of floor area.")
         props = {
             "id": sid, "system": "shelters", "kind": site["kind"], "tier": site["tier"],
+            "name": name, "why": why,
             "residents_served": served_int[s],
             "capacity_people": cap,
             "floor_area_needed_m2": fa_need,
@@ -900,14 +975,17 @@ def main() -> int:
             "need_covered_by_building": round(min(1.0, site["floor_area_m2"] / fa_need), 2) if fa_need else 1.0,
             "need_covered_nearby": round(min(1.0, near_fa / fa_need), 2) if fa_need else 1.0,
             "elevation_m": elev,
+            "liquefaction_data": liq_data,
+            "to_network_m": (round(to_net[s]) if to_net[s] < INF else None) if to_net else None,
             "zone_share_grid": {k: round(v, 4) for k, v in sorted(zshare.items())},
             "receipt": rec.get("call_id") if rec else None,
             "receipt_group": rec.get("group") if rec else None,
             "zone_share_receipt": rec.get("zone_share") if rec else None,
             "verified": bool(rec and rec.get("zone_free")),
             "call_ids": site_calls,
-            "numbers": {m: f"{CITY}.{AREA}.{key}.{m}"
-                        for m in ("residents_served", "walk_max_m", "floor_area_needed_m2")},
+            "numbers": {"residents_served": f"{CITY}.{AREA}.{key}.residents",
+                        "walk_max_m": f"{CITY}.{AREA}.{key}.walk_max_m",
+                        "floor_area_needed_m2": f"{CITY}.{AREA}.{key}.floor_area_m2"},
             "text": text,
         }
         shelters.append({"type": "Feature", "id": sid,
@@ -947,12 +1025,14 @@ def main() -> int:
             continue
         main_cell = max(got, key=lambda c: (res[c], -c))
         wk, n, s = assign[main_cell]
+        onnet = on_network(walk_back(pred, n)) if n is not None else 0.0
         routes.append({"type": "Feature", "id": f"R-{d['id']}",
                        "geometry": {"type": "LineString",
                                     "coordinates": path_coords(g100.centre(main_cell), n, s)},
                        "properties": {"id": f"R-{d['id']}", "kind": "district_to_shelter",
                                       "district": d["id"], "shelter": sites[s]["id"],
                                       "length_m": round(wk),
+                                      "on_network_m": round(onnet) if net_pairs else None,
                                       "district_walk_max_m": None if wmax_d is None else round(wmax_d),
                                       "start": "most populated cell of the district"}})
 
@@ -1007,6 +1087,7 @@ def main() -> int:
         onward = dist[seed] if dist[seed] < INF else None
         s = label[seed] if onward is not None else None
         chain = walk_back(pred2, far)
+        exit_net = on_network(chain)
         pts = ([[rnd(sx), rnd(sy)]] if start_snap else []) + [[rnd(g.lon[n]), rnd(g.lat[n])] for n in chain]
         if len(pts) == 1:
             pts = pts * 2
@@ -1014,6 +1095,7 @@ def main() -> int:
                        "geometry": {"type": "LineString", "coordinates": pts},
                        "properties": {"id": f"E-{pid}", "kind": "park_exit", "park": pid,
                                       "hazards": sorted(hz), "length_m": round(exit_m),
+                                      "on_network_m": round(exit_net) if net_pairs else None,
                                       "from_centre_m": centre_m, "start": how,
                                       "onward_shelter": sites[s]["id"] if s is not None else None,
                                       "onward_m": round(onward) if onward is not None else None,
@@ -1024,8 +1106,83 @@ def main() -> int:
                            "properties": {"id": f"O-{pid}", "kind": "park_to_shelter", "park": pid,
                                           "shelter": sites[s]["id"], "length_m": round(onward)}})
         parks.append({"id": pid, "hazards": sorted(hz), "exit_m": round(exit_m), "from_centre_m": centre_m,
+                      "exit_on_network_m": round(exit_net),
                       "onward_m": round(onward) if onward is not None else None,
                       "shelter": sites[s]["id"] if s is not None else None})
+
+    # districts cut off from the two large parts of the safe street network
+    # inside the city: is there a road way to them through the neighbouring
+    # towns? (regional roads export; zones are only checked inside the city)
+    regional = []
+    reg_path = inp.get("roads_regional")
+    if reg_path and reg_path.exists():
+        by_d = defaultdict(list)
+        for c in housing:
+            by_d[cell_district[c]].append(c)
+        lonely = sorted({d for d, cs in by_d.items() if all(not cell_snaps[c] for c in cs)}
+                        | set(cfg.get("regional_check_districts", [])))
+        main_comps = set(sorted(range(len(csizes)), key=lambda k: csizes[k])[-2:])
+        rg = Graph()
+        rg_out = {}  # edge -> metres outside the city
+        for f in load_json(reg_path)["features"]:
+            pr = f.get("properties") or {}
+            geom = f.get("geometry") or {}
+            if pr.get("class") in set(cfg["walk_exclude_classes"]) or geom.get("type") != "LineString":
+                continue
+            prev = None
+            for pt in geom["coordinates"]:
+                n = rg.node(pt[0], pt[1])
+                if prev is not None and n != prev:
+                    a_, b_ = rg.xy(prev), rg.xy(n)
+                    w = metric.d(a_, b_)
+                    k = max(1, math.ceil(w / cfg["sample_step_m"]))
+                    ok, outside = True, 0
+                    for t in range(k + 1):
+                        x = a_[0] + (b_[0] - a_[0]) * t / k
+                        y = a_[1] + (b_[1] - a_[1]) * t / k
+                        i = g100.index(x, y)
+                        if i is None or not ground.inside[i]:
+                            outside += 1
+                        elif not ground.walk_point(x, y):
+                            ok = False
+                            break
+                    if ok:
+                        rg.adj_safe[prev].append((n, w))
+                        rg.adj_safe[n].append((prev, w))
+                        rg_out[(min(prev, n), max(prev, n))] = w * outside / (k + 1)
+                prev = n
+        seeds = []
+        for n in range(len(g.lon)):
+            if g.safe_node[n] and dist[n] < INF and comp[n] in main_comps:
+                m = rg.key.get((round(g.lon[n] * 1e7), round(g.lat[n] * 1e7)))
+                if m is not None:
+                    seeds.append((m, 0.0, n))
+        rdist, rorig, rpred = multi_source(rg.adj_safe, seeds)
+        ridx = NodeIndex(rg, metric, [n for n in range(len(rg.lon)) if rg.adj_safe[n]])
+        for did in lonely:
+            best = None
+            for c in [c for c in housing if cell_district[c] == did]:
+                x, y = g100.centre(c)
+                for d0, n in ridx.near(x, y, 5, cfg["snap_max_m"]):
+                    if rdist[n] < INF and (best is None or d0 + rdist[n] < best[0]):
+                        best = (d0 + rdist[n], n, c)
+            if best is None:
+                regional.append({"district": did, "reaches_safe_ground": False})
+                continue
+            chain = walk_back(rpred, best[1])
+            out_m = sum(rg_out.get((min(a_, b_), max(a_, b_)), 0) for a_, b_ in zip(chain, chain[1:]))
+            seed = rorig[best[1]]
+            regional.append({"district": did, "residents": sum(res[c] for c in housing if cell_district[c] == did),
+                             "reaches_safe_ground": True, "walk_to_safe_ground_m": round(best[0]),
+                             "outside_city_m": round(out_m), "onward_to_shelter_m": round(dist[seed]),
+                             "shelter": sites[label[seed]]["id"]})
+            routes.append({"type": "Feature", "id": f"X-{did}",
+                           "geometry": {"type": "LineString", "coordinates":
+                                        [[rnd(g100.centre(best[2])[0]), rnd(g100.centre(best[2])[1])]] +
+                                        [[rnd(rg.lon[n]), rnd(rg.lat[n])] for n in chain]},
+                           "properties": {"id": f"X-{did}", "kind": "district_regional_exit", "district": did,
+                                          "length_m": round(best[0]), "outside_city_m": round(out_m),
+                                          "note": "leaves the city boundary; only the part inside the boundary is judged"}})
 
     river = [q for q in parks if "flood_river" in q["hazards"] and q["exit_m"] is not None]
     coast = [q for q in parks if "flood_coast" in q["hazards"] and q["exit_m"] is not None]
@@ -1059,6 +1216,8 @@ def main() -> int:
         "need_covered_nearby_pct": round(100 * sum(min(f["properties"]["floor_area_nearby_m2"], f["properties"]["floor_area_needed_m2"])
                                                    for f in shelters) / max(1, sum(f["properties"]["floor_area_needed_m2"] for f in shelters)), 1),
         "sites_verified": sum(1 for f in shelters if f["properties"]["verified"]),
+        "receipt_calls": receipt_calls,
+        "sites_without_liquefaction_data": sum(1 for f in shelters if not f["properties"]["liquefaction_data"]),
         "park_exits_river": len(river),
         "park_exit_river_longest_m": max((q["exit_m"] for q in river), default=None),
         "park_exit_river_median_m": median([q["exit_m"] for q in river]),
@@ -1069,6 +1228,17 @@ def main() -> int:
         "park_exit_coast_longest_m": max((q["exit_m"] for q in coast), default=None),
         "park_to_shelter_river_longest_m": max((q["exit_m"] + q["onward_m"] for q in river
                                                 if q["onward_m"] is not None), default=None),
+        "network_edges_matched": gstats.get("network_edges_matched"),
+        "district_routes_on_network_pct": (round(100 * sum(r["properties"]["on_network_m"] or 0 for r in routes if r["properties"]["kind"] == "district_to_shelter")
+                                                 / max(1, sum(r["properties"]["length_m"] for r in routes if r["properties"]["kind"] == "district_to_shelter")), 1)
+                                           if net_pairs else None),
+        "park_exits_river_on_network_pct": (round(100 * sum(q["exit_on_network_m"] for q in river) / max(1, sum(q["exit_m"] for q in river)), 1)
+                                            if net_pairs else None),
+        "sites_within_limit_of_network": (sum(1 for d in to_net if d <= limit) if to_net else None),
+        "regional_exits": regional,
+        "regional_checked": len(regional),
+        "regional_reached": sum(1 for r in regional if r.get("reaches_safe_ground")),
+        "regional_checked_residents": round(sum(res[c] for c in housing if cell_district[c] in {r["district"] for r in regional})),
         "safe_street_km": gstats["safe_km"],
         "walkable_street_km": gstats["walkable_km"],
     }
@@ -1120,31 +1290,31 @@ def register_fragment(cfg, kpi, shelters, inputs):
         src = dict(base, step=step, output=output, path=path)
         if rnd_ is not None:
             src["round"] = rnd_
-        return {"id": f"{CITY}.{AREA}.{subject}.{measure}", "unit": unit, "text": text,
-                "source": src, "data_version": cfg["data_version"]}
+        return {"id": f"{CITY}.{AREA}.{subject}.{measure}", "unit": unit, "text": text, "source": src}
 
     meta = "systems/shelters_meta.json"
     L = kpi["walk_limit_m"]
+    reg_calls = [cfg["call_ids"].get("roads_regional")] if cfg["call_ids"].get("roads_regional") else []
     nums = [
-        entry("all", "sites", "count", f"Number of shelters needed so that every resident of the plan reaches one within a {L} m walk on safe streets.",
+        entry("sites", "count", "count", "Number of shelters the plan needs so that every resident reaches one within the walk limit on streets outside every counted zone.",
               "greedy cover of the plan's residents by candidate buildings on safe ground, then redundant sites dropped", meta, "kpi.sites"),
         entry("walk", "limit_m", "m", "Walking distance within which every resident should reach a shelter, a design choice of the plan.",
               "set in systems/shelters_config.json (walk_limit_m)", meta, "kpi.walk_limit_m"),
-        entry("residents", "share_within_limit", "%", f"Share of the plan's residents who reach a shelter within a {L} m walk on streets outside every counted zone.",
+        entry("residents", "within_limit_pct", "%", "Share of the plan's residents who reach a shelter within the walk limit on streets outside every counted zone.",
               "residents of each 100 m cell, spread from the declared district totals, summed over cells whose walk to the nearest shelter is within the limit", meta, "kpi.share_within_limit_pct", 2),
         entry("walk", "longest_m", "m", "Longest walk from any home cell of the plan to its nearest shelter on safe streets.",
-              "multi-source shortest paths from all shelters on the safe street graph, maximum over home cells", meta, "kpi.walk_max_m"),
+              "multi-source shortest paths from all shelters on the safe street graph, maximum over home cells with residents", meta, "kpi.walk_max_m"),
         entry("walk", "mean_m", "m", "Average walk from home to the nearest shelter, weighted by residents.",
               "resident-weighted mean of the walk per home cell", meta, "kpi.walk_mean_m"),
-        entry("capacity", "persons", "persons", "Places in all shelters together, one for every resident of each catchment.",
+        entry("capacity", "people", "people", "Places in all shelters together, one for every resident of each catchment.",
               "sum over shelters of residents served times design_share", meta, "kpi.capacity_total_persons"),
-        entry("capacity", "floor_area_m2", "m2", f"Floor area all shelters need together at {cfg['m2_per_person']:g} m2 per person.",
+        entry("capacity", "floor_area_m2", "m2", "Floor area all shelters need together at the minimum covered space per person.",
               "sum over shelters of places times m2_per_person", meta, "kpi.floor_area_total_m2"),
-        entry("capacity", "nearby_share", "%", f"Share of the floor area all shelters need that existing buildings on safe ground within {cfg['cluster_radius_m']} m of each shelter already provide.",
-              "per shelter, floor area (footprint times floors) of buildings on safe ground within the radius, capped at the need, summed and divided by the total need", meta, "kpi.need_covered_nearby_pct", 1),
-        entry("park_exit", "river_parks", "count", "Parks on freed land in the river flood zone with a mapped walk out to safe ground.",
-              "parks of plan/freed_land.geojson with flood_river among their hazards that reach safe ground on foot", meta, "kpi.park_exits_river"),
-        entry("park_exit", "river_longest_m", "m", "Longest walk from a point inside a river-zone park to safe ground that connects to a shelter.",
+        entry("capacity", "nearby_pct", "%", "Share of the floor area all shelters need that existing buildings on safe ground near each shelter already provide.",
+              f"per shelter, floor area (footprint times floors) of buildings on safe ground within {cfg['cluster_radius_m']} m, capped at the need, summed and divided by the total need", meta, "kpi.need_covered_nearby_pct", 1),
+        entry("park_exit", "river_count", "count", "Parks on freed land in the river flood zone with a mapped walk out to safe ground that leads on to a shelter.",
+              "parks of plan/freed_land.geojson with flood_river among their hazards that reach such ground on foot", meta, "kpi.park_exits_river"),
+        entry("park_exit", "river_longest_m", "m", "Longest walk from a point inside a river-zone park to safe ground that leads on to a shelter.",
               "for each park, the street node farthest from safe ground by walk; maximum over the parks", meta, "kpi.park_exit_river_longest_m"),
         entry("park_exit", "river_median_m", "m", "Median of the longest walks out of the river-zone parks to safe ground.",
               "median over parks of the walk from the park's farthest street node to safe ground", meta, "kpi.park_exit_river_median_m"),
@@ -1154,23 +1324,49 @@ def register_fragment(cfg, kpi, shelters, inputs):
          "text": "Minimum covered living space per person in a shelter in a warm climate, used to size every shelter.",
          "source": {"kind": "external", "url": cfg["m2_per_person_source"]["url"],
                     "title": cfg["m2_per_person_source"]["title"],
-                    "step": cfg["m2_per_person_source"]["statement"]},
-         "data_version": cfg["data_version"]},
+                    "step": cfg["m2_per_person_source"]["statement"]}},
     ]
     if kpi.get("sites_verified"):
-        nums.append(entry("receipts", "zone_free_sites", "count",
+        nums.append(entry("receipts", "zone_free_count", "count",
                           "Shelters whose read_sites receipt shows a zone share of 0 for every counted hazard.",
                           "count of sites in systems/shelter_receipts.json with zone_free true", meta, "kpi.sites_verified"))
+        names = {"flood_river": "river flood", "flood_coast": "coastal flood", "liquefaction": "liquefaction",
+                 "landslide": "landslide", "wildfire": "wildfire"}
+        for hz, name in names.items():
+            nums.append({"id": f"{CITY}.{AREA}.receipts.{hz}_zone_share", "unit": "share",
+                         "text": f"Share of shelter points inside the {name} zone, summed over the groups of each read_sites receipt call and the largest over all calls.",
+                         "source": {"kind": "toolkit", "tool": "read_sites", "call_ids": kpi["receipt_calls"],
+                                    "path": f"payload.sites|sum:exposure.{hz}.zone_share", "across": "max"}})
+    if kpi.get("regional_checked"):
+        for meas, path, txt in (("checked_count", "kpi.regional_checked", "Districts of the plan cut off from the two large parts of the safe street network inside the city, checked for a road way through the neighbouring towns."),
+                                ("reached_count", "kpi.regional_reached", "Of those districts, the ones with a road way to the main safe street network through the neighbouring towns, with every street inside the city on safe ground; outside the boundary the zones are not checked.")):
+            e = entry("regional", meas, "count", txt,
+                      "regional roads (export_features of the city plus about 5 km), street edges inside the city kept only on safe ground, multi-source shortest paths from the two largest safe street components",
+                      meta, path)
+            e["source"]["call_ids"] = sorted(set(base["call_ids"]) | set(reg_calls))
+            nums.append(e)
+    for k, r in enumerate(kpi.get("regional_exits") or []):
+        if not r.get("reaches_safe_ground"):
+            continue
+        subj = "regional_" + r["district"].lower().replace("-", "_")
+        src_extra = {"call_ids": sorted(set(base["call_ids"]) | set(reg_calls))}
+        for meas, field, txt in (("walk_m", "walk_to_safe_ground_m", "Walk from district {d} to the main safe street network of the city, on streets that may run through the neighbouring towns; such a route leaves the city boundary, and only the part inside the boundary is judged."),
+                                 ("outside_city_m", "outside_city_m", "Length of the walk from district {d} to the main safe street network that runs outside the city boundary, where the counted zones are not checked.")):
+            e = entry(subj, meas, "m", txt.format(d=r["district"]),
+                      "regional roads (export_features of the city plus about 5 km) with every edge inside the city on safe ground; multi-source shortest path from safe city nodes that lead to a shelter",
+                      meta, f"kpi.regional_exits[{k}].{field}")
+            e["source"].update(src_extra)
+            nums.append(e)
     for f in shelters:
         p = f["properties"]
         key = p["id"].lower().replace("-", "")
         out = "systems/shelters.geojson"
         sel = f"features[id={p['id']}].properties"
-        nums.append(entry(key, "residents_served", "residents", f"Residents of the plan whose nearest shelter is {p['id']}.",
+        nums.append(entry(key, "residents", "residents", f"Residents of the plan whose nearest shelter is {p['id']}.",
                           "home cells assigned to their nearest shelter by walk on safe streets, residents summed and rounded to the declared total", out, f"{sel}.residents_served"))
         nums.append(entry(key, "walk_max_m", "m", f"Longest walk from a home cell to shelter {p['id']}.",
-                          "maximum walk over the cells assigned to the shelter", out, f"{sel}.walk_max_m"))
-        nums.append(entry(key, "floor_area_needed_m2", "m2", f"Floor area shelter {p['id']} needs for all residents it serves.",
+                          "maximum walk over the cells with residents assigned to the shelter", out, f"{sel}.walk_max_m"))
+        nums.append(entry(key, "floor_area_m2", "m2", f"Floor area shelter {p['id']} needs for all residents it serves.",
                           "residents served times design_share times m2_per_person", out, f"{sel}.floor_area_needed_m2"))
     return {"area": AREA, "numbers": nums}
 

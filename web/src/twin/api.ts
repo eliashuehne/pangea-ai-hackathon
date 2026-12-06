@@ -53,6 +53,12 @@ export interface Grid extends Omit<GridJson, "data"> {
   values: Uint8Array;
 }
 
+export interface CityOrtho {
+  attribution: string;
+  licence: string;
+  images: { file: string; bounds_lonlat: [number, number, number, number]; width: number; height: number; m_per_px: number }[];
+}
+
 export interface NumberEntry {
   id: string;
   value: number | string | null;
@@ -86,6 +92,9 @@ export const getBuildings = (p: string, s?: AbortSignal) =>
   getJson<CityBuildings>(`${base(p)}/city/buildings`, s);
 export const getRoads = (p: string, s?: AbortSignal) => getJson<CityRoads>(`${base(p)}/city/roads`, s);
 export const getTrees = (p: string, s?: AbortSignal) => getJson<CityTrees>(`${base(p)}/city/trees`, s);
+
+export const getOrtho = (p: string, s?: AbortSignal) => getJson<CityOrtho>(`${base(p)}/city/ortho`, s);
+export const orthoUrl = (p: string, file: string) => `${base(p)}/city/ortho/${encodeURIComponent(file)}`;
 
 export async function getGrids(project: string, signal?: AbortSignal): Promise<Record<string, Grid>> {
   const { grids } = await getJson<{ grids: GridJson[] }>(`${base(project)}/city/grids`, signal);

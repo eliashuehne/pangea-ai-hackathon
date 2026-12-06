@@ -58,3 +58,17 @@ def test_city_responses_are_compressed(client):
         "/api/v1/projects/valencia/city/buildings", headers={"Accept-Encoding": "gzip"}
     )
     assert response.headers.get("content-encoding") == "gzip"
+
+
+def test_ortho_photos_are_served(client):
+    ortho = client.get("/api/v1/projects/valencia/city/ortho").json()
+    for image in ortho["images"]:
+        response = client.get(f"/api/v1/projects/valencia/city/ortho/{image['file']}")
+        assert response.status_code == 200
+        assert response.headers["content-type"] == "image/jpeg"
+        assert response.content[:2] == b"\xff\xd8"
+
+
+def test_ortho_rejects_paths_outside_the_folder(client):
+    for name in ["..%2Fmeta.json", "meta.json", "x.png"]:
+        assert client.get(f"/api/v1/projects/valencia/city/ortho/{name}").status_code == 404
