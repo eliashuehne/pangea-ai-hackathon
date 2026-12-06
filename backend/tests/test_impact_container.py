@@ -1,7 +1,8 @@
 """The impact engine in the container layout of compose.yaml and backend/Dockerfile.
 
-In the image the package lives in /app/backend/twin_api, so REPO_ROOT is /app, which holds
-no data; the repo is mounted read-only at /app/repo and TWIN_FIXTURE_ROOT points there.
+In the image the package lives in /app/backend/twin_api, and /app holds no data; the repo is
+mounted read-only at /app/repo and TWIN_FIXTURE_ROOT points there. Since main dcc709c
+REPO_ROOT follows TWIN_FIXTURE_ROOT, so the test also checks that it is the mounted checkout.
 The test copies the package into the same layout under a temporary folder and runs the
 functions behind the impact endpoints (model, objects, evaluate, optimize) in a fresh
 interpreter that sees only that copy. Before the fix the state read plan/cells.csv,
@@ -29,10 +30,11 @@ from twin_api.impact.engine import evaluate, model_doc, objects_doc
 from twin_api.impact.optimize import optimize
 from twin_api.impact.state import get_state
 
-# the layout of the image: REPO_ROOT is /app, without the repo's data
-assert paths.REPO_ROOT == backend.parent, paths.REPO_ROOT
+# the layout of the image: /app holds none of the repo's data, and REPO_ROOT follows
+# TWIN_FIXTURE_ROOT (main dcc709c), so it is the mounted checkout /app/repo
 for rel in ("plan", "data", "systems", "features"):
-    assert not (paths.REPO_ROOT / rel).exists(), rel
+    assert not (backend.parent / rel).exists(), rel
+assert paths.REPO_ROOT == repo, paths.REPO_ROOT
 
 s = get_state("valencia")
 model = model_doc(s)
