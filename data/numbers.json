@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1819,
- "verified": 1819,
+ "count": 1836,
+ "verified": 1836,
  "rejected_count": 0,
  "numbers": [
   {
@@ -876,6 +876,398 @@
    }
   },
   {
+   "id": "valencia.energy.districts.cooling_covered_residents_pct",
+   "value": 26.2,
+   "unit": "%",
+   "text": "Share of all residents who live in a district whose roofs give at least its yearly cooling electricity.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "residents of districts with rooftop yield >= cooling electricity / all residents x 100",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_cooling_covered_residents_pct"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.count",
+   "value": 128,
+   "unit": "districts",
+   "text": "Plan districts; together they hold every resident of the plan.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "features of plan/districts.geojson",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_count"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.cover_median_pct",
+   "value": 29.0,
+   "unit": "%",
+   "text": "Rooftop share of the yearly demand in the district of the median resident: half of the residents live in districts whose roofs give less.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "districts sorted by rooftop share of their demand; share of the district where the running sum of residents reaches half",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_cover_median_pct"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.cover_pct",
+   "value": 29.6,
+   "unit": "%",
+   "text": "Share of the districts' yearly demand that the roofs inside them give.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "rooftop yield in the districts / demand of the districts x 100",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_cover_pct"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.demand_gwh",
+   "value": 4103.3,
+   "unit": "GWh per year",
+   "text": "Yearly electricity demand of all plan districts: cooling of the floor area in their cells plus the other electricity of their residents.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "sum over districts of (kept floor area x 1.944 + moved residents x floor area per resident x 1.314) x cooling degree days x 24 h / SEER + residents x other electricity per resident",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_demand_gwh"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.evening_peak_mw",
+   "value": 1830.3,
+   "unit": "MW",
+   "text": "Sum of the districts' loads after sunset on the record day; the day's largest load came after sunset, so rooftop solar does not lower it.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "sum over districts of design peak (other load at the peak-to-average ratio + cooling at 46.8 C / EER) x largest load after sunset / largest load of the record day",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_evening_peak_mw"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.night_storage_mwh",
+   "value": 14731,
+   "unit": "MWh",
+   "text": "Storage all districts would need to run from sunset to sunrise of the record day on their own roofs.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "sum over districts of design peak x hours at peak from sunset to sunrise",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_night_storage_mwh"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.rooftop_gwh",
+   "value": 1214.4,
+   "unit": "GWh per year",
+   "text": "Yearly rooftop solar yield of the buildings inside the plan districts.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "sum of the rooftop solar yield of the cells in each district",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_rooftop_gwh"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.self_sufficient_count",
+   "value": 13,
+   "unit": "districts",
+   "text": "Plan districts whose roofs give at least their yearly demand.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "districts with rooftop yield >= yearly demand",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_self_sufficient_count"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.self_sufficient_night_storage_mwh",
+   "value": 129,
+   "unit": "MWh",
+   "text": "Storage the self-sufficient districts need to run from sunset to sunrise of the record day on their own roofs.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "the same sum over the self-sufficient districts",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_self_sufficient_night_storage_mwh"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.self_sufficient_residents",
+   "value": 5055,
+   "unit": "residents",
+   "text": "Residents of the plan districts whose roofs give at least their yearly demand.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "residents of districts with rooftop yield >= yearly demand",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_self_sufficient_residents"
+   }
+  },
+  {
+   "id": "valencia.energy.districts.self_sufficient_residents_pct",
+   "value": 0.6,
+   "unit": "%",
+   "text": "Share of all residents who live in a district whose roofs give at least its yearly demand.",
+   "verified": true,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "9924905561477caa",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "residents of districts with rooftop yield >= yearly demand / all residents x 100",
+    "output": "systems/energy_meta.json",
+    "path": "register.districts_self_sufficient_residents_pct"
+   }
+  },
+  {
    "id": "valencia.energy.floor_area.cooled_km2",
    "value": 86.63,
    "unit": "km2",
@@ -1146,6 +1538,84 @@
     "round": 0
    },
    "raw": 50.19091796875
+  },
+  {
+   "id": "valencia.energy.load.night_hours_at_peak",
+   "value": 8.048,
+   "unit": "h",
+   "text": "Hours at full peak load that the night from sunset to sunrise holds on the record day: Spain's load curve of 10 and 11 August 2023, divided by the day's largest value and summed from sunset to sunrise.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "integral from sunset to next sunrise of the hourly load (linear between full hours) / largest load of the day",
+    "output": "systems/energy_meta.json",
+    "path": "register.load_night_hours_at_peak"
+   }
+  },
+  {
+   "id": "valencia.energy.load.record_day_afternoon_max_mw",
+   "value": 35067,
+   "unit": "MW",
+   "text": "Largest 5-minute load of Spain's grid in the afternoon of 10 August 2023, at 14:35; it stayed below the evening value (Red Electrica, peninsula and islands).",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T12:00&end_date=2023-08-10T17:59&time_trunc=hour",
+    "title": "Red Electrica REData, Demanda nacional en tiempo real, Demanda real, 10 August 2023 12:00 to 17:59",
+    "step": "largest 5-minute value, at 14:35 (+02:00)"
+   }
+  },
+  {
+   "id": "valencia.energy.load.record_day_max_mw",
+   "value": 35262,
+   "unit": "MW",
+   "text": "Largest 5-minute load of Spain's grid on 10 August 2023, the day of Valencia's record temperature; it came at 21:40, after sunset (Red Electrica, peninsula and islands).",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T18:00&end_date=2023-08-10T23:59&time_trunc=hour",
+    "title": "Red Electrica REData, Demanda nacional en tiempo real, Demanda real, 10 August 2023 18:00 to 23:59",
+    "step": "largest 5-minute value, at 21:40 (+02:00)"
+   }
+  },
+  {
+   "id": "valencia.energy.load.sunset_h",
+   "value": 21.095,
+   "unit": "h, local time (+02:00)",
+   "text": "Sunset in Valencia on 10 August 2023 in local summer time, in decimal hours: NOAA solar position equations at the resident-weighted centre of the plan districts.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "NOAA sunset (zenith 90.833 degrees) on 10 August 2023 at the resident-weighted centre of the plan districts",
+    "output": "systems/energy_meta.json",
+    "path": "register.load_sunset_h"
+   }
   },
   {
    "id": "valencia.energy.local.cover_pct",
@@ -1675,6 +2145,24 @@
     "url": "https://docs.nlr.gov/docs/fy19osti/74184.pdf",
     "title": "Denholm et al. 2019, NREL/TP-6A20-74184, p. 1"
    }
+  },
+  {
+   "id": "valencia.energy.storage.night_share_pct",
+   "value": 49.7,
+   "unit": "%",
+   "text": "Share of that night that a battery of 4 hours at the peak load carries.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "calc",
+    "expr": "a / b * 100",
+    "inputs": {
+     "a": "valencia.energy.storage.hours",
+     "b": "valencia.energy.load.night_hours_at_peak"
+    }
+   },
+   "raw": 49.70178926441352
   },
   {
    "id": "valencia.energy.storage.power_mw",
