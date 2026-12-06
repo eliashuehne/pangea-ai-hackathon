@@ -1,0 +1,16 @@
+{
+  "baseline_snapshot_id": "valencia-baseline-v1",
+  "layers": [
+    {
+      "layer_key": "flood_river:in_zone",
+      "version_id": "valencia-flood-river-v1",
+      "unit": "share",
+      "scenario": "500-year river flood",
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "asset_url": null,
+      "coverage": "modeled"
+    }
+  ]
+}
