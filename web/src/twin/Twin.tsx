@@ -838,6 +838,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
   }
 
   const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
+  // For the surface: which grids this project has. A switch that names a grid shows only where the project has it.
+  const gridKeys = useMemo(() => (data.grids ? Object.keys(data.grids) : undefined), [data.grids]);
   const layerContext = useMemo<LayerContext | null>(
     () =>
       data.meta
@@ -1022,6 +1024,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
           loading={loading}
           error={error}
           numbers={data.numbers}
+          grids={gridKeys}
         />
       ) : null}
 
