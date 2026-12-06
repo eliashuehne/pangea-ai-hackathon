@@ -198,12 +198,7 @@
           "heat": true
         }
       },
-      "steps": [
-        {
-          "at_s": 4.5,
-          "caption": "Without hazard streets, the city splits {{valencia.today.network_split.north_pct}}% north, {{valencia.today.network_split.south_pct}}% south."
-        }
-      ]
+      "steps": []
     },
     {
       "id": "plan",
