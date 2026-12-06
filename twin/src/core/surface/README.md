@@ -54,7 +54,7 @@ What the surface asks of the twin. Only `state`, `controls`, `setMode`, `toggle`
 |---|---|
 | `update()` | the state of the host changed |
 | `frame()` | once per drawn frame: the playback under the worst cases and the clock of the flight |
-| `object(card)` | a clicked object: `{ kicker, title, rows, note, source, lead? }`, the card contract of `twin/README.md`. `object(null)` closes it. `lead` is an optional sentence of the object's own |
+| `object(card)` | a clicked object: `{ kicker, title, rows, note, source, lead?, compare? }`, the card contract of `twin/README.md`. `object(null)` closes it. `lead` is the sentence of the object: a string, or a list of strings and pointers at rows `{ row: label, unit }`; a pointer becomes the value of that row with its receipt. `compare` is `{ rows: [{ label, row, plan }], delta: { row, sign, words } }` and draws two bars and a chip. Without `lead` the object shows its title and its first five rows. In the deck.gl twin `../surface-leads.js` adds both to the cards of the modules |
 | `caption(html)` | the caption of the flight |
 | `toast(text)` | a short message |
 | `slot(name, { hidden })` | an element where a part of the twin puts its own buttons or pictures. They appear under the statement |

@@ -7,6 +7,7 @@ import { PALETTE, LOOK } from './style.js';
 import { WORLD } from './world.js';
 import { CITY } from './sources.js';
 import { createSurface } from './surface/index.js';
+import { withLead } from './surface-leads.js';
 
 export function createSurfaceUI({ state, controls, modules, numbers, io, keys, legends, actions, shared = {} }) {
   const css = document.createElement('link');
@@ -102,7 +103,8 @@ export function createSurfaceUI({ state, controls, modules, numbers, io, keys, l
       surface.update();
     },
     tick: surface.frame,
-    card: surface.object,
+    // the modules' cards get their sentence here; state.selection keeps the card of the module
+    card: (c) => surface.object(withLead(c)),
     // the flight draws its own panel into the slot "tour"; the bar shows a player instead
     slot: (name) => surface.slot(name, { hidden: name === 'tour' }),
     caption: surface.caption,
