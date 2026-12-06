@@ -186,8 +186,8 @@ def get_project(project_id: str, request: Request) -> ProjectDetail:
         project = next((p for p in source.list_projects() if p.id == project_id), None)
         if project is None:
             raise HTTPException(status_code=404, detail="Unknown project")
-        return ProjectDetail(**project.model_dump(), query=None, place=None, check=None,
-                             message=None, latest_job=None)
+        return ProjectDetail(**project.model_dump(include={"id", "name", "boundary_ref", "status", "revision"}),
+                             query=None, place=None, check=None, message=None, latest_job=None)
     return _detail(_engine(request), project_id)
 
 

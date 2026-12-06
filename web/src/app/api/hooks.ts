@@ -34,8 +34,13 @@ export function isBusy(status: ProjectStatus | undefined): boolean {
   return status !== undefined && BUSY.includes(status);
 }
 
+// Polls every 3 s while any project is being located or imported, so the gallery shows progress.
 export function useProjects() {
-  return useQuery({ queryKey: keys.projects, queryFn: api.listProjects });
+  return useQuery({
+    queryKey: keys.projects,
+    queryFn: api.listProjects,
+    refetchInterval: (query) => (query.state.data?.projects.some((p) => isBusy(p.status)) ? 3000 : false),
+  });
 }
 
 // Polls every 2 s while the worker locates the city or imports data.

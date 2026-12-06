@@ -325,6 +325,8 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
         if layer.available:
             ev.layers[layer.key] = {"title": layer.title, "receipts": layer.receipt_ids, "count": None}
     for asset in source.list_assets(project_id) or []:
+        if asset.kind == "thumbnail":  # the gallery preview is not data
+            continue
         record = {"key": asset.key, "bytes": asset.bytes, "receipts": asset.receipt_ids, "detail": asset.kind}
         ev.assets[asset.key] = record
         if not isinstance(asset.meta, GridMeta):

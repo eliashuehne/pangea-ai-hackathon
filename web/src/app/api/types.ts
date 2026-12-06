@@ -12,12 +12,31 @@ export type ProjectStatus =
 
 export type JobState = "queued" | "running" | "succeeded" | "failed";
 
+// Example: contracts/examples/project-list.json. The fixture source leaves the summary fields null.
 export interface ProjectSummary {
   id: string;
   name: string;
   boundary_ref: string | null;
   status: ProjectStatus;
   revision: number | null;
+  country?: string | null;
+  residents?: number | null;
+  hazards_passing?: number | null;
+  hazards_minimum?: number | null;
+  check_call_id?: string | null;
+  message?: string | null;
+  updated_at?: string | null;
+  job?: JobProgress | null;
+  thumbnail?: string | null; // href of the 3D preview of the current revision
+}
+
+export interface JobProgress {
+  kind: "locate" | "import" | string;
+  state: JobState;
+  step: string | null;
+  steps_done: number;
+  steps_total: number;
+  message: string | null;
 }
 
 export interface ProjectList {
