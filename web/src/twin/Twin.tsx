@@ -285,7 +285,7 @@ interface MapViewState {
  * heights from the point in the screen centre. The scene is stretched by under one percent, so that a
  * degree of longitude and latitude covers the same distance as in the Web Mercator map above it.
  */
-function FollowRig({ meta, target }: { meta: CityMeta; target: React.RefObject<THREE.Vector3> }) {
+function FollowRig({ meta, target, report }: { meta: CityMeta; target: React.RefObject<THREE.Vector3>; report: boolean }) {
   const view = useRef<MapViewState | null>(null);
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
@@ -321,6 +321,11 @@ function FollowRig({ meta, target }: { meta: CityMeta; target: React.RefObject<T
     cam.near = THREE.MathUtils.clamp(d / 250, 1, 80);
     cam.far = Math.max(120000, d * 40);
     cam.updateProjectionMatrix();
+    // ?clock=1: tell the parent which view this frame shows and what time this page has, so that a
+    // recording can be checked for a lag between the two pages and for a clock that runs apart.
+    if (report && window.parent !== window) {
+      window.parent.postMessage({ type: "twin-under-frame", view: v, now: performance.now(), elapsed: state.clock.elapsedTime }, "*");
+    }
   });
   return null;
 }
@@ -419,7 +424,7 @@ export function Twin({ project }: { project: string }) {
         >
           <Suspense fallback={null}>
             <Atmosphere time={time} target={target} />
-            {follow && data.meta ? <FollowRig meta={data.meta} target={target} /> : <CameraRig goal={goal} target={target} start={start.target} />}
+            {follow && data.meta ? <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} /> : <CameraRig goal={goal} target={target} start={start.target} />}
             {data.grids ? (
               <>
                 {generated ? <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
