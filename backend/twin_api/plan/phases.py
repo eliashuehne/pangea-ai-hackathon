@@ -216,11 +216,22 @@ def build(inp: dict, rp: dict) -> dict:
         })
     odd = sum(1 for i in emptied if not inp["river"][i] and (inp["rp10"][i] > 0 or inp["rp100"][i] > 0))
     # The flood park stages use the same rule on a smaller set: freed cells whose
-    # only zone is the river and that lie fully inside the boundary.
+    # only zone is the river and that are interior, i.e. the cell and its eight
+    # neighbours lie fully inside the boundary (Cells.interior in twin_api.features.build).
+    width = inp["width"]
+
+    def inside(r) -> bool:
+        return r is not None and r["inside_share"] in ("", "1", "1.0")
+
+    def interior(r) -> bool:
+        x, y = int(r["x"]), int(r["y"])
+        return all(inside(rows.get((y + dy) * width + x + dx)) if 0 <= x + dx < width else False
+                   for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+
     park = {1: 0, 2: 0, 3: 0}
     for i, r in rows.items():
         only_river = r["flood_river"] == "1" and all(r[h] == "0" for h in OTHER_ZONES)
-        if r["freed"] == "1" and only_river and r["inside_share"] in ("", "1", "1.0"):
+        if r["freed"] == "1" and only_river and interior(r):
             park[phase_of(inp, i)] += 1
     return {"phases": out, "cells": cells, "flood_park_scope_cells": park,
             "wet_rp10_or_rp100_outside_river_zone": odd}

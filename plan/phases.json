@@ -39,9 +39,9 @@
  "wet_rp10_or_rp100_outside_river_zone": 20,
  "flood_park_scope_cells": {
   "cells": {
-   "1": 1134,
-   "2": 337,
-   "3": 285
+   "1": 1077,
+   "2": 322,
+   "3": 281
   },
   "note": "The same rule on the flood park's own set (freed, river zone only, fully inside) gives the stage cell counts of features/flood_park.geojson."
  },
