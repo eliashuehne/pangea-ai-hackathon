@@ -134,7 +134,13 @@ def main() -> None:
         x0 = big_size + pad * 2
         d.rectangle([x0 + 14, pad + big_size - 26, x0 + 14 + sb, pad + big_size - 20], fill=(255, 255, 255))
         d.text((x0 + 20 + sb, pad + big_size - 36), sb_label, fill=(255, 255, 255), font=font(20))
-        zones = "; ".join(f"{ZONE_NAME[z]} ({COLOUR_NAME[z]})" for z in p["zones"])
+        def detail(z):
+            if z == "flood_river" and p.get("river_depth_m_at_point") is not None:
+                return f", {p['river_depth_m_at_point']:.1f} m deep"
+            if z == "wildfire" and p.get("wildfire_classes_at_point"):
+                return ", " + ", ".join(c.split(",")[0] for c in p["wildfire_classes_at_point"])
+            return ""
+        zones = "; ".join(f"{ZONE_NAME[z]}{detail(z)} ({COLOUR_NAME[z]})" for z in p["zones"])
         receipt = p.get("read_sites_call_id") or "pending"
         lon, lat = p["point"]
         coord = f"{abs(lat):.5f} {'N' if lat >= 0 else 'S'}, {abs(lon):.5f} {'E' if lon >= 0 else 'W'}"
@@ -156,7 +162,8 @@ def main() -> None:
         cards.append(card)
         print(f"wrote {out.relative_to(config.ROOT)}")
 
-    # Contact sheet, two cards per row, scaled down.
+    # Contact sheet of the jury finds, two cards per row, scaled down.
+    cards = [c for c, f in zip(cards, finds) if f["properties"].get("jury", True)]
     if cards:
         w = 1000
         thumbs = [c.resize((w, int(c.height * w / c.width)), Image.LANCZOS) for c in cards]
@@ -165,8 +172,8 @@ def main() -> None:
         sheet = Image.new("RGB", (w * 2 + 30, rows * (th + 10) + 10), (10, 10, 10))
         for i, t in enumerate(thumbs):
             sheet.paste(t, (10 + (i % 2) * (w + 10), 10 + (i // 2) * (th + 10)))
-        sheet.save(OUTDIR / "overview.png", optimize=True)
-        print(f"wrote {(OUTDIR / 'overview.png').relative_to(config.ROOT)}")
+        sheet.save(OUTDIR / "overview.jpg", quality=90)
+        print(f"wrote {(OUTDIR / 'overview.jpg').relative_to(config.ROOT)}")
 
 
 if __name__ == "__main__":

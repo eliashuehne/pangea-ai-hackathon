@@ -1,8 +1,50 @@
 # Bonus model: what already stands in the city's hazard zones
 
-The brief asks for "a model that spots what already stands in a hazard zone from satellite images alone: buildings, building sites, parks, liveable areas". This folder trains such a model on a Sentinel-2 scene of the city and reports only finds it is very sure of, each inside a counted worst-case zone of the PangeAI toolkit and each with a toolkit receipt.
+The brief asks for "a model that spots what already stands in a hazard zone from satellite images alone: buildings, building sites, parks, liveable areas". This folder trains such a model on a Sentinel-2 scene of the city and reports only finds it is very sure of, each inside a counted worst-case zone of the PangeAI toolkit and each with a toolkit receipt. The team's city is Valencia; the code runs for any city with a file in `cities/`.
 
-RESULTS_PLACEHOLDER
+In short: a two-stage gradient-boosted classifier reads only the Sentinel-2 true-colour image of Valencia from 8 September 2026 and labels every 10 m pixel; its training labels come from Overture footprints, WorldCover 2021 and GHSL residents. Five-fold spatial cross-validation on 640 m blocks means every find was predicted by a model that never saw the labels of its own block. At a confidence of at least 0.9 the held-out precision is 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas. Building sites come from change against a second scene of 28 June 2025. Ten finds inside the counted zones, each confirmed in its zone and inside the city boundary by `read_sites`, are in `data/bonus/valencia/finds/` with before, after and zone views.
+
+## Result for Valencia: ten finds for the jury
+
+All ten on one sheet: [`data/bonus/valencia/finds/overview.jpg`](../../data/bonus/valencia/finds/overview.jpg). Every evidence point lies inside the claimed zone and inside the boundary according to `read_sites` (call `b9b210ba610e0c56`, layers `flood_river`, `wildfire`, `population`, boundary ref `e39384d8b7900f24`). Confidence is the model's mean probability over the patch; for the building site it is p(building) + p(paved) on the changed ground.
+
+| Find | Class | Point (lat, lon) | Confidence | Area | Zone at the point (toolkit) | Card |
+|---|---|---|---|---|---|---|
+| F01 | Park | 39.47553, -0.36793 | 0.99 | 5.28 ha | river flood 1-in-500, 6.5 m deep | [card](../../data/bonus/valencia/finds/F01_park.png) |
+| F02 | Building | 39.47797, -0.39838 | 0.98 | 0.46 ha | river flood, 0.9 m | [card](../../data/bonus/valencia/finds/F02_building.png) |
+| F03 | Liveable area | 39.42976, -0.36514 | 1.00 | 17.74 ha | wildfire, WUI interface | [card](../../data/bonus/valencia/finds/F03_liveable_area.png) |
+| F04 | Building site | 39.43469, -0.33785 | 0.81 | 0.78 ha | river flood, 0.9 m; wildfire, WUI interface | [card](../../data/bonus/valencia/finds/F04_building_site.png) |
+| F05 | Park | 39.47860, -0.38923 | 0.98 | 2.54 ha | river flood, 7.1 m | [card](../../data/bonus/valencia/finds/F05_park.png) |
+| F06 | Building | 39.45089, -0.33200 | 0.95 | 0.42 ha | river flood, 1.6 m | [card](../../data/bonus/valencia/finds/F06_building.png) |
+| F07 | Liveable area | 39.48515, -0.36537 | 1.00 | 1.20 ha | river flood, 0.6 m | [card](../../data/bonus/valencia/finds/F07_liveable_area.png) |
+| F08 | Park | 39.49212, -0.40442 | 0.98 | 3.32 ha | river flood, 4.8 m | [card](../../data/bonus/valencia/finds/F08_park.png) |
+| F09 | Building | 39.42921, -0.33410 | 0.95 | 0.56 ha | wildfire, WUI interface | [card](../../data/bonus/valencia/finds/F09_building.png) |
+| F10 | Liveable area | 39.44671, -0.33343 | 1.00 | 2.79 ha | river flood, 1.1 m | [card](../../data/bonus/valencia/finds/F10_liveable_area.png) |
+
+F04 is a new structure on a plot that was bare ground in June 2025; the card shows both dates. Ten reserves (R01 to R10: two building sites, two liveable areas, six parks) are confirmed the same way (`read_sites` call `2893bcc999c38f6f`) and have cards too. Outlines, points and receipts for all twenty: `data/bonus/valencia/finds.geojson` and `finds.csv`.
+
+### How the ten were chosen
+
+- The out-of-fold maps give 81 patches inside a counted zone: 41 parks, 25 buildings, 8 liveable areas, 7 building sites.
+- 33 pass the rules below (confidence, size, evidence point at least 20 m inside, map labels agree on at least half the patch).
+- 4 were rejected at the visual check, with the reason in `cities/valencia.vetting.json`: a football pitch with artificial turf and a green strip by a road (both taken for parks), a dark farm field (park), and greenhouse roofs among fields (building site).
+- 10 jury finds and 10 reserves were spread over the four classes and the city; all 20 were confirmed by `read_sites`.
+
+### Model quality (Valencia, held-out blocks, 1,273,847 labelled pixels)
+
+| Stage-1 class | Labelled pixels | Precision | Recall | Precision at confidence >= 0.9 |
+|---|---|---|---|---|
+| building | 149,577 | 0.77 | 0.74 | 0.947 |
+| paved | 214,964 | 0.70 | 0.70 | 0.904 |
+| trees | 113,062 | 0.69 | 0.73 | 0.922 |
+| grass | 181,834 | 0.59 | 0.62 | 0.875 |
+| trees or grass (park vegetation) | | | | 0.912 |
+| crops | 169,123 | 0.70 | 0.65 | 0.867 |
+| bare | 32,751 | 0.44 | 0.49 | 0.793 |
+| water | 295,769 | 0.98 | 0.93 | 0.996 |
+| wetland | 116,767 | 0.73 | 0.84 | 0.822 |
+
+Overall stage-1 accuracy is 0.75 over eight classes. Stage 2 (liveable or not, 288,693 labelled built pixels): accuracy 0.967, liveable precision 0.986 and 0.991 at a confidence of at least 0.9. All numbers: `data/bonus/valencia/metrics.json`.
 
 ## Input: satellite images only
 
@@ -55,7 +97,7 @@ Zones: a building, park or building site counts as in a zone when at least 90 % 
 Per city in `data/bonus/<city>/`:
 
 - `finds.geojson`, `finds.csv`: the finds with outline, evidence point, class, confidence, zone and receipt.
-- `finds/*.png`: one evidence card per find (before, after, zone), `finds/overview.png` with all of them.
+- `finds/*.png`: one evidence card per find (before, after, zone), `finds/overview.jpg` with the ten jury finds.
 - `metrics.json`: cross-validated precision and recall per class.
 - `prediction_10m.tif`: the out-of-fold map (band 1 class, band 2 confidence x 100, band 3 liveable probability x 100) in the scene's UTM zone, for the twin.
 - `s2_<date>_tci.tif`: the two image clips.
@@ -76,7 +118,7 @@ export BONUS_CITY=<city>
 .venv/bin/python scripts/bonus/clip_scene.py
 .venv/bin/python scripts/bonus/clip_scene.py --before
 .venv/bin/python scripts/bonus/build_labels.py
-.venv/bin/python scripts/bonus/train_model.py        # about 8 minutes on an Apple M3 Pro
+.venv/bin/python scripts/bonus/train_model.py        # about 9 minutes on an Apple M3 Pro
 .venv/bin/python scripts/bonus/find_objects.py
 .venv/bin/python scripts/bonus/select_finds.py prepare
 # look at the selection, add rejects to cities/<city>.vetting.json, run prepare again

@@ -179,6 +179,7 @@ def attach(ns) -> None:
             continue
         exp = a.get("exposure") or {}
         confirmed = [z for z in c["zones"] if (exp.get(z) or {}).get("zone_share") == 1]
+        toolkit_zones = [z for z in config.COUNTED if (exp.get(z) or {}).get("zone_share") == 1]
         vals = a.get("values") or {}
         depth = (vals.get("flood_river") or {}).get("value")
         coast = (vals.get("flood_coast") or {}).get("value")
@@ -188,11 +189,13 @@ def attach(ns) -> None:
             continue
         props = {
             "id": c["id"], "cls": c["cls"], "jury": c["id"].startswith("F"),
+            "lat": c["point"][1], "lon": c["point"][0],
             "confidence_mean": c["confidence_mean"], "confidence_min": c["confidence_min"],
             "area_m2": c["area_m2"], "label_support": c["label_support"],
-            "zones": confirmed, "point": c["point"],
-            "river_depth_m_at_point": depth, "coast_depth_m_at_point": coast,
-            "wildfire_classes_at_point": wf,
+            "zones": confirmed, "toolkit_zones_at_point": toolkit_zones, "point": c["point"],
+            "river_depth_m_at_point": None if depth is None else round(depth, 2),
+            "coast_depth_m_at_point": None if coast is None else round(coast, 2),
+            "wildfire_classes_at_point": sorted(k for k, v in (wf or {}).items() if v),
             "outside_boundary": a.get("outside_boundary"),
             "read_sites_call_id": a["_call_id"],
             "bbox_rc": c["bbox_rc"],

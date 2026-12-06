@@ -178,13 +178,21 @@ def main() -> None:
     m2 = class_metrics(y2, p2, ["not_liveable", "liveable"])
     np.save(CACHE / "stage2_proba.npy", p2[1].reshape(h, w).astype(np.float16))
 
+    # Trees or grass together, the vegetation a park find is made of.
+    veg, lab1 = p1[2] + p1[3], y1 >= 0
+    park_veg = {}
+    for t in (0.9, 0.95):
+        sel = lab1 & (veg >= t)
+        park_veg[f"precision_at_{t}"] = float(np.isin(y1[sel], [2, 3]).mean()) if sel.any() else None
+        park_veg[f"pixels_at_{t}"] = int(sel.sum())
+
     metrics = {
         "city": city.name,
         "scene": f"{city.scene('main')['href'].split('/')[-2]} TCI, find_scenes call {city.scene_call}",
         "validation": f"{FOLDS}-fold spatial cross-validation on {BLOCK * 10} m blocks; "
                       "metrics over all labelled pixels of held-out blocks",
         "features": fnames + cnames,
-        "stage1": m1, "stage2_liveable": m2,
+        "stage1": m1, "stage1_trees_or_grass": park_veg, "stage2_liveable": m2,
     }
     METRICS.write_text(json.dumps(metrics, indent=1))
 
