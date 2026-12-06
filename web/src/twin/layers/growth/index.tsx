@@ -357,6 +357,8 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
   const [data, setData] = useState<{ tubes: Feature[]; frames: FramesJson; crossings: Feature[] } | null>(null);
   const params = useMemo(playParams, []);
   const play = useRef({ active: params.play, t0: -1 });
+  const last = useRef(-1);
+  const builtRef = useRef<Built | null>(null);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -385,6 +387,8 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
         play.current = { active: true, t0: twin.get().t + PLAY_HOLD_S };
         twin.set({ on: { growth: true } });
       },
+      /** Where the playback stands: p from 0 to 1, and whether the data is built. */
+      state: () => ({ p: last.current, built: !!builtRef.current, playing: play.current.active, t0: play.current.t0 }),
     };
     return () => {
       delete shared.growth;
@@ -403,7 +407,7 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
   useEffect(() => () => built?.tubes.dispose(), [built]);
   useEffect(() => () => built?.crossings?.dispose(), [built]);
 
-  const last = useRef(-1);
+  builtRef.current = built;
 
   useFrame(() => {
     const st = twin.get();
