@@ -23,6 +23,9 @@ services:
       POSTGRES_DB: twin
       POSTGRES_USER: twin
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-twin}
+    ports:
+      # Loopback only, for the read-only postgres MCP server in .mcp.json.
+      - "127.0.0.1:${TWIN_DB_PORT:-55432}:5432"
     volumes:
       - postgres:/var/lib/postgresql/data
     healthcheck:
