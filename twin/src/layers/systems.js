@@ -47,7 +47,9 @@ const CROSSING_WIDTH_M = { first: 9, last: 2 }; // crossing width from the first
 // Used only when the sites carry this measure; otherwise every plate has one colour.
 const ROOF_MEASURE = 'pv_share_of_cooling_pct';
 const roofColor = (share) => [...mix(rgb(PALETTE.buildingLit), rgb(PALETTE.energy), 0.3 + 0.7 * clamp01((Number(share) || 0) / 100)).slice(0, 3), 235];
-const ROOF_PLAIN = [...mix(rgb(PALETTE.buildingLit), rgb(PALETTE.energy), 0.8).slice(0, 3), 235];
+const ROOF_TINT = 0.45; // share of the power colour in a plain solar plate: enough to read as solar, quiet enough when nearly every standing roof of the plan carries a plate
+const ROOF_PLAIN = [...mix(rgb(PALETTE.buildingLit), rgb(PALETTE.energy), ROOF_TINT).slice(0, 3), 215];
+const INPUT_NAMES_SHOWN = 3; // an input row names this many layers of a toolkit call and counts the rest
 const ARC_HEIGHT = 0.6; // arc from a replaced substation to its new site
 const WATER_SHIMMER = 0.18; // share of the wetland opacity that pulses
 const CATCHMENT_LIFT_M = 30; // the walk-limit ring of a selected shelter floats at roof level so buildings do not hide it
@@ -152,6 +154,11 @@ function measure(key) {
   for (const [suffix, unit] of UNITS) if (name.endsWith(suffix)) return { label: words(name.slice(0, -suffix.length)), unit };
   return { label: words(name), unit: /^residents/.test(key) ? 'residents' : '' };
 }
+
+// a share between 0 and 1 is shown in percent: green_share, tree_share_after, need_covered_by_building, capacity_factor
+const isShare = (key, unit) => /(^|_)share(_|$)/.test(key) || /^need_covered/.test(key) || key === 'capacity_factor' || /^share\b/.test(unit || '');
+const percent = (v) => Math.round(v * 1000) / 10;
+const shareUnit = (unit) => (/^share\b/.test(unit || '') ? String(unit).replace(/^share/, '%') : '%');
 
 function kindLabel(kind, n = 1) {
   const l = KIND_LABEL[kind];
@@ -327,8 +334,13 @@ export default {
         const call = await ctx.calllog.get(c);
         if (!call) return;
         const a = call.args || {};
-        const what = a.kind || (a.layers ? [].concat(a.layers).join(', ') : a.name || (a.sites ? 'sites' : a.boundary_ref ? 'city boundary' : '')) || c;
-        this.calls[c] = { tool: call.tool, what: String(what) };
+        let what = a.kind || a.name || (a.sites ? 'sites' : a.boundary_ref ? 'city boundary' : '') || c;
+        if (a.layers) {
+          const names = [].concat(a.layers).map((l) => String(l).replace(/_/g, ' '));
+          const rest = names.length - INPUT_NAMES_SHOWN;
+          what = rest > 1 ? `${names.slice(0, INPUT_NAMES_SHOWN).join(', ')} and ${rest} more layers` : names.join(', ');
+        }
+        this.calls[c] = { tool: call.tool, what: String(what).replace(/_/g, ' ') };
       } catch (e) {
         /* a call missing from the log keeps its bare id */
       }
@@ -554,7 +566,7 @@ export default {
         if (found && found.length) {
           const color = this.roofScale ? roofColor(p[ROOF_MEASURE]) : ROOF_PLAIN;
           for (const b of found) groups.roof.push({ p, polygon: lift(b.polygon, b.h + ROOF_LIFT_M), color });
-          groups.roofEdge.push({ p, path: polygon[0], color: [...base.slice(0, 3), 120] });
+          groups.roofEdge.push({ p, path: polygon[0], color: [...base.slice(0, 3), 70] });
         } else groups.area.push({ p, polygon, color: [...base.slice(0, 3), 70] });
       } else if (as === 'canopy') {
         groups.area.push({ p, polygon, color: [...mix(base, rgb(PALETTE.ground), 0.6).slice(0, 3), 150] });
@@ -688,9 +700,13 @@ export default {
       if (typeof value === 'object') continue;
       // the registry entry wins when it exists; otherwise the site's own value, covered by the first row
       const n = ids[key] && ctx.numbers.has(ids[key]) ? ctx.numbers.get(ids[key]) : null;
-      if (n && receipt && ctx.numbers.receipt(ids[key]) === receipt && n.value != null) rows.push({ label: m.label, value: n.value, unit: m.unit || n.unit });
+      if (n && n.value != null && typeof n.value === 'number' && isShare(key, n.unit) && n.value >= 0 && n.value <= 1) {
+        const r = ctx.numbers.receipt(ids[key]);
+        rows.push({ label: m.label, value: percent(n.value), unit: shareUnit(n.unit), receipt: r && r !== receipt ? r : undefined, status: r ? undefined : 'not verified yet' });
+      } else if (n && receipt && ctx.numbers.receipt(ids[key]) === receipt && n.value != null) rows.push({ label: m.label, value: n.value, unit: m.unit || n.unit });
       else if (n) rows.push({ label: m.label, number: ids[key], unit: m.unit || undefined });
       else if (typeof value === 'boolean') rows.push({ label: m.label, value: value ? 'yes' : 'no' });
+      else if (typeof value === 'number' && isShare(key) && value >= 0 && value <= 1) rows.push({ label: m.label, value: percent(value), unit: '%' });
       else rows.push({ label: m.label, value: typeof value === 'number' ? value : String(value), unit: typeof value === 'number' ? m.unit : undefined });
       for (const r of RANGES) {
         if (key !== r.mean) continue;
@@ -702,12 +718,12 @@ export default {
     const inputs = Array.isArray(p.call_ids) ? p.call_ids : [];
     for (const c of inputs) {
       const call = this.calls[c];
-      rows.push({ label: `Input: ${call ? call.tool : 'toolkit call'}`, value: call ? call.what : c, receipt: c });
+      rows.push({ label: `Input, ${call ? call.tool : 'toolkit call'}`, value: call ? call.what : c, receipt: c });
     }
     const kind = words(kindLabel(p.kind));
     return {
       kicker: `City system · ${system.label} · ${kind}`,
-      title: p.name || p.title || p.label || `${kind} ${p.id || ''}`.trim(),
+      title: p.name || p.title || (p.label && words(p.label)) || `${kind} ${p.id || ''}`.trim(),
       rows,
       note: p.why || p.text || p.reason || p.note || '',
       source: p.source_file && p.__file && p.source_file !== p.__file ? `${p.__file}, from ${p.source_file}` : p.__file || `${this.base}/sites.geojson`
