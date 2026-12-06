@@ -67,6 +67,13 @@ class FileTokenStorage:
         self._write(data)
 
 
+class NativeClientMetadata(OAuthClientMetadata):
+    """Registers as a native (RFC 8252) client. PangeAI refuses http loopback
+    redirects for the default "web" application type."""
+
+    application_type: str = "native"
+
+
 class LoginRequired(RuntimeError):
     pass
 
@@ -149,7 +156,7 @@ def oauth_provider(path: Path, *, interactive: bool, server_url: str | None = No
             return await server.wait()
         return parse_callback(input("Address: ").strip())
 
-    metadata = OAuthClientMetadata(
+    metadata = NativeClientMetadata(
         client_name="Pangea digital twin worker",
         redirect_uris=[REDIRECT_URI],
         grant_types=["authorization_code", "refresh_token"],
