@@ -237,11 +237,20 @@ class AirQualityAdapter:
     title = "Open-Meteo CAMS air quality"
     replaces: tuple[str, ...] = ("air_quality",)
 
+    def __init__(self, today=None) -> None:
+        # Explicit dates instead of past_days, so a logged answer is only replayed for the
+        # same 92-day window and a later import fetches newer data.
+        self.today = today
+
     def run(self, ctx: Context) -> AdapterResult:
+        import datetime as _dt
+
         result = AdapterResult()
         lat, lon = bbox_centre(ctx.bbox)
+        end = (self.today or _dt.datetime.now(_dt.timezone.utc).date()) - _dt.timedelta(days=1)
+        start = end - _dt.timedelta(days=91)
         params = {"latitude": lat, "longitude": lon, "hourly": "pm2_5,pm10,nitrogen_dioxide,ozone",
-                  "past_days": 92, "forecast_days": 0, "timezone": "auto"}
+                  "start_date": start.isoformat(), "end_date": end.isoformat(), "timezone": "auto"}
         try:
             raw, receipt = ctx.fetcher.fetch(
                 "open-meteo-air", "air-quality", AIR_URL, params=params, license=LICENSE,

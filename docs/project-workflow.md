@@ -34,6 +34,26 @@ sequenceDiagram
 
 A revision is written in one transaction and the project points at it only afterwards, so a failed import never leaves partial data. Every layer, grid file and number of a revision lists the call ids of the PangeAI calls it came from.
 
+## After the PangeAI exports: open data, 3D city, analysis
+
+An import runs every stage in one job (`backend/twin_api/workflow/pipeline.py`) and publishes them in the same revision:
+
+1. **PangeAI exports** (`workflow/recipe.py`): `list_layers` first, then the grids and features, then `find_scenes` for a Sentinel-2 scene.
+2. **Open data for the gaps** (`twin_api/opendata/`). PangeAI is the preferred source (Elias, 2026-12-06). An adapter only fetches data the toolkit does not have; an adapter that stands in for a PangeAI layer names it in `replaces` and is skipped when `list_layers` reports that layer available.
+   - `OsmAdapter`: OpenStreetMap through Overpass, layers `osm.amenities` (hospitals, schools, fire stations, shelters and other services), `osm.parks`, `osm.transit_stops`, `osm.transit_routes`, `osm.trees`. ODbL 1.0.
+   - `OpenMeteoAdapter`: ERA5 daily temperatures 1995 to 2024 at the city centre, numbers `climate.*`. CC BY 4.0.
+   - `AirQualityAdapter`: CAMS air quality of the last 92 days, numbers `air.*`; replaces PangeAI `air_quality`, which `list_layers` reports unavailable today. CC BY 4.0.
+3. **3D city** (`twin_api/city/build.py`, `build_parts` with `inputs_from_import`): buildings, roads, trees and hazard grids from the revision's own exports, written to `revision_city_parts`. OSM tree points replace the synthetic trees when the OSM adapter found any. The aerial image is cut from the `find_scenes` Sentinel-2 scene with HTTP range requests (`workflow/imagery.py`) and stored as part `ortho/sentinel2.png`.
+4. **Analysis** (`twin_api/analyze/`): exposure per hazard (cross-checked against check_city), buildings and services in hazard zones, green-space access and heat priority. Numbers `<project>.analysis.*`, layers `analysis.buildings_at_risk`, `analysis.services_at_risk`, `analysis.heat_priority`.
+
+A failed stage is listed on the job's message and never fails the import; only the required PangeAI exports can.
+
+### Receipts of open data
+
+Every open-data request is recorded like a PangeAI call: `$CALLLOG_ROOT/data/sourcelog.jsonl` holds the request (URL, method, parameters or body, Range header), the SHA-256 and size of the answer, the licence, the attribution and the time; the answer itself is kept in `data/sources/`. Its call id starts with `src_`. The receipts table holds it with `source` set to the provider (`osm-overpass`, `open-meteo`, `open-meteo-air`, `sentinel-cogs`). A number from open data has `source.kind = "open_data"` and lists its receipts in `source.receipt_ids` (Elias decided on 2026-12-06 that such numbers may be shown, marked as non-PangeAI); a derived number has `source.kind = "derived"` and lists the receipts of all its inputs. `python -m twin_api.receipts export` merges the source log into the repo together with the call log.
+
+`OPENDATA_MODE` selects `live`, `replay` (answers only from logged requests, no network; the tests use it) or `auto` (the default: a logged identical request is replayed, anything else is fetched).
+
 ## Where the PangeAI answers come from
 
 `PANGEAI_TOOLKIT` selects the worker's toolkit:

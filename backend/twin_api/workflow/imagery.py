@@ -27,7 +27,7 @@ import struct
 import sys
 import zlib
 from array import array
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -42,23 +42,12 @@ MAX_DOWNLOAD_BYTES = 150 * 1024 * 1024
 # Tiles closer than this in the file are fetched in one request.
 COALESCE_GAP_BYTES = 1024 * 1024
 ORTHO_FILE = "sentinel2.png"
-SCENE_WINDOW_DAYS = 183
 # Output pixels between exact UTM evaluations; positions in between are interpolated.
 CONTROL_STEP = 32
 
 
 class ImageryError(RuntimeError):
     """The scene cannot give an image for the bbox (format, coverage or size)."""
-
-
-def scene_args(bbox: list[float], today: date) -> dict[str, Any]:
-    """find_scenes arguments: the bbox centre and the last six months up to today."""
-    west, south, east, north = bbox
-    return {
-        "point": [round((west + east) / 2, 4), round((south + north) / 2, 4)],
-        "start": (today - timedelta(days=SCENE_WINDOW_DAYS)).isoformat(),
-        "end": today.isoformat(),
-    }
 
 
 # --- WGS84 -> UTM (transverse Mercator, Krueger series to n^6) ---------------------

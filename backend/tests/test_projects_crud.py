@@ -100,6 +100,7 @@ def database(monkeypatch):
         pytest.skip("set TEST_DATABASE_URL to a disposable PostGIS database")
     monkeypatch.setenv("DATABASE_URL", url)
     monkeypatch.setenv("PANGEAI_TOOLKIT", "replay")
+    monkeypatch.setenv("OPENDATA_MODE", "replay")
     monkeypatch.delenv("TWIN_DATA_SOURCE", raising=False)
     subprocess.run([sys.executable, "-m", "twin_api.init_db"], check=True, timeout=60)
     from twin_api.jobs import _engine

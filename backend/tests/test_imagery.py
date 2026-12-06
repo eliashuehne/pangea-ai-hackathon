@@ -11,7 +11,8 @@ import pytest
 from twin_api.city.models import CityOrtho
 from twin_api.opendata.fetch import Fetcher
 from twin_api.workflow import imagery
-from twin_api.workflow.imagery import ImageryError, lonlat_to_utm, ortho_from_scene, scene_args
+from twin_api.workflow.imagery import ImageryError, lonlat_to_utm, ortho_from_scene
+from twin_api.workflow.recipe import scene_args
 
 # --- UTM ---------------------------------------------------------------------------
 

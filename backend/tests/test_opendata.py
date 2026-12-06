@@ -353,7 +353,7 @@ def test_openmeteo_live_then_replay(tmp_path, fake_http):
 def test_air_quality_live_then_replay(tmp_path, fake_http):
     calls, _ = fake_http
     live = AirQualityAdapter().run(ctx_for(tmp_path, "live"))
-    assert calls[0][3]["past_days"] == 92 and calls[0][3]["forecast_days"] == 0
+    assert "past_days" not in calls[0][3] and calls[0][3]["start_date"] < calls[0][3]["end_date"]
     nums = numbers(live)
     assert nums["testcity.air.pm2_5.mean_ugm3"]["value"] == 16.4
     assert nums["testcity.air.pm10.mean_ugm3"]["value"] == 20.0
@@ -377,3 +377,19 @@ def test_registry_select():
     assert notes == ["Open-Meteo CAMS air quality: PangeAI has air_quality"]
     run, notes = select(ADAPTERS, set())
     assert [a.key for a in run] == ["osm", "open-meteo", "open-meteo-air"] and notes == []
+
+
+def test_receipts_export_merges_source_receipts(tmp_path):
+    import json as _json
+
+    from twin_api.receipts import export
+
+    src, dst = tmp_path / "src", tmp_path / "dst"
+    (src / "data/sources").mkdir(parents=True)
+    (src / "data/sources/src_1_x.json").write_text("{}")
+    line = {"call_id": "src_1", "source": "open-meteo", "status": "finished",
+            "files": [{"path": "data/sources/src_1_x.json"}]}
+    (src / "data/sourcelog.jsonl").write_text(_json.dumps(line) + "\n")
+    first = export(src, dst)
+    assert first.appended == ["src_1"] and first.copied == ["data/sources/src_1_x.json"]
+    assert export(src, dst).appended == []
