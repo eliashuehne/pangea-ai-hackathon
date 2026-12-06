@@ -52,6 +52,51 @@ def create_job(connection: Connection, project_id: str, kind: str) -> str:
     return job_id
 
 
+def claim_preparation(engine: Engine, project_id: str, job_id: str) -> bool:
+    """Ignore duplicate deliveries after a preparation attempt has started."""
+    with engine.begin() as connection:
+        project = connection.scalar(
+            select(projects.c.status).where(projects.c.id == project_id).with_for_update()
+        )
+        if project != "locating":
+            return False
+        result = connection.execute(
+            update(project_jobs).where(
+                project_jobs.c.id == job_id,
+                project_jobs.c.project_id == project_id,
+                project_jobs.c.state == "queued",
+            ).values(state="running", updated_at=func.now())
+        )
+        return result.rowcount == 1
+
+
+def continue_to_import(
+    engine: Engine, project_id: str, locate_job: str, queue_job_id: int, check: dict[str, Any],
+) -> str | None:
+    """Publish the check and hand off to the import without an intermediate user action."""
+    with engine.begin() as connection:
+        status = connection.scalar(
+            select(projects.c.status).where(projects.c.id == project_id).with_for_update()
+        )
+        if status != "locating":
+            return None
+
+        completed = connection.execute(
+            update(project_jobs).where(project_jobs.c.id == locate_job, project_jobs.c.state == "running")
+            .values(state="succeeded", step=None, steps_done=2, updated_at=func.now())
+        )
+        if completed.rowcount != 1:
+            return None
+
+        import_job = create_job(connection, project_id, "import")
+        # Track both stages against the same queue job for stale-worker recovery.
+        connection.execute(update(project_jobs).where(project_jobs.c.id == import_job)
+                           .values(queue_job_id=queue_job_id))
+        connection.execute(update(projects).where(projects.c.id == project_id)
+                           .values(status="importing", check=check, message=None, updated_at=func.now()))
+        return import_job
+
+
 def update_job(engine: Engine, job_id: str, **values: Any) -> None:
     with engine.begin() as connection:
         connection.execute(update(project_jobs).where(project_jobs.c.id == job_id)
