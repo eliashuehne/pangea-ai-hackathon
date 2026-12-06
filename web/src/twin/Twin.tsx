@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MapControls as MapControlsImpl } from "three-stdlib";
 import {
@@ -454,6 +454,13 @@ function CameraRig({
     };
   }, [goal, camera]);
 
+  // drei's MapControls reconnects (and drops a drag in progress) whenever onStart changes, so it
+  // must stay the same function across renders; the twin re-renders often while tiles stream in.
+  const onStart = useCallback(() => {
+    mapView.release();
+    trackpadDelta.current = { yaw: 0, pitch: 0 };
+  }, []);
+
   useFrame((_, dt) => {
     const c = controls.current;
     if (!c) return;
@@ -534,10 +541,7 @@ function CameraRig({
       minDistance={15}
       maxDistance={maxCameraDistance(meta)}
       screenSpacePanning={false}
-      onStart={() => {
-        mapView.release();
-        trackpadDelta.current = { yaw: 0, pitch: 0 };
-      }}
+      onStart={onStart}
     />
   );
 }
