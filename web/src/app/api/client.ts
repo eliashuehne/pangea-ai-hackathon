@@ -1,7 +1,13 @@
 import type {
+  AdminCleanupResult,
+  AdminDeleteResult,
+  AdminOverview,
   CityQuery,
+  Inventory,
+  JobList,
   LayerList,
   NumberList,
+  PlaceSuggestionList,
   ProjectCreate,
   ProjectDetail,
   ProjectList,
@@ -58,13 +64,20 @@ export const api = {
   createProject: (body: ProjectCreate) =>
     request<ProjectDetail>("/projects", { method: "POST", body: JSON.stringify(body) }),
   locate: (id: string, body: CityQuery) =>
-    request<ProjectDetail>(`/projects/${enc(id)}/locate`, {
+    request<ProjectDetail>(`/projects/${enc(id)}/locate?auto_import=true`, {
       method: "POST",
       body: JSON.stringify(body),
     }),
   startImport: (id: string) =>
     request<ProjectDetail>(`/projects/${enc(id)}/imports`, { method: "POST" }),
+  getInventory: (id: string) => request<Inventory>(`/projects/${enc(id)}/inventory`),
+  listJobs: (id: string) => request<JobList>(`/projects/${enc(id)}/jobs`),
   listLayers: (id: string) => request<LayerList>(`/projects/${enc(id)}/layers`),
   listNumbers: (id: string) => request<NumberList>(`/projects/${enc(id)}/numbers`),
   listReceipts: (id: string) => request<ReceiptList>(`/projects/${enc(id)}/receipts`),
+  suggestPlaces: (q: string) => request<PlaceSuggestionList>(`/places/suggest?q=${enc(q)}`),
+  // Admin: refused (403) through the public link, see backend/twin_api/admin/access.py.
+  adminOverview: () => request<AdminOverview>("/admin/overview"),
+  adminDeleteProject: (id: string) => request<AdminDeleteResult>(`/admin/projects/${enc(id)}`, { method: "DELETE" }),
+  adminCleanup: () => request<AdminCleanupResult>("/admin/storage/cleanup", { method: "POST" }),
 };

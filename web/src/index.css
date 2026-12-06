@@ -28,60 +28,112 @@
   --color-ring: var(--ring);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-info: var(--info);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow-material: var(--material-shadow);
+  --ease-o2: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/*
+ * Theme tokens in the language of the twin's bottom bar (design O2): ink on a
+ * warm neutral page, white raised surfaces, frosted material, hairline borders,
+ * an ink primary pill and one cobalt accent for rings and links. Light is the
+ * default; the .dark class on <html> follows the system setting
+ * (prefers-color-scheme) and is kept in sync by src/lib/theme.ts.
+ */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --success: oklch(0.6 0.15 155);
-  --warning: oklch(0.75 0.15 75);
+  --radius: 0.875rem; /* 14px, the O2 medium radius (20 for cards, 9 for rows, pills for controls) */
+  --background: oklch(0.965 0.004 80);
+  --foreground: #1b1f24;
+  --card: #fff;
+  --card-foreground: #1b1f24;
+  --popover: #fff;
+  --popover-foreground: #1b1f24;
+  --primary: #1b1f24; /* the ink pill */
+  --primary-foreground: #fff;
+  --secondary: rgba(118, 118, 128, 0.13); /* the O2 fill */
+  --secondary-foreground: #1b1f24;
+  --muted: rgba(118, 118, 128, 0.13);
+  --muted-foreground: rgba(27, 31, 36, 0.66); /* ink-2 */
+  --accent: rgba(118, 118, 128, 0.13);
+  --accent-foreground: #1b1f24;
+  --destructive: oklch(0.56 0.21 25);
+  --border: rgba(0, 0, 0, 0.08); /* the O2 hairline */
+  --input: rgba(0, 0, 0, 0.08);
+  --ring: #0a6cff;
+  --success: oklch(0.55 0.14 155);
+  --warning: oklch(0.62 0.15 65);
+  --info: oklch(0.55 0.16 245);
+  /* frosted material of the twin bar */
+  --material-bg: rgba(255, 255, 255, 0.84);
+  --material-bg-strong: rgba(255, 255, 255, 0.93);
+  --material-blur: saturate(1.7) blur(26px);
+  --material-border: rgba(255, 255, 255, 0.55);
+  --material-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 30px rgba(15, 23, 42, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --success: oklch(0.72 0.16 155);
-  --warning: oklch(0.8 0.15 80);
+  --background: oklch(0.155 0.012 260);
+  --foreground: oklch(0.96 0.005 255);
+  --card: oklch(0.215 0.014 260);
+  --card-foreground: oklch(0.96 0.005 255);
+  --popover: oklch(0.235 0.015 260);
+  --popover-foreground: oklch(0.96 0.005 255);
+  --primary: #fff; /* the pill inverts: white on ink */
+  --primary-foreground: #1b1f24;
+  --secondary: rgba(255, 255, 255, 0.1);
+  --secondary-foreground: oklch(0.96 0.005 255);
+  --muted: rgba(255, 255, 255, 0.1);
+  --muted-foreground: rgba(240, 242, 246, 0.62);
+  --accent: rgba(255, 255, 255, 0.1);
+  --accent-foreground: oklch(0.96 0.005 255);
+  --destructive: oklch(0.68 0.19 22);
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #3b8bff;
+  --success: oklch(0.74 0.15 155);
+  --warning: oklch(0.8 0.14 78);
+  --info: oklch(0.76 0.12 235);
+  --material-bg: rgba(28, 30, 34, 0.78);
+  --material-bg-strong: rgba(28, 30, 34, 0.88);
+  --material-blur: saturate(1.6) blur(26px);
+  --material-border: rgba(255, 255, 255, 0.12);
+  --material-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.42), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
   body {
     @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
   }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* the frosted surface of the twin's bottom bar, for floating app chrome */
+@utility material {
+  background: var(--material-bg);
+  -webkit-backdrop-filter: var(--material-blur);
+  backdrop-filter: var(--material-blur);
+  border: 1px solid var(--material-border);
+  box-shadow: var(--material-shadow);
+}
+
+@utility material-strong {
+  background: var(--material-bg-strong);
+  -webkit-backdrop-filter: var(--material-blur);
+  backdrop-filter: var(--material-blur);
+  border: 1px solid var(--material-border);
+  box-shadow: var(--material-shadow);
 }

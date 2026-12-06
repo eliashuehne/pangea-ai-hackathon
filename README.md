@@ -98,7 +98,7 @@ Every number in this section is a register entry. Its id follows the number in p
 
 | System | Sites with a `read_sites` receipt | Sites without a receipt yet |
 |---|---|---|
-| Power | 52 new sites (`valencia.energy.sites.verified_count`): the rooftop solar blocks, the replacement substations and the wind check cell `WC-01` | the ground solar sites and the wind check cell `WC-02`. Today's power lines are recorded as they are and get no receipt |
+| Power | 53 new sites (`valencia.energy.sites.verified_count`): the rooftop solar blocks, the replacement substations and both wind check cells | the ground solar sites. Today's power lines are recorded as they are and get no receipt |
 | Transit | none | all demand points and crossing candidates |
 | Shade | every heat spot, tree row and wetland | none |
 | Shelters | 354 of the 354 shelters (`valencia.shelters.receipts.zone_free_count`, `valencia.shelters.sites.count`) | none |

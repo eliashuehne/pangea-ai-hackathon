@@ -81,6 +81,102 @@
             "9924905561477caa",
             "f918acca8b8e9845"
           ]
+        },
+        "network.growth_tubes": {
+          "title": "Tubes of the growth model on today's safe roads; their radius over time is in network.growth_frames",
+          "path": "network/growth/tubes.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_frames": {
+          "title": "Tube radius per tube and frame of the growth model (format living-city-growth/1)",
+          "path": "network/growth/frames.json",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_final": {
+          "title": "Network grown by the adaptive model of Tero et al. 2010",
+          "path": "network/growth/final.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_crossings": {
+          "title": "Crossings of counted zones on the grown network",
+          "path": "network/growth/crossings.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_tubes": {
+          "title": "Tubes of the growth model run with the worst case strike, on all roads with zone pieces split; their radius over time is in network.growth_strike_frames",
+          "path": "network/growth/strike/tubes.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_frames": {
+          "title": "Tube radius per tube and frame of the strike run: growth on all roads, the worst case strikes (tubes in counted zones die), regrowth (format living-city-growth/1)",
+          "path": "network/growth/strike/frames.json",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_final": {
+          "title": "Network grown by the adaptive model of Tero et al. 2010 after the worst case strike",
+          "path": "network/growth/strike/final.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_crossings": {
+          "title": "Crossings of counted zones on the network grown after the worst case strike",
+          "path": "network/growth/strike/crossings.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
         }
       },
       "city": {
@@ -92,6 +188,41 @@
         "ortho": "data/city/valencia/ortho.json"
       },
       "city_assets": "data/city/valencia/ortho"
+    },
+    {
+      "project": {
+        "id": "karachi",
+        "name": "Karachi",
+        "boundary_ref": "87004ad874975264"
+      },
+      "numbers": "data/numbers.json",
+      "layers": {
+        "plan.districts": {
+          "title": "Receiving districts of the Make Room rule in the 8 km window",
+          "path": "plan/karachi/districts.geojson",
+          "receipt_ids": [
+            "6492e73fa9c8ccda",
+            "500ea0b495c2caee",
+            "bf503fc01fe10a36"
+          ]
+        },
+        "plan.freed_land": {
+          "title": "Zone cells the Make Room rule empties in the 8 km window",
+          "path": "plan/karachi/freed_land.geojson",
+          "receipt_ids": [
+            "6492e73fa9c8ccda",
+            "500ea0b495c2caee",
+            "bf503fc01fe10a36"
+          ]
+        }
+      },
+      "city": {
+        "meta": "data/city/karachi/meta.json",
+        "buildings": "data/city/karachi/buildings.json",
+        "roads": "data/city/karachi/roads.json",
+        "trees": "data/city/karachi/trees.json",
+        "grids": "data/city/karachi/grids.json"
+      }
     }
   ]
 }

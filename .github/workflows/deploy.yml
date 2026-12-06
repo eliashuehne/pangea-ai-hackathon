@@ -1,35 +1,128 @@
 name: Check and deploy
 
+# Runs only for main: pushes to branches and pull requests start no CI.
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  backend:
+    name: backend tests (${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    services:
+      db:
+        image: imresamu/postgis:17-3.5
+        env:
+          POSTGRES_DB: twin
+          POSTGRES_USER: twin
+          POSTGRES_PASSWORD: twin
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U twin -d twin" --health-interval 3s --health-timeout 3s --health-retries 20
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
+        with:
+          # Same uv version as backend/Dockerfile.
+          version: "0.11.26"
+          cache-dependency-glob: backend/uv.lock
+      - name: Run backend test shard
+        env:
+          # Runs the schema and data migrations and the other database tests.
+          TEST_DATABASE_URL: postgresql://twin:twin@127.0.0.1:5432/twin
+          PYTHONPATH: backend
+        run: |
+          # shellcheck disable=SC2012 # test file names are test_*.py
+          files=$(ls backend/tests/test_*.py | sort | awk -v n=2 -v i="${{ matrix.shard }}" '(NR-1) % n == i-1')
+          if [ -z "$files" ]; then echo "shard ${{ matrix.shard }} is empty"; exit 1; fi
+          echo "shard ${{ matrix.shard }}: $files"
+          # shellcheck disable=SC2086 # pytest takes the file list unquoted
+          uv run --project backend --locked pytest $files --durations=10
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - run: uv run --project backend --locked pytest backend/tests
       - run: npm --prefix web ci
       - run: npm --prefix web run build
 
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install actionlint
+        run: bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
+      # The "oc" runner label only exists on the self-hosted runner.
+      - run: ./actionlint -color -ignore 'label "oc" is unknown'
+      - run: shellcheck .github/deploy/oc.sh
+      - name: Validate compose files
+        run: POSTGRES_PASSWORD=ci docker compose -f compose.yaml -f compose.prod.yaml config -q
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.26"
+      # Python errors that break at run time: syntax errors, undefined names,
+      # misused comparisons. Layout and docs checks run with the backend tests.
+      - name: Ruff (Python errors)
+        run: uvx ruff@0.17.6 check backend scripts --select E9,F63,F7,F82
+
+  # Single gate for the deploy job: a failed or cancelled check fails this job.
+  checks:
+    needs: [backend, web, lint]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All checks must pass
+        run: |
+          echo '${{ toJSON(needs) }}'
+          for r in ${{ join(needs.*.result, ' ') }}; do
+            if [ "$r" = failure ] || [ "$r" = cancelled ]; then
+              echo "a needed job ended with: $r"
+              exit 1
+            fi
+          done
+
   # Runs on the self-hosted runner on the oc server (user deploy, docker group).
-  # Only pushes to main deploy; pull requests stop after the check job.
-  deploy:
-    needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+  # Builds the release images while the checks run on GitHub, in parallel.
+  build-oc:
+    if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, oc]
+    timeout-minutes: 30
+    # Queued pushes wait; the deploy job skips any superseded commit anyway.
+    concurrency:
+      group: build-oc
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build release images
+        env:
+          SHA: ${{ github.sha }}
+          # Baked into the web bundle; overrides the server .env (docker compose prefers the shell).
+          VITE_CESIUM_ION_TOKEN: ${{ secrets.VITE_CESIUM_ION_TOKEN }}
+        run: .github/deploy/oc.sh build
+
+  # Only main deploys; a manual run on another branch stops after the checks.
+  deploy:
+    needs: [checks, build-oc]
+    if: ${{ !cancelled() && needs.checks.result == 'success' && needs.build-oc.result == 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: [self-hosted, oc]
+    timeout-minutes: 20
     environment:
       name: oc
       url: https://oracle-arm-vm.tailf637f4.ts.net
@@ -38,35 +131,36 @@ jobs:
       group: deploy-oc
       cancel-in-progress: false
     env:
-      APP_DIR: /srv/pangea-twin/app
-      ENV_FILE: /srv/pangea-twin/.env
+      SHA: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v5
 
-      # Copy the checkout to a fixed folder, so the next checkout doesn't change
-      # files under the running containers (the backend mounts the repo read-only).
-      - name: Sync checkout to the app folder
-        run: rsync -a --delete --exclude .git ./ "$APP_DIR/"
-
-      - name: Build and start the stack
-        working-directory: /srv/pangea-twin/app
+      # A queued run must not roll the site back to an older commit. The
+      # concurrency group serializes deploys, so a newer run deploys instead.
+      - name: Skip superseded commit
+        id: head
         run: |
-          test -r "$ENV_FILE" || { echo "missing $ENV_FILE on the server"; exit 1; }
-          docker compose -p pangea-twin -f compose.yaml -f compose.prod.yaml --env-file "$ENV_FILE" \
-            up -d --build --wait --wait-timeout 300 --remove-orphans
+          head=$(curl -fsS -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github.sha" \
+            "https://api.github.com/repos/${{ github.repository }}/commits/main")
+          if [ "$head" != "$SHA" ]; then
+            echo "::notice::main is at $head, this run ($SHA) is superseded; a newer run deploys"
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Smoke test
-        run: |
-          curl -fsS http://127.0.0.1:8080/healthz
-          curl -fsS http://127.0.0.1:8080/api/v1/projects > /dev/null
+      - name: Release
+        id: release
+        if: steps.head.outputs.superseded != 'true'
+        run: .github/deploy/oc.sh release
 
       - name: Show stack state on failure
-        if: failure()
-        working-directory: /srv/pangea-twin/app
-        run: |
-          docker compose -p pangea-twin -f compose.yaml -f compose.prod.yaml --env-file "$ENV_FILE" ps -a
-          docker compose -p pangea-twin -f compose.yaml -f compose.prod.yaml --env-file "$ENV_FILE" logs --tail 80 migrate api worker web
+        if: failure() && steps.head.outputs.superseded != 'true'
+        run: .github/deploy/oc.sh diagnose
 
-      - name: Remove dangling images
-        if: always()
-        run: docker image prune -f
+      - name: Roll back to the previous release
+        if: failure() && steps.release.outcome == 'failure'
+        run: .github/deploy/oc.sh rollback
+
+      - name: Clean up old releases and images
+        if: always() && steps.head.outputs.superseded != 'true'
+        run: .github/deploy/oc.sh cleanup

@@ -29357,8 +29357,22 @@
      "28b471bd4bc88dc6",
      "9c59901d217b616d"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "f7fefcea294fcfca",
+    "verified": true,
+    "receipt_zone_shares": {
+     "flood_river": 0,
+     "flood_coast": 0,
+     "liquefaction": 0,
+     "landslide": 0,
+     "wildfire": 0
+    },
+    "receipt_values": {
+     "wind_power_100m": 178.0934295654297,
+     "wind_speed_100m": 4.76069974899292,
+     "land_cover": {
+      "bare": 1
+     }
+    }
    }
   },
   {

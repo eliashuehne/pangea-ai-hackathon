@@ -52,7 +52,9 @@ def test_fixture_source_is_ready_without_a_database(fixture_client):
 def test_fixture_source_lists_projects(fixture_client):
     assert fixture_client.get("/api/v1/projects").json() == {
         "projects": [{"id": "valencia", "name": "Valencia", "boundary_ref": "b",
-                      "status": "ready", "revision": None}]
+                      "status": "ready", "revision": None, "country": None, "residents": None,
+                      "hazards_passing": None, "hazards_minimum": None, "check_call_id": None,
+                      "message": None, "updated_at": None, "job": None, "thumbnail": None}]
     }
 
 
@@ -82,12 +84,14 @@ def test_repo_fixture_manifest_is_valid():
     from twin_api.sources import REPO_ROOT, FixtureSource
 
     source = FixtureSource(REPO_ROOT)
-    assert [p.id for p in source.list_projects()] == ["valencia"]
-    manifest = source._projects["valencia"]["layers"]
-    for layer in source.list_layers("valencia"):
-        if layer.key.startswith("plan."):
-            assert layer.available, layer.key
-        assert layer.receipt_ids or manifest[layer.key].get("receipts_per_feature"), layer.key
+    ids = [p.id for p in source.list_projects()]
+    assert "valencia" in ids
+    for project in ids:
+        manifest = source._projects[project]["layers"]
+        for layer in source.list_layers(project):
+            if layer.key.startswith("plan."):
+                assert layer.available, (project, layer.key)
+            assert layer.receipt_ids or manifest[layer.key].get("receipts_per_feature"), (project, layer.key)
 
 
 def test_layer_list_contract_example_matches_the_model():
@@ -114,3 +118,55 @@ def test_repo_register_is_served(monkeypatch):
         body = client.get("/api/v1/projects/valencia/numbers?verified_only=true").json()
         assert body["numbers"] and all(n["verified"] for n in body["numbers"])
         assert client.get("/api/v1/projects/lisbon/numbers").status_code == 404
+
+
+COMPARISON = {
+    "key": "elevation.pangeai_lidar", "item": "elevation",
+    "quantity": "Ground elevation in metres above sea level", "unit": "m",
+    "method": "grid_gap", "tolerance": 2.0, "tolerance_note": "why",
+    "verdict": "partial",
+    "metrics": {"cells_compared": 41212, "coverage": 0.93, "share_within": 0.81,
+                "median_abs_gap": 0.7, "p95_abs_gap": 3.4, "bias": 0.4},
+    "sources": [
+        {"label": "PangeAI export_grid elevation (50 m)", "kind": "pangeai", "role": "compared",
+         "resolution": "50 m cells", "call_ids": ["c1"]},
+        {"label": "PNOA LiDAR terrain (CNIG)", "kind": "lidar", "role": "used",
+         "resolution": "5 m cells", "call_ids": ["src_l1"]},
+    ],
+    "worst": [{"lon": -0.39, "lat": 39.48, "values": [18.2, 7.9], "gap": -10.3}],
+    "note": None, "receipt_ids": ["c1", "src_l1"],
+}
+
+
+def _fixture(tmp_path, entry):
+    (tmp_path / "data").mkdir(exist_ok=True)
+    (tmp_path / "data/fixtures.json").write_text(json.dumps({
+        "projects": [{"project": {"id": "p", "name": "P", "boundary_ref": None},
+                      "layers": {}, **entry}]
+    }))
+    from twin_api.sources import FixtureSource
+
+    return FixtureSource(tmp_path)
+
+
+def test_fixture_source_serves_comparisons(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/agreement.json").write_text(json.dumps({"comparisons": [COMPARISON]}))
+    source = _fixture(tmp_path, {"comparisons": "data/agreement.json"})
+    comparisons = source.comparisons("p")
+    assert len(comparisons) == 1 and comparisons[0].key == "elevation.pangeai_lidar"
+    assert source.comparisons("unknown") is None
+
+
+def test_fixture_source_without_comparisons_returns_empty(tmp_path):
+    source = _fixture(tmp_path, {})
+    assert source.comparisons("p") == []
+    source = _fixture(tmp_path, {"comparisons": "data/missing.json"})
+    assert source.comparisons("p") == []
+
+
+def test_unconfigured_source_has_no_comparisons():
+    from twin_api.sources import SourceUnavailable, UnconfiguredSource
+
+    with pytest.raises(SourceUnavailable):
+        UnconfiguredSource().comparisons("valencia")

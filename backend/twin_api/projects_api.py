@@ -11,11 +11,13 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, insert, select, update
 from sqlalchemy.engine import Engine
 
+from .admin import usage as admin_usage
+from .admin.access import require_admin
 from .db import (
     project_jobs,
     projects,
@@ -24,8 +26,11 @@ from .db import (
     revision_numbers,
     revisions,
 )
-from .jobs import IMPORT, LOCATE
+from .inventory import Inventory
+from .inventory import build as build_inventory
+from .jobs import IMPORT, LOCATE, PREPARE
 from .sources import FixtureSource, PostGISSource
+from .storage import default_storage
 from .workflow.store import create_job, new_project_id
 
 router = APIRouter(prefix="/api/v1")
@@ -42,6 +47,7 @@ class CityQuery(BaseModel):
 class ProjectCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     city: CityQuery
+    auto_import: bool = False
 
 
 class Job(BaseModel):
@@ -113,6 +119,12 @@ class Receipt(BaseModel):
     data_version: str | None
     summary: str | None
     ts_utc: str | None
+    # "pangeai" for toolkit calls; the provider (osm-overpass, catastro-inspire, ign-pnoa,
+    # open-meteo, ...) for open-data requests, whose call ids start with "src_".
+    source: str = "pangeai"
+    license: str | None = None
+    attribution: str | None = None
+    sha256: str | None = None
 
 
 class ReceiptList(BaseModel):
@@ -163,7 +175,7 @@ async def create_project(body: ProjectCreate, request: Request) -> ProjectDetail
             query=body.city.model_dump(exclude_none=True),
         ))
         job_id = create_job(connection, project_id, "locate")
-    await _defer(request, LOCATE, engine, project_id, job_id)
+    await _defer(request, PREPARE if body.auto_import else LOCATE, engine, project_id, job_id)
     return _detail(engine, project_id)
 
 
@@ -174,13 +186,15 @@ def get_project(project_id: str, request: Request) -> ProjectDetail:
         project = next((p for p in source.list_projects() if p.id == project_id), None)
         if project is None:
             raise HTTPException(status_code=404, detail="Unknown project")
-        return ProjectDetail(**project.model_dump(), query=None, place=None, check=None,
-                             message=None, latest_job=None)
+        return ProjectDetail(**project.model_dump(include={"id", "name", "boundary_ref", "status", "revision"}),
+                             query=None, place=None, check=None, message=None, latest_job=None)
     return _detail(_engine(request), project_id)
 
 
 @router.post("/projects/{project_id}/locate", status_code=202)
-async def locate_again(project_id: str, body: CityQuery, request: Request) -> ProjectDetail:
+async def locate_again(
+    project_id: str, body: CityQuery, request: Request, auto_import: bool = False,
+) -> ProjectDetail:
     """Run find_place again with a corrected name, country or admin level."""
     engine = _engine(request)
     with engine.begin() as connection:
@@ -194,7 +208,7 @@ async def locate_again(project_id: str, body: CityQuery, request: Request) -> Pr
             boundary_ref=None, place=None, check=None, boundary=None, updated_at=func.now(),
         ))
         job_id = create_job(connection, project_id, "locate")
-    await _defer(request, LOCATE, engine, project_id, job_id)
+    await _defer(request, PREPARE if auto_import else LOCATE, engine, project_id, job_id)
     return _detail(engine, project_id)
 
 
@@ -298,18 +312,20 @@ def update_project(project_id: str, body: ProjectUpdate, request: Request) -> Pr
     return _detail(engine, project_id)
 
 
-@router.delete("/projects/{project_id}", status_code=204)
+@router.delete("/projects/{project_id}", status_code=204, dependencies=[Depends(require_admin)])
 def delete_project(project_id: str, request: Request) -> Response:
-    """Delete a project with its jobs, revisions, features and receipts.
+    """Delete a project with its jobs, revisions, features, receipts and unused files.
 
-    Refused while a worker job runs for it. The call log keeps its PangeAI calls.
+    Same as ``DELETE /api/v1/admin/projects/{id}`` (twin_api.admin), without the summary.
+    Refused through Tailscale Funnel and while a worker job runs. The call log keeps its PangeAI calls.
     """
     engine = _engine(request)
-    with engine.begin() as connection:
-        row = _require_project(connection, project_id, lock=True)
-        if row.status in {"locating", "importing"}:
-            raise HTTPException(status_code=409, detail=f"Project is {row.status}")
-        connection.execute(projects.delete().where(projects.c.id == project_id))
+    try:
+        admin_usage.delete_project(engine, default_storage(), project_id)
+    except admin_usage.UnknownProject:
+        raise HTTPException(status_code=404, detail="Unknown project") from None
+    except admin_usage.ProjectBusy as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from None
     return Response(status_code=204)
 
 
@@ -354,3 +370,12 @@ def list_revisions(project_id: str, request: Request) -> RevisionList:
         return RevisionList(revisions=[
             RevisionInfo(**dict(r), current=r["revision"] == current) for r in rows
         ])
+
+
+@router.get("/projects/{project_id}/inventory")
+def get_inventory(project_id: str, request: Request) -> Inventory:
+    """What the current revision holds, grouped by topic (twin_api.inventory)."""
+    found = build_inventory(request.app.state.source, project_id)
+    if found is None:
+        raise HTTPException(status_code=404, detail="Unknown project")
+    return found

@@ -1,10 +1,18 @@
 import { TilesPlugin, TilesRenderer, TilesRendererContext } from "3d-tiles-renderer/r3f";
-import { CesiumIonAuthPlugin, GLTFExtensionsPlugin, ReorientationPlugin, TileCompressionPlugin, TilesFadePlugin } from "3d-tiles-renderer/plugins";
-import { useContext, useEffect, useMemo } from "react";
+import {
+  CesiumIonAuthPlugin,
+  GLTFExtensionsPlugin,
+  ReorientationPlugin,
+  TileCompressionPlugin,
+  TileFlatteningPlugin,
+  TilesFadePlugin,
+} from "3d-tiles-renderer/plugins";
+import { useContext, useEffect, useMemo, type ReactNode } from "react";
 import * as THREE from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import type { CityMeta } from "../api";
-import { lonLatToWorld } from "../frame";
+import type { TimeOfDay } from "./Atmosphere";
+import { tilesFrame } from "./terrain";
 
 // Google Photorealistic 3D Tiles, streamed through Cesium ion (asset 2275207) with the token in
 // web/.env (VITE_CESIUM_ION_TOKEN). The tiles are streamed per session and never stored: the Map Tiles
@@ -12,9 +20,11 @@ import { lonLatToWorld } from "../frame";
 export const GOOGLE_TILES_ASSET = 2275207;
 export const ionToken: string | undefined = import.meta.env.VITE_CESIUM_ION_TOKEN || undefined;
 
-// The tiles carry heights above the WGS84 ellipsoid; the scene puts mean sea level at y = 0.
-// Geoid height at Valencia. Checked by ray-casting the tiles: the sand of Malvarrosa beach lands at 0.4 m.
-const GEOID_M = 49.6;
+// The tiles carry heights above the WGS84 ellipsoid; the scene puts mean sea level at y = 0 at the
+// anchor. Height of the tiles' sea surface above the ellipsoid at Valencia, from ray-casts of the open
+// sea on 5 December 2026 after taking the curvature of the globe off (frame.ts curvatureDrop): with
+// 49.6 m the sea read +1.2 m at 0.5 m of drop and +0.6 m at 8.3 m of drop, so the anchor goes 0.9 m up.
+const GEOID_M = 50.5;
 
 export interface Credit {
   type: "string" | "html" | "image";
@@ -26,16 +36,33 @@ const draco = new DRACOLoader().setDecoderPath("https://www.gstatic.com/draco/ve
 /**
  * Photorealistic city mesh. It is re-oriented at the centre of the city extent (so the curvature of
  * the globe stays smallest where the camera flies) and moved to that point in the twin's frame.
+ * The tiles come in true metres; the twin's frame counts fewer metres per degree, so the group is
+ * scaled by 0.9986 east and 0.9959 north to keep the tiles on the hazard cells (see tilesFrame).
+ * `flatten` presses the tiles flat inside the given shapes (scene coordinates, each vertex at the
+ * ground height wanted). `shift` raises or lowers the tiles; `children` are mounted inside the
+ * tiles renderer (the E1 drape and the load state, scene/RealCity).
  */
-export function GoogleTiles({ meta, visible, onCredits }: { meta: CityMeta; visible: boolean; onCredits: (c: Credit[]) => void }) {
-  const anchor = useMemo(() => {
-    const o = meta.frame.origin;
-    const [x0, y0, x1, y1] = meta.extent;
-    const lon = o.lon + (x0 + x1) / 2 / o.m_per_deg_lon;
-    const lat = o.lat + (y0 + y1) / 2 / o.m_per_deg_lat;
-    const [x, z] = lonLatToWorld(meta, lon, lat);
-    return { lon, lat, x, z };
-  }, [meta]);
+export function GoogleTiles({
+  meta,
+  visible,
+  onCredits,
+  time = "day",
+  flatten,
+  shift = 0,
+  children,
+}: {
+  meta: CityMeta;
+  visible: boolean;
+  onCredits: (c: Credit[]) => void;
+  time?: TimeOfDay;
+  flatten?: THREE.Mesh[] | null;
+  shift?: number;
+  children?: ReactNode;
+}) {
+  useEffect(() => {
+    TILE_GRADE.value.copy(GRADES[time]);
+  }, [time]);
+  const anchor = useMemo(() => tilesFrame(meta), [meta]);
 
   const ion = useMemo(() => ({ apiToken: ionToken, assetId: GOOGLE_TILES_ASSET, autoRefreshToken: true }), []);
   const orient = useMemo(
@@ -47,17 +74,117 @@ export function GoogleTiles({ meta, visible, onCredits }: { meta: CityMeta; visi
   if (!ionToken) return null;
   return (
     // The plugin puts X west and Z north; the twin has X east and Z south, so turn half a circle about Y.
-    <group position={[anchor.x, 0, anchor.z]} rotation-y={Math.PI} visible={visible}>
+    <group position={[anchor.x, shift, anchor.z]} rotation-y={Math.PI} scale={[anchor.sx, 1, anchor.sz]} visible={visible}>
       <TilesRenderer key={`${ionToken}-${anchor.lon}-${anchor.lat}`} enabled={visible}>
         <TilesPlugin plugin={CesiumIonAuthPlugin} args={[ion]} />
         <TilesPlugin plugin={GLTFExtensionsPlugin} args={[gltf]} />
         <TilesPlugin plugin={TileCompressionPlugin} />
         <TilesPlugin plugin={TilesFadePlugin} />
         <TilesPlugin plugin={ReorientationPlugin} args={[orient]} />
+        <TilesPlugin plugin={TileFlatteningPlugin} />
         <CreditsReporter onCredits={onCredits} />
+        <Flattening shapes={flatten ?? null} />
+        <TimeGrade />
+        {children}
       </TilesRenderer>
     </group>
   );
+}
+
+/**
+ * Hands the flattening shapes to TileFlatteningPlugin. The plugin wants them in the tileset's own
+ * frame, so each shape is moved there through the inverse of the tiles' world matrix, and its
+ * direction is "down" (the twin's -Y) in that frame: it casts from below each tile vertex upwards.
+ * Every tile vertex above a shape is moved onto its surface.
+ */
+function Flattening({ shapes }: { shapes: THREE.Mesh[] | null }) {
+  const tiles = useContext(TilesRendererContext);
+  useEffect(() => {
+    if (!tiles) return;
+    // The typings of 0.5.4 still show the old (mesh, direction, threshold) signature of addShape.
+    const plugin = tiles.getPluginByName("TILE_FLATTENING_PLUGIN") as
+      | (Omit<TileFlatteningPlugin, "addShape"> & {
+          addShape(m: THREE.Mesh, d: THREE.Vector3, o: object): void;
+          _updateTile(tile: { engineData: { scene: THREE.Object3D | null } }): void;
+          twinPatched?: boolean;
+        })
+      | null;
+    if (!plugin) return;
+    // The plugin writes the moved positions but does not flag them, so a tile already on the GPU
+    // would keep its old buffer: flag them after each tile update.
+    if (!plugin.twinPatched) {
+      plugin.twinPatched = true;
+      const update = plugin._updateTile.bind(plugin);
+      plugin._updateTile = (tile) => {
+        update(tile);
+        tile.engineData.scene?.traverse((o) => {
+          const geo = (o as THREE.Mesh).geometry;
+          if (geo) geo.attributes.position.needsUpdate = true;
+        });
+      };
+    }
+    const local: THREE.Mesh[] = [];
+    const apply = () => {
+      plugin.clearShapes();
+      local.length = 0;
+      if (!shapes?.length) return;
+      tiles.group.updateWorldMatrix(true, false);
+      const toLocal = tiles.group.matrixWorld.clone().invert();
+      const down = new THREE.Vector3(0, -1, 0).transformDirection(toLocal);
+      for (const s of shapes) {
+        const mesh = new THREE.Mesh(s.geometry.clone().applyMatrix4(toLocal));
+        plugin.addShape(mesh, down, { thresholdMode: "flatten", threshold: Infinity });
+        local.push(mesh);
+      }
+    };
+    if (tiles.root) apply();
+    tiles.addEventListener("load-root-tileset", apply);
+    return () => {
+      tiles.removeEventListener("load-root-tileset", apply);
+      plugin.clearShapes();
+      local.forEach((m) => m.geometry.dispose());
+    };
+  }, [tiles, shapes]);
+  return null;
+}
+
+// The tiles are unlit with daylight baked in, so the time of day is a colour grade in their shader.
+const GRADES: Record<TimeOfDay, THREE.Vector3> = {
+  day: new THREE.Vector3(1, 1, 1),
+  golden: new THREE.Vector3(1.06, 0.84, 0.64),
+  night: new THREE.Vector3(0.07, 0.09, 0.15),
+};
+const TILE_GRADE = { value: new THREE.Vector3(1, 1, 1) };
+
+function gradeMaterial(material: THREE.Material) {
+  if (material.userData.graded) return;
+  material.userData.graded = true;
+  const previous = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous?.call(material, shader, renderer);
+    shader.uniforms.uTileGrade = TILE_GRADE;
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform vec3 uTileGrade;")
+      .replace("#include <dithering_fragment>", "#include <dithering_fragment>\ngl_FragColor.rgb *= uTileGrade;");
+  };
+  material.needsUpdate = true;
+}
+
+/** Applies the time-of-day grade to every tile model as it loads. */
+function TimeGrade() {
+  const tiles = useContext(TilesRendererContext);
+  useEffect(() => {
+    if (!tiles) return;
+    const onLoad = ({ scene }: { scene: THREE.Object3D }) =>
+      scene.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach(gradeMaterial);
+      });
+    tiles.addEventListener("load-model", onLoad as never);
+    return () => tiles.removeEventListener("load-model", onLoad as never);
+  }, [tiles]);
+  return null;
 }
 
 /** Reports the data credits of the tiles in view; the twin shows them next to the canvas. */

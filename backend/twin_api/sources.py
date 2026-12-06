@@ -16,24 +16,28 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
 
 from pydantic import BaseModel
 from sqlalchemy import and_, select, text
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
+from .agreement.models import Comparison
 from .db import (
     create_database_engine,
     database_url,
+    project_jobs,
     projects,
     revision_assets,
     revision_city_parts,
+    revision_comparisons,
     revision_layers,
     revision_numbers,
 )
-
 from .paths import REPO_ROOT
 from .storage import default_storage, sha256_file
 
@@ -47,6 +51,30 @@ class Project(BaseModel):
     status: str = "ready"
     # The published revision the viewer reads; null before the first import.
     revision: int | None = None
+    # Summary for the project gallery. The fixture source leaves these null.
+    country: str | None = None
+    residents: float | None = None  # check_city residents, receipt check_call_id
+    hazards_passing: int | None = None
+    hazards_minimum: int | None = None
+    check_call_id: str | None = None
+    message: str | None = None  # why locating or importing failed
+    updated_at: datetime | None = None
+    job: JobProgress | None = None  # the latest job, for progress while it runs
+    thumbnail: str | None = None  # href of the 3D preview of the current revision
+
+
+class JobProgress(BaseModel):
+    kind: str
+    state: str
+    step: str | None = None
+    steps_done: int = 0
+    steps_total: int = 0
+    message: str | None = None
+
+
+Project.model_rebuild()
+
+THUMBNAIL_KEY = "thumbnail"
 
 
 class LayerInfo(BaseModel):
@@ -96,13 +124,13 @@ class AssetInfo(BaseModel):
     """A file of the current revision, such as an export_grid GeoTIFF."""
 
     key: str
-    kind: str  # grid
+    kind: str  # grid, json, image
     title: str
     media_type: str
     bytes: int
     sha256: str
     receipt_ids: list[str]
-    meta: GridMeta
+    meta: GridMeta | dict[str, Any]  # GridMeta for grids; free-form for json and image assets
 
 
 class SourceUnavailable(Exception):
@@ -128,6 +156,11 @@ class DataSource(Protocol):
         """The project's number register, or None if the project does not exist."""
         ...
 
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        """Source-agreement comparisons of the current revision, or None if the
+        project does not exist. Empty when the revision has none."""
+        ...
+
     def get_city(self, project_id: str, part: str) -> bytes | None:
         """One city part of the 3D twin (see ``twin_api.city.models``) as a JSON document,
         or None if the project or part is unknown or not built yet."""
@@ -135,6 +168,11 @@ class DataSource(Protocol):
 
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
         """A binary city asset (an aerial photo named in the ``ortho`` part), or None."""
+        ...
+
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
+        """The local file of one file of a 3D Tiles tileset of the current revision
+        (asset kind ``tileset``, key ``tiles.<name>``, twin_api.lidar.tiles), or None."""
         ...
 
     def list_assets(self, project_id: str) -> list[AssetInfo] | None:
@@ -210,6 +248,17 @@ class FixtureSource:
         register = json.loads(path.read_text(encoding="utf-8"))
         return [NumberEntry.model_validate(n) for n in register["numbers"]]
 
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        entry = self._projects.get(project_id)
+        if entry is None:
+            return None
+        relative = entry.get("comparisons")
+        path = self._path(relative) if relative else None
+        if path is None or not path.is_file():
+            return []
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return [Comparison.model_validate(c) for c in data["comparisons"]]
+
     def get_city(self, project_id: str, part: str) -> bytes | None:
         entry = self._projects.get(project_id)
         relative = entry.get("city", {}).get(part) if entry else None
@@ -221,10 +270,13 @@ class FixtureSource:
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
         entry = self._projects.get(project_id)
         folder = entry.get("city_assets") if entry else None
-        if folder is None or not re.fullmatch(r"[a-z0-9_-]+\.jpg", name):
+        if folder is None or not re.fullmatch(r"[a-z0-9_-]+\.(jpg|png)", name):
             return None
         path = self._path(f"{folder}/{name}")
         return path.read_bytes() if path.is_file() else None
+
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
+        return None  # tilesets come from imports only
 
     def _asset(self, key: str, asset: dict[str, Any]) -> tuple[AssetInfo, Path] | None:
         path = self._path(asset["path"])
@@ -281,12 +333,53 @@ class PostGISSource:
             with self.engine.connect() as connection:
                 rows = connection.execute(
                     select(projects.c.id, projects.c.name, projects.c.boundary_ref, projects.c.status,
-                           projects.c.current_revision.label("revision"))
+                           projects.c.current_revision, projects.c.place, projects.c.check,
+                           projects.c.message, projects.c.updated_at)
                     .order_by(projects.c.created_at, projects.c.id)
-                ).mappings()
-                return [Project.model_validate(row) for row in rows]
+                ).mappings().all()
+                jobs = {
+                    row["project_id"]: row
+                    for row in connection.execute(
+                        select(project_jobs.c.project_id, project_jobs.c.kind, project_jobs.c.state,
+                               project_jobs.c.step, project_jobs.c.steps_done, project_jobs.c.steps_total,
+                               project_jobs.c.message, project_jobs.c.updated_at)
+                        .ext(distinct_on(project_jobs.c.project_id))
+                        .order_by(project_jobs.c.project_id, project_jobs.c.created_at.desc())
+                    ).mappings()
+                }
+                thumbs = {
+                    row["project_id"]: row["sha256"]
+                    for row in connection.execute(
+                        select(revision_assets.c.project_id, revision_assets.c.sha256)
+                        .select_from(revision_assets.join(projects, and_(
+                            projects.c.id == revision_assets.c.project_id,
+                            projects.c.current_revision == revision_assets.c.revision,
+                        )))
+                        .where(revision_assets.c.key == THUMBNAIL_KEY)
+                    ).mappings()
+                }
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
+        return [self._summary(row, jobs.get(row["id"]), thumbs.get(row["id"])) for row in rows]
+
+    @staticmethod
+    def _summary(row, job, thumb_sha: str | None) -> Project:
+        place = row["place"] or {}
+        check = row["check"] or {}
+        updated = row["updated_at"]
+        if job is not None and job["updated_at"] and (updated is None or job["updated_at"] > updated):
+            updated = job["updated_at"]
+        return Project(
+            id=row["id"], name=row["name"], boundary_ref=row["boundary_ref"], status=row["status"],
+            revision=row["current_revision"], country=place.get("country"),
+            residents=check.get("residents"), hazards_passing=check.get("hazards_passing"),
+            hazards_minimum=check.get("hazards_minimum"), check_call_id=check.get("call_id"),
+            message=row["message"], updated_at=updated,
+            job=JobProgress.model_validate({k: v for k, v in job.items() if k not in ("project_id", "updated_at")})
+            if job is not None else None,
+            thumbnail=(f"/api/v1/projects/{row['id']}/assets/{THUMBNAIL_KEY}?v={thumb_sha}"
+                       if thumb_sha else None),
+        )
 
     def list_layers(self, project_id: str) -> list[LayerInfo] | None:
         try:
@@ -341,6 +434,22 @@ class PostGISSource:
                     .order_by(revision_numbers.c.id)
                 )
                 return [NumberEntry.model_validate(entry) for entry in rows]
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        try:
+            with self.engine.connect() as connection:
+                project = self._project_row(connection, project_id)
+                if project is None:
+                    return None
+                rows = connection.scalars(
+                    select(revision_comparisons.c.entry)
+                    .where(revision_comparisons.c.project_id == project_id,
+                           revision_comparisons.c.revision == project.current_revision)
+                    .order_by(revision_comparisons.c.key)
+                )
+                return [Comparison.model_validate(entry) for entry in rows]
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
 
@@ -401,9 +510,23 @@ class PostGISSource:
 
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
         # Aerial photos are stored as city parts named "ortho/<file>" (twin_api.city.seed).
-        if not re.fullmatch(r"[a-z0-9_-]+\.jpg", name):
+        if not re.fullmatch(r"[a-z0-9_-]+\.(jpg|png)", name):
             return None
         return self.get_city(project_id, f"ortho/{name}")
+
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
+        try:
+            with self.engine.connect() as connection:
+                row = self._asset_rows(connection, project_id, f"tiles.{name}").first()
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+        if row is None or row["kind"] != "tileset":
+            return None
+        record = (row["meta"] or {}).get("files", {}).get(path)
+        if not record:
+            return None
+        local = default_storage().path(record["sha256"])
+        return local if local.is_file() else None
 
     def close(self) -> None:
         self.engine.dispose()
@@ -429,10 +552,16 @@ class UnconfiguredSource:
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
     def get_city(self, project_id: str, part: str) -> bytes | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def list_assets(self, project_id: str) -> list[AssetInfo] | None:

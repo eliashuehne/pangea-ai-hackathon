@@ -20,27 +20,31 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the server env file}
 
   migrate:
-    image: pangea-digital-twin-backend:prod
+    image: pangea-digital-twin-backend:${TWIN_IMAGE_TAG:-prod}
     environment: *prod-backend-env
 
   api:
     <<: *secrets
-    image: pangea-digital-twin-backend:prod
+    image: pangea-digital-twin-backend:${TWIN_IMAGE_TAG:-prod}
     restart: unless-stopped
     environment: *prod-backend-env
 
   worker:
     <<: *secrets
-    image: pangea-digital-twin-backend:prod
+    image: pangea-digital-twin-backend:${TWIN_IMAGE_TAG:-prod}
     restart: unless-stopped
     environment: *prod-backend-env
 
   web:
-    image: pangea-digital-twin-web:prod
+    image: pangea-digital-twin-web:${TWIN_IMAGE_TAG:-prod}
     build:
       context: ./web
       target: prod
+      args:
+        VITE_GIT_SHA: ${SHA:-${TWIN_IMAGE_TAG:-}}
+        VITE_CESIUM_ION_TOKEN: ${VITE_CESIUM_ION_TOKEN:-}
     restart: unless-stopped
     environment: !reset {}
     ports: !override
       - "127.0.0.1:${WEB_PORT:-8080}:80"
+      - "127.0.0.1:${JUDGE_WEB_PORT:-8082}:8082"

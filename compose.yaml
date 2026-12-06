@@ -55,6 +55,9 @@ services:
   worker:
     <<: *backend
     command: ["python", "-m", "twin_api.worker"]
+    # A deploy recreates the worker. On SIGTERM Procrastinate takes no new job and lets the
+    # running one finish; an import takes about 4 minutes, so the stop waits up to 15.
+    stop_grace_period: 15m
     environment:
       DATABASE_URL: postgresql://twin:twin@db:5432/twin
       TWIN_DATA_SOURCE: ${TWIN_DATA_SOURCE:-postgis}
@@ -63,6 +66,8 @@ services:
       # live with a token from `python -m twin_api.pangeai login`, otherwise replay
       # from the repo's data/calllog.jsonl (see docs/project-workflow.md).
       PANGEAI_TOOLKIT: ${PANGEAI_TOOLKIT:-auto}
+      # Open data for what PangeAI lacks (twin_api.opendata): live, replay or auto.
+      OPENDATA_MODE: ${OPENDATA_MODE:-auto}
       PANGEAI_TOKEN_FILE: /app/auth/pangeai.json
       # The worker's receipts and downloads: <root>/data/calllog.jsonl and data/raw/.
       CALLLOG_ROOT: /app/assets/pangeai
@@ -81,6 +86,7 @@ services:
       target: dev
     environment:
       API_TARGET: http://api:8000
+      VITE_CESIUM_ION_TOKEN: ${VITE_CESIUM_ION_TOKEN:-}
     ports:
       - "127.0.0.1:${WEB_PORT:-5173}:5173"
     depends_on:

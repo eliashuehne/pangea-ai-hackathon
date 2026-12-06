@@ -42,8 +42,9 @@ import sys
 from collections import defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 
+from ..grid import Grid
 from ..paths import REPO_ROOT as ROOT
-from .shelters import (INF, Grid, Ground, Metric, NodeIndex, bounded_dijkstra, build_graph,
+from .shelters import (INF, Ground, Metric, NodeIndex, bounded_dijkstra, build_graph,
                        floors_of, interior_point, largest_remainder, load_json, multi_source, polygons,
                        raster_cells, ring_area_centroid, sha256, spread_residents)
 
@@ -201,7 +202,7 @@ def candidate_buildings(buildings, ground, g100, metric, exclude_ids, near_cells
         if not ground.box(min(xs) - mx, min(ys) - my, max(xs) + mx, max(ys) + my):
             continue
         px, py = interior_point(ring, cx, cy)
-        i = g100.index(px, py)
+        i = g100.cell_of(px, py)
         if i is None or not ground.inside[i] or not ground.point(px, py):
             continue
         floors, src = floors_of(props, SETTINGS["metres_per_floor"])

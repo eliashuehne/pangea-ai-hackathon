@@ -1,0 +1,86 @@
+{
+  "area": "impact_assumptions",
+  "numbers": [
+    {
+      "id": "valencia.impact_assumptions.park_cooling.distance_m",
+      "value": 350,
+      "unit": "m",
+      "text": "Distance from the park boundary over which parks larger than the minimum area lower the temperature, from the review by Aram et al. (2019); impact model assumption park_cooling_distance_m.",
+      "source": {"kind": "external", "url": "https://doi.org/10.1016/j.heliyon.2019.e01339",
+                 "title": "Aram, Higueras García, Solgi, Mansournia, 2019: Urban green space cooling effect in cities, Heliyon 5(4):e01339, section 3"},
+      "used_in": ["twin"]
+    },
+    {
+      "id": "valencia.impact_assumptions.park_cooling.min_area_ha",
+      "value": 10,
+      "unit": "ha",
+      "text": "Park area above which the review by Aram et al. (2019) reports the longest cooling distance; impact model assumption park_cooling_min_area_ha.",
+      "source": {"kind": "external", "url": "https://doi.org/10.1016/j.heliyon.2019.e01339",
+                 "title": "Aram, Higueras García, Solgi, Mansournia, 2019: Urban green space cooling effect in cities, Heliyon 5(4):e01339, abstract and section 3"},
+      "used_in": ["twin"]
+    },
+    {
+      "id": "valencia.impact_assumptions.park_cooling.delta_c",
+      "value": 0.94,
+      "unit": "°C",
+      "text": "Mean daytime air temperature difference between a park and its built-up surroundings in the meta-analysis by Bowler et al. (2010); impact model assumption park_cooling_delta_c.",
+      "source": {"kind": "external", "url": "https://doi.org/10.1016/j.landurbplan.2010.05.006",
+                 "title": "Bowler, Buyung-Ali, Knight, Pullin, 2010: Urban greening to cool towns and cities, Landscape and Urban Planning 97(3):147-155, section 4.1, p. 149"},
+      "used_in": ["twin"]
+    },
+    {
+      "id": "valencia.impact_assumptions.embodied_co2.new_residential_kg_per_m2_a",
+      "value": 6.7,
+      "unit": "kg CO2e per m² GFA and year",
+      "text": "Average embodied greenhouse gas emissions of new residential buildings built to current energy regulations, per m² of gross floor area and year of a 50-year study period, from Röck et al. (2020).",
+      "source": {"kind": "external", "url": "https://doi.org/10.1016/j.apenergy.2019.114107",
+                 "title": "Röck et al., 2020: Embodied GHG emissions of buildings, Applied Energy 258:114107, section 3.1, p. 7 (residential, new standard)"}
+    },
+    {
+      "id": "valencia.impact_assumptions.embodied_co2.study_period_years",
+      "value": 50,
+      "unit": "years",
+      "text": "Reference study period to which Röck et al. (2020) normalise all embodied emissions per year.",
+      "source": {"kind": "external", "url": "https://doi.org/10.1016/j.apenergy.2019.114107",
+                 "title": "Röck et al., 2020: Embodied GHG emissions of buildings, Applied Energy 258:114107, section 2.2.1, formula (1)"}
+    },
+    {
+      "id": "valencia.impact_assumptions.embodied_co2.new_residential_kg_per_m2",
+      "value": 335,
+      "unit": "kg CO2e per m² GFA",
+      "text": "Embodied greenhouse gas emissions of new residential floor area over its life cycle without operational energy, the yearly average of Röck et al. (2020) times their study period; impact model assumption embodied_co2_kg_per_m2_new_residential.",
+      "source": {"kind": "calc", "expr": "per_year * years", "round": 0,
+                 "inputs": {"per_year": "valencia.impact_assumptions.embodied_co2.new_residential_kg_per_m2_a",
+                            "years": "valencia.impact_assumptions.embodied_co2.study_period_years"}},
+      "used_in": ["twin"]
+    },
+    {
+      "id": "valencia.impact_assumptions.embodied_co2.eu_benchmark_residential_kg_per_m2",
+      "value": 591,
+      "unit": "kg CO2e per m² GFA",
+      "text": "Mean life-cycle embodied carbon of the residential buildings in the European embodied carbon benchmark database (EU-ECB), over 50 years without operational energy; impact model assumption embodied_co2_kg_per_m2_residential_eu_benchmark.",
+      "source": {"kind": "external", "url": "https://doi.org/10.5281/zenodo.5895051",
+                 "title": "Röck, Sørensen, Tozan et al., 2022: Towards embodied carbon benchmarks for buildings in Europe #2, Table 6"}
+    },
+    {
+      "id": "valencia.impact_assumptions.school.walk_radius_m",
+      "value": 300,
+      "unit": "m",
+      "text": "Proximity radius for a primary school in the Spanish indicator Proximidad a equipamientos (Ministerio de Fomento guide, 2012); impact model assumption school_walk_radius_m.",
+      "source": {"kind": "external",
+                 "url": "https://static.construible.es/media/2016/12/20120731-guia-metodologica-sistemas-auditoria-certificacion-sostenibilidad-medio-urbano.pdf",
+                 "title": "Agencia de Ecología Urbana de Barcelona for the Ministerio de Fomento, 2012: Guía metodológica para los sistemas de auditoría, certificación o acreditación de la calidad y sostenibilidad en el medio urbano, indicator CHS.07.41, p. 438"},
+      "used_in": ["twin"]
+    },
+    {
+      "id": "valencia.impact_assumptions.health.walk_radius_m",
+      "value": 600,
+      "unit": "m",
+      "text": "Proximity radius for a primary care health centre in the Spanish indicator Proximidad a equipamientos (Ministerio de Fomento guide, 2012); impact model assumption health_walk_radius_m.",
+      "source": {"kind": "external",
+                 "url": "https://static.construible.es/media/2016/12/20120731-guia-metodologica-sistemas-auditoria-certificacion-sostenibilidad-medio-urbano.pdf",
+                 "title": "Agencia de Ecología Urbana de Barcelona for the Ministerio de Fomento, 2012: Guía metodológica para los sistemas de auditoría, certificación o acreditación de la calidad y sostenibilidad en el medio urbano, indicator CHS.07.41, p. 438"},
+      "used_in": ["twin"]
+    }
+  ]
+}
