@@ -243,3 +243,38 @@ export function createWaterMaterial(opts: {
   material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}`;
   return material;
 }
+
+/**
+ * Street-lamp light only, for the aerial-photo ground at night: the photo keeps
+ * its baked daylight, so the roads are drawn as additive warm pools of light on
+ * top of it instead of as asphalt. Invisible by day (scaled by uNight).
+ */
+export function createRoadGlowMaterial(): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+    uniforms: { uNight: shared.uNight },
+    vertexShader: `
+      attribute vec4 extra;
+      varying vec4 vExtra;
+      void main() {
+        vExtra = extra;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform float uNight;
+      varying vec4 vExtra;
+      void main() {
+        if (vExtra.w > 1.5) discard; // waterways
+        float pool = pow(max(0.0, 1.0 - abs(fract(vExtra.x / 25.0) - 0.5) * 2.6), 2.0);
+        float across = 1.0 - abs(vExtra.y - 0.5) * 2.0;
+        float wide = smoothstep(3.0, 9.0, vExtra.z);
+        vec3 lamp = vec3(1.0, 0.62, 0.3) * (0.05 + 0.4 * pool) * (0.4 + 0.6 * across) * (0.35 + 0.65 * wide);
+        gl_FragColor = vec4(lamp * uNight, 1.0);
+      }`,
+  });
+}

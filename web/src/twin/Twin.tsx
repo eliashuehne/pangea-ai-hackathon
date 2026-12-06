@@ -320,6 +320,7 @@ export function Twin({ project }: { project: string }) {
             ) : null}
             {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
             {meshes.roads && generated && !photoGround ? <Roads meshes={meshes.roads.meshes} /> : null}
+            {meshes.roads && generated && photoGround && time !== "day" ? <Roads meshes={meshes.roads.meshes} glowOnly /> : null}
             {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
             {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
             {meshes.roads && traffic && generated ? (
