@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { api } from "../api/client";
 import { keys, useProject, useReceipts } from "../api/hooks";
 import { useSaveCityReadiness, useSaveCityRun, type BandStats, type LayerInspection } from "../api/saveCity";
-import type { InventoryItem, ProjectAsset, Receipt } from "../api/types";
+import type { ImportDataset, InventoryItem, ProjectAsset, Receipt } from "../api/types";
 import { AgreementBox } from "./project/AgreementBox";
 import { inventoryPreview, labelForStatus, projectTwinPath, receiptAnchor, searchTerms } from "./project/saveCityPresentation";
 
@@ -124,13 +124,14 @@ function AssetMetadata({ asset }: { asset: ProjectAsset & { band_stats?: Record<
   );
 }
 
-function InventoryEntry({ item, project, assets, layerInspection, revision, version }: {
+function InventoryEntry({ item, project, assets, layerInspection, revision, version, catalogueMatches }: {
   item: InventoryItem;
   project: string;
   assets: Map<string, ProjectAsset & { band_stats?: Record<string, BandStats> }>;
   layerInspection?: Record<string, LayerInspection>;
   revision: number | null;
   version: string | null;
+  catalogueMatches: ImportDataset[];
 }) {
   const preview = inventoryPreview(project, item);
   const title = item.key === "population" ? "Population grid" : item.title;
@@ -142,10 +143,23 @@ function InventoryEntry({ item, project, assets, layerInspection, revision, vers
         <span className="min-w-0 flex-1 font-medium">{title}</span>
         <span className="flex shrink-0 flex-wrap gap-1">
           <Badge variant={item.status === "available" ? "secondary" : "outline"}>{labelForStatus(item.status)}</Badge>
+          {catalogueMatches.some((match) => match.status !== "imported") ? <Badge variant="outline">Catalogue match</Badge> : null}
         </span>
       </CollapsibleTrigger>
       <CollapsibleContent className="text-sm grid gap-4 pb-4 pl-7">
         {item.summary ? <p>{item.summary}</p> : null}
+        {catalogueMatches.length ? (
+          <ul className="grid gap-1">
+            {catalogueMatches.map((match) => (
+              <li key={match.id}>
+                <a href={match.url ?? undefined} className="text-primary underline underline-offset-2">
+                  {match.title} catalogue record
+                </a>
+                {match.source ? <span className="text-muted-foreground"> · {match.source}</span> : null}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <p className="text-muted-foreground">
           {[types.join(" / "), revision != null ? `Revision ${revision}` : "Revision unknown", version ?? "Source version unknown"].filter(Boolean).join(" · ")}
         </p>
@@ -162,7 +176,7 @@ function InventoryEntry({ item, project, assets, layerInspection, revision, vers
             </p>
             <ReceiptLinks ids={source.call_ids} />
           </div>
-        )) : <p className="text-muted-foreground">Provider, attribution and receipts unreported.</p>}
+        )) : <p className="text-muted-foreground">Stored provenance unreported.</p>}
         {item.asset_keys.map((key) => {
           const asset = assets.get(key);
           return asset ? <AssetMetadata key={key} asset={asset} /> : null;
@@ -189,6 +203,16 @@ export function ProjectDataRoute() {
   const run = useSaveCityRun(id, revision != null);
   const report = readiness.data?.revision === revision ? readiness.data : null;
   const baseline = report?.inventory ?? (inventory.data?.revision === revision ? inventory.data : undefined);
+  const jobs = useQuery({
+    queryKey: ["projects", id, "jobs", revision],
+    queryFn: () => api.listJobs(id),
+    enabled: revision != null && baseline?.source === "postgis",
+  });
+  const matches = new Map<string, ImportDataset>();
+  const importJob = jobs.data?.jobs.find((job) => job.kind === "import" && job.revision === revision && job.state === "succeeded");
+  for (const dataset of importJob?.import_progress?.datasets ?? []) {
+    if (dataset.url) matches.set(dataset.id, dataset);
+  }
   const assetMap = useMemo(() => {
     const map = new Map<string, ProjectAsset & { band_stats?: Record<string, BandStats> }>();
     if (!report?.assets) for (const asset of assets.data?.assets ?? []) map.set(asset.key, asset);
@@ -224,13 +248,26 @@ export function ProjectDataRoute() {
     }
     return additional.length ? [...current, { key: "additional", title: "Additional layers and assets", items: additional }] : current;
   }, [baseline, layers.data, assetMap, report]);
+  const itemsByDataset = new Map<string, InventoryItem>();
+  for (const topic of topics) {
+    for (const item of topic.items) {
+      for (const datasetId of item.dataset_ids ?? []) itemsByDataset.set(datasetId, item);
+    }
+  }
+  const matchesFor = (item: InventoryItem) => (item.dataset_ids ?? []).flatMap((datasetId) => matches.get(datasetId) ?? []);
   const term = filter.trim().toLowerCase();
   const shown = topics.map((topic) => ({
     ...topic,
-    items: topic.items.filter((item) => [
-      topic.title, item.title, item.key, item.summary, searchTerms[item.key],
-      item.sources.map((source) => source.label).join(" "),
-    ].join(" ").toLowerCase().includes(term)),
+    items: topic.items.filter((item) => {
+      const catalogueMatches = matchesFor(item);
+      if (!term) return !topic.key.startsWith("dataset:") || item.status !== "missing" || catalogueMatches.length > 0;
+      return [
+        topic.title, item.title, item.key, item.summary, searchTerms[item.key],
+        ...(item.dataset_ids ?? []),
+        ...item.sources.map((source) => source.label),
+        ...catalogueMatches.map((match) => match.source),
+      ].join(" ").toLowerCase().includes(term);
+    }),
   })).filter((topic) => topic.items.length);
   const manifest = run.data?.manifest;
   const canPlay = !!manifest?.scenes.length;
@@ -257,10 +294,10 @@ export function ProjectDataRoute() {
       {revision != null ? (
         <div className="grid items-start gap-7 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.65fr)]">
           <section aria-labelledby="datasets-heading" className="grid min-w-0 gap-4">
-            <h2 id="datasets-heading" className="text-xl font-semibold tracking-tight">Baseline datasets</h2>
+            <h2 id="datasets-heading" tabIndex={-1} className="text-xl font-semibold tracking-tight">Baseline datasets</h2>
             <div className="relative">
               <Search className="text-muted-foreground absolute top-2.5 left-3 size-4" aria-hidden />
-              <Input type="search" aria-label="Filter datasets" placeholder="Filter datasets" value={filter} onChange={(event) => setFilter(event.target.value)} className="pl-9" />
+              <Input type="search" aria-label="Search datasets" placeholder="Search datasets" value={filter} onChange={(event) => setFilter(event.target.value)} className="pl-9" />
             </div>
             {inventory.isPending && !baseline ? <p role="status">Loading datasets…</p> : null}
             {inventory.isError && !baseline ? <p role="alert">Could not load the baseline inventory.</p> : null}
@@ -270,7 +307,7 @@ export function ProjectDataRoute() {
               <Card key={topic.key} className="gap-2 py-4">
                 <CardHeader><CardTitle>{topic.title}</CardTitle></CardHeader>
                 <CardContent>
-                  {topic.items.map((item) => <InventoryEntry key={item.key} item={item} project={id} assets={assetMap} layerInspection={report?.layers} revision={revision} version={baseline?.data_version ?? null} />)}
+                  {topic.items.map((item) => <InventoryEntry key={item.key} item={item} project={id} assets={assetMap} layerInspection={report?.layers} revision={revision} version={baseline?.data_version ?? null} catalogueMatches={matchesFor(item)} />)}
                 </CardContent>
               </Card>
             ))}
@@ -292,6 +329,15 @@ export function ProjectDataRoute() {
                         <Badge variant="outline">{labelForStatus(step.status)}</Badge>
                       </div>
                       {step.reason ? <p className="text-muted-foreground">{step.reason}</p> : null}
+                      {step.dataset_ids?.length ? (
+                        <div className="flex flex-wrap gap-x-3 gap-y-1">
+                          {[...new Set(step.dataset_ids.flatMap((datasetId) => itemsByDataset.get(datasetId) ?? []))].map((item) => (
+                            <a key={item.key} href="#datasets-heading" onClick={() => setFilter(item.title)} className="text-primary underline underline-offset-2">
+                              {item.title}
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
                       {step.outputs?.length ? <p className="text-muted-foreground">Supported outputs · {step.outputs.join(", ")}</p> : null}
                       {step.receipt_ids?.length ? <ReceiptLinks ids={step.receipt_ids} /> : null}
                     </li>
@@ -307,6 +353,49 @@ export function ProjectDataRoute() {
                 </CardHeader>
                 <CardContent className="grid gap-4">
                   {manifest?.warnings?.map((warning) => <p key={warning} className="text-muted-foreground text-sm">{warning}</p>)}
+                  {run.data.comparison ? (
+                    <section className="grid gap-3 text-sm" aria-label="Draft comparison">
+                      <div>
+                        <h2 className="font-medium">Draft comparison</h2>
+                        <p className="text-muted-foreground">{run.data.comparison.decision}</p>
+                      </div>
+                      <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
+                        {run.data.comparison.priorities.map((priority) => <li key={priority}>{priority}</li>)}
+                      </ol>
+                      <ul className="divide-y">
+                        {run.data.comparison.candidates.map((candidate) => (
+                          <li key={candidate.id} className="grid gap-1 py-3">
+                            <p className="font-medium">
+                              {candidate.label}
+                              {candidate.id === run.data?.comparison?.selected ? " · Selected" : ""}
+                              {candidate.status === "partial" ? " · Partial" : candidate.status === "rejected" ? " · Rejected" : ""}
+                            </p>
+                            {candidate.reason ? <p className="text-muted-foreground">{candidate.reason}</p> : null}
+                            <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
+                              {Object.entries({
+                                unplaced_residents: "Residents left unplaced",
+                                unknown_residents: "Residents with unknown hazard coverage",
+                                residents_connected: "Residents connected in modeled flood",
+                                residents_with_flood_park_access: "Residents with park access in modeled flood",
+                                residents_with_park_access: "Residents with modeled park access",
+                                mean_move_m: "Mean move distance",
+                                crossing_exposed_m: "Crossing length exposed to modeled flood",
+                              }).map(([key, label]) => (
+                                <div key={key} className="contents">
+                                  <dt className="text-muted-foreground">{label}</dt>
+                                  <dd className="text-right font-mono">
+                                    {candidate.metrics[key] == null ? "Unavailable" :
+                                      `${Math.round(candidate.metrics[key]).toLocaleString()}${key.endsWith("_m") ? " m" : ""}`}
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                            {candidate.receipt_ids.length ? <ReceiptLinks ids={candidate.receipt_ids} /> : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ) : null}
                   {manifest?.scenes.map((scene) => (
                     <section key={scene.id} className="grid gap-1 text-sm">
                       <p className="font-medium">{scene.title}</p>

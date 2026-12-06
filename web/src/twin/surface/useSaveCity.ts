@@ -9,6 +9,7 @@ import { clearChanges, currentChanges, openChanges, playableScenes, sceneEvidenc
 
 const PROGRESS: Record<string, string> = {
   "check-data": "Checking city data",
+  "compare-drafts": "Comparing housing, roads and parks together",
   housing: "Checking which districts can receive residents",
   roads: "Testing which crossings stay connected in a flood",
   transmission: "Checking where floodwater reaches power lines",
@@ -123,7 +124,7 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
       : null);
   const canStart = !recording && !!readiness.data && readiness.data.revision === revision && baseline === revision
     && readiness.data.can_start !== false && latest.isSuccess
-    && !start.isPending && !running && (run?.status !== "completed" || run.baseline_revision !== revision);
+    && !start.isPending && !running && (run?.status !== "completed" || run.baseline_revision !== revision || run.can_recompare === true);
   return {
     canStart: canStart && !runId,
     retry: run?.status === "failed" || !!mutationError,

@@ -13,5 +13,7 @@
     }
   ],
   "manifest": null,
-  "error": null
+  "error": null,
+  "comparison": null,
+  "can_recompare": false
 }
