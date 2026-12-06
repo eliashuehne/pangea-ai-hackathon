@@ -234,7 +234,7 @@ export default {
       const target = pathAt(scenes[index], sceneT);
       const from = { ...cam };
       from.bearing = target.bearing + wrap180(from.bearing - target.bearing); // turn the short way
-      anchor = { cam: from, vel: vel || zeroVelocity(), t0: sceneT, blend_s };
+      anchor = { cam: from, vel: { ...(vel || zeroVelocity()) }, t0: sceneT, blend_s };
     }
 
     function cameraAt(t) {
@@ -260,7 +260,7 @@ export default {
 
     function putCamera(cam, dt) {
       if (lastSet && dt > 0 && dt < MAX_VELOCITY_GAP_S) {
-        for (const k of VIEW_KEYS) velocity[k] = (cam[k] - lastSet[k]) / dt;
+        velocity = Object.fromEntries(VIEW_KEYS.map((k) => [k, (cam[k] - lastSet[k]) / dt]));
       } else if (dt !== 0) velocity = zeroVelocity();
       lastSet = cam;
       ctx.view.set({ ...cam, bearing: wrap180(cam.bearing) });
@@ -368,7 +368,6 @@ export default {
       if (phase !== 'run') return;
       phase = 'paused';
       velocity = zeroVelocity();
-      if (byHand) ctx.ui.toast('Flight paused. Space continues.');
       emit('pause', { byHand });
       drawState();
     }
@@ -464,8 +463,10 @@ export default {
     });
 
     ctx.onInteraction(() => {
+      const first = !userMoved;
       userMoved = true;
       if (phase === 'run') pause(true);
+      else if (first) drawState();
     });
 
     // ---------------------------------------------------------------- panel
@@ -491,7 +492,7 @@ export default {
     let shownSecond = -1;
 
     function drawState() {
-      let label = 'Paused';
+      let label = index >= 0 && userMoved ? 'Paused by hand, Space continues' : 'Paused';
       if (phase === 'idle') label = 'Ready';
       else if (phase === 'run' && holding()) label = index >= scenes.length - 1 && !single ? 'Finished' : 'Holding';
       else if (phase === 'run') label = 'Playing';
