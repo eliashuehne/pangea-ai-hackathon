@@ -390,6 +390,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
         const lod = efficient ? m.nearEff : m.near;
         const parts = lod.parts.map((p) => {
           const im = instanced(p.geometry, p.material, nearCap);
+          im.userData.tier = "car-near";
           if (p.paint) im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, nearCap) * 3), 3);
           return im;
         });
@@ -405,6 +406,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
         const wheelTransforms: WheelTransform[][] = [];
         for (const [geo, g] of groups) {
           const im = instanced(geo, g.material, nearCap * g.transforms.length);
+          im.userData.tier = "car-near";
           wheelMeshes.push(im);
           wheelTransforms.push(g.transforms);
         }
@@ -413,6 +415,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       const mid = assets.cars.map((m, mi) => ({
         parts: m.mid.parts.map((p) => {
           const im = instanced(p.geometry, p.material, midCap(mi));
+          im.userData.tier = "car-mid";
           if (p.paint) im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, midCap(mi)) * 3), 3);
           return im;
         }),
@@ -439,6 +442,8 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       });
     const near = build((m) => (efficient ? m.mid : m.near));
     const mid = build((m) => m.mid);
+    for (const p of near) for (const im of p.parts) im.userData.tier = "person-near";
+    for (const p of mid) for (const im of p.parts) im.userData.tier = "person-mid";
     return { near, mid, uniforms } as PersonPools;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assets, kind, nearCap, efficient, count]);
@@ -459,6 +464,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       sphere: new THREE.Sphere(new THREE.Vector3(), 120),
       lineCars: new Map<number, number[]>(),
       lastTiers: { near: 0, mid: 0, far: 0 },
+      looksAssigned: false,
       nearSel: [] as { d: number; i: number }[],
       counters: new Int32Array(64),
       m: new THREE.Matrix4(),
@@ -515,8 +521,17 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       // fullscreen quad, so accumulate manually to count the whole frame.
       state.gl.info.autoReset = false;
       const info = state.gl.info.render;
-      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number; tiers?: unknown } };
-      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1, tiers: scratch.lastTiers };
+      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number; tiers?: unknown; im?: unknown } };
+      const im = { carNear: 0, carMid: 0, personNear: 0, personMid: 0 };
+      state.scene.traverse((o) => {
+        if (!(o as THREE.InstancedMesh).visible) return;
+        const t = o.userData?.tier;
+        if (t === "car-near") im.carNear++;
+        else if (t === "car-mid") im.carMid++;
+        else if (t === "person-near") im.personNear++;
+        else if (t === "person-mid") im.personMid++;
+      });
+      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1, tiers: scratch.lastTiers, im };
       state.gl.info.reset();
     }
     if (count <= 0) return;
@@ -553,6 +568,16 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
     scratch.projScreen.multiplyMatrices(state.camera.projectionMatrix, state.camera.matrixWorldInverse);
     scratch.frustum.setFromProjectionMatrix(scratch.projScreen);
     const cam = state.camera.position;
+
+    // Agents spawned before the models finished loading were all assigned
+    // model 0; re-roll looks once the model list exists so the mix is right.
+    if (modelList && !scratch.looksAssigned) {
+      scratch.looksAssigned = true;
+      for (let i = 0; i < count; i++) {
+        const l = agents.line[i];
+        assignLook(i, l >= 0 ? classes[roads.classes[l]].width_m : 0);
+      }
+    }
 
     const radius = Math.min(Math.max(450, camDist * 1.15), 3500);
     const rehomeBudget = Math.min(active, 48);
@@ -618,8 +643,10 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
             const gap = agents.s[other] - s;
             if (gap > 0 && gap < minGap) minGap = gap;
           }
-          if (minGap < 9.5) {
-            stepSpeed *= Math.max(0.08, (minGap - 5.2) / 4.3);
+          // Stop with a visible gap ahead: longer vehicles (vans, buses)
+          // read as overlapping already below ~9 m.
+          if (minGap < 12.5) {
+            stepSpeed *= Math.max(0.08, (minGap - 8.5) / 4);
           }
         }
       }
@@ -692,6 +719,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       meshes[0].instanceMatrix.needsUpdate = true;
       if (meshes[0].instanceColor) meshes[0].instanceColor.needsUpdate = true;
       for (let m = 1; m < meshes.length; m++) {
+        meshes[m].count = active;
         meshes[m].visible = true;
         meshes[m].castShadow = showShadows;
       }
@@ -864,6 +892,9 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
     meshes[0].instanceMatrix.needsUpdate = true;
     if (meshes[0].instanceColor) meshes[0].instanceColor.needsUpdate = true;
     for (let mm = 1; mm < meshes.length; mm++) {
+      // Shares meshes[0]'s instanceMatrix; clamp count so heads only draw for
+      // far-tier agents, not for every slot ever written.
+      meshes[mm].count = farCount;
       meshes[mm].visible = farCount > 0;
       meshes[mm].castShadow = showShadows && !pools;
     }

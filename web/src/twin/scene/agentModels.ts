@@ -152,12 +152,43 @@ function colorize(geo: THREE.BufferGeometry, color: THREE.Color): THREE.BufferGe
   return out;
 }
 
-/** Strip to position/normal (+index) so primitives merge regardless of extra attributes. */
-function slim(geo: THREE.BufferGeometry): THREE.BufferGeometry {
+/**
+ * Strip to position/normal/uv (+index) so primitives merge regardless of
+ * extra attributes. Attributes are decoded through getX/getY/getZ into
+ * Float32Arrays: the GLBs use KHR_mesh_quantization, so raw Int16/normalized
+ * attributes would be destroyed by applyMatrix4 and by attribute merging.
+ */
+function slim(geo: THREE.BufferGeometry, keepUv = false): THREE.BufferGeometry {
   const out = new THREE.BufferGeometry();
-  out.setAttribute("position", geo.getAttribute("position"));
-  if (geo.getAttribute("normal")) out.setAttribute("normal", geo.getAttribute("normal"));
-  if (geo.index) out.setIndex(geo.index);
+  const pos = geo.getAttribute("position") as THREE.BufferAttribute;
+  const n = pos.count;
+  const positions = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    positions[i * 3] = pos.getX(i);
+    positions[i * 3 + 1] = pos.getY(i);
+    positions[i * 3 + 2] = pos.getZ(i);
+  }
+  out.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const nor = geo.getAttribute("normal") as THREE.BufferAttribute | undefined;
+  if (nor) {
+    const normals = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      normals[i * 3] = nor.getX(i);
+      normals[i * 3 + 1] = nor.getY(i);
+      normals[i * 3 + 2] = nor.getZ(i);
+    }
+    out.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
+  }
+  const uv = geo.getAttribute("uv") as THREE.BufferAttribute | undefined;
+  if (keepUv && uv) {
+    const uvs = new Float32Array(n * 2);
+    for (let i = 0; i < n; i++) {
+      uvs[i * 2] = uv.getX(i);
+      uvs[i * 2 + 1] = uv.getY(i);
+    }
+    out.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+  }
+  if (geo.index) out.setIndex(geo.index.clone());
   return out;
 }
 
@@ -165,7 +196,25 @@ function materialColor(material: THREE.Material): THREE.Color {
   return (material as THREE.MeshStandardMaterial).color ?? new THREE.Color(1, 1, 1);
 }
 
-function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean): CarLod {
+// Materials that keep their own instanced mesh in the near tier: anything
+// textured, transparent or emissive, plus the exterior detail pieces whose
+// look vertex colours cannot reproduce. Flat trim and interior plastics merge.
+const OWN_MATERIAL = /chrom|mirror|light|lamp|reflec|plate|badge|grill|logo|sign|livery|bar_|projector|lens|backlight|caliper|brake/i;
+function needsOwnMaterial(material: THREE.Material): boolean {
+  if (isPaint(material)) return true;
+  const m = material as THREE.MeshStandardMaterial;
+  if (m.map || m.normalMap || m.emissiveMap || m.roughnessMap || m.metalnessMap || m.alphaMap) return true;
+  if (m.transparent || (m as unknown as { transmission?: number }).transmission) return true;
+  if (m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) > 0.01) return true;
+  return OWN_MATERIAL.test(m.name ?? "");
+}
+
+/**
+ * "material" mode merges primitives by material so the model's own materials
+ * and textures survive (near tier). "vertex" merges everything into one
+ * paint mesh plus one vertex-coloured mesh (mid tier).
+ */
+function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean, mode: "material" | "vertex"): CarLod {
   const root = gltf.scene;
   root.updateMatrixWorld(true);
   const tmpM = new THREE.Matrix4();
@@ -183,6 +232,7 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean): CarLod {
 
   const paintGeos: THREE.BufferGeometry[] = [];
   const trimGeos: THREE.BufferGeometry[] = [];
+  const matGroups = new Map<string, { material: THREE.Material; paint: boolean; geos: THREE.BufferGeometry[] }>();
   let paintMaterial: THREE.Material | null = null;
   // Per wheel node: merged node-local geometry, so the pivot transform spins it.
   const wheelGeos = new Map<THREE.Object3D, THREE.BufferGeometry[]>();
@@ -209,7 +259,24 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean): CarLod {
       list.push(geo);
       return;
     }
-    const geo = mesh.geometry.clone().applyMatrix4(tmpM.copy(FWD).multiply(mesh.matrixWorld));
+    // Decode to Float32 BEFORE applyMatrix4: quantized Int16 attributes would
+    // be corrupted by the matrix write. uv kept for the material-mode merge.
+    const geo = slim(mesh.geometry, true).applyMatrix4(tmpM.copy(FWD).multiply(mesh.matrixWorld));
+    if (mode === "material" && needsOwnMaterial(mat)) {
+      // One merged geometry per unique material that carries detail vertex
+      // colours cannot reproduce: textures, transparency, emissive lights,
+      // chrome, plates and the like. Flat dark trim and interior plastics
+      // fall through to the vertex-coloured merge to bound draw calls.
+      let group = matGroups.get(mat.uuid);
+      if (!group) {
+        const material = cloneMaterial(mat);
+        if (isPaint(mat)) (material as THREE.MeshStandardMaterial).color?.set(0xffffff);
+        group = { material, paint: isPaint(mat), geos: [] };
+        matGroups.set(mat.uuid, group);
+      }
+      group.geos.push(geo);
+      return;
+    }
     if (isPaint(mat)) {
       if (!paintMaterial) {
         paintMaterial = cloneMaterial(mat);
@@ -228,6 +295,16 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean): CarLod {
   if (paintGeos.length && paintMaterial) {
     const merged = mergeGeometries(paintGeos, false)!;
     parts.push({ geometry: merged, material: paintMaterial, paint: true });
+  }
+  if (mode === "material") {
+    for (const group of matGroups.values()) {
+      // If one primitive lacks uv, drop it from the whole group so the merge
+      // stays valid (a material with a map loses it only if parts never had uv).
+      const allUv = group.geos.every((g) => g.getAttribute("uv"));
+      if (!allUv) for (const g of group.geos) g.deleteAttribute("uv");
+      const merged = group.geos.length > 1 ? mergeGeometries(group.geos, false)! : group.geos[0];
+      parts.push({ geometry: merged, material: group.material, paint: group.paint });
+    }
   }
   if (trimGeos.length) {
     const merged = mergeGeometries(trimGeos, false)!;
@@ -381,9 +458,9 @@ export async function loadAgentAssets(renderer: THREE.WebGLRenderer): Promise<Ag
       nearLod === 2 ? Promise.resolve(null) : loadGlb(loader, spec.slug, 2),
     ]);
     const lod2 = nearLod === 2 ? nearGltf : midGltf!;
-    const mid = extractCarLod(lod2, false);
-    const near = extractCarLod(nearGltf, true);
-    const nearEff = nearLod === 2 ? near : extractCarLod(lod2, true);
+    const mid = extractCarLod(lod2, false, "vertex");
+    const near = extractCarLod(nearGltf, true, "material");
+    const nearEff = nearLod === 2 ? near : extractCarLod(lod2, true, "material");
     cars.push({
       slug: spec.slug,
       weight: spec.weight,
