@@ -180,7 +180,7 @@ function ribbons(
 
 /**
  * Material of the tubes. One pass draws the line in the network hue, a second pass under it the casing,
- * `uExtraPx` pixels wider on each side. A tube shows once the front has passed it and while its radius is
+ * up to `uExtraPx` pixels wider on each side; a thin tube that is dying keeps only a thin casing. A tube shows once the front has passed it and while its radius is
  * at least 1 of 255; its width follows the radius.
  */
 function tubeMaterial(color: string, extraPx: number, depthTest: boolean) {
@@ -209,7 +209,7 @@ function tubeMaterial(color: string, extraPx: number, depthTest: boolean) {
       void main() {
         float alive = step(1.0, aR) * step(aReach, uFront);
         float k = aR / 255.0;
-        float w = alive * (max(uWidthMax * k, (uMinPx + (uMaxPx - uMinPx) * k) * uMPerPx) + 2.0 * uExtraPx * uMPerPx);
+        float w = alive * (max(uWidthMax * k, (uMinPx + (uMaxPx - uMinPx) * k) * uMPerPx) + 2.0 * uExtraPx * smoothstep(0.0, 0.35, k) * uMPerPx);
         vec3 p = position + vec3(aOffset.x, 0.0, aOffset.y) * 0.5 * w;
         vR = alive * aR;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
