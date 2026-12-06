@@ -124,7 +124,7 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
       : null);
   const canStart = !recording && !!readiness.data && readiness.data.revision === revision && baseline === revision
     && readiness.data.can_start !== false && latest.isSuccess
-    && !start.isPending && !running && (run?.status !== "completed" || run.baseline_revision !== revision || run.can_recompare);
+    && !start.isPending && !running && (run?.status !== "completed" || run.baseline_revision !== revision || run.can_recompare === true);
   return {
     canStart: canStart && !runId,
     retry: run?.status === "failed" || !!mutationError,

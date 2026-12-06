@@ -117,5 +117,6 @@ def compare_drafts(drafts: list[tuple[str, list[dict]]]) -> dict:
 
 
 def has_alternative(results: list[dict]) -> bool:
-    housing = index_steps(results).get("housing", {}).get("outputs", {})
-    return bool(housing.get("moves"))
+    steps = index_steps(results)
+    return bool(steps.get("housing", {}).get("outputs", {}).get("moves")
+                or steps.get("roads", {}).get("changes"))

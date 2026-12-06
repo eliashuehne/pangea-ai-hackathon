@@ -130,18 +130,25 @@ def make_graph(source: RevisionSource, project_id: str, revision: int,
         steps = index_steps(checkpoint["readiness"]["steps"])
         tested = {BASE_VARIANT: results}
         for variant, recompute in VARIANTS.items():
+            if variant == "near_first" and not baseline.get("housing", {}).get("outputs", {}).get("moves"):
+                continue
             if variant == "short_crossing" and not baseline.get("roads", {}).get("changes"):
                 continue
             draft = alternatives.setdefault(variant, {})
             independent = {key: result for key, result in baseline.items() if key not in recompute}
             for key in recompute:
-                if key in draft or key not in baseline or steps[key]["status"] not in {"ready", "limited"}:
+                if key not in baseline or steps[key]["status"] not in {"ready", "limited"}:
                     continue
-                checkpoint["active"] = "compare-drafts"
-                save(checkpoint)
-                raw = evaluate_step(source, project_id, revision, key, prior={**independent, **draft}, variant=variant)
-                draft[key] = _step_result(source.engine, steps[key], raw)
-                save(checkpoint)
+                if key not in draft:
+                    checkpoint["active"] = "compare-drafts"
+                    save(checkpoint)
+                    raw = evaluate_step(source, project_id, revision, key, prior={**independent, **draft}, variant=variant)
+                    draft[key] = _step_result(source.engine, steps[key], raw)
+                    save(checkpoint)
+                if key == "housing" and draft[key]["outputs"].get("moves") == baseline[key]["outputs"].get("moves"):
+                    break
+                if key == "roads" and variant == "short_crossing" and draft[key].get("changes") == baseline[key].get("changes"):
+                    break
             tested[variant] = [draft.get(result["key"], result) for result in results]
         comparison = compare_drafts(list(tested.items()))
         checkpoint["comparison"] = comparison
