@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1779,
- "verified": 1779,
+ "count": 1793,
+ "verified": 1793,
  "rejected_count": 0,
  "numbers": [
   {
@@ -1260,6 +1260,338 @@
     "step": "Weibull k from wind_power_100m and wind_speed_100m (air 1.225 kg/m3), IEA 3.4 MW 130 m power curve, 8,760 h",
     "output": "systems/energy_meta.json",
     "path": "register.wind_cell_02_gwh"
+   }
+  },
+  {
+   "id": "valencia.features.early_warning.gauges_count",
+   "value": 2,
+   "unit": "count",
+   "text": "River gauges where mapped rivers enter the city.",
+   "verified": true,
+   "call_id": "6d3ee25abd3381f0",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson"
+    ],
+    "call_ids": [
+     "6d3ee25abd3381f0",
+     "9800863458d2fb85"
+    ],
+    "step": "Points where a waterway of class river in the waterways export crosses the city boundary inwards, merged within 200 m.",
+    "output": "features/meta.json",
+    "path": "early_warning.gauges"
+   }
+  },
+  {
+   "id": "valencia.features.early_warning.sirens_count",
+   "value": 6,
+   "unit": "count",
+   "text": "Sirens at the bridges and in the larger parts of the flood park.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d"
+    ],
+    "step": "One siren at the deepest point of every bridge and one in every connected part of the flood park with at least 20 cells.",
+    "output": "features/meta.json",
+    "path": "early_warning.sirens"
+   }
+  },
+  {
+   "id": "valencia.features.flood_park_stage1.area_km2",
+   "value": 8.7,
+   "unit": "km2",
+   "text": "Area of stage 1 of the flood park: freed river-zone cells of the plan in this flood stage.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d"
+    ],
+    "step": "Sum of plan cell areas (plan/cells.csv area_ha) of freed cells with hazard key flood_river, inside the city, by the stage that the toolkit's flood depths give.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.1.area_m2",
+    "scale": 1e-06,
+    "round": 2
+   },
+   "raw": 8696963.0
+  },
+  {
+   "id": "valencia.features.flood_park_stage1.water_rp500_m3",
+   "value": 15908000,
+   "unit": "m3",
+   "text": "Water that stage 1 of the flood park holds in the 1-in-500-year flood: cell depth times cell area, summed.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum over the stage's cells of the 1-in-500-year depth (export_grid band flood_river, cell mean, depths over 10 m left out) times the cell area.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.1.water_rp500_m3",
+    "round": -3
+   },
+   "raw": 15907752.2
+  },
+  {
+   "id": "valencia.features.flood_park_stage2.area_km2",
+   "value": 2.58,
+   "unit": "km2",
+   "text": "Area of stage 2 of the flood park: freed river-zone cells of the plan in this flood stage.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d"
+    ],
+    "step": "Sum of plan cell areas (plan/cells.csv area_ha) of freed cells with hazard key flood_river, inside the city, by the stage that the toolkit's flood depths give.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.2.area_m2",
+    "scale": 1e-06,
+    "round": 2
+   },
+   "raw": 2584568.0
+  },
+  {
+   "id": "valencia.features.flood_park_stage2.water_rp500_m3",
+   "value": 1838000,
+   "unit": "m3",
+   "text": "Water that stage 2 of the flood park holds in the 1-in-500-year flood: cell depth times cell area, summed.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum over the stage's cells of the 1-in-500-year depth (export_grid band flood_river, cell mean, depths over 10 m left out) times the cell area.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.2.water_rp500_m3",
+    "round": -3
+   },
+   "raw": 1837512.22
+  },
+  {
+   "id": "valencia.features.flood_park_stage3.area_km2",
+   "value": 2.19,
+   "unit": "km2",
+   "text": "Area of stage 3 of the flood park: freed river-zone cells of the plan in this flood stage.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d"
+    ],
+    "step": "Sum of plan cell areas (plan/cells.csv area_ha) of freed cells with hazard key flood_river, inside the city, by the stage that the toolkit's flood depths give.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.3.area_m2",
+    "scale": 1e-06,
+    "round": 2
+   },
+   "raw": 2185241.0
+  },
+  {
+   "id": "valencia.features.flood_park_stage3.water_rp500_m3",
+   "value": 2029000,
+   "unit": "m3",
+   "text": "Water that stage 3 of the flood park holds in the 1-in-500-year flood: cell depth times cell area, summed.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum over the stage's cells of the 1-in-500-year depth (export_grid band flood_river, cell mean, depths over 10 m left out) times the cell area.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.3.water_rp500_m3",
+    "round": -3
+   },
+   "raw": 2029202.78
+  },
+  {
+   "id": "valencia.features.metro_control.distance_to_railways_m",
+   "value": 144,
+   "unit": "m",
+   "text": "Distance from the second metro control centre to the nearest railway, from read_sites.",
+   "verified": true,
+   "call_id": "155a288d6e32dd58",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "155a288d6e32dd58",
+    "path": "payload.sites[id=MC-01].values[\"distance_to:railways\"].km",
+    "scale": 1000,
+    "round": 0
+   },
+   "raw": 0.1444366248698365
+  },
+  {
+   "id": "valencia.features.metro_control.distance_to_substations_m",
+   "value": 370,
+   "unit": "m",
+   "text": "Distance from the second metro control centre to the nearest substation, from read_sites.",
+   "verified": true,
+   "call_id": "155a288d6e32dd58",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "155a288d6e32dd58",
+    "path": "payload.sites[id=MC-01].values[\"distance_to:substations\"].km",
+    "scale": 1000,
+    "round": 0
+   },
+   "raw": 0.369746377010144
+  },
+  {
+   "id": "valencia.features.metro_control.distance_to_water_zone_m",
+   "value": 1678,
+   "unit": "m",
+   "text": "Distance from the second metro control centre to the nearest 100 m cell in the river or coastal zone.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Distance from the site's cell centre to the nearest plan cell with flood_river or flood_coast set (plan/cells.csv, zone flags from export_grid).",
+    "output": "features/meta.json",
+    "path": "metro.best.zone_m"
+   }
+  },
+  {
+   "id": "valencia.features.metro_control.flood_river_zone_share",
+   "value": 0,
+   "unit": "share",
+   "text": "Share of the second metro control centre in the river flood zone, from read_sites.",
+   "verified": true,
+   "call_id": "155a288d6e32dd58",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "155a288d6e32dd58",
+    "path": "payload.sites[id=MC-01].exposure.flood_river.zone_share"
+   }
+  },
+  {
+   "id": "valencia.features.metro_valencia_sud.depth_rp500_m",
+   "value": 0,
+   "unit": "m",
+   "text": "1-in-500-year river flood depth in the toolkit at Valencia Sud, where the October 2024 flood destroyed the metro control room.",
+   "verified": true,
+   "call_id": "155a288d6e32dd58",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "155a288d6e32dd58",
+    "path": "payload.sites[id=MC-TODAY-VALENCIA-SUD].values.flood_river.value"
+   }
+  },
+  {
+   "id": "valencia.features.tunnel_gates.count",
+   "value": 10,
+   "unit": "count",
+   "text": "Rail tunnel portals within 300 m of the river zone that get a flood gate.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "b7d392255c5ea965"
+    ],
+    "step": "Tunnel portals are line ends where a tunnel and an open segment of the railways export meet; portals within 300 m of a river-zone cell, merged within 50 m.",
+    "output": "features/meta.json",
+    "path": "metro.tunnel_gates"
    }
   },
   {
