@@ -44,32 +44,33 @@ def run(ctx: Context) -> Out:
     residents = sum(r[1] for r in prio)
 
     name = ctx.inp.name
+    cell = hz.cell_m
     inputs = {"grid.hazards": hz.input, "grid.cover": cover.input}
     src = (f"the population and hot_days bands of PangeAI export_grid {', '.join(hz.input.receipt_ids)} and "
            f"the greenness{' and land cover' if has_tree else ''} bands of export_grid "
            f"{', '.join(cover.input.receipt_ids)}")
-    rule = (f"populated 100 m cells with hot_days >= the populated-cell median ({hot_med:.1f} days per year), "
+    rule = (f"populated {cell} m cells with hot_days >= the populated-cell median ({hot_med:.1f} days per year), "
             f"greenness < the populated-cell median ({green_med:.3f})"
             + (f" and tree cover share < {TREE_MAX}" if has_tree else ""))
     nums = Numbers(ctx, "heat", out)
     nums.add("hot_days.median", round(hot_med, 1), "days per year",
-             f"The median hot_days value over the populated 100 m cells of {name} is {hot_med:.1f} days per "
+             f"The median hot_days value over the populated {cell} m cells of {name} is {hot_med:.1f} days per "
              f"year, from PangeAI export_grid {', '.join(hz.input.receipt_ids)}.",
              "median of hot_days over cells with population above 0", {"grid.hazards": hz.input})
     nums.add("greenness.median", round(green_med, 3), "index",
-             f"The median greenness over the populated 100 m cells of {name} is {green_med:.3f}, from PangeAI "
+             f"The median greenness over the populated {cell} m cells of {name} is {green_med:.3f}, from PangeAI "
              f"export_grid {', '.join(cover.input.receipt_ids)}.",
              "median of greenness over cells with population above 0, sampled at grid.hazards cell centres",
              inputs)
     nums.add("priority.residents", round(residents), "residents",
-             f"{fmt(residents)} residents of {name} live on 100 m cells with at least the median "
+             f"{fmt(residents)} residents of {name} live on {cell} m cells with at least the median "
              f"{hot_med:.1f} hot days per year and greenness below the median {green_med:.3f}"
              + (" and under 10 % tree cover" if has_tree else "") + f", from {src}.", rule, inputs)
     nums.add("priority.share", round(residents / total, 4) if total else 0.0, "share",
              f"{pct(residents / total if total else 0.0)} of the residents of {name} live on cooling priority "
              f"cells, from {src}.", rule, inputs)
     nums.add("priority.cells", len(prio), "cells",
-             f"{len(prio)} populated 100 m cells of {name} are cooling priority cells, from {src}.", rule, inputs)
+             f"{len(prio)} populated {cell} m cells of {name} are cooling priority cells, from {src}.", rule, inputs)
 
     prio.sort(key=lambda r: -r[1])
     top = prio[:math.ceil(len(prio) / 10)]
