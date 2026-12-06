@@ -144,66 +144,118 @@ def write_grid_tif(path: Path, bands: dict[str, np.ndarray], west: float, north:
             for name in names:
                 raw += struct.pack("<f", float(bands[name][r, c]))
     blob = zlib.compress(bytes(raw))
-    meta = ("<GDALMetadata>" + "".join(
+    gdal_meta = ("<GDALMetadata>" + "".join(
         f'<Item name="DESCRIPTION" sample="{i}" role="description">{n}</Item>'
         for i, n in enumerate(names)) + "</GDALMetadata>").encode()
-    tags = [
-        (256, 3, [width]), (257, 3, [height]), (258, 3, [32] * spp), (259, 3, [8]),
-        (277, 3, [spp]), (284, 3, [1]), (317, 3, [1]), (322, 3, [width]), (323, 3, [height]),
-        (324, 4, [0]), (325, 4, [len(blob)]), (339, 3, [3] * spp),
-        (33550, 12, [step, step, 0.0]), (33922, 12, [0.0, 0.0, 0.0, west, north, 0.0]),
-        (42112, 2, list(meta)),
+
+    def pack(fmt, vals):
+        return struct.pack("<" + fmt * len(vals), *vals)
+
+    # (tag, type, count, raw bytes); type 2 = ASCII, 3 = SHORT, 4 = LONG, 12 = DOUBLE.
+    entries = [
+        (256, 3, pack("H", [width])), (257, 3, pack("H", [height])),
+        (258, 3, pack("H", [32] * spp)), (259, 3, pack("H", [8])),
+        (277, 3, pack("H", [spp])), (284, 3, pack("H", [1])), (317, 3, pack("H", [1])),
+        (322, 3, pack("H", [width])), (323, 3, pack("H", [height])),
+        (325, 4, pack("I", [len(blob)])), (339, 3, pack("H", [3] * spp)),
+        (33550, 12, pack("d", [step, step, 0.0])),
+        (33922, 12, pack("d", [0.0, 0.0, 0.0, west, north, 0.0])),
+        (42112, 2, gdal_meta + b"\0"),
     ]
-    tags.sort()
-    ifd_size = 2 + 12 * len(tags) + 4
-    data_at = 8 + ifd_size
-    values_at = data_at + len(blob)
+    ifd_size = 2 + 12 * (len(entries) + 1) + 4
+    extra_len = sum(len(rawv) for _, _, rawv in entries if len(rawv) > 4)
+    values_at = 8 + ifd_size
+    data_at = values_at + extra_len
+    entries.append((324, 4, pack("I", [data_at])))
+    entries.sort()
     head = bytearray(b"II*\x00" + struct.pack("<I", 8))
-    ifd = bytearray(struct.pack("<H", len(tags)))
+    ifd = bytearray(struct.pack("<H", len(entries)))
     extra = bytearray()
-    for tag, typ, vals in tags:
-        fmt = {2: "c", 3: "H", 4: "I", 12: "d"}[typ]
-        rawv = b"".join(struct.pack("<" + fmt, v) if isinstance(v, (bytes, str)) is False or fmt != "c"
-                        else v for v in vals) if fmt == "c" else struct.pack("<" + fmt * len(vals), *vals)
+    for tag, typ, rawv in entries:
+        count = {2: 1, 3: 2, 4: 4, 12: 8}[typ]
+        n = len(rawv) // count
         if len(rawv) <= 4:
-            ifd += struct.pack("<HHI", tag, typ, len(vals)) + rawv.ljust(4, b"\0")
+            ifd += struct.pack("<HHI", tag, typ, n) + rawv.ljust(4, b"\0")
         else:
-            ifd += struct.pack("<HHII", tag, typ, len(vals), values_at + len(extra))
+            ifd += struct.pack("<HHII", tag, typ, n, values_at + len(extra))
             extra += rawv
     ifd += struct.pack("<I", 0)
     head += ifd + extra
-    blob_offset = 8 + ifd_size - 0  # tile data directly after the IFD
-    head = bytearray(head)
-    # patch the tile offset tag (324) to point at the data
+    assert len(head) == data_at
     path.write_bytes(bytes(head) + blob)
-    # fix offset: rewrite with correct value
-    fix = []
-    for tag, typ, vals in tags:
-        fix.append((tag, typ, [len(head)] if tag == 324 else vals))
-    # simpler: rebuild knowing data starts at len(head)
-    data_at = len(head)
-    head2 = bytearray(b"II*\x00" + struct.pack("<I", 8))
-    ifd = bytearray(struct.pack("<H", len(fix)))
-    extra = bytearray()
-    values_at = data_at + len(blob)
-    for tag, typ, vals in fix:
-        fmt = {2: "c", 3: "H", 4: "I", 12: "d"}[typ]
-        if fmt == "c":
-            rawv = b"".join(v if isinstance(v, bytes) else v for v in vals)
-        else:
-            rawv = struct.pack("<" + fmt * len(vals), *vals)
-        if len(rawv) <= 4:
-            ifd += struct.pack("<HHI", tag, typ, len(vals)) + rawv.ljust(4, b"\0")
-        else:
-            ifd += struct.pack("<HHII", tag, typ, len(vals), values_at + len(extra))
-            extra += rawv
-    ifd += struct.pack("<I", 0)
-    head2 += ifd + extra
-    assert len(head2) == data_at
-    path.write_bytes(bytes(head2) + blob)
 
 
 def test_comparison_contract_example():
     from twin_api.agreement.models import Comparison
 
     Comparison.model_validate_json((REPO / "contracts/examples/comparison.json").read_text())
+
+
+def lidar_entry(heights: np.ndarray, extent=(0.0, 0.0, 2000.0, 2000.0), cell=10.0,
+                receipt_ids=("src_lidar_1",)):
+    low = math.floor(float(np.nanmin(heights))) - 1.0
+    encoded = np.clip(np.round((np.where(np.isnan(heights), 0, heights) - low) / 0.1) + 1, 1, 65535)
+    encoded = encoded.astype("<u2")
+    encoded[np.isnan(heights)] = 0
+    return {
+        "key": "elevation", "width": heights.shape[1], "height": heights.shape[0],
+        "extent": list(extent),
+        "encoding": {"dtype": "uint16", "scale": 0.1, "offset": low - 0.1, "nodata": 0},
+        "receipt_ids": list(receipt_ids), "data": base64.b64encode(encoded.tobytes()).decode("ascii"),
+    }
+
+
+def stage_inputs(tmp_path, cells=60):
+    """A grid.flood GeoTIFF and a LiDAR entry over the same extent, both mostly 10 m."""
+    from twin_api.agreement.methods import Grid  # noqa: F401
+
+    step_x = 50.0 / FRAME["m_per_deg_lon"]
+    step_y = 50.0 / FRAME["m_per_deg_lat"]
+    height = width = cells
+    elevation = np.fromfunction(lambda r, c: 10.0 + (r + c) / 1000, (height, width))
+    tif = tmp_path / "flood.tif"
+    write_grid_tif(tif, {"elevation": elevation, "flood_river": np.zeros((height, width))},
+                   west=FRAME["lon"], north=FRAME["lat"] + height * step_y, step=step_x)
+    fine = np.zeros((height * 5, width * 5))
+    for r in range(height):
+        for c in range(width):
+            fine[r * 5:(r + 1) * 5, c * 5:(c + 1) * 5] = 10.0 + (r + c) / 1000
+    # The local grid covers x 0..3000 m, y 0..3000 m; the degree grid is wider in y.
+    entry = lidar_entry(fine, extent=(0.0, 0.0, width * 50.0, height * 50.0))
+    pangeai = {"grid.flood": (tif, ["call_flood_1"])}
+    return pangeai, [entry], {"step_x": step_x, "step_y": step_y, "height": height}
+
+
+def test_stage_skips_pair_without_lidar_silently(tmp_path):
+    from twin_api.agreement.stage import compare_revision
+
+    pangeai, _, _ = stage_inputs(tmp_path)
+    assert compare_revision(pangeai_grids=pangeai, city_grids=[], frame_origin=FRAME) == ([], [])
+
+
+def test_stage_turns_method_error_into_skip_line(tmp_path, monkeypatch):
+    from twin_api.agreement import stage
+    from twin_api.agreement.methods import Grid  # noqa: F401
+
+    pangeai, grids, _ = stage_inputs(tmp_path, cells=40)
+    monkeypatch.setattr(stage, "grid_gap", lambda *a, **k: (_ for _ in ()).throw(ValueError("x")))
+    assert stage.compare_revision(pangeai_grids=pangeai, city_grids=grids, frame_origin=FRAME) == (
+        [], ["Agreement elevation.pangeai_lidar: ValueError: x"])
+
+
+def test_stage_builds_comparison_with_union_receipts(tmp_path):
+    from twin_api.agreement.stage import compare_revision
+
+    pangeai, grids, meta = stage_inputs(tmp_path)
+    comparisons, skipped = compare_revision(
+        pangeai_grids=pangeai, city_grids=grids, frame_origin=FRAME)
+    assert skipped == []
+    assert len(comparisons) == 1
+    comparison = comparisons[0]
+    assert comparison.key == "elevation.pangeai_lidar" and comparison.item == "elevation"
+    assert comparison.verdict == "agree"
+    assert set(comparison.receipt_ids) == {"call_flood_1", "src_lidar_1"}
+    pangeai_source, lidar_source = comparison.sources
+    assert (pangeai_source.role, pangeai_source.kind) == ("compared", "pangeai")
+    assert (lidar_source.role, lidar_source.kind) == ("used", "lidar")
+    assert lidar_source.resolution == "10 m cells"

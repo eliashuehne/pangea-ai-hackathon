@@ -5,9 +5,11 @@ disposable PostGIS database (TEST_DATABASE_URL) but no PangeAI login.
 """
 
 import asyncio
+import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -216,3 +218,30 @@ def test_contract_examples_match_the_models(name, model):
 
     path = Path(__file__).resolve().parents[2] / "contracts/examples" / name
     getattr(projects_api, model).model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def test_publish_revision_stores_comparisons(database):
+    from sqlalchemy import insert, select, text
+
+    from twin_api.db import projects, revision_comparisons
+    from twin_api.jobs import _engine
+    from twin_api.workflow import store
+
+    engine = _engine()
+    with engine.begin() as connection:
+        connection.execute(insert(projects).values(id="agreement-test", name="Agreement test"))
+        job_id = store.create_job(connection, "agreement-test", "import")
+    entry = json.loads(
+        (Path(__file__).resolve().parents[2] / "contracts/examples/comparison.json").read_text())
+    revision = store.publish_revision(
+        engine, "agreement-test", job_id, data_version=None, receipt_ids=[],
+        feature_layers=[], numbers=[], comparisons=[entry])
+    assert revision == 1
+    with engine.connect() as connection:
+        rows = connection.execute(
+            select(revision_comparisons.c.key, revision_comparisons.c.entry)
+            .where(revision_comparisons.c.project_id == "agreement-test")).all()
+    assert [(r.key, r.entry["verdict"]) for r in rows] == [("elevation.pangeai_lidar", "partial")]
+    with engine.begin() as connection:
+        connection.execute(text("DELETE FROM projects WHERE id = 'agreement-test'"))
+        connection.execute(text("DELETE FROM procrastinate_jobs"))

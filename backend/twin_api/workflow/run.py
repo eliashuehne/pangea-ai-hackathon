@@ -192,6 +192,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                 numbers=check_numbers + extras.numbers,
                 assets=assets + extras.assets,
                 city_parts=extras.city_parts,
+                comparisons=extras.comparisons,
             )
         message = ("Skipped: " + " | ".join(skipped)) if skipped else None
         store.update_job(engine, job_id, state="succeeded", step=None, steps_done=len(steps) + pipeline.STAGES,
