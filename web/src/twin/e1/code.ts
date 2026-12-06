@@ -47,6 +47,21 @@ const DARK: E1Set = {
   plan: { freed: "#1d5c4c", freedFill: 0.72, edge: { alpha: 0.95, px: 2.4 }, ghost: { color: "#8a94a0", alpha: 0.6, px: 1 }, roof: ["#2a7a65", "#3fd9aa"] },
 };
 
+// ?zonefill=<0..1>, for the film's city overviews from above: the area fill of the coast, wildfire, landslide
+// and liquefaction zones at this opacity instead of the light tint (0.16 to 0.2), so the zones read at 10 km.
+// Hues and forms stay as above; the river keeps its depth steps.
+if (typeof window !== "undefined") {
+  const zf = Number(new URLSearchParams(window.location.search).get("zonefill"));
+  if (zf > 0 && zf <= 1) {
+    for (const set of [LIGHT, DARK]) {
+      set.coast.fill = zf;
+      set.fire.fill = zf;
+      set.landslide.fill = zf;
+      set.liquefaction.fill = zf;
+    }
+  }
+}
+
 /** The colour set for a time of day: night is dark, day and golden hour are light. */
 export const e1Set = (time: TimeOfDay = "day"): E1Set => (time === "night" ? DARK : LIGHT);
 
