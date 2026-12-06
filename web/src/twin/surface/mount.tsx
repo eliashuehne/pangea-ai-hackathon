@@ -51,6 +51,11 @@ export default function SurfaceMount(props: SurfaceMountProps) {
     const node = root.current;
     if (!node) return;
     node.style.setProperty("--o2-plan", PLAN_COLOR);
+    // Twin.tsx keeps the planner switch and the viewer settings at the top right and the camera controls at
+    // the bottom right. The bar and the statement leave that room free (widths in px, with a gap of 16).
+    node.classList.add("has-side");
+    node.style.setProperty("--o2-side-top", "456px");
+    node.style.setProperty("--o2-side-bottom", "396px");
     if (new URLSearchParams(window.location.search).get("cap") === "film") node.dataset.cap = "film"; // the caption without a box
     const host = twinHost({
       props: () => latest.current,

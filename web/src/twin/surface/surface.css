@@ -192,6 +192,19 @@ a.o2-menu-row { text-decoration: none; }
 
 .o2-toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); max-width: 80%; padding: 7px 12px; border-radius: var(--o2-radius-s); background: var(--o2-surface-strong); box-shadow: var(--o2-shadow); font: var(--o2-t-small); color: var(--o2-ink-2); }
 
+/* The scene may keep controls of its own at the right: the host says how wide they are at the bottom
+   (--o2-side-bottom) and at the top (--o2-side-top). The bar stays centred in the window while it fits beside
+   them, then it centres in the room that is left, then the worst cases drop their names. The statement
+   stays centred and gets narrower. */
+@media (max-width: 1840px) {
+  .o2.has-side .o2-bar { left: calc((100% - var(--o2-side-bottom, 0px)) / 2); }
+}
+@media (max-width: 1450px) {
+  .o2.has-side .o2-chips .o2-chip > span:not(.o2-play):not(.o2-dot) { display: none; }
+  .o2.has-side .o2-chips .o2-chip { padding: 0 12px; }
+}
+.o2.has-side .o2-say:not(.has-detail) { max-width: min(620px, calc(100% - 2 * var(--o2-side-top, 0px)), calc(100% - 48px)); }
+
 /* on a narrow window the worst cases keep their icons and drop their names; the names stay in the tooltips */
 @media (max-width: 1180px) {
   .o2-chips .o2-chip > span:not(.o2-play):not(.o2-dot) { display: none; }
