@@ -37,13 +37,15 @@ const RAIL_ALPHA = 210; // opacity 0..255 of rail above ground
 const RAIL_TUNNEL_ALPHA = 90; // tunnels and subway
 const OUTSIDE_DIM = 0.3; // streets and rail outside the city boundary are drawn this much fainter
 
+const UNIT_TEXT = { m2: 'm²', km2: 'km²' }; // how registry units are written on screen
+
 // ---- zones, same rule as scripts/build_plan.py -------------------------------
 // A cell is safe when every counted zone band is 0.
 const COUNTED = ['flood_river:in_zone', 'flood_coast', 'liquefaction:in_zone', 'landslide:in_zone', 'wildfire:in_zone'];
 const HAZARDS = [
-  { id: 'river', band: 'flood_river:in_zone', color: PALETTE.river, label: 'River flood zone' },
-  { id: 'coast', band: 'flood_coast', color: PALETTE.coast, label: 'Coastal flood zone' },
-  { id: 'fire', band: 'wildfire:in_zone', color: PALETTE.fire, label: 'Wildfire zone' }
+  { id: 'river', band: 'flood_river:in_zone', color: PALETTE.river, label: 'River flood zone', built: 'valencia.today.flood_river.built_m2_in_zone' },
+  { id: 'coast', band: 'flood_coast', color: PALETTE.coast, label: 'Coastal flood zone', built: 'valencia.today.flood_coast.built_m2_in_zone' },
+  { id: 'fire', band: 'wildfire:in_zone', color: PALETTE.fire, label: 'Wildfire zone', built: 'valencia.today.wildfire.built_m2_in_zone' }
 ];
 const ZONE_LABELS = {
   'flood_river:in_zone': 'River flood zone, 1 in 500 years',
@@ -554,7 +556,7 @@ export default {
     };
   },
 
-  legend(state) {
+  legend(state, ctx) {
     const src = (key) => `${SOURCES[key].tool} ${SOURCES[key].call_id}`;
     const sw = (color) => `<span class="sw" style="background:${color}"></span>`;
     const out = [
@@ -571,6 +573,13 @@ export default {
         `<b>Coloured buildings</b> A building takes the colour of a worst case when the 100 m cell under its centre touches that zone (${src('grid100')}): ` +
           `${active.map((h) => `${sw(h.color)}${h.label.toLowerCase()}`).join(', ')}.`
       );
+      // Built-up surface inside each zone, from the number registry. An unverified or missing entry shows no number.
+      for (const h of active) {
+        const n = ctx && ctx.numbers && ctx.numbers.verified ? ctx.numbers.verified(h.built) : null;
+        if (!n) continue;
+        const value = ctx.formatValue ? ctx.formatValue(n.value) : String(n.value);
+        out.push(`${sw(h.color)}The toolkit counts ${value} ${UNIT_TEXT[n.unit] || n.unit || ''} of built-up surface inside the ${h.label.toLowerCase()} today (receipt ${n.call_id}).`);
+      }
     }
     if (state.mode === 'plan') {
       out.push(
