@@ -6,13 +6,21 @@ import type { CityMeta, Grid } from "../api";
 // export). Nothing is measured on the photoreal tiles: Google's Map Tiles policies forbid deriving
 // geodata from them.
 
-/** Ground elevation in metres above sea level per cell; NaN outside the city boundary. */
+/**
+ * Ground elevation in metres above sea level per cell; NaN outside the city boundary.
+ * Reads the `elevation` grid of the API: value = offset + scale x cell. One byte per cell as in
+ * PR #99 (cells outside the boundary hold the lowest step, 0), or `bytes_per_cell: 2` little
+ * endian with a `nodata` cell value.
+ */
 export function decodeElevation(grid: Grid): Float32Array {
-  const { scale = 1, offset = 0, nodata = 65535 } = grid.encoding as { scale?: number; offset?: number; nodata?: number };
+  const enc = grid.encoding as { scale?: number; offset?: number; nodata?: number; bytes_per_cell?: number };
+  const { scale = 1, offset = 0 } = enc;
+  const wide = enc.bytes_per_cell === 2;
+  const nodata = enc.nodata ?? (wide ? 65535 : 0);
   const n = grid.width * grid.height;
   const out = new Float32Array(n);
   for (let i = 0; i < n; i++) {
-    const cell = grid.values[2 * i] | (grid.values[2 * i + 1] << 8);
+    const cell = wide ? grid.values[2 * i] | (grid.values[2 * i + 1] << 8) : grid.values[i];
     out[i] = cell === nodata ? NaN : offset + scale * cell;
   }
   return out;

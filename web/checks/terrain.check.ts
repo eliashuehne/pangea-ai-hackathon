@@ -18,6 +18,10 @@ function check(name: string, ok: boolean, detail: string) {
   console.log(`${ok ? "ok  " : "FAIL"} ${name}: ${detail}`);
 }
 
+if (!grids.elevation) {
+  console.log("FAIL the city grids hold no `elevation` grid yet. It comes with PR #99 (elevation band of the flood export).");
+  process.exit(1);
+}
 const ground = decodeElevation(grids.elevation);
 const river = grids.flood_river;
 const scale = river.encoding.scale ?? 1;

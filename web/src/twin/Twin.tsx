@@ -316,7 +316,9 @@ export function Twin({ project }: { project: string }) {
   // restores the switch to the generated city; ?terrain=relief shows a relief in place of the tiles.
   const real = useMemo(() => realCityOptions(query), [query]);
   const busy = scenario === "proposal" || Object.values(hazards).some(Boolean);
-  const generated = real.relief ? false : !photoreal || (busy && !real.hazardsOnTiles);
+  // Without the elevation grid (PR #99) the worst cases and the plan switch to the generated city, as before.
+  const hasTerrain = !!data.grids?.elevation;
+  const generated = real.relief && hasTerrain ? false : !photoreal || (busy && !(real.hazardsOnTiles && hasTerrain));
   const [tilesReady, setTilesReady] = useState(false);
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
