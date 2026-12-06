@@ -44,7 +44,7 @@ Path syntax, into the logged toolkit response or into the script's output
   payload.sites|len    payload.sites|sum:exposure.flood_river.residents_in_zone
   A toolkit path that starts with args. reads the logged call arguments.
 
-Standard library only. Run: python3 -I scripts/numbers.py <command>
+Standard library only. Run: python3 -I scripts/register.py <command>
 """
 from __future__ import annotations
 
@@ -474,8 +474,8 @@ def build_register(calls: dict) -> tuple[dict, list]:
     register = {
         "schema": SCHEMA,
         "about": ("Every number shown in the README, the twin and the film. Built by "
-                  "python3 -I scripts/numbers.py build from data/numbers.d/; checked by "
-                  "python3 -I scripts/numbers.py check against data/calllog.jsonl."),
+                  "python3 -I scripts/register.py build from data/numbers.d/; checked by "
+                  "python3 -I scripts/register.py check against data/calllog.jsonl."),
         "boundary_ref": BOUNDARY_REF,
         "data_versions": versions,
         "count": len(done),
@@ -530,11 +530,11 @@ README_IGNORE = [
     re.compile(r"\b\d{1,2}:\d{2}\b"),                    # clock times
     re.compile(r"\b1-in-[\d,]+(?:-year)?\b"),             # return periods of the brief
     re.compile(r"\bSSP\d-\d\.\d\b"),                     # climate scenarios
-    re.compile(r"(?<![\d,.])(?:1[89]|20)\d{2}(?![\d,.])"),  # years
+    re.compile(r"(?<![\d,.])(?:1[5-9]|20|21)\d{2}(?!\d|[.,]\d)"),  # years
     re.compile(r"^[ \t]*\d+\.[ \t]", re.M),              # ordered list markers
     re.compile(r"\b\d+(?:st|nd|rd|th)\b"),               # ordinals
 ]
-README_NUMBER = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\w])")
+README_NUMBER = re.compile(r"(?<![\w.,-])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\w])")
 
 
 def readme_numbers(text: str) -> list[tuple[str, float, int, int]]:
@@ -586,11 +586,11 @@ def cmd_check(ns) -> int:
 
     # the register file matches the fragments and the call log
     if not REGISTER.exists():
-        errors.append(f"{rel(REGISTER)} is missing: run python3 -I scripts/numbers.py build")
+        errors.append(f"{rel(REGISTER)} is missing: run python3 -I scripts/register.py build")
     else:
         current = REGISTER.read_text(encoding="utf-8")
         if current != dump(register):
-            errors.append(f"{rel(REGISTER)} is out of date: run python3 -I scripts/numbers.py build")
+            errors.append(f"{rel(REGISTER)} is out of date: run python3 -I scripts/register.py build")
 
     for e in entries:
         problems = e.get("problems", [])
@@ -620,7 +620,7 @@ def cmd_check(ns) -> int:
             block = text.split(TABLE_BEGIN, 1)[1].split(TABLE_END, 1)[0].strip()
             if block != table_markdown(register).strip():
                 errors.append("README.md: the today-versus-plan table is out of date: "
-                              "run python3 -I scripts/numbers.py readme")
+                              "run python3 -I scripts/register.py readme")
     else:
         warnings.append("README.md is missing")
 

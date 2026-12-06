@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "about": "Every number shown in the README, the twin and the film. Built by python3 -I scripts/numbers.py build from data/numbers.d/; checked by python3 -I scripts/numbers.py check against data/calllog.jsonl.",
+ "about": "Every number shown in the README, the twin and the film. Built by python3 -I scripts/register.py build from data/numbers.d/; checked by python3 -I scripts/register.py check against data/calllog.jsonl.",
  "boundary_ref": "e39384d8b7900f24",
  "data_versions": [
   "2026-12-02b"

@@ -1,0 +1,117 @@
+# Valencia: The Living City
+
+Submission of team Elias Hühne, Peter Rohlfs and Johannes Schwab to PangeAI's challenge "Utopia vs the Earth" at the TUM.ai Summit hackathon in San Francisco, December 2026. Brief: https://show.pangeai.com/hackathon-brief/_v6-d8eb67d3/
+
+The city is Valencia, Spain: boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary (`check_city`, call `9924905561477caa`). The plan moves every resident out of the counted hazard zones into safe parts of the same city that are already built on, keeps the population of the city unchanged, turns the cleared land green and lays out a street network that avoids the zones.
+
+Status of this draft: the city today, the boundary, the call log and the number register are complete. The housing plan, the street network, the systems, the twin and the film are marked as open below until their numbers have receipts.
+
+## Contents
+
+| Part | What it is | Where | How it is made again |
+|---|---|---|---|
+| Code | Python scripts, standard library only, except the bonus model | `scripts/` | see each part below |
+| Data | Toolkit exports, named after their call id; results derived from them | `data/raw/`, `data/derived/`, `data/screening/` | the toolkit calls in the call log; the scripts below |
+| City boundary | Outline of boundary ref `e39384d8b7900f24` | `data/boundary.geojson` | `python3 -I scripts/boundary.py` |
+| Call log | Every toolkit call with arguments, call id, data version and full answer | `data/calllog.jsonl` | `python3 -I scripts/calllog.py sync --transcript <session.jsonl>`, or the hook in `.claude/settings.json` |
+| Number register | Every number of this README, the twin and the film, with its receipt | `data/numbers.json`, sources in `data/numbers.d/` | `python3 -I scripts/register.py build`, then `python3 -I scripts/register.py check` |
+| Housing plan | Residential districts, cleared land and moves | `plan/` | `python3 -I scripts/build_plan.py` (open: receipts pending) |
+| Street network | Network on today's streets that avoids the zones | open | open |
+| Systems | Power for cooling demand, solar and wind sites, green land | open | open |
+| Bonus model | Satellite model that finds buildings, building sites, parks and liveable areas in the zones | `scripts/bonus/README.md`, `data/bonus/valencia/` (open: merge pending) | see `scripts/bonus/README.md` |
+| Twin | 3D twin of Valencia in the browser with all worst cases | `twin/` (open: merge pending) | `python3 twin/serve.py`, then http://localhost:8000/twin/ ; hosted address open |
+| Film | One minute, recorded in the twin | open | open |
+
+## Today and with the plan
+
+Residents and built area in each counted zone. The today columns are check_city's numbers for the worst cases of the brief (call `9924905561477caa`). The plan columns stay open until every residential polygon of the plan has a `read_sites` receipt. Heat counts the whole city as one zone, so check_city does not compare it, and it is not in the table.
+
+<!-- numbers:table:begin -->
+| Hazard (worst case of the brief) | Residents in the zone today | Residents in the zone with the plan | Built area in the zone today (m²) | Built area in the zone with the plan (m²) |
+|---|---:|---:|---:|---:|
+| River flood, 1-in-500-year flood | 83,230 | open | 2,892,620 | open |
+| Coastal flood, 1-in-1000-year storm tide on the sea level of 2100 | 13,808 | open | 1,223,483 | open |
+| Wildfire, wildland-urban interface or burnt 2017 to 2024 | 33,610 | open | 2,638,523 | open |
+| Liquefaction | 0 | open | 0 | open |
+| Landslide | 0 | open | 0 | open |
+<!-- numbers:table:end -->
+
+The table is written by `python3 -I scripts/register.py readme` from the register.
+
+Between 110,419 and 111,526 residents live in at least one counted zone today, about 111,000 (`scripts/grid_stats.py` on the 100 m grid of call `6b9539797ece4388`; the two bounds differ because zones overlap within a cell). The city has 18,329,360 m² of built surface.
+
+## The city today
+
+- The old bed of the Turia lies in the river flood zone. Beside the Ciutat de les Arts i les Ciències the 1-in-500-year flood stands 3.01 m deep (`read_sites`, call `ef05635ff47b6ea2`).
+- If every street that runs mostly through a counted zone is closed, today's street network splits along the old riverbed. The larger part, north of the riverbed, holds 355,624 of the 696,433 residents on safe cells (51 %); the second part, south of it, holds 312,692 (45 %). Short crossings are kept as bridges and footpaths are left out (`scripts/network_check.py`).
+- Built cells outside every counted zone hold 145 residents per hectare today. If all residents of the city lived on them, it would be 179 per hectare (`scripts/network_check.py`).
+- Green land today: 6,283 ha, with 29,228 t of carbon in biomass (`check_city`, call `9924905561477caa`).
+
+## Housing plan (open)
+
+`plan/` holds the plan as GeoJSON: residential districts with their declared residents and built area, the cleared land and the moves between blocks. The rules are in `plan/plan_meta.json`: everyone in a cell that touches a counted zone moves; residents move only onto safe cells that are already built and not green; a density cap limits the move-ins. The numbers of the plan enter this README once every district has a `read_sites` receipt.
+
+## Street network (open)
+
+The network model and its numbers (crossings over the old riverbed, parts after the plan, districts cut off) are being built. Today's split is described above.
+
+## Systems (open)
+
+Power for the cooling demand, solar and wind sites, and green land after the plan are being built.
+
+## Bonus model
+
+`scripts/bonus/README.md` describes the model, its validation and its finds: a classifier that reads only a Sentinel-2 scene of Valencia and reports buildings, building sites, parks and liveable areas inside the counted zones. Each find has an evidence card and a `read_sites` receipt that places its evidence point in the claimed zone and inside the boundary. Open: the branch with the model is being merged.
+
+## Twin (open)
+
+`twin/` is a 3D twin of Valencia in the browser. It shows the city today, plays the worst cases, switches between today and the plan, and shows each number with its receipt from `data/numbers.json`. Start it with `python3 twin/serve.py` and open http://localhost:8000/twin/ . Open: the branch with the twin is being merged; the hosted address is not decided yet.
+
+## Film (open)
+
+The one-minute film is recorded in the twin and follows here as a link or as a zipped MP4.
+
+## City boundary
+
+`data/boundary.geojson` holds the outline that `find_place` returns for boundary ref `e39384d8b7900f24` (call `6d3ee25abd3381f0`). The toolkit offers no other geometry of the boundary: `find_place` returns a simplified preview outline and `export_features` has no boundary kind. Every toolkit call in this repo passes the boundary ref, so the toolkit computes with its own full boundary; the file shows the outline of that ref. The outline covers 142.6 km², against 139.5 km² for the boundary in the toolkit, and 99.2 % of the residents on the toolkit's 100 m grid live in cells whose centre lies inside it.
+
+## Call log
+
+`data/calllog.jsonl` has one JSON line per toolkit call: time, tool, arguments, call id, data version, status and the full answer. Only the eight tools of the brief are logged. Export answers contain download links that expire within minutes; `scripts/calllog.py` fetches the files at once into `data/raw/`, and each file name starts with the call id of its export. The data sources and their licences are listed in the `sources` field of each answer.
+
+## Number register
+
+`data/numbers.json` lists every number of this README, the twin and the film. Each entry has an id, the value, the unit, an English sentence saying what the number is, the source, the data version and whether the value was checked. There are four kinds of source:
+
+- a toolkit call: call id and the field path in the logged answer, for example `payload.hazards[layer=flood_river].residents_in_zone`;
+- a script: script, command, input files with their call ids, the calculation step, and the output file with the field path;
+- a calculation from other entries, for example a share;
+- an external source with its URL.
+
+`python3 -I scripts/register.py build` reads the sources in `data/numbers.d/` and fills in each value from its receipt, rounded as the entry states. `python3 -I scripts/register.py check` confirms that every call id is in the call log, that each value equals the logged answer at its field path, that every id is unique, and that every number in this README is in the register. `python3 -I scripts/register.py show <id>` prints one entry with its logged call, for example `python3 -I scripts/register.py show valencia.today.flood_river.residents_in_zone`.
+
+## Limits of the data
+
+- **River flood and the Turia diversion.** The river flood layer is a global model with 90 m cells (JRC global river flood hazard, baseline 1979 to 2016). It puts the old Turia bed in the zone, 3.01 m deep beside the Ciutat de les Arts i les Ciències. After the flood of October 1957 the river was moved to a new channel south of the city (Plan Sur); the old bed is now the Turia Gardens. [Wikipedia, 1957 Valencia flood](https://en.wikipedia.org/wiki/1957_Valencia_flood) gives 1964 to 1973 for the works, [Wikipedia, Turia](https://en.wikipedia.org/wiki/Turia_(river)) gives 1969 for the completion. Our assumption: the global model does not include the diversion. We keep the toolkit's zone, because the judging counts with it.
+- **Heat and cooling demand.** `hot_days` and `cooling_degree_days` (2041 to 2060, SSP5-8.5) have cells of 27.8 km, so Valencia lies in only a few cells. check_city treats heat as a city-wide zone and does not compare it. The street-level heat layer `street_heat` is not available yet in the toolkit.
+- **Coastal flood without defences.** The coastal zone uses a flood level of 1.52 m: the sea level of 2100 (1.09 m) plus the 1-in-1000-year storm tide (0.43 m). The layer notes say that defences are not modelled. Its elevation model has 30 m cells.
+- **Soil carbon.** The layer `soil_carbon` is not available yet; check_city returns no value for soil carbon. Green land and carbon in biomass are available.
+- **Building heights.** The toolkit notes that building heights in its footprint data are sparse outside the US. The building height grid with 100 m cells (GHSL 2018, mean per cell) is the other source of heights.
+- **Liquefaction and landslide.** Both maps have cells of 1 km. check_city has no liquefaction data for 2.61 % of Valencia's residents.
+- **Data version.** All toolkit answers in this repo carry data version 2026-12-02b. The brief names 2026-11-30c. If the toolkit changes its data version before judging, all numbers are pulled again; `scripts/register.py check` warns when entries use different versions.
+
+## Repository layout
+
+```
+data/
+  calllog.jsonl        toolkit call log
+  boundary.geojson     city boundary outline
+  numbers.json         number register (built)
+  numbers.d/           register sources, one file per area
+  raw/                 toolkit exports, file names start with the call id
+  derived/             results of the scripts
+  screening/           city screening table
+plan/                  housing plan
+scripts/               all code
+twin/                  3D twin (open: merge pending)
+```
