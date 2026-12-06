@@ -881,6 +881,8 @@ def main() -> int:
     rpath = ROOT / "systems/shelter_receipts.json"
     receipts = load_json(rpath) if rpath.exists() else {}
     rsites = receipts.get("sites", {})
+    receipt_calls = sorted({v["call_id"] for v in receipts.get("groups", {}).values()})
+    liq_classes = [b for b in g100.col if b.startswith("liquefaction:") and b != "liquefaction:in_zone"]
 
     # floor area of the buildings on safe ground near each site (a shelter can
     # spread over its neighbours when one building is too small)
@@ -915,6 +917,8 @@ def main() -> int:
         elev = None if j is None or math.isnan(ground.elev[j]) else round(ground.elev[j], 1)
         rec = rsites.get(f"{rnd(site['lon']):.7f},{rnd(site['lat']):.7f}")
         near_fa, near_n = nearby_floor_area(site["lon"], site["lat"])
+        ci = g100.index(site["lon"], site["lat"])
+        liq_data = ci is not None and sum(num(g100.band(b)[ci]) for b in liq_classes) > 0
         if site["tier"] == 3:
             what = "a new shelter inside a home block"
         elif site["floors_source"] != "assumed":
@@ -947,6 +951,7 @@ def main() -> int:
             "need_covered_by_building": round(min(1.0, site["floor_area_m2"] / fa_need), 2) if fa_need else 1.0,
             "need_covered_nearby": round(min(1.0, near_fa / fa_need), 2) if fa_need else 1.0,
             "elevation_m": elev,
+            "liquefaction_data": liq_data,
             "to_network_m": (round(to_net[s]) if to_net[s] < INF else None) if to_net else None,
             "zone_share_grid": {k: round(v, 4) for k, v in sorted(zshare.items())},
             "receipt": rec.get("call_id") if rec else None,
@@ -1112,6 +1117,8 @@ def main() -> int:
         "need_covered_nearby_pct": round(100 * sum(min(f["properties"]["floor_area_nearby_m2"], f["properties"]["floor_area_needed_m2"])
                                                    for f in shelters) / max(1, sum(f["properties"]["floor_area_needed_m2"] for f in shelters)), 1),
         "sites_verified": sum(1 for f in shelters if f["properties"]["verified"]),
+        "receipt_calls": receipt_calls,
+        "sites_without_liquefaction_data": sum(1 for f in shelters if not f["properties"]["liquefaction_data"]),
         "park_exits_river": len(river),
         "park_exit_river_longest_m": max((q["exit_m"] for q in river), default=None),
         "park_exit_river_median_m": median([q["exit_m"] for q in river]),
@@ -1221,6 +1228,14 @@ def register_fragment(cfg, kpi, shelters, inputs):
         nums.append(entry("receipts", "zone_free_sites", "count",
                           "Shelters whose read_sites receipt shows a zone share of 0 for every counted hazard.",
                           "count of sites in systems/shelter_receipts.json with zone_free true", meta, "kpi.sites_verified"))
+        names = {"flood_river": "river flood", "flood_coast": "coastal flood", "liquefaction": "liquefaction",
+                 "landslide": "landslide", "wildfire": "wildfire"}
+        for hz, name in names.items():
+            nums.append({"id": f"{CITY}.{AREA}.receipts.{hz}_share", "unit": "share",
+                         "text": f"Share of shelter points inside the {name} zone, summed over the groups of each read_sites receipt call and the largest over all calls; 0 means every shelter lies outside the zone.",
+                         "source": {"kind": "toolkit", "tool": "read_sites", "call_ids": kpi["receipt_calls"],
+                                    "path": f"payload.sites|sum:exposure.{hz}.zone_share", "across": "max"},
+                         "data_version": cfg["data_version"]})
     for f in shelters:
         p = f["properties"]
         key = p["id"].lower().replace("-", "")

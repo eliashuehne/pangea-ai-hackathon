@@ -114,7 +114,13 @@
   "sites_building_alone_enough": 137,
   "sites_nearby_enough": 263,
   "need_covered_nearby_pct": 87.4,
-  "sites_verified": 0,
+  "sites_verified": 356,
+  "receipt_calls": [
+   "29d29ff71207e326",
+   "50d71410cd3322b8",
+   "98fef52cfe91d9c6"
+  ],
+  "sites_without_liquefaction_data": 20,
   "park_exits_river": 170,
   "park_exit_river_longest_m": 7590,
   "park_exit_river_median_m": 1933.5,

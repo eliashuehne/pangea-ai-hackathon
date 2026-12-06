@@ -47,3 +47,4 @@ All settings, with the reason for each choice, are in `systems/shelters_config.j
 - Residents per cell are an estimate from the declared district totals; the walk is measured from the cell centre.
 - The safe street network breaks into separate parts where zones cut it. Small safe islands therefore get their own small site, because a route that crosses a zone does not count.
 - Several large parks in the south of the city lie far inside the flood zone. Their visitors depend on early warning; the walk out is mapped for each park.
+- The liquefaction layer has no data at some sites in the south of the city. `read_sites` reports this per receipt group ("not modelled for 20% of its points"), and the site carries `liquefaction_data: false` from the 100 m grid. A zone share of 0 there means no data, not a measured absence of the hazard.
