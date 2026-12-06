@@ -1,0 +1,108 @@
+{
+ "area": "city",
+ "numbers": [
+  {
+   "id": "valencia.city.population.residents",
+   "unit": "residents",
+   "text": "Residents inside Valencia's city boundary in 2025, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.population_2025",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.city.built_surface.built_m2",
+   "unit": "m2",
+   "text": "Built-up surface inside the city boundary (GHSL 2025 footprint, the toolkit's built_surface layer), summed over the 100 m grid.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/grid_stats.py",
+    "command": "python3 -I scripts/grid_stats.py data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif --json data/derived/valencia_exposure_100m.json",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum the built_surface band over all cells of the 100 m export_grid of the boundary.",
+    "output": "data/derived/valencia_exposure_100m.json",
+    "path": "built_m2_total",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.city.boundary.area_km2",
+   "unit": "km2",
+   "text": "Area of Valencia's city boundary (boundary ref e39384d8b7900f24) as find_place reports it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "find_place",
+    "call_id": "6d3ee25abd3381f0",
+    "path": "payload.candidates[ref=e39384d8b7900f24].area_km2",
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.city.boundary_outline.area_km2",
+   "unit": "km2",
+   "text": "Area of the simplified outline in data/boundary.geojson, computed on a sphere with the authalic Earth radius.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/boundary.py",
+    "command": "uv run python -m twin_api.boundary (from backend/)",
+    "inputs": [
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6d3ee25abd3381f0"
+    ],
+    "step": "Copy the preview outline from the find_place answer and compute its area on a sphere (Chamberlain and Duquette 2007).",
+    "output": "data/boundary.geojson",
+    "path": "features[0].properties.area_km2_outline",
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.city.boundary_outline.residents_inside_pct",
+   "unit": "%",
+   "text": "Share of the residents on the toolkit's 100 m grid who live in cells whose centre lies inside the outline in data/boundary.geojson.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/boundary.py",
+    "command": "uv run python -m twin_api.boundary (from backend/)",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6d3ee25abd3381f0",
+     "6b9539797ece4388"
+    ],
+    "step": "Sum the population band over filled grid cells whose centre lies inside the outline and divide by the sum over all filled cells.",
+    "output": "data/boundary.geojson",
+    "path": "features[0].properties.grid_check.residents_in_cells_centre_inside_outline_pct",
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  }
+ ]
+}

@@ -175,9 +175,9 @@
  },
  {
   "id": "valencia.green.city_green_area.delta_worst_case_ha",
-  "value": 1391.7,
+  "value": 1396.0,
   "unit": "ha",
-  "text": "If every district cell that takes or could take new residents lost all of its green, housing plan valencia_housing_v0 would change Valencia's green land by +1,391.7 ha.",
+  "text": "If every district cell that takes or could take new residents lost all of its green, housing plan valencia_housing_v0 would change Valencia's green land by +1,396.0 ha.",
   "source": {
    "kind": "script",
    "script": "backend/twin_api/plan/green_balance.py",
@@ -496,9 +496,9 @@
  },
  {
   "id": "valencia.green.city_biomass.plan_worst_case_mgc",
-  "value": 29882,
+  "value": 29902,
   "unit": "Mg C",
-  "text": "If every district cell that takes or could take new residents lost all of its biomass, Valencia would hold 29,882 Mg of above-ground biomass carbon in housing plan valencia_housing_v0.",
+  "text": "If every district cell that takes or could take new residents lost all of its biomass, Valencia would hold 29,902 Mg of above-ground biomass carbon in housing plan valencia_housing_v0.",
   "source": {
    "kind": "script",
    "script": "backend/twin_api/plan/green_balance.py",
@@ -709,7 +709,7 @@
   "id": "valencia.green.receiving_cells.green_share_mean",
   "value": 0.094,
   "unit": "share",
-  "text": "The 3,947 district cells that take or could take new residents have a mean green share of 0.094 today.",
+  "text": "The 3,955 district cells that take or could take new residents have a mean green share of 0.094 today.",
   "source": {
    "kind": "script",
    "script": "backend/twin_api/plan/green_balance.py",
