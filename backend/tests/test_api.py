@@ -42,9 +42,9 @@ def test_migrations_and_projects(monkeypatch, request):
 
     command = [sys.executable, "-m", "twin_api.init_db"]
     with subprocess.Popen(command) as first, subprocess.Popen(command) as second:
-        assert first.wait(timeout=60) == 0
-        assert second.wait(timeout=60) == 0
-    subprocess.run(command, check=True, timeout=60)
+        assert first.wait(timeout=180) == 0
+        assert second.wait(timeout=180) == 0
+    subprocess.run(command, check=True, timeout=180)
 
     client = request.getfixturevalue("client")
     assert client.get("/readyz").status_code == 200

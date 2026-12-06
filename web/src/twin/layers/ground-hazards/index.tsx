@@ -148,8 +148,8 @@ const layer: LayerDef = {
   id: "ground-hazards",
   order: 21,
   controls: [
-    { id: "landslide", label: "Landslide zone", note: "susceptibility moderate or higher", color: DAY.hue.landslide, duration_s: 4, counter: { today: "today.landslide.residents_in_zone", plan: "plan.landslide.residents_in_zone" } },
-    { id: "liquefaction", label: "Liquefaction zone", note: "ground that can liquefy in the 475-year earthquake", color: DAY.hue.liquefaction, duration_s: 4, counter: { today: "today.liquefaction.residents_in_zone", plan: "plan.liquefaction.residents_in_zone" } },
+    { id: "landslide", grid: "landslide", label: "Landslide zone", note: "susceptibility moderate or higher", color: DAY.hue.landslide, duration_s: 4, counter: { today: "today.landslide.residents_in_zone", plan: "plan.landslide.residents_in_zone" } },
+    { id: "liquefaction", grid: "liquefaction", label: "Liquefaction zone", note: "ground that can liquefy in the 475-year earthquake", color: DAY.hue.liquefaction, duration_s: 4, counter: { today: "today.liquefaction.residents_in_zone", plan: "plan.liquefaction.residents_in_zone" } },
   ],
   Scene,
 };

@@ -52,7 +52,7 @@ export const QUALITY_PRESETS: Record<NamedQualityPreset, Omit<GraphicsSettings, 
     shadows: "high",
     ambientOcclusion: true,
     bloom: true,
-    tiltShift: false,
+    tiltShift: true, // the model look blurs the upper and lower edge of the frame (docs/twin-design.md, section 1)
     antialiasing: "smaa",
     trafficDensity: "medium",
     treeDetail: "medium",
@@ -98,7 +98,7 @@ export const QUALITY_PRESET_INFO: {
     id: "balanced",
     label: "Balanced",
     tagline: "Recommended default",
-    summary: "Up to 1.5x DPR, 2048px soft shadows, N8AO contact occlusion, SMAA, bloom, and smart viewport culling.",
+    summary: "Up to 1.5x DPR, 2048px soft shadows, N8AO contact occlusion, SMAA, bloom, edge blur in the model look, and smart viewport culling.",
   },
   {
     id: "high",
@@ -165,15 +165,23 @@ export function updateGraphicsSetting(
   return { ...next, preset: detectPreset(next) };
 }
 
+/**
+ * The start state of the twin (docs/twin-design.md, section 1): the model city by day. The Google 3D
+ * tiles are a world behind a switch, also where a Cesium ion token is set.
+ */
 export function defaultViewPreferences(): ViewPreferences {
   return {
-    time: "golden",
-    model: import.meta.env?.VITE_CESIUM_ION_TOKEN ? "photoreal" : "generated",
+    time: "day",
+    model: "generated",
     trackpadOrbit: false,
     preset: "balanced",
     ...QUALITY_PRESETS.balanced,
   };
 }
+
+// The key carries a version: settings saved under the start state before 6 December (golden hour, 3D tiles
+// first) do not override the new one.
+const storageKey = (project: string) => `twin-view:2:${project}`;
 
 const VALID_RES: ResolutionScale[] = [0.75, 1, 1.5, 2];
 const VALID_SHADOWS: ShadowQuality[] = ["off", "medium", "high", "ultra"];
@@ -183,7 +191,7 @@ const VALID_TREES: TreeDetail[] = ["low", "medium", "high"];
 export function readViewPreferences(project: string): ViewPreferences {
   const defaults = defaultViewPreferences();
   try {
-    const saved = JSON.parse(localStorage.getItem(`twin-view:${project}`) ?? "null");
+    const saved = JSON.parse(localStorage.getItem(storageKey(project)) ?? "null");
     if (!saved || typeof saved !== "object") return defaults;
     const merged: ViewPreferences = {
       time: timeOptions.some(({ value }) => value === saved.time) ? saved.time : defaults.time,
@@ -235,7 +243,7 @@ export function applyQueryOverrides(prefs: ViewPreferences, search: string): Vie
 
 export function saveViewPreferences(project: string, preferences: ViewPreferences) {
   try {
-    localStorage.setItem(`twin-view:${project}`, JSON.stringify(preferences));
+    localStorage.setItem(storageKey(project), JSON.stringify(preferences));
   } catch {
     // The controls still apply for the current session.
   }

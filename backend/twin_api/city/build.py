@@ -773,12 +773,15 @@ def _pick(result: Any, suffixes: tuple[str, ...]) -> Source | None:
     if result is None:
         return None
     files = [Path(f) for f in (getattr(result, "files", None) or [])]
-    call_id = getattr(result, "call_id", None)
+    call_ids = getattr(result, "call_ids", None)
+    if call_ids is None:
+        call_id = getattr(result, "call_id", None)
+        call_ids = [call_id] if call_id else []
     payload = getattr(result, "payload", None)
     cell_m = payload.get("cell_m") if isinstance(payload, dict) else None
     for f in files:
         if f.suffix.lower() in suffixes:
-            return Source(f, [call_id] if call_id else [], cell_m)
+            return Source(f, list(call_ids), cell_m)
     return None
 
 
