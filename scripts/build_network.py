@@ -759,7 +759,21 @@ def r6(x):
 
 def geom_key(coords):
     """Short hash of a line, to tie a receipt to the geometry it read."""
-    return hashlib.sha1(json.dumps([[r6(x), r6(y)] for x, y in coords]).encode()).hexdigest()[:12]
+    return hashlib.sha1(json.dumps([[r6(x), r6(y)] for x, y, *_ in coords]).encode()).hexdigest()[:12]
+
+
+def geom_key_any(geom):
+    """geom_key for a Point, LineString, Polygon or MultiPolygon."""
+    t, c = geom["type"], geom["coordinates"]
+    if t == "Point":
+        return geom_key([c])
+    if t == "LineString":
+        return geom_key(c)
+    if t == "Polygon":
+        return geom_key([p for ring in c for p in ring])
+    if t == "MultiPolygon":
+        return geom_key([p for poly in c for ring in poly for p in ring])
+    return None
 
 
 # ---------------------------------------------------------------- coverage
@@ -811,6 +825,70 @@ def coverage(districts, g100: Grid, lines, radius=WALK_M):
             if near:
                 covered += per
     return covered, total
+
+
+# ---------------------------------------------------------------- flood park
+
+PARK_DEPTH_M = 2.0   # the old bed: river zone at least this deep (1 in 500), away from the channel
+
+
+def flood_park(zones: Zones, seeds, chan):
+    """The old Turia bed as the river model floods it: 50 m cells in the
+    river zone with depth PARK_DEPTH_M or more, more than CHANNEL_M from the
+    channel, connected to the old riverbed crossings. Returns a MultiPolygon
+    of row runs and grid estimates."""
+    g = zones.g50
+    zband = zones.z50.get("flood_river")
+    memo = {}
+
+    def good(i):
+        if i not in memo:
+            lon, lat = g.center(i)
+            memo[i] = (num(zones.depth50[i]) >= PARK_DEPTH_M and zband is not None and num(zband[i]) > 0
+                       and (not chan or dist_to_line(lon, lat, chan) > CHANNEL_M))
+        return memo[i]
+
+    region, stack = set(), []
+    for lon, lat in seeds:
+        i = g.index(lon, lat)
+        if i is not None and good(i) and i not in region:
+            region.add(i)
+            stack.append(i)
+    while stack:
+        u = stack.pop()
+        y, x = divmod(u, g.w)
+        for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= yy < g.h and 0 <= xx < g.w:
+                j = yy * g.w + xx
+                if j not in region and good(j):
+                    region.add(j)
+                    stack.append(j)
+    if not region:
+        return None
+    rows = defaultdict(list)
+    for i in region:
+        y, x = divmod(i, g.w)
+        rows[y].append(x)
+    polys = []
+    for y in sorted(rows):
+        xs = sorted(rows[y])
+        start = prev = xs[0]
+        for x in xs[1:] + [None]:
+            if x is None or x != prev + 1:
+                w, e = g.west + start * g.px, g.west + (prev + 1) * g.px
+                n, s_ = g.north - y * g.px, g.north - (y + 1) * g.px
+                polys.append([[[r6(w), r6(s_)], [r6(e), r6(s_)], [r6(e), r6(n)], [r6(w), r6(n)], [r6(w), r6(s_)]]])
+                if x is not None:
+                    start = x
+            if x is not None:
+                prev = x
+    lat0 = sum(g.center(i)[1] for i in region) / len(region)
+    cell_m2 = (g.px * M_PER_DEG_LON_EQ * math.cos(math.radians(lat0))) * (g.px * M_PER_DEG_LAT)
+    depths = [num(zones.depth50[i]) for i in region]
+    return {"geometry": {"type": "MultiPolygon", "coordinates": polys},
+            "cells": len(region), "area_m2": len(region) * cell_m2,
+            "depth_mean_m": sum(depths) / len(depths), "depth_max_m": max(depths),
+            "volume_m3": sum(depths) * cell_m2}
 
 
 # ---------------------------------------------------------------- crossings
@@ -1209,6 +1287,48 @@ def cmd_build(ns):
         cross_features.append({"type": "Feature", "id": c["id"], "properties": props,
                                "geometry": {"type": "LineString", "coordinates": coords}})
 
+    # FLA-9: the old bed between the old riverbed crossings as a flood park
+    park = flood_park(zones, [c["detail"]["anchor"] for c in crossings if c["kind"] == "old_riverbed"], chan)
+    park_feature, park_rec = None, None
+    if park:
+        pkey = geom_key_any(park["geometry"])
+        park_rec = by_geom.get(("area", pkey))
+        park_feature = {"type": "Feature", "id": "flood_park",
+                        "properties": {
+                            "id": "flood_park", "name": "Flood park in the old Turia bed",
+                            "rule": f"river zone cells (50 m) with 1-in-500 depth of {PARK_DEPTH_M:g} m or more, more "
+                                    f"than {CHANNEL_M:.0f} m from the Turia channel, connected to the old riverbed "
+                                    "crossings",
+                            "cells_50m": park["cells"],
+                            "area_m2": round(park_rec["area_m2"]) if park_rec and park_rec.get("area_m2") else round(park["area_m2"]),
+                            "depth_mean_m": round((park_rec or {}).get("values", {}).get("flood_river", {}).get("mean", park["depth_mean_m"]), 2),
+                            "depth_max_m": round((park_rec or {}).get("values", {}).get("flood_river", {}).get("max", park["depth_max_m"]), 2),
+                            "residents": 0, "built_m2": 0,
+                            "receipt": park_rec["call_id"] if park_rec else None,
+                            "verified": bool(park_rec), "geom": pkey,
+                            "numbers": {"area_m2": "network.flood_park.area_m2",
+                                        "depth_mean_m": "network.flood_park.depth_mean_m",
+                                        "volume_m3": "network.flood_park.volume_m3"}},
+                        "geometry": park["geometry"]}
+        pp = park_feature["properties"]
+        pp["volume_m3"] = round(pp["area_m2"] * pp["depth_mean_m"])
+        # no plan district may lie in the park: count 100 m district cells that hold park cells
+        dcells = {c for d in districts for c in d["cells"]}
+        g50 = zones.g50
+        overlap = set()
+        for poly in park["geometry"]["coordinates"]:
+            (w, s_), (e, _), (_, n) = poly[0][0], poly[0][1], poly[0][2]
+            x = w + g50.px / 2
+            while x < e:
+                c = g100.index(x, (s_ + n) / 2)
+                if c in dcells:
+                    overlap.add(c)
+                x += g50.px
+        pp["district_cells_inside"] = len(overlap)
+        if park_rec:
+            shares = (park_rec["values"].get("land_cover") or {}).get("shares") or {}
+            pp["land_cover_today"] = {k: round(v, 4) for k, v in shares.items()}
+
     # roads of today inside counted zones ("threads" that go dark)
     runs, cur = [], None
     for e in range(E):
@@ -1249,7 +1369,8 @@ def cmd_build(ns):
     try:
         pm = json.load(open(dpath.parent / "plan_meta.json", encoding="utf-8"))
         plan_calls = sorted({v for v in (pm.get("sources") or {}).values()
-                             if isinstance(v, str) and len(v) == 16 and all(ch in "0123456789abcdef" for ch in v)})
+                             if isinstance(v, str) and len(v) == 16 and v != BOUNDARY_REF
+                             and all(ch in "0123456789abcdef" for ch in v)})
     except (OSError, ValueError):
         pass
     inputs = list(dict.fromkeys([CALLS["roads"], CALLS["grid_100m"], CALLS["grid_50m"], CALLS["waterways"]]
@@ -1480,6 +1601,46 @@ def cmd_build(ns):
                                       f"{v:.0%} of the points along crossing {cid} lie in the {h.replace('_', ' ')} zone.",
                                       call_id=rl["call_id"], path=f"{rl['path']}.exposure.{h}.zone_share"))
 
+    if park_feature:
+        pp = park_feature["properties"]
+        if park_rec:
+            base = park_rec["path"]
+            frag.append(entry("network.flood_park.area_m2", pp["area_m2"], "m2",
+                              f"The flood park in the old Turia bed covers {pp['area_m2'] / 1e6:.2f} km2.",
+                              call_id=park_rec["call_id"], path=f"{base}.area_m2"))
+            frag.append(entry("network.flood_park.depth_mean_m", pp["depth_mean_m"], "m",
+                              f"In the 1-in-500 river flood the water in the flood park stands {pp['depth_mean_m']:.1f} m "
+                              "deep on average.", call_id=park_rec["call_id"], path=f"{base}.values.flood_river.mean"))
+            frag.append(entry("network.flood_park.depth_max_m", pp["depth_max_m"], "m",
+                              f"The deepest water in the flood park reaches {pp['depth_max_m']:.1f} m in the 1-in-500 river flood.",
+                              call_id=park_rec["call_id"], path=f"{base}.values.flood_river.max"))
+            frag.append(entry("network.flood_park.volume_m3", pp["volume_m3"], "m3",
+                              f"The flood park holds about {pp['volume_m3'] / 1e6:.1f} million m3 of water in the "
+                              "1-in-500 river flood.", "area_m2 times values.flood_river.mean of the flood park site",
+                              inputs=[park_rec["call_id"]]))
+            res = (park_rec.get("residents_in_zone") or {}).get("flood_river")
+            if res is not None:
+                frag.append(entry("network.flood_park.residents_in_zone_today", round(res), "residents",
+                                  f"Today {res:.0f} residents live in the river zone inside the flood park.",
+                                  call_id=park_rec["call_id"], path=f"{base}.exposure.flood_river.residents_in_zone"))
+            shares = pp.get("land_cover_today") or {}
+            for cls in ("tree cover", "grassland", "built-up"):
+                if cls in shares:
+                    frag.append(entry(f"network.flood_park.land_cover.{cls.replace(' ', '_').replace('-', '_')}",
+                                      shares[cls], "share",
+                                      f"Today {shares[cls]:.0%} of the flood park is {cls} (ESA WorldCover 2021).",
+                                      call_id=park_rec["call_id"], path=f"{base}.values.land_cover.shares.{cls}"))
+            frag.append(entry("network.flood_park.district_cells_inside", pp["district_cells_inside"], "cells",
+                              f"{pp['district_cells_inside']} housing cells of the plan lie in the flood park.",
+                              "count of 100 m district cells that contain a 50 m flood park cell",
+                              inputs=inputs))
+            green = (park_rec["values"].get("greenness") or {}).get("mean")
+            if green is not None:
+                frag.append(entry("network.flood_park.greenness_mean", round(green, 3), "index",
+                                  f"The mean greenness in the flood park is {green:.2f}.",
+                                  call_id=park_rec["call_id"], path=f"{base}.values.greenness.mean"))
+        meta["flood_park"] = {k: v for k, v in pp.items() if k != "numbers"}
+
     # the sample of edges read with read_sites (only receipts that still match an edge)
     egeom = {f["id"]: geom_key(f["geometry"]["coordinates"]) for f in edge_features}
     sample = {k: v for k, v in receipts.items()
@@ -1509,6 +1670,9 @@ def cmd_build(ns):
                                        "source": "network/meta.json", "features": edge_features})
     write_json(out / "crossings.geojson", {"type": "FeatureCollection", "name": "valencia_living_city_crossings",
                                            "source": "network/meta.json", "features": cross_features}, indent=1)
+    if park_feature:
+        write_json(out / "flood_park.geojson", {"type": "FeatureCollection", "name": "valencia_flood_park",
+                                                "source": "network/meta.json", "features": [park_feature]})
     write_json(out / "cut.geojson", {"type": "FeatureCollection", "name": "valencia_roads_in_counted_zones",
                                      "source": "network/meta.json", "features": cut_features})
     write_json(out / "meta.json", meta, indent=1)
@@ -1559,6 +1723,13 @@ def cmd_sites(ns):
             feats.append({"id": f"{r}:{f['properties']['id']}:line", "type": "Feature",
                           "geometry": {"type": "LineString", "coordinates": coords},
                           "properties": {"kind": "regional", "geom": geom_key(coords)}})
+    try:
+        park = json.load(open(out / "flood_park.geojson", encoding="utf-8"))["features"][0]
+        feats.append({"id": "PARK:area", "type": "Feature", "geometry": park["geometry"],
+                      "properties": {"kind": "flood_park", "residents": 0, "built_m2": 0,
+                                     "geom": geom_key_any(park["geometry"])}})
+    except (OSError, ValueError, IndexError, KeyError):
+        pass
     safe = [f for f in edges if not f["properties"]["crossing"] and not f["properties"].get("regional")]
     top = sorted(safe, key=lambda f: -f["properties"]["flow"])[:SAMPLE_TOP]
     step = max(1, len(safe) // SAMPLE_SPREAD)
@@ -1569,11 +1740,17 @@ def cmd_sites(ns):
                       "geometry": {"type": "LineString", "coordinates": coords},
                       "properties": {"kind": "edge", "geom": geom_key(coords)}})
     have = load_receipts(out / "receipts.json").get("sites", {})
-    if not getattr(ns, "all", False):
+    if getattr(ns, "exact", False):
+        # receipts must carry the site's own id (final pass before hand-in)
         feats = [f for f in feats if (have.get(f["id"]) or {}).get("geom") != f["properties"]["geom"]]
+    elif not getattr(ns, "all", False):
+        known = {(sid.split(":")[-1], v.get("geom")) for sid, v in have.items()}
+        feats = [f for f in feats if (f["id"].split(":")[-1], f["properties"]["geom"]) not in known]
     batches, cur, verts = [], [], 0
     for f in feats:
-        nv = len(f["geometry"]["coordinates"]) if f["geometry"]["type"] == "LineString" else 1
+        gt, gc = f["geometry"]["type"], f["geometry"]["coordinates"]
+        nv = (len(gc) if gt == "LineString" else 1 if gt == "Point" else
+              sum(len(r) for r in gc) if gt == "Polygon" else sum(len(r) for poly in gc for r in poly))
         if cur and (len(cur) >= SHAPES_MAX or verts + nv > VERTICES_MAX):
             batches.append(cur)
             cur, verts = [], 0
@@ -1588,8 +1765,7 @@ def cmd_sites(ns):
            "count": len(feats), "batches": batches}
     write_json(out / "receipt_sites.json", doc, indent=1)
     print(json.dumps({"sites": len(feats), "batches": [len(b) for b in batches],
-                      "vertices": [sum(len(f["geometry"]["coordinates"]) if f["geometry"]["type"] == "LineString"
-                                       else 1 for f in b) for b in batches]}))
+                      "sites_by_batch": [[f["id"] for f in b] for b in batches]}))
     return 0
 
 
@@ -1605,11 +1781,7 @@ def cmd_receipts(ns):
     refs = {}
 
     def key_of(geom):
-        if geom["type"] == "Point":
-            return geom_key([geom["coordinates"]])
-        if geom["type"] == "LineString":
-            return geom_key(geom["coordinates"])
-        return None
+        return geom_key_any(geom)
 
     for line in open(ROOT / "data/calllog.jsonl", encoding="utf-8"):
         row = json.loads(line)
@@ -1636,11 +1808,15 @@ def cmd_receipts(ns):
             rec = {"call_id": cid, "path": f"payload.sites[{k}]", "geom": geom.get(sid),
                    "zones": zones_hit, "outside_boundary": site.get("outside_boundary"),
                    "values": {n: {kk: v for kk, v in (vals.get(n) or {}).items()
-                                  if kk in ("value", "min", "mean", "max", "p90") and v is not None}
+                                  if kk in ("value", "min", "mean", "max", "p90", "shares") and v is not None}
                               for n in vals},
-                   "zone_share": {h: (exp.get(h) or {}).get("zone_share") for h in HAZARDS}}
+                   "zone_share": {h: (exp.get(h) or {}).get("zone_share") for h in HAZARDS},
+                   "area_m2": site.get("area_m2"),
+                   "residents_in_zone": {h: (exp.get(h) or {}).get("residents_in_zone") for h in HAZARDS}}
             kind = sid.split(":")[0]
-            if kind.startswith("E") or kind.startswith("R"):
+            if kind == "PARK":
+                rec["verified"] = rec["geom"] is not None
+            elif kind.startswith("E") or kind.startswith("R"):
                 rec["verified"] = not zones_hit
             else:
                 rec["verified"] = rec["geom"] is not None
@@ -1664,6 +1840,8 @@ def main() -> int:
     ap.add_argument("--out", default="network")
     ap.add_argument("--fragment", default="data/numbers.d/network.json")
     ap.add_argument("--all", action="store_true", help="sites: all sites, not only those without a receipt")
+    ap.add_argument("--exact", action="store_true",
+                    help="sites: also sites whose receipt carries another id (renumbered crossings)")
     ns = ap.parse_args()
     if ns.mode == "build":
         return cmd_build(ns)
