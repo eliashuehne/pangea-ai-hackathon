@@ -473,9 +473,13 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
         // Aggregate grain & tire-wear lanes
         float agg = h21(floor(vec2(vExtra.x, across * w) * 3.5));
         float wear = smoothstep(0.15, 0.45, abs(carAcross - 0.5));
-        diffuseColor.rgb *= mix(0.88 + 0.14 * agg, 1.0, isWater);
+        ${
+          MODEL
+            ? "// Model look: a road is one flat colour, as in the design study. Grain, wear and lane markings turned to speckle from a distance."
+            : `diffuseColor.rgb *= mix(0.88 + 0.14 * agg, 1.0, isWater);
         diffuseColor.rgb *= mix(0.94 + 0.08 * wear, 1.0, isSidewalk + isWater);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.76, 0.76, 0.72), mark);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.76, 0.76, 0.72), mark);`
+        }
 
         // Sidewalk paving tiles and kerb stone
         float tileU = fract(vExtra.x * 1.1);
@@ -492,9 +496,13 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-        roughnessFactor = mix(roughnessFactor, 0.68, (1.0 - isSidewalk) * (1.0 - isWater) * (1.0 - wear * 0.5));
+        ${
+          MODEL
+            ? "roughnessFactor = mix(1.0, 0.1, isWater);"
+            : `roughnessFactor = mix(roughnessFactor, 0.68, (1.0 - isSidewalk) * (1.0 - isWater) * (1.0 - wear * 0.5));
         roughnessFactor = mix(roughnessFactor, 0.48, mark);
-        roughnessFactor = mix(roughnessFactor, 0.1, isWater);`,
+        roughnessFactor = mix(roughnessFactor, 0.1, isWater);`
+        }`,
       )
       .replace(
         "#include <emissivemap_fragment>",
@@ -504,7 +512,7 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
         totalEmissiveRadiance += vec3(1.0, 0.62, 0.3) * uNight * (0.015 + 0.09 * pool) * (1.0 - isWater);`,
       );
   };
-  material.customProgramCacheKey = () => (MODEL ? "road-v2-model" : "road-v3-pbr");
+  material.customProgramCacheKey = () => (MODEL ? "road-v3-model" : "road-v3-pbr");
   return material;
 }
 
