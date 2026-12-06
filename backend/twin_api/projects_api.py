@@ -29,11 +29,15 @@ from .db import (
 from .inventory import Inventory
 from .inventory import build as build_inventory
 from .jobs import IMPORT, LOCATE, PREPARE
+from .save_city.api import router as save_city_router
+from .save_city.view import router as save_city_baseline_router
 from .sources import FixtureSource, PostGISSource
 from .storage import default_storage
 from .workflow.store import create_job, new_project_id
 
 router = APIRouter(prefix="/api/v1")
+router.include_router(save_city_router)
+router.include_router(save_city_baseline_router)
 
 
 class CityQuery(BaseModel):
@@ -144,7 +148,7 @@ def _detail(engine: Engine, project_id: str) -> ProjectDetail:
         if row is None:
             raise HTTPException(status_code=404, detail="Unknown project")
         job = connection.execute(
-            select(project_jobs).where(project_jobs.c.project_id == project_id)
+            select(project_jobs).where(project_jobs.c.project_id == project_id, project_jobs.c.kind != "save_city")
             .order_by(project_jobs.c.created_at.desc()).limit(1)
         ).mappings().first()
     check = dict(row["check"]) if row["check"] else None
@@ -336,7 +340,7 @@ def list_jobs(project_id: str, request: Request) -> JobList:
     with engine.connect() as connection:
         _require_project(connection, project_id)
         rows = connection.execute(
-            select(project_jobs).where(project_jobs.c.project_id == project_id)
+            select(project_jobs).where(project_jobs.c.project_id == project_id, project_jobs.c.kind != "save_city")
             .order_by(project_jobs.c.created_at.desc(), project_jobs.c.id)
         ).mappings()
         return JobList(jobs=[Job.model_validate(dict(r)) for r in rows])

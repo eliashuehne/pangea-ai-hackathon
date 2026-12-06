@@ -27,7 +27,9 @@ services:
     <<: *secrets
     image: pangea-digital-twin-backend:${TWIN_IMAGE_TAG:-prod}
     restart: unless-stopped
-    environment: *prod-backend-env
+    environment:
+      <<: *prod-backend-env
+      NVIDIA_API_KEY: ""  # Override the shared env_file. The worker owns this key.
 
   worker:
     <<: *secrets
