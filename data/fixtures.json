@@ -129,6 +129,54 @@
             "28b471bd4bc88dc6",
             "9924905561477caa"
           ]
+        },
+        "network.growth_strike_tubes": {
+          "title": "Tubes of the growth model run with the worst case strike, on all roads with zone pieces split; their radius over time is in network.growth_strike_frames",
+          "path": "network/growth/strike/tubes.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_frames": {
+          "title": "Tube radius per tube and frame of the strike run: growth on all roads, the worst case strikes (tubes in counted zones die), regrowth (format living-city-growth/1)",
+          "path": "network/growth/strike/frames.json",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_final": {
+          "title": "Network grown by the adaptive model of Tero et al. 2010 after the worst case strike",
+          "path": "network/growth/strike/final.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_strike_crossings": {
+          "title": "Crossings of counted zones on the network grown after the worst case strike",
+          "path": "network/growth/strike/crossings.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
         }
       },
       "city": {

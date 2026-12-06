@@ -27,7 +27,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { getLayer, type CityMeta, type Feature, type Grid } from "../../api";
 import { shared } from "../../core/expose";
-import { twin, smooth } from "../../core/store";
+import { twin, smooth, useTwin } from "../../core/store";
 import { lonLatToWorld } from "../../frame";
 import { e1Set, GOLDEN_CASING, GRID_KINDS, type TimeOfDay } from "../../e1/code";
 import { byteTexture, worldExtent } from "../../scene/textures";
@@ -38,8 +38,12 @@ import type { LayerContext, LayerDef } from "../types";
 // Colours come from e1/code.ts (row "Network" of docs/twin-design.md); lifts follow the network layer of package 2.
 const CASING_DAY = "#ffffff"; // casing of the network line by day and at golden hour (docs/twin-design.md)
 const CASING_PX = 0.6; // the casing shows this many pixels on each side of the line
-const ZONE_OPACITY = 0.14; // the counted zones as faint flat tints in their E1 hues
+const ZONE_OPACITY = 0.22; // the counted zones as faint flat tints in their E1 hues
 const WIDTH_MAX_M = 26; // width of a tube with r = 255
+// A tube shows from this radius (0 to 255). At the strike the model gives every tube outside the zones a
+// tiny conductivity back (D = 1e-6, about r = 11), so that dead streets can carry flow again; drawn, they
+// would bring back the web of all streets for a moment. The explored streets start near r = 106.
+const VISIBLE_R = 24;
 const WIDTH_MIN_PX = 1.6; // a tube that is alive is at least this many pixels wide
 const WIDTH_MAX_PX = 9; // on screen a tube with r = 255 is at least this many pixels wide
 const GROUND_LIFT_M = 0.9; // the tubes lie this far above the ground, over the street surface
@@ -50,6 +54,8 @@ const PLAY_S = 4; // ?growth=play: seconds from the empty city to the grown netw
 const PLAY_HOLD_S = 0.5; // ?growth=play: the empty city holds this long after data-ready
 
 const LAYER = { tubes: "network.growth_tubes", frames: "network.growth_frames", crossings: "network.growth_crossings" };
+const STRIKE_LAYER = { tubes: "network.growth_strike_tubes", frames: "network.growth_strike_frames", crossings: "network.growth_strike_crossings" };
+const STRIKE_DIE_SHARE = 0.25; // share of the strike playback in which the tubes in counted zones die
 const ZONE_GRIDS = ["flood_river", "flood_coast", "wildfire"] as const;
 
 const networkHue = (time: TimeOfDay) => e1Set(time).hue.network;
@@ -57,6 +63,8 @@ const casingColor = (time: TimeOfDay) => (time === "night" ? GOLDEN_CASING.color
 
 interface FramesJson {
   frames: { phase?: string; step?: number; r: number[] }[];
+  /** The strike run names its event: the frame at which the worst case strikes. */
+  events?: { frame: number }[];
 }
 
 interface Built {
@@ -67,6 +75,8 @@ interface Built {
   frames: Uint8Array[];
   /** Index of the last frame of the exploring phase. */
   explore: number;
+  /** Index of the frame at which the worst case strikes, or -1 for a run without event. */
+  strike: number;
   reachMax: number;
   crossings: THREE.BufferGeometry | null;
   /** Crossing per triangle of the crossing geometry, for clicks. */
@@ -194,6 +204,7 @@ function tubeMaterial(color: string, extraPx: number, depthTest: boolean) {
     polygonOffsetUnits: -6,
     uniforms: {
       uFront: { value: 0 },
+      uMinR: { value: VISIBLE_R },
       uWidthMax: { value: WIDTH_MAX_M },
       uMPerPx: { value: 1 },
       uMinPx: { value: WIDTH_MIN_PX },
@@ -204,10 +215,10 @@ function tubeMaterial(color: string, extraPx: number, depthTest: boolean) {
     },
     vertexShader: `
       attribute vec2 aOffset; attribute float aReach; attribute float aR;
-      uniform float uFront; uniform float uWidthMax; uniform float uMPerPx; uniform float uMinPx; uniform float uMaxPx; uniform float uExtraPx;
+      uniform float uFront; uniform float uMinR; uniform float uWidthMax; uniform float uMPerPx; uniform float uMinPx; uniform float uMaxPx; uniform float uExtraPx;
       varying float vR;
       void main() {
-        float alive = step(1.0, aR) * step(aReach, uFront);
+        float alive = step(uMinR, aR) * step(aReach, uFront);
         float k = aR / 255.0;
         float w = alive * (max(uWidthMax * k, (uMinPx + (uMaxPx - uMinPx) * k * k) * uMPerPx) + 2.0 * uExtraPx * smoothstep(0.0, 0.35, k) * uMPerPx);
         vec3 p = position + vec3(aOffset.x, 0.0, aOffset.y) * 0.5 * w;
@@ -278,6 +289,8 @@ function build(meta: CityMeta, tubes: Feature[], framesJson: FramesJson, crossin
   framesJson.frames.forEach((f, k) => {
     if (f.phase === "explore") explore = k;
   });
+  const event = framesJson.events?.[0]?.frame;
+  const strike = typeof event === "number" && event > explore && event < frames.length ? event : -1;
 
   // crossings: flat ribbons of fixed width over the tubes they mark
   const crossingProps: Record<string, unknown>[] = [];
@@ -308,7 +321,7 @@ function build(meta: CityMeta, tubes: Feature[], framesJson: FramesJson, crossin
     crossingGeometry = c.geometry;
     crossingOfFace = c.faceLine.map((li) => crossingOfLine[li]);
   }
-  return { tubes: t.geometry, start: t.start, count: t.count, frames, explore, reachMax: max, crossings: crossingGeometry, crossingOfFace, crossingProps };
+  return { tubes: t.geometry, start: t.start, count: t.count, frames, explore, strike, reachMax: max, crossings: crossingGeometry, crossingOfFace, crossingProps };
 }
 
 /**
@@ -354,31 +367,80 @@ function playParams() {
   return { play: q.get("growth") === "play", seconds: Number.isFinite(s) && s > 0 ? s : PLAY_S, end: q.get("growth") === "end" };
 }
 
+type RunData = { tubes: Feature[]; frames: FramesJson; crossings: Feature[] };
+
+/** Loads one model run from the API: tubes, frames and crossings. Resolves to null when the run is not served. */
+function loadRun(project: string, keys: typeof LAYER, signal: AbortSignal): Promise<RunData | null> {
+  return Promise.all([
+    getLayer(project, keys.tubes, signal),
+    getLayer(project, keys.frames, signal) as unknown as Promise<FramesJson>,
+    getLayer(project, keys.crossings, signal).catch(() => ({ features: [] as Feature[] })),
+  ]).then(([tubes, frames, crossings]) =>
+    tubes.features?.length && frames.frames?.length ? { tubes: tubes.features, frames, crossings: crossings.features ?? [] } : null,
+  );
+}
+
+/**
+ * The radius of every tube and the exploring front for a playback position.
+ * g (0 to 1) plays the growth: the front over the streets, then the frames up to `end`.
+ * s (0 to 1, strike run only) plays the event: the frames from the one before the strike to the strike over
+ * STRIKE_DIE_SHARE (the tubes in counted zones die), then the regrowth to the last frame.
+ */
+function playhead(built: Built, g: number, s: number): { front: number; a: Uint8Array; b: Uint8Array; w: number } {
+  const F = built.frames.length;
+  const end = built.strike > 0 ? built.strike - 1 : F - 1;
+  if (built.strike > 0 && s > 0) {
+    let x: number;
+    if (s <= STRIKE_DIE_SHARE) x = built.strike - 1 + smooth(s / STRIKE_DIE_SHARE);
+    else x = built.strike + smooth((s - STRIKE_DIE_SHARE) / (1 - STRIKE_DIE_SHARE)) * (F - 1 - built.strike);
+    const k = Math.min(F - 2, Math.floor(x));
+    return { front: 1e10, a: built.frames[k], b: built.frames[k + 1], w: Math.min(1, x - k) };
+  }
+  const e = smooth(g);
+  if (e <= EXPLORE_SHARE) {
+    const x = e / EXPLORE_SHARE;
+    const f = built.frames[built.explore];
+    return { front: (1 - (1 - x) * (1 - x)) * built.reachMax * 1.02, a: f, b: f, w: 0 };
+  }
+  const x = built.explore + ((e - EXPLORE_SHARE) / (1 - EXPLORE_SHARE)) * (end - built.explore);
+  const k = Math.min(end - 1, Math.floor(x));
+  return { front: 1e10, a: built.frames[k], b: built.frames[k + 1], w: Math.min(1, x - k) };
+}
+
 function Scene({ project, meta, grids, target, time }: LayerContext) {
   const { surfaceY } = useWorld();
   const { camera, size } = useThree();
-  const [data, setData] = useState<{ tubes: Feature[]; frames: FramesJson; crossings: Feature[] } | null>(null);
+  const strikeOn = useTwin((st) => !!st.on.growth_strike);
+  const [data, setData] = useState<RunData | null>(null);
+  const [strikeData, setStrikeData] = useState<RunData | null>(null);
   const params = useMemo(playParams, []);
   const play = useRef({ active: params.play, t0: -1 });
-  const last = useRef(-1);
+  const last = useRef("");
+  const pNow = useRef(0);
   const builtRef = useRef<Built | null>(null);
 
   useEffect(() => {
     const ctrl = new AbortController();
-    Promise.all([
-      getLayer(project, LAYER.tubes, ctrl.signal),
-      getLayer(project, LAYER.frames, ctrl.signal) as unknown as Promise<FramesJson>,
-      getLayer(project, LAYER.crossings, ctrl.signal).catch(() => ({ features: [] as Feature[] })),
-    ])
-      .then(([tubes, frames, crossings]) => {
-        if (!tubes.features?.length || !frames.frames?.length) return;
-        setData({ tubes: tubes.features, frames, crossings: crossings.features ?? [] });
-      })
+    loadRun(project, LAYER, ctrl.signal)
+      .then(setData)
       .catch((e) => {
         if (!ctrl.signal.aborted) console.warn("growth layer: data not available", e);
       });
     return () => ctrl.abort();
   }, [project]);
+
+  // the strike run loads once its switch is on for the first time
+  const wantStrike = strikeOn || !!strikeData;
+  useEffect(() => {
+    if (!wantStrike || strikeData) return;
+    const ctrl = new AbortController();
+    loadRun(project, STRIKE_LAYER, ctrl.signal)
+      .then(setStrikeData)
+      .catch((e) => {
+        if (!ctrl.signal.aborted) console.warn("growth layer: strike run not available", e);
+      });
+    return () => ctrl.abort();
+  }, [project, wantStrike, strikeData]);
 
   useEffect(() => {
     if (params.play || params.end) twin.set({ on: { growth: true } }, { instant: params.end });
@@ -390,15 +452,20 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
         play.current = { active: true, t0: twin.get().t + PLAY_HOLD_S };
         twin.set({ on: { growth: true } });
       },
-      /** Where the playback stands: p from 0 to 1, and whether the data is built. */
-      state: () => ({ p: last.current, built: !!builtRef.current, playing: play.current.active, t0: play.current.t0 }),
+      /** Where the playback stands: p from 0 to 1, which run shows, and whether its data is built. */
+      state: () => ({ p: pNow.current, run: (builtRef.current?.strike ?? 0) > 0 ? "strike" : "grown", built: !!builtRef.current, playing: play.current.active, t0: play.current.t0 }),
     };
     return () => {
       delete shared.growth;
     };
   }, [params]);
 
-  const built = useMemo(() => (data ? build(meta, data.tubes, data.frames, data.crossings, surfaceY) : null), [data, meta, surfaceY]);
+  const grown = useMemo(() => (data ? build(meta, data.tubes, data.frames, data.crossings, surfaceY) : null), [data, meta, surfaceY]);
+  const struck = useMemo(
+    () => (strikeData ? build(meta, strikeData.tubes, strikeData.frames, strikeData.crossings, surfaceY) : null),
+    [strikeData, meta, surfaceY],
+  );
+  const built = strikeOn && struck ? struck : grown;
   const materials = useMemo(
     () => ({
       // drawn over the buildings, so that walls do not cut the line into pieces in a view from above
@@ -415,28 +482,33 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
       return g ? [zoneMaterial(g, hue[GRID_KINDS[k] as keyof typeof hue])] : [];
     });
   }, [grids, time]);
-  // a new material (time of day, base world) starts from the current playback
+  // a new material or another run starts from the current playback
   useEffect(() => {
-    last.current = -1;
-  }, [materials]);
-  useEffect(() => () => built?.tubes.dispose(), [built]);
-  useEffect(() => () => built?.crossings?.dispose(), [built]);
+    last.current = "";
+  }, [materials, built]);
+  useEffect(() => () => grown?.tubes.dispose(), [grown]);
+  useEffect(() => () => grown?.crossings?.dispose(), [grown]);
+  useEffect(() => () => struck?.tubes.dispose(), [struck]);
+  useEffect(() => () => struck?.crossings?.dispose(), [struck]);
 
   builtRef.current = built;
 
   useFrame(() => {
     const st = twin.get();
-    let p = st.progress.growth ?? 0;
+    let g = st.progress.growth ?? 0;
+    const sp = strikeOn ? (st.progress.growth_strike ?? 0) : 0;
     const pl = play.current;
     if (pl.active) {
       if (!st.on.growth) pl.active = false;
       else {
         if (pl.t0 < 0 && built && document.body.dataset.ready === "1") pl.t0 = st.t + PLAY_HOLD_S;
-        p = pl.t0 < 0 ? 0 : Math.max(0, Math.min(1, (st.t - pl.t0) / params.seconds));
+        g = pl.t0 < 0 ? 0 : Math.max(0, Math.min(1, (st.t - pl.t0) / params.seconds));
       }
     }
-    const fade = smooth(Math.min(1, p * 8));
-    for (const z of zones) z.uniforms.uOpacity.value = ZONE_OPACITY * (st.on.growth ? 1 : fade);
+    pNow.current = g;
+    const shown = Math.max(g, sp > 0 ? 1 : 0);
+    const fade = smooth(Math.min(1, shown * 8));
+    for (const z of zones) z.uniforms.uOpacity.value = ZONE_OPACITY * (st.on.growth || strikeOn ? 1 : fade);
     if (!built) return;
     const dist = camera.position.distanceTo(target.current ?? new THREE.Vector3());
     const fov = (camera as THREE.PerspectiveCamera).fov ?? 50;
@@ -445,38 +517,21 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
       m.uniforms.uOpacity.value = fade;
       m.uniforms.uMPerPx.value = mPerPx;
     }
-    materials.crossing.opacity = smooth((p - 0.9) / 0.1);
+    // the crossings show with the finished network: at the end of the growth, or of the strike run
+    materials.crossing.opacity = built.strike > 0 ? smooth((sp - 0.9) / 0.1) : smooth((g - 0.9) / 0.1);
 
-    if (p === last.current) return;
-    last.current = p;
-    // where the playback stands: the front over the streets, then the radius between two frames
-    const e = smooth(p);
-    const F = built.frames.length;
-    let front: number;
-    let a: Uint8Array;
-    let b: Uint8Array;
-    let w: number;
-    if (e <= EXPLORE_SHARE) {
-      const x = e / EXPLORE_SHARE;
-      front = (1 - (1 - x) * (1 - x)) * built.reachMax * 1.02;
-      a = b = built.frames[built.explore];
-      w = 0;
-    } else {
-      front = 1e10;
-      const x = built.explore + ((e - EXPLORE_SHARE) / (1 - EXPLORE_SHARE)) * (F - 1 - built.explore);
-      const k = Math.min(F - 2, Math.floor(x));
-      a = built.frames[k];
-      b = built.frames[k + 1];
-      w = Math.min(1, x - k);
-    }
+    const key = `${built.strike}:${g}:${sp}`;
+    if (key === last.current) return;
+    last.current = key;
+    const { front, a, b, w } = playhead(built, g, sp);
     for (const m of [materials.line, materials.casing]) m.uniforms.uFront.value = front;
     const attr = built.tubes.getAttribute("aR") as THREE.BufferAttribute;
     const arr = attr.array as Float32Array;
     for (let i = 0; i < built.start.length; i++) {
       const v = a[i] + (b[i] - a[i]) * w;
-      const s = built.start[i];
+      const s0 = built.start[i];
       const n = built.count[i];
-      for (let j = 0; j < n; j++) arr[s + j] = v;
+      for (let j = 0; j < n; j++) arr[s0 + j] = v;
     }
     attr.needsUpdate = true;
   });
@@ -487,8 +542,9 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
     const props = built.crossingProps[built.crossingOfFace[ev.faceIndex]];
     if (!props) return;
     const stage1 = Array.isArray(props.stage1) ? (props.stage1 as string[]).join(", ") : "";
+    const afterStrike = built.strike > 0;
     twin.select({
-      kicker: "Grown network · crossing of a counted zone",
+      kicker: afterStrike ? "Network after the worst case · crossing of a counted zone" : "Grown network · crossing of a counted zone",
       title: props.name ? `${props.id} · ${props.name}` : String(props.id ?? ""),
       rows: [
         { label: "Kind", value: String(props.kind ?? "").replace(/_/g, " ") },
@@ -496,8 +552,10 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
         { label: "Deepest water on the route, 1-in-500-year river flood", value: num(props.depth_max_m, NaN), unit: "m", receipt: null },
         { label: "Stage 1 crossings on the same tubes", value: stage1 || "none" },
       ],
-      note: "Kept by the adaptive model of Tero et al. 2010 on today's safe streets.",
-      source: `API layer ${LAYER.crossings}`,
+      note: afterStrike
+        ? "Kept by the adaptive model of Tero et al. 2010 after the tubes in counted zones died."
+        : "Kept by the adaptive model of Tero et al. 2010 on today's safe streets.",
+      source: `API layer ${afterStrike ? STRIKE_LAYER.crossings : LAYER.crossings}`,
     });
   };
 
@@ -524,6 +582,9 @@ const layer: LayerDef = {
   order: 60,
   controls: [
     { id: "growth", key: "7", label: "Growing network", note: "adaptive model of Tero et al. 2010", color: networkHue("day"), duration_s: 24, fade_s: 2, group: "layer" },
+    // The run with the worst case: while on, the layer shows it; progress.growth plays its growth up to the
+    // event, progress.growth_strike the event (tubes in counted zones die) and the regrowth.
+    { id: "growth_strike", label: "Network after the worst case", note: "tubes in counted zones die, the network regrows", color: networkHue("day"), duration_s: 12, fade_s: 1, group: "layer" },
   ],
   Scene,
 };
