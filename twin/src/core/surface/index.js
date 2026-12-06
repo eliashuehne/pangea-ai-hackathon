@@ -7,9 +7,11 @@
 
 import { writer } from './dom.js';
 import * as bar from './bar.js';
+import * as statement from './statement.js';
 
 const PIECES = {
   bar,
+  statement,
 };
 
 /**
