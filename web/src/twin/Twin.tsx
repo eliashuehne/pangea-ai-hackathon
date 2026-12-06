@@ -23,6 +23,7 @@ import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
 import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
 import { Buildings, Roads } from "./scene/CityMeshes";
+import { GoogleCredits, GoogleTiles, ionToken, type Credit } from "./scene/GoogleTiles";
 import { Ground } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
 import { Trees } from "./scene/Trees";
@@ -221,6 +222,12 @@ export function Twin({ project }: { project: string }) {
   const [time, setTime] = useState<TimeOfDay>("golden");
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
+  // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
+  // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
+  // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.
+  const [photoreal, setPhotoreal] = useState(!!ionToken);
+  const generated = !photoreal || scenario === "proposal" || Object.values(hazards).some(Boolean);
+  const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
 
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
@@ -260,17 +267,18 @@ export function Twin({ project }: { project: string }) {
             <CameraRig goal={goal} target={target} start={start.target} />
             {data.grids ? (
               <>
-                <Ground cover={data.grids.cover} />
-                <Sea water={data.grids.water} />
+                {generated ? <Ground cover={data.grids.cover} /> : null}
+                {generated ? <Sea water={data.grids.water} /> : null}
                 <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
                 <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
                 <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
               </>
             ) : null}
-            {meshes.roads ? <Roads meshes={meshes.roads.meshes} /> : null}
-            {meshes.buildings ? <Buildings tiles={meshes.buildings.tiles} /> : null}
-            {data.trees ? <Trees data={data.trees} target={target} /> : null}
-            {meshes.roads && traffic ? (
+            {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
+            {meshes.roads && generated ? <Roads meshes={meshes.roads.meshes} /> : null}
+            {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
+            {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
+            {meshes.roads && traffic && generated ? (
               <>
                 <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
                 <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
@@ -297,6 +305,12 @@ export function Twin({ project }: { project: string }) {
           <button type="button" aria-pressed={scenario === "today"} onClick={() => setScenario("today")}>Today</button>
           <button type="button" aria-pressed={scenario === "proposal"} onClick={() => setScenario("proposal")}>Proposal</button>
         </div>
+        {ionToken ? (
+          <div className="seg" role="group" aria-label="City model">
+            <button type="button" aria-pressed={photoreal} onClick={() => setPhotoreal(true)} title="Google Photorealistic 3D Tiles via Cesium ion">Photoreal</button>
+            <button type="button" aria-pressed={!photoreal} onClick={() => setPhotoreal(false)} title="Buildings, roads and trees from the PangeAI exports">Generated</button>
+          </div>
+        ) : null}
         <div className="seg" role="group" aria-label="Time of day">
           {(["day", "golden", "night"] as const).map((t) => (
             <button key={t} type="button" aria-pressed={time === t} onClick={() => setTime(t)}>
@@ -341,6 +355,8 @@ export function Twin({ project }: { project: string }) {
           <input type="checkbox" checked={traffic} onChange={(e) => setTraffic(e.target.checked)} /> Cars and people
         </label>
       </aside>
+
+      {!generated ? <GoogleCredits credits={credits} /> : null}
 
       <footer className="twin-receipts">
         Data: PangeAI toolkit exports, receipts {receipts.map((r) => <code key={r}>{r}</code>)}
