@@ -48,7 +48,7 @@ export function createSurface(root, host) {
       menu: $('.o2-menu'), veil: $('.o2-veil'), caption: $('.o2-caption'), tool: $('.o2-tool'), toast: $('.o2-toast'), about: $('.o2-about'), hiddenSlots: $('.o2-slot-hidden')
     },
     // what the surface itself remembers: the open object, receipt, fold, menu and sheet, and the caption
-    view: { object: null, receipt: null, fold: null, menu: false, about: false, caption: '', captionOff: false },
+    view: { object: null, receipt: null, fold: null, menu: false, changes: false, about: false, caption: '', captionOff: false },
     flying: false,
     update
   };

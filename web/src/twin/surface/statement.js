@@ -40,6 +40,18 @@ const todayPlan = (S, ids, plan, color, words) =>
 
 /** The topic of the current selection: city, one worst case, several worst cases, or the plan. */
 export function topic(S) {
+  const city = S.host.saveCity?.();
+  if (city?.text && !S.flying) {
+    return { city: true, lead: esc(city.text), status: true, playChanges: city.canPlay && !city.active };
+  }
+  if (city?.active) {
+    return {
+      city: true,
+      lead: S.host.state().mode === 'plan' ? 'The generated proposal is on.' : 'The baseline is on.',
+      changeEvidence: city.hasEvidence(),
+      playChanges: false
+    };
+  }
   const st = S.host.state();
   const fig = { ...FIG, ...(S.host.figures || {}) };
   const plan = st.mode === 'plan';
@@ -113,7 +125,9 @@ export function html(S, t) {
       ? `<div class="o2-head"><span class="o2-dot"></span><b>${esc(t.kicker)}</b>${t.sub ? `<span>${esc(t.sub)}</span>` : ''}</div>`
       : '';
   return `${head}
-    ${t.lead ? `<p class="o2-lead">${t.lead}</p>` : ''}
+    ${t.lead ? `<p class="o2-lead"${t.status ? ' role="status"' : ''}>${t.lead}</p>` : ''}
+    ${t.playChanges ? '<button class="o2-fold" data-act="play-changes">Play changes</button>' : ''}
+    ${t.changeEvidence ? '<button class="o2-fold" data-act="change-evidence">Scene evidence</button>' : ''}
     ${t.share != null ? `<div class="o2-share" title="Share of the residents who live in a hazard zone today"><i style="width:${t.share.toFixed(2)}%"></i></div>` : ''}
     ${t.cmp || ''}
     ${(t.lines || []).map((l) => `<p class="o2-line">${l}</p>`).join('')}
@@ -131,6 +145,8 @@ export function click(S, e) {
   const a = e.target.closest('[data-act]');
   if (!a) return false;
   const act = a.dataset.act;
+  if (act === 'play-changes') return S.host.saveCity?.()?.play(), true;
+  if (act === 'change-evidence') return S.host.saveCity?.()?.evidence(), true;
   if (act === 'fold') return (S.view.fold = S.view.fold === a.dataset.fold ? null : a.dataset.fold), S.renderSay(), true;
   if (act === 'about') return (S.view.about = !S.view.about), S.update(), true;
   if (act === 'close-object') return S.host.select && S.host.select(null), true;

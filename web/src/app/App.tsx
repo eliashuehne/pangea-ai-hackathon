@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, Navigate, RouterProvider, useParams } from "react-router";
+import { createBrowserRouter, RouterProvider } from "react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ApiError } from "./api/client";
@@ -9,6 +9,7 @@ import { NewProjectRoute } from "./routes/NewProjectRoute";
 import { ProjectsRoute } from "./routes/ProjectsRoute";
 import { SettingsRoute } from "./routes/SettingsRoute";
 import { AppSettingsRoute } from "./routes/AppSettingsRoute";
+import { ProjectDataRoute } from "./routes/ProjectDataRoute";
 import { TwinRoute } from "./routes/TwinRoute";
 
 const queryClient = new QueryClient({
@@ -29,20 +30,14 @@ const router = createBrowserRouter([
       { path: "/", element: <ProjectsRoute /> },
       { path: "/new", element: <NewProjectRoute /> },
       { path: "/settings", element: <AppSettingsRoute /> },
+      { path: "/projects/:id/data", element: <ProjectDataRoute /> },
       { path: "/projects/:id/settings", element: <SettingsRoute /> },
       { path: "*", element: <NotFoundRoute /> },
     ],
   },
-  // The project data page moved into the viewer as a side panel.
-  { path: "/projects/:id/data", element: <ProjectDataRedirect /> },
   { path: "/projects/:id", element: <TwinRoute /> },
   { path: "/projects/:id/twin", element: <TwinRoute /> },
 ]);
-
-function ProjectDataRedirect() {
-  const { id = "" } = useParams();
-  return <Navigate to={{ pathname: `/projects/${encodeURIComponent(id)}`, search: "?panel=data" }} replace />;
-}
 
 export function App() {
   return (

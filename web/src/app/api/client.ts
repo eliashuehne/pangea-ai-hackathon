@@ -1,7 +1,10 @@
+import type { FeatureCollection } from "@/twin/api";
+import type { SaveCityReadiness, SaveCityRun } from "./saveCity";
 import type {
   AdminCleanupResult,
   AdminDeleteResult,
   AdminOverview,
+  AssetList,
   CityQuery,
   Inventory,
   JobList,
@@ -71,6 +74,15 @@ export const api = {
   startImport: (id: string) =>
     request<ProjectDetail>(`/projects/${enc(id)}/imports`, { method: "POST" }),
   getInventory: (id: string) => request<Inventory>(`/projects/${enc(id)}/inventory`),
+  listAssets: (id: string) => request<AssetList>(`/projects/${enc(id)}/assets`),
+  getStateLayer: (id: string, key: string, commit: string, signal?: AbortSignal) =>
+    request<FeatureCollection>(`/projects/${enc(id)}/state/layers/${enc(key)}?ref=${enc(commit)}`, { signal }),
+  getSaveCityReadiness: (id: string) =>
+    request<SaveCityReadiness>(`/projects/${enc(id)}/save-city/readiness`),
+  getSaveCityRun: (id: string, runId?: string | null) =>
+    request<SaveCityRun | null>(`/projects/${enc(id)}/save-city/runs/${runId ? enc(runId) : "latest"}`),
+  startSaveCityRun: (id: string) =>
+    request<SaveCityRun>(`/projects/${enc(id)}/save-city/runs`, { method: "POST" }),
   listJobs: (id: string) => request<JobList>(`/projects/${enc(id)}/jobs`),
   listLayers: (id: string) => request<LayerList>(`/projects/${enc(id)}/layers`),
   listNumbers: (id: string) => request<NumberList>(`/projects/${enc(id)}/numbers`),
