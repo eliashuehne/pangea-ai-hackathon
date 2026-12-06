@@ -1,0 +1,11 @@
+{
+ "note": "save each batch with save_shapes (append_to the first ref), then read_sites with sites_ref, layers and boundary_ref, paging with offset",
+ "layers": [
+  "flood_river",
+  "elevation"
+ ],
+ "boundary_ref": "e39384d8b7900f24",
+ "districts_sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+ "count": 0,
+ "batches": []
+}

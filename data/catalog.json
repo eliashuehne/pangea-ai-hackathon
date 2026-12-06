@@ -4,21 +4,21 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 218,
+  "lines": 244,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
-   "export_features": 28,
-   "read_sites": 85,
-   "save_shapes": 22,
+   "export_features": 32,
+   "read_sites": 102,
+   "save_shapes": 27,
    "find_scenes": 8
   },
   "status": {
-   "finished": 187,
+   "finished": 210,
    "error": 6,
-   "call_again": 25
+   "call_again": 28
   },
   "data_versions": [
    "2026-12-02b"
@@ -284,6 +284,26 @@
    ],
    "append_to": null
   },
+  "2a957a124d1788cc": {
+   "save_shapes_call": "52fe2b570d7e7e96",
+   "feature_count": 50,
+   "first_ids": [
+    "X1:line",
+    "X1:deep",
+    "X2:line"
+   ],
+   "append_to": null
+  },
+  "f8235fa7c09c3c97": {
+   "save_shapes_call": "58f9f5dbcd935fba",
+   "feature_count": 70,
+   "first_ids": [
+    "E00151:line",
+    "E00264:line",
+    "E00563:line"
+   ],
+   "append_to": "2a957a124d1788cc"
+  },
   "5e8250ce279966c0": {
    "save_shapes_call": "1beebc6858c429d9",
    "feature_count": 50,
@@ -353,6 +373,14 @@
     "D-07-13"
    ],
    "append_to": "4578f0b57b028347"
+  },
+  "214d71ea28287dd5": {
+   "save_shapes_call": "01cb89345f508a3f",
+   "feature_count": 1,
+   "first_ids": [
+    "PARK:area"
+   ],
+   "append_to": null
   },
   "0b810ec022e39d7e": {
    "save_shapes_call": "531fcbab7177b32a",
@@ -424,6 +452,26 @@
    ],
    "append_to": "e8a233fa334e57c5"
   },
+  "f91e503114bcd142": {
+   "save_shapes_call": "333d53b44b6b92b4",
+   "feature_count": 31,
+   "first_ids": [
+    "X8:line",
+    "X8:deep",
+    "X9:line"
+   ],
+   "append_to": null
+  },
+  "038de31b810d38be": {
+   "save_shapes_call": "0aa9a3a96ee7decc",
+   "feature_count": 21,
+   "first_ids": [
+    "X-rail-1f21467f",
+    "X-rail-e3389fb1",
+    "X-rail-23fb8e32"
+   ],
+   "append_to": null
+  },
   "174a401dd0d90cc0": {
    "save_shapes_call": "2250eb95401e5127",
    "feature_count": 8,
@@ -475,14 +523,6 @@
     "FP-S1",
     "FP-S2",
     "FP-S3"
-   ],
-   "append_to": null
-  },
-  "214d71ea28287dd5": {
-   "save_shapes_call": "01cb89345f508a3f",
-   "feature_count": 1,
-   "first_ids": [
-    "PARK:area"
    ],
    "append_to": null
   }
@@ -1091,8 +1131,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2573248,
-   "sha256": "a68fecc33139aca3eadc45c943a5a64640acf5bbd690f3dc3462483879f06787",
+   "bytes": 2967650,
+   "sha256": "361e162785c7a5d414b9204c2f23926e6f71c48953672c17e81b2e306a268266",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1102,7 +1142,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 218
+    "lines": 244
    }
   },
   {
@@ -1441,8 +1481,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 2993,
-   "sha256": "ef942a1b9ce6073b2a1f8dab32f9ebb273afcc01228bec819bb3bc509b122e24",
+   "bytes": 4673,
+   "sha256": "2152524ca38ca7280dd57a55bb0a77c9be8414999bf9c2324d2b1a97548b2efa",
    "format": "json",
    "in_git": true,
    "category": "backend",
@@ -1482,8 +1522,8 @@
    "sha256": "86bbaccf37316ccc10ce43f251fac2f72d7b72296172c60e4faf61474104f29b",
    "format": "md",
    "in_git": true,
-   "category": "data",
-   "description": null
+   "category": "doc",
+   "description": "Schema of the number register: ID form, areas and owners, fields, source kinds."
   },
   {
    "path": "data/numbers.d/bonus.json",
@@ -1562,8 +1602,8 @@
   },
   {
    "path": "data/numbers.d/features.json",
-   "bytes": 35652,
-   "sha256": "70925b845002e3929541cb3ec84e26efcbf9982aac14d601d6954e3890f7ac5e",
+   "bytes": 35636,
+   "sha256": "ad7415b2a1ad2df8a953e3f496ad144102518096cae19af2919d838082184bf0",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1614,6 +1654,21 @@
    }
   },
   {
+   "path": "data/numbers.d/growth.json",
+   "bytes": 41422,
+   "sha256": "4d2aa1f99f959e06e12ec4ac70b99742eb54dc06d650555f620bb6410b4b4f56",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/limits.json",
    "bytes": 8600,
    "sha256": "83e35a87d67749dca309825421670f04f3b2ad3fde7683a500b55a5db16524a8",
@@ -1629,9 +1684,24 @@
    }
   },
   {
+   "path": "data/numbers.d/network.json",
+   "bytes": 93094,
+   "sha256": "a08637c0c48c69f210f82707a31a1666d82ffdf70734d5b84fe48e55a1659c27",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/plan.json",
-   "bytes": 44157,
-   "sha256": "905caadcea5753e1e1b27e33d3a581be670210b83f54a5420fd431e4cbf88fff",
+   "bytes": 45377,
+   "sha256": "4235bd481582bd9f76ef78d3f4c3cb6a51e7eb7d8d19911b1659ad79b653556d",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1709,8 +1779,8 @@
   },
   {
    "path": "data/numbers.d/shelters.json",
-   "bytes": 1132568,
-   "sha256": "f00f1becb09a42c0d013bf7808f84abe55115f95703cc8f4d7b77cc989b407ba",
+   "bytes": 1194472,
+   "sha256": "639e25e36fcd7209a0aaf40a7001265e92e6513de1bc3a4c0806e714562cbb36",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1769,8 +1839,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 2058572,
-   "sha256": "83324f0fae9fe661f6047bcce50dac15979f131d86aca525e99608f418765ac8",
+   "bytes": 2310171,
+   "sha256": "dc56252bfbd0c800515212b06eb69aae345ad7bf566b7f378b3eb3711256d213",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -2091,6 +2161,44 @@
     "crs": "EPSG:4326 (lon/lat)",
     "nodata": "NaN (outside the boundary)",
     "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/4f59192d82d43634_export-features-roads.geojson",
+   "bytes": 35720773,
+   "sha256": "6eea2f7f24ff7d1771297f17029240aad788182df2b42e28d7e3162b0f188e95",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: roads for bounding box [-0.4906, 39.2334, -0.2145, 39.6116]",
+   "provenance": {
+    "call_id": "4f59192d82d43634",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "bbox": [
+       -0.4906,
+       39.2334,
+       -0.2145,
+       39.6116
+      ]
+     },
+     "kind": "roads"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T02:45:34.752Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 101740,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "id",
+     "name"
+    ]
    }
   },
   {
@@ -3625,8 +3733,8 @@
   },
   {
    "path": "systems/cool_refuges.geojson",
-   "bytes": 235881,
-   "sha256": "671fafdce945983e597a2dee01c91cc7e09df4f172d2b0ce545cd1dc9869bb6a",
+   "bytes": 236219,
+   "sha256": "24d0b96ad20fe675f6e501a2dc622f923c1ed5476f956c0493c8aafeb8fcb2e1",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -4087,8 +4195,8 @@
   },
   {
    "path": "systems/shelter_receipts.json",
-   "bytes": 127971,
-   "sha256": "9adc12446e802bf197653563bc00df7b6ae2cf8200759f1330c8db88bae172ed",
+   "bytes": 146879,
+   "sha256": "77becf776d1f8179f96196e7e47845fb29391058206264270b7f240e6848517a",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4103,8 +4211,8 @@
   },
   {
    "path": "systems/shelter_receipts_pending.json",
-   "bytes": 34508,
-   "sha256": "cec8d64b9bbd1622d0da8be5fca1e1d132394fd28b53641af6f2cba67c10ff74",
+   "bytes": 5110,
+   "sha256": "8f05d5ab9992779668d0ba82f3b1ebb90a7785e205d4a6f3439d69a66ef51246",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4148,8 +4256,8 @@
   },
   {
    "path": "systems/shelters.geojson",
-   "bytes": 686413,
-   "sha256": "504febee2ea0c663242f9e1a44c8eb17cde77643eac1f14ab5014417c59ef79b",
+   "bytes": 787599,
+   "sha256": "e4533d63340d1ec883e2102d774cefe8715c0a5e6b3598fccb89ff8e2cc02122",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -4176,6 +4284,7 @@
      "id",
      "kind",
      "liquefaction_data",
+     "name",
      "need_covered_by_building",
      "need_covered_nearby",
      "numbers",
@@ -4191,6 +4300,7 @@
      "walk_limit_m",
      "walk_max_m",
      "walk_mean_m",
+     "why",
      "zone_share_grid",
      "zone_share_receipt"
     ]
@@ -4207,8 +4317,8 @@
   },
   {
    "path": "systems/shelters_config.json",
-   "bytes": 3059,
-   "sha256": "8e7c56e6878bb0ce00bfaa6e1b44e9d15d252bc152d2142129af74b626b2c44b",
+   "bytes": 3238,
+   "sha256": "b91e7bbb48dc58159e41d17b7ac481e8402731d45924c0ab4b5013f182bec253",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4241,14 +4351,15 @@
      "park_snap_max_m",
      "sensitivity_limits_m",
      "data_version",
-     "network_note"
+     "network_note",
+     "regional_check_districts"
     ]
    }
   },
   {
    "path": "systems/shelters_meta.json",
-   "bytes": 76821,
-   "sha256": "7ff54626b331a6094dc4811fa2c26fe88453b5c1474976b4a365e810ac64fbf3",
+   "bytes": 77637,
+   "sha256": "0e892c0ac49450339521d2a8bb0dfc750d448f821c25a81ebd5073edc00a48c9",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4274,8 +4385,8 @@
   },
   {
    "path": "systems/sites.geojson",
-   "bytes": 2579873,
-   "sha256": "0afe6e5a34e94b2b6e9fb54df3c523dce1ae3611c425c5cbe9d32a4cb1256f1c",
+   "bytes": 2674649,
+   "sha256": "921504966b68629b3000d421b9638d8abe7f102ed44f791e94a0665a5170960e",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -4416,10 +4527,13 @@
  ],
  "checks": {
   "calllog_duplicate_call_ids": [
+   "01cb89345f508a3f",
    "02489ca30b8f9837",
    "02831327866b1b18",
+   "377e448ca05db55d",
    "486ec21dd092dbf9",
    "50389e0d4a570d75",
+   "55801570df085ec6",
    "909dc0ec972b04b0",
    "9aed114ea5cbf034",
    "9b82c437606a9f12",
@@ -4441,7 +4555,6 @@
    "data/city/valencia/ortho/oldtown.jpg",
    "data/city/valencia/roads.json",
    "data/city/valencia/trees.json",
-   "data/numbers.d/README.md",
    "plan/capacity.json",
    "plan/green_access_gaps.geojson",
    "plan/long_moves.json",

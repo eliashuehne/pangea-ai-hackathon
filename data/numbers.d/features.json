@@ -225,7 +225,7 @@
     "script": "backend/twin_api/features/build.py",
     "command": "python3 -I backend/twin_api/features/build.py",
     "inputs": [
-     "features/inputs/network_crossings.geojson"
+     "network/crossings.geojson"
     ],
     "call_ids": [
      "33778160c1c1cc8e",

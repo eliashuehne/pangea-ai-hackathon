@@ -4,7 +4,7 @@ from time import sleep
 
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import text
+from sqlalchemy import func, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.pool import NullPool
 
@@ -28,6 +28,12 @@ def seed(engine, project_id: str) -> None:
         return
     if revision is not None:
         logging.info("seeded %s from the call log: revision %s", project_id, revision)
+    from .city.seed import seed_city_parts
+
+    try:
+        seed_city_parts(engine, project_id)
+    except Exception:  # noqa: BLE001 - the twin can wait; the API must still start
+        logging.exception("copying the city parts of %s failed", project_id)
 
 
 def main() -> None:
@@ -49,7 +55,12 @@ def main() -> None:
                 insert(projects)
                 .values(id=project.id, name=project.name, boundary_ref=project.boundary_ref,
                         status="new", query=SEED_QUERY)
-                .on_conflict_do_nothing(index_elements=[projects.c.id])
+                # A row from before the workflow (migration 0001) has no query; give it the
+                # seed query so the call-log seed below can locate it.
+                .on_conflict_do_update(
+                    index_elements=[projects.c.id],
+                    set_={"query": func.coalesce(projects.c.query, insert(projects).excluded.query)},
+                )
             )
             connection.commit()
             # Still holding the migration lock, so a second init_db waits and then skips.

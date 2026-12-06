@@ -14,8 +14,8 @@
    "sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719"
   },
   "crossings": {
-   "path": "features/inputs/network_crossings.geojson",
-   "sha256": "aba67de353873d569dd56ed5db0365082aae195e8d752126d31ab2bb71eac296"
+   "path": "network/crossings.geojson",
+   "sha256": "ea4ac43590fc0553fdf6101aeacd929b9fff874f9aa7927ef4d2dee64c4e6b77"
   },
   "grid_rp500_100m": {
    "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -95,7 +95,7 @@
  "bridges": {
   "count": 12,
   "freeboard_m": 0.6,
-  "source_file": "features/inputs/network_crossings.geojson",
+  "source_file": "network/crossings.geojson",
   "old_riverbed": 6,
   "suspect_depth_used": [
    "X2",
