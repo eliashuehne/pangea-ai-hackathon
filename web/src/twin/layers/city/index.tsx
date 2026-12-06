@@ -84,7 +84,7 @@ function freedFill(props: Record<string, unknown>): string | null {
   }
   // Land freed for a reason the scene has no playback for (liquefaction, landslide) still sinks with the plan: a weak
   // grey in every channel, which the material reads as freed but not as reached by a playing worst case.
-  if (rgb[0] + rgb[1] + rgb[2] === 0) return "rgb(90,90,90)";
+  if (rgb[0] + rgb[1] + rgb[2] === 0) return "rgb(100,100,100)";
   return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
 }
 

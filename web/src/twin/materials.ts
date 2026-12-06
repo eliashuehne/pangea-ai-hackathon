@@ -64,8 +64,8 @@ float inCity = step(0.0, cityUv.x) * step(cityUv.x, 1.0) * step(0.0, cityUv.y) *
 vec3 zoneRaw = inCity * texture2D(uZone, cityUv).rgb;
 // A full channel is land freed by that hazard: it takes the hazard's colour while the hazard plays. A weak grey is
 // land freed by a hazard the scene has no playback for (liquefaction, landslide): it sinks with the plan, uncoloured.
-vec3 zoneFlags = step(0.75, zoneRaw);
-float freed = step(0.2, max(zoneRaw.r, max(zoneRaw.g, zoneRaw.b)));
+vec3 zoneFlags = step(0.5, zoneRaw);
+float freed = step(0.3, max(zoneRaw.r, max(zoneRaw.g, zoneRaw.b)));
 float sink = freed * uPlan * uPlan * (3.0 - 2.0 * uPlan);
 transformed.y = transformed.y * (1.0 - sink) - sink * 3.0;`;
 
