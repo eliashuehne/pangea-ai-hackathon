@@ -10,7 +10,11 @@ import { createKeys } from './keys.js';
 import { createUI } from './ui.js';
 import { WORLD, WORLD_ID, SAT_START, PHOTO } from './world.js'; // design study: world looks
 
-const MODULE_IDS = WORLD
+// Design study, not for merge: ?under=<url> loads a three.js city in a frame behind the transparent
+// canvas and sends it the camera. That page draws ground, buildings, trees and light; this twin keeps
+// its layers, its flight and its cards. See "city under the canvas" below.
+const UNDER = new URLSearchParams(location.search).get('under');
+const MODULE_IDS = WORLD && !UNDER
   ? ['ground', 'city', 'hazards', 'plan', 'network', 'systems', 'growth']
   : ['city', 'hazards', 'plan', 'network', 'systems', 'growth']; // load list and draw order
 const HOME = { longitude: -0.3745, latitude: 39.468, zoom: 12.3, pitch: 52, bearing: -16 };
@@ -401,6 +405,47 @@ function photoLayer() {
   return photo;
 }
 
+// ---------------------------------------------------------------- city under the canvas (design study)
+// With ?under=<url> the ground, the streets and the roof outlines are left to the page in the frame.
+// The buildings stay in this canvas with opacity 0: they draw no colour, but they still write depth
+// and still take clicks, so a layer behind a building is hidden by it as before.
+const UNDER_LEAVE_OUT = ['city-ground', 'city-landcover', 'city-waterways', 'city-roads', 'city-railways', 'city-outline'];
+function underLayers(layers) {
+  const out = [];
+  for (const l of layers) {
+    if (UNDER_LEAVE_OUT.some((prefix) => l.id.startsWith(prefix))) continue;
+    out.push(l.id.startsWith('city-buildings') ? l.clone({ opacity: 0, shadowEnabled: false }) : l);
+  }
+  return out;
+}
+if (UNDER) {
+  document.body.dataset.under = '0'; // '1' once the page in the frame reports that it is ready
+  const under = document.createElement('iframe');
+  under.id = 'under';
+  under.src = UNDER;
+  under.setAttribute('aria-hidden', 'true');
+  under.tabIndex = -1;
+  document.body.insertBefore(under, document.getElementById('map'));
+  let sent = '';
+  const post = () => {
+    const v = currentView;
+    const key = [v.longitude, v.latitude, v.zoom, v.pitch, v.bearing, window.innerHeight].join(',');
+    if (key === sent || !under.contentWindow) return;
+    sent = key;
+    under.contentWindow.postMessage({ type: 'twin-view', view: { longitude: v.longitude, latitude: v.latitude, zoom: v.zoom, pitch: v.pitch, bearing: v.bearing } }, '*');
+  };
+  window.addEventListener('message', (e) => {
+    if (e.source !== under.contentWindow || !e.data || e.data.type !== 'twin-under-ready') return;
+    sent = '';
+    post();
+    document.body.dataset.under = '1';
+  });
+  frameHooks.add(() => {
+    post();
+    return false;
+  });
+}
+
 // ---------------------------------------------------------------- frame loop
 function render() {
   dirty = false;
@@ -415,6 +460,7 @@ function render() {
     }
   }
   if (THEME === 'photo') layers = [photoLayer(), ...layers.filter((l) => !PHOTO_HIDE.has(l.id))];
+  if (UNDER) layers = underLayers(layers);
   deckgl.setProps({ layers });
   ui.tick();
 }
