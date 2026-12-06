@@ -50,8 +50,11 @@ def footprint_cells(state: CityState, otype: str, size: float) -> int:
     return max(1, math.ceil(size * ha_per_unit(state, otype) / cell_ha(state) - 1e-9))
 
 
-def sorted_offsets(state: CityState, n: int) -> list:
-    k = int(math.isqrt(4 * n)) + 4
+SOLAR_REACH = 40  # cells: free ground solar land lies in small parcels, a field may join parcels this far apart
+
+
+def sorted_offsets(state: CityState, n: int, reach: int | None = None) -> list:
+    k = reach or int(math.isqrt(4 * n)) + 4
     offs = [((dx * state.kx) ** 2 + (dy * state.ky) ** 2, dy, dx)
             for dy in range(-k, k + 1) for dx in range(-k, k + 1)]
     offs.sort()
@@ -103,14 +106,15 @@ class Search:
         excluded |= set(self.origin or [])
         zone_ok = ALLOWED_IN_ZONE[self.otype]
         solar = self.otype == "solar_field"
+        # solar fields: the ground solar rule decides (its own test that the cell lies inside the city)
         self.allowed = bytearray(
-            1 if (s.inside[i] and not s.edge[i] and s.plan["use"][i] != "water" and i not in excluded
+            1 if (s.inside[i] and (solar or not s.edge[i]) and s.plan["use"][i] != "water" and i not in excluded
                   and (zone_ok or not s.any_zone[i])
-                  # solar fields: land systems/energy.py allows, nobody living there, no field yet
-                  and (not solar or (s.solar_ok[i] and s.plan["res"][i] < 1.0 and s.plan["use"][i] != "solar")))
+                  # solar fields: the ground solar rule of systems/energy.py without its resident step, no field yet
+                  and (not solar or (s.solar_ok[i] and s.plan["use"][i] != "solar")))
             else 0
             for i in range(s.n))
-        self.offsets = sorted_offsets(s, self.n)
+        self.offsets = sorted_offsets(s, self.n, SOLAR_REACH if solar else None)
         self.evaluations = 0
 
     def action(self, cells):
@@ -176,8 +180,8 @@ def optimize(state: CityState, req: dict) -> dict:
     notes = []
     if not anchors:
         return _empty(s, se, t0, "No cell of the city may take this object" + (
-            ": systems/energy.py allows ground solar on cells with bare land or paved yards, outside every counted "
-            "zone, with at most 1 resident, and the plan's fields already stand on all of them."
+            ": the ground solar rule of systems/energy.py allows no free cell (bare land or paved yards, outside "
+            "every counted zone, no other field)."
             if se.otype == "solar_field" else "."))
 
     # ---- 2. suitability surface (lattice stride from a timed sample)
@@ -289,7 +293,7 @@ def optimize(state: CityState, req: dict) -> dict:
         locks = check(s, by_key)
         scored.append((total, fp, rows, locks))
     scored.sort(key=lambda t: -t[0])
-    candidates, chosen = [], []
+    candidates, chosen, taken = [], [], set()
     broken = 0
     for total, fp, rows, locks in scored:
         if total == -math.inf:
@@ -298,9 +302,10 @@ def optimize(state: CityState, req: dict) -> dict:
             broken += 1
             continue
         c = _centre(s, fp)
-        if any(math.dist(c, d) < sep for d in chosen):
+        if any(math.dist(c, d) < sep for d in chosen) or taken & set(fp):
             continue
         chosen.append(c)
+        taken.update(fp)
         candidates.append({
             "rank": len(candidates) + 1, "score": round(total, 4), "locks_ok": True,
             "geometry": multipolygon(s, fp), "verified": False, "receipt": None,
@@ -320,6 +325,13 @@ def optimize(state: CityState, req: dict) -> dict:
     if not greedy:
         notes.append(f"The footprint has {se.n} cells, more than {GROW_MAX}: candidates keep the compact shape "
                      "around the best anchors, without greedy growth and swap search.")
+    if se.otype == "solar_field" and candidates:
+        cells = [s.rasterize(c["geometry"]) for c in candidates]
+        parts = [len(K.components(cs, s.w, s.h)) for cs in cells]
+        spans = [max(s.dist_m(a, b) for a in cs for b in cs) for cs in cells]
+        if max(parts) > 1:
+            notes.append(f"Free ground solar land lies in parcels of 1 to 3 cells, mostly at the city edge, so a field "
+                         f"of {se.n} cells joins up to {max(parts)} parcels up to {max(spans) / 1000:.1f} km apart.")
     if surface_cut:
         notes.append(f"The surface scan stopped at {SURFACE_HARD_S:.0f} s after {len(value)} anchors; cells "
                      "without a scored lattice cell take the value of the coarser lattice.")

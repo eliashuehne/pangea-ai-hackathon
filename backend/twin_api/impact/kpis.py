@@ -153,7 +153,9 @@ def specs(state: CityState) -> list[dict]:
                           "on the built surface of each cell outside the counted zones; the scenario adds the "
                           "model's change to the module's plan value. Ground fields: the plan's fields with their "
                           "module yield; a placed field yields its size in kWp times the mean solar_pvout of its "
-                          "cells. Fields stand only where systems/energy.py allows ground solar.")),
+                          "cells. Fields stand where the ground solar rule of systems/energy.py allows them. "
+                          "Planner fields may also stand on bare land and paved yards in inhabited cells; the "
+                          "plan's energy system uses only cells with at most 1 resident.")),
         _spec("transit.share_400m", "mobility", "Share of residents within 400 m of a metro or tram line",
               "share", "higher", 1, [C_GRID, C_RAIL], 4, anchor="transit", module="twin_api.systems.transit",
               note="four 50 m samples per cell against the metro and tram lines, as the module does for today; "

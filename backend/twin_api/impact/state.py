@@ -250,7 +250,8 @@ class CityState:
         frac = inside_fractions(grid, cfg)
         freed_e = set().union(set(), *plan_cells(grid, ENERGY_ROOT / cfg["inputs"]["plan_freed_land"]).values())
         housing_e = set().union(set(), *plan_cells(grid, ENERGY_ROOT / cfg["inputs"]["plan_districts"]).values())
-        ok, _, self.pvout_min = ground_solar_cells(cfg, grid, frac, freed_e, housing_e)
+        # planner fields: the ground solar rule without its resident step (residents stay under the panels)
+        ok, _, self.pvout_min = ground_solar_cells(cfg, grid, frac, freed_e, housing_e, inhabited=True)
         self.solar_ok = bytearray(1 if i in ok else 0 for i in range(n))
         self.pv_days = cfg["supply"]["pvout"]["days_per_year"]
         self.pvout = [grid.v("solar_pvout", i) if grid.valid[i] else 0.0 for i in range(n)]

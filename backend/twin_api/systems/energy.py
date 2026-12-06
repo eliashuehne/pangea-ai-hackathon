@@ -393,12 +393,15 @@ def open_land(grid: Grid, i: int) -> tuple:
     return bare, paved
 
 
-def ground_solar_cells(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
+def ground_solar_cells(cfg: dict, grid: Grid, frac: list, freed: set, housing: set,
+                       inhabited: bool = False) -> tuple:
     """Cells where ground solar may stand: inside the city, outside every counted zone, freed
     land and plan housing, at least min_open_share bare land or paved yards, green share at most
     max_green_share, at most max_residents_per_cell residents, solar yield at or above the
     min_pvout_percentile of the city. Returns (cells, cells only below the yield threshold, threshold).
-    The impact engine (twin_api.impact) uses the same rule for the solar fields a player places."""
+    ``inhabited=True`` drops the resident step: the impact engine (twin_api.impact) lets planner
+    fields stand on bare land and paved yards of inhabited cells, where the residents stay. The
+    plan's energy system calls it with the default."""
     rules = cfg["supply"]["ground"]["rules"]
     pv_all = [grid.v("solar_pvout", i) for i in range(grid.n) if grid.valid[i]]
     pv_min = percentile(pv_all, rules["min_pvout_percentile"])
@@ -411,7 +414,7 @@ def ground_solar_cells(cfg: dict, grid: Grid, frac: list, freed: set, housing: s
             continue
         if grid.green_share(i) > rules["max_green_share"]:
             continue
-        if grid.v("population", i) > rules["max_residents_per_cell"]:
+        if not inhabited and grid.v("population", i) > rules["max_residents_per_cell"]:
             continue
         if grid.v("solar_pvout", i) < pv_min:
             below_pv += 1

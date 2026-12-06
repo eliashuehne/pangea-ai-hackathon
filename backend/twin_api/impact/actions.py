@@ -206,8 +206,8 @@ def occupy(scn: Scenario, otype: str, cells: list[int], size: float | None, move
         # an overlay on bare land and paved yards: buildings, green and residents stay
         ok = [i for i in cells if solar_cell_ok(scn, i, own)]
         if not ok:
-            raise ActionError("the solar field covers no free cell where systems/energy.py allows ground solar "
-                              "(bare land or paved yards, outside every counted zone, no residents, no other field)")
+            raise ActionError("the solar field covers no free cell where the ground solar rule of systems/energy.py "
+                              "allows it (bare land or paved yards, outside every counted zone, no other field)")
         if len(ok) < len(cells):
             scn.warnings.append(f"The solar field stands on {len(ok)} of its {len(cells)} cells; the others are "
                                 "not land systems/energy.py allows for ground solar.")
@@ -228,10 +228,10 @@ def occupy(scn: Scenario, otype: str, cells: list[int], size: float | None, move
 
 
 def solar_cell_ok(scn: Scenario, i: int, own=()) -> bool:
-    """A solar field may stand where systems/energy.py allows ground solar, nobody lives and no
-    other field stands (``own``: the cells of the field being moved)."""
-    return (bool(scn.s.solar_ok[i]) and scn.get("res", i) < 1.0
-            and (scn.get("use", i) != "solar" or i in own))
+    """A solar field may stand where the ground solar rule of systems/energy.py, without its
+    resident step, allows it and no other field stands (``own``: the cells of the field being
+    moved). Residents of the cell stay under the panels."""
+    return bool(scn.s.solar_ok[i]) and (scn.get("use", i) != "solar" or i in own)
 
 
 def vacate(scn: Scenario, otype: str, cells: list[int], fill: str | None, swap: dict | None,
