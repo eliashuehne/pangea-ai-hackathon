@@ -54,6 +54,9 @@ export interface HostInput {
   openTool(id: string): void;
   plannerOn(): boolean;
   closePlanner(): void;
+  planAlgo(): "default" | "smart";
+  planBusy(): boolean;
+  setPlanAlgo(algo: "default" | "smart"): void;
 }
 
 export function twinHost(input: HostInput): SurfaceHost {
@@ -131,7 +134,16 @@ export function twinHost(input: HostInput): SurfaceHost {
         const f = t.state();
         flight = { running: f.phase === "run" && !(changes && f.holding), paused: f.phase === "paused", generated: !!changes, index: f.index, scene_t: f.scene_t ?? 0, total_t: f.total_t ?? 0, total_s: t.total_s ?? 0, scenes: t.scenes };
       }
-      return { mode: changes ? changeMode(changes) : s.mode, on: s.on, progress: s.progress, ground: ground(), time: input.props().view.time, flight };
+      return {
+        mode: changes ? changeMode(changes) : s.mode,
+        planAlgo: input.planAlgo(),
+        planBusy: input.planBusy(),
+        on: s.on,
+        progress: s.progress,
+        ground: ground(),
+        time: input.props().view.time,
+        flight,
+      };
     },
     // The register and the grids are there, or loading failed (then the numbers show as missing, which is the case).
     ready() {
@@ -156,6 +168,7 @@ export function twinHost(input: HostInput): SurfaceHost {
       if (currentChanges(project)) compareChanges(project, mode);
       else twin.set({ mode });
     },
+    setPlanAlgo: (algo) => input.setPlanAlgo(algo),
     toggle: (id) => twin.toggle(id),
     // All worst cases that show for this project: one the project has no grid for stays off.
     setAll(on) {
