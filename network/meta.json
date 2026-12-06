@@ -21,9 +21,9 @@
   },
   "districts": {
    "file": "plan/districts.geojson",
-   "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+   "sha256": "10f71753d129802b3fc5dd69a085da1413c07fbc841fd8879ce0087e93f475b7",
    "name": "valencia_housing_v0_districts",
-   "features": 128
+   "features": 127
   },
   "boundary": {
    "ref": "e39384d8b7900f24",
@@ -76,16 +76,16 @@
   }
  },
  "districts": {
-  "count": 128,
-  "connected": 111,
+  "count": 127,
+  "connected": 110,
   "cut_off": 17,
   "cut_off_in_main_part": 7,
   "residents": 860025,
-  "residents_connected": 855825,
-  "residents_connected_share": 0.995116,
+  "residents_connected": 856154,
+  "residents_connected_share": 0.995499,
   "cut_off_by_zones": 0,
   "off_network_today": 15,
-  "off_network_today_residents": 4198,
+  "off_network_today_residents": 3869,
   "no_safe_road": 2,
   "no_safe_road_residents": 2,
   "status_rule": {
@@ -157,7 +157,7 @@
    },
    {
     "id": "D-08-05",
-    "residents": 399,
+    "residents": 398,
     "status": "off_network_today",
     "exclave": true
    },
@@ -169,19 +169,19 @@
    },
    {
     "id": "D-02-13",
-    "residents": 1313,
+    "residents": 1071,
     "status": "off_network_today",
     "exclave": false
    },
    {
     "id": "D-01-14",
-    "residents": 275,
+    "residents": 197,
     "status": "off_network_today",
     "exclave": false
    },
    {
     "id": "D-02-14",
-    "residents": 1106,
+    "residents": 1098,
     "status": "off_network_today",
     "exclave": false
    },
@@ -434,19 +434,19 @@
   "selection_curve": [
    {
     "crossings": 16,
-    "mean_trip_m": 5887.9
+    "mean_trip_m": 5497.6
    },
    {
     "crossings": 17,
-    "mean_trip_m": 5009.7
+    "mean_trip_m": 4595.7
    },
    {
     "crossings": 18,
-    "mean_trip_m": 4916.7
+    "mean_trip_m": 4506.5
    },
    {
     "crossings": 19,
-    "mean_trip_m": 4836.5
+    "mean_trip_m": 4432.8
    }
   ]
  },
@@ -454,7 +454,7 @@
   {
    "id": "P1",
    "districts": 45,
-   "residents": 421476,
+   "residents": 435812,
    "lon": -0.369405,
    "lat": 39.492277,
    "connected": true
@@ -462,9 +462,9 @@
   {
    "id": "P2",
    "districts": 25,
-   "residents": 343251,
+   "residents": 360439,
    "lon": -0.3873,
-   "lat": 39.459706,
+   "lat": 39.459708,
    "connected": true
   },
   {
@@ -477,22 +477,14 @@
   },
   {
    "id": "P4",
-   "districts": 5,
-   "residents": 17593,
-   "lon": -0.324443,
-   "lat": 39.438966,
-   "connected": true
-  },
-  {
-   "id": "P5",
    "districts": 7,
-   "residents": 17413,
+   "residents": 13630,
    "lon": -0.390019,
    "lat": 39.433408,
    "connected": true
   },
   {
-   "id": "P6",
+   "id": "P5",
    "districts": 2,
    "residents": 12120,
    "lon": -0.361572,
@@ -500,63 +492,39 @@
    "connected": true
   },
   {
-   "id": "P7",
-   "districts": 1,
-   "residents": 5055,
-   "lon": -0.314039,
-   "lat": 39.426999,
+   "id": "P6",
+   "districts": 4,
+   "residents": 3353,
+   "lon": -0.326253,
+   "lat": 39.441589,
    "connected": true
   },
   {
-   "id": "P8",
+   "id": "P7",
    "districts": 4,
-   "residents": 3276,
+   "residents": 3275,
    "lon": -0.405949,
    "lat": 39.538773,
    "connected": true
   },
   {
-   "id": "P9",
-   "districts": 1,
-   "residents": 3155,
-   "lon": -0.304336,
-   "lat": 39.445409,
-   "connected": true
-  },
-  {
-   "id": "P10",
-   "districts": 1,
-   "residents": 2886,
-   "lon": -0.303631,
-   "lat": 39.438736,
-   "connected": true
-  },
-  {
-   "id": "P11",
-   "districts": 2,
-   "residents": 2884,
-   "lon": -0.333556,
-   "lat": 39.450863,
-   "connected": true
-  },
-  {
-   "id": "P12",
+   "id": "P8",
    "districts": 3,
-   "residents": 2694,
+   "residents": 2366,
    "lon": -0.414213,
    "lat": 39.44112,
    "connected": false
   },
   {
-   "id": "P13",
+   "id": "P9",
    "districts": 2,
-   "residents": 1682,
-   "lon": -0.316207,
-   "lat": 39.455534,
+   "residents": 2312,
+   "lon": -0.333556,
+   "lat": 39.450863,
    "connected": true
   },
   {
-   "id": "P14",
+   "id": "P10",
    "districts": 1,
    "residents": 1099,
    "lon": -0.407779,
@@ -564,7 +532,7 @@
    "connected": true
   },
   {
-   "id": "P15",
+   "id": "P11",
    "districts": 1,
    "residents": 795,
    "lon": -0.358684,
@@ -572,39 +540,39 @@
    "connected": true
   },
   {
-   "id": "P16",
-   "districts": 1,
-   "residents": 721,
-   "lon": -0.310368,
-   "lat": 39.448767,
-   "connected": true
-  },
-  {
-   "id": "P17",
+   "id": "P12",
    "districts": 4,
-   "residents": 715,
+   "residents": 714,
    "lon": -0.361196,
    "lat": 39.522043,
    "connected": false
   },
   {
-   "id": "P18",
+   "id": "P13",
+   "districts": 2,
+   "residents": 503,
+   "lon": -0.316207,
+   "lat": 39.455534,
+   "connected": true
+  },
+  {
+   "id": "P14",
+   "districts": 1,
+   "residents": 477,
+   "lon": -0.304287,
+   "lat": 39.445197,
+   "connected": true
+  },
+  {
+   "id": "P15",
    "districts": 3,
-   "residents": 689,
+   "residents": 419,
    "lon": -0.421562,
    "lat": 39.448287,
    "connected": true
   },
   {
-   "id": "P19",
-   "districts": 1,
-   "residents": 516,
-   "lon": -0.320848,
-   "lat": 39.460745,
-   "connected": true
-  },
-  {
-   "id": "P20",
+   "id": "P16",
    "districts": 1,
    "residents": 406,
    "lon": -0.431191,
@@ -612,7 +580,7 @@
    "connected": false
   },
   {
-   "id": "P21",
+   "id": "P17",
    "districts": 3,
    "residents": 315,
    "lon": -0.335503,
@@ -620,11 +588,43 @@
    "connected": false
   },
   {
-   "id": "P22",
+   "id": "P18",
+   "districts": 1,
+   "residents": 305,
+   "lon": -0.313332,
+   "lat": 39.428405,
+   "connected": true
+  },
+  {
+   "id": "P19",
    "districts": 1,
    "residents": 254,
    "lon": -0.409482,
    "lat": 39.492785,
+   "connected": true
+  },
+  {
+   "id": "P20",
+   "districts": 1,
+   "residents": 195,
+   "lon": -0.310368,
+   "lat": 39.448767,
+   "connected": true
+  },
+  {
+   "id": "P21",
+   "districts": 1,
+   "residents": 109,
+   "lon": -0.303671,
+   "lat": 39.438613,
+   "connected": true
+  },
+  {
+   "id": "P22",
+   "districts": 1,
+   "residents": 97,
+   "lon": -0.320848,
+   "lat": 39.460745,
    "connected": true
   },
   {
@@ -664,7 +664,7 @@
   {
    "connects": [
     "P2",
-    "P5"
+    "P4"
    ],
    "kind": "river_channel",
    "name": "Avinguda del Sud",
@@ -689,7 +689,7 @@
   {
    "id": "R2",
    "connects": [
-    "P8",
+    "P7",
     "P1"
    ],
    "length_m": 791.2,
@@ -701,32 +701,32 @@
   }
  ],
  "network": {
-  "edges": 2294,
-  "length_km": 323.0,
+  "edges": 2289,
+  "length_km": 321.8,
   "seed": {
    "district": "D-06-10",
    "lon": -0.374451,
    "lat": 39.472751
   },
-  "order_max": 2293,
+  "order_max": 2288,
   "dist_max_m": 11716.6
  },
  "coverage": {
   "radius_m": 400.0,
   "rule": "residents of a district spread evenly over its 100 m cells; a cell counts when its centre lies within the radius of a line; districts the network does not reach count as not covered",
   "residents_total": 860025,
-  "within_radius_of_network": 848150,
-  "share_network": 0.9862,
+  "within_radius_of_network": 848729,
+  "share_network": 0.9869,
   "trunk_rule": "edges carrying 1% or more of the resident-weighted trips",
-  "trunk_km": 123.6,
-  "within_radius_of_trunk": 799914,
-  "share_trunk": 0.9301
+  "trunk_km": 113.8,
+  "within_radius_of_trunk": 804529,
+  "share_trunk": 0.9355
  },
  "trips": {
-  "pairs": 6105,
-  "mean_today_m": 4310.6,
-  "mean_network_m": 4793.7,
-  "detour_share": 0.1121,
+  "pairs": 5995,
+  "mean_today_m": 4016.7,
+  "mean_network_m": 4426.8,
+  "detour_share": 0.1021,
   "worst_pair_ratio": 3.77
  },
  "anchors": [
@@ -812,7 +812,7 @@
   },
   {
    "district": "D-02-03",
-   "residents": 123,
+   "residents": 122,
    "lon": -0.406108,
    "lat": 39.533629,
    "snap": "inside",
@@ -922,7 +922,7 @@
   },
   {
    "district": "D-05-05",
-   "residents": 401,
+   "residents": 400,
    "lon": -0.382965,
    "lat": 39.517372,
    "snap": "inside",
@@ -952,7 +952,7 @@
   },
   {
    "district": "D-08-05",
-   "residents": 399,
+   "residents": 398,
    "lon": -0.358592,
    "lat": 39.520734,
    "snap": "inside",
@@ -982,7 +982,7 @@
   },
   {
    "district": "D-03-06",
-   "residents": 35,
+   "residents": 34,
    "lon": -0.397113,
    "lat": 39.51216,
    "snap": "inside",
@@ -1112,7 +1112,7 @@
   },
   {
    "district": "D-08-07",
-   "residents": 711,
+   "residents": 710,
    "lon": -0.359597,
    "lat": 39.496142,
    "snap": "inside",
@@ -1172,7 +1172,7 @@
   },
   {
    "district": "D-05-08",
-   "residents": 22175,
+   "residents": 22279,
    "lon": -0.383877,
    "lat": 39.491043,
    "snap": "inside",
@@ -1182,7 +1182,7 @@
   },
   {
    "district": "D-06-08",
-   "residents": 26469,
+   "residents": 26543,
    "lon": -0.374841,
    "lat": 39.490892,
    "snap": "inside",
@@ -1192,7 +1192,7 @@
   },
   {
    "district": "D-07-08",
-   "residents": 22760,
+   "residents": 22917,
    "lon": -0.365749,
    "lat": 39.490916,
    "snap": "inside",
@@ -1202,7 +1202,7 @@
   },
   {
    "district": "D-08-08",
-   "residents": 9960,
+   "residents": 10192,
    "lon": -0.357559,
    "lat": 39.489999,
    "snap": "inside",
@@ -1282,7 +1282,7 @@
   },
   {
    "district": "D-08-09",
-   "residents": 20423,
+   "residents": 22566,
    "lon": -0.356237,
    "lat": 39.481784,
    "snap": "inside",
@@ -1292,7 +1292,7 @@
   },
   {
    "district": "D-09-09",
-   "residents": 4602,
+   "residents": 6669,
    "lon": -0.348068,
    "lat": 39.481137,
    "snap": "inside",
@@ -1302,7 +1302,7 @@
   },
   {
    "district": "D-10-09",
-   "residents": 3586,
+   "residents": 8282,
    "lon": -0.339232,
    "lat": 39.480676,
    "snap": "inside",
@@ -1312,7 +1312,7 @@
   },
   {
    "district": "D-11-09",
-   "residents": 10668,
+   "residents": 11018,
    "lon": -0.329801,
    "lat": 39.479998,
    "snap": "inside",
@@ -1392,7 +1392,7 @@
   },
   {
    "district": "D-08-10",
-   "residents": 22292,
+   "residents": 22291,
    "lon": -0.355996,
    "lat": 39.473239,
    "snap": "inside",
@@ -1402,7 +1402,7 @@
   },
   {
    "district": "D-09-10",
-   "residents": 23634,
+   "residents": 25206,
    "lon": -0.347442,
    "lat": 39.473003,
    "snap": "inside",
@@ -1412,7 +1412,7 @@
   },
   {
    "district": "D-10-10",
-   "residents": 21711,
+   "residents": 24656,
    "lon": -0.338633,
    "lat": 39.473067,
    "snap": "inside",
@@ -1432,7 +1432,7 @@
   },
   {
    "district": "D-02-11",
-   "residents": 9302,
+   "residents": 9335,
    "lon": -0.409374,
    "lat": 39.463626,
    "snap": "inside",
@@ -1442,7 +1442,7 @@
   },
   {
    "district": "D-03-11",
-   "residents": 19046,
+   "residents": 19130,
    "lon": -0.401537,
    "lat": 39.463863,
    "snap": "inside",
@@ -1452,7 +1452,7 @@
   },
   {
    "district": "D-04-11",
-   "residents": 21477,
+   "residents": 21552,
    "lon": -0.392468,
    "lat": 39.464072,
    "snap": "inside",
@@ -1462,7 +1462,7 @@
   },
   {
    "district": "D-05-11",
-   "residents": 20731,
+   "residents": 21594,
    "lon": -0.38378,
    "lat": 39.463696,
    "snap": "inside",
@@ -1472,7 +1472,7 @@
   },
   {
    "district": "D-06-11",
-   "residents": 23472,
+   "residents": 25956,
    "lon": -0.37409,
    "lat": 39.463829,
    "snap": "inside",
@@ -1532,7 +1532,7 @@
   },
   {
    "district": "D-12-11",
-   "residents": 516,
+   "residents": 97,
    "lon": -0.320652,
    "lat": 39.460267,
    "snap": "inside",
@@ -1552,7 +1552,7 @@
   },
   {
    "district": "D-01-12",
-   "residents": 295,
+   "residents": 64,
    "lon": -0.417711,
    "lat": 39.451322,
    "snap": "inside",
@@ -1562,7 +1562,7 @@
   },
   {
    "district": "D-02-12",
-   "residents": 1460,
+   "residents": 1954,
    "lon": -0.408207,
    "lat": 39.456136,
    "snap": "inside",
@@ -1592,7 +1592,7 @@
   },
   {
    "district": "D-05-12",
-   "residents": 14150,
+   "residents": 15149,
    "lon": -0.383883,
    "lat": 39.454997,
    "snap": "inside",
@@ -1602,7 +1602,7 @@
   },
   {
    "district": "D-06-12",
-   "residents": 23390,
+   "residents": 26852,
    "lon": -0.37439,
    "lat": 39.454754,
    "snap": "inside",
@@ -1612,7 +1612,7 @@
   },
   {
    "district": "D-07-12",
-   "residents": 20482,
+   "residents": 21555,
    "lon": -0.366046,
    "lat": 39.455309,
    "snap": "inside",
@@ -1652,7 +1652,7 @@
   },
   {
    "district": "D-11-12",
-   "residents": 1923,
+   "residents": 1351,
    "lon": -0.332776,
    "lat": 39.452825,
    "snap": "inside",
@@ -1662,7 +1662,7 @@
   },
   {
    "district": "D-12-12",
-   "residents": 1202,
+   "residents": 429,
    "lon": -0.318692,
    "lat": 39.457379,
    "snap": "inside",
@@ -1672,7 +1672,7 @@
   },
   {
    "district": "D-13-12",
-   "residents": 480,
+   "residents": 74,
    "lon": -0.317391,
    "lat": 39.457535,
    "snap": "nearby",
@@ -1692,7 +1692,7 @@
   },
   {
    "district": "D-01-13",
-   "residents": 280,
+   "residents": 241,
    "lon": -0.419566,
    "lat": 39.446195,
    "snap": "inside",
@@ -1702,7 +1702,7 @@
   },
   {
    "district": "D-02-13",
-   "residents": 1313,
+   "residents": 1071,
    "lon": -0.41092,
    "lat": 39.443661,
    "snap": "inside",
@@ -1712,7 +1712,7 @@
   },
   {
    "district": "D-03-13",
-   "residents": 2784,
+   "residents": 2951,
    "lon": -0.403061,
    "lat": 39.449499,
    "snap": "inside",
@@ -1722,7 +1722,7 @@
   },
   {
    "district": "D-04-13",
-   "residents": 10365,
+   "residents": 10833,
    "lon": -0.392776,
    "lat": 39.446034,
    "snap": "inside",
@@ -1732,17 +1732,17 @@
   },
   {
    "district": "D-05-13",
-   "residents": 7092,
+   "residents": 13431,
    "lon": -0.383652,
    "lat": 39.445828,
    "snap": "inside",
-   "snap_m": 11.7,
+   "snap_m": 16.4,
    "connected": true,
    "exclave": false
   },
   {
    "district": "D-06-13",
-   "residents": 9111,
+   "residents": 10186,
    "lon": -0.376658,
    "lat": 39.446931,
    "snap": "inside",
@@ -1782,27 +1782,27 @@
   },
   {
    "district": "D-11-13",
-   "residents": 4088,
-   "lon": -0.328784,
-   "lat": 39.443414,
+   "residents": 1202,
+   "lon": -0.328893,
+   "lat": 39.443419,
    "snap": "inside",
-   "snap_m": 11.4,
+   "snap_m": 10.9,
    "connected": true,
    "exclave": false
   },
   {
    "district": "D-12-13",
-   "residents": 3367,
+   "residents": 928,
    "lon": -0.322465,
    "lat": 39.442131,
    "snap": "inside",
-   "snap_m": 115.5,
+   "snap_m": 125.2,
    "connected": true,
    "exclave": false
   },
   {
    "district": "D-13-13",
-   "residents": 721,
+   "residents": 195,
    "lon": -0.308923,
    "lat": 39.447799,
    "snap": "inside",
@@ -1812,17 +1812,17 @@
   },
   {
    "district": "D-14-13",
-   "residents": 3155,
-   "lon": -0.304097,
-   "lat": 39.445428,
+   "residents": 477,
+   "lon": -0.304055,
+   "lat": 39.445329,
    "snap": "inside",
-   "snap_m": 20.7,
+   "snap_m": 24.7,
    "connected": true,
    "exclave": false
   },
   {
    "district": "D-01-14",
-   "residents": 275,
+   "residents": 197,
    "lon": -0.416488,
    "lat": 39.436044,
    "snap": "inside",
@@ -1832,7 +1832,7 @@
   },
   {
    "district": "D-02-14",
-   "residents": 1106,
+   "residents": 1098,
    "lon": -0.411995,
    "lat": 39.439492,
    "snap": "inside",
@@ -1842,7 +1842,7 @@
   },
   {
    "district": "D-03-14",
-   "residents": 1264,
+   "residents": 1084,
    "lon": -0.401343,
    "lat": 39.436684,
    "snap": "inside",
@@ -1852,7 +1852,7 @@
   },
   {
    "district": "D-04-14",
-   "residents": 5675,
+   "residents": 7220,
    "lon": -0.3924,
    "lat": 39.436557,
    "snap": "inside",
@@ -1862,7 +1862,7 @@
   },
   {
    "district": "D-05-14",
-   "residents": 5103,
+   "residents": 3008,
    "lon": -0.385047,
    "lat": 39.435738,
    "snap": "inside",
@@ -1872,7 +1872,7 @@
   },
   {
    "district": "D-06-14",
-   "residents": 1287,
+   "residents": 859,
    "lon": -0.375697,
    "lat": 39.441007,
    "snap": "inside",
@@ -1902,37 +1902,37 @@
   },
   {
    "district": "D-11-14",
-   "residents": 5329,
+   "residents": 1039,
    "lon": -0.332538,
    "lat": 39.439662,
    "snap": "inside",
-   "snap_m": 142.7,
+   "snap_m": 123.7,
    "connected": true,
    "exclave": false
   },
   {
    "district": "D-12-14",
-   "residents": 3607,
+   "residents": 184,
    "lon": -0.322668,
    "lat": 39.440561,
    "snap": "inside",
-   "snap_m": 40.0,
+   "snap_m": 74.7,
    "connected": true,
    "exclave": false
   },
   {
    "district": "D-14-14",
-   "residents": 2886,
+   "residents": 109,
    "lon": -0.303224,
    "lat": 39.43831,
    "snap": "inside",
-   "snap_m": 58.7,
+   "snap_m": 51.1,
    "connected": true,
    "exclave": false
   },
   {
    "district": "D-03-15",
-   "residents": 432,
+   "residents": 396,
    "lon": -0.399202,
    "lat": 39.431086,
    "snap": "inside",
@@ -1942,7 +1942,7 @@
   },
   {
    "district": "D-04-15",
-   "residents": 2054,
+   "residents": 1604,
    "lon": -0.393891,
    "lat": 39.429955,
    "snap": "inside",
@@ -1952,7 +1952,7 @@
   },
   {
    "district": "D-05-15",
-   "residents": 2164,
+   "residents": 234,
    "lon": -0.380987,
    "lat": 39.430692,
    "snap": "inside",
@@ -1962,7 +1962,7 @@
   },
   {
    "district": "D-06-15",
-   "residents": 721,
+   "residents": 84,
    "lon": -0.377255,
    "lat": 39.431745,
    "snap": "inside",
@@ -1971,22 +1971,12 @@
    "exclave": false
   },
   {
-   "district": "D-12-15",
-   "residents": 1202,
-   "lon": -0.323417,
-   "lat": 39.439192,
-   "snap": "nearby",
-   "snap_m": 1295.6,
-   "connected": true,
-   "exclave": false
-  },
-  {
    "district": "D-13-15",
-   "residents": 5055,
-   "lon": -0.313871,
-   "lat": 39.425673,
+   "residents": 305,
+   "lon": -0.315051,
+   "lat": 39.42968,
    "snap": "inside",
-   "snap_m": 147.4,
+   "snap_m": 204.2,
    "connected": true,
    "exclave": false
   },
@@ -2016,7 +2006,7 @@
   "Ground heights come from the toolkit's elevation layer (50 m). Flood levels are ground plus depth and are as good as both layers.",
   "Roads come from Overture without bridge or tunnel flags. A road piece over a zone counts as in the zone."
  ],
- "seconds": 19.2,
+ "seconds": 19.9,
  "flood_park": {
   "id": "flood_park",
   "name": "Flood park in the old Turia bed",

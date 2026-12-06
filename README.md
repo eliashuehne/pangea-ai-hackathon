@@ -10,7 +10,7 @@
 ![React & Three.js](https://img.shields.io/badge/React_19-Three.js_R3F-111827?logo=react&logoColor=61DAFB)
 ![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS_17-4169E1?logo=postgresql&logoColor=white)
 
-[Live Valencia Twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Quickstart](#quickstart) · [Exposure Comparison](#today-and-with-the-plan) · [Five Numbers to Check](#five-numbers-to-check) · [City Systems](#city-systems) · [Docs](docs/README.md)
+[Live Valencia twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Play the jury flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin?autoplay=1) · [Local quickstart](#quickstart) · [Exposure by hazard](#today-and-with-the-plan) · [Verify five numbers](#five-numbers-to-check) · [Satellite finds](scripts/bonus/VERIFY.md)
 
 </div>
 
@@ -18,24 +18,24 @@
 
 Submission of **Elias Hühne**, **Peter Rohlfs**, and **Johannes Schwab** to PangeAI's *"Utopia vs the Earth"* challenge at the TUM.ai Summit Hackathon in San Francisco (December 2026). [Hackathon brief](https://show.pangeai.com/hackathon-brief/_v6-d8eb67d3/)
 
-The primary city is **Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary per `check_city` call `9924905561477caa`). Under the plan (v0f, `c473cfccb002d4f1`), every resident moves out of the counted worst-case hazard zones onto safe land that is already built inside the same city. Nobody leaves Valencia. The cleared land becomes green space, flood retention parks, and wetlands, with a safe road network using existing safe segments and hardened crossings, all explorable in a multi-city 3D digital twin.
+The primary city is **Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary per `check_city` call `9924905561477caa`). Under the plan (v0f, `c473cfccb002d4f1`), 169,936 residents relocate within Valencia. The receiving cells are already built and clear of the counted worst-case zones. The plan houses all 860,025 residents inside the city. The cleared land becomes green space, flood retention parks, and wetlands, with a safe road network using existing safe segments and hardened crossings, all explorable in a multi-city 3D digital twin.
 
 > [!NOTE]
-> **Every figure in this README, the 3D twin, and the film is auditable.** All reported metrics resolve to verified entries in [`data/numbers.json`](data/numbers.json), backed by PangeAI toolkit receipts in [`data/calllog.jsonl`](data/calllog.jsonl) and reproducible scripts checked by `twin_api.register check` and `twin_api.jury`.
+> **How to check the proposal.** The [number register](data/numbers.json) records inputs and computation steps. A site's `verified` flag means a matching toolkit call checked that location. The [system comparison](#city-systems) identifies proposed sites that currently have grid evidence only.
 >
-> **Open item:** Only the one-minute Demoreel film and `read_sites` receipts for the 171 proposed cool-refuge buildings remain open (power and transit receipts are recorded in [`systems/receipts.json`](systems/receipts.json)). Check the [bonus verification sheet](scripts/bonus/VERIFY.md) or [run Valencia from fixtures](#run-valencia-from-fixtures) if the hosted twin is unreachable.
+> Start the Valencia flight above, or choose **Flight** in the twin. Its last scene switches on all worst cases. The [fixture quickstart](#quickstart) runs the submitted city locally.
 
 ## Headline Outcomes
 
 | Dimension | Today | With the Plan | Key Evidence / Scope |
 |---|---:|---:|---|
 | **Residents in counted hazard zones** | 110,419 to 111,526 | **0** | All 127 housing districts verified by `read_sites` (`c473cfccb002d4f1`) |
-| **Built footprint in counted zones** | `6.75 km²` across zones | **0 m²** | 40.35 km² of cleared land (6,428,291 m² built footprint today) |
+| **Built footprint in counted zones** | See the [hazard table](#today-and-with-the-plan) for each footprint | **0 m² in the submitted housing districts** | Flood and wildfire zones overlap. The plan clears 40.35 km² of cells containing 6,428,291 m² of existing footprint. |
 | **Green land & biomass carbon** | 6,282.9 ha · 29,228 t | **7,859.9 ha · 31,215 t** | +1,577.0 ha (+25.1 %) · +1,987 t (+6.8 %) · 300 m green access 64.0 % to 71.0 % |
-| **Safe road network (*Physarum*)** | Split north/south (51 % / 45 %) | **128.16 km · 99.51 % reached** | 15 crossings, cost ratio 1.239 vs MST, 99.76 % fault-tolerant resident link |
-| **Flood infrastructure & early warning** | Unbuffered old Turia bed | **12.95 km² park · 12 bridges** | 18,807,000 m³ retention, safe metro control centre, 10 gates, 16 sirens |
-| **Clean energy & cooling storage** | Grid-dependent | **1,238.6 GWh/yr · 5,659 MWh** | 30.0 % of 4,125.1 GWh/yr demand from rooftop & ground PV; 0 turbines |
-| **Shelters, shade & cool refuges** | Unmapped safe walks | **354 shelters · 170,433 m trees** | 100.0 % within 500 m walk (mean 252 m); 93.8 % heat-spot refuge reach |
+| **Safe road network (*Physarum*)** | Split north/south (51 % / 45 %) | **128.00 km · 99.55 % reached** | 16 crossings, cost ratio 1.245 vs MST, 99.82 % fault-tolerant resident link |
+| **Flood infrastructure & early warning** | Unbuffered old Turia bed | **12.95 km² park · 12 bridges** | 18,807,000 m³ modeled floodwater over the park, safe metro control centre, 10 gates, 16 sirens |
+| **Clean energy & cooling storage** | Grid supply | **1,246.0 GWh/yr modeled local generation · 5,659 MWh storage** | Solar and one proposed wind turbine cover 30.2 % of modeled annual demand. |
+| **Shelters, shade & cool refuges** | Current canopy and walkable streets | **353 planned shelters · 169,573 m of tree rows** | All residents are within a modeled 500 m walk. Opening the proposed cool refuges would put 97.1 % of heat-cell residents within 300 m. |
 | **Sentinel-2 bonus model** | Manual survey | **15 aerial-checked finds** | 94.7 % building & 99.1 % liveable precision at confidence >= 0.9 |
 
 <!-- numbers:ignore:begin -->
@@ -51,7 +51,7 @@ docker compose up --build -d --wait
 Open **[http://localhost:5173](http://localhost:5173)** (the Vite server proxies `/api` to FastAPI).
 
 - **Change port or enable Google Photorealistic 3D Tiles:** Copy [`.env.example`](.env.example) to `.env`. Set `WEB_PORT` if `5173` is busy, and optionally add a free Cesium ion token to `VITE_CESIUM_ION_TOKEN` to unlock the Photoreal 3D Tiles switch (without it, the switch stays hidden and the generated model city runs free with zero API keys).
-- **Fixture mode (no database required):** Run the full stack on checked-in data at [localhost Valencia twin](http://localhost:5173/projects/valencia/twin):
+- **Fixture data source:** Run the Compose services on checked-in data at [localhost Valencia twin](http://localhost:5173/projects/valencia/twin):
   ```sh
   TWIN_DATA_SOURCE=fixture docker compose up --build -d --wait
   ```
@@ -87,7 +87,7 @@ Plan v0f places the 34,657 residents that v0e put there on other safe built cell
 
 The plan (v0f) is saved as one shapes ref, `c473cfccb002d4f1` (`plan/verification.json`). The declared `residents` of all 127 housing polygons add up to 860,025, matching the city's population today so everyone stays in Valencia.
 
-The table below reports residents and built footprint (as GHSL measures it) in each counted zone of the brief. Today's values come from `check_city` for the worst cases of the brief (call `9924905561477caa`). For the plan, residents in a zone equal the declared residents of each housing polygon multiplied by that polygon's zone share from `read_sites`, summed across all 127 polygons (`plan/verification.json`), with built area counted the same way. Heat treats the whole city as one zone (`city_wide` in `check_city`), so it is neutral in the comparison and omitted here; earthquake shaking enters through the liquefaction zone.
+The table below reports residents and built footprint (as GHSL measures it) in each counted zone of the brief. Today's values come from `check_city` for the worst cases of the brief (call `9924905561477caa`). For the plan, residents in a zone equal the declared residents of each housing polygon multiplied by that polygon's zone share from `read_sites`, summed across all 127 polygons (`plan/verification.json`), with built area counted the same way. The toolkit counts heat citywide, so all 860,025 residents remain exposed in both scenarios. The shade and cooling results below measure the response. For the 475-year earthquake, the toolkit compares cities through liquefaction. Valencia's modeled peak shaking reaches 0.0853 g, below the 0.1 g threshold used with ground susceptibility. [Toolkit layer definitions](data/layers.json) · [Plan checks](plan/limits.json)
 
 <!-- numbers:table:begin -->
 | Hazard (worst case of the brief) | Residents in the zone today | Residents in the zone with the plan | Built area in the zone today (m²) | Built area in the zone with the plan (m²) |
@@ -147,37 +147,37 @@ The project takes its name from the 2010 experiment in which *Physarum polycepha
 
 ![Four stages of the Physarum adaptive road network growth on Valencia](network/growth/panels.svg)
 
-- **Network geometry & efficiency:** The grown network spans 128.16 km, only 39.7 % of the length of the Stage 1 all-shortest-paths graph (88.2 % of its length runs along Stage 1 links) and a cost ratio of 1.239 against the minimum spanning tree connecting all districts (`valencia.growth.grown.*`).
-- **Reach & crossings:** It connects 99.51 % of the plan's residents across 15 zone crossings (5 across the old Turia riverbed, 3 river channel, 2 shallow river, 3 coast, 2 wildfire) plus 2 safe regional links leaving the boundary, with a mean resident-weighted trip length of 5,693 m.
-- **Fault tolerance:** Under any single tube failure, 71.9 % of failures leave all districts connected, and on average 99.76 % of connected residents stay linked.
+- **Network geometry & efficiency:** The grown network spans 128.00 km, only 39.8 % of the length of the Stage 1 all-shortest-paths graph (88.5 % of its length runs along Stage 1 links) and a cost ratio of 1.245 against the minimum spanning tree connecting all districts (`valencia.growth.grown.*`).
+- **Reach & crossings:** It connects 99.55 % of the plan's residents across 16 zone crossings (6 across the old Turia riverbed, 3 river channel, 2 shallow river, 3 coast, 2 wildfire) plus 2 safe regional links leaving the boundary, with a mean resident-weighted trip length of 5,325 m.
+- **Fault tolerance:** Under any single tube failure, 73.0 % of failures leave all districts connected, and on average 99.82 % of connected residents stay linked.
 - **Worst-case strike simulation (`network/growth/strike/`):** Growing first on all roads and then cutting every road inside counted zones (except Stage 1 crossings) tests post-disaster adaptation.
 
-![Cost versus transport efficiency and fault tolerance across Physarum flow parameter sweep](network/growth/sweep.svg)
+![Earlier housing plan: cost, transport efficiency and fault tolerance across Physarum flow parameters](network/growth/sweep.svg)
 
 ## Utopia flood infrastructure
 
 Beyond relocating homes out of harm's way, [`features/`](features/) (`backend/twin_api/features/build.py`, served as `features.utopia`, full spec in [`features/README.md`](features/README.md)) places four resilience systems directly from toolkit depths and elevations:
 
-- **Three-stage Turia Flood Park:** Uses freed river-zone land across 1-in-10, 1-in-100, and 1-in-500 flood stages (`9b37dae76d588e01`), covering 12.95 km² and holding 18,807,000 m³ of water in a 1-in-500-year flood (including 1.08 km² and 4,856,000 m³ in the old Turia bed at 4.49 m mean depth).
+- **Three-stage Turia Flood Park:** Uses freed river-zone land across 1-in-10, 1-in-100, and 1-in-500 flood stages (`9b37dae76d588e01`), covering 12.95 km² with 18,807,000 m³ of modeled water over its footprint in a 1-in-500-year flood (including 1.08 km² and 4,856,000 m³ in the old Turia bed at 4.49 m mean depth).
 - **12 pier-free elevated bridges:** Each river crossing from the network model (including 6 over the old riverbed) receives a bridge soffit 0.6 m above the higher of the 1-in-500 river water surface and coastal storm tide level, spanning the flow without piers per Spanish hydraulic code.
 - **Resilient Metro Control Centre & tunnel gates:** Places backup control centre `MC-01` on safe built ground 1,678 m from river/coastal zones, 144 m from rail, and 370 m from substation `ST Parque Central` (`155a288d6e32dd58`), paired with 10 flood gates at rail tunnel portals near the river zone.
 - **Early warning network:** Places 2 river gauges (Turia and Barranc de Carraixet) and 16 sirens across the bridges and flood-park sectors.
 
 ## City systems
 
-Four modules in [`backend/twin_api/systems/`](backend/twin_api/systems/) place Smart and Sustainable infrastructure and merge into [`systems/sites.geojson`](systems/sites.geojson) (served as `systems.sites`; contract in [`systems/README.md`](systems/README.md)). Every feature carries input `call_ids` and its `read_sites` verification state.
+The [energy, transport, shade and shelter modules](backend/twin_api/systems/) publish their sites in [systems/sites.geojson](systems/sites.geojson). Each feature identifies its source calls and whether its site has a matching toolkit check. The coverage figures include proposed sites. Inspect the checks with `python -m twin_api.systems.receipts audit` from `backend/`.
 
 | System | Sites that passed | Other sites | Rebuild module |
 |---|---|---|---|
-| **Power** | 60 new sites (`valencia.energy.sites.verified_count`: retained ground solar, rooftop blocks, replacement substations, wind checks) | Today's power lines use the export and grid analysis | `twin_api.systems.energy` |
+| **Power** | 58 new sites with matching location checks, including rooftop solar, ground solar and replacement substations | The proposed wind turbine passed the grid siting rules and awaits a site receipt. | `twin_api.systems.energy` |
 | **Transit** | 573 demand points and 132 crossing candidates (`valencia.transit.demand_points.verified_count`, `.crossings.verified_count`) | Passing checks and discrepancies in [`systems/receipts.json`](systems/receipts.json) | `twin_api.systems.transit` |
-| **Shade** | Every heat spot, tree row, and wetland | none | `twin_api.systems.shade` |
-| **Shelters & Cool Refuges** | 354 of 354 emergency shelters | 171 proposed cool-refuge buildings (no receipt yet) | `twin_api.systems.shelters` · `cool_refuges` |
+| **Shade** | 44 heat spots and their tree rows, plus all 8 wetlands | Two heat spots and their corresponding tree rows have grid evidence only. | `twin_api.systems.shade` |
+| **Shelters & Cool Refuges** | 285 of 353 planned emergency shelters have matching site receipts | The remaining shelter locations and the additional proposed cool-refuge buildings have grid evidence. | `twin_api.systems.shelters` · `cool_refuges` |
 
 ### Power for cooling demand (`valencia.energy.*`)
 
 - **Demand & peak storage:** Sized for Valencia airport's 46.8 °C record peak and 1,816 cooling degree days in `2041-2060` (SSP5-8.5, 90th percentile, `e53002a64899f76c`). Cooling 86.63 km² of post-plan floor area requires 1,489.7 GWh/yr (`4,125.1 GWh/yr` total demand at 2020 per-capita baseline use; peak 1,851.1 MW, cooling 1,414.8 MW). A 1,414.8 MW / 5,659 MWh battery covers 4 hours of post-sunset cooling peak.
-- **Clean local generation:** Guided by `solar_pvout` (peak 4.538 kWh/kWp/day), rooftop solar on 33,087 safe buildings outside freed land adds 747.6 MWp (1,234.4 GWh/yr), and safe bare/paved ground inside the boundary adds 2.51 MWp (4.14 GWh/yr, excluding candidates `read_sites` `41d804a037997991` returned outside Valencia). Wind (`wind_power_100m`, max 243.1 W/m²) places 0 turbines because safe wind cells are either green land (`WC-01`, 8.07 GWh/yr) or too close to homes (`WC-02`, 6.48 GWh/yr). Local solar supplies 1,238.6 GWh/yr (30.0 % of modeled demand); the external grid supplies the balance and must handle the full coincident peak (`1,851.1 MW`). Spain's peninsular grid was 56.8 % renewable in 2024.
+- **Clean local generation.** Solar siting uses `solar_pvout`. Rooftop PV on 33,087 buildings contributes 1,234.4 GWh/yr. Ground PV contributes 4.14 GWh/yr after excluding sites rejected by the toolkit boundary check (`41d804a037997991`). The wind atlas and the v0f housing geometry identify one proposed turbine, WT-01. Its grid and setback checks are recorded in [the energy model](systems/energy_meta.json). With that proposal, modeled local generation is 1,246.0 GWh/yr, or 30.2 % of annual demand. The grid must supply the balance and carry the full coincident peak of 1,851.1 MW.
 - **Grid hardening:** 6 of 18 substations standing in counted zones get safe replacement sites; 80 of 117 power lines (38.76 km in zones) carry hardening actions.
 
 ### Transit & crossings (`valencia.transit.*`, [`systems/transit.md`](systems/transit.md))
@@ -187,13 +187,13 @@ Four modules in [`backend/twin_api/systems/`](backend/twin_api/systems/) place S
 
 ### Shade & urban cooling (`valencia.shade.*`)
 
-- **Targeting heat & dense living:** Because `hot_days` and `cooling_degree_days` have 27.8 km cells and `street_heat` is pending, the module targets 1,229 dense built cells with sparse canopy holding 314,398 plan residents across 50 heat spots (today's tree share 0.0021; e.g., old-town spot `SH-H-06-10` with 20,852 residents).
-- **Tree rows & wetlands:** Planting 170,433 m of street tree rows adds 1,696,362 m² of canopy (10.12 m² per street metre), raising heat-spot tree cover to 0.1892 (city-wide 0.0893 to 0.1008), shaded residents from 120,489 to 271,523, and `3-30-300` benchmark residents from 67,140 to 117,058. Retention wetlands add 605,729 m² on freed river-flood land near heat spots (e.g., `SH-W-06-09`, 115,001 m², 77 m from heat cells, serving 22,633 nearby residents).
+- **Heat exposure.** The climate model uses 27.8 km cells. For street-level siting the model selects 1,171 densely built cells with sparse canopy and 301,624 plan residents. It groups nearby cells into 46 heat spots.
+- **Tree rows and wetlands.** Planting 169,573 m of tree rows adds 1,687,880 m² of modeled canopy. The number of residents meeting the shade threshold rises from 127,545 to 278,554. Wetland SH-W-06-09 uses 115,001 m² of freed flood-zone land, lies 77 m from heat cells and serves 22,643 nearby residents.
 
 ### Shelters & cool refuges (`valencia.shelters.*`, `valencia.cool_refuges.*`, [`systems/shelters.md`](systems/shelters.md), [`systems/cool_refuges.md`](systems/cool_refuges.md))
 
-- **Emergency shelters:** 354 verified shelters (`29d29ff71207e326`, `50d71410cd3322b8`, `8d436ae289b2260d`, `98fef52cfe91d9c6`) cover 100.0 % of the 860,025 residents within a 500 m walk along 1,971.9 km of safe streets (mean walk 252 m). At 3.5 m² per person (UNHCR standard), the 3,010,088 m² needed are 87.4 % met by existing safe buildings near each site.
-- **Park evacuation & cool refuges:** 170 river-zone parks have mapped safe exits (median longest exit 1,934 m, max 7,590 m in the south). Opening 127 existing shelters plus 171 proposed large safe buildings as summer cool refuges raises heat-cell coverage from 45.6 % (138,105 residents) to 93.8 % (283,976 of 302,768 heat-cell residents; 1,182 heat-island cells holding 302,768 residents).
+- **Emergency shelters.** The model places 353 shelters and routes all 860,025 residents to one within 500 m on foot over safe streets. The mean modeled walk is 250 m. For 285 sites, the coordinates also match a `read_sites` receipt in [the shelter evidence](systems/shelter_receipts.json). Existing buildings near the sites supply 90.5 % of the required floor area.
+- **Park evacuation and cool refuges.** There are mapped exits from 170 river-zone parks. Within the identified heat cells, 135 existing shelter buildings would put 140,451 residents within 300 m on foot. Opening 171 additional proposed buildings would increase coverage to 285,774 of 294,441 heat-cell residents, from 47.7 % to 97.1 %. Availability for use as a cool refuge is an assumption. [Cooling-refuge model](systems/cool_refuges.md)
 
 ### Green balance & access (`valencia.green.*`, `valencia.green_access.*`)
 
@@ -244,12 +244,13 @@ The one-minute film is recorded from the running 3D twin via [`scripts/record/st
 
 ### Number register & jury audit
 
-- **Call log (`data/calllog.jsonl`):** Every PangeAI toolkit call (`find_place`, `list_layers`, `check_city`, `read_sites`, `export_grid`, `export_features`, `find_scenes`, `save_shapes`) is logged with arguments, `call_id`, `data_version`, and raw downloads in `data/raw/`. Open-data fetches carry `src_...` receipts in `data/sourcelog.jsonl`.
+- **Call log (`data/calllog.jsonl`):** Every PangeAI toolkit call (`find_place`, `list_layers`, `check_city`, `read_sites`, `export_grid`, `export_features`, `find_scenes`, `save_shapes`) is logged with arguments, `call_id`, `data_version`, and raw downloads in `data/raw/`. The deployed import stores open-data receipts with `src_...` identifiers in PostGIS.
 - **Number register ([`data/numbers.json`](data/numbers.json)):** Built from [`data/numbers.d/`](data/numbers.d/README.md) via `twin_api.register build`. `twin_api.register check` enforces that every prose number in this README matches a verified register entry.
 - **Jury dry-run (`twin_api.jury`):** Replay a strict sample from the register (from `backend/`) with:
   ```sh
   uv run python -m twin_api.jury --sample 5 --seed 20261206 --strict
   ```
+  For every entry, use `uv run python -m twin_api.jury --all --fresh --strict`. The sample draws five entries per category. Script results are rebuilt in isolated copies of the repo. External assumptions link to their sources for inspection.
 
 ### Limits of the data
 
@@ -258,7 +259,7 @@ The one-minute film is recorded from the running 3D twin via [`scripts/record/st
 - **Heat & cooling resolution:** `hot_days` and `cooling_degree_days` (2041 to 2060, SSP5-8.5) have 27.8 km cells (`valencia.limits.*.grain_km`), and `street_heat` is not yet available in the toolkit.
 - **Coastal flood without defences:** Uses 1.52 m (1.09 m sea-level rise by 2100 at SSP5-8.5 83rd percentile + 0.43 m 1-in-1000 storm tide) on a 30 m elevation model without coastal defences.
 - **Soil carbon & building heights:** `soil_carbon` is unavailable in the toolkit (green balance counts green area and 2010 above-ground biomass only); footprint heights are sparse outside the US, supplemented by GHSL 2018 (`100 m`) and Spanish Catastro data.
-- **Liquefaction & landslide (`1 km` grid):** Liquefaction requires high susceptibility and >= 0.1 g peak ground acceleration (`quake_pga`), whereas Valencia peaks at 0.085 g. Unmodeled coastal/port cells (21,453 residents today, 2.61 % in `check_city`; 5,039 declared residents across 11 plan districts) therefore remain outside the zone under the `list_layers` (`e4ed8844b6adfe00`) rule.
+- **Liquefaction and landslide.** The toolkit requires high susceptibility and at least 0.1 g peak ground acceleration for its liquefaction zone. Valencia peaks at 0.085 g. The 100 m cells without a liquefaction value hold 21,453 residents today and 3,986 after the plan. No one moves into those cells. The [plan limits](plan/limits.json) define these cell totals.
 - **Edge streets & data version:** The toolkit road export stops at the city boundary; exclaves and edge corners rely on neighboring municipal roads and are tracked separately in [`network/growth/README.md`](network/growth/README.md). All Valencia toolkit answers use data version `2026-12-02b`.
 
 <!-- numbers:ignore:begin -->

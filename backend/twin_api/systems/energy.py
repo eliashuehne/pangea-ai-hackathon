@@ -1190,7 +1190,7 @@ def register_values(cfg, dem, roof, ground, wnd, ss, lines, totals, rc, dist, pr
         "ground_capacity_mwp": round(ground["kwp"] / 1000, 2),
         "ground_yield_gwh": round(ground["mwh_per_year"] / 1000, 2),
         "wind_turbines_count": wnd["turbines"],
-        "wind_cell_02_power_w_m2": round(next((c["wind_power_w_m2"] for c in wnd.get("checks", []) if c["id"] == "WC-02"), 0.0), 1),
+        "wind_cell_02_power_w_m2": round(checks["WC-02"]["wind_power_w_m2"], 1) if "WC-02" in checks else None,
         "wind_cell_01_gwh": round(checks["WC-01"]["aep_mwh"] / 1000, 2) if "WC-01" in checks else None,
         "wind_cell_02_gwh": round(checks["WC-02"]["aep_mwh"] / 1000, 2) if "WC-02" in checks else None,
         "local_supply_gwh": totals["supply_gwh"],
@@ -1555,11 +1555,11 @@ def main() -> int:
 
 def write_requests(feats: list, receipts: dict) -> None:
     """requests/energy.md: the read_sites calls the wind checks still need, and what else lacks a receipt."""
-    wind_calls = [c for c in receipt_requests(feats) if c["kind"] == "wind_cell"]
+    wind_calls = [c for c in receipt_requests(feats) if c["kind"] in ("wind_cell", "wind_turbine")]
     open_kinds: dict = {}
     for f in feats:
         p = f["properties"]
-        if p["kind"] in ("power_line_today", "wind_cell", "district_balance") or p.get("receipt"):
+        if p["kind"] in ("power_line_today", "wind_cell", "wind_turbine", "district_balance") or p.get("receipt"):
             continue
         open_kinds[p["kind"]] = open_kinds.get(p["kind"], 0) + 1
     parts = ["# Toolkit-Anfragen: Strom", "",
@@ -1579,7 +1579,7 @@ def write_requests(feats: list, receipts: dict) -> None:
                     olon, olat = r["geometry"]["coordinates"][:2]
                     parts.append(f"  Der Beleg {r['call_id']} gilt dem früheren Punkt {olat}, {olon} und passt nicht mehr.")
             parts += ["",
-                      "Wozu: Die Prüfung wurde auf Plan v0e neu gerechnet und liegt auf einer anderen Zelle. "
+                      "Wozu: Für diesen Standort im aktuellen Wohnungsplan fehlt ein passender Punktbeleg. "
                       "read_sites belegt, dass der Punkt außerhalb jeder gezählten Zone liegt, und liefert "
                       "Windleistung, Windgeschwindigkeit und Landbedeckung.", "",
                       "Argumente:", "", "```json",

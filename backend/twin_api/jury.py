@@ -630,7 +630,7 @@ def needed_entries(selected: list, by_id: dict) -> list:
 
 
 def check_entries(selected: list, entries: list, repo: Repo, run_scripts: bool = True,
-                  jobs: int | None = None, timeout: float = 300.0, python: str | None = None,
+                  jobs: int | None = None, timeout: float = 900.0, python: str | None = None,
                   sandbox_base: Path | None = None, log=print,
                   use_cache: bool = True) -> tuple[dict, list]:
     """Check the selected entries. Returns (results by id, runs)."""
@@ -857,7 +857,7 @@ def main(argv: list | None = None, repo: Repo | None = None) -> int:
     ap.add_argument("--no-run", action="store_true", help="do not re-run scripts")
     ap.add_argument("--fresh", action="store_true", help="re-run every script, ignore the cache")
     ap.add_argument("--jobs", type=int, help="commands re-run at the same time (default: CPU count)")
-    ap.add_argument("--timeout", type=float, default=300.0, help="seconds per command (default 300)")
+    ap.add_argument("--timeout", type=float, default=900.0, help="seconds per command (default 900, including the full network strike simulation)")
     ap.add_argument("--strict", action="store_true", help="exit code 1 on 'cannot check' too")
     ap.add_argument("--sandbox-dir", type=Path, help="where sandboxes go (default: the temp folder)")
     args = ap.parse_args(argv)

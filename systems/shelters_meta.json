@@ -37,7 +37,7 @@
   "network_edges": {
    "path": "network/edges.geojson",
    "call_id": null,
-   "sha256": "7c12c7e2e014c5e00d41dd163303a892819e243fe3f6e54f0147e9ae5551ebb9"
+   "sha256": "a71b80aa37d86ee72336289e5ae6bba1d4a0a0134cd58570863307a84d21303c"
   },
   "roads_regional": {
    "path": "data/raw/4f59192d82d43634_export-features-roads.geojson",
@@ -147,7 +147,7 @@
   "park_exits_coast": 161,
   "park_exit_coast_longest_m": 7783,
   "park_to_shelter_river_longest_m": 7663,
-  "network_edges_matched": 2290,
+  "network_edges_matched": 2285,
   "district_routes_on_network_pct": 14.6,
   "park_exits_river_on_network_pct": 1.6,
   "sites_within_limit_of_network": 274,
@@ -190,9 +190,9 @@
    41129,
    41131
   ],
-  "network_edges": 2294,
-  "network_edges_matched": 2290,
-  "network_km_matched": 341.9
+  "network_edges": 2289,
+  "network_edges_matched": 2285,
+  "network_km_matched": 339.7
  },
  "candidates": {
   "eligible_tier1": 22384,
@@ -2461,7 +2461,7 @@
    ],
    "exit_m": 786,
    "from_centre_m": 238,
-   "exit_on_network_m": 0,
+   "exit_on_network_m": 222,
    "onward_m": 98,
    "shelter": "SH-351"
   },

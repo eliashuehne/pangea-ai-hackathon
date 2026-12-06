@@ -258,8 +258,8 @@
           {
             "key": "heat.residents_in_heat_cells",
             "today": 261525,
-            "plan": 314398,
-            "scenario": 314398,
+            "plan": 301624,
+            "scenario": 301624,
             "delta": 0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -2108,8 +2108,8 @@
           {
             "key": "heat.residents_in_heat_cells",
             "today": 261525,
-            "plan": 314398,
-            "scenario": 314437,
+            "plan": 301624,
+            "scenario": 301663,
             "delta": 39,
             "delta_pct": 0.01,
             "effect": "worse",
@@ -3573,10 +3573,10 @@
           {
             "key": "heat.residents_in_heat_cells",
             "today": 261525,
-            "plan": 314398,
-            "scenario": 314165,
+            "plan": 301624,
+            "scenario": 301391,
             "delta": -233,
-            "delta_pct": -0.07,
+            "delta_pct": -0.08,
             "effect": "better",
             "lock_ok": true
           },
@@ -8584,8 +8584,8 @@
           {
             "key": "heat.residents_in_heat_cells",
             "today": 261525,
-            "plan": 314398,
-            "scenario": 314398,
+            "plan": 301624,
+            "scenario": 301624,
             "delta": 0,
             "delta_pct": 0.0,
             "effect": "same",

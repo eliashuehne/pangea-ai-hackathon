@@ -38,7 +38,7 @@
   "park_exits_coast": 161,
   "park_exit_coast_longest_m": 7783,
   "park_to_shelter_river_longest_m": 7663,
-  "network_edges_matched": 2290,
+  "network_edges_matched": 2285,
   "district_routes_on_network_pct": 14.6,
   "park_exits_river_on_network_pct": 1.6,
   "sites_within_limit_of_network": 274,

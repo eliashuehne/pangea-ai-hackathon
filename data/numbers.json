@@ -9805,7 +9805,7 @@
   },
   {
    "id": "valencia.growth.grown.cost_tl_mst",
-   "value": 1.239,
+   "value": 1.245,
    "unit": "ratio",
    "text": "Length of the grown network over the length of the cheapest tree that joins all districts on the same roads (TL_MST in Tero et al. 2010).",
    "verified": true,
@@ -9831,18 +9831,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Main part length of the grown network divided by the length of the minimum spanning tree of the district anchors over road distances, laid on the roads. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Main part length of the grown network divided by the length of the minimum spanning tree of the district anchors over road distances, laid on the roads. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.cost_tl_mst"
    }
   },
   {
    "id": "valencia.growth.grown.crossings.count",
-   "value": 15,
+   "value": 16,
    "unit": "count",
    "text": "Places where the grown network passes through a counted zone.",
    "verified": true,
@@ -9868,11 +9868,11 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Connected runs of kept tubes with zone length above 0, split where a kept safe tube or a district joins. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Connected runs of kept tubes with zone length above 0, split where a kept safe tube or a district joins. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings"
    }
@@ -9905,18 +9905,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.coast"
    }
   },
   {
    "id": "valencia.growth.grown.crossings_old_riverbed.count",
-   "value": 5,
+   "value": 6,
    "unit": "count",
    "text": "Crossings of the grown network of kind old_riverbed.",
    "verified": true,
@@ -9942,11 +9942,11 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.old_riverbed"
    }
@@ -9979,11 +9979,11 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.river_channel"
    }
@@ -10016,11 +10016,11 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.river_shallow"
    }
@@ -10053,18 +10053,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.wildfire"
    }
   },
   {
    "id": "valencia.growth.grown.fault_tolerance_pct",
-   "value": 71.9,
+   "value": 73.0,
    "unit": "%",
    "text": "Share of single tube failures after which all districts of the grown network stay connected.",
    "verified": true,
@@ -10090,21 +10090,21 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "1 minus the share of tubes in the main part that are bridges with districts on both sides, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "1 minus the share of tubes in the main part that are bridges with districts on both sides, times 100. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.fault_tolerance_links",
     "scale": 100,
     "round": 1
    },
-   "raw": 0.7189
+   "raw": 0.7298
   },
   {
    "id": "valencia.growth.grown.fault_tolerance_residents_pct",
-   "value": 99.76,
+   "value": 99.82,
    "unit": "%",
    "text": "Mean share of connected residents that stay connected when one tube of the grown network fails.",
    "verified": true,
@@ -10130,21 +10130,21 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Mean over all tubes of the main part of the residents still on the larger side after removing that tube, over the connected residents, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Mean over all tubes of the main part of the residents still on the larger side after removing that tube, over the connected residents, times 100. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.fault_tolerance_residents",
     "scale": 100,
     "round": 2
    },
-   "raw": 0.997639
+   "raw": 0.998152
   },
   {
    "id": "valencia.growth.grown.length_km",
-   "value": 128.16,
+   "value": 128.0,
    "unit": "km",
    "text": "Length of the network grown by the adaptive model of Tero et al. 2010 on Valencia's safe roads.",
    "verified": true,
@@ -10170,18 +10170,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Sum of the lengths of the tubes whose mean conductance D over the last tenth of the run is at least 1e-4 of the largest. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Sum of the lengths of the tubes whose mean conductance D over the last tenth of the run is at least 1e-4 of the largest. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.length_km"
    }
   },
   {
    "id": "valencia.growth.grown.length_share_of_shortest_paths_pct",
-   "value": 39.7,
+   "value": 39.8,
    "unit": "%",
    "text": "Length of the grown network as a share of the length of the stage 1 network on the same districts.",
    "verified": true,
@@ -10196,11 +10196,11 @@
      "stage1": "valencia.growth.shortest_paths.length_km"
     }
    },
-   "raw": 39.67187741835629
+   "raw": 39.77131493910018
   },
   {
    "id": "valencia.growth.grown.on_shortest_paths_pct",
-   "value": 88.2,
+   "value": 88.5,
    "unit": "%",
    "text": "Share of the grown network's length that lies on the stage 1 network.",
    "verified": true,
@@ -10226,17 +10226,17 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Length of the tubes in both networks over the length of the grown network, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Length of the tubes in both networks over the length of the grown network, times 100. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.on_stage1_share",
     "scale": 100,
     "round": 1
    },
-   "raw": 0.8824
+   "raw": 0.885
   },
   {
    "id": "valencia.growth.grown.regional_links.count",
@@ -10266,20 +10266,20 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Connected runs of kept tubes outside the boundary with no zone length. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Connected runs of kept tubes outside the boundary with no zone length. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.regional_links"
    }
   },
   {
    "id": "valencia.growth.grown.residents_connected_pct",
-   "value": 99.51,
+   "value": 99.55,
    "unit": "%",
-   "text": "Share of Valencia's residents in plan v0e whose district hangs on the main part of the grown network.",
+   "text": "Share of Valencia's residents in the submitted plan whose district hangs on the main part of the grown network.",
    "verified": true,
    "call_id": "b0896891eb575025",
    "data_version": "2026-12-02b",
@@ -10303,21 +10303,21 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Residents of districts whose anchor lies in the part of the grown network with most residents, over 860,025, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Residents of districts whose anchor lies in the part of the grown network with most residents, over 860,025, times 100. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.residents_connected_share_of_city",
     "scale": 100,
     "round": 2
    },
-   "raw": 0.995116
+   "raw": 0.995499
   },
   {
    "id": "valencia.growth.grown.trip_mean_m",
-   "value": 5693.0,
+   "value": 5324.8,
    "unit": "m",
    "text": "Mean trip length between districts on the grown network, weighted by the residents of both districts.",
    "verified": true,
@@ -10343,18 +10343,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Shortest paths between all pairs of district anchors on the grown network, mean weighted by the product of residents. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Shortest paths between all pairs of district anchors on the grown network, mean weighted by the product of residents. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.trip_mean_m_weighted"
    }
   },
   {
    "id": "valencia.growth.grown.tubes.count",
-   "value": 1448,
+   "value": 1473,
    "unit": "count",
    "text": "Road chains between junctions that the grown network keeps.",
    "verified": true,
@@ -10380,18 +10380,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Count of tubes in the grown network. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Count of tubes in the grown network. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.tubes"
    }
   },
   {
    "id": "valencia.growth.grown.zone_road_km",
-   "value": 15.24,
+   "value": 14.55,
    "unit": "km",
    "text": "Length of road inside counted zones that the grown network uses and that would need hardening.",
    "verified": true,
@@ -10417,18 +10417,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Sum over the kept tubes of their length inside counted zones, from the cell-by-cell zone reading of stage 1. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Sum over the kept tubes of their length inside counted zones, from the cell-by-cell zone reading of stage 1. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.zone_km"
    }
   },
   {
    "id": "valencia.growth.mst.length_km",
-   "value": 103.44,
+   "value": 102.8,
    "unit": "km",
    "text": "Length of the cheapest tree that joins all districts on Valencia's safe roads and candidate crossings.",
    "verified": true,
@@ -10454,18 +10454,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Minimum spanning tree of the district anchors over shortest road distances in the model domain, laid on the roads as the union of its paths. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Minimum spanning tree of the district anchors over shortest road distances in the model domain, laid on the roads as the union of its paths. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.mst.length_km"
    }
   },
   {
    "id": "valencia.growth.shortest_paths.cost_tl_mst",
-   "value": 3.123,
+   "value": 3.131,
    "unit": "ratio",
    "text": "Length of the stage 1 network over the length of the cheapest tree on the same roads.",
    "verified": true,
@@ -10491,11 +10491,11 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.stage1.cost_tl_mst"
    }
@@ -10528,21 +10528,21 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.stage1.fault_tolerance_links",
     "scale": 100,
     "round": 1
    },
-   "raw": 0.9392
+   "raw": 0.9388
   },
   {
    "id": "valencia.growth.shortest_paths.fault_tolerance_residents_pct",
-   "value": 99.95,
+   "value": 99.97,
    "unit": "%",
    "text": "Mean share of connected residents that stay connected when one tube of the stage 1 network fails.",
    "verified": true,
@@ -10568,21 +10568,21 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.stage1.fault_tolerance_residents",
     "scale": 100,
     "round": 2
    },
-   "raw": 0.999464
+   "raw": 0.999694
   },
   {
    "id": "valencia.growth.shortest_paths.length_km",
-   "value": 323.05,
+   "value": 321.84,
    "unit": "km",
    "text": "Length of the stage 1 network (shortest safe paths) on the same tube graph and districts.",
    "verified": true,
@@ -10608,18 +10608,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Tubes whose every road piece lies on network/edges.geojson of stage 1, summed. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Tubes whose every road piece lies on network/edges.geojson of stage 1, summed. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.stage1.length_km"
    }
   },
   {
    "id": "valencia.growth.shortest_paths.trip_mean_m",
-   "value": 4793.7,
+   "value": 4426.8,
    "unit": "m",
    "text": "Mean trip length between districts on the stage 1 network, weighted by the residents of both districts.",
    "verified": true,
@@ -10645,18 +10645,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/meta.json",
     "path": "measures.stage1.trip_mean_m_weighted"
    }
   },
   {
    "id": "valencia.growth.strike_after.crossings.count",
-   "value": 26,
+   "value": 25,
    "unit": "count",
    "text": "Places where the reorganised network passes through a counted zone after the worst case struck.",
    "verified": true,
@@ -10682,11 +10682,11 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "As before the strike, on the network at the end of the run. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "As before the strike, on the network at the end of the run. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "measures.after.crossings"
    }
@@ -10719,18 +10719,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Crossings of kind old_riverbed (kind_of of stage 1). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings of kind old_riverbed (kind_of of stage 1). Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "comparison.old_riverbed_after"
    }
   },
   {
    "id": "valencia.growth.strike_after.crossings_river.count",
-   "value": 16,
+   "value": 15,
    "unit": "count",
    "text": "Places where the reorganised network passes through the river flood zone after the worst case struck.",
    "verified": true,
@@ -10756,18 +10756,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Crossings of kind old_riverbed, river_channel, river_shallow or river_plain. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings of kind old_riverbed, river_channel, river_shallow or river_plain. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "comparison.river_after"
    }
   },
   {
    "id": "valencia.growth.strike_after.length_km",
-   "value": 118.49,
+   "value": 120.36,
    "unit": "km",
    "text": "Length of the network after the worst case struck and the network grew on.",
    "verified": true,
@@ -10793,18 +10793,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Tubes with a mean D over the last tenth of the run of at least 1e-4 of the largest, summed. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Tubes with a mean D over the last tenth of the run of at least 1e-4 of the largest, summed. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "measures.after.length_km"
    }
   },
   {
    "id": "valencia.growth.strike_after.on_grown_pct",
-   "value": 84.4,
+   "value": 85.8,
    "unit": "%",
    "text": "Share of the reorganised network's length that lies on the network grown on safe roads from the start.",
    "verified": true,
@@ -10830,23 +10830,23 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Length of the tubes on network/growth/final.geojson over the length of the reorganised network, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Length of the tubes on network/growth/final.geojson over the length of the reorganised network, times 100. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "measures.after.on_grown_share",
     "scale": 100,
     "round": 1
    },
-   "raw": 0.8439
+   "raw": 0.8581
   },
   {
    "id": "valencia.growth.strike_after.residents_connected_pct",
-   "value": 99.51,
+   "value": 99.55,
    "unit": "%",
-   "text": "Share of Valencia's residents in plan v0e whose district hangs on the reorganised network.",
+   "text": "Share of Valencia's residents in the submitted plan whose district hangs on the reorganised network.",
    "verified": true,
    "call_id": "b0896891eb575025",
    "data_version": "2026-12-02b",
@@ -10870,21 +10870,21 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Residents of districts in the main part of the network after the strike over 860,025, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Residents of districts in the main part of the network after the strike over 860,025, times 100. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "measures.after.residents_connected_share_of_city",
     "scale": 100,
     "round": 2
    },
-   "raw": 0.995116
+   "raw": 0.995499
   },
   {
    "id": "valencia.growth.strike_before.crossings.count",
-   "value": 47,
+   "value": 46,
    "unit": "count",
    "text": "Places where the network passes through a counted zone before the worst case strikes.",
    "verified": true,
@@ -10910,18 +10910,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Connected runs of kept tubes through a zone, split where a kept safe tube or a district joins. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Connected runs of kept tubes through a zone, split where a kept safe tube or a district joins. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "measures.before.crossings"
    }
   },
   {
    "id": "valencia.growth.strike_before.crossings_river.count",
-   "value": 35,
+   "value": 34,
    "unit": "count",
    "text": "Places where the network passes through the river flood zone before the worst case strikes.",
    "verified": true,
@@ -10947,18 +10947,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Crossings of kind old_riverbed, river_channel, river_shallow or river_plain (kind_of of stage 1). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings of kind old_riverbed, river_channel, river_shallow or river_plain (kind_of of stage 1). Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "comparison.river_before"
    }
   },
   {
    "id": "valencia.growth.strike_before.length_km",
-   "value": 130.5,
+   "value": 131.3,
    "unit": "km",
    "text": "Length of the network grown on all of Valencia's roads with the hazard zones open, before the worst case strikes.",
    "verified": true,
@@ -10984,18 +10984,18 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Tubes with a mean D over the last tenth of phase 1 of at least 1e-4 of the largest, summed. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Tubes with a mean D over the last tenth of phase 1 of at least 1e-4 of the largest, summed. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "measures.before.length_km"
    }
   },
   {
    "id": "valencia.growth.strike_before.zone_road_km",
-   "value": 26.08,
+   "value": 26.41,
    "unit": "km",
    "text": "Road inside counted zones that the network uses before the worst case strikes.",
    "verified": true,
@@ -11021,11 +11021,11 @@
      "f890881da240e2da",
      "9924905561477caa",
      "6d3ee25abd3381f0",
-     "a0b06b473997ecca",
-     "9b19979eb334a073",
-     "59b60275c55592e9"
+     "ea8614806adf4c12",
+     "5200f1631c041a38",
+     "84855dc07cd99dcc"
     ],
-    "step": "Sum over the kept tubes of their length inside counted zones. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Sum over the kept tubes of their length inside counted zones. Districts: housing plan file with sha256 10f71753d129.",
     "output": "network/growth/strike/meta.json",
     "path": "measures.before.zone_km"
    }
@@ -12084,7 +12084,7 @@
   },
   {
    "id": "valencia.impact.baseline.heat_residents_in_heat_cells.plan",
-   "value": 314398,
+   "value": 301624,
    "unit": "residents",
    "text": "Residents in heat cells in plan v0f, the impact model's baseline.",
    "verified": true,
@@ -24857,7 +24857,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha_best.heat_residents_in_heat_cells.scenario",
-   "value": 314437,
+   "value": 301663,
    "unit": "residents",
    "text": "Residents in heat cells in the scenario: a new park of 5 ha on the optimizer's best place.",
    "verified": true,
@@ -32904,7 +32904,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.heat_residents_in_heat_cells.delta_pct",
-   "value": -0.07,
+   "value": -0.08,
    "unit": "%",
    "text": "Change of residents in heat cells against plan v0f in percent of the plan's value, in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "verified": true,
@@ -32979,7 +32979,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.heat_residents_in_heat_cells.scenario",
-   "value": 314165,
+   "value": 301391,
    "unit": "residents",
    "text": "Residents in heat cells in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "verified": true,
@@ -35691,7 +35691,7 @@
   },
   {
    "id": "valencia.network.connected_residents.all_share_pct",
-   "value": 99.51,
+   "value": 99.55,
    "unit": "%",
    "text": "Share of all the plan's residents whose district the safe network reaches.",
    "verified": true,
@@ -35724,7 +35724,7 @@
     "scale": 100,
     "round": 2
    },
-   "raw": 0.995116
+   "raw": 0.995499
   },
   {
    "id": "valencia.network.connected_residents.share_pct",
@@ -38350,7 +38350,7 @@
   },
   {
    "id": "valencia.network.districts.count",
-   "value": 128,
+   "value": 127,
    "unit": "count",
    "text": "Number of housing districts of the plan that the network was built for.",
    "verified": true,
@@ -38557,7 +38557,7 @@
   },
   {
    "id": "valencia.network.near_network_residents.share_pct",
-   "value": 98.6,
+   "value": 98.7,
    "unit": "%",
    "text": "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance of an edge of the safe street network (network/edges.geojson), residents spread evenly over their district's cells.",
    "verified": true,
@@ -38590,11 +38590,11 @@
     "scale": 100,
     "round": 1
    },
-   "raw": 0.9862
+   "raw": 0.9869
   },
   {
    "id": "valencia.network.near_trunk_residents.share_pct",
-   "value": 93.0,
+   "value": 93.6,
    "unit": "%",
    "text": "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance of a trunk edge of the safe street network (edges with flow of 0.01 or more).",
    "verified": true,
@@ -38627,7 +38627,7 @@
     "scale": 100,
     "round": 1
    },
-   "raw": 0.9301
+   "raw": 0.9355
   },
   {
    "id": "valencia.network.off_network_districts.today_count",
@@ -38665,7 +38665,7 @@
   },
   {
    "id": "valencia.network.off_network_districts.today_residents",
-   "value": 4198,
+   "value": 3869,
    "unit": "residents",
    "text": "Plan residents of the districts that are not linked to the main street network inside the city boundary today.",
    "verified": true,
@@ -38827,7 +38827,7 @@
   },
   {
    "id": "valencia.network.streets.length_km",
-   "value": 323.0,
+   "value": 321.8,
    "unit": "km",
    "text": "Length of today's streets that the safe network uses.",
    "verified": true,
@@ -38861,7 +38861,7 @@
   },
   {
    "id": "valencia.network.trips.detour_pct",
-   "value": 11.2,
+   "value": 10.2,
    "unit": "%",
    "text": "Extra length of the resident-weighted mean trip on the safe network compared with all of today's roads.",
    "verified": true,
@@ -38894,11 +38894,11 @@
     "scale": 100,
     "round": 1
    },
-   "raw": 0.1121
+   "raw": 0.1021
   },
   {
    "id": "valencia.network.trips.mean_network_m",
-   "value": 4793.7,
+   "value": 4426.8,
    "unit": "m",
    "text": "Resident-weighted mean trip between district anchors on the safe network with its crossings.",
    "verified": true,
@@ -38932,7 +38932,7 @@
   },
   {
    "id": "valencia.network.trips.mean_today_m",
-   "value": 4310.6,
+   "value": 4016.7,
    "unit": "m",
    "text": "Resident-weighted mean trip between district anchors on all of today's roads.",
    "verified": true,
@@ -38966,7 +38966,7 @@
   },
   {
    "id": "valencia.network.trunk.length_km",
-   "value": 123.6,
+   "value": 113.8,
    "unit": "km",
    "text": "Length of the trunk of the safe network, the edges that carry 1 % or more of the resident-weighted trips.",
    "verified": true,

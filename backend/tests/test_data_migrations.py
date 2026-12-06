@@ -322,3 +322,44 @@ def test_d0011_removes_other_cities_numbers_from_valencia(engine):
     assert _counts(engine, sql) == []
     assert _counts(engine, "SELECT count(*) FROM revision_numbers WHERE project_id=:p AND id LIKE 'valencia.%'") == own
     d0011.upgrade(engine)  # nothing left to do
+
+
+def test_v0f_refresh_replaces_stale_numbers_and_keeps_frames_in_tube_order(engine):
+    import hashlib
+    import json
+
+    from sqlalchemy import select
+
+    from twin_api.data_migrations import d0014_refresh_valencia_v0f_systems as refresh
+    from twin_api.db import features, projects, revision_assets, revision_numbers
+    from twin_api.paths import REPO_ROOT
+    from twin_api.storage import default_storage
+
+    with engine.begin() as connection:
+        revision = connection.scalar(select(projects.c.current_revision).where(projects.c.id == "valencia"))
+        scope = dict(project_id="valencia", revision=revision)
+        connection.execute(revision_numbers.insert().values(**scope, id="valencia.shelters.retired.test",
+                                                            entry={"value": -1}))
+
+    refresh.upgrade(engine)
+    city = next(item for item in json.loads((REPO_ROOT / "data/fixtures.json").read_text())["projects"]
+                if item["project"]["id"] == "valencia")
+    expected = {row["id"]: row for row in json.loads((REPO_ROOT / city["numbers"]).read_text())["numbers"]
+                if row["id"].startswith(refresh.PREFIXES)}
+    with engine.connect() as connection:
+        stored = connection.execute(select(revision_numbers.c.id, revision_numbers.c.entry).filter_by(**scope))
+        assert {key: entry for key, entry in stored if key.startswith(refresh.PREFIXES)} == expected
+        for prefix in refresh.PLAYBACK:
+            tubes_key = prefix + "tubes"
+            tubes = json.loads((REPO_ROOT / city["layers"][tubes_key]["path"]).read_text())["features"]
+            ordered = connection.scalars(select(features.c.properties).filter_by(**scope, layer=tubes_key)
+                                         .order_by(features.c.seq))
+            assert list(ordered) == [tube["properties"] for tube in tubes]
+            frames_key = prefix + "frames"
+            path = REPO_ROOT / city["layers"][frames_key]["path"]
+            frame_bytes = path.read_bytes()
+            stored_file = connection.execute(select(revision_assets.c.storage_key, revision_assets.c.sha256)
+                                             .filter_by(**scope, key=frames_key)).one()
+            assert stored_file.sha256 == hashlib.sha256(frame_bytes).hexdigest()
+            assert default_storage().path(stored_file.storage_key).read_bytes() == frame_bytes
+            assert all(len(frame["r"]) == len(tubes) for frame in json.loads(frame_bytes)["frames"])

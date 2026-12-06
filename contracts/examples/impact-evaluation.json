@@ -182,10 +182,10 @@
     {
       "key": "heat.residents_in_heat_cells",
       "today": 261525,
-      "plan": 314398,
-      "scenario": 314165,
+      "plan": 301624,
+      "scenario": 301391,
       "delta": -233,
-      "delta_pct": -0.07,
+      "delta_pct": -0.08,
       "effect": "better",
       "lock_ok": true
     },
@@ -1419,5 +1419,5 @@
     "park_cooling_min_area_ha",
     "school_walk_radius_m"
   ],
-  "elapsed_ms": 6
+  "elapsed_ms": 11
 }
