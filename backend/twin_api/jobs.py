@@ -24,6 +24,7 @@ IMPORT = "project:import"
 HOUSEKEEPING = "project:housekeeping"
 SAVE_CITY = "project:save-city"
 PLANNER = "project:planner"
+PROPOSAL_FLIGHT = "project:proposal-flight"
 
 
 @cache
@@ -79,6 +80,12 @@ def planner(context: JobContext, project_id: str, job_id: str) -> None:
     run(_engine(), project_id, job_id, context.job.id)
 
 
+def proposal_flight(project_id: str, job_id: str) -> None:
+    from .planner.flight_jobs import run_story
+
+    run_story(_engine(), project_id, job_id)
+
+
 def _defer_on_connection(connection: Connection, task_name: str, **kwargs: str) -> int:
     """Enqueue a Procrastinate task inside the caller's open SQLAlchemy transaction."""
     queue = App(connector=SyncPsycopgConnector())
@@ -99,6 +106,10 @@ def defer_planner(connection: Connection, project_id: str, job_id: str) -> int:
     return _defer_on_connection(connection, PLANNER, project_id=project_id, job_id=job_id)
 
 
+def defer_proposal_flight(connection: Connection, project_id: str, job_id: str) -> int:
+    return _defer_on_connection(connection, PROPOSAL_FLIGHT, project_id=project_id, job_id=job_id)
+
+
 def make_app() -> App:
     url = require_database_url().set(drivername="postgresql")
     app = App(connector=PsycopgConnector(conninfo=url.render_as_string(hide_password=False)))
@@ -107,6 +118,7 @@ def make_app() -> App:
     app.task(name=IMPORT, queue=QUEUE)(import_city)
     app.task(name=SAVE_CITY, queue=QUEUE, pass_context=True)(save_city)
     app.task(name=PLANNER, queue=QUEUE, pass_context=True)(planner)
+    app.task(name=PROPOSAL_FLIGHT, queue=QUEUE)(proposal_flight)
     app.periodic(cron="*/5 * * * *")(
         app.task(name=HOUSEKEEPING, queue=QUEUE, queueing_lock="housekeeping")(housekeeping)
     )

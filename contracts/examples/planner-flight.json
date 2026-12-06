@@ -1,0 +1,23 @@
+{
+  "revision": 1,
+  "baseline_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "proposal_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "stops": [
+    {
+      "id": "move-0",
+      "kind": "relocation",
+      "origin": [-0.38, 39.47],
+      "destination": [-0.39, 39.5],
+      "hazard": "river",
+      "bbox": null,
+      "geometry": null,
+      "radius_m": 30,
+      "marks": 2
+    }
+  ],
+  "moves": [],
+  "story_status": "default",
+  "story": "default",
+  "emphasis": "change",
+  "outcome": null
+}

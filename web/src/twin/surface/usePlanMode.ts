@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { ApiError } from "@/app/api/client";
 import {
@@ -14,10 +14,12 @@ import {
 } from "@/app/api/planner";
 import { useQueryClient } from "@tanstack/react-query";
 import { twin, useTwin } from "../core/store";
+import { useProposalFlight } from "../tour/proposal";
+import { tourOf } from "../tour/tours";
 
 export type PlanAlgo = "default" | "smart";
 
-function pickBest(list: ProposalSummary[]): ProposalSummary | null {
+export function pickBest(list: ProposalSummary[]): ProposalSummary | null {
   if (!list.length) return null;
   return [...list].sort((a, b) => {
     const scA = a.scorecard?.overall_score ?? -1;
@@ -29,6 +31,12 @@ function pickBest(list: ProposalSummary[]): ProposalSummary | null {
 
 export function usePlanMode(project: string, recording: boolean) {
   const client = useQueryClient();
+  const flying = useProposalFlight(project);
+  const authored = tourOf(project);
+  const authoredRunning = useSyncExternalStore(authored?.subscribe ?? (() => () => {}), () => {
+    const state = authored?.get();
+    return !!state && state.index >= 0 && !state.holding;
+  });
   const twinProposal = useTwin((s) => s.proposal);
   const proposalsQuery = useProposals(project, !recording);
   const latestRunQuery = useLatestPlannerRun(project, !recording);
@@ -60,27 +68,29 @@ export function usePlanMode(project: string, recording: boolean) {
 
   // When a triggered planner run completes, auto-select its top proposal and reveal it in Plan mode.
   useEffect(() => {
-    if (!latestRun || latestRun.status !== "completed") return;
+    if (flying || authoredRunning || !latestRun || latestRun.status !== "completed") return;
     if (autoAppliedRun.current === latestRun.id) return;
     if (latestRun.raw?.background && startedFromSwitch.current !== latestRun.id) return;
     if (startedFromSwitch.current !== latestRun.id && !popoverOpen) return;
     autoAppliedRun.current = latestRun.id;
 
     const matching = proposals.filter((p) => latestRun.proposals.includes(p.ref));
-    const winner = pickBest(matching) ?? (latestRun.proposals[0] ? { ref: latestRun.proposals[0] } as ProposalSummary : null);
+    const topRef = latestRun.proposals[0];
+    const winner = latestRun.mode === "smart" && topRef ? { ref: topRef }
+      : pickBest(matching) ?? (topRef ? { ref: topRef } : null);
     if (winner) {
       twin.setProposal(winner.ref);
       twin.set({ mode: "plan" });
       selectProposal.mutate(winner.ref);
       setRequestedAlgo(latestRun.mode === "smart" ? "smart" : "default");
     }
-  }, [latestRun, popoverOpen, proposals, selectProposal]);
+  }, [flying, authoredRunning, latestRun, popoverOpen, proposals, selectProposal]);
 
   const triggerRun = (mode: "quick" | "smart") => {
     setMinimized(false);
     setPopoverOpen(true);
     setRequestedAlgo(mode === "smart" ? "smart" : "default");
-    plannerApi
+    return plannerApi
       .startRun(project, mode)
       .then((run) => {
         startedFromSwitch.current = run.id;
@@ -88,6 +98,7 @@ export function usePlanMode(project: string, recording: boolean) {
         if (run.status === "completed") {
           void client.invalidateQueries({ queryKey: plannerKeys.proposals(project) });
         }
+        return true;
       })
       .catch((error) => {
         setPopoverOpen(false);
@@ -99,6 +110,7 @@ export function usePlanMode(project: string, recording: boolean) {
             description: error instanceof ApiError ? error.message : String(error),
           });
         }
+        return false;
       });
   };
 
@@ -118,8 +130,7 @@ export function usePlanMode(project: string, recording: boolean) {
         setPopoverOpen(true);
         return;
       }
-      triggerRun("smart");
-      return;
+      return triggerRun("smart");
     }
 
     const bestDefault = pickBest(defaultProposals);
@@ -133,7 +144,7 @@ export function usePlanMode(project: string, recording: boolean) {
       setPopoverOpen(true);
       return;
     }
-    triggerRun("quick");
+    return triggerRun("quick");
   };
 
   const chooseProposal = (ref: string) => {

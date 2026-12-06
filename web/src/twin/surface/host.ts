@@ -13,6 +13,7 @@ import { timeOptions } from "../viewPreferences";
 import type { LoggedCall, SurfaceFlight, SurfaceHost, SurfaceOption } from "./index.js";
 import { keys, showSwitches, switchKeys } from "./keys";
 import { legendBlocks } from "./legends";
+import { closeProposalFlight, currentProposalFlight, subscribeProposalFlight } from "../tour/proposal";
 import { changeMode, compareChanges, currentChanges, resumeChanges, subscribeToChanges } from "../tour/saveCity";
 
 /** The flight as the deck.gl twin publishes it under shared.tour. */
@@ -56,6 +57,9 @@ export interface HostInput {
   openTool(id: string): void;
   plannerOn(): boolean;
   closePlanner(): void;
+  startCityFlight(): boolean;
+  staticFlight(): boolean;
+  proposalFlight(): { available: boolean; start(): void; cancel(): boolean; chooseStory(story: "default" | "smart"): void };
   planAlgo(): "default" | "smart";
   planBusy(): boolean;
   setPlanAlgo(algo: "default" | "smart"): void;
@@ -130,11 +134,20 @@ export function twinHost(input: HostInput): SurfaceHost {
     state() {
       const s = twin.get();
       const changes = currentChanges(input.props().project);
-      const t = changes?.tour.api ?? tour();
+      const proposal = currentProposalFlight(input.props().project);
+      const t = proposal?.tour.api ?? changes?.tour.api ?? tour();
       let flight: SurfaceFlight | null = null;
       if (t && t.scenes && t.scenes.length) {
         const f = t.state();
-        flight = { running: f.phase === "run" && !(changes && f.holding), paused: f.phase === "paused", generated: !!changes, index: f.index, scene_t: f.scene_t ?? 0, total_t: (f.total_t ?? 0) / (t.rate || 1), total_s: (t.total_s ?? 0) / (t.rate || 1), scenes: t.scenes };
+        const rate = t.rate || 1;
+        flight = {
+          proposal: !!proposal, holding: f.holding, running: !!proposal || (f.phase === "run" && !(changes && f.holding)),
+          paused: f.phase === "paused", generated: !!changes, index: f.index, scene_t: f.scene_t ?? 0,
+          total_t: (f.total_t ?? 0) / rate, total_s: (t.total_s ?? 0) / rate, scenes: t.scenes,
+        };
+      }
+      if (!flight && input.proposalFlight().available) {
+        flight = { running: false, index: -1, scene_t: 0, total_t: 0, total_s: 180, scenes: [] };
       }
       return {
         mode: changes ? changeMode(changes) : s.mode,
@@ -190,21 +203,57 @@ export function twinHost(input: HostInput): SurfaceHost {
       const time = timeOptions.find((t) => t.value === id);
       if (time) p.changeView({ ...p.view, time: time.value });
     },
+    startCityFlight: () => input.startCityFlight(),
+    flightChoices: () => input.proposalFlight().available
+      ? (input.staticFlight() ? ["default", "smart", "static"] : ["default", "smart"])
+      : (input.staticFlight() ? ["static"] : []),
+    chooseFlight(choice) {
+      if (choice === "static") input.startCityFlight();
+      else input.proposalFlight().chooseStory(choice);
+    },
     toggleFlight() {
       const project = input.props().project;
-      if (currentChanges(project)) resumeChanges(project);
+      const active = currentProposalFlight(project);
+      if (active) active.tour.toggle();
+      else if (currentChanges(project)) resumeChanges(project);
+      else if (tour() && input.props().project === "valencia") {
+        const state = tour()?.state();
+        if (state && state.index >= 0 && !state.holding) tour()?.toggle();
+        else input.startCityFlight();
+      }
+      else if (tour()?.state().phase === "run" && !tour()?.state().holding) tour()?.toggle();
+      else if (input.proposalFlight().available) input.proposalFlight().start();
       else tour()?.toggle();
     },
     goToScene(index) {
       const project = input.props().project;
-      if (currentChanges(project)) resumeChanges(project, index);
+      const active = currentProposalFlight(project);
+      if (active) active.tour.go(index);
+      else if (currentChanges(project)) resumeChanges(project, index);
       else tour()?.go(index);
+    },
+    closeFlight: () => { closeProposalFlight(input.props().project); },
+    flightEvidence() {
+      const active = currentProposalFlight(input.props().project);
+      const outcome = active?.flight.outcome;
+      if (!outcome || !active) return;
+      active.tour.pause();
+      twin.select({
+        title: "Modeled exposure", kicker: "Flight evidence",
+        rows: [
+          { label: "Today", value: outcome.today, unit: "residents" },
+          { label: active.label, value: outcome.plan, unit: "residents" },
+          ...outcome.receipt_ids.map((id) => ({ label: "Input receipt", value: id, receipt: id })),
+        ],
+        note: outcome.limitation ?? undefined,
+      });
     },
     select: () => twin.select(null),
     onChange(fn) {
       const offTwin = twin.subscribe(fn);
       const offChanges = subscribeToChanges(fn);
-      return () => { offTwin(); offChanges(); };
+      const offProposal = subscribeProposalFlight(fn);
+      return () => { offTwin(); offChanges(); offProposal(); };
     },
 
     numbers: { get: (id) => numbers().get(id) },

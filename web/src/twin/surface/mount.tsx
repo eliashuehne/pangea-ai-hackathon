@@ -26,6 +26,9 @@ import { ProposalPanel } from "./ProposalPanel";
 import { SmartPlannerPopover } from "./SmartPlannerPopover";
 import { connect, ui } from "./ui";
 import { usePlanMode } from "./usePlanMode";
+import { closeProposalFlight, currentProposalFlight } from "../tour/proposal";
+import { tourOf } from "../tour/tours";
+import { useSelectedProposalFlight } from "./useProposalFlight";
 import { useSaveCity } from "./useSaveCity";
 import "./surface.css";
 
@@ -55,15 +58,19 @@ export default function SurfaceMount(props: SurfaceMountProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [proposalsOpen, setProposalsOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const restoreCityPlan = useRef<(() => void) | null>(null);
   const saveCity = useSaveCity(props, plannerOn);
   const recording = ["shot", "scene", "tour", "autoplay", "film"].some((k) =>
     new URLSearchParams(window.location.search).has(k),
   );
   const planMode = usePlanMode(props.project, recording);
 
+  const authored = tourOf(props.project);
+  const proposalFlight = useSelectedProposalFlight(props, meta, planMode, !recording && !plannerOn);
+
   // What the host reads. It always sees the latest render, so it never holds stale state.
-  const latest = useRef({ props, ortho, meta, plannerOn, navigate, saveCity, planMode });
-  latest.current = { props, ortho, meta, plannerOn, navigate, saveCity, planMode };
+  const latest = useRef({ props, ortho, meta, plannerOn, navigate, saveCity, planMode, proposalFlight, authored });
+  latest.current = { props, ortho, meta, plannerOn, navigate, saveCity, planMode, proposalFlight, authored };
 
   // Mount once per project.
   useEffect(() => {
@@ -84,6 +91,30 @@ export default function SurfaceMount(props: SurfaceMountProps) {
         { id: "data", label: "Data overview" },
         { id: "project", label: "Project details" },
       ],
+      staticFlight: () => props.project === "valencia" && !!latest.current.authored && !recording,
+      startCityFlight() {
+        const { authored, planMode, proposalFlight, saveCity } = latest.current;
+        if (!authored) return false;
+        proposalFlight.cancel();
+        closeProposalFlight(props.project);
+        if (saveCity.active) saveCity.close();
+        restoreCityPlan.current?.();
+        const archived = planMode.proposals.find((proposal) => proposal.kind === "v0e");
+        if (props.project === "valencia" && archived) {
+          const selected = twin.get().proposal;
+          twin.setProposal(archived.ref);
+          const off = authored.subscribe(() => {
+            if (authored.get().holding && authored.get().index === authored.scenes.length - 1) restoreCityPlan.current?.();
+          });
+          restoreCityPlan.current = () => {
+            restoreCityPlan.current = null;
+            off();
+            if (twin.get().proposal === archived.ref) twin.setProposal(selected);
+          };
+        }
+        authored.start(0, { own: true });
+        return true;
+      },
       openTool(id) {
         if (id === "proposals") setProposalsOpen(true);
         else if (id === "chat") setChatOpen(true);
@@ -96,7 +127,12 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       closePlanner: () => setPlanner({ on: false }),
       planAlgo: () => latest.current.planMode.algo,
       planBusy: () => latest.current.planMode.busy,
-      setPlanAlgo: (algo) => latest.current.planMode.setAlgo(algo),
+      setPlanAlgo: (algo) => {
+        latest.current.proposalFlight.cancel();
+        closeProposalFlight(props.project);
+        latest.current.planMode.setAlgo(algo);
+      },
+      proposalFlight: () => latest.current.proposalFlight,
     });
     const s = createSurface(node, host);
     surface.current = s;
@@ -147,6 +183,12 @@ export default function SurfaceMount(props: SurfaceMountProps) {
         "escape",
         () => {
           if (latest.current.plannerOn) return setPlanner({ on: false });
+          if (currentProposalFlight(props.project)) {
+            closeProposalFlight(props.project);
+            return;
+          }
+          latest.current.proposalFlight.cancel();
+          restoreCityPlan.current?.();
           s.closeTransient();
           twin.select(null);
         },
@@ -160,6 +202,7 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       window.removeEventListener("twin:tour", onTour);
       cancelAnimationFrame(frame);
       offSelection();
+      restoreCityPlan.current?.();
       connect(null);
       s.destroy();
       surface.current = null;
@@ -180,7 +223,11 @@ export default function SurfaceMount(props: SurfaceMountProps) {
         run={planMode.latestRun}
         proposals={planMode.proposals}
         activeRef={planMode.activeRef}
-        onSelectProposal={planMode.chooseProposal}
+        onSelectProposal={(ref) => {
+          proposalFlight.cancel();
+          closeProposalFlight(props.project);
+          planMode.chooseProposal(ref);
+        }}
         onMinimize={planMode.setMinimized}
         onClose={() => planMode.setPopoverOpen(false)}
         onRetry={planMode.retry}

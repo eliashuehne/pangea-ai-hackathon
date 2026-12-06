@@ -13,6 +13,8 @@ import { ui } from "../../surface/ui";
 import { resolveCaption, type CaptionPart } from "../../tour/captions";
 import type { TourEngine } from "../../tour/engine";
 import { Tour } from "../../tour/Tour";
+import { useProposalFlight } from "../../tour/proposal";
+import { ChangeGeometry } from "../save-city";
 import { tourOf, useTourState } from "../../tour/tours";
 import { useCityChanges } from "../../tour/saveCity";
 import type { LayerContext, LayerDef } from "../types";
@@ -66,10 +68,50 @@ function GeneratedSentence({ tour }: { tour: TourEngine }) {
   return null;
 }
 
-function Scene({ project, numbers }: LayerContext) {
+function ProposalSentence({ playback }: { playback: NonNullable<ReturnType<typeof useProposalFlight>> }) {
+  const { tour, label, flight } = playback;
+  const { caption: shown } = useTourState(tour);
+  const mode = useTwin((state) => state.mode);
+  useEffect(() => {
+    if (!shown) return ui.caption("");
+    const scene = tour.scenes[shown.scene];
+    const part = shown.step == null ? scene : scene.steps[shown.step];
+    const text = esc(part.caption ?? scene.caption ?? "");
+    const outcome = scene.id === "outcome" ? flight.outcome : null;
+    const limitation = part.sub ? `<small>${esc(part.sub)}</small>` : "";
+    const evidence = outcome ? ' <button type="button" class="o2-num" data-proposal-evidence>Evidence</button>' : "";
+    ui.caption(`<b>${esc(mode === "today" ? "Today" : label)}</b> · ${text}${evidence}${limitation}`);
+  }, [shown, tour, label, mode, flight]);
+  useEffect(() => () => ui.caption(""), []);
+  return null;
+}
+
+function ProposalGeometry({ playback, project, meta, time }: Pick<LayerContext, "project" | "meta" | "time"> & {
+  playback: NonNullable<ReturnType<typeof useProposalFlight>>;
+}) {
+  const state = useTourState(playback.tour);
+  const mode = useTwin((s) => s.mode);
+  const stop = state.scene === "context" ? playback.flight.stops[1]
+    : state.scene === "reveal" || state.scene === "follow" ? playback.flight.stops[0] : undefined;
+  if (mode !== "plan" || !stop?.bbox || !stop.geometry || stop.kind === "freed_land") return null;
+  return <ChangeGeometry key={stop.id} project={project} meta={meta} time={time} focused scene={{
+    id: stop.id, title: stop.kind, caption: "", bbox: stop.bbox, mode: "plan", receipt_ids: [],
+    features: { type: "FeatureCollection", features: [{ type: "Feature", geometry: stop.geometry, properties: {} }] },
+  }} />;
+}
+
+function Scene({ project, numbers, meta, time }: LayerContext) {
   const changes = useCityChanges(project);
+  const playback = useProposalFlight(project);
   const q = query();
   if (q.get("follow") === "1") return null;
+  if (playback) return (
+    <>
+      <Tour key={playback.flight.proposal_commit} tour={playback.tour} fromUrl={false} />
+      {q.get("caption") !== "0" ? <ProposalSentence playback={playback} /> : null}
+      <ProposalGeometry playback={playback} project={project} meta={meta} time={time} />
+    </>
+  );
   const tour = changes?.tour ?? tourOf(project);
   if (!tour) return null;
   return (

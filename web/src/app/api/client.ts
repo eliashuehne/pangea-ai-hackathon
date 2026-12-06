@@ -1,4 +1,5 @@
 import type { FeatureCollection } from "@/twin/api";
+import type { ProposalFlight } from "./proposalFlight";
 import type { SaveCityReadiness, SaveCityRun } from "./saveCity";
 import type { Utopia, UtopiaPending } from "./utopia";
 import type {
@@ -70,6 +71,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 const enc = encodeURIComponent;
 
 export const api = {
+  getProposalFlight: (project: string, revision: number, proposal: string | null, signal?: AbortSignal, story: "default" | "read-smart" | "generate-smart" = "default") => {
+    const params = new URLSearchParams({ revision: String(revision) });
+    if (proposal) params.set("proposal", proposal);
+    if (story === "read-smart") params.set("smart", "true");
+    return request<ProposalFlight>(`/projects/${enc(project)}/planner/flight?${params}`, { signal, method: story === "generate-smart" ? "POST" : "GET" });
+  },
   listProjects: () => request<ProjectList>("/projects"),
   getProject: (id: string) => request<ProjectDetail>(`/projects/${enc(id)}`),
   createProject: (body: ProjectCreate) =>

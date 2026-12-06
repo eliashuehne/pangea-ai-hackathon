@@ -234,6 +234,16 @@ def run(engine: Engine, project_id: str, job_id: str, queue_id: int) -> None:
             )
         raise
 
+    if mode == "smart" and proposals:
+        from .flight import build_flight
+        from .flight_jobs import enqueue_story
+
+        try:
+            flight = build_flight(engine, project_id, proposals[0], revision, direct=False)
+            enqueue_story(engine, project_id, flight)
+        except Exception:
+            log.exception("Could not queue Smart flight for %s", project_id)
+
 
 def run_auto_quick_after_import(engine: Engine, project_id: str, revision: int) -> str | None:
     """Run deterministic quick planner automatically after a city import publishes a revision."""

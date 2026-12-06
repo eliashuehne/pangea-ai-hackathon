@@ -44,16 +44,17 @@ function barHTML(S, st) {
       <button id="mode-plan" data-mode="plan" aria-pressed="${st.mode === 'plan'}" aria-label="Show the plan" title="Plan${hasKey(S, 'p') ? ' (P)' : ''}">Plan</button>
     </div>${algos}
     ${grounds || times ? `<span class="o2-sep"></span>${grounds}${times}` : ''}
-    ${st.flight ? `<button class="o2-chip primary" id="o2-flight" data-act="flight" title="${st.flight.generated ? 'Play changes' : 'Start the flight'}${hasKey(S, 'space') ? ' (Space)' : ''}">${ICON.play}<span>${st.flight.generated ? (st.flight.paused ? 'Resume' : 'Play changes') : 'Flight'}</span></button>` : ''}
+    ${st.flight ? `<button class="o2-chip primary" id="o2-flight" data-act="flight" aria-expanded="${S.view.menu === 'flight'}" title="${st.flight.generated ? 'Play changes' : 'Choose a flight'}${hasKey(S, 'space') ? ' (Space)' : ''}">${ICON.play}<span>${st.flight.generated ? (st.flight.paused ? 'Resume' : 'Play changes') : 'Flight'}</span></button>` : ''}
     <button class="o2-chip icon" id="o2-chat" data-tool="chat" style="--c:var(--o2-ink-3)" aria-label="Ask about this city" title="Ask about this city">${ICON.chat}</button>
-    <button class="o2-chip icon${S.view.menu ? ' on' : ''}" id="o2-more" data-act="menu" style="--c:var(--o2-ink-3)" aria-expanded="${S.view.menu}" aria-label="Layers and data" title="Layers and data">${ICON.more}${layersOn ? `<span class="o2-count">${layersOn}</span>` : ''}</button>`;
+    <button class="o2-chip icon${S.view.menu === true ? ' on' : ''}" id="o2-more" data-act="menu" style="--c:var(--o2-ink-3)" aria-expanded="${S.view.menu === true}" aria-label="Layers and data" title="Layers and data">${ICON.more}${layersOn ? `<span class="o2-count">${layersOn}</span>` : ''}</button>`;
 }
 
-const playerHTML = (S, st) => `<button class="o2-round" id="o2-flight" data-act="flight" aria-label="Pause the flight" title="Pause${hasKey(S, 'space') ? ' (Space)' : ''}">${ICON.pause}</button>
-  <span class="o2-scenes">${st.flight.scenes.map((s, i) => st.flight.generated
+const playerHTML = (S, st) => `<button class="o2-round" id="o2-flight" data-act="flight" aria-label="${st.flight.paused || st.flight.holding ? 'Play the flight' : 'Pause the flight'}" title="${st.flight.paused || st.flight.holding ? 'Play' : 'Pause'}${hasKey(S, 'space') ? ' (Space)' : ''}">${st.flight.paused || st.flight.holding ? ICON.play : ICON.pause}</button>
+  <span class="o2-scenes">${st.flight.scenes.map((s, i) => st.flight.generated || st.flight.proposal
     ? `<button type="button" data-scene="${i}" style="flex:${s.duration_s}" aria-label="${esc(s.title || '')}" title="${esc(s.title || '')}"><b></b></button>`
     : `<i data-scene="${i}" style="flex:${s.duration_s}" title="${esc(s.title || '')}"><b></b></i>`).join('')}</span>
-  <span class="o2-time"></span>`;
+  <span class="o2-time"></span>
+  ${st.flight.proposal ? `<button class="o2-round" type="button" data-act="exit-flight" aria-label="Exit flight" title="Exit flight">${ICON.close}</button>` : ''}`;
 
 function menuHTML(S, st) {
   const controls = S.host.controls();
@@ -102,7 +103,7 @@ export function fit(S) {
     if (!S.flying && !fits()) bar.classList.add('is-wrapped');
   }
 
-  const anchor = bar.querySelector('#o2-more');
+  const anchor = bar.querySelector(S.view.menu === 'flight' ? '#o2-flight' : '#o2-more');
   if (!S.el.menu.hidden && anchor) {
     const right = anchor.getBoundingClientRect().right;
     const top = bar.getBoundingClientRect().top;
@@ -118,7 +119,10 @@ export function render(S) {
   el.bar.classList.toggle('is-player', S.flying);
   S.write(el.bar, S.flying ? playerHTML(S, st) : barHTML(S, st));
   el.menu.hidden = !S.view.menu || S.flying;
-  if (!el.menu.hidden) S.write(el.menu, menuHTML(S, st));
+  if (!el.menu.hidden) S.write(el.menu, S.view.menu === 'flight'
+    ? (S.host.flightChoices?.() ?? []).map((id) =>
+        cityAction({ default: 'Default', smart: 'Smart', static: 'Static' }[id], 'choose-flight', `data-flight-choice="${id}"`)).join('')
+    : menuHTML(S, st));
   fit(S);
 
   // loading, failures and other notices of the host
@@ -181,8 +185,20 @@ export function click(S, e) {
   if (!a) return false;
   const act = a.dataset.act;
   if (act === 'all') host.setAll();
-  else if (act === 'flight') host.toggleFlight && host.toggleFlight();
-  else if (act === 'menu') (S.view.menu = !S.view.menu), render(S);
+  else if (act === 'exit-flight') host.closeFlight?.();
+  else if (act === 'flight') {
+    const flight = host.state().flight;
+    if (!S.flying && !flight?.generated && !(flight?.paused && flight.index >= 0) && host.flightChoices?.().length) {
+      S.view.menu = S.view.menu === 'flight' ? false : 'flight';
+      render(S);
+    } else host.toggleFlight?.();
+  }
+  else if (act === 'choose-flight') {
+    S.view.menu = false;
+    render(S);
+    host.chooseFlight?.(a.dataset.flightChoice);
+  }
+  else if (act === 'menu') (S.view.menu = S.view.menu !== true), render(S);
   else if (act === 'what-changed') (S.view.changes = !S.view.changes), render(S);
   else if (['save-city', 'play-changes', 'open-change', 'close-changes', 'play-utopia'].includes(act)) {
     const city = host.saveCity?.();

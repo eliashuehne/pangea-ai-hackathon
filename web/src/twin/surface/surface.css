@@ -187,6 +187,7 @@ a.o2-menu-row { text-decoration: none; }
   text-align: center;
   text-wrap: balance;
 }
+.o2-caption button { pointer-events: auto; }
 .o2-caption b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .o2-caption small { display: block; margin-top: 5px; font: var(--o2-t-small); letter-spacing: 0; color: var(--o2-ink-2); font-variant-numeric: tabular-nums; }
 .o2-caption .badge { display: inline-block; padding: 1px 8px; border: 0; border-radius: 999px; font: 500 11.5px/1.5 var(--o2-font); color: var(--o2-warn); background: var(--o2-warn-soft); }
