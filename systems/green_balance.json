@@ -257,5 +257,23 @@
   "The biomass map is from 2010 at 300 m, so parks smaller than a few hectares mix with streets around them; urban park densities are low.",
   "Freed cells keep today's biomass where it is higher than the park density (orchards, wetland, woods).",
   "Edge cells use the find_place preview boundary to estimate their inside share."
- ]
+ ],
+ "register": {
+  "today_area_km2": 62.83,
+  "today_share_pct": 45.0,
+  "plan_area_km2": 80.69,
+  "plan_share_pct": 57.8,
+  "plan_gain_km2": 17.86,
+  "plan_gain_pct": 28.4,
+  "freed_area_km2": 38.22,
+  "freed_converted_km2": 17.86,
+  "biomass_plan_mg_c": 33000,
+  "biomass_gain_mg_c": 3772,
+  "biomass_gain_pct": 12.9,
+  "parks_density_mg_c_per_ha": 1.851,
+  "parks_area_ha": 67.6,
+  "parks_count": 7,
+  "green_lost_m2": 0,
+  "soil_carbon_available_flag": 0
+ }
 }

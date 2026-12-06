@@ -198,7 +198,6 @@ def main() -> int:
             "Edge cells use the find_place preview boundary to estimate their inside share.",
         ],
     }
-    write_json(OUT, result)
     write_json(OUT_PARKS, {"type": "FeatureCollection", "name": "valencia_reference_parks", "features": park_feats})
     todo = [f for f in park_feats if not f["properties"]["receipt"]]
     if "--requests" in sys.argv:
@@ -207,37 +206,73 @@ def main() -> int:
                                "sites": [{"id": f["id"], "geometry": f["geometry"], "properties": {"kind": "park_reference"}} for f in todo]}] if todo else [])
 
     t, p, fl, pk = result["today"], result["plan"], result["freed_land"], result["parks"]
-    E = lambda eid, val, unit, text, src: {"id": eid, "value": val, "unit": unit, "text": text, "source": src, "data_version": cfg["data_version"]}  # noqa: E731
-    step = lambda s, inputs=None: {"script": SCRIPT, "inputs": inputs or [city_id, "plan/freed_land.geojson", cfg["inputs"]["grid_land_energy"]["call_id"]], "step": s}  # noqa: E731
-    park_src = ({"script": SCRIPT, "inputs": sorted({x["receipt"] for x in park_rows if x["receipt"]}), "step": "sum of biomass over the park polygons / their area"}
-                if pk["receipts"] == len(park_rows) and park_rows else
-                step("sum of the biomass band over the park cells / their area", [cfg["inputs"]["grid_land_energy"]["call_id"]]))
+    reg = {
+        "today_area_km2": round(t["green_m2"] / 1e6, 2),
+        "today_share_pct": round(100 * t["green_share"], 1),
+        "plan_area_km2": round(p["green_m2"] / 1e6, 2),
+        "plan_share_pct": round(100 * p["green_share"], 1),
+        "plan_gain_km2": round(p["green_gain_m2"] / 1e6, 2),
+        "plan_gain_pct": p["green_gain_pct"],
+        "freed_area_km2": round(fl["area_m2"] / 1e6, 2),
+        "freed_converted_km2": round(fl["converted_m2"] / 1e6, 2),
+        "biomass_plan_mg_c": round(p["biomass_mg_c"]),
+        "biomass_gain_mg_c": round(p["biomass_gain_mg_c"]),
+        "biomass_gain_pct": p["biomass_gain_pct"],
+        "parks_density_mg_c_per_ha": pk["density_mg_c_per_ha"],
+        "parks_area_ha": round(pk["area_m2"] / 1e4, 1),
+        "parks_count": len(pk["parks"]),
+        "green_lost_m2": 0,
+        "soil_carbon_available_flag": 0,
+    }
+    result["register"] = reg
+    write_json(OUT, result)
+    grid_in = [cfg["inputs"]["grid_land_energy"]["path"], cfg["inputs"]["grid_people_hazards"]["path"], cfg["inputs"]["plan_freed_land"]]
+    grid_ids = [cfg["inputs"]["grid_land_energy"]["call_id"], cfg["inputs"]["grid_people_hazards"]["call_id"], cfg["inputs"]["boundary"]["call_id"]]
+    park_ids = sorted({x["receipt"] for x in park_rows if x["receipt"]})
+
+    def E(eid, val, unit, text, src):
+        return {"id": f"valencia.green.{eid}", "value": val, "unit": unit, "text": text, "source": src, "data_version": cfg["data_version"]}
+
+    def S(key, step, inputs, call_ids):
+        return {"kind": "script", "script": SCRIPT, "command": "python3 -I scripts/green_balance.py", "inputs": inputs,
+                "call_ids": call_ids, "step": step, "output": "systems/green_balance.json", "path": f"register.{key}"}
+
     nums = [
-        E("green.share_today", t["green_share"], "share of the city area",
-          f"Today {100 * t['green_share']:.0f} % of Valencia is green (trees, shrubs, grass, crops, wetland): {t['green_m2'] / 1e6:.1f} km2 of {t['city_area_m2'] / 1e6:.1f} km2.",
-          {"script": SCRIPT, "inputs": [city_id], "step": "sum of the land_cover shares of the green classes x area_m2"}),
-        E("green.area_plan_km2", round(p["green_m2"] / 1e6, 2), "km2",
-          f"After the plan {p['green_m2'] / 1e6:.1f} km2 of Valencia is green, {p['green_gain_m2'] / 1e6:.1f} km2 more than today (+{p['green_gain_pct']:.0f} %).",
-          step("today's green area + built-up and bare share of every freed cell x its area inside the city")),
-        E("green.freed_converted_km2", round(fl["converted_m2"] / 1e6, 2), "km2",
-          f"{fl['converted_m2'] / 1e6:.1f} km2 of built-up and bare land in the freed zones turns into parks, shorelines and orchards.",
-          step("sum over freed cells of (1 - green share - water share) x cell area inside the city")),
-        E("green.biomass_today_mg_c", round(t["biomass_mg_c"]), "Mg C",
+        E("today.share_pct", reg["today_share_pct"], "% of the city area",
+          f"Today {reg['today_share_pct']:.0f} % of Valencia is green (trees, shrubs, grass, crops, wetland): {reg['today_area_km2']} km2.",
+          S("today_share_pct", "sum of the green classes' land_cover shares of the city", ["data/calllog.jsonl"], [city_id])),
+        E("today.area_km2", reg["today_area_km2"], "km2",
+          f"Green land today: {reg['today_area_km2']} km2.",
+          S("today_area_km2", "green share x area_m2 of the city", ["data/calllog.jsonl"], [city_id])),
+        E("plan.area_km2", reg["plan_area_km2"], "km2",
+          f"After the plan {reg['plan_area_km2']} km2 of Valencia is green, {reg['plan_gain_km2']} km2 more than today (+{reg['plan_gain_pct']:.0f} %).",
+          S("plan_area_km2", "today's green area + built-up and bare share of every freed cell x its area inside the city", grid_in, [city_id] + grid_ids)),
+        E("plan.share_pct", reg["plan_share_pct"], "% of the city area",
+          f"After the plan {reg['plan_share_pct']:.0f} % of the city is green.",
+          S("plan_share_pct", "green area after the plan / city area x 100", grid_in, [city_id] + grid_ids)),
+        E("freed_land.converted_km2", reg["freed_converted_km2"], "km2",
+          f"{reg['freed_converted_km2']} km2 of built-up and bare land in the freed zones turns into parks, shorelines and orchards.",
+          S("freed_converted_km2", "sum over freed cells of (1 - green share - water share) x cell area inside the city", grid_in, grid_ids)),
+        E("biomass.today_mg_c", round(t["biomass_mg_c"]), "Mg C",
           f"Valencia holds {t['biomass_mg_c']:,.0f} tonnes of carbon in living plants above ground today (2010 biomass map).",
-          {"call_id": city_id, "path": "payload.sites[0].values.biomass.mean (total_units.biomass = Mg C)"}),
-        E("green.park_density_mg_c_per_ha", pk["density_mg_c_per_ha"], "Mg C per ha",
-          f"Valencia's established parks hold {pk['density_mg_c_per_ha']:.2f} tonnes of carbon per hectare in the same layer; the freed land is planted to at least that.",
-          park_src),
-        E("green.biomass_plan_mg_c", round(p["biomass_mg_c"]), "Mg C",
-          f"After the plan the city holds {p['biomass_mg_c']:,.0f} tonnes of above-ground carbon, {p['biomass_gain_mg_c']:,.0f} tonnes more than today (+{p['biomass_gain_pct']:.1f} %).",
-          step("today's total - biomass of freed cells today + sum over freed cells of max(today, park density x land area)")),
-        E("green.green_lost_m2", 0, "m2",
+          {"kind": "toolkit", "tool": "read_sites", "call_id": city_id, "path": "payload.sites[0].values.biomass.mean", "round": 0}),
+        E("parks.density_mg_c_per_ha", reg["parks_density_mg_c_per_ha"], "Mg C per ha",
+          f"{reg['parks_count']} established Valencia parks hold {reg['parks_density_mg_c_per_ha']:.2f} tonnes of carbon per hectare in the same layer; freed land is planted to at least that.",
+          S("parks_density_mg_c_per_ha", "sum of biomass over the park polygons / their area, from read_sites", ["data/calllog.jsonl", "systems/config.json"], park_ids)),
+        E("biomass.plan_mg_c", reg["biomass_plan_mg_c"], "Mg C",
+          f"After the plan the city holds {reg['biomass_plan_mg_c']:,} tonnes of above-ground carbon, {reg['biomass_gain_mg_c']:,} more than today (+{reg['biomass_gain_pct']:.1f} %).",
+          S("biomass_plan_mg_c", "today's total - biomass of freed cells today + sum over freed cells of max(today, park density x land area)", grid_in, [city_id] + grid_ids + park_ids)),
+        E("biomass.gain_pct", reg["biomass_gain_pct"], "%",
+          f"Above-ground carbon rises by {reg['biomass_gain_pct']:.1f} % with the plan.",
+          S("biomass_gain_pct", "(plan - today) / today x 100", grid_in, [city_id] + grid_ids + park_ids)),
+        E("green_lost.area_m2", 0, "m2",
           "No green land is built on: new homes go up on built cells and solar uses roofs, bare land and paved yards.",
-          {"script": SCRIPT, "inputs": ["plan/districts.geojson", "systems/energy.geojson"], "step": "plan rule (receiving cells green share below 0.5) and energy site rules in systems/config.json"}),
-        E("green.soil_carbon_counted", False, "flag",
+          S("green_lost_m2", "plan rule (receiving cells green share below 0.5) and energy site rules in systems/config.json", [cfg["inputs"]["plan_districts"], "systems/energy.geojson"], grid_ids)),
+        E("soil_carbon.available_flag", 0, "flag (1 = available)",
           "Soil carbon is not counted: the toolkit's soil_carbon layer is not available yet.",
-          {"call_id": city_id, "path": "payload.sites[0].values.soil_carbon.reason"}),
+          S("soil_carbon_available_flag", "read_sites reports soil_carbon as not available yet", ["data/calllog.jsonl"], [city_id])),
     ]
+    nums = {"area": "green", "numbers": nums}
     write_json(OUT_NUMBERS, nums)
     print(json.dumps({"today": t, "parks": {k: pk[k] for k in ("area_m2", "biomass_mg_c", "density_mg_c_per_ha", "receipts")},
                       "park_rows": [(x["id"], x["cells"], x["density_mg_c_per_ha"], x["tree_share"]) for x in park_rows],
