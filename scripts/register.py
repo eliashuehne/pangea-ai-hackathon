@@ -579,6 +579,8 @@ def cmd_build(_ns) -> int:
 # ---------------------------------------------------------------- check
 
 README_DROP = [
+    # a block that holds no register numbers (ports, versions, commands)
+    re.compile(r"<!-- numbers:ignore:begin -->.*?<!-- numbers:ignore:end -->", re.S),
     re.compile(r"```.*?```", re.S),          # fenced code
     re.compile(r"<!--.*?-->", re.S),          # comments
     re.compile(r"`[^`\n]*`"),                 # inline code
