@@ -1219,10 +1219,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "02c8a4b624e0b557",
+    "verified": true,
     "tunnel_in_zone_m": 442,
-    "bridge_in_zone_m": 442
+    "bridge_in_zone_m": 442,
+    "receipt_check": {
+     "read_as": "X-rail-1f21467f",
+     "length_m": 549,
+     "length_in_zone_m": {
+      "flood_river": 374,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.188000202178955,
+      "flood_river_rp100": 5.546000003814697,
+      "flood_river_rp10": 4.3429999351501465
+     },
+     "outside_boundary": false,
+     "samples": 22
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -1303,10 +1321,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "02c8a4b624e0b557",
+    "verified": true,
     "tunnel_in_zone_m": 438,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-e3389fb1",
+     "length_m": 502,
+     "length_in_zone_m": {
+      "flood_river": 358,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.98199987411499,
+      "flood_river_rp100": 6.521999835968018,
+      "flood_river_rp10": 5.675000190734863
+     },
+     "outside_boundary": false,
+     "samples": 21
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -1381,10 +1417,31 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "02c8a4b624e0b557",
     "verified": false,
     "tunnel_in_zone_m": 302,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-23fb8e32",
+     "length_m": 315,
+     "length_in_zone_m": {
+      "flood_river": 290,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.9049999713897705,
+      "flood_river_rp100": 3.5920000076293945,
+      "flood_river_rp10": 9.463000297546387
+     },
+     "outside_boundary": false,
+     "samples": 13
+    },
+    "receipt_problems": [
+     "max_depth_rp10_m: read_sites 9.46 m, site 7.57 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -1480,10 +1537,32 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "02c8a4b624e0b557",
     "verified": false,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 230
+    "bridge_in_zone_m": 230,
+    "receipt_check": {
+     "read_as": "X-rail-542208da",
+     "length_m": 1128,
+     "length_in_zone_m": {
+      "flood_river": 859,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 46
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 3.26 m, site 2.25 m",
+     "max_depth_rp10_m: read_sites 2.57 m, site 1.88 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -1612,8 +1691,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "02c8a4b624e0b557",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-a301db3c",
+     "length_m": 731,
+     "length_in_zone_m": {
+      "flood_river": 365,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.043000221252441,
+      "flood_river_rp100": 7.664000034332275,
+      "flood_river_rp10": 7.006999969482422
+     },
+     "outside_boundary": false,
+     "samples": 30
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -1826,8 +1923,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "02c8a4b624e0b557",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-5be2cb42",
+     "length_m": 551,
+     "length_in_zone_m": {
+      "flood_river": 287,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.188000202178955,
+      "flood_river_rp100": 5.546000003814697,
+      "flood_river_rp10": 4.3429999351501465
+     },
+     "outside_boundary": false,
+     "samples": 23
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 287 m, site 431 m",
+     "length_in_zone_m: site 431 m, read_sites 287 to 287 m",
+     "max_depth_rp100_m: read_sites 5.55 m, site 3.24 m",
+     "max_depth_rp10_m: read_sites 4.34 m, site 2.4 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -1952,8 +2073,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "02c8a4b624e0b557",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-5c83308c",
+     "length_m": 417,
+     "length_in_zone_m": {
+      "flood_river": 319,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.98199987411499,
+      "flood_river_rp100": 6.521999835968018,
+      "flood_river_rp10": 5.675000190734863
+     },
+     "outside_boundary": false,
+     "samples": 17
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -2113,8 +2252,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "02c8a4b624e0b557",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-2ced2dae",
+     "length_m": 437,
+     "length_in_zone_m": {
+      "flood_river": 267,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.8489999771118164,
+      "flood_river_rp100": 3.630000114440918,
+      "flood_river_rp10": 3.240000009536743
+     },
+     "outside_boundary": false,
+     "samples": 18
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 267 m, site 380 m",
+     "length_in_zone_m: site 402 m, read_sites 267 to 267 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -2240,8 +2401,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e0e54bb388df9759",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-f2e0d767",
+     "length_m": 450,
+     "length_in_zone_m": {
+      "flood_river": 400,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.9649999141693115,
+      "flood_river_rp100": 9.484000205993652,
+      "flood_river_rp10": 8.41100025177002
+     },
+     "outside_boundary": false,
+     "samples": 18
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -2388,10 +2567,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "eabb5329309da104",
+    "verified": true,
     "tunnel_in_zone_m": 35,
-    "bridge_in_zone_m": 35
+    "bridge_in_zone_m": 35,
+    "receipt_check": {
+     "read_as": "X-rail-13b71188",
+     "length_m": 53,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 3
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -2460,8 +2657,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "eabb5329309da104",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-95d5009c",
+     "length_m": 363,
+     "length_in_zone_m": {
+      "flood_river": 291,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.431000232696533,
+      "flood_river_rp100": 6.067999839782715,
+      "flood_river_rp10": 5.373000144958496
+     },
+     "outside_boundary": false,
+     "samples": 15
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -2618,8 +2833,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "eabb5329309da104",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-c51bdc35",
+     "length_m": 773,
+     "length_in_zone_m": {
+      "flood_river": 574,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.010999917984009,
+      "flood_river_rp100": 2.818000078201294,
+      "flood_river_rp10": 2.4509999752044678
+     },
+     "outside_boundary": false,
+     "samples": 31
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 2.82 m, site 2.25 m",
+     "max_depth_rp10_m: read_sites 2.45 m, site 1.88 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -2834,8 +3071,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "eabb5329309da104",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-fb05b534",
+     "length_m": 506,
+     "length_in_zone_m": {
+      "flood_river": 337,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.869999885559082,
+      "flood_river_rp100": 8.468999862670898,
+      "flood_river_rp10": 7.738999843597412
+     },
+     "outside_boundary": false,
+     "samples": 21
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -3028,8 +3283,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "eabb5329309da104",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-9774c263",
+     "length_m": 483,
+     "length_in_zone_m": {
+      "flood_river": 217,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.050000190734863,
+      "flood_river_rp100": 4.6539998054504395,
+      "flood_river_rp10": 3.931999921798706
+     },
+     "outside_boundary": false,
+     "samples": 20
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 4.65 m, site 6.4 m",
+     "max_depth_rp10_m: read_sites 3.93 m, site 5.76 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -3164,8 +3441,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "eabb5329309da104",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-427a0964",
+     "length_m": 43,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 2
+    },
+    "receipt_problems": [
+     "max_depth_rp500_m: read_sites 0.00 m, site 0.87 m",
+     "max_depth_rp100_m: read_sites 0.00 m, site 1.83 m",
+     "max_depth_rp10_m: read_sites 0.00 m, site 0.65 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -3248,8 +3548,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "56e996b12b8da019",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-68a456ec",
+     "length_m": 174,
+     "length_in_zone_m": {
+      "flood_river": 50,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.8659999966621399,
+      "flood_river_rp100": 0.4869999885559082,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 7
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -3363,8 +3681,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "6c1fab78d2a6c479",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-73536a54",
+     "length_m": 483,
+     "length_in_zone_m": {
+      "flood_river": 435,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 7.431000232696533,
+      "flood_river_rp100": 7.080999851226807,
+      "flood_river_rp10": 6.385000228881836
+     },
+     "outside_boundary": false,
+     "samples": 20
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -3523,8 +3859,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "6c1fab78d2a6c479",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-040c6181",
+     "length_m": 304,
+     "length_in_zone_m": {
+      "flood_river": 164,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.3420000076293945,
+      "flood_river_rp100": 2.1589999198913574,
+      "flood_river_rp10": 0.7139999866485596
+     },
+     "outside_boundary": false,
+     "samples": 13
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 2.16 m, site 1.12 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -3659,10 +4016,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "6c1fab78d2a6c479",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-c52bdbe7",
+     "length_m": 820,
+     "length_in_zone_m": {
+      "flood_river": 497,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 33
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -3776,8 +4151,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "6c1fab78d2a6c479",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-5aff71c4",
+     "length_m": 244,
+     "length_in_zone_m": {
+      "flood_river": 98,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.1979999989271164,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 10
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -3948,8 +4341,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "6c1fab78d2a6c479",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-99e7fa1f",
+     "length_m": 161,
+     "length_in_zone_m": {
+      "flood_river": 115,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.3769999742507935,
+      "flood_river_rp100": 1.128000020980835,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 7
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.13 m, site 0.57 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -4070,8 +4484,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "6c1fab78d2a6c479",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-05b6efdc",
+     "length_m": 144,
+     "length_in_zone_m": {
+      "flood_river": 96,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.36800000071525574,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 6
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -4186,8 +4618,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "66681486ff37041a",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-3b904f6a",
+     "length_m": 219,
+     "length_in_zone_m": {
+      "flood_river": 146,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.3769999742507935,
+      "flood_river_rp100": 1.128000020980835,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 9
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.13 m, site 0.61 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -4292,8 +4745,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "66681486ff37041a",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-0f47cab1",
+     "length_m": 1521,
+     "length_in_zone_m": {
+      "flood_river": 1197,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 61
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -4581,8 +5052,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "66681486ff37041a",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-533ed1cb",
+     "length_m": 258,
+     "length_in_zone_m": {
+      "flood_river": 235,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.415999889373779,
+      "flood_river_rp100": 6.099999904632568,
+      "flood_river_rp10": 5.548999786376953
+     },
+     "outside_boundary": false,
+     "samples": 11
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -4677,8 +5166,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "eabb5329309da104",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-a036a85d",
+     "length_m": 28,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 2
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -4745,10 +5255,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "6c1fab78d2a6c479",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-d41936e6",
+     "length_m": 113,
+     "length_in_zone_m": {
+      "flood_river": 113,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.6260000467300415,
+      "flood_river_rp100": 1.4359999895095825,
+      "flood_river_rp10": 1.0980000495910645
+     },
+     "outside_boundary": false,
+     "samples": 5
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -4827,8 +5355,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "02c8a4b624e0b557",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-359a0a8f",
+     "length_m": 297,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 12
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -4907,8 +5456,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "eabb5329309da104",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-878c0e28",
+     "length_m": 53,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 3
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -4979,8 +5549,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "66681486ff37041a",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-f4977071",
+     "length_m": 555,
+     "length_in_zone_m": {
+      "flood_river": 338,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.697000026702881,
+      "flood_river_rp100": 6.257999897003174,
+      "flood_river_rp10": 5.309999942779541
+     },
+     "outside_boundary": false,
+     "samples": 23
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 338 m, site 507 m",
+     "length_in_zone_m: site 507 m, read_sites 338 to 338 m",
+     "max_depth_rp100_m: read_sites 6.26 m, site 3.92 m",
+     "max_depth_rp10_m: read_sites 5.31 m, site 3.19 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -5127,8 +5721,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "66681486ff37041a",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-05fe9fa0",
+     "length_m": 190,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 8
+    },
+    "receipt_problems": [
+     "max_depth_rp500_m: read_sites 0.00 m, site 0.99 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -5215,10 +5830,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "66681486ff37041a",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-0805852b",
+     "length_m": 64,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 3
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -5281,10 +5914,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "66681486ff37041a",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-1be04ace",
+     "length_m": 107,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 5
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -5350,8 +6001,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c8f984e128384bae",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-ac0e2aeb",
+     "length_m": 189,
+     "length_in_zone_m": {
+      "flood_river": 24,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.697000026702881,
+      "flood_river_rp100": 6.257999897003174,
+      "flood_river_rp10": 5.309999942779541
+     },
+     "outside_boundary": false,
+     "samples": 8
+    },
+    "receipt_problems": [
+     "max_depth_rp500_m: read_sites 6.70 m, site 4.02 m",
+     "max_depth_rp100_m: read_sites 6.26 m, site 1.77 m",
+     "max_depth_rp10_m: read_sites 5.31 m, site 1.49 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -5477,8 +6151,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c8f984e128384bae",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-70467661",
+     "length_m": 152,
+     "length_in_zone_m": {
+      "flood_river": 130,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.3769999742507935,
+      "flood_river_rp100": 1.128000020980835,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 7
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.13 m, site 0.61 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -5589,8 +6284,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "66681486ff37041a",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-1c0046bf",
+     "length_m": 228,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 10
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 0.00 m, site 0.58 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -5676,8 +6392,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c8f984e128384bae",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-c0e1f08a",
+     "length_m": 181,
+     "length_in_zone_m": {
+      "flood_river": 91,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.7039999961853027,
+      "flood_river_rp100": 0.3140000104904175,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 8
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 0.31 m, site 1.32 m",
+     "max_depth_rp10_m: read_sites 0.00 m, site 0.69 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -5793,8 +6531,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c8f984e128384bae",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-0c005afe",
+     "length_m": 609,
+     "length_in_zone_m": {
+      "flood_river": 536,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.4820001125335693,
+      "flood_river_rp100": 2.2279999256134033,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 25
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -5978,8 +6734,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c8f984e128384bae",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-0e392b36",
+     "length_m": 287,
+     "length_in_zone_m": {
+      "flood_river": 120,
+      "flood_coast": 96,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.340000033378601,
+      "flood_river_rp100": 1.1510000228881836,
+      "flood_river_rp10": 0.8119999766349792
+     },
+     "outside_boundary": false,
+     "samples": 12
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -6090,10 +6864,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "c8f984e128384bae",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-b42c1f7f",
+     "length_m": 304,
+     "length_in_zone_m": {
+      "flood_river": 117,
+      "flood_coast": 70,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.340000033378601,
+      "flood_river_rp100": 1.1510000228881836,
+      "flood_river_rp10": 0.8119999766349792
+     },
+     "outside_boundary": false,
+     "samples": 13
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -6170,8 +6962,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "1c6814701a456263",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-4c554511",
+     "length_m": 160,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 7
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -6256,8 +7066,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "64fedc02829c5a77",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-bec6204b",
+     "length_m": 319,
+     "length_in_zone_m": {
+      "flood_river": 294,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 7.997000217437744,
+      "flood_river_rp100": 7.605000019073486,
+      "flood_river_rp10": 6.9120001792907715
+     },
+     "outside_boundary": false,
+     "samples": 13
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -6384,8 +7212,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "64fedc02829c5a77",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-e8416339",
+     "length_m": 297,
+     "length_in_zone_m": {
+      "flood_river": 74,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.2130000591278076,
+      "flood_river_rp100": 1.0219999551773071,
+      "flood_river_rp10": 0.6800000071525574
+     },
+     "outside_boundary": false,
+     "samples": 12
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -6484,10 +7330,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "64fedc02829c5a77",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-8c2865a1",
+     "length_m": 150,
+     "length_in_zone_m": {
+      "flood_river": 86,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.2130000591278076,
+      "flood_river_rp100": 1.0219999551773071,
+      "flood_river_rp10": 0.6800000071525574
+     },
+     "outside_boundary": false,
+     "samples": 7
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -6564,8 +7428,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "64fedc02829c5a77",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-d35013d0",
+     "length_m": 954,
+     "length_in_zone_m": {
+      "flood_river": 832,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 39
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -6908,8 +7790,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "6c1fab78d2a6c479",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-c0489c5e",
+     "length_m": 81,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 41,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 4
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -7011,8 +7914,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "312e0c873da7eb0e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-c65eb33c",
+     "length_m": 302,
+     "length_in_zone_m": {
+      "flood_river": 116,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.7820000052452087,
+      "flood_river_rp100": 0.527999997138977,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 13
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -7139,10 +8060,32 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "64fedc02829c5a77",
     "verified": false,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 1688
+    "bridge_in_zone_m": 1688,
+    "receipt_check": {
+     "read_as": "X-rail-5d2ba93d",
+     "length_m": 1698,
+     "length_in_zone_m": {
+      "flood_river": 1648,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 68
+    },
+    "receipt_problems": [
+     "max_depth_rp500_m: read_sites 3.45 m, site 2.72 m",
+     "max_depth_rp100_m: read_sites 3.26 m, site 2.56 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -7446,8 +8389,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "64fedc02829c5a77",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-35cd5b9d",
+     "length_m": 262,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 11
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 0.00 m, site 0.58 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -7578,8 +8542,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c06135c98dab4b24",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-b67f08c5",
+     "length_m": 301,
+     "length_in_zone_m": {
+      "flood_river": 162,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.9980000257492065,
+      "flood_river_rp100": 0.7910000085830688,
+      "flood_river_rp10": 0.4429999887943268
+     },
+     "outside_boundary": false,
+     "samples": 13
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 0.79 m, site 2.05 m",
+     "max_depth_rp10_m: read_sites 0.44 m, site 1.75 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -7681,8 +8667,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c06135c98dab4b24",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-77b8d4ce",
+     "length_m": 635,
+     "length_in_zone_m": {
+      "flood_river": 513,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.745999813079834,
+      "flood_river_rp100": 6.296000003814697,
+      "flood_river_rp10": 5.328000068664551
+     },
+     "outside_boundary": false,
+     "samples": 26
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 6.30 m, site 3.92 m",
+     "max_depth_rp10_m: read_sites 5.33 m, site 3.19 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -7809,8 +8817,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "66681486ff37041a",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-fb3a935c",
+     "length_m": 37,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 2
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -7897,8 +8926,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c06135c98dab4b24",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-db7809c0",
+     "length_m": 447,
+     "length_in_zone_m": {
+      "flood_river": 298,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.3420000076293945,
+      "flood_river_rp100": 2.1589999198913574,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 18
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 2.16 m, site 1.17 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -8029,8 +9079,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "66681486ff37041a",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-d2888ab0",
+     "length_m": 365,
+     "length_in_zone_m": {
+      "flood_river": 73,
+      "flood_coast": 243,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.1399999856948853,
+      "flood_river_rp100": 0.9520000219345093,
+      "flood_river_rp10": 0.6129999756813049
+     },
+     "outside_boundary": false,
+     "samples": 15
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -8139,10 +9207,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "312e0c873da7eb0e",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-05fdf74e",
+     "length_m": 741,
+     "length_in_zone_m": {
+      "flood_river": 272,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 30
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -8209,8 +9295,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "eabb5329309da104",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-395a4a17",
+     "length_m": 218,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 73
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 9
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -8302,10 +9409,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "312e0c873da7eb0e",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 1448
+    "bridge_in_zone_m": 1448,
+    "receipt_check": {
+     "read_as": "X-rail-72caa5e9",
+     "length_m": 2326,
+     "length_in_zone_m": {
+      "flood_river": 2029,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.010999917984009,
+      "flood_river_rp100": 2.818000078201294,
+      "flood_river_rp10": 2.4509999752044678
+     },
+     "outside_boundary": false,
+     "samples": 94
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -8586,8 +9711,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "312e0c873da7eb0e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-36134e74",
+     "length_m": 2258,
+     "length_in_zone_m": {
+      "flood_river": 2159,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.871999979019165,
+      "flood_river_rp100": 2.6619999408721924,
+      "flood_river_rp10": 2.244999885559082
+     },
+     "outside_boundary": false,
+     "samples": 91
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -9174,8 +10317,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c06135c98dab4b24",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-17601502",
+     "length_m": 903,
+     "length_in_zone_m": {
+      "flood_river": 561,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.8489999771118164,
+      "flood_river_rp100": 3.630000114440918,
+      "flood_river_rp10": 3.240000009536743
+     },
+     "outside_boundary": false,
+     "samples": 37
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -9365,8 +10526,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "4802b5eaa58a08ad",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-05ac5d17",
+     "length_m": 710,
+     "length_in_zone_m": {
+      "flood_river": 318,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.0420000553131104,
+      "flood_river_rp100": 1.8589999675750732,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 29
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.86 m, site 1.17 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -9509,8 +10691,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "4802b5eaa58a08ad",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-ea54d981",
+     "length_m": 529,
+     "length_in_zone_m": {
+      "flood_river": 192,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.5420000553131104,
+      "flood_river_rp100": 1.3589999675750732,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 22
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.36 m, site 0.82 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -9635,8 +10838,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "694fd99ec64ea5d7",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-f08e041a",
+     "length_m": 1975,
+     "length_in_zone_m": {
+      "flood_river": 1050,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 350
+     },
+     "max_depth_m": {
+      "flood_river": 3.2809998989105225,
+      "flood_river_rp100": 2.940000057220459,
+      "flood_river_rp10": 2.1679999828338623
+     },
+     "outside_boundary": false,
+     "samples": 79
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 1050 m, site 1410 m",
+     "length_in_wildfire_m: read_sites 350 m, site 535 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -9953,8 +11178,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "4802b5eaa58a08ad",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-f44a5522",
+     "length_m": 1896,
+     "length_in_zone_m": {
+      "flood_river": 1223,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 1.1990000009536743,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 76
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -10323,8 +11566,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "4802b5eaa58a08ad",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-2d1bf23e",
+     "length_m": 388,
+     "length_in_zone_m": {
+      "flood_river": 194,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.3420000076293945,
+      "flood_river_rp100": 2.1589999198913574,
+      "flood_river_rp10": 0.7139999866485596
+     },
+     "outside_boundary": false,
+     "samples": 16
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 2.16 m, site 1.12 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -10443,8 +11707,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "4802b5eaa58a08ad",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-d7648e5f",
+     "length_m": 670,
+     "length_in_zone_m": {
+      "flood_river": 397,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.697000026702881,
+      "flood_river_rp100": 6.257999897003174,
+      "flood_river_rp10": 5.309999942779541
+     },
+     "outside_boundary": false,
+     "samples": 27
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 397 m, site 535 m",
+     "length_in_zone_m: site 535 m, read_sites 397 to 397 m",
+     "max_depth_rp100_m: read_sites 6.26 m, site 3.98 m",
+     "max_depth_rp10_m: read_sites 5.31 m, site 3.17 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -10614,8 +11902,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "4802b5eaa58a08ad",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-2189b41d",
+     "length_m": 384,
+     "length_in_zone_m": {
+      "flood_river": 240,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 4.980000019073486,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 16
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 0.00 m, site 1.89 m",
+     "max_depth_rp10_m: read_sites 0.00 m, site 1.6 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -10795,8 +12105,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dfa39daf8803c0d",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-3eb39f78",
+     "length_m": 448,
+     "length_in_zone_m": {
+      "flood_river": 149,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.0420000553131104,
+      "flood_river_rp100": 1.8589999675750732,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 18
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.86 m, site 1.17 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -10897,8 +12228,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c06135c98dab4b24",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-f185a32b",
+     "length_m": 2878,
+     "length_in_zone_m": {
+      "flood_river": 2580,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.8480000495910645,
+      "flood_river_rp100": 3.6619999408721924,
+      "flood_river_rp10": 2.9690001010894775
+     },
+     "outside_boundary": false,
+     "samples": 116
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -11518,8 +12867,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "312e0c873da7eb0e",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-77686d0b",
+     "length_m": 781,
+     "length_in_zone_m": {
+      "flood_river": 415,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.4609999656677246,
+      "flood_river_rp100": 1.1050000190734863,
+      "flood_river_rp10": 0.6019999980926514
+     },
+     "outside_boundary": false,
+     "samples": 32
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 415 m, site 597 m",
+     "length_in_zone_m: site 597 m, read_sites 415 to 415 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -11624,8 +12995,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a9a68a92155a9010",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-c27c2629",
+     "length_m": 936,
+     "length_in_zone_m": {
+      "flood_river": 615,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.029999732971191,
+      "flood_river_rp100": 7.6539998054504395,
+      "flood_river_rp10": 7.004000186920166
+     },
+     "outside_boundary": false,
+     "samples": 38
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -11875,8 +13264,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a9a68a92155a9010",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-2efa8400",
+     "length_m": 277,
+     "length_in_zone_m": {
+      "flood_river": 162,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.652999997138977,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 12
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -11995,8 +13402,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a28e363f3ed84244",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-af9851b1",
+     "length_m": 901,
+     "length_in_zone_m": {
+      "flood_river": 511,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 4.797999858856201,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 37
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -12150,8 +13575,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "4802b5eaa58a08ad",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-3975ae19",
+     "length_m": 943,
+     "length_in_zone_m": {
+      "flood_river": 372,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5829999446868896,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 38
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -12361,8 +13804,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "51e5cc92302ec510",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-32a89756",
+     "length_m": 943,
+     "length_in_zone_m": {
+      "flood_river": 546,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.697000026702881,
+      "flood_river_rp100": 6.257999897003174,
+      "flood_river_rp10": 5.309999942779541
+     },
+     "outside_boundary": false,
+     "samples": 38
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 546 m, site 826 m",
+     "length_in_zone_m: site 826 m, read_sites 546 to 546 m",
+     "max_depth_rp100_m: read_sites 6.26 m, site 3.98 m",
+     "max_depth_rp10_m: read_sites 5.31 m, site 3.19 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -12587,8 +14054,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "4802b5eaa58a08ad",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-49681c97",
+     "length_m": 229,
+     "length_in_zone_m": {
+      "flood_river": 229,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.6330000162124634,
+      "flood_river_rp100": 1.4390000104904175,
+      "flood_river_rp10": 1.0980000495910645
+     },
+     "outside_boundary": false,
+     "samples": 10
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -12691,10 +14176,31 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "c8f984e128384bae",
     "verified": false,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-7319132d",
+     "length_m": 397,
+     "length_in_zone_m": {
+      "flood_river": 75,
+      "flood_coast": 224,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.6399999856948853,
+      "flood_river_rp100": 1.4509999752044678,
+      "flood_river_rp10": 1.1130000352859497
+     },
+     "outside_boundary": false,
+     "samples": 16
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.45 m, site 0.85 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -12772,8 +14278,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "51e5cc92302ec510",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-3b6d7d15",
+     "length_m": 951,
+     "length_in_zone_m": {
+      "flood_river": 439,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 4.802999973297119,
+      "flood_river_rp100": 3.687999963760376,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 39
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 439 m, site 619 m",
+     "length_in_zone_m: site 619 m, read_sites 439 to 439 m",
+     "max_depth_rp100_m: read_sites 3.69 m, site 0.96 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -12965,8 +14494,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a9a68a92155a9010",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-176fed4c",
+     "length_m": 1627,
+     "length_in_zone_m": {
+      "flood_river": 1134,
+      "flood_coast": 296,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "outside_boundary": false,
+     "samples": 66
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 296 m, site 561 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -13554,8 +15104,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "51e5cc92302ec510",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-d7a09995",
+     "length_m": 1657,
+     "length_in_zone_m": {
+      "flood_river": 1014,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 4.797999858856201,
+      "flood_river_rp100": 1.1990000009536743,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 67
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -13815,8 +15383,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a9a68a92155a9010",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-161a9314",
+     "length_m": 556,
+     "length_in_zone_m": {
+      "flood_river": 411,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.6260000467300415,
+      "flood_river_rp100": 1.4359999895095825,
+      "flood_river_rp10": 1.0980000495910645
+     },
+     "outside_boundary": false,
+     "samples": 23
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 411 m, site 554 m",
+     "length_in_zone_m: site 554 m, read_sites 411 to 411 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -14033,8 +15623,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e807138981278bf0",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-118ba7f6",
+     "length_m": 120,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 5
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -14113,8 +15721,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e807138981278bf0",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-95b3d868",
+     "length_m": 537,
+     "length_in_zone_m": {
+      "flood_river": 317,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.745999813079834,
+      "flood_river_rp100": 6.296000003814697,
+      "flood_river_rp10": 5.328000068664551
+     },
+     "outside_boundary": false,
+     "samples": 22
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 317 m, site 424 m",
+     "length_in_zone_m: site 424 m, read_sites 317 to 317 m",
+     "max_depth_rp100_m: read_sites 6.30 m, site 3.92 m",
+     "max_depth_rp10_m: read_sites 5.33 m, site 3.19 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -14283,8 +15915,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a9a68a92155a9010",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-22b81c19",
+     "length_m": 1030,
+     "length_in_zone_m": {
+      "flood_river": 637,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4809999465942383,
+      "flood_river_rp100": 3.2950000762939453,
+      "flood_river_rp10": 2.9590001106262207
+     },
+     "outside_boundary": false,
+     "samples": 42
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -14411,8 +16061,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "51e5cc92302ec510",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-bb422909",
+     "length_m": 2451,
+     "length_in_zone_m": {
+      "flood_river": 2352,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.010999917984009,
+      "flood_river_rp100": 2.818000078201294,
+      "flood_river_rp10": 2.4509999752044678
+     },
+     "outside_boundary": false,
+     "samples": 99
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -15012,8 +16680,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "64fedc02829c5a77",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-a0585377",
+     "length_m": 1641,
+     "length_in_zone_m": {
+      "flood_river": 1094,
+      "flood_coast": 1144,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "outside_boundary": false,
+     "samples": 66
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -15438,10 +17124,32 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "93cec72fcf800707",
     "verified": false,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-00ef9f80",
+     "length_m": 634,
+     "length_in_zone_m": {
+      "flood_river": 244,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.9909999966621399,
+      "flood_river_rp100": 0.7570000290870667,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 26
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 244 m, site 513 m",
+     "length_in_zone_m: site 513 m, read_sites 244 to 244 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -15508,8 +17216,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e807138981278bf0",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-d497cec7",
+     "length_m": 322,
+     "length_in_zone_m": {
+      "flood_river": 173,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 13
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -15652,10 +17378,31 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "c8f984e128384bae",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-07a051f0",
+     "length_m": 71,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 24,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 3
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -15726,8 +17473,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e807138981278bf0",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-5a1b27e1",
+     "length_m": 564,
+     "length_in_zone_m": {
+      "flood_river": 368,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.050000190734863,
+      "flood_river_rp100": 4.6539998054504395,
+      "flood_river_rp10": 3.931999921798706
+     },
+     "outside_boundary": false,
+     "samples": 23
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 368 m, site 507 m",
+     "length_in_zone_m: site 507 m, read_sites 368 to 368 m",
+     "max_depth_rp100_m: read_sites 4.65 m, site 6.4 m",
+     "max_depth_rp10_m: read_sites 3.93 m, site 5.76 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -15889,8 +17660,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a5672e562f1a335d",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-6bfd80c8",
+     "length_m": 411,
+     "length_in_zone_m": {
+      "flood_river": 290,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 17
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -16009,8 +17798,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a5672e562f1a335d",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-676da2dd",
+     "length_m": 1797,
+     "length_in_zone_m": {
+      "flood_river": 1423,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 72
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -16340,8 +18147,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a5672e562f1a335d",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-1b198aff",
+     "length_m": 687,
+     "length_in_zone_m": {
+      "flood_river": 491,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.529000282287598,
+      "flood_river_rp100": 7.908999919891357,
+      "flood_river_rp10": 6.745999813079834
+     },
+     "outside_boundary": false,
+     "samples": 28
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 7.91 m, site 6.14 m",
+     "max_depth_rp10_m: read_sites 6.75 m, site 5.21 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -16501,8 +18330,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a5672e562f1a335d",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-ab07b18f",
+     "length_m": 654,
+     "length_in_zone_m": {
+      "flood_river": 436,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.529000282287598,
+      "flood_river_rp100": 7.908999919891357,
+      "flood_river_rp10": 6.745999813079834
+     },
+     "outside_boundary": false,
+     "samples": 27
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 7.91 m, site 6.14 m",
+     "max_depth_rp10_m: read_sites 6.75 m, site 5.21 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -16675,8 +18526,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e807138981278bf0",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-637a2152",
+     "length_m": 322,
+     "length_in_zone_m": {
+      "flood_river": 173,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.6060000061988831,
+      "flood_river_rp100": 0.5450000166893005,
+      "flood_river_rp10": 0.4449999928474426
+     },
+     "outside_boundary": false,
+     "samples": 13
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -16774,8 +18643,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a5672e562f1a335d",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-c1c1d8df",
+     "length_m": 377,
+     "length_in_zone_m": {
+      "flood_river": 307,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.865000009536743,
+      "flood_river_rp100": 3.562000036239624,
+      "flood_river_rp10": 9.463000297546387
+     },
+     "outside_boundary": false,
+     "samples": 16
+    },
+    "receipt_problems": [
+     "max_depth_rp10_m: read_sites 9.46 m, site 5.91 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -16892,8 +18782,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a5672e562f1a335d",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-7b9cd3dd",
+     "length_m": 747,
+     "length_in_zone_m": {
+      "flood_river": 423,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.697000026702881,
+      "flood_river_rp100": 6.257999897003174,
+      "flood_river_rp10": 5.309999942779541
+     },
+     "outside_boundary": false,
+     "samples": 30
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 6.26 m, site 3.98 m",
+     "max_depth_rp10_m: read_sites 5.31 m, site 3.17 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -17130,8 +19042,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "5d8ba73d3a9c341a",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-ff4093c6",
+     "length_m": 276,
+     "length_in_zone_m": {
+      "flood_river": 161,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 12
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -17246,8 +19176,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "10a741e71f8662c3",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-b3e74d3f",
+     "length_m": 2278,
+     "length_in_zone_m": {
+      "flood_river": 1981,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.3480000495910645,
+      "flood_river_rp100": 3.1700000762939453,
+      "flood_river_rp10": 2.799999952316284
+     },
+     "outside_boundary": false,
+     "samples": 92
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -17635,8 +19583,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "312e0c873da7eb0e",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-5805a7d8",
+     "length_m": 2288,
+     "length_in_zone_m": {
+      "flood_river": 1542,
+      "flood_coast": 895,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "outside_boundary": false,
+     "samples": 92
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 895 m, site 1292 m",
+     "max_depth_rp100_m: read_sites 2.45 m, site 1.91 m",
+     "max_depth_rp10_m: read_sites 2.11 m, site 1.57 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -18252,8 +20223,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "d0a06d9aedddf50d",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-31256392",
+     "length_m": 2572,
+     "length_in_zone_m": {
+      "flood_river": 225,
+      "flood_coast": 275,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 1099
+     },
+     "max_depth_m": {
+      "flood_river": 1.6890000104904175,
+      "flood_river_rp100": 1.5290000438690186,
+      "flood_river_rp10": 1.2300000190734863
+     },
+     "outside_boundary": false,
+     "samples": 103
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 275 m, site 522 m",
+     "max_depth_rp100_m: read_sites 1.53 m, site 1.01 m",
+     "max_depth_rp10_m: read_sites 1.23 m, site 0.72 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -18756,8 +20750,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "10a741e71f8662c3",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-68ed9202",
+     "length_m": 597,
+     "length_in_zone_m": {
+      "flood_river": 448,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 24
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -18940,8 +20952,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "3bad408c4b45a5a1",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-ceeb8edc",
+     "length_m": 1419,
+     "length_in_zone_m": {
+      "flood_river": 996,
+      "flood_coast": 946,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "outside_boundary": false,
+     "samples": 57
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 2.45 m, site 1.91 m",
+     "max_depth_rp10_m: read_sites 2.11 m, site 1.57 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -19264,10 +21298,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "e807138981278bf0",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-0dd4d863",
+     "length_m": 168,
+     "length_in_zone_m": {
+      "flood_river": 168,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.9350000023841858,
+      "flood_river_rp100": 0.746999979019165,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 7
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -19379,8 +21431,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "10a741e71f8662c3",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-47de9946",
+     "length_m": 615,
+     "length_in_zone_m": {
+      "flood_river": 418,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.652999997138977,
+      "flood_river_rp100": 1.128000020980835,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 25
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.13 m, site 0.61 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -19572,8 +21645,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "93e17c9fe375b93e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-5f317aa8",
+     "length_m": 305,
+     "length_in_zone_m": {
+      "flood_river": 164,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.8029999732971191,
+      "flood_river_rp100": 0.671999990940094,
+      "flood_river_rp10": 0.4410000145435333
+     },
+     "outside_boundary": false,
+     "samples": 13
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -19704,8 +21795,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "10a741e71f8662c3",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-c01b8fb9",
+     "length_m": 335,
+     "length_in_zone_m": {
+      "flood_river": 120,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.9139999747276306,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 14
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -19832,8 +21941,36 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c06135c98dab4b24",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-2462bfb8",
+     "length_m": 710,
+     "length_in_zone_m": {
+      "flood_river": 318,
+      "flood_coast": 49,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5510001182556152,
+      "flood_river_rp100": 2.3610000610351562,
+      "flood_river_rp10": 2.0179998874664307
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 29
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 318 m, site 435 m",
+     "length_in_flood_coast_m: read_sites 49 m, site 207 m",
+     "length_in_zone_m: site 576 m, read_sites 318 to 367 m",
+     "max_depth_rp100_m: read_sites 2.36 m, site 1.17 m",
+     "max_depth_rp10_m: read_sites 2.02 m, site 0.95 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -20050,10 +22187,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "a5672e562f1a335d",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-784aac7d",
+     "length_m": 414,
+     "length_in_zone_m": {
+      "flood_river": 243,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 17
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -20128,8 +22283,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a5672e562f1a335d",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-878da87a",
+     "length_m": 438,
+     "length_in_zone_m": {
+      "flood_river": 219,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 18
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -20257,8 +22430,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e807138981278bf0",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-48f77fe2",
+     "length_m": 2514,
+     "length_in_zone_m": {
+      "flood_river": 1344,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 174
+     },
+     "max_depth_m": {
+      "flood_river": 3.5850000381469727,
+      "flood_river_rp100": 3.236999988555908,
+      "flood_river_rp10": 2.440000057220459
+     },
+     "outside_boundary": false,
+     "samples": 101
+    },
+    "receipt_problems": [
+     "length_in_wildfire_m: read_sites 174 m, site 287 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -20516,8 +22710,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "93e17c9fe375b93e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-e1f62c8b",
+     "length_m": 217,
+     "length_in_zone_m": {
+      "flood_river": 120,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.3980000019073486,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 9
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -20662,10 +22874,31 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "312e0c873da7eb0e",
     "verified": false,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-513a3a90",
+     "length_m": 2383,
+     "length_in_zone_m": {
+      "flood_river": 2085,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.0989999771118164,
+      "flood_river_rp100": 2.9590001106262207,
+      "flood_river_rp10": 2.6579999923706055
+     },
+     "outside_boundary": false,
+     "samples": 96
+    },
+    "receipt_problems": [
+     "length_in_wildfire_m: read_sites 0 m, site 552 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -20820,10 +23053,31 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "a9a68a92155a9010",
     "verified": false,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-3bac1e19",
+     "length_m": 1779,
+     "length_in_zone_m": {
+      "flood_river": 1087,
+      "flood_coast": 741,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "outside_boundary": false,
+     "samples": 72
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 741 m, site 1310 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -21187,8 +23441,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "93e17c9fe375b93e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-299cce1f",
+     "length_m": 2728,
+     "length_in_zone_m": {
+      "flood_river": 2604,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.010999917984009,
+      "flood_river_rp100": 2.818000078201294,
+      "flood_river_rp10": 2.4509999752044678
+     },
+     "outside_boundary": false,
+     "samples": 110
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -21823,10 +24095,31 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "dad8335305bae027",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-8fe55552",
+     "length_m": 1250,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 625,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 50
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -21977,8 +24270,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "6c1fab78d2a6c479",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-fcb683d7",
+     "length_m": 75,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 75,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 3
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -22047,10 +24361,32 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "c06135c98dab4b24",
     "verified": false,
     "tunnel_in_zone_m": 1346,
-    "bridge_in_zone_m": 1346
+    "bridge_in_zone_m": 1346,
+    "receipt_check": {
+     "read_as": "X-rail-b8e7ea09",
+     "length_m": 2835,
+     "length_in_zone_m": {
+      "flood_river": 2561,
+      "flood_coast": 25,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.0450000762939453,
+      "flood_river_rp100": 2.9000000953674316,
+      "flood_river_rp10": 2.5840001106262207
+     },
+     "outside_boundary": false,
+     "samples": 114
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 25 m, site 189 m",
+     "length_in_wildfire_m: read_sites 0 m, site 205 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -22404,8 +24740,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e05f4bf3db566a0b",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-5e245eb8",
+     "length_m": 1154,
+     "length_in_zone_m": {
+      "flood_river": 982,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 47
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -22657,8 +25011,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "51e5cc92302ec510",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-c969c0b0",
+     "length_m": 2339,
+     "length_in_zone_m": {
+      "flood_river": 1369,
+      "flood_coast": 1095,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "outside_boundary": false,
+     "samples": 94
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 1095 m, site 1679 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -23061,8 +25436,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "452eaf3d835c1fcb",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-0331706f",
+     "length_m": 1387,
+     "length_in_zone_m": {
+      "flood_river": 1090,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.8480000495910645,
+      "flood_river_rp100": 3.6619999408721924,
+      "flood_river_rp10": 2.9690001010894775
+     },
+     "outside_boundary": false,
+     "samples": 56
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -23261,8 +25654,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "51e5cc92302ec510",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-4b30dea4",
+     "length_m": 2396,
+     "length_in_zone_m": {
+      "flood_river": 1447,
+      "flood_coast": 1397,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "outside_boundary": false,
+     "samples": 96
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 1397 m, site 1879 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -23634,8 +26048,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "452eaf3d835c1fcb",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-9e81159f",
+     "length_m": 468,
+     "length_in_zone_m": {
+      "flood_river": 246,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.190000057220459,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 19
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -23815,8 +26247,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "51e5cc92302ec510",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-ba553567",
+     "length_m": 2712,
+     "length_in_zone_m": {
+      "flood_river": 796,
+      "flood_coast": 1095,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.325000047683716,
+      "flood_river_rp100": 2.134999990463257,
+      "flood_river_rp10": 1.7979999780654907
+     },
+     "outside_boundary": false,
+     "samples": 109
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 1095 m, site 1747 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -24347,8 +26800,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "312e0c873da7eb0e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-8dfedabf",
+     "length_m": 603,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 97,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 25
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -24420,8 +26894,33 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "4802b5eaa58a08ad",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-edaf35e5",
+     "length_m": 1322,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 648,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 53
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 648 m, site 996 m",
+     "length_in_zone_m: site 996 m, read_sites 648 to 648 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -24724,8 +27223,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "452eaf3d835c1fcb",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-3967eff0",
+     "length_m": 1430,
+     "length_in_zone_m": {
+      "flood_river": 1208,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 58
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -25019,8 +27536,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "452eaf3d835c1fcb",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-2105179e",
+     "length_m": 2933,
+     "length_in_zone_m": {
+      "flood_river": 1367,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.556999921798706,
+      "flood_river_rp100": 2.319000005722046,
+      "flood_river_rp10": 0.4099999964237213
+     },
+     "outside_boundary": false,
+     "samples": 118
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -25487,8 +28022,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c06135c98dab4b24",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-6d953c1c",
+     "length_m": 439,
+     "length_in_zone_m": {
+      "flood_river": 146,
+      "flood_coast": 171,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.4390000104904175,
+      "flood_river_rp100": 0.25099998712539673,
+      "flood_river_rp10": 1
+     },
+     "outside_boundary": false,
+     "samples": 18
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 171 m, site 313 m",
+     "max_depth_rp500_m: read_sites 0.44 m, site 1.0 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -25598,8 +28155,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "1af4c61f753ff8a4",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-f5d3e207",
+     "length_m": 1132,
+     "length_in_zone_m": {
+      "flood_river": 787,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.730000019073486,
+      "flood_river_rp100": 6.2829999923706055,
+      "flood_river_rp10": 5.322000026702881
+     },
+     "outside_boundary": false,
+     "samples": 46
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 6.28 m, site 3.98 m",
+     "max_depth_rp10_m: read_sites 5.32 m, site 3.17 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -25944,8 +28523,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7b45658c375a5722",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-fcb917bc",
+     "length_m": 1733,
+     "length_in_zone_m": {
+      "flood_river": 1312,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.529000282287598,
+      "flood_river_rp100": 7.908999919891357,
+      "flood_river_rp10": 6.875999927520752
+     },
+     "outside_boundary": false,
+     "samples": 70
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -26263,8 +28860,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7b45658c375a5722",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-d4d9f577",
+     "length_m": 1818,
+     "length_in_zone_m": {
+      "flood_river": 1345,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.529000282287598,
+      "flood_river_rp100": 7.908999919891357,
+      "flood_river_rp10": 6.875999927520752
+     },
+     "outside_boundary": false,
+     "samples": 73
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -26625,8 +29240,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "23fab00c43725d65",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-878f2129",
+     "length_m": 519,
+     "length_in_zone_m": {
+      "flood_river": 198,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.8240000009536743,
+      "flood_river_rp100": 1.6469999551773071,
+      "flood_river_rp10": 1.309999942779541
+     },
+     "outside_boundary": false,
+     "samples": 21
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -26776,8 +29409,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a9a68a92155a9010",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-806f7ebf",
+     "length_m": 207,
+     "length_in_zone_m": {
+      "flood_river": 207,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.625,
+      "flood_river_rp100": 0.4350000023841858,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 9
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -26900,8 +29551,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e807138981278bf0",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-81d1683c",
+     "length_m": 1353,
+     "length_in_zone_m": {
+      "flood_river": 418,
+      "flood_coast": 836,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.11299991607666
+     },
+     "outside_boundary": false,
+     "samples": 55
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 836 m, site 1290 m",
+     "max_depth_rp100_m: read_sites 2.45 m, site 1.91 m",
+     "max_depth_rp10_m: read_sites 2.11 m, site 1.57 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -27152,10 +29826,35 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "a9a68a92155a9010",
     "verified": false,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-092557e9",
+     "length_m": 816,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 445,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 33
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 445 m, site 766 m",
+     "length_in_zone_m: site 766 m, read_sites 445 to 445 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -27310,10 +30009,28 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "452eaf3d835c1fcb",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-7011f72b",
+     "length_m": 698,
+     "length_in_zone_m": {
+      "flood_river": 449,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 28
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -27423,8 +30140,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7b45658c375a5722",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-e39f6da6",
+     "length_m": 1067,
+     "length_in_zone_m": {
+      "flood_river": 521,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4809999465942383,
+      "flood_river_rp100": 3.2950000762939453,
+      "flood_river_rp10": 2.9590001106262207
+     },
+     "outside_boundary": false,
+     "samples": 43
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -27549,8 +30284,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "23fab00c43725d65",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-58fbe35c",
+     "length_m": 2043,
+     "length_in_zone_m": {
+      "flood_river": 1844,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.793000221252441,
+      "flood_river_rp100": 8.409000396728516,
+      "flood_river_rp10": 7.708000183105469
+     },
+     "outside_boundary": false,
+     "samples": 82
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -27932,8 +30685,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7b45658c375a5722",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-97d8990e",
+     "length_m": 490,
+     "length_in_zone_m": {
+      "flood_river": 343,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.6679999828338623,
+      "flood_river_rp100": 1.4759999513626099,
+      "flood_river_rp10": 1.1200000047683716
+     },
+     "outside_boundary": false,
+     "samples": 20
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -28084,8 +30855,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a5672e562f1a335d",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-91fbc3d4",
+     "length_m": 1549,
+     "length_in_zone_m": {
+      "flood_river": 775,
+      "flood_coast": 800,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.11299991607666
+     },
+     "outside_boundary": false,
+     "samples": 62
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 800 m, site 1321 m",
+     "max_depth_rp100_m: read_sites 2.45 m, site 1.91 m",
+     "max_depth_rp10_m: read_sites 2.11 m, site 1.61 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -28371,8 +31165,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "23fab00c43725d65",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-58892f2d",
+     "length_m": 2203,
+     "length_in_zone_m": {
+      "flood_river": 1708,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.529000282287598,
+      "flood_river_rp100": 7.908999919891357,
+      "flood_river_rp10": 6.875999927520752
+     },
+     "outside_boundary": false,
+     "samples": 89
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -28844,8 +31656,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "23fab00c43725d65",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-5f9fe75f",
+     "length_m": 2281,
+     "length_in_zone_m": {
+      "flood_river": 1711,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.244999885559082,
+      "flood_river_rp100": 2.9749999046325684,
+      "flood_river_rp10": 2.4549999237060547
+     },
+     "outside_boundary": false,
+     "samples": 92
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 2.97 m, site 2.25 m",
+     "max_depth_rp10_m: read_sites 2.45 m, site 1.88 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -29272,8 +32106,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "53aa298217a2f546",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-3a3fbc37",
+     "length_m": 80,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 4
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -29340,8 +32195,33 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "51e5cc92302ec510",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-e56b773b",
+     "length_m": 953,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 318,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 39
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 318 m, site 879 m",
+     "length_in_zone_m: site 879 m, read_sites 318 to 318 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -29503,8 +32383,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "23fab00c43725d65",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-fc7ffd7f",
+     "length_m": 2381,
+     "length_in_zone_m": {
+      "flood_river": 1761,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 96
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -29927,10 +32825,31 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "7b45658c375a5722",
     "verified": false,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-9cb3fddf",
+     "length_m": 2984,
+     "length_in_zone_m": {
+      "flood_river": 2561,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.0989999771118164,
+      "flood_river_rp100": 2.9590001106262207,
+      "flood_river_rp10": 2.6579999923706055
+     },
+     "outside_boundary": false,
+     "samples": 120
+    },
+    "receipt_problems": [
+     "length_in_wildfire_m: read_sites 0 m, site 574 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -30411,8 +33330,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "452eaf3d835c1fcb",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-25fc279d",
+     "length_m": 774,
+     "length_in_zone_m": {
+      "flood_river": 549,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 31
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -30641,8 +33578,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7b45658c375a5722",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-a03cee61",
+     "length_m": 555,
+     "length_in_zone_m": {
+      "flood_river": 338,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.8240000009536743,
+      "flood_river_rp100": 1.6469999551773071,
+      "flood_river_rp10": 1.309999942779541
+     },
+     "outside_boundary": false,
+     "samples": 23
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.65 m, site 0.98 m",
+     "max_depth_rp10_m: read_sites 1.31 m, site 0.7 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -30725,8 +33684,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e807138981278bf0",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-d260131e",
+     "length_m": 599,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 325
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 24
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -30814,8 +33794,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "10a741e71f8662c3",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-0e77d955",
+     "length_m": 1740,
+     "length_in_zone_m": {
+      "flood_river": 944,
+      "flood_coast": 994,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.11299991607666
+     },
+     "outside_boundary": false,
+     "samples": 70
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 994 m, site 1578 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -31185,8 +34186,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "23fab00c43725d65",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-97127a0d",
+     "length_m": 2679,
+     "length_in_zone_m": {
+      "flood_river": 1960,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.8480000495910645,
+      "flood_river_rp100": 3.6619999408721924,
+      "flood_river_rp10": 2.9690001010894775
+     },
+     "outside_boundary": false,
+     "samples": 108
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -31597,8 +34616,33 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c8f984e128384bae",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-8d263f76",
+     "length_m": 455,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 19
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 0 m, site 262 m",
+     "length_in_zone_m: site 262 m, read_sites 0 to 0 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -31675,8 +34719,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "23fab00c43725d65",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-b449b121",
+     "length_m": 2557,
+     "length_in_zone_m": {
+      "flood_river": 1961,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.244999885559082,
+      "flood_river_rp100": 2.9749999046325684,
+      "flood_river_rp10": 2.4549999237060547
+     },
+     "outside_boundary": false,
+     "samples": 103
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 2.97 m, site 2.25 m",
+     "max_depth_rp10_m: read_sites 2.45 m, site 1.88 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -32147,8 +35213,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "e90012e32e18b466",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-72c6c4f1",
+     "length_m": 731,
+     "length_in_zone_m": {
+      "flood_river": 487,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.242000102996826,
+      "flood_river_rp100": 3.059000015258789,
+      "flood_river_rp10": 1.6139999628067017
+     },
+     "outside_boundary": false,
+     "samples": 30
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -32271,8 +35355,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a523a00da3135fc5",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-cfffb610",
+     "length_m": 2591,
+     "length_in_zone_m": {
+      "flood_river": 1669,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.325000047683716,
+      "flood_river_rp100": 2.134999990463257,
+      "flood_river_rp10": 1.7979999780654907
+     },
+     "outside_boundary": false,
+     "samples": 104
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -32926,8 +36028,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a523a00da3135fc5",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-59ce8123",
+     "length_m": 2579,
+     "length_in_zone_m": {
+      "flood_river": 2381,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 104
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -33555,8 +36675,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "51e5cc92302ec510",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-8cf159cc",
+     "length_m": 488,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 268,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 20
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -33735,10 +36876,35 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
+    "receipt": "64fedc02829c5a77",
     "verified": false,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-c5110876",
+     "length_m": 793,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 32
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 0 m, site 222 m",
+     "length_in_zone_m: site 222 m, read_sites 0 to 0 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -33804,8 +36970,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "93e17c9fe375b93e",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-627ddd04",
+     "length_m": 2803,
+     "length_in_zone_m": {
+      "flood_river": 347,
+      "flood_coast": 1513,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.325000047683716,
+      "flood_river_rp100": 2.134999990463257,
+      "flood_river_rp10": 1.7979999780654907
+     },
+     "outside_boundary": false,
+     "samples": 113
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 347 m, site 468 m",
+     "length_in_flood_coast_m: read_sites 1513 m, site 2278 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -34353,8 +37541,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "93e17c9fe375b93e",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-8f7e6c87",
+     "length_m": 2441,
+     "length_in_zone_m": {
+      "flood_river": 1494,
+      "flood_coast": 822,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.11299991607666
+     },
+     "outside_boundary": false,
+     "samples": 98
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 822 m, site 1428 m",
+     "max_depth_rp100_m: read_sites 2.45 m, site 1.91 m",
+     "max_depth_rp10_m: read_sites 2.11 m, site 1.61 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -34981,8 +38192,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "93e17c9fe375b93e",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-2a50074c",
+     "length_m": 2559,
+     "length_in_zone_m": {
+      "flood_river": 1342,
+      "flood_coast": 1317,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.11299991607666
+     },
+     "outside_boundary": false,
+     "samples": 103
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 1317 m, site 2052 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -35313,8 +38545,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "10a741e71f8662c3",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-7034a241",
+     "length_m": 1933,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 396,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 1065
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 78
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 396 m, site 863 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -35409,8 +38665,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "93e17c9fe375b93e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-3125cc57",
+     "length_m": 1882,
+     "length_in_zone_m": {
+      "flood_river": 1238,
+      "flood_coast": 916,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "data_gaps": {
+      "liquefaction": "not modelled for 25% of its points"
+     },
+     "outside_boundary": false,
+     "samples": 76
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -35703,8 +38980,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a523a00da3135fc5",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-141b85c1",
+     "length_m": 1270,
+     "length_in_zone_m": {
+      "flood_river": 1021,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 51
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -36035,8 +39330,33 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "312e0c873da7eb0e",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-ae905e5d",
+     "length_m": 303,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 13
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 0 m, site 301 m",
+     "length_in_zone_m: site 301 m, read_sites 0 to 0 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -36104,8 +39424,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a523a00da3135fc5",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-16f895b5",
+     "length_m": 993,
+     "length_in_zone_m": {
+      "flood_river": 869,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 40
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -36289,8 +39627,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "10a741e71f8662c3",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-d2759406",
+     "length_m": 856,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 660
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 35
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -36446,8 +39805,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "73b3823d5a3eb0e2",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-f9651a97",
+     "length_m": 791,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 717
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 32
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -36614,8 +39994,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c06135c98dab4b24",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-e296d486",
+     "length_m": 2221,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 624,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 998
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 89
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 624 m, site 1469 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -36732,8 +40136,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "64fedc02829c5a77",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-b0f81255",
+     "length_m": 694,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 421,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 28
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -36830,8 +40255,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a523a00da3135fc5",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-70b6b850",
+     "length_m": 1053,
+     "length_in_zone_m": {
+      "flood_river": 857,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 43
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -37084,8 +40527,33 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "10a741e71f8662c3",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-b13b2a7e",
+     "length_m": 1049,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 400,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 42
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 400 m, site 708 m",
+     "length_in_zone_m: site 708 m, read_sites 400 to 400 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -37176,10 +40644,31 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "93e17c9fe375b93e",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-e3a9cfe0",
+     "length_m": 1272,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 623,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 51
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -37368,8 +40857,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "076bacfbe28a9697",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-939590db",
+     "length_m": 1309,
+     "length_in_zone_m": {
+      "flood_river": 1186,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.8480000495910645,
+      "flood_river_rp100": 3.6619999408721924,
+      "flood_river_rp10": 2.9690001010894775
+     },
+     "outside_boundary": false,
+     "samples": 53
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -37568,8 +41075,33 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "452eaf3d835c1fcb",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-f9c9133e",
+     "length_m": 1085,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 247,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 469
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 44
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 247 m, site 606 m",
+     "length_in_zone_m: site 1007 m, read_sites 469 to 716 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -37693,8 +41225,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "10a741e71f8662c3",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-79a86f1d",
+     "length_m": 2382,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 2084
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 96
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -37990,8 +41543,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "93e17c9fe375b93e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-889a9cbb",
+     "length_m": 1087,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 691,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 44
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -38301,8 +41875,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8338c15ea01b4114",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-5d4071f5",
+     "length_m": 1443,
+     "length_in_zone_m": {
+      "flood_river": 1244,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 58
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -38585,8 +42177,33 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "452eaf3d835c1fcb",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-9f855096",
+     "length_m": 995,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 398,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 40
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 398 m, site 921 m",
+     "length_in_zone_m: site 921 m, read_sites 398 to 398 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -38774,8 +42391,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8338c15ea01b4114",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-cadb70c7",
+     "length_m": 1719,
+     "length_in_zone_m": {
+      "flood_river": 1470,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 69
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -39104,8 +42739,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "452eaf3d835c1fcb",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-6c54acce",
+     "length_m": 1270,
+     "length_in_zone_m": {
+      "flood_river": 672,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.8240000009536743,
+      "flood_river_rp100": 1.6339999437332153,
+      "flood_river_rp10": 0.7829999923706055
+     },
+     "outside_boundary": false,
+     "samples": 51
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 1.63 m, site 1.06 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -39461,8 +43117,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7b45658c375a5722",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-348953ea",
+     "length_m": 1294,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 249,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 746
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 52
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 249 m, site 606 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -39654,8 +43334,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a9a68a92155a9010",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-ab22bc42",
+     "length_m": 2819,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 349,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 2145
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 113
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 349 m, site 828 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -39884,8 +43588,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8338c15ea01b4114",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-75134cb8",
+     "length_m": 588,
+     "length_in_zone_m": {
+      "flood_river": 367,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.2119998931884766,
+      "flood_river_rp100": 2.0329999923706055,
+      "flood_river_rp10": 1.6929999589920044
+     },
+     "outside_boundary": false,
+     "samples": 24
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -40032,8 +43754,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "55113f5461be6111",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-e39f0078",
+     "length_m": 1915,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 373,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 1144
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 77
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 373 m, site 863 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -40155,8 +43901,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7b45658c375a5722",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-956fa7a6",
+     "length_m": 1458,
+     "length_in_zone_m": {
+      "flood_river": 964,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.325000047683716,
+      "flood_river_rp100": 2.134999990463257,
+      "flood_river_rp10": 1.7979999780654907
+     },
+     "outside_boundary": false,
+     "samples": 59
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -40608,8 +44372,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "23fab00c43725d65",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-77ed1df3",
+     "length_m": 1968,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 1669
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 79
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -40784,8 +44569,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8338c15ea01b4114",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-3277621b",
+     "length_m": 2602,
+     "length_in_zone_m": {
+      "flood_river": 2032,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 105
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -41199,8 +45002,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7b45658c375a5722",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-923ff554",
+     "length_m": 1828,
+     "length_in_zone_m": {
+      "flood_river": 321,
+      "flood_coast": 1013,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.325000047683716,
+      "flood_river_rp100": 2.134999990463257,
+      "flood_river_rp10": 1.7979999780654907
+     },
+     "outside_boundary": false,
+     "samples": 74
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 321 m, site 468 m",
+     "length_in_flood_coast_m: read_sites 1013 m, site 1524 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -41552,8 +45377,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a523a00da3135fc5",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-57101020",
+     "length_m": 2317,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 2118
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 93
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -41867,8 +45713,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8338c15ea01b4114",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-ba1d159a",
+     "length_m": 2800,
+     "length_in_zone_m": {
+      "flood_river": 2625,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.4489998817443848,
+      "flood_river_rp100": 3.26200008392334,
+      "flood_river_rp10": 2.569000005722046
+     },
+     "outside_boundary": false,
+     "samples": 112
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -42485,8 +46349,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a523a00da3135fc5",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-92670422",
+     "length_m": 2269,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 2145
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 91
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -42810,8 +46695,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "23fab00c43725d65",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-c85e985a",
+     "length_m": 2377,
+     "length_in_zone_m": {
+      "flood_river": 792,
+      "flood_coast": 916,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.325000047683716,
+      "flood_river_rp100": 2.134999990463257,
+      "flood_river_rp10": 1.7979999780654907
+     },
+     "outside_boundary": false,
+     "samples": 96
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 916 m, site 1517 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -43305,8 +47211,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a523a00da3135fc5",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-f5b1da9b",
+     "length_m": 2765,
+     "length_in_zone_m": {
+      "flood_river": 1021,
+      "flood_coast": 1171,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "outside_boundary": false,
+     "samples": 111
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 1171 m, site 2008 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -43990,8 +47917,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "a523a00da3135fc5",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-fad42619",
+     "length_m": 2590,
+     "length_in_zone_m": {
+      "flood_river": 1718,
+      "flood_coast": 249,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.640000104904175,
+      "flood_river_rp100": 2.4509999752044678,
+      "flood_river_rp10": 2.111999988555908
+     },
+     "outside_boundary": false,
+     "samples": 104
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 249 m, site 561 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -44873,8 +48821,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8338c15ea01b4114",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-84224a8f",
+     "length_m": 65,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 3
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -44949,8 +48915,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8338c15ea01b4114",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-5694accb",
+     "length_m": 154,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 7
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -45045,8 +49029,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8338c15ea01b4114",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-426e4c32",
+     "length_m": 295,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 12
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -45156,8 +49158,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8338c15ea01b4114",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-112ecea9",
+     "length_m": 199,
+     "length_in_zone_m": {
+      "flood_river": 75,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 1.194000005722046,
+      "flood_river_rp100": 0.6179999709129333,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 8
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -45271,8 +49291,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "d23ebd0f4a7d8225",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-c68ca27b",
+     "length_m": 154,
+     "length_in_zone_m": {
+      "flood_river": 66,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.7039999961853027,
+      "flood_river_rp100": 0.3140000104904175,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 7
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 0.31 m, site 1.32 m",
+     "max_depth_rp10_m: read_sites 0.00 m, site 0.69 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -45363,8 +49405,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dc423424dcc2e71",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-6e62e276",
+     "length_m": 313,
+     "length_in_zone_m": {
+      "flood_river": 168,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 13
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -45471,8 +49531,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dc423424dcc2e71",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-eca53c36",
+     "length_m": 313,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 168,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 13
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -45555,8 +49636,33 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dc423424dcc2e71",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-09826c4d",
+     "length_m": 588,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 73,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 24
+    },
+    "receipt_problems": [
+     "length_in_flood_coast_m: read_sites 73 m, site 204 m",
+     "length_in_zone_m: site 204 m, read_sites 73 to 73 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -45635,8 +49741,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dc423424dcc2e71",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-c335ac79",
+     "length_m": 383,
+     "length_in_zone_m": {
+      "flood_river": 143,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.1649999618530273,
+      "flood_river_rp100": 1.7610000371932983,
+      "flood_river_rp10": 0.9769999980926514
+     },
+     "outside_boundary": false,
+     "samples": 16
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 143 m, site 245 m",
+     "length_in_zone_m: site 245 m, read_sites 143 to 143 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -45755,10 +49883,31 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "7dc423424dcc2e71",
+    "verified": true,
     "tunnel_in_zone_m": 0,
-    "bridge_in_zone_m": 0
+    "bridge_in_zone_m": 0,
+    "receipt_check": {
+     "read_as": "X-rail-3a6db760",
+     "length_m": 266,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 266,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 11
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -45875,8 +50024,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dc423424dcc2e71",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-ab7b92f7",
+     "length_m": 268,
+     "length_in_zone_m": {
+      "flood_river": 243,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.3980000019073486,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 11
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -45991,8 +50158,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dc423424dcc2e71",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-398b03f5",
+     "length_m": 327,
+     "length_in_zone_m": {
+      "flood_river": 304,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 14
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -46106,8 +50291,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dc423424dcc2e71",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-d4c2addc",
+     "length_m": 427,
+     "length_in_zone_m": {
+      "flood_river": 237,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 0.6710000038146973,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 18
+    },
+    "receipt_problems": [
+     "max_depth_rp500_m: read_sites 0.67 m, site 2.91 m",
+     "max_depth_rp100_m: read_sites 0.00 m, site 1.12 m",
+     "max_depth_rp10_m: read_sites 0.00 m, site 0.9 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -46251,8 +50459,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dc423424dcc2e71",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-f2793310",
+     "length_m": 612,
+     "length_in_zone_m": {
+      "flood_river": 416,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 25
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 0.00 m, site 1.89 m",
+     "max_depth_rp10_m: read_sites 0.00 m, site 1.6 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -46489,8 +50719,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "7dc423424dcc2e71",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-798703f0",
+     "length_m": 598,
+     "length_in_zone_m": {
+      "flood_river": 399,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 24
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -46701,8 +50949,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "29f4b4c3d673c726",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-e6147220",
+     "length_m": 599,
+     "length_in_zone_m": {
+      "flood_river": 375,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 6.730000019073486,
+      "flood_river_rp100": 6.2829999923706055,
+      "flood_river_rp10": 5.322000026702881
+     },
+     "outside_boundary": false,
+     "samples": 24
+    },
+    "receipt_problems": [
+     "max_depth_rp500_m: read_sites 6.73 m, site 4.98 m",
+     "max_depth_rp100_m: read_sites 6.28 m, site 1.89 m",
+     "max_depth_rp10_m: read_sites 5.32 m, site 1.6 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -46944,8 +51215,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "29f4b4c3d673c726",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-5899e138",
+     "length_m": 599,
+     "length_in_zone_m": {
+      "flood_river": 424,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.4820001125335693,
+      "flood_river_rp100": 2.2279999256134033,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 24
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -47127,8 +51416,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "29f4b4c3d673c726",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-9dc7fdbc",
+     "length_m": 567,
+     "length_in_zone_m": {
+      "flood_river": 444,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 23
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 2.33 m, site 1.79 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -47272,8 +51582,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "29f4b4c3d673c726",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-aca1e7c5",
+     "length_m": 868,
+     "length_in_zone_m": {
+      "flood_river": 447,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 35
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -47426,8 +51754,32 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "29f4b4c3d673c726",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-404783b0",
+     "length_m": 718,
+     "length_in_zone_m": {
+      "flood_river": 322,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.244999885559082,
+      "flood_river_rp100": 2.9749999046325684,
+      "flood_river_rp10": 2.4549999237060547
+     },
+     "outside_boundary": false,
+     "samples": 29
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 322 m, site 564 m",
+     "length_in_zone_m: site 564 m, read_sites 322 to 322 m",
+     "max_depth_rp100_m: read_sites 2.97 m, site 1.83 m",
+     "max_depth_rp10_m: read_sites 2.45 m, site 1.47 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -47695,8 +52047,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "29f4b4c3d673c726",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-e4a83904",
+     "length_m": 643,
+     "length_in_zone_m": {
+      "flood_river": 495,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 4.797999858856201,
+      "flood_river_rp100": 1.1990000009536743,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 26
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -47840,8 +52210,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "29f4b4c3d673c726",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-0da4bad3",
+     "length_m": 747,
+     "length_in_zone_m": {
+      "flood_river": 473,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 5.328999996185303,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 30
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -48089,8 +52477,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "29f4b4c3d673c726",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-620e0690",
+     "length_m": 809,
+     "length_in_zone_m": {
+      "flood_river": 662,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.463000297546387,
+      "flood_river_rp100": 9.489999771118164,
+      "flood_river_rp10": 8.413999557495117
+     },
+     "outside_boundary": false,
+     "samples": 33
+    },
+    "receipt_problems": [
+     "max_depth_rp100_m: read_sites 9.49 m, site 6.51 m",
+     "max_depth_rp10_m: read_sites 8.41 m, site 5.43 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -48304,8 +52714,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "29f4b4c3d673c726",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-38c1112f",
+     "length_m": 850,
+     "length_in_zone_m": {
+      "flood_river": 725,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.5820000171661377,
+      "flood_river_rp100": 2.328000068664551,
+      "flood_river_rp10": 0
+     },
+     "outside_boundary": false,
+     "samples": 34
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -48535,8 +52963,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "c0c4a91020323497",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-9b5e62a1",
+     "length_m": 1448,
+     "length_in_zone_m": {
+      "flood_river": 799,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.566999912261963,
+      "flood_river_rp100": 2.321000099182129,
+      "flood_river_rp10": 0.4099999964237213
+     },
+     "outside_boundary": false,
+     "samples": 58
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -48931,8 +53377,29 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8b63de128e69010e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-b205e2a3",
+     "length_m": 940,
+     "length_in_zone_m": {
+      "flood_river": 0,
+      "flood_coast": 0,
+      "liquefaction": null,
+      "landslide": 0,
+      "wildfire": 866
+     },
+     "max_depth_m": {
+      "flood_river": 0,
+      "flood_river_rp100": 0,
+      "flood_river_rp10": 0
+     },
+     "data_gaps": {
+      "liquefaction": "no data for this hazard on this site"
+     },
+     "outside_boundary": false,
+     "samples": 38
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -49042,8 +53509,31 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8b63de128e69010e",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-86b83a9b",
+     "length_m": 1860,
+     "length_in_zone_m": {
+      "flood_river": 769,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.556999921798706,
+      "flood_river_rp100": 2.319000005722046,
+      "flood_river_rp10": 0.4099999964237213
+     },
+     "outside_boundary": false,
+     "samples": 75
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 769 m, site 1097 m",
+     "length_in_zone_m: site 1097 m, read_sites 769 to 769 m",
+     "max_depth_rp100_m: read_sites 2.32 m, site 1.39 m"
+    ]
    },
    "geometry": {
     "type": "LineString",
@@ -49293,8 +53783,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8b63de128e69010e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-eb9c4d4a",
+     "length_m": 1431,
+     "length_in_zone_m": {
+      "flood_river": 1110,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 7.997000217437744,
+      "flood_river_rp100": 7.605000019073486,
+      "flood_river_rp10": 6.9120001792907715
+     },
+     "outside_boundary": false,
+     "samples": 58
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -49545,8 +54053,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8b63de128e69010e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-2b96cb6d",
+     "length_m": 1516,
+     "length_in_zone_m": {
+      "flood_river": 1143,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 7.997000217437744,
+      "flood_river_rp100": 7.605000019073486,
+      "flood_river_rp10": 6.9120001792907715
+     },
+     "outside_boundary": false,
+     "samples": 61
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -49839,8 +54365,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8b63de128e69010e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-3ec3f1d4",
+     "length_m": 1439,
+     "length_in_zone_m": {
+      "flood_river": 1265,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 8.02299976348877,
+      "flood_river_rp100": 7.8460001945495605,
+      "flood_river_rp10": 7.5279998779296875
+     },
+     "outside_boundary": false,
+     "samples": 58
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -49994,8 +54538,26 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8b63de128e69010e",
+    "verified": true,
+    "receipt_check": {
+     "read_as": "X-road-27327fd0",
+     "length_m": 1749,
+     "length_in_zone_m": {
+      "flood_river": 1550,
+      "flood_coast": 0,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 3.3480000495910645,
+      "flood_river_rp100": 3.1700000762939453,
+      "flood_river_rp10": 2.799999952316284
+     },
+     "outside_boundary": false,
+     "samples": 70
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -50257,8 +54819,30 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
-    "receipt": null,
-    "verified": false
+    "receipt": "8b63de128e69010e",
+    "verified": false,
+    "receipt_check": {
+     "read_as": "X-road-d5b74fe5",
+     "length_m": 2162,
+     "length_in_zone_m": {
+      "flood_river": 348,
+      "flood_coast": 1069,
+      "liquefaction": 0,
+      "landslide": 0,
+      "wildfire": 0
+     },
+     "max_depth_m": {
+      "flood_river": 2.325000047683716,
+      "flood_river_rp100": 2.134999990463257,
+      "flood_river_rp10": 1.7979999780654907
+     },
+     "outside_boundary": false,
+     "samples": 87
+    },
+    "receipt_problems": [
+     "length_in_flood_river_m: read_sites 348 m, site 468 m",
+     "length_in_flood_coast_m: read_sites 1069 m, site 1755 m"
+    ]
    },
    "geometry": {
     "type": "LineString",

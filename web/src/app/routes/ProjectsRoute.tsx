@@ -14,14 +14,9 @@ export function ProjectsRoute() {
   return (
     <section className="grid gap-8" aria-labelledby="projects-heading">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="grid gap-1.5">
-          <h1 id="projects-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Cities
-          </h1>
-          <p className="text-muted-foreground max-w-xl text-[15px]">
-            Each project imports one city from the PangeAI toolkit and opens it as a 3D twin.
-          </p>
-        </div>
+        <h1 id="projects-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          Cities
+        </h1>
         <Button asChild size="lg" className="rounded-full px-5">
           <Link to="/new">
             <Plus /> New project

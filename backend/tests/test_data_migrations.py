@@ -101,9 +101,7 @@ def test_d0004_copies_missing_layers_and_numbers_once(engine):
 
     from twin_api.paths import REPO_ROOT
 
-    fixture = json.loads((REPO_ROOT / "data/fixtures.json").read_text())["projects"][0]
     districts = json.loads((REPO_ROOT / "plan/districts.geojson").read_text())
-    frames_path = REPO_ROOT / fixture["layers"]["network.growth_frames"]["path"]
 
     with engine.begin() as connection:
         connection.execute(text(
@@ -249,3 +247,78 @@ def test_d0007_carries_previous_rows_into_the_current_revision(engine, tmp_path)
         with engine.begin() as connection:
             connection.execute(text("DELETE FROM projects WHERE id = :p"), {"p": project_id})
             connection.execute(text("DELETE FROM procrastinate_jobs"))
+
+
+def test_valencia_original_network_frames_are_served_as_a_layer(engine):
+    import json
+
+    from fastapi.testclient import TestClient
+
+    from twin_api.main import app
+    from twin_api.paths import REPO_ROOT
+
+    expected = json.loads((REPO_ROOT / "network/growth/frames.json").read_text())
+    with TestClient(app) as client:
+        result = client.get("/api/v1/projects/valencia/layers/network.growth_frames")
+        assert result.status_code == 200, result.text
+        assert result.json() == expected
+
+
+def test_valencia_network_backfill_serves_both_playbacks(engine):
+    from fastapi.testclient import TestClient
+
+    from twin_api.main import app
+
+    migration_id = "d0008_backfill_valencia_network_strike"
+    with engine.begin() as connection:
+        connection.execute(text(
+            "DELETE FROM revision_layers WHERE project_id = 'valencia' AND key LIKE 'network.growth_strike_%'"))
+        connection.execute(text(
+            "DELETE FROM revision_assets WHERE project_id = 'valencia' "
+            "AND key IN ('network.growth_frames', 'network.growth_strike_frames')"))
+        connection.execute(text("DELETE FROM data_migrations WHERE id = :id"), {"id": migration_id})
+
+    assert migration_id in run_pending(engine)
+    assert run_pending(engine) == []
+
+    base = "/api/v1/projects/valencia/layers/network.growth_strike_"
+    with TestClient(app) as client:
+        tubes = client.get(base + "tubes")
+        frames = client.get(base + "frames")
+        crossings = client.get(base + "crossings")
+        final = client.get(base + "final")
+        normal = client.get("/api/v1/projects/valencia/layers/network.growth_frames")
+
+    assert normal.status_code == 200, normal.text
+    assert normal.json()["frames"]
+    for response in (tubes, frames, crossings, final):
+        assert response.status_code == 200, response.text
+    frame_data = frames.json()
+    tube_count = len(tubes.json()["features"])
+    assert 0 < frame_data["events"][0]["frame"] < len(frame_data["frames"])
+    assert all(len(frame["r"]) == tube_count for frame in frame_data["frames"])
+    assert crossings.json()["features"]
+    assert final.json()["features"]
+
+
+def test_d0011_removes_other_cities_numbers_from_valencia(engine):
+    """d0004 copies the whole shared register; d0011 then keeps only Valencia's own entries."""
+    import json
+
+    from twin_api.data_migrations import d0011_scope_register_numbers_to_their_city as d0011
+
+    sql = "SELECT id FROM revision_numbers WHERE project_id=:p AND (id LIKE 'karachi.%' OR id LIKE 'san_francisco.%')"
+    d0011.upgrade(engine)  # an earlier test may have rerun d0004
+    assert _counts(engine, sql) == []
+    own = _counts(engine, "SELECT count(*) FROM revision_numbers WHERE project_id=:p AND id LIKE 'valencia.%'")
+    assert own[0][0] > 2000
+    with engine.begin() as connection:
+        connection.execute(text(
+            "INSERT INTO revision_numbers (project_id, revision, id, entry) VALUES (:p, :r, :i, CAST(:e AS jsonb))"),
+            {"p": "valencia", "r": 1, "i": "karachi.city.population.residents",
+             "e": json.dumps({"id": "karachi.city.population.residents"})})
+    assert len(_counts(engine, sql)) == 1
+    d0011.upgrade(engine)
+    assert _counts(engine, sql) == []
+    assert _counts(engine, "SELECT count(*) FROM revision_numbers WHERE project_id=:p AND id LIKE 'valencia.%'") == own
+    d0011.upgrade(engine)  # nothing left to do

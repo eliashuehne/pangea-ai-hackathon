@@ -197,6 +197,7 @@ class PnoaOrthoAdapter:
 
     key = "pnoa"
     title = "PNOA orthophotos (Spain)"
+    needs_exports = True  # centres the 25 cm core on the densest buildings (pipeline.built_focus)
     replaces: tuple[str, ...] = ()
 
     def __init__(self, core_km: float = 3.0, core_lat_km: float = 2.0,

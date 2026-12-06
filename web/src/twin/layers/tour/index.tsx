@@ -14,6 +14,7 @@ import { resolveCaption, type CaptionPart } from "../../tour/captions";
 import type { TourEngine } from "../../tour/engine";
 import { Tour } from "../../tour/Tour";
 import { tourOf, useTourState } from "../../tour/tours";
+import { useCityChanges } from "../../tour/saveCity";
 import type { LayerContext, LayerDef } from "../types";
 
 const query = () => new URLSearchParams(window.location.search);
@@ -50,14 +51,26 @@ function Sentence({ tour, numbers }: { tour: TourEngine; numbers: LayerContext["
   return null;
 }
 
+function GeneratedSentence({ tour }: { tour: TourEngine }) {
+  const state = useTourState(tour);
+  const scene = tour.scenes[state.index];
+  useEffect(() => {
+    ui.caption(state.phase === "run" && !state.holding && scene?.caption ? esc(scene.caption) : "");
+  }, [scene, state.phase, state.holding]);
+  useEffect(() => () => ui.caption(""), []);
+  return null;
+}
+
 function Scene({ project, numbers }: LayerContext) {
+  const changes = useCityChanges(project);
   const q = query();
   if (q.get("follow") === "1") return null;
-  const tour = tourOf(project);
+  const tour = changes?.tour ?? tourOf(project);
+  if (!tour) return null;
   return (
     <>
-      <Tour project={project} />
-      {tour && q.get("caption") !== "0" ? <Sentence tour={tour} numbers={numbers} /> : null}
+      <Tour key={changes?.commit ?? "authored"} tour={tour} fromUrl={!changes} />
+      {q.get("caption") !== "0" ? changes ? <GeneratedSentence tour={tour} /> : <Sentence tour={tour} numbers={numbers} /> : null}
     </>
   );
 }

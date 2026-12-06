@@ -1,0 +1,62 @@
+{
+ "project": "san_francisco",
+ "name": "San Francisco",
+ "rule": "Make Room (plan/build.py), see twin_api.plan.city",
+ "inputs": {
+  "hazards": "707d5acddaec4779",
+  "cover": "e1dbf74f11f59d6b",
+  "check": "8be3bdb7e45f69b1"
+ },
+ "grid": {
+  "width": 201,
+  "height": 157,
+  "pixel_deg": 0.0008983152841195216,
+  "west": -122.53020475390275,
+  "north": 37.84063302825072,
+  "m_per_cell": [
+   79.05,
+   99.33
+  ]
+ },
+ "stats": {
+  "population": 865537.9,
+  "residents_in_zones_lower": 463266.1,
+  "residents_in_zones_upper": 463669.6,
+  "residents_on_zone_cells": 490768.9,
+  "source_cells": 8572,
+  "receiving_cells": 4692,
+  "room_up_to_cap": 356812.5,
+  "moved": 356812.5,
+  "not_housed": 133956.4,
+  "mean_move_m": 3077.0,
+  "longest_move_m": 11079.7,
+  "density_cap_per_ha": 180.1,
+  "flows": 669,
+  "residents_in_zones_after_plan_lower": 106453.7,
+  "residents_on_zone_cells_after": 133956.4,
+  "residents_out_of_zones_lower": 356812.5,
+  "residents_in_zone_today_grid": {
+   "flood_river": 42.626996637294866,
+   "flood_coast": 2265.5793526515404,
+   "liquefaction": 92722.2496822462,
+   "landslide": 340852.40854546084,
+   "wildfire": 115701.15845600284
+  },
+  "residents_in_zone_after_plan_grid": {
+   "flood_river": 42.626996637294866,
+   "flood_coast": 1964.5958036442778,
+   "liquefaction": 20218.808424304192,
+   "landslide": 80881.84934424136,
+   "wildfire": 20110.449260850542
+  }
+ },
+ "focus": null,
+ "layers": {
+  "districts": 109,
+  "freed_land": 124
+ },
+ "limits": [
+  "Allocation on blocks of 5 x 5 cells; Valencia's plan allocates 100 m cells.",
+  "No partial-cell handling at the boundary and no read_sites receipts; counts are on the export grid."
+ ]
+}

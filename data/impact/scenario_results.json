@@ -278,8 +278,8 @@
           {
             "key": "energy.solar_yield_gwh",
             "today": null,
-            "plan": 1243.2,
-            "scenario": 1243.2,
+            "plan": 1238.5,
+            "scenario": 1238.5,
             "delta": 0.0,
             "delta_pct": 0.0,
             "effect": "same",
@@ -560,8 +560,8 @@
           "unit": "score",
           "encoding": {
             "scale": 0.003922,
-            "score_min": -0.2835,
-            "score_max": 0.774
+            "score_min": -0.2838,
+            "score_max": 0.7738
           },
           "receipt_ids": [
             "1c93ea29099c3ea4",
@@ -582,13 +582,13 @@
             "e54371a0c1e50938",
             "f918acca8b8e9845"
           ],
-          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2835, the 5th percentile, lower scores map to 1) to score_max (0.7740). Same frame and encoding as city-grids.",
-          "data_sha256": "1a36a242e792fe921ad038f7548338dc753ed41a7dfae659146590bf782d4c4c"
+          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2838, the 5th percentile, lower scores map to 1) to score_max (0.7738). Same frame and encoding as city-grids.",
+          "data_sha256": "26122417a1ad1833c5a29eec9c4c01fe59f32792c9b6a8ff2403dd53e0f64a66"
         },
         "candidates": [
           {
             "rank": 1,
-            "score": 1.6818,
+            "score": 1.6816,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -810,7 +810,7 @@
           },
           {
             "rank": 2,
-            "score": 1.6259,
+            "score": 1.6256,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -1032,7 +1032,7 @@
           },
           {
             "rank": 3,
-            "score": 1.6095,
+            "score": 1.6092,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -1254,7 +1254,7 @@
           },
           {
             "rank": 4,
-            "score": 1.3139,
+            "score": 1.3137,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -1476,7 +1476,7 @@
           },
           {
             "rank": 5,
-            "score": 0.9766,
+            "score": 0.9764,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -2128,8 +2128,8 @@
           {
             "key": "energy.solar_yield_gwh",
             "today": null,
-            "plan": 1243.2,
-            "scenario": 1241.6,
+            "plan": 1238.5,
+            "scenario": 1236.9,
             "delta": -1.6,
             "delta_pct": -0.13,
             "effect": "worse",
@@ -2295,12 +2295,12 @@
           }
         ],
         "score": {
-          "total": 1.6819,
+          "total": 1.6816,
           "by_group": {
             "population": -0.127,
             "green": 0.5789,
             "heat": 1.4013,
-            "energy": -0.0523,
+            "energy": -0.0526,
             "mobility": 0.009,
             "emergency": 0.0,
             "services": 0.0039,
@@ -2459,8 +2459,8 @@
           "unit": "score",
           "encoding": {
             "scale": 0.003922,
-            "score_min": -0.2818,
-            "score_max": 0.5309
+            "score_min": -0.282,
+            "score_max": 0.5306
           },
           "receipt_ids": [
             "1c93ea29099c3ea4",
@@ -2481,13 +2481,13 @@
             "e54371a0c1e50938",
             "f918acca8b8e9845"
           ],
-          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2818, the 5th percentile, lower scores map to 1) to score_max (0.5309). Same frame and encoding as city-grids.",
-          "data_sha256": "1232aad624eca569000b65cac8971e15eb49c7e75a049d6a4e9b0aeb536498d5"
+          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2820, the 5th percentile, lower scores map to 1) to score_max (0.5306). Same frame and encoding as city-grids.",
+          "data_sha256": "b4b76df7af487d6777cd29ac466bc483e4c0ad79bb37e416531f4c09c7def8a8"
         },
         "candidates": [
           {
             "rank": 1,
-            "score": 1.1959,
+            "score": 1.1957,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -2685,7 +2685,7 @@
           },
           {
             "rank": 2,
-            "score": 0.4894,
+            "score": 0.4892,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -2835,7 +2835,7 @@
           },
           {
             "rank": 3,
-            "score": 0.4437,
+            "score": 0.4434,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -2937,7 +2937,7 @@
           },
           {
             "rank": 4,
-            "score": 0.2621,
+            "score": 0.2618,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -3039,7 +3039,7 @@
           },
           {
             "rank": 5,
-            "score": 0.2445,
+            "score": 0.2441,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -3593,10 +3593,10 @@
           {
             "key": "energy.solar_yield_gwh",
             "today": null,
-            "plan": 1243.2,
-            "scenario": 1241.7,
+            "plan": 1238.5,
+            "scenario": 1237.0,
             "delta": -1.5,
-            "delta_pct": -0.12,
+            "delta_pct": -0.13,
             "effect": "worse",
             "lock_ok": true
           },
@@ -3760,12 +3760,12 @@
           }
         ],
         "score": {
-          "total": 1.1959,
+          "total": 1.1957,
           "by_group": {
             "population": -0.1957,
             "green": 0.2872,
             "heat": 1.1373,
-            "energy": -0.0265,
+            "energy": -0.0267,
             "mobility": 0.1118,
             "emergency": 0.0,
             "services": 0.0162,
@@ -3903,7 +3903,7 @@
           "unit": "score",
           "encoding": {
             "scale": 0.003922,
-            "score_min": -8.6181,
+            "score_min": -8.6234,
             "score_max": 2.0765
           },
           "receipt_ids": [
@@ -3925,8 +3925,8 @@
             "e54371a0c1e50938",
             "f918acca8b8e9845"
           ],
-          "note": "Score of placing the object (145 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-8.6181, the 5th percentile, lower scores map to 1) to score_max (2.0765). Same frame and encoding as city-grids.",
-          "data_sha256": "fca0d8073962f64d40dface7bb15587917dac5cb2108ff8d6065d811aeace759"
+          "note": "Score of placing the object (145 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-8.6234, the 5th percentile, lower scores map to 1) to score_max (2.0765). Same frame and encoding as city-grids.",
+          "data_sha256": "ce749ac07d221f4c13b1a301ee2a706315de99f717876be5b5cc9add13fdb1ac"
         },
         "candidates": [
           {
@@ -8604,8 +8604,8 @@
           {
             "key": "energy.solar_yield_gwh",
             "today": null,
-            "plan": 1243.2,
-            "scenario": 1243.2,
+            "plan": 1238.5,
+            "scenario": 1238.5,
             "delta": -0.0,
             "delta_pct": -0.0,
             "effect": "same",

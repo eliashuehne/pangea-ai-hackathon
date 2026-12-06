@@ -2,6 +2,8 @@
  "summary": {
   "plan_residents": 860025,
   "demand_points_count": 637,
+  "demand_points_verified_count": 573,
+  "crossings_verified_count": 132,
   "today_north_residents": 355624,
   "today_south_residents": 312692,
   "today_outside_halves_residents": 28117,

@@ -26,10 +26,13 @@ from typing import Any
 
 from sqlalchemy.engine import Engine
 
-from ..opendata.fetch import Fetcher
+from ..city_datasets import DATASETS
+from ..opendata.base import Context
+from ..opendata.fetch import FetchError, Fetcher
 from ..pangeai.toolkit import Toolkit, ToolkitUnavailable, ToolResult, open_toolkit
 from . import assets as grid_assets
-from . import check, pipeline, recipe, store, tiling
+from . import check, discovery, ingestion, pipeline, public_vectors, recipe, store, tiling
+from .import_status import CatalogueLink, ImportProgress, read_line_preview
 
 log = logging.getLogger(__name__)
 
@@ -278,104 +281,252 @@ async def locate(
     return None
 
 
+class RequiredExportFailed(RuntimeError):
+    """A required download failed and the baseline must not be replaced."""
+
+
 async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Toolkit | None = None,
                       sleep=asyncio.sleep, fetcher: Fetcher | None = None) -> None:
-    """Run the import recipe and publish a revision. fetcher: open data (default OPENDATA_MODE)."""
+    """Discover sources, download supported inputs, and atomically publish the baseline."""
+    if not store.claim_import(engine, project_id, job_id):
+        return
     project = store.get_project(engine, project_id)
     if project is None:
         return
     place = project["place"] or {}
+    query = project.get("query") or {}
+    country = query.get("country") or place.get("country") or ""
+    city = query.get("name") or (place.get("display_name") or project["name"]).split(",")[0]
     steps = recipe.import_steps(project["boundary_ref"], place["bbox"])
-    boundary = store.get_boundary(engine, project_id)  # clips grids fetched in tiles
+    catalogue_step, *exports = steps
+    boundary = store.get_boundary(engine, project_id)
     session = f"project:{project_id}:job:{job_id}"
-    store.update_job(engine, job_id, state="running", steps_total=len(steps))
+    status = ImportProgress(phase="discovery", catalogues=[
+        CatalogueLink(title=title, url=url) for title, url in discovery.catalogue_hints(country)
+    ])
+    results: dict[str, ToolResult] = {}
+    downloaded: dict[str, list[str]] = {}
+    skipped: list[str] = []
     own = toolkit is None
+
+    def report(title: str | None, message: str | None = None, **values: Any) -> None:
+        store.update_job(engine, job_id, step=title, message=message,
+                         steps_done=status.completed, steps_total=status.total,
+                         import_progress=status.model_dump(mode="json"), **values)
+
     try:
+        report("Checking PangeAI’s layer catalogue", state="running")
         toolkit = toolkit or await open_toolkit()
-    except ToolkitUnavailable as exc:
-        _fail(engine, project_id, job_id, str(exc), keep_ready=project["current_revision"] is not None)
-        return
-    try:
-        results: dict[str, ToolResult] = {}
-        skipped: list[str] = []
-        for i, step in enumerate(steps):
-            store.update_job(engine, job_id, step=step.title, steps_done=i, message=None)
-
-            def waiting(result: ToolResult, delay: float, step=step) -> None:
-                store.update_job(engine, job_id, message=f"PangeAI is building this export; next try in {int(delay)} s. {result.summary or ''}".strip())
-
-            def retried(result: ToolResult, old_m: int, new_m: int, i=i) -> None:
-                store.save_receipt(engine, project_id, job_id, result)
-                steps[i] = replace(steps[i], args={**steps[i].args, "cell_m": new_m},
-                                   title=steps[i].title.replace(f"({old_m} m)", f"({new_m} m)"))
-                store.update_job(engine, job_id, step=steps[i].title,
-                                 message=f"The grid is too large at {old_m} m; PangeAI is asked again at {new_m} m.")
-
-            def part_done(part: ToolResult, done: int, label: str, step=step) -> None:
-                store.save_receipt(engine, project_id, job_id, part)
-                store.update_job(engine, job_id,
-                                 message=f"{step.title}: {label} exported (area split by PangeAI).")
-
-            result = await call_step(toolkit, step, session=session,
-                                     on_wait=waiting, sleep=sleep, on_retry=retried,
-                                     on_part=part_done, bbox=place["bbox"], boundary=boundary)
-            store.save_receipt(engine, project_id, job_id, result)
-            if result.finished:
-                results[step.key] = result
-                continue
-            reason = result.message or result.status
-            if step.required:
-                _fail(engine, project_id, job_id, f"{steps[i].title}: {reason}",
-                      keep_ready=project["current_revision"] is not None)
-                return
-            skipped.append(f"{steps[i].title}: {reason}")
-
-        feature_layers = []
-        for kind in recipe.FEATURE_KINDS:
-            result = results.get(f"features.{kind}")
-            files = [f for f in (result.files if result else []) if f.suffix in (".geojson", ".json")]
-            if result and files:
-                feature_layers.append((f"osm.{kind}", recipe.FEATURE_TITLES[kind], result.call_ids, files[0]))
-        # Grid exports become revision assets; an invalid grid is skipped, not fatal.
-        assets, skipped_grids = grid_assets.collect(steps, results)
-        skipped += skipped_grids
-
-        receipt_ids = [c for r in results.values() for c in r.call_ids]
-        checked = project["check"] or {}
-        receipt_ids += [c for c in [place.get("call_id"), checked.get("call_id")] if c]
-        versions = {r.data_version for r in results.values() if r.data_version}
-        check_numbers = checked.get("numbers") or []
-
-        # Open data for the gaps, 3D city, aerial image, analysis (workflow.pipeline).
-        store.update_job(engine, job_id, steps_total=len(steps) + pipeline.STAGES, steps_done=len(steps))
-        done = [len(steps)]
-
-        def progress(title: str) -> None:
-            store.update_job(engine, job_id, step=title, steps_done=min(done[0], len(steps) + pipeline.STAGES - 1),
-                             message=None)
-            done[0] += 1
-
         with tempfile.TemporaryDirectory(prefix=f"import-{project_id}-") as tmp:
-            extras = await asyncio.to_thread(
-                pipeline.run_stages, project=project, boundary=store.get_boundary(engine, project_id),
-                results=results, feature_layers=feature_layers, check_numbers=check_numbers,
-                progress=progress, workdir=Path(tmp), fetcher=fetcher)
-            for receipt in extras.receipts:
-                store.save_source_receipt(engine, project_id, job_id, receipt)
-            skipped += extras.skipped
-            revision = store.publish_revision(
-                engine, project_id, job_id,
-                data_version=",".join(sorted(versions)) or checked.get("data_version"),
-                receipt_ids=receipt_ids + extras.receipt_ids,
-                feature_layers=feature_layers + extras.feature_layers,
-                numbers=check_numbers + extras.numbers,
-                assets=assets + extras.assets,
-                city_parts=extras.city_parts,
-                comparisons=extras.comparisons,
-            )
-        message = ("Skipped: " + " | ".join(skipped)) if skipped else None
-        store.update_job(engine, job_id, state="succeeded", step=None, steps_done=len(steps) + pipeline.STAGES,
-                         revision=revision, message=message)
+            workdir = Path(tmp)
+            acquired = None
+
+            async def discover() -> None:
+                result = await call_step(toolkit, catalogue_step, session=session, sleep=sleep)
+                store.save_receipt(engine, project_id, job_id, result)
+                if result.finished:
+                    results[catalogue_step.key] = result
+                status.datasets = discovery.checklist(steps, pipeline.pangeai_available(results), country)
+                status.total = len(status.datasets)
+                mode = fetcher.mode if fetcher is not None else os.environ.get("OPENDATA_MODE")
+                has_web = getattr(toolkit, "name", None) == "live" and mode != "replay"
+                if has_web:
+                    status.completed = sum(row.status == "planned" for row in status.datasets)
+                    report("Searching public data catalogues")
+                    candidates = await discovery.search(city, country, place["bbox"], status.datasets)
+                    status.datasets = [candidates.get(row.id, row) for row in status.datasets]
+                status.completed = status.total
+                report("Source discovery complete")
+
+            export_for = {}
+
+            def mark_download(keys: set[str], receipt_ids: list[str]) -> None:
+                for key in keys:
+                    downloaded[key] = sorted(set(downloaded.get(key, []) + receipt_ids))
+                for row in status.datasets:
+                    if row.id in keys:
+                        row.status = "downloaded"
+                        row.receipt_ids = downloaded[row.id]
+
+            async def fetch() -> None:
+                nonlocal acquired
+                candidates = [row for row in status.datasets if public_vectors.can_download(row)][:public_vectors.MAX_DATASETS]
+                status.phase, status.completed, status.total = "download", 0, len(exports) + len(candidates) + 1
+                for row in status.datasets:
+                    for key in discovery.export_keys(row, exports):
+                        export_for.setdefault(key, set()).add(row.id)
+                report("Downloading city datasets")
+                limit = asyncio.Semaphore(3)
+
+                async def download(step: recipe.Step) -> None:
+                    if step.key in results:  # finished in an earlier attempt of this node
+                        status.completed += 1
+                        return
+                    async with limit:
+                        keys = export_for.get(step.key, set())
+                        for row in status.datasets:
+                            if row.id in keys and row.status == "planned":
+                                row.status = "downloading"
+                        report(step.title)
+
+                        def waiting(result: ToolResult, delay: float) -> None:
+                            report(step.title, f"PangeAI is building this export. Trying again in {int(delay)} s.")
+
+                        def retried(result: ToolResult, old_m: int, new_m: int) -> None:
+                            store.save_receipt(engine, project_id, job_id, result)
+                            report(step.title, f"Retrying the grid at {new_m} m resolution.")
+
+                        def part_done(part: ToolResult, done: int, label: str) -> None:
+                            store.save_receipt(engine, project_id, job_id, part)
+                            report(step.title, f"{label.capitalize()} exported.")
+
+                        result = await call_step(toolkit, step, session=session, sleep=sleep, on_wait=waiting,
+                                                 on_retry=retried, on_part=part_done,
+                                                 bbox=place["bbox"], boundary=boundary)
+                        store.save_receipt(engine, project_id, job_id, result)
+                        if result.finished:
+                            results[step.key] = result
+                            if result.files and step.key != "find_scenes":
+                                if step.tool == "export_grid":
+                                    bands = {band.get("layer") for band in (result.payload or {}).get("bands", [])}
+                                    keys = {key for key in keys if DATASETS[key].band in bands}
+                                mark_download(keys, result.call_ids)
+                                if step.key in {"features.roads", "features.waterways"}:
+                                    vector = next((path for path in result.files if path.suffix in (".geojson", ".json")), None)
+                                    if vector is not None:
+                                        try:
+                                            lines = await asyncio.to_thread(read_line_preview, vector)
+                                        except OSError:
+                                            lines = []
+                                        if lines:
+                                            status.preview_lines[step.key] = lines
+                        else:
+                            reason = f"{step.title}: {result.message or result.status}"
+                            if step.required:
+                                raise RequiredExportFailed(reason)
+                            skipped.append(reason)
+                        status.completed += 1
+                        report(step.title)
+
+                async def public_download(row):
+                    async with limit:
+                        report(f"Checking a public source for {row.title.lower()}")
+                        ctx = Context(project_id, project["name"], place["bbox"], boundary,
+                                      public_vectors.open_catalogue_fetcher(), workdir / "public")
+                        try:
+                            outcome = await asyncio.to_thread(public_vectors.download, row, ctx)
+                        except (FetchError, OSError, ValueError) as exc:
+                            log.info("Public source unavailable for %s: %s", row.id, type(exc).__name__)
+                            outcome = None
+                        if outcome and outcome.layers:
+                            mark_download({row.id}, outcome.layers[0].receipt_ids)
+                        else:
+                            row.status = "skipped"  # the record keeps its link; its data was not usable
+                        status.completed += 1
+                        report("Checking public sources")
+                        return outcome
+
+                def adapter_progress(title: str) -> None:
+                    report(title)
+
+                def open_data(which):
+                    return asyncio.to_thread(
+                        pipeline.download_open_data, project=project, boundary=boundary, results=dict(results),
+                        progress=adapter_progress, workdir=workdir, fetcher=fetcher, which=which,
+                    )
+
+                # Open data that does not read the PangeAI exports downloads side by side with them.
+                early_task = asyncio.create_task(open_data(lambda a: not pipeline.needs_exports(a)))
+                export_tasks = [asyncio.create_task(download(step)) for step in exports]
+                public_tasks = [asyncio.create_task(public_download(row)) for row in candidates]
+                tasks = [early_task, *export_tasks, *public_tasks]
+                try:
+                    await asyncio.gather(*tasks)
+                finally:
+                    for task in tasks:
+                        if not task.done():
+                            task.cancel()
+                    await asyncio.gather(*tasks, return_exceptions=True)
+
+                acquired = pipeline.merge_open_data(early_task.result(), await open_data(pipeline.needs_exports))
+                open_extras, _ = acquired
+                for task in public_tasks:
+                    outcome = task.result()
+                    if outcome:
+                        open_extras.receipts.extend(outcome.receipts)
+                        open_extras.feature_layers.extend(
+                            (layer.key, layer.title, layer.receipt_ids, layer.path) for layer in outcome.layers
+                        )
+                sources = {key: ids for key, _title, ids, _path in open_extras.feature_layers}
+                sources.update({asset["key"]: asset["receipt_ids"] for asset in open_extras.assets})
+                if "ortho" in open_extras.city_parts:
+                    sources["ortho"] = [r.call_id for r in open_extras.receipts if r.source == "ign-pnoa"]
+                for row in status.datasets:
+                    output = DATASETS[row.id].open_output
+                    if output and output.key in sources and row.id not in downloaded:
+                        row.source = output.provider
+                        mark_download({row.id}, sources[output.key])
+                    elif row.status in {"planned", "downloading"}:
+                        selected_scene = results.get("find_scenes") if DATASETS[row.id].scene else None
+                        if selected_scene and (selected_scene.payload or {}).get("scene"):
+                            row.status = "planned"
+                            row.receipt_ids = selected_scene.call_ids
+                        else:
+                            row.status = "skipped"
+                status.completed = status.total
+                report("Downloads complete")
+
+            async def publish() -> int:
+                status.phase, status.completed, status.total = "ingest", 0, 3
+                report("Validating and aligning datasets")
+                feature_layers = []
+                for kind in recipe.FEATURE_KINDS:
+                    result = results.get(f"features.{kind}")
+                    files = [f for f in (result.files if result else []) if f.suffix in (".geojson", ".json")]
+                    if result and files:
+                        feature_layers.append((f"osm.{kind}", recipe.FEATURE_TITLES[kind], result.call_ids, files[0]))
+                assets, skipped_grids = await asyncio.to_thread(grid_assets.collect, steps, results)
+                skipped.extend(skipped_grids)
+                checked = project["check"] or {}
+                check_numbers = checked.get("numbers") or []
+
+                def progress(title: str) -> None:
+                    status.completed = max(status.completed, 1 if title.startswith("3D city:") else 2)
+                    report(title)
+
+                extras = await asyncio.to_thread(
+                    pipeline.run_stages, project=project, boundary=boundary, results=results,
+                    feature_layers=feature_layers, check_numbers=check_numbers, progress=progress,
+                    workdir=workdir, fetcher=fetcher, acquired=acquired,
+                )
+                for receipt in extras.receipts:
+                    store.save_source_receipt(engine, project_id, job_id, receipt)
+                skipped.extend(extras.skipped)
+                receipt_ids = [c for r in results.values() for c in r.call_ids]
+                receipt_ids += [c for c in [place.get("call_id"), checked.get("call_id")] if c]
+                versions = {r.data_version for r in results.values() if r.data_version}
+                all_layers = feature_layers + extras.feature_layers
+                all_assets = assets + extras.assets
+                report("Publishing the city baseline")
+                discovery.mark_imported(status.datasets, all_layers, all_assets, extras.city_parts)
+                for row in status.datasets:
+                    if row.status == "planned":
+                        row.status = "skipped"
+                status.phase, status.completed = "complete", status.total
+                return await asyncio.to_thread(
+                    store.publish_revision, engine, project_id, job_id,
+                    data_version=",".join(sorted(versions)) or checked.get("data_version"),
+                    receipt_ids=receipt_ids + extras.receipt_ids,
+                    feature_layers=all_layers, numbers=check_numbers + extras.numbers,
+                    assets=all_assets, city_parts=extras.city_parts, comparisons=extras.comparisons,
+                    import_progress=status.model_dump(mode="json"),
+                    import_message=("Skipped: " + " | ".join(skipped)) if skipped else None,
+                )
+
+            await ingestion.run_graph(discover, fetch, publish,
+                                      permanent=(RequiredExportFailed, ToolkitUnavailable))
+    except (ToolkitUnavailable, RequiredExportFailed) as exc:
+        _fail(engine, project_id, job_id, str(exc), keep_ready=project["current_revision"] is not None)
     except Exception as exc:  # noqa: BLE001 - the job records why it failed
         log.exception("import %s failed", project_id)
         _fail(engine, project_id, job_id, f"{type(exc).__name__}: {exc}",

@@ -2667,7 +2667,7 @@
   },
   {
    "id": "valencia.impact.baseline.energy_solar_yield_gwh.plan",
-   "value": 1243.2,
+   "value": 1238.5,
    "unit": "GWh",
    "text": "Yearly yield of rooftop and ground solar in plan v0f, the impact model's baseline.",
    "source": {
@@ -3827,7 +3827,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.suitability.score_min",
-   "value": -0.2835,
+   "value": -0.2838,
    "unit": "points",
    "text": "Lowest score on the suitability surface (score_min is the 5th percentile), in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "source": {
@@ -3899,7 +3899,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.suitability.score_max",
-   "value": 0.774,
+   "value": 0.7738,
    "unit": "points",
    "text": "Highest score on the suitability surface (score_min is the 5th percentile), in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "source": {
@@ -3971,7 +3971,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank1.score",
-   "value": 1.6818,
+   "value": 1.6816,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 1 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "source": {
@@ -4765,7 +4765,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank2.score",
-   "value": 1.6259,
+   "value": 1.6256,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 2 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "source": {
@@ -5560,7 +5560,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank3.score",
-   "value": 1.6095,
+   "value": 1.6092,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 3 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "source": {
@@ -6354,7 +6354,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank4.score",
-   "value": 1.3139,
+   "value": 1.3137,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 4 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "source": {
@@ -7148,7 +7148,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank5.score",
-   "value": 0.9766,
+   "value": 0.9764,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 5 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "source": {
@@ -9310,7 +9310,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha_best.energy_solar_yield_gwh.scenario",
-   "value": 1241.6,
+   "value": 1236.9,
    "unit": "GWh",
    "text": "Yearly yield of rooftop and ground solar in the scenario: a new park of 5 ha on the optimizer's best place.",
    "source": {
@@ -10615,7 +10615,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha_best.score.total",
-   "value": 1.6819,
+   "value": 1.6816,
    "unit": "points",
    "text": "Weighted score of the scenario against plan v0f, one point per 1 % of the city: a new park of 5 ha on the optimizer's best place.",
    "source": {
@@ -10903,7 +10903,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha_best.score.energy",
-   "value": -0.0523,
+   "value": -0.0526,
    "unit": "points",
    "text": "Score of the group energy against plan v0f in the scenario: a new park of 5 ha on the optimizer's best place.",
    "source": {
@@ -11623,7 +11623,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.suitability.score_min",
-   "value": -0.2818,
+   "value": -0.282,
    "unit": "points",
    "text": "Lowest score on the suitability surface (score_min is the 5th percentile), in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -11695,7 +11695,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.suitability.score_max",
-   "value": 0.5309,
+   "value": 0.5306,
    "unit": "points",
    "text": "Highest score on the suitability surface (score_min is the 5th percentile), in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -11767,7 +11767,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank1.score",
-   "value": 1.1959,
+   "value": 1.1957,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 1 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -12562,7 +12562,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.score",
-   "value": 0.4894,
+   "value": 0.4892,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 2 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -13357,7 +13357,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank3.score",
-   "value": 0.4437,
+   "value": 0.4434,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 3 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -14152,7 +14152,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank4.score",
-   "value": 0.2621,
+   "value": 0.2618,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 4 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -14946,7 +14946,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank5.score",
-   "value": 0.2445,
+   "value": 0.2441,
    "unit": "points",
    "text": "Weighted score against plan v0f of the optimizer's candidate of rank 5 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -17108,7 +17108,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.energy_solar_yield_gwh.scenario",
-   "value": 1241.7,
+   "value": 1237.0,
    "unit": "GWh",
    "text": "Yearly yield of rooftop and ground solar in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "source": {
@@ -17252,7 +17252,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.energy_solar_yield_gwh.delta_pct",
-   "value": -0.12,
+   "value": -0.13,
    "unit": "%",
    "text": "Change of yearly yield of rooftop and ground solar against plan v0f in percent of the plan's value, in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "source": {
@@ -18632,7 +18632,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.score.total",
-   "value": 1.1959,
+   "value": 1.1957,
    "unit": "points",
    "text": "Weighted score of the scenario against plan v0f, one point per 1 % of the city: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "source": {
@@ -18920,7 +18920,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.score.energy",
-   "value": -0.0265,
+   "value": -0.0267,
    "unit": "points",
    "text": "Score of the group energy against plan v0f in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "source": {
@@ -19640,7 +19640,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.suitability.score_min",
-   "value": -8.6181,
+   "value": -8.6234,
    "unit": "points",
    "text": "Lowest score on the suitability surface (score_min is the 5th percentile), in the scenario: better places for flood park FP-OB, all group weights 1.",
    "source": {

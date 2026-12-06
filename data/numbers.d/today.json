@@ -440,6 +440,21 @@
    "used_in": [
     "readme"
    ]
+  },
+  {
+   "id": "valencia.today.biomass.total_mgc",
+   "unit": "Mg C",
+   "text": "Carbon in above-ground biomass inside the city boundary today. The read_sites response stores the aggregate in mean and labels the total unit Mg C in total_units.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "f6678848560ef8f5",
+    "path": "payload.sites[0].values.biomass.mean",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
   }
  ]
 }

@@ -84,7 +84,9 @@ THUMBNAIL_MAX_BYTES = 1_500_000
 
 
 @router.put("/projects/{project_id}/thumbnail", status_code=204)
-async def put_thumbnail(project_id: str, request: Request) -> Response:
+async def put_thumbnail(
+    project_id: str, request: Request, view: str | None = None, revision: int | None = None,
+) -> Response:
     """Store the twin's 3D preview of the current revision. A new upload replaces the old one."""
     source = _source(request)
     if not isinstance(source, PostGISSource):
@@ -101,13 +103,16 @@ async def put_thumbnail(project_id: str, request: Request) -> Response:
         raise HTTPException(status_code=415, detail=f"Body is not {media_type}")
 
     with source.engine.connect() as connection:
-        revision = connection.execute(
+        current = connection.execute(
             select(projects.c.current_revision).where(projects.c.id == project_id)
         ).first()
-    if revision is None:
+    if current is None:
         raise HTTPException(status_code=404, detail="Unknown project")
-    if revision[0] is None:
+    if current[0] is None:
         raise HTTPException(status_code=409, detail="The project has no imported revision yet")
+
+    if revision is not None and revision != current[0]:
+        raise HTTPException(status_code=409, detail="The current revision changed before preview capture")
 
     fd, tmp = tempfile.mkstemp(prefix="thumb-")
     try:
@@ -119,10 +124,13 @@ async def put_thumbnail(project_id: str, request: Request) -> Response:
     values = {
         "kind": "thumbnail", "title": "3D preview", "storage_key": stored.key, "media_type": media_type,
         "bytes": stored.bytes, "sha256": stored.sha256, "receipt_ids": [],
-        "meta": {"captured_at": datetime.now(UTC).isoformat(timespec="seconds")},
+        "meta": {
+            "captured_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            **({"view": "city-center"} if view == "city-center" else {}),
+        },
     }
     statement = insert(revision_assets).values(
-        project_id=project_id, revision=revision[0], key=THUMBNAIL_KEY, **values,
+        project_id=project_id, revision=current[0], key=THUMBNAIL_KEY, **values,
     )
     with source.engine.begin() as connection:
         connection.execute(statement.on_conflict_do_update(

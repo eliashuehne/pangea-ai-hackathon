@@ -6,6 +6,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import type { RoadClass } from "../api";
 import type { Polylines } from "../geometry.worker";
 import type { AssetDetail } from "../viewPreferences";
+import { beginFx, createAgentFx, endFx, nightFactor, pushLamp, pushGround } from "./agentFx";
 import { useWorld } from "../world/context";
 import { loadAgentAssets, type AgentAssets } from "./agentModels";
 
@@ -163,6 +164,9 @@ interface AgentState {
   dist: Float32Array;
   /** Seconds spent yielding at a junction, for the right-of-way timeout. */
   wait: Float32Array;
+  /** Actual speed after acceleration limits, and seconds the brake lights stay on. */
+  vel: Float32Array;
+  brake: Float32Array;
 }
 
 function makeAgents(n: number): AgentState {
@@ -184,6 +188,8 @@ function makeAgents(n: number): AgentState {
     colorIdx: new Uint8Array(n),
     dist: new Float32Array(n),
     wait: new Float32Array(n),
+    vel: new Float32Array(n),
+    brake: new Float32Array(n),
   };
 }
 
@@ -315,6 +321,8 @@ interface Props {
   kind: "cars" | "people";
   assetDetail?: AssetDetail;
   castShadow?: boolean;
+  /** Time of day: head and tail lamps light up at golden hour and night. */
+  time?: "day" | "golden" | "night";
 }
 
 interface WheelTransform {
@@ -352,7 +360,7 @@ function instanced(geometry: THREE.BufferGeometry, material: THREE.Material, cap
  * real GLB models near, their lod2 mid-range, and the classic proxies far.
  * While the assets load (or if loading fails) everything uses the proxies.
  */
-export function Agents({ roads, classes, target, count, kind, assetDetail = "efficient", castShadow = false }: Props) {
+export function Agents({ roads, classes, target, count, kind, assetDetail = "efficient", castShadow = false, time: timeOfDay = "day" }: Props) {
   const world = useWorld();
   const gl = useThree((s) => s.gl);
   const net = useMemo(() => new Network(roads, kind === "cars" ? 8 : 3), [roads, kind]);
@@ -485,6 +493,11 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       }
     };
   }, [pools]);
+
+  // Contact shadows for every near and mid agent; lamps for cars within LIGHT_RADIUS.
+  const fx = useMemo(() => createAgentFx(Math.min(count, 1400), kind === "cars" ? Math.min(count, 400) : 0), [count, kind]);
+  useEffect(() => () => fx.dispose(), [fx]);
+  const night = nightFactor(timeOfDay);
 
   const rendered: THREE.InstancedMesh[] = [...fallback.meshes];
   if (pools) {
@@ -801,6 +814,15 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
         }
       }
 
+      if (kind === "cars") {
+        // Pull away gently (2.5 m/s2) but brake at once, so following gaps stay safe.
+        // Brake lights stay on briefly after a real slow-down or while standing.
+        const v = agents.vel[i];
+        if (stepSpeed < v - 3 * dt || stepSpeed < 0.5) agents.brake[i] = 0.6;
+        else agents.brake[i] = Math.max(0, agents.brake[i] - dt);
+        stepSpeed = Math.min(stepSpeed, v + 2.5 * dt);
+        agents.vel[i] = stepSpeed;
+      }
       agents.s[i] += stepSpeed * dt;
       agents.dist[i] += stepSpeed * dt;
       let guard = 0;
@@ -960,6 +982,48 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
     const personPools = kind === "people" ? (pools as PersonPools) : null;
     if (personPools) for (const u of personPools.uniforms) u.uTime.value = time;
 
+    beginFx(fx);
+    const lr2 = LIGHT_RADIUS * LIGHT_RADIUS;
+    const shadowA = 0.36 - 0.06 * night;
+    const pushAgentFx = (i: number, mi: number, d2: number) => {
+      const px = agents.px[i];
+      const pz = agents.pz[i];
+      const y = agents.py[i] + 0.03;
+      if (kind === "people") {
+        pushGround(fx.shadows, px, y, pz, agents.tx[i], agents.tz[i], 1.1, 0.9, shadowA * 0.8, 0.1, 0, 0);
+        return;
+      }
+      const L = assets!.cars[mi].lamps;
+      const hx = agents.hx[i];
+      const hz = agents.hz[i];
+      // Model space under m: world = p + heading * x + (-hz, hx) * z.
+      const cx = (L.frontX + L.rearX) / 2;
+      pushGround(fx.shadows, px + hx * cx, y, pz + hz * cx, hx, hz, L.length * 1.3, L.width * 1.6, shadowA, 0.15, 0, 0);
+      if (d2 > lr2) return;
+      const fade = 1 - THREE.MathUtils.smoothstep(d2, 80 * 80, lr2);
+      const brake = Math.min(1, agents.brake[i] / 0.18);
+      const head = night * fade;
+      const tail = Math.max(night * 0.48, brake * 0.75) * fade;
+      const lx = (ox: number, oz: number) => px + hx * ox - hz * oz;
+      const lz = (ox: number, oz: number) => pz + hz * ox + hx * oz;
+      const ly = agents.py[i];
+      if (head > 0.01) {
+        const [frontX, frontY, frontZ] = L.front;
+        pushLamp(fx.lamps, lx(frontX, frontZ), ly + frontY, lz(frontX, frontZ), 0.26, 1, 0.92, 0.78, head);
+        pushLamp(fx.lamps, lx(frontX, -frontZ), ly + frontY, lz(frontX, -frontZ), 0.26, 1, 0.92, 0.78, head);
+        if (night > 0.5) {
+          const reach = 9;
+          const bx = L.frontX + reach / 2;
+          pushGround(fx.beams, lx(bx, 0), y + 0.01, lz(bx, 0), hx, hz, reach, L.width * 1.4, 1, 0.9, 0.72, 0.12 * head);
+        }
+      }
+      if (tail > 0.01) {
+        const [rearX, rearY, rearZ] = L.rear;
+        pushLamp(fx.lamps, lx(rearX, rearZ), ly + rearY, lz(rearX, rearZ), 0.22, 0.83, 0.12, 0.08, tail);
+        pushLamp(fx.lamps, lx(rearX, -rearZ), ly + rearY, lz(rearX, -rearZ), 0.22, 0.83, 0.12, 0.08, tail);
+      }
+    };
+
     let farCount = 0;
     for (let i = 0; i < active; i++) {
       if (agents.line[i] < 0) continue;
@@ -971,6 +1035,8 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       const mi = agents.model[i];
       const hx = kind === "cars" ? agents.hx[i] : agents.tx[i];
       const hz = kind === "cars" ? agents.hz[i] : agents.tz[i];
+
+      if (pools && (nearSet.has(i) || d2 < mr2)) pushAgentFx(i, mi, d2);
 
       if (nearSet.has(i) && carPools) {
         const pool = carPools.near[mi];
@@ -1144,6 +1210,18 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
         }
       }
     }
+    endFx(fx);
+    if (carPools) {
+      // Lamp materials of the near models: the lenses light up with the time of day.
+      for (const m of assets!.cars) {
+        for (const p of (efficient ? m.nearEff : m.near).parts) {
+          if (!p.light) continue;
+          const mat = p.material as THREE.MeshStandardMaterial;
+          const base = p.baseEmissive ?? 1;
+          mat.emissiveIntensity = p.light === "front" ? base * (0.2 + night * 1.2) : base * (0.25 + night * 0.65);
+        }
+      }
+    }
   });
 
   if (count <= 0) return null;
@@ -1153,9 +1231,13 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       {rendered.map((m, i) => (
         <primitive key={i} object={m} />
       ))}
+      {pools ? <primitive object={fx.group} /> : null}
     </group>
   );
 }
+
+/** Lamp details fade out before the camera reaches this distance in metres. */
+const LIGHT_RADIUS = 120;
 
 const AXES = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0) };
 const ONE = new THREE.Vector3(1, 1, 1);

@@ -39,6 +39,7 @@ from .db import (
     revision_numbers,
 )
 from .paths import REPO_ROOT
+from .register import for_project
 from .storage import default_storage, sha256_file
 
 
@@ -246,7 +247,7 @@ class FixtureSource:
         if path is None or not path.is_file():
             return []
         register = json.loads(path.read_text(encoding="utf-8"))
-        return [NumberEntry.model_validate(n) for n in register["numbers"]]
+        return [NumberEntry.model_validate(n) for n in for_project(register["numbers"], project_id)]
 
     def comparisons(self, project_id: str) -> list[Comparison] | None:
         entry = self._projects.get(project_id)
@@ -343,14 +344,15 @@ class PostGISSource:
                         select(project_jobs.c.project_id, project_jobs.c.kind, project_jobs.c.state,
                                project_jobs.c.step, project_jobs.c.steps_done, project_jobs.c.steps_total,
                                project_jobs.c.message, project_jobs.c.updated_at)
+                        .where(project_jobs.c.kind != "save_city")
                         .ext(distinct_on(project_jobs.c.project_id))
                         .order_by(project_jobs.c.project_id, project_jobs.c.created_at.desc())
                     ).mappings()
                 }
                 thumbs = {
-                    row["project_id"]: row["sha256"]
+                    row["project_id"]: (row["sha256"], (row["meta"] or {}).get("view"))
                     for row in connection.execute(
-                        select(revision_assets.c.project_id, revision_assets.c.sha256)
+                        select(revision_assets.c.project_id, revision_assets.c.sha256, revision_assets.c.meta)
                         .select_from(revision_assets.join(projects, and_(
                             projects.c.id == revision_assets.c.project_id,
                             projects.c.current_revision == revision_assets.c.revision,
@@ -363,7 +365,9 @@ class PostGISSource:
         return [self._summary(row, jobs.get(row["id"]), thumbs.get(row["id"])) for row in rows]
 
     @staticmethod
-    def _summary(row, job, thumb_sha: str | None) -> Project:
+    def _summary(row, job, thumbnail: tuple[str, str | None] | None) -> Project:
+        thumb_sha, thumb_view = thumbnail or (None, None)
+        thumb_variant = "&view=city-center" if thumb_view == "city-center" else ""
         place = row["place"] or {}
         check = row["check"] or {}
         updated = row["updated_at"]
@@ -377,7 +381,7 @@ class PostGISSource:
             message=row["message"], updated_at=updated,
             job=JobProgress.model_validate({k: v for k, v in job.items() if k not in ("project_id", "updated_at")})
             if job is not None else None,
-            thumbnail=(f"/api/v1/projects/{row['id']}/assets/{THUMBNAIL_KEY}?v={thumb_sha}"
+            thumbnail=(f"/api/v1/projects/{row['id']}/assets/{THUMBNAIL_KEY}?v={thumb_sha}{thumb_variant}"
                        if thumb_sha else None),
         )
 
@@ -409,17 +413,27 @@ class PostGISSource:
                     revision_layers.c.revision == project.current_revision,
                     revision_layers.c.key == key,
                 ))
-                if exists is None:
-                    return None
-                body = connection.scalar(text(
-                    "SELECT json_build_object('type', 'FeatureCollection', 'features', "
-                    "coalesce(json_agg(json_build_object('type', 'Feature', "
-                    "'geometry', ST_AsGeoJSON(geom, 7)::json, 'properties', properties) ORDER BY seq), '[]'::json)) "
-                    "FROM features WHERE project_id = :p AND revision = :r AND layer = :k"
-                ), {"p": project_id, "r": project.current_revision, "k": key})
-                return body
+                if exists is not None:
+                    return connection.scalar(text(
+                        "SELECT json_build_object('type', 'FeatureCollection', 'features', "
+                        "coalesce(json_agg(json_build_object('type', 'Feature', "
+                        "'geometry', ST_AsGeoJSON(geom, 7)::json, 'properties', properties) ORDER BY seq), '[]'::json)) "
+                        "FROM features WHERE project_id = :p AND revision = :r AND layer = :k"
+                    ), {"p": project_id, "r": project.current_revision, "k": key})
+                # Frame sequences are JSON layers without individual feature rows.
+                storage_key = connection.scalar(select(revision_assets.c.storage_key).where(
+                    revision_assets.c.project_id == project_id,
+                    revision_assets.c.revision == project.current_revision,
+                    revision_assets.c.key == key,
+                    revision_assets.c.kind == "json",
+                ))
+            if storage_key is None:
+                return None
+            return json.loads(default_storage().path(storage_key).read_text(encoding="utf-8"))
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
+        except (OSError, ValueError):
+            raise SourceUnavailable("stored JSON layer unavailable") from None
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
         try:
