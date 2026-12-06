@@ -41,6 +41,7 @@ import { Ground, type Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
 import { Trees } from "./scene/Trees";
 import { Flood, HazardOverlay, Sea } from "./scene/Water";
+import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 type HazardKey = "flood_river" | "flood_coast" | "wildfire";
 
@@ -329,6 +330,7 @@ export function Twin({ project }: { project: string }) {
               </>
             ) : null}
             {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+            {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             <EffectComposer multisampling={0} enableNormalPass={false}>
               <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
               <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
@@ -362,6 +364,7 @@ export function Twin({ project }: { project: string }) {
           <ToggleGroupItem value="today">Today</ToggleGroupItem>
           <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
         </ToggleGroup>
+        <PlannerToggle />
         {ionToken ? (
           <ToggleGroup type="single" value={photoreal ? "photo" : "gen"} onValueChange={(v) => v && setPhotoreal(v === "photo")} aria-label="City model" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
             <ToggleGroupItem value="photo" title="Google Photorealistic 3D Tiles via Cesium ion">Photoreal</ToggleGroupItem>
@@ -431,6 +434,7 @@ export function Twin({ project }: { project: string }) {
         </section>
       </Card>
 
+      <PlannerPanels project={project} meta={data.meta} />
       {!generated ? <GoogleCredits credits={credits} /> : null}
 
       <footer className="pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
