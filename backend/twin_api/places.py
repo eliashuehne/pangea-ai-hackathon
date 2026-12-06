@@ -9,6 +9,8 @@ Example: contracts/examples/place-suggestions.json.
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 import urllib.parse
 import urllib.request
 from collections import OrderedDict
@@ -112,8 +114,44 @@ def fetch_summary(title: str) -> dict[str, Any] | None:
     return body if isinstance(body, dict) else None
 
 
+# Hand-picked title photos for cities the team shows: a landmark view per city, each a featured or
+# quality image on Wikimedia Commons (CC BY-SA, FAL or CC0; author and licence on the file page).
+# Keys are lower-case city names without accents; a project name that contains one gets its photo.
+CURATED_PHOTO_WIDTH = 1920
+CURATED_PHOTOS: dict[str, str] = {
+    "hamburg": "Hamburg, Hafen, Elbphilharmonie -- 2016 -- 3129.jpg",
+    "san francisco": "Golden Gate Bridge and San Francisco skyline from Hawk Hill at Blue Hour dllu.jpg",
+    "valencia": "Hemispheric Twilight - Valencia, Spain - Jan 2007.jpg",
+    "new york": "Lower Manhattan from Jersey City September 2020 panorama.jpg",
+    "venice": "Canal Grande Chiesa della Salute e Dogana dal ponte dell Accademia.jpg",
+    "venezia": "Canal Grande Chiesa della Salute e Dogana dal ponte dell Accademia.jpg",
+    "berlin": "Brandenburger Tor morgens.jpg",
+    "munich": "Stadtbild München.jpg",
+    "munchen": "Stadtbild München.jpg",
+    "mumbai": "Mumbai 03-2016 10 skyline of Lotus Colony.jpg",
+    "london": "Tower Bridge from London City Hall 2015.jpg",
+}
+COMMONS_FILE_URL = "https://commons.wikimedia.org/wiki/Special:FilePath/"
+
+
+def _plain(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).lower()
+
+
+def curated_photo_url(name: str) -> str | None:
+    """Commons URL of the hand-picked photo for the city in ``name``, CURATED_PHOTO_WIDTH wide, or None."""
+    plain = _plain(name)
+    for city, file in CURATED_PHOTOS.items():
+        if re.search(rf"\b{re.escape(city)}\b", plain):
+            return f"{COMMONS_FILE_URL}{urllib.parse.quote(file)}?width={CURATED_PHOTO_WIDTH}"
+    return None
+
+
 def city_photo_url(name: str, country: str | None) -> str | None:
-    """URL of the lead photo of the city's article, about PHOTO_WIDTH pixels wide."""
+    """URL of the city's title photo: the hand-picked one, else the lead photo of its article."""
+    curated = curated_photo_url(name)
+    if curated:
+        return curated
     titles = [f"{name}, {country}", name] if country else [name]
     for title in titles:
         summary = fetch_summary(title)
