@@ -32,6 +32,12 @@ const HEAT_BREATH = 0.25; // share of the tint that slowly comes and goes
 // additive blending: embers add light and never darken what lies below
 const EMBER_BLEND = { depthWriteEnabled: false, blendColorSrcFactor: 'src-alpha', blendColorDstFactor: 'one', blendAlphaSrcFactor: 'one', blendAlphaDstFactor: 'one' };
 
+// Flat areas (heat, wildfire area, coastal zone, standing water) all lie on the ground and overlap.
+// They do not write depth, so they cannot fight each other, and they sit a fixed step in front of
+// the ground. Below zoom 12 deck.gl positions are coarser and the default step was too small.
+const FLAT = { depthWriteEnabled: false };
+const flatOffset = ({ layerIndex }) => [0, -layerIndex * 100 - 600];
+
 const STAGES = [
   null,
   { label: '1 in 10 years', band: 'flood_river_rp10', source: 'gridReturnPeriods' },
@@ -343,6 +349,8 @@ export default {
       this.boundary &&
         new deck.GeoJsonLayer({
           id: 'hazards-heat',
+          parameters: FLAT,
+          getPolygonOffset: flatOffset,
           data: this.boundary,
           visible: heat > 0,
           filled: true,
@@ -355,6 +363,8 @@ export default {
       this.boundary &&
         new deck.GeoJsonLayer({
           id: 'hazards-heat-line',
+          parameters: FLAT,
+          getPolygonOffset: flatOffset,
           data: this.boundary,
           visible: heat > 0,
           filled: false,
@@ -368,6 +378,8 @@ export default {
       new deck.SolidPolygonLayer({
         id: 'hazards-fire',
         material: false,
+        parameters: FLAT,
+        getPolygonOffset: flatOffset,
         data: this.fire,
         visible: fire > 0,
         getPolygon: (c) => c.ring,
@@ -380,6 +392,8 @@ export default {
       new deck.SolidPolygonLayer({
         id: 'hazards-coast',
         material: false,
+        parameters: FLAT,
+        getPolygonOffset: flatOffset,
         data: this.coast,
         visible: coast > 0,
         getPolygon: (c) => c.ring,
@@ -392,6 +406,8 @@ export default {
       new deck.SolidPolygonLayer({
         id: 'hazards-coast-front',
         material: false,
+        parameters: FLAT,
+        getPolygonOffset: flatOffset,
         data: this.coast,
         visible: coast > 0 && coast < 1,
         getPolygon: (c) => c.ring,
@@ -419,6 +435,8 @@ export default {
       new deck.SolidPolygonLayer({
         id: 'hazards-standing',
         material: false,
+        parameters: FLAT,
+        getPolygonOffset: flatOffset,
         data: this.standing,
         visible: river > 0,
         getPolygon: (c) => c.ring,
