@@ -560,16 +560,18 @@ export default {
   legend(state, ctx) {
     if (!this.loaded) return '';
     const f = ctx.formatValue;
+    const src = (...keys) => `Source: ${SOURCES[keys[0]].tool}, ${keys.map((k) => receiptText(SOURCES[k].call_id)).join(' and ')}.`;
     const out = [];
     if (state.on.river) {
       const st = STAGES[this.stage] || STAGES[1];
       const n = Math.max(1, this.stage);
       out.push(
         `${sw(PALETTE.river)}<b>River flood · stage ${n} of ${STAGES.length - 1}: ${st.label}</b><br>` +
-          `Water at its modelled depth, ${DEPTH_SCALE === 1 ? 'true scale' : `height × ${DEPTH_SCALE}`}. Light blue is shallow, the darkest blue is ${f(this.deepM)} m or deeper. ` +
+          `The water stands at its modelled depth, ${DEPTH_SCALE === 1 ? 'at true scale' : `drawn ${DEPTH_SCALE} times as high`}. ` +
+          `Light blue is shallow water, the darkest blue is water of ${f(this.deepM)} m or deeper. ` +
           `${f(this.riverStats.wet[n])} cells of 50 m are wet at this stage. ` +
-          `The 1-in-10 and 1-in-100 depths exist only at 100 m and are drawn inside the 50 m footprint of the 1-in-500 flood.<br>` +
-          `${receiptText(SOURCES.grid50.call_id)} · ${receiptText(SOURCES.gridReturnPeriods.call_id)}`
+          `The depths for 1 in 10 and 1 in 100 years exist only at 100 m, so the twin draws them inside the 50 m footprint of the 1-in-500 flood. ` +
+          src('grid50', 'gridReturnPeriods')
       );
       out.push(
         `${sw(PALETTE.waterBody)}<b>Standing water</b> ${f(this.riverStats.standing)} cells have a depth in the raster but no share in the flood zone. ` +
@@ -579,29 +581,34 @@ export default {
     }
     if (state.on.coast) {
       out.push(
-        `${sw(PALETTE.coast)}<b>Coastal flood zone</b> 1 in 1000 years on the sea level of 2100. Area only: the toolkit gives no water depth` +
-          `${this.coastCaveat ? ` (“${this.coastCaveat}”)` : ' and models no defences'}. ` +
-          `The advance from the sea is a drawing order by distance from the sea edge, not a modelled flood. The line marks the inland limit.<br>` +
-          `${receiptText(SOURCES.grid50.call_id)}`
+        `${sw(PALETTE.coast)}<b>Coastal flood zone</b> The zone is the flood of 1 in 1000 years on the sea level of 2100. ` +
+          `The toolkit gives a zone and no water depth${this.coastCaveat ? `, and its caveat reads: “${this.coastCaveat}”` : ', and it models no defences'}. ` +
+          `The zone appears in order of distance from the sea edge. That order is a drawing order and not a modelled flood. ` +
+          `The line marks the inland limit of the zone. ` +
+          src('grid50')
       );
     }
     if (state.on.fire) {
       out.push(
-        `${sw(PALETTE.fire)}<b>Wildfire zone</b> share of each 100 m cell in the zone (${f(this.fire.length)} cells). ` +
-          `Dot size follows the share. The flicker is decoration, the zone does not burn in the data.<br>${receiptText(SOURCES.grid100.call_id)}`
+        `${sw(PALETTE.fire)}<b>Wildfire zone</b> ${f(this.fire.length)} cells of 100 m have a share in the zone. ` +
+          `The size of a dot follows that share. The flicker is decoration: the data holds a zone and no fire. ` +
+          src('grid100')
       );
     }
     if (state.on.heat) {
       out.push(
-        `${sw(PALETTE.heat)}<b>Extreme heat, whole city</b> ${f(this.heat.lo)} to ${f(this.heat.hi)} ${this.heat.unit || 'hot days per year'} (band hot_days). ` +
-          `${this.heatCellKm ? `The cells are ${f(this.heatCellKm)} km across` : 'The cells are coarse'}, so the tint covers the city evenly.<br>${receiptText(SOURCES.grid100.call_id)}`
+        `${sw(PALETTE.heat)}<b>Extreme heat, whole city</b> Band hot_days gives ${f(this.heat.lo)} to ${f(this.heat.hi)} ${this.heat.unit || 'days per year'} across the city. ` +
+          `${this.heatCellKm ? `Its cells are ${f(this.heatCellKm)} km across` : 'Its cells are coarse'}, so the twin tints the whole city evenly. ` +
+          src('grid100')
       );
     }
     if (this.zero.length) {
+      const none = this.zero.every((z) => z.inZone === 0);
       out.push(
-        `<b>${this.zero.every((z) => z.inZone === 0) ? 'No zone cell in Valencia' : 'Other zones'}</b> ` +
-          this.zero.map((z) => `${z.label}: ${f(z.inZone)} of ${f(z.valid)} cells`).join(', ') +
-          `. Read from the in_zone bands.<br>${receiptText(SOURCES.grid100.call_id)}`
+        `<b>${none ? 'No zone cell in Valencia' : 'Other zones'}</b> The in_zone bands hold ` +
+          this.zero.map((z) => `${z.label} in ${f(z.inZone)} of ${f(z.valid)} cells`).join(', ') +
+          `. ` +
+          src('grid100')
       );
     }
     // the core wraps the legend of a module in one .legend-block; this gives every worst case its own block
