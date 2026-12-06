@@ -96,13 +96,13 @@ class AssetInfo(BaseModel):
     """A file of the current revision, such as an export_grid GeoTIFF."""
 
     key: str
-    kind: str  # grid
+    kind: str  # grid, json, image
     title: str
     media_type: str
     bytes: int
     sha256: str
     receipt_ids: list[str]
-    meta: GridMeta
+    meta: GridMeta | dict[str, Any]  # GridMeta for grids; free-form for json and image assets
 
 
 class SourceUnavailable(Exception):

@@ -5,6 +5,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { RoadClass } from "../api";
 import type { Polylines } from "../geometry.worker";
+import { useWorld } from "../world/context";
 
 /**
  * A routable network built from road centre lines. Lines that share an end
@@ -192,6 +193,7 @@ interface Props {
  * camera looks at stays busy.
  */
 export function Agents({ roads, classes, target, count, kind }: Props) {
+  const world = useWorld();
   const net = useMemo(() => new Network(roads, kind === "cars" ? 8 : 3), [roads, kind]);
   const agents = useMemo(() => makeAgents(count), [count]);
   const { meshes } = useMemo(() => {
@@ -279,7 +281,9 @@ export function Agents({ roads, classes, target, count, kind }: Props) {
       arr[o] = dx; arr[o + 1] = 0; arr[o + 2] = dz; arr[o + 3] = 0;
       arr[o + 4] = 0; arr[o + 5] = 1; arr[o + 6] = 0; arr[o + 7] = 0;
       arr[o + 8] = -dz; arr[o + 9] = 0; arr[o + 10] = dx; arr[o + 11] = 0;
-      arr[o + 12] = x - dz * side; arr[o + 13] = y; arr[o + 14] = z + dx * side; arr[o + 15] = 1;
+      const px = x - dz * side;
+      const pz = z + dx * side;
+      arr[o + 12] = px; arr[o + 13] = y + (world.terrain ? world.surfaceY(px, pz) : 0); arr[o + 14] = pz; arr[o + 15] = 1;
     }
     meshes[0].instanceMatrix.needsUpdate = true;
   });

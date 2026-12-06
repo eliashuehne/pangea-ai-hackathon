@@ -1,5 +1,4 @@
-import { Box, Layers, RefreshCw, TriangleAlert } from "lucide-react";
-import { Link } from "react-router";
+import { Layers, RefreshCw, TriangleAlert } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -37,11 +36,6 @@ export function ReadyPanel({ project, receipts }: { project: ProjectDetail; rece
           <CardAction className="flex flex-wrap gap-2 max-sm:col-start-1 max-sm:row-span-1 max-sm:row-start-3 max-sm:justify-self-start">
             <Button variant="outline" onClick={() => reimport.mutate()} disabled={reimport.isPending}>
               <RefreshCw className={reimport.isPending ? "animate-spin" : undefined} /> Import again
-            </Button>
-            <Button asChild>
-              <Link to={`/projects/${encodeURIComponent(project.id)}/twin`}>
-                <Box /> Open 3D twin
-              </Link>
             </Button>
           </CardAction>
         </CardHeader>
