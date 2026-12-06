@@ -37,11 +37,10 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
 
         <div className="text-muted-foreground mt-auto flex items-center justify-between gap-3 text-xs">
           {/* The photo credit sits here, below the photo, so nothing is printed on the photo itself. */}
-          <span className="min-w-0 truncate">
-            {[project.updated_at ? `Updated ${formatAgo(project.updated_at)}` : null, photoFailed ? null : "Photo: Wikimedia Commons"]
-              .filter(Boolean)
-              .join(" · ")}
-          </span>
+          <div className="grid min-w-0 gap-0.5">
+            {project.updated_at ? <span className="truncate">Updated {formatAgo(project.updated_at)}</span> : null}
+            {photoFailed ? null : <span className="truncate text-[11px] opacity-80">Photo: Wikimedia Commons</span>}
+          </div>
           {project.status === "ready" && project.revision != null ? (
             <Button asChild size="sm" variant="secondary" className="relative z-10 h-7 rounded-full px-3 text-xs">
               <Link to={`${href}/twin`}>
