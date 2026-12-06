@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { api } from "./client";
 import type { CityQuery, ProjectCreate, ProjectDetail, ProjectStatus } from "./types";
@@ -11,7 +11,20 @@ export const keys = {
   inventory: (id: string) => ["projects", id, "inventory"] as const,
   jobs: (id: string) => ["projects", id, "jobs"] as const,
   receipts: (id: string) => ["projects", id, "receipts"] as const,
+  places: (q: string) => ["places", q] as const,
 };
+
+// City suggestions for the new project search. Skips queries shorter than 2 characters.
+export function usePlaceSuggestions(q: string) {
+  const trimmed = q.trim();
+  return useQuery({
+    queryKey: keys.places(trimmed.toLowerCase()),
+    queryFn: () => api.suggestPlaces(trimmed),
+    enabled: trimmed.length >= 2,
+    placeholderData: keepPreviousData,
+    staleTime: 5 * 60 * 1000,
+  });
+}
 
 const BUSY: ProjectStatus[] = ["locating", "importing"];
 

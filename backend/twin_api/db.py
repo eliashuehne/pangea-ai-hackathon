@@ -126,6 +126,20 @@ revision_numbers = Table(
     ),
 )
 
+# One source-agreement Comparison per defined pair present in the revision
+# (twin_api.agreement). Absent for revisions imported before the stage existed.
+revision_comparisons = Table(
+    "revision_comparisons",
+    metadata,
+    Column("project_id", Text, primary_key=True),
+    Column("revision", Integer, primary_key=True),
+    Column("key", Text, primary_key=True),
+    Column("entry", JSONB, nullable=False),  # a Comparison
+    ForeignKeyConstraint(
+        ["project_id", "revision"], ["revisions.project_id", "revisions.revision"], ondelete="CASCADE"
+    ),
+)
+
 # Browser-ready city parts of the 3D twin (twin_api.city), one JSON document each.
 revision_city_parts = Table(
     "revision_city_parts",
