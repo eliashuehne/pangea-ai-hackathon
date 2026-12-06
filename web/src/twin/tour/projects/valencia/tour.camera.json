@@ -1,0 +1,31 @@
+{
+  "note": "How the camera gets from one scene of tour.json to the next (docs/twin-design.md, section 4): a wide view, a cut to the close view while the river flood rises, a pull back as one move, and dissolves between the other shots. The last picture is seen from higher up while the worst cases rise once more. tour.json stays as the flight session writes it; this file only adds the way into each scene. Format: README.md two folders up.",
+  "default": {
+    "in": "dissolve",
+    "in_s": 0.8
+  },
+  "jump_s": 0.6,
+  "scenes": {
+    "today": {
+      "in": "cut"
+    },
+    "riverbed": {
+      "in": "cut"
+    },
+    "river": {
+      "in": "move"
+    },
+    "all": {
+      "in": "dissolve",
+      "in_s": 1.2,
+      "view": {
+        "pitch": 40
+      },
+      "replay": [
+        "river",
+        "coast",
+        "fire"
+      ]
+    }
+  }
+}

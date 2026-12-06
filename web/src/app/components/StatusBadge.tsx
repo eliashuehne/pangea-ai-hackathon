@@ -12,34 +12,31 @@ const LABEL: Record<ProjectStatus, string> = {
   failed: "Failed",
 };
 
-const TONE: Record<ProjectStatus, string> = {
-  new: "border-border text-muted-foreground",
-  locating: "border-info/40 bg-info/10 text-info",
-  not_found: "border-warning/40 bg-warning/10 text-warning",
-  located: "border-info/40 bg-info/10 text-info",
-  importing: "border-info/40 bg-info/10 text-info",
-  ready: "border-success/40 bg-success/10 text-success",
-  failed: "border-destructive/40 bg-destructive/10 text-destructive",
+const DOT: Record<ProjectStatus, string> = {
+  new: "bg-muted-foreground/60",
+  locating: "bg-info",
+  not_found: "bg-warning",
+  located: "bg-info",
+  importing: "bg-info",
+  ready: "bg-success",
+  failed: "bg-destructive",
 };
 
 export function StatusBadge({ status }: { status: ProjectStatus }) {
   return (
-    <Badge variant="outline" className={cn(TONE[status])}>
+    <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground/80">
+      <span className={cn("size-2 rounded-full", DOT[status])} aria-hidden />
       {LABEL[status] ?? status}
-    </Badge>
+    </span>
   );
 }
 
 export function PassBadge({ pass, children }: { pass: boolean | null; children: React.ReactNode }) {
   const tone =
     pass === null
-      ? "border-border text-muted-foreground"
+      ? "border-transparent bg-secondary text-muted-foreground"
       : pass
-        ? "border-success/40 bg-success/10 text-success"
-        : "border-destructive/40 bg-destructive/10 text-destructive";
-  return (
-    <Badge variant="outline" className={tone}>
-      {children}
-    </Badge>
-  );
+        ? "border-transparent bg-success/15 text-success"
+        : "border-transparent bg-destructive/15 text-destructive";
+  return <Badge className={tone}>{children}</Badge>;
 }

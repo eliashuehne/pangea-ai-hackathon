@@ -1,11 +1,21 @@
 import * as THREE from "three";
 import type { Grid } from "../api";
-import { MODEL, MODEL_COVER } from "../look";
+import { MODEL, MODEL_COVER, MODEL_SURROUND } from "../look";
 
 /** World-space extent (x0, zNorth, x1, zSouth) of a grid; row 0 of the texture is north. */
 export function worldExtent(grid: Grid): [number, number, number, number] {
   const [x0, y0, x1, y1] = grid.extent;
   return [x0, -y1, x1, -y0];
+}
+
+/**
+ * Metres over which ground and sea of the model look fade into the haze beyond a grid:
+ * MODEL_SURROUND.fade times the mean side of the grid, and not past the end of the ground plate.
+ */
+export function hazeWidth(grid: Grid, plate = 90_000): number {
+  const [x0, zN, x1, zS] = worldExtent(grid);
+  const room = plate / 2 - Math.max(Math.abs(x0), Math.abs(x1), Math.abs(zN), Math.abs(zS));
+  return Math.max(1000, Math.min(MODEL_SURROUND.fade * Math.sqrt((x1 - x0) * (zS - zN)), room));
 }
 
 /**

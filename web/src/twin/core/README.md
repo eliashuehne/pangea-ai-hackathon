@@ -48,7 +48,7 @@ The surface is the file `web/src/twin/surface/mount.tsx`: its default export is 
 
 A layer's `Scene` is a component inside the canvas. It
 
-1. declares its switches in `controls`. Use the ids of the deck.gl twin: `river`, `coast`, `fire`, `heat`, `network`, `power`, `transit`, `shade`, `shelters`, `finds`, `growth`. Group `"worst"` (the default) puts the switch into the bar and under "all"; any other group is a layer in the menu.
+1. declares its switches in `controls`. Use the ids of the deck.gl twin: `river`, `coast`, `fire`, `heat`, `network`, `power`, `transit`, `shade`, `shelters`, `finds`, `growth`. Group `"worst"` (the default) puts the switch into the bar and under "all"; any other group is a layer in the menu. `grid` names the grid the switch draws: the surface shows the switch only for a project that has this grid, so a city without a landslide grid gets no landslide switch.
 2. reads `progress[id]` in `useFrame` and drives uniforms, scales and opacities from it. `smooth(t)` is the ease of the deck.gl twin.
 3. keeps no clock of its own: no `Date.now()`, no `setTimeout`, no step per drawn frame. The store's clock is the frame's `dt`, and a recorder that sets the page clock moves the twin with it.
 4. on a click calls `twin.select(card)` with `{ kicker, title, rows, note, source }`. A row is `{ label, value, unit, receipt }` (receipt = call id, `null` shows "no receipt yet") or `{ label, number }` (an id of the register).

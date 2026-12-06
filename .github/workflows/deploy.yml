@@ -113,6 +113,8 @@ jobs:
       - name: Build release images
         env:
           SHA: ${{ github.sha }}
+          # Baked into the web bundle; overrides the server .env (docker compose prefers the shell).
+          VITE_CESIUM_ION_TOKEN: ${{ secrets.VITE_CESIUM_ION_TOKEN }}
         run: .github/deploy/oc.sh build
 
   # Only main deploys; a manual run on another branch stops after the checks.

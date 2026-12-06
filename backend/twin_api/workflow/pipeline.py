@@ -261,7 +261,8 @@ def _analysis(project, bbox, results, feature_layers, open_layers, check_numbers
             continue
         tifs = [f for f in result.files if f.suffix.lower() in (".tif", ".tiff")]
         if tifs and result.call_id:
-            grids[key] = Input(tifs[0], [result.call_id], result.data_version)
+            grids[key] = Input(tifs[0], [result.call_id], result.data_version,
+                               (result.payload or {}).get("cell_m"))
     features = {key: Input(path, list(receipts)) for key, _title, receipts, path in feature_layers}
     features.update({key: Input(src.path, list(src.receipt_ids)) for key, src in open_layers.items()})
     try:

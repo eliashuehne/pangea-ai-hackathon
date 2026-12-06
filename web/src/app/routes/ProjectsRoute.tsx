@@ -30,7 +30,7 @@ export function ProjectsRoute() {
       {projects.isPending ? (
         <div className="grid gap-4 sm:grid-cols-2" role="status" aria-label="Loading projects">
           {[0, 1, 2, 3].map((index) => (
-            <Skeleton key={index} className="h-28 rounded-xl" />
+            <Skeleton key={index} className="h-28 rounded-[20px]" />
           ))}
         </div>
       ) : projects.isError ? (
@@ -63,9 +63,9 @@ export function ProjectsRoute() {
             <li key={project.id}>
               <Link
                 to={`/projects/${encodeURIComponent(project.id)}`}
-                className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="block rounded-[20px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Card className="hover:border-primary/40 h-full gap-3 transition-[border-color,box-shadow] hover:shadow-md">
+                <Card className="h-full gap-3 transition-[transform,box-shadow] duration-200 ease-(--ease-o2) hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgba(15,23,42,0.07),0_14px_38px_rgba(15,23,42,0.2),0_0_0_0.5px_rgba(0,0,0,0.08)]">
                   <CardHeader>
                     <CardTitle className="text-base">{project.name}</CardTitle>
                     <CardDescription className="font-mono text-xs">{project.id}</CardDescription>
