@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { GIT_SHA, GIT_SHORT_SHA } from "@/lib/buildInfo";
 import { SidePanel } from "./SidePanel";
 import { ViewOptions } from "./ViewOptions";
 import { defaultViewPreferences, type ViewPreferences } from "./viewPreferences";
@@ -54,6 +55,9 @@ export function ViewerSettings({
             <RotateCcw /> Reset
           </Button>
         </div>
+        <p className="text-muted-foreground mt-4 font-mono text-[11px]" title={`Deployed commit ${GIT_SHA}`}>
+          Build {GIT_SHORT_SHA}
+        </p>
       </SidePanel>
     </>
   );
