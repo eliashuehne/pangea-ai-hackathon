@@ -157,7 +157,7 @@
       "move_s": 5,
       "view": { "longitude": -0.3635, "latitude": 39.4845, "zoom": 13.85, "pitch": 54, "bearing": -124 },
       "end": { "zoom": 13.95, "bearing": -134 },
-      "set": { "on": { "river": false, "systems": true } }
+      "set": { "on": { "river": false, "power": true, "transit": false, "shade": false, "shelters": false } }
     },
     {
       "id": "shade",
@@ -165,6 +165,7 @@
       "title": "Shade plan",
       "caption": "The shade plan marks heat spots, tree rows along their streets and retention wetlands on freed land.",
       "needs": "systems",
+      "set": { "on": { "power": false, "shade": true } },
       "duration_s": 8,
       "move_s": 4,
       "view": { "longitude": -0.376, "latitude": 39.472, "zoom": 13.3, "pitch": 56, "bearing": -144 },
@@ -177,6 +178,7 @@
       "caption": "{{valencia.shelters.all.sites}} shelters stand on safe ground. {{valencia.shelters.residents.share_within_limit}} percent of the plan's residents reach one within a walk of {{valencia.shelters.walk.limit_m}} metres on streets outside every counted zone.",
       "sub": "A click on a shelter opens its numbers.",
       "needs": "systems",
+      "set": { "on": { "shade": false, "shelters": true } },
       "duration_s": 12,
       "move_s": 5,
       "view": { "longitude": -0.380404, "latitude": 39.470836, "zoom": 14.4, "pitch": 58, "bearing": -160 },
@@ -199,7 +201,10 @@
         "mode": "plan",
         "all": true,
         "on": {
-          "systems": false
+          "power": false,
+          "transit": false,
+          "shade": false,
+          "shelters": false
         }
       }
     },

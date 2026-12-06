@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# City parts come from PR #46 and the aerial photos from twin/assets/ortho/. See README.md for the copy commands.
+public/city/
+public/ortho/
