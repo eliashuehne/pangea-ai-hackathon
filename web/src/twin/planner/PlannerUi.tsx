@@ -117,7 +117,7 @@ function PlannerOn({ project }: { project: string }) {
   return (
     <>
       <Toolbar model={model} objects={objects} optimizing={optQ.isFetching} />
-      <Card className={cn("absolute top-20 right-4 max-h-[calc(100%-12rem)] w-[25rem] gap-4 overflow-y-auto px-4 py-4", glass)}>
+      <Card className={cn("absolute top-20 right-4 max-h-[calc(100%-15.5rem)] w-[26rem] gap-4 overflow-y-auto px-4 py-4", glass)}>
         {error ? (
           <Alert variant="destructive">
             <ShieldAlert />
@@ -354,7 +354,7 @@ function Results({
       <Separator />
 
       <section className="grid gap-3">
-        <div className="text-muted-foreground grid grid-cols-[1fr_4.6rem_4.6rem_4.6rem] gap-1 text-[10px] tracking-wider uppercase">
+        <div className="text-muted-foreground grid grid-cols-[1fr_5rem_5rem_5rem] gap-1 text-[10px] tracking-wider uppercase">
           <span>Parameter</span>
           <span className="text-right">Today</span>
           <span className="text-right">Plan</span>
@@ -444,7 +444,7 @@ function KpiRow({ def, result, model }: { def: KpiDef; result?: KpiResult; model
       {effect === "unavailable" ? (
         <p className="text-muted-foreground mt-1 text-[11px] italic">Not available: {def.unavailable_reason ?? "inputs missing"}</p>
       ) : (
-        <div className="mt-1 grid grid-cols-[1fr_4.6rem_4.6rem_4.6rem] items-center gap-1 font-mono text-[11px]">
+        <div className="mt-1 grid grid-cols-[1fr_5rem_5rem_5rem] items-center gap-1 font-mono text-[11px]">
           <span className={cn("w-fit rounded px-1.5 py-0.5", EFFECT_CLASS[effect])}>
             {formatDelta(result?.delta, def.unit)}
             {result?.delta_pct != null && result.delta_pct !== 0 ? ` (${result.delta_pct > 0 ? "+" : "−"}${Math.abs(result.delta_pct).toFixed(1)} %)` : ""}

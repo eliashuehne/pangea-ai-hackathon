@@ -45,12 +45,17 @@ function digits(unit: string, v: number): number {
   return Math.abs(v) >= 100 ? 1 : 2;
 }
 
+/** A number with its digits; millions as "4.28 M" so that the columns stay narrow. */
+function num(v: number, unit: string): string {
+  if (Math.abs(v) >= 1e6) return `${(v / 1e6).toLocaleString("en-US", { maximumFractionDigits: 2 })} M`;
+  return v.toLocaleString("en-US", { maximumFractionDigits: digits(unit, v), minimumFractionDigits: 0 });
+}
+
 /** A value in its unit; shares as percent. */
 export function formatValue(v: number | null | undefined, unit: string): string {
   if (v == null) return "n/a";
   if (unit === "share") return `${(v * 100).toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
-  const d = digits(unit, v);
-  const n = v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 });
+  const n = num(v, unit);
   return unit === "residents" ? n : `${n} ${unitLabel(unit)}`;
 }
 
@@ -60,7 +65,7 @@ export function formatDelta(v: number | null | undefined, unit: string): string 
   const sign = v > 0 ? "+" : v < 0 ? "−" : "±";
   const a = Math.abs(v);
   if (unit === "share") return `${sign}${(a * 100).toLocaleString("en-US", { maximumFractionDigits: 2 })} pp`;
-  const n = a.toLocaleString("en-US", { maximumFractionDigits: digits(unit, a) });
+  const n = num(a, unit);
   return unit === "residents" ? `${sign}${n}` : `${sign}${n} ${unitLabel(unit)}`;
 }
 

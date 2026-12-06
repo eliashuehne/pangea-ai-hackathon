@@ -129,6 +129,7 @@ function PlannerLayers({ project, meta }: { project: string; meta: CityMeta }) {
 
   const onGround = (e: ThreeEvent<MouseEvent>) => {
     if (e.delta > 5) return; // the camera moved
+    if (!(e.nativeEvent.target instanceof HTMLCanvasElement)) return; // a label over the canvas, not the ground
     if (tool === "select") {
       setPlanner({ selected: null });
       return;
@@ -251,7 +252,7 @@ function PlanTypeLayer({
   );
 }
 
-const WALL_HEIGHT: Record<string, number> = { housing: 26, shelter: 16, solar_field: 5, park: 8, wetland: 6 };
+const WALL_HEIGHT: Record<string, number> = { housing: 30, shelter: 20, solar_field: 8, park: 14, wetland: 10 };
 
 /** A moved or placed object: lit footprint with a glow wall, and the dashed origin with an arrow. */
 function ActiveObject({
@@ -312,7 +313,7 @@ function ActiveObject({
         </mesh>
       ) : null}
       {parts.origin.map((ring, i) => (
-        <Line key={`o${i}`} points={ring} color="#e2e8f0" lineWidth={1.6} dashed dashSize={18} gapSize={12} transparent opacity={0.85} renderOrder={8} />
+        <Line key={`o${i}`} points={ring} color="#e2e8f0" lineWidth={1.6} dashed dashSize={18} gapSize={12} transparent opacity={0.85} depthTest={false} renderOrder={11} />
       ))}
       {parts.arrow ? (
         <Line ref={arrowRef} points={parts.arrow} color={color} lineWidth={2.2} dashed dashSize={30} gapSize={20} transparent opacity={0.9} renderOrder={9} />
@@ -331,7 +332,7 @@ function ActiveObject({
         <meshBasicMaterial ref={wallMat} color={color} transparent opacity={0.16} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
       {parts.rings.map((ring, i) => (
-        <Line key={i} points={ring} color={selected ? "#ffffff" : color} lineWidth={selected ? 3.5 : 2.5} transparent opacity={1} renderOrder={9} />
+        <Line key={i} points={ring} color={selected ? "#ffffff" : color} lineWidth={selected ? 3.5 : 2.5} transparent opacity={1} depthTest={false} renderOrder={11} />
       ))}
     </group>
   );
@@ -377,7 +378,7 @@ function Flows({ meta, flows }: { meta: CityMeta; flows: Flow[] }) {
       const [x0, z0] = lonLatToWorld(meta, f.from[0], f.from[1]);
       const [x1, z1] = lonLatToWorld(meta, f.to[0], f.to[1]);
       const dist = Math.hypot(x1 - x0, z1 - z0);
-      const h = Math.min(Math.max(dist * 0.25, 60), 900);
+      const h = Math.min(Math.max(dist * 0.12, 30), 350);
       const curve = new THREE.QuadraticBezierCurve3(
         new THREE.Vector3(x0, 3, z0),
         new THREE.Vector3((x0 + x1) / 2, h * 2, (z0 + z1) / 2),
@@ -521,12 +522,18 @@ function CandidateOutline({ meta, c, onApply }: { meta: CityMeta; c: Candidate; 
         <meshBasicMaterial color={color} transparent opacity={hot ? 0.35 : 0.12} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
       {rings.map((ring, i) => (
-        <Line key={i} points={ring} color={color} lineWidth={hot ? 4 : 2.5} transparent opacity={1} renderOrder={10} />
+        <Line key={i} points={ring} color={color} lineWidth={hot ? 4 : 2.5} transparent opacity={1} depthTest={false} renderOrder={11} />
       ))}
       <Html position={label} center zIndexRange={[28, 0]}>
         <button
           type="button"
-          onClick={onApply}
+          // DOM events from Html content bubble to the canvas wrapper, where R3F would read them as a ground click.
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            onApply();
+          }}
           onPointerEnter={() => setPlanner({ hoverCandidate: c.rank })}
           onPointerLeave={() => setPlanner({ hoverCandidate: null })}
           className="rounded-md border border-yellow-200/40 bg-black/75 px-1.5 py-0.5 font-mono text-[11px] whitespace-nowrap text-yellow-100 shadow-lg hover:bg-black/90"
