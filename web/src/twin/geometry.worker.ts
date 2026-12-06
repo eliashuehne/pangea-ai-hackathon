@@ -12,6 +12,8 @@ export interface MeshArrays {
   color: Float32Array;
   /** Buildings: wall u (m along facade), v (m above ground), building height, seed. Roads: u (m along), v (0..1 across), width, marking. */
   extra: Float32Array;
+  /** Buildings only: centre of the building (metres east, metres north) per vertex. */
+  anchor?: Float32Array;
   index: Uint32Array;
   center: [number, number];
   radius: number;
@@ -40,13 +42,15 @@ class Builder {
   nor: number[] = [];
   col: number[] = [];
   ext: number[] = [];
+  anc: number[] = [];
   idx: number[] = [];
   minX = Infinity;
   maxX = -Infinity;
   minZ = Infinity;
   maxZ = -Infinity;
 
-  vertex(x: number, y: number, z: number, nx: number, ny: number, nz: number, c: number[], e: number[]) {
+  vertex(x: number, y: number, z: number, nx: number, ny: number, nz: number, c: number[], e: number[], anchor?: number[]) {
+    if (anchor) this.anc.push(anchor[0], anchor[1]);
     this.pos.push(x, y, z);
     this.nor.push(nx, ny, nz);
     this.col.push(c[0], c[1], c[2]);
@@ -70,6 +74,7 @@ class Builder {
       normal: new Float32Array(this.nor),
       color: new Float32Array(this.col),
       extra: new Float32Array(this.ext),
+      anchor: this.anc.length ? new Float32Array(this.anc) : undefined,
       index: new Uint32Array(this.idx),
       center: [cx, cz],
       radius: Math.hypot(this.maxX - this.minX, this.maxZ - this.minZ) / 2 + 80,
@@ -139,6 +144,9 @@ function buildBuildings(data: CityBuildings, tileSize: number, model = false) {
       tiles.set(key, t);
     }
     const seed = rand(b + 1);
+    // Centre of the building in metres east and north: the same for all its vertices, so that the city layer
+    // can treat the whole building at once (zone masks in materials.ts).
+    const centre = [cx, cn];
     const tall = h > 30;
     const palette = model ? (tall ? M.towers : M.walls) : tall ? TOWERS : WALLS;
     const base = palette[Math.floor(rand(b * 7 + 3) * palette.length)];
@@ -157,10 +165,10 @@ function buildBuildings(data: CityBuildings, tileSize: number, model = false) {
       // Outward normal of a CCW ring (in x, north) is (dn, -dx) in (x, north) => (dn, dx) in (x, z).
       const nx = (ns[j] - ns[i]) / len;
       const nz = (xs[j] - xs[i]) / len;
-      const a = t.vertex(x0, 0, z0, nx, 0, nz, wall, [u, 0, h, seed]);
-      const bb = t.vertex(x1, 0, z1, nx, 0, nz, wall, [u + len, 0, h, seed]);
-      const c = t.vertex(x1, h, z1, nx, 0, nz, wall, [u + len, h, h, seed]);
-      const d = t.vertex(x0, h, z0, nx, 0, nz, wall, [u, h, h, seed]);
+      const a = t.vertex(x0, 0, z0, nx, 0, nz, wall, [u, 0, h, seed], centre);
+      const bb = t.vertex(x1, 0, z1, nx, 0, nz, wall, [u + len, 0, h, seed], centre);
+      const c = t.vertex(x1, h, z1, nx, 0, nz, wall, [u + len, h, h, seed], centre);
+      const d = t.vertex(x0, h, z0, nx, 0, nz, wall, [u, h, h, seed], centre);
       t.idx.push(a, bb, c, a, c, d);
       u += len;
     }
@@ -169,7 +177,7 @@ function buildBuildings(data: CityBuildings, tileSize: number, model = false) {
     for (let i = 0; i < n; i++) flat.push(xs[i], ns[i]);
     const tri = earcut(flat);
     const first = t.pos.length / 3;
-    for (let i = 0; i < n; i++) t.vertex(xs[i], h, -ns[i], 0, 1, 0, roof, [xs[i], ns[i], h, seed]);
+    for (let i = 0; i < n; i++) t.vertex(xs[i], h, -ns[i], 0, 1, 0, roof, [xs[i], ns[i], h, seed], centre);
     // Wind every roof triangle so its face normal points up (+Y).
     for (let i = 0; i < tri.length; i += 3) {
       const [a, b, c] = [tri[i], tri[i + 1], tri[i + 2]];
@@ -279,7 +287,7 @@ function buildRoads(data: CityRoads, tileSize: number, model = false) {
 }
 
 function transfers(meshes: MeshArrays[]): Transferable[] {
-  return meshes.flatMap((m) => [m.position.buffer, m.normal.buffer, m.color.buffer, m.extra.buffer, m.index.buffer]);
+  return meshes.flatMap((m) => [m.position.buffer, m.normal.buffer, m.color.buffer, m.extra.buffer, m.index.buffer, ...(m.anchor ? [m.anchor.buffer] : [])]);
 }
 
 self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
