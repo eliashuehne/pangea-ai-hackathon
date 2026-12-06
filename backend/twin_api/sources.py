@@ -15,23 +15,38 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any, Protocol
 
 from pydantic import BaseModel
-from sqlalchemy import select, text
+from sqlalchemy import and_, select, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
-from .db import create_database_engine, database_url, projects
+from .db import (
+    create_database_engine,
+    database_url,
+    projects,
+    revision_assets,
+    revision_city_parts,
+    revision_layers,
+    revision_numbers,
+)
 
 from .paths import REPO_ROOT
+from .storage import default_storage, sha256_file
 
 
 class Project(BaseModel):
     id: str
     name: str
-    boundary_ref: str
+    # Saved PangeAI boundary; null until the worker's find_place call has run.
+    boundary_ref: str | None
+    # new, locating, not_found, located, importing, ready or failed (twin_api.workflow.run).
+    status: str = "ready"
+    # The published revision the viewer reads; null before the first import.
+    revision: int | None = None
 
 
 class LayerInfo(BaseModel):
@@ -52,6 +67,42 @@ class NumberEntry(BaseModel):
     call_id: str | None
     data_version: str | None = None
     source: dict[str, Any]
+
+
+class GridBand(BaseModel):
+    layer: str
+    unit: str | None = None
+    aggregation: str | None = None
+
+
+class Extent(BaseModel):
+    west: float
+    south: float
+    east: float
+    north: float
+
+
+class GridMeta(BaseModel):
+    width: int
+    height: int
+    cell_m: float | None
+    crs: str = "EPSG:4326"
+    extent: Extent
+    nodata: str | float | None = None
+    bands: list[GridBand]
+
+
+class AssetInfo(BaseModel):
+    """A file of the current revision, such as an export_grid GeoTIFF."""
+
+    key: str
+    kind: str  # grid
+    title: str
+    media_type: str
+    bytes: int
+    sha256: str
+    receipt_ids: list[str]
+    meta: GridMeta
 
 
 class SourceUnavailable(Exception):
@@ -75,6 +126,23 @@ class DataSource(Protocol):
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
         """The project's number register, or None if the project does not exist."""
+        ...
+
+    def get_city(self, project_id: str, part: str) -> bytes | None:
+        """One city part of the 3D twin (see ``twin_api.city.models``) as a JSON document,
+        or None if the project or part is unknown or not built yet."""
+        ...
+
+    def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        """A binary city asset (an aerial photo named in the ``ortho`` part), or None."""
+        ...
+
+    def list_assets(self, project_id: str) -> list[AssetInfo] | None:
+        """Files of the project's current revision, or None if the project does not exist."""
+        ...
+
+    def asset_path(self, project_id: str, key: str) -> tuple[AssetInfo, Path] | None:
+        """An asset of the current revision and the local path of its bytes, or None."""
         ...
 
     def close(self) -> None: ...
@@ -142,6 +210,44 @@ class FixtureSource:
         register = json.loads(path.read_text(encoding="utf-8"))
         return [NumberEntry.model_validate(n) for n in register["numbers"]]
 
+    def get_city(self, project_id: str, part: str) -> bytes | None:
+        entry = self._projects.get(project_id)
+        relative = entry.get("city", {}).get(part) if entry else None
+        if relative is None:
+            return None
+        path = self._path(relative)
+        return path.read_bytes() if path.is_file() else None
+
+    def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        entry = self._projects.get(project_id)
+        folder = entry.get("city_assets") if entry else None
+        if folder is None or not re.fullmatch(r"[a-z0-9_-]+\.(jpg|png)", name):
+            return None
+        path = self._path(f"{folder}/{name}")
+        return path.read_bytes() if path.is_file() else None
+
+    def _asset(self, key: str, asset: dict[str, Any]) -> tuple[AssetInfo, Path] | None:
+        path = self._path(asset["path"])
+        if not path.is_file():
+            return None
+        sha, size = sha256_file(path)
+        info = AssetInfo(key=key, kind=asset.get("kind", "grid"), title=asset["title"],
+                         media_type=asset.get("media_type", "image/tiff"), bytes=size, sha256=sha,
+                         receipt_ids=asset.get("receipt_ids", []), meta=asset["meta"])
+        return info, path
+
+    def list_assets(self, project_id: str) -> list[AssetInfo] | None:
+        entry = self._projects.get(project_id)
+        if entry is None:
+            return None
+        found = (self._asset(k, a) for k, a in sorted((entry.get("assets") or {}).items()))
+        return [f[0] for f in found if f]
+
+    def asset_path(self, project_id: str, key: str) -> tuple[AssetInfo, Path] | None:
+        entry = self._projects.get(project_id)
+        asset = (entry.get("assets") or {}).get(key) if entry else None
+        return self._asset(key, asset) if asset else None
+
     def close(self) -> None:
         pass
 
@@ -165,27 +271,139 @@ class PostGISSource:
         except SQLAlchemyError:
             return False
 
+    def _project_row(self, connection, project_id: str):
+        return connection.execute(
+            select(projects.c.id, projects.c.current_revision).where(projects.c.id == project_id)
+        ).first()
+
     def list_projects(self) -> list[Project]:
         try:
             with self.engine.connect() as connection:
-                rows = connection.execute(select(projects).order_by(projects.c.id)).mappings()
+                rows = connection.execute(
+                    select(projects.c.id, projects.c.name, projects.c.boundary_ref, projects.c.status,
+                           projects.c.current_revision.label("revision"))
+                    .order_by(projects.c.created_at, projects.c.id)
+                ).mappings()
                 return [Project.model_validate(row) for row in rows]
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
 
     def list_layers(self, project_id: str) -> list[LayerInfo] | None:
-        if not any(p.id == project_id for p in self.list_projects()):
-            return None
-        return []
+        try:
+            with self.engine.connect() as connection:
+                project = self._project_row(connection, project_id)
+                if project is None:
+                    return None
+                rows = connection.execute(
+                    select(revision_layers.c.key, revision_layers.c.title, revision_layers.c.receipt_ids)
+                    .where(revision_layers.c.project_id == project_id,
+                           revision_layers.c.revision == project.current_revision)
+                    .order_by(revision_layers.c.key)
+                ).mappings()
+                return [LayerInfo(key=r["key"], title=r["title"], receipt_ids=list(r["receipt_ids"]),
+                                  available=True) for r in rows]
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
 
     def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
-        return None
+        try:
+            with self.engine.connect() as connection:
+                project = self._project_row(connection, project_id)
+                if project is None or project.current_revision is None:
+                    return None
+                exists = connection.scalar(select(revision_layers.c.key).where(
+                    revision_layers.c.project_id == project_id,
+                    revision_layers.c.revision == project.current_revision,
+                    revision_layers.c.key == key,
+                ))
+                if exists is None:
+                    return None
+                body = connection.scalar(text(
+                    "SELECT json_build_object('type', 'FeatureCollection', 'features', "
+                    "coalesce(json_agg(json_build_object('type', 'Feature', "
+                    "'geometry', ST_AsGeoJSON(geom, 7)::json, 'properties', properties) ORDER BY seq), '[]'::json)) "
+                    "FROM features WHERE project_id = :p AND revision = :r AND layer = :k"
+                ), {"p": project_id, "r": project.current_revision, "k": key})
+                return body
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
-        # The register table arrives with the import jobs; until then the list is empty.
-        if not any(p.id == project_id for p in self.list_projects()):
+        try:
+            with self.engine.connect() as connection:
+                project = self._project_row(connection, project_id)
+                if project is None:
+                    return None
+                rows = connection.scalars(
+                    select(revision_numbers.c.entry)
+                    .where(revision_numbers.c.project_id == project_id,
+                           revision_numbers.c.revision == project.current_revision)
+                    .order_by(revision_numbers.c.id)
+                )
+                return [NumberEntry.model_validate(entry) for entry in rows]
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+
+    def _asset_rows(self, connection, project_id: str, key: str | None = None):
+        query = (
+            select(revision_assets)
+            .select_from(revision_assets.join(projects, and_(
+                projects.c.id == revision_assets.c.project_id,
+                projects.c.current_revision == revision_assets.c.revision,
+            )))
+            .where(revision_assets.c.project_id == project_id)
+            .order_by(revision_assets.c.key)
+        )
+        if key is not None:
+            query = query.where(revision_assets.c.key == key)
+        return connection.execute(query).mappings()
+
+    @staticmethod
+    def _asset_info(row) -> AssetInfo:
+        return AssetInfo(key=row["key"], kind=row["kind"], title=row["title"], media_type=row["media_type"],
+                         bytes=row["bytes"], sha256=row["sha256"], receipt_ids=list(row["receipt_ids"]),
+                         meta=row["meta"])
+
+    def list_assets(self, project_id: str) -> list[AssetInfo] | None:
+        try:
+            with self.engine.connect() as connection:
+                if self._project_row(connection, project_id) is None:
+                    return None
+                return [self._asset_info(r) for r in self._asset_rows(connection, project_id)]
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+
+    def asset_path(self, project_id: str, key: str) -> tuple[AssetInfo, Path] | None:
+        try:
+            with self.engine.connect() as connection:
+                row = self._asset_rows(connection, project_id, key).first()
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+        if row is None:
             return None
-        return []
+        path = default_storage().path(row["storage_key"])
+        return (self._asset_info(row), path) if path.is_file() else None
+
+    def get_city(self, project_id: str, part: str) -> bytes | None:
+        try:
+            with self.engine.connect() as connection:
+                return connection.scalar(
+                    select(revision_city_parts.c.body)
+                    .select_from(revision_city_parts.join(projects, and_(
+                        projects.c.id == revision_city_parts.c.project_id,
+                        projects.c.current_revision == revision_city_parts.c.revision,
+                    )))
+                    .where(revision_city_parts.c.project_id == project_id,
+                           revision_city_parts.c.part == part)
+                )
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+
+    def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        # Aerial photos are stored as city parts named "ortho/<file>" (twin_api.city.seed).
+        if not re.fullmatch(r"[a-z0-9_-]+\.(jpg|png)", name):
+            return None
+        return self.get_city(project_id, f"ortho/{name}")
 
     def close(self) -> None:
         self.engine.dispose()
@@ -209,6 +427,18 @@ class UnconfiguredSource:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def get_city(self, project_id: str, part: str) -> bytes | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def list_assets(self, project_id: str) -> list[AssetInfo] | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def asset_path(self, project_id: str, key: str) -> tuple[AssetInfo, Path] | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def close(self) -> None:

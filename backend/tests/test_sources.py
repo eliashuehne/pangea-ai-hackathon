@@ -51,7 +51,8 @@ def test_fixture_source_is_ready_without_a_database(fixture_client):
 
 def test_fixture_source_lists_projects(fixture_client):
     assert fixture_client.get("/api/v1/projects").json() == {
-        "projects": [{"id": "valencia", "name": "Valencia", "boundary_ref": "b"}]
+        "projects": [{"id": "valencia", "name": "Valencia", "boundary_ref": "b",
+                      "status": "ready", "revision": None}]
     }
 
 

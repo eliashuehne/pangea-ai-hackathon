@@ -9,7 +9,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -43,7 +43,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -77,7 +77,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -111,7 +111,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -145,7 +145,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -179,7 +179,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -215,7 +215,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -251,7 +251,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -287,7 +287,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -321,7 +321,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -355,7 +355,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -376,7 +376,7 @@
      "9b19979eb334a073",
      "59b60275c55592e9"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.coast"
    }
@@ -389,7 +389,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -410,7 +410,7 @@
      "9b19979eb334a073",
      "59b60275c55592e9"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.old_riverbed"
    }
@@ -423,7 +423,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -444,7 +444,7 @@
      "9b19979eb334a073",
      "59b60275c55592e9"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.river_channel"
    }
@@ -457,7 +457,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -478,7 +478,7 @@
      "9b19979eb334a073",
      "59b60275c55592e9"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.river_shallow"
    }
@@ -491,7 +491,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -512,7 +512,7 @@
      "9b19979eb334a073",
      "59b60275c55592e9"
     ],
-    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network). Districts: housing plan file with sha256 9ea6dc900f54.",
     "output": "network/growth/meta.json",
     "path": "measures.grown.crossings_by_kind.wildfire"
    }
@@ -525,7 +525,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -559,7 +559,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -595,7 +595,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -631,7 +631,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -665,7 +665,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -699,7 +699,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -750,7 +750,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py build",
+    "command": "uv run python -m twin_api.network_growth build (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -784,7 +784,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -818,7 +818,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -852,7 +852,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -886,7 +886,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -920,7 +920,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -954,7 +954,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -988,7 +988,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -1022,7 +1022,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -1056,7 +1056,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -1092,7 +1092,7 @@
    "source": {
     "kind": "script",
     "script": "backend/twin_api/network_growth.py",
-    "command": "python3 -I scripts/grow_network.py strike",
+    "command": "uv run python -m twin_api.network_growth strike (from backend/)",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
