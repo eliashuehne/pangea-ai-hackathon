@@ -55,9 +55,10 @@ export function Proposal({ meta, districts, freed, visible }: { meta: CityMeta; 
 /**
  * Freed land as flattening shapes for the photoreal tiles: one flat mesh per polygon (holes kept),
  * each vertex at the ground height of the elevation grid, lowered by the curvature of the globe.
- * The moved-out buildings inside are pressed onto this surface and disappear.
+ * The moved-out buildings inside are pressed onto this surface and disappear. `shift` is the
+ * height the tiles are moved by (GoogleTiles), so the shapes stay on their ground.
  */
-export function freedLandShapes(meta: CityMeta, freed: FeatureCollection, elevation: Grid, anchor: { x: number; z: number }): THREE.Mesh[] {
+export function freedLandShapes(meta: CityMeta, freed: FeatureCollection, elevation: Grid, anchor: { x: number; z: number }, shift = 0): THREE.Mesh[] {
   const ground = gridSampler(elevation, 0);
   const out: THREE.Mesh[] = [];
   for (const f of freed.features) {
@@ -74,7 +75,7 @@ export function freedLandShapes(meta: CityMeta, freed: FeatureCollection, elevat
       const pos = geo.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i), z = pos.getY(i);
-        pos.setXYZ(i, x, ground(x, z) - curvatureDrop(x - anchor.x, z - anchor.z) - 0.3, z);
+        pos.setXYZ(i, x, ground(x, z) - curvatureDrop(x - anchor.x, z - anchor.z) - 0.3 + shift, z);
       }
       geo.deleteAttribute("normal");
       geo.deleteAttribute("uv");

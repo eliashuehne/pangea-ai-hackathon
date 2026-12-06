@@ -7,14 +7,12 @@ import {
   TileFlatteningPlugin,
   TilesFadePlugin,
 } from "3d-tiles-renderer/plugins";
-import { useFrame } from "@react-three/fiber";
-import { useContext, useEffect, useMemo } from "react";
+import { useContext, useEffect, useMemo, type ReactNode } from "react";
 import * as THREE from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import type { CityMeta } from "../api";
-import { tilesAnchor } from "../frame";
 import type { TimeOfDay } from "./Atmosphere";
-import { patchTileMaterial, type Drape } from "./drape";
+import { tilesFrame } from "./terrain";
 
 // Google Photorealistic 3D Tiles, streamed through Cesium ion (asset 2275207) with the token in
 // web/.env (VITE_CESIUM_ION_TOKEN). The tiles are streamed per session and never stored: the Map Tiles
@@ -38,28 +36,33 @@ const draco = new DRACOLoader().setDecoderPath("https://www.gstatic.com/draco/ve
 /**
  * Photorealistic city mesh. It is re-oriented at the centre of the city extent (so the curvature of
  * the globe stays smallest where the camera flies) and moved to that point in the twin's frame.
- * `drape` tints the tiles with hazard and plan layers; `flatten` presses the tiles flat inside the
- * given shapes (world coordinates, each vertex at the ground height wanted).
+ * The tiles come in true metres; the twin's frame counts fewer metres per degree, so the group is
+ * scaled by 0.9986 east and 0.9959 north to keep the tiles on the hazard cells (see tilesFrame).
+ * `flatten` presses the tiles flat inside the given shapes (scene coordinates, each vertex at the
+ * ground height wanted). `shift` raises or lowers the tiles; `children` are mounted inside the
+ * tiles renderer (the E1 drape and the load state, scene/RealCity).
  */
 export function GoogleTiles({
   meta,
   visible,
   onCredits,
-  drape,
-  flatten,
   time = "day",
+  flatten,
+  shift = 0,
+  children,
 }: {
   meta: CityMeta;
   visible: boolean;
   onCredits: (c: Credit[]) => void;
-  drape?: Drape;
-  flatten?: THREE.Mesh[] | null;
   time?: TimeOfDay;
+  flatten?: THREE.Mesh[] | null;
+  shift?: number;
+  children?: ReactNode;
 }) {
   useEffect(() => {
     TILE_GRADE.value.copy(GRADES[time]);
   }, [time]);
-  const anchor = useMemo(() => tilesAnchor(meta), [meta]);
+  const anchor = useMemo(() => tilesFrame(meta), [meta]);
 
   const ion = useMemo(() => ({ apiToken: ionToken, assetId: GOOGLE_TILES_ASSET, autoRefreshToken: true }), []);
   const orient = useMemo(
@@ -71,7 +74,7 @@ export function GoogleTiles({
   if (!ionToken) return null;
   return (
     // The plugin puts X west and Z north; the twin has X east and Z south, so turn half a circle about Y.
-    <group position={[anchor.x, 0, anchor.z]} rotation-y={Math.PI} visible={visible}>
+    <group position={[anchor.x, shift, anchor.z]} rotation-y={Math.PI} scale={[anchor.sx, 1, anchor.sz]} visible={visible}>
       <TilesRenderer key={`${ionToken}-${anchor.lon}-${anchor.lat}`} enabled={visible}>
         <TilesPlugin plugin={CesiumIonAuthPlugin} args={[ion]} />
         <TilesPlugin plugin={GLTFExtensionsPlugin} args={[gltf]} />
@@ -80,34 +83,12 @@ export function GoogleTiles({
         <TilesPlugin plugin={ReorientationPlugin} args={[orient]} />
         <TilesPlugin plugin={TileFlatteningPlugin} />
         <CreditsReporter onCredits={onCredits} />
-        {drape ? <DrapePatcher drape={drape} /> : null}
         <Flattening shapes={flatten ?? null} />
         <TimeGrade />
+        {children}
       </TilesRenderer>
     </group>
   );
-}
-
-/** Adds the drape to the material of every tile as it loads. */
-function DrapePatcher({ drape }: { drape: Drape }) {
-  const tiles = useContext(TilesRendererContext);
-  useEffect(() => {
-    if (!tiles) return;
-    const patch = (scene: THREE.Object3D) =>
-      scene.traverse((o) => {
-        const mesh = o as THREE.Mesh;
-        if (!mesh.isMesh) return;
-        (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((m) => patchTileMaterial(m, drape));
-      });
-    const onLoad = ({ scene }: { scene: THREE.Object3D }) => patch(scene);
-    tiles.forEachLoadedModel((scene) => patch(scene));
-    tiles.addEventListener("load-model", onLoad);
-    return () => tiles.removeEventListener("load-model", onLoad);
-  }, [tiles, drape]);
-  useFrame((state) => {
-    drape.uniforms.uDrapeTime.value = state.clock.elapsedTime;
-  });
-  return null;
 }
 
 /**
