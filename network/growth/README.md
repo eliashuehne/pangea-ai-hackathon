@@ -27,6 +27,7 @@ Source: Tero, A., Takagi, S., Saigusa, T., Ito, K., Bebber, D. P., Fricker, M. D
 | `crossings.geojson` | the places where the grown network passes a counted zone or leaves the city boundary, with the stage 1 crossings on the same tubes |
 | `meta.json` | parameters with sources, rules, inputs with call ids, measures and comparison |
 | `panels.svg` | four moments of the run, laid out as Fig. 4 of the paper |
+| `seeds.json` | the same build with seeds 1, 2 and 3: key measures and the share of the network that all three runs keep |
 | `sweep.json`, `sweep.svg` | the model for the I0 range of Fig. 3 of the paper and for the values closest to the Tokyo rail network: cost against transport and fault tolerance |
 
 ## Reproduce

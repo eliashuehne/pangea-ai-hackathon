@@ -1,0 +1,100 @@
+{
+ "name": "valencia_living_city_growth_seeds",
+ "note": "The same build with three seeds (random starting values of D and random source and sink pairs). The paper notes that its final network depended slightly on the random starting values (p. 441).",
+ "commands": {
+  "1": "python3 -I scripts/grow_network.py build",
+  "2": "python3 -I scripts/grow_network.py build --seed 2 --out <folder> --fragment <file>",
+  "3": "python3 -I scripts/grow_network.py build --seed 3 --out <folder> --fragment <file>"
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "tubes": 1448,
+   "length_km": 128.16,
+   "zone_km": 15.24,
+   "crossings": 15,
+   "regional_links": 2,
+   "crossings_by_kind": {
+    "coast": 3,
+    "old_riverbed": 5,
+    "river_channel": 3,
+    "river_shallow": 2,
+    "wildfire": 2
+   },
+   "residents_connected": 855825,
+   "fault_tolerance_links": 0.7189,
+   "fault_tolerance_residents": 0.997639,
+   "trip_mean_m_weighted": 5693.0,
+   "cost_tl_mst": 1.239,
+   "benefit_cost_alpha": 0.58,
+   "old_riverbed_crossings": [
+    "Avinguda d'Antonio Ferrandis (Actor)",
+    "Avinguda de l'Enginyer Manuel Soto",
+    "Avinguda del General Avilés",
+    "Avinguda del Mestre Rodrigo",
+    "Pont del Regne de València"
+   ]
+  },
+  {
+   "seed": 2,
+   "tubes": 1395,
+   "length_km": 124.85,
+   "zone_km": 14.39,
+   "crossings": 16,
+   "regional_links": 2,
+   "crossings_by_kind": {
+    "coast": 3,
+    "old_riverbed": 6,
+    "river_channel": 3,
+    "river_shallow": 2,
+    "wildfire": 2
+   },
+   "residents_connected": 855825,
+   "fault_tolerance_links": 0.6846,
+   "fault_tolerance_residents": 0.997358,
+   "trip_mean_m_weighted": 5716.1,
+   "cost_tl_mst": 1.207,
+   "benefit_cost_alpha": 0.567,
+   "old_riverbed_crossings": [
+    "Avinguda d'Antonio Ferrandis (Actor)",
+    "Avinguda de l'Enginyer Manuel Soto",
+    "Avinguda del General Avilés",
+    "Avinguda del Mestre Rodrigo",
+    "Pont del Regne de València"
+   ]
+  },
+  {
+   "seed": 3,
+   "tubes": 1445,
+   "length_km": 127.0,
+   "zone_km": 15.24,
+   "crossings": 15,
+   "regional_links": 2,
+   "crossings_by_kind": {
+    "coast": 3,
+    "old_riverbed": 5,
+    "river_channel": 3,
+    "river_shallow": 2,
+    "wildfire": 2
+   },
+   "residents_connected": 855825,
+   "fault_tolerance_links": 0.7052,
+   "fault_tolerance_residents": 0.997461,
+   "trip_mean_m_weighted": 5752.9,
+   "cost_tl_mst": 1.228,
+   "benefit_cost_alpha": 0.574,
+   "old_riverbed_crossings": [
+    "Avinguda d'Antonio Ferrandis (Actor)",
+    "Avinguda de l'Enginyer Manuel Soto",
+    "Avinguda del General Avilés",
+    "Avinguda del Mestre Rodrigo",
+    "Pont del Regne de València"
+   ]
+  }
+ ],
+ "overlap": {
+  "seed1_length_in_seed2_share": 0.935,
+  "seed1_length_in_seed3_share": 0.94,
+  "seed1_length_in_all_three_share": 0.901
+ }
+}
