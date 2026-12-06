@@ -1,7 +1,11 @@
 # Revision history of project data
 
-Status: approved by Elias on 2026-12-06 (decisions in section 17). Nothing here is implemented yet.
-Draft DDL: [revision-history.sql](revision-history.sql) (not an Alembic migration, not applied).
+Status: approved by Elias on 2026-12-06 (decisions in section 17). Phase 1 is built: schema
+migration `0007_revision_history`, package `backend/twin_api/history/`, data migration
+`d0005_record_revisions_in_history` and the history API (section 14). Section 18 lists where
+phase 1 differs from the full design.
+Draft DDL of the full design: [revision-history.sql](revision-history.sql) (not applied; the
+migration is the source of truth for what exists).
 
 ## 1. Summary
 
@@ -383,26 +387,53 @@ child_hash)` on entries for GC, which can be dropped if GC uses an anti-join ins
 
 ## 14. API, DataSource and the twin
 
-- Every project endpoint takes `?ref=` with a branch, tag or commit hash (hex, at least 8
-  characters). Without it the API uses `projects.default_ref`. Responses add
-  `"commit": "<hex>"` so the client can pin what it showed. Endpoints that read a commit
-  hash send `Cache-Control: immutable`.
-- The DataSource protocol gets a `resolve(project_id, ref) -> State` step, and every read
-  method takes the `State` instead of reading `current_revision`. `PostGISSource` resolves
-  refs to tree hashes and reads layers from snapshots or trees, numbers from the
-  `analysis` and `evaluation` derivations of that tree hash, and city parts from the
-  `city_build` derivation's outputs. `FixtureSource` exposes exactly one state named
-  `baseline`; other refs answer 404 there.
-- New endpoints: `GET /projects/{id}/refs`, `GET /projects/{id}/log?ref=`,
-  `GET /projects/{id}/commits/{hash}` (with its changes), `POST /projects/{id}/refs`
-  (create a proposal branch from a commit), `POST /projects/{id}/commits` (a patch with base
-  commit and message, 409 on a stale base), `GET /projects/{id}/compare/{a}...{b}`,
-  `POST /projects/{id}/evaluations` (queue an evaluation of a ref).
-  Each gets a Pydantic model and an example in `contracts/examples/`.
-- The twin route becomes `/projects/:id/twin?ref=proposals/x`, with a branch switcher and a
-  compare toggle that draws added, changed and removed features from the compare endpoint.
-  When a ref's tree has no `city_build` derivation yet, the twin shows the last built
-  ancestor and a "building" state while the worker builds it.
+Elias asked on 2026-12-06 for the history to be an API of its own, not only a `?ref=`
+parameter on the existing reads. The endpoints live in `twin_api.history.api`, under
+`/api/v1/projects/{id}/`, with Pydantic models in the same module and examples in
+`contracts/examples/history-*.json`. Hashes are lowercase hex; wherever a commit is named,
+a ref name or any unique hash prefix of at least 8 characters works. They need the
+`postgis` data source (409 with the fixture source), like the project workflow endpoints.
+
+| Method and path | What it does | Example |
+|---|---|---|
+| `GET /refs` | Branches and tags | `history-refs.json` |
+| `POST /refs` | Start a branch (a proposal) or set a tag at a ref or commit; `baseline` and `baseline/...` are refused (422), an existing name is 409 | `history-ref-create.json` |
+| `GET /refs/{name}` | One ref | |
+| `GET /commits?ref=&limit=` | First-parent log, newest first | `history-log.json` |
+| `GET /commits/{commit}` | One commit: tree, parents, author, `manual`, receipts, revision, refs pointing at it | `history-commit.json` |
+| `GET /commits/{commit}/changes?layer=&geometry=&limit=&offset=` | The patch against the first parent; `geometry=true` adds both feature versions | `history-changes.json` |
+| `POST /commits` | Commit feature changes (add, modify, delete) on a branch against its head | `history-commit-create.json`, `history-commit-created.json` |
+| `GET /compare?base=&head=&layer=&geometry=&limit=` | Per-layer counts and feature changes between any two states | `history-compare.json` |
+| `GET /state?ref=` | Layers (title, feature count, receipts) and grid files of a state | `history-state.json` |
+| `GET /state/layers/{key}?ref=` | One layer of a state as GeoJSON; each feature's `id` is its stable id | |
+| `GET /state/layers/{key}/features/{id}/history?ref=` | Every commit reachable from the ref that touched one feature | `history-feature-history.json` |
+
+Writing rules of `POST /commits`:
+
+- `base` must be the branch head. A stale base answers 409 with `head`, the current head,
+  so the client re-applies its changes there (linear history, decision 2).
+- A modify or delete names `base_version`, the version hash it replaces. Another version
+  at the base answers 409.
+- An add without `feature_id` gets a UUID; the response lists the new ids in order. An add
+  to a layer that does not exist creates it (`layer_title` names it).
+- Authors are `human` (GitHub login) or `agent` (session id); `pipeline` is reserved for the
+  worker. Every commit by a person or agent has `manual: true`, which marks a correction on
+  `baseline` as a manual edit without a source receipt (decision 4). Tags cannot be
+  committed to.
+
+Phase 2 and later:
+
+- `POST /evaluations` (queue a worst-case evaluation of a ref), `GET /evaluations?ref=`,
+  `GET /evaluations/{id}`, once derivations exist (phase 3).
+- `POST /refs/{name}/rebase` onto a new baseline head (phase 4).
+- The existing reads (`/layers`, `/layers/{key}`, `/numbers`, `/city/{part}`, `/assets`)
+  take `?ref=` and default to `projects.default_ref`. The DataSource protocol gets a
+  `resolve(project_id, ref)` step; `FixtureSource` exposes one state named `baseline`.
+  Until then these reads keep serving `projects.current_revision`, which is the revision
+  the `baseline` head records.
+- The twin route takes `?ref=proposals/x`, with a branch switcher and a compare toggle
+  that draws added, changed and removed features from `/compare?geometry=true`. When a
+  ref's state has no city build yet, the twin shows the last built ancestor.
 
 ## 15. Migration from revisions
 
@@ -457,11 +488,12 @@ The spike behind section 13 ran steps 1 and 3 for Valencia revision 1 in plain S
 
 Phases, each one PR:
 
-1. Schema (0005 after #96), hashing, commit write path, import pipeline writes commits,
-   data migration of revisions, `?ref=` on read endpoints. The viewer works unchanged on
-   `baseline`.
-2. Proposal branches: patch endpoint, compare endpoint, `proposals/utopia` from the plan
-   files, branch switcher and compare view in the twin.
+1. Built: schema 0007, hashing, commit write path, every published revision recorded as a
+   baseline commit, data migration of existing revisions, and the history API of section
+   14 (refs, log, commits, patch commits, changes, compare, state, feature history). The
+   viewer works unchanged.
+2. `?ref=` on the existing reads and `projects.default_ref`, `proposals/utopia` from the
+   plan files, layer snapshots, branch switcher and compare view in the twin.
 3. Evaluations: `save_shapes` and `check_city` on proposal geometry, `derived_numbers` with
    receipts, register and jury check read from derivations.
 4. Rebase onto a new baseline, GC, fsck, database roles.
@@ -476,3 +508,28 @@ Decisions of Elias, 2026-12-06:
    manual commit on `baseline` names its author and is flagged as a manual edit without a
    source receipt; a number that rests on it lists that commit and is not shown as purely
    source-based.
+
+## 18. Phase 1 as built
+
+Where the code differs from sections 4 to 13, and why:
+
+- `commits.revision` links an import commit to the published revision it records.
+  Numbers, city parts and source comparisons stay in the revision tables until they move
+  into derivations (phase 3); reads of those for a commit go through this link. Commits by
+  people and agents have no revision.
+- `record_revision` (in `twin_api.history.commits`) builds the commit from the revision's
+  rows, so the import pipeline (`store.publish_revision`, same transaction) and the
+  backfill (`d0005`) share one code path. A revision that a data migration changed after
+  it was recorded (d0004 adds the Valencia fixture layers to revision 1) gets a second
+  commit "Record revision 1 again"; its tag stays on the first one, so the history shows
+  the change in place.
+- Grid files are `asset` trees (meta: title, kind, media type, receipts) with one entry
+  `data` pointing at the blob, so the same GeoTIFF under another title is still one blob.
+- The insert-only trigger lets a DELETE through when the row's project is already gone,
+  so deleting a project still cascades. Everything else needs `SET LOCAL twin.gc = 'on'`.
+- Not built yet: `layer_snapshots` (reads walk the tree), `derivations`,
+  `derivation_outputs`, `derived_numbers`, `pangeai_shapes`, `projects.default_ref`,
+  `commit_receipts` (receipt ids are an array on the commit), GC and fsck.
+- Valencia on a local PostGIS 16 with all data migrations: 2 commits (89,075 changes for
+  the import, 14,832 for the fixture layers d0004 added), 102,433 feature versions, 2,795
+  bucket trees; `init_db` from an empty database took 37 seconds.

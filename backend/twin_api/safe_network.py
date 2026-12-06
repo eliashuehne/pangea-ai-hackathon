@@ -38,7 +38,8 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .grid import num, read_grid
+from .calllog import iter_calls
+from .grid import Grid, num
 from .paths import REPO_ROOT as ROOT
 
 ROADS = ROOT / "data/raw/b0896891eb575025_export-features-roads.geojson"
@@ -148,37 +149,14 @@ def polygons_of(geom):
 
 # ---------------------------------------------------------------- grids
 
-class Grid:
-    def __init__(self, path):
-        self.path = Path(path)
-        self.names, self.bands, meta = read_grid(str(path))
-        self.col = {n: i for i, n in enumerate(self.names)}
-        self.w, self.h = meta["width"], meta["height"]
-        self.px, self.west, self.north = meta["pixel_deg"], meta["west"], meta["north"]
-
-    def band(self, name):
-        return self.bands[self.col[name]]
-
-    def gxy(self, lon, lat):
-        return (lon - self.west) / self.px, (self.north - lat) / self.px
-
-    def index(self, lon, lat):
-        x, y = int(math.floor((lon - self.west) / self.px)), int(math.floor((self.north - lat) / self.px))
-        return y * self.w + x if 0 <= x < self.w and 0 <= y < self.h else None
-
-    def center(self, i):
-        y, x = divmod(i, self.w)
-        return self.west + (x + 0.5) * self.px, self.north - (y + 0.5) * self.px
-
-
 class Zones:
     """Zone shares from both grids and river depth and ground height from
     the 50 m grid, read along road pieces."""
 
     def __init__(self, g100: Grid, g50: Grid):
         self.g100, self.g50 = g100, g50
-        self.z100 = {h: g100.band(b) for h, b in ZONES_100.items() if b in g100.col}
-        self.z50 = {h: g50.band(b) for h, b in ZONES_50.items() if b in g50.col}
+        self.z100 = {h: g100.band(b) for h, b in ZONES_100.items() if b in g100.bands}
+        self.z50 = {h: g50.band(b) for h, b in ZONES_50.items() if b in g50.bands}
         self.inside = g100.band("population")     # NaN outside the boundary
         self.depth50 = g50.band("flood_river")
         self.elev50 = g50.band("elevation")
@@ -357,8 +335,8 @@ def load_districts(path, g100: Grid):
             continue
         xs = [c[0] for rings in polys for c in rings[0]]
         ys = [c[1] for rings in polys for c in rings[0]]
-        i0 = g100.index(min(xs), max(ys))
-        i1 = g100.index(max(xs), min(ys))
+        i0 = g100.cell_of(min(xs), max(ys))
+        i1 = g100.cell_of(max(xs), min(ys))
         cells = []
         if i0 is not None and i1 is not None:
             y0, x0 = divmod(i0, g100.w)
@@ -366,12 +344,12 @@ def load_districts(path, g100: Grid):
             for y in range(y0, y1 + 1):
                 for x in range(x0, x1 + 1):
                     i = y * g100.w + x
-                    lon, lat = g100.center(i)
+                    lon, lat = g100.centre(i)
                     if point_in_polys(lon, lat, polys):
                         cells.append(i)
         if cells:
-            cx = sum(g100.center(i)[0] for i in cells) / len(cells)
-            cy = sum(g100.center(i)[1] for i in cells) / len(cells)
+            cx = sum(g100.centre(i)[0] for i in cells) / len(cells)
+            cy = sum(g100.centre(i)[1] for i in cells) / len(cells)
         else:
             cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
         out.append({"id": str(p.get("id") or f.get("id")), "residents": float(p.get("residents") or 0),
@@ -386,7 +364,7 @@ def anchor_districts(districts, g: Graph, g100: Grid, comp_of, comp_size, safe_n
     by_cell = defaultdict(list)
     for n in range(len(g.lon)):
         if safe_node[n]:
-            i = g100.index(g.lon[n], g.lat[n])
+            i = g100.cell_of(g.lon[n], g.lat[n])
             if i is not None:
                 by_cell[i].append(n)
 
@@ -400,7 +378,7 @@ def anchor_districts(districts, g: Graph, g100: Grid, comp_of, comp_size, safe_n
         how = "inside" if pick else None
         if not pick:
             # rings of cells around the centroid, up to about 2 km
-            c = g100.index(d["lon"], d["lat"])
+            c = g100.cell_of(d["lon"], d["lat"])
             if c is not None:
                 cy, cx = divmod(c, g100.w)
                 for r in range(1, 21):
@@ -804,7 +782,7 @@ def coverage(districts, g100: Grid, lines, radius=WALK_M):
             continue
         per = d["residents"] / len(cells)
         for c in cells:
-            lon, lat = g100.center(c)
+            lon, lat = g100.centre(c)
             px, py = lon * kx, lat * ky
             bi, bj = int(px // bucket), int(py // bucket)
             near = False
@@ -843,14 +821,14 @@ def flood_park(zones: Zones, seeds, chan):
 
     def good(i):
         if i not in memo:
-            lon, lat = g.center(i)
+            lon, lat = g.centre(i)
             memo[i] = (num(zones.depth50[i]) >= PARK_DEPTH_M and zband is not None and num(zband[i]) > 0
                        and (not chan or dist_to_line(lon, lat, chan) > CHANNEL_M))
         return memo[i]
 
     region, stack = set(), []
     for lon, lat in seeds:
-        i = g.index(lon, lat)
+        i = g.cell_of(lon, lat)
         if i is not None and good(i) and i not in region:
             region.add(i)
             stack.append(i)
@@ -882,7 +860,7 @@ def flood_park(zones: Zones, seeds, chan):
                     start = x
             if x is not None:
                 prev = x
-    lat0 = sum(g.center(i)[1] for i in region) / len(region)
+    lat0 = sum(g.centre(i)[1] for i in region) / len(region)
     cell_m2 = (g.px * M_PER_DEG_LON_EQ * math.cos(math.radians(lat0))) * (g.px * M_PER_DEG_LAT)
     depths = [num(zones.depth50[i]) for i in region]
     return {"geometry": {"type": "MultiPolygon", "coordinates": polys},
@@ -914,7 +892,7 @@ def zone_run_anchor(g: Graph, zones: Zones, nodes, hazard, step=10.0):
             t = (k + 0.5) / n
             lon = g.lon[a] + (g.lon[b] - g.lon[a]) * t
             lat = g.lat[a] + (g.lat[b] - g.lat[a]) * t
-            i = grid.index(lon, lat)
+            i = grid.cell_of(lon, lat)
             pts.append((lon, lat, i is not None and num(band[i]) > 0))
     best, cur = (0, 0), None
     for k, (_, _, inz) in enumerate(pts):
@@ -957,7 +935,7 @@ def crossing_detail(g: Graph, zones: Zones, link):
         run = zone_run_anchor(g, zones, nodes, top)
         if run:
             lon, lat = run
-            i = zones.g50.index(lon, lat)
+            i = zones.g50.cell_of(lon, lat)
             d = num(zones.depth50[i]) if i is not None else 0.0
             ground = num(zones.elev50[i]) if i is not None else ground
     return {"depth_max_m": round(d, 2),
@@ -1543,7 +1521,7 @@ def cmd_build(ns):
             (w, s_), (e, _), (_, n) = poly[0][0], poly[0][1], poly[0][2]
             x = w + g50.px / 2
             while x < e:
-                c = g100.index(x, (s_ + n) / 2)
+                c = g100.cell_of(x, (s_ + n) / 2)
                 if c in dcells:
                     overlap.add(c)
                 x += g50.px
@@ -1886,8 +1864,7 @@ def cmd_receipts(ns):
     def key_of(geom):
         return geom_key_any(geom)
 
-    for line in open(ROOT / "data/calllog.jsonl", encoding="utf-8"):
-        row = json.loads(line)
+    for row in iter_calls():
         cid = row.get("call_id")
         resp = row.get("response") or {}
         args = row.get("args") or {}

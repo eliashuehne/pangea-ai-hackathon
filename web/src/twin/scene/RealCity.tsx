@@ -1,8 +1,8 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { TilesRendererContext } from "3d-tiles-renderer/r3f";
-import { useContext, useEffect, useMemo, useRef } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import type { CityMeta, FeatureCollection, Grid } from "../api";
+import { getLayer, type CityMeta, type FeatureCollection, type Grid } from "../api";
 import { createE1Uniforms, DISTRICT_MARK, drapeE1, E1_GLSL, type DistrictMark, type E1Uniforms } from "./e1";
 import { decodeElevation, flatPosition, tilesFrame, tilesPosition, waterLevel } from "./terrain";
 
@@ -10,6 +10,18 @@ import { decodeElevation, flatPosition, tilesFrame, tilesPosition, waterLevel } 
 // stands at ground elevation plus depth (both from the city grids of the API), and the coastal
 // zone, the wildfire zone and the plan areas are laid over the tiles in the E1 look.
 // The pieces work in any R3F scene: they need the city meta, the grids and two plan layers.
+
+/** The two plan layers the real city drapes: housing districts and freed land, from the API. */
+export function usePlanShapes(project: string) {
+  const [plan, setPlan] = useState<{ districts?: FeatureCollection; freed?: FeatureCollection }>({});
+  useEffect(() => {
+    const ctl = new AbortController();
+    getLayer(project, "plan.districts", ctl.signal).then((districts) => setPlan((p) => ({ ...p, districts })), () => undefined);
+    getLayer(project, "plan.freed_land", ctl.signal).then((freed) => setPlan((p) => ({ ...p, freed })), () => undefined);
+    return () => ctl.abort();
+  }, [project]);
+  return plan;
+}
 
 /** Options read once from the URL, so recordings and screenshots are reproducible. */
 export interface RealCityOptions {
