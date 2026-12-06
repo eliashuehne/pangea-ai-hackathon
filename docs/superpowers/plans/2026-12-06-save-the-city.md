@@ -24,20 +24,26 @@ Use stored data and receipts. Use the same workflow for Valencia and Karachi. Ke
 
 ## Task 1 · City inventory
 
-- [ ] Create `twin_api/save_city/readiness.py` exposing `inspect_city(source, project_id, *, revision=None) -> dict | None`. Register stable step keys and inspect actual stored layer/grid metadata. Return catalogue and per-output readiness.
-- [ ] Verify different city coverage, absent data and partial attributes without writes.
+- [x] Create `twin_api/save_city/readiness.py` exposing `inspect_city(source, project_id, *, revision=None) -> dict | None`. Register stable step keys and inspect actual stored layer/grid metadata. Return catalogue and per-output readiness.
+- [x] Verify different city coverage, absent data and partial attributes without writes.
 
 ## Task 2 · Automation
 
-- [ ] Build worker and API in `twin_api/save_city/`, project router registration in `projects_api.py`, and background task registration in `jobs.py`. Wire LangGraph to bounded evaluators and an optional server-side NIM planner. Pin revision and store stages and manifest.
-- [ ] Verify readiness, duplicate start, published result and workflow fallback without a model key.
+- [x] Build worker and API in `twin_api/save_city/`, project router registration in `projects_api.py`, and background task registration in `jobs.py`. Wire LangGraph to bounded evaluators and an optional server-side NIM planner. Pin revision and store stages and manifest.
+- [x] Verify readiness, duplicate start, published result and workflow fallback without a model key.
 
 ## Task 3 · App and twin
 
-- [ ] Add the project data route using existing data UI. Read shared readiness results, link dataset sources, and expose Save the city and job progress through the existing surface.
-- [ ] Replay manifest scenes in the existing twin and show proposal overlays, captions and evidence. Verify build and compare Today and Plan.
+- [x] Add the project data route using existing data UI. Read shared readiness results, link dataset sources, and expose Save the city and job progress through the existing surface.
+- [x] Replay manifest scenes in the existing twin and show proposal overlays, captions and evidence. Verify build and compare Today and Plan.
 
 ## Task 4 · Domain checks and integration
 
-- [ ] Implement generic deterministic housing, flood-network, transmission and parks evaluators using the existing engines, only reporting capabilities with sufficient inputs.
-- [ ] Run targeted tests, both installed-city checks, and the integrated frontend smoke test.
+- [x] Implement generic deterministic housing, flood-network, transmission and parks evaluators using the existing engines, only reporting capabilities with sufficient inputs.
+- [x] Run targeted tests, both installed-city checks, and the integrated frontend smoke test.
+
+## Implementation notes
+
+The first release evaluates housing, roads and bridges, transmission exposure, park access, and hazard stress. The remaining capabilities show data requirements and evaluator availability. The model orders eligible work, and the deterministic evaluators choose the changes. A run can publish a draft with open constraints and labels it accordingly. A transmission scene describes a hardening candidate until an evaluator can check a reroute.
+
+Valencia and Karachi use the same worker and stored data interfaces. Local queue runs on the two baselines completed with live NVIDIA NIM calls. New model launches use team access, and saved flights use project viewing access.
