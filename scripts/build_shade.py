@@ -445,12 +445,32 @@ def main(argv=None) -> int:
     net_path = ROOT / inp["network"]
     use_network = st["source"] == "network" or (st["source"] == "auto" and net_path.exists())
     net_pieces = defaultdict(list)
+    net_road_ids = set()
+    net_edges_used = 0
     if use_network:
-        for fid, cls, name, parts in load_lines(net_path):
+        road_name = {fid: name for fid, cls, name, parts in roads}
+        net_raw = json.loads(net_path.read_text())
+        for k, f in enumerate(net_raw["features"]):
+            p = f.get("properties") or {}
+            rids = p.get("road_ids") or []
+            net_road_ids.update(rids)
+            if p.get("class") not in plant_classes:
+                continue
+            g = f.get("geometry") or {}
+            if g.get("type") == "LineString":
+                parts = [g["coordinates"]]
+            elif g.get("type") == "MultiLineString":
+                parts = g["coordinates"]
+            else:
+                continue
+            name = next((road_name[r] for r in rids if road_name.get(r)), None)
+            fid = str(f.get("id") or p.get("id") or k)
+            net_edges_used += 1
             for part in parts:
                 for c, a, b, m in line_pieces(grid, part):
                     if heat[c]:
                         net_pieces[c].append(("net:" + fid, name, a, b, m))
+    plant_mode = st["plant_mode"] if use_network else "streets"
 
     # -- crown area per metre of street, from Valencia's own data
     cand = [i for i in range(n) if inside[i] and num(builtup[i]) >= cr["reference_min_builtup_share"]
@@ -473,18 +493,18 @@ def main(argv=None) -> int:
     row_names = defaultdict(Counter)     # spot -> street name -> m
     on_network_m = defaultdict(float)
     for c in spot_of:
-        if use_network and st["plant_mode"] in ("network", "network_then_streets") and net_pieces[c]:
+        if plant_mode == "network":
             pieces = net_pieces[c]
-        elif use_network and st["plant_mode"] == "network":
-            pieces = []
-        else:
+        elif plant_mode == "network_then_streets":
+            pieces = net_pieces[c] or road_pieces[c]
+        else:  # "streets" or "streets_flag_network"
             pieces = road_pieces[c]
         for fid, name, a, b, m in pieces:
             plant_m[c] += m
             row_pieces[spot_of[c]].append((fid, a, b))
             if name:
                 row_names[spot_of[c]][name] += m
-            if fid.startswith("net:"):
+            if fid.startswith("net:") or fid in net_road_ids:
                 on_network_m[spot_of[c]] += m
     added = {c: min(plant_m[c] * crown_per_m, max(0.0, cap - tree[c]) * area[c])
              for c in plant_m}
@@ -828,6 +848,8 @@ def main(argv=None) -> int:
         "wetlands_not_kept": max(0, wetlands_skipped),
         "wetland_area_m2": wet_area,
         "streets_source": "network" if use_network else "roads",
+        "plant_mode": plant_mode,
+        "network_edges_plantable": net_edges_used,
         "receipts_found": sum(1 for f in features if f["properties"].get("receipt")),
         "projects": sum(1 for f in features if f["properties"]["kind"] in ("tree_row", "wetland")),
     }
@@ -900,6 +922,9 @@ def main(argv=None) -> int:
             "Residents after the plan per cell are an estimate: district residents spread by GHSL built surface.",
             "Crown area per metre is a city average from today's best-shaded dense blocks; it does not model species, street width or growth time.",
             "Freed-land greening is counted in the green balance of the plan, not here.",
+            "Trees cool less in southern Europe: urban tree areas are 0 to 4 K cooler at the surface than continuous urban fabric there, against 8 to 12 K in central Europe (Schwaab et al. 2021, https://doi.org/10.1038/s41467-021-26768-w). The system counts canopy and shaded residents, not degrees.",
+            "tree_height (ETH 2020) has no value where no canopy pixel is found; read_sites reports 'no data at this place in the source' for such heat spots.",
+            "Pedestrian and living streets get no tree rows because the roads export has no street width; narrow old-town lanes are not shaded by this system.",
         ],
         "config": args.config,
         "inputs": {**inp, "call_ids": cid, "network_used": use_network},

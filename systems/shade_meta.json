@@ -7,7 +7,10 @@
   "ESA WorldCover (10 m, 2021) misses small street trees that it reads as built-up, so tree cover in dense streets is a lower bound.",
   "Residents after the plan per cell are an estimate: district residents spread by GHSL built surface.",
   "Crown area per metre is a city average from today's best-shaded dense blocks; it does not model species, street width or growth time.",
-  "Freed-land greening is counted in the green balance of the plan, not here."
+  "Freed-land greening is counted in the green balance of the plan, not here.",
+  "Trees cool less in southern Europe: urban tree areas are 0 to 4 K cooler at the surface than continuous urban fabric there, against 8 to 12 K in central Europe (Schwaab et al. 2021, https://doi.org/10.1038/s41467-021-26768-w). The system counts canopy and shaded residents, not degrees.",
+  "tree_height (ETH 2020) has no value where no canopy pixel is found; read_sites reports 'no data at this place in the source' for such heat spots.",
+  "Pedestrian and living streets get no tree rows because the roads export has no street width; narrow old-town lanes are not shaded by this system."
  ],
  "config": "systems/shade_config.json",
  "inputs": {
@@ -66,6 +69,8 @@
   "wetlands_not_kept": 28,
   "wetland_area_m2": 605729,
   "streets_source": "roads",
+  "plant_mode": "streets",
+  "network_edges_plantable": 0,
   "receipts_found": 5,
   "projects": 63
  },

@@ -20,6 +20,7 @@
  },
  "heat_proxy": {
   "why": "Heat in the toolkit (hot_days, cooling_degree_days) comes in cells of about 28 km, so it is the same for all of Valencia. The stand-in marks the 100 m cells where heat lands on many people: dense living after the plan, dense building and almost no tree canopy.",
+  "why_source": "Schwaab et al. 2021, Nature Communications 12, 6763 (https://doi.org/10.1038/s41467-021-26768-w): across European cities, the land surface in urban tree areas is on average 0 to 4 K cooler than continuous urban fabric in southern European regions and 8 to 12 K cooler in central Europe. Valencia is in the southern group, so the cooling per tree is at the lower end.",
   "residents_rule": "plan_rule",
   "residents_rule_why": "How a district's declared residents are spread over its cells. plan_rule follows scripts/build_plan.py: today's residents (GHSL) stay, newcomers fill each cell's free room up to the plan's density cap (plan_meta.json), in proportion to that room. If a district does not fit that rule, its residents are spread by GHSL built surface.",
   "min_residents_per_ha": 200,
@@ -35,9 +36,9 @@
  },
  "streets": {
   "source": "auto",
-  "source_why": "auto: use the Living City network (network/edges.geojson) once it exists, else today's roads. Tree rows follow the network.",
-  "plant_mode": "network_then_streets",
-  "plant_mode_why": "With the network: plant its edges in the heat cells, and plant today's streets in heat cells that no network edge reaches. Without the network: plant today's streets.",
+  "source_why": "auto: read the Living City network (network/edges.geojson) once it exists, else plant today's roads only.",
+  "plant_mode": "streets_flag_network",
+  "plant_mode_why": "streets_flag_network: plant every plantable street in the heat cells and mark the pieces that belong to the Living City network (matched by road_ids), so the network's corridors become green axes. Other modes: network (only network edges, 61.5 km and 144,952 shaded residents on plan v0) and network_then_streets (network edges where a heat cell has one, else streets, 122.6 km). streets_flag_network plants 173.5 km, 61.6 km of them on the network.",
   "plant_classes": [
    "primary",
    "secondary",
@@ -62,7 +63,7 @@
   "shaded_tree_share": "reference_min",
   "shaded_tree_share_why": "A cell counts as shaded when its tree cover reaches the lowest tree cover among the reference cells, i.e. it is as shaded as Valencia's best-shaded tenth of dense blocks today.",
   "benchmark_tree_share": 0.3,
-  "benchmark_tree_share_why": "3-30-300 rule: 30 percent tree canopy in every neighbourhood (Konijnendijk 2023, https://doi.org/10.1007/s11676-022-01523-z). Reported for comparison only."
+  "benchmark_tree_share_why": "3-30-300 rule: no less than 30 percent tree canopy in every neighbourhood (Konijnendijk 2023, Journal of Forestry Research 34, 821-830, https://doi.org/10.1007/s11676-022-01523-z). Reported for comparison only."
  },
  "wetlands": {
   "why": "Retention wetlands with open water on freed flood land next to heat spots: the land is already in the river zone and empty after the plan, water collects there in the 1-in-500 flood, and wetland counts as green land cover.",
