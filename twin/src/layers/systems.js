@@ -15,7 +15,7 @@
 // ?systems=<folder> reads the site files from another folder, ?finds=<file> another finds file.
 
 import { PALETTE, rgb, mix, smooth, clamp01, E1 } from '../core/style.js';
-import * as e1 from './e1/restyle.js'; // the look E1, used when E1 is on
+import * as e1 from './e1/systems.js'; // the look E1, used when E1 is on
 
 // ---- display assumptions, named in the legend
 const TREE_SPACING_M = 12; // one drawn tree per 12 m of a tree row

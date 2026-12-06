@@ -13,7 +13,7 @@
 
 import { PALETTE, rgb, mix, clamp01, smooth, E1 } from '../core/style.js';
 import { SOURCES } from '../core/sources.js';
-import * as e1 from './e1/restyle.js'; // the look E1, used when E1 is on
+import * as e1 from './e1/plan.js'; // the look E1, used when E1 is on
 
 // ---- structure of the plan files (scripts/build_plan.py)
 const BLOCK_CELLS = 10; // a block of moves.json is 10 x 10 cells of the 100 m grid
