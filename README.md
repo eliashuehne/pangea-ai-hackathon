@@ -2,7 +2,7 @@
 
 # The Living City
 
-**A plug-and-play urban planning platform for any city, from crisis simulation to a Utopia plan for a safer, more livable city.**
+**An urban planning platform for any city, from hazard simulation in a digital twin to a Utopia plan.**
 
 [![Check and deploy](https://github.com/eliashuehne/pangea-ai-hackathon/actions/workflows/deploy.yml/badge.svg)](https://github.com/eliashuehne/pangea-ai-hackathon/actions/workflows/deploy.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -18,9 +18,11 @@
 
 Submission of **Elias Hühne**, **Peter Rohlfs**, and **Johannes Schwab** to PangeAI's *"Utopia vs the Earth"* challenge at the TUM.ai Summit Hackathon in San Francisco (December 2026). [Hackathon brief](https://show.pangeai.com/hackathon-brief/_v6-d8eb67d3/)
 
-## From crisis simulation to a more livable city
+## How it works for any city
 
-The same pipeline builds a digital twin for a city selected by name and country. It imports the city boundary, hazard maps, population and buildings, then uses the available local data to compare planning choices inside that boundary. Valencia is the worked submission. The city gallery lets judges explore other imported cities.
+Choose any city by name and country. The same workflow imports its boundary, population, buildings and available hazard layers, builds an interactive digital twin, and uses that city’s data to generate and evaluate a Utopia plan. Each city gets its own baseline, hazard simulations and planning results without changes to the platform’s code.
+
+We chose **Valencia, Spain** as our hackathon case study. The city gallery shows the same platform running on other cities, including a Utopia flight for Brussels.
 
 1. **Choose a city.** Open a ready city from the gallery. In a configured team workspace, choose **New project**, select a city and create the project to import its data.
 2. **Simulate a crisis.** In the 3D twin, switch on the available worst cases and compare **Today** with **Plan**. Click a verified figure to see the toolkit call behind it.
@@ -30,12 +32,7 @@ The same pipeline builds a digital twin for a city selected by name and country.
 
 ## Valencia submission
 
-The primary city is **Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary per `check_city` call `9924905561477caa`). Under the plan (v0f, `c473cfccb002d4f1`), 169,936 residents relocate within Valencia. The receiving cells are already built and clear of the counted worst-case zones. The plan houses all 860,025 residents inside the city. The cleared land becomes green space, flood retention parks, and wetlands, with a safe road network using existing safe segments and hardened crossings, all explorable in a multi-city 3D digital twin.
-
-> [!NOTE]
-> **How to check the proposal.** The [number register](data/numbers.json) records inputs and computation steps. A site's `verified` flag means a matching toolkit call checked that location. The [system comparison](#city-systems) identifies proposed sites that currently have grid evidence only.
->
-> The jury link plays Valencia in three minutes and finishes with all worst cases switched on. The **Flight** button plays the standard tour. The [fixture quickstart](#quickstart) runs the submitted city locally.
+**Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary per `check_city` call `9924905561477caa`) is our submitted case study. Under the plan (v0f, `c473cfccb002d4f1`), 169,936 residents relocate within Valencia. The receiving cells are already built and clear of the counted worst-case zones. The plan houses all 860,025 residents inside the city. The cleared land becomes green space, flood retention parks, and wetlands, with a safe road network using existing safe segments and hardened crossings, all explorable in a multi-city 3D digital twin.
 
 ## Headline Outcomes
 
