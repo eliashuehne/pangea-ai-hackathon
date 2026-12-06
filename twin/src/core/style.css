@@ -5,6 +5,19 @@
   --line-strong: rgba(255, 255, 255, 0.18);
 }
 
+/* Day look (?look=day, set by style.js): paper behind the map, light panels. Colours come from the day palette. */
+:root[data-look="day"] {
+  color-scheme: light;
+  --panel: rgba(255, 255, 255, 0.9);
+  --line: rgba(20, 30, 40, 0.1);
+  --line-strong: rgba(20, 30, 40, 0.22);
+}
+:root[data-look="day"] #map { background: #f1efea; }
+:root[data-look="day"] #caption { background: rgba(255, 255, 255, 0.86); }
+:root[data-look="day"] #toast { background: rgba(255, 255, 255, 0.94); }
+:root[data-look="day"] #help { background: rgba(241, 239, 234, 0.7); }
+:root[data-look="day"] #panel, :root[data-look="day"] #card { box-shadow: 0 14px 40px rgba(40, 50, 60, 0.16); }
+
 html, body {
   margin: 0;
   height: 100%;
