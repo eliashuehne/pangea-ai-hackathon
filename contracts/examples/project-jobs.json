@@ -1,0 +1,30 @@
+{
+  "jobs": [
+    {
+      "id": "3b42099921d341fabd88c6e1b45b8510",
+      "project_id": "valencia-redesign",
+      "kind": "import",
+      "state": "succeeded",
+      "step": null,
+      "steps_done": 13,
+      "steps_total": 13,
+      "message": "Skipped: Wildfire and land cover grid (20 m), part 1 of 2: No logged PangeAI call with these arguments in data/calllog.jsonl, and the worker has no live PangeAI login (run: python -m twin_api.pangeai login). | Wildfire and land cover grid (20 m), part 2 of 2: No logged PangeAI call with these arguments in data/calllog.jsonl, and the worker has no live PangeAI login (run: python -m twin_api.pangeai login).",
+      "revision": 1,
+      "created_at": "2026-12-06T03:24:35.201188Z",
+      "updated_at": "2026-12-06T03:24:39.408481Z"
+    },
+    {
+      "id": "9f0c2a6e5d7b4b1c8e3a2d4f6b8c0e1a",
+      "project_id": "valencia-redesign",
+      "kind": "locate",
+      "state": "succeeded",
+      "step": null,
+      "steps_done": 2,
+      "steps_total": 2,
+      "message": null,
+      "revision": null,
+      "created_at": "2026-12-06T03:21:02.118734Z",
+      "updated_at": "2026-12-06T03:21:05.502913Z"
+    }
+  ]
+}

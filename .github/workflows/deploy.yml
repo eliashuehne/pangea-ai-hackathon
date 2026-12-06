@@ -1,0 +1,72 @@
+name: Check and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv run --project backend --locked pytest backend/tests
+      - run: npm --prefix web ci
+      - run: npm --prefix web run build
+
+  # Runs on the self-hosted runner on the oc server (user deploy, docker group).
+  # Only pushes to main deploy; pull requests stop after the check job.
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, oc]
+    environment:
+      name: oc
+      url: https://oracle-arm-vm.tailf637f4.ts.net
+    # A newer push waits for the running deploy, then replaces any queued one.
+    concurrency:
+      group: deploy-oc
+      cancel-in-progress: false
+    env:
+      APP_DIR: /srv/pangea-twin/app
+      ENV_FILE: /srv/pangea-twin/.env
+    steps:
+      - uses: actions/checkout@v5
+
+      # Copy the checkout to a fixed folder, so the next checkout doesn't change
+      # files under the running containers (the backend mounts the repo read-only).
+      - name: Sync checkout to the app folder
+        run: rsync -a --delete --exclude .git ./ "$APP_DIR/"
+
+      - name: Build and start the stack
+        working-directory: /srv/pangea-twin/app
+        run: |
+          test -r "$ENV_FILE" || { echo "missing $ENV_FILE on the server"; exit 1; }
+          docker compose -p pangea-twin -f compose.yaml -f compose.prod.yaml --env-file "$ENV_FILE" \
+            up -d --build --wait --wait-timeout 300 --remove-orphans
+
+      - name: Smoke test
+        run: |
+          curl -fsS http://127.0.0.1:8080/healthz
+          curl -fsS http://127.0.0.1:8080/api/v1/projects > /dev/null
+
+      - name: Show stack state on failure
+        if: failure()
+        working-directory: /srv/pangea-twin/app
+        run: |
+          docker compose -p pangea-twin -f compose.yaml -f compose.prod.yaml --env-file "$ENV_FILE" ps -a
+          docker compose -p pangea-twin -f compose.yaml -f compose.prod.yaml --env-file "$ENV_FILE" logs --tail 80 migrate api worker web
+
+      - name: Remove dangling images
+        if: always()
+        run: docker image prune -f

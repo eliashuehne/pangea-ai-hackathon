@@ -28,6 +28,10 @@
       "call_id": "9c59901d217b616d",
       "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
     },
+    "grid_height": {
+      "call_id": "e54371a0c1e50938",
+      "path": "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif"
+    },
     "buildings": {
       "call_id": "1c93ea29099c3ea4",
       "path": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"
@@ -75,20 +79,28 @@
       "url": "https://daniel-soto.gitbook.io/em/building-applications/heating-cooling-degree-days",
       "url_2": "https://www.degreedays.net/introduction"
     },
-    "floor_area_m2_per_resident": {
-      "value": 39.89,
-      "year": 2020,
-      "source": "Ajuntament de Valencia, indicator 02102360 'Superficie util media de la vivienda por persona' (useful floor area of main dwellings per resident; from INE Encuesta Continua de Hogares microdata)",
-      "url": "https://www.valencia.es/estadistica/IndSoc/F02102360.pdf"
+    "floor_area": {
+      "method": "floor area of every building, all uses: GHSL built surface of each 100 m cell x storeys, storeys = max(1, GHSL building height / storey height); the storey height is measured in the data: GHSL height against Overture num_floors in the cells where at least min_known_share of the footprint has num_floors",
+      "min_known_share": 0.8,
+      "after_plan": "the floor area on freed land is gone (share of each cell the freed land covers); every resident who moves gets today's city-wide floor area per resident in the new district, spread over the district's cells by area; all floor area is cooled (design case)"
     },
-    "envelope_u_w_per_m2k": {
-      "value": 0.9,
-      "source": "Spanish building code CTE DB-HE (version 14 June 2022), Table 3.1.1.b-HE1, limit Klim for private residential use, winter climate zone B, renovations of more than 25 % of the envelope, compactness V/A >= 4 (the highest residential limit of zone B). Valencia is zone B3 (Annex B of the same document).",
-      "url": "https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf"
-    },
-    "envelope_area_per_floor_area": {
-      "value": 1.0,
-      "source": "own assumption: for blocks with V/A = 3 m and 3 m storeys the envelope area equals the floor area. Ventilation heat is not included."
+    "heat_transfer": {
+      "kept_stock": {
+        "value": 1.944,
+        "h_transmission": 1.2637771452811433,
+        "h_ventilation": 0.68,
+        "unit": "W per K and m2 of floor area",
+        "source": "TABULA/EPISCOPE tabula-calculator.xlsx (20 Jul 2016), sheet Calc.Set.Building, row ES.ME.AB.04.Gen.ReEx.001.001 (Spain, Mediterranean, apartment block 1960-1979, existing state): h_Transmission 1.264 + h_Ventilation 0.68 W/(m2 K) per m2 of reference floor area",
+        "url": "https://www.episcope.eu/fileadmin/tabula/public/calc/tabula-calculator.xlsx"
+      },
+      "new_floor_area": {
+        "value": 1.314,
+        "h_transmission": 0.8890892331339777,
+        "h_ventilation": 0.425,
+        "unit": "W per K and m2 of floor area",
+        "source": "TABULA/EPISCOPE tabula-calculator.xlsx, row ES.ME.AB.06.Gen.ReEx.001.001 (Spain, Mediterranean, apartment block from 2007): h_Transmission 0.889 + h_Ventilation 0.425 W/(m2 K)",
+        "url": "https://www.episcope.eu/fileadmin/tabula/public/calc/tabula-calculator.xlsx"
+      }
     },
     "seer": {
       "value": 4.6,
@@ -101,7 +113,7 @@
       "city_population": 797665,
       "source": "Ajuntament de Valencia, statistical yearbook Recull 2022: 'Energia electrica (millones kWh) 2.444,31' under 'Abastecimientos basicos. 2020'; population on 1 January 2021: 797,665",
       "url": "https://www.valencia.es/estadistica/Recull/Recull2022_Castellano.pdf",
-      "note": "includes today's cooling, so adding the full cooling demand on top counts today's cooling twice (errs high)"
+      "note": "includes today's cooling of homes and other buildings, which the cooling demand counts again: the total errs high by today's cooling electricity, which no source available here quantifies"
     },
     "peak": {
       "peak_mw": 38272,
@@ -113,8 +125,8 @@
       "note": "peak-to-average ratio of the Spanish peninsular grid in 2024 (Red Electrica)"
     },
     "cooling_peak": {
-      "design_temperature_c": 35.0,
-      "design_temperature_source": "threshold of the toolkit layer hot_days ('Days a year above 35 C, 2041-2060'); Valencia sees up to this many such days a year",
+      "design_temperature_c": 46.8,
+      "design_temperature_source": "AEMET, Avance climatologico agosto 2023: 46.8 C at Valencia airport on 10 August 2023, the highest temperature on record there",
       "hot_days_call_id": "e53002a64899f76c",
       "hot_days_path": "payload.sites[0].values.hot_days.max",
       "base_temperature_c": 18.0,
@@ -123,7 +135,88 @@
         "source": "Commission Directive 2002/31/EC, Annex IV, Table 1.1: energy class A for air-cooled split and multi-split appliances is EER above 3.20",
         "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32002L0031"
       },
-      "note": "winter-evening peak of the other demand and summer cooling peak are added, which errs high"
+      "note": "load = H x (T_design - 18 C) / EER, the balance-point model of the degree days; every m2 cooled at once at the record temperature; the winter-evening peak of the other demand is added, which errs high",
+      "design_temperature_url": "https://www.aemet.es/es/noticias/2023/09/avance_agosto_2023"
+    },
+    "storage": {
+      "hours": 4,
+      "hours_source": "Denholm, Nunemaker, Gagnon, Cole 2019, The Potential for Battery Energy Storage to Provide Peaking Capacity in the United States, NREL/TP-6A20-74184, p. 1: storage for peaking capacity mostly has 4 hours",
+      "hours_url": "https://docs.nlr.gov/docs/fy19osti/74184.pdf",
+      "round_trip_efficiency": 0.85,
+      "round_trip_source": "NREL/NLR Annual Technology Baseline 2025, Utility-Scale Battery Storage: round-trip efficiency 85 %",
+      "round_trip_url": "https://atb.nlr.gov/electricity/2025/utility-scale_battery_storage",
+      "rule": "the battery carries the electric cooling peak for 4 hours after sunset, when rooftop solar gives nothing"
+    },
+    "load_profile": {
+      "series": "Red Electrica, REData API, 'Demanda nacional en tiempo real', series 'Demanda real' (id 2037), 5-minute values; the API states no unit, the values are MW",
+      "urls": [
+        "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T00:00&end_date=2023-08-10T05:59&time_trunc=hour",
+        "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T06:00&end_date=2023-08-10T11:59&time_trunc=hour",
+        "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T12:00&end_date=2023-08-10T17:59&time_trunc=hour",
+        "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T18:00&end_date=2023-08-10T23:59&time_trunc=hour",
+        "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-11T00:00&end_date=2023-08-11T05:59&time_trunc=hour",
+        "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-11T06:00&end_date=2023-08-11T09:59&time_trunc=hour"
+      ],
+      "tz_hours": 2,
+      "day": "2023-08-10",
+      "hourly_mw": {
+        "2023-08-10T00:00": 29548,
+        "2023-08-10T01:00": 28162,
+        "2023-08-10T02:00": 26306,
+        "2023-08-10T03:00": 25429,
+        "2023-08-10T04:00": 24855,
+        "2023-08-10T05:00": 24403,
+        "2023-08-10T06:00": 25068,
+        "2023-08-10T07:00": 27008,
+        "2023-08-10T08:00": 28278,
+        "2023-08-10T09:00": 29863,
+        "2023-08-10T10:00": 31483,
+        "2023-08-10T11:00": 32305,
+        "2023-08-10T12:00": 33136,
+        "2023-08-10T13:00": 34228,
+        "2023-08-10T14:00": 34830,
+        "2023-08-10T15:00": 34813,
+        "2023-08-10T16:00": 34569,
+        "2023-08-10T17:00": 34620,
+        "2023-08-10T18:00": 34787,
+        "2023-08-10T19:00": 34718,
+        "2023-08-10T20:00": 34660,
+        "2023-08-10T21:00": 34313,
+        "2023-08-10T22:00": 34831,
+        "2023-08-10T23:00": 32353,
+        "2023-08-11T00:00": 30023,
+        "2023-08-11T01:00": 28297,
+        "2023-08-11T02:00": 26439,
+        "2023-08-11T03:00": 25504,
+        "2023-08-11T04:00": 24856,
+        "2023-08-11T05:00": 24593,
+        "2023-08-11T06:00": 25094,
+        "2023-08-11T07:00": 27116,
+        "2023-08-11T08:00": 28166,
+        "2023-08-11T09:00": 29921
+      },
+      "hourly_note": "value at each full hour (HH:00), local time (+02:00)",
+      "day_max": {
+        "mw": 35262,
+        "at": "2023-08-10T21:40",
+        "url": "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T18:00&end_date=2023-08-10T23:59&time_trunc=hour"
+      },
+      "afternoon_max": {
+        "mw": 35067,
+        "at": "2023-08-10T14:35",
+        "url": "https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=2023-08-10T12:00&end_date=2023-08-10T17:59&time_trunc=hour"
+      },
+      "sun": {
+        "method": "NOAA General Solar Position Calculations: sunrise and sunset at a zenith of 90.833 degrees",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+        "point": "resident-weighted centre of the plan districts"
+      },
+      "rule": "A district's load on the record day follows the national curve of 10 August 2023, scaled so that the day's largest value equals the district's design peak; from sunset to sunrise rooftop solar gives nothing, so the night's load is the storage a district needs to run on its own roofs",
+      "note": "national values (peninsula and islands): the API's peninsular filter answered HTTP 502 on 5 December 2026"
+    },
+    "districts": {
+      "self_sufficient_rule": "yearly rooftop solar yield on the district's cells is at least its yearly demand (cooling plus other electricity of its residents)",
+      "cooling_covered_rule": "yearly rooftop solar yield on the district's cells is at least its yearly cooling electricity"
     }
   },
   "supply": {

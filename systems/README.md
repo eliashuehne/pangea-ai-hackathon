@@ -11,6 +11,7 @@ The plan sites four city systems that the hackathon brief asks for: power, trans
 | `crossings.geojson` | `transit` | `twin_api.systems.transit` |
 | `shade.geojson` | `shade` | `twin_api.systems.shade` |
 | `shelters.geojson` | `shelters` | `twin_api.systems.shelters` |
+| `cool_refuges.geojson` | `shelters` | `twin_api.systems.cool_refuges` (shelters and proposed buildings that serve the heat spots in summer, see `cool_refuges.md`) |
 | `sites.geojson` | all four | `twin_api.systems.sites`, never edited by hand |
 
 Each system script documents the `kind` values it writes and its method in a short Markdown file next to its output.

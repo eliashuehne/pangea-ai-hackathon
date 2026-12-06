@@ -1,0 +1,457 @@
+import { MapControls } from "@react-three/drei";
+import { ArrowLeft, Loader2, MapPin, Moon, Sun, Sunset } from "lucide-react";
+import { Link } from "react-router";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { Switch } from "@/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
+import type { MapControls as MapControlsImpl } from "three-stdlib";
+import {
+  getCityMeta,
+  getGrids,
+  getLayer,
+  getNumbers,
+  getOrtho,
+  getTrees,
+  orthoUrl,
+  type CityOrtho,
+  type CityMeta,
+  type CityTrees,
+  type FeatureCollection,
+  type Grid,
+  type NumberEntry,
+} from "./api";
+import { lonLatToWorld } from "./frame";
+import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geometry.worker";
+import type { RoadClass } from "./api";
+import { Agents } from "./scene/Agents";
+import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
+import { Buildings, Roads } from "./scene/CityMeshes";
+import { GoogleCredits, GoogleTiles, ionToken, type Credit } from "./scene/GoogleTiles";
+import { Ground, type Photo } from "./scene/Ground";
+import { Proposal } from "./scene/Proposal";
+import { Trees } from "./scene/Trees";
+import { Flood, HazardOverlay, Sea } from "./scene/Water";
+
+type HazardKey = "flood_river" | "flood_coast" | "wildfire";
+
+const HAZARDS: { key: HazardKey; label: string; detail: string; numbers: string[] }[] = [
+  {
+    key: "flood_river",
+    label: "River flood",
+    detail: "1-in-500-year, water depth from the flood_river grid",
+    numbers: ["today.flood_river.residents_in_zone", "plan.flood_river.residents_in_zone"],
+  },
+  {
+    key: "flood_coast",
+    label: "Coastal flood",
+    detail: "Sea level of 2100 plus the 1-in-1000-year storm tide",
+    numbers: ["today.flood_coast.residents_in_zone", "plan.flood_coast.residents_in_zone", "limits.flood_coast.level_m"],
+  },
+  {
+    key: "wildfire",
+    label: "Wildfire zone",
+    detail: "wildfire:in_zone share of each 20 m cell",
+    numbers: ["today.wildfire.residents_in_zone", "plan.wildfire.residents_in_zone"],
+  },
+];
+
+interface Place {
+  name: string;
+  lon: number;
+  lat: number;
+  dist: number;
+  height: number;
+}
+
+// Named viewpoints per project; any project gets "Whole city" from its extent.
+const PLACES_BY_PROJECT: Record<string, Place[]> = {}
+PLACES_BY_PROJECT.valencia = [
+  { name: "Old town", lon: -0.3763, lat: 39.4699, dist: 520, height: 300 },
+  { name: "Street level", lon: -0.3764, lat: 39.4697, dist: 45, height: 9 },
+  { name: "Turia garden", lon: -0.3556, lat: 39.4598, dist: 900, height: 420 },
+  { name: "City of Arts and Sciences", lon: -0.3527, lat: 39.4545, dist: 650, height: 260 },
+  { name: "Port and beach", lon: -0.3265, lat: 39.4655, dist: 1400, height: 700 },
+];
+
+function placesFor(meta: CityMeta): Place[] {
+  const o = meta.frame.origin;
+  const [x0, y0, x1, y1] = meta.extent;
+  const size = Math.max(x1 - x0, y1 - y0);
+  const centre = {
+    lon: o.lon + (x0 + x1) / 2 / o.m_per_deg_lon,
+    lat: o.lat + (y0 + y1) / 2 / o.m_per_deg_lat,
+  };
+  const whole: Place = { name: "Whole city", ...centre, dist: size * 0.45, height: size * 0.45 };
+  const named = PLACES_BY_PROJECT[meta.project];
+  return named ? [...named, whole] : [{ ...whole, name: "City centre", dist: 700, height: 400 }, whole];
+}
+
+interface Meshes {
+  buildings?: { tiles: MeshArrays[]; count: number };
+  roads?: { meshes: MeshArrays[]; drivable: Polylines; walkable: Polylines; classes: RoadClass[] };
+}
+
+function useCityMeshes(project: string) {
+  const [meshes, setMeshes] = useState<Meshes>({});
+  const [error, setError] = useState<string>();
+  useEffect(() => {
+    const workers: Worker[] = [];
+    const run = (req: WorkerRequest) => {
+      const worker = new Worker(new URL("./geometry.worker.ts", import.meta.url), { type: "module" });
+      workers.push(worker);
+      worker.onmessage = (e: MessageEvent<WorkerResponse>) => {
+        const msg = e.data;
+        if (msg.kind === "error") setError(msg.message);
+        else if (msg.kind === "buildings") setMeshes((m) => ({ ...m, buildings: { tiles: msg.tiles, count: msg.count } }));
+        else setMeshes((m) => ({ ...m, roads: msg }));
+        worker.terminate();
+      };
+      worker.postMessage(req);
+    };
+    const base = `/api/v1/projects/${project}/city`;
+    run({ kind: "buildings", url: `${base}/buildings`, tileSize: 1200 });
+    run({ kind: "roads", url: `${base}/roads` });
+    return () => workers.forEach((w) => w.terminate());
+  }, [project]);
+  return { meshes, error };
+}
+
+interface Data {
+  meta?: CityMeta;
+  grids?: Record<string, Grid>;
+  trees?: CityTrees;
+  numbers?: NumberEntry[];
+  districts?: FeatureCollection;
+  freed?: FeatureCollection;
+  ortho?: CityOrtho;
+}
+
+function useCityData(project: string) {
+  const [data, setData] = useState<Data>({});
+  const [error, setError] = useState<string>();
+  useEffect(() => {
+    const ctl = new AbortController();
+    const put = <K extends keyof Data>(key: K) => (value: Data[K]) => setData((d) => ({ ...d, [key]: value }));
+    const fail = (e: unknown) => {
+      if (!ctl.signal.aborted) setError(e instanceof Error ? e.message : String(e));
+    };
+    getCityMeta(project, ctl.signal).then(put("meta"), fail);
+    getGrids(project, ctl.signal).then(put("grids"), fail);
+    getTrees(project, ctl.signal).then(put("trees"), fail);
+    getNumbers(project, ctl.signal).then(put("numbers"), fail);
+    getLayer(project, "plan.districts", ctl.signal).then(put("districts"), () => undefined);
+    getLayer(project, "plan.freed_land", ctl.signal).then(put("freed"), () => undefined);
+    getOrtho(project, ctl.signal).then(put("ortho"), () => undefined);
+    return () => ctl.abort();
+  }, [project]);
+  return { data, error };
+}
+
+/** Loads the project's aerial photos from the API as textures, coarsest first. */
+function usePhotos(project: string, meta?: CityMeta, ortho?: CityOrtho, wanted = false): Photo[] {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  useEffect(() => {
+    if (!meta || !ortho || !wanted || photos.length) return;
+    let live = true;
+    const loader = new THREE.TextureLoader();
+    Promise.all(
+      ortho.images.map(async (im) => {
+        const texture = await loader.loadAsync(orthoUrl(project, im.file));
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 8;
+        texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping;
+        const [w, s, e, n] = im.bounds_lonlat;
+        const [x0, zN] = lonLatToWorld(meta, w, n);
+        const [x1, zS] = lonLatToWorld(meta, e, s);
+        return { texture, extent: [x0, zN, x1, zS] as Photo["extent"] };
+      }),
+    ).then((list) => live && setPhotos(list), () => undefined);
+    return () => {
+      live = false;
+    };
+  }, [project, meta, ortho, wanted, photos.length]);
+  return photos;
+}
+
+interface Flight {
+  from: { pos: THREE.Vector3; target: THREE.Vector3 };
+  to: { pos: THREE.Vector3; target: THREE.Vector3 };
+  t: number;
+}
+
+/** Camera rig: map controls plus smooth flights between places; exposes the look-at point. */
+function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target: THREE.Vector3; id: number } | null; target: React.RefObject<THREE.Vector3>; start: THREE.Vector3 }) {
+  const controls = useRef<MapControlsImpl>(null);
+  const flight = useRef<Flight | null>(null);
+  const { camera } = useThree();
+
+  useEffect(() => {
+    if (!goal || !controls.current) return;
+    flight.current = {
+      from: { pos: camera.position.clone(), target: controls.current.target.clone() },
+      to: { pos: goal.pos.clone(), target: goal.target.clone() },
+      t: 0,
+    };
+  }, [goal, camera]);
+
+  useFrame((_, dt) => {
+    const c = controls.current;
+    if (!c) return;
+    const f = flight.current;
+    if (f) {
+      f.t = Math.min(1, f.t + dt / 3.2);
+      const e = f.t < 0.5 ? 4 * f.t ** 3 : 1 - (-2 * f.t + 2) ** 3 / 2;
+      // Arc upward mid-flight so long hops read as a flyover.
+      const lift = Math.sin(Math.PI * e) * Math.min(f.from.target.distanceTo(f.to.target) * 0.25, 2500);
+      camera.position.lerpVectors(f.from.pos, f.to.pos, e).add(new THREE.Vector3(0, lift, 0));
+      c.target.lerpVectors(f.from.target, f.to.target, e);
+      if (f.t >= 1) flight.current = null;
+    }
+    c.update();
+    target.current?.copy(c.target);
+    // Keep depth precision where the camera looks: push the near plane out as it rises.
+    const near = THREE.MathUtils.clamp(camera.position.distanceTo(c.target) / 250, 1, 80);
+    if (Math.abs(camera.near - near) > near * 0.1) {
+      camera.near = near;
+      camera.updateProjectionMatrix();
+    }
+  });
+
+  return (
+    <MapControls
+      ref={controls}
+      makeDefault
+      target={start}
+      enableDamping
+      dampingFactor={0.08}
+      maxPolarAngle={1.48}
+      minDistance={15}
+      maxDistance={30000}
+      screenSpacePanning={false}
+    />
+  );
+}
+
+function placeGoal(meta: CityMeta, p: Place, id: number) {
+  const [x, z] = lonLatToWorld(meta, p.lon, p.lat);
+  const target = new THREE.Vector3(x, 0, z);
+  const pos = new THREE.Vector3(x - p.dist * 0.55, p.height, z + p.dist * 0.85);
+  return { pos, target, id };
+}
+
+function formatValue(n: NumberEntry) {
+  if (typeof n.value === "number") return `${n.value.toLocaleString("en-US")} ${n.unit}`;
+  return `${n.value ?? "?"} ${n.unit}`;
+}
+
+/** The 3D twin of one project. Loads every layer, number and receipt from the API. */
+export function Twin({ project }: { project: string }) {
+  const { data, error: dataError } = useCityData(project);
+  const { meshes, error: meshError } = useCityMeshes(project);
+  const [scenario, setScenario] = useState<"today" | "proposal">("today");
+  const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: false, flood_coast: false, wildfire: false });
+  const [time, setTime] = useState<TimeOfDay>("golden");
+  const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
+  const [traffic, setTraffic] = useState(true);
+  const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
+  // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
+  // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
+  // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.
+  const [photoreal, setPhotoreal] = useState(!!ionToken);
+  const generated = !photoreal || scenario === "proposal" || Object.values(hazards).some(Boolean);
+  const [credits, setCredits] = useState<Credit[]>([]);
+  const target = useRef(new THREE.Vector3());
+  const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
+  const photoGround = groundMode === "photo" && photos.length > 0;
+
+  // Register ids are "<project>.<rest>"; look numbers up by the rest.
+  const byId = useMemo(
+    () => new Map((data.numbers ?? []).map((n) => [n.id.startsWith(`${project}.`) ? n.id.slice(project.length + 1) : n.id, n])),
+    [data.numbers, project],
+  );
+  const places = useMemo(() => (data.meta ? placesFor(data.meta) : []), [data.meta]);
+  const start = useMemo(() => (data.meta ? placeGoal(data.meta, places[0], 0) : null), [data.meta, places]);
+  const error = dataError ?? meshError;
+
+  const loading = [
+    ["buildings", meshes.buildings],
+    ["roads", meshes.roads],
+    ["ground and hazard grids", data.grids],
+    ["trees", data.trees],
+  ].filter(([, v]) => !v).map(([k]) => k as string);
+
+  const receipts = data.meta ? [...new Set(Object.values(data.meta.parts).flatMap((p) => p.receipt_ids))] : [];
+
+  return (
+    <div className="twin dark text-foreground fixed inset-0 overflow-hidden bg-neutral-950">
+      {start ? (
+        <Canvas
+          shadows={{ type: THREE.PCFShadowMap }}
+          flat
+          dpr={[1, 2]}
+          gl={{ antialias: false, powerPreference: "high-performance", logarithmicDepthBuffer: false }}
+          camera={{ position: start.pos.toArray(), fov: 42, near: 2, far: 120000 }}
+          onCreated={({ camera }) => {
+            camera.lookAt(start.target);
+            target.current.copy(start.target);
+          }}
+        >
+          <Suspense fallback={null}>
+            <Atmosphere time={time} target={target} />
+            <CameraRig goal={goal} target={target} start={start.target} />
+            {data.grids ? (
+              <>
+                {generated ? <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
+                {generated ? <Sea water={data.grids.water} /> : null}
+                <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
+                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
+                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
+              </>
+            ) : null}
+            {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
+            {meshes.roads && generated && !photoGround ? <Roads meshes={meshes.roads.meshes} /> : null}
+            {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
+            {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
+            {meshes.roads && traffic && generated ? (
+              <>
+                <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
+                <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
+              </>
+            ) : null}
+            {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+            <EffectComposer multisampling={0} enableNormalPass={false}>
+              <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
+              <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
+              <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+              <SMAA />
+              <Vignette eskil={false} offset={0.25} darkness={0.45} />
+            </EffectComposer>
+          </Suspense>
+        </Canvas>
+      ) : null}
+
+      <header className="pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3">
+        <Card className="pointer-events-auto mr-auto flex-row items-center gap-3 border-white/10 bg-background/70 px-3 py-2 backdrop-blur-md">
+          <Button asChild variant="ghost" size="icon-sm" aria-label="Back to project">
+            <Link to={`/projects/${encodeURIComponent(project)}`}>
+              <ArrowLeft />
+            </Link>
+          </Button>
+          <div>
+            <h1 className="text-base leading-tight font-semibold">
+              {data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)} twin` : "City twin"}
+            </h1>
+            <p className="text-muted-foreground text-xs">
+              {data.meta
+                ? `${data.meta.parts.buildings.count.toLocaleString("en-US")} buildings, ${data.meta.parts.roads.count.toLocaleString("en-US")} road lines, ${data.meta.parts.trees.count.toLocaleString("en-US")} trees`
+                : "Loading the city"}
+            </p>
+          </div>
+        </Card>
+        <ToggleGroup type="single" value={scenario} onValueChange={(v) => v && setScenario(v as "today" | "proposal")} aria-label="Scenario" className="pointer-events-auto bg-background/70 backdrop-blur-md">
+          <ToggleGroupItem value="today">Today</ToggleGroupItem>
+          <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
+        </ToggleGroup>
+        {ionToken ? (
+          <ToggleGroup type="single" value={photoreal ? "photo" : "gen"} onValueChange={(v) => v && setPhotoreal(v === "photo")} aria-label="City model" className="pointer-events-auto bg-background/70 backdrop-blur-md">
+            <ToggleGroupItem value="photo" title="Google Photorealistic 3D Tiles via Cesium ion">Photoreal</ToggleGroupItem>
+            <ToggleGroupItem value="gen" title="Buildings, roads and trees from the PangeAI exports">Generated</ToggleGroupItem>
+          </ToggleGroup>
+        ) : null}
+        <ToggleGroup type="single" value={time} onValueChange={(v) => v && setTime(v as TimeOfDay)} aria-label="Time of day" className="pointer-events-auto bg-background/70 backdrop-blur-md">
+          <ToggleGroupItem value="day" aria-label="Day"><Sun /> Day</ToggleGroupItem>
+          <ToggleGroupItem value="golden" aria-label="Golden hour"><Sunset /> Golden hour</ToggleGroupItem>
+          <ToggleGroupItem value="night" aria-label="Night"><Moon /> Night</ToggleGroupItem>
+        </ToggleGroup>
+      </header>
+
+      <Card className="absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 gap-4 overflow-y-auto border-white/10 bg-background/70 px-4 py-4 backdrop-blur-md">
+        <section className="grid gap-2">
+          <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Worst cases</h2>
+          {HAZARDS.map((h) => (
+            <div key={h.key} className={cn("rounded-lg border border-transparent p-3 transition-colors", hazards[h.key] ? "border-white/10 bg-white/10" : "bg-white/5")}>
+              <div className="flex items-center justify-between gap-2">
+                <Label htmlFor={`hz-${h.key}`} className="font-semibold">{h.label}</Label>
+                <Switch id={`hz-${h.key}`} aria-label={h.label} checked={hazards[h.key]} onCheckedChange={(c) => setHazards((s) => ({ ...s, [h.key]: c }))} />
+              </div>
+              <p className="text-muted-foreground mt-1 text-xs">{h.detail}</p>
+              {hazards[h.key] ? (
+                <dl className="mt-2 grid gap-1 text-xs">
+                  {h.numbers
+                    .map((id) => byId.get(id))
+                    .filter((n): n is NumberEntry => !!n)
+                    .filter((n) => scenario === "proposal" || !n.id.includes(".plan."))
+                    .map((n) => (
+                      <div key={n.id} title={n.text} className="flex items-center justify-between gap-2">
+                        <dt className="text-muted-foreground">{n.id.includes(".plan.") ? "Proposal" : n.id.includes(".limits.") ? "Level" : "Today"}</dt>
+                        <dd className="flex items-center gap-1.5">
+                          {formatValue(n)}
+                          <Badge variant="secondary" className="font-mono text-[10px]">{n.call_id}</Badge>
+                        </dd>
+                      </div>
+                    ))}
+                </dl>
+              ) : null}
+            </div>
+          ))}
+        </section>
+        <Separator />
+        <section className="grid gap-2">
+          <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Fly to</h2>
+          <div className="flex flex-wrap gap-1.5">
+            {places.map((p, i) => (
+              <Button key={p.name} variant="outline" size="sm" className="h-7 rounded-full" disabled={!data.meta} onClick={() => data.meta && setGoal(placeGoal(data.meta, p, Date.now() + i))}>
+                <MapPin /> {p.name}
+              </Button>
+            ))}
+          </div>
+        </section>
+        <Separator />
+        <section className="grid gap-3">
+          {data.ortho ? (
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="opt-photo">Aerial photo ground</Label>
+              <Switch id="opt-photo" aria-label="Aerial photo ground" checked={groundMode === "photo"} onCheckedChange={(c) => setGroundMode(c ? "photo" : "map")} />
+            </div>
+          ) : null}
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor="opt-traffic">Cars and people</Label>
+            <Switch id="opt-traffic" aria-label="Cars and people" checked={traffic} onCheckedChange={setTraffic} />
+          </div>
+        </section>
+      </Card>
+
+      {!generated ? <GoogleCredits credits={credits} /> : null}
+
+      <footer className="pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
+        <span>Data: PangeAI toolkit exports, receipts</span>
+        {receipts.map((r) => (
+          <Badge key={r} variant="secondary" className="bg-black/40 font-mono text-[10px]">{r}</Badge>
+        ))}
+        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
+      </footer>
+
+      {loading.length || error ? (
+        <Card role="status" className="absolute right-4 bottom-10 flex-row items-center gap-2 border-white/10 bg-background/80 px-4 py-2.5 text-sm backdrop-blur-md">
+          {error ? (
+            <p role="alert" className="text-destructive">Could not load the city: {error}</p>
+          ) : (
+            <>
+              <Loader2 className="size-4 animate-spin" /> Building {loading.join(", ")}…
+            </>
+          )}
+        </Card>
+      ) : null}
+    </div>
+  );
+}
