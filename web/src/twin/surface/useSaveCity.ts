@@ -114,10 +114,13 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
   };
   const running = activeRun(run);
   const runStep = run?.steps.find((step) => step.status === "running");
+  const finished = run?.steps.filter((step) => !["queued", "running"].includes(step.status)).length ?? 0;
+  const total = run?.steps.length ?? 0;
+  const stepCount = runStep && total > 1 ? `Step ${Math.min(finished + 1, total)} of ${total}: ` : "";
   const mutationError = start.error?.message;
   const text = mutationError
     ?? (start.isPending ? "Starting Save the city"
-      : running ? (runStep ? PROGRESS[runStep.key] ?? runStep.label : run?.status === "queued" ? "Waiting to check city data" : "Checking city data")
+      : running ? (runStep ? stepCount + (PROGRESS[runStep.key] ?? runStep.label) : run?.status === "queued" ? "Waiting for the worker to start the run" : "Checking city data")
       : run?.status === "failed" ? run.error ?? "The proposal run failed."
       : scenes.length && !changes ? "Your city proposal is ready."
       : run?.status === "completed" && !scenes.length ? "This run finished without a playable proposal."
