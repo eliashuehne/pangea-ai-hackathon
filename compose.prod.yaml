@@ -1,0 +1,30 @@
+# Production overrides for the deploy server, layered on compose.yaml by
+# .github/workflows/deploy.yml. POSTGRES_PASSWORD and any other secrets come
+# from /srv/pangea-twin/.env on the server, never from the repo or GitHub.
+services:
+  db:
+    restart: unless-stopped
+    shm_size: 256m
+
+  migrate:
+    image: pangea-digital-twin-backend:prod
+
+  api:
+    image: pangea-digital-twin-backend:prod
+    restart: unless-stopped
+
+  worker:
+    image: pangea-digital-twin-backend:prod
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      target: prod
+    image: pangea-digital-twin-web:prod
+    restart: unless-stopped
+    environment:
+      API_TARGET: http://api:8000
+    # Bound to localhost only; Tailscale Funnel publishes it.
+    ports: !override
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"

@@ -1,0 +1,71 @@
+name: Deploy
+
+# Deploys main to the oc server through its self-hosted runner.
+# Never add pull_request triggers: the deploy job runs on our own server.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-oc
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --project backend --locked pytest backend/tests
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm --prefix web ci
+      - run: npm --prefix web run build
+
+  deploy:
+    needs: checks
+    runs-on: [self-hosted, oc]
+    timeout-minutes: 30
+    env:
+      DEPLOY_ROOT: /srv/pangea-twin
+      COMPOSE: docker compose -p pangea-digital-twin -f compose.yaml -f compose.prod.yaml --env-file /srv/pangea-twin/.env
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Check server secrets file
+        run: |
+          test -r "$DEPLOY_ROOT/.env" || { echo "::error::$DEPLOY_ROOT/.env is missing"; exit 1; }
+          grep -q '^POSTGRES_PASSWORD=.\+' "$DEPLOY_ROOT/.env" || { echo "::error::POSTGRES_PASSWORD is not set in $DEPLOY_ROOT/.env"; exit 1; }
+
+      - name: Copy release to the app directory
+        run: rsync -a --delete --exclude .git ./ "$DEPLOY_ROOT/app/"
+
+      - name: Build and start
+        working-directory: /srv/pangea-twin/app
+        run: $COMPOSE up -d --build --wait --wait-timeout 300 --remove-orphans
+
+      - name: Smoke test
+        run: |
+          port=$(grep -oP '^WEB_PORT=\K[0-9]+' "$DEPLOY_ROOT/.env" || echo 8080)
+          curl -fsS "http://127.0.0.1:$port/" -o /dev/null
+          curl -fsS "http://127.0.0.1:$port/api/v1/projects"
+
+      - name: Show state on failure
+        if: failure()
+        working-directory: /srv/pangea-twin/app
+        run: |
+          $COMPOSE ps -a
+          $COMPOSE logs --tail 100
+
+      - name: Remove dangling images
+        if: success()
+        run: docker image prune -f

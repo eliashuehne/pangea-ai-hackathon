@@ -10,7 +10,7 @@ With Docker and Docker Compose running:
 docker compose up --build -d --wait
 ```
 
-Open [localhost:5173](http://localhost:5173). The web server proxies the backend at [/api/v1/projects](http://localhost:5173/api/v1/projects). Only the local web port is published. Override it with `WEB_PORT` in an optional local `.env` file. The development database image uses x86 emulation on Apple Silicon.
+Open [localhost:5173](http://localhost:5173). The web server proxies the backend at [/api/v1/projects](http://localhost:5173/api/v1/projects). Only the local web port is published. Override it with `WEB_PORT` in an optional local `.env` file. The database image runs natively on amd64 and arm64. Deployment to the shared server is described in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 To stop the stack and keep local data, run `docker compose down`. Inspect startup with `docker compose ps -a` or `docker compose logs migrate api worker`.
 
