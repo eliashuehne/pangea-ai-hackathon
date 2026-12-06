@@ -26,6 +26,7 @@ The plan's buildings, the moves, the network and the city systems need no new ge
 - **Coastal flood.** The data give a zone and no water depth. The zone is a tint in `#56b4e9` at 20 % opacity, a hatch at 45 degrees and an edge in `#268bcc`. It is never a water surface.
 - **Wildfire zone.** A tint in `#d24a1e` at 17 % opacity, a stipple of dots on a staggered lattice and an edge. No flicker.
 - **Heat.** An outline in `#eaa41a` around the city boundary with a faint tint. No pulsing.
+- **Landslide and liquefaction** (other cities, `hazard_looks` in the manifest). Zones without depth, each with a faint tint, an edge and its own pattern: landslide in rust brown `#883300` (dark ground `#995533`) with rows of short dashes, liquefaction in pink `#dd77aa` (dark ground `#aa5599`) with a cross-hatch.
 - **Golden hour.** The hues stay as by day. The heat outline, the wildfire edge and the wildfire stipple get a dark casing in `#1d1a17` at 60 % opacity: under a line 1.5 pixels wider on each side, under a dot 1 pixel larger in radius (`golden` in the manifest). Against the orange city of golden hour the warm lines of heat and wildfire are hard to see without it; blue and violet hold.
 - **Freed land.** One flat area in `#bde6db` with an edge in the plan hue `#009e73`. It lies below the worst cases.
 - **Hatch and stipple** come in five nested sets (`spacings_m`: 480, 240, 120, 60, 30). Use the set whose spacing is 8 to 16 pixels on screen. A shader can skip the sets and draw the pattern in screen space instead.

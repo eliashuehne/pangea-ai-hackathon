@@ -13,6 +13,66 @@ import { contour, chain, OUTLINE_LEVEL } from './zones.js';
 // heat and wildfire at golden hour: hues as by day, a dark casing under lines (wider on each side) and dots (larger radius)
 const GOLDEN_CASING = { casing: { color: GOLDEN.casing, opacity: GOLDEN.alpha, line_extra_px_each_side: GOLDEN.line_extra_px, dot_extra_radius_px: GOLDEN.dot_extra_px } };
 
+// Hazards of other cities (landslide, liquefaction): hues and forms for every renderer. Written as data, because the
+// deck.gl twin of Valencia does not draw them. Validated with the palette checker of the dataviz skill.
+const HAZARD_LOOKS = {
+  "note": "Hues and forms of the hazards for every city and renderer. A city shows the hazards its data carry. Light: all eight hues pass the palette validator together (CVD 8.1, normal vision 16, tritan 8.0). Dark: landslide and wildfire stay 7.1 (protan) and 13.9 (normal) apart, so their forms carry them.",
+  "landslide": {
+    "subject": "landslide zone",
+    "form": "dashes",
+    "depth": false,
+    "light": {
+      "hue": "#883300",
+      "tint_opacity": 0.16,
+      "edge_px": 3,
+      "dash": {
+        "opacity": 0.9,
+        "width_px": 2.4,
+        "length_px": 7,
+        "row_px": 12
+      }
+    },
+    "dark": {
+      "hue": "#995533",
+      "tint_opacity": 0.18,
+      "edge_px": 3,
+      "dash": {
+        "opacity": 0.95,
+        "width_px": 2.4,
+        "length_px": 7,
+        "row_px": 12
+      }
+    },
+    "rule": "Inside the zone where mask >= 0.4: a faint tint, rows of short horizontal dashes (rows shifted by half a period) and an edge, all in the landslide hue. A zone without depth."
+  },
+  "liquefaction": {
+    "subject": "liquefaction zone",
+    "form": "cross-hatch",
+    "depth": false,
+    "light": {
+      "hue": "#dd77aa",
+      "tint_opacity": 0.16,
+      "edge_px": 3,
+      "cross": {
+        "opacity": 0.85,
+        "width_px": 1.6,
+        "spacing_px": 15
+      }
+    },
+    "dark": {
+      "hue": "#aa5599",
+      "tint_opacity": 0.18,
+      "edge_px": 3,
+      "cross": {
+        "opacity": 0.9,
+        "width_px": 1.6,
+        "spacing_px": 15
+      }
+    },
+    "rule": "Inside the zone where mask >= 0.4: a faint tint, a cross-hatch at 45 and 135 degrees and an edge, all in the liquefaction hue. A zone without depth."
+  }
+};
+
 const STAGES = [null, { id: 'rp10', label: '1 in 10 years' }, { id: 'rp100', label: '1 in 100 years' }, { id: 'rp500', label: '1 in 500 years' }];
 const r6 = (v) => Math.round(v * 1e6) / 1e6;
 const pt = (p) => [r6(p[0]), r6(p[1])];
@@ -215,6 +275,7 @@ export async function run(mod, ctx) {
     hues: { river: PALETTE.river, coast: PALETTE.coast, fire: PALETTE.fire, heat: PALETTE.heat, plan: PALETTE.plan, network: PALETTE.network },
     outline_level: OUTLINE_LEVEL,
     spacings_m: SPACINGS_M,
+    hazard_looks: HAZARD_LOOKS,
     layers
   });
   await say('E1 EXPORT DONE');
