@@ -4,12 +4,21 @@
   {
    "id": "valencia.bonus.finds.count",
    "unit": "count",
-   "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites.",
+   "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites and checked against aerial photos.",
    "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "b9b210ba610e0c56",
-    "path": "payload.sites|len"
+    "kind": "script",
+    "script": "scripts/bonus/select_finds.py",
+    "command": "see scripts/bonus/README.md",
+    "inputs": [
+     "data/bonus/valencia/finds.geojson"
+    ],
+    "call_ids": [
+     "b9b210ba610e0c56",
+     "2893bcc999c38f6f"
+    ],
+    "step": "Count the features of finds.geojson; each carries the read_sites call that confirms its evidence point.",
+    "output": "data/bonus/valencia/finds.geojson",
+    "path": "features|len"
    },
    "used_in": [
     "readme",

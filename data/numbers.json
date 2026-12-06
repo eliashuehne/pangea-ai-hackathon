@@ -5,7 +5,7 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1819,
+ "count": 1820,
  "verified": 1819,
  "rejected_count": 0,
  "numbers": [
@@ -387,17 +387,26 @@
   },
   {
    "id": "valencia.bonus.finds.count",
-   "value": 10,
+   "value": 15,
    "unit": "count",
-   "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites.",
+   "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites and checked against aerial photos.",
    "verified": true,
    "call_id": "b9b210ba610e0c56",
    "data_version": "2026-12-02b",
    "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "b9b210ba610e0c56",
-    "path": "payload.sites|len"
+    "kind": "script",
+    "script": "scripts/bonus/select_finds.py",
+    "command": "see scripts/bonus/README.md",
+    "inputs": [
+     "data/bonus/valencia/finds.geojson"
+    ],
+    "call_ids": [
+     "b9b210ba610e0c56",
+     "2893bcc999c38f6f"
+    ],
+    "step": "Count the features of finds.geojson; each carries the read_sites call that confirms its evidence point.",
+    "output": "data/bonus/valencia/finds.geojson",
+    "path": "features|len"
    },
    "used_in": [
     "readme",
@@ -49980,6 +49989,28 @@
    },
    "used_in": [
     "readme"
+   ]
+  },
+  {
+   "id": "valencia.today.biomass.total_mgc",
+   "value": null,
+   "unit": "Mg C",
+   "text": "Carbon in above-ground biomass inside the city boundary today, summed by read_sites over the boundary polygon (the answer labels the unit Mg C per hectare; the field holds the sum).",
+   "verified": false,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "f6678848560ef8f5",
+    "path": "payload.sites[0].values.biomass.mean",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ],
+   "problems": [
+    "call_id f6678848560ef8f5 is not in data/calllog.jsonl"
    ]
   },
   {

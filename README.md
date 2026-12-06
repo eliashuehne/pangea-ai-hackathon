@@ -73,7 +73,7 @@ Modules in `backend/twin_api/systems/` write one GeoJSON per system to `systems/
 
 ## Bonus model
 
-`scripts/bonus/README.md` describes the model, its validation and its finds: a classifier that reads only a Sentinel-2 scene of Valencia and reports buildings, building sites, parks and liveable areas inside the counted zones. It reports 10 finds, each with an evidence card in `data/bonus/valencia/finds/` and a `read_sites` receipt that places its evidence point in the claimed zone and inside the boundary (call `b9b210ba610e0c56`). On blocks the model never saw in training, its confident predictions have a precision of 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas (`data/bonus/valencia/metrics.json`; the confidence threshold and the validation are described in `scripts/bonus/README.md`).
+`scripts/bonus/README.md` describes the model, its validation and its finds: a classifier that reads only a Sentinel-2 scene of Valencia and reports buildings, building sites, parks and liveable areas inside the counted zones. It reports 15 finds, each with an evidence card in `data/bonus/valencia/finds/` and a `read_sites` receipt that places its evidence point in the claimed zone and inside the boundary (call `b9b210ba610e0c56`). On blocks the model never saw in training, its confident predictions have a precision of 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas (`data/bonus/valencia/metrics.json`; the confidence threshold and the validation are described in `scripts/bonus/README.md`).
 
 ## Twin (open)
 
