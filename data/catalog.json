@@ -1274,8 +1274,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 1864,
-   "sha256": "4f7d36ddf1cf75403c89d3815fb16eb9ebe784ce91ffb50d8ba68425528852b3",
+   "bytes": 2263,
+   "sha256": "2b5cb063ea2dd8d3a01dad00ba0ee4cfec32916c8c8d8200fb432528a39eff95",
    "format": "json",
    "in_git": true,
    "category": "backend",
@@ -1432,6 +1432,21 @@
    }
   },
   {
+   "path": "data/numbers.d/green_access.json",
+   "bytes": 32623,
+   "sha256": "50d7a19b2562ed25d8df4c93d31e981658c4e8b0dbd9b786c5a39963a97abd0f",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/limits.json",
    "bytes": 8600,
    "sha256": "83e35a87d67749dca309825421670f04f3b2ad3fde7683a500b55a5db16524a8",
@@ -1572,8 +1587,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1920528,
-   "sha256": "94a3c3026525ce81da5e48f70442b21177d26917b4bed098493b38eff6106c80",
+   "bytes": 1955598,
+   "sha256": "9ec1819f9678a935d887840ac0c16e068199d61dc59aa1504354647b68987ada",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3097,6 +3112,66 @@
    }
   },
   {
+   "path": "plan/green_access.json",
+   "bytes": 39743,
+   "sha256": "df8b66480d2a689c21c9329068adf3aa38470151106dc53ab32608c4c43247d9",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "Residents within 300 m of a green space, today and in the housing plan",
+   "description_by_owner": "Residents within 300 m of a green space, today and in the housing plan",
+   "content": {
+    "keys": [
+     "name",
+     "plan_version",
+     "rule",
+     "method",
+     "caveats",
+     "today",
+     "plan",
+     "change",
+     "sensitivity",
+     "plan_green_added_ha",
+     "districts",
+     "data_notes",
+     "inputs",
+     "call_ids"
+    ]
+   }
+  },
+  {
+   "path": "plan/green_access_gaps.geojson",
+   "bytes": 9475,
+   "sha256": "04b124165fad22e6342a71ed69ad032f16a6be95e0052c1f8a684991474f25f4",
+   "format": "geojson",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "features": 10,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "call_ids",
+     "cells",
+     "distance",
+     "district",
+     "id",
+     "max_distance_m",
+     "mean_distance_to_green_space_plan_m",
+     "min_green_space_ha",
+     "plan",
+     "rank",
+     "residents_beyond_300m_plan",
+     "residents_beyond_300m_today",
+     "residents_plan",
+     "residents_today",
+     "share_beyond_300m_plan_pct"
+    ]
+   }
+  },
+  {
    "path": "plan/green_balance.json",
    "bytes": 13822,
    "sha256": "b9ffe1174426741845faa533d233f6889805e4cb86b9d0436342f415cfac27b9",
@@ -4080,6 +4155,7 @@
   "files_without_description": [
    "data/numbers.d/README.md",
    "plan/capacity.json",
+   "plan/green_access_gaps.geojson",
    "plan/phases.geojson",
    "plan/phases.json"
   ],
