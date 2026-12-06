@@ -123,3 +123,32 @@ export function coverTexture(grid: Grid): THREE.DataTexture {
   tex.needsUpdate = true;
   return tex;
 }
+
+/** Decoded value of one grid byte: byte x scale + offset. */
+export function gridValue(grid: Grid, byte: number): number {
+  return byte * (grid.encoding.scale ?? 1) + (grid.encoding.offset ?? 0);
+}
+
+/**
+ * Bilinear lookup of a grid's decoded value at a world position (X, Z); clamps at the edges.
+ * Cells holding the `noData` byte are left out of the blend (the elevation grid has no value
+ * outside the city boundary).
+ */
+export function gridSampler(grid: Grid, noData?: number): (x: number, z: number) => number {
+  const [x0, z0, x1, z1] = worldExtent(grid);
+  const { width: w, height: h, values } = grid;
+  return (x, z) => {
+    const fc = THREE.MathUtils.clamp(((x - x0) / (x1 - x0)) * w - 0.5, 0, w - 1);
+    const fr = THREE.MathUtils.clamp(((z - z0) / (z1 - z0)) * h - 0.5, 0, h - 1);
+    const c = Math.min(Math.floor(fc), w - 2), r = Math.min(Math.floor(fr), h - 2);
+    const tc = fc - c, tr = fr - r;
+    let sum = 0, weight = 0;
+    for (const [rr, cc, k] of [[r, c, (1 - tc) * (1 - tr)], [r, c + 1, tc * (1 - tr)], [r + 1, c, (1 - tc) * tr], [r + 1, c + 1, tc * tr]]) {
+      const b = values[rr * w + cc];
+      if (b === noData) continue;
+      sum += b * k;
+      weight += k;
+    }
+    return gridValue(grid, weight > 0 ? sum / weight : noData ?? 0);
+  };
+}

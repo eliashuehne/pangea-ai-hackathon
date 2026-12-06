@@ -124,6 +124,7 @@ COVER_CLASSES = ["tree cover", "shrubland", "grassland", "cropland", "built-up",
                  "bare", "water", "wetland"]
 FLOOR_HEIGHT_M = 3.2
 DEPTH_STEP_M = 0.05  # one byte of depth covers 0 to 12.75 m
+ELEV_STEP_M, ELEV_OFFSET_M = 0.5, -20.0  # one byte of elevation covers -20 to 107.5 m
 # Drawn height of a tree without a tree_height value or OSM height tag; not a measured quantity.
 DEFAULT_TREE_HEIGHT_M = 6.0
 TREE_HEIGHT_RANGE_M = (3.0, 25.0)
@@ -261,6 +262,10 @@ def q_share(v: float) -> int:
 
 def q_depth(v: float) -> int:
     return 0 if math.isnan(v) or v <= 0 else max(1, min(255, round(v / DEPTH_STEP_M)))
+
+
+def q_elev(v: float) -> int:
+    return 0 if math.isnan(v) else max(0, min(255, round((v - ELEV_OFFSET_M) / ELEV_STEP_M)))
 
 
 def receipts(*sources: Source | None) -> list[str]:
@@ -691,6 +696,14 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
                      (f"Water depth drawn in the coastal flood zone: coastal flood level "
                       f"{coast_level} m ({level.number_id}) minus the cell's mean elevation, at least "
                       f"{DEPTH_STEP_M} m where the flood_coast zone share is above 0.")))
+        if "elevation" in flood:
+            flood_part.append(
+                grid("elevation", fmeta, [q_elev(v) for v in flood["elevation"]], "m",
+                     {"scale": ELEV_STEP_M, "offset": ELEV_OFFSET_M}, receipts(inputs.flood_grid),
+                     (f"Mean elevation above sea level of each 50 m cell (elevation band of the flood "
+                      f"export), in steps of {ELEV_STEP_M} m from {ELEV_OFFSET_M} m. Same cells as "
+                      "flood_river and flood_coast, so a flood surface is elevation plus depth. "
+                      "Cells outside the boundary read as the lowest step.")))
 
     slide_part: list[dict] = []
     if inputs.zone_grid is not None:

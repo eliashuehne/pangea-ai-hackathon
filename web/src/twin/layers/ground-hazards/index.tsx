@@ -8,12 +8,12 @@ import type { LayerContext, LayerDef } from "../types";
 
 const COLOR = MODEL ? MODEL_HAZARD : { landslide: "#9a5b2c", liquefaction: "#7a6bb3" };
 
-function Scene({ grids }: LayerContext) {
+function Scene({ grids, generated }: LayerContext) {
   const on = useTwin((s) => s.on);
   return (
     <>
-      {grids?.landslide ? <HazardOverlay grid={grids.landslide} visible={!!on.landslide} color={COLOR.landslide} /> : null}
-      {grids?.liquefaction ? <HazardOverlay grid={grids.liquefaction} visible={!!on.liquefaction} color={COLOR.liquefaction} /> : null}
+      {grids?.landslide ? <HazardOverlay grid={grids.landslide} visible={!!on.landslide && generated} color={COLOR.landslide} /> : null}
+      {grids?.liquefaction ? <HazardOverlay grid={grids.liquefaction} visible={!!on.liquefaction && generated} color={COLOR.liquefaction} /> : null}
     </>
   );
 }
