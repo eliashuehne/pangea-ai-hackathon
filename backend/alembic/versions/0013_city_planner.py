@@ -4,8 +4,8 @@ import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects.postgresql import JSONB
 
-revision = "0012_city_planner"
-down_revision = ("0010_city_import_progress", "0008_revision_derivations")
+revision = "0013_city_planner"
+down_revision = ("0012_app_settings", "0008_revision_derivations")
 branch_labels = None
 depends_on = None
 

@@ -15,7 +15,7 @@ from sqlalchemy.engine import Engine
 
 from ..history import query as history_query
 from ..history.commits import BASELINE, PROPOSAL_PREFIX, Author, commit_state
-from ..save_city.nim import DEFAULT_MODEL, ENDPOINT, TIMEOUT
+from ..save_city.nim import PROVIDERS, get_llm_settings
 from .evaluate import evaluate_proposal
 from .models import ObjectiveWeights, Scorecard, StrategySpec
 from .quick import solve_quick_plan
@@ -79,12 +79,18 @@ def default_strategies() -> list[StrategySpec]:
 
 
 def _ask_nim(system_prompt: str, user_payload: Any, *, max_tokens: int = 900,
-             client: httpx.Client | None = None) -> str | None:
-    key = os.environ.get("NVIDIA_API_KEY", "").strip()
+             engine: Engine | None = None, client: httpx.Client | None = None) -> str | None:
+    provider_id, model = get_llm_settings(engine)
+    spec = PROVIDERS[provider_id]
+    key = os.environ.get(spec.env_key, "").strip()
     if not key:
-        return None
+        other = PROVIDERS["nous" if provider_id == "nvidia" else "nvidia"]
+        other_key = os.environ.get(other.env_key, "").strip()
+        if not other_key:
+            return None
+        spec, model, key = other, os.environ.get(other.env_model, "").strip() or other.default_model, other_key
     body: dict[str, Any] = {
-        "model": os.environ.get("NVIDIA_NIM_MODEL") or DEFAULT_MODEL,
+        "model": model,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": json.dumps(user_payload, separators=(",", ":"))},
@@ -92,22 +98,23 @@ def _ask_nim(system_prompt: str, user_payload: Any, *, max_tokens: int = 900,
         "temperature": 0.2,
         "max_tokens": max_tokens,
     }
-    if body["model"] == DEFAULT_MODEL:
+    if spec.id == "nvidia" and model == spec.default_model:
         body["chat_template_kwargs"] = {"enable_thinking": False}
     post = client.post if client else httpx.post
     try:
-        resp = post(ENDPOINT, headers={"Authorization": f"Bearer {key}"}, json=body,
-                    timeout=TIMEOUT, follow_redirects=False)
+        resp = post(spec.endpoint, headers={"Authorization": f"Bearer {key}"}, json=body,
+                    timeout=httpx.Timeout(spec.timeout_s, connect=3.0), follow_redirects=False)
         resp.raise_for_status()
         return resp.json()["choices"][0]["message"]["content"]
     except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as exc:
-        log.warning("Smart planner NIM call failed: %s", exc)
+        log.warning("Smart planner LLM call (%s) failed: %s", spec.id, exc)
         return None
 
 
 def generate_strategy_specs(
     profile: dict[str, Any],
     *,
+    engine: Engine | None = None,
     client: httpx.Client | None = None,
 ) -> list[StrategySpec]:
     """Ask the LLM for 3 to 5 structured strategy specs, falling back deterministically."""
@@ -119,6 +126,7 @@ def generate_strategy_specs(
         "max_crossings (0..5), max_shelters (0..10), max_plantings (0..35). Never invent city statistics.",
         profile,
         max_tokens=1100,
+        engine=engine,
         client=client,
     )
     if raw:
@@ -165,6 +173,7 @@ def _deterministic_explanation(results: list[tuple[StrategySpec, str, Scorecard]
 def explain_tradeoffs(
     results: list[tuple[StrategySpec, str, Scorecard]],
     *,
+    engine: Engine | None = None,
     client: httpx.Client | None = None,
 ) -> str:
     """Summarize verified scorecard trade-offs in plain language without inventing numbers."""
@@ -185,6 +194,7 @@ def explain_tradeoffs(
         "Cite only the exact metrics provided; never invent or adjust any numbers.",
         payload,
         max_tokens=450,
+        engine=engine,
         client=client,
     )
     return raw.strip() if raw and len(raw.strip()) > 20 else _deterministic_explanation(results)
@@ -212,7 +222,7 @@ def run_smart_planner(
         "objectives": readiness.get("objectives", {}),
         "coverage": readiness.get("coverage"),
     }
-    specs = generate_strategy_specs(profile, client=client)
+    specs = generate_strategy_specs(profile, engine=engine, client=client)
     total_steps = len(specs) + 2  # step 1: specs, steps 2..N+1: solve each, final: compare & explain
 
     solved: list[tuple[StrategySpec, str, Scorecard]] = []
@@ -233,5 +243,5 @@ def run_smart_planner(
         solved.append((spec, branch_name, sc))
 
     emit(total_steps, total_steps, f"Step {total_steps} of {total_steps}: Explaining strategy trade-offs", list(refs_out))
-    explanation = explain_tradeoffs(solved, client=client)
+    explanation = explain_tradeoffs(solved, engine=engine, client=client)
     return refs_out, explanation
