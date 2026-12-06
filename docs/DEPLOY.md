@@ -50,9 +50,11 @@ ssh savethecity@193.122.59.118 diagnose
 ssh savethecity@193.122.59.118 backups
 ```
 
-New releases still come only from pushes to `main`. Elias adds a teammate by appending their public key as one line to `/home/savethecity/.ssh/authorized_keys` (owned by root) and removes them by deleting that line.
+New releases still come only from pushes to `main`.
 
-Copies of these files live in `.github/deploy/server/`; install changes by hand. Files on the server, all owned by root: `/usr/local/libexec/savethecity` (the command list, run through the sudo rule in `/etc/sudoers.d/savethecity`), `/usr/local/bin/savethecity-ssh` (the ForceCommand) and `/etc/ssh/sshd_config.d/60-savethecity.conf`.
+Access follows GitHub: sshd asks `/usr/local/libexec/savethecity-keys.sh` (AuthorizedKeysCommand, run as the system user `savethecity-keys`) for the keys, and it serves the public keys at `https://github.com/<user>.keys` of the accounts listed in `/etc/savethecity/github-users` (now Johannes-Nick and pfrohlfs-lab), cached in `/var/cache/savethecity-keys` for GitHub outages. A teammate on the list gets in by adding an SSH key to their GitHub account; Elias removes someone by deleting their line in the list and their cache file. Keys in `/home/savethecity/.ssh/authorized_keys` (owned by root) work as well.
+
+Copies of these files live in `.github/deploy/server/`; install changes by hand. Files on the server, all owned by root: `/usr/local/libexec/savethecity` (the command list, run through the sudo rule in `/etc/sudoers.d/savethecity`), `/usr/local/bin/savethecity-ssh` (the ForceCommand) `/etc/ssh/sshd_config.d/60-savethecity.conf`, `/usr/local/libexec/savethecity-keys.sh` and `/etc/savethecity/github-users`.
 
 The runner refuses every job whose ref is not `refs/heads/main` through the job-started hook `/usr/local/libexec/oc-runner-guard.sh` (set in `/home/deploy/actions-runner/.env`). A workflow edited on a branch or in a pull request therefore cannot run code on the server as `deploy`.
 
