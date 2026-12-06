@@ -457,6 +457,11 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
   }, [fallback]);
 
   const tmp = useMemo(() => new Float32Array(4), []);
+  // DEV lineup: ?lineup parks one of each model in a row for visual checks.
+  const lineup = useMemo(
+    () => import.meta.env.DEV && typeof window !== "undefined" && new URLSearchParams(window.location.search).has("lineup"),
+    [],
+  );
   const spawnCursor = useMemo(() => ({ i: 0 }), []);
   const scratch = useMemo(
     () => ({
@@ -738,6 +743,23 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       agents.py[i] = world.terrain ? world.surfaceY(px, pz) + 0.03 : roadSurfaceY(width);
       agents.tx[i] = tx;
       agents.tz[i] = tz;
+    }
+
+    if (lineup && kind === "cars" && pools) {
+      // One of each model in a parked row across the view target, facing +Z.
+      const row = Math.min(assets!.cars.length, active);
+      for (let i = 0; i < row; i++) {
+        agents.model[i] = i;
+        agents.colorIdx[i] = (i * 7) % PAINTS.length;
+        agents.px[i] = t.x - (row - 1) * 3.5 + i * 7;
+        agents.pz[i] = t.z;
+        agents.py[i] = roadSurfaceY(9);
+        agents.hx[i] = 0;
+        agents.hz[i] = 1;
+        agents.tx[i] = 0;
+        agents.tz[i] = 1;
+        agents.dist[i] = 0;
+      }
     }
 
     if (!pools) {
