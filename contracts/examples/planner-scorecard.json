@@ -1,0 +1,41 @@
+{
+  "proposal_ref": "proposals/quick-r1",
+  "commit_hash": "a1b2c3d4e5f60718293a4b5c6d7e8f901234567890abcdef1234567890abcdef",
+  "baseline_commit": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "overall_score": 88.4,
+  "compliant": true,
+  "weights": {
+    "hazard_exposure": 1000.0,
+    "move_distance": 1.0,
+    "transit_access": 350.0,
+    "service_access": 250.0,
+    "park_access": 200.0,
+    "heat_shade": 250.0,
+    "flood_storage": 300.0,
+    "habitat_carbon": 220.0,
+    "clean_power": 180.0,
+    "connectivity": 300.0
+  },
+  "metrics": {
+    "residents_exposed_before": 163279,
+    "residents_exposed_after": 0,
+    "residents_moved": 169936,
+    "unplaced_residents": 0,
+    "mean_move_m": 2180.5,
+    "max_move_m": 16400.0,
+    "road_connected_pct": 94.2,
+    "park_access_pct": 78.6,
+    "shelter_access_pct": 85.0,
+    "transit_access_pct": 81.4,
+    "heat_unshaded_residents": 14200,
+    "green_delta_ha": 403.5,
+    "clean_power_mwp": 18.4,
+    "flood_storage_m3": 112500.0
+  },
+  "receipt_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6"
+  ],
+  "limitations": [],
+  "evaluated_at": "2026-12-06T12:00:00+00:00"
+}

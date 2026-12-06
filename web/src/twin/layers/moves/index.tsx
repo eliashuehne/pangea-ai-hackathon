@@ -9,6 +9,7 @@
 
 import { useEffect, useState } from "react";
 import { getLayer } from "../../api";
+import { useTwin } from "../../core/store";
 import { tourOf, useTourState } from "../../tour/tours";
 import { createLookup, polygonsOf } from "../plan/geometry";
 import type { LayerContext, LayerDef } from "../types";
@@ -24,6 +25,7 @@ function Scene({ project, meta, time, generated, buildings }: LayerContext) {
 }
 
 function Told({ tour, project, meta, time, buildings }: { tour: NonNullable<ReturnType<typeof tourOf>> } & Pick<LayerContext, "project" | "meta" | "time" | "buildings">) {
+  const proposal = useTwin((s) => s.proposal);
   const index = useTourState(tour).index;
   const flows = index >= 0 ? tour.scenes[index].moves : undefined;
   // The land the plan frees: buildings there leave, so they take no residents in. Loaded once a scene tells moves.
@@ -32,7 +34,7 @@ function Told({ tour, project, meta, time, buildings }: { tour: NonNullable<Retu
   useEffect(() => {
     if (!wanted) return;
     const ctl = new AbortController();
-    getLayer(project, "plan.freed_land", ctl.signal).then(
+    getLayer(project, "plan.freed_land", ctl.signal, proposal).then(
       (fc) => {
         const find = createLookup(fc.features.flatMap((f) => polygonsOf(meta, f).map((poly) => ({ poly, item: true }))));
         setFreed(() => (east: number, north: number) => !!find(east, north));
@@ -40,7 +42,7 @@ function Told({ tour, project, meta, time, buildings }: { tour: NonNullable<Retu
       () => setFreed(() => () => false), // without the plan layer every building near a destination can change
     );
     return () => ctl.abort();
-  }, [project, meta, wanted]);
+  }, [project, meta, wanted, proposal]);
   return flows?.length && freed ? <MovesScene meta={meta} flows={flows} time={time} buildings={buildings} freed={freed} /> : null;
 }
 
