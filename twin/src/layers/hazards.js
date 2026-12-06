@@ -45,8 +45,8 @@ const STAGES = [
   { label: '1 in 500 years', band: 'flood_river', source: 'grid50' }
 ];
 const ZERO_CHECKS = [
-  { band: 'liquefaction:in_zone', label: 'liquefaction' },
-  { band: 'landslide:in_zone', label: 'landslide' },
+  { band: 'liquefaction:in_zone', label: 'liquefaction', number: 'valencia.today.liquefaction.residents_in_zone' },
+  { band: 'landslide:in_zone', label: 'landslide', number: 'valencia.today.landslide.residents_in_zone' },
   { band: 'quake_pga:in_zone', label: 'earthquake shaking' }
 ];
 const NUM = (hazard) => ({
@@ -535,13 +535,14 @@ export default {
     return { rows, notes };
   },
 
-  heatCard() {
+  heatCard(ctx) {
     const r100 = SOURCES.grid100.call_id;
     const rows = [
       { label: 'Hot days per year, lowest cell', value: this.heat.lo, unit: this.heat.unit, receipt: r100 },
       { label: 'Hot days per year, highest cell', value: this.heat.hi, unit: this.heat.unit, receipt: r100 }
     ];
     for (const z of this.zero) rows.push({ label: `Cells in the ${z.label} zone`, value: z.inZone, unit: `of ${z.valid} cells`, receipt: r100 });
+    for (const z of this.zero) if (z.number && ctx.numbers.verified && ctx.numbers.verified(z.number)) rows.push({ label: `Residents in the ${z.label} zone today`, number: z.number });
     return {
       kicker: 'Worst case · whole city',
       title: 'Extreme heat',
@@ -554,7 +555,7 @@ export default {
   onClick(info, ctx) {
     if (!this.loaded) return null;
     const id = info.layer.id;
-    if (id === 'hazards-heat') return this.heatCard();
+    if (id === 'hazards-heat') return this.heatCard(ctx);
     const c = info.object;
     if (!c || !c.pos) return null;
     if (id === 'hazards-river' && !(c.d[this.stage] > 0)) return null; // dry at the stage on screen
@@ -626,7 +627,14 @@ export default {
         `<b>${none ? 'No zone cell in Valencia' : 'Other zones'}</b> The in_zone bands hold ` +
           this.zero.map((z) => `${z.label} in ${f(z.inZone)} of ${f(z.valid)} cells`).join(', ') +
           `. ` +
-          src('grid100')
+          src('grid100') +
+          // residents in these zones come from the registry, and only once the entry is verified
+          this.zero
+            .map((z) => {
+              const n = z.number && ctx.numbers.verified ? ctx.numbers.verified(z.number) : null;
+              return n ? ` The registry counts ${f(n.value)} residents in the ${z.label} zone (${receiptText(ctx.numbers.receipt(z.number))}).` : '';
+            })
+            .join('')
       );
     }
     // the core wraps the legend of a module in one .legend-block; this gives every worst case its own block
