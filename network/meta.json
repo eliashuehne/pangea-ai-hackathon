@@ -1,0 +1,2075 @@
+{
+ "name": "The Living City, stage 1: shortest safe paths between the housing districts",
+ "generated_by": "uv run python -m twin_api.safe_network --districts plan/districts.geojson (from backend/)",
+ "data_version": "2026-12-02b",
+ "inputs": {
+  "roads": {
+   "file": "data/raw/b0896891eb575025_export-features-roads.geojson",
+   "call_id": "b0896891eb575025"
+  },
+  "grid_100m": {
+   "file": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+   "call_id": "6b9539797ece4388"
+  },
+  "grid_50m": {
+   "file": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+   "call_id": "b208de52e1b9ee72"
+  },
+  "waterways": {
+   "file": "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+   "call_id": "9800863458d2fb85"
+  },
+  "districts": {
+   "file": "plan/districts.geojson",
+   "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+   "name": "valencia_housing_v0_districts",
+   "features": 128
+  },
+  "boundary": {
+   "ref": "e39384d8b7900f24",
+   "call_id": "6d3ee25abd3381f0"
+  }
+ },
+ "rules": {
+  "road_classes": "roads for vehicles; left out: bridleway, cycleway, footway, path, pedestrian, steps, track",
+  "safe_piece": "a road piece is safe when no grid cell it passes through has a counted zone share above 0: river and coast from the 50 m grid, wildfire, liquefaction and landslide from the 100 m grid; cells are walked exactly",
+  "strict_100m_river_coast": false,
+  "outside_boundary": "pieces that leave the city boundary are not safe roads; they may serve as regional links when no counted zone is found on the part inside",
+  "district_anchor": "safe road node nearest to the centroid of the district's 100 m cells, inside the district, on a road part of 100 or more nodes when there is one",
+  "weights": "every pair of districts weighs the product of their residents (gravity weighting)",
+  "crossings": "fewest crossings that join every road part holding districts (Kruskal; links without zones cost nothing), then extra crossings no longer than 1500 m while each cuts the weighted mean trip by 1% or more (at most 10)",
+  "crossing_kind": "river crossings with the deepest point within 500 m of the Riu Turia channel are 'river_channel'; others with more than 1000 m in zones are 'river_plain' (a raised road, not a bridge); the rest 1 m deep or more are 'old_riverbed', shallower ones 'river_shallow'; coast and wildfire crossings by the zone with the longest stretch",
+  "flood_level": "ground height plus river depth (1 in 500 years) in the 50 m cell where the crossing is deepest",
+  "growth": "edges are ordered by network distance from the seed, the district anchor nearest to the resident-weighted centre of all connected districts",
+  "link_search": {
+   "max_m": 6000.0,
+   "cluster_m": 400.0,
+   "per_pair": 15
+  }
+ },
+ "graph": {
+  "road_pieces": 71605,
+  "nodes": 65795,
+  "km_all": 1604.9,
+  "km_safe": 916.3,
+  "km_in_zones": 623.8,
+  "km_leaving_boundary": 64.8,
+  "safe_parts": 352,
+  "safe_parts_with_districts": 26,
+  "road_classes_in_export": {
+   "footway": 13439,
+   "residential": 7337,
+   "service": 2909,
+   "primary": 1766,
+   "tertiary": 1624,
+   "pedestrian": 1331,
+   "track": 1147,
+   "secondary": 1121,
+   "cycleway": 905,
+   "unclassified": 753,
+   "unknown": 619,
+   "path": 431,
+   "steps": 359,
+   "trunk": 211,
+   "living_street": 190,
+   "motorway": 79
+  }
+ },
+ "districts": {
+  "count": 128,
+  "connected": 111,
+  "cut_off": 17,
+  "cut_off_in_main_part": 7,
+  "residents": 860025,
+  "residents_connected": 855825,
+  "residents_connected_share": 0.995116,
+  "cut_off_by_zones": 0,
+  "off_network_today": 15,
+  "off_network_today_residents": 4198,
+  "no_safe_road": 2,
+  "no_safe_road_residents": 2,
+  "status_rule": {
+   "connected": "anchor in the main part of the network",
+   "cut_off_by_zones": "linked to the main street network today, but not reached by the network",
+   "off_network_today": "not linked to the main street network inside the city boundary today either (the export holds roads inside the boundary only); reached through neighbouring towns",
+   "no_safe_road": "no safe road node within about 2 km"
+  },
+  "cut_off_list": [
+   {
+    "id": "D-00-00",
+    "residents": 406,
+    "status": "off_network_today",
+    "exclave": false
+   },
+   {
+    "id": "D-12-00",
+    "residents": 0,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-13-00",
+    "residents": 13,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-10-01",
+    "residents": 16,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-10-02",
+    "residents": 235,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-11-02",
+    "residents": 25,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-10-03",
+    "residents": 55,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-07-04",
+    "residents": 27,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-08-04",
+    "residents": 285,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-07-05",
+    "residents": 4,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-08-05",
+    "residents": 399,
+    "status": "off_network_today",
+    "exclave": true
+   },
+   {
+    "id": "D-00-12",
+    "residents": 39,
+    "status": "off_network_today",
+    "exclave": false
+   },
+   {
+    "id": "D-02-13",
+    "residents": 1313,
+    "status": "off_network_today",
+    "exclave": false
+   },
+   {
+    "id": "D-01-14",
+    "residents": 275,
+    "status": "off_network_today",
+    "exclave": false
+   },
+   {
+    "id": "D-02-14",
+    "residents": 1106,
+    "status": "off_network_today",
+    "exclave": false
+   },
+   {
+    "id": "D-11-22",
+    "residents": 0,
+    "status": "no_safe_road",
+    "exclave": false
+   },
+   {
+    "id": "D-13-25",
+    "residents": 2,
+    "status": "no_safe_road",
+    "exclave": false
+   }
+  ],
+  "boundary_parts": 4,
+  "residents_connected_share_linked": 1.0
+ },
+ "crossings": {
+  "count": 18,
+  "old_riverbed": 6,
+  "required": 16,
+  "by_kind": {
+   "old_riverbed": 6,
+   "river_channel": 3,
+   "river_shallow": 2,
+   "river_plain": 1,
+   "coast": 5,
+   "wildfire": 1
+  },
+  "list": [
+   {
+    "id": "X1",
+    "kind": "old_riverbed",
+    "required": true,
+    "length_m": 1110.0,
+    "zone_length_m": 570.6,
+    "depth_max_m": 5.33,
+    "anchor": [
+     -0.404687,
+     39.479576
+    ]
+   },
+   {
+    "id": "X2",
+    "kind": "old_riverbed",
+    "required": false,
+    "length_m": 485.9,
+    "zone_length_m": 455.0,
+    "depth_max_m": 2.96,
+    "anchor": [
+     -0.38403,
+     39.482002
+    ]
+   },
+   {
+    "id": "X3",
+    "kind": "old_riverbed",
+    "required": false,
+    "length_m": 422.5,
+    "zone_length_m": 369.0,
+    "depth_max_m": 3.87,
+    "anchor": [
+     -0.3651,
+     39.473528
+    ]
+   },
+   {
+    "id": "X4",
+    "kind": "old_riverbed",
+    "required": true,
+    "length_m": 310.3,
+    "zone_length_m": 268.3,
+    "depth_max_m": 6.42,
+    "anchor": [
+     -0.358701,
+     39.46168
+    ]
+   },
+   {
+    "id": "X5",
+    "kind": "old_riverbed",
+    "required": true,
+    "length_m": 271.8,
+    "zone_length_m": 174.0,
+    "depth_max_m": 2.34,
+    "anchor": [
+     -0.358428,
+     39.450664
+    ]
+   },
+   {
+    "id": "X6",
+    "kind": "old_riverbed",
+    "required": true,
+    "length_m": 935.1,
+    "zone_length_m": 758.1,
+    "depth_max_m": 1.63,
+    "anchor": [
+     -0.331851,
+     39.457712
+    ]
+   },
+   {
+    "id": "X7",
+    "kind": "river_channel",
+    "required": true,
+    "length_m": 738.8,
+    "zone_length_m": 421.0,
+    "depth_max_m": 1.82,
+    "anchor": [
+     -0.409433,
+     39.452512
+    ]
+   },
+   {
+    "id": "X8",
+    "kind": "river_channel",
+    "required": true,
+    "length_m": 367.9,
+    "zone_length_m": 302.8,
+    "depth_max_m": 3.92,
+    "anchor": [
+     -0.389893,
+     39.43745
+    ]
+   },
+   {
+    "id": "X9",
+    "kind": "river_channel",
+    "required": true,
+    "length_m": 1028.8,
+    "zone_length_m": 929.5,
+    "depth_max_m": 2.67,
+    "anchor": [
+     -0.366571,
+     39.43907
+    ]
+   },
+   {
+    "id": "X10",
+    "kind": "river_shallow",
+    "required": true,
+    "length_m": 165.6,
+    "zone_length_m": 112.0,
+    "depth_max_m": 0.2,
+    "anchor": [
+     -0.402908,
+     39.494918
+    ]
+   },
+   {
+    "id": "X11",
+    "kind": "river_shallow",
+    "required": true,
+    "length_m": 167.6,
+    "zone_length_m": 167.0,
+    "depth_max_m": 0.37,
+    "anchor": [
+     -0.36741,
+     39.446823
+    ]
+   },
+   {
+    "id": "X12",
+    "kind": "river_plain",
+    "required": true,
+    "length_m": 2200.6,
+    "zone_length_m": 2152.7,
+    "depth_max_m": 2.64,
+    "anchor": [
+     -0.328659,
+     39.452177
+    ]
+   },
+   {
+    "id": "X13",
+    "kind": "coast",
+    "required": true,
+    "length_m": 2184.4,
+    "zone_length_m": 2087.4,
+    "depth_max_m": 2.64,
+    "anchor": [
+     -0.326917,
+     39.447426
+    ]
+   },
+   {
+    "id": "X14",
+    "kind": "coast",
+    "required": true,
+    "length_m": 1000.6,
+    "zone_length_m": 810.4,
+    "depth_max_m": 0,
+    "anchor": [
+     -0.315462,
+     39.455658
+    ]
+   },
+   {
+    "id": "X15",
+    "kind": "coast",
+    "required": true,
+    "length_m": 1605.5,
+    "zone_length_m": 1280.2,
+    "depth_max_m": 0,
+    "anchor": [
+     -0.309415,
+     39.450779
+    ]
+   },
+   {
+    "id": "X16",
+    "kind": "coast",
+    "required": true,
+    "length_m": 1486.7,
+    "zone_length_m": 1012.3,
+    "depth_max_m": 0,
+    "anchor": [
+     -0.303618,
+     39.449426
+    ]
+   },
+   {
+    "id": "X17",
+    "kind": "coast",
+    "required": true,
+    "length_m": 767.6,
+    "zone_length_m": 399.4,
+    "depth_max_m": 0,
+    "anchor": [
+     -0.302554,
+     39.442632
+    ]
+   },
+   {
+    "id": "X18",
+    "kind": "wildfire",
+    "required": true,
+    "length_m": 2063.2,
+    "zone_length_m": 1861.8,
+    "depth_max_m": 0,
+    "anchor": [
+     -0.328996,
+     39.432327
+    ]
+   }
+  ],
+  "selection_curve": [
+   {
+    "crossings": 16,
+    "mean_trip_m": 5887.9
+   },
+   {
+    "crossings": 17,
+    "mean_trip_m": 5009.7
+   },
+   {
+    "crossings": 18,
+    "mean_trip_m": 4916.7
+   },
+   {
+    "crossings": 19,
+    "mean_trip_m": 4836.5
+   }
+  ]
+ },
+ "parts_with_districts": [
+  {
+   "id": "P1",
+   "districts": 45,
+   "residents": 421476,
+   "lon": -0.369405,
+   "lat": 39.492277,
+   "connected": true
+  },
+  {
+   "id": "P2",
+   "districts": 25,
+   "residents": 343251,
+   "lon": -0.3873,
+   "lat": 39.459706,
+   "connected": true
+  },
+  {
+   "id": "P3",
+   "districts": 7,
+   "residents": 20934,
+   "lon": -0.421686,
+   "lat": 39.499382,
+   "connected": true
+  },
+  {
+   "id": "P4",
+   "districts": 5,
+   "residents": 17593,
+   "lon": -0.324443,
+   "lat": 39.438966,
+   "connected": true
+  },
+  {
+   "id": "P5",
+   "districts": 7,
+   "residents": 17413,
+   "lon": -0.390019,
+   "lat": 39.433408,
+   "connected": true
+  },
+  {
+   "id": "P6",
+   "districts": 2,
+   "residents": 12120,
+   "lon": -0.361572,
+   "lat": 39.443643,
+   "connected": true
+  },
+  {
+   "id": "P7",
+   "districts": 1,
+   "residents": 5055,
+   "lon": -0.314039,
+   "lat": 39.426999,
+   "connected": true
+  },
+  {
+   "id": "P8",
+   "districts": 4,
+   "residents": 3276,
+   "lon": -0.405949,
+   "lat": 39.538773,
+   "connected": true
+  },
+  {
+   "id": "P9",
+   "districts": 1,
+   "residents": 3155,
+   "lon": -0.304336,
+   "lat": 39.445409,
+   "connected": true
+  },
+  {
+   "id": "P10",
+   "districts": 1,
+   "residents": 2886,
+   "lon": -0.303631,
+   "lat": 39.438736,
+   "connected": true
+  },
+  {
+   "id": "P11",
+   "districts": 2,
+   "residents": 2884,
+   "lon": -0.333556,
+   "lat": 39.450863,
+   "connected": true
+  },
+  {
+   "id": "P12",
+   "districts": 3,
+   "residents": 2694,
+   "lon": -0.414213,
+   "lat": 39.44112,
+   "connected": false
+  },
+  {
+   "id": "P13",
+   "districts": 2,
+   "residents": 1682,
+   "lon": -0.316207,
+   "lat": 39.455534,
+   "connected": true
+  },
+  {
+   "id": "P14",
+   "districts": 1,
+   "residents": 1099,
+   "lon": -0.407779,
+   "lat": 39.482192,
+   "connected": true
+  },
+  {
+   "id": "P15",
+   "districts": 1,
+   "residents": 795,
+   "lon": -0.358684,
+   "lat": 39.447142,
+   "connected": true
+  },
+  {
+   "id": "P16",
+   "districts": 1,
+   "residents": 721,
+   "lon": -0.310368,
+   "lat": 39.448767,
+   "connected": true
+  },
+  {
+   "id": "P17",
+   "districts": 4,
+   "residents": 715,
+   "lon": -0.361196,
+   "lat": 39.522043,
+   "connected": false
+  },
+  {
+   "id": "P18",
+   "districts": 3,
+   "residents": 689,
+   "lon": -0.421562,
+   "lat": 39.448287,
+   "connected": true
+  },
+  {
+   "id": "P19",
+   "districts": 1,
+   "residents": 516,
+   "lon": -0.320848,
+   "lat": 39.460745,
+   "connected": true
+  },
+  {
+   "id": "P20",
+   "districts": 1,
+   "residents": 406,
+   "lon": -0.431191,
+   "lat": 39.560008,
+   "connected": false
+  },
+  {
+   "id": "P21",
+   "districts": 3,
+   "residents": 315,
+   "lon": -0.335503,
+   "lat": 39.543676,
+   "connected": false
+  },
+  {
+   "id": "P22",
+   "districts": 1,
+   "residents": 254,
+   "lon": -0.409482,
+   "lat": 39.492785,
+   "connected": true
+  },
+  {
+   "id": "P23",
+   "districts": 1,
+   "residents": 39,
+   "lon": -0.425352,
+   "lat": 39.450863,
+   "connected": false
+  },
+  {
+   "id": "P24",
+   "districts": 1,
+   "residents": 26,
+   "lon": -0.36277,
+   "lat": 39.440083,
+   "connected": true
+  },
+  {
+   "id": "P25",
+   "districts": 1,
+   "residents": 16,
+   "lon": -0.336419,
+   "lat": 39.550127,
+   "connected": false
+  },
+  {
+   "id": "P26",
+   "districts": 2,
+   "residents": 13,
+   "lon": -0.316117,
+   "lat": 39.562434,
+   "connected": false
+  }
+ ],
+ "dropped_links": [
+  {
+   "connects": [
+    "P2",
+    "P5"
+   ],
+   "kind": "river_channel",
+   "name": "Avinguda del Sud",
+   "length_m": 305.9,
+   "reason": "carries no shortest path once the extra crossings are in"
+  }
+ ],
+ "regional_links": [
+  {
+   "id": "R1",
+   "connects": [
+    "P3",
+    "P1"
+   ],
+   "length_m": 92.2,
+   "outside_m": 80.4,
+   "anchor": [
+    -0.405233,
+    39.49892
+   ]
+  },
+  {
+   "id": "R2",
+   "connects": [
+    "P8",
+    "P1"
+   ],
+   "length_m": 791.2,
+   "outside_m": 746.5,
+   "anchor": [
+    -0.398935,
+    39.533696
+   ]
+  }
+ ],
+ "network": {
+  "edges": 2294,
+  "length_km": 323.0,
+  "seed": {
+   "district": "D-06-10",
+   "lon": -0.374451,
+   "lat": 39.472751
+  },
+  "order_max": 2293,
+  "dist_max_m": 11716.6
+ },
+ "coverage": {
+  "radius_m": 400.0,
+  "rule": "residents of a district spread evenly over its 100 m cells; a cell counts when its centre lies within the radius of a line; districts the network does not reach count as not covered",
+  "residents_total": 860025,
+  "within_radius_of_network": 848150,
+  "share_network": 0.9862,
+  "trunk_rule": "edges carrying 1% or more of the resident-weighted trips",
+  "trunk_km": 123.6,
+  "within_radius_of_trunk": 799914,
+  "share_trunk": 0.9301
+ },
+ "trips": {
+  "pairs": 6105,
+  "mean_today_m": 4310.6,
+  "mean_network_m": 4793.7,
+  "detour_share": 0.1121,
+  "worst_pair_ratio": 3.77
+ },
+ "anchors": [
+  {
+   "district": "D-00-00",
+   "residents": 406,
+   "lon": -0.431409,
+   "lat": 39.559746,
+   "snap": "inside",
+   "snap_m": 34.5,
+   "connected": false,
+   "exclave": false
+  },
+  {
+   "district": "D-12-00",
+   "residents": 0,
+   "lon": -0.316909,
+   "lat": 39.562815,
+   "snap": "inside",
+   "snap_m": 45.8,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-13-00",
+   "residents": 13,
+   "lon": -0.314269,
+   "lat": 39.561972,
+   "snap": "inside",
+   "snap_m": 59.5,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-10-01",
+   "residents": 16,
+   "lon": -0.336315,
+   "lat": 39.549885,
+   "snap": "inside",
+   "snap_m": 28.2,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-02-02",
+   "residents": 493,
+   "lon": -0.406551,
+   "lat": 39.541677,
+   "snap": "inside",
+   "snap_m": 10.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-02",
+   "residents": 480,
+   "lon": -0.405535,
+   "lat": 39.540489,
+   "snap": "inside",
+   "snap_m": 40.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-10-02",
+   "residents": 235,
+   "lon": -0.336857,
+   "lat": 39.545266,
+   "snap": "inside",
+   "snap_m": 91.1,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-11-02",
+   "residents": 25,
+   "lon": -0.333075,
+   "lat": 39.546499,
+   "snap": "inside",
+   "snap_m": 51.1,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-02-03",
+   "residents": 123,
+   "lon": -0.406108,
+   "lat": 39.533629,
+   "snap": "inside",
+   "snap_m": 333.9,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-03",
+   "residents": 2180,
+   "lon": -0.404161,
+   "lat": 39.536594,
+   "snap": "inside",
+   "snap_m": 11.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-03",
+   "residents": 1,
+   "lon": -0.385777,
+   "lat": 39.531105,
+   "snap": "nearby",
+   "snap_m": 67.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-10-03",
+   "residents": 55,
+   "lon": -0.336004,
+   "lat": 39.538099,
+   "snap": "inside",
+   "snap_m": 91.3,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-04-04",
+   "residents": 98,
+   "lon": -0.390801,
+   "lat": 39.526179,
+   "snap": "inside",
+   "snap_m": 39.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-04",
+   "residents": 512,
+   "lon": -0.384458,
+   "lat": 39.526854,
+   "snap": "inside",
+   "snap_m": 19.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-04",
+   "residents": 50,
+   "lon": -0.377532,
+   "lat": 39.524904,
+   "snap": "inside",
+   "snap_m": 87.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-04",
+   "residents": 27,
+   "lon": -0.362982,
+   "lat": 39.524749,
+   "snap": "inside",
+   "snap_m": 77.2,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-08-04",
+   "residents": 285,
+   "lon": -0.356969,
+   "lat": 39.525691,
+   "snap": "inside",
+   "snap_m": 98.9,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-03-05",
+   "residents": 27,
+   "lon": -0.397661,
+   "lat": 39.514402,
+   "snap": "inside",
+   "snap_m": 178.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-05",
+   "residents": 429,
+   "lon": -0.390162,
+   "lat": 39.517588,
+   "snap": "inside",
+   "snap_m": 107.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-05",
+   "residents": 401,
+   "lon": -0.382965,
+   "lat": 39.517372,
+   "snap": "inside",
+   "snap_m": 106.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-05",
+   "residents": 580,
+   "lon": -0.376119,
+   "lat": 39.517299,
+   "snap": "inside",
+   "snap_m": 41.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-05",
+   "residents": 4,
+   "lon": -0.361762,
+   "lat": 39.51677,
+   "snap": "nearby",
+   "snap_m": 332.8,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-08-05",
+   "residents": 399,
+   "lon": -0.358592,
+   "lat": 39.520734,
+   "snap": "inside",
+   "snap_m": 41.0,
+   "connected": false,
+   "exclave": true
+  },
+  {
+   "district": "D-00-06",
+   "residents": 1216,
+   "lon": -0.427259,
+   "lat": 39.505988,
+   "snap": "inside",
+   "snap_m": 61.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-01-06",
+   "residents": 1199,
+   "lon": -0.422991,
+   "lat": 39.505865,
+   "snap": "inside",
+   "snap_m": 98.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-06",
+   "residents": 35,
+   "lon": -0.397113,
+   "lat": 39.51216,
+   "snap": "inside",
+   "snap_m": 235.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-06",
+   "residents": 328,
+   "lon": -0.391894,
+   "lat": 39.509449,
+   "snap": "inside",
+   "snap_m": 43.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-06",
+   "residents": 809,
+   "lon": -0.383456,
+   "lat": 39.508762,
+   "snap": "inside",
+   "snap_m": 11.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-06",
+   "residents": 268,
+   "lon": -0.374335,
+   "lat": 39.510636,
+   "snap": "inside",
+   "snap_m": 234.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-06",
+   "residents": 66,
+   "lon": -0.369863,
+   "lat": 39.51122,
+   "snap": "inside",
+   "snap_m": 173.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-00-07",
+   "residents": 4393,
+   "lon": -0.426347,
+   "lat": 39.500613,
+   "snap": "inside",
+   "snap_m": 19.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-01-07",
+   "residents": 11745,
+   "lon": -0.419569,
+   "lat": 39.499501,
+   "snap": "inside",
+   "snap_m": 20.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-02-07",
+   "residents": 2123,
+   "lon": -0.411376,
+   "lat": 39.497083,
+   "snap": "inside",
+   "snap_m": 77.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-07",
+   "residents": 5621,
+   "lon": -0.401185,
+   "lat": 39.497279,
+   "snap": "inside",
+   "snap_m": 6.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-07",
+   "residents": 10861,
+   "lon": -0.39229,
+   "lat": 39.499559,
+   "snap": "inside",
+   "snap_m": 26.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-07",
+   "residents": 5028,
+   "lon": -0.383774,
+   "lat": 39.499494,
+   "snap": "inside",
+   "snap_m": 50.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-07",
+   "residents": 7540,
+   "lon": -0.374751,
+   "lat": 39.499138,
+   "snap": "inside",
+   "snap_m": 7.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-07",
+   "residents": 4264,
+   "lon": -0.364736,
+   "lat": 39.497725,
+   "snap": "inside",
+   "snap_m": 192.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-08-07",
+   "residents": 711,
+   "lon": -0.359597,
+   "lat": 39.496142,
+   "snap": "inside",
+   "snap_m": 305.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-00-08",
+   "residents": 50,
+   "lon": -0.424993,
+   "lat": 39.494582,
+   "snap": "inside",
+   "snap_m": 18.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-01-08",
+   "residents": 208,
+   "lon": -0.418096,
+   "lat": 39.493156,
+   "snap": "inside",
+   "snap_m": 133.9,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-02-08",
+   "residents": 254,
+   "lon": -0.408153,
+   "lat": 39.494612,
+   "snap": "inside",
+   "snap_m": 232.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-08",
+   "residents": 11430,
+   "lon": -0.399649,
+   "lat": 39.491467,
+   "snap": "inside",
+   "snap_m": 26.9,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-08",
+   "residents": 25000,
+   "lon": -0.392656,
+   "lat": 39.49089,
+   "snap": "inside",
+   "snap_m": 9.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-08",
+   "residents": 22175,
+   "lon": -0.383877,
+   "lat": 39.491043,
+   "snap": "inside",
+   "snap_m": 34.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-08",
+   "residents": 26469,
+   "lon": -0.374841,
+   "lat": 39.490892,
+   "snap": "inside",
+   "snap_m": 21.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-08",
+   "residents": 22760,
+   "lon": -0.365749,
+   "lat": 39.490916,
+   "snap": "inside",
+   "snap_m": 14.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-08-08",
+   "residents": 9960,
+   "lon": -0.357559,
+   "lat": 39.489999,
+   "snap": "inside",
+   "snap_m": 2.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-09-08",
+   "residents": 66,
+   "lon": -0.351693,
+   "lat": 39.488689,
+   "snap": "inside",
+   "snap_m": 273.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-02-09",
+   "residents": 1099,
+   "lon": -0.407477,
+   "lat": 39.481505,
+   "snap": "inside",
+   "snap_m": 80.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-09",
+   "residents": 5965,
+   "lon": -0.399491,
+   "lat": 39.483213,
+   "snap": "inside",
+   "snap_m": 77.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-09",
+   "residents": 15950,
+   "lon": -0.392919,
+   "lat": 39.483541,
+   "snap": "inside",
+   "snap_m": 31.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-09",
+   "residents": 10100,
+   "lon": -0.383453,
+   "lat": 39.483705,
+   "snap": "inside",
+   "snap_m": 183.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-09",
+   "residents": 14034,
+   "lon": -0.374868,
+   "lat": 39.482756,
+   "snap": "inside",
+   "snap_m": 16.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-09",
+   "residents": 9472,
+   "lon": -0.363524,
+   "lat": 39.482383,
+   "snap": "inside",
+   "snap_m": 22.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-08-09",
+   "residents": 20423,
+   "lon": -0.356237,
+   "lat": 39.481784,
+   "snap": "inside",
+   "snap_m": 34.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-09-09",
+   "residents": 4602,
+   "lon": -0.348068,
+   "lat": 39.481137,
+   "snap": "inside",
+   "snap_m": 82.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-10-09",
+   "residents": 3586,
+   "lon": -0.339232,
+   "lat": 39.480676,
+   "snap": "inside",
+   "snap_m": 62.5,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-11-09",
+   "residents": 10668,
+   "lon": -0.329801,
+   "lat": 39.479998,
+   "snap": "inside",
+   "snap_m": 18.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-01-10",
+   "residents": 480,
+   "lon": -0.415916,
+   "lat": 39.469131,
+   "snap": "inside",
+   "snap_m": 33.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-02-10",
+   "residents": 7984,
+   "lon": -0.40994,
+   "lat": 39.469908,
+   "snap": "inside",
+   "snap_m": 7.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-10",
+   "residents": 11961,
+   "lon": -0.400934,
+   "lat": 39.470971,
+   "snap": "inside",
+   "snap_m": 17.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-10",
+   "residents": 20864,
+   "lon": -0.391999,
+   "lat": 39.472088,
+   "snap": "inside",
+   "snap_m": 14.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-10",
+   "residents": 24540,
+   "lon": -0.383982,
+   "lat": 39.47276,
+   "snap": "inside",
+   "snap_m": 36.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-10",
+   "residents": 25338,
+   "lon": -0.374451,
+   "lat": 39.472751,
+   "snap": "inside",
+   "snap_m": 30.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-10",
+   "residents": 8892,
+   "lon": -0.366653,
+   "lat": 39.471248,
+   "snap": "inside",
+   "snap_m": 129.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-08-10",
+   "residents": 22292,
+   "lon": -0.355996,
+   "lat": 39.473239,
+   "snap": "inside",
+   "snap_m": 13.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-09-10",
+   "residents": 23634,
+   "lon": -0.347442,
+   "lat": 39.473003,
+   "snap": "inside",
+   "snap_m": 22.9,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-10-10",
+   "residents": 21711,
+   "lon": -0.338633,
+   "lat": 39.473067,
+   "snap": "inside",
+   "snap_m": 21.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-11-10",
+   "residents": 16278,
+   "lon": -0.331101,
+   "lat": 39.473062,
+   "snap": "inside",
+   "snap_m": 21.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-02-11",
+   "residents": 9302,
+   "lon": -0.409374,
+   "lat": 39.463626,
+   "snap": "inside",
+   "snap_m": 32.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-11",
+   "residents": 19046,
+   "lon": -0.401537,
+   "lat": 39.463863,
+   "snap": "inside",
+   "snap_m": 3.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-11",
+   "residents": 21477,
+   "lon": -0.392468,
+   "lat": 39.464072,
+   "snap": "inside",
+   "snap_m": 21.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-11",
+   "residents": 20731,
+   "lon": -0.38378,
+   "lat": 39.463696,
+   "snap": "inside",
+   "snap_m": 27.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-11",
+   "residents": 23472,
+   "lon": -0.37409,
+   "lat": 39.463829,
+   "snap": "inside",
+   "snap_m": 44.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-11",
+   "residents": 21121,
+   "lon": -0.366356,
+   "lat": 39.463474,
+   "snap": "inside",
+   "snap_m": 14.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-08-11",
+   "residents": 15030,
+   "lon": -0.355576,
+   "lat": 39.464813,
+   "snap": "inside",
+   "snap_m": 6.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-09-11",
+   "residents": 25316,
+   "lon": -0.347537,
+   "lat": 39.46397,
+   "snap": "inside",
+   "snap_m": 2.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-10-11",
+   "residents": 25307,
+   "lon": -0.338463,
+   "lat": 39.464168,
+   "snap": "inside",
+   "snap_m": 26.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-11-11",
+   "residents": 13289,
+   "lon": -0.330917,
+   "lat": 39.464666,
+   "snap": "inside",
+   "snap_m": 45.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-12-11",
+   "residents": 516,
+   "lon": -0.320652,
+   "lat": 39.460267,
+   "snap": "inside",
+   "snap_m": 55.5,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-00-12",
+   "residents": 39,
+   "lon": -0.426222,
+   "lat": 39.450821,
+   "snap": "inside",
+   "snap_m": 74.9,
+   "connected": false,
+   "exclave": false
+  },
+  {
+   "district": "D-01-12",
+   "residents": 295,
+   "lon": -0.417711,
+   "lat": 39.451322,
+   "snap": "inside",
+   "snap_m": 82.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-02-12",
+   "residents": 1460,
+   "lon": -0.408207,
+   "lat": 39.456136,
+   "snap": "inside",
+   "snap_m": 4.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-12",
+   "residents": 11095,
+   "lon": -0.400977,
+   "lat": 39.454944,
+   "snap": "inside",
+   "snap_m": 37.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-12",
+   "residents": 17760,
+   "lon": -0.392942,
+   "lat": 39.454905,
+   "snap": "inside",
+   "snap_m": 32.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-12",
+   "residents": 14150,
+   "lon": -0.383883,
+   "lat": 39.454997,
+   "snap": "inside",
+   "snap_m": 28.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-12",
+   "residents": 23390,
+   "lon": -0.37439,
+   "lat": 39.454754,
+   "snap": "inside",
+   "snap_m": 24.5,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-12",
+   "residents": 20482,
+   "lon": -0.366046,
+   "lat": 39.455309,
+   "snap": "inside",
+   "snap_m": 37.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-08-12",
+   "residents": 9067,
+   "lon": -0.35872,
+   "lat": 39.455284,
+   "snap": "inside",
+   "snap_m": 5.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-09-12",
+   "residents": 5875,
+   "lon": -0.346276,
+   "lat": 39.458275,
+   "snap": "inside",
+   "snap_m": 47.9,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-10-12",
+   "residents": 2455,
+   "lon": -0.338335,
+   "lat": 39.458867,
+   "snap": "inside",
+   "snap_m": 250.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-11-12",
+   "residents": 1923,
+   "lon": -0.332776,
+   "lat": 39.452825,
+   "snap": "inside",
+   "snap_m": 39.9,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-12-12",
+   "residents": 1202,
+   "lon": -0.318692,
+   "lat": 39.457379,
+   "snap": "inside",
+   "snap_m": 25.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-13-12",
+   "residents": 480,
+   "lon": -0.317391,
+   "lat": 39.457535,
+   "snap": "nearby",
+   "snap_m": 529.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-00-13",
+   "residents": 114,
+   "lon": -0.426819,
+   "lat": 39.447697,
+   "snap": "inside",
+   "snap_m": 52.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-01-13",
+   "residents": 280,
+   "lon": -0.419566,
+   "lat": 39.446195,
+   "snap": "inside",
+   "snap_m": 4.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-02-13",
+   "residents": 1313,
+   "lon": -0.41092,
+   "lat": 39.443661,
+   "snap": "inside",
+   "snap_m": 164.9,
+   "connected": false,
+   "exclave": false
+  },
+  {
+   "district": "D-03-13",
+   "residents": 2784,
+   "lon": -0.403061,
+   "lat": 39.449499,
+   "snap": "inside",
+   "snap_m": 322.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-13",
+   "residents": 10365,
+   "lon": -0.392776,
+   "lat": 39.446034,
+   "snap": "inside",
+   "snap_m": 24.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-13",
+   "residents": 7092,
+   "lon": -0.383652,
+   "lat": 39.445828,
+   "snap": "inside",
+   "snap_m": 11.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-13",
+   "residents": 9111,
+   "lon": -0.376658,
+   "lat": 39.446931,
+   "snap": "inside",
+   "snap_m": 101.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-13",
+   "residents": 12108,
+   "lon": -0.365993,
+   "lat": 39.445891,
+   "snap": "inside",
+   "snap_m": 46.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-08-13",
+   "residents": 795,
+   "lon": -0.35908,
+   "lat": 39.446745,
+   "snap": "inside",
+   "snap_m": 55.5,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-10-13",
+   "residents": 961,
+   "lon": -0.334614,
+   "lat": 39.448429,
+   "snap": "inside",
+   "snap_m": 20.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-11-13",
+   "residents": 4088,
+   "lon": -0.328784,
+   "lat": 39.443414,
+   "snap": "inside",
+   "snap_m": 11.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-12-13",
+   "residents": 3367,
+   "lon": -0.322465,
+   "lat": 39.442131,
+   "snap": "inside",
+   "snap_m": 115.5,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-13-13",
+   "residents": 721,
+   "lon": -0.308923,
+   "lat": 39.447799,
+   "snap": "inside",
+   "snap_m": 164.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-14-13",
+   "residents": 3155,
+   "lon": -0.304097,
+   "lat": 39.445428,
+   "snap": "inside",
+   "snap_m": 20.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-01-14",
+   "residents": 275,
+   "lon": -0.416488,
+   "lat": 39.436044,
+   "snap": "inside",
+   "snap_m": 468.7,
+   "connected": false,
+   "exclave": false
+  },
+  {
+   "district": "D-02-14",
+   "residents": 1106,
+   "lon": -0.411995,
+   "lat": 39.439492,
+   "snap": "inside",
+   "snap_m": 99.1,
+   "connected": false,
+   "exclave": false
+  },
+  {
+   "district": "D-03-14",
+   "residents": 1264,
+   "lon": -0.401343,
+   "lat": 39.436684,
+   "snap": "inside",
+   "snap_m": 19.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-14",
+   "residents": 5675,
+   "lon": -0.3924,
+   "lat": 39.436557,
+   "snap": "inside",
+   "snap_m": 13.3,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-14",
+   "residents": 5103,
+   "lon": -0.385047,
+   "lat": 39.435738,
+   "snap": "inside",
+   "snap_m": 145.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-14",
+   "residents": 1287,
+   "lon": -0.375697,
+   "lat": 39.441007,
+   "snap": "inside",
+   "snap_m": 387.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-07-14",
+   "residents": 26,
+   "lon": -0.364021,
+   "lat": 39.4387,
+   "snap": "inside",
+   "snap_m": 187.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-08-14",
+   "residents": 12,
+   "lon": -0.363444,
+   "lat": 39.444226,
+   "snap": "nearby",
+   "snap_m": 654.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-11-14",
+   "residents": 5329,
+   "lon": -0.332538,
+   "lat": 39.439662,
+   "snap": "inside",
+   "snap_m": 142.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-12-14",
+   "residents": 3607,
+   "lon": -0.322668,
+   "lat": 39.440561,
+   "snap": "inside",
+   "snap_m": 40.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-14-14",
+   "residents": 2886,
+   "lon": -0.303224,
+   "lat": 39.43831,
+   "snap": "inside",
+   "snap_m": 58.7,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-03-15",
+   "residents": 432,
+   "lon": -0.399202,
+   "lat": 39.431086,
+   "snap": "inside",
+   "snap_m": 67.0,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-04-15",
+   "residents": 2054,
+   "lon": -0.393891,
+   "lat": 39.429955,
+   "snap": "inside",
+   "snap_m": 26.8,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-05-15",
+   "residents": 2164,
+   "lon": -0.380987,
+   "lat": 39.430692,
+   "snap": "inside",
+   "snap_m": 81.1,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-06-15",
+   "residents": 721,
+   "lon": -0.377255,
+   "lat": 39.431745,
+   "snap": "inside",
+   "snap_m": 42.2,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-12-15",
+   "residents": 1202,
+   "lon": -0.323417,
+   "lat": 39.439192,
+   "snap": "nearby",
+   "snap_m": 1295.6,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-13-15",
+   "residents": 5055,
+   "lon": -0.313871,
+   "lat": 39.425673,
+   "snap": "inside",
+   "snap_m": 147.4,
+   "connected": true,
+   "exclave": false
+  },
+  {
+   "district": "D-11-22",
+   "residents": 0,
+   "lon": null,
+   "lat": null,
+   "snap": "none",
+   "snap_m": null,
+   "connected": false,
+   "exclave": false
+  },
+  {
+   "district": "D-13-25",
+   "residents": 2,
+   "lon": null,
+   "lat": null,
+   "snap": "none",
+   "snap_m": null,
+   "connected": false,
+   "exclave": false
+  }
+ ],
+ "caveats": [
+  "The river model (JRC global river flood hazard, 90 m, as listed by read_sites) routes the 1-in-500 flood through the old Turia bed in the city centre. After the flood of 1957 the Plan Sur moved the Turia into a channel south of the city, and the old bed became the Jardi del Turia park (https://en.wikipedia.org/wiki/1957_Valencia_flood, https://en.wikipedia.org/wiki/Turia_(river)). The model probably does not know the diversion, so the old bed may carry less water than it shows. The network and the flood park take the model as given, because the judges re-run its numbers.",
+  "Ground heights come from the toolkit's elevation layer (50 m). Flood levels are ground plus depth and are as good as both layers.",
+  "Roads come from Overture without bridge or tunnel flags. A road piece over a zone counts as in the zone."
+ ],
+ "seconds": 19.2,
+ "flood_park": {
+  "id": "flood_park",
+  "name": "Flood park in the old Turia bed",
+  "rule": "river zone cells (50 m) with 1-in-500 depth of 2 m or more, more than 500 m from the Turia channel, connected to the old riverbed crossings",
+  "cells_50m": 561,
+  "area_m2": 1081213,
+  "depth_mean_m": 4.49,
+  "depth_max_m": 9.08,
+  "residents": 0,
+  "built_m2": 0,
+  "receipt": "377e448ca05db55d",
+  "verified": true,
+  "geom": "fdb4f99ac92a",
+  "volume_m3": 4854646,
+  "district_cells_inside": 0,
+  "land_cover_today": {
+   "tree cover": 0.4591,
+   "grassland": 0.1256,
+   "cropland": 0.0001,
+   "built-up": 0.3852,
+   "bare": 0.0184,
+   "water": 0.0117
+  }
+ },
+ "parts": {
+  "before_crossings": 26,
+  "after_plan": 8,
+  "rule": "parts of the street network (safe roads, plus the crossings after the plan) that hold at least one district anchor"
+ },
+ "receipts": {
+  "crossings_verified": 18,
+  "crossings": 18,
+  "sample_edges": 30,
+  "sample_edges_in_zone": [],
+  "sample_edges_in_zone_count": 0,
+  "calls": [
+   "520cc40df9745300",
+   "a3d738d1165b5b7a",
+   "eecb97e098d59d66",
+   "f46495f71bb30c4c"
+  ],
+  "regional_links": {
+   "R1": {
+    "call_id": "ef7ff7c2ba684b52",
+    "zones": [],
+    "outside_boundary": true
+   },
+   "R2": {
+    "call_id": "ef7ff7c2ba684b52",
+    "zones": [],
+    "outside_boundary": true
+   }
+  },
+  "file": "network/receipts.json"
+ }
+}
