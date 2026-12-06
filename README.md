@@ -26,7 +26,7 @@ The same pipeline builds a digital twin for a city selected by name and country.
 2. **Simulate a crisis.** In the 3D twin, switch on the available worst cases and compare **Today** with **Plan**. Click a verified figure to see the toolkit call behind it.
 3. **Explore Utopia.** In the twin menu, choose **Play utopia**. The planner uses the city’s stored revision to find safer housing with spare capacity, turn freed land into parks and identify sites for pocket parks. Its flight compares modeled livability and resilience before and after, including access to parks and services where data is available. The results list missing inputs and residents the draft could not rehouse.
 
-[City gallery](https://oracle-arm-vm.tailf637f4.ts.net/) · [San Francisco Utopia flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/san-francisco/twin?utopia=1) · [Utopia planner and scoring method](backend/twin_api/utopia/build.py)
+[City gallery](https://oracle-arm-vm.tailf637f4.ts.net/) · [Brussels Utopia flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/brussels/twin?utopia=1) · [Saved Brussels scores, scenes and data limitations](contracts/examples/utopia.json) · [Utopia planner and scoring method](backend/twin_api/utopia/build.py)
 
 ## Valencia submission
 
