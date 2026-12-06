@@ -1,0 +1,1091 @@
+{
+ "service": "https://www.ign.es/wms-inspire/pnoa-ma",
+ "layer": "OI.OrthoimageCoverage",
+ "mosaic_layer": "OI.MosaicElement",
+ "licence": "CC BY 4.0 (Orden FOM/2807/2015)",
+ "licence_terms": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+ "attribution_rule": "derived work: 'Obra derivada de <product> <date> CC-BY 4.0 <producers>', product and producers from https://www.scne.es/productos.html",
+ "fetched": "2026-12-05",
+ "finds": [
+  {
+   "id": "F01",
+   "cls": "park",
+   "jury": true,
+   "point": [
+    -0.367929,
+    39.475526
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    726007.9,
+    4372374.79,
+    726877.9,
+    4373244.79
+   ],
+   "side_m": 870.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=726007.90%2C4372374.79%2C726877.90%2C4373244.79&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F01_aerial.jpg"
+  },
+  {
+   "id": "F02",
+   "cls": "building",
+   "jury": true,
+   "point": [
+    -0.398383,
+    39.477972
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    723437.97,
+    4372749.98,
+    724077.97,
+    4373389.98
+   ],
+   "side_m": 640.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=723437.97%2C4372749.98%2C724077.97%2C4373389.98&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F02_aerial.jpg"
+  },
+  {
+   "id": "F03",
+   "cls": "liveable_area",
+   "jury": true,
+   "point": [
+    -0.365141,
+    39.429758
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    726253.69,
+    4366984.96,
+    727603.69,
+    4368334.96
+   ],
+   "side_m": 1350.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=726253.69%2C4366984.96%2C727603.69%2C4368334.96&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F03_aerial.jpg"
+  },
+  {
+   "id": "F04",
+   "cls": "building_site",
+   "jury": true,
+   "point": [
+    -0.337848,
+    39.434689
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    728825.26,
+    4368064.04,
+    729465.26,
+    4368704.04
+   ],
+   "side_m": 640.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=728825.26%2C4368064.04%2C729465.26%2C4368704.04&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F04_aerial.jpg"
+  },
+  {
+   "id": "F05",
+   "cls": "park",
+   "jury": true,
+   "point": [
+    -0.389231,
+    39.4786
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    724215.02,
+    4372776.73,
+    725025.02,
+    4373586.73
+   ],
+   "side_m": 810.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=724215.02%2C4372776.73%2C725025.02%2C4373586.73&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F05_aerial.jpg"
+  },
+  {
+   "id": "F06",
+   "cls": "building",
+   "jury": true,
+   "point": [
+    -0.332,
+    39.45089
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    729239.2,
+    4369842.43,
+    729879.2,
+    4370482.43
+   ],
+   "side_m": 640.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=729239.20%2C4369842.43%2C729879.20%2C4370482.43&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F06_aerial.jpg"
+  },
+  {
+   "id": "F07",
+   "cls": "liveable_area",
+   "jury": true,
+   "point": [
+    -0.365371,
+    39.485148
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    726137.32,
+    4373552.52,
+    726897.32,
+    4374312.52
+   ],
+   "side_m": 760.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=726137.32%2C4373552.52%2C726897.32%2C4374312.52&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F07_aerial.jpg"
+  },
+  {
+   "id": "F08",
+   "cls": "park",
+   "jury": true,
+   "point": [
+    -0.40442,
+    39.492117
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    722790.45,
+    4374256.11,
+    723550.45,
+    4375016.11
+   ],
+   "side_m": 760.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=722790.45%2C4374256.11%2C723550.45%2C4375016.11&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F08_aerial.jpg"
+  },
+  {
+   "id": "F09",
+   "cls": "building",
+   "jury": true,
+   "point": [
+    -0.334102,
+    39.429212
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    729139.44,
+    4367460.26,
+    729779.44,
+    4368100.26
+   ],
+   "side_m": 640.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=729139.44%2C4367460.26%2C729779.44%2C4368100.26&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F09_aerial.jpg"
+  },
+  {
+   "id": "F10",
+   "cls": "liveable_area",
+   "jury": true,
+   "point": [
+    -0.333427,
+    39.446706
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    728993.87,
+    4369262.63,
+    729863.87,
+    4370132.63
+   ],
+   "side_m": 870.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=728993.87%2C4369262.63%2C729863.87%2C4370132.63&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/F10_aerial.jpg"
+  },
+  {
+   "id": "R01",
+   "cls": "building_site",
+   "jury": false,
+   "point": [
+    -0.347867,
+    39.435301
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    727920.61,
+    4368120.57,
+    728560.61,
+    4368760.57
+   ],
+   "side_m": 640.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=727920.61%2C4368120.57%2C728560.61%2C4368760.57&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R01_aerial.jpg"
+  },
+  {
+   "id": "R02",
+   "cls": "building_site",
+   "jury": false,
+   "point": [
+    -0.357698,
+    39.436819
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    727079.14,
+    4368269.19,
+    727719.14,
+    4368909.19
+   ],
+   "side_m": 640.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=727079.14%2C4368269.19%2C727719.14%2C4368909.19&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R02_aerial.jpg"
+  },
+  {
+   "id": "R03",
+   "cls": "liveable_area",
+   "jury": false,
+   "point": [
+    -0.397656,
+    39.482137
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    723540.65,
+    4373145.9,
+    724200.65,
+    4373805.9
+   ],
+   "side_m": 660.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=723540.65%2C4373145.90%2C724200.65%2C4373805.90&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R03_aerial.jpg"
+  },
+  {
+   "id": "R04",
+   "cls": "liveable_area",
+   "jury": false,
+   "point": [
+    -0.363789,
+    39.423402
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    726517.4,
+    4366769.6,
+    727297.4,
+    4367549.6
+   ],
+   "side_m": 780.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=726517.40%2C4366769.60%2C727297.40%2C4367549.60&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R04_aerial.jpg"
+  },
+  {
+   "id": "R05",
+   "cls": "park",
+   "jury": false,
+   "point": [
+    -0.361963,
+    39.467502
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    726546.67,
+    4371599.32,
+    727306.67,
+    4372359.32
+   ],
+   "side_m": 760.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=726546.67%2C4371599.32%2C727306.67%2C4372359.32&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R05_aerial.jpg"
+  },
+  {
+   "id": "R06",
+   "cls": "park",
+   "jury": false,
+   "point": [
+    -0.406779,
+    39.473763
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    722724.9,
+    4372222.35,
+    723364.9,
+    4372862.35
+   ],
+   "side_m": 640.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=722724.90%2C4372222.35%2C723364.90%2C4372862.35&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R06_aerial.jpg"
+  },
+  {
+   "id": "R07",
+   "cls": "park",
+   "jury": false,
+   "point": [
+    -0.345988,
+    39.454272
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    728034.92,
+    4370084.07,
+    728974.92,
+    4371024.07
+   ],
+   "side_m": 940.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=728034.92%2C4370084.07%2C728974.92%2C4371024.07&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R07_aerial.jpg"
+  },
+  {
+   "id": "R08",
+   "cls": "park",
+   "jury": false,
+   "point": [
+    -0.368133,
+    39.479754
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    726006.14,
+    4373008.72,
+    726676.14,
+    4373678.72
+   ],
+   "side_m": 670.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=726006.14%2C4373008.72%2C726676.14%2C4373678.72&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R08_aerial.jpg"
+  },
+  {
+   "id": "R09",
+   "cls": "park",
+   "jury": false,
+   "point": [
+    -0.350059,
+    39.456767
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    727636.57,
+    4370444.41,
+    728356.57,
+    4371164.41
+   ],
+   "side_m": 720.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=727636.57%2C4370444.41%2C728356.57%2C4371164.41&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R09_aerial.jpg"
+  },
+  {
+   "id": "R10",
+   "cls": "park",
+   "jury": false,
+   "point": [
+    -0.336568,
+    39.4395
+   ],
+   "crs": "EPSG:25830",
+   "bbox": [
+    728896.07,
+    4368601.3,
+    729546.07,
+    4369251.3
+   ],
+   "side_m": 650.0,
+   "size_px": 1024,
+   "getmap": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&STYLES=&CRS=EPSG%3A25830&BBOX=728896.07%2C4368601.30%2C729546.07%2C4369251.30&WIDTH=1024&HEIGHT=1024&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&FORMAT=image%2Fjpeg",
+   "flights": [
+    {
+     "at": "point",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "upper right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower left",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    },
+    {
+     "at": "lower right",
+     "month": "2024-05",
+     "pixel_m": "0.25"
+    }
+   ],
+   "flight_months": [
+    "2024-05"
+   ],
+   "pixel_m": [
+    "0.25"
+   ],
+   "attribution": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "file": "data/bonus/valencia/aerial/R10_aerial.jpg"
+  }
+ ]
+}
