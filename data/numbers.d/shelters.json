@@ -1,0 +1,1649 @@
+{
+ "area": "shelters",
+ "numbers": [
+  {
+   "id": "valencia.shelters.sites.count",
+   "value": 405,
+   "unit": "count",
+   "text": "Number of shelter sites, each an existing building on safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "greedy set cover of lived-in 100 m cells within a 500 m walk on safe streets, in three passes by footprint: at least 1,000 m2, at least 250 m2, any",
+    "output": "systems/shelters.geojson",
+    "path": "summary.sites.count",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "greedy set cover of lived-in 100 m cells within a 500 m walk on safe streets, in three passes by footprint: at least 1,000 m2, at least 250 m2, any",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.sites.footprint_1000m2_plus",
+   "value": 258,
+   "unit": "count",
+   "text": "Number of shelter sites with a footprint of at least 1,000 m2, chosen in the first pass.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "count of sites from pass 1",
+    "output": "systems/shelters.geojson",
+    "path": "summary.sites.footprint_1000m2_plus",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "count of sites from pass 1",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.sites.footprint_250_to_1000m2",
+   "value": 97,
+   "unit": "count",
+   "text": "Number of shelter sites with a footprint from 250 to 1,000 m2, added in the second pass.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "count of sites from pass 2",
+    "output": "systems/shelters.geojson",
+    "path": "summary.sites.footprint_250_to_1000m2",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "count of sites from pass 2",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.sites.footprint_below_250m2",
+   "value": 50,
+   "unit": "count",
+   "text": "Number of shelter sites with a footprint below 250 m2, added in the third pass.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "count of sites from pass 3",
+    "output": "systems/shelters.geojson",
+    "path": "summary.sites.footprint_below_250m2",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "count of sites from pass 3",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.sites.footprint_m2",
+   "value": 721817,
+   "unit": "m2",
+   "text": "Ground-floor footprint of all shelter buildings together.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4"
+    ],
+    "step": "sum of footprint_m2 over the shelter features, polygon areas from lon/lat with cos(latitude)",
+    "output": "systems/shelters.geojson",
+    "path": "summary.sites.footprint_m2",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4"
+   ],
+   "formula": "sum of footprint_m2 over the shelter features, polygon areas from lon/lat with cos(latitude)",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.residents.total",
+   "value": 860025,
+   "unit": "residents",
+   "text": "Residents after the move in the housing plan that the shelters serve.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9924905561477caa"
+    ],
+    "step": "sum of plan residents spread over 100 m cells",
+    "output": "systems/shelters.geojson",
+    "path": "summary.residents.total",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9924905561477caa"
+   ],
+   "formula": "sum of plan residents spread over 100 m cells",
+   "note": "check_city 9924905561477caa reports 860,025.26; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.capacity.m2_per_person",
+   "value": 4.5,
+   "unit": "m2",
+   "text": "Living space per person used for shelter capacity: the Sphere figure for urban settings with sanitation inside.",
+   "source": {
+    "kind": "external",
+    "url": "https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf",
+    "title": "The Sphere Handbook 2018, 4th edition",
+    "step": "Shelter and settlement standard 3, key indicators, p. 253: 4.5 to 5.5 m2 per person in cold climates or urban settings where internal cooking space and bathing and/or sanitation facilities are included"
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [],
+   "formula": "Shelter and settlement standard 3, key indicators, p. 253: 4.5 to 5.5 m2 per person in cold climates or urban settings where internal cooking space and bathing and/or sanitation facilities are included",
+   "note": ""
+  },
+  {
+   "id": "valencia.shelters.capacity.m2_per_person_min",
+   "value": 3.5,
+   "unit": "m2",
+   "text": "Minimum living space per person in the Sphere standard, excluding cooking, bathing and sanitation.",
+   "source": {
+    "kind": "external",
+    "url": "https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf",
+    "title": "The Sphere Handbook 2018, 4th edition",
+    "step": "Shelter and settlement standard 3, key indicators, p. 253: minimum 3.5 m2 of living space per person"
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [],
+   "formula": "Shelter and settlement standard 3, key indicators, p. 253: minimum 3.5 m2 of living space per person",
+   "note": ""
+  },
+  {
+   "id": "valencia.shelters.capacity.ground_floor",
+   "value": 160205,
+   "unit": "residents",
+   "text": "Shelter places on the ground floors of all sites at 4.5 m2 per person.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4"
+    ],
+    "step": "sum over sites of floor(footprint_m2 / 4.5)",
+    "output": "systems/shelters.geojson",
+    "path": "summary.capacity.ground_floor",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4"
+   ],
+   "formula": "sum over sites of floor(footprint_m2 / 4.5)",
+   "note": "walls and stairs are not deducted; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.capacity.share_of_residents",
+   "value": 18.63,
+   "unit": "%",
+   "text": "Ground-floor shelter places per resident after the move.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "9924905561477caa"
+    ],
+    "step": "160205 / 860025.00",
+    "output": "systems/shelters.geojson",
+    "path": "summary.capacity.share_of_residents",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "9924905561477caa"
+   ],
+   "formula": "160205 / 860025.00",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.capacity.ground_floor_3_5m2",
+   "value": 206035,
+   "unit": "residents",
+   "text": "Shelter places on the ground floors of all sites at the Sphere minimum of 3.5 m2 per person.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4"
+    ],
+    "step": "sum over sites of floor(footprint_m2 / 3.5)",
+    "output": "systems/shelters.geojson",
+    "path": "summary.capacity.ground_floor_3_5m2",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4"
+   ],
+   "formula": "sum over sites of floor(footprint_m2 / 3.5)",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.capacity.all_floors",
+   "value": 489994,
+   "unit": "residents",
+   "text": "Shelter places on all floors of all sites at 4.5 m2 per person, with Overture num_floors where given.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4"
+    ],
+    "step": "sum over sites of floor(footprint_m2 x num_floors / 4.5), num_floors 1 where missing",
+    "output": "systems/shelters.geojson",
+    "path": "summary.capacity.all_floors",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4"
+   ],
+   "formula": "sum over sites of floor(footprint_m2 x num_floors / 4.5), num_floors 1 where missing",
+   "note": "walls and stairs are not deducted; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.walk_500m.residents",
+   "value": 846023,
+   "unit": "residents",
+   "text": "Residents after the move with a shelter within 500 m on foot over streets on safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "cell centre to network + network path on safe edges + network to building centroid <= 500 m",
+    "output": "systems/shelters.geojson",
+    "path": "summary.walk_500m.residents",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "cell centre to network + network path on safe edges + network to building centroid <= 500 m",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.walk_500m.share",
+   "value": 98.37,
+   "unit": "%",
+   "text": "Share of residents after the move with a shelter within 500 m on foot over streets on safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "846023.2 / 860025.00",
+    "output": "systems/shelters.geojson",
+    "path": "summary.walk_500m.share",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "846023.2 / 860025.00",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.straight_500m.share",
+   "value": 99.44,
+   "unit": "%",
+   "text": "Share of residents after the move with a shelter within 500 m in a straight line.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "cell centre to building centroid <= 500 m: 855219.2 / 860025.00",
+    "output": "systems/shelters.geojson",
+    "path": "summary.straight_500m.share",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "cell centre to building centroid <= 500 m: 855219.2 / 860025.00",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.walk.longest_m",
+   "value": 1395,
+   "unit": "m",
+   "text": "Longest walk on safe streets from a lived-in 100 m cell to its nearest shelter.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "max over lived-in cells that reach a shelter of the network walk",
+    "output": "systems/shelters.geojson",
+    "path": "summary.walk.longest_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "max over lived-in cells that reach a shelter of the network walk",
+   "note": "cell 134-005 with 4 residents; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.straight.longest_m",
+   "value": 10073,
+   "unit": "m",
+   "text": "Longest straight-line distance from a lived-in 100 m cell to its nearest shelter.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "max over lived-in cells",
+    "output": "systems/shelters.geojson",
+    "path": "summary.straight.longest_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "max over lived-in cells",
+   "note": "cell 259-138 with 0.25 residents, a plan district spread over its cells; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.walk.mean_m",
+   "value": 285,
+   "unit": "m",
+   "text": "Mean walk on safe streets to the nearest shelter, weighted by residents.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "sum(walk x residents) / sum(residents) over lived-in cells that reach a shelter",
+    "output": "systems/shelters.geojson",
+    "path": "summary.walk.mean_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "sum(walk x residents) / sum(residents) over lived-in cells that reach a shelter",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.gap.residents",
+   "value": 14001,
+   "unit": "residents",
+   "text": "Residents whose nearest shelter is more than 500 m away on safe streets or not reachable on them.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "sum of residents over the 100 gap_cell features of systems/shelters.geojson",
+    "output": "systems/shelters.geojson",
+    "path": "summary.gap.residents",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "sum of residents over the 100 gap_cell features of systems/shelters.geojson",
+   "note": "57 of these cells have no route on safe streets to any shelter; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.gap.residents_no_safe_route",
+   "value": 8046,
+   "unit": "residents",
+   "text": "Residents with no route on safe streets to any shelter.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "sum over the 57 lived-in cells that no shelter reaches on the safe network",
+    "output": "systems/shelters.geojson",
+    "path": "summary.gap.residents_no_safe_route",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "sum over the 57 lived-in cells that no shelter reaches on the safe network",
+   "note": "they are part of gap.residents and left out of walk.longest_m; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.gap.residents_detour",
+   "value": 5254,
+   "unit": "residents",
+   "text": "Residents beyond 500 m on foot because of this cause: nearest shelter more than 500 m away on safe streets.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "sum of residents over the gap_cell features with this cause",
+    "output": "systems/shelters.geojson",
+    "path": "summary.gap.residents_detour",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "sum of residents over the gap_cell features with this cause",
+   "note": "each cause is rounded on its own, so the causes can differ from gap.residents by 1 or 2; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.gap.residents_no_safe_building",
+   "value": 3725,
+   "unit": "residents",
+   "text": "Residents beyond 500 m on foot because of this cause: no building on safe ground within 500 m.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "sum of residents over the gap_cell features with this cause",
+    "output": "systems/shelters.geojson",
+    "path": "summary.gap.residents_no_safe_building",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "sum of residents over the gap_cell features with this cause",
+   "note": "each cause is rounded on its own, so the causes can differ from gap.residents by 1 or 2; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.gap.residents_no_safe_street",
+   "value": 1959,
+   "unit": "residents",
+   "text": "Residents beyond 500 m on foot because of this cause: no street on safe ground within reach of the cell.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "sum of residents over the gap_cell features with this cause",
+    "output": "systems/shelters.geojson",
+    "path": "summary.gap.residents_no_safe_street",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "sum of residents over the gap_cell features with this cause",
+   "note": "each cause is rounded on its own, so the causes can differ from gap.residents by 1 or 2; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.gap.residents_street_island",
+   "value": 3063,
+   "unit": "residents",
+   "text": "Residents beyond 500 m on foot because of this cause: safe streets here do not lead to any building on safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "b0896891eb575025"
+    ],
+    "step": "sum of residents over the gap_cell features with this cause",
+    "output": "systems/shelters.geojson",
+    "path": "summary.gap.residents_street_island",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "b0896891eb575025"
+   ],
+   "formula": "sum of residents over the gap_cell features with this cause",
+   "note": "each cause is rounded on its own, so the causes can differ from gap.residents by 1 or 2; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_river.zone_cells",
+   "value": 3777,
+   "unit": "count",
+   "text": "Number of 100 m cells in the flood_river zone that hold a road node.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388"
+    ],
+    "step": "cells inside the boundary with flood_river:in_zone > 0 holding a node of the road graph",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_river.zone_cells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388"
+   ],
+   "formula": "cells inside the boundary with flood_river:in_zone > 0 holding a node of the road graph",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_river.share_within_500m",
+   "value": 45.04,
+   "unit": "%",
+   "text": "Share of the flood_river zone cells with roads from which safe ground is within 500 m along roads.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "1701 / 3777; per cell the node nearest its centre, multi-source shortest paths from the safe walking network over all roads",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_river.share_within_500m",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "1701 / 3777; per cell the node nearest its centre, multi-source shortest paths from the safe walking network over all roads",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_river.longest_m",
+   "value": 6795,
+   "unit": "m",
+   "text": "Longest way along roads from a flood_river zone cell to safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "max over zone cells of the way from the node nearest the cell centre",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_river.longest_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "max over zone cells of the way from the node nearest the cell centre",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_river.without_way_out",
+   "value": 391,
+   "unit": "count",
+   "text": "Number of flood_river zone cells whose roads do not connect to safe ground in the roads export.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "zone cells without any node that reaches the safe network",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_river.without_way_out",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "zone cells without any node that reaches the safe network",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_river.mean_m",
+   "value": 1153,
+   "unit": "m",
+   "text": "Mean way along roads from a flood_river zone cell to safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "mean over zone cells with a way out",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_river.mean_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "mean over zone cells with a way out",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_coast.zone_cells",
+   "value": 2275,
+   "unit": "count",
+   "text": "Number of 100 m cells in the flood_coast zone that hold a road node.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388"
+    ],
+    "step": "cells inside the boundary with flood_coast > 0 holding a node of the road graph",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_coast.zone_cells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388"
+   ],
+   "formula": "cells inside the boundary with flood_coast > 0 holding a node of the road graph",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_coast.share_within_500m",
+   "value": 22.59,
+   "unit": "%",
+   "text": "Share of the flood_coast zone cells with roads from which safe ground is within 500 m along roads.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "514 / 2275; per cell the node nearest its centre, multi-source shortest paths from the safe walking network over all roads",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_coast.share_within_500m",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "514 / 2275; per cell the node nearest its centre, multi-source shortest paths from the safe walking network over all roads",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_coast.longest_m",
+   "value": 6795,
+   "unit": "m",
+   "text": "Longest way along roads from a flood_coast zone cell to safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "max over zone cells of the way from the node nearest the cell centre",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_coast.longest_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "max over zone cells of the way from the node nearest the cell centre",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_coast.without_way_out",
+   "value": 398,
+   "unit": "count",
+   "text": "Number of flood_coast zone cells whose roads do not connect to safe ground in the roads export.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "zone cells without any node that reaches the safe network",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_coast.without_way_out",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "zone cells without any node that reaches the safe network",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_flood_coast.mean_m",
+   "value": 1901,
+   "unit": "m",
+   "text": "Mean way along roads from a flood_coast zone cell to safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "mean over zone cells with a way out",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_flood_coast.mean_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "mean over zone cells with a way out",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_liquefaction.zone_cells",
+   "value": 0,
+   "unit": "count",
+   "text": "Number of 100 m cells in the liquefaction zone that hold a road node.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388"
+    ],
+    "step": "cells inside the boundary with liquefaction:in_zone > 0 holding a node of the road graph",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_liquefaction.zone_cells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388"
+   ],
+   "formula": "cells inside the boundary with liquefaction:in_zone > 0 holding a node of the road graph",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_landslide.zone_cells",
+   "value": 0,
+   "unit": "count",
+   "text": "Number of 100 m cells in the landslide zone that hold a road node.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388"
+    ],
+    "step": "cells inside the boundary with landslide:in_zone > 0 holding a node of the road graph",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_landslide.zone_cells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388"
+   ],
+   "formula": "cells inside the boundary with landslide:in_zone > 0 holding a node of the road graph",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_wildfire.zone_cells",
+   "value": 2290,
+   "unit": "count",
+   "text": "Number of 100 m cells in the wildfire zone that hold a road node.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388"
+    ],
+    "step": "cells inside the boundary with wildfire:in_zone > 0 holding a node of the road graph",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_wildfire.zone_cells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388"
+   ],
+   "formula": "cells inside the boundary with wildfire:in_zone > 0 holding a node of the road graph",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_wildfire.share_within_500m",
+   "value": 13.23,
+   "unit": "%",
+   "text": "Share of the wildfire zone cells with roads from which safe ground is within 500 m along roads.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "303 / 2290; per cell the node nearest its centre, multi-source shortest paths from the safe walking network over all roads",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_wildfire.share_within_500m",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "303 / 2290; per cell the node nearest its centre, multi-source shortest paths from the safe walking network over all roads",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_wildfire.longest_m",
+   "value": 6795,
+   "unit": "m",
+   "text": "Longest way along roads from a wildfire zone cell to safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "max over zone cells of the way from the node nearest the cell centre",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_wildfire.longest_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "max over zone cells of the way from the node nearest the cell centre",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_wildfire.without_way_out",
+   "value": 64,
+   "unit": "count",
+   "text": "Number of wildfire zone cells whose roads do not connect to safe ground in the roads export.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "zone cells without any node that reaches the safe network",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_wildfire.without_way_out",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "zone cells without any node that reaches the safe network",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_wildfire.mean_m",
+   "value": 1801,
+   "unit": "m",
+   "text": "Mean way along roads from a wildfire zone cell to safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "mean over zone cells with a way out",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_wildfire.mean_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "mean over zone cells with a way out",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.exits.count",
+   "value": 6224,
+   "unit": "count",
+   "text": "Number of road nodes where the ways out of a zone reach safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "roots of the shortest-path forest",
+    "output": "systems/shelters.geojson",
+    "path": "summary.exits.count",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "roots of the shortest-path forest",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.exits.main_count",
+   "value": 461,
+   "unit": "count",
+   "text": "Number of exit points that at least 20 road nodes in a zone lead to; these are drawn in the GeoJSON.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "roots with at least 20 zone nodes",
+    "output": "systems/shelters.geojson",
+    "path": "summary.exits.main_count",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "roots with at least 20 zone nodes",
+   "note": "they take 56578 of 68997 zone nodes (82.0%); a node in two zones counts twice; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.out_network.parts_without_way_out_1km",
+   "value": 25,
+   "unit": "count",
+   "text": "Number of road network parts of at least 1 km that have no link to safe ground in the roads export.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "connected parts of the road graph not reached from the safe network, total road length >= 1,000 m",
+    "output": "systems/shelters.geojson",
+    "path": "summary.out_network.parts_without_way_out_1km",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "connected parts of the road graph not reached from the safe network, total road length >= 1,000 m",
+   "note": "25 of them reach the edge of the city boundary, so their way out probably runs through neighbouring municipalities, which the roads export does not cover; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.flood_river.partial_cells",
+   "value": 3405,
+   "unit": "count",
+   "text": "Number of 100 m cells inside the boundary that lie only partly in the flood_river zone.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "count of cells with 0 < flood_river:in_zone < 1",
+    "output": "systems/shelters.geojson",
+    "path": "summary.flood_river.partial_cells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388"
+   ],
+   "formula": "count of cells with 0 < flood_river:in_zone < 1",
+   "note": "of 7140 cells with flood_river:in_zone > 0; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.flood_coast.partial_cells",
+   "value": 1973,
+   "unit": "count",
+   "text": "Number of 100 m cells inside the boundary that lie only partly in the flood_coast zone.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "count of cells with 0 < flood_coast < 1",
+    "output": "systems/shelters.geojson",
+    "path": "summary.flood_coast.partial_cells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388"
+   ],
+   "formula": "count of cells with 0 < flood_coast < 1",
+   "note": "of 8524 cells with flood_coast > 0; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.buildings.safe_count",
+   "value": 31744,
+   "unit": "count",
+   "text": "Number of buildings whose surroundings within 30 m lie outside every counted zone.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "bounding box widened by 30 m, all touched 100 m and 50 m cells safe",
+    "output": "systems/shelters.geojson",
+    "path": "summary.buildings.safe_count",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "bounding box widened by 30 m, all touched 100 m and 50 m cells safe",
+   "note": "of 43969 buildings in the export; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shelters.walk_network.edges_kept",
+   "value": 123732,
+   "unit": "count",
+   "text": "Number of street edges on safe ground used for the walks to shelters.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72"
+    ],
+    "step": "edges of walkable classes whose sample points at most 25 m apart are all safe",
+    "output": "systems/shelters.geojson",
+    "path": "summary.walk_network.edges_kept",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "edges of walkable classes whose sample points at most 25 m apart are all safe",
+   "note": "58663 walkable edges cut; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  }
+ ]
+}

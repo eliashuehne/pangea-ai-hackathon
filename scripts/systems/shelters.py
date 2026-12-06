@@ -47,8 +47,9 @@ Rules:
   are drawn where at least 20 zone nodes arrive (a display threshold).
 
 Usage: python3 -I scripts/systems/shelters.py
-Outputs: systems/shelters.geojson, data/numbers/shelters.json and the
-"shelters" block of systems/shade_shelters.md
+Outputs: systems/shelters.geojson (with a "summary" member that the
+register paths read), data/numbers.d/shelters.json and the "shelters" block
+of systems/shade_shelters.md
 """
 from __future__ import annotations
 
@@ -64,8 +65,8 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(HERE))
 from grid_stats import COMPARED, num, read_grid  # noqa: E402
-from shade import (M_PER_DEG_LAT, M_PER_DEG_LON, plan_cells, plan_version,  # noqa: E402
-                   seg_len_m, write_md_block)
+from shade import (M_PER_DEG_LAT, M_PER_DEG_LON, PLAN_FILE, Register,  # noqa: E402
+                   plan_cells, plan_version, seg_len_m, write_md_block)
 
 RAW = ROOT / "data/raw"
 GRID_A = RAW / "6b9539797ece4388_export-grid-population-built-surface-flo.tif"
@@ -73,7 +74,7 @@ GRID_50 = RAW / "b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif"
 ROADS = RAW / "b0896891eb575025_export-features-roads.geojson"
 BUILDINGS = RAW / "1c93ea29099c3ea4_export-features-buildings.geojson"
 OUT_GEOJSON = ROOT / "systems/shelters.geojson"
-OUT_NUMBERS = ROOT / "data/numbers/shelters.json"
+OUT_NUMBERS = ROOT / "data/numbers.d/shelters.json"
 SCRIPT = "scripts/systems/shelters.py"
 CALL = {"grid_a": "6b9539797ece4388", "grid_50": "b208de52e1b9ee72",
         "roads": "b0896891eb575025", "buildings": "1c93ea29099c3ea4"}
@@ -89,6 +90,7 @@ M2_PER_PERSON = 4.5
 M2_PER_PERSON_MIN = 3.5
 SOURCE_SPACE = ("Sphere Handbook 2018 (4th ed.), Shelter and settlement standard 3: "
                 "Living space, key indicators, p. 253")
+URL_SPHERE = "https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf"
 
 
 def poly_area_centroid(geom):
@@ -575,14 +577,8 @@ def main() -> int:
                           "cause": cause,
                           "call_ids": [CALL["grid_a"], CALL["grid_50"], CALL["roads"], CALL["buildings"]],
                           "verified": False}})
-    OUT_GEOJSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_GEOJSON.write_text(json.dumps({
-        "type": "FeatureCollection", "name": "valencia_shelters", "plan_read": pv,
-        "script": SCRIPT,
-        "rules": {"reach_m": REACH_M, "margin_m": MARGIN_M, "tiers_footprint_m2": list(TIERS),
-                  "m2_per_person": M2_PER_PERSON, "source_space": SOURCE_SPACE,
-                  "walk_network": "roads without motorway and trunk, edges only through safe points (flood at 50 m, other zones at 100 m)"},
-        "features": feats}, ensure_ascii=False))
+    for f in feats:
+        f["properties"] = {"id": f["properties"]["id"], "system": "shelters", **f["properties"]}
 
     sites = [f["properties"] for f in feats if f["properties"]["kind"] == "shelter"]
     cap = sum(p["capacity_people"] for p in sites)
@@ -590,115 +586,148 @@ def main() -> int:
     gap_res = sum(f["properties"]["residents"] for f in feats if f["properties"]["kind"] == "gap_cell")
     cap_all = sum(p["capacity_people_all_floors"] for p in sites)
     tier_n = [sum(1 for c in chosen if c["tier"] == t) for t in (1, 2, 3)]
-    plan_note = f"plan read: {pv['file']} ({pv['name']}, sha256 {pv['sha256'][:12]})"
+    inputs = [str(x.relative_to(ROOT)) for x in (GRID_A, GRID_50, ROADS, BUILDINGS, PLAN_FILE)]
+    R = Register("shelters", SCRIPT, str(OUT_GEOJSON.relative_to(ROOT)), inputs,
+                 f"plan read: {pv['file']} ({pv['name']}, sha256 {pv['sha256'][:12]})")
     base = [CALL["buildings"], CALL["grid_a"], CALL["grid_50"], CALL["roads"]]
-    N = []
+    net = [CALL["roads"], CALL["grid_a"], CALL["grid_50"]]
+    plan_ids = [CALL["grid_a"], "9924905561477caa"]
 
-    def add(id_, value, unit, what, call_ids, formula, note=""):
-        N.append({"id": id_, "value": value, "unit": unit, "what": what, "call_ids": call_ids,
-                  "script": SCRIPT, "formula": formula,
-                  "note": (note + "; " if note else "") + plan_note})
-
-    add("shelters.sites", len(chosen), "sites", "shelter sites (one existing building each)", base,
-        "greedy set cover of lived-in 100 m cells within 500 m walk, passes by footprint >= 1000, >= 250, any m2")
-    add("shelters.sites_tier1_1000m2", tier_n[0], "sites", "sites with footprint >= 1,000 m2", base, "count")
-    add("shelters.sites_tier2_250m2", tier_n[1], "sites", "sites with footprint 250-1,000 m2 added in pass 2", base, "count")
-    add("shelters.sites_tier3_any", tier_n[2], "sites", "sites below 250 m2 added in pass 3", base, "count")
-    add("shelters.residents", round(pop_total), "people", "residents after the move (plan)", [],
-        "sum of plan residents spread over 100 m cells", "check_city 9924905561477caa reports 860,025")
-    add("shelters.capacity_people", cap, "people", "shelter places, ground floor only", [CALL["buildings"]],
-        f"sum over sites of floor(footprint m2 / {M2_PER_PERSON} m2)", SOURCE_SPACE + ", urban setting with sanitation inside")
-    add("shelters.capacity_share", round(cap / pop_total, 4), "share", "ground-floor places per resident",
-        [CALL["buildings"]], f"{cap} / {round(pop_total)}")
-    add("shelters.capacity_people_3_5m2", cap_min, "people", "shelter places, ground floor, at Sphere's 3.5 m2 minimum",
-        [CALL["buildings"]], f"sum over sites of floor(footprint m2 / {M2_PER_PERSON_MIN} m2)", SOURCE_SPACE)
-    add("shelters.capacity_people_all_floors", cap_all, "people", "shelter places counting every floor",
-        [CALL["buildings"]], f"sum over sites of floor(footprint x num_floors / {M2_PER_PERSON} m2), num_floors 1 where missing",
-        "Overture num_floors; walls and stairs not deducted")
-    add("shelters.footprint_m2", round(sum(p["footprint_m2"] for p in sites)), "m2", "ground-floor footprint of all sites",
-        [CALL["buildings"]], "sum of polygon areas, lon/lat to metres with cos(latitude)")
-    add("shelters.residents_within_500m_walk", round(within), "people",
-        "residents with a shelter within 500 m on foot over safe streets", base,
-        "cell centre to network + network path + network to building centroid <= 500 m")
-    add("shelters.share_within_500m_walk", round(within / pop_total, 4), "share",
-        "share of residents with a shelter within 500 m on foot", base, f"{round(within)} / {round(pop_total)}")
-    add("shelters.share_within_500m_straight", round(within_straight / pop_total, 4), "share",
-        "share of residents with a shelter within 500 m in a straight line", base,
-        "cell centre to building centroid <= 500 m")
-    add("shelters.longest_walk_m", round(longest), "m", "longest walk from a lived-in cell to its nearest shelter", base,
-        "max over lived-in cells of the network walk",
-        f"cell {longest_cell // width:03d}-{longest_cell % width:03d} with {res[longest_cell]:.0f} residents")
-    add("shelters.longest_straight_m", round(longest_straight), "m",
-        "longest straight-line distance from a lived-in cell to its nearest shelter", base, "max over lived-in cells",
-        f"cell {longest_straight_cell // width:03d}-{longest_straight_cell % width:03d} with "
-        f"{res[longest_straight_cell]:.2f} residents (plan district spread over its cells)")
-    add("shelters.mean_walk_m", round(mean_walk), "m", "mean walk to the nearest shelter, weighted by residents", base,
-        "sum(walk x residents) / sum(residents)")
-    add("shelters.residents_beyond_500m_walk", round(gap_res), "people",
-        "residents whose nearest shelter is more than 500 m away on foot (or not reachable on safe streets)", base,
-        f"sum of residents over the {len(gap_cells)} gap cells in systems/shelters.geojson",
-        f"{len(no_network)} of them have no route on safe streets to any shelter")
-    add("shelters.residents_no_safe_route", round(no_route_res), "people",
-        "residents with no route on safe streets to any shelter", base,
-        f"sum over {len(no_network)} lived-in cells not reached by the walk from any site",
-        "they are counted in residents_beyond_500m_walk and left out of longest_walk_m")
+    R.add("sites.count", len(chosen), "count",
+          "Number of shelter sites, each an existing building on safe ground.", base,
+          "greedy set cover of lived-in 100 m cells within a 500 m walk on safe streets, "
+          "in three passes by footprint: at least 1,000 m2, at least 250 m2, any")
+    R.add("sites.footprint_1000m2_plus", tier_n[0], "count",
+          "Number of shelter sites with a footprint of at least 1,000 m2, chosen in the first pass.", base, "count of sites from pass 1")
+    R.add("sites.footprint_250_to_1000m2", tier_n[1], "count",
+          "Number of shelter sites with a footprint from 250 to 1,000 m2, added in the second pass.", base, "count of sites from pass 2")
+    R.add("sites.footprint_below_250m2", tier_n[2], "count",
+          "Number of shelter sites with a footprint below 250 m2, added in the third pass.", base, "count of sites from pass 3")
+    R.add("sites.footprint_m2", sum(p["footprint_m2"] for p in sites), "m2",
+          "Ground-floor footprint of all shelter buildings together.", [CALL["buildings"]],
+          "sum of footprint_m2 over the shelter features, polygon areas from lon/lat with cos(latitude)")
+    R.add("residents.total", pop_total, "residents",
+          "Residents after the move in the housing plan that the shelters serve.", plan_ids,
+          "sum of plan residents spread over 100 m cells", "check_city 9924905561477caa reports 860,025.26")
+    R.external("capacity.m2_per_person", M2_PER_PERSON, "m2",
+               "Living space per person used for shelter capacity: the Sphere figure for urban settings with sanitation inside.",
+               URL_SPHERE, "The Sphere Handbook 2018, 4th edition",
+               "Shelter and settlement standard 3, key indicators, p. 253: 4.5 to 5.5 m2 per person in cold climates "
+               "or urban settings where internal cooking space and bathing and/or sanitation facilities are included")
+    R.external("capacity.m2_per_person_min", M2_PER_PERSON_MIN, "m2",
+               "Minimum living space per person in the Sphere standard, excluding cooking, bathing and sanitation.",
+               URL_SPHERE, "The Sphere Handbook 2018, 4th edition",
+               "Shelter and settlement standard 3, key indicators, p. 253: minimum 3.5 m2 of living space per person")
+    R.add("capacity.ground_floor", cap, "residents",
+          "Shelter places on the ground floors of all sites at 4.5 m2 per person.", [CALL["buildings"]],
+          f"sum over sites of floor(footprint_m2 / {M2_PER_PERSON})", "walls and stairs are not deducted")
+    R.add("capacity.share_of_residents", cap / pop_total, "%",
+          "Ground-floor shelter places per resident after the move.", [CALL["buildings"]] + plan_ids,
+          f"{cap} / {pop_total:.2f}", scale=100, nd=2)
+    R.add("capacity.ground_floor_3_5m2", cap_min, "residents",
+          "Shelter places on the ground floors of all sites at the Sphere minimum of 3.5 m2 per person.",
+          [CALL["buildings"]], f"sum over sites of floor(footprint_m2 / {M2_PER_PERSON_MIN})")
+    R.add("capacity.all_floors", cap_all, "residents",
+          "Shelter places on all floors of all sites at 4.5 m2 per person, with Overture num_floors where given.",
+          [CALL["buildings"]], f"sum over sites of floor(footprint_m2 x num_floors / {M2_PER_PERSON}), num_floors 1 where missing",
+          "walls and stairs are not deducted")
+    R.add("walk_500m.residents", within, "residents",
+          "Residents after the move with a shelter within 500 m on foot over streets on safe ground.", base,
+          "cell centre to network + network path on safe edges + network to building centroid <= 500 m")
+    R.add("walk_500m.share", within / pop_total, "%",
+          "Share of residents after the move with a shelter within 500 m on foot over streets on safe ground.", base,
+          f"{within:.1f} / {pop_total:.2f}", scale=100, nd=2)
+    R.add("straight_500m.share", within_straight / pop_total, "%",
+          "Share of residents after the move with a shelter within 500 m in a straight line.", base,
+          f"cell centre to building centroid <= 500 m: {within_straight:.1f} / {pop_total:.2f}", scale=100, nd=2)
+    R.add("walk.longest_m", longest, "m",
+          "Longest walk on safe streets from a lived-in 100 m cell to its nearest shelter.", base,
+          "max over lived-in cells that reach a shelter of the network walk",
+          f"cell {longest_cell // width:03d}-{longest_cell % width:03d} with {res[longest_cell]:.0f} residents")
+    R.add("straight.longest_m", longest_straight, "m",
+          "Longest straight-line distance from a lived-in 100 m cell to its nearest shelter.", base,
+          "max over lived-in cells",
+          f"cell {longest_straight_cell // width:03d}-{longest_straight_cell % width:03d} with "
+          f"{res[longest_straight_cell]:.2f} residents, a plan district spread over its cells")
+    R.add("walk.mean_m", mean_walk, "m",
+          "Mean walk on safe streets to the nearest shelter, weighted by residents.", base,
+          "sum(walk x residents) / sum(residents) over lived-in cells that reach a shelter")
+    R.add("gap.residents", gap_res, "residents",
+          "Residents whose nearest shelter is more than 500 m away on safe streets or not reachable on them.", base,
+          f"sum of residents over the {len(gap_cells)} gap_cell features of systems/shelters.geojson",
+          f"{len(no_network)} of these cells have no route on safe streets to any shelter")
+    R.add("gap.residents_no_safe_route", no_route_res, "residents",
+          "Residents with no route on safe streets to any shelter.", base,
+          f"sum over the {len(no_network)} lived-in cells that no shelter reaches on the safe network",
+          "they are part of gap.residents and left out of walk.longest_m")
     for cause, v in sorted(causes.items()):
         key = {"no street on safe ground within reach of the cell": "no_safe_street",
                "no building on safe ground within 500 m": "no_safe_building",
                "nearest shelter more than 500 m away on safe streets": "detour",
                "safe streets here do not lead to any building on safe ground": "street_island"}[cause]
-        add(f"shelters.gap_residents_{key}", round(v), "people",
-            f"residents beyond 500 m on foot because: {cause}", base,
-            "sum of residents over gap cells with this cause in systems/shelters.geojson",
-            "each cause is rounded on its own, so the causes can differ from the total by 1 or 2")
+        R.add(f"gap.residents_{key}", v, "residents",
+              f"Residents beyond 500 m on foot because of this cause: {cause}.", base,
+              "sum of residents over the gap_cell features with this cause",
+              "each cause is rounded on its own, so the causes can differ from gap.residents by 1 or 2")
     for zname, r in routes.items():
-        z = f"shelters.out_{zname}"
-        add(f"{z}_cells", r["cells"], "cells", f"100 m cells in the {zname} zone with a road node",
-            [CALL["roads"], CALL["grid_a"]], f"cells with {zone_bands[zname]} > 0 holding a network node")
-        if not r["cells"]:
+        z = f"out_{zname}"
+        R.add(f"{z}.zone_cells", r["cells"], "count",
+              f"Number of 100 m cells in the {zname} zone that hold a road node.",
+              [CALL["roads"], CALL["grid_a"]], f"cells inside the boundary with {zone_bands[zname]} > 0 holding a node of the road graph")
+        if not r["cells"] or r["max_m"] is None:
             continue
-        add(f"{z}_share_within_500m", round(r["cells_out_within_500m"] / r["cells"], 4), "share",
-            f"share of those {zname} cells from which safe ground is within 500 m along roads",
-            [CALL["roads"], CALL["grid_a"], CALL["grid_50"]],
-            f"{r['cells_out_within_500m']} / {r['cells']}; per cell the node nearest its centre, multi-source Dijkstra from the safe network")
-        add(f"{z}_longest_m", round(r["max_m"]) if r["max_m"] is not None else None, "m",
-            f"longest way along roads from a {zname} zone cell to safe ground",
-            [CALL["roads"], CALL["grid_a"], CALL["grid_50"]],
-            "max over zone cells of the walk from the node nearest the cell centre",
-            f"{r['cells_without_way_out']} cells have no street link to safe ground at all")
-        add(f"{z}_without_way_out", r["cells_without_way_out"], "cells",
-            f"{zname} zone cells whose streets do not connect to safe ground",
-            [CALL["roads"], CALL["grid_a"], CALL["grid_50"]], "zone cells without any node reaching the safe network")
-        add(f"{z}_mean_m", round(r["mean_m"]) if r["mean_m"] is not None else None, "m",
-            f"mean way along roads from a {zname} zone cell to safe ground",
-            [CALL["roads"], CALL["grid_a"], CALL["grid_50"]], "mean over zone cells with a way out")
+        R.add(f"{z}.share_within_500m", r["cells_out_within_500m"] / r["cells"], "%",
+              f"Share of the {zname} zone cells with roads from which safe ground is within 500 m along roads.", net,
+              f"{r['cells_out_within_500m']} / {r['cells']}; per cell the node nearest its centre, "
+              "multi-source shortest paths from the safe walking network over all roads", scale=100, nd=2)
+        R.add(f"{z}.longest_m", r["max_m"], "m",
+              f"Longest way along roads from a {zname} zone cell to safe ground.", net,
+              "max over zone cells of the way from the node nearest the cell centre")
+        R.add(f"{z}.without_way_out", r["cells_without_way_out"], "count",
+              f"Number of {zname} zone cells whose roads do not connect to safe ground in the roads export.", net,
+              "zone cells without any node that reaches the safe network")
+        R.add(f"{z}.mean_m", r["mean_m"], "m",
+              f"Mean way along roads from a {zname} zone cell to safe ground.", net,
+              "mean over zone cells with a way out")
     zone_nodes = sum(sum(zs.values()) for zs in exits.values())
     main_nodes = sum(sum(zs.values()) for _, zs in main_exits)
-    add("shelters.exit_points", len(exits), "points", "nodes where routes out of a zone reach safe ground",
-        [CALL["roads"], CALL["grid_a"], CALL["grid_50"]], "roots of the shortest-path forest")
-    add("shelters.main_exit_points", len(main_exits), "points",
-        f"exit points reached from at least {EXIT_MIN_NODES} street nodes in a zone (shown in the GeoJSON)",
-        [CALL["roads"], CALL["grid_a"], CALL["grid_50"]], f"roots with >= {EXIT_MIN_NODES} zone nodes",
-        f"they take {main_nodes} of {zone_nodes} zone nodes ({main_nodes / zone_nodes:.1%}); a node in two zones counts twice")
-    add("shelters.no_way_out_parts_1km", len(long_parts), "network parts",
-        "road network parts of at least 1 km with no link to safe ground", [CALL["roads"], CALL["grid_a"], CALL["grid_50"]],
-        "connected parts of the full road graph not reached from the safe network, total road length >= 1,000 m",
-        f"{sum(long_parts)} of them reach the edge of the city boundary, so their way out probably runs "
-        "through neighbouring municipalities, which the roads export does not cover")
-    for b, (n_any, n_part) in partial.items():
-        key = b.split(":")[0]
-        add(f"shelters.partial_{key}_cells", n_part, "cells",
-            f"100 m cells inside the boundary only partly in the {key} zone (share between 0 and 1)",
-            [CALL["grid_a"]], f"count of cells with 0 < {b} < 1", f"of {n_any} cells with {b} > 0")
-    add("shelters.safe_buildings", n_safe_buildings, "buildings", "buildings on safe ground (30 m margin)",
-        [CALL["buildings"], CALL["grid_a"], CALL["grid_50"]], f"of {n_buildings} buildings")
-    add("shelters.walk_edges_kept", edges_kept, "edges", "street edges on safe ground used for walking",
-        [CALL["roads"], CALL["grid_a"]], f"{edges_cut} edges cut (zone, outside boundary, motorway/trunk excluded before)")
-    OUT_NUMBERS.parent.mkdir(parents=True, exist_ok=True)
-    OUT_NUMBERS.write_text(json.dumps(N, indent=1, ensure_ascii=False) + "\n")
-    write_md_block("shelters", N, pv)
+    R.add("exits.count", len(exits), "count",
+          "Number of road nodes where the ways out of a zone reach safe ground.", net, "roots of the shortest-path forest")
+    R.add("exits.main_count", len(main_exits), "count",
+          f"Number of exit points that at least {EXIT_MIN_NODES} road nodes in a zone lead to; these are drawn in the GeoJSON.",
+          net, f"roots with at least {EXIT_MIN_NODES} zone nodes",
+          f"they take {main_nodes} of {zone_nodes} zone nodes ({main_nodes / zone_nodes:.1%}); a node in two zones counts twice")
+    R.add("out_network.parts_without_way_out_1km", len(long_parts), "count",
+          "Number of road network parts of at least 1 km that have no link to safe ground in the roads export.", net,
+          "connected parts of the road graph not reached from the safe network, total road length >= 1,000 m",
+          f"{sum(long_parts)} of them reach the edge of the city boundary, so their way out probably runs "
+          "through neighbouring municipalities, which the roads export does not cover")
+    for b_, (n_any, n_part) in partial.items():
+        key = b_.split(":")[0]
+        R.add(f"{key}.partial_cells", n_part, "count",
+              f"Number of 100 m cells inside the boundary that lie only partly in the {key} zone.",
+              [CALL["grid_a"]], f"count of cells with 0 < {b_} < 1", f"of {n_any} cells with {b_} > 0")
+    R.add("buildings.safe_count", n_safe_buildings, "count",
+          "Number of buildings whose surroundings within 30 m lie outside every counted zone.",
+          [CALL["buildings"], CALL["grid_a"], CALL["grid_50"]], "bounding box widened by 30 m, all touched 100 m and 50 m cells safe",
+          f"of {n_buildings} buildings in the export")
+    R.add("walk_network.edges_kept", edges_kept, "count",
+          "Number of street edges on safe ground used for the walks to shelters.", [CALL["roads"], CALL["grid_a"], CALL["grid_50"]],
+          "edges of walkable classes whose sample points at most 25 m apart are all safe",
+          f"{edges_cut} walkable edges cut")
 
-    summary = {n["id"]: n["value"] for n in N}
+    OUT_GEOJSON.parent.mkdir(parents=True, exist_ok=True)
+    OUT_GEOJSON.write_text(json.dumps({
+        "type": "FeatureCollection", "name": "valencia_shelters", "plan_read": pv,
+        "script": SCRIPT, "summary": R.summary,
+        "rules": {"reach_m": REACH_M, "margin_m": MARGIN_M, "tiers_footprint_m2": list(TIERS),
+                  "m2_per_person": M2_PER_PERSON, "source_space": SOURCE_SPACE,
+                  "walk_network": "roads without motorway and trunk, edges only through safe points (flood at 50 m, other zones at 100 m)"},
+        "features": feats}, ensure_ascii=False))
+    R.write(OUT_NUMBERS)
+    write_md_block("shelters", R, pv)
+
+    summary = {n["id"]: n["value"] for n in R.entries}
     summary["plan_read"] = {k: pv[k] for k in ("file", "name", "plan", "districts", "residents")}
     summary["plan_read"]["sha256"] = pv["sha256"][:12]
     summary["candidates"] = len(cands)

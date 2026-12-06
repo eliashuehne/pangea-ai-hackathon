@@ -45,8 +45,9 @@ height), e54371a0c1e50938 (building height), b0896891eb575025 (roads),
 move; the plan version read is printed and written to the outputs).
 
 Usage: python3 -I scripts/systems/shade.py
-Outputs: systems/shade.geojson, data/numbers/shade.json and the "shade"
-block of systems/shade_shelters.md
+Outputs: systems/shade.geojson (with a "summary" member that the register
+paths read), data/numbers.d/shade.json and the "shade" block of
+systems/shade_shelters.md
 """
 from __future__ import annotations
 
@@ -55,6 +56,7 @@ import json
 import math
 import sys
 from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -69,8 +71,11 @@ ROADS = RAW / "b0896891eb575025_export-features-roads.geojson"
 WATERWAYS = RAW / "9800863458d2fb85_export-features-waterways.geojson"
 PLAN_FILE = ROOT / "plan/districts.geojson"
 OUT_GEOJSON = ROOT / "systems/shade.geojson"
-OUT_NUMBERS = ROOT / "data/numbers/shade.json"
+OUT_NUMBERS = ROOT / "data/numbers.d/shade.json"
 SCRIPT = "scripts/systems/shade.py"
+DATA_VERSION = "2026-12-02b"
+URL_TREES = ("https://www.oaklandca.gov/files/assets/city/v/1/transportation/documents/"
+             "engineering-public-infrastructure-amp-permits/standard-specifications-and-plan-for-street-trees.pdf")
 
 CALL = {"grid_a": "6b9539797ece4388", "grid_b": "28b471bd4bc88dc6",
         "height": "e54371a0c1e50938", "roads": "b0896891eb575025",
@@ -170,18 +175,64 @@ def plan_cells(meta: dict, path: Path = PLAN_FILE) -> dict:
 MD_FILE = ROOT / "systems/shade_shelters.md"
 
 
-def write_md_block(tag: str, numbers: list, pv: dict) -> None:
+def round_half_up(x, nd: int):
+    """Same rounding as scripts/register.py, so its check finds the same value."""
+    d = Decimal(repr(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP)
+    return int(d) if nd <= 0 else float(d)
+
+
+class Register:
+    """Entries for data/numbers.d/<area>.json in the format of scripts/register.py.
+
+    A script entry keeps its raw value in `summary` (written into the output
+    GeoJSON); its source path points there, so `register.py build` re-reads
+    the value. call_id and verified are left to register.py.
+    """
+
+    def __init__(self, area: str, script: str, output: str, inputs: list, note: str):
+        self.area, self.script, self.output, self.inputs, self.note = area, script, output, inputs, note
+        self.summary, self.entries = {}, []
+
+    def _id(self, key: str) -> str:
+        return f"valencia.{self.area}.{key}"
+
+    def add(self, key, raw, unit, text, call_ids, step, note="", scale=1, nd=0):
+        subject, measure = key.split(".")
+        self.summary.setdefault(subject, {})[measure] = raw
+        src = {"kind": "script", "script": self.script, "command": f"python3 -I {self.script}",
+               "inputs": self.inputs, "call_ids": call_ids, "step": step, "output": self.output,
+               "path": f"summary.{key}", "round": nd}
+        if scale != 1:
+            src["scale"] = scale
+        self.entries.append({
+            "id": self._id(key), "value": round_half_up(raw * scale, nd), "unit": unit, "text": text,
+            "source": src, "data_version": DATA_VERSION, "call_ids": call_ids, "formula": step,
+            "note": (note + "; " if note else "") + self.note})
+
+    def external(self, key, value, unit, text, url, title, step, note=""):
+        self.entries.append({
+            "id": self._id(key), "value": value, "unit": unit, "text": text,
+            "source": {"kind": "external", "url": url, "title": title, "step": step},
+            "data_version": DATA_VERSION, "call_ids": [], "formula": step, "note": note})
+
+    def write(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"area": self.area, "numbers": self.entries},
+                                   indent=1, ensure_ascii=False) + "\n")
+
+
+def write_md_block(tag: str, reg: "Register", pv: dict) -> None:
     """Replace the block between <!-- {tag}:start --> and <!-- {tag}:end -->
     in systems/shade_shelters.md with a table of the register entries."""
     lines = [f"<!-- {tag}:start -->",
-             f"Written by `{numbers[0]['script']}` from `data/numbers/{tag}.json`. "
+             f"Written by `{reg.script}` into `data/numbers.d/{reg.area}.json`. "
              f"Plan read: `{pv['file']}` ({pv['name']}, {pv['districts']} districts, "
              f"{pv['residents']} residents, sha256 `{pv['sha256'][:12]}`).", "",
              "| id | value | unit | what |", "|---|---|---|---|"]
-    for n in numbers:
+    for n in reg.entries:
         v = n["value"]
-        v = "n/a" if v is None else f"{v:,}"  # the register value as stored, with thousands commas
-        lines.append(f"| `{n['id']}` | {v} | {n['unit']} | {n['what']} |")
+        v = "n/a" if v is None else f"{v:,}"
+        lines.append(f"| `{n['id']}` | {v} | {n['unit']} | {n['text']} |")
     lines.append(f"<!-- {tag}:end -->")
     block = "\n".join(lines)
     text = MD_FILE.read_text() if MD_FILE.exists() else ""
@@ -415,16 +466,8 @@ def main() -> int:
                           "open_or_piped": "unknown",
                           "call_ids": [CALL["waterways"]] + cid_cells, "verified": False}})
 
-    OUT_GEOJSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_GEOJSON.write_text(json.dumps({
-        "type": "FeatureCollection", "name": "valencia_shade",
-        "plan_read": pv, "script": SCRIPT,
-        "rules": {"heat_proxy": "built_surface/10000 x building_height_100m x (1 - tree share) x (1 - NDVI clipped 0..1); an assumption",
-                  "selection": f"top {SELECT_SHARE:.0%} of lived-in cells by heat_proxy x residents after the move",
-                  "tree_rows": f"roads of class {', '.join(ROW_CLASSES)} clipped to hot cells, one row per way",
-                  "spacing_m": round(SPACING_M, 3), "crown_diameter_m": round(CROWN_M, 3),
-                  "source_trees": SOURCE_TREES},
-        "features": feats}, ensure_ascii=False))
+    for f in feats:
+        f["properties"] = {"id": f["properties"]["id"], "system": "shade", **f["properties"]}
 
     pop_after = sum(res.values())
     # totals over the hot cells are taken from the rounded feature values, so
@@ -437,75 +480,104 @@ def main() -> int:
     hot_before = hot_tree_m2 / hot_area
     hot_after = (hot_tree_m2 + canopy_total) / hot_area
     city_after = (city_tree_m2 + canopy_total) / city_area
-    total_len = sum(r["length"] for r in rows)
-    total_trees = sum(r["trees"] for r in rows)
-    cells_with_rows = sum(1 for c in hot if row_len_cell.get(c, 0) > 0)
-    plan_note = f"plan read: {pv['file']} ({pv['name']}, sha256 {pv['sha256'][:12]})"
+    rp = [f["properties"] for f in feats if f["properties"]["kind"] == "tree_row"]
+    total_len = sum(p["length_m"] for p in rp)
+    total_trees = sum(p["trees"] for p in rp)
+    cells_with_rows = sum(1 for p in hp if p["tree_row_m"] > 0)
+
+    inputs = [str(x.relative_to(ROOT)) for x in (GRID_A, GRID_B, GRID_H, ROADS, WATERWAYS, PLAN_FILE)]
+    R = Register("shade", SCRIPT, str(OUT_GEOJSON.relative_to(ROOT)), inputs,
+                 f"plan read: {pv['file']} ({pv['name']}, sha256 {pv['sha256'][:12]})")
     base = [CALL["grid_a"], CALL["grid_b"], CALL["height"]]
-    N = []
+    rows_ids = [CALL["roads"]] + base
+    R.add("lived_cells.count", len(lived), "count",
+          "Number of 100 m cells in which residents live after the move, from the housing plan.",
+          base, "count of 100 m cells with plan residents above 0; each district is spread evenly over its area")
+    R.add("hot_cells.count", len(hot), "count",
+          "Number of hot cells: the tenth of lived-in 100 m cells with the highest heat proxy times residents.",
+          base, f"top {SELECT_SHARE:.0%} of lived-in cells by score = heat_proxy x residents, "
+          "heat_proxy = built_surface / 10000 x building_height_100m x (1 - tree cover share) x (1 - NDVI clipped to 0..1)",
+          "the heat proxy is an assumption, because hot_days exists only in cells of about 27.8 km; the share of one tenth is a choice")
+    R.add("hot_cells.residents", hot_res, "residents",
+          "Residents after the move who live in the hot cells.", base,
+          "sum of residents over the hot_cell features of systems/shade.geojson")
+    R.add("hot_cells.residents_share", hot_res / pop_after, "%",
+          "Share of all residents after the move who live in the hot cells.", base,
+          f"hot-cell residents / all plan residents = {hot_res:.1f} / {pop_after:.1f}", scale=100, nd=2)
+    R.add("tree_rows.count", len(rows), "count",
+          "Number of new tree rows along primary, secondary and tertiary roads through the hot cells.", rows_ids,
+          f"road ways of class {', '.join(ROW_CLASSES)} from the roads export, clipped exactly to the hot cells; "
+          "each continuous piece of at least one tree spacing is one row on one side of that way",
+          "the roads export holds no width, so the road class stands in for a street wide enough for trees")
+    R.add("tree_rows.length_km", total_len / 1000, "km",
+          "Total length of the new tree rows through the hot cells.", rows_ids,
+          "sum of length_m over the tree_row features, metres from lon/lat with cos(latitude)", nd=2)
+    R.add("trees.count", total_trees, "count",
+          "Number of trees planted in the new rows at a spacing of 7.62 m.", rows_ids,
+          f"sum over rows of floor(length / {SPACING_M:.4f} m)",
+          "existing street trees are not in the data, so this is an upper bound for new planting")
+    R.external("trees.spacing_m", round(SPACING_M, 2), "m",
+               "Planting distance between street trees of medium size, 25 ft, from the City of Oakland standard.",
+               URL_TREES, "City of Oakland, Standard Specifications for Street Tree Planting",
+               "p. 1, section Spacing: medium trees, 20 to 25 ft spacing; 25 ft x 0.3048 m per ft = 7.62 m")
+    R.external("trees.crown_diameter_m", round(CROWN_M, 2), "m",
+               "Crown diameter of a mature medium street tree, 30 ft, from the City of Oakland standard.",
+               URL_TREES, "City of Oakland, Standard Specifications for Street Tree Planting",
+               "p. 1, section Spacing: medium trees, 30 to 40 ft canopy diameter; 30 ft x 0.3048 m per ft = 9.144 m",
+               "the script uses 9.144 m")
+    R.add("hot_cells.with_tree_rows", cells_with_rows, "count",
+          "Number of hot cells that at least one new tree row crosses.", rows_ids,
+          "count of hot_cell features with tree_row_m above 0")
+    R.add("canopy.added_m2", canopy_total, "m2",
+          "Tree canopy that the new rows add at maturity, as seen from above.", rows_ids,
+          f"per hot cell min(row metres x {CROWN_M:.3f} m, (1 - tree cover share) x cell area), summed over hot cells",
+          "a row forms a closed canopy band because the spacing is smaller than the crown")
+    R.add("hot_cells.tree_share_before", hot_before, "%",
+          "Tree cover share of the hot cells today, from WorldCover 2021.", base,
+          f"sum of tree_m2_before / sum of area_m2 over the hot cells = {hot_tree_m2:.1f} / {hot_area:.1f}",
+          scale=100, nd=2)
+    R.add("hot_cells.tree_share_after", hot_after, "%",
+          "Tree cover share of the hot cells with the new rows at maturity.", rows_ids,
+          f"({hot_tree_m2:.1f} m2 + {canopy_total:.1f} m2) / {hot_area:.1f} m2", scale=100, nd=2)
+    R.add("city.tree_share_before", city_before, "%",
+          "Tree cover share of all 100 m cells inside the city boundary today, from WorldCover 2021.", base,
+          f"area-weighted mean of the tree cover share over all cells inside the boundary = {city_tree_m2:.1f} / {city_area:.1f}",
+          scale=100, nd=2)
+    R.add("city.tree_share_after", city_after, "%",
+          "Tree cover share of all cells inside the city boundary with the new rows at maturity.", rows_ids,
+          f"({city_tree_m2:.1f} m2 + {canopy_total:.1f} m2) / {city_area:.1f} m2", scale=100, nd=2)
+    R.add("water.waterway_pieces_in_hot_cells", water_in_hot, "count",
+          "Number of pieces of canal or river from the waterways export that run through a hot cell.",
+          [CALL["waterways"]] + base, "non-intermittent waterways clipped to the hot cells")
+    R.add("water.points", len(water), "count",
+          "Number of candidate water points where a canal or river runs through a lived-in cell with a heat proxy at or above the median.",
+          [CALL["waterways"]] + base, "non-intermittent waterways clipped to those cells, one point per waterway and cell",
+          "the data do not say whether a canal is open or piped")
+    R.add("water.residents", sum(res[c] for c in {w["cell"] for w in water}), "residents",
+          "Residents after the move in the cells that hold a candidate water point.",
+          [CALL["waterways"]] + base, "sum of plan residents over the water-point cells, each cell once")
+    R.add("hot_cells.score_cut", score_cut, "m3/m2 x residents",
+          "Lowest score (heat proxy times residents) among the hot cells.", base,
+          "score of the last selected cell", nd=2)
 
-    def add(id_, value, unit, what, call_ids, formula, note=""):
-        N.append({"id": id_, "value": value, "unit": unit, "what": what,
-                  "call_ids": call_ids, "script": SCRIPT, "formula": formula,
-                  "note": (note + "; " if note else "") + plan_note})
+    OUT_GEOJSON.parent.mkdir(parents=True, exist_ok=True)
+    OUT_GEOJSON.write_text(json.dumps({
+        "type": "FeatureCollection", "name": "valencia_shade",
+        "plan_read": pv, "script": SCRIPT, "summary": R.summary,
+        "rules": {"heat_proxy": "built_surface/10000 x building_height_100m x (1 - tree share) x (1 - NDVI clipped 0..1); an assumption",
+                  "selection": f"top {SELECT_SHARE:.0%} of lived-in cells by heat_proxy x residents after the move",
+                  "tree_rows": f"roads of class {', '.join(ROW_CLASSES)} clipped to hot cells, one row per way",
+                  "spacing_m": round(SPACING_M, 3), "crown_diameter_m": round(CROWN_M, 3),
+                  "source_trees": SOURCE_TREES},
+        "features": feats}, ensure_ascii=False))
+    R.write(OUT_NUMBERS)
+    write_md_block("shade", R, pv)
 
-    add("shade.lived_cells", len(lived), "cells", "100 m cells with residents after the move",
-        base, "count of cells with plan residents > 0 (districts spread evenly over their area)")
-    add("shade.hot_cells", len(hot), "cells", "hot cells selected for shade",
-        base, f"top {SELECT_SHARE:.0%} of lived-in cells by heat_proxy x residents",
-        "the heat proxy is an assumption: built volume x (1 - tree share) x (1 - NDVI); hot_days exists only in ~27.8 km cells")
-    add("shade.hot_cells_residents", round(hot_res), "people", "residents after the move living in the hot cells",
-        base, "sum of plan residents over hot cells")
-    add("shade.hot_cells_residents_share", round(hot_res / pop_after, 4), "share",
-        "share of all residents living in the hot cells", base,
-        f"{round(hot_res)} / {round(pop_after)}")
-    add("shade.tree_rows", len(rows), "rows", "tree rows (one per road way and continuous piece)",
-        [CALL["roads"]] + base, f"road classes {', '.join(ROW_CLASSES)} clipped to hot cells; pieces shorter than one spacing dropped")
-    add("shade.tree_rows_length_km", round(total_len / 1000, 2), "km", "length of all tree rows",
-        [CALL["roads"]] + base, "sum of clipped row lengths, metres from lon/lat with cos(latitude)")
-    add("shade.trees", total_trees, "trees", "trees planted in the rows",
-        [CALL["roads"]] + base, f"sum over rows of floor(length / {SPACING_M:.2f} m)",
-        f"spacing 25 ft = 7.62 m, {SOURCE_TREES}; existing street trees are not in the data, so this is an upper bound for new planting")
-    add("shade.spacing_m", round(SPACING_M, 2), "m", "planting distance between trees", [],
-        "25 ft x 0.3048 m/ft", SOURCE_TREES)
-    add("shade.crown_diameter_m", round(CROWN_M, 2), "m", "crown diameter of a mature medium tree", [],
-        "30 ft x 0.3048 m/ft", SOURCE_TREES)
-    add("shade.hot_cells_with_rows", cells_with_rows, "cells", "hot cells crossed by at least one tree row",
-        [CALL["roads"]] + base, "count")
-    add("shade.canopy_added_m2", round(canopy_total), "m2", "tree canopy added by the rows at maturity",
-        [CALL["roads"]] + base, f"per hot cell min(row metres x {CROWN_M:.3f} m, (1 - tree share) x cell area), summed",
-        f"{canopy_total:.1f} m2 before rounding; rows can add less canopy than length x crown "
-        "when a cell would pass a tree share of 1")
-    add("shade.tree_share_hot_before", round(hot_before, 4), "share", "tree cover share in the hot cells today",
-        base, f"sum of tree_m2_before / sum of area_m2 over hot cells = {round(hot_tree_m2)} / {round(hot_area)}")
-    add("shade.tree_share_hot_after", round(hot_after, 4), "share", "tree cover share in the hot cells with the rows",
-        [CALL["roads"]] + base, f"({round(hot_tree_m2)} m2 + {round(canopy_total)} m2) / {round(hot_area)} m2")
-    add("shade.tree_share_city_before", round(city_before, 4), "share", "tree cover share of the whole city today",
-        base, "area-weighted mean of WorldCover tree cover share over all cells inside the boundary")
-    add("shade.tree_share_city_after", round(city_after, 4), "share", "tree cover share of the whole city with the rows",
-        [CALL["roads"]] + base, f"({round(city_tree_m2)} m2 + {round(canopy_total)} m2) / {round(city_area)} m2")
-    add("shade.waterway_pieces_in_hot_cells", water_in_hot, "pieces",
-        "pieces of canal or river running through a hot cell", [CALL["waterways"]] + base,
-        "non-intermittent waterways clipped to hot cells")
-    add("shade.water_points", len(water), "points",
-        "candidate water points where a canal or river runs through a lived-in cell with heat proxy at or above the median",
-        [CALL["waterways"]] + base, "non-intermittent waterways clipped to those cells, one point per waterway and cell",
-        "the data do not say whether the canal is open or piped at that point")
-    add("shade.water_points_residents", round(sum(res[c] for c in {w["cell"] for w in water})), "people",
-        "residents after the move in the cells with a water point", [CALL["waterways"]] + base,
-        "sum of plan residents over the water-point cells (each cell once)")
-    add("shade.score_cut", round(score_cut, 2), "m3/m2 x people", "lowest score among the hot cells",
-        base, "score of the last selected cell")
-    OUT_NUMBERS.parent.mkdir(parents=True, exist_ok=True)
-    OUT_NUMBERS.write_text(json.dumps(N, indent=1, ensure_ascii=False) + "\n")
-    write_md_block("shade", N, pv)
-
-    summary = {n["id"]: n["value"] for n in N}
+    summary = {n["id"]: n["value"] for n in R.entries}
     summary["plan_read"] = {k: pv[k] for k in ("file", "name", "plan", "districts", "residents")}
     summary["plan_read"]["sha256"] = pv["sha256"][:12]
     print(json.dumps(summary, indent=1, ensure_ascii=False))
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

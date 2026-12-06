@@ -1,0 +1,674 @@
+{
+ "area": "shade",
+ "numbers": [
+  {
+   "id": "valencia.shade.lived_cells.count",
+   "value": 5741,
+   "unit": "count",
+   "text": "Number of 100 m cells in which residents live after the move, from the housing plan.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "count of 100 m cells with plan residents above 0; each district is spread evenly over its area",
+    "output": "systems/shade.geojson",
+    "path": "summary.lived_cells.count",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "count of 100 m cells with plan residents above 0; each district is spread evenly over its area",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.hot_cells.count",
+   "value": 574,
+   "unit": "count",
+   "text": "Number of hot cells: the tenth of lived-in 100 m cells with the highest heat proxy times residents.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "top 10% of lived-in cells by score = heat_proxy x residents, heat_proxy = built_surface / 10000 x building_height_100m x (1 - tree cover share) x (1 - NDVI clipped to 0..1)",
+    "output": "systems/shade.geojson",
+    "path": "summary.hot_cells.count",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "top 10% of lived-in cells by score = heat_proxy x residents, heat_proxy = built_surface / 10000 x building_height_100m x (1 - tree cover share) x (1 - NDVI clipped to 0..1)",
+   "note": "the heat proxy is an assumption, because hot_days exists only in cells of about 27.8 km; the share of one tenth is a choice; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.hot_cells.residents",
+   "value": 144399,
+   "unit": "residents",
+   "text": "Residents after the move who live in the hot cells.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum of residents over the hot_cell features of systems/shade.geojson",
+    "output": "systems/shade.geojson",
+    "path": "summary.hot_cells.residents",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "sum of residents over the hot_cell features of systems/shade.geojson",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.hot_cells.residents_share",
+   "value": 16.79,
+   "unit": "%",
+   "text": "Share of all residents after the move who live in the hot cells.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "hot-cell residents / all plan residents = 144399.4 / 860025.0",
+    "output": "systems/shade.geojson",
+    "path": "summary.hot_cells.residents_share",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "hot-cell residents / all plan residents = 144399.4 / 860025.0",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.tree_rows.count",
+   "value": 285,
+   "unit": "count",
+   "text": "Number of new tree rows along primary, secondary and tertiary roads through the hot cells.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "road ways of class primary, secondary, tertiary from the roads export, clipped exactly to the hot cells; each continuous piece of at least one tree spacing is one row on one side of that way",
+    "output": "systems/shade.geojson",
+    "path": "summary.tree_rows.count",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "road ways of class primary, secondary, tertiary from the roads export, clipped exactly to the hot cells; each continuous piece of at least one tree spacing is one row on one side of that way",
+   "note": "the roads export holds no width, so the road class stands in for a street wide enough for trees; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.tree_rows.length_km",
+   "value": 15.53,
+   "unit": "km",
+   "text": "Total length of the new tree rows through the hot cells.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum of length_m over the tree_row features, metres from lon/lat with cos(latitude)",
+    "output": "systems/shade.geojson",
+    "path": "summary.tree_rows.length_km",
+    "round": 2
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "sum of length_m over the tree_row features, metres from lon/lat with cos(latitude)",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.trees.count",
+   "value": 1893,
+   "unit": "count",
+   "text": "Number of trees planted in the new rows at a spacing of 7.62 m.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum over rows of floor(length / 7.6200 m)",
+    "output": "systems/shade.geojson",
+    "path": "summary.trees.count",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "sum over rows of floor(length / 7.6200 m)",
+   "note": "existing street trees are not in the data, so this is an upper bound for new planting; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.trees.spacing_m",
+   "value": 7.62,
+   "unit": "m",
+   "text": "Planting distance between street trees of medium size, 25 ft, from the City of Oakland standard.",
+   "source": {
+    "kind": "external",
+    "url": "https://www.oaklandca.gov/files/assets/city/v/1/transportation/documents/engineering-public-infrastructure-amp-permits/standard-specifications-and-plan-for-street-trees.pdf",
+    "title": "City of Oakland, Standard Specifications for Street Tree Planting",
+    "step": "p. 1, section Spacing: medium trees, 20 to 25 ft spacing; 25 ft x 0.3048 m per ft = 7.62 m"
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [],
+   "formula": "p. 1, section Spacing: medium trees, 20 to 25 ft spacing; 25 ft x 0.3048 m per ft = 7.62 m",
+   "note": ""
+  },
+  {
+   "id": "valencia.shade.trees.crown_diameter_m",
+   "value": 9.14,
+   "unit": "m",
+   "text": "Crown diameter of a mature medium street tree, 30 ft, from the City of Oakland standard.",
+   "source": {
+    "kind": "external",
+    "url": "https://www.oaklandca.gov/files/assets/city/v/1/transportation/documents/engineering-public-infrastructure-amp-permits/standard-specifications-and-plan-for-street-trees.pdf",
+    "title": "City of Oakland, Standard Specifications for Street Tree Planting",
+    "step": "p. 1, section Spacing: medium trees, 30 to 40 ft canopy diameter; 30 ft x 0.3048 m per ft = 9.144 m"
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [],
+   "formula": "p. 1, section Spacing: medium trees, 30 to 40 ft canopy diameter; 30 ft x 0.3048 m per ft = 9.144 m",
+   "note": "the script uses 9.144 m"
+  },
+  {
+   "id": "valencia.shade.hot_cells.with_tree_rows",
+   "value": 179,
+   "unit": "count",
+   "text": "Number of hot cells that at least one new tree row crosses.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "count of hot_cell features with tree_row_m above 0",
+    "output": "systems/shade.geojson",
+    "path": "summary.hot_cells.with_tree_rows",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "count of hot_cell features with tree_row_m above 0",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.canopy.added_m2",
+   "value": 142000,
+   "unit": "m2",
+   "text": "Tree canopy that the new rows add at maturity, as seen from above.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "per hot cell min(row metres x 9.144 m, (1 - tree cover share) x cell area), summed over hot cells",
+    "output": "systems/shade.geojson",
+    "path": "summary.canopy.added_m2",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "per hot cell min(row metres x 9.144 m, (1 - tree cover share) x cell area), summed over hot cells",
+   "note": "a row forms a closed canopy band because the spacing is smaller than the crown; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.hot_cells.tree_share_before",
+   "value": 1.97,
+   "unit": "%",
+   "text": "Tree cover share of the hot cells today, from WorldCover 2021.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum of tree_m2_before / sum of area_m2 over the hot cells = 86648.7 / 4401328.9",
+    "output": "systems/shade.geojson",
+    "path": "summary.hot_cells.tree_share_before",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "sum of tree_m2_before / sum of area_m2 over the hot cells = 86648.7 / 4401328.9",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.hot_cells.tree_share_after",
+   "value": 5.19,
+   "unit": "%",
+   "text": "Tree cover share of the hot cells with the new rows at maturity.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "(86648.7 m2 + 141999.9 m2) / 4401328.9 m2",
+    "output": "systems/shade.geojson",
+    "path": "summary.hot_cells.tree_share_after",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "(86648.7 m2 + 141999.9 m2) / 4401328.9 m2",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.city.tree_share_before",
+   "value": 8.93,
+   "unit": "%",
+   "text": "Tree cover share of all 100 m cells inside the city boundary today, from WorldCover 2021.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "area-weighted mean of the tree cover share over all cells inside the boundary = 13171517.5 / 147472176.8",
+    "output": "systems/shade.geojson",
+    "path": "summary.city.tree_share_before",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "area-weighted mean of the tree cover share over all cells inside the boundary = 13171517.5 / 147472176.8",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.city.tree_share_after",
+   "value": 9.03,
+   "unit": "%",
+   "text": "Tree cover share of all cells inside the city boundary with the new rows at maturity.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "(13171517.5 m2 + 141999.9 m2) / 147472176.8 m2",
+    "output": "systems/shade.geojson",
+    "path": "summary.city.tree_share_after",
+    "round": 2,
+    "scale": 100
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "(13171517.5 m2 + 141999.9 m2) / 147472176.8 m2",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.water.waterway_pieces_in_hot_cells",
+   "value": 0,
+   "unit": "count",
+   "text": "Number of pieces of canal or river from the waterways export that run through a hot cell.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "9800863458d2fb85",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "non-intermittent waterways clipped to the hot cells",
+    "output": "systems/shade.geojson",
+    "path": "summary.water.waterway_pieces_in_hot_cells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "9800863458d2fb85",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "non-intermittent waterways clipped to the hot cells",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.water.points",
+   "value": 0,
+   "unit": "count",
+   "text": "Number of candidate water points where a canal or river runs through a lived-in cell with a heat proxy at or above the median.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "9800863458d2fb85",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "non-intermittent waterways clipped to those cells, one point per waterway and cell",
+    "output": "systems/shade.geojson",
+    "path": "summary.water.points",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "9800863458d2fb85",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "non-intermittent waterways clipped to those cells, one point per waterway and cell",
+   "note": "the data do not say whether a canal is open or piped; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.water.residents",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents after the move in the cells that hold a candidate water point.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "9800863458d2fb85",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum of plan residents over the water-point cells, each cell once",
+    "output": "systems/shade.geojson",
+    "path": "summary.water.residents",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "9800863458d2fb85",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "sum of plan residents over the water-point cells, each cell once",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  },
+  {
+   "id": "valencia.shade.hot_cells.score_cut",
+   "value": 1417.14,
+   "unit": "m3/m2 x residents",
+   "text": "Lowest score (heat proxy times residents) among the hot cells.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shade.py",
+    "command": "python3 -I scripts/systems/shade.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e54371a0c1e50938"
+    ],
+    "step": "score of the last selected cell",
+    "output": "systems/shade.geojson",
+    "path": "summary.hot_cells.score_cut",
+    "round": 2
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "e54371a0c1e50938"
+   ],
+   "formula": "score of the last selected cell",
+   "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+  }
+ ]
+}
