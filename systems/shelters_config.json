@@ -1,5 +1,5 @@
 {
- "about": "Settings for scripts/systems/shelters.py. Change a value here and run python3 -I scripts/systems/shelters.py to rebuild every shelter output.",
+ "about": "Settings for backend/twin_api/systems/shelters.py. Change a value here and run uv run python -m twin_api.systems.shelters (from backend/) to rebuild every shelter output.",
  "inputs": {
   "districts": "plan/districts.geojson",
   "freed_land": "plan/freed_land.geojson",
