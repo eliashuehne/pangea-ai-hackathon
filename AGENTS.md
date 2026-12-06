@@ -1,0 +1,62 @@
+# Rules for the team's coding agents
+
+These rules apply to every coding agent that works in this repo for Elias, Johannes or Peter (Claude Code, Codex or any other). They make sure that no two agents build the same thing and that everyone can see who works on what.
+
+## Start of every session
+
+- Run `python3 scripts/workboard.py`. It lists open PRs with person, branch, folders and last activity, pushed branches without a PR, folders touched by two PRs, and the next sync. Claude Code gets the workboard at session start and the changes at most every 20 minutes through the hooks in `.claude/settings.json`. Codex and other agents run it themselves at session start, before creating files and at least every 30 minutes.
+- If the workboard shows that someone already works on your task or folder, do not build a second version. Tell your person and wait for their decision.
+
+## One task: one worktree, one branch, one draft PR
+
+- Every writing session works in its own worktree on a branch of the same name: `git worktree add .claude/worktrees/<name> -b <name> origin/main`. Never write in the main checkout or in another session's worktree. `.claude/worktrees/` must be git-ignored: if `git check-ignore -q .claude/worktrees/x` fails, add the line `.claude/worktrees/` to `.git/info/exclude`.
+- Open a draft PR against `main` right after the first commit (a sub-task targets its parent branch). Title: `[WIP] <task> (<responsible person>)`. The description states goal, folders and files, status and next step. Keep it current.
+- Before you create a file or folder, check the workboard. A folder in someone else's open PR belongs to that PR until it is merged. Ask its person before you change it.
+- Commit in small steps. Push your own branch after every commit, at least every 30 minutes. Pushing your own branch needs no further approval.
+- No session merges into `main`. When the work is done, set the PR to "Ready for review"; Elias, Johannes or Elias's PR review session merges. The review session may rewrite a PR to fit the architecture below before it merges. Never force-push a branch that someone else works on, and never rewrite `main`.
+
+## Sync
+
+- Syncs, Pacific time: Saturday 18:00 and 21:00; Sunday 00:00, 02:00, 07:00 and 10:00; submission Sunday 13:00.
+- Before every sync, and whenever the workboard reports that `main` moved: `git fetch origin && git merge origin/main`, resolve conflicts, run the checks, push.
+- At every sync, update the PR description and report to your person in this form:
+
+  ```
+  STATUS <branch> PR #<n> <HH:MM> PT
+  Done: <results, with file paths>
+  Next: <next result and when it will be ready>
+  Blocked: <what you need from whom, or "nothing">
+  ```
+
+- A sync briefing sent to a session uses the form below. The session merges `origin/main`, follows changed tasks and replies with STATUS within 10 minutes.
+
+  ```
+  SYNC <HH:MM> PT. Next sync <HH:MM> PT.
+  Decisions: <decisions that affect this session, or "none">
+  main: <commit>. Merge it now.
+  Your task: <task> (<person>), PR #<n>. <unchanged | changed: ...>
+  Taken by others: <folder or task: person, PR>. Do not touch.
+  Due by next sync: <concrete result>
+  ```
+
+## Architecture (binding for every PR)
+
+Elias decided the architecture on 2026-12-05. A PR that does not fit it is rewritten before it is merged. Read [ARCHITECTURE.md](ARCHITECTURE.md) first.
+
+- **One web app.** The viewer lives in `web/` (React 19, TypeScript, Vite). Libraries come from npm through `web/package.json`; nothing is vendored. Do not start a second frontend folder or a separate static server.
+- **The viewer only talks to the API.** The browser gets every layer, number and receipt from FastAPI (`/api/v1/...`). It never reads files from `data/`, `plan/` or `systems/` directly.
+- **One data source behind the API.** The backend reads data through one data-source interface in `backend/twin_api/`. It has two implementations: fixture files checked into the repo, and PostGIS. A setting chooses which one runs. New data gets added to both, or to the fixture source with a PostGIS follow-up noted in the PR.
+- **Analysis code lives in the backend package.** Computations that produce sites, exposure or numbers go in a module under `backend/twin_api/` (Python 3.12, managed with uv) so the API, the worker and the command line share one implementation. `scripts/` keeps only the call-log hook and one-off tools; do not add new analysis scripts there, and do not copy exposure math between files.
+- **Contracts.** Every API payload has an example in `contracts/examples/` and a Pydantic model in the backend. Change the example in the same PR as the model.
+- **Receipts.** Every number shown has a `call_id` from `data/calllog.jsonl`. PangeAI calls made by backend code (worker, CLI) write to the same call log through `scripts/calllog.py`; a derived number lists the call ids of all its inputs.
+- **Run and check.** Everything runs from the root `compose.yaml`. Before you push, run the checks in the README: `uv run --project backend --locked pytest backend/tests` and `npm --prefix web run build`.
+
+## Data, numbers and writing
+
+- `scripts/calllog.py` logs every PangeAI toolkit call in `data/calllog.jsonl`. Claude Code does this through the hook in `.claude/settings.json`; without the hook, run `python3 -I scripts/calllog.py sync <session transcript .jsonl>` before you commit. The log merges by union (`.gitattributes`). Do not edit or reorder its lines.
+- Every number in the twin, the README or the film needs a `call_id` from the call log. Read numbers from `data/numbers.json`. Write the numbers of your area to `data/numbers.d/<area>.json`; `data/numbers.json` is built from these fragments and is not edited by hand.
+- Writing style: no em dash (U+2014); no slogans, punchlines or three-part lists for rhythm. Each sentence states what is the case: who, what, how much, from which source.
+
+## superpowers
+
+- Worktree directory: `.claude/worktrees/`. In `finishing-a-development-branch`, choose "Push and create a Pull Request", never the local merge into `main`. The draft PR exists already, so push and run `gh pr ready <number>` instead of creating a second PR. Plans stay in `docs/superpowers/plans/`; link the plan in the PR description.
