@@ -1,6 +1,19 @@
 // One look for all layers. Modules take colours from here, never define their own base palette.
 
-export const PALETTE = {
+// Two looks of the world. `night` is the first look of the twin. `day` is the light world of the design
+// study in twin/study/layers: paper ground, light buildings, daylight, and one hue per subject. The six
+// hues of the day look were checked with a palette validator on a light surface: every pair stays apart
+// under colour vision deficiency. ?look=day selects the day look; without it the twin opens as before.
+export const LOOK = (() => {
+  try {
+    return new URLSearchParams(location.search).get('look') === 'day' ? 'day' : 'night';
+  } catch {
+    return 'night';
+  }
+})();
+if (typeof document !== 'undefined') document.documentElement.dataset.look = LOOK; // style.css switches the page and the panels on this
+
+const NIGHT = {
   bg: '#06080c',
   ground: '#0b1017',
   boundary: '#4a5b70',
@@ -34,6 +47,43 @@ export const PALETTE = {
   bad: '#ff5d5d'
 };
 
+const DAY = {
+  bg: '#f1efea', // paper
+  ground: '#eceae5',
+  boundary: '#b5b0a6',
+  building: '#f6f4ef',
+  buildingLit: '#ffffff',
+  road: '#ffffff',
+  roadMajor: '#ffffff',
+  rail: '#c4bdcc',
+  waterBody: '#bcd8ec',
+  green: '#c9dfbd',
+
+  river: '#1f66c9', // river flood, 1 in 500 years
+  riverDeep: '#143f8c',
+  coast: '#56b4e9', // coastal flood, 1 in 1000 years on 2100 sea level
+  fire: '#d24a1e', // wildfire zone
+  heat: '#eaa41a', // hot days, city-wide
+  quake: '#8a6fc0',
+
+  plan: '#009e73', // planned housing districts
+  freed: '#7cc8a4', // freed land
+  network: '#7d3c98', // the living network
+
+  // city systems: not part of the validated six hues yet, darkened from the night look so they read on paper
+  energy: '#b7791f',
+  transit: '#7d3c98',
+  shade: '#3f9e5a',
+  shelters: '#2f7fb5',
+
+  text: '#1c2530',
+  muted: '#5b6573',
+  warn: '#b86e00',
+  bad: '#c0392b'
+};
+
+export const PALETTE = LOOK === 'day' ? DAY : NIGHT;
+
 /** '#rrggbb' -> [r, g, b, a] for deck.gl. */
 export function rgb(hex, alpha = 255) {
   const h = hex.replace('#', '');
@@ -55,11 +105,24 @@ export const clamp01 = (v) => Math.max(0, Math.min(1, Number(v) || 0));
 export const smooth = (t) => t * t * (3 - 2 * t); // smoothstep for 0..1
 export const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-/** Material for extruded geometry (buildings, water columns). */
-export const MATERIAL = { ambient: 0.35, diffuse: 0.6, shininess: 24, specularColor: [70, 80, 100] };
+/** Material for extruded geometry (buildings, water columns). The day material reaches the full colour on a roof under the day lights. */
+export const MATERIAL = LOOK === 'day'
+  ? { ambient: 0.26, diffuse: 0.34, shininess: 12, specularColor: [20, 22, 26] }
+  : { ambient: 0.35, diffuse: 0.6, shininess: 24, specularColor: [70, 80, 100] };
 
-/** Night-ish lighting: cool ambient, warm key light, blue fill. */
+/**
+ * Lighting of the scene.
+ * Night: cool ambient, warm key light, blue fill.
+ * Day: a high white ambient and one sun from the south-west. With the building material of layers/city.js
+ * (ambient 0.26, diffuse 0.34) a roof shows its full colour, a wall in the sun about nine tenths and a wall
+ * in the shade about seven tenths, so the city reads as light blocks with soft sides.
+ */
 export function makeLighting(deck) {
+  if (LOOK === 'day') {
+    const ambient = new deck.AmbientLight({ color: [255, 255, 255], intensity: 2.8 });
+    const sun = new deck.DirectionalLight({ color: [255, 250, 240], intensity: 1.0, direction: [-2.2, -3.6, -6] });
+    return new deck.LightingEffect({ ambient, sun });
+  }
   const ambient = new deck.AmbientLight({ color: [200, 215, 255], intensity: 1.5 });
   const key = new deck.DirectionalLight({ color: [255, 236, 210], intensity: 1.8, direction: [-3, -5, -8] });
   const fill = new deck.DirectionalLight({ color: [120, 160, 255], intensity: 0.7, direction: [6, 4, -3] });

@@ -29,7 +29,7 @@ Then open http://localhost:8000/twin/ . Any static host works too (for example G
 | `?` | List of keys |
 | `Esc` | Close the card |
 
-URL parameters: `?network=<folder>`, `?systems=<folder>` and `?numbers=<file>` read the network files, the systems files or the number registry from another place (for test data), `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution.
+URL parameters: `?network=<folder>`, `?systems=<folder>` and `?numbers=<file>` read the network files, the systems files or the number registry from another place (for test data), `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution, `?look=day` opens the light day look (paper ground, daylight, colours checked for colour vision deficiency; the first look stays the default).
 
 ## Recording with demoreel
 
