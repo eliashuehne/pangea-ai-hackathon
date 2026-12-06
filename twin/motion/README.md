@@ -30,7 +30,7 @@ For a recorder: wait for `body[data-ready="1"]`. Then either call `study.play()`
 
 demoreel `webrec` slows the page clock tenfold and expects one screenshot every 167 ms. On this page at 2560 x 1440 one screenshot took 214 to 350 ms (headless Chrome 158 on an M3 Pro, measured on 5 December). The recorder then runs late, the page clock runs on, and the film plays up to twice as fast as the score in those passages. A panel with `backdrop-filter` alone added about 120 ms per screenshot, so the caption here has none.
 
-The clips of this study were therefore taken frame by frame with `study.step(n / 60)`: the recorder sets the time, waits for the picture and takes the screenshot. The length of a take then does not depend on the speed of the machine. 14 seconds of film took 93 to 117 seconds to capture with three takes running at once.
+The clips of this study were therefore taken frame by frame with `study.step(n / 60)` (`node twin/motion/record.mjs B1 out.mp4`): the recorder sets the time, waits for the picture and takes the screenshot. The length of a take then does not depend on the speed of the machine. 14 seconds of film took 93 to 117 seconds to capture with three takes running at once.
 
 ## Time
 
@@ -78,6 +78,8 @@ twin/motion/
   study.css     the stand-in look
   study.js      data, layers, player
   scores.json   the three scores
+  camera.json   the same camera as position, target and field of view (written by camera_export.py)
+  record.mjs    takes a score frame by frame with a set time
 ```
 
 The study reuses `twin/src/core/io.js`, `sources.js` and `numbers.js` and the vendored libraries. It changes no file of the twin.
