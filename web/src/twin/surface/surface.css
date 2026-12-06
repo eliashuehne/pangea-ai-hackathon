@@ -8,33 +8,33 @@
   inset: 0;
   z-index: 2;
   pointer-events: none;
+  color-scheme: light;
 
   /* the font of the app (--font-sans of web/src/index.css), so the twin has one font */
   --o2-font: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif);
-  /* Colours follow the theme tokens of the app (web/src/index.css), so the surface is light or dark with
-     the system setting. The values after the comma hold where the tokens are missing. */
-  --o2-ink: var(--foreground, #1b1f24);
-  --o2-ink-2: color-mix(in srgb, var(--o2-ink) 66%, transparent);
-  --o2-ink-3: color-mix(in srgb, var(--o2-ink) 46%, transparent);
-  --o2-base: var(--card, #fff);
-  --o2-raised: var(--card, #fff);
-  --o2-surface: color-mix(in srgb, var(--o2-base) 84%, transparent);
-  --o2-surface-strong: color-mix(in srgb, var(--o2-base) 93%, transparent);
-  --o2-fill: color-mix(in srgb, var(--o2-ink) 9%, transparent);
-  --o2-fill-hover: color-mix(in srgb, var(--o2-ink) 15%, transparent);
-  --o2-hairline: color-mix(in srgb, var(--o2-ink) 9%, transparent);
+  /* The surface is light in every theme of the app: Johannes chose the light look on 5 December 2026. */
+  --o2-ink: #1b1f24;
+  --o2-ink-2: rgba(27, 31, 36, 0.66);
+  --o2-ink-3: rgba(27, 31, 36, 0.46);
+  --o2-base: #fff;
+  --o2-raised: #fff;
+  --o2-surface: rgba(255, 255, 255, 0.84);
+  --o2-surface-strong: rgba(255, 255, 255, 0.93);
+  --o2-fill: rgba(118, 118, 128, 0.13);
+  --o2-fill-hover: rgba(118, 118, 128, 0.2);
+  --o2-hairline: rgba(0, 0, 0, 0.08);
   --o2-blur: saturate(1.7) blur(26px);
   --o2-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 30px rgba(15, 23, 42, 0.16);
   --o2-radius-l: 20px;
   --o2-radius: 14px;
   --o2-radius-s: 9px;
-  --o2-accent: var(--ring, #0a6cff);
+  --o2-accent: #0a6cff;
   --o2-plan: #1a9655; /* the host sets the plan colour of its palette */
-  --o2-plan-ink: color-mix(in srgb, var(--o2-plan) 78%, var(--o2-ink));
+  --o2-plan-ink: color-mix(in srgb, var(--o2-plan) 78%, #000);
   --o2-plan-soft: color-mix(in srgb, var(--o2-plan) 14%, transparent);
   --o2-warn: #a85a00;
   --o2-warn-soft: rgba(168, 90, 0, 0.11);
-  --o2-bad: var(--destructive, #c0392b);
+  --o2-bad: #c0392b;
   --o2-t-statement: 600 27px/1.25 var(--o2-font);
   --o2-t-label: 500 14px/1.3 var(--o2-font);
   --o2-t-small: 400 12.5px/1.4 var(--o2-font);
@@ -56,17 +56,18 @@
 .o2 svg { display: block; flex: none; }
 .o2 button:focus-visible { outline: 2px solid var(--o2-accent); outline-offset: 2px; }
 .o2 [hidden] { display: none !important; }
-/* hidden for recording (?ui=0, key H), and away while another tool of the scene has the screen (is-away):
-   only the caption of the flight stays */
-.o2:is(.is-hidden, .is-away) > :not(.o2-caption):not(.o2-veil) { display: none !important; }
-/* dark theme of the app: the pressed option is a raised tone, the warning a lighter amber */
-:where(.dark) .o2 { --o2-raised: color-mix(in srgb, var(--o2-ink) 18%, var(--o2-base)); --o2-warn: #f0a94a; --o2-warn-soft: rgba(240, 169, 74, 0.16); }
+/* hidden for recording (key H): only the caption of the flight stays */
+.o2.is-hidden > :not(.o2-caption):not(.o2-veil) { display: none !important; }
+/* away while a tool of the app has the screen (the planner): only the caption and the way back stay */
+.o2.is-away > :not(.o2-caption):not(.o2-veil):not(.o2-tool) { display: none !important; }
+.o2-tool { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; font: var(--o2-t-label); }
+.o2:not(.is-away) > .o2-tool { display: none; }
 
 .o2-material {
   background: var(--o2-surface);
   -webkit-backdrop-filter: var(--o2-blur);
   backdrop-filter: var(--o2-blur);
-  border: 1px solid color-mix(in srgb, var(--o2-base) 55%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow: var(--o2-shadow), 0 0 0 0.5px var(--o2-hairline);
 }
 .o2 kbd { min-width: 0; padding: 0; border: 0; font: 600 12px/1.4 var(--o2-font); color: var(--o2-ink-3); text-align: left; }
@@ -110,7 +111,7 @@
 .o2-play i { display: block; height: 100%; background: var(--c); transform-origin: left; transform: scaleX(0); }
 .o2-chip.primary { margin-left: 4px; padding-left: 12px; background: var(--o2-ink); color: var(--o2-base); }
 .o2-chip.primary svg { color: var(--o2-base); }
-.o2-chip.primary:hover { background: color-mix(in srgb, var(--o2-ink) 86%, var(--o2-base)); }
+.o2-chip.primary:hover { background: #000; }
 .o2-chip.icon { width: 40px; padding: 0; justify-content: center; }
 .o2-chip.icon svg { color: var(--o2-ink-2); }
 .o2-count { position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--o2-ink); color: var(--o2-base); font: 600 10.5px/16px var(--o2-font); text-align: center; }
@@ -135,7 +136,7 @@
 .o2-bar.is-player { gap: 14px; width: min(560px, calc(100% - 48px)); padding: 6px 18px 6px 6px; }
 .o2-round { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--o2-ink); color: var(--o2-base); flex: none; }
 .o2-scenes { display: flex; flex: 1; align-items: center; gap: 3px; height: 24px; }
-.o2-scenes i { position: relative; min-width: 3px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--o2-ink) 22%, transparent); overflow: hidden; cursor: pointer; transition: height 0.15s var(--o2-ease); }
+.o2-scenes i { position: relative; min-width: 3px; height: 4px; border-radius: 2px; background: rgba(60, 60, 67, 0.22); overflow: hidden; cursor: pointer; transition: height 0.15s var(--o2-ease); }
 .o2-scenes i:hover { height: 8px; }
 .o2-scenes b { position: absolute; inset: 0; background: var(--o2-ink); transform-origin: left; transform: scaleX(0); }
 .o2-time { font: var(--o2-t-label); color: var(--o2-ink-2); font-variant-numeric: tabular-nums; }
@@ -192,18 +193,14 @@ a.o2-menu-row { text-decoration: none; }
 
 .o2-toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); max-width: 80%; padding: 7px 12px; border-radius: var(--o2-radius-s); background: var(--o2-surface-strong); box-shadow: var(--o2-shadow); font: var(--o2-t-small); color: var(--o2-ink-2); }
 
-/* The scene may keep controls of its own at the right: the host says how wide they are at the bottom
-   (--o2-side-bottom) and at the top (--o2-side-top). The bar stays centred in the window while it fits beside
-   them, then it centres in the room that is left, then the worst cases drop their names. The statement
-   stays centred and gets narrower. */
-@media (max-width: 1840px) {
-  .o2.has-side .o2-bar { left: calc((100% - var(--o2-side-bottom, 0px)) / 2); }
-}
-@media (max-width: 1450px) {
-  .o2.has-side .o2-chips .o2-chip > span:not(.o2-play):not(.o2-dot) { display: none; }
-  .o2.has-side .o2-chips .o2-chip { padding: 0 12px; }
-}
-.o2.has-side .o2-say:not(.has-detail) { max-width: min(620px, calc(100% - 2 * var(--o2-side-top, 0px)), calc(100% - 48px)); }
+/* bar.js measures the bar and keeps it inside the window (less --o2-side-bottom, if a host reserves room at
+   the bottom right): it stays centred while it fits, then it centres in the room that is left (is-shifted),
+   then the worst cases drop their names (is-compact). */
+.o2-bar.is-shifted { left: calc((100% - var(--o2-side-bottom, 0px)) / 2); }
+.o2-bar.is-compact .o2-chips .o2-chip > span:not(.o2-play):not(.o2-dot) { display: none; }
+.o2-bar.is-compact .o2-chips .o2-chip { padding: 0 12px; }
+/* until the host has its numbers, only the notices show (and a caption, if one is set) */
+.o2.is-waiting > :not(.o2-notices):not(.o2-caption):not(.o2-veil) { display: none !important; }
 
 /* on a narrow window the worst cases keep their icons and drop their names; the names stay in the tooltips */
 @media (max-width: 1180px) {
@@ -263,7 +260,7 @@ a.o2-menu-row { text-decoration: none; }
 .o2-delta { padding: 2px 10px; border-radius: 999px; font: 600 14px/1.45 var(--o2-font); font-variant-numeric: tabular-nums; color: var(--o2-plan-ink); background: var(--o2-plan-soft); }
 .o2 button.o2-delta:hover { background: color-mix(in srgb, var(--o2-plan) 24%, transparent); }
 
-.o2-rcpt { margin-top: 14px; padding: 12px 14px; border-radius: var(--o2-radius); background: color-mix(in srgb, var(--o2-raised) 72%, transparent); box-shadow: inset 0 0 0 1px var(--o2-hairline); }
+.o2-rcpt { margin-top: 14px; padding: 12px 14px; border-radius: var(--o2-radius); background: rgba(255, 255, 255, 0.72); box-shadow: inset 0 0 0 1px var(--o2-hairline); }
 .o2-rc-title { display: flex; align-items: center; gap: 6px; font: 600 13px/1.3 var(--o2-font); color: var(--o2-plan-ink); }
 .o2-rcpt.is-none .o2-rc-title { color: var(--o2-warn); }
 .o2-rc-title .o2-x { margin-left: auto; }

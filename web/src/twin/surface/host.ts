@@ -7,7 +7,7 @@ import { api } from "@/app/api/client";
 import type { CityMeta, CityOrtho } from "../api";
 import { shared } from "../core/expose";
 import { createNumbers, type Numbers, type RegisterNumber } from "../core/numbers";
-import { twin } from "../core/store";
+import { twin, type Control } from "../core/store";
 import type { SurfaceMountProps } from "../core/surface";
 import { timeOptions } from "../viewPreferences";
 import type { LoggedCall, SurfaceFlight, SurfaceHost, SurfaceOption } from "./index.js";
@@ -49,6 +49,11 @@ export interface HostInput {
   meta(): CityMeta | null;
   /** Opens another page of the app without a reload. */
   open(href: string): void;
+  /** The tools of the app that open from the menu, and the planner as the tool that takes the screen. */
+  tools(): { id: string; label: string; on?: boolean }[];
+  openTool(id: string): void;
+  plannerOn(): boolean;
+  closePlanner(): void;
 }
 
 export function twinHost(input: HostInput): SurfaceHost {
@@ -94,7 +99,11 @@ export function twinHost(input: HostInput): SurfaceHost {
       return input.props().cityName;
     },
     figures: FIGURES,
-    hint: "Drag to move, right-drag or Ctrl-drag to rotate and tilt, scroll to zoom.",
+    hint: "Drag to move, right-drag or Shift-drag to rotate and tilt, scroll to zoom. R switches what a drag does, Q and E turn the view.",
+    tools: () => input.tools(),
+    openTool: (id) => input.openTool(id),
+    tool: () => (input.plannerOn() ? { label: "Planner" } : null),
+    closeTool: () => input.closePlanner(),
 
     state() {
       const s = twin.get();
@@ -106,9 +115,25 @@ export function twinHost(input: HostInput): SurfaceHost {
       }
       return { mode: s.mode, on: s.on, progress: s.progress, ground: ground(), time: input.props().view.time, flight };
     },
+    // The register is there, or loading it failed (then the numbers show as missing, which is the case).
+    ready: () => input.props().numbers !== undefined || !!input.props().error,
     controls() {
       const key = switchKeys();
-      return twin.controls().map((c) => ({ id: c.id, label: c.label, note: c.note, color: c.color, group: c.group, counter: c.counter, key: key.get(c.id) }));
+      const s = twin.get();
+      const register = numbers();
+      // A switch that counts residents shows when the register of this city has residents in its zone today.
+      // Without a count, or with a count of zero (landslide in Valencia: check_city counts nobody there and
+      // the scene has no grid to draw), it stays out of the bar unless it is on.
+      const hasData = (c: Control) => {
+        const today = typeof c.counter === "string" ? c.counter : c.counter?.today;
+        if (!today || register.size === 0 || s.on[c.id]) return true;
+        const n = register.get(today);
+        return !!n && n.value !== 0;
+      };
+      return twin
+        .controls()
+        .filter(hasData)
+        .map((c) => ({ id: c.id, label: c.label, note: c.note, color: c.color, group: c.group, counter: c.counter, key: key.get(c.id) }));
     },
     grounds() {
       const p = input.props();
@@ -157,7 +182,6 @@ export function twinHost(input: HostInput): SurfaceHost {
       const o = input.ortho();
       return o && ground() === "aerial" ? [`Aerial photo: ${o.attribution}`] : [];
     },
-    // The data overview of the project stays in the header of the scene; the way back to the list is here.
     links: () => [{ label: "All projects", href: "/" }],
     open: (href) => input.open(href),
   };

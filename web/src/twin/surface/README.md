@@ -48,7 +48,7 @@ The selectors of the deck.gl twin hold: `#mode-today`, `#mode-plan`, `#ctl-<id>`
 | `keys.ts`, `legends.ts`, `ui.ts` | what the layers can reach: keys, legends, caption and messages |
 | `leads.js` | the sentence for each kind of object, from the rows of its card |
 | `index.js`, `dom.js` | mounting, the update cycle, helpers and icons |
-| `bar.js` | the bar, the menu, the ground and time switches, the player of the flight, notices, credits |
+| `bar.js` | the bar, the menu, the ground and time switches, the player of the flight, notices, credits. It measures the bar and keeps it clear of the controls the scene keeps at the right (`--o2-side-bottom`, `--o2-side-top`, set in `mount.tsx`) |
 | `receipts.js`, `statement.js` | numbers with their receipts; the statement with the comparison of today and plan |
 | `detail.js`, `about.js` | a clicked object; the sheet "About the data" |
 | `registry.js` | helpers for register entries; the rule for a backed number comes from `../core/numbers.ts` |
@@ -60,6 +60,8 @@ The selectors of the deck.gl twin hold: `#mode-today`, `#mode-plan`, `#ctl-<id>`
 - No number is typed in the surface. A number comes from the register by its id or from a row of a card, and it opens its receipt on click.
 - A register id that is missing shows "receipt missing". An entry that is not verified shows "not verified yet".
 - The colours of the worst cases come from the switches (`color` of the control). The surface defines none.
+- A worst case that counts residents shows in the bar when the register of the city has residents in its zone today. With no count or a count of zero it stays out of the bar unless it is on.
+- Until the numbers are loaded, the surface shows only its notices.
 - The bar marks the ground that shows. With a worst case on, the scene can fall back from the 3D tiles to the generated city, and the bar follows.
 
 ## Open

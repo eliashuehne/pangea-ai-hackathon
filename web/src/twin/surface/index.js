@@ -6,7 +6,7 @@
 // For the three.js scene of this folder's parent, host.ts builds the host from the store of the twin
 // (../core/store.ts) and from what mount.tsx gets from the scene.
 
-import { writer } from './dom.js';
+import { writer, esc, ICON } from './dom.js';
 import * as bar from './bar.js';
 import * as statement from './statement.js';
 import * as detail from './detail.js';
@@ -33,6 +33,7 @@ export function createSurface(root, host) {
     <div class="o2-menu o2-material" hidden></div>
     <div class="o2-veil" hidden></div>
     <div class="o2-caption o2-material" hidden></div>
+    <div class="o2-tool o2-material"></div>
     <div class="o2-toast" hidden></div>
     <div class="o2-about" hidden></div>
     <div class="o2-slot-hidden" hidden></div>`;
@@ -44,7 +45,7 @@ export function createSurface(root, host) {
     write: writer(),
     el: {
       say: $('.o2-say'), sayBody: $('.o2-say-body'), saySlots: $('.o2-say-slots'), notices: $('.o2-notices'), credits: $('.o2-credits'), bar: $('.o2-bar'),
-      menu: $('.o2-menu'), veil: $('.o2-veil'), caption: $('.o2-caption'), toast: $('.o2-toast'), about: $('.o2-about'), hiddenSlots: $('.o2-slot-hidden')
+      menu: $('.o2-menu'), veil: $('.o2-veil'), caption: $('.o2-caption'), tool: $('.o2-tool'), toast: $('.o2-toast'), about: $('.o2-about'), hiddenSlots: $('.o2-slot-hidden')
     },
     // what the surface itself remembers: the open object, receipt, fold, menu and sheet, and the caption
     view: { object: null, receipt: null, fold: null, menu: false, about: false, caption: '', captionOff: false },
@@ -92,6 +93,13 @@ export function createSurface(root, host) {
     root.dataset.mode = st.mode;
     root.dataset.ground = st.ground || '';
     root.dataset.time = st.time || '';
+    // Until the host has its numbers, only notices show: a statement would name every number as missing.
+    root.classList.toggle('is-waiting', host.ready ? !host.ready() : false);
+    // A tool of the app that brings its own controls (the planner) has the screen: the surface steps away
+    // and leaves one way back.
+    const tool = host.tool ? host.tool() : null;
+    root.classList.toggle('is-away', !!tool);
+    S.write(S.el.tool, tool ? `<span>${esc(tool.label)}</span><button class="o2-x" data-act="close-tool" aria-label="Close ${esc(tool.label)}" title="Close (Esc)">${ICON.close}</button>` : '');
     const flying = !!(st.flight && st.flight.running);
     // A change of the switches by hand, while the flight does not run, puts the caption away
     // and closes the receipt and the fold of the statement that just changed.
@@ -120,6 +128,7 @@ export function createSurface(root, host) {
   root.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (b) b.blur(); // keep the keyboard on the page, so Space does not press the button again
+    if (e.target.closest('.o2-tool [data-act="close-tool"]')) return void (host.closeTool && host.closeTool());
     for (const piece of Object.values(PIECES)) if (piece.click && piece.click(S, e)) return;
   });
   // a click outside the menu closes it
@@ -129,6 +138,8 @@ export function createSurface(root, host) {
     PIECES.bar.render(S);
   };
   document.addEventListener('pointerdown', closeMenu);
+  const onResize = () => PIECES.bar.fit(S);
+  window.addEventListener('resize', onResize);
   const unsubscribe = host.onChange ? host.onChange(update) : null;
 
   let toastTimer = 0;
@@ -170,6 +181,7 @@ export function createSurface(root, host) {
     },
     setHidden(hidden) {
       root.classList.toggle('is-hidden', hidden ?? !root.classList.contains('is-hidden'));
+      PIECES.bar.fit(S);
     },
     /** Open or close the sheet "About the data" (the legends and the keys). */
     about(show) {
@@ -180,6 +192,7 @@ export function createSurface(root, host) {
     /** Take the surface out of the page again (a React component unmounts). */
     destroy() {
       document.removeEventListener('pointerdown', closeMenu);
+      window.removeEventListener('resize', onResize);
       if (typeof unsubscribe === 'function') unsubscribe();
       clearTimeout(toastTimer);
       root.classList.remove('o2');

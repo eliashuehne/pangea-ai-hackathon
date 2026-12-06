@@ -76,8 +76,16 @@ export interface SurfaceHost {
   legends?(): string[];
   keys?(): { key: string; description: string }[];
   notices?(): { text: string; tone?: string }[];
+  /** False until the numbers are there. While false the surface shows only its notices. */
+  ready?(): boolean;
   /** Attribution lines that a ground asks for, shown under the bar. */
   credits?(): string[];
+  /** Tools of the app that open from the menu (data overview, viewer settings, planner). `on` marks one that is open. */
+  tools?(): { id: string; label: string; on?: boolean }[];
+  openTool?(id: string): void;
+  /** A tool that has the screen with controls of its own. While it does, the surface steps away and shows a way back. */
+  tool?(): { label: string } | null;
+  closeTool?(): void;
   /** Other pages of the app, listed at the end of the menu. */
   links?(): { label: string; href: string }[];
   /** Opens a link of `links` without a reload. Without it the browser follows the link. */

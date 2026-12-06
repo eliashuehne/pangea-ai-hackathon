@@ -3,7 +3,9 @@
 //
 // The surface itself is plain HTML and CSS (index.js). This component mounts it, builds its host from
 // the store of the twin and from the props of the scene (host.ts), and tells it when something changed.
-// README.md in this folder says what the surface shows and what a layer can hand to it.
+// The tools of the app that need more room (data overview, viewer settings, planner) open from the menu
+// of the bar and are closed at the start. README.md in this folder says what the surface shows and what
+// a layer can hand to it.
 
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
@@ -12,7 +14,9 @@ import { twin, type Card } from "../core/store";
 import type { SurfaceMountProps } from "../core/surface";
 import { view as mapView } from "../core/view";
 import { MODEL, MODEL_PLAN } from "../look";
-import { usePlanner } from "../planner/store";
+import { setPlanner, usePlanner } from "../planner/store";
+import { SidePanel } from "../SidePanel";
+import { ViewOptions } from "../ViewOptions";
 import { twinHost } from "./host";
 import { createSurface, type Surface } from "./index.js";
 import { keys } from "./keys";
@@ -26,17 +30,11 @@ const PLAN_COLOR = MODEL ? MODEL_PLAN.district : "#1aa89a";
 export default function SurfaceMount(props: SurfaceMountProps) {
   const root = useRef<HTMLDivElement>(null);
   const surface = useRef<Surface | null>(null);
-  const latest = useRef(props);
-  latest.current = props;
   const navigate = useNavigate();
-  const open = useRef(navigate);
-  open.current = navigate;
 
   // The aerial photos (is there one, and its attribution) and the parts of the city (counts and call ids).
   const [ortho, setOrtho] = useState<CityOrtho | null>(null);
   const [meta, setMeta] = useState<CityMeta | null>(null);
-  const extra = useRef({ ortho, meta });
-  extra.current = { ortho, meta };
   useEffect(() => {
     const ctl = new AbortController();
     setOrtho(null);
@@ -46,22 +44,38 @@ export default function SurfaceMount(props: SurfaceMountProps) {
     return () => ctl.abort();
   }, [props.project]);
 
-  // Mount once per project. The host reads the latest props, so it never holds stale state.
+  // The tools of the app. The planner brings its own toolbar and panel: while it is on, the bar and the
+  // statement step away and the surface keeps one way back. The viewer settings open as a side panel.
+  const plannerOn = usePlanner((s) => s.on);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+
+  // What the host reads. It always sees the latest render, so it never holds stale state.
+  const latest = useRef({ props, ortho, meta, plannerOn, navigate });
+  latest.current = { props, ortho, meta, plannerOn, navigate };
+
+  // Mount once per project.
   useEffect(() => {
     const node = root.current;
     if (!node) return;
     node.style.setProperty("--o2-plan", PLAN_COLOR);
-    // Twin.tsx keeps the planner switch and the viewer settings at the top right and the camera controls at
-    // the bottom right. The bar and the statement leave that room free (widths in px, with a gap of 16).
-    node.classList.add("has-side");
-    node.style.setProperty("--o2-side-top", "456px");
-    node.style.setProperty("--o2-side-bottom", "396px");
     if (new URLSearchParams(window.location.search).get("cap") === "film") node.dataset.cap = "film"; // the caption without a box
     const host = twinHost({
-      props: () => latest.current,
-      ortho: () => extra.current.ortho,
-      meta: () => extra.current.meta,
-      open: (href) => open.current(href),
+      props: () => latest.current.props,
+      ortho: () => latest.current.ortho,
+      meta: () => latest.current.meta,
+      open: (href) => latest.current.navigate(href),
+      tools: () => [
+        { id: "planner", label: "Planner", on: latest.current.plannerOn },
+        { id: "settings", label: "Viewer settings" },
+        { id: "data", label: "Data overview" },
+      ],
+      openTool(id) {
+        if (id === "planner") setPlanner({ on: !latest.current.plannerOn });
+        else if (id === "settings") setSettingsOpen(true);
+        else if (id === "data") latest.current.navigate({ search: "?panel=data" });
+      },
+      plannerOn: () => latest.current.plannerOn,
+      closePlanner: () => setPlanner({ on: false }),
     });
     const s = createSurface(node, host);
     surface.current = s;
@@ -111,6 +125,7 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       keys.on(
         "escape",
         () => {
+          if (latest.current.plannerOn) return setPlanner({ on: false });
           s.closeTransient();
           twin.select(null);
         },
@@ -130,16 +145,17 @@ export default function SurfaceMount(props: SurfaceMountProps) {
     };
   }, [props.project]);
 
-  // The planner brings its own toolbar and panel. While it is on, the bar and the statement step away.
-  const plannerOn = usePlanner((s) => s.on);
-  useEffect(() => {
-    root.current?.classList.toggle("is-away", plannerOn);
-  }, [plannerOn]);
-
-  // After every render the props of the scene or the loaded extras may have changed.
+  // After every render the props of the scene, the loaded extras or the planner may have changed.
   useEffect(() => {
     surface.current?.update();
   });
 
-  return <div ref={root} />;
+  return (
+    <>
+      <div ref={root} />
+      <SidePanel open={settingsOpen} onOpenChange={setSettingsOpen} title="Viewer settings" titleId="surface-viewer-settings-title">
+        <ViewOptions value={props.view} onChange={props.changeView} layout="compact" />
+      </SidePanel>
+    </>
+  );
 }

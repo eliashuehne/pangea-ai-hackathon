@@ -50,12 +50,36 @@ function menuHTML(S, st) {
   const worst = controls.filter(isWorst);
   // other pages of the app the host names, such as the data overview of the project
   const links = S.host.links ? S.host.links() : [];
+  // tools of the app that need more room: they open from here and are closed at the start
+  const tools = S.host.tools ? S.host.tools() : [];
   const row = (c) =>
     `<button class="o2-menu-row${st.on[c.id] ? ' on' : ''}" id="ctl-${esc(c.id)}" data-id="${esc(c.id)}" style="--c:${esc(c.color || 'var(--o2-ink)')}" aria-pressed="${!!st.on[c.id]}" aria-label="${esc(c.label)}: on or off"><span class="o2-tick">${st.on[c.id] ? ICON.check : ''}</span><span class="o2-lbl">${esc(c.label)}${c.note ? `<small>${esc(c.note)}</small>` : ''}</span>${c.key ? `<kbd>${esc(keyLabel(c.key))}</kbd>` : ''}</button>`;
   return `${layers.length ? `<div class="o2-menu-title">Layers</div>${layers.map(row).join('')}<div class="o2-menu-sep"></div>` : ''}
     <button class="o2-menu-row${worst.length && worst.every((c) => st.on[c.id]) ? ' on' : ''}" id="all" data-act="all"><span class="o2-tick"></span><span class="o2-lbl">All worst cases</span>${keyOfAll(S) ? `<kbd>${esc(keyLabel(keyOfAll(S)))}</kbd>` : ''}</button>
     ${S.pieces.about ? `<button class="o2-menu-row" data-act="about"><span class="o2-tick"></span><span class="o2-lbl">About the data</span>${keyOfAbout(S) ? `<kbd>${esc(keyLabel(keyOfAbout(S)))}</kbd>` : ''}</button>` : ''}
+    ${tools.length ? `<div class="o2-menu-sep"></div>${tools.map((t) => `<button class="o2-menu-row${t.on ? ' on' : ''}" data-tool="${esc(t.id)}"><span class="o2-tick">${t.on ? ICON.check : ''}</span><span class="o2-lbl">${esc(t.label)}</span></button>`).join('')}` : ''}
     ${links.length ? `<div class="o2-menu-sep"></div>${links.map((l) => `<a class="o2-menu-row" data-link href="${esc(l.href)}"><span class="o2-tick"></span><span class="o2-lbl">${esc(l.label)}</span></a>`).join('')}` : ''}`;
+}
+
+/**
+ * Keeps the bar inside the room it has: the window, less what the scene keeps at the bottom right
+ * (--o2-side-bottom). It stays centred in the window while it fits, then it centres in the room that is
+ * left, then the worst cases drop their names (they stay in the tooltips).
+ */
+export function fit(S) {
+  const bar = S.el.bar;
+  bar.classList.remove('is-shifted', 'is-compact');
+  if (!bar.offsetParent) return; // hidden: nothing to measure
+  const side = parseFloat(getComputedStyle(S.root).getPropertyValue('--o2-side-bottom')) || 0;
+  const width = S.root.clientWidth;
+  const fits = () => {
+    const r = bar.getBoundingClientRect();
+    return r.left >= 8 && r.right <= width - Math.max(side, 8);
+  };
+  if (fits()) return;
+  bar.classList.add('is-shifted');
+  if (fits()) return;
+  bar.classList.add('is-compact');
 }
 
 export function render(S) {
@@ -63,6 +87,7 @@ export function render(S) {
   const el = S.el;
   el.bar.classList.toggle('is-player', S.flying);
   S.write(el.bar, S.flying ? playerHTML(S, st) : barHTML(S, st));
+  fit(S);
 
   el.menu.hidden = !S.view.menu || S.flying;
   if (!el.menu.hidden) {
@@ -112,6 +137,13 @@ export function click(S, e) {
     // The host opens the page without a reload. Without host.open the browser follows the link.
     if (host.open) e.preventDefault(), host.open(link.getAttribute('href'));
     return render(S), true;
+  }
+  const tool = e.target.closest('.o2-menu button[data-tool]');
+  if (tool) {
+    S.view.menu = false;
+    render(S);
+    if (host.openTool) host.openTool(tool.dataset.tool);
+    return true;
   }
   const scene = e.target.closest('.o2-scenes i');
   if (scene) return host.goToScene && host.goToScene(Number(scene.dataset.scene)), true;

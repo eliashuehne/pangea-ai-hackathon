@@ -50,6 +50,7 @@ import { realCityOptions, TerrainFlood, TerrainRelief, TilesDrape, TilesReady, u
 import { tilesFrame } from "./scene/terrain";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
+import { useSurroundings } from "./scene/surroundings";
 import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
@@ -827,6 +828,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
   const photoGround = !!data.grids?.cover && groundMode === "photo" && photos.length > 0;
+  const surround = useSurroundings(project, data.meta, data.grids?.water); // model look: the region outside the land cover grid
 
   function changeView(next: ViewPreferences) {
     setView(next);
@@ -858,6 +860,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
     ["roads", meshes.roads],
     ["ground and hazard grids", data.grids],
     ["trees", data.trees],
+    ["surroundings", !surround.pending], // model look: wide photos still being prepared
   ].filter(([, v]) => !v).map(([k]) => k as string);
 
   const receipts = data.meta ? [...new Set(Object.values(data.meta.parts).flatMap((p) => p.receipt_ids))] : [];
@@ -926,6 +929,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   trees={data.trees}
                   photos={photos}
                   photoGround={photoGround}
+                  surround={surround.list}
                   time={time}
                   target={target}
                   shadows={view.shadows}
@@ -1001,9 +1005,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
       ) : null}
 
       {/* SURFACE: web/src/twin/surface/mount.tsx mounts here when it exists (core/surface.ts). The header, the
-          panel and the footer below then give way. With ?ui=0 the surface stays mounted and hides everything
-          but the caption of the flight, as in the deck.gl twin; it reads the parameter itself. */}
-      {SurfaceMount && !follow ? (
+          panel and the footer below then give way. ?ui=0 hides both. */}
+      {SurfaceMount && showUi ? (
         <SurfaceMount
           project={project}
           cityName={data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)}` : project}
@@ -1020,10 +1023,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
         />
       ) : null}
 
-      {/* With the surface mounted, the title and the scenario switch give way to its statement and its bar. The
-          planner switch and the viewer settings stay, at the right. */}
-      <header className={`pointer-events-none absolute inset-x-4 top-4 z-20 flex flex-wrap items-center gap-2 sm:gap-3 ${showUi ? "" : "hidden"} ${showPanels ? "" : "justify-end"}`}>
-        <Card className={cn("pointer-events-auto mr-auto min-w-0 flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
+      <header className={`pointer-events-none absolute inset-x-4 top-4 z-20 flex flex-wrap items-center gap-2 sm:gap-3 ${showPanels ? "" : "hidden"}`}>
+        <Card className="pointer-events-auto mr-auto min-w-0 flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md">
           <Button asChild variant="ghost" size="icon-sm" aria-label="All projects">
             <Link to="/">
               <ArrowLeft />
@@ -1040,7 +1041,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
             </p>
           </div>
         </Card>
-        <ToggleGroup type="single" value={scenario} onValueChange={(v) => v && setScenario(v as "today" | "proposal")} aria-label="Scenario" className={cn("pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
+        <ToggleGroup type="single" value={scenario} onValueChange={(v) => v && setScenario(v as "today" | "proposal")} aria-label="Scenario" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
           <ToggleGroupItem value="today">Today</ToggleGroupItem>
           <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
         </ToggleGroup>
@@ -1127,11 +1128,11 @@ export function Twin({ project, name }: { project: string; name: string }) {
         {receipts.map((r) => (
           <Badge key={r} variant="outline" className="border-white/15 bg-black/40 font-mono text-[10px] text-white/90">{r}</Badge>
         ))}
-        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
+        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : surround.attribution ? <span>· Surroundings: {surround.attribution}</span> : null}
       </footer>
 
-      <div className={`pointer-events-none absolute right-4 bottom-10 z-10 flex flex-col items-end gap-2 ${showUi ? "" : "hidden"}`}>
-        {(loading.length || error) && showPanels ? (
+      <div className={`pointer-events-none absolute right-4 bottom-10 z-10 flex flex-col items-end gap-2 ${showPanels ? "" : "hidden"}`}>
+        {loading.length || error ? (
           <Card role="status" className="pointer-events-auto flex-row items-center gap-2 border-border/70 bg-background/85 px-4 py-2.5 text-sm shadow-lg backdrop-blur-md">
             {error ? (
               <p role="alert" className="text-destructive">Could not load the city: {error}</p>
