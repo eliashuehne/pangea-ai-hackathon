@@ -129,7 +129,7 @@ $$\text{CityHealth} = 0.65 \cdot \bar{s}_w + 0.35 \cdot s_{\min}$$
 
 Why this formula:
 - Monotonic and continuous in every improvement (`0-100`).
-- A collapsed lifeline or safety pillar ($s_{\min} = 10$) caps a city with `100` in all other pillars at `62.0`, preventing greenwashing of unsafe cities.
+- A collapsed pillar ($s_{\min} = 10$) with `100` in all other pillars gives `51.0` when it is life_safety, `53.9` when it is lifelines and `59.7` when it is a 0.15 pillar, so surpluses elsewhere cannot hide an unsafe city.
 - When all five pillars are healthy (`>= 85`), the city scores cleanly in the `85-100` utopia band.
 - If any hackathon hard lock fails, the API also returns `locks_passed: false` and `compliant_score: 0` alongside `raw_health_score` so both compliance and diagnostic progress are visible.
 

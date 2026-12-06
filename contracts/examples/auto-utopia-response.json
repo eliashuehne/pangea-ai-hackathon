@@ -1,0 +1,520 @@
+{
+ "project_id": "valencia",
+ "branch": "proposals/utopia",
+ "commit_hash": "fixture-valencia-plan-v0e",
+ "stats": {
+  "residents_exposed_today": 163279,
+  "residents_moved": 163279,
+  "unplaced_residents": 0,
+  "mean_move_m": 1884.3,
+  "max_move_m": 16479.2,
+  "receiving_cells": 1780,
+  "freed_cells": 5147,
+  "freed_area_ha": 3949.4,
+  "solar_cells": 0,
+  "solar_fields_mwp": 0.0,
+  "solar_fields_gwh": 0.0,
+  "solar_formula": "kwp = open_m2 x 0.0865; gwh = kwp x solar_pvout x 365.25 / 1e6",
+  "shelters": 25,
+  "cap_per_ha": 303.5,
+  "cap_fallback": false,
+  "interventions": 337
+ },
+ "evaluation": {
+  "project_id": "valencia",
+  "ref": "proposals/utopia",
+  "commit_hash": "fixture-valencia-baseline",
+  "compare_to_ref": "baseline",
+  "compare_to_commit": "fixture-valencia-baseline",
+  "overall_score": 61.5,
+  "baseline_overall_score": 53.9,
+  "compliant_score": 61.5,
+  "weighted_mean_score": 69.8,
+  "bottleneck_pillar": "climate_heat",
+  "bottleneck_score": 46.1,
+  "locks_passed": true,
+  "locks": [
+   {
+    "key": "everyone_stays",
+    "label": "Everyone stays",
+    "ok": true,
+    "value": 860025,
+    "limit": 860025,
+    "detail": "All 860,025 residents remain housed in the city."
+   },
+   {
+    "key": "no_resident_in_zone",
+    "label": "Zero residents in worst-case zones",
+    "ok": true,
+    "value": 0,
+    "limit": 0,
+    "detail": "0 residents live on cells touching any counted worst-case zone."
+   },
+   {
+    "key": "built_not_more_exposed",
+    "label": "Built surface not more exposed",
+    "ok": true,
+    "value": 484215,
+    "limit": 6754625,
+    "detail": "No counted hazard zone has more built surface than baseline."
+   },
+   {
+    "key": "density_cap",
+    "label": "Density cap (303.5/ha)",
+    "ok": true,
+    "value": 0,
+    "limit": 0,
+    "detail": "No receiving cell exceeds the 90th-percentile city density cap."
+   },
+   {
+    "key": "greener_than_today",
+    "label": "Greener & carbon-richer than Today",
+    "ok": true,
+    "value": 8750.1,
+    "limit": 6680.7,
+    "detail": "Green land 8,750.1 ha (Today 6,680.7 ha); biomass 25,888 t C (Today 22,440 t C)."
+   }
+  ],
+  "headline_impact": {
+   "people_saved": 110419,
+   "people_saved_pct": 100.0,
+   "exposed_baseline": 110419,
+   "exposed_current": 0,
+   "buildings_protected": 10621,
+   "buildings_exposed_baseline": 10863,
+   "buildings_exposed_current": 242,
+   "roads_connected_pct": 49.7,
+   "clean_energy_ratio": 0.449,
+   "green_delta_ha": 2069.3,
+   "mean_move_m": 1884.3,
+   "unplaced_residents": 0
+  },
+  "pillars": [
+   {
+    "key": "life_safety",
+    "label": "Life Safety & Hazard Immunity",
+    "weight": 0.3,
+    "score": 99.6,
+    "baseline_score": 88.5,
+    "delta": 11.1,
+    "data_coverage": 1.0,
+    "summary": "110,419 residents saved from worst-case zones (100.0% reduction).",
+    "metrics": [
+     {
+      "key": "safety.safe_pop_share",
+      "label": "Severity-weighted population outside hazards",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 89.5,
+      "current": 100.0,
+      "delta": 10.5,
+      "delta_pct": 11.73,
+      "score": 100.0,
+      "better": "higher",
+      "receipt_ids": [
+       "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "safety.safe_floor_share",
+      "label": "Severity-weighted floor area outside hazards",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 86.0,
+      "current": 98.6,
+      "delta": 12.6,
+      "delta_pct": 14.65,
+      "score": 98.6,
+      "better": "higher",
+      "receipt_ids": [
+       "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "safety.exposed_residents",
+      "label": "Residents in hazard zones (zone-share sum)",
+      "unit": "residents",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 110419.0,
+      "current": 0.0,
+      "delta": -110419.0,
+      "delta_pct": -100.0,
+      "score": null,
+      "better": "lower",
+      "receipt_ids": [
+       "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "safety.buildings_exposed",
+      "label": "Buildings in hazard zones",
+      "unit": "buildings",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 10863.0,
+      "current": 242.0,
+      "delta": -10621.0,
+      "delta_pct": -97.77,
+      "score": null,
+      "better": "lower",
+      "receipt_ids": [
+       "1c93ea29099c3ea4",
+       "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "note": null
+     }
+    ]
+   },
+   {
+    "key": "lifelines",
+    "label": "Lifelines & Safe-Street Connectivity",
+    "weight": 0.25,
+    "score": 54.1,
+    "baseline_score": 44.3,
+    "delta": 9.8,
+    "data_coverage": 1.0,
+    "summary": "49.7% of safe residents stay on the main connected road graph.",
+    "metrics": [
+     {
+      "key": "lifelines.network_survival",
+      "label": "Safe residents on connected road network",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 51.1,
+      "current": 49.7,
+      "delta": -1.4,
+      "delta_pct": -2.74,
+      "score": 49.7,
+      "better": "higher",
+      "receipt_ids": [
+       "b0896891eb575025",
+       "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "lifelines.services_safe",
+      "label": "Critical services outside worst-case zones",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 78.1,
+      "current": 78.1,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "score": 78.1,
+      "better": "higher",
+      "receipt_ids": [
+       "src_osm_services",
+       "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "lifelines.shelter_500m",
+      "label": "Residents within 500 m safe-street shelter walk",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 1.5,
+      "current": 35.9,
+      "delta": 34.4,
+      "delta_pct": 2293.33,
+      "score": 35.9,
+      "better": "higher",
+      "receipt_ids": [
+       "b0896891eb575025",
+       "src_osm_services"
+      ],
+      "assumption_keys": [],
+      "note": null
+     }
+    ]
+   },
+   {
+    "key": "energy_grid",
+    "label": "Energy & Grid Resilience",
+    "weight": 0.15,
+    "score": 51.4,
+    "baseline_score": 45.3,
+    "delta": 6.1,
+    "data_coverage": 1.0,
+    "summary": "Safe solar covers 44.9% of projected cooling demand.",
+    "metrics": [
+     {
+      "key": "energy.cooling_self_sufficiency",
+      "label": "Local clean generation vs 2041-2060 cooling demand",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 34.7,
+      "current": 44.9,
+      "delta": 10.2,
+      "delta_pct": 29.39,
+      "score": 44.9,
+      "better": "higher",
+      "receipt_ids": [
+       "28b471bd4bc88dc6",
+       "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "energy.solar_supply_gwh",
+      "label": "Safe rooftop & ground solar yield",
+      "unit": "GWh/yr",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 1155.0,
+      "current": 1155.0,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "score": null,
+      "better": "higher",
+      "receipt_ids": [
+       "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "energy.cooling_demand_gwh",
+      "label": "Projected 2041-2060 cooling demand",
+      "unit": "GWh/yr",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 3325.3,
+      "current": 2570.1,
+      "delta": -755.2,
+      "delta_pct": -22.71,
+      "score": null,
+      "better": "lower",
+      "receipt_ids": [
+       "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "energy.substations_safe",
+      "label": "Substations outside worst-case zones",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 61.1,
+      "current": 61.1,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "score": 61.1,
+      "better": "higher",
+      "receipt_ids": [
+       "ba6184d9d4c60671",
+       "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "note": null
+     }
+    ]
+   },
+   {
+    "key": "climate_heat",
+    "label": "Microclimate & Heat Stress",
+    "weight": 0.15,
+    "score": 46.1,
+    "baseline_score": 39.6,
+    "delta": 6.5,
+    "data_coverage": 1.0,
+    "summary": "40.2% of residents sit outside high-heat, low-green priority cells.",
+    "metrics": [
+     {
+      "key": "heat.stress_immunity",
+      "label": "Residents outside heat-priority cells",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 38.2,
+      "current": 40.2,
+      "delta": 2.0,
+      "delta_pct": 5.24,
+      "score": 40.2,
+      "better": "higher",
+      "receipt_ids": [
+       "6b9539797ece4388",
+       "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "heat.park_cooling_350m",
+      "label": "Residents within 350 m cooling reach of parks >= 10 ha",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 41.6,
+      "current": 55.0,
+      "delta": 13.4,
+      "delta_pct": 32.21,
+      "score": 55.0,
+      "better": "higher",
+      "receipt_ids": [
+       "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [
+       "park_cooling_distance_m",
+       "park_cooling_min_area_ha"
+      ],
+      "note": null
+     }
+    ]
+   },
+   {
+    "key": "livability_carbon",
+    "label": "Livability, Access & Carbon",
+    "weight": 0.15,
+    "score": 78.5,
+    "baseline_score": 75.0,
+    "delta": 3.5,
+    "data_coverage": 1.0,
+    "summary": "Green land delta: +2069.3 ha; biomass +3,448 t C.",
+    "metrics": [
+     {
+      "key": "livability.green_300m",
+      "label": "Residents within 300 m of green space >= 1 ha",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 56.5,
+      "current": 63.5,
+      "delta": 7.0,
+      "delta_pct": 12.39,
+      "score": 63.5,
+      "better": "higher",
+      "receipt_ids": [
+       "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "livability.services_access",
+      "label": "Residents within school (300 m) / health (600 m) walk",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 81.2,
+      "current": 82.6,
+      "delta": 1.4,
+      "delta_pct": 1.72,
+      "score": 82.6,
+      "better": "higher",
+      "receipt_ids": [
+       "src_osm_services"
+      ],
+      "assumption_keys": [
+       "school_walk_radius_m",
+       "health_walk_radius_m"
+      ],
+      "note": null
+     },
+     {
+      "key": "livability.transit_400m",
+      "label": "Residents within 400 m of rail or tram",
+      "unit": "%",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 72.7,
+      "current": 76.8,
+      "delta": 4.1,
+      "delta_pct": 5.64,
+      "score": 76.8,
+      "better": "higher",
+      "receipt_ids": [
+       "b7d392255c5ea965"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "livability.biomass_t",
+      "label": "Above-ground biomass carbon stock",
+      "unit": "t C",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 22440.0,
+      "current": 25888.0,
+      "delta": 3448.0,
+      "delta_pct": 15.37,
+      "score": 100.0,
+      "better": "higher",
+      "receipt_ids": [
+       "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "note": null
+     },
+     {
+      "key": "livability.embodied_co2_t",
+      "label": "Embodied carbon of relocation housing",
+      "unit": "t CO2e",
+      "available": true,
+      "unavailable_reason": null,
+      "baseline": 0.0,
+      "current": 0.0,
+      "delta": 0.0,
+      "delta_pct": null,
+      "score": null,
+      "better": "lower",
+      "receipt_ids": [
+       "6b9539797ece4388"
+      ],
+      "assumption_keys": [
+       "embodied_co2_kg_per_m2_new_residential"
+      ],
+      "note": null
+     }
+    ]
+   }
+  ],
+  "data_coverage": 1.0,
+  "receipt_ids": [
+   "030fadcaf1cfd1f3",
+   "1c93ea29099c3ea4",
+   "28b471bd4bc88dc6",
+   "6b9539797ece4388",
+   "856950611c608c50",
+   "9800863458d2fb85",
+   "9da4aea3e52ec445",
+   "b0896891eb575025",
+   "b208de52e1b9ee72",
+   "b7d392255c5ea965",
+   "ba6184d9d4c60671",
+   "e54371a0c1e50938",
+   "src_osm_services"
+  ],
+  "assumption_keys": [
+   "embodied_co2_kg_per_m2_new_residential",
+   "health_walk_radius_m",
+   "park_cooling_distance_m",
+   "park_cooling_min_area_ha",
+   "school_walk_radius_m"
+  ],
+  "recipe": "twin_api.health.engine@1",
+  "cached": false,
+  "evaluated_at": "2026-12-06T07:49:42.870338+00:00"
+ }
+}

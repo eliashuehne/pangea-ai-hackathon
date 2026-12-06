@@ -24,6 +24,7 @@ from .objects import (
     bucket_members,
     get_tree,
     make_version,
+    put_blob,
     put_blob_ref,
     put_features,
     put_trees,
@@ -233,6 +234,53 @@ def _apply_layer(connection: Connection, project_id: str, key: str, layer, chang
         meta = {**layer.meta, "feature_count": int(layer.meta.get("feature_count", 0)) + delta}
         keep = layer.entries
     return write_layer(connection, project_id, meta, buckets, keep), ids
+
+
+# --- full-state proposal commits -----------------------------------------------------
+
+def commit_state(connection: Connection, project_id: str, branch: str, base: bytes, *,
+                 layers: dict[str, list[dict[str, Any]]],
+                 blobs: dict[str, tuple[bytes, str]],
+                 author: Author, message: str,
+                 receipt_ids: Iterable[str] = ()) -> bytes:
+    """Write a whole proposal state (feature layers plus inline blobs) as a commit on
+    ``branch`` on top of ``base``.
+
+    ``base`` must be the branch head (StaleBase otherwise); when the branch does not
+    exist it is created at ``base`` first. ``layers`` maps a layer key to a list of
+    feature dicts (``geometry`` + ``properties``); ``blobs`` maps a root entry name
+    such as ``blobs/proposal.state`` to ``(body, media_type)`` stored inline in the
+    blobs table. Returns the new commit hash.
+    """
+    if not branch.startswith(PROPOSAL_PREFIX):
+        raise HistoryError(f"branch {branch} is not under {PROPOSAL_PREFIX}")
+    if not message.strip():
+        raise HistoryError("a commit needs a message")
+    ref = _lock_branch(connection, project_id, branch)
+    if ref is None:
+        create_ref(connection, project_id, branch, "branch", base, author, reason="create")
+        ref = _lock_branch(connection, project_id, branch)
+    if ref["kind"] != "branch":
+        raise HistoryError(f"{branch} is not a branch")
+    if bytes(ref["commit_hash"]) != base:
+        raise StaleBase(bytes(ref["commit_hash"]))
+    root = query.root_of(connection, project_id, base)
+    root_entries: Entries = dict(root.entries)
+    for layer_key, feats in layers.items():
+        if not LAYER_KEY.match(layer_key):
+            raise HistoryError(f"invalid layer key {layer_key!r}")
+        versions = versions_from_features(
+            (f.get("geometry"), f.get("properties") or {}) for f in feats)
+        meta = {"title": layer_key, "receipt_ids": sorted(set(receipt_ids))}
+        root_entries[f"{query.LAYER_PREFIX}{layer_key}"] = (
+            "tree", write_full_layer(connection, project_id, meta, versions))
+    for name, (body, media_type) in blobs.items():
+        root_entries[name] = ("blob", put_blob(connection, project_id, body, media_type))
+    new_root = put_trees(connection, project_id, [("root", {}, root_entries)])[0]
+    commit = write_commit(connection, project_id, tree=new_root, parents=[base],
+                          author=author, message=message, receipt_ids=receipt_ids)
+    move_branch(connection, project_id, branch, base, commit, author)
+    return commit
 
 
 # --- imports -------------------------------------------------------------------------
