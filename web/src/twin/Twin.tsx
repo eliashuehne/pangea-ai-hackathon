@@ -760,8 +760,11 @@ export function Twin({ project, name }: { project: string; name: string }) {
 
   const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
   const layerContext = useMemo<LayerContext | null>(
-    () => (data.meta ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated } : null),
-    [project, data.meta, data.grids, numbers, time, generated],
+    () =>
+      data.meta
+        ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
+        : null,
+    [project, data.meta, data.grids, numbers, time, generated, meshes.buildings],
   );
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
