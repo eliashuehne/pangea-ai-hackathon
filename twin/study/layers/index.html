@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Twin study: layer language (E1, E2, E3)</title>
+  <!-- Paths resolve against twin/, so the loaders of twin/src/core/io.js find data/, plan/ and network/ at the repo root. -->
+  <base href="/twin/">
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; background: #f1efea; overflow: hidden; }
+    #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #map { position: absolute; inset: 0; }
+    #out { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; }
+  </style>
+</head>
+<body>
+  <div id="stage"><div id="map"></div><canvas id="out" width="1920" height="1080"></canvas></div>
+  <script src="vendor/deck.gl.min.js"></script>
+  <script src="vendor/geotiff.js"></script>
+  <script type="module" src="study/layers/study.js"></script>
+</body>
+</html>

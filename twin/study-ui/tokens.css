@@ -1,0 +1,45 @@
+/* Tokens of the surface study. One font, one ink, one surface material, one radius scale.
+   The hazard colours are placeholders: the session "Gefahren und Plan" (E) sets the colour language. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --ink: #1b1f24;
+  --ink-2: rgba(27, 31, 36, 0.66);
+  --ink-3: rgba(27, 31, 36, 0.46);
+  --on-dark: #ffffff;
+
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.93);
+  --fill: rgba(118, 118, 128, 0.13);
+  --fill-hover: rgba(118, 118, 128, 0.2);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --blur: saturate(1.7) blur(26px);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 30px rgba(15, 23, 42, 0.16);
+  --shadow-small: 0 1px 2px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.12);
+
+  --radius-l: 20px;
+  --radius: 14px;
+  --radius-s: 9px;
+  --gap: 8px;
+  --edge: 16px;
+
+  --accent: #0a6cff;
+  --plan: #1a9655;
+  --plan-soft: rgba(26, 150, 85, 0.13);
+  --warn: #a85a00;
+  --warn-soft: rgba(168, 90, 0, 0.11);
+
+  /* placeholders until E decides */
+  --hz-river: #2f7fe0;
+  --hz-coast: #12a195;
+  --hz-fire: #e8662d;
+  --hz-heat: #df4b79;
+
+  --t-statement: 600 27px/1.25 var(--font);
+  --t-title: 600 17px/1.3 var(--font);
+  --t-body: 400 15px/1.4 var(--font);
+  --t-label: 500 14px/1.3 var(--font);
+  --t-small: 400 12.5px/1.4 var(--font);
+
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}

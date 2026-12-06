@@ -11,8 +11,9 @@
 // Every number on screen is read at run time from plan/*.json. The constants below are
 // display assumptions and are named in the legend.
 
-import { PALETTE, rgb, mix, clamp01, smooth } from '../core/style.js';
+import { PALETTE, rgb, mix, clamp01, smooth, E1 } from '../core/style.js';
 import { SOURCES } from '../core/sources.js';
+import * as e1 from './e1/plan.js'; // the look E1, used when E1 is on
 
 // ---- structure of the plan files (scripts/build_plan.py)
 const BLOCK_CELLS = 10; // a block of moves.json is 10 x 10 cells of the 100 m grid
@@ -683,7 +684,7 @@ export default {
     const dryShare = 1 - smooth(clamp01((state.progress && state.progress[RIVER_CONTROL]) || 0));
     const rise = Math.round(columns * INTAKE_STEPS) / INTAKE_STEPS; // stems rise in steps, so their positions update a few times only
 
-    return [
+    const out = [
       freed > 0 && this.freedTiles.length &&
         new deck.SolidPolygonLayer({
           id: 'plan-freed',
@@ -845,6 +846,7 @@ export default {
           pickable: true
         })
     ];
+    return E1 ? e1.plan(this, state, ctx, out) : out;
   },
 
   // ---------------------------------------------------------------- cards
@@ -968,6 +970,7 @@ export default {
   // ---------------------------------------------------------------- legend
   legend(state, ctx) {
     if (!(state.plan > 0 || state.mode === 'plan')) return '';
+    if (E1) return e1.legend(this);
     const fmt = ctx.formatValue;
     const meta = this.meta || {};
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
