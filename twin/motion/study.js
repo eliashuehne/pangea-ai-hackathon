@@ -814,6 +814,8 @@ function prepareFlows(cfg) {
       if (dist <= R) near2.push({ d, i, dist });
     });
     const inDistricts = near2.filter((x) => x.d.intake);
+    f.tintRadius = R;
+    f.tintDistrictsOnly = inDistricts.length >= 12;
     for (const x of inDistricts.length >= 12 ? inDistricts : near2) {
       // near the landing point almost every building changes, towards the edge fewer and fewer
       const chance = Math.pow(1 - Math.pow(x.dist / R, 2), 0.6);
@@ -1155,6 +1157,10 @@ function draw(time, { camera = true } = {}) {
     const next = cam.shots[i + 1];
     if ((playing || stepping) && next && next.in === 'dissolve' && time >= next.from - SNAPSHOT_LEAD_S) armed = i + 1;
     if (s.in === 'dissolve' && snapshotFor === i) veil = 1 - CURVES.inOut(clamp01((time - s.from) / (s.in_s || 0.6)));
+    // The outgoing picture is a still. Scaled on at the zoom speed of its shot, it does not stand while it fades.
+    const before = cam.shots[i - 1];
+    const zoomRate = before ? (({ ...before.start, ...(before.end || {}) }).zoom - before.start.zoom) / (before.to - before.from) : 0;
+    dissolve.style.transform = veil > 0 ? `scale(${Math.pow(2, zoomRate * (time - s.from))})` : 'none';
   }
   dissolve.style.opacity = String(veil);
 }
@@ -1230,7 +1236,44 @@ function free() {
   dirty = true;
 }
 
+/**
+ * The moves of the current score as plain data for other renderers: the flows with their clock, and what
+ * a renderer needs to decide for each of its own buildings whether it leaves or is tinted.
+ * Written to twin/motion/moves.json by twin/motion/moves_export.mjs.
+ */
+function exportMoves() {
+  if (!score.flows) return null;
+  const r6 = (v) => Math.round(v * 1e6) / 1e6;
+  const r4 = (v) => Math.round(v * 1e4) / 1e4;
+  const share = score.flows.featured_share ?? 0.86;
+  const w = 1 - (share + 0.02);
+  return {
+    palette: { building_in_zone: LOOK.affected, from: LOOK.from, to: LOOK.to, tint_light: LOOK.receiving, tint_deep: LOOK.receivingDeep || LOOK.receiving, park: LOOK.park || LOOK.parkRiver, line: LOOK.moves },
+    flows: D.featured.map((f) => ({
+      residents: f.residents, length_m: Math.round(f.length), from_block: f.fromBlock, to_block: f.toBlock,
+      from: f.from.map(r6), to: f.to.map(r6), ctrl: f.ctrl.map(r6),
+      radius_m: Math.round(f.radius), tint_radius_m: Math.round(f.tintRadius), tint_districts_only: f.tintDistrictsOnly,
+      t0: r4(f.t0), t1: r4(f.t1), line_from: r4(f.lineTimes[0]), line_to: r4(f.lineTimes[f.lineTimes.length - 1]), head_at: r4(f.headAt),
+      dep0: r4(f.dep0), depN: r4(f.depN), travel: r4(f.travel),
+      marks: D.marks.filter((m) => m.f === f).map((m) => ({ dep: r4(m.dep), arr: r4(m.arr) }))
+    })),
+    // every other building on cleared land leaves in this window of the clock
+    rest: { dep0: r4(share + 0.02 + 0.26 * w), depN: r4(share + 0.02 + 0.6 * w), travel: r4(0.32 * w) },
+    rules: { tint_chance_exponent: 0.6, tint_grow: RECEIVE_GROW, leave_spread: 'order = dep0 + (depN - dep0 + travel / 2) * random', tint_order: 'order = dep0 + travel + (depN - dep0) * (0.15 + 0.85 * distance / tint_radius_m)' }
+  };
+}
+/** What does not depend on the score: the 100 m grid, the cells the plan clears and the cells of districts that take residents in. */
+function exportMovesBase() {
+  return {
+    grid: { west: g100.west, north: g100.north, dx: g100.dx, dy: g100.dy, width: g100.width, height: g100.height, block_cells: BLOCK_CELLS },
+    freed_cells: [...freedCells].sort((a, b) => a - b),
+    intake_cells: [...intakeCells].sort((a, b) => a - b)
+  };
+}
+
 window.study = {
+  exportMoves,
+  exportMovesBase,
   data: D,
   play,
   seek,

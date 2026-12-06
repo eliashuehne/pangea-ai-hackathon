@@ -92,6 +92,16 @@ Everything on screen is a pure function of the score time `t`. While a score pla
 - `fov_vertical_deg` is 36.87, which is a focal length of 36 mm on full frame. A deck.gl map view has this one perspective. A renderer with a free camera can change it per shot.
 - The conversion was checked against deck.gl: the ray through the middle of the picture meets the target, and the angles to the ground points under the edges of the picture differ by less than 0.2 degrees from the field of view.
 
+## The moves as data
+
+`moves.json` holds the moves for other renderers. Write it with `node twin/motion/moves_export.mjs` while the study is served; the script asks the study, so both agree.
+
+- `grid`, `freed_cells`, `intake_cells`: the 100 m grid, the cells the plan clears and the cells of districts that take residents in. A building whose centre lies on a freed cell leaves.
+- `scores.<id>.flows`: the featured flows with `from`, `to` and `ctrl` (a quadratic curve), `radius_m` of their circles, their turn on the clock (`t0`, `t1`), the growth of the line (`line_from`, `line_to`), `head_at`, and for each mark `dep` and `arr`. The clock is the layer track `moves` in `playback.json`.
+- `scores.<id>.rest`: the window in which every other building on cleared land leaves.
+- `tint_radius_m`, `tint_districts_only` and `rules`: how buildings around a landing point are tinted.
+- `palette`: the colours of the score.
+
 ## Files
 
 ```
@@ -102,6 +112,7 @@ twin/motion/
   scores.json   the three scores
   playback.json the scores as plain playback data (written by playback_export.py)
   record.mjs    takes a score frame by frame with a set time
+  moves.json    the moves as plain data (written by moves_export.mjs)
 ```
 
 The study reuses `twin/src/core/io.js`, `sources.js` and `numbers.js` and the vendored libraries. It changes no file of the twin.

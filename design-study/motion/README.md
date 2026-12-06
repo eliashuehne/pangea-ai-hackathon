@@ -34,6 +34,21 @@ Time: the score time advances by the difference of the `requestAnimationFrame` t
 
 Inside a run the camera follows a Hermite spline through the samples of the run. Across a cut nothing is interpolated. A dissolve is reported to `onFrame`; the scene decides how to draw it.
 
+## The moves (U1: circles and dots)
+
+`src/moves.js` reads `twin/motion/moves.json` and is the model of the moves: for the buildings of any scene it says which leave and which are tinted (`assign(centres)`), and for any position of the clock where the circles, lines and marks are (`stateAt(P, affected)`). It depends on nothing. The clock is the layer track `moves`.
+
+`src/MovesLayer.jsx` draws the moves in a React Three Fiber scene: the circle at each origin, the line with its arrowhead, the marks that travel along it, the circle at each landing point, and the cleared land as parkland with soft edges. Like the camera it needs only `toScene` from the scene. Everything is drawn without a depth test, over the buildings.
+
+```jsx
+const moves = createMoves(movesFile, 'SEL');
+<MovesLayer moves={moves} toScene={toScene} layers={layerValues} buildings={adapter} />
+```
+
+`layers` is a ref with the layer values of the frame, as `PlaybackCamera` reports them in `onFrame`. `buildings` is optional: an adapter with one method, `update(P, affected)`, that changes the scene's own buildings. Hiding and tinting buildings cannot be done from outside a scene, so each scene brings its adapter.
+
+`src/worldBuildings.js` is the adapter for the model city of the world study. That study draws all buildings as one mesh; each building owns a fixed stretch of its vertices. The adapter asks the model for the role of every building and changes heights and colours in place: a building on cleared land takes the colour of the zone, sinks when the marks of its block leave and is hidden; a building near a landing point takes the tint of the plan and grows when the marks arrive.
+
 ## The trial
 
 `src/main.jsx` tries the camera on the model city of the world study (`../world`). It reads that study and does not change it. Everything specific to that scene is in this file: the conversion of coordinates, near and far plane, fog, shadows, the river flood (driven by the track `water`), the caption and the dissolve (the last picture of the outgoing shot fades out over the new shot).
@@ -46,4 +61,4 @@ npm run dev                               # http://127.0.0.1:8824/?dir=B2&autopl
 
 `?dir=<score>`, `?autoplay=1`, `?loop=1`, `?lens=0`, `?caption=0`, `?post=0`. `Space` plays. The page sets `body[data-ready="1"]` when the scene is built and three frames are drawn, and offers `window.study.step(t)`, `play()` and `seek(t)`, the same handles as the deck.gl study in `twin/motion/`, so `twin/motion/record.mjs` records both (`BASE=http://127.0.0.1:8824/ node twin/motion/record.mjs B2 out.mp4`).
 
-What the model city does not have yet: the plan, the moves and the network. The trial therefore shows the camera, the flood and the captions of a score, and nothing of the tracks `vacate`, `green`, `moves`, `receive` and `network`.
+The trial shows the camera, the river flood, the captions and, for scores with flows (`U1`, `U1F`, `SEL`), the moves. `?moves=0` leaves the moves out. What it does not show: the network (track `network`) and the plan depictions of the first round (`vacate`, `receive`). The flood is the one of the world study, one picture that fades in; the spread from the deepest cells exists only in the deck.gl study.
