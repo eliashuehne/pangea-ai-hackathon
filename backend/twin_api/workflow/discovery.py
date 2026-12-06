@@ -102,6 +102,26 @@ def _match(rows: list[Dataset], items: list[tuple[str, str, str]]) -> dict[str, 
     return found
 
 
+# A record whose extent is this many times larger than the project bbox is a national or
+# global listing; its title matched, not its place.
+MAX_EXTENT_RATIO = 400.0
+
+
+def covers_city(extent: Any, bbox: list[float]) -> bool:
+    """True when an ArcGIS extent [[xmin, ymin], [xmax, ymax]] overlaps the project bbox
+    and is not far larger than it. The catalogue's own bbox filter also returns records
+    elsewhere (a Centennial, Colorado record for San Francisco), so this is checked here."""
+    try:
+        (xmin, ymin), (xmax, ymax) = ((float(a), float(b)) for a, b in extent)
+    except (TypeError, ValueError):
+        return False
+    west, south, east, north = (float(v) for v in bbox)
+    if xmax <= west or xmin >= east or ymax <= south or ymin >= north:
+        return False
+    area = max((east - west) * (north - south), 1e-9)
+    return (xmax - xmin) * (ymax - ymin) <= MAX_EXTENT_RATIO * area
+
+
 async def search(city: str, country: str, bbox: list[float], rows: list[Dataset],
                  *, client: httpx.AsyncClient | None = None) -> dict[str, Dataset]:
     """Search known catalogue endpoints for locally relevant metadata, never item-supplied URLs."""
@@ -132,8 +152,9 @@ async def search(city: str, country: str, bbox: list[float], rows: list[Dataset]
         body = await query(ARCGIS_URL, {"q": f"({q}) AND access:public", "bbox": region, "f": "json", "num": 18})
         items = []
         for row in records(body):
-            if PUBLIC_ITEM.fullmatch(str(row.get("id", ""))) and isinstance(row.get("title"), str):
-                provider = str(row.get("owner") or "ArcGIS Open Data")[:120]
+            if (PUBLIC_ITEM.fullmatch(str(row.get("id", ""))) and isinstance(row.get("title"), str)
+                    and covers_city(row.get("extent"), bbox)):
+                provider = f"ArcGIS Online: {row['title']}"[:160]
                 items.append((row["title"], provider, f"https://www.arcgis.com/home/item.html?id={row['id']}"))
         return items
 
@@ -226,5 +247,5 @@ def mark_imported(rows: list[Dataset], layers, assets, city_parts: dict[str, byt
             row.receipt_ids = sorted(set(ids))
             if not public_ids:
                 row.url = None
-        elif row.status == "downloaded":
-            row.status = "skipped"
+        elif row.status in ("downloaded", "planned", "downloading"):
+            row.status = "skipped"  # a source was chosen but gave nothing for this city

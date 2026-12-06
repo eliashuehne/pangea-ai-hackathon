@@ -1,6 +1,6 @@
 """Canonical dataset identities and mappings to existing revision storage keys."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 StorageKind = Literal["band", "layer", "asset", "city"]
@@ -200,6 +200,32 @@ DISCOVERY_CATEGORIES = {
         CityDataset("fuel-networks", "Fuel networks"),
     ),
 }
+
+OSM_PROVIDER = "OpenStreetMap via Overpass"
+# Checklist items without a PangeAI band or feature that OpenStreetMap maps for any city.
+# twin_api.opendata.osm_catalog holds one tag rule per id and writes layer osm.<id>.
+OSM_DATASETS = frozenset({
+    "bridges", "tunnels", "sidewalks", "cycleways", "pedestrian-crossings", "speed-limits", "lanes",
+    "bus-routes", "tram-lines", "metro-lines", "stations", "transit-depots",
+    "canals", "streams", "lakes", "shoreline", "wetlands", "reservoirs",
+    "water-mains", "water-sources", "pumping-stations", "treatment-plants", "sewer-network", "storm-drains",
+    "outfalls", "distribution-lines", "power-plants", "storage-sites",
+    "industrial-areas", "commercial-areas", "heritage-sites", "brownfields",
+    "tree-canopy", "habitat-areas", "playgrounds", "sports-facilities",
+    "hospitals", "clinics", "schools", "fire-stations", "police-stations", "libraries", "cooling-centers",
+    "freight-terminals", "ports", "airports", "waste-facilities", "telecommunications", "district-heating",
+    "fuel-networks",
+})
+
+
+def _with_osm(dataset: CityDataset) -> CityDataset:
+    if dataset.id not in OSM_DATASETS or dataset.open_output or dataset.band or dataset.feature:
+        return dataset
+    return replace(dataset, open_output=OpenOutput(OSM_PROVIDER, f"osm.{dataset.id}", "layer"))
+
+
+DISCOVERY_CATEGORIES = {category: tuple(_with_osm(d) for d in datasets)
+                        for category, datasets in DISCOVERY_CATEGORIES.items()}
 
 # Stored inputs with no standalone item in the import checklist.
 STORED_ONLY = (
