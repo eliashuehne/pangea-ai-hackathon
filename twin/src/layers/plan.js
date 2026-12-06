@@ -970,6 +970,7 @@ export default {
   // ---------------------------------------------------------------- legend
   legend(state, ctx) {
     if (!(state.plan > 0 || state.mode === 'plan')) return '';
+    if (E1) return e1.legend(this);
     const fmt = ctx.formatValue;
     const meta = this.meta || {};
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -182,6 +182,7 @@ export default {
   legend(state) {
     if (this.empty) return state.on.network ? '<b>Living network</b> The files in network/ are not in this checkout yet.' : '';
     if (!state.on.network) return '';
+    if (E1) return e1.legendNetwork(this);
     const fixture = this.meta && this.meta.fixture ? ' <b>These are synthetic test data, not the network model.</b>' : '';
     return `<span class="sw" style="background:${PALETTE.network}"></span><b>Living network</b> Line width follows the share of resident-weighted trips on each street. Crossings are drawn ${LIFT_M} m above the deepest water on their route (display assumption). Red streets lie inside a zone that is switched on.${fixture}`;
   }

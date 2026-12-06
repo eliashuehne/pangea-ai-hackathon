@@ -5,7 +5,7 @@
 // The freed land itself is drawn by e1/hazards.js, below the worst cases, because the modules draw in a
 // fixed order and the plan comes after the worst cases.
 
-import { rgb, mix, clamp01, smooth } from '../../core/style.js';
+import { PALETTE, rgb, mix, clamp01, smooth } from '../../core/style.js';
 import { SOURCES } from '../../core/sources.js';
 import { CODE } from './code.js';
 
@@ -97,4 +97,17 @@ export function plan(mod, state, ctx, layers) {
     }));
   }
   return out;
+}
+
+const sw = (hex) => `<span class="sw" style="background:${hex}"></span>`;
+
+/** One line per thing the plan shows. The figures stay behind the button "Plan figures and receipts". */
+export function legend(mod) {
+  const out = [
+    `${sw(CODE.plan.freed)}<b>Freed land</b> One area with a green edge. Grey outlines mark the buildings the plan removes.`,
+    `${sw(CODE.plan.roof[1])}<b>Green roofs</b> Buildings that take residents in, darker with more residents.`
+  ];
+  if (mod.flows && mod.flows.length) out.push(`${sw(PALETTE.plan)}<b>Arcs</b> The largest moves, from the freed land to their district.`);
+  if (mod.missing && mod.missing.length) out.push(`<span style="color:${PALETTE.warn}">The twin could not load these plan files: ${mod.missing.join(', ')}.</span>`);
+  return out.join('</div><div class="legend-block">');
 }

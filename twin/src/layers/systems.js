@@ -800,6 +800,7 @@ export default {
   },
 
   legend(state) {
+    if (E1) return e1.legend(this, state, { SYSTEMS, SYSTEM_IDS, kindLabel, FIND_CLASSES });
     const blocks = [];
     const anyOn = SYSTEM_IDS.some((s) => state.on[SYSTEMS[s].control]);
     if (anyOn && !this.files.length) blocks.push('<b>City systems</b> No file in systems/ is in this checkout yet.');
