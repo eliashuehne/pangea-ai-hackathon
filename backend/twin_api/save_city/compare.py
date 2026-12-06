@@ -90,7 +90,7 @@ def compare_drafts(drafts: list[tuple[str, list[dict]]]) -> dict:
 
     # max returns the first tied entry, so an equivalent alternate keeps the original strategy.
     winner = max(eligible, key=score) if eligible else None
-    decision = "The measured results tied. The earlier tested draft was retained."
+    decision = "The leading drafts tied on the measured results. The earlier tested draft was retained."
     if not winner:
         decision = "No draft passed the comparison checks."
     elif len(eligible) == 1:
