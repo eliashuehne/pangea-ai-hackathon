@@ -1,0 +1,95 @@
+// The project gallery's preview image. Draws nothing and has no switch.
+//
+// The first time a project's twin opens on its current revision without a preview, this layer waits until the
+// scene is ready (<body data-ready="1">, set by Twin.tsx) and a few seconds more, copies one drawn frame of the
+// canvas right after it is rendered, crops it to 16:10 and sends it to PUT /api/v1/projects/{id}/thumbnail.
+// The API keeps it as the asset "thumbnail" of that revision; the gallery on / shows it. A link with query
+// parameters (recordings, tours, a chosen place or look) never captures, so the preview is the plain start view.
+
+import { addAfterEffect, useThree } from "@react-three/fiber";
+import { useEffect } from "react";
+import type { LayerContext, LayerDef } from "../types";
+
+const SETTLE_MS = 4000;
+const WIDTH = 960;
+const HEIGHT = 600;
+
+interface ProjectSummary {
+  id: string;
+  revision: number | null;
+  thumbnail?: string | null;
+}
+
+async function needsPreview(project: string): Promise<boolean> {
+  const response = await fetch("/api/v1/projects", { headers: { Accept: "application/json" } });
+  if (!response.ok) return false;
+  const body = (await response.json()) as { projects: ProjectSummary[] };
+  const found = body.projects.find((p) => p.id === project);
+  return !!found && found.revision != null && !found.thumbnail;
+}
+
+function whenReady(signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const check = () => {
+      if (signal.aborted) return reject(new Error("aborted"));
+      if (document.body.dataset.ready === "1") return resolve();
+      setTimeout(check, 500);
+    };
+    check();
+  });
+}
+
+/** Copies the frame drawn in this animation frame, cropped to WIDTH x HEIGHT around its centre. */
+function grabFrame(source: HTMLCanvasElement): Promise<HTMLCanvasElement> {
+  return new Promise((resolve) => {
+    const off = addAfterEffect(() => {
+      off();
+      const out = document.createElement("canvas");
+      out.width = WIDTH;
+      out.height = HEIGHT;
+      const scale = Math.max(WIDTH / source.width, HEIGHT / source.height);
+      const w = WIDTH / scale;
+      const h = HEIGHT / scale;
+      out.getContext("2d")?.drawImage(source, (source.width - w) / 2, (source.height - h) / 2, w, h, 0, 0, WIDTH, HEIGHT);
+      resolve(out);
+    });
+  });
+}
+
+function encode(canvas: HTMLCanvasElement): Promise<Blob | null> {
+  // Safari cannot encode WebP and returns PNG instead; JPEG is the smaller fallback.
+  return new Promise((resolve) =>
+    canvas.toBlob((webp) => {
+      if (webp?.type === "image/webp") resolve(webp);
+      else canvas.toBlob(resolve, "image/jpeg", 0.85);
+    }, "image/webp", 0.82),
+  );
+}
+
+function PreviewCapture({ project }: LayerContext) {
+  const gl = useThree((s) => s.gl);
+  useEffect(() => {
+    if (window.location.search) return;
+    const abort = new AbortController();
+    (async () => {
+      if (!(await needsPreview(project))) return;
+      await whenReady(abort.signal);
+      await new Promise((r) => setTimeout(r, SETTLE_MS));
+      if (abort.signal.aborted) return;
+      const image = await encode(await grabFrame(gl.domElement));
+      if (!image || abort.signal.aborted) return;
+      await fetch(`/api/v1/projects/${encodeURIComponent(project)}/thumbnail`, {
+        method: "PUT",
+        headers: { "Content-Type": image.type },
+        body: image,
+      });
+    })().catch(() => {
+      // A missing preview only leaves the placeholder in the gallery.
+    });
+    return () => abort.abort();
+  }, [project, gl]);
+  return null;
+}
+
+const layer: LayerDef = { id: "preview", order: 1000, Scene: PreviewCapture };
+export default layer;

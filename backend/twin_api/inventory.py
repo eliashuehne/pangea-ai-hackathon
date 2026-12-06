@@ -80,7 +80,7 @@ class Entry:
     hazard: str | None = None  # check_city hazard layer
     numbers: tuple[str, ...] = ()  # register number id fragments
     assets: tuple[str, ...] = ()  # revision asset keys (images, JSON), not grid bands
-    tool: str | None = None  # PangeAI tool with receipts (find_scenes)
+    search_tool: str | None = None  # search receipts are provenance for the stored item
     note: str | None = None  # shown when missing
 
 
@@ -146,8 +146,8 @@ CATALOGUE = [
     Entry("imagery", "elevation", "Elevation and slope", bands=("elevation", "slope")),
     Entry("imagery", "aerial", "Aerial photos", city_prefix="ortho/", city_exclude=("ortho/sentinel2.png",),
           note="Not stored yet; the 3D twin's city seed adds them."),
-    Entry("imagery", "satellite", "Sentinel-2 satellite image", city=("ortho/sentinel2.png",), tool="find_scenes",
-          note="No PangeAI find_scenes call for this project yet."),
+    Entry("imagery", "satellite", "Sentinel-2 satellite image", city=("ortho/sentinel2.png",), search_tool="find_scenes",
+          note="No Sentinel-2 image is stored for this revision."),
     Entry("plan", "utopia", "Proposal features", layers=("features.utopia",)),
     Entry("city3d", "meta", "Frame and extent", city=("meta",)),
     Entry("city3d", "city_buildings", "Buildings with heights", city=("buildings",)),
@@ -260,10 +260,9 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
             size += sum(parts.values())
             details.append(f"{len(parts)} parts, {_size(sum(parts.values()))}")
             add_source("imagery", "Aerial photos", [])
-    if entry.tool and ev.receipts.get(entry.tool):
-        found += 1
-        details.append(f"{len(ev.receipts[entry.tool])} {entry.tool} calls")
-        add_source("pangeai", f"PangeAI {entry.tool}", ev.receipts[entry.tool])
+    if entry.search_tool and (ids := ev.receipts.get(entry.search_tool)):
+        details.append(f"{len(ids)} {entry.search_tool} calls")
+        add_source("pangeai", f"PangeAI {entry.search_tool}", ids)
 
     summary = None
     if entry.hazard and entry.hazard in ev.hazards:
@@ -290,8 +289,7 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
             add_source(kind if kind in SOURCE_KINDS else "derived", f"Register numbers ({kind})", ids[:20])
         found += 1
 
-    # Any evidence makes an item available; partial marks a hazard the toolkit does
-    # not model here although other data exists.
+    # Partial marks a hazard the toolkit does not model here although other data exists.
     hazard = ev.hazards.get(entry.hazard) if entry.hazard else None
     if found == 0:
         status = "missing"
@@ -325,6 +323,8 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
         if layer.available:
             ev.layers[layer.key] = {"title": layer.title, "receipts": layer.receipt_ids, "count": None}
     for asset in source.list_assets(project_id) or []:
+        if asset.kind == "thumbnail":  # the gallery preview is not data
+            continue
         record = {"key": asset.key, "bytes": asset.bytes, "receipts": asset.receipt_ids, "detail": asset.kind}
         ev.assets[asset.key] = record
         if not isinstance(asset.meta, GridMeta):

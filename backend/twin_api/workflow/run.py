@@ -29,7 +29,7 @@ from sqlalchemy.engine import Engine
 from ..opendata.fetch import Fetcher
 from ..pangeai.toolkit import Toolkit, ToolkitUnavailable, ToolResult, open_toolkit
 from . import assets as grid_assets
-from . import check, pipeline, recipe, store
+from . import check, pipeline, recipe, store, tiling
 
 log = logging.getLogger(__name__)
 
@@ -103,6 +103,67 @@ async def _export_parts(toolkit: Toolkit, args: dict[str, Any], children: list[d
     return _merge_parts(args, parts)
 
 
+async def _export_grid_tiles(toolkit: Toolkit, args: dict[str, Any], refused: ToolResult, *,
+                             session: str, bbox: list[float] | None = None,
+                             boundary: dict[str, Any] | None = None, on_wait=None,
+                             sleep=asyncio.sleep, on_part=None, done: list[int] | None = None,
+                             depth: int = 1, prefix: str = "") -> ToolResult:
+    """An export_grid that stays too large at the coarsest allowed cell_m: split its bbox
+    into tiles under the toolkit's limits (workflow.tiling.grid_tiles, planned from the
+    refusal's cell and band counts), export each at the same cell_m and mosaic them into
+    one GeoTIFF; cells outside the boundary (the area a shapes_ref call clips to) are
+    cleared. bbox is the project bbox, used when the step names its area by shapes_ref.
+    A refused tile is split again, up to MAX_SPLIT_DEPTH levels. The merged
+    result keeps every tile as a part, so its call_ids name all of them."""
+    done = done if done is not None else [0]
+    area = list((args.get("area") or {}).get("bbox") or bbox or [])
+    size = tiling.refused_size(refused.message)
+    if len(area) != 4 or size is None:
+        return refused
+    tiles = tiling.grid_tiles(area, *size)
+    if len(tiles) < 2:
+        tiles = tiling.quadrants(area)
+    parts: list[ToolResult] = []
+    for i, tile in enumerate(tiles):
+        label = f"tile {prefix}{i + 1}"
+        part = await call_until_done(toolkit, "export_grid", {**args, "area": {"bbox": tile}},
+                                     session=session, on_wait=on_wait, sleep=sleep)
+        if not part.finished and depth < MAX_SPLIT_DEPTH and tiling.is_size_refusal(part.message):
+            part = await _export_grid_tiles(toolkit, {**args, "area": {"bbox": tile}}, part,
+                                            session=session, on_wait=on_wait, sleep=sleep,
+                                            boundary=boundary,
+                                            on_part=on_part, done=done, depth=depth + 1,
+                                            prefix=f"{prefix}{i + 1}.")
+            if not part.finished:
+                return part
+        elif not part.finished:
+            return replace(part, message=f"{label} failed: {part.message or part.status}",
+                           parts=[*parts, part])
+        parts.append(part)
+        if not part.parts:
+            done[0] += 1
+            if on_part:
+                on_part(part, done[0], label)
+    files = []
+    for part in parts:
+        tif = next((f for f in part.files if f.suffix.lower() in (".tif", ".tiff")), None)
+        if tif is None:
+            return replace(part, status="error", message=f"tile {part.call_id} has no GeoTIFF", parts=parts)
+        files.append(tif)
+    out = files[0].with_name(f"{parts[0].call_id}-mosaic.tif")
+    merged = await asyncio.to_thread(tiling.mosaic, files, out, boundary)
+    leaves = [leaf for part in parts for leaf in (part.parts or [part])]
+    first = parts[0]
+    payload = {**(first.payload or {}), "width": merged["width"], "height": merged["height"],
+               "tiles": len(leaves)}
+    return ToolResult(
+        tool="export_grid", args=args, status="finished", call_id=first.call_id,
+        data_version=first.data_version, summary=f"{len(leaves)} tiles mosaicked",
+        payload=payload, retry_after_s=None, message=None, files=[out], file_records=[],
+        parts=leaves,
+    )
+
+
 async def call_until_done(toolkit: Toolkit, tool: str, args: dict[str, Any], *, session: str,
                           on_wait=None, sleep=asyncio.sleep) -> ToolResult:
     deadline = time.monotonic() + MAX_WAIT_S
@@ -121,10 +182,14 @@ async def call_until_done(toolkit: Toolkit, tool: str, args: dict[str, Any], *, 
 
 
 async def call_step(toolkit: Toolkit, step: recipe.Step, *, session: str,
-                    on_wait=None, sleep=asyncio.sleep, on_retry=None, on_part=None) -> ToolResult:
+                    on_wait=None, sleep=asyncio.sleep, on_retry=None, on_part=None,
+                    bbox: list[float] | None = None,
+                    boundary: dict[str, Any] | None = None) -> ToolResult:
     """One recipe step. An export_grid refused as too large is asked again with a coarser
     cell_m (recipe.coarser_cell_m reads the limits out of the toolkit's message), at most
-    MAX_CELL_RETRIES times. on_retry(result, old_cell_m, new_cell_m) fires per retry.
+    MAX_CELL_RETRIES times; still refused, it is fetched in tiles at that cell_m and
+    mosaicked (_export_grid_tiles), so any city size imports.
+    on_retry(result, old_cell_m, new_cell_m) fires per retry.
     An export_features refused with children exports every child and merges the parts;
     on_part(result, done, label) fires for each finished part."""
     args = dict(step.args)
@@ -137,10 +202,15 @@ async def call_step(toolkit: Toolkit, step: recipe.Step, *, session: str,
         if step.tool == "export_features" and _children(result):
             return await _export_parts(toolkit, args, _children(result), session=session,
                                        on_wait=on_wait, sleep=sleep, on_part=on_part)
-        if step.tool != "export_grid" or retries >= MAX_CELL_RETRIES:
+        if step.tool != "export_grid":
             return result
-        coarser = recipe.coarser_cell_m(int(args.get("cell_m") or 0), result.message)
+        coarser = None if retries >= MAX_CELL_RETRIES else \
+            recipe.coarser_cell_m(int(args.get("cell_m") or 0), result.message)
         if coarser is None:
+            if tiling.is_size_refusal(result.message):
+                return await _export_grid_tiles(toolkit, args, result, session=session, bbox=bbox,
+                                                boundary=boundary, on_wait=on_wait, sleep=sleep,
+                                                on_part=on_part)
             return result
         if on_retry:
             on_retry(result, args["cell_m"], coarser)
@@ -216,6 +286,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
         return
     place = project["place"] or {}
     steps = recipe.import_steps(project["boundary_ref"], place["bbox"])
+    boundary = store.get_boundary(engine, project_id)  # clips grids fetched in tiles
     session = f"project:{project_id}:job:{job_id}"
     store.update_job(engine, job_id, state="running", steps_total=len(steps))
     own = toolkit is None
@@ -247,7 +318,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
 
             result = await call_step(toolkit, step, session=session,
                                      on_wait=waiting, sleep=sleep, on_retry=retried,
-                                     on_part=part_done)
+                                     on_part=part_done, bbox=place["bbox"], boundary=boundary)
             store.save_receipt(engine, project_id, job_id, result)
             if result.finished:
                 results[step.key] = result
