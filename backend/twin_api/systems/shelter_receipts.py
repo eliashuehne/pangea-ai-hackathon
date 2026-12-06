@@ -22,6 +22,7 @@ into the site features. Standard library only.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -96,10 +97,17 @@ def ingest(call_ids):
             shares = {h: (exp.get(h) or {}).get("zone_share") for h in COUNTED}
             modelled = all((exp.get(h) or {}).get("modelled") for h in COUNTED)
             zone_free = modelled and all(v == 0 for v in shares.values())
+            # "not modelled for 20% of its points": the layer has no data there
+            gaps = {}
+            for h in COUNTED:
+                m = re.search(r"not modelled for (\d+)% of its points", (exp.get(h) or {}).get("reason") or "")
+                if m:
+                    gaps[h] = round(int(m.group(1)) / 100 * len(pend[gid]["sites"]))
             elev = (site.get("values") or {}).get("elevation") or {}
             rec["groups"][gid] = {"call_id": row["call_id"], "data_version": row.get("data_version"),
                                   "sites": pend[gid]["sites"], "keys": pend[gid]["keys"],
                                   "zone_share": shares, "zone_free": zone_free,
+                                  "points_without_data": gaps,
                                   "outside_boundary": site.get("outside_boundary"),
                                   "elevation_min_m": elev.get("min"), "elevation_max_m": elev.get("max")}
             for sid, k in zip(pend[gid]["sites"], pend[gid]["keys"]):
@@ -108,6 +116,11 @@ def ingest(call_ids):
             found += 1
     save(RECEIPTS, rec)
     bad = [g for g, v in rec["groups"].items() if not v["zone_free"]]
+    gaps = {}
+    for v in rec["groups"].values():
+        for h, n in (v.get("points_without_data") or {}).items():
+            gaps[h] = gaps.get(h, 0) + n
+    print(f"points without data per hazard: {gaps}", file=sys.stderr)
     print(f"recorded {found} groups; {len(rec['sites'])} sites with receipts; "
           f"groups not zone-free: {bad}", file=sys.stderr)
 
