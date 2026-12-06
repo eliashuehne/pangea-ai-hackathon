@@ -19,6 +19,8 @@ import { changeMode, compareChanges, currentChanges, resumeChanges, subscribeToC
 interface Tour {
   scenes?: { title?: string; duration_s: number }[];
   total_s?: number;
+  /** Scene seconds per real second (tour/engine.ts); the clock of the bar shows real seconds. */
+  rate?: number;
   toggle(): void;
   go(index: number): void;
   state(): { phase: string; holding?: boolean; index: number; scene_t?: number; total_t?: number };
@@ -132,7 +134,7 @@ export function twinHost(input: HostInput): SurfaceHost {
       let flight: SurfaceFlight | null = null;
       if (t && t.scenes && t.scenes.length) {
         const f = t.state();
-        flight = { running: f.phase === "run" && !(changes && f.holding), paused: f.phase === "paused", generated: !!changes, index: f.index, scene_t: f.scene_t ?? 0, total_t: f.total_t ?? 0, total_s: t.total_s ?? 0, scenes: t.scenes };
+        flight = { running: f.phase === "run" && !(changes && f.holding), paused: f.phase === "paused", generated: !!changes, index: f.index, scene_t: f.scene_t ?? 0, total_t: (f.total_t ?? 0) / (t.rate || 1), total_s: (t.total_s ?? 0) / (t.rate || 1), scenes: t.scenes };
       }
       return {
         mode: changes ? changeMode(changes) : s.mode,
