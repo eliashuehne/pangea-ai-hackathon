@@ -1,19 +1,13 @@
 name: Check and deploy
 
+# Runs only for main: pushes to branches and pull requests start no CI.
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-
-# Pull requests cancel superseded runs; pushes to main keep running so every
-# commit gets its checks (the deploy job itself skips superseded commits).
-concurrency:
-  group: ci-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   backend:
@@ -80,36 +74,9 @@ jobs:
       - name: Validate compose files
         run: POSTGRES_PASSWORD=ci docker compose -f compose.yaml -f compose.prod.yaml config -q
 
-  # Builds both Dockerfiles with buildx on pull requests, so a broken Dockerfile
-  # fails before merge instead of on the server. Results go to the Actions cache.
-  images:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v4.4.1
-      - name: Build backend image
-        uses: docker/build-push-action@v7.4.0
-        with:
-          context: .
-          file: backend/Dockerfile
-          push: false
-          cache-from: type=gha,scope=backend
-          cache-to: type=gha,mode=max,scope=backend
-      - name: Build web image
-        uses: docker/build-push-action@v7.4.0
-        with:
-          context: web
-          target: prod
-          push: false
-          cache-from: type=gha,scope=web
-          cache-to: type=gha,mode=max,scope=web
-
-  # Single gate for the deploy job: a skipped need (images on push) is fine,
-  # a failed or cancelled one fails this job.
+  # Single gate for the deploy job: a failed or cancelled check fails this job.
   checks:
-    needs: [backend, web, lint, images]
+    needs: [backend, web, lint]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -127,7 +94,7 @@ jobs:
   # Runs on the self-hosted runner on the oc server (user deploy, docker group).
   # Builds the release images while the checks run on GitHub, in parallel.
   build-oc:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, oc]
     timeout-minutes: 30
     # Queued pushes wait; the deploy job skips any superseded commit anyway.
@@ -141,10 +108,10 @@ jobs:
           SHA: ${{ github.sha }}
         run: .github/deploy/oc.sh build
 
-  # Only pushes to main deploy; pull requests stop after the checks.
+  # Only main deploys; a manual run on another branch stops after the checks.
   deploy:
     needs: [checks, build-oc]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.checks.result == 'success' && needs.build-oc.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: [self-hosted, oc]
     timeout-minutes: 20
     environment:

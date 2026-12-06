@@ -13,6 +13,12 @@ export function formatShare(value: number | null | undefined): string {
   return value == null ? "n/a" : `${oneDecimal.format(value * 100)} %`;
 }
 
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+
+export function formatResidents(value: number | null | undefined): string {
+  return value == null ? "n/a" : `${compact.format(value).toLowerCase()} residents`;
+}
+
 export function formatTime(iso: string | null | undefined): string {
   if (!iso) return "";
   const date = new Date(iso);

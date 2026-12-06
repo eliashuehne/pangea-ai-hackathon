@@ -20,6 +20,7 @@ from ..db import (
     revision_assets,
     revision_city_parts,
     revision_layers,
+    revision_comparisons,
     revision_numbers,
     revisions,
 )
@@ -166,6 +167,7 @@ def publish_revision(
     numbers: list[dict[str, Any]],
     assets: list[dict[str, Any]] | None = None,
     city_parts: dict[str, bytes] | None = None,
+    comparisons: list[dict[str, Any]] | None = None,
 ) -> int:
     """Write a new revision with all its rows, then point the project at it.
 
@@ -220,6 +222,11 @@ def publish_revision(
         if assets:
             connection.execute(insert(revision_assets), [
                 {**asset, "project_id": project_id, "revision": number} for asset in assets
+            ])
+        if comparisons:
+            connection.execute(insert(revision_comparisons), [
+                {"project_id": project_id, "revision": number, "key": c["key"], "entry": c}
+                for c in comparisons
             ])
         if city_parts:
             connection.execute(insert(revision_city_parts), [
