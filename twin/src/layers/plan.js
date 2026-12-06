@@ -5,7 +5,7 @@
 //   1. the land in the counted zones turns green and its planting grows,
 //   2. the moves of plan/moves.json travel as arcs from the freed land to the districts
 //      (the largest ones clearly, the others faintly; they fade when the plan is complete),
-//   3. the districts light up and a column per district rises with the residents moving in.
+//   3. the districts light up and a stem per district rises with the residents moving in.
 // With state.plan at 0 this module draws nothing.
 //
 // Every number on screen is read at run time from plan/*.json. The constants below are
@@ -58,10 +58,16 @@ const PLAN_VALUE = 'plan value, not verified yet';
 const PLAN_COMPUTED = 'computed by the plan';
 
 // ---- display assumptions (drawings, not data)
-const INTAKE_COLUMN_MAX_M = 800; // height of the column of the district with the most residents moving in
-const INTAKE_COLUMN_RADIUS_M = 34;
-const INTAKE_HALO_RADIUS_M = 78;
-const INTAKE_BASE_RADIUS_M = 115; // glowing disc on the ground under each column
+const INTAKE_STEM_MAX_M = 340; // height of the stem of the district with the most residents moving in
+const INTAKE_STEM_WIDTH_PX = 2.5; // the stem is a line of constant width on screen, so it hides no buildings
+const INTAKE_HEAD_RADIUS_M = 26; // the dot on top of a stem
+const INTAKE_HEAD_PX = [2.5, 8]; // smallest and largest size of that dot on screen
+const INTAKE_BASE_RADIUS_M = 70; // ring on the ground under each stem
+const INTAKE_STEPS = 48; // the stems rise in this many steps during the transition
+// Planting on land that the river flood reaches (band flood_river of the 100 m grid) goes under
+// while the river flood plays, so it does not look as if it stood on the water.
+const RIVER_CONTROL = 'river';
+const RIVER_BAND = 'flood_river';
 const FLOW_ARC_HEIGHT = 0.22; // peak height of a move arc as a share of its length
 const FLOW_ARC_MIN_M = 60; // lowest peak, so short moves still read as arcs
 const FLOW_MAJOR_SHARE = 0.5; // the largest moves that together carry this share of all moving residents are drawn clearly
@@ -162,7 +168,8 @@ const hazardKey = (hazards) => [...(hazards || [])].map(String).sort().join('+')
 
 const DISTRICT_LOW = mix(C('ground'), C('plan'), 0.45); // wash of the least dense district
 const DISTRICT_HIGH = C('plan'); // wash of the densest district
-const DISTRICT_LIGHT = mix(C('plan'), C('text'), 0.3); // outlines and columns
+const DISTRICT_LIGHT = mix(C('plan'), C('text'), 0.3); // outlines
+const INTAKE_COLOR = mix(C('plan'), C('text'), 0.6); // stems of the residents moving in
 const FLOW_COLOR = mix(C('plan'), C('text'), 0.6); // a move from a block that has no freed land in freed_land.geojson
 // A move takes the colour of the zone it leaves. Keys are the values of `hazards` in freed_land.geojson.
 const FLOW_TINT = 0.4; // share of white light mixed into the zone colour
@@ -483,7 +490,7 @@ export default {
       if (key) this.districtAt.set(key, placesOf(polys));
       const intake = num(p.residents_moved_in);
       if (intake > 0 && maxIntake > 0) {
-        this.districtColumns.push({ position: centre, height: (intake / maxIntake) * INTAKE_COLUMN_MAX_M, feature: f });
+        this.districtColumns.push({ position: centre, height: (intake / maxIntake) * INTAKE_STEM_MAX_M, feature: f });
       }
     }
   },
@@ -508,7 +515,9 @@ export default {
     this.usesDocumented = 0; // freed areas whose look comes from the documented use
     const features = (fc && fc.features) || [];
     this.freedTiles = [];
-    this.plantGroups = new Map(); // use key -> {use, data}
+    this.plantGroups = new Map(); // use key (+ ':wet' on land the river flood reaches) -> {use, wet, data}
+    const grid = this.grid;
+    const flood = grid && grid.has(RIVER_BAND) ? grid.band(RIVER_BAND) : null;
     this.freedAt = new Map(); // block key -> places on the freed land of that block (centres of its pieces)
     this.usesSeen = new Map(); // use key -> use, for the legend
     const prepared = [];
@@ -567,8 +576,11 @@ export default {
             const y = (j + 0.5 + (hash(i, j, 4) - 0.5) * use.jitter) * sy;
             if (!inPolygon(x, y, poly)) continue;
             const shade = 0.7 + 0.3 * hash(i, j, 6);
-            if (!this.plantGroups.has(use.key)) this.plantGroups.set(use.key, { use, data: [] });
-            this.plantGroups.get(use.key).data.push({
+            const cell = flood ? grid.index(x, y) : -1;
+            const wet = cell >= 0 && flood[cell] > 0;
+            const group = wet ? `${use.key}:wet` : use.key;
+            if (!this.plantGroups.has(group)) this.plantGroups.set(group, { use, wet, data: [] });
+            this.plantGroups.get(group).data.push({
               position: [x, y],
               height: lerp(use.height[0], use.height[1], hash(i, j, 5)),
               color: [use.plant[0] * shade, use.plant[1] * shade, use.plant[2] * shade, 255]
@@ -667,6 +679,9 @@ export default {
     const net = clamp01((state.progress && state.progress[NETWORK_CONTROL]) || 0);
     const quiet = 1 - DIM_UNDER_NETWORK * net;
     const quietGround = 1 - DIM_GROUND_UNDER_NETWORK * net;
+    // share of the planting on river flood land that still shows: it goes under as the river flood plays
+    const dryShare = 1 - smooth(clamp01((state.progress && state.progress[RIVER_CONTROL]) || 0));
+    const rise = Math.round(columns * INTAKE_STEPS) / INTAKE_STEPS; // stems rise in steps, so their positions update a few times only
 
     return [
       freed > 0 && this.freedTiles.length &&
@@ -693,7 +708,7 @@ export default {
         ? [...this.plantGroups.values()].map(
             (g) =>
               new deck.ColumnLayer({
-                id: `plan-plants-${g.use.key.replace(/\W+/g, '-')}`,
+                id: `plan-plants-${g.use.key.replace(/\W+/g, '-')}${g.wet ? '-wet' : ''}`,
                 data: g.data,
                 diskResolution: 6,
                 radius: g.use.radius,
@@ -701,9 +716,9 @@ export default {
                 getElevation: (d) => d.height,
                 getFillColor: (d) => d.color,
                 coverage: 0.3 + 0.7 * plants, // the crown widens with the plan
-                elevationScale: plants,
+                elevationScale: plants * (g.wet ? dryShare : 1),
                 extruded: true,
-                opacity: PLANT_OPACITY * quiet * Math.min(1, plants * 3),
+                opacity: PLANT_OPACITY * quiet * Math.min(1, plants * 3) * (g.wet ? dryShare : 1),
                 material: PLANT_MATERIAL
               })
           )
@@ -795,41 +810,38 @@ export default {
           getPosition: (d) => d.position,
           getRadius: INTAKE_BASE_RADIUS_M,
           radiusScale: 0.4 + 0.6 * columns,
-          getFillColor: C('plan'),
+          filled: false,
           stroked: true,
-          getLineColor: DISTRICT_LIGHT,
-          getLineWidth: 5,
+          getLineColor: INTAKE_COLOR,
+          getLineWidth: 4,
           lineWidthMinPixels: 1,
-          opacity: 0.1 * quiet * columns,
+          opacity: 0.45 * quiet * columns,
           parameters: { depthCompare: 'always', depthWriteEnabled: false }
         }),
-      columns > 0 && this.districtColumns.length &&
-        new deck.ColumnLayer({
-          id: 'plan-intake-halo',
-          data: this.districtColumns,
-          diskResolution: 20,
-          radius: INTAKE_HALO_RADIUS_M,
-          getPosition: (d) => d.position,
-          getElevation: (d) => d.height,
-          getFillColor: C('plan'),
-          elevationScale: columns,
-          extruded: true,
-          opacity: 0.07 * quiet * columns,
-          material: false
-        }),
-      columns > 0 && this.districtColumns.length &&
-        new deck.ColumnLayer({
+      rise > 0 && this.districtColumns.length &&
+        new deck.LineLayer({
           id: 'plan-intake',
           data: this.districtColumns,
-          diskResolution: 20,
-          radius: INTAKE_COLUMN_RADIUS_M,
-          getPosition: (d) => d.position,
-          getElevation: (d) => d.height,
-          getFillColor: DISTRICT_LIGHT,
-          elevationScale: columns,
-          extruded: true,
-          opacity: 0.8 * quiet * Math.min(1, columns * 2),
-          material: false,
+          getSourcePosition: (d) => [d.position[0], d.position[1], 0],
+          getTargetPosition: (d) => [d.position[0], d.position[1], d.height * rise],
+          getColor: INTAKE_COLOR,
+          getWidth: INTAKE_STEM_WIDTH_PX,
+          widthUnits: 'pixels',
+          opacity: 0.95 * quiet * Math.min(1, columns * 2),
+          updateTriggers: { getTargetPosition: rise }
+        }),
+      rise > 0 && this.districtColumns.length &&
+        new deck.ScatterplotLayer({
+          id: 'plan-intake-head',
+          data: this.districtColumns,
+          getPosition: (d) => [d.position[0], d.position[1], d.height * rise],
+          getRadius: INTAKE_HEAD_RADIUS_M,
+          radiusMinPixels: INTAKE_HEAD_PX[0],
+          radiusMaxPixels: INTAKE_HEAD_PX[1],
+          billboard: true,
+          getFillColor: INTAKE_COLOR,
+          opacity: 0.95 * quiet * Math.min(1, columns * 2),
+          updateTriggers: { getPosition: rise },
           pickable: true
         })
     ];
@@ -842,7 +854,7 @@ export default {
     const id = info.layer.id;
     let card = null;
     let paths = [];
-    if ((id === 'plan-districts' || id === 'plan-intake') && d.feature) {
+    if ((id === 'plan-districts' || id === 'plan-intake-head') && d.feature) {
       card = this.districtCard(d.feature);
       paths = this.outline(d.feature);
     } else if (id === 'plan-freed' && d.feature) {
@@ -1008,8 +1020,8 @@ export default {
         `<b>Housing districts</b> are coloured by residents per ha in the plan (density_per_ha in ${src(SOURCES.districts.path)}), ` +
           `from ${esc(fmt(this.minDensity))} to ${esc(fmt(this.maxDensity))}.<br>` +
           `<span style="display:inline-block;width:120px;height:8px;border-radius:2px;vertical-align:middle;background:linear-gradient(90deg,${css(DISTRICT_LOW)},${css(DISTRICT_HIGH)})"></span><br>` +
-          `${sw(DISTRICT_LIGHT)}<b>Columns</b> show the residents moving into each district (residents_moved_in in the same file). ` +
-          `The twin draws the tallest column ${INTAKE_COLUMN_MAX_M} m high. The height is a display scale and does not show a building height.`
+          `${sw(INTAKE_COLOR)}<b>Stems</b> show the residents moving into each district (residents_moved_in in the same file). ` +
+          `The twin draws the tallest stem ${INTAKE_STEM_MAX_M} m high. The height is a display scale and does not show a building height.`
       );
     }
     if (this.flowsDrawn) {

@@ -16,6 +16,9 @@ City file fields:
                      tile (plan_exports.py prints the tiles)
   scene_call         find_scenes: the scene the model learns from and reads
   before_call        find_scenes: an earlier scene for the building-site rule
+  series_calls       find_scenes calls of a time series, oldest first, for the
+                     "new in the zone" finds (new_in_zone.py); may repeat the
+                     two scenes above
   clip_to            "grid" (default): the whole 100 m grid; "populated": only
                      the bbox of cells with residents, for boundaries that reach
                      far out over water or empty land (San Francisco includes
@@ -66,6 +69,7 @@ class City:
     scene_call: str
     before_call: str | None
     clip_to: str = "grid"
+    series_calls: list = field(default_factory=list)
     out: Path = field(init=False)
 
     def __post_init__(self):
@@ -82,6 +86,15 @@ class City:
             raise SystemExit(f"{self.name}: no {which} scene call in the city file")
         sc = logged_answer(call)["payload"]["scene"]
         return {**sc, "call_id": call}
+
+    def series(self) -> list[dict]:
+        out = []
+        for call in self.series_calls:
+            sc = logged_answer(call)["payload"]["scene"]
+            out.append({**sc, "call_id": call,
+                        "tci": self.cache / "series" / f"s2_{sc['date'].replace('-', '')}_tci.tif",
+                        "clouds": self.cache / "series" / f"s2_{sc['date'].replace('-', '')}_clouds.tif"})
+        return out
 
     def scene_path(self, which: str = "main") -> Path:
         sc = self.scene(which)
@@ -103,6 +116,7 @@ def load(name: str | None = None) -> City:
         scene_call=cfg["scene_call"],
         before_call=cfg.get("before_call"),
         clip_to=cfg.get("clip_to", "grid"),
+        series_calls=cfg.get("series_calls", []),
     )
 
 

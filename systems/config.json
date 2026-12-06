@@ -1,34 +1,101 @@
 {
-  "about": "Assumptions for the energy and green systems of the Valencia plan. Every external value has a source URL; every toolkit value names its call_id. Change a value here and re-run from backend/: uv run python -m twin_api.systems.energy",
+  "about": "Assumptions for the energy system of the Valencia plan. Every external value has a source URL; every toolkit value names its call_id. Change a value here and re-run from backend/: python3 -m twin_api.systems.energy (or uv run python -m twin_api.systems.energy). The green balance is in PR #15.",
   "data_version": "2026-12-02b",
   "owner": "Peter (pfrohlfs-lab); first set by the Claude session 'Systeme Strom und Gruen' on 2026-12-05",
   "inputs": {
-    "city_read": {"call_id": "e53002a64899f76c", "what": "read_sites on the city boundary e39384d8b7900f24: land cover, biomass, cooling degree days, hot days, solar, wind, soil carbon, population"},
-    "check_city": {"call_id": "9924905561477caa", "population": 860025},
-    "boundary": {"call_id": "6d3ee25abd3381f0", "ref": "e39384d8b7900f24", "note": "find_place preview geometry, used only to estimate how much of each edge cell lies inside the city"},
-    "grid_people_hazards": {"call_id": "6b9539797ece4388", "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"},
-    "grid_land_energy": {"call_id": "28b471bd4bc88dc6", "path": "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"},
-    "grid_ghi_wind_speed": {"call_id": "9c59901d217b616d", "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"},
-    "buildings": {"call_id": "1c93ea29099c3ea4", "path": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"},
-    "substations": {"call_id": "ba6184d9d4c60671", "path": "data/raw/ba6184d9d4c60671_export-features-substations.geojson"},
-    "power_lines": {"call_id": "9da4aea3e52ec445", "path": "data/raw/9da4aea3e52ec445_export-features-power-lines.geojson"},
-    "power_plants": {"call_id": "030fadcaf1cfd1f3", "path": "data/raw/030fadcaf1cfd1f3_export-features-power-plants.geojson"},
+    "city_read": {
+      "call_id": "e53002a64899f76c",
+      "what": "read_sites on the city boundary e39384d8b7900f24: land cover, biomass, cooling degree days, hot days, solar, wind, soil carbon, population"
+    },
+    "check_city": {
+      "call_id": "9924905561477caa",
+      "population": 860025
+    },
+    "boundary": {
+      "call_id": "6d3ee25abd3381f0",
+      "ref": "e39384d8b7900f24",
+      "note": "find_place preview geometry, used only to estimate how much of each edge cell lies inside the city"
+    },
+    "grid_people_hazards": {
+      "call_id": "6b9539797ece4388",
+      "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    },
+    "grid_land_energy": {
+      "call_id": "28b471bd4bc88dc6",
+      "path": "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    },
+    "grid_ghi_wind_speed": {
+      "call_id": "9c59901d217b616d",
+      "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
+    },
+    "buildings": {
+      "call_id": "1c93ea29099c3ea4",
+      "path": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"
+    },
+    "substations": {
+      "call_id": "ba6184d9d4c60671",
+      "path": "data/raw/ba6184d9d4c60671_export-features-substations.geojson"
+    },
+    "power_lines": {
+      "call_id": "9da4aea3e52ec445",
+      "path": "data/raw/9da4aea3e52ec445_export-features-power-lines.geojson"
+    },
+    "power_plants": {
+      "call_id": "030fadcaf1cfd1f3",
+      "path": "data/raw/030fadcaf1cfd1f3_export-features-power-plants.geojson"
+    },
     "plan_districts": "plan/districts.geojson",
     "plan_freed_land": "plan/freed_land.geojson"
   },
-  "zones": ["flood_river:in_zone", "flood_coast", "liquefaction:in_zone", "landslide:in_zone", "wildfire:in_zone"],
-  "green_classes": ["tree cover", "shrubland", "grassland", "cropland", "wetland", "mangroves", "moss and lichen"],
+  "zones": [
+    "flood_river:in_zone",
+    "flood_coast",
+    "liquefaction:in_zone",
+    "landslide:in_zone",
+    "wildfire:in_zone"
+  ],
+  "green_classes": [
+    "tree cover",
+    "shrubland",
+    "grassland",
+    "cropland",
+    "wetland",
+    "mangroves",
+    "moss and lichen"
+  ],
   "demand": {
-    "cooling_degree_days": {"rule": "max", "note": "the hottest projected cell of the city (layer = 90th percentile of the climate models, SSP5-8.5, 2041-2060, base 18 C), applied to every resident", "call_id": "e53002a64899f76c", "path": "payload.sites[0].values.cooling_degree_days.max"},
+    "cooling_degree_days": {
+      "rule": "max",
+      "note": "the hottest projected cell of the city (layer = 90th percentile of the climate models, SSP5-8.5, 2041-2060, base 18 C), applied to every resident",
+      "call_id": "e53002a64899f76c",
+      "path": "payload.sites[0].values.cooling_degree_days.max"
+    },
     "formula": {
       "text": "Degree-day method: heat flow q = UA x dT; yearly energy E = UA x sum(dT x dt); the sum is the degree days. With degree days in K x day, dt = 24 h per day. Cooling electricity = E / SEER.",
       "url": "https://daniel-soto.gitbook.io/em/building-applications/heating-cooling-degree-days",
       "url_2": "https://www.degreedays.net/introduction"
     },
-    "floor_area_m2_per_resident": {"value": 39.89, "year": 2020, "source": "Ajuntament de Valencia, indicator 02102360 'Superficie util media de la vivienda por persona' (useful floor area of main dwellings per resident; from INE Encuesta Continua de Hogares microdata)", "url": "https://www.valencia.es/estadistica/IndSoc/F02102360.pdf"},
-    "envelope_u_w_per_m2k": {"value": 0.90, "source": "Spanish building code CTE DB-HE (version 14 June 2022), Table 3.1.1.b-HE1, limit Klim for private residential use, winter climate zone B, renovations of more than 25 % of the envelope, compactness V/A >= 4 (the highest residential limit of zone B). Valencia is zone B3 (Annex B of the same document).", "url": "https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf"},
-    "envelope_area_per_floor_area": {"value": 1.0, "source": "own assumption: for blocks with V/A = 3 m and 3 m storeys the envelope area equals the floor area. Ventilation heat is not included."},
-    "seer": {"value": 4.6, "source": "Commission Regulation (EU) No 206/2012, Annex I, Table 6: minimum SEER 4.60 for air conditioners (except single and double duct) under 6 kW with refrigerant GWP above 150, from 1 January 2014", "url": "https://eur-lex.europa.eu/eli/reg/2012/206/oj", "url_read": "https://www.legislation.gov.uk/eur/2012/206/annex/I"},
+    "floor_area_m2_per_resident": {
+      "value": 39.89,
+      "year": 2020,
+      "source": "Ajuntament de Valencia, indicator 02102360 'Superficie util media de la vivienda por persona' (useful floor area of main dwellings per resident; from INE Encuesta Continua de Hogares microdata)",
+      "url": "https://www.valencia.es/estadistica/IndSoc/F02102360.pdf"
+    },
+    "envelope_u_w_per_m2k": {
+      "value": 0.9,
+      "source": "Spanish building code CTE DB-HE (version 14 June 2022), Table 3.1.1.b-HE1, limit Klim for private residential use, winter climate zone B, renovations of more than 25 % of the envelope, compactness V/A >= 4 (the highest residential limit of zone B). Valencia is zone B3 (Annex B of the same document).",
+      "url": "https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf"
+    },
+    "envelope_area_per_floor_area": {
+      "value": 1.0,
+      "source": "own assumption: for blocks with V/A = 3 m and 3 m storeys the envelope area equals the floor area. Ventilation heat is not included."
+    },
+    "seer": {
+      "value": 4.6,
+      "source": "Commission Regulation (EU) No 206/2012, Annex I, Table 6: minimum SEER 4.60 for air conditioners (except single and double duct) under 6 kW with refrigerant GWP above 150, from 1 January 2014",
+      "url": "https://eur-lex.europa.eu/eli/reg/2012/206/oj",
+      "url_read": "https://www.legislation.gov.uk/eur/2012/206/annex/I"
+    },
     "other_electricity": {
       "city_electricity_gwh": 2444.31,
       "city_population": 797665,
@@ -51,19 +118,28 @@
       "hot_days_call_id": "e53002a64899f76c",
       "hot_days_path": "payload.sites[0].values.hot_days.max",
       "base_temperature_c": 18.0,
-      "eer": {"value": 3.2, "source": "Commission Directive 2002/31/EC, Annex IV, Table 1.1: energy class A for air-cooled split and multi-split appliances is EER above 3.20", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32002L0031"},
+      "eer": {
+        "value": 3.2,
+        "source": "Commission Directive 2002/31/EC, Annex IV, Table 1.1: energy class A for air-cooled split and multi-split appliances is EER above 3.20",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32002L0031"
+      },
       "note": "winter-evening peak of the other demand and summer cooling peak are added, which errs high"
     }
   },
   "supply": {
-    "pvout": {"call_id": "28b471bd4bc88dc6", "band": "solar_pvout", "unit": "kWh per kWp per day", "days_per_year": 365.25},
+    "pvout": {
+      "call_id": "28b471bd4bc88dc6",
+      "band": "solar_pvout",
+      "unit": "kWh per kWp per day",
+      "days_per_year": 365.25
+    },
     "rooftop": {
       "usable_share_of_footprint": 0.294,
       "usable_share_steps": "0.49 x 0.60: about half (49-64 %) of EU roofs are suitable for PV, then a 60 % reduction coefficient for module spacing, walkways and obstacles; roof area taken equal to building footprint. Lower bound chosen.",
       "source": "Bodis et al. 2019, A high-resolution geospatial assessment of the rooftop solar photovoltaic potential in the European Union, Renewable and Sustainable Energy Reviews 114, 109309, section 2.1",
       "url": "https://doi.org/10.1016/j.rser.2019.109309",
       "url_2": "https://publications.jrc.ec.europa.eu/repository/handle/JRC113070",
-      "kwp_per_m2": 0.20,
+      "kwp_per_m2": 0.2,
       "kwp_per_m2_source": "20 % module efficiency at 1 kW/m2; Fraunhofer ISE reports over 22 % for commercial wafer-based modules",
       "kwp_per_m2_url": "https://www.ise.fraunhofer.de/en/publications/studies/photovoltaics-report",
       "block_cells": 20
@@ -73,7 +149,13 @@
       "kwp_per_m2_land_steps": "0.35 MWdc per acre / 4046.86 m2 per acre = 86.5 W per m2 of land (median fixed-tilt plant, 2019)",
       "source": "Bolinger and Bolinger 2022, Land Requirements for Utility-Scale PV: An Empirical Update on Power and Energy Density, IEEE Journal of Photovoltaics (LBNL summary)",
       "url": "https://emp.lbl.gov/publications/land-requirements-utility-scale-pv",
-      "rules": {"min_open_share": 0.3, "max_green_share": 0.5, "max_residents_per_cell": 1.0, "min_pvout_percentile": 50, "inside_city_only": true},
+      "rules": {
+        "min_open_share": 0.3,
+        "max_green_share": 0.5,
+        "max_residents_per_cell": 1.0,
+        "min_pvout_percentile": 50,
+        "inside_city_only": true
+      },
       "open_land": "open land of a cell = bare share x cell area + paved area, where paved area = built-up share x cell area - GHSL built surface (roofs, already counted as rooftop solar); paved land gets solar canopies",
       "rules_note": "own rules: open (bare or paved) land only, outside every counted zone, a cell mainly not green, nobody living there, not on plan housing or freed land, solar yield at least the city median"
     },
@@ -85,34 +167,153 @@
       "cut_out_ms": 25.0,
       "power_curve_url": "https://raw.githubusercontent.com/NatLabRockies/turbine-models/main/turbine_models/data/Onshore/IEA_Reference_3.4MW_130.csv",
       "power_curve_doc": "https://natlabrockies.github.io/turbine-models/IEA_3.4MW_130_RWT.html",
-      "power_curve_ms_kw": [[3.0, 51.6], [3.5392, 123.4], [4.0485, 213.2], [4.5267, 318.8], [4.973, 436.0], [5.3862, 560.9], [5.7654, 688.9], [6.1098, 819.1], [6.4186, 949.7], [6.6912, 1075.9], [6.9269, 1193.7], [7.1252, 1299.2], [7.2857, 1389.0], [7.408, 1460.1], [7.4919, 1510.2], [7.5371, 1537.7], [7.5435, 1541.7], [7.5758, 1561.6], [7.6468, 1605.9], [7.7563, 1675.9], [7.9041, 1773.5], [8.0899, 1901.5], [8.3132, 2063.3], [8.5735, 2263.3], [8.8703, 2506.6], [9.203, 2799.3], [9.5707, 3148.5], [9.8127, 3370.0], [25.0, 3370.0]],
+      "power_curve_ms_kw": [
+        [
+          3.0,
+          51.6
+        ],
+        [
+          3.5392,
+          123.4
+        ],
+        [
+          4.0485,
+          213.2
+        ],
+        [
+          4.5267,
+          318.8
+        ],
+        [
+          4.973,
+          436.0
+        ],
+        [
+          5.3862,
+          560.9
+        ],
+        [
+          5.7654,
+          688.9
+        ],
+        [
+          6.1098,
+          819.1
+        ],
+        [
+          6.4186,
+          949.7
+        ],
+        [
+          6.6912,
+          1075.9
+        ],
+        [
+          6.9269,
+          1193.7
+        ],
+        [
+          7.1252,
+          1299.2
+        ],
+        [
+          7.2857,
+          1389.0
+        ],
+        [
+          7.408,
+          1460.1
+        ],
+        [
+          7.4919,
+          1510.2
+        ],
+        [
+          7.5371,
+          1537.7
+        ],
+        [
+          7.5435,
+          1541.7
+        ],
+        [
+          7.5758,
+          1561.6
+        ],
+        [
+          7.6468,
+          1605.9
+        ],
+        [
+          7.7563,
+          1675.9
+        ],
+        [
+          7.9041,
+          1773.5
+        ],
+        [
+          8.0899,
+          1901.5
+        ],
+        [
+          8.3132,
+          2063.3
+        ],
+        [
+          8.5735,
+          2263.3
+        ],
+        [
+          8.8703,
+          2506.6
+        ],
+        [
+          9.203,
+          2799.3
+        ],
+        [
+          9.5707,
+          3148.5
+        ],
+        [
+          9.8127,
+          3370.0
+        ],
+        [
+          25.0,
+          3370.0
+        ]
+      ],
       "air_density_kg_m3": 1.225,
       "air_density_note": "standard sea-level air; used to turn the toolkit's wind power density into the mean cube of wind speed",
       "weibull_note": "own step: the Weibull shape k solves Gamma(1+3/k)/Gamma(1+1/k)^3 = (2 P / rho) / v^3 with the toolkit's power density P and mean speed v of the same cell; scale c = v / Gamma(1+1/k). Speeds at 100 m are used for the 110 m hub (no height correction, errs low).",
-      "rules": {"max_green_share": 0.5, "max_residents_per_cell": 1.0, "clearance_m": 300, "max_residents_in_clearance": 50, "min_spacing_rotors": 5, "inside_city_only": true, "max_turbines": 10},
+      "rules": {
+        "max_green_share": 0.5,
+        "max_residents_per_cell": 1.0,
+        "clearance_m": 300,
+        "max_residents_in_clearance": 50,
+        "min_spacing_rotors": 5,
+        "inside_city_only": true,
+        "max_turbines": 10
+      },
       "rules_note": "own rules: outside every counted zone, not on green, nobody living on the cell, at most 50 residents within 300 m, not on plan housing or freed land, at least 5 rotor diameters between turbines"
     }
   },
   "grid": {
-    "spain_mix_2024": {"renewable_share_pct": 56.8, "wind_share_pct": 23.2, "renewable_gwh": 148999, "source": "Red Electrica, press release on the Informe del sistema electrico espanol 2024 (18 March 2025): renewables 56.8 % of the mix, wind leads with 23.2 % of national generation", "url": "https://ree.es/sites/default/files/2025-03/1803_ISE_Nacional_1.pdf"},
-    "replacement_rules": {"max_green_share": 0.25, "inside_city_only": true, "not_on_plan_housing": false, "retire_if_no_homes_within_m": 2000},
+    "spain_mix_2024": {
+      "renewable_share_pct": 56.8,
+      "wind_share_pct": 23.2,
+      "renewable_gwh": 148999,
+      "source": "Red Electrica, press release on the Informe del sistema electrico espanol 2024 (18 March 2025): renewables 56.8 % of the mix, wind leads with 23.2 % of national generation",
+      "url": "https://ree.es/sites/default/files/2025-03/1803_ISE_Nacional_1.pdf"
+    },
+    "replacement_rules": {
+      "max_green_share": 0.25,
+      "inside_city_only": true,
+      "not_on_plan_housing": false,
+      "retire_if_no_homes_within_m": 2000
+    },
     "replacement_note": "own rule: each substation in a counted zone gets a replacement site on the nearest cell outside every zone, not on green and not on freed land; plan housing cells are allowed (compact substations sit inside urban blocks). A substation in a zone with no plan homes within 2 km is retired with the freed land instead."
-  },
-  "green": {
-    "park_rule": {"min_tree_grass_share": 0.5, "max_built_share": 0.3, "radius_cells": 4, "exclude_outside_boundary": true},
-    "parks": [
-      {"id": "park_vivers", "name": "Jardins del Real (Vivers)", "lon": -0.3665, "lat": 39.4795},
-      {"id": "park_botanic", "name": "Jardi Botanic", "lon": -0.3870, "lat": 39.4762},
-      {"id": "park_capcalera", "name": "Parc de Capcalera", "lon": -0.4065, "lat": 39.4790},
-      {"id": "park_benicalap", "name": "Parc de Benicalap", "lon": -0.3950, "lat": 39.4975},
-      {"id": "park_marxalenes", "name": "Parc de Marxalenes", "lon": -0.3835, "lat": 39.4860},
-      {"id": "park_turia_serrans", "name": "Jardi del Turia at Serrans", "lon": -0.3760, "lat": 39.4790},
-      {"id": "park_turia_musica", "name": "Jardi del Turia at the Palau de la Musica", "lon": -0.3590, "lat": 39.4645},
-      {"id": "park_turia_gulliver", "name": "Jardi del Turia at Gulliver", "lon": -0.3520, "lat": 39.4590},
-      {"id": "park_oest", "name": "Parc de l'Oest", "lon": -0.3990, "lat": 39.4650}
-    ],
-    "parks_note": "own selection of established parks (older than the 2010 biomass map); park cells are cells within 4 cells of each centre with tree plus grass share at least 0.5 and built-up share at most 0.3; each cell counts for one park; a park whose cells reach outside the city boundary (read_sites outside_boundary) is left out",
-    "freed_rule": "a freed cell keeps the higher of today's biomass and park density x its land area; its built-up and bare share becomes green, water stays water",
-    "soil_carbon": "the toolkit layer soil_carbon is not live (read_sites e53002a64899f76c: 'not available yet: pending: raw values in 6 depth bands with no unit'), so soil carbon is not counted"
   }
 }
