@@ -178,3 +178,39 @@ def test_every_optimize_call_is_under_10_s(state):
                 {"object_type": "housing", "size": 25338, "move_object_id": "district:D-06-10"}):
         out = optimize(state, dict(req, top_k=3, min_separation_m=500))
         assert out["method"]["elapsed_ms"] < 10000, req
+
+
+class _SlowClock:
+    """time.perf_counter of a machine on which every evaluation of the optimizer takes 50 ms,
+    10 to 100 times longer than on the team's laptops."""
+
+    def __init__(self):
+        self.t = 0.0
+
+    def perf_counter(self):
+        return self.t
+
+
+def test_same_request_same_result_on_a_slow_machine(state, monkeypatch):
+    """No step of the search reads the clock: the same request gives the same surface, candidates
+    and notes on a slow machine; only method.elapsed_ms differs. The previous version took the
+    lattice stride and four cut-offs from the clock, and a quarter of the time budget gave five
+    other candidates."""
+    import twin_api.impact.optimize as O
+    req = {"object_type": "park", "size": 5, "top_k": 3, "min_separation_m": 800}
+    fast = optimize(state, req)
+    clock = _SlowClock()
+    score = O.Search.score
+
+    def slow_score(self, cells):
+        clock.t += 0.05
+        return score(self, cells)
+
+    monkeypatch.setattr(O, "time", clock)
+    monkeypatch.setattr(O.Search, "score", slow_score)
+    slow = optimize(state, req)
+    slow_ms = slow["method"].pop("elapsed_ms")
+    fast["method"].pop("elapsed_ms")
+    assert slow == fast
+    assert fast["candidates"]
+    assert slow_ms >= 1000  # the clock ran slow: at least 20 evaluations of 50 ms

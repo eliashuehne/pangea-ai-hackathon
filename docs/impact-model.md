@@ -104,6 +104,8 @@ The surface is returned as a grid in the encoding of `city-grids` (uint8, 0 mean
 
 Performance targets: evaluate under 300 ms so that dragging feels live; optimize for one object under 10 s. The analysis stays in the standard library, as the rest of `backend/twin_api/`.
 
+Reproducibility: the optimizer reads no clock and draws no random number. Its budgets count cell evaluations (`SURFACE_WORK` for the surface lattice, `GROW_WORK` for greedy growth and swap search, in `backend/twin_api/impact/optimize.py`), and ties go to the lower cell index, so the same request on the same data returns the same surface and candidates on any machine. On 2026-12-05, on a laptop under load from other sessions, one call took 0.1 to 4.4 s for the requests in the tests, moves of every wetland and flood park included.
+
 ## 6. Data: what we have, what we add
 
 We have everything for phase 1 in the repo: the plan grid with people, built area, hazards and land cover, the flood depth grids, buildings with heights, roads and the safe street network, railways, substations and power lines, the systems' sites and the green balance analogs.

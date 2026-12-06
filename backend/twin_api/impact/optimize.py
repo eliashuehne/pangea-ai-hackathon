@@ -5,14 +5,23 @@
    player's exclusion and the cells of the object being moved.
 2. Suitability: the score of placing the object with a compact footprint around each
    anchor (the anchor and the nearest allowed cells up to the object's size), by delta
-   evaluation (``kpis.model_values``). When the city has more anchors than the time
-   budget allows, the anchors of a regular lattice are scored and each other anchor
-   takes the value of its lattice cell; ``method.anchors_evaluated`` says how many.
+   evaluation (``kpis.model_values``). When the city has more anchors than the budget
+   allows, the anchors of a regular lattice are scored and each other anchor takes the
+   value of its lattice cell; ``method.anchors_evaluated`` says how many.
 3. Footprint: from the best anchors (at least the minimum separation apart), grow the
    footprint cell by cell, always adding the neighbour with the best score.
 4. Swap search: move single footprint cells to a neighbouring cell while the score improves.
 5. Each candidate is evaluated in full with its locks; a candidate that breaks a lock is
    never proposed. The top k at least ``min_separation_m`` apart are returned.
+
+Reproducible: no step of the search reads the clock (only ``method.elapsed_ms`` does) or
+draws a random number. The budgets count cell
+evaluations (one evaluation of a footprint that changes w cells counts w, see
+``Search.work``): the lattice stride is the smallest whose lattice has at most
+``SURFACE_WORK / w`` anchors, and greedy growth runs for as many seeds as
+``GROW_WORK`` covers at their largest cost. Ties go to the lower cell index. The same
+request on the same data gives the same surface and candidates on any machine, however
+fast; only ``method.elapsed_ms`` differs.
 
 The surface uses the encoding of the city-grids part: uint8 per 100 m cell, rows north to
 south, 0 means not allowed, 1 to 255 maps the lowest to the highest score evaluated.
@@ -32,14 +41,16 @@ from .locks import check
 from .score import total_fast
 from .state import C_GRID, C_LAND, CityState
 
-SURFACE_BUDGET_S = 3.0  # planned time of the surface scan
-SURFACE_HARD_S = 4.5    # the scan stops here whatever the plan (time since the call started)
+# Budgets in cell evaluations instead of seconds, so the result does not depend on the machine.
+SURFACE_WORK = 15000  # surface scan: lattice anchors x cells one evaluation changes
+MIN_SURFACE = 40      # lattice anchors at least, so a very large object still gets a coarse surface
+GROW_WORK = 12000     # greedy growth and swap search over all seeds, at their largest cost
 GROW_CANDIDATES = 6
 SWAP_CANDIDATES = 4
 SWAP_PASSES = 2
 GROW_MAX = 16  # larger footprints keep their compact shape (greedy growth would cost n * 6 evaluations)
-TIME_LIMIT_S = 7.0  # budget of the whole call; the response stays under 10 s on a loaded machine
 CLIP_PCT = 0.05  # the surface maps scores below this percentile to 1
+NEAR = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]  # a cell and its eight neighbours
 ALLOWED_IN_ZONE = {"park": True, "wetland": True, "housing": False, "shelter": False, "solar_field": False}
 
 
@@ -58,6 +69,16 @@ def sorted_offsets(state: CityState, n: int, reach: int | None = None) -> list:
             for dy in range(-k, k + 1) for dx in range(-k, k + 1)]
     offs.sort()
     return [(dx, dy) for _, dy, dx in offs]
+
+
+def lattice_stride(state: CityState, anchors: list[int], budget: int) -> int:
+    """The smallest stride whose lattice (cells with x and y divisible by it) holds at most
+    ``budget`` of the anchors."""
+    w = state.w
+    stride = max(1, math.isqrt(len(anchors) // max(1, budget)))
+    while sum(1 for a in anchors if not (a // w % stride or a % w % stride)) > budget:
+        stride += 1
+    return stride
 
 
 def multipolygon(state: CityState, cells: list[int]) -> dict:
@@ -123,6 +144,22 @@ class Search:
                     "size": None if self.otype == "housing" else self.size}
         return {"id": "opt", "kind": "place", "object_type": self.otype, "to_cells": cells, "size": self.size}
 
+    def work(self) -> int:
+        """Cells one evaluation changes directly: the footprint, and for a move also the origin.
+        Moving a park or wetland away also recomputes the plan's green spaces that touch the
+        origin (``kpis.GreenAccess.delta_cov``); they count one cell per 100 of their cells.
+        Measured on 2026-12-05 for moves of the eight wetlands, four flood parks and a district,
+        the time per counted cell then lies between 0.02 and 0.13 ms; without that term wetland
+        moves took up to 0.9 ms per counted cell. The budgets count evaluations times this number."""
+        w = self.n + len(self.origin or [])
+        if self.origin and self.otype in ("park", "wetland"):
+            s = self.s
+            K.prepare(s)
+            gp = s._green_plan
+            comps = {gp.comp[j] for i in self.origin for j in s.neighbours(i, NEAR) if gp.comp[j] >= 0}
+            w += sum(len(gp.comps[c]) for c in comps) // 100
+        return w
+
     def fits(self, scn) -> bool:
         """A new housing block must place all its residents under the density cap."""
         return self.move_id or self.otype != "housing" or scn.added >= self.size - 1e-6
@@ -183,27 +220,13 @@ def optimize(state: CityState, req: dict) -> dict:
             "every counted zone, no other field)."
             if se.otype == "solar_field" else "."))
 
-    # ---- 2. suitability surface (lattice stride from a timed sample)
-    probe = anchors[:: max(1, len(anchors) // 40)][:40]
-    warm = se.compact(probe[len(probe) // 2])
-    if warm:
-        se.score(warm)  # the first evaluation builds the relocation index
-    t1 = time.perf_counter()
-    for a in probe:
-        fp = se.compact(a)
-        if fp:
-            se.score(fp)
-    per_eval = (time.perf_counter() - t1) / max(1, len(probe))
-    stride = max(1, math.ceil(math.sqrt(per_eval * len(anchors) / SURFACE_BUDGET_S)))
+    # ---- 2. suitability surface (lattice stride from the budget in cell evaluations, not from the clock)
+    work = se.work()
+    stride = lattice_stride(s, anchors, max(MIN_SURFACE, SURFACE_WORK // work))
     value = {}
-    # the lattice of twice the stride first, so a scan cut short by the budget still covers the city
-    lattice = [a for a in anchors if not (divmod(a, s.w)[0] % stride or divmod(a, s.w)[1] % stride)]
-    lattice.sort(key=lambda a: (divmod(a, s.w)[0] // stride % 2 + divmod(a, s.w)[1] // stride % 2 > 0, a))
-    surface_cut = False
-    for k_a, a in enumerate(lattice):
-        if k_a % 25 == 0 and time.perf_counter() - t0 > SURFACE_HARD_S:
-            surface_cut = True
-            break
+    for a in anchors:
+        if a // s.w % stride or a % s.w % stride:
+            continue
         fp = se.compact(a)
         if fp is None:
             continue
@@ -213,15 +236,11 @@ def optimize(state: CityState, req: dict) -> dict:
     if not value:
         return _empty(s, se, t0, f"No allowed place has room for the object's {se.n} cells.")
     surface = {}
-    s2 = 2 * stride
     for a in anchors:
         y, x = divmod(a, s.w)
         rep = (y - y % stride) * s.w + (x - x % stride)
-        rep2 = (y - y % s2) * s.w + (x - x % s2)
         if rep in value:
             surface[a] = value[rep]
-        elif surface_cut and rep2 in value:
-            surface[a] = value[rep2]
     ordered = sorted(value.values())
     lo, hi = ordered[int(CLIP_PCT * (len(ordered) - 1))], ordered[-1]
     data = bytearray(s.n)
@@ -232,29 +251,25 @@ def optimize(state: CityState, req: dict) -> dict:
     sep = float(req.get("min_separation_m") or 0)
     top_k = int(req.get("top_k") or 5)
     seeds = []
-    for a in sorted(value, key=lambda a: -value[a]):
+    for a in sorted(value, key=lambda a: (-value[a], a)):  # ties: lower cell index first
         if all(s.dist_m(a, b) >= sep for b in seeds):
             seeds.append(a)
         if len(seeds) >= top_k + 3:
             break
     grown = []
     greedy = se.n <= GROW_MAX
-    n_grown = 0
-    budget_hit = False
-    per_seed = per_eval * (se.n * GROW_CANDIDATES + SWAP_PASSES * se.n * SWAP_CANDIDATES + 2)
+    # evaluations of one seed's growth and swap search at most, times the cells each one changes
+    per_seed = (se.n * GROW_CANDIDATES + SWAP_PASSES * se.n * SWAP_CANDIDATES + 2) * work
+    n_grown = min(len(seeds), max(1, GROW_WORK // per_seed)) if greedy else 0
     for k_seed, seed in enumerate(seeds):
         compact = se.compact(seed)
-        # grow only while the time left covers the growth of this seed and the full checks of all
-        reserve = 2 * per_eval * len(seeds) + 0.3
-        left = TIME_LIMIT_S - (time.perf_counter() - t0) - reserve
-        if not greedy or left < per_seed:
+        if k_seed >= n_grown:
             if compact:
                 grown.append(compact)
             continue
-        n_grown += 1
         fp = [seed]
-        while len(fp) < se.n and time.perf_counter() - t0 < TIME_LIMIT_S - reserve:
-            front = sorted(se.frontier(fp), key=lambda j: -surface.get(j, lo))[:GROW_CANDIDATES]
+        while len(fp) < se.n:
+            front = sorted(se.frontier(fp), key=lambda j: (-surface.get(j, lo), j))[:GROW_CANDIDATES]
             if not front:
                 break
             best = max(front, key=lambda j: se.score(fp + [j]))
@@ -268,11 +283,9 @@ def optimize(state: CityState, req: dict) -> dict:
         for _ in range(SWAP_PASSES):
             improved = False
             for k in range(len(fp)):
-                if time.perf_counter() - t0 > TIME_LIMIT_S - reserve:
-                    budget_hit = True
-                    break
                 rest = fp[:k] + fp[k + 1:]
-                front = sorted(se.frontier(rest) - set(fp), key=lambda j: -surface.get(j, lo))[:SWAP_CANDIDATES]
+                front = sorted(se.frontier(rest) - set(fp),
+                               key=lambda j: (-surface.get(j, lo), j))[:SWAP_CANDIDATES]
                 for j in front:
                     trial = rest[:k] + [j] + rest[k:]
                     v = se.score(trial)
@@ -282,7 +295,6 @@ def optimize(state: CityState, req: dict) -> dict:
             if not improved:
                 break
         grown.append(fp)
-    out_of_time = greedy and n_grown < len(seeds)
 
     # ---- 5. full evaluation, locks, separation, top k
     scored = []
@@ -331,14 +343,9 @@ def optimize(state: CityState, req: dict) -> dict:
         if max(parts) > 1:
             notes.append(f"Free ground solar land lies in parcels of 1 to 3 cells, mostly at the city edge, so a field "
                          f"of {se.n} cells joins up to {max(parts)} parcels up to {max(spans) / 1000:.1f} km apart.")
-    if surface_cut:
-        notes.append(f"The surface scan stopped at {SURFACE_HARD_S:.0f} s after {len(value)} anchors; cells "
-                     "without a scored lattice cell take the value of the coarser lattice.")
-    if budget_hit:
-        notes.append(f"The swap search stopped at the {TIME_LIMIT_S:.0f} s budget of the call.")
-    if out_of_time:
-        notes.append(f"Greedy growth and swap search ran for {n_grown} of {len(seeds)} seeds within the "
-                     f"{TIME_LIMIT_S:.0f} s budget; the other seeds keep their compact footprint.")
+    if greedy and n_grown < len(seeds):
+        notes.append(f"Greedy growth and swap search ran for {n_grown} of {len(seeds)} seeds within the budget of "
+                     f"{GROW_WORK:,} cell evaluations; the other seeds keep their compact footprint.")
     if hi - lo < 1e-9:
         notes.append("Every allowed place gives the same score: no place changes a weighted parameter.")
     receipts = sorted({c for r in scored[0][2] if r["available"] for c in r["spec"]["receipt_ids"]}) if scored else [C_GRID, C_LAND]
