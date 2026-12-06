@@ -54,3 +54,40 @@ def test_demand_points_carry_near_line_fields():
         for f in fc["features"]:
             p = f["properties"]
             assert 0 <= p[f"residents_near_{key}"] <= p["residents"]
+
+
+def test_grow_deck_covers_the_deep_bed_next_to_a_named_deck():
+    from twin_api.systems import transit_events as te
+
+    kinds = ["grade", "grade", "deck", "grade", "grade", "grade"]
+    depth = [0.1, 2.0, 5.0, 3.0, 0.4, 2.5]
+    assert te.grow_deck(kinds, depth) == ["grade", "deck", "deck", "deck", "grade", "grade"]
+
+
+def test_vehicle_limits_and_open_rule():
+    from twin_api.systems import transit_events as te
+
+    assert te.is_open(0.30, "car") and not te.is_open(0.31, "car")
+    assert te.is_open(0.5, "bus") and not te.is_open(0.51, "bus")
+    for limit in te.THRESHOLDS.values():
+        assert limit["url"].startswith("https://") and limit["source"]
+
+
+def test_weighted_median():
+    from twin_api.systems import transit_events as te
+
+    assert te.weighted_median([(100, 1), (300, 1), (900, 3)]) == 900
+    assert te.weighted_median([(100, 3), (300, 1)]) == 100
+
+
+def test_crossing_events_file_is_consistent():
+    events = json.loads((REPO_ROOT / "systems/crossings_events.json").read_text(encoding="utf-8"))
+    crossings = json.loads((REPO_ROOT / "systems/crossings.geojson").read_text(encoding="utf-8"))
+    north_south = {f["properties"]["id"] for f in crossings["features"]
+                   if {f["properties"]["side_a"], f["properties"]["side_b"]} == {"north", "south"}}
+    assert {f["properties"]["id"] for f in events["features"]} == north_south
+    assert events["plan"]["sha256"] == crossings["plan"]["sha256"]
+    for event, by_vehicle in events["events"].items():
+        for vehicle, r in by_vehicle.items():
+            opened = [f for f in events["features"] if f["properties"]["events"][event].get(f"open_{vehicle}")]
+            assert r["open"] == len(opened)

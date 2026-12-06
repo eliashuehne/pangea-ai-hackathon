@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1944,
- "verified": 1944,
+ "count": 2023,
+ "verified": 2023,
  "rejected_count": 0,
  "numbers": [
   {
@@ -5388,6 +5388,931 @@
     "6b9539797ece4388"
    ],
    "formula": "sum over cells with any counted zone of built surface x (1 - freed cover fraction)"
+  },
+  {
+   "id": "valencia.green_access.change.from_new_green",
+   "value": 102755,
+   "unit": "residents",
+   "text": "Part of the change in residents within 300 m of a green space that comes from the freed land turned green in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "plan count - plan residents against today's green spaces",
+    "output": "plan/green_access.json",
+    "path": "change.decomposition.from_new_green",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.change.from_residents_moving",
+   "value": -40674,
+   "unit": "residents",
+   "text": "Part of the change in residents within 300 m of a green space that comes from residents moving in housing plan valencia_housing_v0 v0e, with today's green spaces.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "plan residents against today's green spaces - today's residents against today's green spaces",
+    "output": "plan/green_access.json",
+    "path": "change.decomposition.from_residents_moving",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.change.residents_within_300m",
+   "value": 62081,
+   "unit": "residents",
+   "text": "Change in the number of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "plan - today",
+    "output": "plan/green_access.json",
+    "path": "change.residents_within_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.change.share_within_300m_pp",
+   "value": 7.2,
+   "unit": "percentage points",
+   "text": "Change in the share of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "plan share - today share",
+    "output": "plan/green_access.json",
+    "path": "change.share_within_300m_pp",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_01.residents_beyond_300m",
+   "value": 21965,
+   "unit": "residents",
+   "text": "Residents of plan district D-06-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-01].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_02.residents_beyond_300m",
+   "value": 17901,
+   "unit": "residents",
+   "text": "Residents of plan district D-05-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-02].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_03.residents_beyond_300m",
+   "value": 17766,
+   "unit": "residents",
+   "text": "Residents of plan district D-06-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-03].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_04.residents_beyond_300m",
+   "value": 13082,
+   "unit": "residents",
+   "text": "Residents of plan district D-03-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-04].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_05.residents_beyond_300m",
+   "value": 12960,
+   "unit": "residents",
+   "text": "Residents of plan district D-04-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-05].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_06.residents_beyond_300m",
+   "value": 12171,
+   "unit": "residents",
+   "text": "Residents of plan district D-10-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-06].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_07.residents_beyond_300m",
+   "value": 11917,
+   "unit": "residents",
+   "text": "Residents of plan district D-06-10 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-07].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_08.residents_beyond_300m",
+   "value": 10340,
+   "unit": "residents",
+   "text": "Residents of plan district D-09-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-08].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_09.residents_beyond_300m",
+   "value": 9902,
+   "unit": "residents",
+   "text": "Residents of plan district D-05-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-09].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.g_10.residents_beyond_300m",
+   "value": 9132,
+   "unit": "residents",
+   "text": "Residents of plan district D-07-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "district cells: plan residents x share of their 20 m cells beyond 300 m",
+    "output": "plan/green_access_gaps.geojson",
+    "path": "features[id=G-10].properties.residents_beyond_300m_plan",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.plan.green_spaces_count",
+   "value": 630,
+   "unit": "count",
+   "text": "Green spaces of at least 1 ha in the same tiles in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "as today, with freed land greened by its use",
+    "output": "plan/green_access.json",
+    "path": "plan.green_spaces_counted",
+    "round": 0
+   },
+   "note": "Neighbouring green cells merge, so new green can lower the count while it adds area."
+  },
+  {
+   "id": "valencia.green_access.plan.residents_beyond_300m",
+   "value": 247297,
+   "unit": "residents",
+   "text": "Residents of Valencia who live farther than 300 m in a straight line from any green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "all residents - residents within 300 m",
+    "output": "plan/green_access.json",
+    "path": "plan.residents_beyond_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.plan.residents_within_300m",
+   "value": 612728,
+   "unit": "residents",
+   "text": "Residents of Valencia who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "residents of each 100 m cell spread over its 20 m cells by built-up share; summed over the 20 m cells within 300 m (exact distance transform) of a green space; green = WorldCover tree, shrub, grass, wetland, mangrove or moss share at least 0.5, cropland left out; only green land at least 3 cells wide (3 x 3 opening); green space = 8-connected, at least the minimum size; plan residents from plan/cells.csv; freed land greened by its use",
+    "output": "plan/green_access.json",
+    "path": "plan.residents_within_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.plan.share_within_300m_pct",
+   "value": 71.2,
+   "unit": "%",
+   "text": "Share of Valencia's residents who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "100 x residents within 300 m / all residents",
+    "output": "plan/green_access.json",
+    "path": "plan.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_cropland.plan_share_pct",
+   "value": 72.4,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e, with cropland counted as green.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count with cropland counted as green",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.with_cropland.plan.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_cropland.today_share_pct",
+   "value": 65.3,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha today, with cropland counted as green.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count with cropland counted as green",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.with_cropland.today.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_half_ha.plan_share_pct",
+   "value": 80.8,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 0.5 ha in housing plan valencia_housing_v0 v0e.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count with a 0.5 ha minimum",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.half_ha.plan.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_half_ha.today_share_pct",
+   "value": 77.0,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 0.5 ha today.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count with a 0.5 ha minimum",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.half_ha.today.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_no_opening.plan_share_pct",
+   "value": 85.0,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e, with tree-lined streets and narrow strips counted as green space.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "9924905561477caa",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count without the 3 x 3 opening",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.without_opening.plan.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.sensitivity_no_opening.today_share_pct",
+   "value": 81.8,
+   "unit": "%",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha today, with tree-lined streets and narrow strips counted as green space.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "as the main count without the 3 x 3 opening",
+    "output": "plan/green_access.json",
+    "path": "sensitivity.without_opening.today.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.today.green_spaces_count",
+   "value": 712,
+   "unit": "count",
+   "text": "Green spaces of at least 1 ha in the 20 m land cover tiles that cover Valencia's bounding box today.",
+   "verified": true,
+   "call_id": "f918acca8b8e9845",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "f918acca8b8e9845",
+     "3196f065595ece15"
+    ],
+    "step": "8-connected green 20 m cells; spaces of at least the minimum size",
+    "output": "plan/green_access.json",
+    "path": "today.green_spaces_counted",
+    "round": 0
+   },
+   "note": "Includes green spaces inside the tiles but outside the city boundary."
+  },
+  {
+   "id": "valencia.green_access.today.residents_beyond_300m",
+   "value": 309378,
+   "unit": "residents",
+   "text": "Residents of Valencia who live farther than 300 m in a straight line from any green space of at least 1 ha today.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "all residents - residents within 300 m",
+    "output": "plan/green_access.json",
+    "path": "today.residents_beyond_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.today.residents_within_300m",
+   "value": 550647,
+   "unit": "residents",
+   "text": "Residents of Valencia who live within 300 m in a straight line of a green space of at least 1 ha today.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "residents of each 100 m cell spread over its 20 m cells by built-up share; summed over the 20 m cells within 300 m (exact distance transform) of a green space; green = WorldCover tree, shrub, grass, wetland, mangrove or moss share at least 0.5, cropland left out; only green land at least 3 cells wide (3 x 3 opening); green space = 8-connected, at least the minimum size",
+    "output": "plan/green_access.json",
+    "path": "today.residents_within_300m",
+    "round": 0
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
+  },
+  {
+   "id": "valencia.green_access.today.share_within_300m_pct",
+   "value": 64.0,
+   "unit": "%",
+   "text": "Share of Valencia's residents who live within 300 m in a straight line of a green space of at least 1 ha today.",
+   "verified": true,
+   "call_id": "3196f065595ece15",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/green_access.py",
+    "command": "uv run python -m twin_api.plan.green_access (from backend/)",
+    "inputs": [
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "3196f065595ece15",
+     "6b9539797ece4388",
+     "f918acca8b8e9845"
+    ],
+    "step": "100 x residents within 300 m / all residents",
+    "output": "plan/green_access.json",
+    "path": "today.share_within_300m_pct",
+    "round": 1
+   },
+   "note": "Straight-line distance underestimates the walk, so the share within a 300 m walk is lower."
   },
   {
    "id": "valencia.limits.cooling_degree_days.grain_km",
@@ -53841,6 +54766,1902 @@
    "formula": "bins of 4 x 5 cells of the 100 m grid, split by road part, holding plan residents"
   },
   {
+   "id": "valencia.transit.events_hardening.bus_crossings",
+   "value": 0,
+   "unit": "count",
+   "text": "Crossings to harden, in order of benefit, so that both halves keep at least 2 crossings open for bus traffic in the 1-in-500-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "max(0, 2 - crossings open in the 1-in-500-year flood), taken by rank",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_hardening_bus_crossings"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "max(0, 2 - crossings open in the 1-in-500-year flood), taken by rank"
+  },
+  {
+   "id": "valencia.transit.events_hardening.car_crossings",
+   "value": 1,
+   "unit": "count",
+   "text": "Crossings to harden, in order of benefit, so that both halves keep at least 2 crossings open for car traffic in the 1-in-500-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "max(0, 2 - crossings open in the 1-in-500-year flood), taken by rank",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_hardening_car_crossings"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "max(0, 2 - crossings open in the 1-in-500-year flood), taken by rank"
+  },
+  {
+   "id": "valencia.transit.events_hardening.rail_crossings",
+   "value": 0,
+   "unit": "count",
+   "text": "Crossings to harden, in order of benefit, so that both halves keep at least 2 crossings open for rail traffic in the 1-in-500-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "max(0, 2 - crossings open in the 1-in-500-year flood), taken by rank",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_hardening_rail_crossings"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "max(0, 2 - crossings open in the 1-in-500-year flood), taken by rank"
+  },
+  {
+   "id": "valencia.transit.events_rp10.bus_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by bus in the 1-in-10-year river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp10_bus_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp10.bus_plan_residents_losing_nearest",
+   "value": 444811,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south road crossing closes for bus traffic in the 1-in-10-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp10_bus_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp10.car_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by car in the 1-in-10-year river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp10_car_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp10.car_plan_residents_losing_nearest",
+   "value": 611968,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south road crossing closes for car traffic in the 1-in-10-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp10_car_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp10.open_bus",
+   "value": 6,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for bus traffic in the 1-in-10-year river flood (of 14).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp10_open_bus"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp10.open_car",
+   "value": 4,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for car traffic in the 1-in-10-year river flood (of 14).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp10_open_car"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp10.open_rail",
+   "value": 3,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for rail traffic in the 1-in-10-year river flood (of 4).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp10_open_rail"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp10.rail_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by rail in the 1-in-10-year river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp10_rail_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp10.rail_plan_residents_losing_nearest",
+   "value": 185154,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south rail crossing closes for rail traffic in the 1-in-10-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp10_rail_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp100.bus_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by bus in the 1-in-100-year river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp100_bus_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp100.bus_plan_residents_losing_nearest",
+   "value": 550207,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south road crossing closes for bus traffic in the 1-in-100-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp100_bus_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp100.car_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by car in the 1-in-100-year river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp100_car_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp100.car_plan_residents_losing_nearest",
+   "value": 754967,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south road crossing closes for car traffic in the 1-in-100-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp100_car_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp100.open_bus",
+   "value": 5,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for bus traffic in the 1-in-100-year river flood (of 14).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp100_open_bus"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp100.open_car",
+   "value": 2,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for car traffic in the 1-in-100-year river flood (of 14).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp100_open_car"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp100.open_rail",
+   "value": 3,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for rail traffic in the 1-in-100-year river flood (of 4).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp100_open_rail"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp100.rail_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by rail in the 1-in-100-year river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp100_rail_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp100.rail_plan_residents_losing_nearest",
+   "value": 185154,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south rail crossing closes for rail traffic in the 1-in-100-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp100_rail_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp500.bus_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by bus in the 1-in-500-year river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_bus_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp500.bus_plan_residents_losing_nearest",
+   "value": 693206,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south road crossing closes for bus traffic in the 1-in-500-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_bus_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp500.car_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by car in the 1-in-500-year river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_car_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp500.car_plan_residents_losing_nearest",
+   "value": 785706,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south road crossing closes for car traffic in the 1-in-500-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_car_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp500.open_bus",
+   "value": 3,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for bus traffic in the 1-in-500-year river flood (of 14).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_open_bus"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp500.open_car",
+   "value": 1,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for car traffic in the 1-in-500-year river flood (of 14).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_open_car"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp500.open_rail",
+   "value": 3,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for rail traffic in the 1-in-500-year river flood (of 4).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_open_rail"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp500.rail_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by rail in the 1-in-500-year river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_rail_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp500.rail_plan_residents_losing_nearest",
+   "value": 185154,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south rail crossing closes for rail traffic in the 1-in-500-year river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_rail_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp500_50m.bus_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by bus in the 1-in-500-year (50 m grid) river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_50m_bus_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp500_50m.bus_plan_residents_losing_nearest",
+   "value": 691058,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south road crossing closes for bus traffic in the 1-in-500-year (50 m grid) river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_50m_bus_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp500_50m.car_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by car in the 1-in-500-year (50 m grid) river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_50m_car_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp500_50m.car_plan_residents_losing_nearest",
+   "value": 721797,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south road crossing closes for car traffic in the 1-in-500-year (50 m grid) river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_50m_car_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_rp500_50m.open_bus",
+   "value": 4,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for bus traffic in the 1-in-500-year (50 m grid) river flood (of 14).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_50m_open_bus"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.5 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp500_50m.open_car",
+   "value": 3,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for car traffic in the 1-in-500-year (50 m grid) river flood (of 14).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_50m_open_car"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.3 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp500_50m.open_rail",
+   "value": 3,
+   "unit": "count",
+   "text": "North-south crossings of the river zone open for rail traffic in the 1-in-500-year (50 m grid) river flood (of 4).",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ],
+    "step": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_50m_open_rail"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965"
+   ],
+   "formula": "crossings whose deepest at-grade water in the zone is at most 0.17 m, decks and tunnels taken as dry"
+  },
+  {
+   "id": "valencia.transit.events_rp500_50m.rail_plan_residents_cut_off",
+   "value": 0,
+   "unit": "residents",
+   "text": "Plan residents of the two halves who cannot reach the other bank by rail in the 1-in-500-year (50 m grid) river flood, because every crossing of that mode closes.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of both halves if no crossing of the mode stays open, else 0",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_50m_rail_plan_residents_cut_off"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of both halves if no crossing of the mode stays open, else 0"
+  },
+  {
+   "id": "valencia.transit.events_rp500_50m.rail_plan_residents_losing_nearest",
+   "value": 185154,
+   "unit": "residents",
+   "text": "Plan residents of the two halves whose nearest north-south rail crossing closes for rail traffic in the 1-in-500-year (50 m grid) river flood.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "systems/crossings.geojson",
+     "systems/transit_coverage.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "sum of the catchments, on both sides, of the crossings that close",
+    "output": "systems/crossings_events.json",
+    "path": "summary.events_rp500_50m_rail_plan_residents_losing_nearest"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "sum of the catchments, on both sides, of the crossings that close"
+  },
+  {
+   "id": "valencia.transit.events_threshold.bus_depth",
+   "value": 0.5,
+   "unit": "m",
+   "text": "Water depth above which a bus is taken as unable to pass a flooded crossing.",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://knowledge.aidr.org.au/media/3518/adr-guideline-7-3.pdf",
+    "title": "Australian Institute for Disaster Resilience (2017), Guideline 7-3 Flood Hazard, Table 2: hazard class H2 (unsafe for small vehicles) ends at a still water depth of 0.5 m; above it class H3 is unsafe for vehicles. Used as the limit for buses and other large vehicles; the guideline's velocity limit (2 m/s) is not checked because the toolkit has no flow velocity"
+   }
+  },
+  {
+   "id": "valencia.transit.events_threshold.car_depth",
+   "value": 0.3,
+   "unit": "m",
+   "text": "Water depth above which a passenger car is taken as unable to pass a flooded crossing.",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://doi.org/10.1016/j.trd.2017.06.020",
+    "title": "Pregnolato, Ford, Wilkinson and Dawson (2017), The impact of flooding on road transport: a depth-disruption function, Transportation Research Part D 55, 67-81; conclusions: a road is taken as impassable once standing water reaches 30 cm, where passenger cars start to float"
+   }
+  },
+  {
+   "id": "valencia.transit.events_threshold.rail_depth",
+   "value": 0.17,
+   "unit": "m",
+   "text": "Water depth above which a train is taken as unable to pass a flooded crossing.",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://www.rssb.co.uk/research-catalogue/CatalogueItem/T1052",
+    "title": "GB Rule Book as summarised by RSSB research project T1052: with water above the top of the rail head a train may not proceed without permission from operational control. 0.17 m is the height of the rail profile 60E1 (172 mm, EN 13674-1), taking the sleeper top at ground level"
+   }
+  },
+  {
    "id": "valencia.transit.metro_and_tram_400m.plan_share",
    "value": 0.6161,
    "unit": "share",
@@ -53979,6 +56800,356 @@
     "b7d392255c5ea965"
    ],
    "formula": "residents of 50 m samples within the radius of a line / all residents"
+  },
+  {
+   "id": "valencia.transit.moves.metro_tram_400m_after_share",
+   "value": 0.5413,
+   "unit": "share",
+   "text": "Share of the residents the plan moves who live within 400 m of a metro or tram line after the move, in the cells they move to.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of four samples per 100 m cell within the radius of a line / all of them",
+    "output": "systems/transit_moves.json",
+    "path": "summary.moves_metro_tram_400m_after_share"
+   },
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of four samples per 100 m cell within the radius of a line / all of them"
+  },
+  {
+   "id": "valencia.transit.moves.metro_tram_400m_before_share",
+   "value": 0.3592,
+   "unit": "share",
+   "text": "Share of the residents the plan moves who live within 400 m of a metro or tram line before the move, at their homes in the emptied cells.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of four samples per 100 m cell within the radius of a line / all of them",
+    "output": "systems/transit_moves.json",
+    "path": "summary.moves_metro_tram_400m_before_share"
+   },
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of four samples per 100 m cell within the radius of a line / all of them"
+  },
+  {
+   "id": "valencia.transit.moves.metro_tram_median_distance_after",
+   "value": 360,
+   "unit": "m",
+   "text": "Median straight-line distance from the moved residents' new homes to the nearest metro or tram line.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents-weighted median over four samples per cell",
+    "output": "systems/transit_moves.json",
+    "path": "summary.moves_metro_tram_median_distance_after"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents-weighted median over four samples per cell"
+  },
+  {
+   "id": "valencia.transit.moves.metro_tram_median_distance_before",
+   "value": 570,
+   "unit": "m",
+   "text": "Median straight-line distance from the moved residents' old homes to the nearest metro or tram line.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents-weighted median over four samples per cell",
+    "output": "systems/transit_moves.json",
+    "path": "summary.moves_metro_tram_median_distance_before"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents-weighted median over four samples per cell"
+  },
+  {
+   "id": "valencia.transit.moves.rail_any_400m_after_share",
+   "value": 0.7439,
+   "unit": "share",
+   "text": "Share of the residents the plan moves who live within 400 m of a metro, tram or rail line after the move, in the cells they move to.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of four samples per 100 m cell within the radius of a line / all of them",
+    "output": "systems/transit_moves.json",
+    "path": "summary.moves_rail_any_400m_after_share"
+   },
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of four samples per 100 m cell within the radius of a line / all of them"
+  },
+  {
+   "id": "valencia.transit.moves.rail_any_400m_before_share",
+   "value": 0.5435,
+   "unit": "share",
+   "text": "Share of the residents the plan moves who live within 400 m of a metro, tram or rail line before the move, at their homes in the emptied cells.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of four samples per 100 m cell within the radius of a line / all of them",
+    "output": "systems/transit_moves.json",
+    "path": "summary.moves_rail_any_400m_before_share"
+   },
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of four samples per 100 m cell within the radius of a line / all of them"
+  },
+  {
+   "id": "valencia.transit.moves.residents",
+   "value": 169936,
+   "unit": "residents",
+   "text": "Residents the plan moves out of counted zones and partial edge cells.",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "population_today of the cells with role move_zone or move_edge",
+    "output": "systems/transit_moves.json",
+    "path": "summary.moves_residents"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "population_today of the cells with role move_zone or move_edge"
+  },
+  {
+   "id": "valencia.transit.moves_city.metro_tram_400m_share",
+   "value": 0.6242,
+   "unit": "share",
+   "text": "Share of all residents after the plan who live within 400 m of a metro or tram line (cells method).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of four samples per 100 m cell within the radius of a line / all of them",
+    "output": "systems/transit_moves.json",
+    "path": "summary.moves_city_metro_tram_400m_share"
+   },
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of four samples per 100 m cell within the radius of a line / all of them"
+  },
+  {
+   "id": "valencia.transit.moves_city.rail_any_400m_share",
+   "value": 0.7316,
+   "unit": "share",
+   "text": "Share of all residents after the plan who live within 400 m of a metro, tram or rail line (cells method).",
+   "verified": true,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit_events.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit_events",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "9924905561477caa",
+     "b7d392255c5ea965",
+     "f890881da240e2da"
+    ],
+    "step": "residents of four samples per 100 m cell within the radius of a line / all of them",
+    "output": "systems/transit_moves.json",
+    "path": "summary.moves_city_rail_any_400m_share"
+   },
+   "note": "Distance to the line, not to stations, so an upper bound for access. Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "b7d392255c5ea965",
+    "f890881da240e2da"
+   ],
+   "formula": "residents of four samples per 100 m cell within the radius of a line / all of them"
   },
   {
    "id": "valencia.transit.north_south_road_crossings.min_max_depth_rp500_m",
