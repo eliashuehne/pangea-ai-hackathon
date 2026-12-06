@@ -17,7 +17,7 @@ The module uses only the Python standard library, so `python3 -m twin_api.regist
 - One file per area: `data/numbers.d/<area>.json`. The file name is the area.
 - Format: `{"area": "<area>", "numbers": [ ... ]}`. A bare list of entries works too.
 - A fragment holds only ids of its own area. Write it from the script that computes the numbers, so a new run updates it.
-- Areas so far: `city`, `today`, `limits`, `bonus`, `context` (register and README), `plan` (housing plan), `venue` (the event venue in San Francisco, for the pitch), `network`, `energy`, `green`, `shade`, `shelters`, `transit`. A new area is a new file.
+- Areas so far: `city`, `today`, `limits`, `bonus`, `context` (register and README), `plan` (housing plan), `venue` (the event venue in San Francisco, for the pitch), `network`, `energy`, `green`, `shade`, `shelters`, `transit`, `impact` (scenarios of the city impact model, written by `python3 -m twin_api.impact.cli run` from `backend/`; see `data/impact/README.md`). A new area is a new file.
 
 ## IDs
 

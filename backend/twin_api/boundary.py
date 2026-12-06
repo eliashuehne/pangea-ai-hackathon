@@ -30,9 +30,9 @@ import math
 import sys
 from pathlib import Path
 
+from .calllog import LOG, find_call
 from .paths import REPO_ROOT as ROOT
 
-LOG = ROOT / "data" / "calllog.jsonl"
 DEFAULT_CALL = "6d3ee25abd3381f0"
 DEFAULT_REF = "e39384d8b7900f24"
 DEFAULT_GRID = "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
@@ -41,12 +41,10 @@ R_AUTHALIC = 6371007.181
 
 
 def find_entry(call_id: str) -> dict:
-    with open(LOG, encoding="utf-8") as fh:
-        for line in fh:
-            entry = json.loads(line)
-            if entry.get("call_id") == call_id:
-                return entry
-    raise SystemExit(f"call_id {call_id} not in {LOG}")
+    entry = find_call(call_id, LOG)
+    if entry is None:
+        raise SystemExit(f"call_id {call_id} not in {LOG}")
+    return entry
 
 
 def ring_area_m2(ring: list) -> float:

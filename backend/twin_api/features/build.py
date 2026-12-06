@@ -44,16 +44,17 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from twin_api.calllog import LOG as CALLLOG, find_call, read_calls
     from twin_api.grid import read_grid
     from twin_api.paths import REPO_ROOT
 else:
+    from ..calllog import LOG as CALLLOG, find_call, read_calls
     from ..grid import read_grid
     from ..paths import REPO_ROOT
 
 CONFIG = REPO_ROOT / "features" / "config.json"
 OUT_DIR = REPO_ROOT / "features"
 FRAGMENT = REPO_ROOT / "data" / "numbers.d" / "features.json"
-CALLLOG = REPO_ROOT / "data" / "calllog.jsonl"
 SCRIPT = "backend/twin_api/features/build.py"
 COMMAND = "python3 -I backend/twin_api/features/build.py"
 COUNTED = ("flood_river", "flood_coast", "liquefaction", "landslide", "wildfire")
@@ -302,9 +303,7 @@ class Receipts:
     def __init__(self, path: Path):
         self.sites, self.args = {}, {}
         self.data_version = None
-        if not path.exists():
-            return
-        rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+        rows = read_calls(path, missing_ok=True)
         rows.sort(key=lambda r: r.get("ts_utc") or "")
         for r in rows:
             if r.get("tool") != "read_sites" or r.get("status") != "finished":
@@ -397,11 +396,9 @@ class Inputs:
                 self.files[label] = {"path": rel(path), "sha256": sha256(path)}
 
     def _boundary(self, call_id: str):
-        for line in CALLLOG.read_text().splitlines():
-            if call_id in line:
-                r = json.loads(line)
-                if r.get("call_id") == call_id:
-                    return r["response"]["payload"]["candidates"][0]["preview"]["coordinates"]
+        r = find_call(call_id, CALLLOG)
+        if r is not None:
+            return r["response"]["payload"]["candidates"][0]["preview"]["coordinates"]
         raise SystemExit(f"boundary call {call_id} not in the call log")
 
     def depth(self, band: str, c) -> float:

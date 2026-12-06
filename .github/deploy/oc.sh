@@ -74,6 +74,9 @@ smoke() {
   echo
   curl -fsS --retry 5 --retry-delay 2 --retry-connrefused "$SMOKE_URL/api/v1/projects" > /dev/null
   curl -fsS --retry 5 --retry-delay 2 --retry-connrefused "$SMOKE_URL/" > /dev/null
+  local version
+  version=$(curl -fsS --retry 5 --retry-delay 2 --retry-connrefused "$SMOKE_URL/version.json")
+  grep -Fq "\"$tag\"" <<< "$version"
   local api_id image
   api_id=$(compose ps -q api | head -n 1)
   if [ -z "$api_id" ]; then
