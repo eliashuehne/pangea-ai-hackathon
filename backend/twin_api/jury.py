@@ -27,8 +27,12 @@ Usage (from backend/):
   uv run python -m twin_api.jury --all [--json report.json]
   uv run python -m twin_api.jury --sample 5 --seed 20261206
   uv run python -m twin_api.jury valencia.today.flood_river   (ids or prefixes)
-Options: --no-run (skip script re-runs), --jobs N, --timeout S, --strict,
---sandbox-dir DIR.
+Options: --no-run (skip script re-runs), --fresh (ignore the cache of earlier
+re-runs), --jobs N, --timeout S, --strict, --sandbox-dir DIR.
+
+A finished re-run is cached in ~/.cache/twin_api_jury (or $XDG_CACHE_HOME)
+under a digest of every input file, the command and the interpreter, so a
+second check of an unchanged tree takes seconds.
 
 Reads data/numbers.json (what the jury sees), data/calllog.jsonl and README.md;
 never writes into the working tree. Standard library only.
@@ -38,6 +42,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import csv
+import hashlib
 import json
 import os
 import random
@@ -398,11 +403,16 @@ def cow_supported(root: Path, base: Path) -> bool:
 class Run:
     cwd: str
     argv: tuple
-    outputs: set
+    paths: dict = field(default_factory=dict)    # output name -> set of paths to read
     seconds: float = 0.0
     error: str = ""
-    data: dict = field(default_factory=dict)   # output name -> parsed fresh file
+    cached: bool = False
+    values: dict = field(default_factory=dict)   # output -> path -> ["value", raw] | ["problem", text]
     missing: dict = field(default_factory=dict)  # output name -> reason
+
+    @property
+    def outputs(self) -> list:
+        return sorted(self.paths)
 
     @property
     def label(self) -> str:
@@ -426,15 +436,22 @@ def execute(run: Run, root: Path, base: Path, cow: bool, python: str, timeout: f
             tail = (proc.stderr or proc.stdout).strip().splitlines()[-1:] or [""]
             run.error = f"the command failed with exit code {proc.returncode}: {tail[0][:200]}"
         else:
-            for name in sorted(run.outputs):
+            for name, paths in sorted(run.paths.items()):
                 path = sandbox / name
                 if not path.exists():
                     run.missing[name] = f"the command did not write {name}"
                     continue
                 try:
-                    run.data[name] = load_output(path)
+                    data = load_output(path)
                 except (ValueError, OSError) as exc:
                     run.missing[name] = f"cannot read the fresh {name}: {exc}"
+                    continue
+                run.values[name] = {}
+                for at in sorted(paths):
+                    try:
+                        run.values[name][at] = ["value", R.resolve(data, at)]
+                    except R.Problem as exc:
+                        run.values[name][at] = ["problem", str(exc)]
     except subprocess.TimeoutExpired:
         run.error = f"the command ran longer than {timeout:.0f} s"
     except OSError as exc:
@@ -458,25 +475,108 @@ def plan_runs(entries: list) -> tuple[dict, dict]:
         except R.Problem as exc:
             problems[e["id"]] = str(exc)
             continue
-        run = runs.setdefault(key, Run(key[0], key[1], set()))
-        if src.get("output"):
-            run.outputs.add(src["output"])
+        run = runs.setdefault(key, Run(key[0], key[1]))
+        if src.get("output") and src.get("path"):
+            run.paths.setdefault(src["output"], set()).add(src["path"])
     return runs, problems
 
 
+# A finished re-run is cached under a digest of every file a sandbox would
+# hold, the command and the interpreter: the same inputs give the same output,
+# so a second check of an unchanged tree takes seconds. --fresh ignores it.
+
+def cache_dir() -> Path:
+    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "twin_api_jury"
+
+
+def tree_digest(root: Path) -> str:
+    h = hashlib.sha256()
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_COPY)
+        for name in sorted(filenames):
+            path = Path(dirpath) / name
+            if path.is_symlink() or not path.is_file():
+                continue
+            h.update(str(path.relative_to(root)).encode() + b"\0")
+            with open(path, "rb") as fh:
+                h.update(hashlib.file_digest(fh, "sha256").digest())
+    return h.hexdigest()
+
+
+def run_key(digest: str, run: Run, python: str) -> str:
+    text = json.dumps([digest, run.cwd, list(run.argv), python, sys.version])
+    return hashlib.sha256(text.encode()).hexdigest()[:32]
+
+
+def from_cache(run: Run, key: str) -> bool:
+    try:
+        saved = json.loads((cache_dir() / "runs" / f"{key}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    for name, paths in run.paths.items():
+        if name not in saved["missing"] and not paths <= set(saved["values"].get(name, {})):
+            return False
+    run.values = {k: v for k, v in saved["values"].items() if k in run.paths}
+    run.missing = {k: v for k, v in saved["missing"].items() if k in run.paths}
+    run.cached, run.seconds = True, 0.0
+    return True
+
+
+def to_cache(run: Run, key: str, keep: int = 300) -> None:
+    folder = cache_dir() / "runs"
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{key}.json").write_text(json.dumps(
+            {"label": run.label, "values": run.values, "missing": run.missing}), encoding="utf-8")
+        for old in sorted(folder.glob("*.json"), key=lambda p: p.stat().st_mtime)[:-keep]:
+            old.unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
+def durations(update: dict | None = None) -> dict:
+    """Seconds of the last re-run per command, to start the slowest first."""
+    path = cache_dir() / "durations.json"
+    try:
+        known = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        known = {}
+    if update:
+        known.update(update)
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(known, indent=1), encoding="utf-8")
+        except OSError:
+            pass
+    return known
+
+
 def run_all(runs: dict, root: Path, jobs: int, timeout: float, python: str,
-            base: Path | None = None, log=print) -> None:
+            base: Path | None = None, log=print, use_cache: bool = True) -> None:
     if not runs:
         return
+    digest = tree_digest(root)
+    keys = {id(run): run_key(digest, run, python) for run in runs.values()}
+    todo = [run for run in runs.values() if not (use_cache and from_cache(run, keys[id(run)]))]
+    if len(todo) < len(runs):
+        log(f"{len(runs) - len(todo)} of {len(runs)} commands from the cache "
+            f"(same inputs as an earlier run; --fresh re-runs them)")
+    if not todo:
+        return
+    known = durations()
+    todo.sort(key=lambda r: -known.get(r.label, 1e9))
     base = Path(base or tempfile.gettempdir())
     cow = cow_supported(root, base)
-    log(f"re-running {len(runs)} commands in sandboxes "
+    log(f"re-running {len(todo)} commands in sandboxes "
         f"({'copy-on-write' if cow else 'copies, data/raw linked'}), {jobs} at a time")
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
-        futures = [pool.submit(execute, run, root, base, cow, python, timeout) for run in runs.values()]
+        futures = [pool.submit(execute, run, root, base, cow, python, timeout) for run in todo]
         for fut in concurrent.futures.as_completed(futures):
             run = fut.result()
             log(f"  {run.seconds:5.1f} s  {run.label}" + (f"  ({run.error})" if run.error else ""))
+            if not run.error:
+                to_cache(run, keys[id(run)])
+    durations({r.label: round(r.seconds, 1) for r in todo if not r.error})
 
 
 def check_script(entry: dict, calls: dict, root: Path, run: Run | None,
@@ -508,16 +608,16 @@ def check_script(entry: dict, calls: dict, root: Path, run: Run | None,
     if run.error:
         return Result(eid, CANNOT, "run_failed", reason=run.error, notes=notes)
     name = src["output"]
-    if name not in run.data:
+    got = run.values.get(name, {}).get(src["path"])
+    if got is None:
         return Result(eid, CANNOT, "no_fresh_output", reason=run.missing.get(name, f"no fresh {name}"),
                       notes=notes)
-    how = f"re-ran {run.label}; {name} at {src['path']}"
-    try:
-        raw = R.resolve(run.data[name], src["path"])
-    except R.Problem as exc:
+    how = (f"re-ran {run.label}" + (" (cached run, same inputs)" if run.cached else "")
+           + f"; {name} at {src['path']}")
+    if got[0] == "problem":
         return Result(eid, MISMATCH, "no_value_at_path", how,
-                      f"the re-run {name} has no value there: {exc}", notes=notes)
-    return compare(entry, raw, src, how, notes)
+                      f"the re-run {name} has no value there: {got[1]}", notes=notes)
+    return compare(entry, got[1], src, how, notes)
 
 
 # ---------------------------------------------------------------- the check
@@ -538,15 +638,20 @@ def needed_entries(selected: list, by_id: dict) -> list:
 
 def check_entries(selected: list, entries: list, repo: Repo, run_scripts: bool = True,
                   jobs: int | None = None, timeout: float = 300.0, python: str | None = None,
-                  sandbox_base: Path | None = None, log=print) -> tuple[dict, list]:
+                  sandbox_base: Path | None = None, log=print,
+                  use_cache: bool = True) -> tuple[dict, list]:
     """Check the selected entries. Returns (results by id, runs)."""
     calls = load_calls(repo.log)
     by_id = {e["id"]: e for e in entries}
     todo = needed_entries(selected, by_id)
     runs, problems = plan_runs(todo)
+    # read every register path of a command, so a cached run serves --all too
+    every, _ = plan_runs(entries)
+    for key, run in runs.items():
+        run.paths = every[key].paths
     if run_scripts:
         run_all(runs, repo.root, jobs or os.cpu_count() or 4, timeout,
-                python or sys.executable, sandbox_base, log)
+                python or sys.executable, sandbox_base, log, use_cache)
     results: dict = {}
     visiting: set = set()
 
@@ -724,7 +829,8 @@ def build_report(args, repo: Repo, log=print) -> dict:
     before = snapshot(guarded)
     results, runs = check_entries(selected, entries, repo, run_scripts=not args.no_run,
                                   jobs=args.jobs, timeout=args.timeout,
-                                  sandbox_base=args.sandbox_dir, log=log)
+                                  sandbox_base=args.sandbox_dir, log=log,
+                                  use_cache=not args.fresh)
     warnings = [f"{p} changed in the working tree during the run"
                 for p, v in snapshot(guarded).items() if before.get(p) != v]
 
@@ -739,8 +845,9 @@ def build_report(args, repo: Repo, log=print) -> dict:
         "register_count": len(entries),
         "counts": counts,
         "seconds": time.monotonic() - start,
-        "runs": [{"command": r.label, "seconds": round(r.seconds, 1), "error": r.error,
-                  "outputs": sorted(r.outputs), "missing": r.missing} for r in runs] if not args.no_run else [],
+        "runs": [{"command": r.label, "seconds": round(r.seconds, 1), "cached": r.cached,
+                  "error": r.error, "outputs": r.outputs, "missing": r.missing}
+                 for r in runs] if not args.no_run else [],
         "readme": readme_findings(entries, results, readme_text) if mode == "all" else [],
         "warnings": warnings,
         "results": rows,
@@ -755,6 +862,7 @@ def main(argv: list | None = None, repo: Repo | None = None) -> int:
     ap.add_argument("--seed", type=int, help="seed for --sample (printed when left out)")
     ap.add_argument("--json", metavar="PATH", help="write the full report as JSON")
     ap.add_argument("--no-run", action="store_true", help="do not re-run scripts")
+    ap.add_argument("--fresh", action="store_true", help="re-run every script, ignore the cache")
     ap.add_argument("--jobs", type=int, help="commands re-run at the same time (default: CPU count)")
     ap.add_argument("--timeout", type=float, default=300.0, help="seconds per command (default 300)")
     ap.add_argument("--strict", action="store_true", help="exit code 1 on 'cannot check' too")

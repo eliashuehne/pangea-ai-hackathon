@@ -41,6 +41,11 @@ def script(eid, value, path, command="python3 -I scripts/make.py"):
                        "step": "2 + 3.", "output": "out/result.json", "path": path}}
 
 
+@pytest.fixture(autouse=True)
+def private_cache(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+
+
 @pytest.fixture
 def repo(tmp_path):
     root = tmp_path / "repo"
@@ -214,3 +219,20 @@ def test_calc_note_uses_scaled_unrounded_inputs(repo, tmp_path):
     exact["value"] = 12.0
     res = check(repo, [area, exact], tmp_path)
     assert res[exact["id"]].notes == ["from the unrounded inputs the value is 12.3"]
+
+
+def test_a_re_run_is_cached_until_an_input_changes(repo, tmp_path):
+    entries = write_register(repo, [script("valencia.plan.result.total", 6, "total")])
+
+    def run():
+        res, runs = jury.check_entries(entries, entries, repo, python=sys.executable,
+                                       sandbox_base=tmp_path, log=lambda _msg: None)
+        return res["valencia.plan.result.total"], runs[0].cached
+
+    first, cached = run()
+    assert first.status == jury.MISMATCH and not cached
+    second, cached = run()
+    assert cached and second.reason == first.reason and "cached run" in second.how
+    (repo.root / "scripts" / "make.py").write_text(SCRIPT.replace("2 + 3", "2 + 4"))
+    third, cached = run()
+    assert not cached and third.status == jury.OK
