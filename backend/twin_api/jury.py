@@ -27,7 +27,8 @@ Usage (from backend/):
   uv run python -m twin_api.jury --all [--json report.json]
   uv run python -m twin_api.jury --sample 5 --seed 20261206
   uv run python -m twin_api.jury valencia.today.flood_river   (ids or prefixes)
-Options: --no-run (skip script re-runs), --jobs N, --timeout S, --strict.
+Options: --no-run (skip script re-runs), --jobs N, --timeout S, --strict,
+--sandbox-dir DIR.
 
 Reads data/numbers.json (what the jury sees), data/calllog.jsonl and README.md;
 never writes into the working tree. Standard library only.
@@ -720,7 +721,8 @@ def build_report(args, repo: Repo, log=print) -> dict:
     guarded += sorted((repo.root / "data" / "numbers.d").glob("*.json")) + [repo.register]
     before = snapshot(guarded)
     results, runs = check_entries(selected, entries, repo, run_scripts=not args.no_run,
-                                  jobs=args.jobs, timeout=args.timeout, log=log)
+                                  jobs=args.jobs, timeout=args.timeout,
+                                  sandbox_base=args.sandbox_dir, log=log)
     warnings = [f"{p} changed in the working tree during the run"
                 for p, v in snapshot(guarded).items() if before.get(p) != v]
 
@@ -743,7 +745,7 @@ def build_report(args, repo: Repo, log=print) -> dict:
     }
 
 
-def main(argv: list | None = None) -> int:
+def main(argv: list | None = None, repo: Repo | None = None) -> int:
     ap = argparse.ArgumentParser(description="Jury dry run: re-compute register numbers")
     ap.add_argument("ids", nargs="*", help="ids or id prefixes to check")
     ap.add_argument("--all", action="store_true", help="check every register entry")
@@ -754,10 +756,11 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--jobs", type=int, help="commands re-run at the same time (default: CPU count)")
     ap.add_argument("--timeout", type=float, default=300.0, help="seconds per command (default 300)")
     ap.add_argument("--strict", action="store_true", help="exit code 1 on 'cannot check' too")
+    ap.add_argument("--sandbox-dir", type=Path, help="where sandboxes go (default: the temp folder)")
     args = ap.parse_args(argv)
     if sum(bool(x) for x in (args.all, args.sample, args.ids)) != 1:
         ap.error("give exactly one of --all, --sample N or ids")
-    report = build_report(args, Repo(), log=lambda msg: print(msg, file=sys.stderr))
+    report = build_report(args, repo or Repo(), log=lambda msg: print(msg, file=sys.stderr))
     print(summarise(report))
     if args.json:
         Path(args.json).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
