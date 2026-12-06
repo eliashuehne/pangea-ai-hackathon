@@ -7,8 +7,11 @@ x-backend: &backend
   image: pangea-digital-twin-backend:dev
   environment:
     DATABASE_URL: postgresql://twin:twin@db:5432/twin
+    TWIN_DATA_SOURCE: ${TWIN_DATA_SOURCE:-postgis}
+    TWIN_FIXTURE_ROOT: /app/repo
   volumes:
     - assets:/app/assets
+    - ./:/app/repo:ro
 
 services:
   db:
