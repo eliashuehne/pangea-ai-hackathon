@@ -25,9 +25,9 @@ const COAST_EASE = 0.5; // exponent on the distance from the sea: below 1 gives 
 const COAST_FILL_ALPHA = [30, 92]; // zone share 0 and 1
 const EMBER_GROUPS = 3; // groups of cells that flicker out of phase
 const EMBER_RADIUS_M = 19; // radius of an ember dot for a cell fully in the zone
-const EMBER_HEIGHT_M = 8; // embers are drawn this far above the ground so water does not hide them
-const HEAT_TINT = 0.075; // opacity of the city-wide heat tint
-const HEAT_BREATH = 0.02; // slow change of that opacity
+const OVERLAY_HEIGHT_M = 10; // embers and the coastal limit line are drawn this far above the ground so the water does not hide them
+const HEAT_ALPHA = 30; // alpha (0 to 255) of the city-wide heat tint
+const HEAT_BREATH = 0.25; // share of the tint that slowly comes and goes
 
 const STAGES = [
   null,
@@ -243,7 +243,7 @@ export default {
         [y > 0 ? i - W : -1, ring[2], ring[3]],
         [y < H - 1 ? i + W : -1, ring[0], ring[1]]
       ];
-      for (const [j, a, b] of sides) if (j >= 0 && share[j] === 0) edge.push({ a, b, rank: rank[i] });
+      for (const [j, a, b] of sides) if (j >= 0 && share[j] === 0) edge.push({ a: [a[0], a[1], OVERLAY_HEIGHT_M], b: [b[0], b[1], OVERLAY_HEIGHT_M], rank: rank[i] });
     }
     this.coast = coast;
     this.coastEdge = edge;
@@ -261,7 +261,7 @@ export default {
         pos: [lon, lat],
         ring: g100.rect(i),
         share: fire[i],
-        ember: [lon + (h - 0.5) * 0.5 * g100.dx, lat + (h2 - 0.5) * 0.5 * g100.dy, EMBER_HEIGHT_M],
+        ember: [lon + (h - 0.5) * 0.5 * g100.dx, lat + (h2 - 0.5) * 0.5 * g100.dy, OVERLAY_HEIGHT_M],
         tone: h2
       };
     });
@@ -344,8 +344,9 @@ export default {
           visible: heat > 0,
           filled: true,
           stroked: false,
-          getFillColor: rgb(PALETTE.heat),
-          opacity: heat * (HEAT_TINT + HEAT_BREATH * Math.sin(t * 0.9)),
+          getFillColor: rgb(PALETTE.heat, HEAT_ALPHA),
+          opacity: heat * (1 - HEAT_BREATH * (0.5 + 0.5 * Math.sin(t * 0.9))),
+          material: false,
           pickable: true
         }),
       this.boundary &&
@@ -363,6 +364,7 @@ export default {
       // ---- wildfire: faint zone area under the embers
       new deck.SolidPolygonLayer({
         id: 'hazards-fire',
+        material: false,
         data: this.fire,
         visible: fire > 0,
         getPolygon: (c) => c.ring,
@@ -374,6 +376,7 @@ export default {
       // ---- coast: zone area, bright front, inland limit. All three follow the display order.
       new deck.SolidPolygonLayer({
         id: 'hazards-coast',
+        material: false,
         data: this.coast,
         visible: coast > 0,
         getPolygon: (c) => c.ring,
@@ -385,6 +388,7 @@ export default {
       }),
       new deck.SolidPolygonLayer({
         id: 'hazards-coast-front',
+        material: false,
         data: this.coast,
         visible: coast > 0 && coast < 1,
         getPolygon: (c) => c.ring,
@@ -411,6 +415,7 @@ export default {
       // ---- river: standing water (depth, no zone share), then the flood at its depth
       new deck.SolidPolygonLayer({
         id: 'hazards-standing',
+        material: false,
         data: this.standing,
         visible: river > 0,
         getPolygon: (c) => c.ring,
