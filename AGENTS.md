@@ -13,7 +13,7 @@ These rules apply to every coding agent that works in this repo for Elias, Johan
 - Open a draft PR against `main` right after the first commit (a sub-task targets its parent branch). Title: `[WIP] <task> (<responsible person>)`. The description states goal, folders and files, status and next step. Keep it current.
 - Before you create a file or folder, check the workboard. A folder in someone else's open PR belongs to that PR until it is merged. Ask its person before you change it.
 - Commit in small steps. Push your own branch after every commit, at least every 30 minutes. Pushing your own branch needs no further approval.
-- No session merges into `main`. When the work is done, set the PR to "Ready for review"; Elias or Johannes merges. Never force-push a branch that someone else works on, and never rewrite `main`.
+- No session merges into `main`. When the work is done, set the PR to "Ready for review"; Elias, Johannes or Elias's PR review session merges. The review session may rewrite a PR to fit the architecture below before it merges. Never force-push a branch that someone else works on, and never rewrite `main`.
 
 ## Sync
 
@@ -38,6 +38,18 @@ These rules apply to every coding agent that works in this repo for Elias, Johan
   Taken by others: <folder or task: person, PR>. Do not touch.
   Due by next sync: <concrete result>
   ```
+
+## Architecture (binding for every PR)
+
+Elias decided the architecture on 2026-12-05. A PR that does not fit it is rewritten before it is merged. Read [ARCHITECTURE.md](ARCHITECTURE.md) first.
+
+- **One web app.** The viewer lives in `web/` (React 19, TypeScript, Vite). Libraries come from npm through `web/package.json`; nothing is vendored. Do not start a second frontend folder or a separate static server.
+- **The viewer only talks to the API.** The browser gets every layer, number and receipt from FastAPI (`/api/v1/...`). It never reads files from `data/`, `plan/` or `systems/` directly.
+- **One data source behind the API.** The backend reads data through one data-source interface in `backend/twin_api/`. It has two implementations: fixture files checked into the repo, and PostGIS. A setting chooses which one runs. New data gets added to both, or to the fixture source with a PostGIS follow-up noted in the PR.
+- **Analysis code lives in the backend package.** Computations that produce sites, exposure or numbers go in a module under `backend/twin_api/` (Python 3.12, managed with uv) so the API, the worker and the command line share one implementation. `scripts/` keeps only the call-log hook and one-off tools; do not add new analysis scripts there, and do not copy exposure math between files.
+- **Contracts.** Every API payload has an example in `contracts/examples/` and a Pydantic model in the backend. Change the example in the same PR as the model.
+- **Receipts.** Every number shown has a `call_id` from `data/calllog.jsonl`. PangeAI calls made by backend code (worker, CLI) write to the same call log through `scripts/calllog.py`; a derived number lists the call ids of all its inputs.
+- **Run and check.** Everything runs from the root `compose.yaml`. Before you push, run the checks in the README: `uv run --project backend --locked pytest backend/tests` and `npm --prefix web run build`.
 
 ## Data, numbers and writing
 
