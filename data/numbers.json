@@ -4542,7 +4542,7 @@
     "call_ids": [
      "6a27315997d28508"
     ],
-    "step": "from payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)",
+    "step": "class \"tree cover\" is absent from payload.sites[1].values.land_cover.shares, so the share is 0",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-00-07].properties.tree_share_before"
    }
@@ -4563,7 +4563,7 @@
     "call_ids": [
      "6a27315997d28508"
     ],
-    "step": "from payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[1].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-00-07].properties.check.zone_share_max"
    }
@@ -4643,8 +4643,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "3dbd1715127efbef",
-    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.002777777777777778
   },
@@ -4664,7 +4663,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[1].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-01-07].properties.check.zone_share_max"
    }
@@ -4744,8 +4743,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "fa37b117d28ef7af",
-    "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"]"
    }
   },
   {
@@ -4764,7 +4762,7 @@
     "call_ids": [
      "fa37b117d28ef7af"
     ],
-    "step": "from payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[8].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-03-08].properties.check.zone_share_max"
    }
@@ -4844,8 +4842,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "fa37b117d28ef7af",
-    "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.005555555555555556
   },
@@ -4865,7 +4862,7 @@
     "call_ids": [
      "fa37b117d28ef7af"
     ],
-    "step": "from payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[7].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-03-09].properties.check.zone_share_max"
    }
@@ -4945,8 +4942,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.001153846153846154
   },
@@ -4966,7 +4962,7 @@
     "call_ids": [
      "cd1de53384478c1a"
     ],
-    "step": "from payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[1].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-03-10].properties.check.zone_share_max"
    }
@@ -5046,8 +5042,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0027272727272727275
   },
@@ -5067,7 +5062,7 @@
     "call_ids": [
      "66ebbf955f8d879f"
     ],
-    "step": "from payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[6].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-03-11].properties.check.zone_share_max"
    }
@@ -5147,8 +5142,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "fa37b117d28ef7af",
-    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0036363636363636364
   },
@@ -5168,7 +5162,7 @@
     "call_ids": [
      "fa37b117d28ef7af"
     ],
-    "step": "from payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[6].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-03-12].properties.check.zone_share_max"
    }
@@ -5248,8 +5242,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "c06b31a81c52ba60",
-    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0016666666666666668
   },
@@ -5269,7 +5262,7 @@
     "call_ids": [
      "c06b31a81c52ba60"
     ],
-    "step": "from payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-04-07].properties.check.zone_share_max"
    }
@@ -5349,8 +5342,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "6de5b3c1947123c4",
-    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.000925925925925926
   },
@@ -5370,7 +5362,7 @@
     "call_ids": [
      "6de5b3c1947123c4"
     ],
-    "step": "from payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[3].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-04-08].properties.check.zone_share_max"
    }
@@ -5450,8 +5442,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "fa37b117d28ef7af",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.002142857142857143
   },
@@ -5471,7 +5462,7 @@
     "call_ids": [
      "fa37b117d28ef7af"
     ],
-    "step": "from payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-04-09].properties.check.zone_share_max"
    }
@@ -5551,8 +5542,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "6de5b3c1947123c4",
-    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.003953488372093023
   },
@@ -5572,7 +5562,7 @@
     "call_ids": [
      "6de5b3c1947123c4"
     ],
-    "step": "from payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[6].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-04-10].properties.check.zone_share_max"
    }
@@ -5652,8 +5642,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.001875
   },
@@ -5673,7 +5662,7 @@
     "call_ids": [
      "66ebbf955f8d879f"
     ],
-    "step": "from payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[1].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-04-11].properties.check.zone_share_max"
    }
@@ -5753,8 +5742,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "5c88d1914494dd93",
-    "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"]"
    }
   },
   {
@@ -5773,7 +5761,7 @@
     "call_ids": [
      "5c88d1914494dd93"
     ],
-    "step": "from payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[8].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-04-12].properties.check.zone_share_max"
    }
@@ -5853,8 +5841,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "c06b31a81c52ba60",
-    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.00125
   },
@@ -5874,7 +5861,7 @@
     "call_ids": [
      "c06b31a81c52ba60"
     ],
-    "step": "from payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[2].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-04-13].properties.check.zone_share_max"
    }
@@ -5954,8 +5941,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "c06b31a81c52ba60",
-    "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"]"
    }
   },
   {
@@ -5974,7 +5960,7 @@
     "call_ids": [
      "c06b31a81c52ba60"
     ],
-    "step": "from payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[5].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-05-07].properties.check.zone_share_max"
    }
@@ -6054,8 +6040,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "5c88d1914494dd93",
-    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0015151515151515152
   },
@@ -6075,7 +6060,7 @@
     "call_ids": [
      "5c88d1914494dd93"
     ],
-    "step": "from payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[6].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-05-08].properties.check.zone_share_max"
    }
@@ -6155,8 +6140,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "83c6298d0794286c",
-    "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0033333333333333335
   },
@@ -6176,7 +6160,7 @@
     "call_ids": [
      "83c6298d0794286c"
     ],
-    "step": "from payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[5].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-05-09].properties.check.zone_share_max"
    }
@@ -6256,8 +6240,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "6de5b3c1947123c4",
-    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.003076923076923077
   },
@@ -6277,7 +6260,7 @@
     "call_ids": [
      "6de5b3c1947123c4"
     ],
-    "step": "from payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-05-10].properties.check.zone_share_max"
    }
@@ -6357,8 +6340,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "5c88d1914494dd93",
-    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.004242424242424243
   },
@@ -6378,7 +6360,7 @@
     "call_ids": [
      "5c88d1914494dd93"
     ],
-    "step": "from payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-05-11].properties.check.zone_share_max"
    }
@@ -6458,8 +6440,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.001851851851851852
   },
@@ -6479,7 +6460,7 @@
     "call_ids": [
      "cd1de53384478c1a"
     ],
-    "step": "from payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[2].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-05-12].properties.check.zone_share_max"
    }
@@ -6559,8 +6540,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "83c6298d0794286c",
-    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.000588235294117647
   },
@@ -6580,7 +6560,7 @@
     "call_ids": [
      "83c6298d0794286c"
     ],
-    "step": "from payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[3].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-06-07].properties.check.zone_share_max"
    }
@@ -6660,8 +6640,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "6de5b3c1947123c4",
-    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0020754716981132076
   },
@@ -6681,7 +6660,7 @@
     "call_ids": [
      "6de5b3c1947123c4"
     ],
-    "step": "from payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[2].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-06-08].properties.check.zone_share_max"
    }
@@ -6761,8 +6740,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "83c6298d0794286c",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0029411764705882353
   },
@@ -6782,7 +6760,7 @@
     "call_ids": [
      "83c6298d0794286c"
     ],
-    "step": "from payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-06-09].properties.check.zone_share_max"
    }
@@ -6862,8 +6840,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "6de5b3c1947123c4",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0014102564102564104
   },
@@ -6883,7 +6860,7 @@
     "call_ids": [
      "6de5b3c1947123c4"
     ],
-    "step": "from payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-06-10].properties.check.zone_share_max"
    }
@@ -6963,8 +6940,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0012698412698412698
   },
@@ -6984,7 +6960,7 @@
     "call_ids": [
      "66ebbf955f8d879f"
     ],
-    "step": "from payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-06-11].properties.check.zone_share_max"
    }
@@ -7064,8 +7040,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "5c88d1914494dd93",
-    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0015384615384615385
   },
@@ -7085,7 +7060,7 @@
     "call_ids": [
      "5c88d1914494dd93"
     ],
-    "step": "from payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[3].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-06-12].properties.check.zone_share_max"
    }
@@ -7165,8 +7140,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.002857142857142857
   },
@@ -7186,7 +7160,7 @@
     "call_ids": [
      "cd1de53384478c1a"
     ],
-    "step": "from payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[3].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-07-08].properties.check.zone_share_max"
    }
@@ -7266,8 +7240,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "83c6298d0794286c",
-    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.003076923076923077
   },
@@ -7287,7 +7260,7 @@
     "call_ids": [
      "83c6298d0794286c"
     ],
-    "step": "from payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-07-09].properties.check.zone_share_max"
    }
@@ -7367,8 +7340,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.002857142857142857
   },
@@ -7388,7 +7360,7 @@
     "call_ids": [
      "cd1de53384478c1a"
     ],
-    "step": "from payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-07-10].properties.check.zone_share_max"
    }
@@ -7468,8 +7440,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "5c88d1914494dd93",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.00046511627906976747
   },
@@ -7489,7 +7460,7 @@
     "call_ids": [
      "5c88d1914494dd93"
     ],
-    "step": "from payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-07-11].properties.check.zone_share_max"
    }
@@ -7569,8 +7540,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0008333333333333334
   },
@@ -7590,7 +7560,7 @@
     "call_ids": [
      "cd1de53384478c1a"
     ],
-    "step": "from payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[6].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-07-12].properties.check.zone_share_max"
    }
@@ -7670,8 +7640,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "c06b31a81c52ba60",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
    }
   },
   {
@@ -7690,7 +7659,7 @@
     "call_ids": [
      "c06b31a81c52ba60"
     ],
-    "step": "from payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-07-13].properties.check.zone_share_max"
    }
@@ -7770,8 +7739,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "fa37b117d28ef7af",
-    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0015384615384615385
   },
@@ -7791,7 +7759,7 @@
     "call_ids": [
      "fa37b117d28ef7af"
     ],
-    "step": "from payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[3].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-08-08].properties.check.zone_share_max"
    }
@@ -7871,8 +7839,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.00125
   },
@@ -7892,7 +7859,7 @@
     "call_ids": [
      "66ebbf955f8d879f"
     ],
-    "step": "from payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-08-09].properties.check.zone_share_max"
    }
@@ -7972,8 +7939,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.004166666666666667
   },
@@ -7993,7 +7959,7 @@
     "call_ids": [
      "cd1de53384478c1a"
     ],
-    "step": "from payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-08-10].properties.check.zone_share_max"
    }
@@ -8073,8 +8039,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"]"
    }
   },
   {
@@ -8093,7 +8058,7 @@
     "call_ids": [
      "cd1de53384478c1a"
     ],
-    "step": "from payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[8].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-08-11].properties.check.zone_share_max"
    }
@@ -8173,8 +8138,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "c06b31a81c52ba60",
-    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0022222222222222222
   },
@@ -8194,7 +8158,7 @@
     "call_ids": [
      "c06b31a81c52ba60"
     ],
-    "step": "from payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[1].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-08-12].properties.check.zone_share_max"
    }
@@ -8274,8 +8238,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0038095238095238095
   },
@@ -8295,7 +8258,7 @@
     "call_ids": [
      "cd1de53384478c1a"
     ],
-    "step": "from payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[5].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-09-10].properties.check.zone_share_max"
    }
@@ -8375,8 +8338,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "5c88d1914494dd93",
-    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0016216216216216215
   },
@@ -8396,7 +8358,7 @@
     "call_ids": [
      "5c88d1914494dd93"
     ],
-    "step": "from payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[1].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-09-11].properties.check.zone_share_max"
    }
@@ -8476,8 +8438,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]"
    }
   },
   {
@@ -8496,7 +8457,7 @@
     "call_ids": [
      "66ebbf955f8d879f"
     ],
-    "step": "from payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[3].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-10-10].properties.check.zone_share_max"
    }
@@ -8576,8 +8537,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "6de5b3c1947123c4",
-    "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0016666666666666668
   },
@@ -8597,7 +8557,7 @@
     "call_ids": [
      "6de5b3c1947123c4"
     ],
-    "step": "from payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[5].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-10-11].properties.check.zone_share_max"
    }
@@ -8677,8 +8637,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "6a27315997d28508",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
    }
   },
   {
@@ -8697,7 +8656,7 @@
     "call_ids": [
      "6a27315997d28508"
     ],
-    "step": "from payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-10-12].properties.check.zone_share_max"
    }
@@ -8777,8 +8736,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "3dbd1715127efbef",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.0013636363636363637
   },
@@ -8798,7 +8756,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-11-09].properties.check.zone_share_max"
    }
@@ -8882,7 +8840,7 @@
     "call_ids": [
      "5c88d1914494dd93"
     ],
-    "step": "from payload.sites[7].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)",
+    "step": "class \"tree cover\" is absent from payload.sites[7].values.land_cover.shares, so the share is 0",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-11-10].properties.tree_share_before"
    }
@@ -8903,7 +8861,7 @@
     "call_ids": [
      "5c88d1914494dd93"
     ],
-    "step": "from payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[7].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-11-10].properties.check.zone_share_max"
    }
@@ -8983,8 +8941,7 @@
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "5c88d1914494dd93",
-    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]",
-    "step": "(a missing class reads as 0)"
+    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]"
    },
    "raw": 0.00125
   },
@@ -9004,7 +8961,7 @@
     "call_ids": [
      "5c88d1914494dd93"
     ],
-    "step": "from payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[2].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-11-11].properties.check.zone_share_max"
    }
@@ -9088,7 +9045,7 @@
     "call_ids": [
      "fa37b117d28ef7af"
     ],
-    "step": "from payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)",
+    "step": "class \"tree cover\" is absent from payload.sites[4].values.land_cover.shares, so the share is 0",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-11-13].properties.tree_share_before"
    }
@@ -9109,7 +9066,7 @@
     "call_ids": [
      "fa37b117d28ef7af"
     ],
-    "step": "from payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-11-13].properties.check.zone_share_max"
    }
@@ -9193,7 +9150,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)",
+    "step": "class \"tree cover\" is absent from payload.sites[5].values.land_cover.shares, so the share is 0",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-11-14].properties.tree_share_before"
    }
@@ -9214,7 +9171,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[5].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-11-14].properties.check.zone_share_max"
    }
@@ -9297,7 +9254,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)",
+    "step": "class \"tree cover\" is absent from payload.sites[3].values.land_cover.shares, so the share is 0",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-12-13].properties.tree_share_before"
    }
@@ -9318,7 +9275,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[3].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-12-13].properties.check.zone_share_max"
    }
@@ -9386,7 +9343,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)",
+    "step": "class \"tree cover\" is absent from payload.sites[4].values.land_cover.shares, so the share is 0",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-12-14].properties.tree_share_before"
    }
@@ -9407,7 +9364,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-12-14].properties.check.zone_share_max"
    }
@@ -9475,7 +9432,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)",
+    "step": "class \"tree cover\" is absent from payload.sites[2].values.land_cover.shares, so the share is 0",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-13-15].properties.tree_share_before"
    }
@@ -9496,7 +9453,7 @@
     "call_ids": [
      "3dbd1715127efbef"
     ],
-    "step": "from payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards",
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[2].exposure; a hazard without data there counts as outside",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-H-13-15].properties.check.zone_share_max"
    }
