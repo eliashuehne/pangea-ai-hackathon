@@ -66,8 +66,10 @@ class Raster:
         self.key, self.input = key, inp
         self.bands = {n: b for n, b in zip(names, bands) if n and b is not None}
         self.meta = meta
-        # cell_m is in the toolkit payload, not the GeoTIFF; 100 m is the recipe's default.
-        self.cell_m = int(inp.cell_m or meta.get("cell_m") or 100)
+        # cell_m is in the toolkit payload, not the GeoTIFF; fall back to the recipe's
+        # default cell size of the grid kind.
+        default = {"grid.flood": 50}.get(key, 20 if key.startswith("grid.wildfire.") else 100)
+        self.cell_m = int(inp.cell_m or meta.get("cell_m") or default)
         self.w, self.h, self.px = meta["width"], meta["height"], meta["pixel_deg"]
         self.west, self.north = meta["west"], meta["north"]
         self.n = self.w * self.h
@@ -387,7 +389,8 @@ class HazardSampler:
         for h in self.hazards:
             tiles = [g for g, _ in self.sources[h] if g.key.startswith("grid.wildfire.")]
             rest = [f"{g.key} band {b}" for g, b in self.sources[h] if not g.key.startswith("grid.wildfire.")]
-            where = ([f"{len(tiles)} grid.wildfire tiles (20 m) band wildfire:in_zone"] if tiles else []) + rest
+            where = ([f"{len(tiles)} grid.wildfire tiles ({tiles[0].cell_m} m) band wildfire:in_zone"]
+                     if tiles else []) + rest
             parts.append(f"{h}: {ZONE_RULES[h]} in " + " else ".join(where))
         return "; ".join(parts)
 

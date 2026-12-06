@@ -19,6 +19,7 @@ from twin_api.workflow import recipe
 from twin_api.workflow.run import call_step, call_until_done
 
 VALENCIA_BBOX = [-0.4325512, 39.2784496, -0.2725205, 39.566609]
+KARACHI_BBOX = [66.2862312, 24.4273517, 67.5827753, 25.676796]
 
 # result.message of the Karachi export_grid refusal on the live app.
 KARACHI_MESSAGE = ("1444 x 1392 cells with 31 bands is over 1,000,000 cells or 16,000,000 "
@@ -39,6 +40,23 @@ def test_import_steps_reuse_the_valencia_calls():
     assert results["grid.hazards"].call_id == "6b9539797ece4388"
     assert results["features.buildings"].call_id == "1c93ea29099c3ea4"
     assert results["features.buildings"].files[0].is_file()
+
+
+def test_wildfire_cell_m_caps_the_tile_count():
+    # Karachi Division's bbox is about 18,000 km2; 20 m tiles would need ~83 calls.
+    cell = recipe.wildfire_cell_m(KARACHI_BBOX)
+    assert cell == 70
+    tile_km2 = recipe.WILDFIRE_TILE_KM2 * (cell / recipe.WILDFIRE_CELL_M) ** 2
+    tiles = recipe.wildfire_tiles(KARACHI_BBOX, tile_km2)
+    assert len(tiles) == 7
+    assert all(recipe.bbox_km2(t) <= tile_km2 + 0.5 for t in tiles)
+    steps = [s for s in recipe.import_steps("x", KARACHI_BBOX) if s.key.startswith("grid.wildfire.")]
+    assert len(steps) == 7
+    assert all(s.args["cell_m"] == 70 and f"({cell} m)" in s.title for s in steps)
+
+
+def test_wildfire_cell_m_keeps_small_bboxes_at_20m():
+    assert recipe.wildfire_cell_m(VALENCIA_BBOX) == recipe.WILDFIRE_CELL_M == 20
 
 
 def test_coarser_cell_m_fits_the_cell_and_band_limits():
