@@ -571,6 +571,44 @@
   "note": "they take 56578 of 68997 zone nodes (82.0%); a node in two zones counts twice; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
  },
  {
+  "id": "shelters.no_way_out_parts_1km",
+  "value": 25,
+  "unit": "network parts",
+  "what": "road network parts of at least 1 km with no link to safe ground",
+  "call_ids": [
+   "b0896891eb575025",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "connected parts of the full road graph not reached from the safe network, total road length >= 1,000 m",
+  "note": "25 of them reach the edge of the city boundary, so their way out probably runs through neighbouring municipalities, which the roads export does not cover; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.partial_flood_river_cells",
+  "value": 3405,
+  "unit": "cells",
+  "what": "100 m cells inside the boundary only partly in the flood_river zone (share between 0 and 1)",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "count of cells with 0 < flood_river:in_zone < 1",
+  "note": "of 7140 cells with flood_river:in_zone > 0; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.partial_flood_coast_cells",
+  "value": 1973,
+  "unit": "cells",
+  "what": "100 m cells inside the boundary only partly in the flood_coast zone (share between 0 and 1)",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "count of cells with 0 < flood_coast < 1",
+  "note": "of 8524 cells with flood_coast > 0; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
   "id": "shelters.safe_buildings",
   "value": 31744,
   "unit": "buildings",

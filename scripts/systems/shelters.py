@@ -470,6 +470,35 @@ def main() -> int:
             "length_m": sum(seg_len_m(*coords[a], *coords[b]) for a, b in tree_edges),
             "lines": lines}
 
+    # network parts with no way out: do they reach the city boundary?
+    def at_edge(c):
+        y, x = divmod(c, width)
+        return any(not (0 <= y + dy < height and 0 <= x + dx < width) or not inside[(y + dy) * width + x + dx]
+                   for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+
+    seen, stuck_parts = set(), []
+    for n0 in adj_all:
+        if n0 in esc or n0 in seen:
+            continue
+        part, stack = [n0], [n0]
+        seen.add(n0)
+        while stack:
+            u = stack.pop()
+            for v, _ in adj_all[u]:
+                if v not in seen:
+                    seen.add(v)
+                    stack.append(v)
+                    part.append(v)
+        length = sum(l for u in part for _, l in adj_all[u]) / 2
+        touches = any((c := cell_of(*coords[u])) is None or not inside[c] or at_edge(c) for u in part)
+        stuck_parts.append((length, touches))
+    long_parts = [t for length, t in stuck_parts if length >= 1000]
+
+    # partial flood cells on the 100 m grid (why flood is read at 50 m)
+    partial = {b: (sum(1 for i in range(n_cells) if inside[i] and num(ba[A[b]][i]) > 0),
+                   sum(1 for i in range(n_cells) if inside[i] and 0 < num(ba[A[b]][i]) < 1))
+               for b in ("flood_river:in_zone", "flood_coast")}
+
     # ------------------------------------------------ outputs
     feats = []
     for k, c in enumerate(chosen):
@@ -651,6 +680,16 @@ def main() -> int:
         f"exit points reached from at least {EXIT_MIN_NODES} street nodes in a zone (shown in the GeoJSON)",
         [CALL["roads"], CALL["grid_a"], CALL["grid_50"]], f"roots with >= {EXIT_MIN_NODES} zone nodes",
         f"they take {main_nodes} of {zone_nodes} zone nodes ({main_nodes / zone_nodes:.1%}); a node in two zones counts twice")
+    add("shelters.no_way_out_parts_1km", len(long_parts), "network parts",
+        "road network parts of at least 1 km with no link to safe ground", [CALL["roads"], CALL["grid_a"], CALL["grid_50"]],
+        "connected parts of the full road graph not reached from the safe network, total road length >= 1,000 m",
+        f"{sum(long_parts)} of them reach the edge of the city boundary, so their way out probably runs "
+        "through neighbouring municipalities, which the roads export does not cover")
+    for b, (n_any, n_part) in partial.items():
+        key = b.split(":")[0]
+        add(f"shelters.partial_{key}_cells", n_part, "cells",
+            f"100 m cells inside the boundary only partly in the {key} zone (share between 0 and 1)",
+            [CALL["grid_a"]], f"count of cells with 0 < {b} < 1", f"of {n_any} cells with {b} > 0")
     add("shelters.safe_buildings", n_safe_buildings, "buildings", "buildings on safe ground (30 m margin)",
         [CALL["buildings"], CALL["grid_a"], CALL["grid_50"]], f"of {n_buildings} buildings")
     add("shelters.walk_edges_kept", edges_kept, "edges", "street edges on safe ground used for walking",
