@@ -72,3 +72,18 @@ def test_district_balances_add_up_and_match_the_register():
         assert p["night_storage_mwh"] >= p["evening_peak_mw"]
     self_sufficient = sum(p["residents"] for p in feats if p["self_sufficient"])
     assert self_sufficient == entries["valencia.energy.districts.self_sufficient_residents"]
+
+
+def test_ground_solar_supply_excludes_sites_outside_toolkit_boundary():
+    ground = [f for f in json.loads(GEOJSON.read_text())["features"]
+              if f["properties"]["kind"] == "ground_pv"]
+    receipts = energy.read_sites_receipts()
+    for feature in ground:
+        receipt = energy.latest_receipt(receipts, feature["id"], feature["geometry"])
+        assert receipt and energy.receipt_ok(receipt), feature["id"]
+    meta = json.loads((GEOJSON.parent / "energy_meta.json").read_text())["ground_pv"]
+    excluded = {site["id"]: site["receipt"] for site in meta["excluded_sites"]}
+    assert excluded == dict.fromkeys(("GS-01", "GS-02", "GS-03", "GS-06", "GS-07"), "41d804a037997991")
+    assert all(f["id"] not in excluded for f in ground)
+    assert meta["kwp"] == round(sum(f["properties"]["kwp"] for f in ground), 1)
+    assert meta["mwh_per_year"] == round(sum(f["properties"]["mwh_per_year"] for f in ground), 1)

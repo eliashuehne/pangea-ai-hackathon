@@ -137,7 +137,8 @@ def write_batches(path: Path, out: dict) -> None:
     head = json.dumps({k: v for k, v in out.items() if k != "requests"}, indent=1, ensure_ascii=False)
     lines = [json.dumps(r, separators=(",", ":"), ensure_ascii=False) for r in out["requests"]]
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(head[:-1].rstrip() + ',\n "requests": [\n  ' + ",\n  ".join(lines) + "\n ]\n}\n")
+        requests = "[\n  " + ",\n  ".join(lines) + "\n ]" if lines else "[]"
+        fh.write(head[:-1].rstrip() + f',\n "requests": {requests}\n}}\n')
 
 
 def fid(f) -> str:
