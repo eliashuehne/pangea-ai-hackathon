@@ -1,56 +1,456 @@
-// Package 2: the city today (buildings, streets, boundary, water, ground).
-// This is the walking skeleton: boundary and buildings with a first height rule.
-// Contract: twin/README.md. Layer ids must start with "city-".
+// Package 2: the city today (ground, boundary, water, rail, streets, buildings).
+// Contract: twin/README.md. Layer ids start with "city-".
+//
+// Everything is prepared once in load(). layers() only changes uniform props
+// (opacity, elevationScale, visible), so no building is rebuilt per frame.
+//
+// Reactions:
+//   state.progress.river | coast | fire   buildings whose centre lies in that zone take the hazard colour
+//   state.plan                            buildings in a counted zone sink and fade (nobody lives there in the plan)
 
-import { PALETTE, rgb, MATERIAL } from '../core/style.js';
+import { PALETTE, rgb, mix, clamp01, smooth, MATERIAL } from '../core/style.js';
+import { SOURCES } from '../core/sources.js';
 
-const FLOOR_M = 3; // display assumption: storey height when only num_floors is known
-const DEFAULT_M = 9; // display assumption: height when nothing is known
+// ---- display assumptions (named in the legend) ------------------------------
+const FLOOR_M = 3; // storey height when only num_floors is known
+const DEFAULT_M = 9; // building height when no source gives one
+const TALL_M = 45; // height at which the building colour reaches its lightest shade
+const TINT_LIFT_M = 0.4; // hazard tint is drawn this much above the roof so it covers the roof layer
+const ROOF_LIFT_M = 0.2; // roof layer sits this much above the walls
+const HAZARD_TINT = 0.82; // strongest share of the hazard colour on a building
+const GROUND_SCALE = 4; // ground image pixels per grid cell side (smoothing only)
 
-function heightOf(f) {
-  const p = f.properties || {};
-  if (p.height_m > 0) return p.height_m;
-  if (p.num_floors > 0) return p.num_floors * FLOOR_M;
-  return DEFAULT_M;
+// street widths in metres, by group
+const ROAD_GROUPS = [
+  { id: 'paths', classes: ['footway', 'pedestrian', 'path', 'cycleway', 'steps', 'track'], width_m: 2, min_px: 0, color: PALETTE.road, alpha: 90 },
+  { id: 'minor', classes: ['residential', 'service', 'unclassified', 'living_street', 'unknown', 'tertiary'], width_m: 5, min_px: 0.4, color: PALETTE.road, alpha: 200 },
+  { id: 'major', classes: ['motorway', 'trunk', 'primary', 'secondary'], width_m: 11, min_px: 1, color: PALETTE.roadMajor, alpha: 215 }
+];
+const WATERWAY_WIDTH_M = { river: 26, canal: 4 };
+const RAIL_WIDTH_M = 3;
+
+// ---- zones, same rule as scripts/build_plan.py -------------------------------
+// A cell is safe when every counted zone band is 0.
+const COUNTED = ['flood_river:in_zone', 'flood_coast', 'liquefaction:in_zone', 'landslide:in_zone', 'wildfire:in_zone'];
+const HAZARDS = [
+  { id: 'river', band: 'flood_river:in_zone', color: PALETTE.river, label: 'River flood zone' },
+  { id: 'coast', band: 'flood_coast', color: PALETTE.coast, label: 'Coastal flood zone' },
+  { id: 'fire', band: 'wildfire:in_zone', color: PALETTE.fire, label: 'Wildfire zone' }
+];
+const ZONE_LABELS = {
+  'flood_river:in_zone': 'River flood zone, 1 in 500 years',
+  flood_coast: 'Coastal flood zone',
+  'liquefaction:in_zone': 'Soft ground (liquefaction) zone',
+  'landslide:in_zone': 'Landslide zone',
+  'wildfire:in_zone': 'Wildfire zone'
+};
+
+// land cover -> ground colour. Bands are shares of the cell (0..1).
+const COVER_COLORS = {
+  'tree cover': PALETTE.green,
+  shrubland: mixHex(PALETTE.green, PALETTE.ground, 0.35),
+  grassland: mixHex(PALETTE.green, PALETTE.ground, 0.45),
+  cropland: mixHex(PALETTE.green, PALETTE.ground, 0.62),
+  'herbaceous wetland': mixHex(PALETTE.green, PALETTE.waterBody, 0.5),
+  wetland: mixHex(PALETTE.green, PALETTE.waterBody, 0.5),
+  mangroves: mixHex(PALETTE.green, PALETTE.waterBody, 0.5),
+  'moss and lichen': mixHex(PALETTE.green, PALETTE.ground, 0.5),
+  'bare / sparse vegetation': mixHex(PALETTE.boundary, PALETTE.ground, 0.72),
+  'bare or sparse vegetation': mixHex(PALETTE.boundary, PALETTE.ground, 0.72),
+  'built-up': mixHex(PALETTE.building, PALETTE.ground, 0.55),
+  'permanent water bodies': PALETTE.waterBody,
+  'snow and ice': PALETTE.ground
+};
+
+function mixHex(a, b, t) {
+  return mix(rgb(a), rgb(b), t);
+}
+const asRgb = (c) => (typeof c === 'string' ? rgb(c) : c);
+
+// ---- geometry helpers --------------------------------------------------------
+/** Area centroid of a ring; falls back to the vertex mean for degenerate rings. */
+function ringCentroid(ring) {
+  let a = 0;
+  let cx = 0;
+  let cy = 0;
+  let mx = 0;
+  let my = 0;
+  const n = ring.length;
+  for (let i = 0, j = n - 1; i < n; j = i++) {
+    const [x0, y0] = ring[j];
+    const [x1, y1] = ring[i];
+    const f = x0 * y1 - x1 * y0;
+    a += f;
+    cx += (x0 + x1) * f;
+    cy += (y0 + y1) * f;
+    mx += x1;
+    my += y1;
+  }
+  if (Math.abs(a) < 1e-14) return [mx / n, my / n];
+  return [cx / (3 * a), cy / (3 * a)];
 }
 
+/** Small stable pseudo-random value 0..1 per building, for a slight colour variation. */
+function jitter(i) {
+  const x = Math.sin(i * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function boundaryFrom(rec, ref) {
+  const cand = rec && rec.response && rec.response.payload && (rec.response.payload.candidates || []).find((c) => c.ref === ref);
+  return cand && cand.preview ? { type: 'Feature', properties: {}, geometry: cand.preview } : null;
+}
+
+// ---- ground image ------------------------------------------------------------
+function groundImage(g) {
+  const covers = g.names.filter((n) => n.startsWith('land_cover:')).map((n) => ({ band: g.band(n), color: asRgb(COVER_COLORS[n.slice('land_cover:'.length)] || PALETTE.ground) }));
+  const water = g.has('water_occurrence') ? g.band('water_occurrence') : null;
+  const waterMax = water ? water.reduce((m, v) => (v > m ? v : m), 0) : 0;
+  const waterColor = rgb(PALETTE.waterBody);
+  const base = rgb(PALETTE.ground);
+  const small = document.createElement('canvas');
+  small.width = g.width;
+  small.height = g.height;
+  const sctx = small.getContext('2d');
+  const img = sctx.createImageData(g.width, g.height);
+  const d = img.data;
+  const n = g.width * g.height;
+  for (let i = 0; i < n; i++) {
+    let r = 0;
+    let gr = 0;
+    let b = 0;
+    let w = 0;
+    let inside = false;
+    for (const c of covers) {
+      const s = c.band[i];
+      if (!(s >= 0)) continue; // NaN: outside the city
+      inside = true;
+      r += c.color[0] * s;
+      gr += c.color[1] * s;
+      b += c.color[2] * s;
+      w += s;
+    }
+    if (!inside) continue; // stays transparent
+    if (w < 1) {
+      r += base[0] * (1 - w);
+      gr += base[1] * (1 - w);
+      b += base[2] * (1 - w);
+    } else {
+      r /= w;
+      gr /= w;
+      b /= w;
+    }
+    if (water && waterMax > 0 && water[i] > 0) {
+      const t = Math.min(1, water[i] / waterMax);
+      r += (waterColor[0] - r) * t;
+      gr += (waterColor[1] - gr) * t;
+      b += (waterColor[2] - b) * t;
+    }
+    d[i * 4] = r;
+    d[i * 4 + 1] = gr;
+    d[i * 4 + 2] = b;
+    d[i * 4 + 3] = 255;
+  }
+  sctx.putImageData(img, 0, 0);
+  // Upscale with smoothing so 100 m cells do not read as hard squares.
+  const big = document.createElement('canvas');
+  big.width = g.width * GROUND_SCALE;
+  big.height = g.height * GROUND_SCALE;
+  const bctx = big.getContext('2d');
+  bctx.imageSmoothingEnabled = true;
+  bctx.imageSmoothingQuality = 'high';
+  bctx.drawImage(small, 0, 0, big.width, big.height);
+  return { image: big, bounds: [g.west, g.north - g.height * g.dy, g.west + g.width * g.dx, g.north] };
+}
+
+// ---- module --------------------------------------------------------------------
 export default {
   id: 'city',
 
   async load(ctx) {
-    const rec = await ctx.calllog.get(ctx.city.find_place_call_id);
-    const cand = rec && rec.response && rec.response.payload && (rec.response.payload.candidates || []).find((c) => c.ref === ctx.city.boundary_ref);
-    this.boundary = cand && cand.preview ? { type: 'Feature', properties: {}, geometry: cand.preview } : null;
-    this.buildings = await ctx.json(ctx.sources.buildings.path);
+    const t0 = performance.now();
+    const [rec, zones, heights, land, buildings, roads, waterways, railways] = await Promise.all([
+      ctx.calllog.get(ctx.city.find_place_call_id),
+      ctx.grid(SOURCES.grid100.path),
+      ctx.grid(SOURCES.gridHeight.path).catch(() => null),
+      ctx.grid(SOURCES.gridLand.path).catch(() => null),
+      ctx.json(SOURCES.buildings.path),
+      ctx.json(SOURCES.roads.path).catch(() => null),
+      ctx.json(SOURCES.waterways.path).catch(() => null),
+      ctx.json(SOURCES.railways.path).catch(() => null)
+    ]);
+    const tFetched = performance.now();
+
+    this.boundary = boundaryFrom(rec, ctx.city.boundary_ref);
+    this.zones = zones;
+    this.ground = land ? groundImage(land) : null;
+
+    // --- buildings: height, zone flags, colour, split into safe and zoned
+    const counted = COUNTED.filter((n) => zones.has(n)).map((n) => ({ name: n, band: zones.band(n) }));
+    const hazardBands = HAZARDS.map((h) => (zones.has(h.band) ? zones.band(h.band) : null));
+    const cellHeight = heights && heights.has('building_height_100m') ? heights.band('building_height_100m') : null;
+    const low = rgb(PALETTE.building);
+    const lit = rgb(PALETTE.buildingLit);
+    const roofLow = mix(low, lit, 0.75);
+    const roofLit = mix(lit, rgb(PALETTE.boundary), 0.55);
+
+    const safe = [];
+    const zoned = [];
+    const byHazard = HAZARDS.map(() => []);
+    const heightSources = { height_m: 0, num_floors: 0, cell: 0, fallback: 0 };
+    let n = 0;
+    for (const f of buildings.features) {
+      const geom = f.geometry;
+      if (!geom) continue;
+      const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
+      const p = f.properties || {};
+      for (const polygon of polys) {
+        if (!polygon.length || polygon[0].length < 4) continue;
+        const [lon, lat] = ringCentroid(polygon[0]);
+        const cell = zones.index(lon, lat);
+        let h;
+        let src;
+        if (p.height_m > 0) {
+          h = p.height_m;
+          src = 'height_m';
+        } else if (p.num_floors > 0) {
+          h = p.num_floors * FLOOR_M;
+          src = 'num_floors';
+        } else {
+          const hc = cellHeight && heights ? cellHeight[heights.index(lon, lat)] : NaN;
+          if (hc > 0) {
+            h = hc;
+            src = 'cell';
+          } else {
+            h = DEFAULT_M;
+            src = 'fallback';
+          }
+        }
+        heightSources[src]++;
+        const t = Math.min(1, h / TALL_M);
+        const k = 0.86 + 0.28 * jitter(n);
+        const shade = (c) => [Math.min(255, c[0] * k), Math.min(255, c[1] * k), Math.min(255, c[2] * k)];
+        const b = {
+          polygon,
+          h,
+          src,
+          cell,
+          lon,
+          lat,
+          floors: p.num_floors > 0 ? p.num_floors : null,
+          height_m: p.height_m > 0 ? p.height_m : null,
+          color: shade(mix(low, lit, t)),
+          roof: shade(mix(roofLow, roofLit, t))
+        };
+        n++;
+        let inZone = false;
+        if (cell >= 0) for (const c of counted) if (c.band[cell] > 0) inZone = true;
+        (inZone ? zoned : safe).push(b);
+        if (cell >= 0) hazardBands.forEach((band, i) => band && band[cell] > 0 && byHazard[i].push(b));
+      }
+    }
+    this.safe = safe;
+    this.zoned = zoned;
+    this.byHazard = byHazard;
+    this.counts = { buildings: n, safe: safe.length, zoned: zoned.length, heightSources };
+
+    // --- streets, water, rail
+    const lines = (fc) => (fc && fc.features ? fc.features.filter((f) => f.geometry && f.geometry.type === 'LineString') : []);
+    const classOf = new Map();
+    ROAD_GROUPS.forEach((g, i) => g.classes.forEach((c) => classOf.set(c, i)));
+    this.roads = ROAD_GROUPS.map(() => []);
+    for (const f of lines(roads)) {
+      const gi = classOf.get(f.properties && f.properties.class);
+      this.roads[gi == null ? 1 : gi].push(f.geometry.coordinates);
+    }
+    this.waterways = lines(waterways).map((f) => ({ path: f.geometry.coordinates, width: WATERWAY_WIDTH_M[f.properties.class] || WATERWAY_WIDTH_M.canal }));
+    this.railways = lines(railways).map((f) => ({ path: f.geometry.coordinates, tunnel: !!f.properties.is_tunnel || f.properties.class === 'subway' }));
+
+    ctx.shared.city = { counts: this.counts, zoned: this.zoned, safe: this.safe };
+    this.timing = { fetch_ms: Math.round(tFetched - t0), prepare_ms: Math.round(performance.now() - tFetched) };
+    console.info('[twin] city loaded', this.timing, this.counts);
   },
 
   layers(state, ctx) {
     const { deck } = ctx;
-    return [
-      this.boundary &&
+    const plan = clamp01(state.plan);
+    const sink = 1 - smooth(plan); // zoned buildings sink into the ground with the plan
+    const zonedVisible = plan < 1;
+    const zonedOpacity = plan < 0.5 ? 1 : Math.max(0, 1 - (plan - 0.5) * 2);
+    const out = [];
+
+    // ground
+    if (this.boundary) {
+      out.push(
+        new deck.GeoJsonLayer({
+          id: 'city-ground',
+          data: this.boundary,
+          filled: true,
+          stroked: false,
+          getFillColor: rgb(PALETTE.ground)
+        })
+      );
+    }
+    if (this.ground) {
+      out.push(
+        new deck.BitmapLayer({
+          id: 'city-landcover',
+          image: this.ground.image,
+          bounds: this.ground.bounds,
+          opacity: 0.9
+        })
+      );
+    }
+    if (this.boundary) {
+      out.push(
         new deck.GeoJsonLayer({
           id: 'city-boundary',
           data: this.boundary,
-          filled: true,
+          filled: false,
           stroked: true,
-          getFillColor: rgb(PALETTE.ground),
-          getLineColor: rgb(PALETTE.boundary),
-          lineWidthMinPixels: 1.5
-        }),
-      new deck.GeoJsonLayer({
-        id: 'city-buildings',
-        data: this.buildings,
-        filled: true,
-        stroked: false,
+          getLineColor: rgb(PALETTE.boundary, 200),
+          lineWidthMinPixels: 1.2
+        })
+      );
+    }
+
+    // water, streets, rail
+    out.push(
+      new deck.PathLayer({
+        id: 'city-waterways',
+        data: this.waterways,
+        getPath: (d) => d.path,
+        getWidth: (d) => d.width,
+        getColor: mix(rgb(PALETTE.waterBody), rgb(PALETTE.river), 0.3),
+        widthUnits: 'meters',
+        widthMinPixels: 0.8,
+        capRounded: true,
+        jointRounded: true
+      })
+    );
+    ROAD_GROUPS.forEach((g, i) => {
+      out.push(
+        new deck.PathLayer({
+          id: `city-roads-${g.id}`,
+          data: this.roads[i],
+          getPath: (d) => d,
+          getColor: rgb(g.color, g.alpha),
+          getWidth: g.width_m,
+          widthUnits: 'meters',
+          widthMinPixels: g.min_px,
+          capRounded: true,
+          jointRounded: true
+        })
+      );
+    });
+    out.push(
+      new deck.PathLayer({
+        id: 'city-railways',
+        data: this.railways,
+        getPath: (d) => d.path,
+        getColor: (d) => rgb(PALETTE.rail, d.tunnel ? 90 : 210),
+        getWidth: RAIL_WIDTH_M,
+        widthUnits: 'meters',
+        widthMinPixels: 0.8
+      })
+    );
+
+    // buildings outside every counted zone: never change
+    out.push(
+      new deck.SolidPolygonLayer({
+        id: 'city-buildings-safe',
+        data: this.safe,
+        getPolygon: (b) => b.polygon,
         extruded: true,
-        getElevation: heightOf,
-        getFillColor: rgb(PALETTE.building),
+        getElevation: (b) => b.h,
+        getFillColor: (b) => b.color,
         material: MATERIAL
       })
-    ];
+    );
+
+    // buildings in a counted zone: sink with the plan, take the hazard colour with a worst case
+    if (zonedVisible) {
+      out.push(
+        new deck.SolidPolygonLayer({
+          id: 'city-buildings-zoned',
+          data: this.zoned,
+          getPolygon: (b) => b.polygon,
+          extruded: true,
+          getElevation: (b) => b.h,
+          elevationScale: sink,
+          getFillColor: (b) => b.color,
+          opacity: zonedOpacity,
+          material: MATERIAL,
+          pickable: true
+        })
+      );
+      HAZARDS.forEach((hz, i) => {
+        const p = clamp01(state.progress[hz.id]);
+        if (!(p > 0) || !this.byHazard[i].length) return;
+        out.push(
+          new deck.SolidPolygonLayer({
+            id: `city-tint-${hz.id}`,
+            data: this.byHazard[i],
+            getPolygon: (b) => b.polygon,
+            extruded: true,
+            getElevation: (b) => b.h + TINT_LIFT_M,
+            elevationScale: sink,
+            getFillColor: rgb(hz.color),
+            opacity: HAZARD_TINT * smooth(p) * zonedOpacity,
+            material: MATERIAL
+          })
+        );
+      });
+    }
+    return out;
   },
 
-  legend() {
-    return `<b>Buildings</b> Overture footprints. Height: height_m, else storeys × ${FLOOR_M} m, else ${DEFAULT_M} m (display assumption).`;
+  onClick(info, ctx) {
+    const b = info.object;
+    if (!b || !this.zones || info.layer.id !== 'city-buildings-zoned') return null;
+    const g = this.zones;
+    const receipt = SOURCES.grid100.call_id;
+    const rows = [];
+    for (const name of COUNTED) {
+      if (!g.has(name) || b.cell < 0) continue;
+      const v = g.band(name)[b.cell];
+      if (v > 0) rows.push({ label: `${ZONE_LABELS[name] || name}: share of the cell`, value: v, receipt });
+    }
+    if (b.cell >= 0 && g.has('flood_river')) {
+      const depth = g.band('flood_river')[b.cell];
+      if (depth > 0) rows.push({ label: 'Water depth in this cell, 1-in-500-year river flood', value: depth, unit: 'm', receipt });
+    }
+    if (b.cell >= 0 && g.has('population')) rows.push({ label: 'Residents in this cell today', value: Math.round(g.band('population')[b.cell]), unit: 'residents', receipt });
+    let how;
+    if (b.src === 'height_m') {
+      rows.push({ label: 'Building height', value: b.height_m, unit: 'm', receipt: SOURCES.buildings.call_id });
+      how = 'Drawn at its recorded height.';
+    } else if (b.src === 'num_floors') {
+      rows.push({ label: 'Storeys', value: b.floors, receipt: SOURCES.buildings.call_id });
+      how = `Drawn at storeys × ${FLOOR_M} m (display assumption).`;
+    } else if (b.src === 'cell') {
+      rows.push({ label: 'Mean building height of its 100 m cell', value: b.h, unit: 'm', receipt: SOURCES.gridHeight.call_id });
+      how = 'No height or storeys recorded. Drawn at the mean building height of its cell.';
+    } else {
+      how = `No height recorded. Drawn at ${DEFAULT_M} m (display assumption).`;
+    }
+    return {
+      kicker: 'City today · building in a counted zone',
+      title: `${b.lat.toFixed(4)}° N, ${Math.abs(b.lon).toFixed(4)}° ${b.lon < 0 ? 'W' : 'E'}`,
+      rows,
+      note: `Zones are read from the 100 m cell under the building's centre. In the plan nobody lives here. ${how}`,
+      source: SOURCES.buildings.path
+    };
+  },
+
+  legend(state) {
+    const out = [
+      `<span class="sw" style="background:${PALETTE.buildingLit}"></span><b>Buildings</b> Overture footprints. Height: height_m, else storeys × ${FLOOR_M} m, else the mean building height of the 100 m cell (GHSL), else ${DEFAULT_M} m. Storey height and the last value are display assumptions.`,
+      `<span class="sw" style="background:${PALETTE.green}"></span><b>Ground</b> land cover shares and water occurrence per 100 m cell. <span class="sw" style="background:${PALETTE.roadMajor}"></span>Streets by class. <span class="sw" style="background:${PALETTE.rail}"></span>Rail.`
+    ];
+    const active = HAZARDS.filter((h) => state.on[h.id]);
+    if (active.length) out.push(`<b>Coloured buildings</b> stand in a 100 m cell that touches the zone: ${active.map((h) => `<span class="sw" style="background:${h.color}"></span>${h.label.toLowerCase()}`).join(' ')}.`);
+    if (state.mode === 'plan') out.push('<b>Plan</b> buildings in cells that touch a counted zone (river, coast, soft ground, landslide, wildfire) are removed.');
+    return out.join('<br>');
   }
 };
