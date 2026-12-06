@@ -89,6 +89,19 @@ class Locator:
         return hits[0] if hits else (None, None)
 
 
+def _resolvable(calls: dict, call_id: str, path: str) -> bool:
+    from .register import Problem, resolve
+
+    call = calls.get(call_id)
+    if call is None:
+        return False
+    try:
+        resolve(call.get("response"), path)
+        return True
+    except (Problem, TypeError, ValueError):
+        return False
+
+
 def to_register(entries, *, city, area, script, command, outputs, fallback=None, tools=None):
     """Return (entries in the register schema, {old id: new id}, fallback values).
 
@@ -96,20 +109,30 @@ def to_register(entries, *, city, area, script, command, outputs, fallback=None,
     ``fallback`` = (output file, key): the caller writes the returned
     ``{measure id: value}`` dict under that key into that file.
     """
-    tools = tools if tools is not None else call_tools()
+    from .register import load_log
+
+    calls = load_log()
+    tools = tools if tools is not None else {k: v.get("tool", "") for k, v in calls.items()}
     loc = Locator(outputs)
     out, mapping, extra = [], {}, {}
     for e in entries:
         nid = new_id(e["id"], city, area)
         mapping[e["id"]] = nid
         src = e["source"]
-        if "call_id" in src:
-            path, _, note = src["path"].partition(" (")
+        path, _, note = str(src.get("path", "")).partition(" (")
+        path = path.strip()
+        if "call_id" in src and _resolvable(calls, src["call_id"], path):
             ns = {"kind": "toolkit", "tool": tools.get(src["call_id"], ""), "call_id": src["call_id"],
-                  "path": path.strip()}
+                  "path": path}
             if note:
                 ns["step"] = "(" + note
         else:
+            if "call_id" in src:
+                # The value is derived from the call but not readable at one path of its
+                # response (a maximum over hazards, a class missing from the answer): the
+                # module's output holds it, and the call stays its receipt.
+                step = f"from {src['path']}"
+                src = {"inputs": [src["call_id"]], "step": step}
             inputs = src.get("inputs", [])
             parts = e["id"].split(".")
             hint = parts[1] if len(parts) == 3 else None
