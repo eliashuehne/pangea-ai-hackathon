@@ -123,3 +123,19 @@ def test_region_can_be_missing(client, monkeypatch):
                         "population": 150000, "latitude": 40.0, "longitude": -3.0}])
     suggestion = client.get("/api/v1/places/suggest", params={"q": "big"}).json()["suggestions"][0]
     assert suggestion["region"] is None
+
+
+def test_curated_title_photo_is_used_before_the_wikipedia_lookup(client, monkeypatch):
+    monkeypatch.setattr(places, "fetch_summary", lambda title: pytest.fail("Wikipedia was asked"))
+    places._photo_cache.clear()
+    response = client.get("/api/v1/places/photo", params={"q": "Hamburg", "country": "Germany"}, follow_redirects=False)
+    assert response.status_code == 302
+    location = response.headers["location"]
+    assert location.startswith(places.COMMONS_FILE_URL) and "Elbphilharmonie" in location
+    assert location.endswith(f"?width={places.CURATED_PHOTO_WIDTH}")
+
+
+def test_curated_photo_matches_city_inside_project_name_and_ignores_accents():
+    assert "Valencia" in places.curated_photo_url("València flood plan")
+    assert "Golden%20Gate" in places.curated_photo_url("San Francisco")
+    assert places.curated_photo_url("Karachi") is None
