@@ -30,6 +30,9 @@ import {
   type Grid,
   type NumberEntry,
 } from "./api";
+import { exposeTwin, startFromUrl } from "./core/expose";
+import { twin, useTwin } from "./core/store";
+import { applyMapView, mapViewOf, view as mapView } from "./core/view";
 import { lonLatToWorld } from "./frame";
 import { LOOK_ID, MODEL, MODEL_HAZARD } from "./look";
 import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geometry.worker";
@@ -70,6 +73,27 @@ const HAZARDS: { key: HazardKey; label: string; detail: string; numbers: string[
     numbers: ["today.wildfire.residents_in_zone", "plan.wildfire.residents_in_zone"],
   },
 ];
+
+// The switches of the overlays this scene draws, registered in the store with the ids of the deck.gl twin.
+// A ported layer registers its own switches the same way (core/README.md).
+const HAZARD_ID: Record<HazardKey, string> = { flood_river: "river", flood_coast: "coast", wildfire: "fire" };
+twin.register([
+  { id: "river", label: "River flood", note: "1 in 500 years", duration_s: 12, counter: { today: "today.flood_river.residents_in_zone", plan: "plan.flood_river.residents_in_zone" } },
+  { id: "coast", label: "Coastal flood", note: "1 in 1000 years on the sea level of 2100", duration_s: 8, counter: { today: "today.flood_coast.residents_in_zone", plan: "plan.flood_coast.residents_in_zone" } },
+  { id: "fire", label: "Wildfire zone", note: "wildland-urban interface or burned since 2017", duration_s: 4, counter: { today: "today.wildfire.residents_in_zone", plan: "plan.wildfire.residents_in_zone" } },
+]);
+if (typeof window !== "undefined") {
+  exposeTwin();
+  startFromUrl(window.location.search);
+}
+
+/** Moves the clock of the store once per frame. Everything that plays reads the store, not a clock of its own. */
+function TwinClock() {
+  useFrame((_, dt) => {
+    twin.step(dt);
+  });
+  return null;
+}
 
 interface Place {
   name: string;
@@ -201,13 +225,14 @@ interface Flight {
 }
 
 /** Camera rig: map controls plus smooth flights between places; exposes the look-at point. */
-function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target: THREE.Vector3; id: number } | null; target: React.RefObject<THREE.Vector3>; start: THREE.Vector3 }) {
+function CameraRig({ goal, target, start, meta }: { goal: { pos: THREE.Vector3; target: THREE.Vector3; id: number } | null; target: React.RefObject<THREE.Vector3>; start: THREE.Vector3; meta: CityMeta }) {
   const controls = useRef<MapControlsImpl>(null);
   const flight = useRef<Flight | null>(null);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
 
   useEffect(() => {
     if (!goal || !controls.current) return;
+    mapView.release();
     flight.current = {
       from: { pos: camera.position.clone(), target: controls.current.target.clone() },
       to: { pos: goal.pos.clone(), target: goal.target.clone() },
@@ -218,7 +243,15 @@ function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target
   useFrame((_, dt) => {
     const c = controls.current;
     if (!c) return;
-    const f = flight.current;
+    const scripted = mapView.scripted();
+    const f = scripted ? null : flight.current;
+    if (scripted) {
+      // A flight or ?view= holds the camera, in map terms (core/view.ts). The controls keep the same
+      // target, so the free camera goes on from here once the user grabs it.
+      flight.current = null;
+      applyMapView(camera as THREE.PerspectiveCamera, size.height, meta, scripted, c.target);
+      mapView.report(scripted);
+    }
     if (f) {
       f.t = Math.min(1, f.t + dt / 3.2);
       const e = f.t < 0.5 ? 4 * f.t ** 3 : 1 - (-2 * f.t + 2) ** 3 / 2;
@@ -228,7 +261,10 @@ function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target
       c.target.lerpVectors(f.from.target, f.to.target, e);
       if (f.t >= 1) flight.current = null;
     }
-    c.update();
+    if (!scripted) {
+      c.update();
+      mapView.report(mapViewOf(camera as THREE.PerspectiveCamera, c.target, size.height, meta));
+    }
     target.current?.copy(c.target);
     // Keep depth precision where the camera looks: push the near plane out as it rises.
     const near = THREE.MathUtils.clamp(camera.position.distanceTo(c.target) / 250, 1, 80);
@@ -249,6 +285,7 @@ function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target
       minDistance={15}
       maxDistance={30000}
       screenSpacePanning={false}
+      onStart={() => mapView.release()}
     />
   );
 }
@@ -357,11 +394,25 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
   // Start state from the URL, so that a recorder or a link can open one view:
-  // ?time=day|golden|night  ?scenario=proposal  ?on=flood_river,flood_coast,wildfire  ?place=<index>  ?ground=photo  ?ui=0  ?tilt=0
+  // ?time=day|golden|night  ?place=<index>  ?ground=photo  ?ui=0  ?tilt=0. Mode, switches and camera: core/expose.ts.
   const query = useMemo(() => new URLSearchParams(window.location.search), []);
-  const on = useMemo(() => new Set((query.get("on") ?? "").split(",")), [query]);
-  const [scenario, setScenario] = useState<"today" | "proposal">(query.get("scenario") === "proposal" ? "proposal" : "today");
-  const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: on.has("flood_river"), flood_coast: on.has("flood_coast"), wildfire: on.has("wildfire") });
+  // Mode and switches live in the store (core/store.ts), so that the surface, a flight and every layer see
+  // the same state. The names of this scene map onto it: "proposal" is the mode "plan".
+  const mode = useTwin((st) => st.mode);
+  const switches = useTwin((st) => st.on);
+  const scenario: "today" | "proposal" = mode === "plan" ? "proposal" : "today";
+  const setScenario = (v: "today" | "proposal") => twin.set({ mode: v === "proposal" ? "plan" : "today" });
+  const hazards = useMemo<Record<HazardKey, boolean>>(
+    () => ({ flood_river: !!switches.river, flood_coast: !!switches.coast, wildfire: !!switches.fire }),
+    [switches],
+  );
+  const setHazards = (update: (current: Record<HazardKey, boolean>) => Record<HazardKey, boolean>) => {
+    const next = update(hazards);
+    twin.set({ on: Object.fromEntries((Object.keys(next) as HazardKey[]).map((k) => [HAZARD_ID[k], next[k]])) });
+  };
+  useEffect(() => {
+    document.body.dataset.mode = mode;
+  }, [mode]);
   const [view, setView] = useState<ViewPreferences>(() => {
     const saved = readViewPreferences(project);
     const t = query.get("time");
@@ -458,7 +509,14 @@ export function Twin({ project, name }: { project: string; name: string }) {
         >
           <Suspense fallback={null}>
             <Atmosphere time={time} target={target} />
-            {follow && data.meta ? <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} /> : <CameraRig goal={goal} target={target} start={start.target} />}
+            <TwinClock />
+            {data.meta ? (
+              follow ? (
+                <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} />
+              ) : (
+                <CameraRig goal={goal} target={target} start={start.target} meta={data.meta} />
+              )
+            ) : null}
             <WorldContext.Provider value={world}>
               {generated ? (
                 <GeneratedWorld
