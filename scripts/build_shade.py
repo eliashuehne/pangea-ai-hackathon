@@ -142,9 +142,91 @@ def rectangles(cells, width):
     return sorted(done, key=lambda r: (r[1], r[0]))
 
 
+def _components(cells, width):
+    """4-connected groups of cells."""
+    left, groups = set(cells), []
+    while left:
+        stack = [left.pop()]
+        comp = set(stack)
+        while stack:
+            c = stack.pop()
+            y, x = divmod(c, width)
+            for nb in ((c - width) if y > 0 else None, c + width,
+                       (c - 1) if x > 0 else None, (c + 1) if x < width - 1 else None):
+                if nb is not None and nb in left:
+                    left.remove(nb)
+                    comp.add(nb)
+                    stack.append(nb)
+        groups.append(comp)
+    return groups
+
+
+def _rings(cells, width):
+    """Boundary rings of a cell group in grid vertex coordinates (x right, y down).
+    Each cell is walked clockwise on screen; shared edges cancel. Two cells of
+    one 4-connected group can touch only at a corner if the group encloses one of
+    the two empty corner cells; turning left there splits the outline into an
+    exterior ring and a hole that touch at that point, so no ring repeats a vertex."""
+    edges = set()
+    for c in cells:
+        y, x = divmod(c, width)
+        for a, b in (((x, y), (x + 1, y)), ((x + 1, y), (x + 1, y + 1)),
+                     ((x + 1, y + 1), (x, y + 1)), ((x, y + 1), (x, y))):
+            if (b, a) in edges:
+                edges.remove((b, a))
+            else:
+                edges.add((a, b))
+    out = defaultdict(list)
+    for a, b in edges:
+        out[a].append(b)
+    rings = []
+    while any(out.values()):
+        start = next(v for v, nx in out.items() if nx)
+        nxt = out[start].pop()
+        ring, prev, cur = [start, nxt], start, nxt
+        while cur != start:
+            dx, dy = cur[0] - prev[0], cur[1] - prev[1]
+            options = out[cur]
+            for d in ((dy, -dx), (dx, dy), (-dy, dx)):  # left, straight, right
+                cand = (cur[0] + d[0], cur[1] + d[1])
+                if cand in options:
+                    options.remove(cand)
+                    break
+            else:
+                raise ValueError("open ring")
+            prev, cur = cur, cand
+            ring.append(cur)
+        pts = ring[:-1]
+        keep = [pts[i] for i in range(len(pts))
+                if (pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) !=
+                (pts[(i + 1) % len(pts)][0] - pts[i][0], pts[(i + 1) % len(pts)][1] - pts[i][1])
+                and not (pts[i][0] - pts[i - 1][0]) * (pts[(i + 1) % len(pts)][1] - pts[i][1])
+                == (pts[i][1] - pts[i - 1][1]) * (pts[(i + 1) % len(pts)][0] - pts[i][0])]
+        rings.append(keep + [keep[0]])
+    return rings
+
+
 def multipolygon(grid, cells, dec):
-    return {"type": "MultiPolygon",
-            "coordinates": [grid.rect_ring(*r, dec) for r in rectangles(cells, grid.w)]}
+    """Outline of a cell set as a GeoJSON MultiPolygon: one polygon per 4-connected
+    group, holes kept, exterior rings counter-clockwise. A group whose outline is
+    not one exterior ring falls back to inset rectangles."""
+    def ll(v):
+        return [round(grid.west + v[0] * grid.px, dec), round(grid.north - v[1] * grid.px, dec)]
+
+    def area(r):
+        return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:])) / 2
+
+    polys = []
+    for comp in sorted(_components(cells, grid.w), key=min):
+        # traced clockwise as seen on the map; reverse so exteriors run counter-clockwise
+        rings = [[ll(v) for v in reversed(r)] for r in _rings(comp, grid.w)]
+        outer = [r for r in rings if area(r) > 0]
+        holes = [r for r in rings if area(r) < 0]
+        if len(outer) == 1:
+            polys.append(outer + holes)
+        else:
+            polys.extend(grid.rect_ring(*r, dec) for r in rectangles(comp, grid.w))
+    return {"type": "MultiPolygon", "coordinates": polys}
 
 
 # ------------------------------------------------------- polygon coverage

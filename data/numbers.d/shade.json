@@ -4115,15 +4115,15 @@
  },
  {
   "id": "shade.SH-H-12-14.built_share",
-  "value": 0.637,
+  "value": 0.639,
   "unit": "share of ground",
   "text": "Buildings cover 64% of the ground in heat spot 12-14 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
-    "02489ca30b8f9837"
+    "6b9539797ece4388"
    ],
-   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
+   "step": "sum of built_surface over the heat cells / their area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4133,19 +4133,11 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-14 today (ESA WorldCover).",
   "source": {
-   "call_id": "02489ca30b8f9837",
-   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-14.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-14. Not modelled here: liquefaction.",
-  "source": {
-   "call_id": "02489ca30b8f9837",
-   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
+   "script": "scripts/build_shade.py",
+   "inputs": [
+    "28b471bd4bc88dc6"
+   ],
+   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
   },
   "data_version": "2026-12-02b"
  },
@@ -4191,13 +4183,12 @@
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
-    "02489ca30b8f9837",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6158,15 +6149,15 @@
  },
  {
   "id": "shade.SH-H-05-07.built_share",
-  "value": 0.414,
+  "value": 0.415,
   "unit": "share of ground",
-  "text": "Buildings cover 41% of the ground in heat spot 05-07 (GHSL built surface).",
+  "text": "Buildings cover 42% of the ground in heat spot 05-07 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
-    "02489ca30b8f9837"
+    "6b9539797ece4388"
    ],
-   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
+   "step": "sum of built_surface over the heat cells / their area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6176,30 +6167,25 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 05-07 today (ESA WorldCover).",
   "source": {
-   "call_id": "02489ca30b8f9837",
-   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+   "script": "scripts/build_shade.py",
+   "inputs": [
+    "28b471bd4bc88dc6"
+   ],
+   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-05-07.tree_height_mean_m",
-  "value": 4.5,
+  "value": 6.107,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 05-07, they are 4.5 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-07, they are 6.107 m high on average (ETH canopy height 2020).",
   "source": {
-   "call_id": "02489ca30b8f9837",
-   "path": "payload.sites[1].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-05-07.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-07.",
-  "source": {
-   "call_id": "02489ca30b8f9837",
-   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
+   "script": "scripts/build_shade.py",
+   "inputs": [
+    "28b471bd4bc88dc6"
+   ],
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -6245,13 +6231,12 @@
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
-    "02489ca30b8f9837",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -7310,8 +7295,11 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 2.20 m deep on average where wetland SH-W-03-10 goes.",
   "source": {
-   "call_id": "02489ca30b8f9837",
-   "path": "payload.sites[2].values.flood_river.mean"
+   "script": "scripts/build_shade.py",
+   "inputs": [
+    "6b9539797ece4388"
+   ],
+   "step": "mean of flood_river depth over the wetland cells"
   },
   "data_version": "2026-12-02b"
  },
