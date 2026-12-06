@@ -2,20 +2,21 @@ import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { type CityMeta, type CityOrtho, type Grid, getOrtho, orthoUrl } from "../api";
 import { lonLatToWorld } from "../frame";
-import { MODEL, MODEL_SEA, MODEL_SURROUND } from "../look";
+import { MODEL, MODEL_COVER, MODEL_SEA, MODEL_SURROUND } from "../look";
 import { worldExtent } from "./textures";
 
 /**
  * The surroundings of the model city: what lies outside the land cover grid of the project.
  *
  * A project can bring aerial photos (the ortho part of the city). Those that reach well beyond the
- * land cover grid are prepared once: land is faded toward a pale tone, so the painted city stands
- * on a faint map of its region, and the open sea takes the water colour of the look. The ground
- * samples the colour outside the grid (scene/Ground.tsx); the sea surface uses the open-sea flag to
- * continue beyond the grid (scene/Water.tsx).
+ * land cover grid are prepared once: land is painted in the colours of the land cover (towns in the
+ * cream of built-up land, fields and hills in its greens, see MODEL_SURROUND.paint), a little paler
+ * than the data, and the open sea takes the water colour of the look. It is a picture of the region,
+ * not a data layer. The ground samples the colour outside the grid (scene/Ground.tsx); the sea
+ * surface uses the open-sea flag to continue beyond the grid (scene/Water.tsx).
  *
- * A project without such photos has no surroundings. Its ground runs out into the pale base tone
- * and its sea ends at the edge of the grid, so the city stands like a model on a plate.
+ * A project without such photos has no surroundings here. Its ground continues the colours of the
+ * grid's rim (scene/Ground.tsx) and its sea ends at the edge of the grid.
  *
  * Open sea is a display rule on the photo's colours, not a data layer: every pixel that looks like
  * water or holds no data, and is connected to water of the project's own land cover grid. The
@@ -127,22 +128,43 @@ function prepare(image: HTMLImageElement, extent: Surround["extent"], water: Gri
   ctx.drawImage(image, 0, 0);
   const d = ctx.getImageData(0, 0, width, height).data;
   const open = openSea(d, width, height, extent, water);
-  const wash = new THREE.Color(MODEL_SURROUND.wash).convertLinearToSRGB();
-  const sea = new THREE.Color(MODEL_SEA).convertLinearToSRGB();
+  const bytes = (hex: THREE.ColorRepresentation) => new THREE.Color(hex).convertLinearToSRGB().toArray().map((v) => v * 255);
+  const wash = bytes(MODEL_SURROUND.wash);
+  const sea = bytes(MODEL_SEA);
+  const built = bytes(MODEL_COVER["built-up"]);
+  const crop = bytes(MODEL_COVER.cropland);
+  const shrub = bytes(MODEL_COVER.shrubland);
+  const tree = bytes(MODEL_COVER["tree cover"]);
   const a = MODEL_SURROUND.amount;
+  const P = MODEL_SURROUND.paint;
+  const smooth = (t: number) => {
+    const c = Math.min(1, Math.max(0, t));
+    return c * c * (3 - 2 * c);
+  };
   const out = new Uint8Array(width * height * 4);
   for (let k = 0, i = 0; k < width * height; k++, i += 4) {
     if (open[k]) {
-      out[i] = sea.r * 255;
-      out[i + 1] = sea.g * 255;
-      out[i + 2] = sea.b * 255;
+      out[i] = sea[0];
+      out[i + 1] = sea[1];
+      out[i + 2] = sea[2];
       out[i + 3] = 255;
-    } else {
-      out[i] = d[i] + (wash.r * 255 - d[i]) * a;
-      out[i + 1] = d[i + 1] + (wash.g * 255 - d[i + 1]) * a;
-      out[i + 2] = d[i + 2] + (wash.b * 255 - d[i + 2]) * a;
-      out[i + 3] = 0;
+      continue;
     }
+    const r = d[i];
+    const g = d[i + 1];
+    const b = d[i + 2];
+    const luma = 0.3 * r + 0.59 * g + 0.11 * b;
+    // How green the photo is here: 0 on towns and bare land, 1 on dense green.
+    const veg = smooth((g - (r + b) / 2 - P.veg[0]) / (P.veg[1] - P.veg[0]));
+    const dark = 0.6 * veg * smooth((P.dark[0] - luma) / (P.dark[0] - P.dark[1]));
+    // The photo's own light and dark keeps hills, fields and towns apart.
+    const shade = 1 + P.relief * Math.min(1, Math.max(-1, (luma - P.mid) / 60));
+    for (let c = 0; c < 3; c++) {
+      const land = veg < 0.5 ? built[c] + (crop[c] - built[c]) * (veg / 0.5) : crop[c] + (shrub[c] - crop[c]) * ((veg - 0.5) / 0.5);
+      const painted = (land + (tree[c] - land) * dark) * shade;
+      out[i + c] = Math.min(255, painted + (wash[c] - painted) * a);
+    }
+    out[i + 3] = 0;
   }
   const texture = new THREE.DataTexture(out, width, height, THREE.RGBAFormat);
   texture.colorSpace = THREE.SRGBColorSpace;
