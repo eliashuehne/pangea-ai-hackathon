@@ -15,6 +15,7 @@ from .db import create_database_engine, require_database_url
 QUEUE = "projects"
 LOCATE = "project:locate"
 IMPORT = "project:import"
+HOUSEKEEPING = "project:housekeeping"
 
 tasks = Blueprint()
 
@@ -36,6 +37,15 @@ async def import_city(project_id: str, job_id: str) -> None:
     from .workflow.run import import_city as run
 
     await run(_engine(), project_id, job_id)
+
+
+@tasks.periodic(cron="*/5 * * * *")
+@tasks.task(name="housekeeping", queue=QUEUE, queueing_lock="housekeeping")
+async def housekeeping(timestamp: int) -> None:
+    """Fail jobs whose worker died (twin_api.workflow.housekeeping)."""
+    from .workflow.housekeeping import fail_stale_jobs
+
+    fail_stale_jobs(_engine())
 
 
 def make_app() -> App:
