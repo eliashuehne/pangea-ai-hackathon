@@ -542,6 +542,7 @@ def building_candidates(buildings, ground, g100, metric, cfg):
     of at least min_footprint_relaxed_m2 on safe ground without margin.
     One candidate per tier and 100 m cell: the one with the most floor area."""
     best = {1: {}, 2: {}}
+    pool = []  # every building on safe ground: (lon, lat, floor area)
     st = Counter()
     margins = {1: cfg["site_margin_m"], 2: cfg["site_margin_relaxed_m"]}
     minfp = {1: cfg["min_footprint_m2"], 2: cfg["min_footprint_relaxed_m2"]}
@@ -571,6 +572,7 @@ def building_candidates(buildings, ground, g100, metric, cfg):
         props = f.get("properties") or {}
         floors, src = floors_of(props, cfg["metres_per_floor"])
         fa = area * floors
+        pool.append((px, py, fa))
         st[f"eligible_tier{tier}"] += 1
         cur = best[tier].get(i)
         if cur is None or fa > cur["floor_area_m2"]:
@@ -583,7 +585,7 @@ def building_candidates(buildings, ground, g100, metric, cfg):
     out += [best[2][k] for k in sorted(best[2]) if k not in best[1]]
     st["cells_tier1"] = len(best[1])
     st["cells_tier2_only"] = sum(1 for k in best[2] if k not in best[1])
-    return out, dict(st)
+    return out, dict(st), pool
 
 
 def new_build_candidates(housing, taken, ground, g100):
@@ -733,7 +735,7 @@ def main() -> int:
         f"{len(no_snap)} cells without a safe street within {cfg['snap_max_m']} m")
 
     buildings = load_json(inp["buildings"])["features"]
-    cands, cstats = building_candidates(buildings, ground, g100, metric, cfg)
+    cands, cstats, pool = building_candidates(buildings, ground, g100, metric, cfg)
     del buildings
     cands += new_build_candidates(housing, {c["cell"] for c in cands}, ground, g100)
     home_idx = defaultdict(list)
@@ -835,6 +837,24 @@ def main() -> int:
     receipts = load_json(rpath) if rpath.exists() else {}
     rsites = receipts.get("sites", {})
 
+    # floor area of the buildings on safe ground near each site (a shelter can
+    # spread over its neighbours when one building is too small)
+    rad = cfg["cluster_radius_m"]
+    pool_idx = defaultdict(list)
+    for b in pool:
+        pool_idx[(math.floor(b[0] * metric.kx / rad), math.floor(b[1] * metric.ky / rad))].append(b)
+
+    def nearby_floor_area(lon, lat):
+        kx, ky = math.floor(lon * metric.kx / rad), math.floor(lat * metric.ky / rad)
+        tot, n = 0.0, 0
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for b in pool_idx.get((kx + dx, ky + dy), ()):
+                    if metric.d((lon, lat), (b[0], b[1])) <= rad:
+                        tot += b[2]
+                        n += 1
+        return tot, n
+
     shelters, footprints = [], []
     site_calls = [cfg["call_ids"][k] for k in ("grid_100m", "grid_50m", "roads", "buildings")]
     for s, site in enumerate(sites):
@@ -849,6 +869,7 @@ def main() -> int:
         j = g50.index(site["lon"], site["lat"])
         elev = None if j is None or math.isnan(ground.elev[j]) else round(ground.elev[j], 1)
         rec = rsites.get(f"{rnd(site['lon']):.7f},{rnd(site['lat']):.7f}")
+        near_fa, near_n = nearby_floor_area(site["lon"], site["lat"])
         if site["tier"] == 3:
             what = "a new shelter inside a home block"
         elif site["floors_source"] != "assumed":
@@ -876,6 +897,10 @@ def main() -> int:
             "building_floors": site["floors"],
             "building_floors_source": site["floors_source"],
             "building_floor_area_m2": round(site["floor_area_m2"]),
+            "floor_area_nearby_m2": round(near_fa),
+            "buildings_nearby": near_n,
+            "need_covered_by_building": round(min(1.0, site["floor_area_m2"] / fa_need), 2) if fa_need else 1.0,
+            "need_covered_nearby": round(min(1.0, near_fa / fa_need), 2) if fa_need else 1.0,
             "elevation_m": elev,
             "zone_share_grid": {k: round(v, 4) for k, v in sorted(zshare.items())},
             "receipt": rec.get("call_id") if rec else None,
@@ -1030,7 +1055,11 @@ def main() -> int:
         "floor_area_total_m2": sum(f["properties"]["floor_area_needed_m2"] for f in shelters),
         "residents_served_max": max(served_int.values(), default=0),
         "residents_served_median": median(list(served_int.values())),
-        "sites_floors_known": sum(1 for s in sites if s["floors_source"] != "assumed"),
+        "sites_floors_known": sum(1 for s in sites if s["floors_source"] not in ("assumed", "new")),
+        "sites_building_alone_enough": sum(1 for f in shelters if f["properties"]["need_covered_by_building"] >= 1),
+        "sites_nearby_enough": sum(1 for f in shelters if f["properties"]["need_covered_nearby"] >= 1),
+        "need_covered_nearby_pct": round(100 * sum(min(f["properties"]["floor_area_nearby_m2"], f["properties"]["floor_area_needed_m2"])
+                                                   for f in shelters) / max(1, sum(f["properties"]["floor_area_needed_m2"] for f in shelters)), 1),
         "sites_verified": sum(1 for f in shelters if f["properties"]["verified"]),
         "park_exits_river": len(river),
         "park_exit_river_longest_m": max((q["exit_m"] for q in river), default=None),
@@ -1113,6 +1142,8 @@ def register_fragment(cfg, kpi, shelters, inputs):
               "sum over shelters of residents served times design_share", meta, "kpi.capacity_total_persons"),
         entry("capacity", "floor_area_m2", "m2", f"Floor area all shelters need together at {cfg['m2_per_person']:g} m2 per person.",
               "sum over shelters of places times m2_per_person", meta, "kpi.floor_area_total_m2"),
+        entry("capacity", "nearby_share", "%", f"Share of the floor area all shelters need that existing buildings on safe ground within {cfg['cluster_radius_m']} m of each shelter already provide.",
+              "per shelter, floor area (footprint times floors) of buildings on safe ground within the radius, capped at the need, summed and divided by the total need", meta, "kpi.need_covered_nearby_pct", 1),
         entry("park_exit", "river_parks", "count", "Parks on freed land in the river flood zone with a mapped walk out to safe ground.",
               "parks of plan/freed_land.geojson with flood_river among their hazards that reach safe ground on foot", meta, "kpi.park_exits_river"),
         entry("park_exit", "river_longest_m", "m", "Longest walk from a point inside a river-zone park to safe ground that connects to a shelter.",

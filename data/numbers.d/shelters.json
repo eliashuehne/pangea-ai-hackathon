@@ -199,6 +199,35 @@
    "data_version": "2026-12-02b"
   },
   {
+   "id": "valencia.shelters.capacity.nearby_share",
+   "unit": "%",
+   "text": "Share of the floor area all shelters need that existing buildings on safe ground within 100 m of each shelter already provide.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/systems/shelters.py",
+    "command": "python3 -I scripts/systems/shelters.py",
+    "inputs": [
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "per shelter, floor area (footprint times floors) of buildings on safe ground within the radius, capped at the need, summed and divided by the total need",
+    "output": "systems/shelters_meta.json",
+    "path": "kpi.need_covered_nearby_pct",
+    "round": 1
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
    "id": "valencia.shelters.park_exit.river_parks",
    "unit": "count",
    "text": "Parks on freed land in the river flood zone with a mapped walk out to safe ground.",

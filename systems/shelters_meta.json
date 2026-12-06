@@ -76,6 +76,8 @@
   "min_footprint_relaxed_m2": 20,
   "site_margin_relaxed_m": 0,
   "metres_per_floor": 3.0,
+  "cluster_radius_m": 100,
+  "cluster_radius_reason": "Floor area of the buildings on safe ground within this distance of a site is reported, because one building is often too small for a whole catchment.",
   "park_exit_hazards": [
    "flood_river",
    "flood_coast"
@@ -104,7 +106,10 @@
   "floor_area_total_m2": 3010086,
   "residents_served_max": 10772,
   "residents_served_median": 1027.0,
-  "sites_floors_known": 248,
+  "sites_floors_known": 222,
+  "sites_building_alone_enough": 137,
+  "sites_nearby_enough": 263,
+  "need_covered_nearby_pct": 87.4,
   "sites_verified": 0,
   "park_exits_river": 170,
   "park_exit_river_longest_m": 7590,

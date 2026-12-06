@@ -36,6 +36,8 @@
  "min_footprint_relaxed_m2": 20,
  "site_margin_relaxed_m": 0,
  "metres_per_floor": 3.0,
+ "cluster_radius_m": 100,
+ "cluster_radius_reason": "Floor area of the buildings on safe ground within this distance of a site is reported, because one building is often too small for a whole catchment.",
  "park_exit_hazards": ["flood_river", "flood_coast"],
  "park_snap_max_m": 500,
  "sensitivity_limits_m": [300, 400, 500, 750],
