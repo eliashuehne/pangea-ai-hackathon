@@ -13,13 +13,14 @@ import { keys, useLocate, useProject, useReceipts, useStartImport } from "../api
 import type { ProjectDetail, Receipt } from "../api/types";
 import { StatusBadge } from "../components/StatusBadge";
 import { Stepper } from "../components/Stepper";
+import { DataOverview } from "./project/DataOverview";
 import { CheckCard } from "./project/CheckCard";
 import { CityCard } from "./project/CityCard";
 import { LocateForm } from "./project/LocateForm";
 import { ReadyPanel } from "./project/ReadyPanel";
 import { ReceiptsSection } from "./project/ReceiptsSection";
 
-export function ProjectRoute() {
+export function ProjectRoute({ setup = false }: { setup?: boolean }) {
   const { id = "" } = useParams();
   const project = useProject(id);
   const status = project.data?.status;
@@ -32,6 +33,8 @@ export function ProjectRoute() {
     void client.invalidateQueries({ queryKey: keys.receipts(id) });
     void client.invalidateQueries({ queryKey: keys.layers(id) });
     void client.invalidateQueries({ queryKey: keys.numbers(id) });
+    void client.invalidateQueries({ queryKey: keys.inventory(id) });
+    void client.invalidateQueries({ queryKey: keys.jobs(id) });
     void client.invalidateQueries({ queryKey: keys.projects, exact: true });
   }, [client, id, status, project.data?.revision]);
 
@@ -72,29 +75,41 @@ export function ProjectRoute() {
   }
 
   const data = project.data;
+  const hasViewer = data.revision !== null || data.status === "ready";
   const failedKind = data.status === "failed" ? data.latest_job?.kind : undefined;
 
   return (
     <div className="grid gap-6">
-      <BackLink />
+      {setup || !hasViewer ? <BackLink /> : (
+        <Button asChild variant="ghost" size="sm" className="justify-self-start">
+          <Link to={`/projects/${encodeURIComponent(id)}`}><ArrowLeft /> Back to viewer</Link>
+        </Button>
+      )}
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{data.name}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{setup ? data.name : `${data.name} data overview`}</h1>
         <StatusBadge status={data.status} />
         {data.revision != null ? <Badge variant="secondary">Revision {data.revision}</Badge> : null}
         <span className="text-muted-foreground font-mono text-xs">{data.id}</span>
       </div>
-      <Stepper status={data.status} failedKind={failedKind} />
+      {setup ? null : <Stepper status={data.status} failedKind={failedKind} />}
 
       <StatusPanel project={data} receipts={receiptMap} />
 
-      {data.place || data.check ? (
+      {!setup && (data.place || data.check) ? (
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           {data.place ? <CityCard place={data.place} receipts={receiptMap} /> : <div />}
           {data.check ? <CheckCard check={data.check} receipts={receiptMap} /> : null}
         </div>
       ) : null}
 
-      <ReceiptsSection receipts={receipts.data?.receipts ?? []} loading={receipts.isPending} />
+      {setup ? null : (
+        <>
+          <DataOverview project={data} />
+          {receipts.isError ? <p role="alert">Could not load receipts.</p> : (
+            <ReceiptsSection receipts={receipts.data?.receipts ?? []} loading={receipts.isPending} />
+          )}
+        </>
+      )}
     </div>
   );
 }
@@ -119,9 +134,9 @@ function StatusPanel({ project, receipts }: { project: ProjectDetail; receipts: 
           <CardContent className="flex items-center gap-3">
             <Loader2 className="size-5 animate-spin text-info" aria-hidden />
             <div role="status">
-              <p className="font-medium">Finding the city boundary and checking hazards</p>
+              <p className="font-medium">Preparing your city</p>
               <p className="text-muted-foreground text-sm">
-                {project.latest_job?.message ?? "The worker runs find_place and check_city. This page updates every 2 seconds."}
+                {project.latest_job?.message ?? "Finding the city boundary and checking the available data."}
               </p>
             </div>
           </CardContent>
@@ -212,13 +227,13 @@ function ImportingPanel({ project }: { project: ProjectDetail }) {
           <Loader2 className="size-4 animate-spin text-info" aria-hidden /> Importing data
         </CardTitle>
         <CardDescription>
-          {job?.state === "queued" ? "The job waits for the worker." : `Step ${Math.min(done + 1, total || 1)} of ${total || "?"}`}
+          {job?.state === "queued" ? "Waiting to start." : `Step ${Math.min(done + 1, total || 1)} of ${total || "?"}`}
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3" role="status">
         <Progress value={percent} aria-label="Import progress" />
         <div className="flex justify-between gap-4 text-sm">
-          <span>{job?.step ?? "Preparing the import"}</span>
+          <span>{job?.step ?? "Preparing city data"}</span>
           {total > 0 ? (
             <span className="text-muted-foreground tabular-nums">
               {done} / {total}
@@ -235,7 +250,7 @@ function FailedPanel({ project }: { project: ProjectDetail }) {
   const start = useStartImport(project.id);
   const locate = useLocate(project.id);
   const message = project.message ?? project.latest_job?.message ?? "The job failed without a message.";
-  const located = project.place !== null;
+  const located = Boolean(project.place?.bbox?.length);
   return (
     <Card>
       <CardHeader>

@@ -3,18 +3,22 @@ import { TilesRendererContext } from "3d-tiles-renderer/r3f";
 import { useContext, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { CityMeta, FeatureCollection, Grid } from "../api";
+import { PhotorealWorld } from "../world/PhotorealWorld";
+import type { TimeOfDay } from "./Atmosphere";
+import type { Credit } from "./GoogleTiles";
 import { createE1Uniforms, DISTRICT_MARK, drapeE1, E1_GLSL, type DistrictMark, type E1Uniforms } from "./e1";
 import { decodeElevation, flatPosition, tilesFrame, tilesPosition, waterLevel } from "./terrain";
 
-// Worst cases and plan on the real city. The photoreal tiles carry real terrain, so the flood
+// The E1 drawing on the real city. The photoreal world carries real terrain, so the river flood
 // stands at ground elevation plus depth (both from the city grids of the API), and the coastal
-// zone, the wildfire zone and the plan areas are laid over the tiles in the E1 look.
-// The pieces work in any R3F scene: they need the city meta, the grids and two plan layers.
+// zone, the wildfire zone and the plan areas are laid over the tiles themselves in the E1 look
+// ("area and edge", twin/e1/manifest.json on twin-design). `E1World` is a base world like
+// PhotorealWorld with that drawing on it; the pieces below it work in any R3F scene.
 
 /** Options read once from the URL, so recordings and screenshots are reproducible. */
 export interface RealCityOptions {
-  /** ?real=0 keeps the earlier behaviour: worst cases and plan switch to the generated city. */
-  hazardsOnTiles: boolean;
+  /** ?e1=1 draws the worst cases and the plan in the E1 look on the photoreal world. */
+  e1: boolean;
   /** ?terrain=relief shows the elevation grid as a plain relief in place of the tiles (needs no token). */
   relief: boolean;
   /** ?river=drape draws the river flood only as colour on the ground, without the water surface. */
@@ -33,7 +37,7 @@ export function realCityOptions(query = new URLSearchParams(window.location.sear
     return query.has(key) && Number.isFinite(v) ? v : fallback;
   };
   return {
-    hazardsOnTiles: query.get("real") !== "0",
+    e1: query.get("e1") === "1",
     relief: query.get("terrain") === "relief",
     riverSurface: query.get("river") !== "drape",
     shift: num("shift", 0),
@@ -65,11 +69,20 @@ export interface RealCityState {
   plan: boolean;
 }
 
+/** The four grids of the API that the E1 drawing on terrain reads. */
+export interface E1Grids {
+  elevation: Grid;
+  river: Grid;
+  coast: Grid;
+  fire: Grid;
+}
+
 /** Uniforms of the E1 drawing for this city; fades follow `state`. Call inside the Canvas. */
-export function useE1(meta: CityMeta, grids: Record<string, Grid>, freed: FeatureCollection | undefined, districts: FeatureCollection | undefined, state: RealCityState, mark: DistrictMark = "edge"): E1Uniforms {
+export function useE1(meta: CityMeta, grids: E1Grids, freed: FeatureCollection | undefined, districts: FeatureCollection | undefined, state: RealCityState, mark: DistrictMark = "edge"): E1Uniforms {
+  const { river, coast, fire } = grids;
   const uniforms = useMemo(
-    () => createE1Uniforms({ meta, river: grids.flood_river, coast: grids.flood_coast, fire: grids.wildfire, freed, districts }),
-    [meta, grids, freed, districts],
+    () => createE1Uniforms({ meta, river, coast, fire, freed, districts }),
+    [meta, river, coast, fire, freed, districts],
   );
   const last = useRef(0);
   const pixelRatio = useThree((s) => s.gl.getPixelRatio());
@@ -245,29 +258,43 @@ export function TilesDrape({ uniforms }: { uniforms: E1Uniforms }) {
   return null;
 }
 
+const NOTHING: RealCityState = { river: false, coast: false, fire: false, plan: false };
+
 /**
- * Inside <TilesRenderer>: reports when the tiles in view are loaded. `onReady(true)` fires after
- * the root tileset is in and no tile was queued, downloading or parsing for ten frames in a row;
- * it fires `false` again when a camera move queues new tiles. `<body data-tiles>` holds the same
- * state ("loading" or "idle") for recorders that wait before each frame.
+ * A base world with the E1 drawing on it: the photoreal tiles, or the terrain relief where no
+ * token is set. With `e1` false it shows the bare world, so the scene's own overlays draw on it.
  */
-export function TilesReady({ onReady }: { onReady: (ready: boolean) => void }) {
-  const tiles = useContext(TilesRendererContext);
-  const quiet = useRef(0);
-  const state = useRef<boolean | null>(null);
-  useFrame(() => {
-    if (!tiles) return;
-    const idle = tiles.root !== null && tiles.loadProgress >= 1;
-    quiet.current = idle ? quiet.current + 1 : 0;
-    const ready = quiet.current >= 10;
-    if (ready !== state.current) {
-      state.current = ready;
-      document.body.dataset.tiles = ready ? "idle" : "loading";
-      onReady(ready);
-    }
-  });
-  useEffect(() => () => {
-    delete document.body.dataset.tiles;
-  }, []);
-  return null;
+export function E1World({ meta, grids, freed, districts, options, e1, relief, state, time, onCredits, onReady }: {
+  meta: CityMeta;
+  grids: E1Grids;
+  freed?: FeatureCollection;
+  districts?: FeatureCollection;
+  options: RealCityOptions;
+  e1: boolean;
+  relief: boolean;
+  state: RealCityState;
+  time: TimeOfDay;
+  onCredits: (c: Credit[]) => void;
+  onReady?: (ready: boolean) => void;
+}) {
+  const uniforms = useE1(meta, grids, freed, districts, e1 ? state : NOTHING, options.districts);
+  const stretch = relief ? options.exaggeration : 1;
+  return (
+    <>
+      {relief ? (
+        <group scale-y={stretch}>
+          <TerrainRelief meta={meta} elevation={grids.elevation} uniforms={uniforms} surface="flat" />
+        </group>
+      ) : (
+        <PhotorealWorld meta={meta} time={time} onCredits={onCredits} shift={options.shift} onReady={onReady}>
+          <TilesDrape uniforms={uniforms} />
+        </PhotorealWorld>
+      )}
+      {e1 && options.riverSurface ? (
+        <group scale-y={stretch}>
+          <TerrainFlood meta={meta} depth={grids.river} elevation={grids.elevation} uniforms={uniforms} visible={state.river} surface={relief ? "flat" : "tiles"} shift={relief ? 0 : options.shift} />
+        </group>
+      ) : null}
+    </>
+  );
 }

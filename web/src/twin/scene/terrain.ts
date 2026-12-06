@@ -181,6 +181,15 @@ export function tilesPosition(meta: CityMeta, frame: TilesFrame, x: number, y: n
   return [frame.x + e * frame.sx, u + shift, frame.z - n * frame.sz];
 }
 
+/**
+ * Scene height at which the photoreal tiles show the ground at world (x, z), given its height
+ * above sea level. This is what overlays need as surfaceY on the photoreal world.
+ */
+export function tilesSurface(meta: CityMeta, msl: (x: number, z: number) => number, shift = 0): (x: number, z: number) => number {
+  const frame = tilesFrame(meta);
+  return (x, z) => tilesPosition(meta, frame, x, -z, msl(x, z), shift)[1];
+}
+
 /** Scene position on the flat generated city: no curvature, sea level at y = 0. */
 export function flatPosition(x: number, y: number, msl: number): [number, number, number] {
   return [x, msl, -y];
