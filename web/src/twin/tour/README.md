@@ -82,18 +82,27 @@ For a dissolve `Tour.tsx` copies the canvas after the frame is drawn into a seco
 
 ## The film's long shot
 
-`film.json` holds the scene `film`: one camera that moves through the city for 45 seconds, as Johannes asked for the film on 6 December 2026 (one camera, no visible cuts, slow moves). The camera path is one list of `keys`, soft at both ends. `steps` switch the layers at their seconds, and `tracks` set every playback value by the scene's clock, so the picture at any second is the same in every take.
+`film.json` holds the scene `film`: one camera that moves through the city for 45 seconds, as Johannes asked for the film on 6 December 2026 (one camera, no visible cuts, slow moves), in the beats of version 6 of the film. The camera path is one list of `keys`; a key with `"speed": 0` lets the camera stand there for a moment. `steps` switch the layers at their seconds, and `tracks` set every playback value by the scene's clock, so the picture at any second is the same in every take. The top edge of the frame stays inside the data area in a window of 1920 by 1080 (checked for every tenth of a second; east of the data area lies the sea).
 
-| Seconds | What shows |
-|---|---|
-| 0 to 6 | From the port over the Ciutat de les Arts i les Ciències along the Turia garden towards the old town, no layer |
-| 6 to 11 | The camera rises, the grown network grows (`growth`) |
-| 11 to 15 | The network leaves, the camera turns to look south |
-| 15 to 22 | Down to the old riverbed, the river flood rises over two seconds |
-| 22 to 29 | The camera pulls back, the flood recedes, the plan: buildings on freed land sink, two moves of residents (`moves`) |
-| 29 to 34 | The flood rises again over the planned city, the tubes of the network in the river zone die (`growth_strike`) |
-| 34 to 40 | The same camera, the replacement substations (`substations`); recorded at night |
-| 40 to 45 | The camera rises over the whole city, every worst case on the plan |
+| Seconds | Light | What shows |
+|---|---|---|
+| 0 to 7 | night | The whole city, kept to the left of the frame. The grown network glows and grows: the front spreads over three seconds from a slow start, the tubes thin out until six seconds, then the network stands. The camera stands from 6 to 7.6 seconds. |
+| 7 to 12 | golden hour | Down to the Ciutat de les Arts i les Ciències and along the Turia garden, no layer |
+| 12 to 16 | day | The camera turns west over the southern districts |
+| 16 to 23 | day | Down to the old riverbed (the view of the earlier flood clip); the river flood rises over two seconds and stands, the buildings it reaches turn blue |
+| 23 to 31 | day | The same place, a little wider: the residents of two blocks in the flood move out (circles and dots), the roofs where they arrive turn green, the plan: buildings on freed land sink, the flood recedes, the freed land shows |
+| 31 to 36 | day | The same flood rises again over the planned city; no building turns blue |
+| 36 to 41 | night | The same camera drifting on, the replacement substations |
+| 41 to 45 | golden hour | The camera rises over the city; river flood, wildfire zone and heat on the plan |
 
-The time of day is a setting of the page, not of the flight, so the stretch at night is a take of its own with the same camera: `?shot=film&time=golden` for the whole shot, `?shot=film&from=33&time=night` for the night, `?shot=film&from=39&time=golden` for the end; the editor dissolves between them at 34 and 40 seconds. Layers that are not in the build (`growth`, `growth_strike`, `substations`) are left out, and the shot runs without them.
+The time of day is a setting of the page, so each light is a take of its own with the same camera, and the editor dissolves between them:
 
+| Take | Address | Use |
+|---|---|---|
+| 1 | `?shot=film&ui=0&look=model&time=night&growth_glow=1` | 0 to 7 s |
+| 2 | `?shot=film&from=7&ui=0&look=model&time=golden` | 7 to 12 s; its first frame held under the end of take 1 (the camera stands from 6 to 7.6 s, and the network is gone from 7 s) |
+| 3 | `?shot=film&from=11.4&ui=0&look=model&time=day&tilt=0` | 12 to 36 s |
+| 4 | `?shot=film&from=35.4&ui=0&look=model&time=night` | 36 to 41 s |
+| 5 | `?shot=film&from=40.4&ui=0&look=model&time=golden` | 41 to 45 s |
+
+Layers that are not in the build (`growth`, `substations` from #177 and #185) are left out, and the shot runs without them.
