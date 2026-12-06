@@ -34,7 +34,7 @@ The model adds no new hazard math. It reads the plan's 100 m cell table and the 
 Actions, each with a GeoJSON polygon in longitude and latitude, rasterized to cells whose centre lies in the polygon:
 
 - `place`: the object takes the target cells.
-- `move`: the object leaves its origin cells and takes the target cells. By default the move is a swap: what stood on the target goes to the origin. If that is not allowed (residents into a counted zone, for example), the displaced residents are relocated by the plan's rule and the origin becomes `bare` unless the action names `fill_origin`.
+- `move`: the object leaves its origin cells and takes the target cells. By default the move is a swap: what stood on the target goes to the origin. If that is not allowed (residents into a counted zone, for example), the displaced residents are relocated by the plan's rule and the origin becomes `bare` unless the action names `fill_origin`. No action gives a cell that touches a counted zone new buildings or residents: such origin cells take the target's green but none of its buildings, and residents sent to a zone cell (a housing block placed or moved into a zone) move by the plan's rule or, for a new block, are not placed.
 - `convert`: the cells get another use.
 - `remove`: the object goes; its cells become `bare` or the use named in `fill_origin`.
 
@@ -81,6 +81,7 @@ The brief's locks become hard constraints. A scenario that breaks one is shown i
 | `everyone_stays` | residents in the city add up to 860,025 |
 | `no_resident_in_zone` | no resident in any counted zone (the plan's value is 0 for each) |
 | `built_not_more_exposed` | built area in each counted zone at most today's |
+| `exposure_not_above_plan` | residents and built area in the cells that touch each counted zone at most plan v0e's (0 in each zone) |
 | `density_cap` | no receiving cell above 313.5 residents per ha |
 | `greener_than_today` | green land at least 6,282.9 ha and biomass carbon at least 29,228 t |
 
@@ -104,7 +105,7 @@ The surface is returned as a grid in the encoding of `city-grids` (uint8, 0 mean
 
 Performance targets: evaluate under 300 ms so that dragging feels live; optimize for one object under 10 s. The analysis stays in the standard library, as the rest of `backend/twin_api/`.
 
-Reproducibility: the optimizer reads no clock and draws no random number. Its budgets count cell evaluations (`SURFACE_WORK` for the surface lattice, `GROW_WORK` for greedy growth and swap search, in `backend/twin_api/impact/optimize.py`), and ties go to the lower cell index, so the same request on the same data returns the same surface and candidates on any machine. On 2026-12-05, on a laptop under load from other sessions, one call took 0.1 to 4.4 s for the requests in the tests, moves of every wetland and flood park included.
+Reproducibility: the optimizer reads no clock and draws no random number. Its budgets count cell evaluations (`SURFACE_WORK` for the surface lattice, `GROW_WORK` for greedy growth and swap search, in `backend/twin_api/impact/optimize.py`), and ties go to the lower cell index, so the same request on the same data returns the same surface and candidates on any machine. On 2026-12-05, on a laptop under load from other sessions (load average 16), one call took 0.1 to 3.3 s for the requests in the tests and for moving wetland SH-W-07-10, and 4.4 s for moving flood park FP-S1 (1,077 cells).
 
 ## 6. Data: what we have, what we add
 

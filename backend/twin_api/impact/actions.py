@@ -7,9 +7,15 @@ Actions (docs/impact-model.md, section 2):
 * ``move``: the object leaves its origin cells and takes the target cells. By default
   the move is a swap: what stood on the target goes to the origin. Origin cells in a
   counted zone or at the city edge take no residents; they become bare (or the use in
-  ``fill_origin``), and residents who do not fit are relocated.
+  ``fill_origin``), and residents who do not fit are relocated. Origin cells in a counted
+  zone get the target's green but none of its buildings.
 * ``convert``: the target cells get the use in ``use`` (or ``fill_origin``).
 * ``remove``: the object goes; its cells become bare or the use in ``fill_origin``.
+
+No action gives a cell that touches one of the five counted zones (river flood, coastal
+flood, liquefaction, landslide, wildfire) new buildings or residents: ``room`` is 0
+there and ``add_residents`` sends anyone it would put there to the plan's rule. The
+lock ``exposure_not_above_plan`` checks the result against plan v0e.
 
 Residents who lose their home move by the plan's own rule, by calling
 ``twin_api.plan.build.serve_order`` and ``fill_nearest``: nearest safe, built, not green
@@ -95,15 +101,24 @@ def clear_cell(scn: Scenario, i: int, use: str) -> None:
 
 
 def room(scn: Scenario, i: int) -> float:
-    return max(0.0, scn.s.cap * scn.s.area_ha[i] - scn.get("res", i))
+    """Room under the density cap. A cell that touches a counted zone has none: nobody moves in."""
+    s = scn.s
+    if s.any_zone[i]:
+        return 0.0
+    return max(0.0, s.cap * s.area_ha[i] - scn.get("res", i))
 
 
 def add_residents(scn: Scenario, i: int, residents: float) -> None:
     """Residents move into a cell; their homes are new floor area on top of the cell's
     footprint (plan rule: new homes go up). A cell without buildings gets a footprint of
-    the new floor area over the median storeys of the plan's receiving cells."""
+    the new floor area over the median storeys of the plan's receiving cells. A cell that
+    touches a counted zone takes nobody and no building; residents sent there move by the
+    plan's rule instead (``room`` gives such cells no room, so the callers never send any)."""
     s = scn.s
     if residents <= 0:
+        return
+    if s.any_zone[i]:
+        scn.displaced[i] += residents
         return
     new_floor = residents * s.floor_per_res
     if scn.get("built", i) <= 0:
@@ -178,12 +193,15 @@ def occupy(scn: Scenario, otype: str, cells: list[int], size: float | None, move
     ``size`` residents are added to the city (a new block)."""
     s = scn.s
     scn.blocked.update(cells)
-    if not ALLOWED_IN_ZONE.get(otype, True):
-        in_zone = [i for i in cells if s.any_zone[i]]
-        if in_zone:
-            scn.warnings.append(
-                f"The {otype.replace('_', ' ')} stands on {len(in_zone)} cells in a counted zone, "
-                "where the brief allows no such object.")
+    in_zone = [i for i in cells if s.any_zone[i]]
+    if in_zone and not ALLOWED_IN_ZONE.get(otype, True):
+        warning = (f"The {otype.replace('_', ' ')} stands on {len(in_zone)} cells in a counted zone, "
+                   "where the brief allows no such object.")
+        if otype == "housing":
+            warning += (" Nobody moves into those cells: residents without room on the block's other cells "
+                        + ("move by the plan's rule to the nearest safe cells." if movers is not None
+                           else "are not placed."))
+        scn.warnings.append(warning)
     if otype in OBJECT_USE:
         for i in cells:
             clear_cell(scn, i, OBJECT_USE[otype])
@@ -197,7 +215,9 @@ def occupy(scn: Scenario, otype: str, cells: list[int], size: float | None, move
         if left > 1e-6:
             if movers is None:
                 scn.added -= left
-                scn.warnings.append(f"{left:,.0f} of the new block's residents do not fit under the density cap "
+                where = ("on the cells outside the counted zone under the density cap" if in_zone
+                         else "under the density cap")
+                scn.warnings.append(f"{left:,.0f} of the new block's residents do not fit {where} "
                                     "and are not placed.")
             else:
                 # movers who do not fit on the target move by the plan's rule from its centre
@@ -275,6 +295,7 @@ def vacate(scn: Scenario, otype: str, cells: list[int], fill: str | None, swap: 
             "move; those cells become bare land.")
     area = sum(s.green_weight[i] for i in cells) or 1.0
     use_after = max(swap["uses"], key=swap["uses"].get) if swap["uses"] else "bare"
+    not_rebuilt = 0.0
     for i in cells:
         share = s.green_weight[i] / area
         if i in unsafe and use_after in ("residential", "other", "facility"):
@@ -284,8 +305,14 @@ def vacate(scn: Scenario, otype: str, cells: list[int], fill: str | None, swap: 
         scn.set("public", i, swap["public_ha"] / swap["area"] if swap["area"] else 0.0)
         scn.set("crop", i, swap["crop_ha"] / swap["area"] if swap["area"] else 0.0)
         scn.set("biomass", i, swap["biomass"] * share)
-        scn.set("built", i, swap["built"] * share)
+        if s.any_zone[i]:
+            not_rebuilt += swap["built"] * share  # no new building in a counted zone; the cell stays unbuilt
+        else:
+            scn.set("built", i, swap["built"] * share)
         scn.set("use", i, use_after if use_after != "residential" else ("other" if swap["built"] else "bare"))
+    if not_rebuilt >= 0.5:
+        scn.notes.append(f"{round(not_rebuilt):,} m2 of the target's built area would go to origin cells in a "
+                         "counted zone, where no new building may stand; it is not rebuilt there.")
     if swap["res"] > 0:
         left = fill_cells(scn, safe, swap["res"]) if safe else swap["res"]
         moved = swap["res"] - left
@@ -358,10 +385,16 @@ def apply_action(scn: Scenario, a: dict) -> None:
                 r = scn.get("res", i)
                 if r > 0:
                     scn.set("res", i, 0.0)
-        occupy(scn, otype, target, size, movers=movers, own=set(origin) if otype == "solar_field" else ())
-        if otype == "housing" and movers:
-            scn.moves.append((centre_cell(s, origin), centre_cell(s, target), movers,
-                              centroid_dist_m(s, origin, target)))
+        if otype == "housing" and movers and all(s.any_zone[i] for i in target):
+            # the whole target touches a counted zone, where nobody may live: nobody leaves for it,
+            # the district's residents move by the plan's rule from their homes
+            occupy(scn, otype, target, size, movers=0.0)
+            scn.displaced[centre_cell(s, origin)] += movers
+        else:
+            occupy(scn, otype, target, size, movers=movers, own=set(origin) if otype == "solar_field" else ())
+            if otype == "housing" and movers:
+                scn.moves.append((centre_cell(s, origin), centre_cell(s, target), movers,
+                                  centroid_dist_m(s, origin, target)))
         scn.blocked.update(origin_only)
         vacate(scn, otype, origin_only, fill, swap, oid)
     elif kind == "convert":

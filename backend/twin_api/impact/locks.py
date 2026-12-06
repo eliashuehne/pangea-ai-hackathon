@@ -8,6 +8,8 @@ LOCKS = [
     ("no_resident_in_zone", "No resident in a counted zone", "No resident in any of the five counted zones."),
     ("built_not_more_exposed", "Built area not more exposed",
      "Built area in cells that touch each counted zone at most the built area check_city counts in the zone today."),
+    ("exposure_not_above_plan", "Not more exposed than plan v0e",
+     "Residents and built area in cells that touch each counted zone at most as in plan v0e."),
     ("density_cap", "Density cap", "No receiving cell above {cap} residents per ha."),
     ("greener_than_today", "Greener than today",
      "Green land at least {green:,.1f} ha and biomass carbon at least {bio:,} t."),
@@ -54,6 +56,7 @@ def check(state: CityState, values: dict) -> list[dict]:
                     "detail": (f"Built area in cells that touch the river zone {round(river['scenario']):,} m2, "
                                f"check_city counts {round(river['today']):,} m2 in the zone today; no counted "
                                "zone has more than today.")})
+    out.append(_against_plan(v))
     n_over = round(v["density.cells_over_cap"]["scenario"])
     out.append({"key": "density_cap", "ok": n_over == 0, "value": n_over, "limit": 0,
                 "detail": (f"No receiving cell above {state.cap} per ha." if n_over == 0 else
@@ -67,15 +70,46 @@ def check(state: CityState, values: dict) -> list[dict]:
     return out
 
 
+def _against_plan(v: dict) -> dict:
+    """Lock exposure_not_above_plan: residents and built area per counted zone at most plan v0e's,
+    both by the cell rule of kpis (every cell that touches the zone). built_not_more_exposed
+    compares with today, which has far more in the zones, so it cannot catch a scenario that
+    builds in a zone the plan has emptied."""
+    above = []
+    for h in HAZARDS:
+        for pre, what, unit in (("zone_residents", "Residents", "residents"), ("zone_built_m2", "Built area", "m2")):
+            row = v[f"{pre}.{h}"]
+            if above_plan(row):
+                above.append((h, what, unit, row["scenario"], row["plan"]))
+    if above:
+        h, what, unit, sc, pl = above[0]
+        more = f" {len(above) - 1} other zone values are above the plan too." if len(above) > 1 else ""
+        return {"key": "exposure_not_above_plan", "ok": False, "value": round(sc), "limit": round(pl),
+                "detail": (f"{what} in cells that touch the {HAZARD_LABEL[h]} {round(sc):,} {unit}, more than the "
+                           f"{round(pl):,} {unit} of plan v0e.{more}")}
+    river = v["zone_built_m2.flood_river"]
+    return {"key": "exposure_not_above_plan", "ok": True, "value": round(river["scenario"]),
+            "limit": round(river["plan"]),
+            "detail": (f"Built area in cells that touch the river zone {round(river['scenario']):,} m2, plan v0e "
+                       f"{round(river['plan']):,} m2; no counted zone has more residents or built area than in "
+                       "plan v0e.")}
+
+
+def above_plan(row: dict) -> bool:
+    """A zone parameter above its plan v0e value (rounded as reported)."""
+    return row["plan"] is not None and round(row["scenario"]) > round(row["plan"])
+
+
 def kpi_lock_ok(row: dict, lock_results: dict) -> bool:
     lock = row["spec"].get("lock")
     if not lock or not row["available"]:
         return True
     key = lock["key"]
+    # the zone parameters also hold the lock exposure_not_above_plan
     if key == "no_resident_in_zone":
-        return round(row["scenario"]) <= 0
+        return round(row["scenario"]) <= 0 and not above_plan(row)
     if key == "built_not_more_exposed":
-        return round(row["scenario"]) <= round(row["today"])
+        return round(row["scenario"]) <= round(row["today"]) and not above_plan(row)
     if key == "everyone_stays":
         return round(row["scenario"]) == lock["equals"]
     if key == "density_cap":

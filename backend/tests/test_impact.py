@@ -8,9 +8,9 @@ from fastapi.testclient import TestClient
 
 from twin_api.impact import kpis as K
 from twin_api.impact import models as M
-from twin_api.impact.actions import Scenario, apply_action, build_scenario, relocate, room
+from twin_api.impact.actions import ActionError, Scenario, apply_action, build_scenario, relocate, room
 from twin_api.impact.engine import evaluate, model_doc, objects_doc
-from twin_api.impact.locks import check
+from twin_api.impact.locks import check, kpi_lock_ok
 from twin_api.impact.state import HAZARDS, get_state
 from twin_api.paths import REPO_ROOT
 from twin_api.plan.build import fill_nearest, serve_order
@@ -234,15 +234,117 @@ def test_housing_move_swaps_and_keeps_everyone(state):
     assert kpi(out, "build.new_floor_m2")["delta"] > 0
 
 
-def test_housing_into_the_river_zone_breaks_the_zone_lock(state):
+def test_housing_into_the_river_zone_moves_nobody_into_the_zone(state):
+    """Cells that touch a counted zone never get residents. A district moved onto zone cells leaves
+    its homes, and its residents move once, by the plan's rule, to safe cells; before the fix they
+    moved into the river zone."""
     target = find_block(state, lambda i: state.zone["flood_river"][i] and not state.edge[i])
-    req = {"actions": [{"id": "h1", "kind": "move", "object_type": "housing", "object_id": "district:D-06-10",
+    district = "district:D-06-10"
+    residents = sum(state.plan["res"][i] for i in state.object_cells(district))
+    req = {"actions": [{"id": "h1", "kind": "move", "object_type": "housing", "object_id": district,
                         "to": rect(state, target)}]}
     out = evaluate(state, req)
-    assert not lock(out, "no_resident_in_zone")["ok"]
-    assert kpi(out, "zone_residents.flood_river")["scenario"] > 0
-    assert not kpi(out, "zone_residents.flood_river")["lock_ok"]
-    assert any("counted zone" in e for e in out["explanations"])
+    for h in HAZARDS:
+        assert kpi(out, f"zone_residents.{h}")["scenario"] == 0, h
+        assert kpi(out, f"zone_built_m2.{h}")["scenario"] == 0, h
+    for key in ("no_resident_in_zone", "exposure_not_above_plan", "everyone_stays", "density_cap"):
+        assert lock(out, key)["ok"], key
+    assert kpi(out, "residents.total")["scenario"] == 860025
+    assert out["relocations"]["residents"] == round(residents)
+    assert any("counted zone" in e and "Nobody moves into those cells" in e for e in out["explanations"])
+    after = {f["properties"]["x"] + f["properties"]["y"] * state.w: f["properties"]
+             for f in out["changed_cells"]["features"]}
+    assert all(after.get(i, {"residents_after": 0})["residents_after"] == 0 for i in target)
+
+
+def _park_block_with_buildings(state, avoid):
+    """First 3 x 3 block outside every counted zone and the edge whose cells are parks or huerta in
+    the plan and hold at least 100 m2 of built area together."""
+    for y in range(state.h - 3):
+        for x in range(state.w - 3):
+            cells = [(y + dy) * state.w + x + dx for dy in range(3) for dx in range(3)]
+            if (all(state.inside[i] and not state.any_zone[i] and not state.edge[i] and i not in avoid
+                    and state.plan["use"][i] in ("park", "huerta") for i in cells)
+                    and sum(state.plan["built"][i] for i in cells) >= 100):
+                return cells
+    raise AssertionError("no block found")
+
+
+def test_swap_builds_nothing_in_a_counted_zone(state):
+    """Moving wetland SH-W-07-10 (seven cells in the river zone) onto parks with a little built area:
+    the swap gives the origin the target's green but none of its buildings. Before the fix the
+    target's built area went to the river zone (136 m2 for this block) and the lock against today
+    stayed green."""
+    oid = "wetland:SH-W-07-10"
+    origin = state.object_cells(oid)
+    assert all(state.zone["flood_river"][i] for i in origin)
+    target = _park_block_with_buildings(state, set(origin))
+    req = {"actions": [{"id": "w", "kind": "move", "object_type": "wetland", "object_id": oid,
+                        "to": rect(state, target)}]}
+    out = evaluate(state, req)
+    for h in HAZARDS:
+        assert kpi(out, f"zone_built_m2.{h}")["scenario"] == 0, h
+        assert kpi(out, f"zone_built_m2.{h}")["lock_ok"], h
+    assert lock(out, "exposure_not_above_plan")["ok"] and lock(out, "built_not_more_exposed")["ok"]
+    assert any("not rebuilt" in e for e in out["explanations"])
+    scn = build_scenario(state, req["actions"])
+    for i in origin:
+        assert scn.get("built", i) == 0 and scn.get("res", i) == 0
+        assert scn.get("green", i) > 0  # the target's green does move to the origin
+
+
+def test_plan_lock_catches_exposure_that_today_allows(state):
+    """exposure_not_above_plan compares each zone with plan v0e: 500 m2 more in the river zone stays
+    far below today's 2,892,620 m2, so only the lock against the plan breaks."""
+    rows = {r["key"]: r for r in K.report(state, Scenario(state))}
+    key = "zone_built_m2.flood_river"
+    rows[key] = dict(rows[key], scenario=rows[key]["plan"] + 500)
+    res = {lk["key"]: lk for lk in check(state, rows)}
+    assert res["built_not_more_exposed"]["ok"]
+    assert not res["exposure_not_above_plan"]["ok"]
+    assert "river flood zone" in res["exposure_not_above_plan"]["detail"]
+    assert res["exposure_not_above_plan"]["value"] == 500 and res["exposure_not_above_plan"]["limit"] == 0
+    assert not kpi_lock_ok(rows[key], {lk["key"]: lk["ok"] for lk in res.values()})
+    info = {lk["key"]: lk for lk in model_doc(state)["locks"]}
+    assert "plan v0e" in info["exposure_not_above_plan"]["rule"]
+
+
+def test_no_action_puts_buildings_or_residents_into_a_zone(state):
+    """Random places, moves and conversions anywhere in the city, zones included: no cell that touches
+    a counted zone ends with more residents or built area than in plan v0e, and the lock against
+    the plan holds."""
+    rng = random.Random(23)
+    cells = [i for i in state.cells if not state.edge[i]]
+    zone_cells = [i for i in cells if state.any_zone[i]]
+    movable = [o for o in state.objects if o.startswith(("wetland:", "district:", "flood_park:FP-OB"))]
+    checked = 0
+    for k in range(40):
+        c = rng.choice(zone_cells if k % 2 else cells)
+        y, x = divmod(c, state.w)
+        size = rng.randint(1, 3)
+        block = [(y + dy) * state.w + x + dx for dy in range(size) for dx in range(size)
+                 if 0 <= y + dy < state.h and 0 <= x + dx < state.w and state.inside[(y + dy) * state.w + x + dx]]
+        kind = rng.choice(["move", "move", "housing", "park", "wetland", "convert"])
+        if kind == "move":
+            oid = rng.choice(movable)
+            act = {"id": "a", "kind": "move", "object_id": oid, "to_cells": block}
+        elif kind == "convert":
+            act = {"id": "a", "kind": "convert", "use": rng.choice(["park", "huerta", "facility", "residential"]),
+                   "to": rect(state, block)}
+        else:
+            act = {"id": "a", "kind": "place", "object_type": kind, "to_cells": block, "size": 2000}
+        try:
+            scn = build_scenario(state, [act])
+        except ActionError:
+            continue
+        for i in scn.changed:
+            if state.any_zone[i]:
+                assert scn.get("res", i) <= state.plan["res"][i] + 1e-9, (act, i)
+                assert scn.get("built", i) <= state.plan["built"][i] + 1e-9, (act, i)
+        rows = {r["key"]: r for r in K.report(state, scn)}
+        assert next(lk for lk in check(state, rows) if lk["key"] == "exposure_not_above_plan")["ok"], act
+        checked += 1
+    assert checked >= 30
 
 
 def test_new_housing_block_breaks_everyone_stays(state):
