@@ -1,6 +1,6 @@
 # Revision history of project data
 
-Status: proposal for Elias's approval, 2026-12-06. Nothing here is implemented yet.
+Status: approved by Elias on 2026-12-06 (decisions in section 17). Nothing here is implemented yet.
 Draft DDL: [revision-history.sql](revision-history.sql) (not an Alembic migration, not applied).
 
 ## 1. Summary
@@ -231,15 +231,16 @@ Write path (`twin_api.history.commit`), one transaction:
 
 An import is the same path with a computed patch: the worker builds the new layer contents,
 diffs them against the current `baseline` head by feature id, and commits the difference.
-A re-import that finds nothing new writes a commit with the same tree and zero changes, or
-none at all (open question 3).
+A re-import that finds nothing new writes a commit with the same tree and zero changes, so
+the history shows that the import ran (decision 3).
 
 ## 7. Refs
 
 `refs (project_id, name, kind, commit_hash)` with a check on the name pattern.
 
-- Branches: `baseline` (one per project, written only by the import pipeline),
-  `proposals/<slug>` (utopia designs, written by people and agents).
+- Branches: `baseline` (one per project, written by the import pipeline and by people who
+  correct source data, decision 4), `proposals/<slug>` (utopia designs, written by people
+  and agents).
 - Tags: `baseline/r<n>` for each import, `submitted` for the state handed in to the jury.
   A trigger refuses to move or delete a tag.
 - `projects.default_ref` (default `baseline`) replaces `projects.current_revision` as what the
@@ -465,11 +466,13 @@ Phases, each one PR:
    receipts, register and jury check read from derivations.
 4. Rebase onto a new baseline, GC, fsck, database roles.
 
-Open questions for Elias:
+Decisions of Elias, 2026-12-06:
 
-1. Approve the git-style tree model in PostGIS (section 16) over the alternatives?
-2. Linear-only history with rebase for now (section 11), merge commits later?
-3. Should a re-import that changes nothing write an empty commit (shows the import ran) or
-   no commit (history only shows real changes; the job row still records the run)?
-4. Who may write `baseline`: only the import pipeline (proposed), or also people for
-   corrections of source data?
+1. The git-style tree model inside PostGIS (section 16) is approved over the alternatives.
+2. Phase 1 keeps linear history with rebase (section 11); merge commits come later.
+3. A re-import that changes nothing writes an empty commit (same tree, zero changes), so
+   the history shows that the import ran.
+4. `baseline` is written by the import pipeline and by people who correct source data. A
+   manual commit on `baseline` names its author and is flagged as a manual edit without a
+   source receipt; a number that rests on it lists that commit and is not shown as purely
+   source-based.
