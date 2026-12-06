@@ -22,6 +22,9 @@ export const shared = {
   uPlan: { value: 0 },
   uHazard: { value: new THREE.Vector3(0, 0, 0) },
   uHazardColor: { value: [new THREE.Color("#1f66c9"), new THREE.Color("#56b4e9"), new THREE.Color("#d24a1e")] },
+  // How buildings on freed land show the worst case that plays: x = strength of its colour, y = 1 for roofs only.
+  // Full colour by default; ?zonebuildings=blend|off set by layers/city.
+  uZoneTint: { value: new THREE.Vector2(1, 0) },
   // The night layer (layers/night/) sets the following. Without it every window keeps its light.
   // uFlood: red, green, blue = water depth of the river flood stages 1 to 3 (one byte per cell, uFloodDepth.x
   // metres per step) over the rectangle uFloodRect (metres east and north: west, south, east, north).
@@ -58,8 +61,11 @@ uniform float uPlan;`;
 // the deck.gl twin), and ends three metres below the ground so that its roof does not flicker in the ground plane.
 const CITY_SINK = `vec2 cityUv = vec2((anchor.x - uCityRect.x) / (uCityRect.z - uCityRect.x), (uCityRect.w - anchor.y) / (uCityRect.w - uCityRect.y));
 float inCity = step(0.0, cityUv.x) * step(cityUv.x, 1.0) * step(0.0, cityUv.y) * step(cityUv.y, 1.0);
-vec3 zoneFlags = inCity * step(0.5, texture2D(uZone, cityUv).rgb);
-float freed = max(zoneFlags.r, max(zoneFlags.g, zoneFlags.b));
+vec3 zoneRaw = inCity * texture2D(uZone, cityUv).rgb;
+// A full channel is land freed by that hazard: it takes the hazard's colour while the hazard plays. A weak grey is
+// land freed by a hazard the scene has no playback for (liquefaction, landslide): it sinks with the plan, uncoloured.
+vec3 zoneFlags = step(0.75, zoneRaw);
+float freed = step(0.2, max(zoneRaw.r, max(zoneRaw.g, zoneRaw.b)));
 float sink = freed * uPlan * uPlan * (3.0 - 2.0 * uPlan);
 transformed.y = transformed.y * (1.0 - sink) - sink * 3.0;`;
 
@@ -132,6 +138,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
     shader.uniforms.uReceive = shared.uReceive;
     shader.uniforms.uHazard = shared.uHazard;
     shader.uniforms.uHazardColor = shared.uHazardColor;
+    shader.uniforms.uZoneTint = shared.uZoneTint;
     shader.uniforms.uFlood = shared.uFlood;
     shader.uniforms.uFloodRect = shared.uFloodRect;
     shader.uniforms.uFloodDepth = shared.uFloodDepth;
@@ -176,6 +183,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           uniform float uPlan;
           uniform vec3 uHazard;
           uniform vec3 uHazardColor[3];
+          uniform vec2 uZoneTint;
           varying vec4 vExtra;
           varying float vRoof;
           varying vec3 vZone;
@@ -218,7 +226,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           vec3 hz = vZone * uHazard * uHazard * (3.0 - 2.0 * uHazard);
           float hzSum = hz.r + hz.g + hz.b;
           vec3 hzColor = (hz.r * uHazardColor[0] + hz.g * uHazardColor[1] + hz.b * uHazardColor[2]) / max(hzSum, 0.0001);
-          diffuseColor.rgb = mix(diffuseColor.rgb, hzColor, 0.82 * max(hz.r, max(hz.g, hz.b)));
+          diffuseColor.rgb = mix(diffuseColor.rgb, hzColor, 0.82 * uZoneTint.x * mix(1.0, vRoof, uZoneTint.y) * max(hz.r, max(hz.g, hz.b)));
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), 0.3 * vReceive * uPlan * uPlan * (3.0 - 2.0 * uPlan));`,
         )
         .replace(
@@ -238,7 +246,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
           totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z) * (1.0 - vLightsOut);`,
         );
-      material.customProgramCacheKey = () => "building-v4-model-night";
+      material.customProgramCacheKey = () => "building-v4-model-night-tint";
       return material;
     }
 
@@ -251,6 +259,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         uniform float uPlan;
         uniform vec3 uHazard;
         uniform vec3 uHazardColor[3];
+          uniform vec2 uZoneTint;
         ${photoDecls}
         varying vec4 vExtra;
         varying float vRoof;
@@ -408,7 +417,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         vec3 hz = vZone * uHazard * uHazard * (3.0 - 2.0 * uHazard);
         float hzSum = hz.r + hz.g + hz.b;
         vec3 hzColor = (hz.r * uHazardColor[0] + hz.g * uHazardColor[1] + hz.b * uHazardColor[2]) / max(hzSum, 0.0001);
-        diffuseColor.rgb = mix(diffuseColor.rgb, hzColor, 0.82 * max(hz.r, max(hz.g, hz.b)));
+        diffuseColor.rgb = mix(diffuseColor.rgb, hzColor, 0.82 * uZoneTint.x * mix(1.0, vRoof, uZoneTint.y) * max(hz.r, max(hz.g, hz.b)));
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), 0.3 * vReceive * uPlan * uPlan * (3.0 - 2.0 * uPlan));`,
       )
       .replace(
@@ -445,7 +454,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, bh) * (1.0 - vLightsOut);`,
       );
   };
-  material.customProgramCacheKey = () => `${MODEL ? "building-v3-model-night" : "building-v3-pbr"}-p${used.length}`;
+  material.customProgramCacheKey = () => `${MODEL ? "building-v3-model-night" : "building-v3-pbr"}-tint-p${used.length}`;
   return material;
 }
 
