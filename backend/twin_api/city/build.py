@@ -67,6 +67,7 @@ COVER_CLASSES = ["tree cover", "shrubland", "grassland", "cropland", "built-up",
                  "bare", "water", "wetland"]
 FLOOR_HEIGHT_M = 3.2
 DEPTH_STEP_M = 0.05  # one byte of depth covers 0 to 12.75 m
+ELEV_STEP_M, ELEV_OFFSET_M = 0.5, -20.0  # one byte of elevation covers -20 to 107.5 m
 
 
 class Frame:
@@ -151,6 +152,10 @@ def q_share(v: float) -> int:
 
 def q_depth(v: float) -> int:
     return 0 if math.isnan(v) or v <= 0 else max(1, min(255, round(v / DEPTH_STEP_M)))
+
+
+def q_elev(v: float) -> int:
+    return 0 if math.isnan(v) else max(0, min(255, round((v - ELEV_OFFSET_M) / ELEV_STEP_M)))
 
 
 def register_number(number_id: str) -> dict:
@@ -352,6 +357,7 @@ def build_grids(frame: Frame, cfg: dict) -> dict:
     level = register_number(cfg["coast_level_number"])
     coast_level = float(level["value"])
     river = [q_depth(v) for v in flood["flood_river"]]
+    elevation = [q_elev(v) for v in flood["elevation"]]
     coast = []
     for share, elev in zip(flood["flood_coast"], flood["elevation"]):
         if math.isnan(share) or share <= 0 or math.isnan(elev):
@@ -400,6 +406,12 @@ def build_grids(frame: Frame, cfg: dict) -> dict:
                   f"{DEPTH_STEP_M} m where the flood_coast zone share is above 0.")),
             grid("wildfire", cover_meta, fire, "share", {"scale": 1 / 255},
                  wild, "wildfire:in_zone share of each 20 m cell."),
+            grid("elevation", fmeta, elevation, "m", {"scale": ELEV_STEP_M, "offset": ELEV_OFFSET_M},
+                 [cfg["flood_grid"]],
+                 (f"Mean elevation above sea level of each 50 m cell (elevation band of the flood "
+                  f"export), in steps of {ELEV_STEP_M} m from {ELEV_OFFSET_M} m. Same cells as "
+                  "flood_river and flood_coast, so a flood surface is elevation plus depth. "
+                  "Cells outside the boundary read as the lowest step.")),
         ],
     }
 
