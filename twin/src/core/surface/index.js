@@ -8,10 +8,14 @@
 import { writer } from './dom.js';
 import * as bar from './bar.js';
 import * as statement from './statement.js';
+import * as detail from './detail.js';
+import * as about from './about.js';
 
 const PIECES = {
   bar,
   statement,
+  detail,
+  about
 };
 
 /**
