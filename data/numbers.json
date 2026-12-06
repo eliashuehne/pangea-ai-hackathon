@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1758,
- "verified": 1758,
+ "count": 1764,
+ "verified": 1764,
  "rejected_count": 0,
  "numbers": [
   {
@@ -15249,6 +15249,137 @@
     "step": "parks of plan/freed_land.geojson with flood_river among their hazards that reach safe ground on foot",
     "output": "systems/shelters_meta.json",
     "path": "kpi.park_exits_river"
+   }
+  },
+  {
+   "id": "valencia.shelters.receipts.flood_coast_share",
+   "value": 0,
+   "unit": "share",
+   "text": "Share of shelter points inside the coastal flood zone, summed over the groups of each read_sites receipt call and the largest over all calls; 0 means every shelter lies outside the zone.",
+   "verified": true,
+   "call_id": "29d29ff71207e326",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_ids": [
+     "29d29ff71207e326",
+     "50d71410cd3322b8",
+     "98fef52cfe91d9c6"
+    ],
+    "path": "payload.sites|sum:exposure.flood_coast.zone_share",
+    "across": "max"
+   }
+  },
+  {
+   "id": "valencia.shelters.receipts.flood_river_share",
+   "value": 0,
+   "unit": "share",
+   "text": "Share of shelter points inside the river flood zone, summed over the groups of each read_sites receipt call and the largest over all calls; 0 means every shelter lies outside the zone.",
+   "verified": true,
+   "call_id": "29d29ff71207e326",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_ids": [
+     "29d29ff71207e326",
+     "50d71410cd3322b8",
+     "98fef52cfe91d9c6"
+    ],
+    "path": "payload.sites|sum:exposure.flood_river.zone_share",
+    "across": "max"
+   }
+  },
+  {
+   "id": "valencia.shelters.receipts.landslide_share",
+   "value": 0,
+   "unit": "share",
+   "text": "Share of shelter points inside the landslide zone, summed over the groups of each read_sites receipt call and the largest over all calls; 0 means every shelter lies outside the zone.",
+   "verified": true,
+   "call_id": "29d29ff71207e326",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_ids": [
+     "29d29ff71207e326",
+     "50d71410cd3322b8",
+     "98fef52cfe91d9c6"
+    ],
+    "path": "payload.sites|sum:exposure.landslide.zone_share",
+    "across": "max"
+   }
+  },
+  {
+   "id": "valencia.shelters.receipts.liquefaction_share",
+   "value": 0,
+   "unit": "share",
+   "text": "Share of shelter points inside the liquefaction zone, summed over the groups of each read_sites receipt call and the largest over all calls; 0 means every shelter lies outside the zone.",
+   "verified": true,
+   "call_id": "29d29ff71207e326",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_ids": [
+     "29d29ff71207e326",
+     "50d71410cd3322b8",
+     "98fef52cfe91d9c6"
+    ],
+    "path": "payload.sites|sum:exposure.liquefaction.zone_share",
+    "across": "max"
+   }
+  },
+  {
+   "id": "valencia.shelters.receipts.wildfire_share",
+   "value": 0,
+   "unit": "share",
+   "text": "Share of shelter points inside the wildfire zone, summed over the groups of each read_sites receipt call and the largest over all calls; 0 means every shelter lies outside the zone.",
+   "verified": true,
+   "call_id": "29d29ff71207e326",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_ids": [
+     "29d29ff71207e326",
+     "50d71410cd3322b8",
+     "98fef52cfe91d9c6"
+    ],
+    "path": "payload.sites|sum:exposure.wildfire.zone_share",
+    "across": "max"
+   }
+  },
+  {
+   "id": "valencia.shelters.receipts.zone_free_sites",
+   "value": 302,
+   "unit": "count",
+   "text": "Shelters whose read_sites receipt shows a zone share of 0 for every counted hazard.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shelters.py",
+    "command": "uv run python -m twin_api.systems.shelters (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "count of sites in systems/shelter_receipts.json with zone_free true",
+    "output": "systems/shelters_meta.json",
+    "path": "kpi.sites_verified"
    }
   },
   {
