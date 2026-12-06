@@ -15,6 +15,7 @@ from collections import OrderedDict
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 
 router = APIRouter(prefix="/api/v1")
@@ -91,3 +92,55 @@ def suggest_places(
     while len(_cache) > _CACHE_CAP:
         _cache.popitem(last=False)
     return PlaceSuggestionList(suggestions=suggestions)
+
+
+# The gallery's city photo: the lead image of the city's English Wikipedia article (Wikimedia Commons).
+WIKI_SUMMARY_URL = "https://en.wikipedia.org/api/rest_v1/page/summary/"
+PHOTO_WIDTH = 960
+_photo_cache: OrderedDict[str, str | None] = OrderedDict()
+
+
+def fetch_summary(title: str) -> dict[str, Any] | None:
+    """The Wikipedia page summary of ``title``, or None. Tests replace this."""
+    url = WIKI_SUMMARY_URL + urllib.parse.quote(title.replace(" ", "_"), safe="")
+    request = urllib.request.Request(url, headers={"User-Agent": "savethecity-twin/1.0", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=5.0) as response:
+            body = json.load(response)
+    except (ValueError, OSError):
+        return None
+    return body if isinstance(body, dict) else None
+
+
+def city_photo_url(name: str, country: str | None) -> str | None:
+    """URL of the lead photo of the city's article, about PHOTO_WIDTH pixels wide."""
+    titles = [f"{name}, {country}", name] if country else [name]
+    for title in titles:
+        summary = fetch_summary(title)
+        if not summary or summary.get("type") == "disambiguation":
+            continue
+        thumb = (summary.get("thumbnail") or {}).get("source")
+        original = summary.get("originalimage") or {}
+        if not thumb:
+            continue
+        if (original.get("width") or 0) > PHOTO_WIDTH:
+            parts = thumb.rsplit("/", 1)
+            if len(parts) == 2 and "px-" in parts[1]:
+                return f"{parts[0]}/{PHOTO_WIDTH}px-{parts[1].split('px-', 1)[1]}"
+        return original.get("source") or thumb
+    return None
+
+
+@router.get("/places/photo")
+def place_photo(q: str = Query(max_length=100), country: str | None = Query(default=None, max_length=100)):
+    """Redirects to a photo of the city ``q``; 404 when its article has none."""
+    key = f"{q.strip().lower()}|{(country or '').strip().lower()}"
+    if key not in _photo_cache:
+        _photo_cache[key] = city_photo_url(q.strip(), (country or "").strip() or None)
+        while len(_photo_cache) > _CACHE_CAP:
+            _photo_cache.popitem(last=False)
+    url = _photo_cache[key]
+    if not url:
+        _photo_cache.pop(key, None)  # try again next time
+        raise HTTPException(status_code=404, detail="No photo found for this city")
+    return RedirectResponse(url, status_code=302, headers={"Cache-Control": "public, max-age=86400"})

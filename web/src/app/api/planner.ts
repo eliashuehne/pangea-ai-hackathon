@@ -74,6 +74,7 @@ export interface PlannerRun {
   proposals: string[];
   summary: string | null;
   error: string | null;
+  raw?: { background?: boolean } | null;
 }
 
 export interface ChatMessage {
@@ -81,11 +82,17 @@ export interface ChatMessage {
   content: string;
 }
 
+export interface ChatMapAction {
+  type: "show_hazard";
+  layer: "river" | "coast" | "fire" | "landslide" | "liquefaction";
+}
+
 export interface ChatResponse {
   reply: string;
   tools_used: string[];
   receipt_ids: string[];
   mode: "llm" | "deterministic";
+  map_actions?: ChatMapAction[];
 }
 
 const enc = encodeURIComponent;

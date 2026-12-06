@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUpRight, Box, Loader2, RotateCcw, ShieldAlert, Users } from "lucide-react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -8,22 +9,13 @@ import type { ProjectSummary } from "../api/types";
 import { formatAgo, formatResidents } from "../lib/format";
 import { StatusBadge } from "./StatusBadge";
 
-// One city in the projects gallery: the twin's 3D preview, name and country, status, headline numbers.
+// One city in the projects gallery: a photo of the city, name and country, status, headline numbers.
 export function ProjectCard({ project }: { project: ProjectSummary }) {
   const href = `/projects/${encodeURIComponent(project.id)}`;
   return (
     <article className="group bg-card relative flex h-full flex-col overflow-hidden rounded-[20px] shadow-[0_1px_2px_rgba(15,23,42,0.06),0_0_0_0.5px_rgba(0,0,0,0.08)] transition-[transform,box-shadow] duration-200 ease-(--ease-o2) focus-within:ring-ring/60 focus-within:ring-[3px] hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgba(15,23,42,0.07),0_14px_38px_rgba(15,23,42,0.2),0_0_0_0.5px_rgba(0,0,0,0.08)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
       <div className="bg-muted relative aspect-[16/10] overflow-hidden">
-        {project.thumbnail ? (
-          <img
-            src={project.thumbnail}
-            alt={`3D view of ${project.name}`}
-            loading="lazy"
-            className="size-full object-cover transition-transform duration-500 ease-(--ease-o2) group-hover:scale-[1.03]"
-          />
-        ) : (
-          <Placeholder project={project} />
-        )}
+        <CityPhoto project={project} />
         <span className="material-strong absolute top-3 left-3 rounded-full px-2.5 py-1">
           <StatusBadge status={project.status} />
         </span>
@@ -57,6 +49,23 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
       </div>
     </article>
   );
+}
+
+// The lead photo of the city's Wikipedia article, looked up by the API. Without one, the twin's 3D preview or a placeholder.
+function CityPhoto({ project }: { project: ProjectSummary }) {
+  const [failed, setFailed] = useState(false);
+  const photo = `/api/v1/places/photo?q=${encodeURIComponent(project.name)}${project.country ? `&country=${encodeURIComponent(project.country)}` : ""}`;
+  const imageClass = "size-full object-cover transition-transform duration-500 ease-(--ease-o2) group-hover:scale-[1.03]";
+  if (!failed) {
+    return (
+      <>
+        <img src={photo} alt={`Photo of ${project.name}`} loading="lazy" onError={() => setFailed(true)} className={imageClass} />
+        <span className="absolute right-2 bottom-1.5 text-[10px] text-white/85 [text-shadow:0_1px_2px_rgb(0_0_0/0.7)]">Photo: Wikimedia Commons</span>
+      </>
+    );
+  }
+  if (project.thumbnail) return <img src={project.thumbnail} alt={`3D view of ${project.name}`} loading="lazy" className={imageClass} />;
+  return <Placeholder project={project} />;
 }
 
 function Body({ project }: { project: ProjectSummary }) {

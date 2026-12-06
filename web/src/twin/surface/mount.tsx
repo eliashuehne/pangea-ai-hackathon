@@ -194,8 +194,10 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       </SidePanel>
       <ProposalPanel project={props.project} open={proposalsOpen} onOpenChange={setProposalsOpen} />
       <CityChatPanel
+        key={props.project}
         project={props.project}
         cityName={props.cityName || props.project}
+        grids={props.grids}
         open={chatOpen}
         onOpenChange={setChatOpen}
       />
