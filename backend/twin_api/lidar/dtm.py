@@ -58,7 +58,7 @@ def _fill(values: np.ndarray, known: np.ndarray, rounds: int = 400) -> np.ndarra
 
 
 def ground_grid(laz_files: list[Path], crs_in: str, frame_origin: dict[str, float], extent: list[float],
-                receipt_ids: list[str], source_note: str) -> dict[str, Any] | None:
+                receipt_ids: list[str], source_note: str, *, fill_missing: bool = True) -> dict[str, Any] | None:
     """The ``elevation`` entry of the city grids part, or None without ground points."""
     size = cell_size(extent)
     x0, y0, x1, y1 = extent
@@ -89,9 +89,14 @@ def ground_grid(laz_files: list[Path], crs_in: str, frame_origin: dict[str, floa
         return None
     known = count > 0
     mean = np.where(known, total / np.maximum(count, 1), 0.0).reshape(height, width)
-    filled = _fill(mean, known.reshape(height, width))
-    low = math.floor(float(filled.min())) - 1.0
-    encoded = np.clip(np.round((filled - low) / SCALE_M) + 1, 1, 65535).astype("<u2")
+    mask = known.reshape(height, width)
+    values = _fill(mean, mask) if fill_missing else mean
+    low = math.floor(float(values.min() if fill_missing else values[mask].min())) - 1.0
+    encoded = np.clip(np.round((values - low) / SCALE_M) + 1, 1, 65535).astype("<u2")
+    if not fill_missing:
+        encoded[~mask] = 0
+    coverage_note = ("cells without ground points are filled from their neighbours" if fill_missing
+                     else "cells without ground points are NoData")
     return {
         "key": "elevation",
         "width": width,
@@ -101,7 +106,6 @@ def ground_grid(laz_files: list[Path], crs_in: str, frame_origin: dict[str, floa
         "encoding": {"dtype": "uint16", "scale": SCALE_M, "offset": low - SCALE_M, "nodata": 0},
         "receipt_ids": list(receipt_ids),
         "note": (f"Ground height (mean of LiDAR ground points, class 2) of each {size:g} m cell, metres "
-                 f"above sea level as in the source; cells without ground points are filled from their "
-                 f"neighbours. {points} ground points. {source_note}"),
+                 f"above sea level as in the source; {coverage_note}. {points} ground points. {source_note}"),
         "data": base64.b64encode(encoded.tobytes()).decode("ascii"),
     }
