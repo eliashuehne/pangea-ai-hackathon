@@ -17,6 +17,8 @@ import { PALETTE, rgb } from '../core/style.js';
 const LIFT_M = 6; // display assumption: a crossing is drawn this far above the 1-in-500 water depth
 const WIDTH_MIN_M = 4; // line width at flow 0
 const WIDTH_MAX_M = 34; // line width of the street with the largest flow in the file
+const CUT_WIDTH_M = 4; // line width of today's streets inside a zone that is switched on
+const CUT_OPACITY = 0.3; // they stay faint so that the network is the brightest layer
 const TIP_SHARE = 0.035; // length of the bright growing tip, as a share of the whole growth
 const HAZARD_OF = { flood_river: 'river', flood_coast: 'coast', wildfire: 'fire' };
 
@@ -115,10 +117,10 @@ export default {
         data: roads,
         getPath: (d) => d.path,
         getColor: rgb(PALETTE.bad, 200),
-        getWidth: 6,
+        getWidth: CUT_WIDTH_M,
         widthUnits: 'meters',
-        widthMinPixels: 1,
-        opacity: 0.55 * q * Math.min(1, p * 4)
+        widthMinPixels: 0.6,
+        opacity: CUT_OPACITY * q * Math.min(1, p * 4)
       }));
     }
 
