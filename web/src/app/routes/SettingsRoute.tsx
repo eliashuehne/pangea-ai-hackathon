@@ -56,7 +56,9 @@ export function SettingsRoute() {
             type="button"
             variant="ghost"
             size="sm"
-            onClick={() => handleChange({ ...defaultViewPreferences(), time: view.time, model: view.model })}
+            onClick={() =>
+              handleChange({ ...defaultViewPreferences(), time: view.time, model: view.model, trackpadOrbit: view.trackpadOrbit })
+            }
           >
             <RotateCcw /> Reset to Balanced
           </Button>
