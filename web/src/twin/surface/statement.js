@@ -53,8 +53,11 @@ function baselineExposure(S, fig) {
   const upper = value(S, fig.zoneUpper);
   if (lower > upper) return null;
   const exact = lower === upper;
-  const count = exact ? num(S, fig.zoneLower) : `${num(S, fig.zoneLower)}–${num(S, fig.zoneUpper)}`;
-  return { exact, lead: `${count} live in modeled hazard zones.` };
+  const clause = exact
+    ? `${num(S, fig.zoneLower)} live in modeled hazard zones.`
+    : `between ${num(S, fig.zoneLower)} and ${num(S, fig.zoneUpper)} residents live in modeled hazard zones.`;
+  // clause follows "Today,"; lead starts a sentence.
+  return { exact, clause, lead: exact ? clause : `B${clause.slice(1)}` };
 }
 
 /** The topic of the current selection: city, one worst case, several worst cases, or the plan. */
@@ -111,7 +114,7 @@ export function topic(S) {
     if (!all || !baseline) return { color: 'var(--o2-ink-3)', kicker: 'Worst cases', sub: '', lead: `${esc(names.slice(0, -1).join(', '))} and ${esc(names[names.length - 1])} are on.`, lines };
     return {
       color: 'var(--o2-ink-3)', kicker: 'All counted zones', sub: '',
-      lead: [plan && planLead, `Today, ${baseline.lead}`].filter(Boolean).join(' '),
+      lead: [plan && planLead, `Today, ${baseline.clause}`].filter(Boolean).join(' '),
       cmp: comparison,
       lines
     };
@@ -122,7 +125,7 @@ export function topic(S) {
       : [];
     return {
       color: 'var(--o2-plan)', kicker: 'Plan', sub: '',
-      lead: [planLead, baseline && `Today, ${baseline.lead}`].filter(Boolean).join(' '),
+      lead: [planLead, baseline && `Today, ${baseline.clause}`].filter(Boolean).join(' '),
       cmp: comparison,
       lines: moves
     };
