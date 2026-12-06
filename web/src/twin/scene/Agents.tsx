@@ -161,6 +161,8 @@ interface AgentState {
   model: Uint8Array;
   colorIdx: Uint8Array;
   dist: Float32Array;
+  /** Seconds spent yielding at a junction, for the right-of-way timeout. */
+  wait: Float32Array;
 }
 
 function makeAgents(n: number): AgentState {
@@ -181,8 +183,23 @@ function makeAgents(n: number): AgentState {
     model: new Uint8Array(n),
     colorIdx: new Uint8Array(n),
     dist: new Float32Array(n),
+    wait: new Float32Array(n),
   };
 }
+
+/**
+ * Occupancy hash shared by the cars and people Agents instances so each sees
+ * the other's bodies. Rebuilt once per rendered frame from last-frame
+ * positions; entries are agent index | (people ? PED_TAG : 0).
+ */
+const PED_TAG = 1 << 20;
+const OCC = {
+  fid: -1,
+  map: new Map<number, number[]>(),
+  sets: {} as Record<string, { agents: AgentState; active: number } | undefined>,
+  overlaps: { carCar: 0, carPed: 0 },
+};
+const occKey = (x: number, z: number) => (Math.floor(x / 8) + 32768) * 65536 + (Math.floor(z / 8) + 32768);
 
 function roadSurfaceY(width: number): number {
   if (width >= 14) return 0.16;
@@ -527,8 +544,29 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       // fullscreen quad, so accumulate manually to count the whole frame.
       state.gl.info.autoReset = false;
       const info = state.gl.info.render;
-      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number; tiers?: unknown } };
-      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1, tiers: scratch.lastTiers };
+      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number; tiers?: unknown; overlaps?: unknown } };
+      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1, tiers: scratch.lastTiers, overlaps: { ...OCC.overlaps } };
+      // Count bodies intersecting this frame: car-car within a 2.2 m box,
+      // car-person within 1.2 m. Pairs are deduplicated by entry order.
+      for (const arr of OCC.map.values()) {
+        for (let x = 0; x < arr.length; x++) {
+          const et = arr[x] & PED_TAG ? "people" : "cars";
+          const ei = arr[x] & (PED_TAG - 1);
+          const s1 = OCC.sets[et]!.agents;
+          for (let y = x + 1; y < arr.length; y++) {
+            const et2 = arr[y] & PED_TAG ? "people" : "cars";
+            const ei2 = arr[y] & (PED_TAG - 1);
+            const s2 = OCC.sets[et2]!.agents;
+            const dx = Math.abs(s2.px[ei2] - s1.px[ei]);
+            const dz = Math.abs(s2.pz[ei2] - s1.pz[ei]);
+            if (et === "cars" && et2 === "cars") {
+              if (dx < 2.2 && dz < 2.2) OCC.overlaps.carCar++;
+            } else if (dx * dx + dz * dz < 1.44) {
+              OCC.overlaps.carPed++;
+            }
+          }
+        }
+      }
       state.gl.info.reset();
     }
     if (count <= 0) return;
@@ -638,12 +676,36 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
           agents.dir[i] = dir;
           agents.s[i] = s;
           agents.hasHeading[i] = 0;
+          agents.wait[i] = 0;
           const cls = classes[roads.classes[l]];
           agents.speed[i] = kind === "cars"
             ? (cls.width_m >= 14 ? 13 : cls.width_m >= 9 ? 10 : 7) * (0.8 + Math.random() * 0.4)
             : 1.1 + Math.random() * 0.5;
           assignLook(i, cls.width_m);
           break;
+        }
+      }
+    }
+
+    // Shared occupancy: first instance to run this frame rebuilds the hash
+    // from last-frame positions of both instances.
+    OCC.sets[kind] = { agents, active };
+    const fid = state.clock.elapsedTime;
+    if (OCC.fid !== fid) {
+      OCC.fid = fid;
+      for (const arr of OCC.map.values()) arr.length = 0;
+      OCC.overlaps.carCar = 0;
+      OCC.overlaps.carPed = 0;
+      for (const k2 of ["cars", "people"] as const) {
+        const s = OCC.sets[k2];
+        if (!s) continue;
+        const tag = k2 === "people" ? PED_TAG : 0;
+        for (let i = 0; i < s.active; i++) {
+          if (s.agents.line[i] < 0) continue;
+          const key = occKey(s.agents.px[i], s.agents.pz[i]);
+          let arr = OCC.map.get(key);
+          if (!arr) OCC.map.set(key, (arr = []));
+          arr.push(i | tag);
         }
       }
     }
@@ -657,6 +719,51 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       }
 
       let stepSpeed = agents.speed[i];
+      // Occupancy corridor ahead: covers any line, so junctions work.
+      {
+        const hx0 = kind === "cars" ? agents.hx[i] : agents.tx[i];
+        const hz0 = kind === "cars" ? agents.hz[i] : agents.tz[i];
+        const len = kind === "cars" ? Math.max(6, agents.speed[i] * 1.2) : 1.5;
+        const halfW = kind === "cars" ? 2.3 : 0.75;
+        let nearest = Infinity;
+        let carBlocker = -1;
+        for (let d = 0; d <= len; d += 4) {
+          const cx = agents.px[i] + hx0 * d;
+          const cz = agents.pz[i] + hz0 * d;
+          for (let gx = -1; gx <= 1; gx++) {
+            for (let gz = -1; gz <= 1; gz++) {
+              const arr = OCC.map.get(occKey(cx + gx * 8, cz + gz * 8));
+              if (!arr) continue;
+              for (const e of arr) {
+                const tag = e & PED_TAG ? "people" : "cars";
+                const ei = e & (PED_TAG - 1);
+                const s2 = OCC.sets[tag];
+                if (!s2 || ei === i) continue;
+                const dx = s2.agents.px[ei] - agents.px[i];
+                const dz = s2.agents.pz[ei] - agents.pz[i];
+                const along = dx * hx0 + dz * hz0;
+                if (along <= 0.4 || along > len) continue;
+                const lat = Math.abs(dx * hz0 - dz * hx0);
+                if (lat > halfW) continue;
+                if (kind === "cars" && tag === "cars" && ei > i) continue; // lower id keeps right of way
+                if (tag === "cars") carBlocker = ei;
+                if (along < nearest) nearest = along;
+              }
+            }
+          }
+        }
+        if (nearest < Infinity) {
+          const stuck = carBlocker >= 0 && nearest >= 3 && agents.wait[i] >= 4;
+          if (!stuck) {
+            agents.wait[i] += dt;
+            stepSpeed *= Math.max(0, Math.min(1, (nearest - 1.5) / (len * 0.5)));
+          } else {
+            agents.wait[i] = 0;
+          }
+        } else {
+          agents.wait[i] = 0;
+        }
+      }
       if (kind === "cars") {
         const bucket = lineCars.get(l);
         if (bucket && bucket.length > 1) {
@@ -735,7 +842,13 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
 
       // Keep right (Spain): offset along the right-hand vector (-tz, tx).
       const width = classes[roads.classes[l]].width_m;
-      const side = kind === "cars" ? Math.max(1.4, width / 4) : width / 2 - 0.45 + (agents.phase[i] % 1) * 0.55;
+      const carOff = Math.max(1.4, width / 4);
+      const edge = Math.max(0.35, width / 2 - 0.45);
+      // Walkers keep clear of the lane cars use: beyond car offset + 2 m when
+      // the street is wide enough, clamped to the edge on narrow ones.
+      const side = kind === "cars"
+        ? carOff
+        : (carOff + 2.0 < edge ? carOff + 2.0 + (edge - carOff - 2.0) * (agents.phase[i] % 1) : edge);
       const px = x - tz * side;
       const pz = z + tx * side;
       agents.px[i] = px;

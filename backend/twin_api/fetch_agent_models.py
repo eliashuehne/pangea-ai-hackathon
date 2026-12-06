@@ -6,7 +6,8 @@ models the twin instances, verifies each file's sha256 and byte size against the
 model metadata, and writes web/public/agents/manifest.json. Re-running is
 idempotent: files whose sha256 already matches are kept.
 
-Usage: python3 scripts/fetch_agent_models.py
+Usage: uv run --project backend python -m twin_api.fetch_agent_models
+(run from the repo root or backend/)
 """
 
 import hashlib
@@ -15,7 +16,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "web" / "public" / "agents"
 BASE = "https://tevy.dev"
 

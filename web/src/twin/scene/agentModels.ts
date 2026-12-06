@@ -6,7 +6,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 
 /**
  * Loads the pinned tevy.dev CC0 agent models from web/public/agents/ (see
- * scripts/fetch_agent_models.py and manifest.json) and prepares them for
+ * backend/twin_api/fetch_agent_models.py and manifest.json) and prepares them for
  * GPU instancing: cars become a list of body primitives plus wheel parts
  * (spin applied per instance), people become skinned geometry whose bone
  * matrices are baked into a float texture the vertex shader samples.
