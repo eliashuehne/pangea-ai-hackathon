@@ -3,9 +3,9 @@
 The Open-Meteo geocoding call is replaced; no network and no database are needed.
 """
 
+import urllib.error
 from pathlib import Path
 
-import httpx2
 import pytest
 from fastapi.testclient import TestClient
 
@@ -38,7 +38,7 @@ def client():
 def stub(monkeypatch, results=None, error=None):
     calls = []
 
-    async def fake(q):
+    def fake(q):
         calls.append(q)
         if error is not None:
             raise error
@@ -86,7 +86,7 @@ def test_query_longer_than_100_characters_is_rejected(client, monkeypatch):
 
 
 def test_upstream_failure_is_a_503(client, monkeypatch):
-    stub(monkeypatch, error=httpx2.ConnectError("unreachable"))
+    stub(monkeypatch, error=urllib.error.URLError("unreachable"))
     response = client.get("/api/v1/places/suggest", params={"q": "lisbon"})
     assert response.status_code == 503
     assert response.json() == {"detail": "Place search unavailable"}

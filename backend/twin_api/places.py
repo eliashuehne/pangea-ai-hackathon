@@ -8,10 +8,12 @@ Example: contracts/examples/place-suggestions.json.
 
 from __future__ import annotations
 
+import json
+import urllib.parse
+import urllib.request
 from collections import OrderedDict
 from typing import Any
 
-import httpx2
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 
@@ -39,15 +41,11 @@ class PlaceSuggestionList(BaseModel):
     suggestions: list[PlaceSuggestion]
 
 
-async def fetch_geocoding(q: str) -> list[dict[str, Any]]:
+def fetch_geocoding(q: str) -> list[dict[str, Any]]:
     """Raw ``results`` of the Open-Meteo geocoding API. Tests replace this."""
-    async with httpx2.AsyncClient(timeout=5.0) as client:
-        response = await client.get(
-            GEOCODING_URL,
-            params={"name": q, "count": 50, "language": "en", "format": "json"},
-        )
-        response.raise_for_status()
-        results = response.json().get("results") or []
+    params = urllib.parse.urlencode({"name": q, "count": 50, "language": "en", "format": "json"})
+    with urllib.request.urlopen(f"{GEOCODING_URL}?{params}", timeout=5.0) as response:
+        results = json.load(response).get("results") or []
     return [r for r in results if isinstance(r, dict)]
 
 
@@ -70,7 +68,7 @@ def _keep(result: dict[str, Any]) -> PlaceSuggestion | None:
 
 
 @router.get("/places/suggest")
-async def suggest_places(
+def suggest_places(
     q: str = Query(max_length=100),
 ) -> PlaceSuggestionList:
     q = q.strip()
@@ -81,8 +79,8 @@ async def suggest_places(
         _cache.move_to_end(key)
         return PlaceSuggestionList(suggestions=_cache[key])
     try:
-        results = await fetch_geocoding(q)
-    except (httpx2.HTTPError, ValueError, OSError) as exc:
+        results = fetch_geocoding(q)
+    except (ValueError, OSError) as exc:
         raise HTTPException(status_code=503, detail="Place search unavailable") from exc
     suggestions = [s for s in (_keep(r) for r in results) if s is not None][:MAX_SUGGESTIONS]
     _cache[key] = suggestions
