@@ -79,7 +79,7 @@ float fbm2(vec2 p) {
  * optional aerial roof ortho projection, and night lights.
  */
 export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandardMaterial {
-  const used = photos.slice(0, 8);
+  const used = photos;
   const photoUniforms: Record<string, THREE.IUniform> = {};
   used.forEach((p, i) => {
     photoUniforms[`uPhoto${i}`] = { value: p.texture };

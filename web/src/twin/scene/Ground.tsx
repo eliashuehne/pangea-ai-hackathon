@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { Grid } from "../api";
 import { MODEL, MODEL_GROUND_GLOW, MODEL_SURROUND } from "../look";
@@ -15,51 +16,17 @@ export interface Photo {
 }
 
 /**
- * Keeps up to `maxSamplers` textures so shaders never exceed WebGL's 16-sampler
- * limit when an ortho set contains many 25 cm tiles: preserves the 2 coarsest
- * overview photos and composites the rest onto one 4096x4096 CanvasTexture.
+ * Keeps at most `maxTextures - reserved` photos so the shaders never exceed the
+ * GPU's texture-unit budget: `reserved` slots cover the cover map, surroundings,
+ * shadow maps and a margin. `photos` is coarsest first, so the coarsest photos
+ * are dropped and the fine core tiles always survive at native pixels.
  */
-export function usePackedPhotos(photos: Photo[], maxSamplers = 8): Photo[] {
-  const { packed, created } = useMemo(() => {
-    if (photos.length <= maxSamplers) return { packed: photos, created: null as THREE.Texture | null };
-    const overview = photos.slice(0, 2);
-    const fine = photos.slice(2);
-    let minX = Infinity;
-    let minZ = Infinity;
-    let maxX = -Infinity;
-    let maxZ = -Infinity;
-    for (const p of fine) {
-      minX = Math.min(minX, p.extent[0]);
-      minZ = Math.min(minZ, p.extent[1]);
-      maxX = Math.max(maxX, p.extent[2]);
-      maxZ = Math.max(maxZ, p.extent[3]);
-    }
-    const size = 4096;
-    const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d");
-    if (ctx && maxX > minX && maxZ > minZ) {
-      for (const p of fine) {
-        const img = p.texture.image as CanvasImageSource | undefined;
-        if (!img) continue;
-        const dx = ((p.extent[0] - minX) / (maxX - minX)) * size;
-        const dy = ((p.extent[1] - minZ) / (maxZ - minZ)) * size;
-        const dw = ((p.extent[2] - p.extent[0]) / (maxX - minX)) * size;
-        const dh = ((p.extent[3] - p.extent[1]) / (maxZ - minZ)) * size;
-        ctx.drawImage(img, dx, dy, dw, dh);
-      }
-    }
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
-    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-    tex.needsUpdate = true;
-    return { packed: [...overview, { texture: tex, extent: [minX, minZ, maxX, maxZ] as Photo["extent"] }], created: tex };
-  }, [photos, maxSamplers]);
-
-  useEffect(() => () => created?.dispose(), [created]);
-  return packed;
+export function usePackedPhotos(photos: Photo[], reserved = 6): Photo[] {
+  const maxTextures = useThree((s) => s.gl.capabilities.maxTextures);
+  return useMemo(() => {
+    const budget = Math.max(0, maxTextures - reserved);
+    return photos.length <= budget ? photos : photos.slice(photos.length - budget);
+  }, [photos, maxTextures, reserved]);
 }
 
 /**

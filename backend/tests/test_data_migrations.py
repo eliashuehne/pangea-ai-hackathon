@@ -145,3 +145,27 @@ def test_d0004_skips_without_a_revision(engine, monkeypatch):
     monkeypatch.setattr(d0004, "PROJECT_ID", "nowhere")
     with pytest.raises(Skip):
         d0004.upgrade(engine)
+
+
+def test_d0006_refresh_valencia_ortho(engine):
+    """d0006 ran inside init_db; the revision holds the checked-in ortho set."""
+    import json
+    import zlib
+
+    from twin_api.paths import REPO_ROOT
+
+    meta = (REPO_ROOT / "data/city/valencia/ortho.json").read_bytes()
+    parts = dict(_counts(
+        engine, "SELECT part, body FROM revision_city_parts WHERE project_id=:p AND part LIKE 'ortho%'"))
+    assert bytes(parts["ortho"]) == meta
+    for image in json.loads(meta)["images"]:
+        assert bytes(parts[f"ortho/{image['file']}"])[:2] == b"\xff\xd8"
+
+    crc_before = {part: zlib.crc32(bytes(body)) for part, body in parts.items()}
+
+    from twin_api.data_migrations import d0006_refresh_valencia_ortho as d0006
+
+    d0006.upgrade(engine)
+    after = dict(_counts(
+        engine, "SELECT part, body FROM revision_city_parts WHERE project_id=:p AND part LIKE 'ortho%'"))
+    assert {part: zlib.crc32(bytes(body)) for part, body in after.items()} == crc_before
