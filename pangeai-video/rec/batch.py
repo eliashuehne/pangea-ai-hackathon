@@ -37,7 +37,7 @@ def main():
         mp4 = os.path.join(out, t["id"] + ".mp4")
         t0 = time.time()
         r = subprocess.run(["node", os.path.join(HERE, "steprec-film.mjs"), cfg["base"] + t["path"], mp4,
-                            str(t["seconds"]), "1920x1080", t.get("start", FLIGHT)], env=env, capture_output=True, text=True)
+                            str(t["seconds"]), "1920x1080", t.get("start", FLIGHT)] + ([os.path.join(HERE, t["script"])] if t.get("script") else []), env=env, capture_output=True, text=True)
         ok = r.returncode == 0 and os.path.exists(mp4)
         if ok:
             sheet(mp4, os.path.join(out, t["id"] + "_sheet.jpg"), t["seconds"])
