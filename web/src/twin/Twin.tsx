@@ -31,9 +31,13 @@ import {
   type NumberEntry,
 } from "./api";
 import { exposeTwin, startFromUrl } from "./core/expose";
+import { createNumbers } from "./core/numbers";
+import { SurfaceMount } from "./core/surface";
 import { twin, useTwin } from "./core/store";
 import { applyMapView, mapViewOf, view as mapView } from "./core/view";
 import { lonLatToWorld } from "./frame";
+import { LAYERS } from "./layers/registry";
+import type { LayerContext } from "./layers/types";
 import { LOOK_ID, MODEL } from "./look";
 import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geometry.worker";
 import type { RoadClass } from "./api";
@@ -46,8 +50,8 @@ import { PhotorealWorld } from "./world/PhotorealWorld";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
-import { Hazards } from "./scene/Hazards";
 
+import { ProjectDataPanel } from "./ProjectDataPanel";
 import { ViewerSettings } from "./ViewerSettings";
 import { readViewPreferences, saveViewPreferences, type ViewPreferences } from "./viewPreferences";
 
@@ -74,15 +78,9 @@ const HAZARDS: { key: HazardKey; label: string; detail: string; numbers: string[
   },
 ];
 
-// The switches of the overlays this scene draws, registered in the store with the ids of the deck.gl twin.
-// A ported layer registers its own switches the same way (core/README.md).
+// The switches come from the layers (layers/registry.ts registers them when it loads). The names of this
+// scene map onto their ids.
 const HAZARD_ID: Record<HazardKey, string> = { flood_river: "river", flood_coast: "coast", wildfire: "fire" };
-twin.register([
-  { id: "river", label: "River flood", note: "1 in 500 years", duration_s: 12, counter: { today: "today.flood_river.residents_in_zone", plan: "plan.flood_river.residents_in_zone" } },
-  { id: "coast", label: "Coastal flood", note: "1 in 1000 years on the sea level of 2100", duration_s: 8, counter: { today: "today.flood_coast.residents_in_zone", plan: "plan.flood_coast.residents_in_zone" } },
-  { id: "fire", label: "Wildfire zone", note: "wildland-urban interface or burned since 2017", duration_s: 4, counter: { today: "today.wildfire.residents_in_zone", plan: "plan.wildfire.residents_in_zone" } },
-  { id: "heat", label: "Extreme heat", note: "city-wide, 2041 to 2060", duration_s: 3 },
-]);
 if (typeof window !== "undefined") {
   exposeTwin();
   startFromUrl(window.location.search);
@@ -432,6 +430,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
     return () => window.removeEventListener("message", onMessage);
   }, [follow]);
   const showUi = query.get("ui") !== "0" && !follow;
+  // The scene's own panels show while no surface is mounted (core/surface.ts).
+  const showPanels = showUi && !SurfaceMount;
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
   const [groundMode, setGroundMode] = useState<"map" | "photo">(query.get("ground") === "photo" ? "photo" : "map");
@@ -457,6 +457,11 @@ export function Twin({ project, name }: { project: string; name: string }) {
     saveViewPreferences(project, next);
   }
 
+  const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
+  const layerContext = useMemo<LayerContext | null>(
+    () => (data.meta ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated } : null),
+    [project, data.meta, data.grids, numbers, time, generated],
+  );
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
     () => new Map((data.numbers ?? []).map((n) => [n.id.startsWith(`${project}.`) ? n.id.slice(project.length + 1) : n.id, n])),
@@ -534,8 +539,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
                 <PhotorealWorld meta={data.meta} time={time} onCredits={setCredits} />
               ) : null}
               {/* Overlays: the same on every base world. */}
-              {/* The worst cases (scene/Hazards.tsx) play from the store: river, coast, fire, heat. */}
-              <Hazards grids={data.grids} meta={data.meta} />
+              {/* LAYERS: every folder in web/src/twin/layers/ draws here, in its order (core/README.md). */}
+              {layerContext ? LAYERS.map((l) => (l.Scene ? <l.Scene key={l.id} {...layerContext} /> : null)) : null}
               {meshes.roads && traffic && (generated || elevation) ? (
                 <>
                   <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
@@ -559,7 +564,26 @@ export function Twin({ project, name }: { project: string; name: string }) {
         </Canvas>
       ) : null}
 
-      <header className={`pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3 ${showUi ? "" : "hidden"}`}>
+      {/* SURFACE: web/src/twin/surface/mount.tsx mounts here when it exists (core/surface.ts). The header, the
+          panel and the footer below then give way. ?ui=0 hides both. */}
+      {SurfaceMount && showUi ? (
+        <SurfaceMount
+          project={project}
+          cityName={data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)}` : project}
+          view={view}
+          changeView={changeView}
+          groundMode={groundMode}
+          setGroundMode={setGroundMode}
+          activeKind={activeKind}
+          photoGround={photoGround}
+          photorealAvailable={!!ionToken}
+          loading={loading}
+          error={error}
+          numbers={data.numbers}
+        />
+      ) : null}
+
+      <header className={`pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3 ${showPanels ? "" : "hidden"}`}>
         <Card className="pointer-events-auto mr-auto flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md">
           <Button asChild variant="ghost" size="icon-sm" aria-label="All projects">
             <Link to="/">
@@ -584,14 +608,15 @@ export function Twin({ project, name }: { project: string; name: string }) {
         <Card className="pointer-events-auto flex-row items-center gap-1 border-border/70 bg-background/85 p-1 shadow-lg backdrop-blur-md">
           <ViewerSettings value={view} onChange={changeView} />
           <Button asChild variant="ghost" size="sm">
-            <Link to={`/projects/${encodeURIComponent(project)}/data`}>
+            <Link to={{ search: "?panel=data" }}>
               <Database /> Data overview
             </Link>
           </Button>
         </Card>
       </header>
+      <ProjectDataPanel project={project} />
 
-      <Card className={cn("absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showUi && "hidden")}>
+      <Card className={cn("absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
         <section className="grid gap-2">
           <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Worst cases</h2>
           {HAZARDS.map((h) => (
@@ -656,7 +681,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
 
       {!generated ? <GoogleCredits credits={credits} /> : null}
 
-      <footer className={`pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)] ${showUi ? "" : "hidden"}`}>
+      <footer className={`pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)] ${showPanels ? "" : "hidden"}`}>
         <span>Data: PangeAI toolkit exports, receipts</span>
         {receipts.map((r) => (
           <Badge key={r} variant="outline" className="border-white/15 bg-black/40 font-mono text-[10px] text-white/90">{r}</Badge>
@@ -671,7 +696,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
             <p className="text-muted-foreground mt-1 text-sm">Open the data overview to check the last import or start a new one.</p>
           </div>
           <Button asChild variant="outline" className="self-start">
-            <Link to={`/projects/${encodeURIComponent(project)}/data`}>Check project data</Link>
+            <Link to={{ search: "?panel=data" }}>Check project data</Link>
           </Button>
         </Card>
       ) : loading.length || error ? (
