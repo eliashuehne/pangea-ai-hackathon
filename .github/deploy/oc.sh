@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Server-side deploy for the oc runner (user deploy, docker group, no sudo).
-# Usage: oc.sh build|release|rollback|diagnose|cleanup
+# Usage: oc.sh build|migrate|release|rollback|diagnose|cleanup
 #
 # Layout on the server ($TWIN_SRV_ROOT, default /srv/pangea-twin):
 #   .env              secrets, never printed
@@ -115,6 +115,16 @@ cmd_build() {
   TWIN_IMAGE_TAG=$TAG compose build
 }
 
+cmd_migrate() {
+  need_tag migrate
+  need_env_file
+  # Keep the existing database container and run the new image's migrations
+  # before any serving container is recreated. Production migrations must
+  # remain compatible with the previous release during this step.
+  TWIN_IMAGE_TAG=$TAG compose up -d --no-recreate --wait --wait-timeout 60 db
+  TWIN_IMAGE_TAG=$TAG compose run --rm --no-deps -e 'PGOPTIONS=-c lock_timeout=2s' migrate
+}
+
 cmd_release() {
   need_tag release
   need_env_file
@@ -157,7 +167,9 @@ cmd_release() {
   swap_app_link "$TAG"
 
   cd "$rel"
-  TWIN_IMAGE_TAG=$TAG compose up -d --no-build --wait --wait-timeout 300 --remove-orphans -t 5
+  # The migration step already succeeded. Do not launch it again as a dependency.
+  TWIN_IMAGE_TAG=$TAG compose up -d --no-build --no-deps --wait --wait-timeout 300 --remove-orphans -t 5 api worker
+  TWIN_IMAGE_TAG=$TAG compose up -d --no-build --no-deps --wait --wait-timeout 60 -t 5 web
 
   smoke "$TAG"
 
@@ -258,12 +270,13 @@ cmd_cleanup() {
 
 case "${1:-}" in
   build) cmd_build ;;
+  migrate) cmd_migrate ;;
   release) cmd_release ;;
   rollback) cmd_rollback ;;
   diagnose) cmd_diagnose ;;
   cleanup) cmd_cleanup ;;
   *)
-    echo "usage: $0 build|release|rollback|diagnose|cleanup" >&2
+    echo "usage: $0 build|migrate|release|rollback|diagnose|cleanup" >&2
     exit 2
     ;;
 esac

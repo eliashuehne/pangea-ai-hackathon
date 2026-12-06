@@ -62,6 +62,11 @@ jobs:
             echo "superseded=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Migrate database before replacing containers
+        if: steps.head.outputs.superseded != 'true'
+        timeout-minutes: 5
+        run: .github/deploy/oc.sh migrate
+
       - name: Release
         id: release
         if: steps.head.outputs.superseded != 'true'
