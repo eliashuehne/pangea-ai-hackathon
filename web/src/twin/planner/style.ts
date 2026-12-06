@@ -1,34 +1,42 @@
 import { Building2, Shapes, ShieldPlus, SolarPanel, Trees, Waves, type LucideIcon } from "lucide-react";
+import { e1Set } from "../e1/code";
 import type { Effect } from "./api";
+
+/** The plan palette (E1, light set): what the plan plants or builds takes the plan hue. */
+export const PLAN = e1Set("day");
+
+/** Suitability ramp of the optimizer score, one hue: freed land (low) to plan hue (high). */
+export const RAMP_STOPS: [string, string] = [PLAN.plan.freed, PLAN.hue.plan];
+export const RAMP = `linear-gradient(90deg, ${RAMP_STOPS[0]}, ${RAMP_STOPS[1]})`;
 
 /** Colour and icon per object type; unknown types get a neutral look. */
 export const TYPE_STYLE: Record<string, { color: string; icon: LucideIcon }> = {
-  park: { color: "#4ade80", icon: Trees },
-  wetland: { color: "#2dd4bf", icon: Waves },
-  housing: { color: "#fbbf24", icon: Building2 },
-  shelter: { color: "#c084fc", icon: ShieldPlus },
-  solar_field: { color: "#60a5fa", icon: SolarPanel },
+  park: { color: PLAN.hue.plan, icon: Trees },
+  wetland: { color: PLAN.hue.plan, icon: Waves },
+  housing: { color: PLAN.hue.plan, icon: Building2 },
+  shelter: { color: PLAN.hue.plan, icon: ShieldPlus },
+  solar_field: { color: PLAN.hue.plan, icon: SolarPanel },
 };
 
-export const typeStyle = (key: string) => TYPE_STYLE[key] ?? { color: "#e5e7eb", icon: Shapes };
+export const typeStyle = (key: string) => TYPE_STYLE[key] ?? { color: PLAN.plan.ghost.color, icon: Shapes };
 
 /** Colour of a changed cell by its use after the scenario. */
 export const USE_COLOR: Record<string, string> = {
-  park: "#4ade80",
-  floodable_park: "#86efac",
-  wetland: "#2dd4bf",
-  huerta: "#a3e635",
-  residential: "#fbbf24",
-  solar: "#60a5fa",
-  facility: "#c084fc",
-  bare: "#a8a29e",
-  water: "#38bdf8",
-  other: "#e5e7eb",
+  park: PLAN.hue.plan,
+  floodable_park: PLAN.hue.plan,
+  wetland: PLAN.hue.plan,
+  huerta: PLAN.hue.plan,
+  residential: PLAN.hue.plan,
+  solar: PLAN.hue.plan,
+  facility: PLAN.hue.plan,
+  bare: PLAN.plan.ghost.color,
+  water: PLAN.hue.plan,
+  other: PLAN.plan.ghost.color,
 };
 
 export const EFFECT_CLASS: Record<Effect, string> = {
-  better: "bg-emerald-500/15 text-emerald-400",
-  worse: "bg-rose-500/15 text-rose-400",
+  better: "bg-success/15 text-success",
+  worse: "bg-destructive/15 text-destructive",
   same: "bg-muted text-muted-foreground",
   unavailable: "bg-muted/50 text-muted-foreground italic",
 };
@@ -75,4 +83,4 @@ export function formatScore(v: number | null | undefined): string {
 }
 
 export const scoreClass = (v: number | null | undefined) =>
-  v == null || Math.abs(v) < 0.005 ? "text-muted-foreground" : v > 0 ? "text-emerald-400" : "text-rose-400";
+  v == null || Math.abs(v) < 0.005 ? "text-muted-foreground" : v > 0 ? "text-success" : "text-destructive";
