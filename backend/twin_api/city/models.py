@@ -9,7 +9,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-CITY_PARTS = ("meta", "buildings", "roads", "trees", "grids")
+CITY_PARTS = ("meta", "buildings", "roads", "trees", "grids", "ortho")
 
 
 class FrameOrigin(BaseModel):
@@ -93,10 +93,32 @@ class CityGrids(BaseModel):
     grids: list[Grid]
 
 
+class OrthoImage(BaseModel):
+    file: str = Field(pattern=r"^[a-z0-9_-]+\.jpg$")
+    bounds_lonlat: list[float] = Field(min_length=4, max_length=4, description="west, south, east, north")
+    width: int
+    height: int
+    m_per_px: float
+    request: str
+
+
+class CityOrtho(BaseModel):
+    """Aerial photos for the ground, coarsest first. Pictures only: no number comes from them."""
+
+    schema_: int = Field(alias="schema")
+    source: str
+    licence: str
+    attribution: str
+    fetched: str
+    note: str
+    images: list[OrthoImage]
+
+
 MODELS: dict[str, type[BaseModel]] = {
     "meta": CityMeta,
     "buildings": CityBuildings,
     "roads": CityRoads,
     "trees": CityTrees,
     "grids": CityGrids,
+    "ortho": CityOrtho,
 }

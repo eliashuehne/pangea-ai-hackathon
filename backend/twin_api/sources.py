@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -80,6 +81,10 @@ class DataSource(Protocol):
     def get_city(self, project_id: str, part: str) -> bytes | None:
         """One city part of the 3D twin (see ``twin_api.city.models``) as a JSON document,
         or None if the project or part is unknown or not built yet."""
+        ...
+
+    def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        """A binary city asset (an aerial photo named in the ``ortho`` part), or None."""
         ...
 
     def close(self) -> None: ...
@@ -155,6 +160,14 @@ class FixtureSource:
         path = self._path(relative)
         return path.read_bytes() if path.is_file() else None
 
+    def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        entry = self._projects.get(project_id)
+        folder = entry.get("city_assets") if entry else None
+        if folder is None or not re.fullmatch(r"[a-z0-9_-]+\.jpg", name):
+            return None
+        path = self._path(f"{folder}/{name}")
+        return path.read_bytes() if path.is_file() else None
+
     def close(self) -> None:
         pass
 
@@ -207,6 +220,12 @@ class PostGISSource:
             return None
         return None
 
+    def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        # Follow-up with the city parts: aerial photos as revision assets in PostGIS.
+        if not any(p.id == project_id for p in self.list_projects()):
+            return None
+        return None
+
     def close(self) -> None:
         self.engine.dispose()
 
@@ -232,6 +251,9 @@ class UnconfiguredSource:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def get_city(self, project_id: str, part: str) -> bytes | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def get_city_asset(self, project_id: str, name: str) -> bytes | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def close(self) -> None:

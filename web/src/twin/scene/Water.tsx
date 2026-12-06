@@ -14,7 +14,7 @@ export function Sea({ water }: { water: Grid }) {
         mask: byteTexture(water),
         extent: worldExtent(water),
         threshold: 0.5,
-        opacity: 0.93,
+        opacity: 1,
         waveScale: 1,
       }),
     [water],
@@ -64,8 +64,9 @@ export function Flood({ grid, visible, color }: { grid: Grid; visible: boolean; 
       mask: byteTexture(grid),
       extent: [x0, z0, x1, z1],
       threshold: 0.002,
-      opacity: 0.88,
+      opacity: 1,
       waveScale: 0.6,
+      depthStep: scale,
     });
     return { geometry: g, material: m };
   }, [grid, color]);

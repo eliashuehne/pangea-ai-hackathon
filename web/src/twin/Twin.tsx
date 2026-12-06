@@ -10,7 +10,10 @@ import {
   getGrids,
   getLayer,
   getNumbers,
+  getOrtho,
   getTrees,
+  orthoUrl,
+  type CityOrtho,
   type CityMeta,
   type CityTrees,
   type FeatureCollection,
@@ -24,7 +27,7 @@ import { Agents } from "./scene/Agents";
 import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
 import { Buildings, Roads } from "./scene/CityMeshes";
 import { GoogleCredits, GoogleTiles, ionToken, type Credit } from "./scene/GoogleTiles";
-import { Ground } from "./scene/Ground";
+import { Ground, type Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
 import { Trees } from "./scene/Trees";
 import { Flood, HazardOverlay, Sea } from "./scene/Water";
@@ -120,6 +123,7 @@ interface Data {
   numbers?: NumberEntry[];
   districts?: FeatureCollection;
   freed?: FeatureCollection;
+  ortho?: CityOrtho;
 }
 
 function useCityData(project: string) {
@@ -137,9 +141,36 @@ function useCityData(project: string) {
     getNumbers(project, ctl.signal).then(put("numbers"), fail);
     getLayer(project, "plan.districts", ctl.signal).then(put("districts"), () => undefined);
     getLayer(project, "plan.freed_land", ctl.signal).then(put("freed"), () => undefined);
+    getOrtho(project, ctl.signal).then(put("ortho"), () => undefined);
     return () => ctl.abort();
   }, [project]);
   return { data, error };
+}
+
+/** Loads the project's aerial photos from the API as textures, coarsest first. */
+function usePhotos(project: string, meta?: CityMeta, ortho?: CityOrtho, wanted = false): Photo[] {
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  useEffect(() => {
+    if (!meta || !ortho || !wanted || photos.length) return;
+    let live = true;
+    const loader = new THREE.TextureLoader();
+    Promise.all(
+      ortho.images.map(async (im) => {
+        const texture = await loader.loadAsync(orthoUrl(project, im.file));
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 8;
+        texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping;
+        const [w, s, e, n] = im.bounds_lonlat;
+        const [x0, zN] = lonLatToWorld(meta, w, n);
+        const [x1, zS] = lonLatToWorld(meta, e, s);
+        return { texture, extent: [x0, zN, x1, zS] as Photo["extent"] };
+      }),
+    ).then((list) => live && setPhotos(list), () => undefined);
+    return () => {
+      live = false;
+    };
+  }, [project, meta, ortho, wanted, photos.length]);
+  return photos;
 }
 
 interface Flight {
@@ -222,6 +253,7 @@ export function Twin({ project }: { project: string }) {
   const [time, setTime] = useState<TimeOfDay>("golden");
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
+  const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
   // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
   // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
   // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.
@@ -229,6 +261,8 @@ export function Twin({ project }: { project: string }) {
   const generated = !photoreal || scenario === "proposal" || Object.values(hazards).some(Boolean);
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
+  const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
+  const photoGround = groundMode === "photo" && photos.length > 0;
 
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
@@ -267,7 +301,7 @@ export function Twin({ project }: { project: string }) {
             <CameraRig goal={goal} target={target} start={start.target} />
             {data.grids ? (
               <>
-                {generated ? <Ground cover={data.grids.cover} /> : null}
+                {generated ? <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
                 {generated ? <Sea water={data.grids.water} /> : null}
                 <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
                 <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
@@ -275,7 +309,7 @@ export function Twin({ project }: { project: string }) {
               </>
             ) : null}
             {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
-            {meshes.roads && generated ? <Roads meshes={meshes.roads.meshes} /> : null}
+            {meshes.roads && generated && !photoGround ? <Roads meshes={meshes.roads.meshes} /> : null}
             {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
             {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
             {meshes.roads && traffic && generated ? (
@@ -351,6 +385,11 @@ export function Twin({ project }: { project: string }) {
             </button>
           ))}
         </div>
+        {data.ortho ? (
+          <label className="toggle">
+            <input type="checkbox" checked={groundMode === "photo"} onChange={(e) => setGroundMode(e.target.checked ? "photo" : "map")} /> Aerial photo ground
+          </label>
+        ) : null}
         <label className="toggle">
           <input type="checkbox" checked={traffic} onChange={(e) => setTraffic(e.target.checked)} /> Cars and people
         </label>
@@ -360,6 +399,7 @@ export function Twin({ project }: { project: string }) {
 
       <footer className="twin-receipts">
         Data: PangeAI toolkit exports, receipts {receipts.map((r) => <code key={r}>{r}</code>)}
+        {photoGround && data.ortho ? <span className="photo-credit"> · Aerial photo: {data.ortho.attribution}</span> : null}
       </footer>
 
       {loading.length || error ? (

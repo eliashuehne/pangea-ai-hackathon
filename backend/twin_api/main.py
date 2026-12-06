@@ -92,9 +92,19 @@ def list_numbers(project_id: str, request: Request, verified_only: bool = False)
     return NumberList(source=source.name, numbers=numbers)
 
 
+@app.get("/api/v1/projects/{project_id}/city/ortho/{name}")
+def get_city_photo(project_id: str, name: str, request: Request) -> Response:
+    """An aerial photo listed in the project's ``ortho`` city part."""
+    body = _source(request).get_city_asset(project_id, name)
+    if body is None:
+        raise HTTPException(status_code=404, detail="Unknown photo")
+    return Response(content=body, media_type="image/jpeg",
+                    headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/api/v1/projects/{project_id}/city/{part}")
 def get_city(project_id: str, part: str, request: Request) -> Response:
-    """A city part of the 3D twin: meta, buildings, roads, trees or grids.
+    """A city part of the 3D twin: meta, buildings, roads, trees, grids or ortho.
 
     Models: twin_api.city.models. Examples: contracts/examples/city-*.json.
     """
