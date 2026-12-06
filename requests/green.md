@@ -1,26 +1,21 @@
 # Toolkit-Anfragen: Grün-Bilanz
 
-Von der Sitzung Grün-Bilanz (Peter), für Johannes' Konto. Modul: `twin_api.plan.green_balance`, Ergebnisse: `plan/green_balance.json`, `data/numbers/green.json`.
+Von der Sitzung Grün-Bilanz (Peter), für Johannes' Konto. Modul: `twin_api.plan.green_balance`, Ergebnisse: `plan/green_balance.json`, `data/numbers.d/green.json`.
 
-## 1. Einheit der Biomasse klären (wichtig)
+## 1. Einheit der Biomasse klären: erledigt
 
-- **Widerspruch:** Der Exportraster `28b471bd4bc88dc6` nennt für das Band `biomass` die Einheit „Mg C per cell“ mit Aggregation `sum`. `data/layers.json` (`e4ed8844b6adfe00`) nennt für denselben Layer „Mg C per hectare“.
-- **Werkzeug:** `read_sites`
-- **Fläche:** Stadtgrenze `shapes_ref` `e39384d8b7900f24`
-- **Layer:** `biomass`
-- **Wozu:** Gibt `read_sites` eine Summe oder einen Mittelwert je Hektar zurück, entscheidet das die Lesart. Die Werte zum Vergleich, beide aus dem Raster gerechnet:
-  - Lesart „je Zelle“ (so rechnet das Skript): Summe 29.228 Mg C, im Mittel 1,98 Mg C/ha.
-  - Lesart „je Hektar“: Summe 22.440 Mg C, im Mittel 1,52 Mg C/ha.
-- **Folgen:** Die prozentuale Änderung bleibt fast gleich, weil alle Zellen etwa gleich groß sind. Die absoluten Mg-C-Zahlen im Register hängen aber an der Lesart.
+- **Beleg:** `read_sites` `e53002a64899f76c` auf der Stadtgrenze `e39384d8b7900f24` mit `land_cover` und `biomass` (aus PR #13 ins Call-Log übernommen).
+- **Ergebnis:** `values.biomass.mean` ist 29.228,36 und damit genau die Summe des Bands `biomass` im Raster `28b471bd4bc88dc6`. Das Maximum von 43,08 Mg C/ha passt zur dichtesten Rasterzelle mit 43,3 Mg C je Hektar Zellfläche. Die Rasterwerte sind also Mg C je Zelle, so wie die Band-Metadaten sagen. `data/layers.json` beschreibt mit „Mg C per hectare“ die Dichte des Layers, nicht den Rasterwert.
+- **Folge:** Das Skript liest den heutigen Stand (Grünfläche und Biomasse) aus diesem Beleg, solange er im Call-Log steht. Die Änderung durch den Plan kommt weiter aus dem Raster.
 
 ## 2. Beleg für die geräumten Flächen (nach Plan v1)
 
 - **Werkzeug:** `read_sites`
 - **Datei:** `plan/freed_land.geojson`, sobald die Sitzung Wohnungsplan v1 sie neu gebaut hat
 - **Layer:** `land_cover`, `biomass`, `greenness`
-- **Wozu:** Ein Beleg aus dem Toolkit für die Ausgangslage, auf der die Bilanz aufbaut: den Anteil Bebauung (wird grün), den Anteil Grün (bleibt grün), den Anteil Wasser (bleibt Wasser) und die Biomasse auf den geräumten Flächen. Danach `python3 -I scripts/green_balance.py` neu laufen lassen.
+- **Wozu:** Ein Beleg aus dem Toolkit für die Ausgangslage, auf der die Bilanz aufbaut: den Anteil Bebauung (wird grün), den Anteil Grün (bleibt grün), den Anteil Wasser (bleibt Wasser) und die Biomasse auf den geräumten Flächen. Danach `uv run python -m twin_api.plan.green_balance` (aus `backend/`) neu laufen lassen.
 
-## 3. Stadtgrenze in voller Auflösung
+## 3. Stadtgrenze in voller Auflösung: offen
 
-- **Werkzeug:** welches die Geometrie zu `shapes_ref` `e39384d8b7900f24` als GeoJSON liefert. `find_place` (`6d3ee25abd3381f0`) gibt nur eine vereinfachte Vorschau mit 125 Punkten.
-- **Wozu:** Randzellen zählen heute mit voller Fläche. So kommen alle Zellen zusammen auf 14.747 ha statt der amtlichen 13.953 ha. Das Skript gibt dazu eine Empfindlichkeitsrechnung aus, die alle Randzellen mit demselben Faktor 0,539 gewichtet. Mit der echten Grenze lässt sich der Anteil jeder Randzelle genau rechnen.
+- **Werkzeug:** welches die Geometrie zu `shapes_ref` `e39384d8b7900f24` als GeoJSON liefert. `find_place` (`6d3ee25abd3381f0`) gibt nur eine vereinfachte Vorschau mit 125 Punkten. Die Datei `data/boundary.geojson` in PR #14 ist dieselbe Vorschau.
+- **Wozu:** Die Rasterzellen am Stadtrand reichen über die Grenze hinaus. Alle Zellen zusammen haben 14.747 ha, die Stadt laut `find_place` 13.953 ha. Das Skript gewichtet deshalb jede Randzelle mit demselben Faktor 0,539, damit die Fläche aufgeht. Mit der echten Grenze lässt sich der Anteil jeder Randzelle einzeln rechnen.

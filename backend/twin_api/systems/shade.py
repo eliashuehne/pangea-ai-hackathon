@@ -24,7 +24,7 @@ It then
 All thresholds and their reasons are in systems/shade_config.json.
 Residents after the plan per cell: each district's declared residents
 (plan/districts.geojson) are spread over its cells by the plan's own rule
-(scripts/build_plan.py): today's residents stay, newcomers fill the free
+(backend/twin_api/plan/build.py): today's residents stay, newcomers fill the free
 room of each cell up to the density cap in plan/plan_meta.json, in
 proportion to that room. Districts that do not fit the rule are spread by
 GHSL built surface. The meta file says which rule each district used.
@@ -54,6 +54,7 @@ from pathlib import Path
 
 from ..grid import COMPARED, num, read_grid
 from ..paths import REPO_ROOT as ROOT
+from ..register_entries import to_register
 
 SCRIPT = "backend/twin_api/systems/shade.py"
 INSET = 1e-6  # degrees, about 0.1 m
@@ -78,7 +79,7 @@ class Grid:
         self.bands.update({name: bb[i] for i, name in enumerate(nb)})
         pop = self.bands["population"]
         self.inside = [not math.isnan(v) for v in pop]
-        self.area = [0.0] * self.n  # m2, same formula as scripts/build_plan.py
+        self.area = [0.0] * self.n  # m2, same formula as backend/twin_api/plan/build.py
         for y in range(self.h):
             lat = self.north - (y + 0.5) * self.px
             a = (self.px * 111320 * math.cos(math.radians(lat))) * (self.px * 110574)
@@ -496,8 +497,50 @@ def main(argv=None) -> int:
     assert abs(res_total - declared) < 1, (res_total, declared)
     dens = [res[i] / (area[i] / 1e4) for i in range(n)]
 
+    # -- cells surely inside the city boundary. A boundary export gives edge
+    # cells only the part inside; a bounding-box export of the same layers
+    # (call id in inp["grid_bbox"], as used by the housing plan) gives the whole
+    # cell, so built or population inside / whole is the inside share.
+    surely_inside = list(inside)
+    bbox_files = sorted((ROOT / "data/raw").glob(inp.get("grid_bbox", "f890881da240e2da_*.tif")))
+    if bbox_files:
+        nx, bx, mx = read_grid(str(bbox_files[0]))
+        ox = round((grid.west - mx["west"]) / grid.px)
+        oy = round((mx["north"] - grid.north) / grid.px)
+        X = {nm: k for k, nm in enumerate(nx)}
+        fb, fp = bx[X["built_surface"]], bx[X["population"]]
+        share = [None] * n
+        for i in range(n):
+            if not inside[i]:
+                continue
+            y, x = divmod(i, W)
+            j = (y + oy) * mx["width"] + (x + ox)
+            sh_ = [num(a) / num(b2) for a, b2 in ((built[i], fb[j]), (pop[i], fp[j])) if num(b2) > 0]
+            share[i] = max(sh_) if sh_ else None
+        # As in the housing plan: unsure = outside or partial, spread through
+        # cells without a share (no people, no buildings) that touch an unsure
+        # cell. The export measures shares in hundredths, so a cell next to an
+        # unsure cell can still lose a sliver of about 5 m; such cells are not
+        # heat cells either.
+        unsure = [not inside[i] or (share[i] is not None and share[i] < 0.9999) for i in range(n)]
+        queue = [i for i in range(n) if unsure[i]]
+        while queue:
+            y, x = divmod(queue.pop(), W)
+            for yy in (y - 1, y, y + 1):
+                for xx in (x - 1, x, x + 1):
+                    if 0 <= yy < grid.h and 0 <= xx < W:
+                        j = yy * W + xx
+                        if not unsure[j] and share[j] is None:
+                            unsure[j] = True
+                            queue.append(j)
+        for i in range(n):
+            y, x = divmod(i, W)
+            near = any(unsure[yy * W + xx] for yy in (y - 1, y, y + 1) for xx in (x - 1, x, x + 1)
+                       if 0 <= yy < grid.h and 0 <= xx < W)
+            surely_inside[i] = inside[i] and not unsure[i] and not near
+
     # -- heat cells (the stand-in) and heat spots
-    heat = [inside[i] and zone_max[i] == 0 and res[i] > 0
+    heat = [surely_inside[i] and zone_max[i] == 0 and res[i] > 0
             and dens[i] >= hp["min_residents_per_ha"]
             and built_share[i] >= hp["min_built_share"]
             and tree[i] <= hp["max_tree_share"] for i in range(n)]
@@ -508,8 +551,17 @@ def main(argv=None) -> int:
             y, x = divmod(i, W)
             blocks[(x // B, y // B)].append(i)
     spots = {b: cs for b, cs in blocks.items() if len(cs) >= hp["min_cells_per_spot"]}
+    # a heat spot that read_sites reports as reaching outside the boundary is
+    # dropped until the bounding-box grid can trim its partial cells
+    receipts = read_receipts(ROOT / inp["calllog"])
+    outside_spots = {}
+    for b in list(spots):
+        rec = pick_receipt(receipts, f"SH-H-{b[0]:02d}-{b[1]:02d}",
+                           multipolygon(grid, spots[b], dec), ("land_cover",))
+        if rec and rec["site"].get("outside_boundary"):
+            outside_spots[b] = spots.pop(b)
     spot_of = {c: b for b, cs in spots.items() for c in cs}
-    small = {b: cs for b, cs in blocks.items() if b not in spots}
+    small = {b: cs for b, cs in blocks.items() if b not in spots and b not in outside_spots}
 
     # -- streets: roads (always, for the crown reference) and the network
     plant_classes = set(st["plant_classes"])
@@ -669,8 +721,6 @@ def main(argv=None) -> int:
     wetlands_skipped = len(wetlands) - wl["max_count"]
     wetlands = wetlands[:wl["max_count"]]
 
-    # -- receipts from read_sites in the call log
-    receipts = read_receipts(ROOT / inp["calllog"])
 
     # -- totals
     cells_in = [i for i in range(n) if inside[i]]
@@ -731,6 +781,8 @@ def main(argv=None) -> int:
             ex = site.get("exposure") or {}
             zs = {h: (ex.get(h) or {}).get("zone_share") for h in ZONE_NAMES.values()}
             not_mod = [h for h in ZONE_NAMES.values() if (ex.get(h) or {}).get("modelled") is False]
+            part_mod = {h: round((ex.get(h) or {}).get("unmodelled_share"), 3) for h in ZONE_NAMES.values()
+                        if (ex.get(h) or {}).get("unmodelled_share")}
             shares = (vals.get("land_cover") or {}).get("shares") or {}
             area_r = site.get("area_m2") or s["area_m2"]
             built_r = (vals.get("built_surface") or {}).get("mean")
@@ -738,7 +790,8 @@ def main(argv=None) -> int:
             nd_r = (vals.get("greenness") or {}).get("mean")
             tb = shares.get("tree cover", 0.0)
             check = {"call_id": rec["call_id"], "site_index": k_, "area_m2": round(area_r),
-                     "zone_shares": zs, "not_modelled": not_mod,
+                     "zone_shares": zs, "not_modelled": not_mod, "partly_unmodelled": part_mod,
+                     "outside_boundary": site.get("outside_boundary"),
                      "zone_share_max": max([v for v in zs.values() if v is not None] or [None]),
                      "tree_cover_share": tb, "built_m2": built_r,
                      "tree_height_mean_m": th_r.get("mean"), "tree_height_note": th_r.get("reason"),
@@ -904,6 +957,8 @@ def main(argv=None) -> int:
         "heat_cells_in_spots": len(hcells),
         "heat_spots": len(spots),
         "heat_blocks_too_small": len(small),
+        "heat_spots_dropped_outside_boundary": [f"SH-H-{b[0]:02d}-{b[1]:02d}" for b in sorted(outside_spots)],
+        "boundary_check": "bounding-box grid" if bbox_files else "read_sites outside_boundary",
         "residents_in_heat_cells": round(res_heat_all),
         "residents_in_heat_cells_share": r3(res_heat_all / declared),
         "residents_in_heat_spots": round(res_heat_spots),
@@ -1022,9 +1077,20 @@ def main(argv=None) -> int:
         {"type": "FeatureCollection", "name": "valencia_shade_sites", "features": sites},
         indent=1, ensure_ascii=False))
     numbers = [e for e in numbers if e["value"] is not None]
+    numbers, ids, extra = to_register(
+        numbers, city="valencia", area="shade", script=SCRIPT,
+        command="uv run python -m twin_api.systems.shade (from backend/)",
+        outputs=["systems/shade.geojson", "systems/shade_meta.json"],
+        fallback=("systems/shade_meta.json", "register_values"))
+    for f in features:
+        f["properties"]["numbers"] = [ids.get(n, n) for n in f["properties"].get("numbers", [])]
+    (out_sys / "shade.geojson").write_text(json.dumps(fc, indent=1, ensure_ascii=False))
+    if extra:
+        meta["register_values"] = extra
+        (out_sys / "shade_meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
     nd = ROOT / "data/numbers.d"
     nd.mkdir(parents=True, exist_ok=True)
-    (nd / "shade.json").write_text(json.dumps(numbers, indent=1, ensure_ascii=False))
+    (nd / "shade.json").write_text(json.dumps({"area": "shade", "numbers": numbers}, indent=1, ensure_ascii=False))
     pts = sum(sum(len(r[0]) for r in f["geometry"]["coordinates"]) for f in sites)
     print(json.dumps({"totals": totals, "sites": len(sites), "site_points": pts,
                       "register_entries": len(numbers)}, indent=1))
