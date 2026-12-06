@@ -509,6 +509,15 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
   };
 
   useFrame((state, delta) => {
+    if (import.meta.env.DEV && kind === "cars") {
+      // info resets every render pass; with postprocessing the last pass is a
+      // fullscreen quad, so accumulate manually to count the whole frame.
+      state.gl.info.autoReset = false;
+      const info = state.gl.info.render;
+      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number } };
+      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1 };
+      state.gl.info.reset();
+    }
     if (count <= 0) return;
     const t = target.current;
     if (!t) return;
