@@ -1,8 +1,9 @@
+import type { PropsWithChildren } from "react";
 import { Building2, Settings } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router";
 import { GIT_SHORT_SHA } from "@/lib/buildInfo";
 
-export function Layout() {
+export function Layout({ children }: PropsWithChildren) {
   return (
     <div className="flex min-h-svh flex-col">
       <header className="pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-4 sm:top-4">
@@ -30,7 +31,7 @@ export function Layout() {
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-24 pb-10">
-        <Outlet />
+        {children ?? <Outlet />}
       </main>
     </div>
   );

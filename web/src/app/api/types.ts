@@ -55,6 +55,29 @@ export interface ProjectCreate {
   auto_import?: boolean;
 }
 
+export interface ImportDataset {
+  id: string;
+  category: string;
+  title: string;
+  status: "planned" | "candidate" | "unavailable" | "downloading" | "downloaded" | "imported" | "skipped";
+  source: string | null;
+  url: string | null;
+  receipt_ids: string[];
+}
+
+export interface ImportProgress {
+  phase: "discovery" | "download" | "ingest" | "complete";
+  total: number;
+  completed: number;
+  datasets: ImportDataset[];
+  catalogues: { title: string; url: string }[];
+  preview_lines?: Record<string, number[][][]>;
+}
+
+export type CityBoundary =
+  | { type: "Polygon"; coordinates: number[][][] }
+  | { type: "MultiPolygon"; coordinates: number[][][][] };
+
 export interface Job {
   id: string;
   project_id: string;
@@ -63,6 +86,7 @@ export interface Job {
   step: string | null;
   steps_done: number;
   steps_total: number;
+  import_progress?: ImportProgress | null;
   message: string | null;
   revision: number | null;
   created_at: string;
@@ -113,6 +137,7 @@ export interface ProjectDetail {
   check: CityCheck | null;
   message: string | null;
   latest_job: Job | null;
+  boundary_preview?: CityBoundary | null;
 }
 
 export interface Receipt {

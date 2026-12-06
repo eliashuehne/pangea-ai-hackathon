@@ -91,15 +91,17 @@ def _json_bytes(part: dict[str, Any]) -> bytes:
 def run_stages(*, project: dict[str, Any], boundary: dict[str, Any] | None,
                results: dict[str, ToolResult], feature_layers: list[tuple[str, str, list[str], Path]],
                check_numbers: list[dict[str, Any]], progress: Callable[[str], None], workdir: Path,
-               fetcher: Fetcher | None = None, storage: LocalStorage | None = None) -> Extras:
+               fetcher: Fetcher | None = None, storage: LocalStorage | None = None,
+               acquired: tuple[Extras, dict[str, city_build.Source]] | None = None) -> Extras:
     """Run the stages after the PangeAI exports. Never raises for a failed stage.
 
     Layer files stay in ``workdir``, so the caller keeps it until the revision is published.
     """
-    extras = Extras()
     storage = storage or default_storage()
     bbox = (project["place"] or {})["bbox"]
-    open_layers = _open_data(project, boundary, bbox, results, progress, extras, workdir, fetcher)
+    extras, open_layers = acquired if acquired is not None else download_open_data(
+        project=project, boundary=boundary, results=results, progress=progress, workdir=workdir, fetcher=fetcher,
+    )
     _city(project, bbox, results, check_numbers, open_layers, progress, extras, workdir, fetcher, storage)
     _agreement(results, extras, progress)
     _analysis(project, bbox, results, feature_layers, open_layers, check_numbers, progress, extras, workdir)
@@ -115,6 +117,14 @@ def _store_asset(asset: dict[str, Any], storage: LocalStorage) -> dict[str, Any]
 
 
 # --- open data ---------------------------------------------------------------------
+
+def download_open_data(*, project, boundary, results, progress, workdir, fetcher=None):
+    """Fetch supported supplemental sources before assembling the revision."""
+    extras = Extras()
+    bbox = (project["place"] or {})["bbox"]
+    layers = _open_data(project, boundary, bbox, results, progress, extras, workdir, fetcher)
+    return extras, layers
+
 
 def _open_data(project, boundary, bbox, results, progress, extras: Extras, workdir: Path,
                fetcher: Fetcher | None) -> dict[str, city_build.Source]:

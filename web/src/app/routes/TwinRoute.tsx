@@ -5,6 +5,7 @@ import { startFromUrl } from "@/twin/core/expose";
 import { twin } from "@/twin/core/store";
 import { view } from "@/twin/core/view";
 import "@/twin/twin.css";
+import { Layout } from "../Layout";
 import { useProject } from "../api/hooks";
 import { ProjectRoute } from "./ProjectRoute";
 
@@ -35,8 +36,8 @@ export function TwinRoute() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6">
+    <Layout>
       <ProjectRoute />
-    </main>
+    </Layout>
   );
 }
