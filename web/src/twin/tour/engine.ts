@@ -91,6 +91,8 @@ export interface TourFile {
   camera?: CameraPlan;
   target_s?: number;
   reference_width_px?: number;
+  /** Plays the whole list this many times as fast as its seconds say, layers included (default 1). */
+  rate?: number;
   chapters?: { id: string; title: string }[];
   scenes: TourScene[];
 }
@@ -310,6 +312,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
   let openedCard = false;
   let endAnnounced = false;
   let pending: { left: number; index: number; begin: () => void } | null = null; // the wait on the start frame, counted in dt
+  const rate = Number(file.rate) > 0 ? Number(file.rate) : 1; // scene seconds per real second
   let cued = false; // true after cue(): the start frame is shown, the scene has not begun
   let caption: TourState["caption"] = null;
   let lastWidth = 0;
@@ -805,7 +808,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
   // ---------------------------------------------------------------- frame
   /** One frame. Call it once per drawn frame, before the camera rig, with the frame's dt in seconds. */
   function frame(frameDt: number): FrameOut {
-    const dt = Math.min(MAX_DT_S, Math.max(0, Number(frameDt) || 0));
+    const dt = Math.min(MAX_DT_S, Math.max(0, Number(frameDt) || 0)) * rate;
 
     // The scene gave the camera back: the user grabbed it, or a "fly to" of the surface began.
     if (holdsCamera && view.scripted() === null) {
@@ -893,6 +896,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
   const api = {
     scenes,
     total_s: total,
+    rate,
     log,
     play: () => (phase === "run" && !holding() ? undefined : toggle()),
     pause: () => pause(),

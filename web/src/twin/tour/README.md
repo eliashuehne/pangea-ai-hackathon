@@ -49,6 +49,8 @@ A take begins once `<body data-ready="1">` is set, the signal recorders wait for
 
 The page fires the window event `twin:tour` with `detail.type` `start`, `scene`, `step`, `hold` (a single scene ended), `end` (the list ended), `pause`, `resume`, `restart`. The same list is in `twin.shared.tour.log`. `twin.shared.tour` has `scenes`, `total_s`, `start(id, { only, lead_s, own })`, `go(id)`, `showEnd(id)`, `play()`, `pause()`, `toggle()`, `next()`, `prev()`, `restart()` and `state()` (`{ phase, index, scene, scene_t, total_t, holding, auto, single }`), with the names of the deck.gl twin. For a recorder that waits for the take: `twin.shared.tour.log.some((e) => e.type === "start")`.
 
+A list can set `rate`: it plays every scene, camera and layer playback that many times as fast as its seconds say, and the bar's clock shows real seconds. Valencia's flight (`tour.json`) plays at 1.25, so its 181 scene seconds take about 145 seconds. The film (`film.json`) has no rate and keeps its timings.
+
 ## A scene
 
 | Field | Meaning |
