@@ -564,8 +564,9 @@ export function Twin({ project, name }: { project: string; name: string }) {
       ) : null}
 
       {/* SURFACE: web/src/twin/surface/mount.tsx mounts here when it exists (core/surface.ts). The header, the
-          panel and the footer below then give way. ?ui=0 hides both. */}
-      {SurfaceMount && showUi ? (
+          panel and the footer below then give way. With ?ui=0 the surface stays mounted and hides everything
+          but the caption of the flight, as in the deck.gl twin; it reads the parameter itself. */}
+      {SurfaceMount && !follow ? (
         <SurfaceMount
           project={project}
           cityName={data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)}` : project}
@@ -690,7 +691,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
             <Link to={`/projects/${encodeURIComponent(project)}/data`}>Check project data</Link>
           </Button>
         </Card>
-      ) : loading.length || error ? (
+      ) : (loading.length || error) && !SurfaceMount ? (
         <Card role="status" className="absolute right-4 bottom-10 flex-row items-center gap-2 border-border/70 bg-background/85 px-4 py-2.5 text-sm shadow-lg backdrop-blur-md">
           {error ? (
             <p role="alert" className="text-destructive">Could not load the city: {error}</p>

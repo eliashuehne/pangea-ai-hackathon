@@ -1,0 +1,115 @@
+// Types of the surface "one bar" (index.js). README.md describes the members.
+
+export interface SurfaceControl {
+  id: string;
+  label: string;
+  note?: string;
+  color?: string;
+  key?: string;
+  /** "worst" (default) shows in the bar, anything else in the menu. */
+  group?: string;
+  /** Ids of the number registry. */
+  counter?: string | { today?: string; plan?: string };
+}
+
+export interface SurfaceOption {
+  id: string;
+  label: string;
+  icon?: string;
+  title?: string;
+  key?: string;
+}
+
+export interface SurfaceFlight {
+  running: boolean;
+  index: number;
+  scene_t: number;
+  total_t: number;
+  total_s: number;
+  scenes: { title?: string; duration_s: number }[];
+}
+
+export interface SurfaceState {
+  mode: "today" | "plan";
+  on: Record<string, boolean>;
+  progress?: Record<string, number>;
+  ground?: string | null;
+  time?: string | null;
+  flight?: SurfaceFlight | null;
+}
+
+export interface RegistryNumber {
+  id: string;
+  value: number | string | null;
+  unit: string;
+  text: string;
+  verified?: boolean;
+  call_id?: string | null;
+  source?: unknown;
+}
+
+/** A logged toolkit call. Only the tool is required: a host may know less than the call log holds. */
+export interface LoggedCall {
+  tool: string;
+  data_version?: string | null;
+  ts_utc?: string | null;
+  args?: Record<string, unknown>;
+  response?: { summary?: string | null };
+}
+
+export interface SurfaceHost {
+  state(): SurfaceState;
+  controls(): SurfaceControl[];
+  setMode(mode: "today" | "plan"): void;
+  toggle(id: string): void;
+  setAll(on?: boolean): void;
+  numbers: { get(id: string): RegistryNumber | null };
+  grounds?(): SurfaceOption[];
+  times?(): SurfaceOption[];
+  setGround?(id: string): void;
+  setTime?(id: string): void;
+  toggleFlight?(): void;
+  goToScene?(index: number): void;
+  select?(card: null): void;
+  onChange?(fn: () => void): (() => void) | void;
+  receipt?(callId: string): Promise<LoggedCall | null>;
+  legends?(): string[];
+  keys?(): { key: string; description: string }[];
+  notices?(): { text: string; tone?: string }[];
+  /** Attribution lines that a ground asks for, shown under the bar. */
+  credits?(): string[];
+  /** Other pages of the app, listed at the end of the menu. */
+  links?(): { label: string; href: string }[];
+  /** Opens a link of `links` without a reload. Without it the browser follows the link. */
+  open?(href: string): void;
+  /** One sentence on how to move the camera, for the sheet "About the data". */
+  hint?: string;
+  cityName?: string;
+  figures?: Record<string, string>;
+}
+
+export interface SurfaceCard {
+  kicker?: string;
+  title?: string;
+  rows?: unknown[];
+  note?: string;
+  source?: string;
+  /** The sentence of the object: a string, or strings and pointers at rows. */
+  lead?: unknown;
+  compare?: unknown;
+}
+
+export interface Surface {
+  update(): void;
+  frame(): void;
+  object(card: SurfaceCard | null): void;
+  caption(html?: string | null): void;
+  toast(text: string, ms?: number): void;
+  slot(name: string, options?: { hidden?: boolean }): HTMLElement;
+  setHidden(hidden?: boolean): void;
+  about(show?: boolean): void;
+  closeTransient(): void;
+  destroy(): void;
+}
+
+export function createSurface(root: HTMLElement, host: SurfaceHost): Surface;
