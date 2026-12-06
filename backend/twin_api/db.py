@@ -67,6 +67,7 @@ project_jobs = Table(
     Column("message", Text),
     Column("revision", Integer),
     Column("queue_job_id", BigInteger),
+    Column("import_progress", JSONB),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )

@@ -4,12 +4,12 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "../api/client";
 import { useLocate, useProject, useProjectInvalidation, useStartImport } from "../api/hooks";
 import type { ProjectDetail } from "../api/types";
 import { StatusBadge } from "../components/StatusBadge";
+import { CityImportProgress } from "./project/CityImportProgress";
 import { LocateForm } from "./project/LocateForm";
 import { ReadyPanel } from "./project/ReadyPanel";
 
@@ -55,6 +55,7 @@ export function ProjectRoute() {
   }
 
   const data = project.data;
+  const settingUp = data.status === "locating" || data.status === "importing";
 
   return (
     <div className="grid gap-6">
@@ -62,10 +63,10 @@ export function ProjectRoute() {
         <Link to="/"><ArrowLeft /> Projects</Link>
       </Button>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{data.name}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{settingUp ? `Setting up ${data.name}` : data.name}</h1>
         <StatusBadge status={data.status} />
         {data.revision != null ? <Badge variant="secondary">Revision {data.revision}</Badge> : null}
-        <span className="text-muted-foreground font-mono text-xs">{data.id}</span>
+        {data.place?.country && <p className="text-muted-foreground w-full text-sm">{data.place.country}</p>}
       </div>
 
       <StatusPanel project={data} />
@@ -78,19 +79,8 @@ export function StatusPanel({ project }: { project: ProjectDetail }) {
     case "new":
       return <NewPanel project={project} />;
     case "locating":
-      return (
-        <Card>
-          <CardContent className="flex items-center gap-3">
-            <Loader2 className="size-5 animate-spin text-info" aria-hidden />
-            <div role="status">
-              <p className="font-medium">Preparing your city</p>
-              <p className="text-muted-foreground text-sm">
-                {project.latest_job?.message ?? "Finding the city boundary and checking the available data."}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      );
+    case "importing":
+      return <CityImportProgress key={project.id} project={project} />;
     case "not_found":
       return (
         <Card>
@@ -108,12 +98,15 @@ export function StatusPanel({ project }: { project: ProjectDetail }) {
       );
     case "located":
       return <ImportCard project={project} />;
-    case "importing":
-      return <ImportingPanel project={project} />;
     case "ready":
       return <ReadyPanel project={project} />;
     case "failed":
-      return <FailedPanel project={project} />;
+      return (
+        <>
+          <FailedPanel project={project} />
+          {project.latest_job?.import_progress && <CityImportProgress project={project} />}
+        </>
+      );
   }
 }
 
@@ -159,37 +152,6 @@ function ImportCard({ project }: { project: ProjectDetail }) {
           {start.isPending ? <Loader2 className="animate-spin" /> : <Download />}
           Import data
         </Button>
-      </CardContent>
-    </Card>
-  );
-}
-
-function ImportingPanel({ project }: { project: ProjectDetail }) {
-  const job = project.latest_job;
-  const total = job?.steps_total ?? 0;
-  const done = job?.steps_done ?? 0;
-  const percent = total > 0 ? Math.round((done / total) * 100) : 0;
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Loader2 className="size-4 animate-spin text-info" aria-hidden /> Importing data
-        </CardTitle>
-        <CardDescription>
-          {job?.state === "queued" ? "Waiting to start." : `Step ${Math.min(done + 1, total || 1)} of ${total || "?"}`}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="grid gap-3" role="status">
-        <Progress value={percent} aria-label="Import progress" />
-        <div className="flex justify-between gap-4 text-sm">
-          <span>{job?.step ?? "Preparing city data"}</span>
-          {total > 0 ? (
-            <span className="text-muted-foreground tabular-nums">
-              {done} / {total}
-            </span>
-          ) : null}
-        </div>
-        {job?.message ? <p className="text-muted-foreground text-sm">{job.message}</p> : null}
       </CardContent>
     </Card>
   );
