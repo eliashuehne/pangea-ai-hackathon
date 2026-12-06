@@ -19,8 +19,8 @@ const BLOCK_CELLS = 10; // a block of moves.json is 10 x 10 cells of the 100 m g
 const USE_SEPARATOR = ' / '; // new_use joins one use per hazard
 
 // ---- key figures of the plan
-// ids: candidate entries in data/numbers.json, first verified one wins. The list holds the ids
-//      announced for the registry and the ids of data/numbers.d/plan.json in plan v0e.
+// ids: candidate entries in data/numbers.json, first verified one wins. The list holds the ids of the
+//      registry on `twin` and the names the data run-up plans to rename three of them to.
 //      An id may carry its own scale to the display unit: ['freed.area_m2', 1e-6].
 // key: the same figure as the plan declares it in plan/plan_meta.json; scale converts it to `unit`.
 // A figure is shown from the registry only when the registry marks it verified with a receipt.
@@ -28,12 +28,12 @@ const USE_SEPARATOR = ' / '; // new_use joins one use per hazard
 const NUMBER_PREFIX = 'valencia.plan.';
 const FIGURES = [
   { ids: ['population.residents', 'population.declared'], key: 'population_declared', label: 'Residents housed', unit: 'residents' },
-  { ids: ['any_zone.residents'], label: 'Residents in a counted zone today', unit: 'residents' },
+  { ids: ['any_zone.residents'], label: 'Residents in a counted zone with the plan', unit: 'residents' },
   { ids: ['moves.residents', 'moves.residents_moved'], key: 'residents_moved', label: 'Residents who move', unit: 'residents' },
   { ids: ['moves.mean_distance_m'], key: 'move_distance_mean_m', label: 'Mean move', unit: 'm' },
   { ids: ['moves.max_distance_m'], key: 'move_distance_max_m', label: 'Longest move', unit: 'm' },
   { ids: ['freed_land.area_km2', ['freed.area_m2', 1e-6]], key: 'freed_area_m2', scale: 1e-6, label: 'Land freed', unit: 'km²' },
-  { ids: [['freed.built_m2_before', 1e-6]], key: 'freed_built_m2_before', scale: 1e-6, label: 'Built footprint freed', unit: 'km²' },
+  { ids: [['freed_land.built_m2', 1e-6], ['freed.built_m2_before', 1e-6]], key: 'freed_built_m2_before', scale: 1e-6, label: 'Built footprint freed', unit: 'km²' },
   { ids: ['density.cap_per_ha'], key: 'density_cap_per_ha', label: 'Density cap', unit: 'residents per ha' },
   { ids: [], key: 'max_district_density_per_ha', label: 'Densest district', unit: 'residents per ha' },
   { ids: ['districts.count'], key: 'districts', label: 'Housing districts', unit: 'districts' }
@@ -43,8 +43,8 @@ const ZONE_FIGURES = [
   { zone: 'flood_river', label: 'river flood zone' },
   { zone: 'flood_coast', label: 'coastal flood zone' },
   { zone: 'wildfire', label: 'wildfire zone' },
-  { zone: 'liquefaction', label: 'liquefaction zone', optional: true },
-  { zone: 'landslide', label: 'landslide zone', optional: true }
+  { zone: 'liquefaction', label: 'liquefaction zone' },
+  { zone: 'landslide', label: 'landslide zone' }
 ];
 const PLAN_VALUE = 'plan value, not verified yet';
 const PLAN_COMPUTED = 'computed by the plan';
@@ -78,7 +78,8 @@ const FLOW_REST_OPACITY = 0.1; // share of the largest arcs that stays visible i
 const FLOW_REST_WIDTH = 0.1; // in the finished plan the arcs thin out to hairlines
 // When the living network is switched on, the plan steps back so the network is the brightest layer.
 const NETWORK_CONTROL = 'network';
-const DIM_UNDER_NETWORK = 0.45; // share of brightness that outlines, columns and planting give up
+const DIM_UNDER_NETWORK = 0.7; // share of brightness that outlines, columns and planting give up
+const DIM_GROUND_UNDER_NETWORK = 0.35; // share that freed land and the district wash give up
 // opacities in the finished plan
 const FREED_OPACITY = 0.62;
 const PLANT_OPACITY = 0.7;
@@ -366,7 +367,7 @@ export default {
       const n = ctx.numbers.verified(id);
       if (n && Number.isFinite(n.value)) {
         // a scaled value is shown in the display unit; an unscaled one keeps the unit of the registry
-        return { state: 'verified', value: n.value * scale, unit: scale === 1 ? n.unit || fig.unit : fig.unit, receipt: ctx.numbers.receipt(id), id, scaled: scale !== 1 };
+        return { state: 'verified', value: n.value * scale, unit: fig.unit || n.unit, receipt: ctx.numbers.receipt(id), id, scaled: scale !== 1 };
       }
     }
     const v = fig.key && this.meta ? this.meta[fig.key] : null;
@@ -375,24 +376,20 @@ export default {
   },
 
   figuresCard(ctx) {
+    // A figure without a verified registry entry falls back to the value of plan_meta.json.
+    // A figure that neither source has is left out.
     const rows = [];
     for (const fig of FIGURES) {
       const f = this.figure(fig, ctx);
-      if (f && f.state === 'verified' && !f.scaled) rows.push({ label: fig.label, number: f.id });
+      if (f && f.state === 'verified' && !f.scaled) rows.push({ label: fig.label, number: f.id, unit: f.unit });
       else if (f && f.state === 'verified') rows.push({ label: fig.label, value: f.value, unit: f.unit, receipt: f.receipt });
       else if (f) rows.push({ label: fig.label, value: f.value, unit: f.unit, receipt: null, status: PLAN_VALUE });
-      else if (fig.ids && fig.ids.length) {
-        // not in plan_meta.json either: show the registry row, which says "receipt missing" or "not verified yet"
-        const known = fig.ids.map((e) => NUMBER_PREFIX + (Array.isArray(e) ? e[0] : e)).find((id) => ctx.numbers.has(id));
-        rows.push({ label: fig.label, number: known || NUMBER_PREFIX + (Array.isArray(fig.ids[0]) ? fig.ids[0][0] : fig.ids[0]) });
-      }
     }
     for (const z of ZONE_FIGURES) {
       const residents = `${NUMBER_PREFIX}${z.zone}.residents_in_zone`;
       const built = `${NUMBER_PREFIX}${z.zone}.built_m2_in_zone`;
-      if (z.optional && !ctx.numbers.has(residents) && !ctx.numbers.has(built)) continue;
-      rows.push({ label: `Residents of the plan in the ${z.label}`, number: residents });
-      rows.push({ label: `Built footprint of the plan in the ${z.label}`, number: built });
+      if (ctx.numbers.verified(residents)) rows.push({ label: `Residents in the ${z.label} with the plan`, number: residents, unit: 'residents' });
+      if (ctx.numbers.verified(built)) rows.push({ label: `Built footprint in the ${z.label} with the plan`, number: built, unit: 'm²' });
     }
     return {
       kicker: this.meta && this.meta.plan ? `Plan · key figures · ${[this.meta.plan, this.meta.version].filter(Boolean).join(' ')}` : 'Plan · key figures',
@@ -400,8 +397,7 @@ export default {
       rows,
       note:
         `A row with a call id is verified in ${SOURCES.numbers.path}, and the call id opens the logged toolkit call. ` +
-        `A row marked "${PLAN_VALUE}" is declared by the plan in ${SOURCES.planMeta.path}. ` +
-        `A row marked "receipt missing" has no entry in ${SOURCES.numbers.path} yet.`,
+        `A row marked "${PLAN_VALUE}" is declared by the plan in ${SOURCES.planMeta.path} and has no verified entry in ${SOURCES.numbers.path}.`,
       source: `${SOURCES.numbers.path}, ${SOURCES.planMeta.path}`
     };
   },
@@ -599,7 +595,9 @@ export default {
     const flowMinor = flowIn * (1 - flowRest); // every other move
     const flowDots = ramp(p, [0.35, 0.7]) * (1 - flowRest); // where the largest moves arrive
     // with the living network on, the plan gives up brightness
-    const quiet = 1 - DIM_UNDER_NETWORK * clamp01((state.progress && state.progress[NETWORK_CONTROL]) || 0);
+    const net = clamp01((state.progress && state.progress[NETWORK_CONTROL]) || 0);
+    const quiet = 1 - DIM_UNDER_NETWORK * net;
+    const quietGround = 1 - DIM_GROUND_UNDER_NETWORK * net;
 
     return [
       freed > 0 && this.freedTiles.length &&
@@ -608,7 +606,7 @@ export default {
           data: this.freedTiles,
           getPolygon: (d) => d.polygon,
           getFillColor: (d) => d.ground,
-          opacity: FREED_OPACITY * freed,
+          opacity: FREED_OPACITY * quietGround * freed,
           pickable: true
         }),
       districts > 0 && this.districtTiles.length &&
@@ -617,7 +615,7 @@ export default {
           data: this.districtTiles,
           getPolygon: (d) => d.polygon,
           getFillColor: (d) => d.fill,
-          opacity: districts,
+          opacity: quietGround * districts,
           // drawn over the buildings, so the colour of a district also washes its roofs
           parameters: { depthCompare: 'always', depthWriteEnabled: false },
           pickable: true
@@ -651,7 +649,7 @@ export default {
           widthUnits: 'meters',
           widthMinPixels: 1.2,
           jointRounded: true,
-          opacity: 0.75 * quiet * districts
+          opacity: 0.7 * quiet * districts
         }),
       flowMinor > 0 && this.flowsMinor.length &&
         new deck.PathLayer({
