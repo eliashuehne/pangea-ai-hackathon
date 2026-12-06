@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from datetime import date, timedelta
 from typing import Any
 
 HAZARD_GRID = ["population", "built_surface", "flood_river", "flood_coast", "liquefaction",
@@ -56,9 +57,26 @@ def wildfire_tiles(bbox: list[float], tile_km2: float = WILDFIRE_TILE_KM2) -> li
             for i in range(count)]
 
 
-def import_steps(boundary_ref: str, bbox: list[float]) -> list[Step]:
+# find_scenes looks for the clearest Sentinel-2 scene of the last six months.
+SCENE_WINDOW_DAYS = 183
+
+
+def scene_args(bbox: list[float], today: date) -> dict[str, Any]:
+    """find_scenes arguments: the bbox centre and the last six months up to today."""
+    west, south, east, north = bbox
+    return {
+        "point": [round((west + east) / 2, 4), round((south + north) / 2, 4)],
+        "start": (today - timedelta(days=SCENE_WINDOW_DAYS)).isoformat(),
+        "end": today.isoformat(),
+    }
+
+
+def import_steps(boundary_ref: str, bbox: list[float], today: date | None = None) -> list[Step]:
+    """The PangeAI calls of an import. list_layers comes first: the open-data stage
+    (workflow.pipeline) only fetches what it reports unavailable."""
     area = {"shapes_ref": boundary_ref}
     steps = [
+        Step("list_layers", "PangeAI layer catalogue", "list_layers", {}),
         Step("grid.hazards", "Hazard, population and built-surface grid (100 m)", "export_grid",
              {"area": area, "layers": HAZARD_GRID, "cell_m": 100}, required=True),
         Step("grid.cover", "Land cover, terrain and climate grid (100 m)", "export_grid",
@@ -75,4 +93,6 @@ def import_steps(boundary_ref: str, bbox: list[float]) -> list[Step]:
     for kind in FEATURE_KINDS:
         steps.append(Step(f"features.{kind}", FEATURE_TITLES[kind], "export_features",
                           {"area": area, "kind": kind}, required=kind == "buildings"))
+    steps.append(Step("find_scenes", "Sentinel-2 scene for the aerial image", "find_scenes",
+                      scene_args(bbox, today or date.today())))
     return steps

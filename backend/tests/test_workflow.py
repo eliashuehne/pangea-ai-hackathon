@@ -80,12 +80,45 @@ def database(monkeypatch):
         pytest.skip("set TEST_DATABASE_URL to a disposable PostGIS database")
     monkeypatch.setenv("DATABASE_URL", url)
     monkeypatch.setenv("PANGEAI_TOOLKIT", "replay")
+    monkeypatch.setenv("OPENDATA_MODE", "replay")
     monkeypatch.delenv("TWIN_DATA_SOURCE", raising=False)
     subprocess.run([sys.executable, "-m", "twin_api.init_db"], check=True, timeout=60)
     return url
 
 
-def test_create_locate_import_and_read(database):
+class FakeTrees:
+    """An open-data adapter that returns two trees, one number and one receipt."""
+
+    key, title, replaces = "fake", "Fake trees", ()
+
+    def run(self, ctx):
+        import json
+
+        from twin_api.opendata import AdapterResult, LayerOut, SourceReceipt
+        from twin_api.opendata.base import source_number
+
+        receipt = SourceReceipt(call_id="src_00000000000000aa", source="osm-overpass", tool="overpass",
+                                args={"method": "POST", "url": "https://overpass.example"}, status="finished",
+                                http_status=200, sha256="0" * 64, bytes=2, license="ODbL-1.0",
+                                attribution="(c) OpenStreetMap contributors", summary="2 trees",
+                                ts_utc="2026-12-06T00:00:00Z", files=[])
+        ctx.workdir.mkdir(parents=True, exist_ok=True)
+        path = ctx.workdir / "osm.trees.geojson"
+        path.write_text(json.dumps({"type": "FeatureCollection", "features": [
+            {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-0.3763, 39.4699]}, "properties": {}},
+            {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-0.3770, 39.4702]}, "properties": {}},
+        ]}))
+        return AdapterResult(
+            layers=[LayerOut("osm.trees", "Trees (OpenStreetMap)", [receipt.call_id], path)],
+            numbers=[source_number(ctx.project_id, "osm.trees.count", 2, "trees", "Trees mapped.",
+                                   [receipt], "count")],
+            receipts=[receipt])
+
+
+def test_create_locate_import_and_read(database, monkeypatch):
+    from twin_api.opendata import registry
+
+    monkeypatch.setattr(registry, "ADAPTERS", [FakeTrees()])
     from twin_api.jobs import _engine
     from twin_api.main import app
     from twin_api.workflow.run import import_city, locate
@@ -135,6 +168,22 @@ def test_create_locate_import_and_read(database):
 
         receipts = {r["call_id"] for r in client.get(f"/api/v1/projects/{project_id}/receipts").json()["receipts"]}
         assert {"6d3ee25abd3381f0", "9924905561477caa", "1c93ea29099c3ea4"} <= receipts
+
+        # Open data, 3D city and analysis of the same import (workflow.pipeline).
+        assert layers["osm.trees"]["receipt_ids"] == ["src_00000000000000aa"]
+        trees = numbers[f"{project_id}.osm.trees.count"]
+        assert trees["value"] == 2 and trees["source"]["kind"] == "open_data"
+        assert any(k.startswith(f"{project_id}.analysis.exposure.") for k in numbers)
+        assert "analysis.buildings_at_risk" in layers
+        meta = client.get(f"/api/v1/projects/{project_id}/city/meta").json()
+        assert meta["project"] == project_id and meta["parts"]["buildings"]["count"] > 40000
+        assert "src_00000000000000aa" in meta["parts"]["trees"]["receipt_ids"]
+        with _engine().connect() as connection:
+            from sqlalchemy import text as sql
+
+            source = connection.scalar(sql("SELECT source FROM receipts WHERE project_id = :p AND call_id = :c"),
+                                       {"p": project_id, "c": "src_00000000000000aa"})
+        assert source == "osm-overpass"
 
     from sqlalchemy import text
 
