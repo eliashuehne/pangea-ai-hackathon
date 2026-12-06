@@ -49,10 +49,10 @@ import math
 import sys
 from collections import defaultdict
 
-from ..grid import num
+from ..grid import Grid, num
 from ..paths import REPO_ROOT as ROOT
 from .transit import (
-    BASELINE_GROUPS, BRIDGE_WORDS, CALL, FILES, OUT as TRANSIT_OUT, RADIUS_M, Grid, LineIndex,
+    BASELINE_GROUPS, BRIDGE_WORDS, CALL, FILES, OUT as TRANSIT_OUT, RADIUS_M, LineIndex,
     lines_of, merge_fragment, metres, sha256,
 )
 
@@ -232,10 +232,10 @@ def crossing_events(crossings_fc, coverage):
             else:
                 k = "grade"
             kinds.append(k)
-            c50 = g50.cell(lon, lat)
+            c50 = g50.cell_trunc(lon, lat)
             row = {"zone": num(z50[c50]) > 0, "d50": num(d50[c50])}
             for e, (g, band) in ev_band.items():
-                row[e] = num(band[g.cell(lon, lat)])
+                row[e] = num(band[g.cell_trunc(lon, lat)])
             rows.append(row)
         kinds = grow_deck(kinds, [r["d50"] for r in rows])
         step = p["length_m"] / len(pts) if pts else 0.0

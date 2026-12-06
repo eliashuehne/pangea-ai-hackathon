@@ -60,7 +60,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from ..paths import REPO_ROOT as ROOT
-from ..grid import COMPARED, num, read_grid
+from ..grid import COMPARED, Grid, num
 
 SCRIPT = "backend/twin_api/systems/transit.py"
 COMMAND = "cd backend && uv run python -m twin_api.systems.transit"
@@ -120,22 +120,6 @@ DOC_END = "<!-- END GENERATED -->"
 
 
 # ---------------------------------------------------------------- helpers
-
-class Grid:
-    def __init__(self, path: Path):
-        self.names, self.bands, m = read_grid(str(path))
-        self.col = {n: i for i, n in enumerate(self.names)}
-        self.w, self.h = m["width"], m["height"]
-        self.px, self.west, self.north = m["pixel_deg"], m["west"], m["north"]
-
-    def cell(self, lon, lat):
-        """Same rounding as cell_of in network_check.py."""
-        x, y = int((lon - self.west) / self.px), int((self.north - lat) / self.px)
-        return y * self.w + x if 0 <= x < self.w and 0 <= y < self.h else None
-
-    def band(self, name):
-        return self.bands[self.col[name]]
-
 
 class UnionFind:
     def __init__(self):
@@ -323,8 +307,8 @@ def main(argv) -> int:
     assert (grp.w, grp.h, grp.px, grp.west, grp.north) == (g.w, g.h, g.px, g.west, g.north)
     n = g.w * g.h
     pop = g.band("population")
-    present = [h for h in COMPARED if h in g.col]
-    zone = [max(num(g.bands[g.col[h]][i]) for h in present) for i in range(n)]
+    present = [h for h in COMPARED if h in g.bands]
+    zone = [max(num(g.bands[h][i]) for h in present) for i in range(n)]
     inside = [not math.isnan(v) for v in pop]
     water = g.band("wildfire:water")
     haz100 = {"liquefaction": g.band("liquefaction:in_zone"),
@@ -351,7 +335,7 @@ def main(argv) -> int:
             dist = metres(lon1, lat1, lon2, lat2)
             steps = max(1, math.ceil(dist / STEP_M))
             for k in range(steps + 1):
-                c = g.cell(lon1 + (lon2 - lon1) * k / steps, lat1 + (lat2 - lat1) * k / steps)
+                c = g.cell_trunc(lon1 + (lon2 - lon1) * k / steps, lat1 + (lat2 - lat1) * k / steps)
                 if c is not None:
                     cells.add(c)
                     if k < steps:
@@ -359,7 +343,7 @@ def main(argv) -> int:
                         for h, b in cut_band.items():
                             if num(b[c]) >= CUT_SHARE:
                                 haz_m[h] += dist / steps
-        ends = [g.cell(*coords[0][:2]), g.cell(*coords[-1][:2])]
+        ends = [g.cell_trunc(*coords[0][:2]), g.cell_trunc(*coords[-1][:2])]
         end_zone = max((zone[c] for c in ends if c is not None), default=0.0)
         keys = [(round(lon, 7), round(lat, 7)) for lon, lat, *_ in coords]
         zmax = max((zone[c] for c in cells), default=0.0)
@@ -503,7 +487,7 @@ def main(argv) -> int:
     plan_comp = defaultdict(float)
     sample_comp = []
     for lon, lat, r, did in plan_samples:
-        c = g.cell(lon, lat)
+        c = g.cell_trunc(lon, lat)
         sample_comp.append(lab(cell_root(c) if c is not None else None))
         plan_comp[sample_comp[-1]] += r
     # one point per bin and road part, so each point belongs to exactly one part
@@ -560,7 +544,7 @@ def main(argv) -> int:
             t = (k + 0.5) / steps
             lon, lat = lon1 + (lon2 - lon1) * t, lat1 + (lat2 - lat1) * t
             d = dist / steps
-            c, c50 = g.cell(lon, lat), g50.cell(lon, lat)
+            c, c50 = g.cell_trunc(lon, lat), g50.cell_trunc(lon, lat)
             hz = {}
             if c50 is not None:
                 hz["flood_river"] = num(river50[c50]) > 0
@@ -657,7 +641,7 @@ def main(argv) -> int:
     rail_adj, rail_edges = build_graph(rail_feats)
 
     def rail_comp(k):
-        c = g.cell(k[0], k[1])
+        c = g.cell_trunc(k[0], k[1])
         if c is None or not inside[c]:
             return "blocked"
         if zone[c] >= CUT_SHARE:

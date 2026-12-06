@@ -52,7 +52,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from ..grid import COMPARED, num, read_grid
+from ..grid import COMPARED, Grid as BaseGrid, num, read_grid
 from ..paths import REPO_ROOT as ROOT
 from ..register_entries import to_register
 
@@ -66,17 +66,9 @@ ZONE_NAMES = {"flood_river:in_zone": "flood_river", "flood_coast": "flood_coast"
 
 # ---------------------------------------------------------------- grid
 
-class Grid:
+class Grid(BaseGrid):
     def __init__(self, path_a: Path, path_b: Path):
-        na, ba, ma = read_grid(str(path_a))
-        nb, bb, mb = read_grid(str(path_b))
-        for k in ("width", "height", "pixel_deg", "west", "north"):
-            assert ma[k] == mb[k], f"grids differ in {k}"
-        self.w, self.h = ma["width"], ma["height"]
-        self.px, self.west, self.north = ma["pixel_deg"], ma["west"], ma["north"]
-        self.n = self.w * self.h
-        self.bands = {name: ba[i] for i, name in enumerate(na)}
-        self.bands.update({name: bb[i] for i, name in enumerate(nb)})
+        super().__init__(path_a, path_b)
         pop = self.bands["population"]
         self.inside = [not math.isnan(v) for v in pop]
         self.area = [0.0] * self.n  # m2, same formula as backend/twin_api/plan/build.py
@@ -90,13 +82,6 @@ class Grid:
         self.lon0 = self.west + self.w * self.px / 2
         self.kx = 111320 * math.cos(math.radians(lat0))  # metres per degree lon
         self.ky = 110574.0                                # metres per degree lat
-
-    def band(self, name):
-        return self.bands[name]
-
-    def center(self, i):
-        y, x = divmod(i, self.w)
-        return self.west + (x + 0.5) * self.px, self.north - (y + 0.5) * self.px
 
     def xy_m(self, lon, lat):
         return (lon - self.lon0) * self.kx, (lat - self.lat0) * self.ky
@@ -646,18 +631,18 @@ def main(argv=None) -> int:
 
     # -- wetlands on freed river-flood land next to heat cells
     freed = json.loads((ROOT / inp["freed_land"]).read_text())
-    heat_xy = [grid.xy_m(*grid.center(c)) for c in spot_of]
+    heat_xy = [grid.xy_m(*grid.centre(c)) for c in spot_of]
     reach = math.ceil(wl["max_distance_m"] / (grid.px * grid.ky)) + 1  # in cells
 
     def near_heat(c):
         """Distance in m from cell c to the nearest heat cell in a heat spot, or None."""
         y, x = divmod(c, W)
-        ax, ay = grid.xy_m(*grid.center(c))
+        ax, ay = grid.xy_m(*grid.centre(c))
         best = None
         for yy in range(max(0, y - reach), min(grid.h, y + reach + 1)):
             for xx in range(max(0, x - reach), min(W, x + reach + 1)):
                 if (yy * W + xx) in spot_of:
-                    bx, by = grid.xy_m(*grid.center(yy * W + xx))
+                    bx, by = grid.xy_m(*grid.centre(yy * W + xx))
                     d = math.hypot(ax - bx, ay - by)
                     best = d if best is None or d < best else best
         return best
@@ -693,14 +678,14 @@ def main(argv=None) -> int:
     for cells in comps:
         if len(cells) < wl["min_cells"] or not heat_xy:
             continue
-        cxy = [grid.xy_m(*grid.center(c)) for c in cells]
+        cxy = [grid.xy_m(*grid.centre(c)) for c in cells]
         dist = min(math.hypot(a - hx, b - hy) for a, b in cxy for hx, hy in heat_xy)
         if dist > wl["max_distance_m"]:
             continue
         wetlands.append({"freed_ids": sorted({wet_ok[c] for c in cells}), "cells": cells,
                          "dist": dist, "cxy": cxy})
     # residents within the radius (one pass over populated cells)
-    pop_cells = [(i, grid.xy_m(*grid.center(i))) for i in range(n) if res[i] > 0]
+    pop_cells = [(i, grid.xy_m(*grid.centre(i))) for i in range(n) if res[i] > 0]
     for w_ in wetlands:
         rr = wl["nearby_radius_m"]
         xs = [a for a, _ in w_["cxy"]]
