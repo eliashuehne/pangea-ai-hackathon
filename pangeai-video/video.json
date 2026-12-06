@@ -31,14 +31,8 @@
       "kind": "clip",
       "src": "clips/karachi_cap.mp4",
       "frame": "full",
-      "sketch": "Karachi with today's zones, slow zoom; the only line of text in the film.",
-      "caption_shown": "*7.0 million* people out of hazard zones",
-      "numbers": [
-        "karachi.today.any_zone.residents_lower",
-        "karachi.plan.any_zone.residents_lower"
-      ],
-      "numbers_note": "7,033,759 residents in at least one counted zone today minus 2,429 after the plan = 7,031,330, shown as 7.0 million; the register has no entry for the difference itself.",
-      "cut": "city-karachi-nah take 0.3 to 3.5 s, with the caption"
+      "sketch": "Karachi with today's zones, slow zoom. No text.",
+      "cut": "city-karachi-nah take 0.3 to 3.5 s"
     }
   ]
 }
