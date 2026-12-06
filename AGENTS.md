@@ -57,6 +57,11 @@ Elias decided the architecture on 2026-12-05. A PR that does not fit it is rewri
 - Every number in the twin, the README or the film needs a `call_id` from the call log. Read numbers from `data/numbers.json`. Write the numbers of your area to `data/numbers.d/<area>.json`; `data/numbers.json` is built from these fragments and is not edited by hand.
 - Writing style: no em dash (U+2014); no slogans, punchlines or three-part lists for rhythm. Each sentence states what is the case: who, what, how much, from which source.
 
+## Film (demoreel)
+
+- Never commit audio files from demoreel. Its library tracks may be used only inside videos made with the plugin and may not be shared as audio files (plugin README). `pangeai-video/music/` is git-ignored at any depth.
+- Start demoreel recordings with `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`. Without it, demoreel records in a headless browser that renders WebGL in software: about 158 seconds per film second in the team's test on 5 December, against about 10 seconds with Chrome and the graphics card.
+
 ## superpowers
 
 - Worktree directory: `.claude/worktrees/`. In `finishing-a-development-branch`, choose "Push and create a Pull Request", never the local merge into `main`. The draft PR exists already, so push and run `gh pr ready <number>` instead of creating a second PR. Plans stay in `docs/superpowers/plans/`; link the plan in the PR description.
