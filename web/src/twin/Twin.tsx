@@ -45,6 +45,7 @@ import { GeneratedWorld } from "./world/GeneratedWorld";
 import { PhotorealWorld } from "./world/PhotorealWorld";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
+import { Network } from "./scene/Network";
 import { Proposal } from "./scene/Proposal";
 import { Flood, HazardOverlay } from "./scene/Water";
 
@@ -549,6 +550,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                 </>
               ) : null}
               {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+              {data.meta ? <Network project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
             {MODEL ? (
               <ModelEffects time={time} tilt={query.get("tilt") !== "0"} />
