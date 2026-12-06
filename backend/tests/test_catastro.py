@@ -339,3 +339,17 @@ def test_city_heights_from_catastro(tmp_path, fake_http):
 
     plain = city_build.build_parts(city_build.CityInputs("vlc", "ref", BBOX, buildings))["buildings"]
     assert "catastro" not in plain["height_sources"] and plain["receipt_ids"] == ["bbbb000000000001"]
+
+
+def test_pick_municipalities_has_no_fixed_count():
+    """A metro area of many small municipalities keeps all of them that lie mostly inside it."""
+    from twin_api.opendata.catastro import FeedEntry
+
+    big = (-1.0, 39.0, 1.0, 41.0)
+    entries = []
+    for i in range(20):
+        w = -1.0 + i * 0.1
+        entries.append(FeedEntry(id=f"{46000 + i}", title=f"{46000 + i}-M{i}", links=[f"https://x/{46000 + i}.zip"],
+                                 bbox=(w, 39.5, w + 0.08, 39.6)))
+    picked = pick_municipalities(entries, big)
+    assert len(picked) == 20

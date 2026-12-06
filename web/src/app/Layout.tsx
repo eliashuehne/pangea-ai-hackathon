@@ -1,5 +1,5 @@
-import { Building2 } from "lucide-react";
-import { Link, Outlet } from "react-router";
+import { Building2, Settings } from "lucide-react";
+import { Link, NavLink, Outlet } from "react-router";
 import { GIT_SHORT_SHA } from "@/lib/buildInfo";
 
 export function Layout() {
@@ -19,6 +19,14 @@ export function Layout() {
           </Link>
           <span className="bg-border hidden h-4 w-px sm:block" aria-hidden />
           <span className="text-muted-foreground hidden text-sm sm:inline">City projects with PangeAI receipts</span>
+          <NavLink
+            to="/settings"
+            aria-label="Settings"
+            title="Settings: storage and projects"
+            className="text-muted-foreground hover:text-foreground ml-auto aria-[current=page]:text-foreground focus-visible:ring-ring/50 -mr-2 flex size-8 items-center justify-center rounded-full outline-none focus-visible:ring-[3px]"
+          >
+            <Settings className="size-4" aria-hidden />
+          </NavLink>
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-24 pb-10">
