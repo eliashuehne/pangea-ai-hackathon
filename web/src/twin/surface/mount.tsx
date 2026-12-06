@@ -116,7 +116,7 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       s.toast(`Camera copied: ${text}`);
     };
     const offKeys = [
-      keys.on("0", () => twin.allWorstCases(), "All worst cases on / off"),
+      keys.on("0", () => host.setAll(), "All worst cases on / off"),
       keys.on("p", () => twin.set({ mode: twin.get().mode === "plan" ? "today" : "plan" }), "Today / plan"),
       keys.on("s", nextGround, "Next ground"),
       keys.on("h", () => ui.setHidden(), "Hide / show the bar and the statement"),

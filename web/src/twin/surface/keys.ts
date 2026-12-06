@@ -53,6 +53,8 @@ function onKeyDown(e: KeyboardEvent) {
   if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
   const target = e.target as HTMLElement | null;
   if (target && (target.isContentEditable || /^(input|textarea|select)$/i.test(target.tagName))) return;
+  // A dialog of the app has the keyboard while it is open (Esc closes it): the keys of the twin wait.
+  if (document.querySelector('dialog[open], [role="dialog"][data-state="open"]')) return;
   const key = norm(e.key);
   const binding = bound.get(key);
   if (binding) {

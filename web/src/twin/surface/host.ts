@@ -144,7 +144,13 @@ export function twinHost(input: HostInput): SurfaceHost {
 
     setMode: (mode) => twin.set({ mode }),
     toggle: (id) => twin.toggle(id),
-    setAll: (on) => twin.allWorstCases(on),
+    // All worst cases that show for this project: one the project has no grid for stays off.
+    setAll(on) {
+      const ids = visible().filter((c) => (c.group ?? "worst") === "worst").map((c) => c.id);
+      const state = twin.get().on;
+      const target = on ?? !ids.every((id) => state[id]);
+      twin.set({ on: Object.fromEntries(ids.map((id) => [id, target])) });
+    },
     setGround(id) {
       const p = input.props();
       if (id === "city3d") return p.changeView({ ...p.view, model: "photoreal" });
