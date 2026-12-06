@@ -40,7 +40,7 @@ SCRIPT = "scripts/green_balance.py"
 
 def park_cells(cfg: dict, grid: Grid) -> dict:
     rule = cfg["green"]["park_rule"]
-    out = {}
+    out, taken = {}, set()
     for park in cfg["green"]["parks"]:
         i0 = grid.cell_of(park["lon"], park["lat"])
         r0, c0 = grid.rc(i0)
@@ -55,8 +55,9 @@ def park_cells(cfg: dict, grid: Grid) -> dict:
                 if not grid.valid[j]:
                     continue
                 tg = grid.v("land_cover:tree cover", j) + grid.v("land_cover:grassland", j)
-                if tg >= rule["min_tree_grass_share"] and grid.v("land_cover:built-up", j) <= rule["max_built_share"]:
+                if tg >= rule["min_tree_grass_share"] and grid.v("land_cover:built-up", j) <= rule["max_built_share"] and j not in taken:
                     cells.add(j)
+        taken |= cells  # a cell counts for one park only
         out[park["id"]] = cells
     return out
 
@@ -91,7 +92,7 @@ def main() -> int:
 
     # Parks: density of established parks in the same biomass layer.
     parks = park_cells(cfg, grid)
-    park_feats, park_rows = [], []
+    park_feats, park_rows, excluded = [], [], []
     for park in gcfg["parks"]:
         cells = parks[park["id"]]
         if not cells:
@@ -100,6 +101,9 @@ def main() -> int:
         grid_area = sum(grid.cell_area(i) * frac[i] for i in cells)
         grid_bio = sum(grid.v("biomass", i) for i in cells)
         rec = latest(receipts, park["id"], geom)
+        if rec and rec["site"].get("outside_boundary") and gcfg["park_rule"].get("exclude_outside_boundary", True):
+            excluded.append({"id": park["id"], "name": park["name"], "receipt": rec["call_id"], "reason": "read_sites reports the park cells reach outside the city boundary"})
+            continue
         if rec:
             vals = rec["site"]["values"]
             area = rec["site"]["area_m2"]
@@ -174,7 +178,7 @@ def main() -> int:
         "parks": {"rule": gcfg["park_rule"], "note": gcfg["parks_note"], "parks": park_rows,
                   "area_m2": round(park_area), "biomass_mg_c": round(park_bio, 2),
                   "density_mg_c_per_ha": round(park_density, 3),
-                  "receipts": sum(1 for p in park_rows if p["receipt"])},
+                  "receipts": sum(1 for p in park_rows if p["receipt"]), "excluded": excluded},
         "freed_land": {"rule": gcfg["freed_rule"], "features": len(freed_by_id), **r(tot),
                        "by_new_use": {k: r(v) for k, v in sorted(by_use.items())}},
         "plan": {

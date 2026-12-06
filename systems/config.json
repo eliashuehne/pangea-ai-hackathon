@@ -99,7 +99,7 @@
     "replacement_note": "own rule: each substation in a counted zone gets a replacement site on the nearest cell outside every zone, not on green and not on freed land; plan housing cells are allowed (compact substations sit inside urban blocks). A substation in a zone with no plan homes within 2 km is retired with the freed land instead."
   },
   "green": {
-    "park_rule": {"min_tree_grass_share": 0.5, "max_built_share": 0.3, "radius_cells": 4},
+    "park_rule": {"min_tree_grass_share": 0.5, "max_built_share": 0.3, "radius_cells": 4, "exclude_outside_boundary": true},
     "parks": [
       {"id": "park_vivers", "name": "Jardins del Real (Vivers)", "lon": -0.3665, "lat": 39.4795},
       {"id": "park_botanic", "name": "Jardi Botanic", "lon": -0.3870, "lat": 39.4762},
@@ -111,7 +111,7 @@
       {"id": "park_turia_gulliver", "name": "Jardi del Turia at Gulliver", "lon": -0.3520, "lat": 39.4590},
       {"id": "park_oest", "name": "Parc de l'Oest", "lon": -0.3990, "lat": 39.4650}
     ],
-    "parks_note": "own selection of established parks (older than the 2010 biomass map); park cells are cells within 4 cells of each centre with tree plus grass share at least 0.5 and built-up share at most 0.3",
+    "parks_note": "own selection of established parks (older than the 2010 biomass map); park cells are cells within 4 cells of each centre with tree plus grass share at least 0.5 and built-up share at most 0.3; each cell counts for one park; a park whose cells reach outside the city boundary (read_sites outside_boundary) is left out",
     "freed_rule": "a freed cell keeps the higher of today's biomass and park density x its land area; its built-up and bare share becomes green, water stays water",
     "soil_carbon": "the toolkit layer soil_carbon is not live (read_sites e53002a64899f76c: 'not available yet: pending: raw values in 6 depth bands with no unit'), so soil carbon is not counted"
   }

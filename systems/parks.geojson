@@ -255,12 +255,12 @@
     "kind": "park_reference",
     "name": "Jardins del Real (Vivers)",
     "cells": 26,
-    "area_m2": 200421,
+    "area_m2": 199806,
     "biomass_mg_c": 27.7,
-    "density_mg_c_per_ha": 1.382,
+    "density_mg_c_per_ha": 1.386,
     "tree_share": 0.782,
-    "receipt": null,
-    "text": "Jardins del Real (Vivers): 1.38 Mg of carbon per hectare above ground (2010 biomass map) on 20.0 ha of park cells; one of the parks that set the carbon density of the freed land."
+    "receipt": "9aed114ea5cbf034",
+    "text": "Jardins del Real (Vivers): 1.39 Mg of carbon per hectare above ground (2010 biomass map) on 20.0 ha of park cells; one of the parks that set the carbon density of the freed land."
    }
   },
   {
@@ -444,510 +444,12 @@
     "kind": "park_reference",
     "name": "Jardi Botanic",
     "cells": 14,
-    "area_m2": 107921,
+    "area_m2": 107560,
     "biomass_mg_c": 73.74,
-    "density_mg_c_per_ha": 6.833,
+    "density_mg_c_per_ha": 6.856,
     "tree_share": 0.784,
-    "receipt": null,
-    "text": "Jardi Botanic: 6.83 Mg of carbon per hectare above ground (2010 biomass map) on 10.8 ha of park cells; one of the parks that set the carbon density of the freed land."
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "park_capcalera",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.4078341,
-        39.4818561
-       ],
-       [
-        -0.4069378,
-        39.4818561
-       ],
-       [
-        -0.4069378,
-        39.4827524
-       ],
-       [
-        -0.4078341,
-        39.4827524
-       ],
-       [
-        -0.4078341,
-        39.4818561
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4105291,
-        39.4809577
-       ],
-       [
-        -0.4096328,
-        39.4809577
-       ],
-       [
-        -0.4096328,
-        39.4818541
-       ],
-       [
-        -0.4105291,
-        39.4818541
-       ],
-       [
-        -0.4105291,
-        39.4809577
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4078341,
-        39.4809577
-       ],
-       [
-        -0.4069378,
-        39.4809577
-       ],
-       [
-        -0.4069378,
-        39.4818541
-       ],
-       [
-        -0.4078341,
-        39.4818541
-       ],
-       [
-        -0.4078341,
-        39.4809577
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4105291,
-        39.4800594
-       ],
-       [
-        -0.4078361,
-        39.4800594
-       ],
-       [
-        -0.4078361,
-        39.4809557
-       ],
-       [
-        -0.4105291,
-        39.4809557
-       ],
-       [
-        -0.4105291,
-        39.4800594
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4105291,
-        39.4791611
-       ],
-       [
-        -0.4078361,
-        39.4791611
-       ],
-       [
-        -0.4078361,
-        39.4800574
-       ],
-       [
-        -0.4105291,
-        39.4800574
-       ],
-       [
-        -0.4105291,
-        39.4791611
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4060375,
-        39.4791611
-       ],
-       [
-        -0.4051412,
-        39.4791611
-       ],
-       [
-        -0.4051412,
-        39.4800574
-       ],
-       [
-        -0.4060375,
-        39.4800574
-       ],
-       [
-        -0.4060375,
-        39.4791611
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4105291,
-        39.4782628
-       ],
-       [
-        -0.4078361,
-        39.4782628
-       ],
-       [
-        -0.4078361,
-        39.4791591
-       ],
-       [
-        -0.4105291,
-        39.4791591
-       ],
-       [
-        -0.4105291,
-        39.4782628
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4105291,
-        39.4773645
-       ],
-       [
-        -0.4087345,
-        39.4773645
-       ],
-       [
-        -0.4087345,
-        39.4782608
-       ],
-       [
-        -0.4105291,
-        39.4782608
-       ],
-       [
-        -0.4105291,
-        39.4773645
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4105291,
-        39.4764662
-       ],
-       [
-        -0.4069378,
-        39.4764662
-       ],
-       [
-        -0.4069378,
-        39.4773625
-       ],
-       [
-        -0.4105291,
-        39.4773625
-       ],
-       [
-        -0.4105291,
-        39.4764662
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4096308,
-        39.4755678
-       ],
-       [
-        -0.4087345,
-        39.4755678
-       ],
-       [
-        -0.4087345,
-        39.4764642
-       ],
-       [
-        -0.4096308,
-        39.4764642
-       ],
-       [
-        -0.4096308,
-        39.4755678
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4078341,
-        39.4755678
-       ],
-       [
-        -0.4069378,
-        39.4755678
-       ],
-       [
-        -0.4069378,
-        39.4764642
-       ],
-       [
-        -0.4078341,
-        39.4764642
-       ],
-       [
-        -0.4078341,
-        39.4755678
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4105291,
-        39.4746695
-       ],
-       [
-        -0.4087345,
-        39.4746695
-       ],
-       [
-        -0.4087345,
-        39.4755658
-       ],
-       [
-        -0.4105291,
-        39.4755658
-       ],
-       [
-        -0.4105291,
-        39.4746695
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.4078341,
-        39.4746695
-       ],
-       [
-        -0.4060395,
-        39.4746695
-       ],
-       [
-        -0.4060395,
-        39.4755658
-       ],
-       [
-        -0.4078341,
-        39.4755658
-       ],
-       [
-        -0.4078341,
-        39.4746695
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "park_capcalera",
-    "kind": "park_reference",
-    "name": "Parc de Capcalera",
-    "cells": 25,
-    "area_m2": 185489,
-    "biomass_mg_c": 15.27,
-    "density_mg_c_per_ha": 0.823,
-    "tree_share": 0.683,
-    "receipt": null,
-    "text": "Parc de Capcalera: 0.82 Mg of carbon per hectare above ground (2010 biomass map) on 18.5 ha of park cells; one of the parks that set the carbon density of the freed land."
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "park_benicalap",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.3979527,
-        39.4998224
-       ],
-       [
-        -0.3970564,
-        39.4998224
-       ],
-       [
-        -0.3970564,
-        39.5007187
-       ],
-       [
-        -0.3979527,
-        39.5007187
-       ],
-       [
-        -0.3979527,
-        39.4998224
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.398851,
-        39.498924
-       ],
-       [
-        -0.3979547,
-        39.498924
-       ],
-       [
-        -0.3979547,
-        39.4998204
-       ],
-       [
-        -0.398851,
-        39.4998204
-       ],
-       [
-        -0.398851,
-        39.498924
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.3970544,
-        39.498924
-       ],
-       [
-        -0.396158,
-        39.498924
-       ],
-       [
-        -0.396158,
-        39.4998204
-       ],
-       [
-        -0.3970544,
-        39.4998204
-       ],
-       [
-        -0.3970544,
-        39.498924
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.398851,
-        39.4980257
-       ],
-       [
-        -0.3970564,
-        39.4980257
-       ],
-       [
-        -0.3970564,
-        39.498922
-       ],
-       [
-        -0.398851,
-        39.498922
-       ],
-       [
-        -0.398851,
-        39.4980257
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.3979527,
-        39.4971274
-       ],
-       [
-        -0.396158,
-        39.4971274
-       ],
-       [
-        -0.396158,
-        39.4980237
-       ],
-       [
-        -0.3979527,
-        39.4980237
-       ],
-       [
-        -0.3979527,
-        39.4971274
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.3979527,
-        39.4962291
-       ],
-       [
-        -0.3970564,
-        39.4962291
-       ],
-       [
-        -0.3970564,
-        39.4971254
-       ],
-       [
-        -0.3979527,
-        39.4971254
-       ],
-       [
-        -0.3979527,
-        39.4962291
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "park_benicalap",
-    "kind": "park_reference",
-    "name": "Parc de Benicalap",
-    "cells": 8,
-    "area_m2": 61652,
-    "biomass_mg_c": 4.75,
-    "density_mg_c_per_ha": 0.771,
-    "tree_share": 0.588,
-    "receipt": null,
-    "text": "Parc de Benicalap: 0.77 Mg of carbon per hectare above ground (2010 biomass map) on 6.2 ha of park cells; one of the parks that set the carbon density of the freed land."
+    "receipt": "9aed114ea5cbf034",
+    "text": "Jardi Botanic: 6.86 Mg of carbon per hectare above ground (2010 biomass map) on 10.8 ha of park cells; one of the parks that set the carbon density of the freed land."
    }
   },
   {
@@ -1035,12 +537,12 @@
     "kind": "park_reference",
     "name": "Parc de Marxalenes",
     "cells": 6,
-    "area_m2": 46247,
+    "area_m2": 46094,
     "biomass_mg_c": 4.09,
-    "density_mg_c_per_ha": 0.884,
+    "density_mg_c_per_ha": 0.887,
     "tree_share": 0.645,
-    "receipt": null,
-    "text": "Parc de Marxalenes: 0.88 Mg of carbon per hectare above ground (2010 biomass map) on 4.6 ha of park cells; one of the parks that set the carbon density of the freed land."
+    "receipt": "9aed114ea5cbf034",
+    "text": "Parc de Marxalenes: 0.89 Mg of carbon per hectare above ground (2010 biomass map) on 4.6 ha of park cells; one of the parks that set the carbon density of the freed land."
    }
   },
   {
@@ -1049,30 +551,6 @@
    "geometry": {
     "type": "MultiPolygon",
     "coordinates": [
-     [
-      [
-       [
-        -0.3799864,
-        39.4818561
-       ],
-       [
-        -0.37909,
-        39.4818561
-       ],
-       [
-        -0.37909,
-        39.4827524
-       ],
-       [
-        -0.3799864,
-        39.4827524
-       ],
-       [
-        -0.3799864,
-        39.4818561
-       ]
-      ]
-     ],
      [
       [
        [
@@ -1199,13 +677,13 @@
     "id": "park_turia_serrans",
     "kind": "park_reference",
     "name": "Jardi del Turia at Serrans",
-    "cells": 10,
-    "area_m2": 77084,
-    "biomass_mg_c": 7.13,
+    "cells": 9,
+    "area_m2": 69137,
+    "biomass_mg_c": 6.4,
     "density_mg_c_per_ha": 0.925,
-    "tree_share": 0.701,
-    "receipt": null,
-    "text": "Jardi del Turia at Serrans: 0.93 Mg of carbon per hectare above ground (2010 biomass map) on 7.7 ha of park cells; one of the parks that set the carbon density of the freed land."
+    "tree_share": 0.678,
+    "receipt": "9aed114ea5cbf034",
+    "text": "Jardi del Turia at Serrans: 0.93 Mg of carbon per hectare above ground (2010 biomass map) on 6.9 ha of park cells; one of the parks that set the carbon density of the freed land."
    }
   },
   {
@@ -1389,12 +867,12 @@
     "kind": "park_reference",
     "name": "Jardi del Turia at the Palau de la Musica",
     "cells": 16,
-    "area_m2": 123363,
+    "area_m2": 122968,
     "biomass_mg_c": 7.46,
-    "density_mg_c_per_ha": 0.605,
+    "density_mg_c_per_ha": 0.607,
     "tree_share": 0.674,
-    "receipt": null,
-    "text": "Jardi del Turia at the Palau de la Musica: 0.60 Mg of carbon per hectare above ground (2010 biomass map) on 12.3 ha of park cells; one of the parks that set the carbon density of the freed land."
+    "receipt": "9aed114ea5cbf034",
+    "text": "Jardi del Turia at the Palau de la Musica: 0.61 Mg of carbon per hectare above ground (2010 biomass map) on 12.3 ha of park cells; one of the parks that set the carbon density of the freed land."
    }
   },
   {
@@ -1554,11 +1032,11 @@
     "kind": "park_reference",
     "name": "Jardi del Turia at Gulliver",
     "cells": 14,
-    "area_m2": 107952,
+    "area_m2": 107611,
     "biomass_mg_c": 4.45,
-    "density_mg_c_per_ha": 0.412,
+    "density_mg_c_per_ha": 0.413,
     "tree_share": 0.444,
-    "receipt": null,
+    "receipt": "9aed114ea5cbf034",
     "text": "Jardi del Turia at Gulliver: 0.41 Mg of carbon per hectare above ground (2010 biomass map) on 10.8 ha of park cells; one of the parks that set the carbon density of the freed land."
    }
   },
@@ -1623,11 +1101,11 @@
     "kind": "park_reference",
     "name": "Parc de l'Oest",
     "cells": 3,
-    "area_m2": 23130,
+    "area_m2": 23044,
     "biomass_mg_c": 1.36,
-    "density_mg_c_per_ha": 0.587,
+    "density_mg_c_per_ha": 0.589,
     "tree_share": 0.82,
-    "receipt": null,
+    "receipt": "9aed114ea5cbf034",
     "text": "Parc de l'Oest: 0.59 Mg of carbon per hectare above ground (2010 biomass map) on 2.3 ha of park cells; one of the parks that set the carbon density of the freed land."
    }
   }

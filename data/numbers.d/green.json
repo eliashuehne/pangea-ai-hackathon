@@ -58,23 +58,23 @@
  },
  {
   "id": "green.park_density_mg_c_per_ha",
-  "value": 1.564,
+  "value": 1.851,
   "unit": "Mg C per ha",
-  "text": "Valencia's established parks hold 1.56 tonnes of carbon per hectare in the same layer; the freed land is planted to at least that.",
+  "text": "Valencia's established parks hold 1.85 tonnes of carbon per hectare in the same layer; the freed land is planted to at least that.",
   "source": {
    "script": "scripts/green_balance.py",
    "inputs": [
-    "28b471bd4bc88dc6"
+    "9aed114ea5cbf034"
    ],
-   "step": "sum of the biomass band over the park cells / their area"
+   "step": "sum of biomass over the park polygons / their area"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "green.biomass_plan_mg_c",
-  "value": 32118,
+  "value": 33000,
   "unit": "Mg C",
-  "text": "After the plan the city holds 32,118 tonnes of above-ground carbon, 2,890 tonnes more than today (+9.9 %).",
+  "text": "After the plan the city holds 33,000 tonnes of above-ground carbon, 3,772 tonnes more than today (+12.9 %).",
   "source": {
    "script": "scripts/green_balance.py",
    "inputs": [
