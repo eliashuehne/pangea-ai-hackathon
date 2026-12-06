@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 from time import sleep
 
@@ -12,10 +13,25 @@ from .sources import Project
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PROJECT_FIXTURE = BACKEND_DIR.parent / "contracts/examples/project.json"
+# find_place arguments of the seeded project (call 6d3ee25abd3381f0 in data/calllog.jsonl).
+SEED_QUERY = {"name": "València", "country": "Spain", "admin_level": 8}
 TRY_MIGRATION_LOCK = text("SELECT pg_try_advisory_lock(1864920721)")
 
 
+def seed(engine, project_id: str) -> None:
+    from .workflow.seed import seed_from_call_log
+
+    try:
+        revision = seed_from_call_log(engine, project_id)
+    except Exception:  # noqa: BLE001 - a failed seed must not block the API from starting
+        logging.exception("seeding %s from the call log failed", project_id)
+        return
+    if revision is not None:
+        logging.info("seeded %s from the call log: revision %s", project_id, revision)
+
+
 def main() -> None:
+    logging.basicConfig(level=logging.INFO)
     project = Project.model_validate_json(PROJECT_FIXTURE.read_text(encoding="utf-8"))
     config = Config(BACKEND_DIR / "alembic.ini")
     engine = create_database_engine(require_database_url(), poolclass=NullPool)
@@ -31,10 +47,13 @@ def main() -> None:
             command.upgrade(config, "heads")
             connection.execute(
                 insert(projects)
-                .values(**project.model_dump())
+                .values(id=project.id, name=project.name, boundary_ref=project.boundary_ref,
+                        status="new", query=SEED_QUERY)
                 .on_conflict_do_nothing(index_elements=[projects.c.id])
             )
             connection.commit()
+            # Still holding the migration lock, so a second init_db waits and then skips.
+            seed(engine, project.id)
     finally:
         engine.dispose()
 

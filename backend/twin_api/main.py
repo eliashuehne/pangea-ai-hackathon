@@ -5,7 +5,17 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from .sources import DataSource, LayerInfo, NumberEntry, Project, SourceUnavailable, create_data_source
+from .assets_api import router as assets_router
+from .projects_api import router as projects_router
+from .sources import (
+    DataSource,
+    LayerInfo,
+    NumberEntry,
+    PostGISSource,
+    Project,
+    SourceUnavailable,
+    create_data_source,
+)
 
 
 class ProjectList(BaseModel):
@@ -26,13 +36,24 @@ class LayerList(BaseModel):
 async def lifespan(app: FastAPI):
     source = create_data_source()
     app.state.source = source
+    app.state.queue = None
     try:
-        yield
+        if isinstance(source, PostGISSource):
+            # The job queue lives in the same database; the API only defers tasks.
+            from .jobs import make_app
+
+            async with make_app().open_async() as queue:
+                app.state.queue = queue
+                yield
+        else:
+            yield
     finally:
         source.close()
 
 
 app = FastAPI(title="Pangea Digital Twin", lifespan=lifespan)
+app.include_router(projects_router)
+app.include_router(assets_router)
 
 
 @app.exception_handler(SourceUnavailable)
