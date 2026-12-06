@@ -14,6 +14,7 @@ from sqlalchemy import func, insert, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.engine import Connection, Engine
 
+from ..city.grid_parts import compatible_grid_parts, fill_missing_grids
 from ..db import (
     project_jobs,
     projects,
@@ -181,6 +182,32 @@ def insert_feature_layer(connection: Connection, project_id: str, revision: int,
     return len(rows)
 
 
+def _carry_city_grids(connection: Connection, project_id: str, previous: int, current: int) -> None:
+    """When both revisions supplied grid documents, retain compatible missing grids."""
+    parts = revision_city_parts.c
+    rows = {
+        (revision, part): body
+        for revision, part, body in connection.execute(
+            select(parts.revision, parts.part, parts.body).where(
+                parts.project_id == project_id,
+                parts.revision.in_((previous, current)),
+                parts.part.in_(("meta", "grids")),
+            )
+        )
+    }
+    if len(rows) != 4:
+        return
+    meta, grids = (json.loads(rows[current, part]) for part in ("meta", "grids"))
+    old_meta, old_grids = (json.loads(rows[previous, part]) for part in ("meta", "grids"))
+    if not compatible_grid_parts(meta, grids, old_meta, old_grids):
+        return
+    documents = {"meta": meta, "grids": grids}
+    for part in fill_missing_grids(meta, grids, old_grids):
+        connection.execute(update(revision_city_parts).where(
+            parts.project_id == project_id, parts.revision == current, parts.part == part,
+        ).values(body=json.dumps(documents[part], separators=(",", ":")).encode()))
+
+
 def carry_forward(connection: Connection, project_id: str, from_revision: int,
                   to_revision: int) -> dict[str, int]:
     """Copy into ``to_revision`` every row of ``from_revision`` the new revision lacks.
@@ -188,7 +215,8 @@ def carry_forward(connection: Connection, project_id: str, from_revision: int,
     Layers, numbers, assets and city parts carry over keyed by their identity; rows the
     new revision wrote itself always win. Asset rows share the stored file (the storage
     key is the file's SHA-256), so nothing is copied on disk. revision_comparisons do not
-    carry: a comparison belongs to the inputs of its own import. Returns row counts.
+    carry: a comparison belongs to the inputs of its own import. Compatible grids
+    also carry forward by key when both revisions supply grid documents. Returns row counts.
     """
     params = {"p": project_id, "old": from_revision, "new": to_revision}
     counts: dict[str, int] = {}
@@ -224,6 +252,7 @@ def carry_forward(connection: Connection, project_id: str, from_revision: int,
         "(SELECT 1 FROM revision_assets t WHERE t.project_id = :p AND t.revision = :new "
         "AND t.key = revision_assets.key)"
     ), params).rowcount
+    _carry_city_grids(connection, project_id, from_revision, to_revision)
     counts["city_parts"] = connection.execute(text(
         "INSERT INTO revision_city_parts (project_id, revision, part, body) "
         "SELECT project_id, :new, part, body FROM revision_city_parts "
