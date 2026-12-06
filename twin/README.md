@@ -45,7 +45,7 @@ demoreel records frame by frame: it slows the page clock (`performance.now`, `Da
 |---|---|---|
 | Buildings | `data/raw/1c93ea29099c3ea4_export-features-buildings.geojson` | `1c93ea29099c3ea4` |
 | Roads | `data/raw/b0896891eb575025_export-features-roads.geojson` | `b0896891eb575025` |
-| City boundary | preview geometry in the `find_place` answer in `data/calllog.jsonl` | `6d3ee25abd3381f0` |
+| City boundary | `data/boundary.geojson`, the preview outline from the `find_place` answer (the toolkit gives no finer outline) | `6d3ee25abd3381f0` |
 | People, built surface, all zones, river depth 1-in-500 (100 m) | `data/raw/6b9539797ece4388_…tif` | `6b9539797ece4388` |
 | Coast zone, river depth 1-in-500, elevation (50 m) | `data/raw/b208de52e1b9ee72_…tif` | `b208de52e1b9ee72` |
 | River depth 1-in-100 and 1-in-10 (100 m) | `data/raw/9c59901d217b616d_…tif` | `9c59901d217b616d` |
@@ -57,7 +57,7 @@ demoreel records frame by frame: it slows the page clock (`performance.now`, `Da
 ## Rules for numbers
 
 1. No number is typed into code, captions or scenes. A number on screen comes from `data/numbers.json` by its id, or from a data file read at run time.
-2. Every number is shown with its receipt. A number without one shows "receipt missing" or "no receipt yet" on screen.
+2. Every number is shown with its receipt. A registry entry counts as verified only when `scripts/numbers.py` has checked it against the call log and set its `call_id`. Until then the twin shows "not verified yet" or "no receipt" in its place.
 3. Display assumptions are constants at the top of a module and are named in the legend: storey height, default building height, vertical exaggeration of water.
 4. The toolkit gives no water depth for the coastal flood and models no defences. The twin shows the coastal zone as an area and says so.
 5. Scenario names from the brief ("1 in 500 years", "sea level of 2100") are labels.
@@ -121,7 +121,7 @@ What `ctx` offers:
 | `ctx.json(path)`, `ctx.text(path)`, `ctx.optionalJson(path, fallback)` | cached loading; paths are relative to the repo root |
 | `ctx.grid(path)` | a GeoTIFF as a grid: `band(name)`, `index(lon, lat)`, `center(i)`, `rect(i)`, `cells(name)`, `width`, `height`, `names`, `metres` (see `src/core/io.js`) |
 | `ctx.calllog.get(call_id)` | the logged toolkit call |
-| `ctx.numbers.get(id)` | `{id, value, unit, text, source, data_version}` from `data/numbers.json`, or null |
+| `ctx.numbers.get(id)` | `{id, value, unit, text, source, data_version, verified, call_id}` from `data/numbers.json`, or null. Ids follow `<city>.<area>.<subject>.<measure>`, for example `valencia.today.flood_river.residents_in_zone`. |
 | `ctx.set(patch, {instant})`, `ctx.toggle(id)`, `ctx.allWorstCases(on)` | change the state |
 | `ctx.view.get()`, `ctx.view.set(view)`, `ctx.view.flyTo(view, {duration_s, linear})` | camera |
 | `ctx.keys.on(key, fn, description)` | register a key |
