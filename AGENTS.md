@@ -7,6 +7,13 @@ These rules apply to every coding agent that works in this repo for Elias, Johan
 - Run `python3 scripts/workboard.py`. It lists open PRs with person, branch, folders and last activity, pushed branches without a PR, folders touched by two PRs, and the next sync. Claude Code gets the workboard at session start and the changes at most every 20 minutes through the hooks in `.claude/settings.json`. Codex and other agents run it themselves at session start, before creating files and at least every 30 minutes.
 - If the workboard shows that someone already works on your task or folder, do not build a second version. Tell your person and wait for their decision.
 
+## Claim work before editing
+
+1. **Scan.** Check the [shared GitHub board](https://github.com/users/eliashuehne/projects/1/views/2), open issues, and open PRs for overlapping work. Use the existing workboard report to check branches and files. If Projects access is unavailable, check issues and PRs directly and record the claim on the issue.
+2. **Claim.** Use one issue per task. Assign it to your GitHub account and move the card to **In Progress** when the board is available. Post your agent or session ID, branch name, and expected files in the issue so sessions sharing a GitHub account can tell their claims apart.
+3. **Recheck.** Confirm your claim before editing. If claims overlap, the first active posted claim keeps the task. Pick a different issue or agree on a file split with the other session before editing shared files.
+4. **Hand off.** Link the PR with `Closes #123` using the actual issue number. Move the card to **PR Open** when the PR is ready and **Done** after merge. If you stop early, post a handoff and release the claim.
+
 ## One task: one worktree, one branch, one draft PR
 
 - Every writing session works in its own worktree on a branch of the same name: `git worktree add .claude/worktrees/<name> -b <name> origin/main`. Never write in the main checkout or in another session's worktree. `.claude/worktrees/` must be git-ignored: if `git check-ignore -q .claude/worktrees/x` fails, add the line `.claude/worktrees/` to `.git/info/exclude`.
@@ -56,6 +63,11 @@ Elias decided the architecture on 2026-12-05. A PR that does not fit it is rewri
 - `scripts/calllog.py` logs every PangeAI toolkit call in `data/calllog.jsonl`. Claude Code does this through the hook in `.claude/settings.json`; without the hook, run `python3 -I scripts/calllog.py sync <session transcript .jsonl>` before you commit. The log merges by union (`.gitattributes`). Do not edit or reorder its lines.
 - Every number in the twin, the README or the film needs a `call_id` from the call log. Read numbers from `data/numbers.json`. Write the numbers of your area to `data/numbers.d/<area>.json`; `data/numbers.json` is built from these fragments and is not edited by hand.
 - Writing style: no em dash (U+2014); no slogans, punchlines or three-part lists for rhythm. Each sentence states what is the case: who, what, how much, from which source.
+
+## Film (demoreel)
+
+- Never commit audio files from demoreel. Its library tracks may be used only inside videos made with the plugin and may not be shared as audio files (plugin README). `pangeai-video/music/` is git-ignored at any depth.
+- Start demoreel recordings with `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`. Without it, demoreel records in a headless browser that renders WebGL in software: about 158 seconds per film second in the team's test on 5 December, against about 10 seconds with Chrome and the graphics card.
 
 ## superpowers
 

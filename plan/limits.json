@@ -1,0 +1,27 @@
+{
+ "plan_version": "v0e",
+ "written_by": "uv run python -m twin_api.plan.check (from backend/) --write-limits",
+ "inputs": [
+  "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+  "plan/districts.geojson",
+  "plan/moves.json",
+  "plan/plan_meta.json",
+  "backend/twin_api/plan/build.py"
+ ],
+ "liquefaction_no_value": {
+  "definition": "Cells of the 100 m grid inside the city boundary where the band liquefaction:in_zone of export_grid 6b9539797ece4388 has no value. residents_today is the population band summed over these cells. residents_after_plan is what backend/twin_api/plan/build.py places on these cells, residents who stay plus residents who move in, summed per cell before the rounding to whole residents per district. housing_cells_after_plan counts those of these cells that lie in a housing district.",
+  "cells": 1362,
+  "housing_cells_after_plan": 125,
+  "residents_today": 21453,
+  "residents_after_plan": 28726,
+  "residents_after_plan_staying": 3986,
+  "residents_after_plan_moved_in": 24740,
+  "highest_quake_pga_g_on_housing_cells": 0.077
+ },
+ "long_moves": {
+  "definition": "residents_moving_10km_or_more adds the residents of the flows in plan/moves.json whose source block and target block have centres 10,000 m or more apart. A block is 10 x 10 cells of the 100 m grid; metres per cell as in backend/twin_api/plan/build.py. It counts by where residents move to. residents_with_nearest_receiving_cell_10km_or_more is a different count: residents of source cells whose nearest receiving cell is 10,000 m or more away, the bands 10000-15000 and 15000+ of long_moves in plan/plan_meta.json. It counts by where the nearest eligible cell lies, not by where residents move to.",
+  "residents_moving_10km_or_more": 8140,
+  "flows_10km_or_more": 48,
+  "residents_with_nearest_receiving_cell_10km_or_more": 8065
+ }
+}
