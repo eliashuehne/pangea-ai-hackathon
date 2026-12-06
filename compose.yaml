@@ -50,6 +50,21 @@ services:
   worker:
     <<: *backend
     command: ["python", "-m", "twin_api.worker"]
+    environment:
+      DATABASE_URL: postgresql://twin:twin@db:5432/twin
+      TWIN_DATA_SOURCE: ${TWIN_DATA_SOURCE:-postgis}
+      TWIN_FIXTURE_ROOT: /app/repo
+      # live with a token from `python -m twin_api.pangeai login`, otherwise replay
+      # from the repo's data/calllog.jsonl (see docs/project-workflow.md).
+      PANGEAI_TOOLKIT: ${PANGEAI_TOOLKIT:-auto}
+      PANGEAI_TOKEN_FILE: /app/auth/pangeai.json
+      # The worker's receipts and downloads: <root>/data/calllog.jsonl and data/raw/.
+      CALLLOG_ROOT: /app/assets/pangeai
+      CALLLOG_SCRIPT: /app/repo/scripts/calllog.py
+    volumes:
+      - assets:/app/assets
+      - pangeai-auth:/app/auth
+      - ./:/app/repo:ro
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -67,3 +82,5 @@ services:
 volumes:
   postgres:
   assets:
+  # Only the worker mounts the PangeAI token.
+  pangeai-auth:

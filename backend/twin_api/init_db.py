@@ -12,6 +12,8 @@ from .sources import Project
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PROJECT_FIXTURE = BACKEND_DIR.parent / "contracts/examples/project.json"
+# find_place arguments of the seeded project (call 6d3ee25abd3381f0 in data/calllog.jsonl).
+SEED_QUERY = {"name": "València", "country": "Spain", "admin_level": 8}
 TRY_MIGRATION_LOCK = text("SELECT pg_try_advisory_lock(1864920721)")
 
 
@@ -31,7 +33,8 @@ def main() -> None:
             command.upgrade(config, "heads")
             connection.execute(
                 insert(projects)
-                .values(**project.model_dump())
+                .values(id=project.id, name=project.name, boundary_ref=project.boundary_ref,
+                        status="new", query=SEED_QUERY)
                 .on_conflict_do_nothing(index_elements=[projects.c.id])
             )
             connection.commit()

@@ -1,0 +1,158 @@
+"""Database writes of the project workflow: projects, jobs, receipts and revisions."""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+import uuid
+from pathlib import Path
+from typing import Any
+
+from sqlalchemy import func, insert, select, text, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.engine import Connection, Engine
+
+from ..db import project_jobs, projects, receipts, revision_layers, revision_numbers, revisions
+from ..pangeai.toolkit import ToolResult
+
+FEATURE_BATCH = 2000
+
+
+def slugify(name: str) -> str:
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")[:40] or "project"
+
+
+def new_project_id(connection: Connection, name: str) -> str:
+    base = slugify(name)
+    taken = set(connection.scalars(
+        select(projects.c.id).where(projects.c.id.op("~")(f"^{re.escape(base)}(-[0-9]+)?$"))
+    ))
+    if base not in taken:
+        return base
+    n = 2
+    while f"{base}-{n}" in taken:
+        n += 1
+    return f"{base}-{n}"
+
+
+def create_job(connection: Connection, project_id: str, kind: str) -> str:
+    job_id = uuid.uuid4().hex
+    connection.execute(insert(project_jobs).values(id=job_id, project_id=project_id, kind=kind, state="queued"))
+    return job_id
+
+
+def update_job(engine: Engine, job_id: str, **values: Any) -> None:
+    with engine.begin() as connection:
+        connection.execute(update(project_jobs).where(project_jobs.c.id == job_id)
+                           .values(updated_at=func.now(), **values))
+
+
+def update_project(engine: Engine, project_id: str, **values: Any) -> None:
+    with engine.begin() as connection:
+        connection.execute(update(projects).where(projects.c.id == project_id)
+                           .values(updated_at=func.now(), **values))
+
+
+def set_boundary(engine: Engine, project_id: str, geometry: dict[str, Any]) -> None:
+    with engine.begin() as connection:
+        connection.execute(
+            text("UPDATE projects SET boundary = ST_SetSRID(ST_GeomFromGeoJSON(:g), 4326) WHERE id = :id"),
+            {"g": json.dumps(geometry), "id": project_id},
+        )
+
+
+def get_project(engine: Engine, project_id: str) -> dict[str, Any] | None:
+    with engine.connect() as connection:
+        row = connection.execute(select(projects).where(projects.c.id == project_id)).mappings().first()
+        return dict(row) if row else None
+
+
+def save_receipt(engine: Engine, project_id: str, job_id: str, result: ToolResult) -> None:
+    if not result.finished:
+        return
+    with engine.begin() as connection:
+        connection.execute(
+            pg_insert(receipts)
+            .values(call_id=result.call_id, project_id=project_id, job_id=job_id, tool=result.tool,
+                    args=result.args, data_version=result.data_version, summary=result.summary,
+                    files=result.file_records, ts_utc=result.ts_utc)
+            .on_conflict_do_nothing(index_elements=[receipts.c.project_id, receipts.c.call_id])
+        )
+
+
+def _feature_rows(path: Path) -> list[dict[str, Any]]:
+    collection = json.loads(path.read_text(encoding="utf-8"))
+    rows = []
+    for feature in collection.get("features", []):
+        geometry = feature.get("geometry")
+        if not geometry:
+            continue
+        rows.append({"g": json.dumps(geometry), "p": json.dumps(feature.get("properties") or {})})
+    return rows
+
+
+def publish_revision(
+    engine: Engine,
+    project_id: str,
+    job_id: str,
+    *,
+    data_version: str | None,
+    receipt_ids: list[str],
+    feature_layers: list[tuple[str, str, list[str], Path]],
+    numbers: list[dict[str, Any]],
+) -> int:
+    """Write a new revision with all its rows, then point the project at it.
+
+    One transaction: a failure leaves the previous revision published and no partial rows.
+    feature_layers holds (key, title, receipt_ids, GeoJSON file) per layer.
+    """
+    with engine.begin() as connection:
+        number = connection.scalar(
+            select(func.coalesce(func.max(revisions.c.revision), 0) + 1)
+            .where(revisions.c.project_id == project_id)
+        )
+        connection.execute(insert(revisions).values(
+            project_id=project_id, revision=number, job_id=job_id,
+            data_version=data_version, receipt_ids=sorted(set(receipt_ids)),
+        ))
+        boundary = connection.execute(
+            select(projects.c.boundary_ref, projects.c.place).where(projects.c.id == project_id)
+        ).first()
+        find_place_ids = [r for r in [(boundary.place or {}).get("call_id")] if r] if boundary else []
+        connection.execute(insert(revision_layers).values(
+            project_id=project_id, revision=number, key="boundary",
+            title="City boundary (find_place preview)", receipt_ids=find_place_ids, feature_count=1,
+        ))
+        connection.execute(text(
+            "INSERT INTO features (project_id, revision, layer, seq, geom, properties) "
+            "SELECT id, :rev, 'boundary', 0, boundary, jsonb_build_object('name', name, 'boundary_ref', boundary_ref) "
+            "FROM projects WHERE id = :id AND boundary IS NOT NULL"
+        ), {"rev": number, "id": project_id})
+
+        for key, title, layer_receipts, path in feature_layers:
+            rows = _feature_rows(path)
+            connection.execute(insert(revision_layers).values(
+                project_id=project_id, revision=number, key=key, title=title,
+                receipt_ids=layer_receipts, feature_count=len(rows),
+            ))
+            statement = text(
+                "INSERT INTO features (project_id, revision, layer, seq, geom, properties) VALUES "
+                "(:project, :rev, :layer, :seq, ST_SetSRID(ST_GeomFromGeoJSON(:g), 4326), CAST(:p AS jsonb))"
+            )
+            for start in range(0, len(rows), FEATURE_BATCH):
+                batch = [
+                    {"project": project_id, "rev": number, "layer": key, "seq": start + i, **row}
+                    for i, row in enumerate(rows[start:start + FEATURE_BATCH])
+                ]
+                connection.execute(statement, batch)
+
+        if numbers:
+            connection.execute(insert(revision_numbers), [
+                {"project_id": project_id, "revision": number, "id": n["id"], "entry": n} for n in numbers
+            ])
+        connection.execute(update(projects).where(projects.c.id == project_id).values(
+            current_revision=number, status="ready", message=None, updated_at=func.now(),
+        ))
+    return number

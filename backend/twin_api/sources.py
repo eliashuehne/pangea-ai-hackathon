@@ -19,11 +19,18 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from pydantic import BaseModel
-from sqlalchemy import select, text
+from sqlalchemy import and_, select, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
-from .db import create_database_engine, database_url, projects
+from .db import (
+    create_database_engine,
+    database_url,
+    projects,
+    revision_city_parts,
+    revision_layers,
+    revision_numbers,
+)
 
 from .paths import REPO_ROOT
 
@@ -31,7 +38,12 @@ from .paths import REPO_ROOT
 class Project(BaseModel):
     id: str
     name: str
-    boundary_ref: str
+    # Saved PangeAI boundary; null until the worker's find_place call has run.
+    boundary_ref: str | None
+    # new, locating, not_found, located, importing, ready or failed (twin_api.workflow.run).
+    status: str = "ready"
+    # The published revision the viewer reads; null before the first import.
+    revision: int | None = None
 
 
 class LayerInfo(BaseModel):
@@ -165,27 +177,93 @@ class PostGISSource:
         except SQLAlchemyError:
             return False
 
+    def _project_row(self, connection, project_id: str):
+        return connection.execute(
+            select(projects.c.id, projects.c.current_revision).where(projects.c.id == project_id)
+        ).first()
+
     def list_projects(self) -> list[Project]:
         try:
             with self.engine.connect() as connection:
-                rows = connection.execute(select(projects).order_by(projects.c.id)).mappings()
+                rows = connection.execute(
+                    select(projects.c.id, projects.c.name, projects.c.boundary_ref, projects.c.status,
+                           projects.c.current_revision.label("revision"))
+                    .order_by(projects.c.created_at, projects.c.id)
+                ).mappings()
                 return [Project.model_validate(row) for row in rows]
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
 
     def list_layers(self, project_id: str) -> list[LayerInfo] | None:
-        if not any(p.id == project_id for p in self.list_projects()):
-            return None
-        return []
+        try:
+            with self.engine.connect() as connection:
+                project = self._project_row(connection, project_id)
+                if project is None:
+                    return None
+                rows = connection.execute(
+                    select(revision_layers.c.key, revision_layers.c.title, revision_layers.c.receipt_ids)
+                    .where(revision_layers.c.project_id == project_id,
+                           revision_layers.c.revision == project.current_revision)
+                    .order_by(revision_layers.c.key)
+                ).mappings()
+                return [LayerInfo(key=r["key"], title=r["title"], receipt_ids=list(r["receipt_ids"]),
+                                  available=True) for r in rows]
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
 
     def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
-        return None
+        try:
+            with self.engine.connect() as connection:
+                project = self._project_row(connection, project_id)
+                if project is None or project.current_revision is None:
+                    return None
+                exists = connection.scalar(select(revision_layers.c.key).where(
+                    revision_layers.c.project_id == project_id,
+                    revision_layers.c.revision == project.current_revision,
+                    revision_layers.c.key == key,
+                ))
+                if exists is None:
+                    return None
+                body = connection.scalar(text(
+                    "SELECT json_build_object('type', 'FeatureCollection', 'features', "
+                    "coalesce(json_agg(json_build_object('type', 'Feature', "
+                    "'geometry', ST_AsGeoJSON(geom, 7)::json, 'properties', properties) ORDER BY seq), '[]'::json)) "
+                    "FROM features WHERE project_id = :p AND revision = :r AND layer = :k"
+                ), {"p": project_id, "r": project.current_revision, "k": key})
+                return body
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
-        # The register table arrives with the import jobs; until then the list is empty.
-        if not any(p.id == project_id for p in self.list_projects()):
-            return None
-        return []
+        try:
+            with self.engine.connect() as connection:
+                project = self._project_row(connection, project_id)
+                if project is None:
+                    return None
+                rows = connection.scalars(
+                    select(revision_numbers.c.entry)
+                    .where(revision_numbers.c.project_id == project_id,
+                           revision_numbers.c.revision == project.current_revision)
+                    .order_by(revision_numbers.c.id)
+                )
+                return [NumberEntry.model_validate(entry) for entry in rows]
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+
+    def get_city(self, project_id: str, part: str) -> bytes | None:
+        try:
+            with self.engine.connect() as connection:
+                return connection.scalar(
+                    select(revision_city_parts.c.body)
+                    .select_from(revision_city_parts.join(projects, and_(
+                        projects.c.id == revision_city_parts.c.project_id,
+                        projects.c.current_revision == revision_city_parts.c.revision,
+                    )))
+                    .where(revision_city_parts.c.project_id == project_id,
+                           revision_city_parts.c.part == part)
+                )
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
 
     def close(self) -> None:
         self.engine.dispose()

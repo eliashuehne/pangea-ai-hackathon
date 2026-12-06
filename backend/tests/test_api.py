@@ -54,6 +54,8 @@ def test_migrations_and_projects(monkeypatch, request):
                 "id": "valencia",
                 "name": "Valencia",
                 "boundary_ref": "e39384d8b7900f24",
+                "status": "new",
+                "revision": None,
             }
         ]
     }
