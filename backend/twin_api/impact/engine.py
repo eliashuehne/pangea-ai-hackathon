@@ -35,8 +35,10 @@ def model_doc(state: CityState) -> dict:
             "better": sp["better"], "phase": sp["phase"], "lock": sp["lock"],
             "receipt_ids": sp["receipt_ids"], "assumption_keys": sp["assumption_keys"],
             "available": r["available"], "unavailable_reason": r["reason"],
-            "calibration": r["calibration"], "scale": scale(state, r) if r["available"] else None,
+            "calibration": r["calibration"],
+            "scale": scale(state, r) if r["available"] and sp.get("scored", True) else None,
             "definition": sp.get("definition"),
+            "scored": sp.get("scored", True),
         })
     return {
         "project_id": state.project_id,

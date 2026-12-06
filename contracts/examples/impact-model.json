@@ -160,8 +160,9 @@
       ],
       "assumption_keys": [],
       "available": true,
-      "scale": 8600.25,
-      "definition": "Today: residents in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.residents_in_zone). Plan and scenario: all residents of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules."
+      "scale": null,
+      "definition": "Today: residents in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.residents_in_zone). Plan and scenario: all residents of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
     },
     {
       "key": "zone_built_m2.flood_river",
@@ -182,7 +183,8 @@
       "assumption_keys": [],
       "available": true,
       "scale": null,
-      "definition": "Today: built area (GHSL 2025 footprint) in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.built_m2_in_zone). Plan and scenario: all built area (GHSL 2025 footprint) of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules."
+      "definition": "Today: built area (GHSL 2025 footprint) in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.built_m2_in_zone). Plan and scenario: all built area (GHSL 2025 footprint) of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
     },
     {
       "key": "residents.total",
@@ -201,7 +203,8 @@
       ],
       "assumption_keys": [],
       "available": true,
-      "scale": 8600.25
+      "scale": null,
+      "scored": false
     },
     {
       "key": "relocation.residents",
@@ -216,7 +219,8 @@
       ],
       "assumption_keys": [],
       "available": true,
-      "scale": 8600.25
+      "scale": 8600.25,
+      "scored": true
     },
     {
       "key": "green.area_ha",
@@ -240,7 +244,8 @@
         "model_value": 7839.5,
         "note": "today from read_sites on the city boundary, the change from the 100 m land cover grid with edge cells weighted to the official city area, as plan.green_balance does"
       },
-      "scale": 78.599
+      "scale": 78.599,
+      "scored": true
     },
     {
       "key": "green_access.share",
@@ -262,7 +267,8 @@
         "model_value": 0.6195,
         "note": "100 m cells with public green share of at least 0.5 against the module's 20 m cells; green outside the city is not in the 100 m grid; straight line between cell centres"
       },
-      "scale": 0.01
+      "scale": 0.01,
+      "scored": true
     },
     {
       "key": "heat.residents_in_heat_cells",
@@ -284,7 +290,8 @@
         "model_value": 318784,
         "note": "rule of systems/shade_config.json on the plan's residents per cell (plan/cells.csv); the module spreads each district's residents over its cells; today is the model's value"
       },
-      "scale": 8600.25
+      "scale": 8600.25,
+      "scored": true
     },
     {
       "key": "energy.cooling_peak_mw",
@@ -307,7 +314,8 @@
         "model_value": 1414.8,
         "note": "H x (46.8 C - 18 C) / EER with kept and new floor area (systems/config.json); today is the same rule on today's floor area"
       },
-      "scale": 14.148
+      "scale": 14.148,
+      "scored": true
     },
     {
       "key": "transit.share_400m",
@@ -329,7 +337,8 @@
         "model_value": 0.6241,
         "note": "four 50 m samples per cell against the metro and tram lines, as the module does for today; the module spreads each district's residents evenly over the district for the plan"
       },
-      "scale": 0.01
+      "scale": 0.01,
+      "scored": true
     },
     {
       "key": "shelter.share_500m",
@@ -350,7 +359,8 @@
         "model_value": 1.0,
         "note": "straight line from the cell centre to the nearest site on cells outside every counted zone, an upper bound of the module's walk on safe streets"
       },
-      "scale": 0.01
+      "scale": 0.01,
+      "scored": true
     },
     {
       "key": "services.school_share",
@@ -368,7 +378,8 @@
       ],
       "available": false,
       "unavailable_reason": "data/impact/services.geojson is not built yet",
-      "scale": null
+      "scale": null,
+      "scored": true
     },
     {
       "key": "build.new_floor_m2",
@@ -390,7 +401,8 @@
         "model_value": 17779369,
         "note": "every resident who moves gets today's floor area of all uses per resident (systems.energy)"
       },
-      "scale": 177800.0
+      "scale": 866300.0,
+      "scored": true
     }
   ],
   "locks": [

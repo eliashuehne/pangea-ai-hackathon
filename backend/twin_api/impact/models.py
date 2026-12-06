@@ -66,6 +66,7 @@ class KpiInfo(BaseModel):
     unavailable_reason: str | None = None
     calibration: Calibration | None = None
     scale: float | None = None
+    scored: bool = True  # False: shown, but not part of the score
     definition: str | None = None  # how today, plan and scenario are counted, where the rules differ
 
 

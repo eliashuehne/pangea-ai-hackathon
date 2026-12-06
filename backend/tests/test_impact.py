@@ -131,6 +131,33 @@ def test_unchanged_plan_reproduces_the_repo(state):
     assert out["changed_cells"]["features"] == []
 
 
+def _shift(c, d):
+    if isinstance(c[0], (int, float)):
+        return [c[0] + d, c[1] + d]
+    return [_shift(x, d) for x in c]
+
+
+def test_score_of_the_fp_s1_move(state):
+    """Move of flood_park:FP-S1 by +0.012 degrees in longitude and latitude (score rules of
+    docs/impact-model.md, section 5: floor area scaled by the city's floor area after the
+    plan, relocation.mean_m and the fixed-value locks not scored)."""
+    g = state.objects["flood_park:FP-S1"]["geometry"]
+    to = {"type": g["type"], "coordinates": _shift(g["coordinates"], 0.012)}
+    out = evaluate(state, {"actions": [{"id": "a", "kind": "move", "object_type": "park",
+                                        "object_id": "flood_park:FP-S1", "to": to}]})
+    expected = {"population": -16.16, "construction": -13.90, "green": 1.22, "heat": 1.00,
+                "energy": 3.01, "mobility": -4.83, "emergency": 0.0}
+    for grp, v in expected.items():
+        assert out["score"]["by_group"][grp] == pytest.approx(v, abs=0.1), grp
+    assert out["score"]["total"] == pytest.approx(-29.7, abs=0.1)
+    doc = {k["key"]: k for k in model_doc(state)["kpis"]}
+    for key in ("relocation.mean_m", "residents.total", "density.cells_over_cap"):
+        assert doc[key]["scored"] is False and doc[key]["scale"] is None
+    for key in ("relocation.residents", "green.area_ha", "green.biomass_t", "build.new_floor_m2"):
+        assert doc[key]["scored"] is True
+    assert doc["build.new_floor_m2"]["scale"] == pytest.approx(866300)
+
+
 def test_zone_today_equals_the_register(state):
     """Today in each counted zone is check_city's count (call 9924905561477caa) from the register;
     plan and scenario use the stricter cell rule, which the definition states."""

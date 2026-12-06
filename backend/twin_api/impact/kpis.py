@@ -48,16 +48,35 @@ def _spec(key, group, label, unit, better, phase, receipts, decimals, lock=None,
             "definition": definition}
 
 
+# Parameters that are shown but not scored: the mean move distance (relocation.residents
+# already scores the move) and the locks with a fixed value.
+UNSCORED = {"relocation.mean_m", "residents.total", "density.cells_over_cap"}
+
+
+@lru_cache(maxsize=1)
+def register() -> dict:
+    """The numbers register (data/numbers.json) by id."""
+    reg = json.loads((REPO_ROOT / "data/numbers.json").read_text(encoding="utf-8"))
+    entries = reg.get("numbers", reg)
+    if isinstance(entries, dict):
+        entries = list(entries.values())
+    return {e["id"]: e for e in entries if isinstance(e, dict) and "id" in e}
+
+
+def register_value(rid: str) -> tuple[float, str]:
+    """Value and call id of a register entry."""
+    e = register().get(rid)
+    if e is None:
+        raise RuntimeError(f"register entry {rid} is missing")
+    return float(e["value"]), e["call_id"]
+
+
 @lru_cache(maxsize=8)
 def register_today(project_id: str) -> dict:
     """Residents and built area per counted zone today, as check_city counts them (zone share of
     each cell), from the numbers register: ids ``<project>.today.<hazard>.residents_in_zone`` and
     ``.built_m2_in_zone``. Returns {(hazard, "residents" | "built_m2"): (value, register id)}."""
-    reg = json.loads((REPO_ROOT / "data/numbers.json").read_text(encoding="utf-8"))
-    entries = reg.get("numbers", reg)
-    if isinstance(entries, dict):
-        entries = list(entries.values())
-    by_id = {e["id"]: e for e in entries if isinstance(e, dict) and "id" in e}
+    by_id = register()
     out = {}
     for h in HAZARDS:
         for kind, suffix in (("residents", "residents_in_zone"), ("built_m2", "built_m2_in_zone")):
@@ -140,6 +159,9 @@ def specs(state: CityState) -> list[dict]:
               note="every resident who moves gets today's floor area of all uses per resident (systems.energy)"),
     ]
     out += phase2_specs(state)
+    for sp in out:
+        sp["scored"] = (sp["group"] in WEIGHTED and sp["key"] not in UNSCORED
+                        and sp["better"] in ("higher", "lower"))
     return out
 
 
