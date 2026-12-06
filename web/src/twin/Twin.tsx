@@ -278,8 +278,9 @@ export function Twin({ project }: { project: string }) {
   // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
   // Over the tiles the flood surfaces stand on the elevation grid, the wildfire zone and the plan
   // districts tint the tiles, and the freed land is pressed flat. Without an elevation grid from the
-  // API the worst cases and the proposal fall back to the generated city.
-  const [photoreal, setPhotoreal] = useState(!!ionToken);
+  // API the worst cases and the proposal fall back to the generated city. The generated city is the
+  // default (ARCHITECTURE.md, Elias 2026-12-06); Photoreal is a switch.
+  const [photoreal, setPhotoreal] = useState(false);
   const elevation = data.grids?.elevation;
   const generated = !photoreal || (!elevation && (scenario === "proposal" || Object.values(hazards).some(Boolean)));
   const anchor = useMemo(() => (data.meta ? tilesAnchor(data.meta) : null), [data.meta]);
