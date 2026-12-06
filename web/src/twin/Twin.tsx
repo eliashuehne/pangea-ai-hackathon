@@ -18,7 +18,6 @@ import type { MapControls as MapControlsImpl } from "three-stdlib";
 import {
   getCityMeta,
   getGrids,
-  getLayer,
   getNumbers,
   getOrtho,
   getTrees,
@@ -26,7 +25,6 @@ import {
   type CityOrtho,
   type CityMeta,
   type CityTrees,
-  type FeatureCollection,
   type Grid,
   type NumberEntry,
 } from "./api";
@@ -49,7 +47,6 @@ import { GeneratedWorld } from "./world/GeneratedWorld";
 import { PhotorealWorld } from "./world/PhotorealWorld";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
-import { Proposal } from "./scene/Proposal";
 
 import { ViewerSettings } from "./ViewerSettings";
 import { readViewPreferences, saveViewPreferences, type ViewPreferences } from "./viewPreferences";
@@ -159,8 +156,6 @@ interface Data {
   grids?: Partial<Record<string, Grid>>;
   trees?: CityTrees;
   numbers?: NumberEntry[];
-  districts?: FeatureCollection;
-  freed?: FeatureCollection;
   ortho?: CityOrtho;
 }
 
@@ -182,8 +177,6 @@ function useCityData(project: string) {
     getGrids(project, ctl.signal).then(put("grids"), fail);
     getTrees(project, ctl.signal).then(put("trees"), fail);
     getNumbers(project, ctl.signal).then(put("numbers"), fail);
-    getLayer(project, "plan.districts", ctl.signal).then(put("districts"), () => undefined);
-    getLayer(project, "plan.freed_land", ctl.signal).then(put("freed"), () => undefined);
     getOrtho(project, ctl.signal).then(put("ortho"), () => undefined);
     return () => ctl.abort();
   }, [project]);
@@ -546,7 +539,6 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
                 </>
               ) : null}
-              {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
             </WorldContext.Provider>
             {MODEL ? (
               <ModelEffects time={time} tilt={query.get("tilt") !== "0"} />
