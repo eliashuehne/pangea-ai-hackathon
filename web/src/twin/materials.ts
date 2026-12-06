@@ -1,6 +1,9 @@
 import * as THREE from "three";
-import { MODEL } from "./look";
+import { MODEL, MODEL_SURROUND } from "./look";
 import type { Photo } from "./scene/Ground";
+
+/** Surface of the ground plate (scene/Ground.tsx). The sea takes it on where it hands over to the ground (edgeDissolve). */
+export const GROUND_SHADING = { roughness: 0.94, metalness: 0 };
 
 // Uniforms shared by every patched material: time for waves, night for lit windows.
 const NO_MASK = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -660,6 +663,15 @@ export function createWaterMaterial(opts: {
   glow?: number;
   /** Fade into the haze beyond `extent`, complete after this many metres (model look, see MODEL_SURROUND.fade). */
   hazeWidth?: number;
+  /**
+   * Where the surface ends at `extent` (an empty `outer`), hand over to the ground below instead of ending in a
+   * straight line. Over the zone in which the ground runs out into the surroundings (MODEL_SURROUND.edge of the
+   * grid, scene/Ground.tsx) the surface is gone; over the same width further in it takes on the ground's matte
+   * shading (no gloss, no fresnel, no waves). The ground under the sea has the sea's colour (MODEL_COVER.water,
+   * MODEL_SEA), so the handover shows no line, and the ground's run-out and its fade into the haze end the water
+   * as they end the land. `mask` must have the extent of the land cover grid.
+   */
+  edgeDissolve?: boolean;
 }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: opts.color,
@@ -748,7 +760,16 @@ export function createWaterMaterial(opts: {
           m = 0.0;
           ${outerLayers}
         }` : ""}
-        if (m <= uThreshold) discard;`,
+        if (m <= uThreshold) discard;
+        // 1 where the surface looks like the ground below it (edgeDissolve), else 0.
+        float toGround = 0.0;
+        ${opts.edgeDissolve ? `{
+          // The ground runs out into the surroundings over the outer edge of the grid (scene/Ground.tsx): there
+          // the ground alone shows; over the same width further in the surface turns into the ground's look.
+          float rim = min(min(maskUv.x, 1.0 - maskUv.x), min(maskUv.y, 1.0 - maskUv.y));
+          if (rim < ${MODEL_SURROUND.edge.toFixed(3)}) discard;
+          toGround = 1.0 - smoothstep(${MODEL_SURROUND.edge.toFixed(3)}, ${(2 * MODEL_SURROUND.edge).toFixed(3)}, rim);
+        }` : ""}`,
       )
       .replace(
         "#include <color_fragment>",
@@ -758,12 +779,22 @@ export function createWaterMaterial(opts: {
           diffuseColor.a = clamp(0.35 + 0.22 * depthM, 0.35, 0.85);
         }
         float wFres = pow(1.0 - max(dot(-normalize(vEyeDir), vec3(0.0, 1.0, 0.0)), 0.0), 4.0);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.56, 0.66), wFres * 0.45);`,
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.56, 0.66), wFres * 0.45 * (1.0 - toGround));`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+        roughnessFactor = mix(roughnessFactor, ${GROUND_SHADING.roughness.toFixed(3)}, toGround);`,
+      )
+      .replace(
+        "#include <metalnessmap_fragment>",
+        `#include <metalnessmap_fragment>
+        metalnessFactor = mix(metalnessFactor, ${GROUND_SHADING.metalness.toFixed(3)}, toGround);`,
       )
       .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
-        vec2 wg = waveGrad(vWorld.xz, uTime) * 0.065 * uWave;
+        vec2 wg = waveGrad(vWorld.xz, uTime) * 0.065 * uWave * (1.0 - toGround);
         vec3 wn = normalize(vec3(-wg.x, 1.0, -wg.y));
         normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`,
       )
@@ -781,7 +812,7 @@ export function createWaterMaterial(opts: {
         }`,
       );
   };
-  material.customProgramCacheKey = () => `water-v3-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${opts.outer ? outer.length : "edge"}`;
+  material.customProgramCacheKey = () => `water-v3-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${opts.outer ? outer.length : "edge"}-${opts.edgeDissolve ? "dissolve" : "cut"}`;
   return material;
 }
 
