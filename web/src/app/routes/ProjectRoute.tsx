@@ -117,7 +117,7 @@ function StatusPanel({ project, receipts }: { project: ProjectDetail; receipts: 
       return (
         <Card>
           <CardContent className="flex items-center gap-3">
-            <Loader2 className="size-5 animate-spin text-sky-400" aria-hidden />
+            <Loader2 className="size-5 animate-spin text-info" aria-hidden />
             <div role="status">
               <p className="font-medium">Finding the city boundary and checking hazards</p>
               <p className="text-muted-foreground text-sm">
@@ -209,7 +209,7 @@ function ImportingPanel({ project }: { project: ProjectDetail }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Loader2 className="size-4 animate-spin text-sky-400" aria-hidden /> Importing data
+          <Loader2 className="size-4 animate-spin text-info" aria-hidden /> Importing data
         </CardTitle>
         <CardDescription>
           {job?.state === "queued" ? "The job waits for the worker." : `Step ${Math.min(done + 1, total || 1)} of ${total || "?"}`}

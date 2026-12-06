@@ -38,9 +38,9 @@ export function Stepper({ status, failedKind }: { status: ProjectStatus; failedK
             key={label}
             aria-current={state === "active" || state === "busy" ? "step" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-lg border px-3 py-2 text-sm",
-              state === "done" && "border-success/30 text-foreground",
-              (state === "active" || state === "busy") && "border-sky-500/50 bg-sky-500/5 text-foreground",
+              "bg-card flex items-center gap-3 rounded-lg border px-3 py-2.5 text-sm font-medium shadow-xs",
+              state === "done" && "border-success/35 text-foreground",
+              (state === "active" || state === "busy") && "border-info/50 bg-info/5 text-foreground",
               state === "error" && "border-destructive/50 bg-destructive/5 text-foreground",
               state === "todo" && "text-muted-foreground",
             )}
@@ -49,7 +49,7 @@ export function Stepper({ status, failedKind }: { status: ProjectStatus; failedK
               className={cn(
                 "flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-medium",
                 state === "done" && "border-success bg-success/15 text-success",
-                (state === "active" || state === "busy") && "border-sky-400 text-sky-300",
+                (state === "active" || state === "busy") && "border-info text-info",
                 state === "error" && "border-destructive text-destructive",
               )}
             >

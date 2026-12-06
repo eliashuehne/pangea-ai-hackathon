@@ -14,10 +14,10 @@ const LABEL: Record<ProjectStatus, string> = {
 
 const TONE: Record<ProjectStatus, string> = {
   new: "border-border text-muted-foreground",
-  locating: "border-sky-500/40 bg-sky-500/10 text-sky-300",
+  locating: "border-info/40 bg-info/10 text-info",
   not_found: "border-warning/40 bg-warning/10 text-warning",
-  located: "border-sky-500/40 bg-sky-500/10 text-sky-300",
-  importing: "border-sky-500/40 bg-sky-500/10 text-sky-300",
+  located: "border-info/40 bg-info/10 text-info",
+  importing: "border-info/40 bg-info/10 text-info",
   ready: "border-success/40 bg-success/10 text-success",
   failed: "border-destructive/40 bg-destructive/10 text-destructive",
 };

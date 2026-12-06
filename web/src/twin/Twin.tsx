@@ -293,7 +293,7 @@ export function Twin({ project }: { project: string }) {
   const receipts = data.meta ? [...new Set(Object.values(data.meta.parts).flatMap((p) => p.receipt_ids))] : [];
 
   return (
-    <div className="twin dark text-foreground fixed inset-0 overflow-hidden bg-neutral-950">
+    <div className="twin text-foreground bg-background fixed inset-0 overflow-hidden">
       {start ? (
         <Canvas
           shadows={{ type: THREE.PCFShadowMap }}
@@ -341,7 +341,7 @@ export function Twin({ project }: { project: string }) {
       ) : null}
 
       <header className="pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3">
-        <Card className="pointer-events-auto mr-auto flex-row items-center gap-3 border-white/10 bg-background/70 px-3 py-2 backdrop-blur-md">
+        <Card className="pointer-events-auto mr-auto flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md">
           <Button asChild variant="ghost" size="icon-sm" aria-label="Back to project">
             <Link to={`/projects/${encodeURIComponent(project)}`}>
               <ArrowLeft />
@@ -358,28 +358,28 @@ export function Twin({ project }: { project: string }) {
             </p>
           </div>
         </Card>
-        <ToggleGroup type="single" value={scenario} onValueChange={(v) => v && setScenario(v as "today" | "proposal")} aria-label="Scenario" className="pointer-events-auto bg-background/70 backdrop-blur-md">
+        <ToggleGroup type="single" value={scenario} onValueChange={(v) => v && setScenario(v as "today" | "proposal")} aria-label="Scenario" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
           <ToggleGroupItem value="today">Today</ToggleGroupItem>
           <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
         </ToggleGroup>
         {ionToken ? (
-          <ToggleGroup type="single" value={photoreal ? "photo" : "gen"} onValueChange={(v) => v && setPhotoreal(v === "photo")} aria-label="City model" className="pointer-events-auto bg-background/70 backdrop-blur-md">
+          <ToggleGroup type="single" value={photoreal ? "photo" : "gen"} onValueChange={(v) => v && setPhotoreal(v === "photo")} aria-label="City model" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
             <ToggleGroupItem value="photo" title="Google Photorealistic 3D Tiles via Cesium ion">Photoreal</ToggleGroupItem>
             <ToggleGroupItem value="gen" title="Buildings, roads and trees from the PangeAI exports">Generated</ToggleGroupItem>
           </ToggleGroup>
         ) : null}
-        <ToggleGroup type="single" value={time} onValueChange={(v) => v && setTime(v as TimeOfDay)} aria-label="Time of day" className="pointer-events-auto bg-background/70 backdrop-blur-md">
+        <ToggleGroup type="single" value={time} onValueChange={(v) => v && setTime(v as TimeOfDay)} aria-label="Time of day" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
           <ToggleGroupItem value="day" aria-label="Day"><Sun /> Day</ToggleGroupItem>
           <ToggleGroupItem value="golden" aria-label="Golden hour"><Sunset /> Golden hour</ToggleGroupItem>
           <ToggleGroupItem value="night" aria-label="Night"><Moon /> Night</ToggleGroupItem>
         </ToggleGroup>
       </header>
 
-      <Card className="absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 gap-4 overflow-y-auto border-white/10 bg-background/70 px-4 py-4 backdrop-blur-md">
+      <Card className="absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md">
         <section className="grid gap-2">
           <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Worst cases</h2>
           {HAZARDS.map((h) => (
-            <div key={h.key} className={cn("rounded-lg border border-transparent p-3 transition-colors", hazards[h.key] ? "border-white/10 bg-white/10" : "bg-white/5")}>
+            <div key={h.key} className={cn("rounded-lg border border-transparent p-3 transition-colors", hazards[h.key] ? "border-border bg-accent" : "bg-muted/60")}>
               <div className="flex items-center justify-between gap-2">
                 <Label htmlFor={`hz-${h.key}`} className="font-semibold">{h.label}</Label>
                 <Switch id={`hz-${h.key}`} aria-label={h.label} checked={hazards[h.key]} onCheckedChange={(c) => setHazards((s) => ({ ...s, [h.key]: c }))} />
@@ -436,13 +436,13 @@ export function Twin({ project }: { project: string }) {
       <footer className="pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
         <span>Data: PangeAI toolkit exports, receipts</span>
         {receipts.map((r) => (
-          <Badge key={r} variant="secondary" className="bg-black/40 font-mono text-[10px]">{r}</Badge>
+          <Badge key={r} variant="outline" className="border-white/15 bg-black/40 font-mono text-[10px] text-white/90">{r}</Badge>
         ))}
         {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
       </footer>
 
       {loading.length || error ? (
-        <Card role="status" className="absolute right-4 bottom-10 flex-row items-center gap-2 border-white/10 bg-background/80 px-4 py-2.5 text-sm backdrop-blur-md">
+        <Card role="status" className="absolute right-4 bottom-10 flex-row items-center gap-2 border-border/70 bg-background/85 px-4 py-2.5 text-sm shadow-lg backdrop-blur-md">
           {error ? (
             <p role="alert" className="text-destructive">Could not load the city: {error}</p>
           ) : (
