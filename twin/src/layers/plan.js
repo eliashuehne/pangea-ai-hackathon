@@ -16,7 +16,11 @@ import { SOURCES } from '../core/sources.js';
 
 // ---- structure of the plan files (scripts/build_plan.py)
 const BLOCK_CELLS = 10; // a block of moves.json is 10 x 10 cells of the 100 m grid
-const USE_SEPARATOR = ' / '; // new_use joins one use per hazard
+const USE_SEPARATOR = ' / '; // new_use in freed_land.geojson joins one use per hazard
+// The documented use of freed land: one entry per combination of counted hazards, with the land
+// cover the use aims for (target_cover), the reason and the sources. Not in core/sources.js yet.
+const FREED_USES_PATH = 'plan/freed_land_uses.json';
+const COVER_PATCH = 4; // lattice sites per side of one patch of a single land cover (about 135 m)
 
 // ---- key figures of the plan
 // ids: candidate entries in data/numbers.json, first verified one wins. The list holds the ids of the
@@ -36,7 +40,11 @@ const FIGURES = [
   { ids: [['freed_land.built_m2', 1e-6], ['freed.built_m2_before', 1e-6]], key: 'freed_built_m2_before', scale: 1e-6, label: 'Built footprint freed', unit: 'km²' },
   { ids: ['density.cap_per_ha'], key: 'density_cap_per_ha', label: 'Density cap', unit: 'residents per ha' },
   { ids: [], key: 'max_district_density_per_ha', label: 'Densest district', unit: 'residents per ha' },
-  { ids: ['districts.count'], key: 'districts', label: 'Housing districts', unit: 'districts' }
+  { ids: ['districts.count'], key: 'districts', label: 'Housing districts', unit: 'districts' },
+  { ids: ['valencia.green.city_green_area.delta_ha'], label: 'Green area gained with the plan', unit: 'ha' },
+  { ids: ['valencia.green.city_green_area.today_ha'], label: 'Green area today', unit: 'ha', cardOnly: true },
+  { ids: ['valencia.green.city_green_area.plan_ha'], label: 'Green area with the plan', unit: 'ha', cardOnly: true },
+  { ids: ['valencia.green.freed_land.newly_green_ha'], label: 'Freed land that turns green', unit: 'ha', cardOnly: true }
 ];
 // Per counted zone, card only: valencia.plan.<zone>.residents_in_zone and .built_m2_in_zone
 const ZONE_FIGURES = [
@@ -117,6 +125,40 @@ const USE_DEFAULT = {
   density: 0.3, jitter: 0.95, height: [8, 16], radius: 8
 };
 const useOf = (text) => USES.find((u) => u.match.test(text)) || USE_DEFAULT;
+
+// Looks by the land cover a documented use aims for (target_cover in plan/freed_land_uses.json,
+// WorldCover class names). These are used when that file is present; the word match above is the fallback.
+const COVERS = {
+  'tree cover': {
+    key: 'cover-tree', label: 'Tree cover',
+    ground: mix(LAND, C('green'), 0.3), plant: mix(LEAF, C('green'), 0.15),
+    density: 0.5, jitter: 0.95, height: [10, 22], radius: 8
+  },
+  grassland: {
+    key: 'cover-grass', label: 'Grassland',
+    ground: mix(LAND, C('freed'), 0.14), plant: mix(LEAF, C('freed'), 0.25),
+    density: 0.1, jitter: 0.95, height: [1, 2.5], radius: 6
+  },
+  shrubland: {
+    key: 'cover-shrub', label: 'Shrubland',
+    ground: mix(LAND, C('freed'), 0.05), plant: mix(LEAF, C('coast'), 0.1),
+    density: 0.3, jitter: 0.95, height: [2, 5], radius: 6
+  },
+  wetland: {
+    key: 'cover-wetland', label: 'Wetland',
+    ground: mix(LAND, C('river'), 0.24), plant: mix(LEAF, C('coast'), 0.3),
+    density: 0.16, jitter: 0.95, height: [1.5, 3.5], radius: 5
+  },
+  cropland: {
+    key: 'cover-crop', label: 'Cropland (orchards and fields)',
+    ground: mix(LAND, C('warn'), 0.06), plant: mix(LEAF, C('warn'), 0.16),
+    density: 1, jitter: 0, height: [3, 5], radius: 5.5
+  }
+};
+const COVER_DEFAULT = { ...USE_DEFAULT, key: 'cover-other', label: 'Other green cover' };
+
+/** Key of a hazard list in plan/freed_land_uses.json: names sorted and joined with '+' (its key_rule). */
+const hazardKey = (hazards) => [...(hazards || [])].map(String).sort().join('+');
 
 const DISTRICT_LOW = mix(C('ground'), C('plan'), 0.45); // wash of the least dense district
 const DISTRICT_HIGH = C('plan'); // wash of the densest district
@@ -300,11 +342,12 @@ export default {
   id: 'plan',
 
   async load(ctx) {
-    const [districts, freed, moves, meta, grid] = await Promise.all([
+    const [districts, freed, moves, meta, usesDoc, grid] = await Promise.all([
       ctx.optionalJson(SOURCES.districts.path, null),
       ctx.optionalJson(SOURCES.freedLand.path, null),
       ctx.optionalJson(SOURCES.moves.path, null),
       ctx.optionalJson(SOURCES.planMeta.path, null),
+      ctx.optionalJson(FREED_USES_PATH, null),
       ctx.grid(SOURCES.grid100.path).catch(() => null)
     ]);
     this.meta = meta;
@@ -335,7 +378,7 @@ export default {
     };
 
     this.prepareDistricts(districts, blockKey);
-    this.prepareFreed(freed, blockKey);
+    this.prepareFreed(freed, blockKey, usesDoc);
     this.prepareMoves(moves, blockCentre);
     this.legendShown = false;
 
@@ -363,7 +406,7 @@ export default {
   figure(fig, ctx) {
     for (const entry of fig.ids || []) {
       const [short, scale] = Array.isArray(entry) ? entry : [entry, 1];
-      const id = NUMBER_PREFIX + short;
+      const id = short.startsWith('valencia.') ? short : NUMBER_PREFIX + short;
       const n = ctx.numbers.verified(id);
       if (n && Number.isFinite(n.value)) {
         // a scaled value is shown in the display unit; an unscaled one keeps the unit of the registry
@@ -446,7 +489,23 @@ export default {
   },
 
   // ---------------------------------------------------------------- freed land
-  prepareFreed(fc, blockKey) {
+  /**
+   * The documented use of a hazard list, by the key_rule of plan/freed_land_uses.json: the entry
+   * of the full key, else the single-hazard entry of the first hazard in fallback_priority.
+   */
+  documentedUse(hazards) {
+    const doc = this.usesDoc;
+    if (!doc || !doc.uses || !hazards || !hazards.length) return null;
+    const exact = doc.uses[hazardKey(hazards)];
+    if (exact) return exact;
+    const has = new Set(hazards.map(String));
+    const first = (doc.fallback_priority || []).find((h) => has.has(h) && doc.uses[h]);
+    return first ? doc.uses[first] : null;
+  },
+
+  prepareFreed(fc, blockKey, usesDoc) {
+    this.usesDoc = usesDoc && usesDoc.uses ? usesDoc : null;
+    this.usesDocumented = 0; // freed areas whose look comes from the documented use
     const features = (fc && fc.features) || [];
     this.freedTiles = [];
     this.plantGroups = new Map(); // use key -> {use, data}
@@ -458,12 +517,21 @@ export default {
       const p = f.properties || {};
       const polys = polygonsOf(f);
       if (!polys.length) continue;
-      const parts = String(p.new_use || '').split(USE_SEPARATOR).map((s) => s.trim()).filter(Boolean);
-      const uses = (parts.length ? parts : ['']).map(useOf);
+      // Looks: the land cover of the documented use, else words in new_use of the geojson.
+      const documented = this.documentedUse(p.hazards);
+      const covers = documented && Array.isArray(documented.target_cover) ? documented.target_cover : [];
+      let uses;
+      if (covers.length) {
+        uses = covers.map((c) => COVERS[String(c).toLowerCase()] || COVER_DEFAULT);
+        this.usesDocumented++;
+      } else {
+        const parts = String(p.new_use || '').split(USE_SEPARATOR).map((s) => s.trim()).filter(Boolean);
+        uses = (parts.length ? parts : ['']).map(useOf);
+      }
       for (const u of uses) this.usesSeen.set(u.key, u);
       let ground = uses[0].ground;
       for (let i = 1; i < uses.length; i++) ground = mix(ground, uses[i].ground, 1 / (i + 1));
-      for (const poly of polys) this.freedTiles.push({ polygon: poly, ground, feature: f });
+      for (const poly of polys) this.freedTiles.push({ polygon: poly, ground, feature: f, use: documented });
       prepared.push({ polys, uses });
       area += polys.reduce((s, poly) => s + Math.abs(ringStats(poly[0]).area), 0);
 
@@ -492,7 +560,8 @@ export default {
         }
         for (let i = Math.ceil(w / sx - 0.5); (i + 0.5) * sx < e; i++) {
           for (let j = Math.ceil(s / sy - 0.5); (j + 0.5) * sy < n; j++) {
-            const use = uses[Math.floor(hash(i, j, 1) * uses.length) % uses.length];
+            // one land cover per patch, so fields, marsh and tree stands form areas
+            const use = uses[Math.floor(hash(Math.floor(i / COVER_PATCH), Math.floor(j / COVER_PATCH), 1) * uses.length) % uses.length];
             if (hash(i, j, 2) >= use.density) continue;
             const x = (i + 0.5 + (hash(i, j, 3) - 0.5) * use.jitter) * sx;
             const y = (j + 0.5 + (hash(i, j, 4) - 0.5) * use.jitter) * sy;
@@ -777,7 +846,7 @@ export default {
       card = this.districtCard(d.feature);
       paths = this.outline(d.feature);
     } else if (id === 'plan-freed' && d.feature) {
-      card = this.freedCard(d.feature);
+      card = this.freedCard(d.feature, d.use);
       paths = this.outline(d.feature);
     } else if ((id === 'plan-flow-lines' || id === 'plan-flow-minor') && d.move) {
       card = this.moveCard(d);
@@ -839,26 +908,33 @@ export default {
     };
   },
 
-  freedCard(f) {
+  freedCard(f, use) {
     const p = f.properties || {};
     const receipt = p.receipt || null;
     const confirmed = !!(p.verified && receipt);
     const status = confirmed ? undefined : 'not verified yet';
     const row = (label, value, unit) => ({ label, value, unit, receipt, status });
+    const sources = use && Array.isArray(use.sources) ? use.sources.map((x) => x && x.title).filter(Boolean) : [];
     return {
       kicker: p.id ? `Plan · freed land · ${p.id}` : 'Plan · freed land',
       title: 'Freed land',
       rows: [
-        { label: 'New use', value: p.new_use },
+        { label: 'New use', value: (use && use.new_use) || p.new_use },
+        use && Array.isArray(use.target_cover) ? { label: 'Land cover the use aims for', value: use.target_cover.join(', ') } : null,
+        use && use.housing_allowed === false ? { label: 'Housing', value: 'not allowed' } : null,
         { label: 'Counted zones on this land', value: (p.hazards || []).join(', ') },
         row('Residents today', p.residents_before, 'residents'),
         row('Residents in the plan', p.residents, 'residents'),
         row('Built footprint today', p.built_m2_before, 'm²'),
         row('Built footprint in the plan', p.built_m2, 'm²'),
-        row('Area', p.area_m2, 'm²')
-      ].filter((r) => r.value != null && r.value !== ''),
-      note: `In the plan, the residents of this land move to housing districts (${SOURCES.moves.path}). The planting on the map illustrates the new use and does not count trees. The check with read_sites is pending.`,
-      source: SOURCES.freedLand.path
+        row('Area', p.area_m2, 'm²'),
+        sources.length ? { label: `Sources named in ${FREED_USES_PATH}`, value: sources.join('; ') } : null
+      ].filter((r) => r && r.value != null && r.value !== ''),
+      note:
+        (use && use.reason ? `Reason given in ${FREED_USES_PATH}: ${use.reason} ` : '') +
+        `In the plan, the residents of this land move to housing districts (${SOURCES.moves.path}). ` +
+        'The planting on the map illustrates the land cover of the new use and does not count trees. The numbers on this card are declared by the plan and not yet verified.',
+      source: use ? `${SOURCES.freedLand.path}, ${FREED_USES_PATH}` : SOURCES.freedLand.path
     };
   },
 
@@ -889,12 +965,12 @@ export default {
       (filled ? `background:${PALETTE.plan}` : `border:1px solid ${PALETTE.warn}`) + '"></span>';
     let verifiedCount = 0;
     let declaredCount = 0;
-    const figures = FIGURES.map((fig) => {
+    const figures = FIGURES.filter((fig) => !fig.cardOnly).map((fig) => {
       const f = this.figure(fig, ctx);
       if (!f) return '';
       if (f.state === 'verified') verifiedCount++;
       else declaredCount++;
-      const title = f.state === 'verified' ? `Verified in ${SOURCES.numbers.path}, receipt ${f.receipt}.` : `Declared by the plan in ${SOURCES.planMeta.path}, not verified yet.`;
+      const title = f.state === 'verified' ? `Verified in ${SOURCES.numbers.path}${f.receipt ? `, receipt ${f.receipt}` : ''}.` : `Declared by the plan in ${SOURCES.planMeta.path}, not verified yet.`;
       return (
         `<div style="display:flex;justify-content:space-between;gap:10px" title="${esc(title)}">` +
         `<span>${dot(f.state === 'verified')}${esc(fig.label)}</span>` +
@@ -921,7 +997,9 @@ export default {
     const uses = [...this.usesSeen.values()];
     if (uses.length) {
       out.push(
-        `<b>Freed land</b> is coloured by its new use in ${src(SOURCES.freedLand.path)}. The planting illustrates the use and does not count trees.<br>` +
+        (this.usesDocumented
+          ? `<b>Freed land</b> is drawn by the land cover that ${src(FREED_USES_PATH)} sets for its new use. The planting illustrates that cover and does not count trees. A click shows the use, its reason and its sources.<br>`
+          : `<b>Freed land</b> is coloured by its new use in ${src(SOURCES.freedLand.path)}. The planting illustrates the use and does not count trees.<br>`) +
           uses.map((u) => `${sw(mix(u.ground, u.plant, 0.7))}${esc(u.label)}`).join('<br>')
       );
     }
