@@ -50,6 +50,7 @@ import { PhotorealWorld } from "./world/PhotorealWorld";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
+import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
 import { ViewerSettings } from "./ViewerSettings";
@@ -631,6 +632,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                 </>
               ) : null}
               {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+              {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
             {hasComposer ? (
               MODEL ? (
@@ -696,6 +698,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
           <ToggleGroupItem value="today">Today</ToggleGroupItem>
           <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
         </ToggleGroup>
+        <PlannerToggle />
         <Card className="pointer-events-auto flex-row items-center gap-1 border-border/70 bg-background/85 p-1 shadow-lg backdrop-blur-md">
           <ViewerSettings project={project} value={view} onChange={changeView} />
           <Button asChild variant="ghost" size="sm">
@@ -770,6 +773,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
         </section>
       </Card>
 
+      <PlannerPanels project={project} meta={data.meta} />
       {!generated ? <GoogleCredits credits={credits} /> : null}
 
       <footer className={`pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)] ${showPanels ? "" : "hidden"}`}>

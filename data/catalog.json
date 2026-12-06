@@ -1510,6 +1510,117 @@
    }
   },
   {
+   "path": "data/impact/README.md",
+   "bytes": 16710,
+   "sha256": "827ceff9634c6b042c0a108835cc9bafc69a0d4c26e31e7515afa3299cbcaa96",
+   "format": "md",
+   "in_git": true,
+   "category": "doc",
+   "description": "Impact model data: services from OpenStreetMap (query, date, counts, attribution), the sourced assumptions and the toolkit export plan."
+  },
+  {
+   "path": "data/impact/assumptions.json",
+   "bytes": 5718,
+   "sha256": "6155ba6181365ac097e9d8b1b2c043e6d264b39b6e59ca1d680e1330678d5482",
+   "format": "json",
+   "in_git": true,
+   "category": "impact",
+   "description": "Sourced assumptions of the city impact model (docs/impact-model.md, section 6): key, value, unit, sentence, source, URL and access date per value.",
+   "content": {
+    "keys": [
+     "schema",
+     "assumptions"
+    ]
+   }
+  },
+  {
+   "path": "data/impact/scenario_results.json",
+   "bytes": 228519,
+   "sha256": "01d34f9ce394a921938d9a082d257a2ef6a3817b60cd82272ea5e8eb44158d72",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "provenance": {
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9924905561477caa",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
+     "e53002a64899f76c",
+     "e54371a0c1e50938",
+     "f918acca8b8e9845"
+    ]
+   },
+   "content": {
+    "keys": [
+     "schema",
+     "project_id",
+     "command",
+     "script",
+     "scenarios_file",
+     "inputs",
+     "call_ids",
+     "note",
+     "scenarios"
+    ]
+   }
+  },
+  {
+   "path": "data/impact/scenarios.json",
+   "bytes": 2594,
+   "sha256": "e1a578e0e9265f8a01acdb972fc9fe5bc15063d7b2206d87c5931c1fdf5cd34c",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "project_id",
+     "note",
+     "examples",
+     "scenarios"
+    ]
+   }
+  },
+  {
+   "path": "data/impact/services.geojson",
+   "bytes": 248775,
+   "sha256": "e26528bf0401ab4c0e58ad398584d7089182d85f9b2186c5dd11b8062a2a868c",
+   "format": "geojson",
+   "in_git": true,
+   "category": "impact",
+   "description": "Services inside the Valencia boundary outline from OpenStreetMap, one point per element (ways and relations at their centre): kind school, health, health_other, fire_station or police, with name, osm_id, osm_type and the matching tag. ODbL 1.0, (c) OpenStreetMap contributors. See data/impact/README.md.",
+   "produced_by": {
+    "script": "scripts/fetch_osm_services.py",
+    "command": "python3 -I scripts/fetch_osm_services.py"
+   },
+   "content": {
+    "features": 743,
+    "geometry_types": [
+     "Point"
+    ],
+    "property_keys": [
+     "kind",
+     "name",
+     "osm_id",
+     "osm_type",
+     "tag"
+    ]
+   }
+  },
+  {
    "path": "data/layers.json",
    "bytes": 24731,
    "sha256": "f358539a137ba4276ec0baf98faedd548108155055a71a2a6a4d50d905254fa3",
@@ -1534,8 +1645,8 @@
   },
   {
    "path": "data/numbers.d/README.md",
-   "bytes": 6965,
-   "sha256": "86bbaccf37316ccc10ce43f251fac2f72d7b72296172c60e4faf61474104f29b",
+   "bytes": 7106,
+   "sha256": "7c52148900c6cdb6abbedb8ee6d534ac8af3e78d6136ab5283a18e8e051c039c",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -1673,6 +1784,36 @@
    "path": "data/numbers.d/growth.json",
    "bytes": 41422,
    "sha256": "4d2aa1f99f959e06e12ec4ac70b99742eb54dc06d650555f620bb6410b4b4f56",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/impact.json",
+   "bytes": 856481,
+   "sha256": "849f8dcfca441a41700c3d939790b953359e722cc239131040e99f85fcb9b355",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/impact_assumptions.json",
+   "bytes": 5921,
+   "sha256": "ddacdc1c3e9b22e9c0fe008c1b67b15dbd7ac45368d4647b5e85046d484dd8e8",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1855,8 +1996,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 2311500,
-   "sha256": "eb2cdadf4d26c210358d5443db7f067a543141a46265c511c86a0e662762df17",
+   "bytes": 3202528,
+   "sha256": "a82d8f690a497f2694f2e2792f29448bbc7e9750d2abde675ec8c8104cc81cae",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3176,6 +3317,27 @@
     "crs": "EPSG:4326 (lon/lat)",
     "nodata": "NaN (outside the boundary)",
     "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/osm_services_2026-12-06.json",
+   "bytes": 433022,
+   "sha256": "3ff3329126e9f13a5f4075b50141111b5b990a10cc8e367f2a25283b28082086",
+   "format": "json",
+   "in_git": true,
+   "category": "raw_external",
+   "description": "OpenStreetMap services around Valencia: Overpass API answer (out center tags) for schools, clinics, doctors, hospitals, healthcare=*, fire stations and police in the bounding box of data/boundary.geojson, saved unedited; file name carries the UTC download date. ODbL 1.0, (c) OpenStreetMap contributors.",
+   "produced_by": {
+    "script": "scripts/fetch_osm_services.py",
+    "command": "python3 -I scripts/fetch_osm_services.py"
+   },
+   "content": {
+    "keys": [
+     "version",
+     "generator",
+     "osm3s",
+     "elements"
+    ]
    }
   },
   {
@@ -4572,6 +4734,8 @@
    "data/city/valencia/ortho/oldtown.jpg",
    "data/city/valencia/roads.json",
    "data/city/valencia/trees.json",
+   "data/impact/scenario_results.json",
+   "data/impact/scenarios.json",
    "plan/capacity.json",
    "plan/green_access_gaps.geojson",
    "plan/long_moves.json",

@@ -21,10 +21,20 @@ WGS84_A = 6378137.0
 WGS84_E2 = 0.00669437999014
 
 
-def load_config() -> dict:
-    """Read systems/config.json; '--plan DIR' on the command line points the plan inputs to another folder."""
-    with open(CONFIG, encoding="utf-8") as fh:
+def load_config(root: Path | None = None) -> dict:
+    """Read systems/config.json; '--plan DIR' on the command line points the plan inputs to another folder.
+
+    ``root``: read the file under another root, the fixture data source's root (TWIN_FIXTURE_ROOT,
+    /app/repo in the container, where REPO_ROOT is /app and holds no data). The input paths then
+    come back absolute under that root, so the loaders that join ``ROOT / path`` read from it too."""
+    with open((Path(root) if root is not None else ROOT) / "systems" / "config.json", encoding="utf-8") as fh:
         cfg = json.load(fh)
+    if root is not None:
+        for key, val in cfg["inputs"].items():
+            if isinstance(val, dict) and isinstance(val.get("path"), str):
+                val["path"] = str(Path(root) / val["path"])
+            elif isinstance(val, str):
+                cfg["inputs"][key] = str(Path(root) / val)
     if "--plan" in sys.argv:
         d = Path(sys.argv[sys.argv.index("--plan") + 1]).resolve()
         cfg["inputs"]["plan_districts"] = str(d / "districts.geojson")
@@ -42,11 +52,16 @@ def isnan(v) -> bool:
 
 # ---------------------------------------------------------------- call log
 
-def call_response(call_id: str) -> dict:
-    for e in iter_calls(CALLLOG, skip_invalid=True):
+def calllog_entries(path: Path | None = None):
+    """Entries of the call log; ``path``: another call log (the fixture root's, see load_config)."""
+    yield from iter_calls(path or CALLLOG, skip_invalid=True)
+
+
+def call_response(call_id: str, calllog: Path | None = None) -> dict:
+    for e in calllog_entries(calllog):
         if e.get("call_id") == call_id and e.get("status") == "finished":
             return e["response"]
-    raise SystemExit(f"call {call_id} not found in {CALLLOG}")
+    raise SystemExit(f"call {call_id} not found in {calllog or CALLLOG}")
 
 
 def get_path(obj, path: str):
@@ -183,11 +198,12 @@ def point_in_multipolygon(x: float, y: float, mp) -> bool:
     return False
 
 
-def inside_fractions(grid: Grid, cfg: dict, sub: int = 4) -> list:
+def inside_fractions(grid: Grid, cfg: dict, sub: int = 4, calllog: Path | None = None) -> list:
     """Share of each valid cell inside the city: 1 for interior cells; for edge
     cells, the share of sub x sub sample points inside the find_place preview
-    boundary (a simplified geometry, so edge values are estimates)."""
-    resp = call_response(cfg["inputs"]["boundary"]["call_id"])
+    boundary (a simplified geometry, so edge values are estimates). ``calllog``:
+    the call log that holds the find_place answer (default: the repo's)."""
+    resp = call_response(cfg["inputs"]["boundary"]["call_id"], calllog)
     cand = [c for c in resp["payload"]["candidates"] if c.get("ref") == cfg["inputs"]["boundary"]["ref"]][0]
     geom = cand["preview"]
     mp = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
