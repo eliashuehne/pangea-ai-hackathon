@@ -1,0 +1,31 @@
+{
+ "save_shapes_flood_park": [],
+ "read_sites_points": [
+  {
+   "id": "BR-X12",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.328659,
+     39.452177
+    ]
+   }
+  }
+ ],
+ "layers": {
+  "flood_park": [
+   "flood_river",
+   "flood_river_rp100",
+   "flood_river_rp10",
+   "land_cover"
+  ],
+  "points": [
+   "elevation",
+   "flood_river",
+   "flood_river_rp100",
+   "flood_river_rp10",
+   "distance_to:railways",
+   "distance_to:waterways"
+  ]
+ }
+}

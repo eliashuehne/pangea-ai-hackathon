@@ -1,0 +1,271 @@
+{
+ "generated_by": "backend/twin_api/features/build.py",
+ "command": "python3 -I backend/twin_api/features/build.py",
+ "plan": {
+  "dir": "plan",
+  "version": "v0e",
+  "plan": "valencia_housing_v0"
+ },
+ "data_version": "2026-12-02b",
+ "boundary_ref": "e39384d8b7900f24",
+ "inputs": {
+  "plan_cells": {
+   "path": "plan/cells.csv",
+   "sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719"
+  },
+  "crossings": {
+   "path": "features/inputs/network_crossings.geojson",
+   "sha256": "68a6a16f2d087b022f7cf210fb90e386395f395c88d0d171483547cbcd71b909"
+  },
+  "grid_rp500_100m": {
+   "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+   "sha256": "2605571e7b4f1bd1b7d95827722a3597485677a0fe91835921d30f5aa1133c71"
+  },
+  "grid_rp10_rp100_100m": {
+   "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+   "sha256": "054f85576bdf74c3bf78ec20efc1893139728e7e470b6a5867a4be39703de499"
+  },
+  "grid_zones_50m": {
+   "path": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+   "sha256": "990d42cd720440e4ce5d2cb44ae503e2c4af07338d09f83c797972cd6abd8994"
+  },
+  "railways": {
+   "path": "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+   "sha256": "770357cd81e6da4ab23dd12c74ec68e55dc0f550332a9d846a3ee43b7003b836"
+  },
+  "substations": {
+   "path": "data/raw/ba6184d9d4c60671_export-features-substations.geojson",
+   "sha256": "41f3f10a396ab48f207960c1bf75ccd0e2888728d018f69aa2fb94644501fb4c"
+  },
+  "waterways": {
+   "path": "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+   "sha256": "774ecf006f629f5d406e510ccf9c53207470ab0a9bcfffeadf728c5d128f58d8"
+  }
+ },
+ "flood_park": {
+  "hazard_key": "flood_river",
+  "use": "river retention park (floodable meadow and trees, like the Jardí del Túria)",
+  "stages": {
+   "1": {
+    "cells": 1077,
+    "area_m2": 8259884.0,
+    "water_rp500_m3": 15008655.92,
+    "d10": 11090538.65,
+    "d100": 13855747.32,
+    "d500": 15008655.92
+   },
+   "2": {
+    "cells": 322,
+    "area_m2": 2469550.0,
+    "water_rp500_m3": 1794488.17,
+    "d10": 0.0,
+    "d100": 1217541.69,
+    "d500": 1794488.17
+   },
+   "3": {
+    "cells": 281,
+    "area_m2": 2154574.0,
+    "water_rp500_m3": 2025240.34,
+    "d10": 0.0,
+    "d100": 0.0,
+    "d500": 2025240.34
+   }
+  },
+  "area_m2": 12884008,
+  "water_rp500_m3": 18828384,
+  "edge_cells_left_out": 129,
+  "suspect_depth_cells": 0,
+  "vertices": {
+   "FP-S1": 536,
+   "FP-S2": 434,
+   "FP-S3": 347
+  }
+ },
+ "bridges": {
+  "count": 12,
+  "freeboard_m": 0.6,
+  "source_file": "features/inputs/network_crossings.geojson",
+  "verified": 12
+ },
+ "metro": {
+  "candidates": 562,
+  "best": {
+   "lonlat": [
+    -0.384928,
+    39.460745
+   ],
+   "zone_m": 1678,
+   "line_m": 144,
+   "sub_m": 369,
+   "substation": "ST Parque Central"
+  },
+  "substations": [
+   {
+    "name": null,
+    "lonlat": [
+     -0.32320790000000105,
+     39.3500123
+    ],
+    "zone_m": 35
+   },
+   {
+    "name": null,
+    "lonlat": [
+     -0.37949113978626114,
+     39.50096365
+    ],
+    "zone_m": 1668
+   },
+   {
+    "name": null,
+    "lonlat": [
+     -0.37729291747404753,
+     39.4938411
+    ],
+    "zone_m": 919
+   },
+   {
+    "name": "SET Viveros",
+    "lonlat": [
+     -0.3687560078936327,
+     39.48304125
+    ],
+    "zone_m": 79
+   },
+   {
+    "name": "ST Nou Moles",
+    "lonlat": [
+     -0.3943209888294841,
+     39.4714053
+    ],
+    "zone_m": 333
+   },
+   {
+    "name": null,
+    "lonlat": [
+     -0.3943354,
+     39.4713881
+    ],
+    "zone_m": 335
+   },
+   {
+    "name": "SET Cabanyal",
+    "lonlat": [
+     -0.3384732057848767,
+     39.48323995
+    ],
+    "zone_m": 202
+   },
+   {
+    "name": "Subestación de La Punta",
+    "lonlat": [
+     -0.34169676536420507,
+     39.4391459
+    ],
+    "zone_m": 11
+   },
+   {
+    "name": "Subestació del Grau",
+    "lonlat": [
+     -0.3323168054645974,
+     39.4564178
+    ],
+    "zone_m": 47
+   },
+   {
+    "name": "ST Alameda",
+    "lonlat": [
+     -0.3475148,
+     39.4562962
+    ],
+    "zone_m": 28
+   },
+   {
+    "name": null,
+    "lonlat": [
+     -0.3472794084581252,
+     39.4561868
+    ],
+    "zone_m": 10
+   },
+   {
+    "name": null,
+    "lonlat": [
+     -0.36600075246169583,
+     39.4447374
+    ],
+    "zone_m": 109
+   },
+   {
+    "name": null,
+    "lonlat": [
+     -0.3726603243956037,
+     39.441171350000005
+    ],
+    "zone_m": 34
+   },
+   {
+    "name": null,
+    "lonlat": [
+     -0.3691936731316722,
+     39.459041799999994
+    ],
+    "zone_m": 761
+   },
+   {
+    "name": "ST Parque Central",
+    "lonlat": [
+     -0.38253026422928305,
+     39.4579816
+    ],
+    "zone_m": 1313
+   },
+   {
+    "name": "Subestació elèctrica de Patraix",
+    "lonlat": [
+     -0.3917060021174891,
+     39.45552155
+    ],
+    "zone_m": 1299
+   },
+   {
+    "name": "SET Fuente San Luis",
+    "lonlat": [
+     -0.37347565505166536,
+     39.4391899
+    ],
+    "zone_m": 19
+   },
+   {
+    "name": "SET Beniferri",
+    "lonlat": [
+     -0.40875532373137413,
+     39.494252200000005
+    ],
+    "zone_m": 47
+   }
+  ],
+  "tunnel_portals_near_river_zone": 16,
+  "tunnel_gates": 10,
+  "tunnel_gates_in_river_zone": 3
+ },
+ "early_warning": {
+  "gauges": 2,
+  "sirens": 16,
+  "sirens_bridge": 12,
+  "sirens_park": 4,
+  "park_parts": 28
+ },
+ "features": {
+  "flood_park": 3,
+  "bridges": 12,
+  "metro_control": 13,
+  "early_warning": 18
+ },
+ "verified": {
+  "flood_park": 3,
+  "bridges": 12,
+  "metro_control": 13,
+  "early_warning": 18
+ }
+}
