@@ -66,6 +66,8 @@ class Raster:
         self.key, self.input = key, inp
         self.bands = {n: b for n, b in zip(names, bands) if n and b is not None}
         self.meta = meta
+        # cell_m is in the toolkit payload, not the GeoTIFF; 100 m is the recipe's default.
+        self.cell_m = int(inp.cell_m or meta.get("cell_m") or 100)
         self.w, self.h, self.px = meta["width"], meta["height"], meta["pixel_deg"]
         self.west, self.north = meta["west"], meta["north"]
         self.n = self.w * self.h

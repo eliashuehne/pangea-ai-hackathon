@@ -8,6 +8,7 @@ same inputs for every city. Standard library only.
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
@@ -30,6 +31,30 @@ FEATURE_TITLES = {
 }
 # The toolkit served 20 m wildfire grids of about 222 km2 per call for Valencia.
 WILDFIRE_TILE_KM2 = 220.0
+
+# export_grid refuses oversized grids; the message reports the limits so a retry can pick a cell size.
+_TOO_BIG = re.compile(
+    r"([\d,]+)\s*x\s*([\d,]+)\s*cells with\s*([\d,]+)\s*bands?"
+    r".*?over\s*([\d,]+)\s*cells?\s*or\s*([\d,]+)\s*across bands")
+# Coarser cells above this size make the grid useless, so the refusal stands.
+_CELL_M_MAX = 50_000
+
+
+def coarser_cell_m(cell_m: int, message: str | None) -> int | None:
+    """The smallest multiple of 50 above cell_m that fits the refusal's limits, or None."""
+    if not message:
+        return None
+    match = _TOO_BIG.search(message)
+    if not match:
+        return None
+    w, h, bands, max_cells, max_total = (int(g.replace(",", "")) for g in match.groups())
+    new = cell_m - cell_m % 50 + 50
+    while new <= _CELL_M_MAX:
+        cells = math.ceil(w * cell_m / new) * math.ceil(h * cell_m / new)
+        if cells <= max_cells and cells * bands <= max_total:
+            return new
+        new += 50
+    return None
 
 
 @dataclass(frozen=True)
