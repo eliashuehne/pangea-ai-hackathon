@@ -1,0 +1,339 @@
+[
+ {
+  "id": "shelters.sites",
+  "value": 405,
+  "unit": "sites",
+  "what": "shelter sites (one existing building each)",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "greedy set cover of lived-in 100 m cells within 500 m walk, passes by footprint >= 1000, >= 250, any m2",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.sites_tier1_1000m2",
+  "value": 258,
+  "unit": "sites",
+  "what": "sites with footprint >= 1,000 m2",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "count",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.sites_tier2_250m2",
+  "value": 97,
+  "unit": "sites",
+  "what": "sites with footprint 250-1,000 m2 added in pass 2",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "count",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.sites_tier3_any",
+  "value": 50,
+  "unit": "sites",
+  "what": "sites below 250 m2 added in pass 3",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "count",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.residents",
+  "value": 860025,
+  "unit": "people",
+  "what": "residents after the move (plan)",
+  "call_ids": [],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum of plan residents spread over 100 m cells",
+  "note": "check_city 9924905561477caa reports 860,025; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.capacity_people",
+  "value": 160199,
+  "unit": "people",
+  "what": "shelter places, ground floor only",
+  "call_ids": [
+   "1c93ea29099c3ea4"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum over sites of floor(footprint m2 / 4.5 m2)",
+  "note": "Sphere Handbook 2018 (4th ed.), Shelter and settlement standard 3: Living space, key indicators, p. 253, urban setting with sanitation inside; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.capacity_share",
+  "value": 0.1863,
+  "unit": "share",
+  "what": "ground-floor places per resident",
+  "call_ids": [
+   "1c93ea29099c3ea4"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "160199 / 860025",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.capacity_people_3_5m2",
+  "value": 206026,
+  "unit": "people",
+  "what": "shelter places, ground floor, at Sphere's 3.5 m2 minimum",
+  "call_ids": [
+   "1c93ea29099c3ea4"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum over sites of floor(footprint m2 / 3.5 m2)",
+  "note": "Sphere Handbook 2018 (4th ed.), Shelter and settlement standard 3: Living space, key indicators, p. 253; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.capacity_people_all_floors",
+  "value": 489985,
+  "unit": "people",
+  "what": "shelter places counting every floor",
+  "call_ids": [
+   "1c93ea29099c3ea4"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum over sites of floor(footprint x num_floors / 4.5 m2), num_floors 1 where missing",
+  "note": "Overture num_floors; walls and stairs not deducted; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.footprint_m2",
+  "value": 721817,
+  "unit": "m2",
+  "what": "ground-floor footprint of all sites",
+  "call_ids": [
+   "1c93ea29099c3ea4"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum of polygon areas, lon/lat to metres with cos(latitude)",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.residents_within_500m_walk",
+  "value": 846023,
+  "unit": "people",
+  "what": "residents with a shelter within 500 m on foot over safe streets",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "cell centre to network + network path + network to building centroid <= 500 m",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.share_within_500m_walk",
+  "value": 0.9837,
+  "unit": "share",
+  "what": "share of residents with a shelter within 500 m on foot",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "846023 / 860025",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.share_within_500m_straight",
+  "value": 0.9944,
+  "unit": "share",
+  "what": "share of residents with a shelter within 500 m in a straight line",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "cell centre to building centroid <= 500 m",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.longest_walk_m",
+  "value": 1396,
+  "unit": "m",
+  "what": "longest walk from a lived-in cell to its nearest shelter",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "max over lived-in cells of the network walk",
+  "note": "cell 134-005 with 4 residents; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.longest_straight_m",
+  "value": 10073,
+  "unit": "m",
+  "what": "longest straight-line distance from a lived-in cell to its nearest shelter",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "max over lived-in cells",
+  "note": "cell 259-138 with 0.25 residents (plan district spread over its cells); plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.mean_walk_m",
+  "value": 285,
+  "unit": "m",
+  "what": "mean walk to the nearest shelter, weighted by residents",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum(walk x residents) / sum(residents)",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.residents_beyond_500m_walk",
+  "value": 14002,
+  "unit": "people",
+  "what": "residents whose nearest shelter is more than 500 m away on foot (or not reachable on safe streets)",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum over 100 cells",
+  "note": "57 cells have no safe street within reach; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.residents_no_safe_route",
+  "value": 8046,
+  "unit": "people",
+  "what": "residents with no route on safe streets to any shelter",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum over 57 lived-in cells not reached by the walk from any site",
+  "note": "they are counted in residents_beyond_500m_walk and left out of longest_walk_m; plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.gap_residents_detour",
+  "value": 5254,
+  "unit": "people",
+  "what": "residents beyond 500 m on foot because: nearest shelter more than 500 m away on safe streets",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum over gap cells with this cause",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.gap_residents_no_safe_building",
+  "value": 3726,
+  "unit": "people",
+  "what": "residents beyond 500 m on foot because: no building on safe ground within 500 m",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum over gap cells with this cause",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.gap_residents_no_safe_street",
+  "value": 1959,
+  "unit": "people",
+  "what": "residents beyond 500 m on foot because: no street on safe ground within reach of the cell",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum over gap cells with this cause",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.gap_residents_street_island",
+  "value": 3063,
+  "unit": "people",
+  "what": "residents beyond 500 m on foot because: safe streets here do not lead to any building on safe ground",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "b0896891eb575025"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "sum over gap cells with this cause",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.safe_buildings",
+  "value": 31744,
+  "unit": "buildings",
+  "what": "buildings on safe ground (30 m margin)",
+  "call_ids": [
+   "1c93ea29099c3ea4",
+   "6b9539797ece4388",
+   "b208de52e1b9ee72"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "of 43969 buildings",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ },
+ {
+  "id": "shelters.walk_edges_kept",
+  "value": 123732,
+  "unit": "edges",
+  "what": "street edges on safe ground used for walking",
+  "call_ids": [
+   "b0896891eb575025",
+   "6b9539797ece4388"
+  ],
+  "script": "scripts/systems/shelters.py",
+  "formula": "58663 edges cut (zone, outside boundary, motorway/trunk excluded before)",
+  "note": "plan read: plan/districts.geojson (valencia_housing_v0_districts, sha256 834655efca21)"
+ }
+]
