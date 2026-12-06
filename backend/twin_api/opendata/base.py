@@ -19,6 +19,9 @@ class Context:
     boundary: dict[str, Any] | None  # GeoJSON geometry of the city boundary, if known
     fetcher: Fetcher
     workdir: Path  # scratch folder of this import job
+    # Centre of the densest built-up area (lon, lat), from the PangeAI buildings export
+    # (workflow.pipeline.built_focus); adapters that fetch detail for one area use it.
+    focus: tuple[float, float] | None = None
 
 
 @dataclass
@@ -51,6 +54,8 @@ class AdapterResult:
     numbers: list[dict[str, Any]] = field(default_factory=list)  # NumberEntry dicts
     receipts: list[SourceReceipt] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)  # reasons, shown on the job
+    # City parts for the revision, e.g. {"ortho": ortho.json bytes, "ortho/far.jpg": JPEG bytes}.
+    city_parts: dict[str, bytes] = field(default_factory=dict)
 
 
 class Adapter(Protocol):

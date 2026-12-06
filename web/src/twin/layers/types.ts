@@ -3,6 +3,7 @@
 
 import type * as THREE from "three";
 import type { CityMeta, Grid } from "../api";
+import type { MeshArrays } from "../geometry.worker";
 import type { Numbers } from "../core/numbers";
 import type { Control } from "../core/store";
 import type { TimeOfDay } from "../scene/Atmosphere";
@@ -20,6 +21,8 @@ export interface LayerContext {
   time: TimeOfDay;
   /** True while the city generated from the exports shows; false on the photoreal tiles. */
   generated: boolean;
+  /** The building tiles of the generated city, once loaded and while it shows; undefined on the photoreal tiles. */
+  buildings?: MeshArrays[];
 }
 
 export interface LayerDef {

@@ -21,9 +21,9 @@ interface Preset {
 }
 
 export const PRESETS: Record<TimeOfDay, Preset> = {
-  day: { elevation: 48, azimuth: 140, sun: "#fff1dc", sunIntensity: 2.7, ambient: 0.14, fog: "#b9cad6", fogDensity: 0.00005, night: 0, envIntensity: 0.22 },
-  golden: { elevation: 11, azimuth: 245, sun: "#ffad5c", sunIntensity: 4.6, ambient: 0.2, fog: "#d9b08a", fogDensity: 0.00007, night: 0.25, envIntensity: 0.3 },
-  night: { elevation: 35, azimuth: 120, sun: "#8fa6ff", sunIntensity: 0.3, ambient: 0.12, fog: "#070b14", fogDensity: 0.00008, night: 1, envIntensity: 0.04 },
+  day: { elevation: 44, azimuth: 145, sun: "#fff2de", sunIntensity: 2.9, ambient: 0.24, fog: "#c2d2de", fogDensity: 0.000045, night: 0, envIntensity: 0.55 },
+  golden: { elevation: 12, azimuth: 245, sun: "#ffb062", sunIntensity: 4.4, ambient: 0.26, fog: "#d9b38c", fogDensity: 0.000065, night: 0.25, envIntensity: 0.62 },
+  night: { elevation: 35, azimuth: 120, sun: "#8fa6ff", sunIntensity: 0.35, ambient: 0.16, fog: "#070b14", fogDensity: 0.00008, night: 1, envIntensity: 0.14 },
 };
 
 function sunVector(p: Preset): THREE.Vector3 {
@@ -126,9 +126,10 @@ export function Atmosphere({
       light.position.set(t.x + dir.x * 3000, dir.y * 3000, t.z + dir.z * 3000);
       return;
     }
-    // Quantize shadow box size to 50 m steps so damping does not rebuild projection every frame.
-    const rawReach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * 0.9, 250, maxShadowReach);
-    const reach = Math.round(rawReach / 50) * 50;
+    // Quantize shadow box size to 25 m steps so damping does not rebuild projection every frame,
+    // while keeping street-level views crisp (~15-25 cm shadow texels).
+    const rawReach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * 0.65, 160, maxShadowReach);
+    const reach = Math.round(rawReach / 25) * 25;
     const cam = light.shadow.camera as THREE.OrthographicCamera;
     if (cam.right !== reach) {
       cam.left = -reach;
@@ -160,12 +161,16 @@ export function Atmosphere({
       )}
       <Environment key={`env-${time}-${envResolution}`} frames={1} resolution={envResolution} environmentIntensity={preset.envIntensity}>
         <Sky sunPosition={skySun} turbidity={4} rayleigh={1.5} />
+        <mesh rotation-x={-Math.PI / 2} position-y={-2} scale={1000}>
+          <circleGeometry args={[1, 32]} />
+          <meshBasicMaterial color={time === "night" ? "#0b101c" : time === "golden" ? "#9e7c5a" : "#b8a88c"} />
+        </mesh>
         {time === "night" ? <ambientLight intensity={0.2} color="#203050" /> : null}
       </Environment>
       {look ? (
         <hemisphereLight args={[look.hemiSky, look.hemiGround, look.hemi]} />
       ) : (
-        <hemisphereLight args={[time === "night" ? "#22304a" : "#cfe3ff", time === "night" ? "#0a0d12" : "#8a7a62", preset.ambient]} />
+        <hemisphereLight args={[time === "night" ? "#263656" : "#d6e6ff", time === "night" ? "#0b0f16" : "#9c8a72", preset.ambient]} />
       )}
       <directionalLight
         ref={sun}
@@ -173,6 +178,7 @@ export function Atmosphere({
         intensity={preset.sunIntensity}
         castShadow={shadowsOn}
         shadow-mapSize={[shadowMapSize, shadowMapSize]}
+        shadow-radius={2.0}
         shadow-bias={-0.0004}
         shadow-normalBias={0.6}
         shadow-camera-near={10}
