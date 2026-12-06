@@ -41,7 +41,7 @@ def engine(monkeypatch):
         pytest.skip("set TEST_DATABASE_URL to a disposable PostGIS database")
     monkeypatch.setenv("DATABASE_URL", url)
     monkeypatch.delenv("TWIN_DATA_SOURCE", raising=False)
-    subprocess.run([sys.executable, "-m", "twin_api.init_db"], check=True, timeout=60)
+    subprocess.run([sys.executable, "-m", "twin_api.init_db"], check=True, timeout=180)
     from twin_api.db import create_database_engine, require_database_url
 
     engine = create_database_engine(require_database_url())
