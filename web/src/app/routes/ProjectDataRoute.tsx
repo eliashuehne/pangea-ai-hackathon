@@ -237,7 +237,7 @@ export function ProjectDataRoute() {
   const replay = new URLSearchParams({ changes: "play" });
   if (run.data) {
     replay.set("save_city_run", run.data.id);
-    if (run.data.baseline_revision !== revision) replay.set("save_city_baseline", String(run.data.baseline_revision));
+    replay.set("save_city_baseline", String(run.data.baseline_revision));
   }
   return (
     <div className="grid gap-7">

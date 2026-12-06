@@ -108,16 +108,16 @@ function ChangeGeometry({ scene, project, meta, time, focused, commit, reason }:
         </mesh>
       ) : null}
       {lines.length ? (
-        <Line points={lines} segments color={appearance.hue.plan} lineWidth={focused ? 4 : 2.5} depthTest={false} depthWrite={false} renderOrder={13}
+        <Line points={lines} segments color={appearance.hue.plan} lineWidth={focused ? 4 : 2.5} transparent depthTest={false} depthWrite={false} renderOrder={13}
           onClick={(event) => { event.stopPropagation(); select(); }} />
       ) : null}
       {origins.length ? (
-        <Line points={origins} segments color={appearance.plan.ghost.color} lineWidth={2} depthTest={false} depthWrite={false} renderOrder={13} />
+        <Line points={origins} segments color={appearance.plan.ghost.color} lineWidth={2} transparent depthTest={false} depthWrite={false} renderOrder={13} />
       ) : null}
       {points.map(([x, y, z], index) => (
         <mesh key={index} position={[x, y + 9, z]} renderOrder={13} onClick={(event) => { event.stopPropagation(); select(); }}>
           <cylinderGeometry args={[10, 10, 20, 10]} />
-          <meshBasicMaterial color={appearance.hue.plan} depthTest={false} depthWrite={false} />
+          <meshBasicMaterial color={appearance.hue.plan} transparent depthTest={false} depthWrite={false} />
         </mesh>
       ))}
     </group>
