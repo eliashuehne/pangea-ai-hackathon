@@ -2,7 +2,7 @@
 // Boot, state, frame loop and picking. Layer modules and the tour plug in through `ctx`.
 // The contract is documented in twin/README.md.
 
-import { PALETTE, rgb, mix, clamp01, smooth, easeInOut, MATERIAL, makeLighting } from './style.js';
+import { PALETTE, rgb, mix, clamp01, smooth, easeInOut, MATERIAL, makeLighting, THEME } from './style.js';
 import { SOURCES, CITY } from './sources.js';
 import { createIO } from './io.js';
 import { createNumbers, formatValue } from './numbers.js';
@@ -10,7 +10,9 @@ import { createKeys } from './keys.js';
 import { createUI } from './ui.js';
 import { WORLD, WORLD_ID, SAT_START, PHOTO } from './world.js'; // design study: world looks
 
-const MODULE_IDS = WORLD ? ['ground', 'city', 'hazards', 'plan', 'network', 'systems'] : ['city', 'hazards', 'plan', 'network', 'systems']; // load list and draw order
+const MODULE_IDS = WORLD
+  ? ['ground', 'city', 'hazards', 'plan', 'network', 'systems', 'growth']
+  : ['city', 'hazards', 'plan', 'network', 'systems', 'growth']; // load list and draw order
 const HOME = { longitude: -0.3745, latitude: 39.468, zoom: 12.3, pitch: 52, bearing: -16 };
 const LIMITS = { maxPitch: 85, minZoom: 8.5, maxZoom: 19.5 };
 const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
@@ -344,10 +346,65 @@ frameHooks.add((dt) => {
   return true;
 });
 
+// ---------------------------------------------------------------- study backgrounds (design-ui, not for merge)
+// ?theme=photo puts the PNOA orthophoto of the IGN under the city (CC BY 4.0, "Obra derivada de
+// PNOA 2024 CC-BY 4.0 scne.es") and hides the drawn ground. The tiles come from the WMS at run time.
+if (THEME) document.documentElement.dataset.theme = THEME;
+const PHOTO_HIDE = new Set((params.get('hide') || 'city-ground,city-landcover').split(','));
+let photo = null;
+function photoLayer() {
+  if (photo) return photo;
+  const R = 6378137;
+  const X = (lon) => ((lon * Math.PI) / 180) * R;
+  const Y = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * R;
+  photo = new deck.TileLayer({
+    id: 'photo-pnoa',
+    tileSize: 512,
+    minZoom: 9,
+    maxZoom: 18,
+    extent: [-0.66, 39.2, -0.1, 39.66],
+    maxRequests: 12,
+    getTileData: async ({ bbox, signal }) => {
+      const { west, south, east, north } = bbox;
+      const url =
+        'https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=' +
+        `&FORMAT=image/jpeg&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=${X(west)},${Y(south)},${X(east)},${Y(north)}`;
+      const r = await fetch(url, { signal });
+      if (!r.ok) return null;
+      const bmp = await createImageBitmap(await r.blob());
+      // Far out at sea the WMS has no photo and answers with white. Those pixels become
+      // transparent, so the sea colour of the page shows instead of white wedges.
+      const c = new OffscreenCanvas(bmp.width, bmp.height);
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(bmp, 0, 0);
+      const img = g.getImageData(0, 0, c.width, c.height);
+      const d = img.data;
+      let white = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i] > 250 && d[i + 1] > 250 && d[i + 2] > 250) white++;
+      const share = white / (d.length / 4);
+      if (share < 0.02) return bmp;
+      if (share > 0.98) return null;
+      for (let i = 0; i < d.length; i += 4) if (Math.min(d[i], d[i + 1], d[i + 2]) > 185) d[i + 3] = 0;
+      g.putImageData(img, 0, 0);
+      return c.transferToImageBitmap();
+    },
+    renderSubLayers: (props) => {
+      if (!props.data) return null;
+      const { west, south, east, north } = props.tile.bbox;
+      return new deck.BitmapLayer(props, { data: null, image: props.data, bounds: [west, south, east, north] });
+    },
+    onViewportLoad: () => {
+      window.__photoLoads = (window.__photoLoads || 0) + 1;
+      dirty = true;
+    }
+  });
+  return photo;
+}
+
 // ---------------------------------------------------------------- frame loop
 function render() {
   dirty = false;
-  const layers = [];
+  let layers = [];
   for (const m of modules) {
     if (m.status !== 'ready' || !m.def.layers) continue;
     try {
@@ -357,6 +414,7 @@ function render() {
       fail(m, e);
     }
   }
+  if (THEME === 'photo') layers = [photoLayer(), ...layers.filter((l) => !PHOTO_HIDE.has(l.id))];
   deckgl.setProps({ layers });
   ui.tick();
 }

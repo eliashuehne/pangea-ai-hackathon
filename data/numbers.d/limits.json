@@ -184,6 +184,102 @@
    "used_in": [
     "readme"
    ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.residents_without_data_today",
+   "unit": "residents",
+   "text": "Residents today on 100 m cells inside the boundary where the liquefaction map has no value.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum the population band over cells with population where every liquefaction class band and the in_zone band are empty.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "liquefaction_no_data_residents_today",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.quake_pga.max_g",
+   "unit": "g",
+   "text": "Highest peak ground acceleration of the toolkit's earthquake layer (quake_pga) on cells with population inside the boundary.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Maximum of the quake_pga band over cells with population.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "quake_pga_max_g",
+    "round": 3
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.zone_min_pga_g",
+   "unit": "g",
+   "text": "Peak ground acceleration from which list_layers counts a liquefaction zone.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
+    "inputs": [
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e4ed8844b6adfe00"
+    ],
+    "step": "Read the quake_pga threshold from the in_zone_rule of the liquefaction layer in the list_layers answer.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "liquefaction_zone_min_pga_g",
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.residents_without_data_plan",
+   "unit": "residents",
+   "text": "Residents that the housing plan places on 100 m cells inside the boundary where the liquefaction map has no value, summed per cell before the rounding to districts.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/check.py",
+    "command": "uv run python -m twin_api.plan.check (from backend/) --write-limits",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "plan/districts.geojson",
+     "plan/moves.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Spread each district's residents over its cells by the plan rule (residents of today stay, newcomers fill free room up to the density cap) and sum them over the cells where the band liquefaction:in_zone has no value.",
+    "output": "plan/limits.json",
+    "path": "liquefaction_no_value.residents_after_plan",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ],
+   "note": "plan/limits.json comes with branch housing-plan (PR #18); until it is merged this entry is not verified."
   }
  ]
 }

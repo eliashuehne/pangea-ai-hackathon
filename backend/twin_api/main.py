@@ -5,11 +5,16 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from .sources import DataSource, LayerInfo, Project, SourceUnavailable, create_data_source
+from .sources import DataSource, LayerInfo, NumberEntry, Project, SourceUnavailable, create_data_source
 
 
 class ProjectList(BaseModel):
     projects: list[Project]
+
+
+class NumberList(BaseModel):
+    source: str
+    numbers: list[NumberEntry]
 
 
 class LayerList(BaseModel):
@@ -71,3 +76,14 @@ def get_layer(project_id: str, key: str, request: Request) -> dict[str, Any]:
     if layer is None:
         raise HTTPException(status_code=404, detail="Unknown or unbuilt layer")
     return layer
+
+
+@app.get("/api/v1/projects/{project_id}/numbers")
+def list_numbers(project_id: str, request: Request, verified_only: bool = False) -> NumberList:
+    source = _source(request)
+    numbers = source.list_numbers(project_id)
+    if numbers is None:
+        raise HTTPException(status_code=404, detail="Unknown project")
+    if verified_only:
+        numbers = [n for n in numbers if n.verified]
+    return NumberList(source=source.name, numbers=numbers)

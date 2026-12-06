@@ -1,0 +1,21 @@
+{
+  "source": "fixture",
+  "numbers": [
+    {
+      "id": "valencia.today.flood_river.residents_in_zone",
+      "value": 83230,
+      "unit": "residents",
+      "text": "Residents in the river flood zone of the 1-in-500-year flood (depth above 0 m, not permanent water) today, as check_city counts them.",
+      "verified": true,
+      "call_id": "9924905561477caa",
+      "data_version": "2026-12-02b",
+      "source": {
+        "kind": "toolkit",
+        "tool": "check_city",
+        "call_id": "9924905561477caa",
+        "path": "payload.hazards[layer=flood_river].residents_in_zone",
+        "round": 0
+      }
+    }
+  ]
+}

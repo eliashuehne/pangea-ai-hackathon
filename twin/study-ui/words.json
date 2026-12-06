@@ -1,0 +1,62 @@
+{
+ "O1-start": {
+  "words": 30,
+  "text": "Valencia 860,025 residents Today Plan Worst cases Residents in zone River flood 83,230 Coastal flood 13,808 Wildfire 33,610 Heat city-wide In at least one zone about 111,000 Aerial Flight 3:00"
+ },
+ "O1-case": {
+  "words": 61,
+  "text": "Valencia 860,025 residents Today Plan Worst cases Residents in zone River flood 83,230 Coastal flood 13,808 Wildfire 33,610 Heat city-wide In at least one zone about 111,000 Aerial Flight 3:00 River flood 1 in 500 years 83,230 residents live in the river flood zone today. Today 83,230 Plan 0 −83,230 residents in the zone with the plan Assumptions and data limits"
+ },
+ "O1-plan": {
+  "words": 75,
+  "text": "Valencia 860,025 residents Today Plan Worst cases Residents in zone River flood 83,230 0 Coastal flood 13,808 0 Wildfire 33,610 0 Heat city-wide In at least one zone 111,000 0 Aerial Flight 3:00 Plan In the plan, 0 residents live in a hazard zone. Today about 111,000 do. Today 111,000 Plan 0 −111,000 residents in a hazard zone with the plan 169,936 residents move, 1,798 m on average. All figures (3) Assumptions and data limits"
+ },
+ "O1-detail": {
+  "words": 126,
+  "text": "Valencia 860,025 residents Today Plan Worst cases Residents in zone River flood 83,230 0 Coastal flood 13,808 0 Wildfire 33,610 0 Heat city-wide In at least one zone 111,000 0 Aerial Flight 3:00 Housing district D-04-08 checked with read_sites 25,000 residents live here in the plan. 4,078 of them move in. Today 20,922computed by the plan Plan 25,000 +4,078 residents move in Receipt Residents of D-04-08 in the plan, as read_sites echoes them read_sites data 2026-12-02b 2026-12-06 01:52 UTC Answer: read 11 of 128 sites at 1 layers: call again with offset=44 for the rest Arguments: sites_ref 44e956830d55e268 · boundary_ref e39384d8b7900f24 · layers [\"population\"] · offset 33 call_id 480d3d3a5d83dcb1 · data/calllog.jsonl All figures (5) How this was checked Assumptions and data limits"
+ },
+ "O1-flight": {
+  "words": 44,
+  "text": "13,808 residents live in the coastal flood zone today. The data show the coastal flood for this scenario: 1 in 1000 years on the sea level of 2100. The toolkit gives a zone and no water depth. · receipt 9924905561477caa Harbour and coast 0:28 / 3:00"
+ },
+ "O2-start": {
+  "words": 24,
+  "text": "Valencia has 860,025 residents. About 111,000 of them live in a hazard zone today. River flood Coastal flood Wildfire Heat Today Plan Aerial Flight"
+ },
+ "O2-case": {
+  "words": 41,
+  "text": "River flood 1 in 500 years 83,230 residents live in the river flood zone today. Today 83,230 Plan 0 −83,230 residents in the zone with the plan Assumptions and data limits River flood Coastal flood Wildfire Heat Today Plan Aerial Flight"
+ },
+ "O2-plan": {
+  "words": 52,
+  "text": "Plan In the plan, 0 residents live in a hazard zone. Today about 111,000 do. Today 111,000 Plan 0 −111,000 residents in a hazard zone with the plan 169,936 residents move, 1,798 m on average. All figures (3) Assumptions and data limits River flood Coastal flood Wildfire Heat Today Plan Aerial Flight"
+ },
+ "O2-detail": {
+  "words": 103,
+  "text": "Housing district D-04-08 checked with read_sites 25,000 residents live here in the plan. 4,078 of them move in. Today 20,922computed by the plan Plan 25,000 +4,078 residents move in Receipt Residents of D-04-08 in the plan, as read_sites echoes them read_sites data 2026-12-02b 2026-12-06 01:52 UTC Answer: read 11 of 128 sites at 1 layers: call again with offset=44 for the rest Arguments: sites_ref 44e956830d55e268 · boundary_ref e39384d8b7900f24 · layers [\"population\"] · offset 33 call_id 480d3d3a5d83dcb1 · data/calllog.jsonl All figures (5) How this was checked Assumptions and data limits River flood Coastal flood Wildfire Heat Today Plan Aerial Flight"
+ },
+ "O2-flight": {
+  "words": 41,
+  "text": "13,808 residents live in the coastal flood zone today. The data show the coastal flood for this scenario: 1 in 1000 years on the sea level of 2100. The toolkit gives a zone and no water depth. · receipt 9924905561477caa 0:28 / 3:00"
+ },
+ "O3-start": {
+  "words": 1,
+  "text": "Plan"
+ },
+ "O3-case": {
+  "words": 13,
+  "text": "River flood 83,230 residents in the zone today 0 in the plan Plan"
+ },
+ "O3-plan": {
+  "words": 11,
+  "text": "Plan 0 residents in a hazard zone about 111,000 today Plan"
+ },
+ "O3-detail": {
+  "words": 94,
+  "text": "Plan Housing district D-04-08 checked with read_sites 25,000 residents live here in the plan. 4,078 of them move in. Today 20,922computed by the plan Plan 25,000 +4,078 residents move in Receipt Residents of D-04-08 in the plan, as read_sites echoes them read_sites data 2026-12-02b 2026-12-06 01:52 UTC Answer: read 11 of 128 sites at 1 layers: call again with offset=44 for the rest Arguments: sites_ref 44e956830d55e268 · boundary_ref e39384d8b7900f24 · layers [\"population\"] · offset 33 call_id 480d3d3a5d83dcb1 · data/calllog.jsonl All figures (5) How this was checked Assumptions and data limits"
+ },
+ "O3-flight": {
+  "words": 39,
+  "text": "13,808 residents live in the coastal flood zone today. The data show the coastal flood for this scenario: 1 in 1000 years on the sea level of 2100. The toolkit gives a zone and no water depth. · receipt 9924905561477caa"
+ }
+}

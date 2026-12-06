@@ -1,0 +1,106 @@
+{
+  "note": "Motion scores of the design study 'camera and animation' (B1 to B3). A score is data: camera keys, tracks from 0 to 1 over time, and curves as cubic-bezier control points. Any renderer can play it. Format: twin/motion/README.md. All three scores show the same sequence: approach to the old bed of the Turia, the river flood rises, change to the plan.",
+  "curves": {
+    "linear": [0, 0, 1, 1],
+    "inOut": [0.45, 0, 0.55, 1],
+    "inOutStrong": [0.77, 0, 0.175, 1],
+    "out": [0.22, 0.61, 0.36, 1],
+    "outStrong": [0.16, 1, 0.3, 1],
+    "in": [0.55, 0.06, 0.68, 0.19]
+  },
+  "scores": {
+    "B1": {
+      "title": "Flyover",
+      "duration_s": 14,
+      "camera": {
+        "mode": "spline",
+        "start_speed": 0.6,
+        "end_speed": 0.3,
+        "keys": [
+          { "t": 0, "longitude": -0.3478, "latitude": 39.45, "zoom": 12.95, "pitch": 50, "bearing": -46 },
+          { "t": 4, "longitude": -0.3545, "latitude": 39.459, "zoom": 13.5, "pitch": 59, "bearing": -43 },
+          { "t": 8, "longitude": -0.3615, "latitude": 39.4672, "zoom": 13.9, "pitch": 63, "bearing": -44 },
+          { "t": 11, "longitude": -0.3668, "latitude": 39.4728, "zoom": 13.9, "pitch": 62, "bearing": -52 },
+          { "t": 14, "longitude": -0.3712, "latitude": 39.4768, "zoom": 13.75, "pitch": 60, "bearing": -64 }
+        ]
+      },
+      "wave": { "type": "directional", "origin": [-0.35, 39.455], "bearing": -42, "length_m": 5200, "soft": 0.16 },
+      "moves_style": { "kind": "arcs", "height": 0.15, "trail": 0.28 },
+      "tracks": {
+        "water": [ { "t": 2, "v": 0 }, { "t": 7.5, "v": 1, "ease": "inOut" } ],
+        "water_alpha": [ { "t": 8.2, "v": 1 }, { "t": 11.4, "v": 0, "ease": "inOut" } ],
+        "vacate": [ { "t": 8, "v": 0 }, { "t": 12.2, "v": 1, "ease": "linear" } ],
+        "green": [ { "t": 8.4, "v": 0 }, { "t": 12.8, "v": 1, "ease": "linear" } ],
+        "moves": [ { "t": 8.2, "v": 0 }, { "t": 13.4, "v": 1, "ease": "linear" } ],
+        "receive": [ { "t": 9.6, "v": 0 }, { "t": 12.6, "v": 1, "ease": "inOut" } ],
+        "network": [ { "t": 9.2, "v": 0 }, { "t": 14, "v": 1, "ease": "linear" } ]
+      },
+      "captions": [
+        { "from": 2.4, "to": 8.4, "scene": "river", "follow": "water", "count": "continuous", "in_s": 0.5, "out_s": 0.4 },
+        { "from": 9, "to": 14.5, "scene": "plan", "step": 0, "follow": "moves", "count": "continuous", "in_s": 0.5, "out_s": 0.4 }
+      ]
+    },
+    "B2": {
+      "title": "Shots",
+      "duration_s": 14,
+      "camera": {
+        "mode": "shots",
+        "shots": [
+          { "from": 0, "to": 3.2, "in": "cut", "ease": "linear",
+            "start": { "longitude": -0.367, "latitude": 39.47, "zoom": 12.85, "pitch": 46, "bearing": -34 },
+            "end": { "zoom": 13.0, "bearing": -31 } },
+          { "from": 3.2, "to": 8.8, "in": "cut", "ease": "linear",
+            "start": { "longitude": -0.3548, "latitude": 39.46, "zoom": 14.2, "pitch": 66, "bearing": -44 },
+            "end": { "longitude": -0.356, "latitude": 39.4612, "zoom": 14.35, "bearing": -36 } },
+          { "from": 8.8, "to": 14, "in": "dissolve", "in_s": 0.8, "ease": "linear",
+            "start": { "longitude": -0.3655, "latitude": 39.4705, "zoom": 13.15, "pitch": 54, "bearing": -56 },
+            "end": { "zoom": 13.3, "bearing": -46 } }
+        ]
+      },
+      "wave": { "type": "none" },
+      "moves_style": { "kind": "arcs", "height": 0.22, "trail": 0.28 },
+      "tracks": {
+        "water": [ { "t": 3.8, "v": 0 }, { "t": 7, "v": 1, "ease": "out" } ],
+        "water_alpha": [ { "t": 8.79, "v": 1 }, { "t": 8.8, "v": 0 } ],
+        "vacate": [ { "t": 9.4, "v": 0 }, { "t": 11, "v": 1, "ease": "inOutStrong" } ],
+        "green": [ { "t": 10, "v": 0 }, { "t": 11.6, "v": 1, "ease": "out" } ],
+        "moves_lines": [ { "t": 9.6, "v": 0 }, { "t": 10.6, "v": 1, "ease": "out" }, { "t": 12.2, "v": 1 }, { "t": 13.4, "v": 0.3, "ease": "inOut" } ],
+        "receive": [ { "t": 10.8, "v": 0 }, { "t": 12.2, "v": 1, "ease": "out" } ],
+        "network": [ { "t": 10.8, "v": 0 }, { "t": 13.8, "v": 1, "ease": "out" } ]
+      },
+      "captions": [
+        { "from": 7.2, "to": 8.7, "scene": "river", "count": "none", "in_s": 0.3, "out_s": 0.2 },
+        { "from": 11.4, "to": 14.5, "scene": "plan", "step": 0, "count": "none", "in_s": 0.3, "out_s": 0.3 }
+      ]
+    },
+    "B3": {
+      "title": "Model table",
+      "duration_s": 15,
+      "camera": {
+        "mode": "spline",
+        "start_speed": 1,
+        "end_speed": 1,
+        "keys": [
+          { "t": 0, "longitude": -0.367, "latitude": 39.4705, "zoom": 13.05, "pitch": 40, "bearing": -26 },
+          { "t": 15, "longitude": -0.367, "latitude": 39.4705, "zoom": 13.17, "pitch": 40, "bearing": -22 }
+        ]
+      },
+      "wave": { "type": "radial", "origin": [-0.362, 39.468], "radius_m": 5200, "soft": 0.1 },
+      "moves_style": { "kind": "tokens", "height": 0, "trail": 0.07 },
+      "tracks": {
+        "water": [ { "t": 0.8, "v": 0 }, { "t": 3.6, "v": 1, "ease": "linear" }, { "t": 5, "v": 1 }, { "t": 5.8, "v": 0, "ease": "linear" }, { "t": 11.4, "v": 0 }, { "t": 14.2, "v": 1, "ease": "linear" } ],
+        "water_alpha": [ { "t": 5.8, "v": 1 }, { "t": 5.81, "v": 0.6 } ],
+        "vacate": [ { "t": 6, "v": 0 }, { "t": 8.2, "v": 1, "ease": "linear" } ],
+        "moves": [ { "t": 6.2, "v": 0 }, { "t": 9.6, "v": 1, "ease": "linear" } ],
+        "moves_lines": [ { "t": 6.2, "v": 0 }, { "t": 6.8, "v": 0.45, "ease": "linear" }, { "t": 9.2, "v": 0.45 }, { "t": 10, "v": 0, "ease": "linear" } ],
+        "green": [ { "t": 7, "v": 0 }, { "t": 9.4, "v": 1, "ease": "linear" } ],
+        "receive": [ { "t": 8, "v": 0 }, { "t": 9.6, "v": 1, "ease": "linear" } ],
+        "network": [ { "t": 8.6, "v": 0 }, { "t": 11.4, "v": 1, "ease": "linear" } ]
+      },
+      "captions": [
+        { "from": 1, "to": 5.6, "scene": "river", "follow": "water", "count": "steps", "steps": 12, "in_s": 0.2, "out_s": 0.2 },
+        { "from": 6.4, "to": 11.2, "scene": "plan", "step": 0, "follow": "moves", "count": "steps", "steps": 12, "in_s": 0.2, "out_s": 0.2 }
+      ]
+    }
+  }
+}
