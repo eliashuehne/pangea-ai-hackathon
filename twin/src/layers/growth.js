@@ -3,22 +3,24 @@
 // experiment that rebuilt the Tokyo rail network). Written by scripts/grow_network.py.
 // Format living-city-growth/1, files in network/growth/:
 //
-// tubes.geojson      LineStrings, one per tube (road chain between junctions): id, reach_m (network
-//                    distance from the start district, used for the exploration front), zone_m,
+// tubes.geojson      LineStrings, one per tube (road chain between junctions): id, reach_m, zone_m,
 //                    hazards, crossing (G1 ...), alive, r_final
-// frames.json        frames[k] = {step, t, r}; r holds one value 0..255 per tube, in the order of
-//                    tubes.geojson: r = 255 (D / d_ref)^(1/4), the tube radius from D = pi r^4 / (8 eta)
+// frames.json        frames[k] = {t, t_model, step, phase, r}; t is the share of the playback (0 to 1,
+//                    by frame), t_model the model time, phase the name of the phase the frame belongs
+//                    to. r holds one value 0..255 per tube, in the order of tubes.geojson:
+//                    r = 255 (D / d_ref)^(1/4), the tube radius from D = pi r^4 / (8 eta)
 // crossings.geojson  places where the grown network passes a counted zone: id, kind, name, zone_m,
 //                    depth_max_m, stage1 (ids of stage 1 crossings on the same tubes)
 // meta.json          parameters with their place in the paper, rules, measures, comparison with stage 1
 //
-// ?growth=<folder> reads the files from another folder.
-// The switch plays two phases. First the plasmodium explores the safe streets from the start district
-// (reach_m), as in Fig. 1 of the paper. Then the tubes adapt as in Fig. 4: most die, a few thicken.
+// ?growth=<folder> reads the files from another folder. network/growth/strike holds the worst-case
+// run of the same model: the same format, with an event at the frame where the worst case strikes.
+// The switch plays the frames of the file in order: the playback position maps linearly to the frame
+// index, and the radii are interpolated between two frames. The phases come from the file, not from
+// this module.
 
 import { PALETTE, rgb } from '../core/style.js';
 
-const EXPLORE_SHARE = 0.18; // share of the playback for the exploration front (display choice)
 const WIDTH_MAX_M = 34; // width of a tube with r = 255 (display choice)
 const WIDTH_MIN_PX = 0.7;
 
@@ -43,32 +45,37 @@ export default {
     if (this.empty) return;
     this.tubes = tubes.features.map((f, i) => ({ i, path: f.geometry.coordinates, p: f.properties || {} }));
     this.n = this.tubes.length;
-    this.reach = this.tubes.map((t) => (t.p.reach_m == null ? Infinity : t.p.reach_m));
-    this.reachMax = this.reach.filter(Number.isFinite).reduce((a, b) => Math.max(a, b), 1);
     this.frames = frames.frames.map((f) => Uint8Array.from(f.r));
-    this.times = frames.frames.map((f) => f.t);
+    // model time per frame; older files only have t
+    this.times = frames.frames.map((f) => (Number.isFinite(f.t_model) ? f.t_model : f.t));
+    this.phases = frames.frames.map((f) => f.phase || '');
+    this.phase = '';
+    // events: [{frame, t_model, what}], for example the frame at which the worst case strikes
+    this.events = Array.isArray(frames.events) ? frames.events.filter((e) => Number.isFinite(e.frame)) : [];
+    this.at = 0;
     this.r = new Float32Array(this.n);
     this.crossings = ((crossings && crossings.features) || []).map((f) => ({ paths: f.geometry.coordinates, p: f.properties || {} }));
     this.tAt = 0;
   },
 
-  // tube radii (0..255) for the playback position p
+  // tube radii (0..255) for the playback position p: p maps linearly to the frame index
   radii(p) {
     const F = this.frames.length;
-    if (p <= EXPLORE_SHARE) {
-      const front = (p / EXPLORE_SHARE) * this.reachMax;
-      const r0 = this.frames[0];
-      for (let i = 0; i < this.n; i++) this.r[i] = this.reach[i] <= front ? r0[i] : 0;
-      this.tAt = 0;
+    if (F === 1) {
+      this.r.set(this.frames[0]);
+      this.tAt = this.times[0];
+      this.phase = this.phases[0];
       return;
     }
-    const x = ((p - EXPLORE_SHARE) / (1 - EXPLORE_SHARE)) * (F - 1);
+    const x = Math.max(0, Math.min(1, p)) * (F - 1);
     const k = Math.min(F - 2, Math.floor(x));
     const w = Math.min(1, x - k);
     const a = this.frames[k];
     const b = this.frames[k + 1];
     for (let i = 0; i < this.n; i++) this.r[i] = a[i] + (b[i] - a[i]) * w;
     this.tAt = this.times[k] + (this.times[k + 1] - this.times[k]) * w;
+    this.phase = this.phases[w < 0.5 ? k : k + 1];
+    this.at = x;
   },
 
   layers(state, ctx) {
@@ -76,6 +83,12 @@ export default {
     const p = state.progress.growth ?? 0;
     if (p <= 0) return [];
     this.radii(p);
+    // the legend names the phase and the model time: refresh it when either changes
+    const shown = `${this.phase}|${Math.round(this.tAt)}|${this.events.filter((e) => this.at >= e.frame).length}`;
+    if (shown !== this.shown) {
+      this.shown = shown;
+      ctx.ui.legendChanged();
+    }
     const { deck } = ctx;
     const key = Math.round(p * 4000);
     const yellow = rgb(PALETTE.network);
@@ -152,7 +165,12 @@ export default {
   legend(state) {
     if (this.empty) return state.on.growth ? '<b>Growing network</b> The files in network/growth/ are not in this checkout yet.' : '';
     if (!state.on.growth) return '';
+    const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const past = this.events
+      .filter((e) => this.at >= e.frame)
+      .map((e) => ` At model time ${Number(e.t_model).toFixed(1)}: ${esc(e.what)}.`)
+      .join('');
     const par = this.meta && this.meta.params ? ` I0 = ${this.meta.params.I0}, gamma = ${this.meta.params.gamma}.` : '';
-    return `<span class="sw" style="background:${PALETTE.network}"></span><b>Growing network</b> Adaptive network model of Tero et al. 2010 on today's safe streets, model time t = ${this.tAt.toFixed(1)}.${par} Width follows the tube radius. Red tubes pass a counted zone.`;
+    return `<span class="sw" style="background:${PALETTE.network}"></span><b>Growing network</b> Adaptive network model of Tero et al. 2010 on today's safe streets, phase ${this.phase || 'not named in the file'}, model time t_model = ${this.tAt.toFixed(1)}.${par} Width follows the tube radius. Red tubes pass a counted zone.${past}`;
   }
 };
