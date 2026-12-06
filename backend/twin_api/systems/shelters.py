@@ -328,11 +328,13 @@ class Graph:
 def build_graph(roads, exclude, ground, metric, step):
     g = Graph()
     g.road_pairs = defaultdict(list)
+    g.name_of = {}
     st = Counter()
     km = Counter()
     for f in roads:
         cls = (f.get("properties") or {}).get("class")
         rid = (f.get("properties") or {}).get("id")
+        rname = (f.get("properties") or {}).get("name")
         geom = f.get("geometry") or {}
         if geom.get("type") == "LineString":
             lines = [geom["coordinates"]]
@@ -348,6 +350,8 @@ def build_graph(roads, exclude, ground, metric, step):
             prev = None
             for pt in line:
                 n = g.node(pt[0], pt[1])
+                if rname and n not in g.name_of:
+                    g.name_of[n] = rname
                 if prev is not None and n != prev:
                     a, b = g.xy(prev), g.xy(n)
                     w = metric.d(a, b)
@@ -882,6 +886,7 @@ def main() -> int:
     receipts = load_json(rpath) if rpath.exists() else {}
     rsites = receipts.get("sites", {})
     receipt_calls = sorted({v["call_id"] for v in receipts.get("groups", {}).values()})
+    named_idx = NodeIndex(g, metric, list(g.name_of))
     liq_classes = [b for b in g100.col if b.startswith("liquefaction:") and b != "liquefaction:in_zone"]
 
     # floor area of the buildings on safe ground near each site (a shelter can
@@ -926,12 +931,31 @@ def main() -> int:
         else:
             what = "an existing building"
         wmax = round(ps["wmax"])
+        street = None
+        near_named = named_idx.near(site["lon"], site["lat"], 1, cfg["snap_max_m"])
+        if near_named:
+            street = g.name_of[near_named[0][1]]
+        word = "New shelter" if site["tier"] == 3 else "Shelter"
+        name = f"{word} {sid}, {street}" if street else f"{word} {sid}"
+        within_n = round(within_any[s])
+        if site["tier"] == 1:
+            why = (f"{sid} is the existing building with the most floor area ({round(site['floor_area_m2']):,} m2) "
+                   f"in its 100 m cell, its footprint lies outside every counted zone with {site['margin_m']:g} m "
+                   f"to spare, and {within_n:,} residents of the plan live within a {limit:.0f} m walk of it.")
+        elif site["tier"] == 2:
+            why = (f"{sid} is the largest building on safe ground in its 100 m cell, where no building of at least "
+                   f"{cfg['min_footprint_m2']:g} m2 has {cfg['site_margin_m']:g} m to spare from every counted zone, "
+                   f"and {within_n:,} residents of the plan live within a {limit:.0f} m walk of it.")
+        else:
+            why = (f"{sid} is a new shelter on safe ground because no existing building on safe ground reaches "
+                   f"the {within_n:,} residents of the plan who live within a {limit:.0f} m walk of this place.")
         text = (f"Shelter {sid} is {what} on safe ground, outside every counted zone. "
                 f"It serves {served_int[s]:,} residents within a {limit:.0f} m walk on safe streets, "
                 f"and the longest walk to it is {wmax} m. At {m2pp:g} m2 per person it needs "
                 f"{fa_need:,} m2 of floor area.")
         props = {
             "id": sid, "system": "shelters", "kind": site["kind"], "tier": site["tier"],
+            "name": name, "why": why,
             "residents_served": served_int[s],
             "capacity_people": cap,
             "floor_area_needed_m2": fa_need,
@@ -959,8 +983,9 @@ def main() -> int:
             "zone_share_receipt": rec.get("zone_share") if rec else None,
             "verified": bool(rec and rec.get("zone_free")),
             "call_ids": site_calls,
-            "numbers": {m: f"{CITY}.{AREA}.{key}.{m}"
-                        for m in ("residents_served", "walk_max_m", "floor_area_needed_m2")},
+            "numbers": {"residents_served": f"{CITY}.{AREA}.{key}.residents",
+                        "walk_max_m": f"{CITY}.{AREA}.{key}.walk_max_m",
+                        "floor_area_needed_m2": f"{CITY}.{AREA}.{key}.floor_area_m2"},
             "text": text,
         }
         shelters.append({"type": "Feature", "id": sid,
@@ -1187,31 +1212,30 @@ def register_fragment(cfg, kpi, shelters, inputs):
         src = dict(base, step=step, output=output, path=path)
         if rnd_ is not None:
             src["round"] = rnd_
-        return {"id": f"{CITY}.{AREA}.{subject}.{measure}", "unit": unit, "text": text,
-                "source": src, "data_version": cfg["data_version"]}
+        return {"id": f"{CITY}.{AREA}.{subject}.{measure}", "unit": unit, "text": text, "source": src}
 
     meta = "systems/shelters_meta.json"
     L = kpi["walk_limit_m"]
     nums = [
-        entry("all", "sites", "count", f"Number of shelters needed so that every resident of the plan reaches one within a {L} m walk on safe streets.",
+        entry("sites", "count", "count", "Number of shelters the plan needs so that every resident reaches one within the walk limit on streets outside every counted zone.",
               "greedy cover of the plan's residents by candidate buildings on safe ground, then redundant sites dropped", meta, "kpi.sites"),
         entry("walk", "limit_m", "m", "Walking distance within which every resident should reach a shelter, a design choice of the plan.",
               "set in systems/shelters_config.json (walk_limit_m)", meta, "kpi.walk_limit_m"),
-        entry("residents", "share_within_limit", "%", f"Share of the plan's residents who reach a shelter within a {L} m walk on streets outside every counted zone.",
+        entry("residents", "within_limit_pct", "%", "Share of the plan's residents who reach a shelter within the walk limit on streets outside every counted zone.",
               "residents of each 100 m cell, spread from the declared district totals, summed over cells whose walk to the nearest shelter is within the limit", meta, "kpi.share_within_limit_pct", 2),
         entry("walk", "longest_m", "m", "Longest walk from any home cell of the plan to its nearest shelter on safe streets.",
-              "multi-source shortest paths from all shelters on the safe street graph, maximum over home cells", meta, "kpi.walk_max_m"),
+              "multi-source shortest paths from all shelters on the safe street graph, maximum over home cells with residents", meta, "kpi.walk_max_m"),
         entry("walk", "mean_m", "m", "Average walk from home to the nearest shelter, weighted by residents.",
               "resident-weighted mean of the walk per home cell", meta, "kpi.walk_mean_m"),
-        entry("capacity", "persons", "persons", "Places in all shelters together, one for every resident of each catchment.",
+        entry("capacity", "people", "people", "Places in all shelters together, one for every resident of each catchment.",
               "sum over shelters of residents served times design_share", meta, "kpi.capacity_total_persons"),
-        entry("capacity", "floor_area_m2", "m2", f"Floor area all shelters need together at {cfg['m2_per_person']:g} m2 per person.",
+        entry("capacity", "floor_area_m2", "m2", "Floor area all shelters need together at the minimum covered space per person.",
               "sum over shelters of places times m2_per_person", meta, "kpi.floor_area_total_m2"),
-        entry("capacity", "nearby_share", "%", f"Share of the floor area all shelters need that existing buildings on safe ground within {cfg['cluster_radius_m']} m of each shelter already provide.",
-              "per shelter, floor area (footprint times floors) of buildings on safe ground within the radius, capped at the need, summed and divided by the total need", meta, "kpi.need_covered_nearby_pct", 1),
-        entry("park_exit", "river_parks", "count", "Parks on freed land in the river flood zone with a mapped walk out to safe ground.",
-              "parks of plan/freed_land.geojson with flood_river among their hazards that reach safe ground on foot", meta, "kpi.park_exits_river"),
-        entry("park_exit", "river_longest_m", "m", "Longest walk from a point inside a river-zone park to safe ground that connects to a shelter.",
+        entry("capacity", "nearby_pct", "%", "Share of the floor area all shelters need that existing buildings on safe ground near each shelter already provide.",
+              f"per shelter, floor area (footprint times floors) of buildings on safe ground within {cfg['cluster_radius_m']} m, capped at the need, summed and divided by the total need", meta, "kpi.need_covered_nearby_pct", 1),
+        entry("park_exit", "river_count", "count", "Parks on freed land in the river flood zone with a mapped walk out to safe ground that leads on to a shelter.",
+              "parks of plan/freed_land.geojson with flood_river among their hazards that reach such ground on foot", meta, "kpi.park_exits_river"),
+        entry("park_exit", "river_longest_m", "m", "Longest walk from a point inside a river-zone park to safe ground that leads on to a shelter.",
               "for each park, the street node farthest from safe ground by walk; maximum over the parks", meta, "kpi.park_exit_river_longest_m"),
         entry("park_exit", "river_median_m", "m", "Median of the longest walks out of the river-zone parks to safe ground.",
               "median over parks of the walk from the park's farthest street node to safe ground", meta, "kpi.park_exit_river_median_m"),
@@ -1221,31 +1245,29 @@ def register_fragment(cfg, kpi, shelters, inputs):
          "text": "Minimum covered living space per person in a shelter in a warm climate, used to size every shelter.",
          "source": {"kind": "external", "url": cfg["m2_per_person_source"]["url"],
                     "title": cfg["m2_per_person_source"]["title"],
-                    "step": cfg["m2_per_person_source"]["statement"]},
-         "data_version": cfg["data_version"]},
+                    "step": cfg["m2_per_person_source"]["statement"]}},
     ]
     if kpi.get("sites_verified"):
-        nums.append(entry("receipts", "zone_free_sites", "count",
+        nums.append(entry("receipts", "zone_free_count", "count",
                           "Shelters whose read_sites receipt shows a zone share of 0 for every counted hazard.",
                           "count of sites in systems/shelter_receipts.json with zone_free true", meta, "kpi.sites_verified"))
         names = {"flood_river": "river flood", "flood_coast": "coastal flood", "liquefaction": "liquefaction",
                  "landslide": "landslide", "wildfire": "wildfire"}
         for hz, name in names.items():
-            nums.append({"id": f"{CITY}.{AREA}.receipts.{hz}_share", "unit": "share",
-                         "text": f"Share of shelter points inside the {name} zone, summed over the groups of each read_sites receipt call and the largest over all calls; 0 means every shelter lies outside the zone.",
+            nums.append({"id": f"{CITY}.{AREA}.receipts.{hz}_zone_share", "unit": "share",
+                         "text": f"Share of shelter points inside the {name} zone, summed over the groups of each read_sites receipt call and the largest over all calls.",
                          "source": {"kind": "toolkit", "tool": "read_sites", "call_ids": kpi["receipt_calls"],
-                                    "path": f"payload.sites|sum:exposure.{hz}.zone_share", "across": "max"},
-                         "data_version": cfg["data_version"]})
+                                    "path": f"payload.sites|sum:exposure.{hz}.zone_share", "across": "max"}})
     for f in shelters:
         p = f["properties"]
         key = p["id"].lower().replace("-", "")
         out = "systems/shelters.geojson"
         sel = f"features[id={p['id']}].properties"
-        nums.append(entry(key, "residents_served", "residents", f"Residents of the plan whose nearest shelter is {p['id']}.",
+        nums.append(entry(key, "residents", "residents", f"Residents of the plan whose nearest shelter is {p['id']}.",
                           "home cells assigned to their nearest shelter by walk on safe streets, residents summed and rounded to the declared total", out, f"{sel}.residents_served"))
         nums.append(entry(key, "walk_max_m", "m", f"Longest walk from a home cell to shelter {p['id']}.",
-                          "maximum walk over the cells assigned to the shelter", out, f"{sel}.walk_max_m"))
-        nums.append(entry(key, "floor_area_needed_m2", "m2", f"Floor area shelter {p['id']} needs for all residents it serves.",
+                          "maximum walk over the cells with residents assigned to the shelter", out, f"{sel}.walk_max_m"))
+        nums.append(entry(key, "floor_area_m2", "m2", f"Floor area shelter {p['id']} needs for all residents it serves.",
                           "residents served times design_share times m2_per_person", out, f"{sel}.floor_area_needed_m2"))
     return {"area": AREA, "numbers": nums}
 
