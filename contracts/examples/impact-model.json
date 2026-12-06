@@ -145,7 +145,7 @@
     {
       "key": "zone_residents.flood_river",
       "group": "safety",
-      "label": "Residents in the 1-in-500-year river flood zone",
+      "label": "Residents in cells that touch the 1-in-500-year river flood zone",
       "unit": "residents",
       "better": "lower",
       "phase": 1,
@@ -154,16 +154,19 @@
         "max": 0
       },
       "receipt_ids": [
-        "6b9539797ece4388"
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
       ],
       "assumption_keys": [],
       "available": true,
-      "scale": 8600.25
+      "scale": 8600.25,
+      "definition": "Today: residents in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.residents_in_zone). Plan and scenario: all residents of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules."
     },
     {
       "key": "zone_built_m2.flood_river",
       "group": "safety",
-      "label": "Built area in the 1-in-500-year river flood zone",
+      "label": "Built area in cells that touch the 1-in-500-year river flood zone",
       "unit": "m2",
       "better": "lower",
       "phase": 1,
@@ -172,11 +175,14 @@
         "max": 2892620
       },
       "receipt_ids": [
-        "6b9539797ece4388"
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
       ],
       "assumption_keys": [],
       "available": true,
-      "scale": null
+      "scale": null,
+      "definition": "Today: built area (GHSL 2025 footprint) in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.built_m2_in_zone). Plan and scenario: all built area (GHSL 2025 footprint) of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules."
     },
     {
       "key": "residents.total",
@@ -401,7 +407,7 @@
     {
       "key": "built_not_more_exposed",
       "label": "Built area not more exposed",
-      "rule": "Built area in each counted zone at most today's."
+      "rule": "Built area in cells that touch each counted zone at most the built area check_city counts in the zone today."
     },
     {
       "key": "density_cap",

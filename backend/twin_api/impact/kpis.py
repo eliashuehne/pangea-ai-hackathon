@@ -14,9 +14,13 @@ counts and change only within the radius around a changed green space or site.
 """
 from __future__ import annotations
 
+import json
 import math
 import os
+from functools import lru_cache
 from pathlib import Path
+
+from ..paths import REPO_ROOT
 
 from .state import (C_BUILDINGS, C_CHECK, C_CITY_READ, C_GRID, C_GRID50, C_HEIGHT, C_LAND,
                     C_LIST_LAYERS, C_PLACE, C_RAIL, C_ROADS, C_TILES, HAZARD_LABEL, HAZARDS,
@@ -37,24 +41,58 @@ WEIGHTED = [g for g, _, w in GROUPS if w]
 
 
 def _spec(key, group, label, unit, better, phase, receipts, decimals, lock=None, assumptions=(),
-          anchor=None, module=None, note=None):
+          anchor=None, module=None, note=None, definition=None):
     return {"key": key, "group": group, "label": label, "unit": unit, "better": better,
             "phase": phase, "receipt_ids": list(receipts), "decimals": decimals, "lock": lock,
-            "assumption_keys": list(assumptions), "anchor": anchor, "module": module, "note": note}
+            "assumption_keys": list(assumptions), "anchor": anchor, "module": module, "note": note,
+            "definition": definition}
+
+
+@lru_cache(maxsize=8)
+def register_today(project_id: str) -> dict:
+    """Residents and built area per counted zone today, as check_city counts them (zone share of
+    each cell), from the numbers register: ids ``<project>.today.<hazard>.residents_in_zone`` and
+    ``.built_m2_in_zone``. Returns {(hazard, "residents" | "built_m2"): (value, register id)}."""
+    reg = json.loads((REPO_ROOT / "data/numbers.json").read_text(encoding="utf-8"))
+    entries = reg.get("numbers", reg)
+    if isinstance(entries, dict):
+        entries = list(entries.values())
+    by_id = {e["id"]: e for e in entries if isinstance(e, dict) and "id" in e}
+    out = {}
+    for h in HAZARDS:
+        for kind, suffix in (("residents", "residents_in_zone"), ("built_m2", "built_m2_in_zone")):
+            rid = f"{project_id}.today.{h}.{suffix}"
+            e = by_id.get(rid)
+            if e is None or e.get("call_id") != C_CHECK:
+                raise RuntimeError(f"register entry {rid} with call {C_CHECK} is missing")
+            out[(h, kind)] = (float(e["value"]), rid)
+    return out
+
+
+def _zone_definition(state, h, kind):
+    _, rid = register_today(state.project_id)[(h, kind)]
+    what = "residents" if kind == "residents" else "built area (GHSL 2025 footprint)"
+    return (f"Today: {what} in the {HAZARD_LABEL[h]} as check_city counts it, the zone share of each "
+            f"cell (call {C_CHECK}, register id {rid}). Plan and scenario: all {what} of every 100 m "
+            "cell that touches the zone, a stricter rule that counts more than check_city; the plan "
+            "has 0 by both rules.")
 
 
 def specs(state: CityState) -> list[dict]:
     m = state.modules
+    reg = register_today(state.project_id)
     out = []
     for h in HAZARDS:
         out.append(_spec(f"zone_residents.{h}", "safety", f"Residents in cells that touch the {HAZARD_LABEL[h]}",
-                         "residents", "lower", 1, [C_GRID, C_LIST_LAYERS], 0,
-                         lock={"key": "no_resident_in_zone", "max": 0}))
+                         "residents", "lower", 1, [C_GRID, C_LIST_LAYERS, C_CHECK], 0,
+                         lock={"key": "no_resident_in_zone", "max": 0},
+                         definition=_zone_definition(state, h, "residents")))
     for h in HAZARDS:
-        today = sum(state.today["built"][i] for i in state.cells if state.zone[h][i])
+        # the lock compares the cell rule (an upper bound) with check_city's count today
         out.append(_spec(f"zone_built_m2.{h}", "safety", f"Built area in cells that touch the {HAZARD_LABEL[h]}",
-                         "m2", "lower", 1, [C_GRID, C_LIST_LAYERS], 0,
-                         lock={"key": "built_not_more_exposed", "max": round(today)}))
+                         "m2", "lower", 1, [C_GRID, C_LIST_LAYERS, C_CHECK], 0,
+                         lock={"key": "built_not_more_exposed", "max": round(reg[(h, "built_m2")][0])},
+                         definition=_zone_definition(state, h, "built_m2")))
     out += [
         _spec("residents.total", "population", "Residents in the city", "residents", "equal", 1,
               [C_GRID, C_CHECK], 0, lock={"key": "everyone_stays", "equals": state.population}),
@@ -490,6 +528,9 @@ def report(state: CityState, scn, model: dict | None = None) -> list[dict]:
             if mt is not None:
                 t = mt
             p = mp
+        if key.startswith("zone_"):
+            h = key.split(".", 1)[1]
+            t = register_today(state.project_id)[(h, "residents" if key.startswith("zone_residents") else "built_m2")][0]
         if key == "residents.total":
             p = float(state.population) if abs(p - state.population) < 1 else p
             t = float(state.population) if abs(t - state.population) < 1 else t

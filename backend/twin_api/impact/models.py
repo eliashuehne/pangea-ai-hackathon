@@ -66,6 +66,7 @@ class KpiInfo(BaseModel):
     unavailable_reason: str | None = None
     calibration: Calibration | None = None
     scale: float | None = None
+    definition: str | None = None  # how today, plan and scenario are counted, where the rules differ
 
 
 class LockInfo(BaseModel):

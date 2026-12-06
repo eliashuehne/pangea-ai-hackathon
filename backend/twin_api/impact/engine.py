@@ -36,6 +36,7 @@ def model_doc(state: CityState) -> dict:
             "receipt_ids": sp["receipt_ids"], "assumption_keys": sp["assumption_keys"],
             "available": r["available"], "unavailable_reason": r["reason"],
             "calibration": r["calibration"], "scale": scale(state, r) if r["available"] else None,
+            "definition": sp.get("definition"),
         })
     return {
         "project_id": state.project_id,

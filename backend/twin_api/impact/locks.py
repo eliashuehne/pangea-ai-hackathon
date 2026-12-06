@@ -6,7 +6,8 @@ from .state import HAZARD_LABEL, HAZARDS, CityState
 LOCKS = [
     ("everyone_stays", "Everyone stays", "Residents in the city add up to {pop:,}."),
     ("no_resident_in_zone", "No resident in a counted zone", "No resident in any of the five counted zones."),
-    ("built_not_more_exposed", "Built area not more exposed", "Built area in each counted zone at most today's."),
+    ("built_not_more_exposed", "Built area not more exposed",
+     "Built area in cells that touch each counted zone at most the built area check_city counts in the zone today."),
     ("density_cap", "Density cap", "No receiving cell above {cap} residents per ha."),
     ("greener_than_today", "Greener than today",
      "Green land at least {green:,.1f} ha and biomass carbon at least {bio:,} t."),
@@ -43,14 +44,16 @@ def check(state: CityState, values: dict) -> list[dict]:
     river = v["zone_built_m2.flood_river"]
     if over:
         h, sc, td = over[0]
-        detail = (f"Built area in the {HAZARD_LABEL[h]} {round(sc):,} m2, more than today's {round(td):,} m2.")
+        detail = (f"Built area in cells that touch the {HAZARD_LABEL[h]} {round(sc):,} m2, more than the "
+                  f"{round(td):,} m2 check_city counts in the zone today.")
         out.append({"key": "built_not_more_exposed", "ok": False, "value": round(sc), "limit": round(td),
                     "detail": detail})
     else:
         out.append({"key": "built_not_more_exposed", "ok": True, "value": round(river["scenario"]),
                     "limit": round(river["today"]),
-                    "detail": (f"Built area in the river zone {round(river['scenario']):,} m2, today "
-                               f"{round(river['today']):,} m2; no counted zone has more than today.")})
+                    "detail": (f"Built area in cells that touch the river zone {round(river['scenario']):,} m2, "
+                               f"check_city counts {round(river['today']):,} m2 in the zone today; no counted "
+                               "zone has more than today.")})
     n_over = round(v["density.cells_over_cap"]["scenario"])
     out.append({"key": "density_cap", "ok": n_over == 0, "value": n_over, "limit": 0,
                 "detail": (f"No receiving cell above {state.cap} per ha." if n_over == 0 else

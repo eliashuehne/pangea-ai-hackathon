@@ -131,6 +131,24 @@ def test_unchanged_plan_reproduces_the_repo(state):
     assert out["changed_cells"]["features"] == []
 
 
+def test_zone_today_equals_the_register(state):
+    """Today in each counted zone is check_city's count (call 9924905561477caa) from the register;
+    plan and scenario use the stricter cell rule, which the definition states."""
+    reg = {e["id"]: e for e in json.loads((REPO_ROOT / "data/numbers.json").read_text())["numbers"]}
+    out = evaluate(state, {"actions": []})
+    doc = {k["key"]: k for k in model_doc(state)["kpis"]}
+    for h in HAZARDS:
+        for key, suffix in ((f"zone_residents.{h}", "residents_in_zone"), (f"zone_built_m2.{h}", "built_m2_in_zone")):
+            e = reg[f"valencia.today.{h}.{suffix}"]
+            assert e["call_id"] == "9924905561477caa"
+            assert kpi(out, key)["today"] == e["value"], key
+            assert "9924905561477caa" in doc[key]["receipt_ids"]
+            assert "cells that touch" in doc[key]["label"] and "check_city" in doc[key]["definition"]
+    assert kpi(out, "zone_residents.flood_river")["today"] == 83230
+    assert kpi(out, "zone_built_m2.flood_river")["today"] == 2892620
+    assert doc["zone_built_m2.flood_river"]["lock"]["max"] == 2892620
+
+
 def test_model_calibration_against_modules(state):
     """The 100 m model reproduces the modules on the unchanged plan where it uses their rule exactly."""
     cal = {k["key"]: k["calibration"] for k in model_doc(state)["kpis"] if k["calibration"]}
