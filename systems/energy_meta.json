@@ -13,21 +13,33 @@
   "cooling_degree_days": 1816.37,
   "cooling_degree_days_city_mean": 1797.19,
   "hot_days_max": 50.19,
-  "floor_area_m2": 34306397,
-  "ua_mw_per_k": 30.876,
-  "cooling_heat_gwh": 1346.0,
-  "cooling_electricity_gwh": 292.6,
-  "cooling_kwh_per_resident": 340.2,
+  "storey_height_m": 3.2,
+  "storey_height_median_m": 3.0,
+  "storey_calibration_cells": 3378,
+  "floor_area_today_km2": 89.98,
+  "floor_area_per_resident_m2": 104.6,
+  "residents_moved_in": 169937,
+  "floor_area_kept_km2": 68.85,
+  "floor_area_new_km2": 17.78,
+  "floor_area_km2": 86.63,
+  "h_mw_per_k": 157.2,
+  "cooling_heat_gwh": 6852.7,
+  "cooling_electricity_gwh": 1489.7,
+  "cooling_electricity_today_stock_gwh": 1657.7,
+  "cooling_kwh_per_resident": 1732.2,
   "other_kwh_per_resident": 3064.3,
   "other_electricity_gwh": 2635.4,
-  "total_gwh": 2928.0,
+  "total_gwh": 4125.1,
   "peak_ratio": 1.4503,
   "peak_other_mw": 436.3,
-  "peak_cooling_mw": 164.0,
-  "peak_total_mw": 600.3,
-  "design_delta_k": 17.0
+  "peak_cooling_mw": 1414.8,
+  "peak_total_mw": 1851.1,
+  "design_delta_k": 28.8,
+  "storage_mw": 1414.8,
+  "storage_mwh": 5659,
+  "storage_charge_mwh": 6658
  },
- "rooftop_solar": {
+ "rooftop_pv": {
   "buildings_total": 43969,
   "footprint_m2_total": 16464015,
   "buildings_outside_grid": 5,
@@ -47,7 +59,7 @@
   "mwh_per_year": 1234442.7,
   "blocks": 45
  },
- "ground_solar": {
+ "ground_pv": {
   "pvout_threshold": 4.496,
   "candidate_cells": 13,
   "cells_below_pvout_threshold": 1,
@@ -103,27 +115,84 @@
   "substations": 18,
   "substations_in_zone": 6,
   "replacements": 6,
-  "power_lines": 117,
+  "power_lines": {
+   "lines": 117,
+   "lines_in_zone": 80,
+   "length_km": 158.55,
+   "length_in_city_km": 62.33,
+   "in_zone_km": 38.76,
+   "in_zone_km_by_hazard": {
+    "flood_coast": 22.04,
+    "flood_river": 36.27,
+    "wildfire": 24.23
+   }
+  },
   "power_plants_in_city": 0
  },
  "totals": {
   "supply_gwh": 1243.3,
-  "coverage_pct": 42.5,
+  "coverage_pct": 30.1,
   "solar_mwp": 752.9,
-  "grid_import_gwh": 1684.7
+  "grid_import_gwh": 2881.8
  },
  "receipts": {
   "sites": 65,
   "with_receipt": 52,
   "verified": 52
  },
+ "register": {
+  "storey_height_m": 3.2,
+  "floor_area_today_km2": 89.98,
+  "floor_area_per_resident_m2": 104.6,
+  "residents_moved_in": 169937,
+  "floor_area_kept_km2": 68.85,
+  "floor_area_new_km2": 17.78,
+  "floor_area_km2": 86.63,
+  "h_mw_per_k": 157.2,
+  "cooling_heat_gwh": 6852.7,
+  "cooling_electricity_gwh": 1489.7,
+  "cooling_electricity_today_stock_gwh": 1657.7,
+  "cooling_per_resident_kwh": 1732.2,
+  "other_per_resident_kwh": 3064.3,
+  "other_electricity_gwh": 2635.4,
+  "demand_total_gwh": 4125.1,
+  "peak_other_mw": 436.3,
+  "peak_cooling_mw": 1414.8,
+  "peak_total_mw": 1851.1,
+  "storage_mw": 1414.8,
+  "storage_mwh": 5659,
+  "storage_charge_mwh": 6658,
+  "rooftop_buildings_count": 33087,
+  "rooftop_footprint_km2": 12.71,
+  "rooftop_capacity_mwp": 747.6,
+  "rooftop_yield_gwh": 1234.4,
+  "ground_sites_count": 12,
+  "ground_area_ha": 6.17,
+  "ground_capacity_mwp": 5.34,
+  "ground_yield_gwh": 8.82,
+  "wind_turbines_count": 0,
+  "wind_cell_01_gwh": 8.07,
+  "wind_cell_02_gwh": 6.48,
+  "local_supply_gwh": 1243.3,
+  "local_cover_pct": 30.1,
+  "grid_import_gwh": 2881.8,
+  "substations_count": 18,
+  "substations_in_zone_count": 6,
+  "power_lines_count": 117,
+  "power_lines_in_zone_count": 80,
+  "power_lines_in_city_km": 62.33,
+  "power_lines_in_zone_km": 38.76,
+  "sites_count": 65,
+  "sites_verified_count": 52
+ },
  "limits": [
-  "Ventilation heat is not in the cooling demand; the envelope area equals the floor area (own assumption).",
-  "Other electricity includes today's cooling, so cooling is partly counted twice (errs high).",
+  "Other electricity (Valencia's 2020 use per resident) contains today's cooling of homes and other buildings, which the cooling demand counts again; no source used here gives today's cooling electricity, so the total errs high by that amount.",
+  "The cooling peak takes the record 46.8 C with every m2 cooled at once (no diversity), an upper bound.",
   "The winter-evening peak of other load and the summer cooling peak are added (errs high).",
+  "Solar and internal gains enter only through the 18 C base temperature of the degree days.",
   "Wind speeds at 100 m are used for a 110 m hub (errs low).",
   "Edge cells use the find_place preview boundary to estimate their inside share; sites use interior cells only.",
-  "Non-residential floor area is not in the cooling formula; its cooling sits in the other electricity at today's level."
+  "Power lines are tested against the 100 m zone grid, not with read_sites."
  ],
  "sources": {
   "city_read": {
@@ -151,6 +220,10 @@
    "call_id": "9c59901d217b616d",
    "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
   },
+  "grid_height": {
+   "call_id": "e54371a0c1e50938",
+   "path": "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif"
+  },
   "buildings": {
    "call_id": "1c93ea29099c3ea4",
    "path": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"
@@ -169,18 +242,5 @@
   },
   "plan_districts": "plan/districts.geojson",
   "plan_freed_land": "plan/freed_land.geojson"
- },
- "register_values": {
-  "valencia.energy.total.demand_total_gwh": 2928.0,
-  "valencia.energy.total.rooftop_buildings": 33087,
-  "valencia.energy.total.rooftop_mwp": 747.6,
-  "valencia.energy.total.rooftop_gwh": 1234.4,
-  "valencia.energy.total.ground_solar_mwp": 5.34,
-  "valencia.energy.total.ground_solar_gwh": 8.82,
-  "valencia.energy.total.wind_turbines": 0,
-  "valencia.energy.total.wind_check_wc_01_gwh": 8.07,
-  "valencia.energy.total.wind_check_wc_02_gwh": 6.48,
-  "valencia.energy.total.supply_local_gwh": 1243.3,
-  "valencia.energy.total.sites_verified": 52
  }
 }

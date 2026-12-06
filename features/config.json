@@ -1,0 +1,133 @@
+{
+  "what": "Inputs, rules and cited values for the Utopia features. Read by backend/twin_api/features/build.py. Change a value here and rebuild.",
+  "boundary": {
+    "ref": "e39384d8b7900f24",
+    "find_place_call_id": "6d3ee25abd3381f0"
+  },
+  "plan_dir": "plan",
+  "crossings": "network/crossings.geojson",
+  "grids": {
+    "rp500_100m": {
+      "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+      "call_id": "6b9539797ece4388",
+      "band": "flood_river"
+    },
+    "rp10_rp100_100m": {
+      "path": "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+      "call_id": "9c59901d217b616d",
+      "bands": [
+        "flood_river_rp10",
+        "flood_river_rp100"
+      ]
+    },
+    "zones_50m": {
+      "path": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+      "call_id": "b208de52e1b9ee72",
+      "bands": [
+        "flood_coast",
+        "flood_river:in_zone"
+      ]
+    }
+  },
+  "railways": {
+    "path": "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+    "call_id": "b7d392255c5ea965"
+  },
+  "substations": {
+    "path": "data/raw/ba6184d9d4c60671_export-features-substations.geojson",
+    "call_id": "ba6184d9d4c60671"
+  },
+  "waterways": {
+    "path": "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+    "call_id": "9800863458d2fb85"
+  },
+  "flood_park": {
+    "hazard_key": "flood_river",
+    "use_from": "plan/freed_land_uses.json",
+    "suspect_depth_m": 10
+  },
+  "bridges": {
+    "kinds": [
+      "old_riverbed",
+      "river_channel",
+      "river_shallow"
+    ],
+    "freeboard_m": 0.6,
+    "freeboard_source": {
+      "title": "Devon County Council, Bridges Guidance (soffit and design flows)",
+      "url": "https://www.devon.gov.uk/floodriskmanagement/land-drainage-consent/bridges-guidance/",
+      "quote": "Road or rail bridge soffit levels and flood spans must normally be 600mm or more above the design flood level",
+      "note": "Devon designs for a 1% annual event plus climate change allowance. The features use the rarer 1-in-500-year flood of the toolkit as the design flood."
+    },
+    "backwater_source": {
+      "title": "Reglamento del Dominio Publico Hidraulico (Real Decreto 849/1986), article 126 ter, paragraph 3",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-10638",
+      "quote": "la sobreelevacion maxima sera inferior a 10 centimetros",
+      "note": "Spanish law caps the rise of the water level caused by a bridge in areas with risk to people or goods. It sets no freeboard. The bridges therefore span the whole zone."
+    }
+  },
+  "metro": {
+    "line_classes": [
+      "subway",
+      "tram"
+    ],
+    "zone_margin_m": 300,
+    "max_to_line_m": 150,
+    "max_to_substation_m": 1500,
+    "substation_zone_margin_m": 150,
+    "min_builtup_share": 0.5,
+    "receipt_call_id": "155a288d6e32dd58",
+    "today": {
+      "id": "MC-TODAY-VALENCIA-SUD",
+      "name": "Valencia Sud",
+      "lonlat": [
+        -0.410597,
+        39.440819
+      ],
+      "coord_source": {
+        "title": "Wikipedia (es), Estacion de Valencia Sud",
+        "url": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_de_Val%C3%A8ncia_Sud"
+      },
+      "event_source": {
+        "title": "Valencia Plaza: FGV trabaja en replicar un puesto de mando mientras reconstruye el arrasado por la Dana",
+        "url": "https://valenciaplaza.com/fgv-trabaja-replicar-puesto-mando-mientras-reconstruye-arrasado-dana"
+      },
+      "rebuild_source": {
+        "title": "Valencia Plaza: La Generalitat destina 34 millones de euros a reconstruir el puesto de mando y talleres de Valencia Sud",
+        "url": "https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-generalitat-destina-34-millones-de-euros-a-reconstruir-el-puesto-de-mando-y-talleres-de-valencia-sud"
+      }
+    },
+    "interim": {
+      "id": "MC-INTERIM-MACHADO",
+      "name": "Machado",
+      "lonlat": [
+        -0.358639,
+        39.492653
+      ],
+      "coord_source": {
+        "title": "Wikipedia (es), Estacion de Machado",
+        "url": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_de_Machado"
+      },
+      "event_source": {
+        "title": "Valencia Plaza: Metrovalencia avanza en la instalacion del nuevo Puesto de Mando",
+        "url": "https://valenciaplaza.com/metrovalencia-avanza-instalacion-nuevo-puesto-mando-ya-tiene-35-trenes-prestar-servicio"
+      }
+    },
+    "tunnel_gates": {
+      "max_to_river_zone_m": 300,
+      "merge_m": 50,
+      "rail_classes": [
+        "subway",
+        "tram",
+        "standard_gauge",
+        "unknown"
+      ]
+    }
+  },
+  "early_warning": {
+    "gauge_waterway_classes": [
+      "river"
+    ],
+    "park_siren_min_cells": 20
+  }
+}
