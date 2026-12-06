@@ -96,13 +96,13 @@ class AssetInfo(BaseModel):
     """A file of the current revision, such as an export_grid GeoTIFF."""
 
     key: str
-    kind: str  # grid
+    kind: str  # grid, json, image
     title: str
     media_type: str
     bytes: int
     sha256: str
     receipt_ids: list[str]
-    meta: GridMeta
+    meta: GridMeta | dict[str, Any]  # GridMeta for grids; free-form for json and image assets
 
 
 class SourceUnavailable(Exception):
@@ -221,7 +221,7 @@ class FixtureSource:
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
         entry = self._projects.get(project_id)
         folder = entry.get("city_assets") if entry else None
-        if folder is None or not re.fullmatch(r"[a-z0-9_-]+\.jpg", name):
+        if folder is None or not re.fullmatch(r"[a-z0-9_-]+\.(jpg|png)", name):
             return None
         path = self._path(f"{folder}/{name}")
         return path.read_bytes() if path.is_file() else None
@@ -401,7 +401,7 @@ class PostGISSource:
 
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
         # Aerial photos are stored as city parts named "ortho/<file>" (twin_api.city.seed).
-        if not re.fullmatch(r"[a-z0-9_-]+\.jpg", name):
+        if not re.fullmatch(r"[a-z0-9_-]+\.(jpg|png)", name):
             return None
         return self.get_city(project_id, f"ortho/{name}")
 

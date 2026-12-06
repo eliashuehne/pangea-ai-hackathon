@@ -106,6 +106,7 @@ def database(monkeypatch, tmp_path):
         pytest.skip("set TEST_DATABASE_URL to a disposable PostGIS database")
     monkeypatch.setenv("DATABASE_URL", url)
     monkeypatch.setenv("PANGEAI_TOOLKIT", "replay")
+    monkeypatch.setenv("OPENDATA_MODE", "replay")
     monkeypatch.setenv("TWIN_ASSET_ROOT", str(tmp_path / "assets"))
     monkeypatch.delenv("TWIN_DATA_SOURCE", raising=False)
     subprocess.run([sys.executable, "-m", "twin_api.init_db"], check=True, timeout=60)
@@ -161,3 +162,13 @@ def test_import_publishes_grid_assets(database, tmp_path):
                 connection.execute(text("DELETE FROM projects WHERE id = :id"), {"id": project_id})
             connection.execute(text("DELETE FROM procrastinate_jobs"))
     assert Path(tmp_path / "assets").is_dir()
+
+
+def test_json_asset_meta_is_free_form():
+    """Open-data assets (climate.openmeteo, kind json) carry their own meta, not a grid's."""
+    from twin_api.sources import AssetInfo, GridMeta
+
+    info = AssetInfo(key="climate.openmeteo", kind="json", title="Climate", media_type="application/json",
+                     bytes=10, sha256="0" * 64, receipt_ids=["src_abc"],
+                     meta={"last": "2026-12-05", "latitude": 39.47, "longitude": -0.3525})
+    assert not isinstance(info.meta, GridMeta) and info.meta["latitude"] == 39.47
