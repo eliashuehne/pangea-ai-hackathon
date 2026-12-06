@@ -7,7 +7,8 @@
   "grid_50m": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
   "roads": "data/raw/b0896891eb575025_export-features-roads.geojson",
   "buildings": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-  "network_edges": "network/edges.geojson"
+  "network_edges": "network/edges.geojson",
+  "roads_regional": "data/raw/4f59192d82d43634_export-features-roads.geojson"
  },
  "call_ids": {
   "grid_100m": "6b9539797ece4388",
@@ -16,7 +17,8 @@
   "buildings": "1c93ea29099c3ea4",
   "check_city": "9924905561477caa",
   "boundary_ref": "e39384d8b7900f24",
-  "network_edges": null
+  "network_edges": null,
+  "roads_regional": "4f59192d82d43634"
  },
  "walk_limit_m": 500,
  "walk_limit_reason": "Every resident reaches a shelter within this walking distance on streets outside all counted zones. 500 m was proposed in the team briefing; at a slow walking pace it is a walk of about ten minutes, short enough for a flash flood without warning.",
@@ -56,5 +58,9 @@
   750
  ],
  "data_version": "2026-12-02b",
- "network_note": "When network/edges.geojson (Living City network) exists, every route reports its length on the network and every shelter its walk to the network. Routes stay the shortest walks on safe streets."
+ "network_note": "When network/edges.geojson (Living City network) exists, every route reports its length on the network and every shelter its walk to the network. Routes stay the shortest walks on safe streets.",
+ "regional_check_districts": [
+  "D-11-22",
+  "D-13-25"
+ ]
 }
