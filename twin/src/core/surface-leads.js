@@ -6,6 +6,10 @@
 //
 // The sentences hold no number. They point at rows, and the surface puts the value of the row there
 // as a number that opens its receipt.
+//
+// A sentence about the depth of the river flood names the toolkit's river model. That model routes the
+// Turia through its old bed, which has been a park since 1969 (Jardí del Túria), so the depth is what
+// the model gives there and not a statement that the river runs there today.
 
 const find = (card, labels) => (card.rows || []).find((r) => r && labels.includes(r.label));
 /** A pointer at a row, with its unit: {row, unit}. Null when the card has no such row. */
@@ -83,7 +87,7 @@ const RULES = [
     const people = residentsLive(c, 'Residents in the 100 m cell today', 'Residents in the cell today');
     const residents = people ? [...people, ' in its 100 m cell today.'] : null;
     const first =
-      say('The 1-in-500-year river flood stands ', withUnit(c, 'River flood: water depth, 1 in 500 years (50 m cell)', 'Water depth, 1 in 500 years'), ' deep in this cell.') ||
+      say("In the toolkit's river model the 1-in-500-year flood stands ", withUnit(c, 'River flood: water depth, 1 in 500 years (50 m cell)', 'Water depth, 1 in 500 years'), ' deep in this cell.') ||
       say('The raster gives ', withUnit(c, 'Standing water: depth in the 1-in-500 raster', 'Standing water, depth'), ' of standing water here. The twin does not count it as flood.') ||
       shareIn(c, 'coastal flood zone', 'Coastal flood: share of the cell in the zone', 'Share in the coastal flood zone') ||
       shareIn(c, 'wildfire zone', 'Wildfire: share of the 100 m cell in the zone', 'Share in the wildfire zone');
@@ -93,7 +97,7 @@ const RULES = [
   // a building in a counted zone
   (c) => {
     if (!/building in a counted zone/i.test(c.kicker || '')) return null;
-    const depth = say('The 1-in-500-year river flood stands ', withUnit(c, 'Water depth in this cell, 1-in-500-year river flood'), ' deep in the cell of this building.');
+    const depth = say("In the toolkit's river model the 1-in-500-year flood stands ", withUnit(c, 'Water depth in this cell, 1-in-500-year river flood'), ' deep in the cell of this building.');
     const people = residentsLive(c, 'Residents in this cell today');
     const lead = join(depth || ['This building stands in a counted zone.'], people ? [...people, ' in its cell today.'] : null);
     return lead ? { lead } : null;
@@ -103,7 +107,7 @@ const RULES = [
     if (!/crossing/i.test(c.kicker || '')) return null;
     const lead = join(
       say('This crossing runs ', withUnit(c, 'Length inside counted zones', 'Length inside zones'), ' through counted zones.'),
-      say('The deepest water on its route is ', withUnit(c, 'Deepest water on the route, 1-in-500-year river flood', 'Deepest water on the route', 'Deepest water on the candidate route, 1-in-500-year river flood'), ' in the 1-in-500-year river flood.')
+      say("In the toolkit's river model the deepest water on its route is ", withUnit(c, 'Deepest water on the route, 1-in-500-year river flood', 'Deepest water on the route', 'Deepest water on the candidate route, 1-in-500-year river flood'), ' in the 1-in-500-year flood.')
     );
     return lead ? { lead } : null;
   },
