@@ -33,6 +33,9 @@ const ROAD_GROUPS = [
 ];
 const WATERWAY_WIDTH_M = { river: 26, canal: 4 };
 const RAIL_WIDTH_M = 3;
+const RAIL_ALPHA = 210; // opacity 0..255 of rail above ground
+const RAIL_TUNNEL_ALPHA = 90; // tunnels and subway
+const OUTSIDE_DIM = 0.3; // streets and rail outside the city boundary are drawn this much fainter
 
 // ---- zones, same rule as scripts/build_plan.py -------------------------------
 // A cell is safe when every counted zone band is 0.
@@ -296,13 +299,27 @@ export default {
     const lines = (fc) => (fc && fc.features ? fc.features.filter((f) => f.geometry && f.geometry.type === 'LineString') : []);
     const classOf = new Map();
     ROAD_GROUPS.forEach((g, i) => g.classes.forEach((c) => classOf.set(c, i)));
+    // A line counts as inside the city when its start, middle or end lies in a grid cell with data.
+    const anyBand = zones.band(zones.names[0]);
+    const cellInside = (pt) => {
+      const i = zones.index(pt[0], pt[1]);
+      return i >= 0 && !Number.isNaN(anyBand[i]);
+    };
+    const inside = (path) => cellInside(path[0]) || cellInside(path[path.length >> 1]) || cellInside(path[path.length - 1]);
     this.roads = ROAD_GROUPS.map(() => []);
     for (const f of lines(roads)) {
       const gi = classOf.get(f.properties && f.properties.class);
-      this.roads[gi == null ? 1 : gi].push(f.geometry.coordinates);
+      const g = gi == null ? 1 : gi;
+      const path = f.geometry.coordinates;
+      const group = ROAD_GROUPS[g];
+      this.roads[g].push({ path, color: rgb(group.color, inside(path) ? group.alpha : group.alpha * OUTSIDE_DIM) });
     }
     this.waterways = lines(waterways).map((f) => ({ path: f.geometry.coordinates, width: WATERWAY_WIDTH_M[f.properties.class] || WATERWAY_WIDTH_M.canal }));
-    this.railways = lines(railways).map((f) => ({ path: f.geometry.coordinates, tunnel: !!f.properties.is_tunnel || f.properties.class === 'subway' }));
+    this.railways = lines(railways).map((f) => {
+      const path = f.geometry.coordinates;
+      const alpha = (f.properties.is_tunnel || f.properties.class === 'subway' ? RAIL_TUNNEL_ALPHA : RAIL_ALPHA) * (inside(path) ? 1 : OUTSIDE_DIM);
+      return { path, color: rgb(PALETTE.rail, alpha) };
+    });
 
     ctx.shared.city = { counts: this.counts, zoned: this.zoned, safe: this.safe };
     // Timing for the load report: fetch and parse, prepare, and the time from page start to the second
@@ -382,8 +399,8 @@ export default {
         new deck.PathLayer({
           id: `city-roads-${g.id}`,
           data: this.roads[i],
-          getPath: (d) => d,
-          getColor: rgb(g.color, g.alpha),
+          getPath: (d) => d.path,
+          getColor: (d) => d.color,
           getWidth: g.width_m,
           widthUnits: 'meters',
           widthMinPixels: g.min_px,
@@ -397,7 +414,7 @@ export default {
         id: 'city-railways',
         data: this.railways,
         getPath: (d) => d.path,
-        getColor: (d) => rgb(PALETTE.rail, d.tunnel ? 90 : 210),
+        getColor: (d) => d.color,
         getWidth: RAIL_WIDTH_M,
         widthUnits: 'meters',
         widthMinPixels: 0.8
