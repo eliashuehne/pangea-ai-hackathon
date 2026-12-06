@@ -1494,6 +1494,56 @@
    }
   },
   {
+   "path": "data/impact/README.md",
+   "bytes": 11334,
+   "sha256": "51b2000f201b2916f71d363f70acdf7d64a60f9dfff446b1cc6ba34d8c65112d",
+   "format": "md",
+   "in_git": false,
+   "category": "doc",
+   "description": "Impact model data: services from OpenStreetMap (query, date, counts, attribution), the sourced assumptions and the toolkit export plan."
+  },
+  {
+   "path": "data/impact/assumptions.json",
+   "bytes": 5718,
+   "sha256": "6155ba6181365ac097e9d8b1b2c043e6d264b39b6e59ca1d680e1330678d5482",
+   "format": "json",
+   "in_git": false,
+   "category": "impact",
+   "description": "Sourced assumptions of the city impact model (docs/impact-model.md, section 6): key, value, unit, sentence, source, URL and access date per value.",
+   "content": {
+    "keys": [
+     "schema",
+     "assumptions"
+    ]
+   }
+  },
+  {
+   "path": "data/impact/services.geojson",
+   "bytes": 248775,
+   "sha256": "e26528bf0401ab4c0e58ad398584d7089182d85f9b2186c5dd11b8062a2a868c",
+   "format": "geojson",
+   "in_git": true,
+   "category": "impact",
+   "description": "Services inside the Valencia boundary outline from OpenStreetMap, one point per element (ways and relations at their centre): kind school, health, health_other, fire_station or police, with name, osm_id, osm_type and the matching tag. ODbL 1.0, (c) OpenStreetMap contributors. See data/impact/README.md.",
+   "produced_by": {
+    "script": "scripts/fetch_osm_services.py",
+    "command": "python3 -I scripts/fetch_osm_services.py"
+   },
+   "content": {
+    "features": 743,
+    "geometry_types": [
+     "Point"
+    ],
+    "property_keys": [
+     "kind",
+     "name",
+     "osm_id",
+     "osm_type",
+     "tag"
+    ]
+   }
+  },
+  {
    "path": "data/layers.json",
    "bytes": 24731,
    "sha256": "f358539a137ba4276ec0baf98faedd548108155055a71a2a6a4d50d905254fa3",
@@ -1659,6 +1709,21 @@
    "sha256": "4d2aa1f99f959e06e12ec4ac70b99742eb54dc06d650555f620bb6410b4b4f56",
    "format": "json",
    "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/impact_assumptions.json",
+   "bytes": 5921,
+   "sha256": "ddacdc1c3e9b22e9c0fe008c1b67b15dbd7ac45368d4647b5e85046d484dd8e8",
+   "format": "json",
+   "in_git": false,
    "category": "register",
    "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
    "content": {
@@ -1839,8 +1904,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 2311500,
-   "sha256": "eb2cdadf4d26c210358d5443db7f067a543141a46265c511c86a0e662762df17",
+   "bytes": 2317784,
+   "sha256": "e60fc2a2b722db26cd1d09f68458179fa294fb026d65a1ba22fd49033f72314a",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3160,6 +3225,27 @@
     "crs": "EPSG:4326 (lon/lat)",
     "nodata": "NaN (outside the boundary)",
     "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/osm_services_2026-12-06.json",
+   "bytes": 433022,
+   "sha256": "3ff3329126e9f13a5f4075b50141111b5b990a10cc8e367f2a25283b28082086",
+   "format": "json",
+   "in_git": true,
+   "category": "raw_external",
+   "description": "OpenStreetMap services around Valencia: Overpass API answer (out center tags) for schools, clinics, doctors, hospitals, healthcare=*, fire stations and police in the bounding box of data/boundary.geojson, saved unedited; file name carries the UTC download date. ODbL 1.0, (c) OpenStreetMap contributors.",
+   "produced_by": {
+    "script": "scripts/fetch_osm_services.py",
+    "command": "python3 -I scripts/fetch_osm_services.py"
+   },
+   "content": {
+    "keys": [
+     "version",
+     "generator",
+     "osm3s",
+     "elements"
+    ]
    }
   },
   {
@@ -4563,6 +4649,10 @@
    "plan/phases.json"
   ],
   "logged_downloads_missing_in_repo": [],
-  "files_not_in_git": []
+  "files_not_in_git": [
+   "data/impact/README.md",
+   "data/impact/assumptions.json",
+   "data/numbers.d/impact_assumptions.json"
+  ]
  }
 }
