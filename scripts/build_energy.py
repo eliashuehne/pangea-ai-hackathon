@@ -92,7 +92,21 @@ def demand(cfg: dict, city: dict) -> dict:
 
 # ---------------------------------------------------------------- supply
 
-def rooftop(cfg: dict, grid: Grid, freed: set) -> tuple:
+def rejected_roof_cells(grid: Grid, receipts: dict) -> set:
+    """Cells whose rooftop receipt point shows a counted zone or lies outside the city."""
+    out = set()
+    for sid, recs in receipts.items():
+        if not str(sid).startswith("RS-"):
+            continue
+        for r in recs:
+            if r["geometry"].get("type") == "Point" and not receipt_ok(r):
+                i = grid.cell_of(*r["geometry"]["coordinates"][:2])
+                if i is not None:
+                    out.add(i)
+    return out
+
+
+def rooftop(cfg: dict, grid: Grid, freed: set, rejected: set = frozenset()) -> tuple:
     rt = cfg["supply"]["rooftop"]
     usable, kwp_m2 = rt["usable_share_of_footprint"], rt["kwp_per_m2"]
     days = cfg["supply"]["pvout"]["days_per_year"]
@@ -101,7 +115,8 @@ def rooftop(cfg: dict, grid: Grid, freed: set) -> tuple:
         gj = json.load(fh)
     stats = {"buildings_total": 0, "footprint_m2_total": 0.0, "buildings_outside_grid": 0,
              "buildings_on_freed_land": 0, "footprint_m2_on_freed_land": 0.0,
-             "buildings_in_zone_cells": 0, "footprint_m2_in_zone_cells": 0.0}
+             "buildings_in_zone_cells": 0, "footprint_m2_in_zone_cells": 0.0,
+             "buildings_in_cells_rejected_by_receipt": 0, "footprint_m2_rejected_by_receipt": 0.0}
     blocks: dict = {}
     for f in gj["features"]:
         geom = f.get("geometry") or {}
@@ -123,6 +138,10 @@ def rooftop(cfg: dict, grid: Grid, freed: set) -> tuple:
             stats["buildings_in_zone_cells"] += 1
             stats["footprint_m2_in_zone_cells"] += area
             continue
+        if i in rejected:
+            stats["buildings_in_cells_rejected_by_receipt"] += 1
+            stats["footprint_m2_rejected_by_receipt"] += area
+            continue
         pv = grid.v("solar_pvout", i)
         kwp = area * usable * kwp_m2
         r, c = grid.rc(i)
@@ -140,8 +159,10 @@ def rooftop(cfg: dict, grid: Grid, freed: set) -> tuple:
         pv_mean = b["pv_kwp"] / b["kwp"] if b["kwp"] else 0.0
         pvs = [grid.v("solar_pvout", i) for i in b["cells"]]
         fid = f"RS-{br:02d}-{bc:02d}"
-        main = max(b["cell_kwp"], key=lambda i: b["cell_kwp"][i])
+        ranked = sorted(b["cell_kwp"], key=lambda i: -b["cell_kwp"][i])[:5]
+        main = ranked[0]
         mx, my = grid.center(main)
+        cands = [{"type": "Point", "coordinates": [round(grid.center(i)[0], 6), round(grid.center(i)[1], 6)]} for i in ranked]
         feats.append({
             "type": "Feature",
             "id": fid,
@@ -157,7 +178,7 @@ def rooftop(cfg: dict, grid: Grid, freed: set) -> tuple:
                 "pvout_min": round(min(pvs), 3), "pvout_max": round(max(pvs), 3),
                 "zone_share_max": 0,
                 "receipt_point": {"type": "Point", "coordinates": [round(mx, 6), round(my, 6)]},
-                "receipt_point_pvout": round(grid.v("solar_pvout", main), 3),
+                "receipt_candidates": cands,
                 "text": (f"Rooftop solar on {b['buildings']} buildings ({round(b['footprint_m2'] * usable):,} m2 of usable roof), "
                          f"{b['kwp'] / 1000:.1f} MWp, {b['mwh'] / 1000:.1f} GWh a year at {pv_mean:.2f} kWh per kWp a day; "
                          "every building sits outside the counted hazard zones."),
@@ -166,6 +187,8 @@ def rooftop(cfg: dict, grid: Grid, freed: set) -> tuple:
     stats["footprint_m2_total"] = round(stats["footprint_m2_total"])
     stats["footprint_m2_on_freed_land"] = round(stats["footprint_m2_on_freed_land"])
     stats["footprint_m2_in_zone_cells"] = round(stats["footprint_m2_in_zone_cells"])
+    stats["footprint_m2_rejected_by_receipt"] = round(stats["footprint_m2_rejected_by_receipt"])
+    stats["cells_rejected_by_receipt"] = sorted(rejected)
     stats["buildings_with_pv"] = sum(b["buildings"] for b in blocks.values())
     stats["footprint_m2_with_pv"] = round(sum(b["footprint_m2"] for b in blocks.values()))
     stats["kwp"] = round(sum(b["kwp"] for b in blocks.values()), 1)
@@ -518,6 +541,18 @@ def latest_receipt(receipts: dict, sid: str, geom: dict):
     return best
 
 
+def receipt_ok(rec) -> bool:
+    site = rec["site"]
+    exp = site.get("exposure") or {}
+    for h in COUNTED:
+        e = exp.get(h) or {}
+        if e.get("modelled") is False:
+            continue
+        if e.get("zone_share") != 0:
+            return False
+    return not site.get("outside_boundary")
+
+
 def attach_receipts(feats: list, receipts: dict) -> dict:
     counts = {"sites": 0, "with_receipt": 0, "verified": 0}
     for f in feats:
@@ -525,7 +560,25 @@ def attach_receipts(feats: list, receipts: dict) -> dict:
         if p["kind"] == "substation_existing":
             continue
         counts["sites"] += 1
-        rec = latest_receipt(receipts, f["id"], p.get("receipt_point") or f["geometry"])
+        rec = None
+        if p.get("receipt_candidates"):
+            # Rooftop blocks: the receipt point is the cell with the most rooftop power; if its
+            # receipt shows a zone or a point outside the city, try the next cell.
+            rejected = []
+            for cand in p["receipt_candidates"]:
+                r = latest_receipt(receipts, f["id"], cand)
+                p["receipt_point"] = cand
+                if r is None:
+                    break
+                if receipt_ok(r):
+                    rec = r
+                    break
+                rejected.append({"point": cand["coordinates"], "receipt": r["call_id"]})
+            if rejected:
+                p["receipt_points_rejected"] = rejected
+            del p["receipt_candidates"]
+        else:
+            rec = latest_receipt(receipts, f["id"], p.get("receipt_point") or f["geometry"])
         p["receipt"] = rec["call_id"] if rec else None
         p["verified"] = False
         if not rec:
@@ -687,7 +740,7 @@ def main() -> int:
     receipts = read_sites_receipts()
 
     dem = demand(cfg, city)
-    roof_feats, roof = rooftop(cfg, grid, freed)
+    roof_feats, roof = rooftop(cfg, grid, freed, rejected_roof_cells(grid, receipts))
     ground_feats, ground = ground_solar(cfg, grid, frac, freed, housing)
     wind_feats, wnd = wind(cfg, grid, frac, freed, housing)
     ss_feats, repl_feats = substations(cfg, grid, frac, freed, housing, receipts)

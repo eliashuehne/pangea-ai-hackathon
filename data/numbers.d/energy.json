@@ -113,9 +113,9 @@
  },
  {
   "id": "energy.rooftop_buildings",
-  "value": 33101,
+  "value": 33087,
   "unit": "buildings",
-  "text": "Rooftop solar goes on 33,101 buildings outside the freed land and the hazard zones.",
+  "text": "Rooftop solar goes on 33,087 buildings outside the freed land and the hazard zones.",
   "source": {
    "script": "scripts/build_energy.py",
    "inputs": [
@@ -129,9 +129,9 @@
  },
  {
   "id": "energy.rooftop_mwp",
-  "value": 747.7,
+  "value": 747.6,
   "unit": "MWp",
-  "text": "12.72 km2 of roofs x 0.294 usable x 0.20 kWp per m2 = 748 MWp of rooftop solar.",
+  "text": "12.71 km2 of roofs x 0.294 usable x 0.20 kWp per m2 = 748 MWp of rooftop solar.",
   "source": {
    "script": "scripts/build_energy.py",
    "inputs": [
@@ -144,9 +144,9 @@
  },
  {
   "id": "energy.rooftop_gwh",
-  "value": 1234.6,
+  "value": 1234.4,
   "unit": "GWh per year",
-  "text": "Rooftop solar yields 1,235 GWh a year at the toolkit's solar yield of each building's cell.",
+  "text": "Rooftop solar yields 1,234 GWh a year at the toolkit's solar yield of each building's cell.",
   "source": {
    "script": "scripts/build_energy.py",
    "inputs": [
@@ -247,7 +247,7 @@
  },
  {
   "id": "energy.supply_local_gwh",
-  "value": 1243.9,
+  "value": 1243.7,
   "unit": "GWh per year",
   "text": "Sun and wind inside the city deliver 1,244 GWh a year.",
   "source": {
@@ -314,9 +314,9 @@
  },
  {
   "id": "energy.sites_verified",
-  "value": 5,
+  "value": 53,
   "unit": "sites",
-  "text": "5 of 67 new energy sites have a read_sites receipt showing zone share 0 for every counted hazard.",
+  "text": "53 of 66 new energy sites have a read_sites receipt showing zone share 0 for every counted hazard.",
   "source": {
    "script": "scripts/build_energy.py",
    "inputs": [

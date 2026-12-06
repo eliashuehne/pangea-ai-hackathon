@@ -35,11 +35,17 @@
   "footprint_m2_on_freed_land": 3714475,
   "buildings_in_zone_cells": 202,
   "footprint_m2_in_zone_cells": 18088,
-  "buildings_with_pv": 33101,
-  "footprint_m2_with_pv": 12715285,
-  "kwp": 747658.8,
-  "mwh_per_year": 1234566.2,
-  "blocks": 46
+  "buildings_in_cells_rejected_by_receipt": 14,
+  "footprint_m2_rejected_by_receipt": 1272,
+  "cells_rejected_by_receipt": [
+   3858,
+   21246
+  ],
+  "buildings_with_pv": 33087,
+  "footprint_m2_with_pv": 12714013,
+  "kwp": 747584.0,
+  "mwh_per_year": 1234442.7,
+  "blocks": 45
  },
  "ground_solar": {
   "pvout_threshold": 4.496,
@@ -101,15 +107,15 @@
   "power_plants_in_city": 0
  },
  "totals": {
-  "supply_gwh": 1243.9,
+  "supply_gwh": 1243.7,
   "coverage_pct": 42.5,
-  "solar_mwp": 753.3,
-  "grid_import_gwh": 1684.1
+  "solar_mwp": 753.2,
+  "grid_import_gwh": 1684.3
  },
  "receipts": {
-  "sites": 67,
-  "with_receipt": 5,
-  "verified": 5
+  "sites": 66,
+  "with_receipt": 53,
+  "verified": 53
  },
  "limits": [
   "Ventilation heat is not in the cooling demand; the envelope area equals the floor area (own assumption).",
