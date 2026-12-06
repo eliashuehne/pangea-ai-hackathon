@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """read_sites receipts for the shelter sites, in groups.
 
 A group is one MultiPoint site holding up to GROUP shelter points. read_sites
@@ -17,7 +16,7 @@ Commands
            groups to the pending file and record every member site in
            systems/shelter_receipts.json (keyed by "lon,lat" of the site)
 
-After ingest, run python3 -I scripts/systems/shelters.py to put the receipts
+After ingest, run uv run python -m twin_api.systems.shelters (from backend/) to put the receipts
 into the site features. Standard library only.
 """
 from __future__ import annotations
@@ -26,7 +25,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+from ..paths import REPO_ROOT as ROOT
 SITES = ROOT / "systems/shelters.geojson"
 PENDING = ROOT / "systems/shelter_receipts_pending.json"
 RECEIPTS = ROOT / "systems/shelter_receipts.json"

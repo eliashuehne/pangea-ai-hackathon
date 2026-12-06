@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Shelters and routes out on safe ground for Valencia (Smart: shelters).
 
 The brief asks for shelters and routes out on safe ground, close to the
@@ -53,10 +52,10 @@ Method:
 Outputs: systems/shelters.geojson (sites), systems/shelter_buildings.geojson
 (their footprints), systems/shelter_routes.geojson, systems/shelters_meta.json
 and the register fragment data/numbers.d/shelters.json. Receipts from
-read_sites (scripts/systems/shelter_receipts.py) are merged from
+read_sites (backend/twin_api/systems/shelter_receipts.py) are merged from
 systems/shelter_receipts.json when present, keyed by the site position.
 
-Usage: python3 -I scripts/systems/shelters.py [--config FILE] [--limit M]
+Usage: uv run python -m twin_api.systems.shelters (from backend/) [--config FILE] [--limit M]
        [--districts FILE] [--freed-land FILE] [--sensitivity] [--dry-run]
 Standard library only.
 """
@@ -71,10 +70,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from grid_stats import COMPARED, num, read_grid  # noqa: E402
+from ..grid import COMPARED, num, read_grid
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+from ..paths import REPO_ROOT as ROOT
 CITY = "valencia"
 AREA = "shelters"
 INF = float("inf")
@@ -1146,7 +1144,7 @@ def main() -> int:
         "system": "shelters",
         "data_version": cfg["data_version"],
         "plan": districts.get("plan", {}).get("plan") or districts.get("name"),
-        "command": "python3 -I scripts/systems/shelters.py",
+        "command": "uv run python -m twin_api.systems.shelters (from backend/)",
         "inputs": inputs,
         "config": cfg,
         "kpi": kpi,
@@ -1175,8 +1173,8 @@ def main() -> int:
 def register_fragment(cfg, kpi, shelters, inputs):
     files = [v["path"] for v in inputs.values()]
     calls = sorted({v["call_id"] for v in inputs.values() if v.get("call_id")})
-    base = {"kind": "script", "script": "scripts/systems/shelters.py",
-            "command": "python3 -I scripts/systems/shelters.py", "inputs": files, "call_ids": calls}
+    base = {"kind": "script", "script": "backend/twin_api/systems/shelters.py",
+            "command": "uv run python -m twin_api.systems.shelters (from backend/)", "inputs": files, "call_ids": calls}
 
     def entry(subject, measure, unit, text, step, output, path, rnd_=None):
         src = dict(base, step=step, output=output, path=path)

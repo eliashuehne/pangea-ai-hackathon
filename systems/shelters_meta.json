@@ -2,7 +2,7 @@
  "system": "shelters",
  "data_version": "2026-12-02b",
  "plan": "valencia_housing_v0",
- "command": "python3 -I scripts/systems/shelters.py",
+ "command": "uv run python -m twin_api.systems.shelters (from backend/)",
  "inputs": {
   "districts": {
    "path": "plan/districts.geojson",
@@ -36,7 +36,7 @@
   }
  },
  "config": {
-  "about": "Settings for scripts/systems/shelters.py. Change a value here and run python3 -I scripts/systems/shelters.py to rebuild every shelter output.",
+  "about": "Settings for backend/twin_api/systems/shelters.py. Change a value here and run uv run python -m twin_api.systems.shelters (from backend/) to rebuild every shelter output.",
   "inputs": {
    "districts": "plan/districts.geojson",
    "freed_land": "plan/freed_land.geojson",

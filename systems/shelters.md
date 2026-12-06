@@ -3,7 +3,7 @@
 System `shelters`. The brief asks for shelters and routes out on safe ground, close to the people who need them. One command rebuilds every file below:
 
 ```
-python3 -I scripts/systems/shelters.py
+uv run python -m twin_api.systems.shelters (from backend/)
 ```
 
 All settings, with the reason for each choice, are in `systems/shelters_config.json`. The current figures are in `systems/shelters_meta.json` under `kpi`, and in the register under `valencia.shelters.*`.
@@ -28,7 +28,7 @@ All settings, with the reason for each choice, are in `systems/shelters_config.j
 5. **Selection.** Greedy cover: the candidate that brings the most residents not yet within the walk limit is taken, existing large buildings first, smaller buildings next, new shelters last. Sites whose residents all have another site within the limit are dropped.
 6. **Catchment and size.** Every home cell belongs to its nearest site by walk. A site holds every resident of its catchment at once, at 3.5 m2 of covered space per person (UNHCR Emergency Handbook, emergency shelter standard for warm climates, based on the Sphere standards 2018: https://emergency.unhcr.org/emergency-assistance/shelter-camp-and-settlement/shelter/emergency-shelter-standard).
 7. **Routes out.** For every district, the walk from its most populated cell to its site. For every park on freed land in a river or coastal flood zone, the shortest walk out to safe ground from which safe streets lead to a shelter, from the park's street point farthest from safety and from its centre, and the onward walk to the nearest shelter.
-8. **Receipts.** `scripts/systems/shelter_receipts.py` reads the sites with `read_sites` in groups of ten points (MultiPoint). For a MultiPoint, `read_sites` returns the share of its points inside each zone, so a zone share of 0 means that every site of the group lies outside that zone. The receipts are kept in `systems/shelter_receipts.json` and copied into each site as `receipt`.
+8. **Receipts.** `backend/twin_api/systems/shelter_receipts.py` reads the sites with `read_sites` in groups of ten points (MultiPoint). For a MultiPoint, `read_sites` returns the share of its points inside each zone, so a zone share of 0 means that every site of the group lies outside that zone. The receipts are kept in `systems/shelter_receipts.json` and copied into each site as `receipt`.
 
 ## Files
 
