@@ -88,22 +88,30 @@ export function waterLevel(depth: Grid, ground: Float32Array, { smooth = 1, rim 
   return { width, height, level, ground, wet };
 }
 
-/** One smoothing step of a 0/1 mask (3 x 3 mean), as bytes 0 to 255. Zone edges are drawn at 0.4. */
-export function smoothMask(mask: ArrayLike<number>, width: number, height: number): Uint8Array {
-  const out = new Uint8Array(width * height);
-  for (let r = 0; r < height; r++) {
-    for (let c = 0; c < width; c++) {
-      let sum = 0;
-      for (let dr = -1; dr <= 1; dr++) {
-        for (let dc = -1; dc <= 1; dc++) {
-          const rr = Math.min(height - 1, Math.max(0, r + dr));
-          const cc = Math.min(width - 1, Math.max(0, c + dc));
-          sum += mask[rr * width + cc] ? 1 : 0;
-        }
+/**
+ * Smoothing of a 0/1 mask with the kernel of the E1 data (1 2 1 over 4, along rows and columns),
+ * as bytes 0 to 255. Zone edges are drawn at 0.4, so a single isolated cell drops out.
+ */
+export function smoothMask(mask: ArrayLike<number>, width: number, height: number, passes = 1): Uint8Array {
+  const a = new Float32Array(width * height);
+  for (let i = 0; i < a.length; i++) a[i] = mask[i] ? 1 : 0;
+  const b = new Float32Array(width * height);
+  for (let k = 0; k < passes; k++) {
+    for (let r = 0; r < height; r++) {
+      for (let c = 0; c < width; c++) {
+        const i = r * width + c;
+        b[i] = ((c > 0 ? a[i - 1] : a[i]) + 2 * a[i] + (c < width - 1 ? a[i + 1] : a[i])) / 4;
       }
-      out[r * width + c] = Math.round((sum / 9) * 255);
+    }
+    for (let r = 0; r < height; r++) {
+      for (let c = 0; c < width; c++) {
+        const i = r * width + c;
+        a[i] = ((r > 0 ? b[i - width] : b[i]) + 2 * b[i] + (r < height - 1 ? b[i + width] : b[i])) / 4;
+      }
     }
   }
+  const out = new Uint8Array(width * height);
+  for (let i = 0; i < out.length; i++) out[i] = Math.round(a[i] * 255);
   return out;
 }
 

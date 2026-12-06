@@ -8,6 +8,8 @@ import { worldExtent } from "./textures";
 // one colour per hazard. This file holds the look as one GLSL function that any material can call
 // by world position, so the same drawing lands on the photoreal tiles, on a terrain relief or on a
 // flat ground. No number comes from here: depth classes read the flood_river grid of the API.
+// Colours, widths and rules follow `twin/e1/manifest.json` (branch twin-design, format e1-layers/1).
+// The masks are built here from the API grids, because the viewer only talks to the API.
 
 export const E1 = {
   river: "#1f66c9",
@@ -66,19 +68,26 @@ float e1Contour(float v, float at, float width) {
   float half_ = 0.5 * width * uE1Px;
   return 1.0 - smoothstep(half_ - 0.6, half_ + 0.6, abs(v - at) / w);
 }
-// Patterns are fixed to the ground and redrawn per zoom octave, so they keep about the same size
-// on screen and do not slide when the camera moves.
+// Patterns are fixed to the ground in nested sets of 30 m x 2^k (30, 60, 120, 240, 480 m and on).
+// The set whose spacing is 8 to 16 pixels on screen shows; near the lower end every second line
+// fades, so the change to the next set does not jump and nothing slides when the camera moves.
+float e1Set(float mpp, out float blend) {
+  float l = log2(8.0 * uE1Px * mpp / 30.0);
+  float o = ceil(l);
+  blend = smoothstep(0.6, 1.0, l - (o - 1.0));
+  return 30.0 * exp2(o);
+}
 float e1Stripe(float u, float spacing, float width, float mpp) {
   float d = abs(fract(u / spacing) - 0.5) * spacing;
   return 1.0 - smoothstep(0.5 * width - mpp, 0.5 * width + mpp, d);
 }
 float e1Hatch(vec2 xz, float mpp) {
-  float l = log2(11.0 * uE1Px * mpp);
-  float o = floor(l);
-  // Lines run east to west: across the coast, and diagonal on screen from the twin's standpoints.
-  float u = xz.y;
-  float width = 2.6 * uE1Px * mpp;
-  return mix(e1Stripe(u, exp2(o), width, mpp), e1Stripe(u, exp2(o + 1.0), width, mpp), l - o);
+  float blend;
+  float spacing = e1Set(mpp, blend);
+  // 45 degrees, from south-west to north-east, as in the hatch files of the E1 data.
+  float u = (xz.x + xz.y) * 0.70710678;
+  float width = 2.8 * uE1Px * mpp;
+  return mix(e1Stripe(u, spacing, width, mpp), e1Stripe(u, 2.0 * spacing, width, mpp), blend);
 }
 float e1Dot(vec2 xz, float spacing, float radius, float mpp) {
   vec2 g = xz / spacing;
@@ -87,10 +96,10 @@ float e1Dot(vec2 xz, float spacing, float radius, float mpp) {
   return 1.0 - smoothstep(radius - mpp, radius + mpp, d);
 }
 float e1Dots(vec2 xz, float mpp) {
-  float l = log2(11.0 * uE1Px * mpp);
-  float o = floor(l);
-  float radius = 2.3 * uE1Px * mpp;
-  return mix(e1Dot(xz, exp2(o), radius, mpp), e1Dot(xz, exp2(o + 1.0), radius, mpp), l - o);
+  float blend;
+  float spacing = e1Set(mpp, blend);
+  float radius = 2.6 * uE1Px * mpp;
+  return mix(e1Dot(xz, spacing, radius, mpp), e1Dot(xz, 2.0 * spacing, radius, mpp), blend);
 }
 vec4 e1Over(vec4 under, vec3 col, float a) { return vec4(mix(under.rgb, col, a), under.a + a * (1.0 - under.a)); }
 
@@ -105,8 +114,9 @@ vec4 e1Draw(vec3 world, float riverArea) {
     vec2 uv = e1Uv(xz, uE1ExtPlan);
     vec3 p = texture2D(uE1Plan, uv).rgb * e1In(uv);
     acc = e1Over(acc, ${c(E1.freed)}, 0.84 * e1Area(p.r) * uE1On.w);
-    acc = e1Over(acc, ${c(E1.receiving)}, (0.15 + 0.5 * p.b) * e1Area(p.g) * uE1On.w);
-    acc = e1Over(acc, ${c(E1.plan)}, 0.9 * e1Edge(p.r, 1.8) * uE1On.w);
+    // Freed land and receiving districts do not overlap: the smoothed district mask stops at the freed area.
+    acc = e1Over(acc, ${c(E1.receiving)}, (0.15 + 0.5 * p.b) * e1Area(p.g) * (1.0 - e1Area(p.r)) * uE1On.w);
+    acc = e1Over(acc, ${c(E1.plan)}, 0.9 * e1Edge(p.r, 2.4) * uE1On.w);
     // District edges stay off where freed land already draws its edge on the same line.
     acc = e1Over(acc, ${c(E1.plan)}, 0.7 * e1Edge(p.g, 1.4) * (1.0 - smoothstep(0.02, 0.2, p.r)) * uE1On.w);
   }
@@ -116,7 +126,7 @@ vec4 e1Draw(vec3 world, float riverArea) {
     float area = e1Area(m);
     acc = e1Over(acc, ${c(E1.fire)}, 0.17 * area * uE1On.z);
     acc = e1Over(acc, ${c(E1.fire)}, 0.92 * area * e1Dots(xz, mpp) * uE1On.z);
-    acc = e1Over(acc, ${c(E1.fire)}, e1Edge(m, 2.2) * uE1On.z);
+    acc = e1Over(acc, ${c(E1.fire)}, e1Edge(m, 3.0) * uE1On.z);
   }
   vec2 fuv = e1Uv(xz, uE1ExtFlood);
   float fin = e1In(fuv);
@@ -127,17 +137,17 @@ vec4 e1Draw(vec3 world, float riverArea) {
     float wd = max(fwidth(d), 1e-4);
     vec3 col = mix(${c(E1.riverSteps[0])}, ${c(E1.riverSteps[1])}, smoothstep(${DEPTH_BREAKS_M[0].toFixed(1)} - wd, ${DEPTH_BREAKS_M[0].toFixed(1)} + wd, d));
     col = mix(col, ${c(E1.riverSteps[2])}, smoothstep(${DEPTH_BREAKS_M[1].toFixed(1)} - wd, ${DEPTH_BREAKS_M[1].toFixed(1)} + wd, d));
-    float lines = max(e1Contour(d, ${DEPTH_BREAKS_M[0].toFixed(1)}, 1.0), e1Contour(d, ${DEPTH_BREAKS_M[1].toFixed(1)}, 1.0));
+    float lines = max(e1Contour(d, ${DEPTH_BREAKS_M[0].toFixed(1)}, 1.4), e1Contour(d, ${DEPTH_BREAKS_M[1].toFixed(1)}, 1.4));
     col = mix(col, vec3(1.0), 0.67 * lines);
     acc = e1Over(acc, col, 0.85 * area * riverArea * uE1On.x);
-    acc = e1Over(acc, ${c(E1.river)}, e1Edge(r.g, 2.4) * uE1On.x);
+    acc = e1Over(acc, ${c(E1.river)}, e1Edge(r.g, 3.2) * uE1On.x);
   }
   if (uE1On.y > 0.001) {
     float m = texture2D(uE1Coast, fuv).r * fin;
     float area = e1Area(m);
     acc = e1Over(acc, ${c(E1.coast)}, 0.2 * area * uE1On.y);
     acc = e1Over(acc, ${c(E1.coastLine)}, 0.92 * area * e1Hatch(xz, mpp) * uE1On.y);
-    acc = e1Over(acc, ${c(E1.coastLine)}, e1Edge(m, 2.2) * uE1On.y);
+    acc = e1Over(acc, ${c(E1.coastLine)}, e1Edge(m, 3.0) * uE1On.y);
   }
   return acc;
 }
@@ -159,6 +169,27 @@ function zoneTexture(grid: Grid, threshold: number): THREE.DataTexture {
   return r8(smoothMask(mask, grid.width, grid.height), grid.width, grid.height, 1);
 }
 
+/**
+ * Zone on blocks of `block` x `block` cells: a block counts when any of its cells has a share of
+ * the zone. The E1 data draw the wildfire zone on 100 m cells with any share; the API grid has
+ * 20 m cells, so five by five of them make one block.
+ */
+function blockZoneTexture(grid: Grid, block: number): { texture: THREE.DataTexture; extent: THREE.Vector4 } {
+  const bw = Math.ceil(grid.width / block), bh = Math.ceil(grid.height / block);
+  const mask = new Uint8Array(bw * bh);
+  for (let r = 0; r < grid.height; r++) {
+    for (let col = 0; col < grid.width; col++) {
+      if (grid.values[r * grid.width + col] > 0) mask[Math.floor(r / block) * bw + Math.floor(col / block)] = 1;
+    }
+  }
+  const [x0, zN, x1, zS] = worldExtent(grid);
+  const cw = (x1 - x0) / grid.width, ch = (zS - zN) / grid.height;
+  return {
+    texture: r8(smoothMask(mask, bw, bh), bw, bh, 1),
+    extent: new THREE.Vector4(x0, zN, x0 + bw * block * cw, zN + bh * block * ch),
+  };
+}
+
 /** River: depth byte in the red channel, smoothed zone mask in the green channel. */
 function riverTexture(grid: Grid): THREE.DataTexture {
   const n = grid.width * grid.height;
@@ -176,7 +207,7 @@ type Ring = [number, number][];
 /** Plan areas painted from the API layers: freed land in the red channel, receiving districts in green and blue. */
 function planTexture(meta: CityMeta, freed?: FeatureCollection, districts?: FeatureCollection): { texture: THREE.Texture; extent: THREE.Vector4 } {
   const [x0, y0, x1, y1] = meta.extent;
-  const metresPerPixel = 10;
+  const metresPerPixel = 50;
   const width = Math.ceil((x1 - x0) / metresPerPixel), height = Math.ceil((y1 - y0) / metresPerPixel);
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -216,13 +247,43 @@ function planTexture(meta: CityMeta, freed?: FeatureCollection, districts?: Feat
     const moved = inflow(props);
     return moved > 0 ? `rgb(0, 255, ${Math.round(255 * Math.sqrt(moved / most))})` : null;
   });
-  const texture = new THREE.CanvasTexture(canvas);
+  // Smooth the three channels like the other zones (two passes at 50 m match one pass at 100 m),
+  // so the plan areas get the same rounded edge at 0.4.
+  const image = ctx.getImageData(0, 0, width, height).data;
+  const rgba = new Uint8Array(width * height * 4);
+  for (let ch = 0; ch < 3; ch++) {
+    const plane = new Float32Array(width * height);
+    for (let i = 0; i < plane.length; i++) plane[i] = image[4 * i + ch] / 255;
+    const smooth = smoothField(plane, width, height, 2);
+    for (let i = 0; i < plane.length; i++) rgba[4 * i + ch] = Math.round(smooth[i] * 255);
+  }
+  const texture = new THREE.DataTexture(rgba, width, height, THREE.RGBAFormat, THREE.UnsignedByteType);
   texture.magFilter = texture.minFilter = THREE.LinearFilter;
-  texture.generateMipmaps = false;
-  texture.flipY = false;
-  texture.colorSpace = THREE.NoColorSpace;
+  texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.needsUpdate = true;
   // Row 0 of the canvas is north (z = -y1), like the grids.
-  return { texture, extent: new THREE.Vector4(x0, -y1, x1, -y0) };
+  return { texture, extent: new THREE.Vector4(x0, -y1, x0 + width * metresPerPixel, -y1 + height * metresPerPixel) };
+}
+
+/** The smoothing kernel of smoothMask on a field of values from 0 to 1. */
+function smoothField(src: Float32Array, width: number, height: number, passes: number): Float32Array {
+  const a = src.slice();
+  const b = new Float32Array(width * height);
+  for (let k = 0; k < passes; k++) {
+    for (let r = 0; r < height; r++) {
+      for (let c2 = 0; c2 < width; c2++) {
+        const i = r * width + c2;
+        b[i] = ((c2 > 0 ? a[i - 1] : a[i]) + 2 * a[i] + (c2 < width - 1 ? a[i + 1] : a[i])) / 4;
+      }
+    }
+    for (let r = 0; r < height; r++) {
+      for (let c2 = 0; c2 < width; c2++) {
+        const i = r * width + c2;
+        a[i] = ((r > 0 ? b[i - width] : b[i]) + 2 * b[i] + (r < height - 1 ? b[i + width] : b[i])) / 4;
+      }
+    }
+  }
+  return a;
 }
 
 export interface E1Sources {
@@ -237,14 +298,14 @@ export interface E1Sources {
 /** One set of uniforms for every material that shows the E1 drawing. */
 export function createE1Uniforms({ meta, river, coast, fire, freed, districts }: E1Sources): E1Uniforms {
   const plan = planTexture(meta, freed, districts);
+  const fireZone = blockZoneTexture(fire, 5);
   return {
     uE1River: { value: riverTexture(river) },
     uE1Coast: { value: zoneTexture(coast, 0) },
-    // A 20 m cell counts as fire zone when at least half of it lies in the zone.
-    uE1Fire: { value: zoneTexture(fire, 127) },
+    uE1Fire: { value: fireZone.texture },
     uE1Plan: { value: plan.texture },
     uE1ExtFlood: { value: new THREE.Vector4(...worldExtent(river)) },
-    uE1ExtFire: { value: new THREE.Vector4(...worldExtent(fire)) },
+    uE1ExtFire: { value: fireZone.extent },
     uE1ExtPlan: { value: plan.extent },
     uE1On: { value: new THREE.Vector4(0, 0, 0, 0) },
     uE1DepthScale: { value: river.encoding.scale ?? 1 },
