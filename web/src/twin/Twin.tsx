@@ -10,7 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, HueSaturation, N8AO, SMAA, TiltShift2, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -31,6 +31,7 @@ import {
   type NumberEntry,
 } from "./api";
 import { curvatureDrop, lonLatToWorld } from "./frame";
+import { LOOK_ID, MODEL, MODEL_HAZARD } from "./look";
 import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geometry.worker";
 import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
@@ -126,8 +127,8 @@ function useCityMeshes(project: string) {
       worker.postMessage(req);
     };
     const base = `/api/v1/projects/${project}/city`;
-    run({ kind: "buildings", url: `${base}/buildings`, tileSize: 1200 });
-    run({ kind: "roads", url: `${base}/roads` });
+    run({ kind: "buildings", url: `${base}/buildings`, tileSize: 1200, look: LOOK_ID });
+    run({ kind: "roads", url: `${base}/roads`, look: LOOK_ID });
     return () => workers.forEach((w) => w.terminate());
   }, [project]);
   return { meshes, error };
@@ -254,6 +255,93 @@ function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target
   );
 }
 
+/**
+ * Post-processing of the model look: bluish contact shade, no film tone curve, no vignette, and frame
+ * edges that blur more the flatter the camera looks (values of design-study/world/src/looks.js, post).
+ */
+function ModelEffects({ time, tilt }: { time: TimeOfDay; tilt: boolean }) {
+  const across = useRef<React.ComponentRef<typeof TiltShift2>>(null);
+  const down = useRef<React.ComponentRef<typeof TiltShift2>>(null);
+  useFrame((state) => {
+    const controls = state.controls as unknown as { getPolarAngle?: () => number } | null;
+    if (!controls?.getPolarAngle) return;
+    const pitch = (controls.getPolarAngle() * 180) / Math.PI;
+    const blur = tilt ? 0.025 + 0.085 * THREE.MathUtils.smoothstep(pitch, 45, 72) : 0;
+    if (across.current) across.current.blur = blur;
+    if (down.current) down.current.blur = blur;
+  });
+  return (
+    <EffectComposer multisampling={0} enableNormalPass={false}>
+      <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={1.5} color="#566283" quality="medium" />
+      <Bloom mipmapBlur intensity={time === "night" ? 0.8 : 0} luminanceThreshold={time === "night" ? 0.55 : 2} luminanceSmoothing={0.2} />
+      <TiltShift2 ref={across} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={12} direction={[1, 0]} />
+      <TiltShift2 ref={down} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={12} direction={[0, 1]} />
+      <HueSaturation saturation={0.14} />
+      <SMAA />
+    </EffectComposer>
+  );
+}
+
+interface MapViewState {
+  longitude: number;
+  latitude: number;
+  zoom: number;
+  pitch: number;
+  bearing: number;
+}
+
+/**
+ * Camera that follows a map view sent by a parent page (?follow=1): the deck.gl twin keeps its layers
+ * and its flight in a transparent canvas above this scene and posts {type: "twin-view", view} on every
+ * change. The camera reproduces deck.gl's MapView: field of view 2 atan(1/3), camera 1.5 viewport
+ * heights from the point in the screen centre. The scene is stretched by under one percent, so that a
+ * degree of longitude and latitude covers the same distance as in the Web Mercator map above it.
+ */
+function FollowRig({ meta, target, report }: { meta: CityMeta; target: React.RefObject<THREE.Vector3>; report: boolean }) {
+  const view = useRef<MapViewState | null>(null);
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.data && e.data.type === "twin-view" && e.data.view) view.current = e.data.view as MapViewState;
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+  useFrame((state) => {
+    const v = view.current;
+    if (!v) return;
+    const cam = state.camera as THREE.PerspectiveCamera;
+    const o = meta.frame.origin;
+    const lat = (v.latitude * Math.PI) / 180;
+    const SPHERE_M_PER_DEG = 111319.49;
+    const sx = (SPHERE_M_PER_DEG * Math.cos(lat)) / o.m_per_deg_lon;
+    const sz = SPHERE_M_PER_DEG / o.m_per_deg_lat;
+    state.scene.scale.set(sx, 1, sz);
+    const [lx, lz] = lonLatToWorld(meta, v.longitude, v.latitude);
+    target.current?.set(lx, 0, lz);
+    const x = lx * sx;
+    const z = lz * sz;
+    const metresPerPixel = (40075016.686 * Math.cos(lat)) / (512 * 2 ** v.zoom);
+    const d = 1.5 * state.size.height * metresPerPixel;
+    const pitch = (Math.max(0, Math.min(89, v.pitch)) * Math.PI) / 180;
+    const bearing = (v.bearing * Math.PI) / 180;
+    cam.position.set(x - d * Math.sin(pitch) * Math.sin(bearing), d * Math.cos(pitch), z + d * Math.sin(pitch) * Math.cos(bearing));
+    // Looking straight down, "up" on screen is the compass direction of the view.
+    if (pitch < 0.02) cam.up.set(Math.sin(bearing), 0, -Math.cos(bearing));
+    else cam.up.set(0, 1, 0);
+    cam.lookAt(x, 0, z);
+    cam.fov = (2 * Math.atan(1 / 3) * 180) / Math.PI;
+    cam.near = THREE.MathUtils.clamp(d / 250, 1, 80);
+    cam.far = Math.max(120000, d * 40);
+    cam.updateProjectionMatrix();
+    // ?clock=1: tell the parent which view this frame shows and what time this page has, so that a
+    // recording can be checked for a lag between the two pages and for a clock that runs apart.
+    if (report && window.parent !== window) {
+      window.parent.postMessage({ type: "twin-under-frame", view: v, now: performance.now(), elapsed: state.clock.elapsedTime }, "*");
+    }
+  });
+  return null;
+}
+
 function placeGoal(meta: CityMeta, p: Place, id: number) {
   const [x, z] = lonLatToWorld(meta, p.lon, p.lat);
   const target = new THREE.Vector3(x, 0, z);
@@ -314,27 +402,39 @@ function formatValue(n: NumberEntry) {
 export function Twin({ project, name }: { project: string; name: string }) {
   const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
-  // ?time=day|golden|night  ?world=photoreal|generated  ?scenario=proposal  ?on=flood_river,flood_coast,wildfire  ?place=<index>  ?ui=0
+  // Start state from the URL, so that a recorder or a link can open one view:
+  // ?time=day|golden|night  ?world=photoreal|generated  ?scenario=proposal  ?on=flood_river,flood_coast,wildfire
+  // ?place=<index>  ?ground=photo  ?ui=0  ?tilt=0  ?follow=1  ?clock=1; for the real city see realCityOptions
+  // (?real=0  ?terrain=relief  ?river=drape  ?shift=<m>  ?exag=<factor>  ?districts=none|edge|faint).
   const query = useMemo(() => new URLSearchParams(window.location.search), []);
   const on = useMemo(() => new Set((query.get("on") ?? "").split(",")), [query]);
   const [scenario, setScenario] = useState<"today" | "proposal">(query.get("scenario") === "proposal" ? "proposal" : "today");
   const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: on.has("flood_river"), flood_coast: on.has("flood_coast"), wildfire: on.has("wildfire") });
-  // Time of day and city model come from the saved viewer settings; ?time= and ?world= override
-  // them, so recordings and screenshots start in a known state.
   const [view, setView] = useState<ViewPreferences>(() => {
     const saved = readViewPreferences(project);
     const t = query.get("time");
     const w = query.get("world");
     return {
-      time: t === "day" || t === "night" || t === "golden" ? t : saved.time,
+      time: t === "day" || t === "golden" || t === "night" ? t : saved.time,
       model: w === "photoreal" || w === "generated" ? w : saved.model,
     };
   });
   const { time } = view;
-  const showUi = query.get("ui") !== "0";
+  const follow = query.get("follow") === "1";
+  // In follow mode the parent page can also set the time of day: {type: "twin-time", time}.
+  useEffect(() => {
+    if (!follow) return;
+    const onMessage = (e: MessageEvent) => {
+      const t = e.data && e.data.type === "twin-time" ? e.data.time : null;
+      if (t === "day" || t === "golden" || t === "night") setView((v) => ({ ...v, time: t }));
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [follow]);
+  const showUi = query.get("ui") !== "0" && !follow;
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
-  const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
+  const [groundMode, setGroundMode] = useState<"map" | "photo">(query.get("ground") === "photo" ? "photo" : "map");
   // Base world: one provider behind one interface (web/src/twin/world). Photoreal needs a token.
   const worldKind: WorldKind = ionToken ? view.model : "generated";
   // Real city: the worst cases and the plan stay on the photoreal tiles (scene/RealCity). They need
@@ -407,8 +507,10 @@ export function Twin({ project, name }: { project: string; name: string }) {
     let n = 0;
     let id = 0;
     const tick = () => {
-      if (++n >= 20) document.body.dataset.ready = "1";
-      else id = requestAnimationFrame(tick);
+      if (++n >= 20) {
+        document.body.dataset.ready = "1";
+        if (window.parent !== window) window.parent.postMessage({ type: "twin-under-ready" }, "*");
+      } else id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
@@ -430,7 +532,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
         >
           <Suspense fallback={null}>
             <Atmosphere time={time} target={target} />
-            <CameraRig goal={goal} target={target} start={start.target} />
+            {follow && data.meta ? <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} /> : <CameraRig goal={goal} target={target} start={start.target} />}
             <WorldContext.Provider value={world}>
               {drawGenerated ? (
                 <GeneratedWorld
@@ -465,13 +567,13 @@ export function Twin({ project, name }: { project: string; name: string }) {
               ) : null}
               {/* Overlays on the generated city; on the real city they are part of RealCity. */}
               {data.grids?.flood_river ? (
-                <Flood grid={data.grids.flood_river} visible={hazards.flood_river && generated} color="#8a7650" />
+                <Flood grid={data.grids.flood_river} visible={hazards.flood_river && generated} color={MODEL ? MODEL_HAZARD.flood_river : "#8a7650"} />
               ) : null}
               {data.grids?.flood_coast ? (
-                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast && generated} color="#2f5560" />
+                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast && generated} color={MODEL ? MODEL_HAZARD.flood_coast : "#2f5560"} />
               ) : null}
               {data.grids?.wildfire ? (
-                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire && generated} color="#ff5a1f" />
+                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire && generated} color={MODEL ? MODEL_HAZARD.wildfire : "#ff5a1f"} />
               ) : null}
               {meshes.roads && traffic && (generated || (showTiles && elevation)) ? (
                 <>
@@ -481,13 +583,17 @@ export function Twin({ project, name }: { project: string; name: string }) {
               ) : null}
               {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal" && generated} /> : null}
             </WorldContext.Provider>
-            <EffectComposer multisampling={0} enableNormalPass={false}>
-              <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
-              <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
-              <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-              <SMAA />
-              <Vignette eskil={false} offset={0.25} darkness={0.45} />
-            </EffectComposer>
+            {MODEL ? (
+              <ModelEffects time={time} tilt={query.get("tilt") !== "0"} />
+            ) : (
+              <EffectComposer multisampling={0} enableNormalPass={false}>
+                <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
+                <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
+                <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+                <SMAA />
+                <Vignette eskil={false} offset={0.25} darkness={0.45} />
+              </EffectComposer>
+            )}
           </Suspense>
         </Canvas>
       ) : null}
@@ -524,7 +630,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
         </Card>
       </header>
 
-      <Card className={`absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md ${showUi ? "" : "hidden"}`}>
+      <Card className={cn("absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showUi && "hidden")}>
         <section className="grid gap-2">
           <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Worst cases</h2>
           {HAZARDS.map((h) => (

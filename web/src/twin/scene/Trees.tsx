@@ -1,4 +1,5 @@
 import { useFrame } from "@react-three/fiber";
+import { MODEL, MODEL_TREES } from "../look";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -33,7 +34,7 @@ export function Trees({ data, target }: { data: CityTrees; target: React.RefObje
   const tiles = useMemo<Tile[]>(() => {
     const trunkGeo = new THREE.CylinderGeometry(0.12, 0.2, 1, 6).translate(0, 0.5, 0);
     const crownGeo = crownGeometry();
-    const trunkMat = new THREE.MeshStandardMaterial({ color: "#5b4636", roughness: 0.95 });
+    const trunkMat = new THREE.MeshStandardMaterial({ color: MODEL ? "#b08a66" : "#5b4636", roughness: 0.95 });
     const crownMat = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0, flatShading: true });
     const buckets = new Map<string, number[][]>();
     for (const t of data.trees) {
@@ -44,7 +45,7 @@ export function Trees({ data, target }: { data: CityTrees; target: React.RefObje
     }
     const m = new THREE.Matrix4();
     const q = new THREE.Quaternion();
-    const greens = ["#3f5d2a", "#4b6b30", "#56763a", "#5f7f3d", "#3a5531", "#6b8445"].map((c) => new THREE.Color(c));
+    const greens = (MODEL ? MODEL_TREES : ["#3f5d2a", "#4b6b30", "#56763a", "#5f7f3d", "#3a5531", "#6b8445"]).map((c) => new THREE.Color(c));
     const color = new THREE.Color();
     const out: Tile[] = [];
     for (const [key, list] of buckets) {
@@ -62,7 +63,7 @@ export function Trees({ data, target }: { data: CityTrees; target: React.RefObje
         m.compose(new THREE.Vector3(x, h - crownR * 0.9, z), q, new THREE.Vector3(crownR, crownR * (0.85 + 0.2 * r), crownR));
         crowns.setMatrixAt(k, m);
         q.identity();
-        color.copy(greens[Math.floor(r * greens.length) % greens.length]).multiplyScalar(0.85 + 0.3 * r);
+        color.copy(greens[Math.floor(r * greens.length) % greens.length]).multiplyScalar(MODEL ? 0.95 + 0.1 * r : 0.85 + 0.3 * r);
         crowns.setColorAt(k, color);
       });
       for (const mesh of [trunks, crowns]) {

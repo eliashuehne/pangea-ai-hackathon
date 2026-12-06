@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { Grid } from "../api";
+import { MODEL, MODEL_COVER } from "../look";
 
 /** World-space extent (x0, zNorth, x1, zSouth) of a grid; row 0 of the texture is north. */
 export function worldExtent(grid: Grid): [number, number, number, number] {
@@ -35,11 +36,11 @@ const COVER_COLORS = [
 export function coverTexture(grid: Grid): THREE.DataTexture {
   const { width, height, values } = grid;
   const rgba = new Uint8Array(width * height * 4);
-  const cols = COVER_COLORS.map((hex) => new THREE.Color(hex));
+  const cols = (MODEL ? MODEL_COVER : COVER_COLORS).map((hex) => new THREE.Color(hex));
   for (let i = 0; i < values.length; i++) {
     const c = cols[values[i]] ?? cols[0];
     const n = Math.sin(i * 12.9898) * 43758.5453;
-    const j = 0.93 + (n - Math.floor(n)) * 0.12;
+    const j = MODEL ? 0.985 + (n - Math.floor(n)) * 0.03 : 0.93 + (n - Math.floor(n)) * 0.12;
     rgba[i * 4] = Math.min(255, c.r * 255 * j);
     rgba[i * 4 + 1] = Math.min(255, c.g * 255 * j);
     rgba[i * 4 + 2] = Math.min(255, c.b * 255 * j);

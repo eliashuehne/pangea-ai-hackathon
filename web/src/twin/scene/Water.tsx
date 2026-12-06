@@ -2,24 +2,31 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Grid } from "../api";
+import { MODEL, MODEL_SEA } from "../look";
 import { createWaterMaterial } from "../materials";
 import { useWorld } from "../world/context";
 import { byteTexture, worldExtent } from "./textures";
 
 /** Sea, port and lagoon: a flat surface where the land cover water share is above half. */
 export function Sea({ water }: { water: Grid }) {
-  const material = useMemo(
-    () =>
-      createWaterMaterial({
-        color: "#1d4d5c",
-        mask: byteTexture(water),
-        extent: worldExtent(water),
-        threshold: 0.5,
-        opacity: 1,
-        waveScale: 1,
-      }),
-    [water],
-  );
+  const material = useMemo(() => {
+    const m = createWaterMaterial({
+      color: MODEL ? MODEL_SEA : "#1d4d5c",
+      mask: byteTexture(water),
+      extent: worldExtent(water),
+      threshold: 0.5,
+      opacity: 1,
+      waveScale: 1,
+    });
+    if (MODEL) {
+      // The sea lies 12 cm above the ground. From far away the depth buffer cannot tell the two apart and
+      // the light sea of the model look showed stripes of ground colour. Pull the sea toward the camera.
+      m.polygonOffset = true;
+      m.polygonOffsetFactor = -8;
+      m.polygonOffsetUnits = -8;
+    }
+    return m;
+  }, [water]);
   return (
     <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={material} receiveShadow>
       <planeGeometry args={[90_000, 90_000]} />

@@ -1,0 +1,22 @@
+{
+  "suggestions": [
+    {
+      "name": "Lisbon",
+      "country": "Portugal",
+      "country_code": "PT",
+      "region": "Lisbon",
+      "population": 545245,
+      "lat": 38.7253,
+      "lon": -9.15
+    },
+    {
+      "name": "Lisbon",
+      "country": "United States",
+      "country_code": "US",
+      "region": "North Dakota",
+      "population": 215000,
+      "lat": 46.4416,
+      "lon": -97.6812
+    }
+  ]
+}

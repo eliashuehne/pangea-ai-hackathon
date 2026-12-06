@@ -1,0 +1,40 @@
+{
+  "key": "elevation.pangeai_lidar",
+  "item": "elevation",
+  "quantity": "Ground elevation in metres above sea level",
+  "unit": "m",
+  "method": "grid_gap",
+  "sources": [
+    {
+      "label": "PangeAI export_grid elevation (50 m)",
+      "kind": "pangeai",
+      "role": "compared",
+      "resolution": "50 m cells",
+      "call_ids": ["6b9539797ece4388"]
+    },
+    {
+      "label": "PNOA LiDAR terrain (CNIG)",
+      "kind": "lidar",
+      "role": "used",
+      "resolution": "5 m cells",
+      "call_ids": ["src_0123456789abcdef"]
+    }
+  ],
+  "tolerance": 2.0,
+  "tolerance_note": "PNOA LiDAR heights are accurate to about 0.15 m; a 50 m global elevation model is expected within a few metres on flat ground, so a gap over 2 m in a 50 m cell is more than model noise.",
+  "verdict": "partial",
+  "metrics": {
+    "cells_compared": 41212,
+    "coverage": 0.93,
+    "share_within": 0.81,
+    "median_abs_gap": 0.7,
+    "p95_abs_gap": 3.4,
+    "bias": 0.4
+  },
+  "worst": [
+    {"lon": -0.3897, "lat": 39.4794, "values": [18.2, 7.9], "gap": -10.3},
+    {"lon": -0.3521, "lat": 39.4502, "values": [4.1, 12.6], "gap": 8.5}
+  ],
+  "note": null,
+  "receipt_ids": ["6b9539797ece4388", "src_0123456789abcdef"]
+}

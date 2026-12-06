@@ -1,6 +1,6 @@
 # Hosted deploy on the oc server
 
-Every push to `main` runs the checks on GitHub-hosted runners and then deploys to the oc server (Oracle ARM VM, 2 cores, 11 GiB RAM). The backend tests run in two shards (`backend tests (1/2)` and `backend tests (2/2)`), next to the web build, the lint job and, on pull requests, a buildx build of both Dockerfiles. A single `checks` job gates the deploy. Pull requests stop there.
+Every push to `main` runs the checks on GitHub-hosted runners and then deploys to the oc server (Oracle ARM VM, 2 cores, 11 GiB RAM). The backend tests run in two shards (`backend tests (1/2)` and `backend tests (2/2)`), next to the web build and the lint job. A single `checks` job gates the deploy. Pull requests and pushes to other branches start no CI; run the checks from the README locally before you push.
 
 Two jobs run on a self-hosted runner on the oc server. The runner runs as the system user `deploy`, which is in the `docker` group and has no sudo.
 
@@ -35,6 +35,29 @@ echo <tag> > /srv/pangea-twin/state/current
 
 `compose.prod.yaml` swaps the Vite dev server for the static build behind nginx, adds restart policies and publishes the web port on `127.0.0.1:8080` only. Tailscale serve puts it on https://oracle-arm-vm.tailf637f4.ts.net (tailnet only for now). The database and the API have no published ports.
 
+## Team access: the savethecity user
+
+Teammates manage the deployment through the SSH user `savethecity`. It runs a fixed list of commands as `deploy` and nothing else: no shell, no terminal, no port forwarding, no file transfer.
+
+```sh
+ssh savethecity@193.122.59.118 help
+ssh savethecity@193.122.59.118 status
+ssh savethecity@193.122.59.118 logs api 300      # api, worker, web, migrate or db; up to 2000 lines
+ssh savethecity@193.122.59.118 restart worker    # api, worker or web
+ssh savethecity@193.122.59.118 releases          # * marks the live release
+ssh savethecity@193.122.59.118 rollback <release>
+ssh savethecity@193.122.59.118 diagnose
+ssh savethecity@193.122.59.118 backups
+```
+
+New releases still come only from pushes to `main`.
+
+Access follows GitHub: sshd asks `/usr/local/libexec/savethecity-keys.sh` (AuthorizedKeysCommand, run as the system user `savethecity-keys`) for the keys, and it serves the public keys at `https://github.com/<user>.keys` of the accounts listed in `/etc/savethecity/github-users` (now Johannes-Nick and pfrohlfs-lab), cached in `/var/cache/savethecity-keys` for GitHub outages. A teammate on the list gets in by adding an SSH key to their GitHub account; Elias removes someone by deleting their line in the list and their cache file. Keys in `/home/savethecity/.ssh/authorized_keys` (owned by root) work as well.
+
+Copies of these files live in `.github/deploy/server/`; install changes by hand. Files on the server, all owned by root: `/usr/local/libexec/savethecity` (the command list, run through the sudo rule in `/etc/sudoers.d/savethecity`), `/usr/local/bin/savethecity-ssh` (the ForceCommand) `/etc/ssh/sshd_config.d/60-savethecity.conf`, `/usr/local/libexec/savethecity-keys.sh` and `/etc/savethecity/github-users`.
+
+The runner refuses every job whose ref is not `refs/heads/main` through the job-started hook `/usr/local/libexec/oc-runner-guard.sh` (set in `/home/deploy/actions-runner/.env`). A workflow edited on a branch or in a pull request therefore cannot run code on the server as `deploy`.
+
 ## Database migrations
 
 The database on the server keeps its data across deploys, so every change to it is a migration that runs once per database. The one-shot `migrate` service (`python -m twin_api.init_db`) runs on every start, holding a Postgres advisory lock:
@@ -46,7 +69,7 @@ A data migration is a module `d<NNNN>_<what>.py` with a docstring (its first lin
 
 The current data migrations create the Valencia project, replay its import from `data/calllog.jsonl` into revision 1 (skipped while `TWIN_SEED=0`) and copy `data/city/valencia` into PostGIS.
 
-The backend test jobs run against a fresh PostGIS service, so every PR runs all migrations from an empty database.
+The backend test jobs run against a fresh PostGIS service, so every push to `main` runs all migrations from an empty database before it deploys.
 
 ### Backups
 
