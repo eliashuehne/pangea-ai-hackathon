@@ -29,7 +29,7 @@ METRICS = (
 
 def _metric(value: Any) -> float | None:
     if type(value) in (int, float) and isfinite(value):
-        return value
+        return round(value)
     return None
 
 

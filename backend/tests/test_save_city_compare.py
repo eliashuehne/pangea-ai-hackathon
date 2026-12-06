@@ -55,6 +55,16 @@ def test_housing_shortfall_is_preserved_and_never_beats_a_fully_modeled_draft():
     assert checked["candidates"][0]["metrics"]["unplaced_residents"] == 150
 
 
+def test_comparison_uses_the_resolution_reported_to_users():
+    checked = compare_drafts([
+        ("balanced", draft(unplaced=203238.76863484975, connected=21_250_302)),
+        ("near_first", draft(unplaced=203238.76863484972, connected=21_145_889)),
+    ])
+    assert checked["selected"] == "balanced"
+    assert {candidate["metrics"]["unplaced_residents"] for candidate in checked["candidates"]} == {203_239}
+    assert "more residents connected" in checked["decision"]
+
+
 def test_workflow_recomputes_downstream_and_resumes_an_alternative(monkeypatch):
     from types import SimpleNamespace
 
