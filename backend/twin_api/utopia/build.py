@@ -474,8 +474,15 @@ def build_utopia(source, project_id: str) -> dict[str, Any]:
         scenes.append({"id": "utopia-today", "title": "Today", "bbox": city_box, "features": empty, "on": [],
                        "mode": "today",
                        "caption": f"Today: livability {live['today']:.0f} and resilience {safe['today']:.0f} of 100."})
+        every_park = []
+        if new_parks:
+            every_park.append(_feature(_cells_geometry(grid, new_parks), "park_candidate", "Pocket parks",
+                                       parks=len(new_parks)))
+        if freed:
+            every_park.append(_feature(_cells_geometry(grid, freed), "park_freed", "Parks on freed land",
+                                       parks=len(freed)))
         scenes.append({"id": "utopia-after", "title": "With the utopia draft", "bbox": city_box,
-                       "features": {"type": "FeatureCollection", "features": []}, "on": [], "mode": "plan",
+                       "features": {"type": "FeatureCollection", "features": every_park}, "on": [], "mode": "plan",
                        "caption": f"With the utopia draft: livability {live['utopia']:.0f} and resilience "
                                   f"{safe['utopia']:.0f} of 100."})
     for scene in scenes:
@@ -483,7 +490,7 @@ def build_utopia(source, project_id: str) -> dict[str, Any]:
         for feature in scene["features"]["features"]:
             feature["properties"]["receipt_ids"] = receipts
     flight = {"utopia-parks": {"duration_s": 10.0}, "utopia-today": {"duration_s": 5.0, "in": "dissolve", "in_s": 1.2},
-              "utopia-after": {"duration_s": 12.0, "in": "wipe", "in_s": 4.0}}
+              "utopia-after": {"duration_s": 12.0, "in": "wipe", "in_s": 4.0, "reveal_s": 0.0}}
     for name in sorted(inputs.unmodelled):
         limitations.append(f"The {ZONE_TITLES.get(name, name)} grid has no value in this city; it counts as no zone.")
     limitations.append("Distances are straight lines from cell centres; walking routes are longer.")

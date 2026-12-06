@@ -6,7 +6,7 @@ import { view as mapView, type MapView } from "../core/view";
 import { createTour, type CameraPlan, type TourEngine, type TourScene, type TourState, type Transition } from "./engine";
 
 /** Per scene id: its length and the way into it, for flights whose scenes come with timing (the utopia). */
-export type FlightHints = Record<string, { duration_s?: number | null; in?: Transition | null; in_s?: number | null }>;
+export type FlightHints = Record<string, { duration_s?: number | null; in?: Transition | null; in_s?: number | null; reveal_s?: number | null }>;
 
 interface CityChanges {
   project: string;
@@ -89,7 +89,7 @@ function makeTour(scenes: SaveCityScene[], boundary: unknown, grids: readonly st
       move_s: 6,
       caption,
       set: { mode: "today", all: false, on },
-      steps: scene.mode !== "today" ? [{ at_s: 5.5, caption }] : [],
+      steps: scene.mode !== "today" ? [{ at_s: flight[scene.id]?.reveal_s ?? 5.5, caption }] : [],
     };
   });
   if (scenes[0].mode !== "today" || scenes[0].features.features.length) {

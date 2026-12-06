@@ -23,6 +23,7 @@ export interface UtopiaTiming {
   duration_s?: number | null;
   in?: "move" | "cut" | "dissolve" | "wipe" | null;
   in_s?: number | null;
+  reveal_s?: number | null;
 }
 
 export interface Utopia {

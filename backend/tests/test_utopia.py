@@ -119,7 +119,8 @@ def test_utopia_route_serves_the_contract(tmp_path, monkeypatch):
         response = client.get("/api/v1/projects/inland-city/utopia")
     assert response.status_code == 200
     body = response.json()
-    assert body["flight"]["utopia-after"] == {"duration_s": 12.0, "in": "wipe", "in_s": 4.0}
+    assert body["flight"]["utopia-after"] == {"duration_s": 12.0, "in": "wipe", "in_s": 4.0, "reveal_s": 0.0}
+    assert body["scenes"][-1]["features"]["features"], "the scene after the wipe carries every park"
     example = json.loads((REPO_ROOT / "contracts/examples/utopia.json").read_text())
     Utopia.model_validate(example)
     assert set(example) == set(body)

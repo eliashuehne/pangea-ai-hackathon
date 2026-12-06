@@ -38,6 +38,8 @@ class SceneTiming(BaseModel):
     duration_s: float | None = None
     in_: Literal["move", "cut", "dissolve", "wipe"] | None = Field(default=None, alias="in")
     in_s: float | None = None
+    # When the scene shows its own geometry; the player of Save the city waits 5.5 s by default.
+    reveal_s: float | None = None
 
     model_config = {"populate_by_name": True}
 
