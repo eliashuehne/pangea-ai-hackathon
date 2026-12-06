@@ -48,13 +48,32 @@ export const MODEL_TREES = ["#5faf4c", "#6dbb58", "#55a34a", "#7cc566"];
 export const MODEL_SEA = "#56b6ea";
 
 /**
- * Surroundings of the model city (scene/surroundings.ts): outside the land cover grid the wide
- * aerial photos of the project show the region, faded by `amount` toward `wash`; the open sea takes
- * MODEL_SEA. `base` is the ground beyond the widest photo, and all around a project without such
- * photos. `edge` is the share of the grid's width over which the painted ground runs out into the
- * surroundings.
+ * Surroundings of the model city (scene/surroundings.ts, scene/Ground.tsx): what shows outside the
+ * land cover grid. It is a placeholder for the region, not data: no buildings, roads or zones.
+ *
+ * - Without photos: the colours of the grid's rim run on as a soft wash (`rimBlur`: mip levels of
+ *   the cover texture at the rim and from a quarter of the fade on; at the first level a cell of the
+ *   wash is about 45 grid cells wide, at the second the wash is nearly one tone), with a calm
+ *   structure (`structure`: strength of a coarse and a fine pattern).
+ * - With wide aerial photos of the project: the photo is painted in the colours of the land cover
+ *   (`paint`) and mixed by `amount` toward `wash`, so it stays paler than the data. `paint.veg` are
+ *   the values of green minus the mean of red and blue between which land turns from the cream of
+ *   built-up land over the green of cropland to the green of shrubland; below `paint.dark` (luma)
+ *   dense green turns toward the green of tree cover; `paint.relief` keeps a share of the photo's own
+ *   light and dark around the luma `paint.mid`. The open sea takes MODEL_SEA.
+ * - Everything fades into the haze of the time of day (the horizon colour of MODEL_ATMOSPHERE) over
+ *   `fade` times the mean side of the grid, so no frame shows the end of the ground plate.
+ * - `edge` is the share of the grid's width over which the painted ground runs out into the surroundings.
  */
-export const MODEL_SURROUND = { wash: "#eef0f2", amount: 0.78, base: "#eef0f2", edge: 0.05 };
+export const MODEL_SURROUND = {
+  wash: "#eef0f2",
+  amount: 0.3,
+  edge: 0.05,
+  fade: 1.3,
+  rimBlur: [5.5, 8.5],
+  structure: [0.14, 0.07],
+  paint: { veg: [2, 24], dark: [125, 95], mid: 130, relief: 0.1 },
+};
 
 /**
  * Share of its own colour the ground and the sea give off unlit, by day, so that ground in the shade

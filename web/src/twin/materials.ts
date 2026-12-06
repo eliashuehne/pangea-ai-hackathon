@@ -7,6 +7,8 @@ const NO_MASK = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THRE
 NO_MASK.needsUpdate = true;
 
 export const shared = {
+  // Colour the ground and the sea of the model look fade into far from the city: the horizon colour of the time of day (scene/Atmosphere.tsx).
+  uHaze: { value: new THREE.Color("#f3ede2") },
   uTime: { value: 0 },
   uNight: { value: 0 },
   // The city layer (layers/city/) sets the following. Without it they are neutral and nothing changes.
@@ -531,6 +533,8 @@ export function createWaterMaterial(opts: {
   outer?: { texture: THREE.Texture; extent: [number, number, number, number] }[];
   /** Share of its colour the surface gives off unlit by day (model look, see MODEL_GROUND_GLOW). */
   glow?: number;
+  /** Fade into the haze beyond `extent`, complete after this many metres (model look, see MODEL_SURROUND.fade). */
+  hazeWidth?: number;
 }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: opts.color,
@@ -550,6 +554,8 @@ export function createWaterMaterial(opts: {
     uRise: { value: 1 },
     uGlow: { value: opts.glow ?? 0 },
     uNight: shared.uNight,
+    uHaze: shared.uHaze,
+    uHazeWidth: { value: opts.hazeWidth ?? 0 },
   };
   outer.forEach((o, i) => {
     uniforms[`uOuter${i}`] = { value: o.texture };
@@ -593,6 +599,8 @@ export function createWaterMaterial(opts: {
         uniform float uTime;
         uniform float uGlow;
         uniform float uNight;
+        uniform vec3 uHaze;
+        uniform float uHazeWidth;
         ${outerDecls}
         varying vec3 vWorld;
         varying vec3 vEyeDir;
@@ -638,9 +646,17 @@ export function createWaterMaterial(opts: {
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
         totalEmissiveRadiance += diffuseColor.rgb * uGlow * (1.0 - uNight);`,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `#include <opaque_fragment>
+        if (uHazeWidth > 0.0) {
+          vec2 hazeOut = max(abs(vWorld.xz - 0.5 * (uExtent.xy + uExtent.zw)) - 0.5 * (uExtent.zw - uExtent.xy), 0.0);
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, smoothstep(0.0, 1.0, length(hazeOut) / uHazeWidth));
+        }`,
       );
   };
-  material.customProgramCacheKey = () => `water-v2-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${opts.outer ? outer.length : "edge"}`;
+  material.customProgramCacheKey = () => `water-v3-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${opts.outer ? outer.length : "edge"}`;
   return material;
 }
 

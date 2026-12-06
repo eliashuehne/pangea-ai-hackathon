@@ -4,7 +4,7 @@ import type { Grid } from "../api";
 import { MODEL, MODEL_GROUND_GLOW, MODEL_SURROUND } from "../look";
 import { shared } from "../materials";
 import { NO_SURROUND, type Surround } from "./surroundings";
-import { coverTexture, worldExtent } from "./textures";
+import { coverTexture, hazeWidth, worldExtent } from "./textures";
 
 const WORLD = 90_000;
 
@@ -67,11 +67,14 @@ export function usePackedPhotos(photos: Photo[], maxSamplers = 8): Photo[] {
  * FBM detail; photo mode lays aerial photos over it, coarsest first, with subtle
  * close-range micro-detail and roughness variation.
  *
- * Model look, map mode: outside the land cover grid the ground shows the surroundings
- * (scene/surroundings.ts): the region as a faint map with the open sea in the water colour, or the
- * pale base tone where the project has no wide photos. The painted ground runs out into them over
- * MODEL_SURROUND.edge of the grid's width. A cell without a class shows the surroundings as well;
- * where the project has none it keeps the colour of the class "none".
+ * Model look: outside the land cover grid the ground shows a placeholder for the region
+ * (MODEL_SURROUND in look.ts). Without photos the colours of the grid's rim run on, blurred and
+ * with a calm structure; with wide aerial photos of the project the region shows in the colours of
+ * the land cover with the open sea in the water colour (scene/surroundings.ts). The painted ground
+ * runs out into it over MODEL_SURROUND.edge of the grid's width. A cell without a class shows the
+ * photos as well; where the project has none it keeps the colour of the class "none". Everything
+ * fades into the haze of the time of day with the distance from the grid, in both ground modes, so
+ * no frame shows the end of the plate.
  */
 export function Ground({
   cover,
@@ -104,9 +107,10 @@ export function Ground({
     const uniforms: Record<string, THREE.IUniform> = {
       uCover: { value: tex },
       uExtent: { value: extent },
-      uBase: { value: new THREE.Color(MODEL_SURROUND.base) },
       uGlow: { value: MODEL ? MODEL_GROUND_GLOW : 0 },
       uNight: shared.uNight,
+      uHaze: shared.uHaze,
+      uHazeWidth: { value: MODEL ? hazeWidth(cover, WORLD) : 0 },
     };
     around.forEach((s, i) => {
       uniforms[`uAround${i}`] = { value: s.texture };
@@ -153,9 +157,10 @@ export function Ground({
           `#include <common>
           uniform sampler2D uCover;
           uniform vec4 uExtent;
-          uniform vec3 uBase;
           uniform float uGlow;
           uniform float uNight;
+          uniform vec3 uHaze;
+          uniform float uHazeWidth;
           ${decls}
           ${aroundDecls}
           varying vec3 vWorld;
@@ -186,7 +191,11 @@ export function Ground({
           ${
             model
               ? `{
-            vec3 around = uBase;
+            // Placeholder beyond the grid: the colours of the grid's rim as a soft wash, with a calm structure.
+            vec2 gridOut = max(abs(vWorld.xz - 0.5 * (uExtent.xy + uExtent.zw)) - 0.5 * (uExtent.zw - uExtent.xy), 0.0);
+            float rimFar = clamp(length(gridOut) / uHazeWidth, 0.0, 1.0);
+            vec3 around = textureLod(uCover, clamp(cuv, 0.0, 1.0), ${MODEL_SURROUND.rimBlur[0].toFixed(2)} + ${(MODEL_SURROUND.rimBlur[1] - MODEL_SURROUND.rimBlur[0]).toFixed(2)} * smoothstep(0.0, 0.25, rimFar)).rgb;
+            around *= ${(1 - 0.5 * (MODEL_SURROUND.structure[0] + MODEL_SURROUND.structure[1])).toFixed(3)} + ${MODEL_SURROUND.structure[0].toFixed(3)} * gfbm(vWorld.xz * 0.0009 + 3.1) + ${MODEL_SURROUND.structure[1].toFixed(3)} * gfbm(vWorld.xz * 0.0037 + 11.9);
             ${aroundLayers}
             float inGrid = smoothstep(0.0, ${MODEL_SURROUND.edge.toFixed(3)}, min(min(cuv.x, 1.0 - cuv.x), min(cuv.y, 1.0 - cuv.y)))${around.length ? " * coverTexel.a" : ""};
             ground = mix(around, ground, inGrid);
@@ -211,9 +220,17 @@ export function Ground({
           "#include <emissivemap_fragment>",
           `#include <emissivemap_fragment>
           totalEmissiveRadiance += diffuseColor.rgb * uGlow * (1.0 - uNight);`,
+        )
+        .replace(
+          "#include <opaque_fragment>",
+          `#include <opaque_fragment>
+          if (uHazeWidth > 0.0) {
+            vec2 hazeOut = max(abs(vWorld.xz - 0.5 * (uExtent.xy + uExtent.zw)) - 0.5 * (uExtent.zw - uExtent.xy), 0.0);
+            gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, smoothstep(0.0, 1.0, length(hazeOut) / uHazeWidth));
+          }`,
         );
     };
-    m.customProgramCacheKey = () => `ground-v3-${mode}-${used.length}-${around.length}-${MODEL ? "model" : "photoreal"}`;
+    m.customProgramCacheKey = () => `ground-v4-${mode}-${used.length}-${around.length}-${MODEL ? "model" : "photoreal"}`;
     return { material: m, coverTex: tex };
   }, [cover, packed, mode, surround]);
 
