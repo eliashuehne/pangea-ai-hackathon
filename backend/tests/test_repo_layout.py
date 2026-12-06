@@ -26,10 +26,11 @@ ROOT_FOLDERS = {
 # Files in scripts/: the call-log hook and one-off repo tools. grid_stats.py and
 # network_check.py stay as entry points because register receipts name them.
 # fetch_osm_services.py (#114) is a one-off Overpass download; its job overlaps
-# twin_api/opendata/osm.py and should move there.
+# twin_api/opendata/osm.py and should move there. record/ (#184) is the film
+# recorder that steps the page clock frame by frame (Node, one-off film tool).
 SCRIPTS = {
     "bonus", "call_stats.py", "calllog.py", "catalog.py", "fetch_osm_services.py",
-    "grid_stats.py", "network_check.py", "screening_table.py", "workboard.py",
+    "grid_stats.py", "network_check.py", "record", "screening_table.py", "workboard.py",
 }
 # Folders that are git-ignored or created by tools, never committed.
 IGNORED = {"node_modules", "__pycache__"}

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { MODEL } from "./look";
+import type { Photo } from "./scene/Ground";
 
 // Uniforms shared by every patched material: time for waves, night for lit windows.
 const NO_MASK = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -72,9 +73,31 @@ float fbm2(vec2 p) {
 
 /**
  * PBR building material with procedural architectural facades, normal-mapped window reveals,
- * balcony slabs, interior glass depth + Fresnel sky reflections, roof tiles/membranes, and night lights.
+ * balcony slabs, interior glass depth + Fresnel sky reflections, roof tiles/membranes,
+ * optional aerial roof ortho projection, and night lights.
  */
-export function createBuildingMaterial(): THREE.MeshStandardMaterial {
+export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandardMaterial {
+  const used = photos.slice(0, 8);
+  const photoUniforms: Record<string, THREE.IUniform> = {};
+  used.forEach((p, i) => {
+    photoUniforms[`uPhoto${i}`] = { value: p.texture };
+    photoUniforms[`uPhotoExt${i}`] = { value: new THREE.Vector4(...p.extent) };
+  });
+  const photoDecls = used.map((_, i) => `uniform sampler2D uPhoto${i}; uniform vec4 uPhotoExt${i};`).join("\n");
+  const photoLayers = used
+    .map(
+      (_, i) => `{
+        vec2 puv = vec2((vWorldPos.x - uPhotoExt${i}.x) / (uPhotoExt${i}.z - uPhotoExt${i}.x),
+                        (uPhotoExt${i}.w - vWorldPos.z) / (uPhotoExt${i}.w - uPhotoExt${i}.y));
+        if (puv.x > 0.0 && puv.x < 1.0 && puv.y > 0.0 && puv.y < 1.0) {
+          float edge = min(min(puv.x, 1.0 - puv.x), min(puv.y, 1.0 - puv.y));
+          float w = smoothstep(0.0, 0.03, edge);
+          roofCol = mix(roofCol, texture2D(uPhoto${i}, puv).rgb, w);
+        }
+      }`,
+    )
+    .join("\n");
+
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0.0 });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uNight = shared.uNight;
@@ -82,6 +105,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
     shader.uniforms.uReceive = shared.uReceive;
     shader.uniforms.uHazard = shared.uHazard;
     shader.uniforms.uHazardColor = shared.uHazardColor;
+    Object.assign(shader.uniforms, photoUniforms);
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
@@ -193,6 +217,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         uniform float uPlan;
         uniform vec3 uHazard;
         uniform vec3 uHazardColor[3];
+        ${photoDecls}
         varying vec4 vExtra;
         varying float vRoof;
         varying vec3 vZone;
@@ -339,7 +364,11 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
 
         float isGlass = glass * (1.0 - shutter);
         float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;
-
+        ${used.length > 0 ? `if (vRoof > 0.5 && isEquip < 0.5) {
+          vec3 roofCol = diffuseColor.rgb;
+          ${photoLayers}
+          diffuseColor.rgb = mix(roofCol, roofCol * (0.9 + 0.16 * roofNoise), 0.5);
+        }` : ""}
         // City layer: hazard zone tint and receiving district brightening.
         vec3 hz = vZone * uHazard * uHazard * (3.0 - 2.0 * uHazard);
         float hzSum = hz.r + hz.g + hz.b;
@@ -381,7 +410,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, bh);`,
       );
   };
-  material.customProgramCacheKey = () => (MODEL ? "building-v2-model" : "building-v3-pbr");
+  material.customProgramCacheKey = () => `${MODEL ? "building-v2-model" : "building-v3-pbr"}-p${used.length}`;
   return material;
 }
 

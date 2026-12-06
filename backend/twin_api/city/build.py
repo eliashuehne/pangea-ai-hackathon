@@ -3,7 +3,8 @@
 ``build_parts`` takes one ``CityInputs``: the project's toolkit exports (buildings,
 roads and waterways from ``export_features``; flood, land cover, wildfire and
 building height grids from ``export_grid``), optional open-data layers such as OSM
-tree points, and the coastal flood level from the project's check_city numbers. It
+tree points or Catastro building parts with floors (Spain), and the coastal flood
+level from the project's check_city numbers. It
 returns these parts as JSON-ready dicts:
 
 * ``meta``: local frame, extent, parts and their receipts.
@@ -118,6 +119,7 @@ class CityInputs:
     cover_grids: list[Source] = field(default_factory=list)  # 20 m land_cover+wildfire tiles, any order
     tree_grid: Source | None = None  # optional grid with tree_height band (cover grid at 100 m)
     trees: Source | None = None  # optional OSM natural=tree points GeoJSON (open data)
+    catastro_parts: Source | None = None  # optional Catastro building parts with floors (open data, Spain)
     coast_level: CoastLevel | None = None
 
 
@@ -247,10 +249,82 @@ def ring_area(ring: list[tuple[float, float]]) -> float:
     return 0.5 * sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))
 
 
+class PartIndex:
+    """Catastro building parts in local metres on a uniform grid, for floors at a point.
+
+    Each part is stored once per grid cell its bbox touches; a lookup tests only the
+    parts of the point's cell, so 44 000 footprints against 215 000 parts stay fast.
+    """
+
+    def __init__(self, frame: Frame, source: Source, cell: float = 40.0) -> None:
+        from ..opendata.catastro import read_parts_file
+
+        self.cell = cell
+        self.buckets: dict[tuple[int, int], list[int]] = {}
+        self.parts: list[tuple[float, float, float, float, int, list[list[tuple[float, float]]]]] = []
+        for feature in read_parts_file(Path(source.path)):
+            floors = (feature.get("properties") or {}).get("floors")
+            if not isinstance(floors, (int, float)) or floors <= 0:
+                continue
+            geometry = feature.get("geometry") or {}
+            if geometry.get("type") == "Polygon":
+                polys = [geometry["coordinates"]]
+            elif geometry.get("type") == "MultiPolygon":
+                polys = geometry["coordinates"]
+            else:
+                continue
+            for poly in polys:
+                rings = [[frame.xy(p[0], p[1]) for p in ring] for ring in poly if len(ring) >= 4]
+                if not rings:
+                    continue
+                xs, ys = [p[0] for p in rings[0]], [p[1] for p in rings[0]]
+                box = (min(xs), min(ys), max(xs), max(ys))
+                k = len(self.parts)
+                self.parts.append((*box, int(floors), rings))
+                for i in range(int(box[0] // cell), int(box[2] // cell) + 1):
+                    for j in range(int(box[1] // cell), int(box[3] // cell) + 1):
+                        self.buckets.setdefault((i, j), []).append(k)
+
+    @staticmethod
+    def _in_ring(x: float, y: float, ring: list[tuple[float, float]]) -> bool:
+        hit = False
+        for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
+            if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+                hit = not hit
+        return hit
+
+    def floors_at(self, x: float, y: float) -> int | None:
+        """The most floors above ground of the parts that contain the point, or None."""
+        best = None
+        for k in self.buckets.get((int(x // self.cell), int(y // self.cell)), ()):
+            x0, y0, x1, y1, floors, rings = self.parts[k]
+            if not (x0 <= x <= x1 and y0 <= y <= y1) or (best is not None and floors <= best):
+                continue
+            if self._in_ring(x, y, rings[0]) and not any(self._in_ring(x, y, h) for h in rings[1:]):
+                best = floors
+        return best
+
+
+def footprint_centroid(pts: list[tuple[float, float]]) -> tuple[float, float]:
+    """Area centroid of a footprint in local metres, the vertex mean for a degenerate ring."""
+    a = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        f = x0 * y1 - x1 * y0
+        a += f
+        cx += (x0 + x1) * f
+        cy += (y0 + y1) * f
+    if abs(a) < 1e-9:
+        return sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+    return cx / (3 * a), cy / (3 * a)
+
+
 def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
     height_grid = band_raster(inputs.height_grid, "building_height_100m")
+    parts = PartIndex(frame, inputs.catastro_parts) if inputs.catastro_parts is not None else None
     rows, footprints = [], []
     counts = {"height_m": 0, "num_floors": 0, "building_height_100m": 0}
+    if parts is not None:
+        counts["catastro"] = 0
     if height_grid is None:
         counts["default"] = 0
     for feature in load_features(inputs.buildings):
@@ -267,6 +341,8 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
                 height, source = float(props["height_m"]), "height_m"
             elif props.get("num_floors"):
                 height, source = props["num_floors"] * FLOOR_HEIGHT_M, "num_floors"
+            elif parts is not None and (floors := parts.floors_at(*footprint_centroid(dedup))):
+                height, source = floors * FLOOR_HEIGHT_M, "catastro"
             elif height_grid is not None:
                 lon = sum(p[0] for p in ring) / len(ring)
                 lat = sum(p[1] for p in ring) / len(ring)
@@ -283,9 +359,15 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
         note = ("Height is the export's height_m, else num_floors x floor_height_m, else one "
                 "floor_height_m (default): the import has no building_height_100m grid. "
                 "Holes are not drawn.")
+    if parts is not None:
+        note = note.replace("num_floors x floor_height_m, else ",
+                            "num_floors x floor_height_m, else the floors above ground of the Catastro "
+                            "building part that contains the footprint centroid x floor_height_m (catastro), "
+                            "else ", 1)
+    catastro = inputs.catastro_parts if parts is not None and counts.get("catastro") else None
     out = {
         "schema": SCHEMA,
-        "receipt_ids": receipts(inputs.buildings, inputs.height_grid if height_grid else None),
+        "receipt_ids": receipts(inputs.buildings, inputs.height_grid if height_grid else None, catastro),
         "height_sources": counts,
         "floor_height_m": FLOOR_HEIGHT_M,
         "note": note,
@@ -657,6 +739,7 @@ def inputs_from_import(project: str, boundary_ref: str, bbox: list[float],
         cover_grids=cover_grids,
         tree_grid=_pick(results.get("grid.cover"), GRID_SUFFIXES),
         trees=layers.get("osm.trees"),
+        catastro_parts=layers.get("catastro.parts"),
         coast_level=coast_level,
     )
 
