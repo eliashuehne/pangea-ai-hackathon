@@ -400,9 +400,9 @@
    "bytes": 3071,
    "sha256": "9f72599a2beb795c808726492b24f233fc7125056890d550015033180d10d195",
    "format": "md",
-   "in_git": false,
-   "category": "other",
-   "description": null
+   "in_git": true,
+   "category": "doc",
+   "description": "Entry point to the data: where things are, how to cite and read them, how to add data."
   },
   {
    "path": "data/bonus/.gitignore",
@@ -2260,7 +2260,7 @@
    "bytes": 1714195,
    "sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719",
    "format": "csv",
-   "in_git": false,
+   "in_git": true,
    "category": "plan",
    "description": "One row per 100 m grid cell inside the boundary: position, residents and built area today, zone flags, land cover, role in the plan, residents with the plan, district.",
    "produced_by": {
@@ -2462,13 +2462,8 @@
  ],
  "checks": {
   "raw_files_without_calllog_entry": [],
-  "files_without_description": [
-   "data/README.md"
-  ],
+  "files_without_description": [],
   "logged_downloads_missing_in_repo": [],
-  "files_not_in_git": [
-   "data/README.md",
-   "plan/cells.csv"
-  ]
+  "files_not_in_git": []
  }
 }

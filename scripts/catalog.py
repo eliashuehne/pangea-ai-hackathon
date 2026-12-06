@@ -37,6 +37,10 @@ RAW_RE = re.compile(r"^([0-9a-f]{16})_(.+)$")
 
 # Files that are not raw exports: what they are and what makes them.
 KNOWN = [
+    ("data/README.md", "doc",
+     "Entry point to the data: where things are, how to cite and read them, how to add data.", None),
+    ("data/catalog.json", "doc", "This catalogue.", {"script": "scripts/catalog.py",
+                                                     "command": "python3 -I scripts/catalog.py"}),
     ("data/calllog.jsonl", "log",
      "One line per PangeAI toolkit call of the eight brief tools: arguments, full response, "
      "call_id, data_version, downloaded files. Cite entries by call_id; union merges can "
