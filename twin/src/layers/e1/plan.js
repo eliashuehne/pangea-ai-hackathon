@@ -1,19 +1,19 @@
-// E1 "Area and edge" for the plan, the living network and the grown network. These modules keep their
-// data, their playback and their cards. When E1 is on they pass the layers they built through one of the
-// functions below, which drops what E1 does not show and recolours the rest.
+// E1 "Area and edge" for the plan. layers/plan.js keeps its data, its playback and its cards. When E1 is
+// on it passes the layers it built through plan() below, which drops what E1 does not show and adds the
+// green roofs.
 //
 // The freed land itself is drawn by e1/hazards.js, below the worst cases, because the modules draw in a
 // fixed order and the plan comes after the worst cases.
 
 import { rgb, mix, clamp01, smooth } from '../../core/style.js';
 import { SOURCES } from '../../core/sources.js';
-import { CODE, tone } from './code.js';
+import { CODE } from './code.js';
 
 const PICK_ONLY = [0, 0, 0, 1]; // drawn with one step of alpha: invisible, still takes clicks
-const WHITE = tone(CODE.network.casing.color, CODE.network.casing.alpha);
-const CROSSING = tone(CODE.network.crossing);
 const ROOF_LIFT_M = 0.3; // roof plate above the roof, below the solar plates of layers/systems.js
 const ramp = (p, a, b) => smooth(clamp01((p - a) / (b - a)));
+const QUIET_UNDER = ['network', 'growth', 'power', 'transit', 'shade', 'shelters']; // switches of the network and the city systems
+const QUIET_SHARE = 0.8; // share of their colour the green roofs give up while one of them is on
 const ROOF_POLYGON = (d) => d.polygon;
 const ROOF_COLOR = (d) => d.color;
 
@@ -82,7 +82,9 @@ export function plan(mod, state, ctx, layers) {
     else if (id.startsWith('plan-plants') || id.startsWith('plan-intake') || id === 'plan-flow-minor' || id === 'plan-district-outlines') continue;
     else out.push(l);
   }
-  const show = ramp(state.plan, 0.3, 0.8);
+  // The green roofs step back while the network or a city system is shown, so those read first.
+  const busy = Math.max(0, ...QUIET_UNDER.map((id) => clamp01((state.progress && state.progress[id]) || 0)));
+  const show = ramp(state.plan, 0.3, 0.8) * (1 - QUIET_SHARE * busy);
   if (mod.e1.roofs && show > 0) {
     out.push(new ctx.deck.SolidPolygonLayer({
       id: 'plan-roofs',
@@ -93,55 +95,6 @@ export function plan(mod, state, ctx, layers) {
       opacity: show,
       shadowEnabled: false
     }));
-  }
-  return out;
-}
-
-const cased = (l, id, extra, minPx) => {
-  const width = l.props.getWidth;
-  return l.clone({
-    id,
-    getColor: WHITE,
-    getWidth: typeof width === 'function' ? (d) => width(d) + extra : width + extra,
-    widthMinPixels: minPx,
-    pickable: false,
-    updateTriggers: { ...(l.props.updateTriggers || {}), getColor: 'e1' }
-  });
-};
-
-/** The living network in E1: a line in the network hue with a white casing, no glow; crossings darker and wider. */
-export function network(layers) {
-  const out = [];
-  for (const l of layers) {
-    if (!l) continue;
-    const id = l.id;
-    if (id === 'network-glow') continue;
-    if (id === 'network-edges') out.push(cased(l, 'network-casing', CODE.network.casing.extra_m, CODE.network.casing.min_px));
-    if (id === 'network-tip') {
-      out.push(l.clone({ getColor: CROSSING, updateTriggers: { getColor: 'e1' } }));
-      continue;
-    }
-    if (id === 'network-crossings') {
-      out.push(cased(l, 'network-crossings-casing', CODE.network.crossingCasing_m, 6));
-      out.push(l.clone({ getColor: CROSSING, updateTriggers: { ...(l.props.updateTriggers || {}), getColor: 'e1' } }));
-      continue;
-    }
-    out.push(l);
-  }
-  return out;
-}
-
-/** The grown network in E1: its crossings take the crossing colour with a white casing. */
-export function growth(layers) {
-  const out = [];
-  for (const l of layers) {
-    if (!l) continue;
-    if (l.id === 'growth-crossings') {
-      out.push(cased(l, 'growth-crossings-casing', CODE.network.crossingCasing_m, 5));
-      out.push(l.clone({ getColor: CROSSING, updateTriggers: { getColor: 'e1' } }));
-      continue;
-    }
-    out.push(l);
   }
   return out;
 }

@@ -20,7 +20,7 @@
 // this module.
 
 import { PALETTE, rgb, E1 } from '../core/style.js';
-import * as e1 from './e1/restyle.js'; // the look E1, used when E1 is on
+import * as e1 from './e1/network.js'; // the look E1, used when E1 is on
 
 const WIDTH_MAX_M = 34; // width of a tube with r = 255 (display choice)
 const WIDTH_MIN_PX = 0.7;
