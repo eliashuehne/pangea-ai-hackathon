@@ -137,6 +137,37 @@ export interface NumberList {
   numbers: NumberEntry[];
 }
 
+export interface ComparedSource {
+  label: string;
+  kind: string;
+  role: string;
+  resolution: string | null;
+  call_ids: string[];
+}
+
+export interface ComparisonSpot {
+  lon: number;
+  lat: number;
+  values: number[];
+  gap: number;
+}
+
+export interface Comparison {
+  key: string;
+  item: string;
+  quantity: string;
+  unit: string;
+  method: string;
+  sources: ComparedSource[];
+  tolerance: number;
+  tolerance_note: string;
+  verdict: "agree" | "partial" | "disagree" | "not_comparable" | string;
+  metrics: Record<string, number>;
+  worst: ComparisonSpot[];
+  note: string | null;
+  receipt_ids: string[];
+}
+
 export interface Inventory {
   revision: number | null;
   data_version: string | null;
@@ -154,6 +185,7 @@ export interface Inventory {
         attribution: string | null;
         call_ids: string[];
       }[];
+      comparisons?: Comparison[];
     }[];
   }[];
 }
