@@ -1361,8 +1361,8 @@
   },
   {
    "path": "data/numbers.d/green.json",
-   "bytes": 47661,
-   "sha256": "f960f79fa1abb0661b873b55e862230a8ca2dbf29abc70c551802167c33196be",
+   "bytes": 50757,
+   "sha256": "2c9718d40b352f29bb71fc2e9c44103e70d8b2d5dd653a824319cc27bec203ea",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1493,8 +1493,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1812759,
-   "sha256": "760f03406441e9b578b905b54434ea497df91d36dcf05f45a990043363284325",
+   "bytes": 1816851,
+   "sha256": "b0d3ed1ba804306b946ec28fbd84d735dff7bc010c4a80b685d76c908b31d01b",
    "format": "json",
    "in_git": true,
    "category": "register",
