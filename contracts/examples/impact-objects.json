@@ -3,7 +3,7 @@
     "command": "cd backend && python3 -m twin_api.impact.cli run",
     "engine_call": "engine.objects_doc(state)",
     "note": "Written by the command from a real engine call; every value is the engine's answer. elapsed_ms is the measured run time of that call and differs between runs.",
-    "trimmed": "objects: the first object of each type, 5 of the 501 the engine returns"
+    "trimmed": "objects: the first object of each type, 5 of the 500 the engine returns"
   },
   "project_id": "valencia",
   "objects": [
