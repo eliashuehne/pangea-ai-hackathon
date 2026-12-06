@@ -169,3 +169,83 @@ def test_d0006_refresh_valencia_ortho(engine):
     after = dict(_counts(
         engine, "SELECT part, body FROM revision_city_parts WHERE project_id=:p AND part LIKE 'ortho%'"))
     assert {part: zlib.crc32(bytes(body)) for part, body in after.items()} == crc_before
+
+def test_d0007_carries_previous_rows_into_the_current_revision(engine, tmp_path):
+    """d0007 ran inside init_db on Valencia; rehearse it on a small two-revision project."""
+    import json
+
+    from sqlalchemy import insert
+
+    from twin_api.db import projects
+    from twin_api.workflow import store
+
+    try:
+        project_id = "carry-migration-test"
+        with engine.begin() as connection:
+            connection.execute(insert(projects).values(id=project_id, name="Carry migration"))
+            job_id = store.create_job(connection, project_id, "import")
+        path = tmp_path / "b.geojson"
+        path.write_text(json.dumps({"type": "FeatureCollection", "features": [
+            {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-0.376, 39.47]},
+             "properties": {"id": "b1"}},
+        ]}))
+        store.publish_revision(
+            engine, project_id, job_id, data_version=None, receipt_ids=[],
+            feature_layers=[("b", "Layer B", ["call-b"], path)],
+            numbers=[{"id": "n2", "value": 2}],
+            assets=[{"key": "g", "kind": "grid", "title": "Grid g", "storage_key": "sha:g",
+                     "media_type": "image/tiff", "bytes": 10, "sha256": "0" * 64, "receipt_ids": [],
+                     "meta": {}}],
+            city_parts={"p": b"part-bytes"})
+        # Revision 2 as a pre-carry-forward import left it: only its own rows.
+        second = tmp_path / "a.geojson"
+        second.write_text(json.dumps({"type": "FeatureCollection", "features": []}))
+        store.publish_revision(
+            engine, project_id, job_id, data_version=None, receipt_ids=[],
+            feature_layers=[("a", "Layer A", ["call-a"], second)], numbers=[])
+        # Undo the automatic carry so revision 2 looks like a pre-carry-forward import.
+        with engine.begin() as connection:
+            connection.execute(text(
+                "DELETE FROM revision_layers WHERE project_id=:p AND revision=2 AND key='b'"),
+                {"p": project_id})
+            connection.execute(text(
+                "DELETE FROM revision_numbers WHERE project_id=:p AND revision=2 AND id='n2'"),
+                {"p": project_id})
+            connection.execute(text(
+                "DELETE FROM revision_assets WHERE project_id=:p AND revision=2 AND key='g'"),
+                {"p": project_id})
+            connection.execute(text(
+                "DELETE FROM revision_city_parts WHERE project_id=:p AND revision=2 AND part='p'"),
+                {"p": project_id})
+
+        from twin_api.data_migrations import d0007_carry_forward_current_revisions as d0007
+
+        d0007.upgrade(engine)
+        layers = {r[0] for r in _counts(
+            engine, "SELECT key FROM revision_layers WHERE project_id=:p AND revision=2", project_id, 2)}
+        assert layers == {"boundary", "a", "b"}
+        numbers = {r[0] for r in _counts(
+            engine, "SELECT id FROM revision_numbers WHERE project_id=:p AND revision=2", project_id, 2)}
+        assert numbers == {"n2"}
+        assets = {r[0] for r in _counts(
+            engine, "SELECT key FROM revision_assets WHERE project_id=:p AND revision=2", project_id, 2)}
+        assert assets == {"g"}
+        parts = {r[0] for r in _counts(
+            engine, "SELECT part FROM revision_city_parts WHERE project_id=:p AND revision=2",
+            project_id, 2)}
+        assert parts == {"p"}
+
+        with engine.connect() as connection:
+            commit_count = connection.scalar(
+                text("SELECT count(*) FROM commits WHERE project_id=:p"), {"p": project_id})
+        d0007.upgrade(engine)
+        assert {r[0] for r in _counts(
+            engine, "SELECT key FROM revision_layers WHERE project_id=:p AND revision=2",
+            project_id, 2)} == layers
+        with engine.connect() as connection:
+            assert connection.scalar(
+                text("SELECT count(*) FROM commits WHERE project_id=:p"), {"p": project_id}) == commit_count
+    finally:
+        with engine.begin() as connection:
+            connection.execute(text("DELETE FROM projects WHERE id = :p"), {"p": project_id})
+            connection.execute(text("DELETE FROM procrastinate_jobs"))

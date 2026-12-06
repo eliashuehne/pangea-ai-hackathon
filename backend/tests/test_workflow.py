@@ -485,3 +485,121 @@ def test_publish_revision_stores_comparisons(database):
     with engine.begin() as connection:
         connection.execute(text("DELETE FROM projects WHERE id = 'agreement-test'"))
         connection.execute(text("DELETE FROM procrastinate_jobs"))
+
+
+def _geojson_file(tmp_path, name, n_features):
+    path = tmp_path / f"{name}.geojson"
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": [
+        {"type": "Feature",
+         "geometry": {"type": "Point", "coordinates": [-0.3763 + i * 0.001, 39.4699]},
+         "properties": {"id": f"{name}-{i}"}}
+        for i in range(n_features)
+    ]}))
+    return path
+
+
+def test_publish_keeps_what_the_new_import_lacks(database, tmp_path):
+    """A second import keeps the previous revision's layers, numbers, assets and parts."""
+    from sqlalchemy import insert, text
+
+    from twin_api.db import projects
+    from twin_api.jobs import _engine
+    from twin_api.workflow import store
+
+    engine = _engine()
+    try:
+        with engine.begin() as connection:
+            connection.execute(insert(projects).values(id="carry-test", name="Carry test"))
+            job_id = store.create_job(connection, "carry-test", "import")
+        _publish_twice(engine, "carry-test", job_id, tmp_path)
+    finally:
+        with engine.begin() as connection:
+            connection.execute(text("DELETE FROM projects WHERE id = 'carry-test'"))
+            connection.execute(text("DELETE FROM procrastinate_jobs"))
+
+
+def _publish_twice(engine, project_id, job_id, tmp_path):
+    from sqlalchemy import text
+
+    from twin_api.workflow import store
+
+    layer_a = _geojson_file(tmp_path, "a", 2)
+    layer_b = _geojson_file(tmp_path, "b", 3)
+    comparison = json.loads(
+        (Path(__file__).resolve().parents[2] / "contracts/examples/comparison.json").read_text())
+    store.publish_revision(
+        engine, project_id, job_id, data_version=None, receipt_ids=[],
+        feature_layers=[("a", "Layer A", ["call-a"], layer_a), ("b", "Layer B", ["call-b"], layer_b)],
+        numbers=[{"id": "n1", "value": 1}, {"id": "n2", "value": 2}],
+        assets=[{"key": "g", "kind": "grid", "title": "Grid g", "storage_key": "sha:g",
+                 "media_type": "image/tiff", "bytes": 10, "sha256": "0" * 64, "receipt_ids": [],
+                 "meta": {}}],
+        city_parts={"p": b"part-bytes"},
+        comparisons=[comparison],
+    )
+
+    layer_a_v2 = _geojson_file(tmp_path, "a2", 4)
+    revision = store.publish_revision(
+        engine, project_id, job_id, data_version=None, receipt_ids=[],
+        feature_layers=[("a", "Layer A", ["call-a2"], layer_a_v2)],
+        numbers=[{"id": "n1", "value": 99}],
+    )
+    assert revision == 2
+
+    with engine.connect() as connection:
+        where = {"p": project_id, "r": 2}
+        layers = dict(connection.execute(text(
+            "SELECT key, feature_count FROM revision_layers WHERE project_id=:p AND revision=:r"),
+            where).all())
+        assert layers == {"boundary": 1, "a": 4, "b": 3}
+        feature_counts = dict(connection.execute(text(
+            "SELECT layer, count(*) FROM features WHERE project_id=:p AND revision=:r "
+            "GROUP BY layer"), where).all())
+        # The project has no boundary geometry, so the boundary layer has no feature rows.
+        assert feature_counts == {"a": 4, "b": 3}
+        numbers = dict(connection.execute(text(
+            "SELECT id, entry FROM revision_numbers WHERE project_id=:p AND revision=:r"),
+            where).all())
+        assert numbers["n1"]["value"] == 99 and numbers["n2"]["value"] == 2
+        assets = connection.scalars(text(
+            "SELECT key FROM revision_assets WHERE project_id=:p AND revision=:r"), where).all()
+        assert assets == ["g"]
+        parts = dict(connection.execute(text(
+            "SELECT part, body FROM revision_city_parts WHERE project_id=:p AND revision=:r"),
+            where).all())
+        assert bytes(parts["p"]) == b"part-bytes"
+        comparisons = connection.scalars(text(
+            "SELECT key FROM revision_comparisons WHERE project_id=:p AND revision=:r"),
+            where).all()
+        assert comparisons == []
+
+        # The baseline commit of revision 2 describes the carried state.
+        from twin_api.history import query
+
+        commit = query.resolve(connection, project_id, "baseline/r2")
+        state = query.state_contents(connection, project_id, commit)
+        assert {l["key"] for l in state["layers"]} == {"boundary", "a", "b"}
+        assert {g["key"] for g in state["grids"]} == {"g"}
+
+
+def test_first_publish_carries_nothing(database, tmp_path):
+    """Without a previous revision, publish behaves as before."""
+    from sqlalchemy import insert, text
+
+    from twin_api.db import projects
+    from twin_api.jobs import _engine
+    from twin_api.workflow import store
+
+    engine = _engine()
+    try:
+        with engine.begin() as connection:
+            connection.execute(insert(projects).values(id="carry-first", name="First publish"))
+            job_id = store.create_job(connection, "carry-first", "import")
+        revision = store.publish_revision(
+            engine, "carry-first", job_id, data_version=None, receipt_ids=[],
+            feature_layers=[], numbers=[])
+        assert revision == 1
+    finally:
+        with engine.begin() as connection:
+            connection.execute(text("DELETE FROM projects WHERE id = 'carry-first'"))
+            connection.execute(text("DELETE FROM procrastinate_jobs"))
