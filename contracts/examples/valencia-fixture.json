@@ -1,0 +1,22 @@
+{
+  "project_id": "valencia",
+  "data_version": "2026-12-02b",
+  "baseline_snapshot_id": "valencia-baseline-v1",
+  "boundary": {
+    "reference": "e39384d8b7900f24",
+    "receipt_id": "6d3ee25abd3381f0",
+    "source": "data/calllog.jsonl"
+  },
+  "baseline": {
+    "receipt_id": "9924905561477caa",
+    "source": "data/derived/valencia_exposure_100m.json"
+  },
+  "exposure_grid": {
+    "receipt_id": "6b9539797ece4388",
+    "source": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+  },
+  "site_evidence": {
+    "receipt_id": "80c57338d4b30dcc",
+    "source": "data/calllog.jsonl"
+  }
+}

@@ -1,0 +1,276 @@
+{
+ "area": "bonus",
+ "numbers": [
+  {
+   "id": "valencia.bonus.finds.count",
+   "unit": "count",
+   "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites|len"
+   },
+   "used_in": [
+    "readme",
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f01.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F01.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F01].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f02.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F02.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F02].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f04.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F04.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F04].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f05.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F05.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F05].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f06.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F06.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F06].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f07.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F07.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F07].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f08.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F08.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F08].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f10.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F10.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F10].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f03.wildfire_zone_share",
+   "unit": "share",
+   "text": "Share of the evidence point of find F03 in the wildfire zone (1 means inside).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F03].exposure.wildfire.zone_share",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f04.wildfire_zone_share",
+   "unit": "share",
+   "text": "Share of the evidence point of find F04 in the wildfire zone (1 means inside).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F04].exposure.wildfire.zone_share",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f09.wildfire_zone_share",
+   "unit": "share",
+   "text": "Share of the evidence point of find F09 in the wildfire zone (1 means inside).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F09].exposure.wildfire.zone_share",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.precision.building_pct",
+   "unit": "%",
+   "text": "Held-out precision of the satellite model for buildings at a confidence of at least 0.9.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/bonus/train_model.py",
+    "command": "see scripts/bonus/README.md, section Run it for a city",
+    "inputs": [
+     "data/bonus/valencia/metrics.json"
+    ],
+    "call_ids": [
+     "ddcfed174bfed339",
+     "91475765981a8965",
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15"
+    ],
+    "step": "Two-stage gradient-boosted classifier on the Sentinel-2 true-colour scene, labels from Overture, WorldCover and GHSL; 5-fold spatial cross-validation on 640 m blocks; precision over held-out pixels predicted with a confidence of at least 0.9.",
+    "output": "data/bonus/valencia/metrics.json",
+    "path": "stage1.classes.building[\"precision_at_0.9\"]",
+    "scale": 100,
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.bonus.precision.park_vegetation_pct",
+   "unit": "%",
+   "text": "Held-out precision of the satellite model for park vegetation (trees or grass) at a confidence of at least 0.9.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/bonus/train_model.py",
+    "command": "see scripts/bonus/README.md, section Run it for a city",
+    "inputs": [
+     "data/bonus/valencia/metrics.json"
+    ],
+    "call_ids": [
+     "ddcfed174bfed339",
+     "91475765981a8965",
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15"
+    ],
+    "step": "Two-stage gradient-boosted classifier on the Sentinel-2 true-colour scene, labels from Overture, WorldCover and GHSL; 5-fold spatial cross-validation on 640 m blocks; precision over held-out pixels predicted with a confidence of at least 0.9.",
+    "output": "data/bonus/valencia/metrics.json",
+    "path": "stage1_trees_or_grass[\"precision_at_0.9\"]",
+    "scale": 100,
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.bonus.precision.liveable_pct",
+   "unit": "%",
+   "text": "Held-out precision of the satellite model for liveable areas at a confidence of at least 0.9.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/bonus/train_model.py",
+    "command": "see scripts/bonus/README.md, section Run it for a city",
+    "inputs": [
+     "data/bonus/valencia/metrics.json"
+    ],
+    "call_ids": [
+     "ddcfed174bfed339",
+     "91475765981a8965",
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15"
+    ],
+    "step": "Two-stage gradient-boosted classifier on the Sentinel-2 true-colour scene, labels from Overture, WorldCover and GHSL; 5-fold spatial cross-validation on 640 m blocks; precision over held-out pixels predicted with a confidence of at least 0.9.",
+    "output": "data/bonus/valencia/metrics.json",
+    "path": "stage2_liveable.classes.liveable[\"precision_at_0.9\"]",
+    "scale": 100,
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
+  }
+ ]
+}

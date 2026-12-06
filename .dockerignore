@@ -1,0 +1,10 @@
+.git
+.codegraph
+.env
+**/.venv
+**/__pycache__
+**/.pytest_cache
+data
+docs
+plan
+web

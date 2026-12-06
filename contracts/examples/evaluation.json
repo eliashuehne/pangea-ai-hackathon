@@ -1,0 +1,31 @@
+{
+  "id": "example-evaluation-1",
+  "project_id": "valencia",
+  "baseline_snapshot_id": "valencia-baseline-v1",
+  "proposal_revision_id": "example-rev-1",
+  "layer_version_ids": [
+    "valencia-flood-river-v1"
+  ],
+  "algorithm_version": "example",
+  "illustrative": true,
+  "hazards": [
+    {
+      "layer_key": "flood_river:in_zone",
+      "baseline_residents": 83230,
+      "proposed_residents": null,
+      "coverage": "unknown",
+      "receipt_ids": [
+        "9924905561477caa"
+      ]
+    },
+    {
+      "layer_key": "landslide",
+      "baseline_residents": 0,
+      "proposed_residents": null,
+      "coverage": "unknown",
+      "receipt_ids": [
+        "9924905561477caa"
+      ]
+    }
+  ]
+}
