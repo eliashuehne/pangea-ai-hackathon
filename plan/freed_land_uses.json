@@ -4,7 +4,7 @@
  "key_rule": "Key = the feature's 'hazards' list from plan/freed_land.geojson (zone names without ':in_zone'), sorted alphabetically and joined with '+', e.g. 'flood_coast+flood_river'. Look up uses[key]; if the key is missing, take the single-hazard entry of the first hazard in 'fallback_priority' that the key contains.",
  "fallback_priority": ["flood_coast", "flood_river", "liquefaction", "landslide", "wildfire"],
  "fallback_reason": "The coast comes first because sea-level rise to 2100 is permanent and the coastal strip is legally closed to housing (Ley de Costas); then the river (repeated inundation); then unstable ground; wildfire last, because removing the homes removes the interface itself.",
- "green_accounting": "converts_to_green lists the WorldCover classes that become green on the freed area. Classes already green (tree cover, shrubland, grassland, cropland, wetland, mangroves, moss and lichen) stay green. Water always stays water. Where flood_coast is in the key, bare land stays bare, because on the coast it is beach and open dune sand. Used by scripts/green_balance.py.",
+ "green_accounting": "converts_to_green lists the WorldCover classes that become green on the freed area. Classes already green (tree cover, shrubland, grassland, cropland, wetland, mangroves, moss and lichen) stay green. Water always stays water. Where flood_coast is in the key, bare land stays bare, because on the coast it is beach and open dune sand. Used by twin_api.plan.green_balance (backend/twin_api/plan/green_balance.py).",
  "uses": {
   "flood_river": {
    "use_id": "river_retention_park",
@@ -164,5 +164,5 @@
   "city_park": "Urban park cells as for floodable_city_park, in any zone or none.",
   "tree_stand": "Cells with tree cover >= 0.6."
  },
- "analog_rules_common": "All analogs use interior cells of the 100 m grids 6b9539797ece4388 and 28b471bd4bc88dc6 (edge cells hold only part of their area inside the city and are left out). The biomass of a new use is the median, over its analog cells with a biomass value, of biomass per hectare of green: biomass / (green share x cell area). Rules are coded in scripts/green_balance.py (ANALOGS)."
+ "analog_rules_common": "All analogs use interior cells of the 100 m grids 6b9539797ece4388 and 28b471bd4bc88dc6 (edge cells hold only part of their area inside the city and are left out). The biomass of a new use is the median, over its analog cells with a biomass value, of biomass per hectare of green: biomass / (green share x cell area). Rules are coded in backend/twin_api/plan/green_balance.py (ANALOGS)."
 }

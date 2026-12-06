@@ -1,6 +1,6 @@
 """Write data/numbers.d/plan.json, the plan's fragment of the number register.
 
-Every entry follows ID schema version 1 (scripts/register.py on the branch
+Every entry follows ID schema version 1 (backend/twin_api/register.py on the branch
 register-readme): id <city>.<area>.<subject>.<measure>, unit, one English
 sentence as text, and a source that build can check against the call log or
 against a script output. value is the expected value; build fills
