@@ -33,6 +33,7 @@ export interface CityQuery {
 export interface ProjectCreate {
   name: string;
   city: CityQuery;
+  auto_import?: boolean;
 }
 
 export interface Job {
@@ -134,4 +135,29 @@ export interface NumberEntry {
 export interface NumberList {
   source: string;
   numbers: NumberEntry[];
+}
+
+export interface Inventory {
+  revision: number | null;
+  data_version: string | null;
+  topics: {
+    key: string;
+    title: string;
+    items: {
+      key: string;
+      title: string;
+      status: string;
+      summary: string | null;
+      sources: {
+        label: string;
+        license: string | null;
+        attribution: string | null;
+        call_ids: string[];
+      }[];
+    }[];
+  }[];
+}
+
+export interface JobList {
+  jobs: Job[];
 }

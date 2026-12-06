@@ -1,7 +1,8 @@
 """The two worker jobs of a project.
 
 locate: find_place for the name the user typed, then check_city for the boundary it
-returns. The project waits in ``located`` (or ``not_found``) for the user to confirm.
+returns. The project waits in ``located`` for confirmation or goes directly to
+``importing`` when the request includes automatic import.
 
 import: the PangeAI exports of twin_api.workflow.recipe, polled until they finish,
 then one new revision in PostGIS: boundary, feature layers, the check numbers and
@@ -23,6 +24,7 @@ from typing import Any
 
 from sqlalchemy.engine import Engine
 
+from ..opendata.fetch import Fetcher
 from ..pangeai.toolkit import Toolkit, ToolkitUnavailable, ToolResult, open_toolkit
 from . import assets as grid_assets
 from . import check, pipeline, recipe, store
@@ -55,10 +57,13 @@ def _strip_preview(candidate: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in candidate.items() if k != "preview"}
 
 
-async def locate(engine: Engine, project_id: str, job_id: str, toolkit: Toolkit | None = None) -> None:
+async def locate(
+    engine: Engine, project_id: str, job_id: str, toolkit: Toolkit | None = None,
+    *, import_queue_id: int | None = None,
+) -> str | None:
     project = store.get_project(engine, project_id)
     if project is None:
-        return
+        return None
     session = f"project:{project_id}:job:{job_id}"
     store.update_job(engine, job_id, state="running", step="find_place", steps_total=2)
     own = toolkit is None
@@ -66,7 +71,7 @@ async def locate(engine: Engine, project_id: str, job_id: str, toolkit: Toolkit 
         toolkit = toolkit or await open_toolkit()
     except ToolkitUnavailable as exc:
         _fail(engine, project_id, job_id, str(exc))
-        return
+        return None
     try:
         query = {k: v for k, v in (project["query"] or {}).items() if v not in (None, "")}
         found = await call_until_done(toolkit, "find_place", query, session=session)
@@ -76,7 +81,7 @@ async def locate(engine: Engine, project_id: str, job_id: str, toolkit: Toolkit 
             message = found.message or "No place with a boundary matched."
             store.update_project(engine, project_id, status="not_found", message=message)
             store.update_job(engine, job_id, state="succeeded", step=None, steps_done=1, message=message)
-            return
+            return None
         candidate = candidates[0]
         place = {**_strip_preview(candidate), "call_id": found.call_id}
         store.update_project(engine, project_id, boundary_ref=candidate["ref"], place=place)
@@ -88,10 +93,15 @@ async def locate(engine: Engine, project_id: str, job_id: str, toolkit: Toolkit 
         store.save_receipt(engine, project_id, job_id, checked)
         if not checked.finished:
             _fail(engine, project_id, job_id, checked.message or "check_city did not finish")
-            return
+            return None
         summary = check.summarize(checked.payload or {}, checked.call_id, checked.data_version)
         summary["numbers"] = check.numbers(project_id, project["name"], checked.payload or {},
                                            checked.call_id, checked.data_version)
+        if import_queue_id is not None:
+            if not place.get("bbox"):
+                _fail(engine, project_id, job_id, "The city boundary has no bounding box.")
+                return None
+            return store.continue_to_import(engine, project_id, job_id, import_queue_id, summary)
         store.update_project(engine, project_id, status="located", check=summary, message=None)
         store.update_job(engine, job_id, state="succeeded", step=None, steps_done=2)
     except Exception as exc:  # noqa: BLE001 - the job records why it failed
@@ -100,10 +110,12 @@ async def locate(engine: Engine, project_id: str, job_id: str, toolkit: Toolkit 
     finally:
         if own and toolkit is not None:
             await toolkit.aclose()
+    return None
 
 
 async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Toolkit | None = None,
-                      sleep=asyncio.sleep) -> None:
+                      sleep=asyncio.sleep, fetcher: Fetcher | None = None) -> None:
+    """Run the import recipe and publish a revision. fetcher: open data (default OPENDATA_MODE)."""
     project = store.get_project(engine, project_id)
     if project is None:
         return
@@ -168,7 +180,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
             extras = await asyncio.to_thread(
                 pipeline.run_stages, project=project, boundary=store.get_boundary(engine, project_id),
                 results=results, feature_layers=feature_layers, check_numbers=check_numbers,
-                progress=progress, workdir=Path(tmp))
+                progress=progress, workdir=Path(tmp), fetcher=fetcher)
             for receipt in extras.receipts:
                 store.save_source_receipt(engine, project_id, job_id, receipt)
             skipped += extras.skipped

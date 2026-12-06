@@ -55,3 +55,29 @@ def test_postgis_inventory_after_seed(monkeypatch):
     assert any("9924905561477caa" in s["call_ids"] for s in river["sources"])
     assert "43,969 features in osm.buildings" in items["footprints"]["details"]
     assert items["satellite"]["status"] == "missing"
+
+
+def test_open_data_layers_and_numbers_name_their_provider():
+    from twin_api.inventory import CATALOGUE, Evidence, _item
+    from twin_api.sources import NumberEntry
+
+    ev = Evidence()
+    ev.layers["osm.transit_stops"] = {"title": "Stops", "receipts": ["src_abc"], "count": 12}
+    ev.providers["src_abc"] = {"source": "overpass", "license": "ODbL-1.0", "attribution": "OpenStreetMap contributors"}
+    ev.numbers = [NumberEntry(id="valencia.osm.transit_stops.count", value=12, unit="stops", text="",
+                              verified=True, call_id="src_abc", source={"kind": "open_data"})]
+    item = _item(next(e for e in CATALOGUE if e.key == "transit"), ev)
+    assert item.status == "available"
+    open_data = next(s for s in item.sources if s.label == "Open data: overpass")
+    assert open_data.kind == "open_data" and open_data.license == "ODbL-1.0"
+    assert any(s.label == "Register numbers (open_data)" for s in item.sources)
+    assert not any(s.kind == "osm" for s in item.sources)
+
+
+def test_sentinel_image_is_not_counted_as_aerial_photo():
+    from twin_api.inventory import CATALOGUE, Evidence, _item
+
+    ev = Evidence(city={"ortho/sentinel2.png": 1000})
+    by_key = {e.key: e for e in CATALOGUE}
+    assert _item(by_key["satellite"], ev).status == "available"
+    assert _item(by_key["aerial"], ev).status == "missing"
