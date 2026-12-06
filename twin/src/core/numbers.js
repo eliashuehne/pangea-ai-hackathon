@@ -6,8 +6,8 @@
 
 import { SOURCES } from './sources.js';
 
-export async function createNumbers(io) {
-  const raw = await io.optionalJson(SOURCES.numbers.path, null);
+export async function createNumbers(io, path = SOURCES.numbers.path) {
+  const raw = await io.optionalJson(path, null);
   const map = new Map();
   let list = [];
   if (Array.isArray(raw)) list = raw;
