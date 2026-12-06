@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 215,
+  "lines": 218,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 28,
-   "read_sites": 83,
-   "save_shapes": 21,
+   "read_sites": 85,
+   "save_shapes": 22,
    "find_scenes": 8
   },
   "status": {
-   "finished": 184,
+   "finished": 187,
    "error": 6,
    "call_again": 25
   },
@@ -475,6 +475,14 @@
     "FP-S1",
     "FP-S2",
     "FP-S3"
+   ],
+   "append_to": null
+  },
+  "214d71ea28287dd5": {
+   "save_shapes_call": "01cb89345f508a3f",
+   "feature_count": 1,
+   "first_ids": [
+    "PARK:area"
    ],
    "append_to": null
   }
@@ -1083,8 +1091,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2528850,
-   "sha256": "1f02b82b366338ba59cc00f6f1f77777ff8397932dab7e063af45d1c01ae01aa",
+   "bytes": 2573248,
+   "sha256": "a68fecc33139aca3eadc45c943a5a64640acf5bbd690f3dc3462483879f06787",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1094,7 +1102,166 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 215
+    "lines": 218
+   }
+  },
+  {
+   "path": "data/city/valencia/buildings.json",
+   "bytes": 8456308,
+   "sha256": "4cb9b0f2441e6713eb355e94abc0d15868da48d72a5ee0eaf0d7af18f0d35ed6",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "receipt_ids",
+     "height_sources",
+     "floor_height_m",
+     "note",
+     "count",
+     "buildings"
+    ]
+   }
+  },
+  {
+   "path": "data/city/valencia/grids.json",
+   "bytes": 6391887,
+   "sha256": "635ae338a07de715557bdaff15c05bc6d5ee9c9fad54aa885612d93cb8da2d4a",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "rows",
+     "grids"
+    ]
+   }
+  },
+  {
+   "path": "data/city/valencia/meta.json",
+   "bytes": 675,
+   "sha256": "e90df4001f8dc62ce901d16a57859f2cf8286626ecd7b5c78bb300bb0583e709",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "project",
+     "boundary_ref",
+     "frame",
+     "extent",
+     "parts"
+    ]
+   }
+  },
+  {
+   "path": "data/city/valencia/ortho.json",
+   "bytes": 2443,
+   "sha256": "017d1e103c72a515e9bf60b803ab22465883951a9ce2667da5b7cd29d789fc8c",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "source",
+     "licence",
+     "attribution",
+     "fetched",
+     "note",
+     "images"
+    ]
+   }
+  },
+  {
+   "path": "data/city/valencia/ortho/city.jpg",
+   "bytes": 1424608,
+   "sha256": "41828cd3f2810e51904a18543bba7cee77561ca520d9e5a4cc506306351ec7e7",
+   "format": "jpg",
+   "in_git": true,
+   "category": "data",
+   "description": null
+  },
+  {
+   "path": "data/city/valencia/ortho/context.jpg",
+   "bytes": 627087,
+   "sha256": "837bfe66b7e373b769a9cf90f8e4d340d87cebc031d611540f30703585364d06",
+   "format": "jpg",
+   "in_git": true,
+   "category": "data",
+   "description": null
+  },
+  {
+   "path": "data/city/valencia/ortho/core.jpg",
+   "bytes": 2998194,
+   "sha256": "39fefb9fc169c7e6c8753af14c20bd4f6a1e9d09388387e6e5e0bd039b98e5f9",
+   "format": "jpg",
+   "in_git": true,
+   "category": "data",
+   "description": null
+  },
+  {
+   "path": "data/city/valencia/ortho/far.jpg",
+   "bytes": 626587,
+   "sha256": "f93b8461a00e6806274f2727ddb6bc586cebec93628fd90ff629e8bbd5ed5351",
+   "format": "jpg",
+   "in_git": true,
+   "category": "data",
+   "description": null
+  },
+  {
+   "path": "data/city/valencia/ortho/oldtown.jpg",
+   "bytes": 2676072,
+   "sha256": "8bad4cb80768c0efc6dd3904320b9330bd2403e88c6c777da0772449b95dc357",
+   "format": "jpg",
+   "in_git": true,
+   "category": "data",
+   "description": null
+  },
+  {
+   "path": "data/city/valencia/roads.json",
+   "bytes": 3373561,
+   "sha256": "c2543112a9f8001b3a20f9bd48df2f1a1002dacb295f9e2cd625119290620a62",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "receipt_ids",
+     "classes",
+     "note",
+     "count",
+     "roads",
+     "waterways"
+    ]
+   }
+  },
+  {
+   "path": "data/city/valencia/trees.json",
+   "bytes": 2438907,
+   "sha256": "c3303ab4e59e9f2068fd6d76f409fee1ae9f44aa95ad3a589a9de640d9bf55e2",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "receipt_ids",
+     "per_source",
+     "note",
+     "count",
+     "trees"
+    ]
    }
   },
   {
@@ -1274,8 +1441,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 2614,
-   "sha256": "0a095ce807b5d3cc0e52e8ef30462c3829ddfcafa6bbc32e762cb39261bba439",
+   "bytes": 2993,
+   "sha256": "ef942a1b9ce6073b2a1f8dab32f9ebb273afcc01228bec819bb3bc509b122e24",
    "format": "json",
    "in_git": true,
    "category": "backend",
@@ -1395,8 +1562,8 @@
   },
   {
    "path": "data/numbers.d/features.json",
-   "bytes": 30740,
-   "sha256": "7f1fc9541ca31bb119034077a347bd76d9626c087c42467a9c5c60549ac13c18",
+   "bytes": 35652,
+   "sha256": "70925b845002e3929541cb3ec84e26efcbf9982aac14d601d6954e3890f7ac5e",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1602,8 +1769,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 2052822,
-   "sha256": "5b8390dc80e40efe646dba193920f488ccedbcb9e7d529c2426b277472ad6a10",
+   "bytes": 2058572,
+   "sha256": "83324f0fae9fe661f6047bcce50dac15979f131d86aca525e99608f418765ac8",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -4263,6 +4430,17 @@
   ],
   "raw_files_without_calllog_entry": [],
   "files_without_description": [
+   "data/city/valencia/buildings.json",
+   "data/city/valencia/grids.json",
+   "data/city/valencia/meta.json",
+   "data/city/valencia/ortho.json",
+   "data/city/valencia/ortho/city.jpg",
+   "data/city/valencia/ortho/context.jpg",
+   "data/city/valencia/ortho/core.jpg",
+   "data/city/valencia/ortho/far.jpg",
+   "data/city/valencia/ortho/oldtown.jpg",
+   "data/city/valencia/roads.json",
+   "data/city/valencia/trees.json",
    "data/numbers.d/README.md",
    "plan/capacity.json",
    "plan/green_access_gaps.geojson",
