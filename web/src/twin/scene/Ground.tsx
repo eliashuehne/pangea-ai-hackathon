@@ -61,9 +61,9 @@ export function usePackedPhotos(photos: Photo[], maxSamplers = 8): Photo[] {
 }
 
 /**
- * Ground plane. Map mode colours it by the 20 m land cover grid; photo mode lays
- * the aerial photos over it, coarsest first, each finer photo fading in at its
- * edges. Everything is sampled by world position.
+ * Ground plane. Map mode colours it by the 20 m land cover grid with smooth organic
+ * FBM detail; photo mode lays aerial photos over it, coarsest first, with subtle
+ * close-range micro-detail and roughness variation.
  */
 export function Ground({
   cover,
@@ -79,7 +79,7 @@ export function Ground({
   const packed = usePackedPhotos(mode === "photo" ? photos : []);
   const { material, coverTex } = useMemo(() => {
     const tex = coverTexture(cover);
-    const m = new THREE.MeshStandardMaterial({ roughness: 0.97, metalness: 0 });
+    const m = new THREE.MeshStandardMaterial({ roughness: 0.94, metalness: 0 });
     const extent = new THREE.Vector4(...worldExtent(cover));
     const used = mode === "photo" ? packed : [];
     const uniforms: Record<string, THREE.IUniform> = { uCover: { value: tex }, uExtent: { value: extent } };
@@ -116,19 +116,45 @@ export function Ground({
           uniform vec4 uExtent;
           ${decls}
           varying vec3 vWorld;
-          float gn(vec2 p) { return fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453); }`,
+          float gh(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+          float gn(vec2 p) { return gh(floor(p)); }
+          float gvn(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(gh(i), gh(i + vec2(1.0, 0.0)), f.x), mix(gh(i + vec2(0.0, 1.0)), gh(i + vec2(1.0, 1.0)), f.x), f.y);
+          }
+          float gfbm(vec2 p) {
+            return 0.55 * gvn(p) + 0.3 * gvn(p * 2.17 + 5.3) + 0.15 * gvn(p * 4.91 + 11.7);
+          }`,
         )
         .replace(
           "#include <map_fragment>",
           `vec2 cuv = vec2((vWorld.x - uExtent.x) / (uExtent.z - uExtent.x), (vWorld.z - uExtent.y) / (uExtent.w - uExtent.y));
           vec3 ground = texture2D(uCover, cuv).rgb;
-          // Fine variation: a 4 m and a 31 m noise so fields and lawns get texture up close.
-          ground *= ${MODEL ? "0.98 + 0.02 * gn(vWorld.xz / 4.0) + 0.02 * gn(vWorld.xz / 31.0)" : "0.9 + 0.12 * gn(vWorld.xz / 4.0) + 0.08 * gn(vWorld.xz / 31.0)"};
+          float macroVar = gfbm(vWorld.xz * 0.035);
+          float microVar = gfbm(vWorld.xz * 0.45);
+          ${
+            MODEL
+              ? `ground *= 0.98 + 0.02 * gn(vWorld.xz / 4.0) + 0.02 * gn(vWorld.xz / 31.0);`
+              : `ground *= 0.84 + 0.22 * macroVar + 0.12 * microVar;`
+          }
           ${layers}
+          ${
+            !MODEL && used.length > 0
+              ? `// Subtle close-range surface grain so 0.8-2.7 m/px aerial imagery stays crisp at street level.
+                 ground *= 0.95 + 0.10 * gvn(vWorld.xz * 1.4);`
+              : ""
+          }
           diffuseColor.rgb *= ground;`,
+        )
+        .replace(
+          "#include <roughnessmap_fragment>",
+          `#include <roughnessmap_fragment>
+          ${MODEL ? "" : "roughnessFactor = mix(0.84, 0.97, microVar);"}`,
         );
     };
-    m.customProgramCacheKey = () => `ground-${mode}-${used.length}-${MODEL ? "model" : "photoreal"}`;
+    m.customProgramCacheKey = () => `ground-v2-${mode}-${used.length}-${MODEL ? "model" : "photoreal"}`;
     return { material: m, coverTex: tex };
   }, [cover, packed, mode]);
 
