@@ -522,6 +522,15 @@ export function createWaterMaterial(opts: {
   depthStep?: number;
   /** When set, vertices rise by their aDepth attribute times uniforms.uRise (0 to 1). */
   rising?: boolean;
+  /**
+   * Masks for the area outside `extent`, coarsest first (alpha channel: 1 = water, row 0 north).
+   * When set, the surface outside `extent` exists only where one of them marks water; an empty list
+   * ends the surface at `extent`. Without it the edge of `mask` runs on. The sea of the model look
+   * uses it to continue beyond the land cover grid (scene/surroundings.ts).
+   */
+  outer?: { texture: THREE.Texture; extent: [number, number, number, number] }[];
+  /** Share of its colour the surface gives off unlit by day (model look, see MODEL_GROUND_GLOW). */
+  glow?: number;
 }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: opts.color,
@@ -531,14 +540,31 @@ export function createWaterMaterial(opts: {
     opacity: opts.opacity,
     depthWrite: true,
   });
-  const uniforms = {
+  const outer = opts.outer ?? [];
+  const uniforms: Record<string, THREE.IUniform> = {
     uMask: { value: opts.mask },
     uExtent: { value: new THREE.Vector4(...opts.extent) },
     uThreshold: { value: opts.threshold },
     uWave: { value: opts.waveScale },
     uDepthStep: { value: opts.depthStep ?? 0 },
     uRise: { value: 1 },
+    uGlow: { value: opts.glow ?? 0 },
+    uNight: shared.uNight,
   };
+  outer.forEach((o, i) => {
+    uniforms[`uOuter${i}`] = { value: o.texture };
+    uniforms[`uOuterExt${i}`] = { value: new THREE.Vector4(...o.extent) };
+  });
+  // Sampler arrays cannot be indexed in a loop in GLSL ES 3.0, so unroll per mask.
+  const outerDecls = outer.map((_, i) => `uniform sampler2D uOuter${i}; uniform vec4 uOuterExt${i};`).join("\n");
+  const outerLayers = outer
+    .map(
+      (_, i) => `{
+          vec2 o = vec2((vWorld.x - uOuterExt${i}.x) / (uOuterExt${i}.z - uOuterExt${i}.x), (vWorld.z - uOuterExt${i}.y) / (uOuterExt${i}.w - uOuterExt${i}.y));
+          if (o.x > 0.0 && o.x < 1.0 && o.y > 0.0 && o.y < 1.0) m = texture2D(uOuter${i}, o).a;
+        }`,
+    )
+    .join("\n");
   material.userData.uniforms = uniforms;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms, { uTime: shared.uTime });
@@ -565,6 +591,9 @@ export function createWaterMaterial(opts: {
         uniform float uWave;
         uniform float uDepthStep;
         uniform float uTime;
+        uniform float uGlow;
+        uniform float uNight;
+        ${outerDecls}
         varying vec3 vWorld;
         varying vec3 vEyeDir;
         vec2 waveGrad(vec2 p, float t) {
@@ -582,6 +611,10 @@ export function createWaterMaterial(opts: {
         `#include <clipping_planes_fragment>
         vec2 maskUv = vec2((vWorld.x - uExtent.x) / (uExtent.z - uExtent.x), (vWorld.z - uExtent.y) / (uExtent.w - uExtent.y));
         float m = texture2D(uMask, maskUv).r;
+        ${opts.outer ? `if (maskUv.x < 0.0 || maskUv.x > 1.0 || maskUv.y < 0.0 || maskUv.y > 1.0) {
+          m = 0.0;
+          ${outerLayers}
+        }` : ""}
         if (m <= uThreshold) discard;`,
       )
       .replace(
@@ -600,9 +633,14 @@ export function createWaterMaterial(opts: {
         vec2 wg = waveGrad(vWorld.xz, uTime) * 0.065 * uWave;
         vec3 wn = normalize(vec3(-wg.x, 1.0, -wg.y));
         normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`,
+      )
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+        totalEmissiveRadiance += diffuseColor.rgb * uGlow * (1.0 - uNight);`,
       );
   };
-  material.customProgramCacheKey = () => `water-v2-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}`;
+  material.customProgramCacheKey = () => `water-v2-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${opts.outer ? outer.length : "edge"}`;
   return material;
 }
 
