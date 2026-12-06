@@ -1,5 +1,5 @@
 import { MapControls } from "@react-three/drei";
-import { ArrowLeft, Database, Loader2, MapPin } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Compass, Database, Loader2, MapPin, Move, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
 import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -231,11 +231,97 @@ interface Flight {
   t: number;
 }
 
-/** Camera rig: map controls plus smooth flights between places; exposes the look-at point. */
-function CameraRig({ goal, target, start, meta }: { goal: { pos: THREE.Vector3; target: THREE.Vector3; id: number } | null; target: React.RefObject<THREE.Vector3>; start: THREE.Vector3; meta: CityMeta }) {
+type DragMode = "pan" | "rotate";
+
+type CameraCommand =
+  | { kind: "yaw"; delta: number; id: number }
+  | { kind: "pitch"; delta: number; id: number }
+  | { kind: "north"; id: number };
+
+function isTypingTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.isContentEditable) return true;
+  const tag = target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+  return !!target.closest("dialog[open]");
+}
+
+/** Camera rig: map controls (pan/rotate/zoom), HUD rotation commands, keyboard orbit, and flyover flights. */
+function CameraRig({
+  goal,
+  target,
+  start,
+  meta,
+  dragMode,
+  command,
+}: {
+  goal: { pos: THREE.Vector3; target: THREE.Vector3; id: number } | null;
+  target: React.RefObject<THREE.Vector3>;
+  start: THREE.Vector3;
+  meta: CityMeta;
+  dragMode: DragMode;
+  command: CameraCommand | null;
+}) {
   const controls = useRef<MapControlsImpl>(null);
   const flight = useRef<Flight | null>(null);
+  const heldKeys = useRef(new Set<string>());
   const { camera, size } = useThree();
+
+  useEffect(() => {
+    const c = controls.current;
+    if (!c) return;
+    if (dragMode === "rotate") {
+      c.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+      c.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+    } else {
+      c.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
+      c.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+    }
+  }, [dragMode]);
+
+  useEffect(() => {
+    const c = controls.current;
+    if (!command || !c) return;
+    mapView.release();
+    flight.current = null;
+    if (command.kind === "yaw") {
+      c.setAzimuthalAngle(c.getAzimuthalAngle() + command.delta);
+    } else if (command.kind === "pitch") {
+      c.setPolarAngle(THREE.MathUtils.clamp(c.getPolarAngle() + command.delta, 0.05, 1.54));
+    } else if (command.kind === "north") {
+      c.setAzimuthalAngle(0);
+    }
+  }, [command]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
+      const k = e.key.toLowerCase();
+      if (k === "q" || k === "e" || (e.shiftKey && e.key.startsWith("Arrow"))) {
+        heldKeys.current.add(e.shiftKey && e.key.startsWith("Arrow") ? `shift:${e.key}` : k);
+      }
+    };
+    const onKeyUp = (e: KeyboardEvent) => {
+      const k = e.key.toLowerCase();
+      heldKeys.current.delete(k);
+      heldKeys.current.delete(`shift:${e.key}`);
+      if (!e.shiftKey) {
+        heldKeys.current.delete("shift:ArrowLeft");
+        heldKeys.current.delete("shift:ArrowRight");
+        heldKeys.current.delete("shift:ArrowUp");
+        heldKeys.current.delete("shift:ArrowDown");
+      }
+    };
+    const onBlur = () => heldKeys.current.clear();
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", onBlur);
+    };
+  }, []);
 
   useEffect(() => {
     if (!goal || !controls.current) return;
@@ -250,6 +336,21 @@ function CameraRig({ goal, target, start, meta }: { goal: { pos: THREE.Vector3; 
   useFrame((_, dt) => {
     const c = controls.current;
     if (!c) return;
+    const held = heldKeys.current;
+    if (held.size > 0) {
+      let yaw = 0;
+      let pitch = 0;
+      if (held.has("q") || held.has("shift:ArrowLeft")) yaw += 1;
+      if (held.has("e") || held.has("shift:ArrowRight")) yaw -= 1;
+      if (held.has("shift:ArrowUp")) pitch -= 1;
+      if (held.has("shift:ArrowDown")) pitch += 1;
+      if (yaw !== 0 || pitch !== 0) {
+        mapView.release();
+        flight.current = null;
+        if (yaw !== 0) c.setAzimuthalAngle(c.getAzimuthalAngle() + yaw * dt * 1.35);
+        if (pitch !== 0) c.setPolarAngle(THREE.MathUtils.clamp(c.getPolarAngle() + pitch * dt * 1.0, 0.05, 1.54));
+      }
+    }
     const scripted = mapView.scripted();
     const f = scripted ? null : flight.current;
     if (scripted) {
@@ -289,7 +390,11 @@ function CameraRig({ goal, target, start, meta }: { goal: { pos: THREE.Vector3; 
       target={start}
       enableDamping
       dampingFactor={0.08}
-      maxPolarAngle={1.48}
+      enableRotate
+      rotateSpeed={0.85}
+      zoomToCursor
+      minPolarAngle={0.05}
+      maxPolarAngle={1.54}
       minDistance={15}
       maxDistance={30000}
       screenSpacePanning={false}
@@ -490,7 +595,18 @@ export function Twin({ project, name }: { project: string; name: string }) {
   // The scene's own panels show while no surface is mounted (core/surface.ts).
   const showPanels = showUi && !SurfaceMount;
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
+  const [dragMode, setDragMode] = useState<DragMode>("pan");
+  const [cameraCommand, setCameraCommand] = useState<CameraCommand | null>(null);
   const [traffic, setTraffic] = useState(true);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTypingTarget(e.target)) return;
+      if (e.key.toLowerCase() === "r") setDragMode((m) => (m === "pan" ? "rotate" : "pan"));
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
   const [groundMode, setGroundMode] = useState<"map" | "photo">(query.get("ground") === "photo" ? "photo" : "map");
   // Base world: one provider behind one interface (web/src/twin/world). Overlays read ground heights
   // from it. Photoreal tiles carry real terrain, so overlays need the elevation grid there; without
@@ -584,7 +700,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
               follow ? (
                 <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} />
               ) : (
-                <CameraRig goal={goal} target={target} start={start.target} meta={data.meta} />
+                <CameraRig goal={goal} target={target} start={start.target} meta={data.meta} dragMode={dragMode} command={cameraCommand} />
               )
             ) : null}
             <WorldContext.Provider value={world}>
@@ -780,6 +896,90 @@ export function Twin({ project, name }: { project: string; name: string }) {
         {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
       </footer>
 
+      <div className={`pointer-events-none absolute right-4 bottom-10 z-10 flex flex-col items-end gap-2 ${showPanels ? "" : "hidden"}`}>
+        {loading.length || error ? (
+          <Card role="status" className="pointer-events-auto flex-row items-center gap-2 border-border/70 bg-background/85 px-4 py-2.5 text-sm shadow-lg backdrop-blur-md">
+            {error ? (
+              <p role="alert" className="text-destructive">Could not load the city: {error}</p>
+            ) : (
+              <>
+                <Loader2 className="size-4 animate-spin" /> Building {loading.join(", ")}…
+              </>
+            )}
+          </Card>
+        ) : null}
+        {data.meta && !follow ? (
+          <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-1.5">
+            <ToggleGroup
+              type="single"
+              value={dragMode}
+              onValueChange={(v) => v && setDragMode(v as DragMode)}
+              aria-label="Drag mode"
+              className="border-border/70 bg-background/80 rounded-lg border shadow-lg backdrop-blur-md"
+            >
+              <ToggleGroupItem value="pan" title="Left-drag moves across the map (Right-drag or Shift+drag rotates). Press R to switch.">
+                <Move /> <span className="hidden sm:inline">Move</span>
+              </ToggleGroupItem>
+              <ToggleGroupItem value="rotate" title="Left-drag rotates in 3D space (Right-drag or Shift+drag moves). Press R to switch.">
+                <Rotate3d /> <span className="hidden sm:inline">Rotate</span>
+              </ToggleGroupItem>
+            </ToggleGroup>
+            <Card className="flex-row items-center gap-0.5 border-border/70 bg-background/80 p-1 shadow-lg backdrop-blur-md">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Rotate left"
+                title="Rotate left (Q)"
+                onClick={() => setCameraCommand({ kind: "yaw", delta: Math.PI / 4, id: Date.now() })}
+              >
+                <RotateCcw />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Rotate right"
+                title="Rotate right (E)"
+                onClick={() => setCameraCommand({ kind: "yaw", delta: -Math.PI / 4, id: Date.now() + 1 })}
+              >
+                <RotateCw />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Tilt up"
+                title="Tilt up (Shift+Up)"
+                onClick={() => setCameraCommand({ kind: "pitch", delta: -0.22, id: Date.now() + 2 })}
+              >
+                <ChevronUp />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Tilt down"
+                title="Tilt down (Shift+Down)"
+                onClick={() => setCameraCommand({ kind: "pitch", delta: 0.22, id: Date.now() + 3 })}
+              >
+                <ChevronDown />
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Reset rotation to north"
+                title="Reset rotation to north"
+                onClick={() => setCameraCommand({ kind: "north", id: Date.now() + 4 })}
+              >
+                <Compass />
+              </Button>
+            </Card>
+          </div>
+        ) : null}
+      </div>
+
       {metaFailed ? (
         <Card className="absolute inset-x-4 top-1/2 mx-auto max-w-md -translate-y-1/2 gap-4 p-5">
           <div role="alert">
@@ -789,16 +989,6 @@ export function Twin({ project, name }: { project: string; name: string }) {
           <Button asChild variant="outline" className="self-start">
             <Link to={{ search: "?panel=data" }}>Check project data</Link>
           </Button>
-        </Card>
-      ) : loading.length || error ? (
-        <Card role="status" className="absolute right-4 bottom-10 flex-row items-center gap-2 border-border/70 bg-background/85 px-4 py-2.5 text-sm shadow-lg backdrop-blur-md">
-          {error ? (
-            <p role="alert" className="text-destructive">Could not load the city: {error}</p>
-          ) : (
-            <>
-              <Loader2 className="size-4 animate-spin" /> Building {loading.join(", ")}…
-            </>
-          )}
         </Card>
       ) : null}
     </div>
