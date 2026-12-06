@@ -18,7 +18,6 @@ from ..network import M_LAT, M_LON, connect, metres, node_near, sample_road
 from ..plan.build import GREEN, fill_nearest, rectangles, serve_order
 from ..safe_network import dijkstra
 from ..sources import DataSource, GridMeta, PostGISSource
-from ..workflow.store import get_boundary
 from ..workflow.tiling import boundary_mask
 from .spatial import ReceivingCells
 
@@ -58,13 +57,11 @@ class Inputs:
         return layer["features"]
 
     def boundary(self) -> dict:
-        result = get_boundary(self.source.engine, self.project) if isinstance(self.source, PostGISSource) else None
-        if not result:
-            raise MissingInputs("The baseline has no stored city boundary geometry.")
-        project = next((p for p in self.source.list_projects() if p.id == self.project), None)
-        if project and project.check_call_id:
-            self.receipts.add(project.check_call_id)
-        return result
+        for feature in self.features("boundary"):
+            geometry = feature.get("geometry") or {}
+            if geometry.get("type") in {"Polygon", "MultiPolygon"}:
+                return geometry
+        raise MissingInputs("The baseline has no stored city boundary geometry.")
 
 
 def _band(grid: Raster, name: str) -> np.ndarray:

@@ -129,7 +129,13 @@ def _project_snapshot(source: DataSource, project_id: str, revision: int | None)
             raise SourceUnavailable("database unavailable") from None
         if not isinstance(source, RevisionSource):
             source = RevisionSource(source.engine, project_id, selected)
-        return source, selected, row.boundary_ref, bool(row.has_boundary)
+        boundary = source.get_layer(project_id, "boundary") or {}
+        for feature in boundary.get("features", []):
+            geometry = feature.get("geometry") or {}
+            if geometry.get("type") in {"Polygon", "MultiPolygon"}:
+                ref = (feature.get("properties") or {}).get("boundary_ref")
+                return source, selected, ref or row.boundary_ref, True
+        return source, selected, row.boundary_ref, False
 
     project = next((project for project in source.list_projects() if project.id == project_id), None)
     if project is None or (revision is not None and revision != project.revision):
