@@ -88,6 +88,19 @@ const ON_DARK = {
 
 export const CODE = E1_DARK ? ON_DARK : ON_LIGHT;
 
+// At golden hour the city turns orange, and the warm lines of heat and wildfire sink into it (seen on
+// 5 December 2026 over the three.js model city). Their hues stay as by day, so the legend holds over the
+// day; a dark casing like the network's white one sets them off: the heat outline, the wildfire edge and
+// the wildfire stipple.
+export const GOLDEN = { casing: '#1d1a17', alpha: 0.6, line_extra_px: 1.5, dot_extra_px: 1 };
+
+const TIME_PARAM = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('time') : null;
+/** The time of day: what a part of the twin publishes in ctx.shared.time, else ?time= in the address. */
+export const timeOfDay = (ctx) => {
+  const t = ctx && ctx.shared && ctx.shared.time;
+  return t && typeof t.get === 'function' ? t.get() : TIME_PARAM;
+};
+
 // Hatch and stipple keep about the same size on screen: one set per zoom step, each twice as wide as the
 // next. Spacing in metres on the ground; at the zoom of its step a set is 8 to 16 pixels apart.
 export const SPACINGS_M = [480, 240, 120, 60, 30];

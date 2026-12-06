@@ -7,8 +7,11 @@
 
 import { PALETTE } from '../../core/style.js';
 import { SOURCES } from '../../core/sources.js';
-import { CODE, SPACINGS_M } from './code.js';
+import { CODE, GOLDEN, SPACINGS_M } from './code.js';
 import { contour, chain, OUTLINE_LEVEL } from './zones.js';
+
+// heat and wildfire at golden hour: hues as by day, a dark casing under lines (wider on each side) and dots (larger radius)
+const GOLDEN_CASING = { casing: { color: GOLDEN.casing, opacity: GOLDEN.alpha, line_extra_px_each_side: GOLDEN.line_extra_px, dot_extra_radius_px: GOLDEN.dot_extra_px } };
 
 const STAGES = [null, { id: 'rp10', label: '1 in 10 years' }, { id: 'rp100', label: '1 in 100 years' }, { id: 'rp500', label: '1 in 500 years' }];
 const r6 = (v) => Math.round(v * 1e6) / 1e6;
@@ -127,7 +130,8 @@ export async function run(mod, ctx) {
     tint: { color: PALETTE.fire, opacity: CODE.fire.fill },
     stipple: { files: stipples, color: PALETTE.fire, opacity: CODE.fire.dot.alpha, radius_px: CODE.fire.dot.px },
     edge: { file: 'fire-edge.geojson', color: PALETTE.fire, width_px: CODE.fire.edge_px },
-    rule: `Inside the zone where mask >= ${OUTLINE_LEVEL}: a faint tint, a stipple of dots on a staggered lattice and an edge. No flicker. Use the stipple set whose spacing is 8 to 16 pixels on screen.`
+    golden: GOLDEN_CASING,
+    rule: `Inside the zone where mask >= ${OUTLINE_LEVEL}: a faint tint, a stipple of dots on a staggered lattice and an edge. No flicker. Use the stipple set whose spacing is 8 to 16 pixels on screen. At golden hour the edge and the dots get a dark casing (golden).`
   });
 
   // ---- heat: the whole city
@@ -138,7 +142,8 @@ export async function run(mod, ctx) {
     form: 'outline',
     outline: { file: `../../${SOURCES.boundary.path}`, color: PALETTE.heat, width_px: CODE.heat.edge_px },
     tint: { color: PALETTE.heat, opacity: CODE.heat.fill },
-    rule: 'The heat layer has cells of about 28 km, so heat is a state of the whole city: an outline around the city boundary with a faint tint inside. No pulsing.'
+    golden: GOLDEN_CASING,
+    rule: 'The heat layer has cells of about 28 km, so heat is a state of the whole city: an outline around the city boundary with a faint tint inside. No pulsing. At golden hour the outline gets a dark casing (golden).'
   });
 
   // ---- the plan
