@@ -13,6 +13,7 @@ import * as THREE from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import type { CityMeta } from "../api";
 import { tilesAnchor } from "../frame";
+import type { TimeOfDay } from "./Atmosphere";
 import { patchTileMaterial, type Drape } from "./drape";
 
 // Google Photorealistic 3D Tiles, streamed through Cesium ion (asset 2275207) with the token in
@@ -46,13 +47,18 @@ export function GoogleTiles({
   onCredits,
   drape,
   flatten,
+  time = "day",
 }: {
   meta: CityMeta;
   visible: boolean;
   onCredits: (c: Credit[]) => void;
   drape?: Drape;
   flatten?: THREE.Mesh[] | null;
+  time?: TimeOfDay;
 }) {
+  useEffect(() => {
+    TILE_GRADE.value.copy(GRADES[time]);
+  }, [time]);
   const anchor = useMemo(() => tilesAnchor(meta), [meta]);
 
   const ion = useMemo(() => ({ apiToken: ionToken, assetId: GOOGLE_TILES_ASSET, autoRefreshToken: true }), []);
@@ -76,6 +82,7 @@ export function GoogleTiles({
         <CreditsReporter onCredits={onCredits} />
         {drape ? <DrapePatcher drape={drape} /> : null}
         <Flattening shapes={flatten ?? null} />
+        <TimeGrade />
       </TilesRenderer>
     </group>
   );
@@ -157,6 +164,45 @@ function Flattening({ shapes }: { shapes: THREE.Mesh[] | null }) {
       local.forEach((m) => m.geometry.dispose());
     };
   }, [tiles, shapes]);
+  return null;
+}
+
+// The tiles are unlit with daylight baked in, so the time of day is a colour grade in their shader.
+const GRADES: Record<TimeOfDay, THREE.Vector3> = {
+  day: new THREE.Vector3(1, 1, 1),
+  golden: new THREE.Vector3(1.06, 0.84, 0.64),
+  night: new THREE.Vector3(0.07, 0.09, 0.15),
+};
+const TILE_GRADE = { value: new THREE.Vector3(1, 1, 1) };
+
+function gradeMaterial(material: THREE.Material) {
+  if (material.userData.graded) return;
+  material.userData.graded = true;
+  const previous = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous?.call(material, shader, renderer);
+    shader.uniforms.uTileGrade = TILE_GRADE;
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform vec3 uTileGrade;")
+      .replace("#include <dithering_fragment>", "#include <dithering_fragment>\ngl_FragColor.rgb *= uTileGrade;");
+  };
+  material.needsUpdate = true;
+}
+
+/** Applies the time-of-day grade to every tile model as it loads. */
+function TimeGrade() {
+  const tiles = useContext(TilesRendererContext);
+  useEffect(() => {
+    if (!tiles) return;
+    const onLoad = ({ scene }: { scene: THREE.Object3D }) =>
+      scene.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach(gradeMaterial);
+      });
+    tiles.addEventListener("load-model", onLoad as never);
+    return () => tiles.removeEventListener("load-model", onLoad as never);
+  }, [tiles]);
   return null;
 }
 

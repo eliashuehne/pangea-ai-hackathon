@@ -172,11 +172,8 @@ export function createWaterMaterial(opts: {
   waveScale: number;
   /** Metres per mask byte; when set, opacity grows with water depth (deeper reads darker). */
   depthStep?: number;
-  /**
-   * When set, the geometry carries an aFloor attribute (the height the water rises from) and the
-   * uRise uniform (0 to 1) moves each vertex from its floor to its surface.
-   */
-  rise?: boolean;
+  /** When set, vertices rise by their aDepth attribute times uniforms.uRise (0 to 1). */
+  rising?: boolean;
 }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: opts.color,
@@ -198,8 +195,11 @@ export function createWaterMaterial(opts: {
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms, { uTime: shared.uTime });
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", `#include <common>\nvarying vec3 vWorld;${opts.rise ? "\nattribute float aFloor;\nuniform float uRise;" : ""}`)
-      .replace("#include <begin_vertex>", `#include <begin_vertex>${opts.rise ? "\ntransformed.y = mix(aFloor, transformed.y, uRise);" : ""}`)
+      .replace(
+        "#include <common>",
+        `#include <common>\nvarying vec3 vWorld;\n${opts.rising ? "attribute float aDepth;\nuniform float uRise;" : ""}`,
+      )
+      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${opts.rising ? "transformed.y += aDepth * uRise;" : ""}`)
       .replace(
         "#include <worldpos_vertex>",
         `#include <worldpos_vertex>\nvWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
@@ -247,6 +247,41 @@ export function createWaterMaterial(opts: {
         normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`,
       );
   };
-  material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rise ? 1 : 0}`;
+  material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}`;
   return material;
+}
+
+/**
+ * Street-lamp light only, for the aerial-photo ground at night: the photo keeps
+ * its baked daylight, so the roads are drawn as additive warm pools of light on
+ * top of it instead of as asphalt. Invisible by day (scaled by uNight).
+ */
+export function createRoadGlowMaterial(): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+    uniforms: { uNight: shared.uNight },
+    vertexShader: `
+      attribute vec4 extra;
+      varying vec4 vExtra;
+      void main() {
+        vExtra = extra;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform float uNight;
+      varying vec4 vExtra;
+      void main() {
+        if (vExtra.w > 1.5) discard; // waterways
+        float pool = pow(max(0.0, 1.0 - abs(fract(vExtra.x / 25.0) - 0.5) * 2.6), 2.0);
+        float across = 1.0 - abs(vExtra.y - 0.5) * 2.0;
+        float wide = smoothstep(3.0, 9.0, vExtra.z);
+        vec3 lamp = vec3(1.0, 0.62, 0.3) * (0.05 + 0.4 * pool) * (0.4 + 0.6 * across) * (0.35 + 0.65 * wide);
+        gl_FragColor = vec4(lamp * uNight, 1.0);
+      }`,
+  });
 }
