@@ -306,10 +306,6 @@ export default {
     const place = await ctx.calllog.get(ctx.city.find_place_call_id);
     const cand = place && place.response && place.response.payload && (place.response.payload.candidates || []).find((c) => c.ref === ctx.city.boundary_ref);
     this.boundary = cand && cand.preview ? { type: 'Feature', properties: {}, geometry: cand.preview } : null;
-    // the same outline as a file, once scripts/boundary.py has written it
-    const file = SOURCES.boundary ? await ctx.optionalJson(SOURCES.boundary.path, null) : null;
-    if (file && (file.type === 'FeatureCollection' || file.type === 'Feature')) this.boundary = file;
-    else if (file && file.coordinates) this.boundary = { type: 'Feature', properties: {}, geometry: file };
     this.loaded = true;
   },
 
