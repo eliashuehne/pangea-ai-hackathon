@@ -1,32 +1,48 @@
 """Energy system for the Valencia plan: demand, supply sites, grid.
 
-Demand: cooling electricity from the toolkit's cooling degree days
-(degree-day method, cited factors in systems/config.json) plus the city's
-other electricity per resident; yearly energy and peak load for the hottest
-projected case. Supply: rooftop solar on every building outside freed land,
-ground solar and wind turbines on the best cells outside every counted zone
-and not on green. Grid: substations in a counted zone and a replacement site
-for each. Sites carry the numbers that place them; receipts (read_sites
-call_ids in data/calllog.jsonl) are attached when they match the geometry.
+Demand: cooling electricity by the degree-day method (TABULA): heat removed
+= 24 h x cooling degree days x H, H = specific heat transfer coefficient
+(transmission and ventilation) x cooled floor area. The floor area is that
+of every building, from GHSL built surface x storeys, with the storey height
+measured in the data; after the plan, the stock on freed land is gone and the
+residents who move get today's floor area per resident at the 2007 standard.
+The cooling peak is H at the record temperature over the 18 C base, divided
+by the full-load EER; a 4 h battery carries it after sunset. Other
+electricity is the city's use per resident in 2020, which already contains
+today's cooling (stated in the register texts). Supply: rooftop solar on
+every building outside freed land, ground solar and wind turbines on the best
+cells outside every counted zone and not on green. Grid: substations in a
+counted zone and a replacement site for each; power lines with their length
+in a counted zone. Districts: for each plan district the same demand
+against the rooftop solar of its cells, and the load after sunset on the
+record day (Red Electrica's curve of 10 August 2023 scaled to the district's
+design peak) as the storage it needs to run the night on its own roofs.
+Sites carry the numbers that place them; receipts
+(read_sites call_ids in data/calllog.jsonl) are attached when they match the
+geometry.
 
 Inputs: systems/config.json (assumptions, sources, toolkit call_ids), the
 grids and feature exports in data/raw, plan/districts.geojson and
 plan/freed_land.geojson, data/calllog.jsonl.
 
 Outputs: systems/energy.geojson, systems/energy_meta.json,
-data/numbers.d/energy.json; with --requests PATH also the read_sites calls
-still needed for receipts (at most 50 sites each).
+data/numbers.d/energy.json, requests/energy.md (read_sites calls still
+needed for the wind checks); with --requests PATH also the read_sites calls
+still needed for every site without a receipt (at most 50 sites each).
 
 Usage: uv run python -m twin_api.systems.energy (from backend/) [--plan DIR] [--requests PATH]
 Standard library only.
 """
 from __future__ import annotations
 
+import calendar
+import datetime
 import json
 import math
 import sys
 from pathlib import Path
 
+from ..grid import read_grid
 from .common import (  # noqa: E402
     ROOT, Grid, call_response, cells_to_multipolygon, distance_m, geom_centroid, geom_key,
     get_path, inside_fractions, load_config, percentile, plan_cells, polygon_area_m2,
@@ -36,46 +52,186 @@ from .common import (  # noqa: E402
 OUT_GEOJSON = ROOT / "systems" / "energy.geojson"
 OUT_META = ROOT / "systems" / "energy_meta.json"
 OUT_NUMBERS = ROOT / "data" / "numbers.d" / "energy.json"
+OUT_REQUESTS = ROOT / "requests" / "energy.md"
 SCRIPT = "backend/twin_api/systems/energy.py"
 COUNTED = ["flood_river", "flood_coast", "liquefaction", "landslide", "wildfire"]
 ZONE_LAYERS = ["flood_river", "flood_coast", "liquefaction", "landslide", "wildfire"]
+SUB = 4               # samples per cell side when a plan polygon is laid on the grid
+LINE_STEP_M = 10.0    # sampling step along power lines
 
 
 # ---------------------------------------------------------------- demand
 
-def demand(cfg: dict, city: dict) -> dict:
+def polygon_rings(geom: dict) -> list:
+    if geom["type"] == "Polygon":
+        return list(geom["coordinates"])
+    if geom["type"] == "MultiPolygon":
+        return [ring for poly in geom["coordinates"] for ring in poly]
+    return []
+
+
+def rasterize(geom: dict, grid: Grid, sub: int = SUB) -> dict:
+    """Share of each grid cell inside a (Multi)Polygon: sub x sub sample points
+    per cell, even-odd rule over all rings (holes included)."""
+    edges = []
+    for ring in polygon_rings(geom):
+        pts = [((lon - grid.west) / grid.px, (grid.north - lat) / grid.px) for lon, lat in ring]
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+            if y1 != y2:
+                edges.append((x1, y1, x2, y2))
+    if not edges:
+        return {}
+    ymin = max(0.0, min(min(e[1], e[3]) for e in edges))
+    ymax = min(float(grid.h), max(max(e[1], e[3]) for e in edges))
+    counts: dict = {}
+    for row_s in range(int(math.floor(ymin * sub)), int(math.ceil(ymax * sub))):
+        yy = (row_s + 0.5) / sub
+        xs = sorted(x1 + (yy - y1) * (x2 - x1) / (y2 - y1)
+                    for x1, y1, x2, y2 in edges if (y1 <= yy < y2) or (y2 <= yy < y1))
+        row = int(yy)
+        if not 0 <= row < grid.h:
+            continue
+        for a, b in zip(xs[0::2], xs[1::2]):
+            c0 = max(0, int(math.ceil(a * sub - 0.5)))
+            c1 = min(grid.w * sub - 1, int(math.floor(b * sub - 0.5)))
+            for c in range(c0, c1 + 1):
+                xx = (c + 0.5) / sub
+                if a <= xx < b:
+                    i = row * grid.w + int(xx)
+                    counts[i] = counts.get(i, 0) + 1
+    return {i: k / (sub * sub) for i, k in counts.items()}
+
+
+def floor_area(cfg: dict, grid: Grid) -> dict:
+    """Floor area of every building per cell today: GHSL built surface x max(1, height / storey height).
+
+    The storey height is measured in the data: GHSL building height against the
+    Overture num_floors of the buildings in cells where most of the footprint has it.
+    """
+    names, bands, meta = read_grid(str(ROOT / cfg["inputs"]["grid_height"]["path"]))
+    for k in ("width", "height", "pixel_deg", "west", "north"):
+        assert abs(meta[k] - grid.meta[k]) < 1e-12, "building height grid layout differs"
+    height = bands[0]
+    with open(ROOT / cfg["inputs"]["buildings"]["path"], encoding="utf-8") as fh:
+        gj = json.load(fh)
+    fp_all, fp_known, fp_floors = {}, {}, {}
+    for f in gj["features"]:
+        geom = f.get("geometry") or {}
+        if geom.get("type") not in ("Polygon", "MultiPolygon"):
+            continue
+        i = grid.cell_of(*geom_centroid(geom))
+        if i is None or not grid.valid[i]:
+            continue
+        area = polygon_area_m2(geom)
+        fp_all[i] = fp_all.get(i, 0.0) + area
+        floors = f["properties"].get("num_floors")
+        if floors:
+            fp_known[i] = fp_known.get(i, 0.0) + area
+            fp_floors[i] = fp_floors.get(i, 0.0) + area * floors
+    share = cfg["demand"]["floor_area"]["min_known_share"]
+
+    def h(i):
+        v = height[i]
+        return 0.0 if v is None or math.isnan(v) else float(v)
+    cal = [i for i in fp_all if fp_all[i] > 0 and fp_known.get(i, 0.0) >= share * fp_all[i]
+           and h(i) > 0 and grid.v("built_surface", i) > 0]
+    storey = (sum(grid.v("built_surface", i) * h(i) for i in cal)
+              / sum(grid.v("built_surface", i) * fp_floors[i] / fp_known[i] for i in cal))
+    ratios = sorted(h(i) / (fp_floors[i] / fp_known[i]) for i in cal)
+    floor = [grid.v("built_surface", i) * max(1.0, h(i) / storey) if grid.valid[i] else 0.0
+             for i in range(grid.n)]
+    return {"floor": floor, "storey_m": storey, "storey_median_m": ratios[len(ratios) // 2],
+            "calibration_cells": len(cal)}
+
+
+def freed_fractions(cfg: dict, grid: Grid) -> dict:
+    """Share of each cell under freed land (the plan removes the floor area there)."""
+    with open(ROOT / cfg["inputs"]["plan_freed_land"], encoding="utf-8") as fh:
+        freed_gj = json.load(fh)
+    freed_frac: dict = {}
+    for f in freed_gj["features"]:
+        for i, s in rasterize(f["geometry"], grid).items():
+            freed_frac[i] = min(1.0, freed_frac.get(i, 0.0) + s)
+    return freed_frac
+
+
+def demand_constants(cfg: dict, city: dict) -> dict:
+    """Factors of the demand model that apply to every cell and district."""
+    d = cfg["demand"]
+    oe, pk, cp = d["other_electricity"], d["peak"], d["cooling_peak"]
+    return {
+        "cdd": get_path(city, d["cooling_degree_days"]["path"]),
+        "seer": d["seer"]["value"],
+        "h_kept": d["heat_transfer"]["kept_stock"]["value"],
+        "h_new": d["heat_transfer"]["new_floor_area"]["value"],
+        "other_kwh_per_res": oe["city_electricity_gwh"] * 1e6 / oe["city_population"],
+        "peak_ratio": pk["peak_mw"] / (pk["demand_gwh"] * 1000 / pk["hours"]),
+        "dt": cp["design_temperature_c"] - cp["base_temperature_c"],
+        "eer": cp["eer"]["value"],
+    }
+
+
+def demand(cfg: dict, city: dict, grid: Grid, fa: dict, freed_frac: dict) -> dict:
     d = cfg["demand"]
     n_res = cfg["inputs"]["check_city"]["population"]
-    cdd = get_path(city, d["cooling_degree_days"]["path"])
+    k = demand_constants(cfg, city)
+    cdd = k["cdd"]
     cdd_mean = get_path(city, "payload.sites[0].values.cooling_degree_days.mean")
     hot_days = get_path(city, d["cooling_peak"]["hot_days_path"])
-    a = d["floor_area_m2_per_resident"]["value"]
-    u = d["envelope_u_w_per_m2k"]["value"]
-    env = d["envelope_area_per_floor_area"]["value"]
-    seer = d["seer"]["value"]
-    floor_m2 = n_res * a
-    ua_w_k = floor_m2 * u * env
-    cool_heat_kwh = ua_w_k * cdd * 24 / 1000
+    seer = k["seer"]
+    h_kept = k["h_kept"]
+    h_new = k["h_new"]
+
+    floor = fa["floor"]
+    floor_today = sum(floor)
+    per_res = floor_today / n_res
+    # after the plan: the share of each cell under freed land loses its floor area
+    kept = sum(floor[i] * (1.0 - freed_frac.get(i, 0.0)) for i in range(grid.n) if grid.valid[i])
+    # residents who move get today's floor area per resident in their new district
+    with open(ROOT / cfg["inputs"]["plan_districts"], encoding="utf-8") as fh:
+        districts = json.load(fh)
+    moved = 0.0
+    for f in districts["features"]:
+        p = f["properties"]
+        if p.get("residents_moved_in") is not None:
+            moved += float(p["residents_moved_in"])
+        elif p.get("residents_today") is not None:
+            moved += max(0.0, p["residents"] - p["residents_today"])
+        else:
+            raise SystemExit(f"district {p.get('id')} has neither residents_moved_in nor residents_today")
+    new = moved * per_res
+    h_w_k = h_kept * kept + h_new * new
+    cool_heat_kwh = h_w_k * cdd * 24 / 1000
     cool_el_kwh = cool_heat_kwh / seer
-    oe = d["other_electricity"]
-    other_kwh_per_res = oe["city_electricity_gwh"] * 1e6 / oe["city_population"]
+    # today's stock in the same climate, for comparison
+    cool_el_today_kwh = h_kept * floor_today * cdd * 24 / 1000 / seer
+    other_kwh_per_res = k["other_kwh_per_res"]
     other_kwh = n_res * other_kwh_per_res
-    pk = d["peak"]
-    peak_ratio = pk["peak_mw"] / (pk["demand_gwh"] * 1000 / pk["hours"])
+    peak_ratio = k["peak_ratio"]
     other_peak_mw = other_kwh / 1000 / 8760 * peak_ratio
-    cp = d["cooling_peak"]
-    dt = cp["design_temperature_c"] - cp["base_temperature_c"]
-    cool_peak_mw = ua_w_k * dt / cp["eer"]["value"] / 1e6
+    dt = k["dt"]
+    cool_peak_mw = h_w_k * dt / k["eer"] / 1e6
     total_kwh = cool_el_kwh + other_kwh
+    st = d["storage"]
+    storage_mwh = cool_peak_mw * st["hours"]
     return {
         "residents": n_res,
         "cooling_degree_days": round(cdd, 2),
         "cooling_degree_days_city_mean": round(cdd_mean, 2),
         "hot_days_max": round(hot_days, 2),
-        "floor_area_m2": round(floor_m2),
-        "ua_mw_per_k": round(ua_w_k / 1e6, 3),
+        "storey_height_m": round(fa["storey_m"], 2),
+        "storey_height_median_m": round(fa["storey_median_m"], 2),
+        "storey_calibration_cells": fa["calibration_cells"],
+        "floor_area_today_km2": round(floor_today / 1e6, 2),
+        "floor_area_per_resident_m2": round(per_res, 1),
+        "residents_moved_in": round(moved),
+        "floor_area_kept_km2": round(kept / 1e6, 2),
+        "floor_area_new_km2": round(new / 1e6, 2),
+        "floor_area_km2": round((kept + new) / 1e6, 2),
+        "h_mw_per_k": round(h_w_k / 1e6, 2),
         "cooling_heat_gwh": round(cool_heat_kwh / 1e6, 1),
         "cooling_electricity_gwh": round(cool_el_kwh / 1e6, 1),
+        "cooling_electricity_today_stock_gwh": round(cool_el_today_kwh / 1e6, 1),
         "cooling_kwh_per_resident": round(cool_el_kwh / n_res, 1),
         "other_kwh_per_resident": round(other_kwh_per_res, 1),
         "other_electricity_gwh": round(other_kwh / 1e6, 1),
@@ -84,7 +240,10 @@ def demand(cfg: dict, city: dict) -> dict:
         "peak_other_mw": round(other_peak_mw, 1),
         "peak_cooling_mw": round(cool_peak_mw, 1),
         "peak_total_mw": round(other_peak_mw + cool_peak_mw, 1),
-        "design_delta_k": dt,
+        "design_delta_k": round(dt, 1),
+        "storage_mw": round(cool_peak_mw, 1),
+        "storage_mwh": round(storage_mwh),
+        "storage_charge_mwh": round(storage_mwh / st["round_trip_efficiency"]),
     }
 
 
@@ -116,6 +275,7 @@ def rooftop(cfg: dict, grid: Grid, freed: set, rejected: set = frozenset()) -> t
              "buildings_in_zone_cells": 0, "footprint_m2_in_zone_cells": 0.0,
              "buildings_in_cells_rejected_by_receipt": 0, "footprint_m2_rejected_by_receipt": 0.0}
     blocks: dict = {}
+    cell_mwh: dict = {}
     for f in gj["features"]:
         geom = f.get("geometry") or {}
         if geom.get("type") not in ("Polygon", "MultiPolygon"):
@@ -152,6 +312,7 @@ def rooftop(cfg: dict, grid: Grid, freed: set, rejected: set = frozenset()) -> t
         b["kwp"] += kwp
         b["mwh"] += kwp * pv * days / 1000
         b["pv_kwp"] += pv * kwp
+        cell_mwh[i] = cell_mwh.get(i, 0.0) + kwp * pv * days / 1000
     feats = []
     for (br, bc), b in sorted(blocks.items()):
         pv_mean = b["pv_kwp"] / b["kwp"] if b["kwp"] else 0.0
@@ -192,7 +353,7 @@ def rooftop(cfg: dict, grid: Grid, freed: set, rejected: set = frozenset()) -> t
     stats["kwp"] = round(sum(b["kwp"] for b in blocks.values()), 1)
     stats["mwh_per_year"] = round(sum(b["mwh"] for b in blocks.values()), 1)
     stats["blocks"] = len(blocks)
-    return feats, stats
+    return feats, stats, cell_mwh
 
 
 def components(grid: Grid, cells: set) -> list:
@@ -528,7 +689,241 @@ def substations(cfg: dict, grid: Grid, frac: list, freed: set, housing: set, rec
     return feats, repl
 
 
+def voltage_kv(props: dict):
+    if props.get("voltage_kv_max") is not None:
+        return props["voltage_kv_max"]
+    vals = [float(x) for x in str(props.get("voltage") or "").replace(",", ";").split(";") if x.strip()]
+    return round(max(vals) / 1000, 1) if vals else None
+
+
+def power_lines(cfg: dict, grid: Grid) -> tuple:
+    """Power lines with their length in the city and in a counted zone, sampled every 10 m
+    against the 100 m zone grid (any zone share > 0 counts, as in the housing plan)."""
+    with open(ROOT / cfg["inputs"]["power_lines"]["path"], encoding="utf-8") as fh:
+        gj = json.load(fh)
+    feats = []
+    tot = {"lines": 0, "lines_in_zone": 0, "length_m": 0.0, "length_in_city_m": 0.0, "in_zone_m": 0.0,
+           "in_zone_m_by_hazard": {}}
+    for k, f in enumerate(gj["features"], 1):
+        geom = f["geometry"]
+        parts = [geom["coordinates"]] if geom["type"] == "LineString" else geom["coordinates"]
+        length = length_in = in_zone = 0.0
+        per: dict = {}
+        for coords in parts:
+            for (lon1, lat1), (lon2, lat2) in zip([c[:2] for c in coords], [c[:2] for c in coords[1:]]):
+                seg = distance_m(lon1, lat1, lon2, lat2)
+                if seg == 0:
+                    continue
+                steps = max(1, int(math.ceil(seg / LINE_STEP_M)))
+                part = seg / steps
+                for t in range(steps):
+                    u = (t + 0.5) / steps
+                    i = grid.cell_of(lon1 + u * (lon2 - lon1), lat1 + u * (lat2 - lat1))
+                    length += part
+                    if i is None or not grid.valid[i]:
+                        continue
+                    length_in += part
+                    hz = [z.split(":")[0] for z, v in grid.zone_shares(i).items() if v > 0]
+                    if hz:
+                        in_zone += part
+                        for h in hz:
+                            per[h] = per.get(h, 0.0) + part
+        kv = voltage_kv(f["properties"])
+        if in_zone == 0:
+            action = "keep"
+        elif "wildfire" in per and kv is not None and kv <= 66:
+            action = "underground along safe streets (wildfire zone)"
+        elif "wildfire" in per:
+            action = "clear and keep a fire break under the line (wildfire zone)"
+        else:
+            action = "flood-proof the towers or reroute on safe ground when rebuilt (flood zone)"
+        fid = f"LINE-{k:03d}"
+        feats.append({
+            "type": "Feature", "id": fid, "geometry": geom,
+            "properties": {
+                "id": fid, "kind": "power_line_today", "operator": f["properties"].get("operator"),
+                "voltage_kv_max": kv, "length_m": round(length), "length_in_city_m": round(length_in),
+                "length_in_zone_m": round(in_zone),
+                "length_in_zone_m_by_hazard": {h: round(v) for h, v in sorted(per.items())},
+                "action": action,
+                "text": (f"Power line {fid} ({kv if kv is not None else 'unknown'} kV): "
+                         + (f"{round(in_zone):,} m of its {round(length_in):,} m in the city lie in the "
+                            f"{', '.join(sorted(per))} zone; {action}." if in_zone else "outside every counted hazard zone, kept.")),
+            },
+        })
+        tot["lines"] += 1
+        tot["lines_in_zone"] += int(in_zone > 0)
+        tot["length_m"] += length
+        tot["length_in_city_m"] += length_in
+        tot["in_zone_m"] += in_zone
+        for h, v in per.items():
+            tot["in_zone_m_by_hazard"][h] = tot["in_zone_m_by_hazard"].get(h, 0.0) + v
+    stats = {"lines": tot["lines"], "lines_in_zone": tot["lines_in_zone"],
+             "length_km": round(tot["length_m"] / 1000, 2), "length_in_city_km": round(tot["length_in_city_m"] / 1000, 2),
+             "in_zone_km": round(tot["in_zone_m"] / 1000, 2),
+             "in_zone_km_by_hazard": {h: round(v / 1000, 2) for h, v in sorted(tot["in_zone_m_by_hazard"].items())}}
+    return feats, stats
+
+
 # ---------------------------------------------------------------- receipts
+
+# ---------------------------------------------------------------- districts
+
+def sun_times(lat: float, lon: float, date_iso: str, tz_hours: float) -> tuple:
+    """Sunrise and sunset in local decimal hours: NOAA General Solar Position Calculations,
+    zenith 90.833 degrees, longitude positive to the east."""
+    day = datetime.date.fromisoformat(date_iso)
+    doy = day.timetuple().tm_yday
+    g = 2 * math.pi / (366 if calendar.isleap(day.year) else 365) * (doy - 1)
+    eqtime = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g)
+                       - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    decl = (0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g)
+            + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g))
+    phi = math.radians(lat)
+    ha = math.degrees(math.acos(math.cos(math.radians(90.833)) / (math.cos(phi) * math.cos(decl))
+                                - math.tan(phi) * math.tan(decl)))
+    sunrise = (720 - 4 * (lon + ha) - eqtime) / 60 + tz_hours
+    sunset = (720 - 4 * (lon - ha) - eqtime) / 60 + tz_hours
+    return sunrise, sunset
+
+
+def hours_since(t_iso: str, day: str) -> float:
+    return (datetime.datetime.fromisoformat(t_iso)
+            - datetime.datetime.fromisoformat(day + "T00:00")).total_seconds() / 3600
+
+
+def linear_integral(points: list, a: float, b: float) -> float:
+    """Integral from a to b of the piecewise linear curve through the sorted points (t, y)."""
+    total = 0.0
+    for (t0, y0), (t1, y1) in zip(points, points[1:]):
+        lo, hi = max(a, t0), min(b, t1)
+        if hi <= lo:
+            continue
+        y_lo = y0 + (y1 - y0) * (lo - t0) / (t1 - t0)
+        y_hi = y0 + (y1 - y0) * (hi - t0) / (t1 - t0)
+        total += (y_lo + y_hi) / 2 * (hi - lo)
+    return total
+
+
+def load_profile(cfg: dict, lat: float, lon: float) -> dict:
+    """The record day's national load curve against sunset and sunrise in Valencia."""
+    lp = cfg["demand"]["load_profile"]
+    day, tz = lp["day"], lp["tz_hours"]
+    nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+    sunset = sun_times(lat, lon, day, tz)[1]
+    sunrise = 24 + sun_times(lat, lon, nxt, tz)[0]
+    peak = lp["day_max"]["mw"]
+    pts = sorted((hours_since(t, day), v / peak) for t, v in lp["hourly_mw"].items())
+    assert pts[0][0] <= sunset and pts[-1][0] >= sunrise, "the load samples do not span the night"
+    assert max(y for _, y in pts) <= 1.0, "an hourly value exceeds the day's largest value"
+    t_max = hours_since(lp["day_max"]["at"], day)
+    after = peak if t_max > sunset else max(y * peak for t, y in pts if sunset < t < sunrise)
+    night = linear_integral(pts, sunset, sunrise)
+    return {
+        "day": day, "sun_point": [round(lon, 5), round(lat, 5)],
+        "sunset_h": round(sunset, 3), "sunrise_next_h": round(sunrise - 24, 3),
+        "night_length_h": round(sunrise - sunset, 2),
+        "day_max_mw": peak, "day_max_at": lp["day_max"]["at"], "day_max_after_sunset": t_max > sunset,
+        "afternoon_max_mw": lp["afternoon_max"]["mw"], "afternoon_max_at": lp["afternoon_max"]["at"],
+        "evening_ratio": round(after / peak, 4),
+        "night_hours_at_peak": round(night, 3),
+        "night_mean_ratio": round(night / (sunrise - sunset), 4),
+    }
+
+
+def num(x: float) -> str:
+    """A number for a feature text: whole numbers from 100, otherwise three significant digits."""
+    return f"{x:,.0f}" if abs(x) >= 100 else f"{x:.1f}" if abs(x) >= 10 else f"{x:.2f}"
+
+
+def district_balance(cfg: dict, city: dict, grid: Grid, fa: dict, freed_frac: dict, roof_cell_mwh: dict,
+                     housing_by_id: dict, dem: dict, roof: dict) -> tuple:
+    """Yearly balance of rooftop solar against demand for each plan district, and the load after
+    sunset on the record day. Same factors as the city-wide demand; the cells of a district are
+    those of plan/districts.geojson."""
+    k = demand_constants(cfg, city)
+    n_res = cfg["inputs"]["check_city"]["population"]
+    per_res = sum(fa["floor"]) / n_res
+    with open(ROOT / cfg["inputs"]["plan_districts"], encoding="utf-8") as fh:
+        gj = json.load(fh)
+    sx = sy = sw = 0.0
+    for f in gj["features"]:
+        x, y = geom_centroid(f["geometry"])
+        w = f["properties"]["residents"]
+        sx, sy, sw = sx + x * w, sy + y * w, sw + w
+    prof = load_profile(cfg, sy / sw, sx / sw)
+    feats, rows = [], []
+    for f in gj["features"]:
+        p = f["properties"]
+        did = p["id"]
+        cells = housing_by_id.get(did, set())
+        res = p["residents"]
+        moved = p["residents_moved_in"] if p.get("residents_moved_in") is not None else max(0, res - p["residents_today"])
+        kept = sum(fa["floor"][i] * (1.0 - freed_frac.get(i, 0.0)) for i in cells)
+        h = k["h_kept"] * kept + k["h_new"] * moved * per_res
+        cool = h * k["cdd"] * 24 / 1000 / k["seer"]
+        other = res * k["other_kwh_per_res"]
+        need = cool + other
+        sun = sum(roof_cell_mwh.get(i, 0.0) for i in cells) * 1000
+        peak = other / 1000 / 8760 * k["peak_ratio"] + h * k["dt"] / k["eer"] / 1e6
+        evening = peak * prof["evening_ratio"]
+        night = peak * prof["night_hours_at_peak"]
+        cover = 100 * sun / need if need else 0.0
+        row = {"district": did, "residents": res, "cells": len(cells), "demand_kwh": need, "cooling_kwh": cool,
+               "other_kwh": other, "rooftop_kwh": sun, "peak_mw": peak, "evening_mw": evening, "night_mwh": night,
+               "self_sufficient": sun >= need, "cooling_covered": sun >= cool, "cover_pct": cover}
+        rows.append(row)
+        fid = f"EN-{did}"
+        feats.append({
+            "type": "Feature", "id": fid, "geometry": f["geometry"],
+            "properties": {
+                "id": fid, "kind": "district_balance", "district": did, "residents": res,
+                "demand_gwh": round(need / 1e6, 3), "cooling_gwh": round(cool / 1e6, 3),
+                "other_gwh": round(other / 1e6, 3), "rooftop_pv_gwh": round(sun / 1e6, 3),
+                "cover_pct": round(cover, 1), "self_sufficient": row["self_sufficient"],
+                "rooftop_covers_cooling": row["cooling_covered"],
+                "peak_mw": round(peak, 2), "evening_peak_mw": round(evening, 2), "night_storage_mwh": round(night, 1),
+                "receipt": p.get("receipt"), "verified": bool(p.get("verified")),
+                "text": (f"District {did}: {res:,} residents need {num(need / 1e6)} GWh a year, {num(cool / 1e6)} GWh of it "
+                         f"for cooling; the roofs in the district give {num(sun / 1e6)} GWh ({cover:.0f} %). On the record "
+                         f"day the load after sunset reaches {num(evening)} MW, and running the night on the district's "
+                         f"own roofs takes {num(night)} MWh of storage."),
+            },
+        })
+    tot_res = sum(r["residents"] for r in rows)
+    ss = [r for r in rows if r["self_sufficient"]]
+    cc = [r for r in rows if r["cooling_covered"]]
+    by_cover = sorted(rows, key=lambda r: r["cover_pct"])
+    acc, median_cover = 0, 0.0
+    for r in by_cover:
+        acc += r["residents"]
+        if acc >= tot_res / 2:
+            median_cover = r["cover_pct"]
+            break
+
+    def gwh(rs, key):
+        return round(sum(r[key] for r in rs) / 1e6, 1)
+    summary = {
+        "districts": len(rows), "residents": tot_res,
+        "demand_gwh": gwh(rows, "demand_kwh"), "cooling_gwh": gwh(rows, "cooling_kwh"),
+        "other_gwh": gwh(rows, "other_kwh"), "rooftop_gwh": gwh(rows, "rooftop_kwh"),
+        "cover_pct": round(100 * sum(r["rooftop_kwh"] for r in rows) / sum(r["demand_kwh"] for r in rows), 1),
+        "cover_pct_median_by_residents": round(median_cover, 1),
+        "self_sufficient_count": len(ss), "self_sufficient_residents": sum(r["residents"] for r in ss),
+        "self_sufficient_residents_pct": round(100 * sum(r["residents"] for r in ss) / tot_res, 1),
+        "cooling_covered_count": len(cc), "cooling_covered_residents": sum(r["residents"] for r in cc),
+        "cooling_covered_residents_pct": round(100 * sum(r["residents"] for r in cc) / tot_res, 1),
+        "peak_mw": round(sum(r["peak_mw"] for r in rows), 1),
+        "evening_peak_mw": round(sum(r["evening_mw"] for r in rows), 1),
+        "night_storage_mwh": round(sum(r["night_mwh"] for r in rows)),
+        "self_sufficient_evening_peak_mw": round(sum(r["evening_mw"] for r in ss), 1),
+        "self_sufficient_night_storage_mwh": round(sum(r["night_mwh"] for r in ss)),
+        "outside_districts_cooling_gwh": round(dem["cooling_electricity_gwh"] - gwh(rows, "cooling_kwh"), 1),
+        "outside_districts_rooftop_gwh": round(roof["mwh_per_year"] / 1000 - gwh(rows, "rooftop_kwh"), 1),
+        "self_sufficient": [r["district"] for r in ss],
+    }
+    return feats, summary, prof
+
 
 def latest_receipt(receipts: dict, sid: str, geom: dict):
     key = geom_key(geom)
@@ -558,6 +953,13 @@ def attach_receipts(feats: list, receipts: dict) -> dict:
         if p["kind"] == "substation_today":
             # The receipt confirms the zone status of today's substation (not a zone share of 0).
             p["verified"] = bool(p.get("receipt"))
+            continue
+        if p["kind"] == "power_line_today":
+            # A line is an existing asset measured against the grid; it is not a new site to confirm.
+            p["receipt"], p["verified"] = None, False
+            continue
+        if p["kind"] == "district_balance":
+            # The receipt is the plan's read_sites call for the district; the balance is not a new site.
             continue
         counts["sites"] += 1
         rec = None
@@ -638,12 +1040,13 @@ CMD = "cd backend && python3 -m twin_api.systems.energy"
 # Register texts name what a number is, not the number itself (the register and the twin show the value).
 TEXTS = {
     "cooling.degree_days": "Cooling degree days a year in Valencia's hottest projected cell, 2041-2060 (SSP5-8.5, 90th percentile of the climate models, base 18 C); the energy system is sized on it.",
-    "hot_days.max_days": "Days a year above 35 C in Valencia in 2041-2060 at most; the cooling peak is sized for a 35 C day.",
+    "hot_days.max_days": "Days a year above 35 C in Valencia in 2041-2060 at most.",
     "solar.pvout_max_kwh_per_kwp_day": "Solar yield of Valencia's sunniest cell per installed kWp and day (Global Solar Atlas).",
     "wind.power_max_w_m2": "Wind power density at 100 m in Valencia's windiest cell (Global Wind Atlas).",
-    "formula.hours_per_degree_day": "Hours per degree day in the degree-day method: yearly cooling heat equals UA times cooling degree days times this factor.",
-    "homes.floor_area_per_resident_m2": "Useful floor area of home per resident in Valencia (city indicator 02102360, 2020).",
-    "envelope.u_w_per_m2k": "Heat transfer through a home's envelope per m2 and kelvin, at the Spanish code limit for renovations in climate zone B.",
+    "formula.hours_per_degree_day": "Hours per degree day in the degree-day method: yearly cooling heat equals H times cooling degree days times this factor.",
+    "heat_transfer.kept_stock_w_per_m2k": "Heat transfer through envelope and ventilation per m2 of floor area and kelvin for the buildings that stay: TABULA's Spanish Mediterranean apartment block of 1960-1979.",
+    "heat_transfer.new_floor_w_per_m2k": "Heat transfer through envelope and ventilation per m2 of floor area and kelvin for the new homes of the residents who move: TABULA's Spanish Mediterranean apartment block from 2007.",
+    "peak.design_temperature_c": "Highest temperature on record at Valencia airport (10 August 2023, AEMET); the cooling peak is sized for it.",
     "ac.seer": "Seasonal efficiency of air conditioners, the EU minimum for units under 6 kW.",
     "ac.eer": "Efficiency of air conditioners at the hottest hour, the class A threshold of the EU label.",
     "city_2020.electricity_gwh": "Electricity Valencia used in 2020 (city statistical yearbook).",
@@ -655,13 +1058,24 @@ TEXTS = {
     "rooftop.usable_share": "Share of a building's footprint that carries rooftop panels: suitable roofs times the area left after spacing and walkways.",
     "rooftop.kwp_per_m2": "Installed solar power per m2 of panel area.",
     "ground.kwp_per_m2": "Installed solar power per m2 of land in a fixed-tilt ground plant (2019 median).",
-    "homes.floor_area_km2": "Floor area of all homes to cool: residents times floor area per resident.",
-    "cooling.heat_gwh": "Heat that air conditioning removes from all homes in the hottest projected year.",
-    "cooling.electricity_gwh": "Electricity for cooling all homes in the hottest projected year.",
-    "other.electricity_gwh": "Electricity for everything except the new cooling demand, at Valencia's 2020 use per resident.",
-    "demand.total_gwh": "Valencia's yearly electricity demand in the hottest projected case: cooling plus all other uses.",
-    "peak.cooling_mw": "Electric load of cooling on a 35 C day.",
+    "storage.hours": "Hours of full discharge that count as peaking capacity for a battery.",
+    "storage.round_trip_efficiency": "Share of the charged electricity a utility lithium-ion battery gives back.",
+    "buildings.storey_height_m": "Height of one storey in Valencia, measured in the data: GHSL building height against the Overture floor counts.",
+    "floor_area.today_km2": "Floor area of all of Valencia's buildings today, all uses: GHSL built surface times storeys.",
+    "floor_area.kept_km2": "Floor area of the buildings that stay outside the freed land.",
+    "floor_area.new_km2": "New floor area for the residents who move, at today's floor area per resident.",
+    "floor_area.cooled_km2": "Floor area to cool after the plan: the buildings that stay plus the new floor area; all of it is cooled.",
+    "heat_transfer.city_mw_per_k": "Heat transfer coefficient of all cooled floor area after the plan.",
+    "cooling.heat_gwh": "Heat that air conditioning removes from all buildings in the hottest projected year.",
+    "cooling.electricity_gwh": "Electricity for cooling all buildings in the hottest projected year.",
+    "cooling.electricity_today_stock_gwh": "Electricity for cooling today's buildings in the same climate, without the plan (comparison).",
+    "other.electricity_gwh": "Electricity for all other uses at Valencia's 2020 use per resident; it already contains today's cooling, which the cooling demand counts again.",
+    "demand.total_gwh": "Valencia's yearly electricity demand in the hottest projected case: cooling plus all other uses; today's cooling is in both parts, so the total errs high.",
+    "peak.cooling_mw": "Electric load of cooling at the record temperature, every m2 cooled at once.",
     "peak.total_mw": "Peak load the grid is sized for: other load at the Spanish peak-to-average ratio plus the cooling peak.",
+    "storage.power_mw": "Battery power that carries the cooling peak after sunset, when rooftop solar gives nothing.",
+    "storage.energy_mwh": "Battery energy for the cooling peak over the peaking duration.",
+    "storage.charge_mwh": "Electricity it takes to fill that battery once.",
     "rooftop.buildings_count": "Buildings that get rooftop solar: outside the freed land and outside every counted hazard zone.",
     "rooftop.capacity_mwp": "Installed rooftop solar power on those buildings.",
     "rooftop.yield_gwh": "Yearly rooftop solar yield at the solar yield of each building's cell.",
@@ -674,16 +1088,60 @@ TEXTS = {
     "local.cover_pct": "Share of the yearly demand that sun and wind inside the city cover; the grid brings the rest.",
     "substations.count": "Substations the toolkit lists in Valencia.",
     "substations.in_zone_count": "Substations that stand in a counted hazard zone at their point; each gets a replacement site on safe ground.",
+    "power_lines.count": "Power lines the toolkit lists in Valencia.",
+    "power_lines.in_zone_count": "Power lines with any length in a counted hazard zone.",
+    "power_lines.in_zone_km": "Length of power lines inside the city that lies in a counted hazard zone.",
     "sites.verified_count": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
+    "load.record_day_max_mw": "Largest 5-minute load of Spain's grid on 10 August 2023, the day of Valencia's record temperature; it came at 21:40, after sunset (Red Electrica, peninsula and islands).",
+    "load.record_day_afternoon_max_mw": "Largest 5-minute load of Spain's grid in the afternoon of 10 August 2023, at 14:35; it stayed below the evening value (Red Electrica, peninsula and islands).",
+    "load.sunset_h": "Sunset in Valencia on 10 August 2023 in local summer time, in decimal hours: NOAA solar position equations at the resident-weighted centre of the plan districts.",
+    "load.night_hours_at_peak": "Hours at full peak load that the night from sunset to sunrise holds on the record day: Spain's load curve of 10 and 11 August 2023, divided by the day's largest value and summed from sunset to sunrise.",
+    "storage.night_share_pct": "Share of that night that a battery of 4 hours at the peak load carries.",
+    "districts.count": "Plan districts; together they hold every resident of the plan.",
+    "districts.demand_gwh": "Yearly electricity demand of all plan districts: cooling of the floor area in their cells plus the other electricity of their residents.",
+    "districts.rooftop_gwh": "Yearly rooftop solar yield of the buildings inside the plan districts.",
+    "districts.cover_pct": "Share of the districts' yearly demand that the roofs inside them give.",
+    "districts.cover_median_pct": "Rooftop share of the yearly demand in the district of the median resident: half of the residents live in districts whose roofs give less.",
+    "districts.self_sufficient_count": "Plan districts whose roofs give at least their yearly demand.",
+    "districts.self_sufficient_residents": "Residents of the plan districts whose roofs give at least their yearly demand.",
+    "districts.self_sufficient_residents_pct": "Share of all residents who live in a district whose roofs give at least its yearly demand.",
+    "districts.cooling_covered_residents_pct": "Share of all residents who live in a district whose roofs give at least its yearly cooling electricity.",
+    "districts.evening_peak_mw": "Sum of the districts' loads after sunset on the record day; the day's largest load came after sunset, so rooftop solar does not lower it.",
+    "districts.night_storage_mwh": "Storage all districts would need to run from sunset to sunrise of the record day on their own roofs.",
+    "districts.self_sufficient_night_storage_mwh": "Storage the self-sufficient districts need to run from sunset to sunrise of the record day on their own roofs.",
 }
 
-def register_values(cfg, dem, roof, ground, wnd, ss, totals, rc) -> dict:
+
+def register_values(cfg, dem, roof, ground, wnd, ss, lines, totals, rc, dist, prof) -> dict:
     """Values the register reads from systems/energy_meta.json (path register.<key>)."""
     checks = {c["id"]: c for c in wnd.get("checks", [])}
     return {
-        "floor_area_km2": round(dem["floor_area_m2"] / 1e6, 2),
+        "load_sunset_h": prof["sunset_h"],
+        "load_night_hours_at_peak": prof["night_hours_at_peak"],
+        "load_evening_ratio": prof["evening_ratio"],
+        "districts_count": dist["districts"],
+        "districts_demand_gwh": dist["demand_gwh"],
+        "districts_rooftop_gwh": dist["rooftop_gwh"],
+        "districts_cover_pct": dist["cover_pct"],
+        "districts_cover_median_pct": dist["cover_pct_median_by_residents"],
+        "districts_self_sufficient_count": dist["self_sufficient_count"],
+        "districts_self_sufficient_residents": dist["self_sufficient_residents"],
+        "districts_self_sufficient_residents_pct": dist["self_sufficient_residents_pct"],
+        "districts_cooling_covered_residents_pct": dist["cooling_covered_residents_pct"],
+        "districts_evening_peak_mw": dist["evening_peak_mw"],
+        "districts_night_storage_mwh": dist["night_storage_mwh"],
+        "districts_self_sufficient_night_storage_mwh": dist["self_sufficient_night_storage_mwh"],
+        "storey_height_m": dem["storey_height_m"],
+        "floor_area_today_km2": dem["floor_area_today_km2"],
+        "floor_area_per_resident_m2": dem["floor_area_per_resident_m2"],
+        "residents_moved_in": dem["residents_moved_in"],
+        "floor_area_kept_km2": dem["floor_area_kept_km2"],
+        "floor_area_new_km2": dem["floor_area_new_km2"],
+        "floor_area_km2": dem["floor_area_km2"],
+        "h_mw_per_k": dem["h_mw_per_k"],
         "cooling_heat_gwh": dem["cooling_heat_gwh"],
         "cooling_electricity_gwh": dem["cooling_electricity_gwh"],
+        "cooling_electricity_today_stock_gwh": dem["cooling_electricity_today_stock_gwh"],
         "cooling_per_resident_kwh": dem["cooling_kwh_per_resident"],
         "other_per_resident_kwh": dem["other_kwh_per_resident"],
         "other_electricity_gwh": dem["other_electricity_gwh"],
@@ -691,6 +1149,9 @@ def register_values(cfg, dem, roof, ground, wnd, ss, totals, rc) -> dict:
         "peak_other_mw": dem["peak_other_mw"],
         "peak_cooling_mw": dem["peak_cooling_mw"],
         "peak_total_mw": dem["peak_total_mw"],
+        "storage_mw": dem["storage_mw"],
+        "storage_mwh": dem["storage_mwh"],
+        "storage_charge_mwh": dem["storage_charge_mwh"],
         "rooftop_buildings_count": roof["buildings_with_pv"],
         "rooftop_footprint_km2": round(roof["footprint_m2_with_pv"] / 1e6, 2),
         "rooftop_capacity_mwp": round(roof["kwp"] / 1000, 1),
@@ -707,17 +1168,32 @@ def register_values(cfg, dem, roof, ground, wnd, ss, totals, rc) -> dict:
         "grid_import_gwh": totals["grid_import_gwh"],
         "substations_count": len(ss),
         "substations_in_zone_count": sum(1 for f in ss if f["properties"]["in_zone"]),
+        "power_lines_count": lines["lines"],
+        "power_lines_in_zone_count": lines["lines_in_zone"],
+        "power_lines_in_city_km": lines["length_in_city_km"],
+        "power_lines_in_zone_km": lines["in_zone_km"],
         "sites_count": rc["sites"],
         "sites_verified_count": rc["verified"],
     }
 
 
-def numbers(cfg, reg, ss, wnd) -> dict:
+def numbers(cfg, reg, ss, wnd, verified_receipts) -> dict:
     d, s_, g = cfg["demand"], cfg["supply"], cfg["grid"]
     city = cfg["inputs"]["city_read"]["call_id"]
     inp = cfg["inputs"]
+    population = inp["check_city"]["call_id"]
     grids = [inp["grid_people_hazards"]["call_id"], inp["grid_land_energy"]["call_id"]]
+    floor_ids = [inp["grid_people_hazards"]["call_id"], inp["grid_height"]["call_id"], inp["buildings"]["call_id"]]
+    floor_files = [inp["grid_people_hazards"]["path"], inp["grid_height"]["path"], inp["buildings"]["path"]]
+    plan_files = [inp["plan_districts"], inp["plan_freed_land"]]
+    demand_ids = [city] + floor_ids + [population]
+    supply_ids = [inp["buildings"]["call_id"]] + grids + [inp["grid_ghi_wind_speed"]["call_id"]]
+    supply_files = [inp["buildings"]["path"], inp["grid_people_hazards"]["path"], inp["grid_land_energy"]["path"],
+                    inp["grid_ghi_wind_speed"]["path"]] + plan_files
     receipts = sorted({f["properties"]["receipt"] for f in ss if f["properties"].get("receipt")})
+    ht = d["heat_transfer"]
+    cp = d["cooling_peak"]
+    st = d["storage"]
 
     def tk(path, rnd):
         return {"kind": "toolkit", "tool": "read_sites", "call_id": city, "path": path, "round": rnd}
@@ -729,137 +1205,190 @@ def numbers(cfg, reg, ss, wnd) -> dict:
         return o
 
     def sc(key, step, inputs, call_ids):
-        return {"kind": "script", "script": SCRIPT, "command": CMD, "inputs": inputs, "call_ids": call_ids,
-                "step": step, "output": "systems/energy_meta.json", "path": f"register.{key}"}
+        return {"kind": "script", "script": SCRIPT, "command": CMD, "inputs": inputs,
+                "call_ids": list(dict.fromkeys(call_ids)), "step": step, "output": "systems/energy_meta.json",
+                "path": f"register.{key}"}
 
-    def e(eid, value, unit, text, source):
-        return {"id": f"valencia.energy.{eid}", "value": value, "unit": unit, "text": text, "source": source,
+    def e(eid, value, unit, source):
+        return {"id": f"valencia.energy.{eid}", "value": value, "unit": unit, "text": TEXTS[eid], "source": source,
                 "data_version": cfg["data_version"]}
 
-    demand_in = ["systems/config.json", "data/calllog.jsonl"]
     out = [
-        e("cooling.degree_days", round(get_path(call_response(city), d["cooling_degree_days"]["path"])), "degree days per year (base 18 C)",
-          "The hottest projected cell of Valencia has 1,816 cooling degree days a year in 2041-2060 (SSP5-8.5, 90th percentile of the climate models); the energy system is sized on it.",
-          tk(d["cooling_degree_days"]["path"], 0)),
-        e("hot_days.max_days", round(get_path(call_response(city), d["cooling_peak"]["hot_days_path"])), "days per year above 35 C",
-          "Valencia will see up to 50 days a year above 35 C in 2041-2060, so the cooling peak is sized for a 35 C day.",
-          tk(d["cooling_peak"]["hot_days_path"], 0)),
-        e("solar.pvout_max_kwh_per_kwp_day", round(get_path(call_response(city), "payload.sites[0].values.solar_pvout.max"), 3), "kWh per kWp per day",
-          "Valencia's sunniest cell yields 4.538 kWh per installed kWp a day (Global Solar Atlas).",
-          tk("payload.sites[0].values.solar_pvout.max", 3)),
-        e("wind.power_max_w_m2", round(get_path(call_response(city), "payload.sites[0].values.wind_power_100m.max"), 1), "W/m2",
-          "Valencia's windiest cell has 243 W/m2 of wind power at 100 m (Global Wind Atlas).",
-          tk("payload.sites[0].values.wind_power_100m.max", 1)),
+        e("cooling.degree_days", round(get_path(call_response(city), d["cooling_degree_days"]["path"])),
+          "degree days per year (base 18 C)", tk(d["cooling_degree_days"]["path"], 0)),
+        e("hot_days.max_days", round(get_path(call_response(city), cp["hot_days_path"])), "days per year above 35 C",
+          tk(cp["hot_days_path"], 0)),
+        e("solar.pvout_max_kwh_per_kwp_day", round(get_path(call_response(city), "payload.sites[0].values.solar_pvout.max"), 3),
+          "kWh per kWp per day", tk("payload.sites[0].values.solar_pvout.max", 3)),
+        e("wind.power_max_w_m2", round(get_path(call_response(city), "payload.sites[0].values.wind_power_100m.max"), 1),
+          "W/m2", tk("payload.sites[0].values.wind_power_100m.max", 1)),
         e("formula.hours_per_degree_day", 24, "h per degree day",
-          "Cooling heat follows the degree-day method: UA times cooling degree days times 24 hours.",
-          ext(d["formula"]["url"], "Heating and Cooling Degree Days (degree-day method, E = UA x sum of dT x dt)", "24 h per day turns degree days into degree hours")),
-        e("homes.floor_area_per_resident_m2", d["floor_area_m2_per_resident"]["value"], "m2 per resident",
-          "A Valencia resident lives in 39.89 m2 of home on average (city indicator 02102360, 2020).",
-          ext(d["floor_area_m2_per_resident"]["url"], "Ajuntament de Valencia, indicator 02102360, useful floor area of main dwellings per resident")),
-        e("envelope.u_w_per_m2k", d["envelope_u_w_per_m2k"]["value"], "W per m2 and K",
-          "Homes are taken at the Spanish code limit for renovated envelopes in climate zone B: 0.90 W per m2 and K.",
-          ext(d["envelope_u_w_per_m2k"]["url"], "CTE DB-HE (2022), Table 3.1.1.b-HE1, Klim, zone B, renovation, V/A >= 4")),
-        e("ac.seer", d["seer"]["value"], "ratio",
-          "Air conditioners convert electricity to cooling at the EU minimum seasonal efficiency of 4.6.",
-          ext(d["seer"]["url"], "Commission Regulation (EU) No 206/2012, Annex I, Table 6")),
-        e("ac.eer", d["cooling_peak"]["eer"]["value"], "ratio",
-          "At the hottest hour they convert at 3.2, the class A threshold of the EU label.",
-          ext(d["cooling_peak"]["eer"]["url"], "Commission Directive 2002/31/EC, Annex IV, Table 1.1")),
+          ext(d["formula"]["url"], "Heating and Cooling Degree Days (degree-day method, E = UA x sum of dT x dt)",
+              "24 h per day turns degree days into degree hours")),
+        e("heat_transfer.kept_stock_w_per_m2k", ht["kept_stock"]["value"], "W per K and m2 of floor area",
+          ext(ht["kept_stock"]["url"], "TABULA/EPISCOPE tabula-calculator.xlsx, row ES.ME.AB.04.Gen.ReEx.001.001",
+              "h_Transmission 1.264 + h_Ventilation 0.68")),
+        e("heat_transfer.new_floor_w_per_m2k", ht["new_floor_area"]["value"], "W per K and m2 of floor area",
+          ext(ht["new_floor_area"]["url"], "TABULA/EPISCOPE tabula-calculator.xlsx, row ES.ME.AB.06.Gen.ReEx.001.001",
+              "h_Transmission 0.889 + h_Ventilation 0.425")),
+        e("peak.design_temperature_c", cp["design_temperature_c"], "C",
+          ext(cp["design_temperature_url"], "AEMET, Avance climatologico agosto 2023 (Valencia airport, 10 August 2023)")),
+        e("ac.seer", d["seer"]["value"], "ratio", ext(d["seer"]["url"], "Commission Regulation (EU) No 206/2012, Annex I, Table 6")),
+        e("ac.eer", cp["eer"]["value"], "ratio", ext(cp["eer"]["url"], "Commission Directive 2002/31/EC, Annex IV, Table 1.1")),
         e("city_2020.electricity_gwh", d["other_electricity"]["city_electricity_gwh"], "GWh per year",
-          "Valencia used 2,444 GWh of electricity in 2020.",
           ext(d["other_electricity"]["url"], "Ajuntament de Valencia, Recull 2022, Abastecimientos basicos 2020")),
         e("city_2021.residents", d["other_electricity"]["city_population"], "residents",
-          "Valencia had 797,665 registered residents on 1 January 2021.",
           ext(d["other_electricity"]["url"], "Ajuntament de Valencia, Recull 2022, Poblacion a 1/1/2021")),
-        e("spain_grid.peak_mw", d["peak"]["peak_mw"], "MW",
-          "Spain's peninsular grid peaked at 38,272 MW in 2024.",
-          ext(d["peak"]["peak_url"], "Red Electrica, year-end press release 2024")),
+        e("spain_grid.peak_mw", d["peak"]["peak_mw"], "MW", ext(d["peak"]["peak_url"], "Red Electrica, year-end press release 2024")),
         e("spain_grid.demand_gwh", d["peak"]["demand_gwh"], "GWh per year",
-          "Spain's peninsular grid delivered 231,808 GWh in 2024.",
           ext(d["peak"]["demand_url"], "Red Electrica, demand press release January 2025")),
         e("spain_grid.peak_to_average", round(d["peak"]["peak_mw"] / (d["peak"]["demand_gwh"] * 1000 / d["peak"]["hours"]), 4), "ratio",
-          "The Spanish grid's peak is 1.45 times its average load.",
-          {"kind": "calc", "expr": "a / (b * 1000 / 8784)", "inputs": {"a": "valencia.energy.spain_grid.peak_mw", "b": "valencia.energy.spain_grid.demand_gwh"}}),
+          {"kind": "calc", "expr": "a / (b * 1000 / 8784)",
+           "inputs": {"a": "valencia.energy.spain_grid.peak_mw", "b": "valencia.energy.spain_grid.demand_gwh"}}),
         e("spain_grid.renewable_pct", g["spain_mix_2024"]["renewable_share_pct"], "%",
-          "Power from the grid was 56.8 % renewable in 2024, with wind the largest source at 23.2 %.",
           ext(g["spain_mix_2024"]["url"], "Red Electrica, press release on the Informe del sistema electrico espanol 2024")),
         e("rooftop.usable_share", s_["rooftop"]["usable_share_of_footprint"], "share of footprint",
-          "0.294 of each roof carries panels: half of roofs suit PV, and 60 % of that is left after spacing and walkways.",
           ext(s_["rooftop"]["url"], "Bodis et al. 2019, Renewable and Sustainable Energy Reviews 114, 109309, section 2.1", "0.49 x 0.60")),
-        e("rooftop.kwp_per_m2", s_["rooftop"]["kwp_per_m2"], "kWp per m2",
-          "Panels deliver 0.20 kWp per m2, below the 22 % efficiency of today's commercial modules.",
-          ext(s_["rooftop"]["kwp_per_m2_url"], "Fraunhofer ISE, Photovoltaics Report")),
+        e("rooftop.kwp_per_m2", s_["rooftop"]["kwp_per_m2"], "kWp per m2", ext(s_["rooftop"]["kwp_per_m2_url"], "Fraunhofer ISE, Photovoltaics Report")),
         e("ground.kwp_per_m2", s_["ground"]["kwp_per_m2_land"], "kWp per m2 of land",
-          "Ground solar packs 0.0865 kWp per m2 of land, the 2019 median of fixed-tilt plants.",
           ext(s_["ground"]["url"], "Bolinger and Bolinger 2022, Land Requirements for Utility-Scale PV", "0.35 MWdc per acre / 4,046.86 m2")),
-        e("homes.floor_area_km2", reg["floor_area_km2"], "km2",
-          f"860,025 residents x 39.89 m2 = {reg['floor_area_km2']} km2 of homes to cool.",
-          sc("floor_area_km2", "residents (check_city 9924905561477caa) x floor area per resident", demand_in, [city, "9924905561477caa"])),
+        e("storage.hours", st["hours"], "h", ext(st["hours_url"], "Denholm et al. 2019, NREL/TP-6A20-74184, p. 1")),
+        e("storage.round_trip_efficiency", st["round_trip_efficiency"], "ratio",
+          ext(st["round_trip_url"], "NREL/NLR Annual Technology Baseline 2025, Utility-Scale Battery Storage")),
+        e("buildings.storey_height_m", reg["storey_height_m"], "m",
+          sc("storey_height_m", "sum(built surface x GHSL height) / sum(built surface x mean Overture num_floors) over cells "
+             "where at least 80 % of the footprint has num_floors", floor_files, floor_ids)),
+        e("floor_area.today_km2", reg["floor_area_today_km2"], "km2",
+          sc("floor_area_today_km2", "sum over cells of GHSL built surface x max(1, GHSL height / storey height)", floor_files, floor_ids)),
+        e("floor_area.kept_km2", reg["floor_area_kept_km2"], "km2",
+          sc("floor_area_kept_km2", "sum over cells of floor area x (1 - share of the cell under freed land)",
+             floor_files + plan_files, floor_ids)),
+        e("floor_area.new_km2", reg["floor_area_new_km2"], "km2",
+          sc("floor_area_new_km2", "residents_moved_in of the plan districts x floor area today / residents (check_city)",
+             floor_files + plan_files, floor_ids + [population])),
+        e("floor_area.cooled_km2", reg["floor_area_km2"], "km2",
+          sc("floor_area_km2", "kept floor area + new floor area", floor_files + plan_files, floor_ids + [population])),
+        e("heat_transfer.city_mw_per_k", reg["h_mw_per_k"], "MW per K",
+          sc("h_mw_per_k", "kept floor area x 1.944 + new floor area x 1.314 W per K and m2", floor_files + plan_files,
+             floor_ids + [population])),
         e("cooling.heat_gwh", reg["cooling_heat_gwh"], "GWh per year",
-          f"Cooling every home through the hottest projected year takes {reg['cooling_heat_gwh']:,.0f} GWh of heat removal.",
-          sc("cooling_heat_gwh", "floor area x 0.90 W/m2K x 1,816.37 degree days x 24 h", demand_in, [city])),
+          sc("cooling_heat_gwh", "H x cooling degree days of the hottest cell x 24 h", floor_files + plan_files, demand_ids)),
         e("cooling.electricity_gwh", reg["cooling_electricity_gwh"], "GWh per year",
-          f"That heat costs {reg['cooling_electricity_gwh']:,.0f} GWh of electricity a year ({reg['cooling_per_resident_kwh']:.0f} kWh per resident).",
-          sc("cooling_electricity_gwh", "cooling heat / SEER 4.6", demand_in, [city])),
+          sc("cooling_electricity_gwh", "cooling heat / SEER 4.6", floor_files + plan_files, demand_ids)),
+        e("cooling.electricity_today_stock_gwh", reg["cooling_electricity_today_stock_gwh"], "GWh per year",
+          sc("cooling_electricity_today_stock_gwh", "floor area today x 1.944 W per K and m2 x cooling degree days x 24 h / SEER",
+             floor_files, [city] + floor_ids)),
         e("other.electricity_gwh", reg["other_electricity_gwh"], "GWh per year",
-          f"All other electricity: {reg['other_per_resident_kwh']:,.0f} kWh per resident, as Valencia used in 2020, = {reg['other_electricity_gwh']:,.0f} GWh.",
-          sc("other_electricity_gwh", "2,444.31 GWh / 797,665 residents x 860,025 residents", demand_in, ["9924905561477caa"])),
+          sc("other_electricity_gwh", "2,444.31 GWh / 797,665 residents x 860,025 residents (check_city); contains today's cooling",
+             ["systems/config.json"], [population])),
         e("demand.total_gwh", reg["demand_total_gwh"], "GWh per year",
-          f"Valencia's yearly electricity demand in the hottest projected case: {reg['demand_total_gwh']:,.0f} GWh.",
-          sc("demand_total_gwh", "cooling electricity + other electricity", demand_in, [city, "9924905561477caa"])),
+          sc("demand_total_gwh", "cooling electricity + other electricity", floor_files + plan_files, demand_ids)),
         e("peak.cooling_mw", reg["peak_cooling_mw"], "MW",
-          f"Cooling peak on a 35 C day: {reg['peak_cooling_mw']:.0f} MW.",
-          sc("peak_cooling_mw", "floor area x 0.90 W/m2K x (35 C - 18 C) / EER 3.2", demand_in, [city])),
+          sc("peak_cooling_mw", "H x (46.8 C - 18 C) / EER 3.2", floor_files + plan_files, demand_ids)),
         e("peak.total_mw", reg["peak_total_mw"], "MW",
-          f"The grid is sized for {reg['peak_total_mw']:.0f} MW: {reg['peak_other_mw']:.0f} MW of other load at the Spanish peak-to-average ratio plus {reg['peak_cooling_mw']:.0f} MW of cooling.",
-          sc("peak_total_mw", "other electricity / 8,760 h x peak-to-average ratio + cooling peak", demand_in, [city, "9924905561477caa"])),
+          sc("peak_total_mw", "other electricity / 8,760 h x peak-to-average ratio + cooling peak", floor_files + plan_files, demand_ids)),
+        e("storage.power_mw", reg["storage_mw"], "MW",
+          sc("storage_mw", "cooling peak", floor_files + plan_files, demand_ids)),
+        e("storage.energy_mwh", reg["storage_mwh"], "MWh",
+          sc("storage_mwh", "cooling peak x 4 h", floor_files + plan_files, demand_ids)),
+        e("storage.charge_mwh", reg["storage_charge_mwh"], "MWh",
+          sc("storage_charge_mwh", "battery energy / round-trip efficiency 0.85", floor_files + plan_files, demand_ids)),
         e("rooftop.buildings_count", reg["rooftop_buildings_count"], "buildings",
-          f"Rooftop solar goes on {reg['rooftop_buildings_count']:,} buildings outside the freed land and the hazard zones.",
           sc("rooftop_buildings_count", "buildings whose centre lies in a cell outside every counted zone and outside freed land",
-             [inp["buildings"]["path"], cfg["inputs"]["plan_freed_land"]], [inp["buildings"]["call_id"]] + grids)),
+             [inp["buildings"]["path"], inp["plan_freed_land"]], [inp["buildings"]["call_id"]] + grids)),
         e("rooftop.capacity_mwp", reg["rooftop_capacity_mwp"], "MWp",
-          f"{reg['rooftop_footprint_km2']} km2 of roofs x 0.294 x 0.20 kWp per m2 = {reg['rooftop_capacity_mwp']:,.0f} MWp.",
           sc("rooftop_capacity_mwp", "footprint area x usable share x kWp per m2", [inp["buildings"]["path"]], [inp["buildings"]["call_id"]] + grids)),
         e("rooftop.yield_gwh", reg["rooftop_yield_gwh"], "GWh per year",
-          f"Rooftop solar yields {reg['rooftop_yield_gwh']:,.0f} GWh a year at each building's solar yield.",
-          sc("rooftop_yield_gwh", "sum over buildings of kWp x solar_pvout x 365.25", [inp["buildings"]["path"], inp["grid_land_energy"]["path"]], [inp["buildings"]["call_id"]] + grids)),
+          sc("rooftop_yield_gwh", "sum over buildings of kWp x solar_pvout x 365.25", [inp["buildings"]["path"], inp["grid_land_energy"]["path"]],
+             [inp["buildings"]["call_id"]] + grids)),
         e("ground.capacity_mwp", reg["ground_capacity_mwp"], "MWp",
-          f"Ground solar on {reg['ground_sites_count']} sites of bare land and paved yards outside every zone: {reg['ground_area_ha']} ha, {reg['ground_capacity_mwp']} MWp.",
-          sc("ground_capacity_mwp", "open (bare or paved) area of eligible cells x 0.0865 kWp per m2", [inp["grid_land_energy"]["path"], inp["grid_people_hazards"]["path"]], grids)),
+          sc("ground_capacity_mwp", "open (bare or paved) area of eligible cells x 0.0865 kWp per m2",
+             [inp["grid_land_energy"]["path"], inp["grid_people_hazards"]["path"]], grids)),
         e("ground.yield_gwh", reg["ground_yield_gwh"], "GWh per year",
-          f"Ground solar yields {reg['ground_yield_gwh']} GWh a year.",
           sc("ground_yield_gwh", "kWp x solar_pvout x 365.25 per site", [inp["grid_land_energy"]["path"]], grids)),
         e("wind.turbines_count", reg["wind_turbines_count"], "turbines",
-          ("No wind turbine fits: every safe cell is either green or close to homes, so the plan takes wind power from the grid."
-           if not reg["wind_turbines_count"] else f"{reg['wind_turbines_count']} wind turbines fit on safe, non-green land away from homes."),
           sc("wind_turbines_count", "cells outside every zone, not green, nobody living there, no plan homes and at most 50 residents within 300 m",
              [inp["grid_land_energy"]["path"], inp["grid_people_hazards"]["path"]], grids)),
     ]
     for k, c in enumerate(wnd.get("checks", []), 1):
         key = f"wind_cell_{k:02d}_gwh"
         out.append(e(f"wind_cell_{k:02d}.turbine_gwh", reg[key], "GWh per year",
-                     f"The {c['label']} has {c['wind_power_w_m2']:.0f} W/m2 at 100 m; one 3.4 MW turbine there would make {c['aep_mwh'] / 1000:.1f} GWh a year. Not built: {c['reason_not_built']}.",
                      sc(key, "Weibull k from wind_power_100m and wind_speed_100m (air 1.225 kg/m3), IEA 3.4 MW 130 m power curve, 8,760 h",
                         [inp["grid_land_energy"]["path"], inp["grid_ghi_wind_speed"]["path"]], grids + [inp["grid_ghi_wind_speed"]["call_id"]])))
     out += [
         e("local.supply_gwh", reg["local_supply_gwh"], "GWh per year",
-          f"Sun and wind inside the city deliver {reg['local_supply_gwh']:,.0f} GWh a year.",
-          sc("local_supply_gwh", "rooftop + ground solar + wind", ["systems/energy.geojson"], grids)),
+          sc("local_supply_gwh", "rooftop solar + ground solar + wind", supply_files, supply_ids)),
         e("local.cover_pct", reg["local_cover_pct"], "%",
-          f"Local sun and wind cover {reg['local_cover_pct']:.0f} % of the yearly demand; the grid brings the rest.",
-          sc("local_cover_pct", "local supply / yearly demand x 100", ["systems/energy.geojson"], grids + [city])),
+          sc("local_cover_pct", "local supply / yearly demand x 100", supply_files + floor_files, supply_ids + demand_ids)),
         e("substations.count", reg["substations_count"], "substations",
-          f"The toolkit lists {reg['substations_count']} substations in Valencia.",
           sc("substations_count", "features in the substations export", [inp["substations"]["path"]], [inp["substations"]["call_id"]])),
         e("substations.in_zone_count", reg["substations_in_zone_count"], "substations",
-          f"{reg['substations_in_zone_count']} of {reg['substations_count']} substations stand in a counted hazard zone; each gets a replacement site on safe ground.",
-          sc("substations_in_zone_count", "read_sites zone_share above 0 at each substation point", [inp["substations"]["path"], "data/calllog.jsonl"], [inp["substations"]["call_id"]] + receipts)),
+          sc("substations_in_zone_count", "read_sites zone_share above 0 at each substation point", [inp["substations"]["path"], "data/calllog.jsonl"],
+             [inp["substations"]["call_id"]] + receipts)),
+        e("power_lines.count", reg["power_lines_count"], "lines",
+          sc("power_lines_count", "features in the power lines export", [inp["power_lines"]["path"]], [inp["power_lines"]["call_id"]])),
+        e("power_lines.in_zone_count", reg["power_lines_in_zone_count"], "lines",
+          sc("power_lines_in_zone_count", "lines with any 10 m sample on a cell with a counted zone share above 0",
+             [inp["power_lines"]["path"], inp["grid_people_hazards"]["path"]], [inp["power_lines"]["call_id"], inp["grid_people_hazards"]["call_id"]])),
+        e("power_lines.in_zone_km", reg["power_lines_in_zone_km"], "km",
+          sc("power_lines_in_zone_km", "length of the 10 m samples inside the city on cells with a counted zone share above 0",
+             [inp["power_lines"]["path"], inp["grid_people_hazards"]["path"]], [inp["power_lines"]["call_id"], inp["grid_people_hazards"]["call_id"]])),
         e("sites.verified_count", reg["sites_verified_count"], "sites",
-          f"{reg['sites_verified_count']} of {reg['sites_count']} new energy sites carry a read_sites receipt with zone share 0 for every counted hazard.",
-          sc("sites_verified_count", "match each site's geometry to a read_sites call and check zone_share", ["data/calllog.jsonl"], grids)),
+          sc("sites_verified_count", "match each site's geometry to a read_sites call and check zone_share",
+             ["data/calllog.jsonl"], verified_receipts + grids)),
     ]
-    for n in out:
-        n["text"] = TEXTS.get(n["id"].replace("valencia.energy.", ""), n["text"])
+    lp = d["load_profile"]
+    sun_files = ["systems/config.json", inp["plan_districts"]]
+    sun_ids = [inp["grid_people_hazards"]["call_id"]]
+    dist_files = floor_files + plan_files + [inp["grid_land_energy"]["path"]]
+    dist_ids = demand_ids + [inp["buildings"]["call_id"]] + grids
+    out += [
+        e("load.record_day_max_mw", lp["day_max"]["mw"], "MW",
+          ext(lp["day_max"]["url"], "Red Electrica REData, Demanda nacional en tiempo real, Demanda real, 10 August 2023 18:00 to 23:59",
+              "largest 5-minute value, at 21:40 (+02:00)")),
+        e("load.record_day_afternoon_max_mw", lp["afternoon_max"]["mw"], "MW",
+          ext(lp["afternoon_max"]["url"], "Red Electrica REData, Demanda nacional en tiempo real, Demanda real, 10 August 2023 12:00 to 17:59",
+              "largest 5-minute value, at 14:35 (+02:00)")),
+        e("load.sunset_h", reg["load_sunset_h"], "h, local time (+02:00)",
+          sc("load_sunset_h", "NOAA sunset (zenith 90.833 degrees) on 10 August 2023 at the resident-weighted centre of the plan districts",
+             sun_files, sun_ids)),
+        e("load.night_hours_at_peak", reg["load_night_hours_at_peak"], "h",
+          sc("load_night_hours_at_peak", "integral from sunset to next sunrise of the hourly load (linear between full hours) / largest load of the day",
+             sun_files, sun_ids)),
+        e("storage.night_share_pct", round(100 * st["hours"] / reg["load_night_hours_at_peak"], 1), "%",
+          {"kind": "calc", "expr": "a / b * 100",
+           "inputs": {"a": "valencia.energy.storage.hours", "b": "valencia.energy.load.night_hours_at_peak"}}),
+        e("districts.count", reg["districts_count"], "districts",
+          sc("districts_count", "features of plan/districts.geojson", [inp["plan_districts"]], [inp["grid_people_hazards"]["call_id"]])),
+        e("districts.demand_gwh", reg["districts_demand_gwh"], "GWh per year",
+          sc("districts_demand_gwh", "sum over districts of (kept floor area x 1.944 + moved residents x floor area per resident x 1.314) "
+             "x cooling degree days x 24 h / SEER + residents x other electricity per resident", dist_files, dist_ids)),
+        e("districts.rooftop_gwh", reg["districts_rooftop_gwh"], "GWh per year",
+          sc("districts_rooftop_gwh", "sum of the rooftop solar yield of the cells in each district", dist_files, dist_ids)),
+        e("districts.cover_pct", reg["districts_cover_pct"], "%",
+          sc("districts_cover_pct", "rooftop yield in the districts / demand of the districts x 100", dist_files, dist_ids)),
+        e("districts.cover_median_pct", reg["districts_cover_median_pct"], "%",
+          sc("districts_cover_median_pct", "districts sorted by rooftop share of their demand; share of the district where the "
+             "running sum of residents reaches half", dist_files, dist_ids)),
+        e("districts.self_sufficient_count", reg["districts_self_sufficient_count"], "districts",
+          sc("districts_self_sufficient_count", "districts with rooftop yield >= yearly demand", dist_files, dist_ids)),
+        e("districts.self_sufficient_residents", reg["districts_self_sufficient_residents"], "residents",
+          sc("districts_self_sufficient_residents", "residents of districts with rooftop yield >= yearly demand", dist_files, dist_ids)),
+        e("districts.self_sufficient_residents_pct", reg["districts_self_sufficient_residents_pct"], "%",
+          sc("districts_self_sufficient_residents_pct", "residents of districts with rooftop yield >= yearly demand / all residents x 100",
+             dist_files, dist_ids)),
+        e("districts.cooling_covered_residents_pct", reg["districts_cooling_covered_residents_pct"], "%",
+          sc("districts_cooling_covered_residents_pct", "residents of districts with rooftop yield >= cooling electricity / all residents x 100",
+             dist_files, dist_ids)),
+        e("districts.evening_peak_mw", reg["districts_evening_peak_mw"], "MW",
+          sc("districts_evening_peak_mw", "sum over districts of design peak (other load at the peak-to-average ratio + cooling at "
+             "46.8 C / EER) x largest load after sunset / largest load of the record day", dist_files + sun_files, dist_ids)),
+        e("districts.night_storage_mwh", reg["districts_night_storage_mwh"], "MWh",
+          sc("districts_night_storage_mwh", "sum over districts of design peak x hours at peak from sunset to sunrise",
+             dist_files + sun_files, dist_ids)),
+        e("districts.self_sufficient_night_storage_mwh", reg["districts_self_sufficient_night_storage_mwh"], "MWh",
+          sc("districts_self_sufficient_night_storage_mwh", "the same sum over the self-sufficient districts", dist_files + sun_files, dist_ids)),
+    ]
     return {"area": "energy", "numbers": out}
 
 
@@ -876,26 +1405,36 @@ def main() -> int:
     housing = set().union(*housing_by_id.values()) if housing_by_id else set()
     receipts = read_sites_receipts()
 
-    dem = demand(cfg, city)
-    roof_feats, roof = rooftop(cfg, grid, freed, rejected_roof_cells(grid, receipts))
+    fa = floor_area(cfg, grid)
+    freed_frac = freed_fractions(cfg, grid)
+    dem = demand(cfg, city, grid, fa, freed_frac)
+    roof_feats, roof, roof_cell_mwh = rooftop(cfg, grid, freed, rejected_roof_cells(grid, receipts))
     ground_feats, ground = ground_solar(cfg, grid, frac, freed, housing)
     wind_feats, wnd = wind(cfg, grid, frac, freed, housing)
     ss_feats, repl_feats = substations(cfg, grid, frac, freed, housing, receipts)
+    line_feats, lines = power_lines(cfg, grid)
+    dist_feats, dist, prof = district_balance(cfg, city, grid, fa, freed_frac, roof_cell_mwh, housing_by_id, dem, roof)
 
-    feats = roof_feats + ground_feats + wind_feats + ss_feats + repl_feats
+    feats = roof_feats + ground_feats + wind_feats + ss_feats + repl_feats + line_feats + dist_feats
     inp = cfg["inputs"]
     grids = [inp["grid_people_hazards"]["call_id"], inp["grid_land_energy"]["call_id"]]
     call_ids = {
+        "district_balance": [inp["city_read"]["call_id"], inp["check_city"]["call_id"], inp["buildings"]["call_id"],
+                             inp["grid_height"]["call_id"]] + grids,
         "rooftop_pv": [inp["buildings"]["call_id"]] + grids,
         "ground_pv": grids + [inp["grid_ghi_wind_speed"]["call_id"]],
         "wind_cell": grids + [inp["grid_ghi_wind_speed"]["call_id"]],
         "substation_today": [inp["substations"]["call_id"]] + grids,
         "substation_new": [inp["substations"]["call_id"]] + grids,
+        "power_line_today": [inp["power_lines"]["call_id"], inp["grid_people_hazards"]["call_id"]],
     }
     for f in feats:
         f["properties"]["system"] = "energy"
         f["properties"]["call_ids"] = call_ids[f["properties"]["kind"]]
     rc = attach_receipts(feats, receipts)
+    verified_receipts = sorted({f["properties"]["receipt"] for f in feats
+                                if f["properties"].get("verified")
+                                and f["properties"]["kind"] not in ("substation_today", "district_balance")})
     supply_mwh = roof["mwh_per_year"] + ground["mwh_per_year"] + wnd["mwh_per_year"]
     totals = {
         "supply_gwh": round(supply_mwh / 1000, 1),
@@ -903,8 +1442,6 @@ def main() -> int:
         "solar_mwp": round((roof["kwp"] + ground["kwp"]) / 1000, 1),
         "grid_import_gwh": round(dem["total_gwh"] - supply_mwh / 1000, 1),
     }
-    with open(ROOT / cfg["inputs"]["power_lines"]["path"], encoding="utf-8") as fh:
-        n_lines = len(json.load(fh)["features"])
     with open(ROOT / cfg["inputs"]["power_plants"]["path"], encoding="utf-8") as fh:
         n_plants = len(json.load(fh)["features"])
 
@@ -918,26 +1455,81 @@ def main() -> int:
                        "freed_cells": len(freed), "housing_cells": len(housing)},
         "demand": dem, "rooftop_pv": roof, "ground_pv": ground, "wind": wnd,
         "grid": {"substations": len(ss_feats), "substations_in_zone": sum(1 for f in ss_feats if f["properties"]["in_zone"]),
-                 "replacements": len(repl_feats), "power_lines": n_lines, "power_plants_in_city": n_plants},
-        "totals": totals, "receipts": rc,
-        "register": register_values(cfg, dem, roof, ground, wnd, ss_feats, totals, rc),
+                 "replacements": len(repl_feats), "power_lines": lines, "power_plants_in_city": n_plants},
+        "totals": totals, "receipts": rc, "districts": dist, "load_profile": prof,
+        "register": register_values(cfg, dem, roof, ground, wnd, ss_feats, lines, totals, rc, dist, prof),
         "limits": [
-            "Ventilation heat is not in the cooling demand; the envelope area equals the floor area (own assumption).",
-            "Other electricity includes today's cooling, so cooling is partly counted twice (errs high).",
+            "Other electricity (Valencia's 2020 use per resident) contains today's cooling of homes and other buildings, "
+            "which the cooling demand counts again; no source used here gives today's cooling electricity, so the total "
+            "errs high by that amount.",
+            "The cooling peak takes the record 46.8 C with every m2 cooled at once (no diversity), an upper bound.",
             "The winter-evening peak of other load and the summer cooling peak are added (errs high).",
+            "Solar and internal gains enter only through the 18 C base temperature of the degree days.",
             "Wind speeds at 100 m are used for a 110 m hub (errs low).",
             "Edge cells use the find_place preview boundary to estimate their inside share; sites use interior cells only.",
-            "Non-residential floor area is not in the cooling formula; its cooling sits in the other electricity at today's level.",
+            "Power lines are tested against the 100 m zone grid, not with read_sites.",
+            "District balances give each district the city's other electricity per resident, which includes shops, "
+            "offices and industry, so a residential district's demand errs high; rooftop solar counts only today's "
+            "buildings, so new homes add no roofs (errs low).",
+            "The load after sunset follows the national curve of Red Electrica on 10 August 2023 (peninsula and "
+            "islands), scaled to each district's design peak; Valencia's own curve is not available here.",
         ],
         "sources": {k: v for k, v in cfg["inputs"].items()},
     }
     write_json(OUT_META, meta)
-    write_json(OUT_NUMBERS, numbers(cfg, meta["register"], ss_feats, wnd))
+    write_json(OUT_NUMBERS, numbers(cfg, meta["register"], ss_feats, wnd, verified_receipts))
+    write_requests(feats, receipts)
     if "--requests" in sys.argv:
         write_json(Path(sys.argv[sys.argv.index("--requests") + 1]), receipt_requests(feats))
-    print(json.dumps({"demand": dem, "rooftop": roof, "ground": ground, "wind": wnd,
-                      "substations_in_zone": meta["grid"]["substations_in_zone"], "totals": totals, "receipts": rc}, indent=1))
+    print(json.dumps({"demand": dem, "rooftop": roof, "ground": ground, "wind": wnd, "lines": lines,
+                      "substations_in_zone": meta["grid"]["substations_in_zone"], "totals": totals, "receipts": rc,
+                      "districts": dist, "load_profile": prof}, indent=1))
     return 0
+
+
+def write_requests(feats: list, receipts: dict) -> None:
+    """requests/energy.md: the read_sites calls the wind checks still need, and what else lacks a receipt."""
+    wind_calls = [c for c in receipt_requests(feats) if c["kind"] == "wind_cell"]
+    open_kinds: dict = {}
+    for f in feats:
+        p = f["properties"]
+        if p["kind"] in ("power_line_today", "wind_cell", "district_balance") or p.get("receipt"):
+            continue
+        open_kinds[p["kind"]] = open_kinds.get(p["kind"], 0) + 1
+    parts = ["# Toolkit-Anfragen: Strom", "",
+             f"Erzeugt von `{CMD}`. Bitte über Johannes' Konto ausführen; die call_ids landen in "
+             "`data/calllog.jsonl`. Danach das Modul neu laufen lassen, es hängt die Belege selbst an.", ""]
+    if wind_calls:
+        for call in wind_calls:
+            ids = [s["id"] for s in call["sites"]]
+            parts += [f"## 1. read_sites: Windprüfung {', '.join(ids)}", ""]
+            for s in call["sites"]:
+                # the call log may hold a call twice; name each earlier receipt once
+                old = {(r["call_id"], geom_key(r["geometry"])): r for r in receipts.get(s["id"], [])
+                       if geom_key(r["geometry"]) != geom_key(s["geometry"])}
+                lon, lat = s["geometry"]["coordinates"][:2]
+                parts.append(f"- {s['id']} liegt jetzt bei {lat}, {lon} (lat, lon).")
+                for r in old.values():
+                    olon, olat = r["geometry"]["coordinates"][:2]
+                    parts.append(f"  Der Beleg {r['call_id']} gilt dem früheren Punkt {olat}, {olon} und passt nicht mehr.")
+            parts += ["",
+                      "Wozu: Die Prüfung wurde auf Plan v0e neu gerechnet und liegt auf einer anderen Zelle. "
+                      "read_sites belegt, dass der Punkt außerhalb jeder gezählten Zone liegt, und liefert "
+                      "Windleistung, Windgeschwindigkeit und Landbedeckung.", "",
+                      "Argumente:", "", "```json",
+                      json.dumps({"boundary_ref": call["boundary_ref"], "layers": call["layers"], "sites": call["sites"]},
+                                 indent=1, ensure_ascii=False),
+                      "```", ""]
+    else:
+        parts += ["## 1. read_sites: Windprüfungen", "", "Jede Windprüfung hat einen Beleg.", ""]
+    parts += ["## 2. Weitere Standorte ohne Beleg", ""]
+    if open_kinds:
+        parts.append(", ".join(f"{k}: {v}" for k, v in sorted(open_kinds.items()))
+                     + f". Die Argumente schreibt `{CMD} --requests <Datei>` (höchstens 50 Standorte je Aufruf).")
+    else:
+        parts.append("Keine.")
+    OUT_REQUESTS.parent.mkdir(parents=True, exist_ok=True)
+    OUT_REQUESTS.write_text("\n".join(parts) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

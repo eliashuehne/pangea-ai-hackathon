@@ -38,6 +38,18 @@ const BLOCK_CELLS = 10; // a block of moves.json is 10 x 10 cells of the 100 m g
 const MOVE_SEGMENTS = 20;
 const MOVE_MIN_M = 120; // shorter moves are not drawn
 const MOVE_MAJOR_SHARE = 0.6; // still lines show only the largest moves that together carry this share of the moving residents
+const FLOW_SEGMENTS = 28; // points on the path of a flow
+const FLOW_BOW = 0.14; // sideways bow of a flow path, as a share of its length
+const FLOW_RADIUS_M = 2.1; // radius of a flow circle in metres per square root of its residents
+const BLOCK_RADIUS_M = 58; // size of a flying block
+const BLOCK_HEIGHT_M = 50;
+const TINT_RADIUS_M = 9; // radius of the tinted buildings around a landing point, in metres per square root of the residents
+const TINT_MIN_M = 320;
+const TINT_MAX_M = 650;
+const WATER_PX = 2; // pixels per 50 m cell in the soft picture of the flood
+const WATER_LEVELS = 10; // pictures of the spreading flood; the layer fades from one to the next
+const HEAD_M = 95; // length of the arrowhead at the landing point
+const PARK_PX = 8; // pixels per 100 m cell in the picture of the cleared land
 const SNAPSHOT_LEAD_S = 0.25; // how long before a dissolve the outgoing picture is copied each frame
 const LIMITS = { maxPitch: 85, minZoom: 8.5, maxZoom: 19.5 };
 const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
@@ -47,8 +59,8 @@ const M_PER_LAT = 110574;
 const LOOK = {
   far: [229, 225, 216],
   building: [252, 251, 248],
-  buildingLine: [150, 156, 166, 120],
-  receiving: [255, 222, 170],
+  buildingLine: [150, 156, 166, 95],
+  receiving: [255, 228, 186],
   road: [255, 255, 255],
   waterBody: [176, 208, 234],
   floodShallow: [150, 202, 246],
@@ -57,9 +69,28 @@ const LOOK = {
   parkCoast: [196, 214, 160],
   parkFire: [186, 200, 128],
   moves: [58, 68, 84],
+  affected: [242, 150, 136], // buildings that stand in the flood zone
+  from: [224, 84, 68], // where residents leave
+  to: [232, 138, 20], // where they arrive
   network: [236, 138, 18],
   networkTip: [255, 196, 70]
 };
+const BASE_LOOK = { ...LOOK };
+// Colour code of the layer design E1 ("area and edge", chosen by Johannes on 5 December): river #1f66c9,
+// plan #009e73, freed land #bde6db, river flood in three steps by depth. A score takes it with "palette": "e1".
+const PALETTES = {
+  e1: {
+    affected: [31, 102, 201],
+    from: [31, 102, 201],
+    to: [0, 158, 115],
+    receiving: [192, 229, 215],
+    receivingDeep: [34, 171, 133],
+    park: [189, 230, 219],
+    moves: [28, 37, 48],
+    waterSteps: [[196, 219, 245], [146, 187, 235], [92, 147, 220]] // under 1 m, 1 to 3 m, over 3 m
+  }
+};
+let paletteKey = '';
 const COVER = {
   'tree cover': [166, 204, 148],
   shrubland: [192, 214, 170],
@@ -301,10 +332,30 @@ function groundImage(g) {
 }
 
 const D = {};
+const pad2 = (n) => String(n).padStart(2, '0');
+const blockOf = (lon, lat) => `${pad2(Math.floor((lon - g100.west) / g100.dx / BLOCK_CELLS))}-${pad2(Math.floor((g100.north - lat) / g100.dy / BLOCK_CELLS))}`;
+const blockCentre = (key) => {
+  const m = /^(\d+)-(\d+)$/.exec(String(key));
+  return m ? [g100.west + (Number(m[1]) + 0.5) * BLOCK_CELLS * g100.dx, g100.north - (Number(m[2]) + 0.5) * BLOCK_CELLS * g100.dy] : null;
+};
+// per block: where the buildings stand that leave, and where buildings stand in districts that take residents in
+const blockSums = { leave: new Map(), intake: new Map() };
+const addTo = (map, key, pos) => {
+  const sum = map.get(key) || [0, 0, 0];
+  sum[0] += pos[0];
+  sum[1] += pos[1];
+  sum[2]++;
+  map.set(key, sum);
+};
+const centroidOf = (map, key) => {
+  const sum = map.get(key);
+  return sum ? [sum[0] / sum[2], sum[1] / sum[2]] : null;
+};
 
 // ---- plan cells: land that is cleared, districts that take in residents
 const freedCells = new Set();
 const receivingCells = new Set();
+const intakeCells = new Set(); // cells of every district that takes in residents
 D.freed = [];
 for (const f of (freedFile && freedFile.features) || []) {
   const polys = polysOf(f);
@@ -315,7 +366,9 @@ for (const f of (freedFile && freedFile.features) || []) {
 }
 for (const f of (districtsFile && districtsFile.features) || []) {
   const p = f.properties || {};
-  if (!(Number(p.residents_moved_in) > 0) || Number(p.residents_moved_in) / Math.max(1, Number(p.residents)) < RECEIVE_MIN_SHARE) continue;
+  if (!(Number(p.residents_moved_in) > 0)) continue;
+  cellsInside(polysOf(f), intakeCells);
+  if (Number(p.residents_moved_in) / Math.max(1, Number(p.residents)) < RECEIVE_MIN_SHARE) continue;
   cellsInside(polysOf(f), receivingCells);
 }
 
@@ -338,10 +391,18 @@ D.bReceiving = [];
         if (hc > 0) h = hc;
       }
       const cell = g100.index(pos[0], pos[1]);
-      const row = { polygon, h, pos, order: 0 };
-      if (freedCells.has(cell)) D.bLeaving.push(row);
-      else if (receivingCells.has(cell)) D.bReceiving.push(row);
-      else D.bStatic.push(row);
+      const row = { polygon, h, pos, order: 0, block: blockOf(pos[0], pos[1]) };
+      if (freedCells.has(cell)) {
+        D.bLeaving.push(row);
+        addTo(blockSums.leave, row.block, pos);
+      } else {
+        if (intakeCells.has(cell)) {
+          row.intake = true;
+          addTo(blockSums.intake, row.block, pos);
+        }
+        if (receivingCells.has(cell)) D.bReceiving.push(row);
+        else D.bStatic.push(row);
+      }
     }
   }
 }
@@ -351,7 +412,7 @@ D.roads = [];
 for (const f of (roadsFile && roadsFile.features) || []) {
   const w = ROAD_WIDTH_M[f.properties && f.properties.class];
   if (!w || !f.geometry || f.geometry.type !== 'LineString') continue;
-  D.roads.push({ path: f.geometry.coordinates, w });
+  D.roads.push({ path: f.geometry.coordinates, w, color: [255, 255, 255, w >= 10 ? 255 : 165] });
 }
 
 // ---- river flood, 1 in 500 years: 50 m cells with their depth and their rank by depth (deepest first)
@@ -362,7 +423,7 @@ D.standing = [];
   const zone = g50.has('flood_river:in_zone') ? g50.band('flood_river:in_zone') : null;
   for (let i = 0; i < depth.length; i++) {
     if (!(depth[i] > 0)) continue;
-    const row = { ring: g50.rect(i), d: depth[i], rank: 0 };
+    const row = { ring: g50.rect(i), d: depth[i], rank: 0, cell: i };
     if (zone && !(zone[i] > 0)) D.standing.push(row);
     else D.water.push(row);
   }
@@ -428,6 +489,32 @@ D.moves = [];
   }
 }
 
+// ---- flows: one per entry of moves.json, from where the leaving buildings of its block stand
+// to where the buildings of the receiving districts in its block stand
+D.flows = [];
+{
+  const list = Array.isArray(movesFile) ? movesFile : (movesFile && movesFile.moves) || [];
+  list.forEach((m, i) => {
+    const residents = Number(m.residents) || 0;
+    const from = centroidOf(blockSums.leave, m.from_block) || blockCentre(m.from_block);
+    const to = centroidOf(blockSums.intake, m.to_block) || blockCentre(m.to_block);
+    if (residents <= 0 || !from || !to) return;
+    const dx = (to[0] - from[0]) * M_PER_LON;
+    const dy = (to[1] - from[1]) * M_PER_LAT;
+    const length = Math.hypot(dx, dy);
+    if (length < MOVE_MIN_M) return;
+    // the path bows to the right of the direction of travel, so two flows between neighbours do not lie on each other
+    const ctrl = [(from[0] + to[0]) / 2 + ((dy / length) * FLOW_BOW * length) / M_PER_LON, (from[1] + to[1]) / 2 - ((dx / length) * FLOW_BOW * length) / M_PER_LAT];
+    D.flows.push({ i, residents, fromBlock: m.from_block, toBlock: m.to_block, from, to, ctrl, length, radius: FLOW_RADIUS_M * Math.sqrt(residents) });
+  });
+}
+const flowPoint = (f, e) => {
+  const a = (1 - e) * (1 - e);
+  const b = 2 * (1 - e) * e;
+  const c = e * e;
+  return [a * f.from[0] + b * f.ctrl[0] + c * f.to[0], a * f.from[1] + b * f.ctrl[1] + c * f.to[1]];
+};
+
 // ---- network: every vertex gets the distance at which the growth reaches it
 D.edges = [];
 D.tMax = 1;
@@ -449,6 +536,156 @@ if (edgesFile && edgesFile.features) {
 }
 
 D.ground = gLand ? groundImage(gLand) : null;
+D.bStay = [...D.bStatic, ...D.bReceiving]; // every building the plan keeps
+D.bTint = [];
+
+/**
+ * The flood as soft pictures, for palettes that show the depth in steps: the 50 m cells are blurred
+ * and cut off at a wandering threshold, so no single square shows. One picture per level of the
+ * spreading flood (deepest cells first); the layer fades from one level to the next.
+ */
+let waterSoft = null;
+function buildWaterSoft(steps) {
+  const key = steps.map((c) => c.join(',')).join('|');
+  if (waterSoft && waterSoft.key === key) return waterSoft;
+  const W = g50.width * WATER_PX;
+  const H = g50.height * WATER_PX;
+  const canvas = () => {
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    return c;
+  };
+  const N = WATER_PX * 5;
+  const noise = (x, y) => {
+    const gx = Math.floor(x / N);
+    const gy = Math.floor(y / N);
+    const fx = smooth(x / N - gx);
+    const fy = smooth(y / N - gy);
+    const v = (i, j) => hash(i * 733 + j * 1289, 43);
+    return lerp(lerp(v(gx, gy), v(gx + 1, gy), fx), lerp(v(gx, gy + 1), v(gx + 1, gy + 1), fx), fy);
+  };
+  const css = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+  const cum = [];
+  const mask = canvas();
+  const colour = canvas();
+  const mctx = mask.getContext('2d');
+  const cctx = colour.getContext('2d');
+  mctx.fillStyle = '#000';
+  mctx.fillRect(0, 0, W, H);
+  cctx.fillStyle = css(steps[0]);
+  cctx.fillRect(0, 0, W, H);
+  let next = 0; // cells are sorted by depth, deepest first
+  for (let k = 0; k < WATER_LEVELS; k++) {
+    const until = (k + 1) / WATER_LEVELS;
+    for (; next < D.water.length && D.water[next].rank <= until; next++) {
+      const c = D.water[next];
+      const x = (c.cell % g50.width) * WATER_PX;
+      const y = Math.floor(c.cell / g50.width) * WATER_PX;
+      mctx.fillStyle = '#fff';
+      mctx.fillRect(x, y, WATER_PX, WATER_PX);
+      cctx.fillStyle = css(steps[c.d < 1 ? 0 : c.d < 3 ? 1 : 2]);
+      cctx.fillRect(x, y, WATER_PX, WATER_PX);
+    }
+    const out = canvas();
+    const octx = out.getContext('2d');
+    octx.filter = `blur(${WATER_PX * 0.9}px)`;
+    octx.drawImage(colour, 0, 0);
+    const col = octx.getImageData(0, 0, W, H);
+    octx.clearRect(0, 0, W, H);
+    octx.drawImage(mask, 0, 0);
+    const msk = octx.getImageData(0, 0, W, H).data;
+    const px = col.data;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 4;
+        const cut = 0.34 + 0.26 * noise(x, y);
+        px[i + 3] = Math.round(255 * smooth(clamp01((msk[i] / 255 - cut) / 0.12)));
+      }
+    }
+    octx.filter = 'none';
+    octx.clearRect(0, 0, W, H);
+    octx.putImageData(col, 0, 0);
+    cum.push(out);
+  }
+  waterSoft = { key, cum, work: [canvas(), canvas()], flip: 0, shown: '', current: null, bounds: [g50.west, g50.north - g50.height * g50.dy, g50.west + g50.width * g50.dx, g50.north] };
+  return waterSoft;
+}
+/** The picture of the flood at a level from 0 to 1: the levels below in full, the next one fading in. */
+function waterPicture(level) {
+  const w = waterSoft;
+  const x = clamp01(level) * WATER_LEVELS;
+  const k = Math.min(WATER_LEVELS - 1, Math.floor(x));
+  const f = level >= 1 ? 1 : smooth(x - k);
+  const key = `${k}:${Math.round(f * 250)}`;
+  if (key === w.shown && w.current) return w.current;
+  w.shown = key;
+  w.flip = 1 - w.flip;
+  const c = w.work[w.flip]; // a different canvas than last time, so the layer takes the new picture
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.globalAlpha = 1;
+  if (k > 0) ctx.drawImage(w.cum[k - 1], 0, 0);
+  ctx.globalAlpha = f;
+  ctx.drawImage(w.cum[k], 0, 0);
+  ctx.globalAlpha = 1;
+  w.current = c;
+  return c;
+}
+
+/**
+ * The cleared land as one picture: the 100 m cells are blurred and cut off at a threshold that
+ * wanders a little, so the edge is round and irregular and no single square shows.
+ */
+const parkPictures = new Map();
+function parkPicture(color) {
+  const key = color.join(',');
+  if (parkPictures.has(key)) return parkPictures.get(key);
+  const W = g100.width * PARK_PX;
+  const H = g100.height * PARK_PX;
+  const mask = document.createElement('canvas');
+  mask.width = W;
+  mask.height = H;
+  const mctx = mask.getContext('2d');
+  mctx.fillStyle = '#000';
+  mctx.fillRect(0, 0, W, H);
+  mctx.fillStyle = '#fff';
+  for (const cell of freedCells) mctx.fillRect((cell % g100.width) * PARK_PX, Math.floor(cell / g100.width) * PARK_PX, PARK_PX, PARK_PX);
+  const soft = document.createElement('canvas');
+  soft.width = W;
+  soft.height = H;
+  const sctx = soft.getContext('2d');
+  sctx.filter = `blur(${PARK_PX * 0.7}px)`;
+  sctx.drawImage(mask, 0, 0);
+  const img = sctx.getImageData(0, 0, W, H);
+  const px = img.data;
+  // value noise with a period of about three cells moves the threshold
+  const N = PARK_PX * 3;
+  const noise = (x, y) => {
+    const gx = Math.floor(x / N);
+    const gy = Math.floor(y / N);
+    const fx = smooth(x / N - gx);
+    const fy = smooth(y / N - gy);
+    const v = (i, j) => hash(i * 733 + j * 1289, 41);
+    return lerp(lerp(v(gx, gy), v(gx + 1, gy), fx), lerp(v(gx, gy + 1), v(gx + 1, gy + 1), fx), fy);
+  };
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      const cut = 0.36 + 0.26 * noise(x, y);
+      const a = clamp01((px[i] / 255 - cut) / 0.07);
+      px[i] = color[0];
+      px[i + 1] = color[1];
+      px[i + 2] = color[2];
+      px[i + 3] = Math.round(235 * smooth(a));
+    }
+  }
+  sctx.filter = 'none';
+  sctx.putImageData(img, 0, 0);
+  const out = { image: soft, bounds: [g100.west, g100.north - g100.height * g100.dy, g100.west + g100.width * g100.dx, g100.north] };
+  parkPictures.set(key, out);
+  return out;
+}
 D.far = [{ polygon: [[-1.4, 38.6], [0.7, 38.6], [0.7, 40.3], [-1.4, 40.3], [-1.4, 38.6]] }];
 
 // ---------------------------------------------------------------- score
@@ -471,6 +708,10 @@ function setScore(id) {
   if (!scoreFile.scores[id]) id = Object.keys(scoreFile.scores)[0];
   scoreId = id;
   score = scoreFile.scores[id];
+  for (const k of Object.keys(LOOK)) delete LOOK[k];
+  Object.assign(LOOK, BASE_LOOK, PALETTES[score.palette] || {});
+  paletteKey = score.palette || '';
+  if (LOOK.waterSteps) buildWaterSoft(LOOK.waterSteps);
   const order = orderFn(score.wave);
   for (const list of [D.bLeaving, D.freed, D.moves]) for (const d of list) d.order = order(d.pos);
   const style = score.moves_style || {};
@@ -480,9 +721,120 @@ function setScore(id) {
     r.t0 = (score.wave && score.wave.type !== 'none' ? r.order : hash(r.i, 7)) * (1 - r.travel);
     r.times = r.u.map((u) => r.t0 + r.travel * u);
   }
+  D.featured = [];
+  D.restFlows = [];
+  D.marks = [];
+  if (score.flows) prepareFlows(score.flows);
   orderKey++;
   snapshotFor = -1;
   dirty = true;
+}
+
+/**
+ * Flows that play one after another. The track `moves` is their clock: the featured flows share its
+ * first part in turn, every other flow follows together in the last part.
+ * Inside its turn a flow shows: the line, then its marks leaving one by one, then their arrival.
+ */
+function prepareFlows(cfg) {
+  const [cx, cy] = cfg.centre;
+  const near = (q) => Math.hypot((q[0] - cx) * M_PER_LON, (q[1] - cy) * M_PER_LAT) <= cfg.radius_m;
+  const candidates = D.flows.filter((f) => near(f.from) && near(f.to) && f.length >= (cfg.min_m || 0) && f.length <= (cfg.max_m || Infinity)).sort((a, b) => b.residents - a.residents);
+  const usedFrom = new Set();
+  const usedTo = new Set();
+  const featured = [];
+  for (const f of candidates) {
+    if (featured.length >= cfg.count) break;
+    if (usedFrom.has(f.fromBlock) || usedTo.has(f.toBlock)) continue; // one flow per block at each end reads clearly
+    usedFrom.add(f.fromBlock);
+    usedTo.add(f.toBlock);
+    featured.push(f);
+  }
+  // play order: along one direction across the picture, so the eye travels once
+  const sweep = ((cfg.sweep_bearing ?? 0) * Math.PI) / 180;
+  const along = (f) => (f.from[0] - cx) * M_PER_LON * Math.sin(sweep) + (f.from[1] - cy) * M_PER_LAT * Math.cos(sweep);
+  featured.sort((a, b) => along(a) - along(b));
+  const share = cfg.featured_share ?? 0.86;
+  const per = cfg.residents_per_mark || 800;
+  const arcs = cfg.marks === 'blocks';
+  const set = new Set(featured);
+  const timing = (f, t0, t1, isFeatured) => {
+    const w = t1 - t0;
+    f.featured = isFeatured;
+    f.t0 = t0;
+    f.t1 = t1;
+    f.dep0 = t0 + 0.26 * w; // first mark leaves
+    f.depN = t0 + 0.6 * w; // last mark leaves
+    f.travel = 0.32 * w;
+    f.peak = arcs ? Math.max(110, 0.22 * f.length) : 0;
+    f.path = [];
+    f.lineTimes = [];
+    for (let k = 0; k <= FLOW_SEGMENTS; k++) {
+      const u = k / FLOW_SEGMENTS;
+      const q = flowPoint(f, u);
+      f.path.push([q[0], q[1], 10 + Math.sin(Math.PI * u) * f.peak]);
+      f.lineTimes.push(t0 + (0.06 + 0.3 * u) * w);
+    }
+  };
+  featured.forEach((f, k) => timing(f, (k * share) / featured.length, ((k + 1) * share) / featured.length, true));
+  const rest = D.flows.filter((f) => !set.has(f));
+  for (const f of rest) timing(f, share + 0.02, 1, false);
+  D.featured = featured;
+  D.restFlows = rest;
+  for (const f of featured) {
+    const count = Math.max(2, Math.min(12, Math.round(f.residents / per)));
+    f.marks = count;
+    for (let j = 0; j < count; j++) {
+      const dep = f.dep0 + ((f.depN - f.dep0) * j) / (count - 1);
+      D.marks.push({ f, j, dep, arr: dep + f.travel });
+    }
+  }
+  // buildings follow the flow of their block: they go when its marks leave, and change when they arrive
+  const leaveOf = new Map();
+  const arriveOf = new Map();
+  for (const f of [...rest, ...featured]) {
+    leaveOf.set(f.fromBlock, f);
+    arriveOf.set(f.toBlock, f);
+  }
+  const restStart = share + 0.02;
+  D.bLeaving.forEach((d, i) => {
+    const f = leaveOf.get(d.block);
+    d.order = f ? f.dep0 + (f.depN - f.dep0 + f.travel * 0.5) * hash(i, 21) : restStart + (1 - restStart) * (0.2 + 0.6 * hash(i, 21));
+  });
+  // Buildings around a landing point change with the arrivals: nearest first, each to its own degree,
+  // fewer towards the edge. So the tinted buildings form an irregular patch around the point where the
+  // marks land, and nothing is tinted where no flow is shown.
+  for (const d of D.bStay) d.orderStay = 2;
+  const tint = [];
+  for (const f of featured) {
+    const R = Math.max(TINT_MIN_M, Math.min(TINT_MAX_M, TINT_RADIUS_M * Math.sqrt(f.residents)));
+    const near2 = [];
+    D.bStay.forEach((d, i) => {
+      if (d.orderStay < 2) return; // already part of another landing
+      const dist = Math.hypot((d.pos[0] - f.to[0]) * M_PER_LON, (d.pos[1] - f.to[1]) * M_PER_LAT);
+      if (dist <= R) near2.push({ d, i, dist });
+    });
+    const inDistricts = near2.filter((x) => x.d.intake);
+    for (const x of inDistricts.length >= 12 ? inDistricts : near2) {
+      // near the landing point almost every building changes, towards the edge fewer and fewer
+      const chance = Math.pow(1 - Math.pow(x.dist / R, 2), 0.6);
+      if (hash(x.i, 31) > chance) continue;
+      const degree = hash(x.i, 32); // how strongly this building is tinted
+      const order = f.dep0 + f.travel + (f.depN - f.dep0) * (0.15 + 0.85 * (x.dist / R));
+      x.d.orderStay = order;
+      tint.push({ polygon: x.d.polygon, h: x.d.h * (1 + RECEIVE_GROW * (0.4 + 0.6 * degree)), color: mixRgb(LOOK.receiving, LOOK.receivingDeep || LOOK.receiving, degree).map(Math.round), order });
+    }
+    // arrowhead at the landing point, along the last stretch of the path
+    const a = flowPoint(f, 0.94);
+    const dx = (f.to[0] - a[0]) * M_PER_LON;
+    const dy = (f.to[1] - a[1]) * M_PER_LAT;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const at = (along, side) => [f.to[0] + (ux * along - uy * side) / M_PER_LON, f.to[1] + (uy * along + ux * side) / M_PER_LAT, 11];
+    f.head = [at(0, 0), at(-HEAD_M, HEAD_M * 0.45), at(-HEAD_M * 0.72, 0), at(-HEAD_M, -HEAD_M * 0.45), at(0, 0)];
+    f.headAt = f.t0 + 0.36 * (f.t1 - f.t0);
+  }
+  D.bTint = tint;
 }
 
 // ---------------------------------------------------------------- captions
@@ -589,6 +941,8 @@ const deckgl = new deck.Deck({
 
 function layersAt(S) {
   const L = deck;
+  const overlay = { depthCompare: 'always', depthWriteEnabled: false };
+  const softWater = !!(LOOK.waterSteps && waterSoft);
   const wave = score.wave && score.wave.type !== 'none';
   const soft = (score.wave && score.wave.soft) || 0.12;
   const open = [-1, 2];
@@ -600,47 +954,135 @@ function layersAt(S) {
   const style = score.moves_style || {};
   const trail = style.trail || 0.2;
   const tokens = style.kind === 'tokens';
+  const flowMode = !!score.flows;
+  const P = S.moves; // the clock of the flows
+  const FS = 0.02; // soft edge of buildings that go or change with their flow
+  const blocks = flowMode && score.flows.marks === 'blocks';
+  const markState = (m) => clamp01((P - m.dep) / (m.arr - m.dep));
   return [
-    new L.SolidPolygonLayer({ id: 'far', data: D.far, getPolygon: (d) => d.polygon, getFillColor: LOOK.far, material: false }),
-    D.ground && new L.BitmapLayer({ id: 'ground', image: D.ground.image, bounds: D.ground.bounds }),
-    new L.PathLayer({ id: 'roads', data: D.roads, getPath: (d) => d.path, getWidth: (d) => d.w, widthUnits: 'meters', widthMinPixels: 0.4, getColor: LOOK.road, capRounded: true, jointRounded: true }),
+    // Everything flat on the ground is drawn in this order without a depth test. With a depth test, layers at
+    // the same height fight for each pixel and the streets flicker while the camera moves.
+    new L.SolidPolygonLayer({ id: 'far', data: D.far, getPolygon: (d) => d.polygon, getFillColor: LOOK.far, material: false, parameters: overlay }),
+    D.ground && new L.BitmapLayer({ id: 'ground', image: D.ground.image, bounds: D.ground.bounds, parameters: overlay }),
+    // streets never thinner than one pixel: a thinner line appears and disappears from frame to frame
+    new L.PathLayer({ id: 'roads', data: D.roads, getPath: (d) => d.path, getWidth: (d) => d.w, widthUnits: 'meters', widthMinPixels: 1, getColor: (d) => d.color, capRounded: true, jointRounded: true, parameters: overlay }),
+    flowMode && S.green > 0 && new L.BitmapLayer({ id: 'freed-soft', ...parkPicture(LOOK.park || LOOK.parkRiver), opacity: 0.92 * S.green, parameters: overlay }),
     new L.SolidPolygonLayer({
-      id: 'freed', data: D.freed, getPolygon: (d) => d.polygon, getFillColor: (d) => d.color, material: false,
-      visible: S.green > 0,
+      id: 'freed', data: D.freed, getPolygon: (d) => d.polygon, getFillColor: (d) => LOOK.park || d.color, material: false, parameters: overlay,
+      visible: S.green > 0 && !flowMode,
       opacity: wave ? 0.92 : 0.92 * S.green,
-      getFilterValue: (d) => d.order, updateTriggers: { getFilterValue: orderKey },
+      getFilterValue: (d) => d.order, updateTriggers: { getFilterValue: orderKey, getFillColor: paletteKey },
       filterRange: wave ? [-1, front] : open, filterSoftRange: wave ? [-1, front - soft] : open,
       extensions: [filterExt]
     }),
+    softWater && S.water > 0 && new L.BitmapLayer({ id: 'water-soft', image: waterPicture(S.water), bounds: waterSoft.bounds, opacity: 0.9 * S.water_alpha, parameters: overlay }),
     new L.SolidPolygonLayer({
-      id: 'standing', data: D.standing, getPolygon: (d) => d.ring, getFillColor: LOOK.waterBody, material: false,
-      visible: S.water > 0, opacity: smooth(Math.min(1, S.water / 0.08)) * S.water_alpha
+      id: 'standing', data: D.standing, getPolygon: (d) => d.ring, getFillColor: LOOK.waterBody, material: false, parameters: overlay,
+      visible: S.water > 0 && !softWater, opacity: smooth(Math.min(1, S.water / 0.08)) * S.water_alpha
     }),
     new L.SolidPolygonLayer({
       id: 'water', data: D.water, getPolygon: (d) => d.ring, extruded: true, material: false,
       getElevation: (d) => d.d, elevationScale: DEPTH_SCALE * (WATER_FLOOR + (1 - WATER_FLOOR) * S.water),
-      getFillColor: (d) => d.color,
-      visible: S.water > 0, opacity: 0.86 * S.water_alpha,
+      getFillColor: (d) => (LOOK.waterSteps ? LOOK.waterSteps[d.d < 1 ? 0 : d.d < 3 ? 1 : 2] : d.color), updateTriggers: { getFillColor: paletteKey },
+      visible: S.water > 0 && !softWater, opacity: 0.86 * S.water_alpha,
       getFilterValue: (d) => d.rank, filterRange: [-1, waterFront], filterSoftRange: [-1, waterFront - WATER_SOFT],
       extensions: [filterExt],
       getPolygonOffset: ({ layerIndex }) => [0, -layerIndex * 100 - WATER_LIFT_M * 200]
     }),
-    new L.SolidPolygonLayer({ id: 'b-static', data: D.bStatic, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h, getFillColor: LOOK.building, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine }),
-    new L.SolidPolygonLayer({
+    !flowMode && new L.SolidPolygonLayer({ id: 'b-static', data: D.bStatic, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h, getFillColor: LOOK.building, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine }),
+    !flowMode && new L.SolidPolygonLayer({
       id: 'b-receiving', data: D.bReceiving, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
       elevationScale: 1 + RECEIVE_GROW * S.receive,
       getFillColor: mixRgb(LOOK.building, LOOK.receiving, S.receive).map(Math.round), material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine
     }),
+    // with flows: every building the plan keeps, and tinted copies around the landing points. A building
+    // changes when the marks of its flow arrive: the plain one goes, the tinted and taller one comes.
+    flowMode && new L.SolidPolygonLayer({
+      id: 'b-stay', data: D.bStay, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
+      getFillColor: LOOK.building, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
+      getFilterValue: (d) => d.orderStay, updateTriggers: { getFilterValue: orderKey },
+      filterRange: [P, 3], filterSoftRange: [P + FS, 3], extensions: [filterExt]
+    }),
+    flowMode && P > 0 && new L.SolidPolygonLayer({
+      id: 'b-tint', data: D.bTint, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
+      getFillColor: (d) => d.color, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
+      getFilterValue: (d) => d.order,
+      filterRange: [-1, P], filterSoftRange: [-1, P - FS], extensions: [filterExt]
+    }),
     new L.SolidPolygonLayer({
       id: 'b-leaving', data: D.bLeaving, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
-      getFillColor: LOOK.building, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
-      visible: S.vacate < 1,
+      getFillColor: mixRgb(LOOK.building, LOOK.affected, S.affected).map(Math.round), material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
+      visible: flowMode ? P < 1 : S.vacate < 1,
       // without a wave all leaving buildings sink together and fade at the end of the way down
-      elevationScale: wave ? 1 : Math.max(0.02, 1 - S.vacate),
-      opacity: wave ? 1 : 1 - S.vacate * S.vacate * S.vacate,
+      elevationScale: wave || flowMode ? 1 : Math.max(0.02, 1 - S.vacate),
+      opacity: wave || flowMode ? 1 : 1 - S.vacate * S.vacate * S.vacate,
       getFilterValue: (d) => d.order, updateTriggers: { getFilterValue: orderKey },
-      filterRange: wave ? [gone, 2] : open, filterSoftRange: wave ? [gone + soft, 2] : open,
+      filterRange: flowMode ? [P, 2] : wave ? [gone, 2] : open, filterSoftRange: flowMode ? [P + FS, 2] : wave ? [gone + soft, 2] : open,
       extensions: [filterExt]
+    }),
+    // ---- flows: every other flow as a hairline, the featured ones with circles, a line and marks
+    // where residents leave: the outline stays, so the origin can still be read when everyone has left
+    flowMode && S.affected > 0 && new L.ScatterplotLayer({
+      id: 'flow-from-outline', data: D.featured, getPosition: (d) => [d.from[0], d.from[1], 6],
+      getRadius: (d) => d.radius * CURVES.out(S.affected), radiusUnits: 'meters', filled: false, stroked: true,
+      getLineColor: [...LOOK.from, 150], getLineWidth: 1.5, lineWidthUnits: 'pixels',
+      parameters: overlay, updateTriggers: { getRadius: [S.affected, orderKey], getPosition: orderKey }
+    }),
+    flowMode && (S.affected > 0 || P > 0) && new L.ScatterplotLayer({
+      id: 'flow-from', data: D.featured, getPosition: (d) => [d.from[0], d.from[1], 6],
+      // the circle shows the residents who still live here: it appears with the marked buildings and shrinks as the marks leave
+      getRadius: (d) => d.radius * CURVES.out(S.affected) * Math.sqrt(1 - clamp01((P - d.dep0) / (d.depN - d.dep0))),
+      radiusUnits: 'meters', getFillColor: [...LOOK.from, 110], stroked: true, getLineColor: [...LOOK.from, 255], getLineWidth: 2.5, lineWidthUnits: 'pixels',
+      parameters: overlay, updateTriggers: { getRadius: [P, S.affected, orderKey], getPosition: orderKey }
+    }),
+    flowMode && P > 0 && new L.ScatterplotLayer({
+      id: 'flow-to', data: D.featured, getPosition: (d) => [d.to[0], d.to[1], 6],
+      // the circle shows the residents who have arrived
+      getRadius: (d) => d.radius * Math.sqrt(clamp01((P - (d.dep0 + d.travel)) / (d.depN - d.dep0))),
+      radiusUnits: 'meters', getFillColor: [...LOOK.to, 110], stroked: true, getLineColor: [...LOOK.to, 255], getLineWidth: 2.5, lineWidthUnits: 'pixels',
+      parameters: overlay, updateTriggers: { getRadius: [P, orderKey], getPosition: orderKey }
+    }),
+    flowMode && P > 0 && new L.TripsLayer({
+      id: 'flow-lines', data: D.featured, getPath: (d) => d.path, getTimestamps: (d) => d.lineTimes,
+      currentTime: P, trailLength: 10, fadeTrail: false, getColor: LOOK.moves, getWidth: 12, widthUnits: 'meters', widthMinPixels: 2,
+      capRounded: true, jointRounded: true, opacity: 0.85, parameters: blocks ? {} : overlay, updateTriggers: { getPath: orderKey, getTimestamps: orderKey }
+    }),
+    flowMode && P > 0 && new L.SolidPolygonLayer({
+      id: 'flow-heads', data: D.featured, getPolygon: (d) => d.head, material: false, parameters: overlay,
+      getFillColor: (d) => [...LOOK.moves, P >= d.headAt ? 230 : 0], updateTriggers: { getFillColor: [P, orderKey], getPolygon: orderKey }
+    }),
+    // marks as dots: they slide along the line and change from the colour of the zone to the colour of the safe district
+    flowMode && !blocks && P > 0 && P < 1 && new L.ScatterplotLayer({
+      id: 'flow-dots', data: D.marks,
+      getPosition: (m) => {
+        const q = flowPoint(m.f, smooth(markState(m)));
+        return [q[0], q[1], 12];
+      },
+      getFillColor: (m) => {
+        const u = markState(m);
+        return [...mixRgb(LOOK.from, LOOK.to, smooth(u)).map(Math.round), u > 0 && u < 1 ? 255 : 0];
+      },
+      getLineColor: (m) => {
+        const u = markState(m);
+        return [255, 255, 255, u > 0 && u < 1 ? 255 : 0];
+      },
+      getRadius: 44, radiusUnits: 'meters', radiusMinPixels: 6, stroked: true, getLineWidth: 1.8, lineWidthUnits: 'pixels',
+      parameters: overlay, updateTriggers: { getPosition: [P, orderKey], getFillColor: [P, orderKey], getLineColor: [P, orderKey] }
+    }),
+    // marks as blocks: each lifts off, flies over the city and lands on the stack of its district
+    blocks && P > 0 && new L.ColumnLayer({
+      id: 'flow-blocks', data: D.marks, diskResolution: 4, angle: 45, radius: BLOCK_RADIUS_M, extruded: true,
+      getPosition: (m) => {
+        const u = markState(m);
+        if (u <= 0) return [m.f.from[0], m.f.from[1], -900];
+        const e = smooth(u);
+        const q = flowPoint(m.f, e);
+        return [q[0], q[1], 4 + Math.sin(Math.PI * e) * m.f.peak + e * m.j * (BLOCK_HEIGHT_M + 4)];
+      },
+      getElevation: BLOCK_HEIGHT_M,
+      getFillColor: (m) => mixRgb(LOOK.from, LOOK.to, smooth(markState(m))).map(Math.round),
+      material: { ambient: 0.7, diffuse: 0.5, shininess: 8, specularColor: [30, 30, 30] },
+      updateTriggers: { getPosition: [P, orderKey], getFillColor: [P, orderKey] }
     }),
     D.edges.length && S.network > 0 && new L.TripsLayer({
       id: 'network', data: D.edges, getPath: (d) => d.path, getTimestamps: (d) => d.times,
@@ -656,7 +1098,7 @@ function layersAt(S) {
       id: 'moves-lines', data: D.movesMajor, getPath: (d) => d.path, getWidth: (d) => d.width * 1.1, widthUnits: 'meters', widthMinPixels: 0.8,
       getColor: LOOK.moves, opacity: 0.62 * S.moves_lines, capRounded: true, jointRounded: true, updateTriggers: { getPath: orderKey }
     }),
-    !tokens && S.moves > 0 && S.moves < 1 && new L.TripsLayer({
+    !flowMode && !tokens && S.moves > 0 && S.moves < 1 && new L.TripsLayer({
       id: 'moves', data: D.moves, getPath: (d) => d.path, getTimestamps: (d) => d.times,
       currentTime: S.moves * (1 + trail), trailLength: trail, fadeTrail: true,
       getColor: LOOK.moves, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 1.6,
@@ -664,7 +1106,7 @@ function layersAt(S) {
       updateTriggers: { getPath: orderKey, getTimestamps: orderKey }
     }),
     // tokens: one dot per move slides over the ground from its block to its district
-    tokens && S.moves > 0 && S.moves < 1 && new L.ScatterplotLayer({
+    !flowMode && tokens && S.moves > 0 && S.moves < 1 && new L.ScatterplotLayer({
       id: 'moves-tokens', data: D.moves,
       getPosition: (d) => {
         const e = smooth(clamp01((S.moves - d.t0) / d.travel));
@@ -687,7 +1129,7 @@ function layersAt(S) {
 
 function stateAt(time) {
   const S = {};
-  for (const name of ['water', 'vacate', 'green', 'moves', 'moves_lines', 'receive', 'network']) S[name] = clamp01(trackAt(score.tracks[name], time, 0));
+  for (const name of ['water', 'vacate', 'green', 'moves', 'moves_lines', 'receive', 'network', 'affected']) S[name] = clamp01(trackAt(score.tracks[name], time, 0));
   S.water_alpha = clamp01(trackAt(score.tracks.water_alpha, time, 1));
   return S;
 }
@@ -789,6 +1231,7 @@ function free() {
 }
 
 window.study = {
+  data: D,
   play,
   seek,
   step,

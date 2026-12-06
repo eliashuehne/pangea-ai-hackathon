@@ -31,7 +31,19 @@ Then open http://localhost:8000/twin/ . Any static host works too (for example G
 | `?` | List of keys |
 | `Esc` | Close the card |
 
-URL parameters: `?network=<folder>`, `?growth=<folder>`, `?systems=<folder>`, `?finds=<file>` and `?numbers=<file>` read the network files, the grown network, the systems files, the finds or the number registry from another place (for test data), `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution, `?look=day` opens the light day look (paper ground, daylight, colours checked for colour vision deficiency; the first look stays the default).
+URL parameters: `?network=<folder>`, `?growth=<folder>`, `?systems=<folder>`, `?finds=<file>` and `?numbers=<file>` read the network files, the grown network, the systems files, the finds or the number registry from another place (for test data), `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution, `?look=day` opens the light day look (paper ground, daylight, colours checked for colour vision deficiency; the first look stays the default). `?e1=1` draws the layers in the look E1 on the night look as well, with its hues for a dark ground.
+
+## The surface "one bar"
+
+`?skin=o2` replaces the panel by the surface that Johannes chose on 5 December (design O2): one bar at the bottom with the worst cases, today and plan, the ground, the time of day and the flight, and one statement at the top that changes with the selection. Use it with a world look, for example `?skin=o2&world=w3`. Without the parameter the panel stays as it is.
+
+- A click on a number opens its receipt. A missing registry id shows "receipt missing".
+- The ground switch of the bar changes between the drawn world and the aerial photo (key `S`). A switch for the time of day appears as soon as a part of the twin offers times of day (`ctx.shared.time`).
+- The button with three dots opens the other layers. "About the data" (key `I`) holds the legends of the modules and the list of keys.
+- While the flight runs, the bar shows pause, the scenes and the time. `?cap=film` shows the caption without a box.
+- `?ui=0`, the key `H` and the selectors below work as before. `#all` sits in the menu behind `#o2-more`; the key `0` does the same.
+
+The surface is separate from the twin: `src/core/surface/` holds it and its interface (`src/core/surface/README.md`), `src/core/surface-twin.js` connects it to this twin. `src/core/ui.js` is unchanged.
 
 ## Recording with demoreel
 
@@ -183,7 +195,7 @@ In the browser console the same object is `twin`, for example `twin.set({on: {ri
 
 ## World looks (design study)
 
-`?world=w1` (map by day), `?world=w2` (aerial photo) or `?world=w3` (model city) replaces the night look with a daylight world: palette, land-cover colours, sunlight with shadows between buildings, sky and haze. Without the parameter nothing changes. `S` or `?sat=1` switches every world to the aerial photo; `?tiles=0` uses only the photos saved in `twin/assets/ortho/` (no network).
+`?world=w1` (map by day), `?world=w2` (aerial photo) or `?world=w3` (model city) replaces the night look with a daylight world: palette, land-cover colours, sunlight with shadows between buildings, sky and haze. Without the parameter nothing changes. `S` or `?sat=1` switches every world to the aerial photo; `?tiles=0` uses only the photos saved in `twin/assets/ortho/` (no network). The worlds run without the shadow pass of deck.gl, because line layers are not drawn under it; `?shadow=1` switches it on for comparisons.
 
 - `src/core/world.js` holds the three worlds as data. `src/core/style.js` applies the palette before the layer modules load.
 - `src/layers/ground.js` draws the ground: the 20 m land cover painted in the colours of the world, or the aerial photo.

@@ -117,6 +117,57 @@ if (THEME === 'light' || THEME === 'photo') {
 // A world look (?world=w1 | w2 | w3) replaces the base colours before any layer module reads them.
 if (WORLD) Object.assign(PALETTE, WORLD.palette);
 
+// E1 "Area and edge" is the layer language chosen on 5 December 2026 (design study twin/study/layers,
+// forms in layers/e1/). It is on in the day look and in every world look, and it owns the hues of the
+// worst cases, the plan, the network and the city systems, whatever ground lies below. The systems add
+// no hue of their own: power is a neutral slate, what the plan plants or builds is the plan green,
+// transit is the network.
+// ?e1=1 switches E1 on in the night look as well, to check it on a dark ground.
+const E1_PARAMS = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams('');
+export const E1 = LOOK === 'day' || !!WORLD || E1_PARAMS.get('e1') === '1';
+// The ground is dark in the night look, and in a world look at night (?time=night, built by the
+// integration study). E1 then takes its hues for a dark ground.
+export const E1_DARK = E1 && (E1_PARAMS.get('time') === 'night' || (!WORLD && LOOK !== 'day'));
+if (E1 && typeof document !== 'undefined') document.documentElement.dataset.e1 = '1'; // style.css: the title keeps the text colour
+if (E1) {
+  Object.assign(
+    PALETTE,
+    E1_DARK
+      ? {
+          // Checked with a palette validator on a dark surface, all pairs: separation 8.4 or more under
+          // colour vision deficiency, 15.8 or more for normal vision. Coast, heat and network are lighter
+          // than the validator's band for series colours; their forms (hatch, outline, line) carry them.
+          river: '#4a90e8',
+          riverDeep: '#2a5fb8',
+          coast: '#a8dcf8',
+          fire: '#e2562a',
+          heat: '#f4c044',
+          plan: '#19b383',
+          freed: '#1f6b55',
+          network: '#d9a0ee',
+          energy: '#aab6c8',
+          transit: '#d9a0ee',
+          shade: '#19b383',
+          shelters: '#19b383'
+        }
+      : {
+          // Checked the same way on a light surface: 8.1 or more, and 16 or more for normal vision.
+          river: '#1f66c9',
+          riverDeep: '#143f8c',
+          coast: '#56b4e9',
+          fire: '#d24a1e',
+          heat: '#eaa41a',
+          plan: '#009e73',
+          freed: '#7cc8a4',
+          network: '#7d3c98',
+          energy: '#3e4e68',
+          transit: '#7d3c98',
+          shade: '#009e73',
+          shelters: '#009e73'
+        }
+  );
+}
+
 /** '#rrggbb' -> [r, g, b, a] for deck.gl. */
 export function rgb(hex, alpha = 255) {
   const h = hex.replace('#', '');

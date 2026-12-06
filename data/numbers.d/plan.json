@@ -753,6 +753,62 @@
    }
   },
   {
+   "id": "valencia.plan.moves_10km_or_more.residents",
+   "value": 8140,
+   "unit": "residents",
+   "text": "Residents in the flows of plan/moves.json whose source and target blocks lie 10 km or more apart.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/check.py",
+    "command": "uv run python -m twin_api.plan.check --write-limits (from backend/)",
+    "inputs": [
+     "plan/moves.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da"
+    ],
+    "output": "plan/limits.json",
+    "round": 0,
+    "path": "long_moves.residents_moving_10km_or_more",
+    "step": "Sum of the residents of the block-to-block flows with a centre distance of 10 km or more."
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves_nearest_10km_or_more.residents",
+   "value": 8065,
+   "unit": "residents",
+   "text": "Residents of source cells whose nearest receiving cell lies 10 km or more away.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/check.py",
+    "command": "uv run python -m twin_api.plan.check --write-limits (from backend/)",
+    "inputs": [
+     "plan/moves.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da"
+    ],
+    "output": "plan/limits.json",
+    "round": 0,
+    "path": "long_moves.residents_with_nearest_receiving_cell_10km_or_more",
+    "step": "Sum of the residents of the source cells whose nearest eligible cell is 10 km or more away."
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
    "id": "valencia.plan.el_perellonet.nearest_green_building_m",
    "value": 6890,
    "unit": "m",

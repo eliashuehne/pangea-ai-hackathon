@@ -1,0 +1,22 @@
+{
+  "name": "twin-design-study-motion",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Design study, not for merge: a camera for React Three Fiber that plays the motion scores of twin/motion/playback.json.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}

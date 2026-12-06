@@ -30,7 +30,11 @@ const SCENES = {
   all: { tour: 'all', mode: 'today', on: ['river', 'coast', 'fire', 'heat'] },
   plan: { tour: 'plan', mode: 'plan', on: [] },
   crossings: { tour: 'crossings', mode: 'plan', on: ['river'], network: true },
-  finale: { tour: 'all', mode: 'plan', on: ['river', 'coast', 'fire', 'heat'] }
+  finale: { tour: 'all', mode: 'plan', on: ['river', 'coast', 'fire', 'heat'] },
+  // city systems, one system per scene (drawn by E1 only)
+  power: { tour: 'power', mode: 'plan', on: [], systems: 'power' },
+  shade: { tour: 'shade', mode: 'plan', on: [], systems: 'shade' },
+  shelters: { tour: 'shelters', mode: 'plan', on: [], systems: 'shelters' }
 };
 const SHOTS = [
   ['riverbed', 'light'], ['river', 'light'], ['coast', 'light'], ['fire', 'light'], ['all', 'light'], ['plan', 'light'], ['crossings', 'light'],
@@ -93,7 +97,7 @@ function sceneState(id, base) {
   // zoom step for painted patterns: hatches and stipples keep about the same size on screen
   const mpp = metresPerPixel(view.zoom);
   // change: the scene shows the step from today to the plan (moves, buildings that take residents in)
-  return { id, base, view, mode: def.mode, on, network: !!def.network, change: id === 'plan', mpp };
+  return { id, base, view, mode: def.mode, on, network: !!def.network, systems: def.systems || null, change: id === 'plan', mpp };
 }
 
 // ------------------------------------------------------------------ legend, drawn onto the picture
@@ -157,6 +161,34 @@ function swatch(c, s, x, y, w, h) {
     c.restore();
     c.save();
     box(null, s.edge);
+  } else if (s.kind === 'rows') {
+    box(s.bg || 'rgba(255,255,255,0.6)', null);
+    c.beginPath();
+    c.roundRect(x, y, w, h, r);
+    c.clip();
+    c.strokeStyle = s.color;
+    c.lineWidth = 2.4;
+    for (let k = 4; k < h; k += 7) {
+      c.beginPath();
+      c.moveTo(x, y + k);
+      c.lineTo(x + w, y + k);
+      c.stroke();
+    }
+    c.restore();
+    c.save();
+    box(null, s.edge);
+  } else if (s.kind === 'square') {
+    const n = s.items.length;
+    s.items.forEach((it, i) => {
+      const cx = x + 14 + i * ((w - 28) / Math.max(1, n - 1));
+      c.beginPath();
+      c.roundRect(cx - 10, y + h / 2 - 10, 20, 20, 3);
+      c.fillStyle = it.fill;
+      c.fill();
+      c.lineWidth = 3;
+      c.strokeStyle = it.stroke;
+      c.stroke();
+    });
   } else if (s.kind === 'grad') {
     const grad = c.createLinearGradient(x, 0, x + w, 0);
     s.colors.forEach((col, i) => grad.addColorStop(i / (s.colors.length - 1), col));

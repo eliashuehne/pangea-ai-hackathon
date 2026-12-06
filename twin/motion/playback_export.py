@@ -31,7 +31,7 @@ SAMPLE_S = 0.25
 M_PER_LAT = 110574.0
 M_PER_LON = 111320.0 * math.cos(math.radians(ORIGIN[1]))
 CHANNELS = ("longitude", "latitude", "zoom", "pitch", "bearing")
-TRACKS = {"water": 0, "water_alpha": 1, "vacate": 0, "green": 0, "moves": 0, "moves_lines": 0, "receive": 0, "network": 0}
+TRACKS = {"water": 0, "water_alpha": 1, "affected": 0, "vacate": 0, "green": 0, "moves": 0, "moves_lines": 0, "receive": 0, "network": 0}
 
 
 def clamp01(v):
@@ -106,10 +106,14 @@ def shot_at(cam, t, curves):
     return {ch: s["start"][ch] + (end[ch] - s["start"][ch]) * e for ch in CHANNELS}, i
 
 
-def free_camera(view):
-    """Map view -> camera position and look-at target, geographic and in metres from ORIGIN."""
+def free_camera(view, lens_mm=None):
+    """Map view -> camera position and look-at target, geographic and in metres from ORIGIN.
+
+    With lens_mm the camera stands further back (or closer) so that the target keeps its size in the
+    picture, as a lens of that focal length on full frame would need. A map view cannot show this.
+    """
     metres_per_px = 78271.51696 * math.cos(math.radians(view["latitude"])) / 2 ** view["zoom"]
-    distance = ALTITUDE * PICTURE_HEIGHT_PX * metres_per_px
+    distance = ALTITUDE * PICTURE_HEIGHT_PX * metres_per_px * ((lens_mm / FOCAL_MM) if lens_mm else 1)
     tx = (view["longitude"] - ORIGIN[0]) * M_PER_LON
     ty = (view["latitude"] - ORIGIN[1]) * M_PER_LAT
     b = math.radians(view["bearing"])
@@ -147,7 +151,7 @@ def main():
         data = json.load(f)
     curves = {name: bezier(*c) for name, c in data.get("curves", {}).items()}
     out = {
-        "note": "Playback data of the motion scores, written by playback_export.py from scores.json. position and target are [longitude, latitude, height in metres]; position_m and target_m are x east, y north, z up in metres from origin. layers holds the value of every track from 0 to 1 (meaning: twin/motion/README.md). caption names the scene of twin/tour/tour.json whose text is shown and the share of its first number.",
+        "note": "Playback data of the motion scores, written by playback_export.py from scores.json. position and target are [longitude, latitude, height in metres]; position_m and target_m are x east, y north, z up in metres from origin. runs are the stretches of the camera without a cut, each with its own samples including both ends; a run may name a lens (lens_mm, fov_vertical_deg), then its positions are those of that lens. samples hold, on a fixed grid, the camera of a map view and the value of every layer track from 0 to 1 (meaning: twin/motion/README.md). caption names the scene of twin/tour/tour.json whose text is shown and the share of its first number.",
         "origin": {"longitude": ORIGIN[0], "latitude": ORIGIN[1]},
         "fov_vertical_deg": round(FOV_DEG, 2),
         "focal_length_mm_full_frame": round(FOCAL_MM, 1),
@@ -158,7 +162,7 @@ def main():
     }
     for sid, score in data["scores"].items():
         cam = score["camera"]
-        entry = {"title": score["title"], "duration_s": score["duration_s"], "mode": cam["mode"], "wave": score.get("wave"), "moves_style": score.get("moves_style")}
+        entry = {"title": score["title"], "duration_s": score["duration_s"], "mode": cam["mode"], "wave": score.get("wave"), "moves_style": score.get("moves_style"), "flows": score.get("flows")}
         if cam["mode"] == "shots":
             entry["sections"] = []
             for s in cam["shots"]:
@@ -177,6 +181,36 @@ def main():
                 {"from_s": a["t"], "to_s": b["t"], "duration_s": round(b["t"] - a["t"], 3), "curve": "spline", "start": free_camera(a), "end": free_camera(b)}
                 for a, b in zip(keys, keys[1:])
             ]
+        # runs: the stretches in which the camera moves without a cut. Each run carries its own samples,
+        # including both ends exactly, so a player never interpolates across a cut.
+        runs = []
+        if cam["mode"] == "shots":
+            for i, s in enumerate(cam["shots"]):
+                lens = s.get("lens_mm")
+                times = [s["from"]] + [n * SAMPLE_S for n in range(int(s["from"] / SAMPLE_S) + 1, int(math.ceil(s["to"] / SAMPLE_S))) if s["from"] < n * SAMPLE_S < s["to"]] + [s["to"]]
+                end = {**s["start"], **s.get("end", {})}
+                rows = []
+                for t in times:
+                    e = curves.get(s.get("ease", "linear"), clamp01)(clamp01((t - s["from"]) / (s["to"] - s["from"])))
+                    view = {ch: s["start"][ch] + (end[ch] - s["start"][ch]) * e for ch in CHANNELS}
+                    c = free_camera(view, lens)
+                    rows.append({"t": round(t, 4), "position": c["position"], "target": c["target"]})
+                run = {"from_s": s["from"], "to_s": s["to"], "in": s.get("in", "cut"), "in_s": s.get("in_s", 0), "samples": rows}
+                if lens:
+                    run["lens_mm"] = lens
+                    run["fov_vertical_deg"] = round(math.degrees(2 * math.atan(12 / lens)), 2)
+                if s.get("focus"):
+                    run["focus"] = s["focus"]
+                runs.append(run)
+        else:
+            n_steps = int(round(score["duration_s"] / SAMPLE_S))
+            rows = []
+            for n in range(n_steps + 1):
+                t = min(n * SAMPLE_S, score["duration_s"])
+                c = free_camera(spline_at(cam, t))
+                rows.append({"t": round(t, 4), "position": c["position"], "target": c["target"]})
+            runs.append({"from_s": 0, "to_s": score["duration_s"], "in": "cut", "in_s": 0, "samples": rows})
+        entry["runs"] = runs
         samples = []
         steps = int(round(score["duration_s"] / SAMPLE_S))
         for n in range(steps + 1):

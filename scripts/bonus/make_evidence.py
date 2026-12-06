@@ -162,8 +162,8 @@ def main() -> None:
         cards.append(card)
         print(f"wrote {out.relative_to(config.ROOT)}")
 
-    # Contact sheet of the jury finds, two cards per row, scaled down.
-    cards = [c for c, f in zip(cards, finds) if f["properties"].get("jury", True)]
+    # Contact sheet of all counted finds, two cards per row, scaled down.
+    cards = [c for c, f in zip(cards, finds) if f["properties"].get("counted", True)]
     if cards:
         w = 1000
         thumbs = [c.resize((w, int(c.height * w / c.width)), Image.LANCZOS) for c in cards]
