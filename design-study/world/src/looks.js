@@ -50,7 +50,12 @@ export const LOOKS = {
       colors: ['#5faf4c', '#6dbb58', '#55a34a', '#7cc566'],
       radius: 0.42,
       center: 0.6,
-      every: 1
+      every: 1,
+      // Performance: trees are drawn per ground cell (only cells in view), and cells far from the camera draw a share.
+      chunk_m: 1200,
+      thinNear_m: 3000,
+      thinFar_m: 12000,
+      farShare: 0.4
     },
     light: {
       sun: { color: '#ffe4bd', intensity: 2.9, azimuthDeg: 225, elevationDeg: 35 },
