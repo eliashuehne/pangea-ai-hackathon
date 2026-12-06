@@ -4,7 +4,8 @@ FROM python:3.12-slim
 COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app/backend
 COPY backend/pyproject.toml backend/uv.lock ./
-RUN uv sync --locked --no-dev --no-install-project
+# The lidar group (numpy, laspy, py3dtiles) is used by the worker's import job.
+RUN uv sync --locked --no-dev --group lidar --no-install-project
 
 ENV PATH="/app/backend/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
