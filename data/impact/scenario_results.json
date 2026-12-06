@@ -582,8 +582,8 @@
             "e54371a0c1e50938",
             "f918acca8b8e9845"
           ],
-          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed, 1 to 255 maps score_min (-0.2887, the 5th percentile, lower scores map to 1) to score_max (0.7740). Same frame and encoding as city-grids.",
-          "data_sha256": "96c25d1cd8caa60ac174bb952c3dd2c2db8be22a9c498c9420dbc2b0ce51dfd3"
+          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2887, the 5th percentile, lower scores map to 1) to score_max (0.7740). Same frame and encoding as city-grids.",
+          "data_sha256": "0b5a42b0823319885d5b65d8fe7d639720dc0f8e1a76d30fa445fcd2a7729f12"
         },
         "candidates": [
           {
@@ -2097,8 +2097,8 @@
             "e54371a0c1e50938",
             "f918acca8b8e9845"
           ],
-          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed, 1 to 255 maps score_min (-0.2818, the 5th percentile, lower scores map to 1) to score_max (0.5615). Same frame and encoding as city-grids.",
-          "data_sha256": "a349822391c292f61601cd3393a093ec94a38f7e134b40720d5d82ca2d078c8c"
+          "note": "Score of placing the object (7 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-0.2818, the 5th percentile, lower scores map to 1) to score_max (0.5615). Same frame and encoding as city-grids.",
+          "data_sha256": "a19b52220392583cedfd60e00ede197d8f9891c5669d6dc227a3233714f2b9c7"
         },
         "candidates": [
           {
@@ -2277,7 +2277,7 @@
           },
           {
             "rank": 2,
-            "score": 0.5545,
+            "score": 0.4894,
             "locks_ok": true,
             "geometry": {
               "type": "MultiPolygon",
@@ -2285,7 +2285,15 @@
                 [
                   [
                     [
-                      -0.396157,
+                      -0.395259,
+                      39.453109
+                    ],
+                    [
+                      -0.393462,
+                      39.453109
+                    ],
+                    [
+                      -0.393462,
                       39.454007
                     ],
                     [
@@ -2294,39 +2302,7 @@
                     ],
                     [
                       -0.395259,
-                      39.454906
-                    ],
-                    [
-                      -0.396157,
-                      39.454906
-                    ],
-                    [
-                      -0.396157,
-                      39.454007
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.39436,
-                      39.454007
-                    ],
-                    [
-                      -0.393462,
-                      39.454007
-                    ],
-                    [
-                      -0.393462,
-                      39.454906
-                    ],
-                    [
-                      -0.39436,
-                      39.454906
-                    ],
-                    [
-                      -0.39436,
-                      39.454007
+                      39.453109
                     ]
                   ]
                 ],
@@ -2334,23 +2310,23 @@
                   [
                     [
                       -0.395259,
-                      39.453109
+                      39.451312
                     ],
                     [
                       -0.393462,
-                      39.453109
+                      39.451312
                     ],
                     [
                       -0.393462,
-                      39.454007
+                      39.452211
                     ],
                     [
                       -0.395259,
-                      39.454007
+                      39.452211
                     ],
                     [
                       -0.395259,
-                      39.453109
+                      39.451312
                     ]
                   ]
                 ],
@@ -2381,31 +2357,7 @@
                 [
                   [
                     [
-                      -0.395259,
-                      39.452211
-                    ],
-                    [
                       -0.39436,
-                      39.452211
-                    ],
-                    [
-                      -0.39436,
-                      39.453109
-                    ],
-                    [
-                      -0.395259,
-                      39.453109
-                    ],
-                    [
-                      -0.395259,
-                      39.452211
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    [
-                      -0.393462,
                       39.452211
                     ],
                     [
@@ -2417,11 +2369,11 @@
                       39.453109
                     ],
                     [
-                      -0.393462,
+                      -0.39436,
                       39.453109
                     ],
                     [
-                      -0.393462,
+                      -0.39436,
                       39.452211
                     ]
                   ]
@@ -2433,43 +2385,43 @@
             "kpi_deltas": [
               {
                 "key": "relocation.mean_m",
-                "delta": 212
+                "delta": 242
               },
               {
                 "key": "heat.residents_near_park_cooling",
-                "delta": 11337
+                "delta": 10600
               },
               {
                 "key": "build.embodied_co2_t",
-                "delta": 40915
+                "delta": 45256
               },
               {
                 "key": "green_access.share",
-                "delta": 0.0064
-              },
-              {
-                "key": "energy.solar_yield_gwh",
-                "delta": -1.9
+                "delta": 0.0058
               },
               {
                 "key": "build.new_floor_m2",
-                "delta": 122134
+                "delta": 135092
               },
               {
                 "key": "relocation.residents",
-                "delta": 1167
+                "delta": 1291
               },
               {
-                "key": "energy.cooling_peak_mw",
-                "delta": -0.7
+                "key": "energy.solar_yield_gwh",
+                "delta": -1.8
               },
               {
                 "key": "heat.residents_in_heat_cells",
-                "delta": -337
+                "delta": -415
               },
               {
-                "key": "green.biomass_t",
-                "delta": 9
+                "key": "services.health_share",
+                "delta": -0.0004
+              },
+              {
+                "key": "energy.cooling_peak_mw",
+                "delta": -0.5
               }
             ]
           },
@@ -3551,8 +3503,8 @@
             "e54371a0c1e50938",
             "f918acca8b8e9845"
           ],
-          "note": "Score of placing the object (145 cells) with a compact footprint around each cell; 0 means not allowed, 1 to 255 maps score_min (-8.2716, the 5th percentile, lower scores map to 1) to score_max (2.0765). Same frame and encoding as city-grids.",
-          "data_sha256": "768af72b0c09dc975923f2c1730ecb2a6ea9536199c210fe46c01e52251d803e"
+          "note": "Score of placing the object (145 cells) with a compact footprint around each cell; 0 means not allowed or no scored place nearby, 1 to 255 maps score_min (-8.2716, the 5th percentile, lower scores map to 1) to score_max (2.0765). Same frame and encoding as city-grids.",
+          "data_sha256": "09d66f4dbdccd5c1c5cff95a24df66adbcea72750878b73f1b4eca5ac97f93a4"
         },
         "candidates": [
           {

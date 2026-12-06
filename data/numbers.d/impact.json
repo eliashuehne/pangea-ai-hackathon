@@ -12346,7 +12346,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.score",
-   "value": 0.5545,
+   "value": 0.4894,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 2 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -12418,7 +12418,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.relocation_mean_m_delta",
-   "value": 212,
+   "value": 242,
    "unit": "m",
    "text": "Change of mean move distance of those residents against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -12490,7 +12490,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.heat_residents_near_park_cooling_delta",
-   "value": 11337,
+   "value": 10600,
    "unit": "residents",
    "text": "Change of residents within 350 m of a green space of 10 ha or more against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -12563,7 +12563,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.build_embodied_co2_t_delta",
-   "value": 40915,
+   "value": 45256,
    "unit": "t",
    "text": "Change of embodied carbon of the floor area to build against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -12636,7 +12636,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.green_access_share_delta",
-   "value": 0.0064,
+   "value": 0.0058,
    "unit": "share",
    "text": "Change of share of residents within 300 m of a green space of at least 1 ha against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -12707,80 +12707,8 @@
    ]
   },
   {
-   "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.energy_solar_yield_gwh_delta",
-   "value": -1.9,
-   "unit": "GWh",
-   "text": "Change of yearly yield of rooftop and ground solar against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/impact/cli.py",
-    "command": "cd backend && python3 -m twin_api.impact.cli run",
-    "inputs": [
-     "data/calllog.jsonl",
-     "data/city/valencia/meta.json",
-     "data/impact/assumptions.json",
-     "data/impact/scenarios.json",
-     "data/impact/services.geojson",
-     "data/numbers.d/transit.json",
-     "data/numbers.json",
-     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
-     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
-     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
-     "features/flood_park.geojson",
-     "plan/capacity.json",
-     "plan/cells.csv",
-     "plan/districts.geojson",
-     "plan/freed_land.geojson",
-     "plan/freed_land_uses.json",
-     "plan/green_access.json",
-     "plan/green_balance.json",
-     "plan/plan_meta.json",
-     "systems/config.json",
-     "systems/energy.geojson",
-     "systems/energy_meta.json",
-     "systems/shade.geojson",
-     "systems/shade_config.json",
-     "systems/shade_meta.json",
-     "systems/shelters.geojson",
-     "systems/shelters_config.json",
-     "systems/shelters_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "1c93ea29099c3ea4",
-     "29d29ff71207e326",
-     "3196f065595ece15",
-     "50d71410cd3322b8",
-     "6d3ee25abd3381f0",
-     "8d436ae289b2260d",
-     "98fef52cfe91d9c6",
-     "9924905561477caa",
-     "9c59901d217b616d",
-     "b0896891eb575025",
-     "b208de52e1b9ee72",
-     "b7d392255c5ea965",
-     "e4ed8844b6adfe00",
-     "e53002a64899f76c",
-     "e54371a0c1e50938",
-     "f918acca8b8e9845"
-    ],
-    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
-    "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=wetland_sh_w_07_10_better].answer.candidates[rank=2].kpi_deltas[key=energy.solar_yield_gwh].delta",
-    "round": 1
-   },
-   "used_in": [
-    "film",
-    "twin"
-   ]
-  },
-  {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.build_new_floor_m2_delta",
-   "value": 122134,
+   "value": 135092,
    "unit": "m2",
    "text": "Change of floor area to build for residents who move against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -12852,7 +12780,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.relocation_residents_delta",
-   "value": 1167,
+   "value": 1291,
    "unit": "residents",
    "text": "Change of residents the scenario makes move against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -12923,10 +12851,10 @@
    ]
   },
   {
-   "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.energy_cooling_peak_mw_delta",
-   "value": -0.7,
-   "unit": "MW",
-   "text": "Change of peak cooling demand at 46.8 C against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
+   "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.energy_solar_yield_gwh_delta",
+   "value": -1.8,
+   "unit": "GWh",
+   "text": "Change of yearly yield of rooftop and ground solar against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/impact/cli.py",
@@ -12966,9 +12894,8 @@
     ],
     "call_ids": [
      "6b9539797ece4388",
-     "e54371a0c1e50938",
-     "1c93ea29099c3ea4",
      "28b471bd4bc88dc6",
+     "1c93ea29099c3ea4",
      "29d29ff71207e326",
      "3196f065595ece15",
      "50d71410cd3322b8",
@@ -12982,11 +12909,12 @@
      "b7d392255c5ea965",
      "e4ed8844b6adfe00",
      "e53002a64899f76c",
+     "e54371a0c1e50938",
      "f918acca8b8e9845"
     ],
     "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
     "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=wetland_sh_w_07_10_better].answer.candidates[rank=2].kpi_deltas[key=energy.cooling_peak_mw].delta",
+    "path": "scenarios[name=wetland_sh_w_07_10_better].answer.candidates[rank=2].kpi_deltas[key=energy.solar_yield_gwh].delta",
     "round": 1
    },
    "used_in": [
@@ -12996,7 +12924,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.heat_residents_in_heat_cells_delta",
-   "value": -337,
+   "value": -415,
    "unit": "residents",
    "text": "Change of residents in heat cells against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
@@ -13067,10 +12995,10 @@
    ]
   },
   {
-   "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.green_biomass_t_delta",
-   "value": 9,
-   "unit": "t",
-   "text": "Change of carbon in above-ground biomass (t C) against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
+   "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.services_health_share_delta",
+   "value": -0.0004,
+   "unit": "share",
+   "text": "Change of share of residents within 600 m of a public primary care centre (36 centres) against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/impact/cli.py",
@@ -13109,13 +13037,12 @@
      "systems/shelters_meta.json"
     ],
     "call_ids": [
-     "e53002a64899f76c",
-     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
      "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
      "29d29ff71207e326",
      "3196f065595ece15",
      "50d71410cd3322b8",
-     "6b9539797ece4388",
      "6d3ee25abd3381f0",
      "8d436ae289b2260d",
      "98fef52cfe91d9c6",
@@ -13125,13 +13052,87 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965",
      "e4ed8844b6adfe00",
+     "e53002a64899f76c",
      "e54371a0c1e50938",
      "f918acca8b8e9845"
     ],
     "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
     "output": "data/impact/scenario_results.json",
-    "path": "scenarios[name=wetland_sh_w_07_10_better].answer.candidates[rank=2].kpi_deltas[key=green.biomass_t].delta",
-    "round": 0
+    "path": "scenarios[name=wetland_sh_w_07_10_better].answer.candidates[rank=2].kpi_deltas[key=services.health_share].delta",
+    "round": 4
+   },
+   "used_in": [
+    "film",
+    "twin"
+   ],
+   "note": "Rests on the impact model's assumption health_walk_radius_m (data/impact/assumptions.json; register area impact_assumptions)."
+  },
+  {
+   "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.energy_cooling_peak_mw_delta",
+   "value": -0.5,
+   "unit": "MW",
+   "text": "Change of peak cooling demand at 46.8 C against plan v0e with the optimizer's candidate of rank 2, in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/impact/cli.py",
+    "command": "cd backend && python3 -m twin_api.impact.cli run",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/city/valencia/meta.json",
+     "data/impact/assumptions.json",
+     "data/impact/scenarios.json",
+     "data/impact/services.geojson",
+     "data/numbers.d/transit.json",
+     "data/numbers.json",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "features/flood_park.geojson",
+     "plan/capacity.json",
+     "plan/cells.csv",
+     "plan/districts.geojson",
+     "plan/freed_land.geojson",
+     "plan/freed_land_uses.json",
+     "plan/green_access.json",
+     "plan/green_balance.json",
+     "plan/plan_meta.json",
+     "systems/config.json",
+     "systems/energy.geojson",
+     "systems/energy_meta.json",
+     "systems/shade.geojson",
+     "systems/shade_config.json",
+     "systems/shade_meta.json",
+     "systems/shelters.geojson",
+     "systems/shelters_config.json",
+     "systems/shelters_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "e54371a0c1e50938",
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "29d29ff71207e326",
+     "3196f065595ece15",
+     "50d71410cd3322b8",
+     "6d3ee25abd3381f0",
+     "8d436ae289b2260d",
+     "98fef52cfe91d9c6",
+     "9924905561477caa",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "e4ed8844b6adfe00",
+     "e53002a64899f76c",
+     "f918acca8b8e9845"
+    ],
+    "step": "optimize.optimize on the scenario's request (data/impact/scenarios.json): suitability scan, footprint growth and swap search; each candidate is evaluated in full and dropped if it breaks a lock. Scenario minus plan for the candidate.",
+    "output": "data/impact/scenario_results.json",
+    "path": "scenarios[name=wetland_sh_w_07_10_better].answer.candidates[rank=2].kpi_deltas[key=energy.cooling_peak_mw].delta",
+    "round": 1
    },
    "used_in": [
     "film",
