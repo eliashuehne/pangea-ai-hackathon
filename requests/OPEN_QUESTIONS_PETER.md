@@ -1,6 +1,6 @@
 # Offene Fragen und Toolkit-Anfragen von Peter an Johannes
 
-Stand: Samstag, 05.12.2026, 19:15 PT, abgeglichen mit `main` 15b3930. Alle Toolkit-Aufrufe laufen über Johannes' Konto. Hier stehen alle offenen Punkte aus Peters Arbeitspaketen an einer Stelle. Neu seit 18:10: Abschnitt J mit den Befunden einer Jury-Nachprüfung; erledigte Punkte sind als „Erledigt“ oder „Überholt“ markiert.
+Stand: Samstag, 05.12.2026, 19:15 PT, abgeglichen mit `main` 15b3930. Alle Toolkit-Aufrufe laufen über Johannes' Konto. Hier stehen alle offenen Punkte aus Peters Arbeitspaketen an einer Stelle. Neu seit 18:10: Abschnitt J mit den Befunden einer Jury-Nachprüfung; erledigte Punkte sind als „Erledigt“ oder „Überholt“ markiert. Neu: Abschnitt V mit Verbesserungen an den gemergten Modulen für Schatten und Schutzräume.
 
 **So antwortest du:** Schreib unter den Punkt eine Zeile `Antwort:` (direkt in dieser Datei auf dem Branch `peter-open-questions`) oder kommentiere im PR mit der Nummer, zum Beispiel „J3: …“. Belege (call_id) bitte wie üblich in `data/calllog.jsonl` und die Dateien in `data/raw/`.
 
@@ -23,6 +23,23 @@ Peters Orchestrator-Sitzung hat `main` so nachgeprüft, wie es die Jury tut (Sta
 - **J7. Hazard-proof: Randfall ohne Register.** `data/README.md` nennt 123 Zellen und 27.042 Einwohner am Zonenrand; beide Zahlen stehen nicht im Register.
   Antwort:
 - **J8. Zwilling: Worst-Case-Schalter fehlen.** Für Erdbeben/Verflüssigung und Hangrutsch gibt es keinen Schalter. Die Regel verlangt, dass sich jeder Worst Case einschalten lässt. In Valencia leben 0 Einwohner in diesen Zonen. Vorschlag: ein Schalter, der die leere Zone mit ihrer Quelle zeigt.
+  Antwort:
+
+## V: Verbesserungen an Schatten und Schutzräumen auf `main`
+
+Peters Sitzung hat ihre Vergleichsversion (#25, geschlossen) mit den gemergten Modulen verglichen. Ergebnis: Die Versionen auf `main` sind bei Wirkung, Abdeckung und Belegen besser und bleiben. Sie haben aber Stellen, die eine Nachprüfung der Jury treffen kann. V1 und V2 sind an `main` 1ca4636 nachgeprüft, V3 bis V6 stammen aus dem Vergleich. Die Module gehören deinen Branches `schatten` und `schutzraeume`, deshalb ändert Peters Seite sie nicht.
+
+- **V1. Schutzräume: Kapazität ist als Bedarf definiert (wichtig).** In `systems/shelters.geojson` ist bei allen 354 Standorten `capacity_people` gleich `residents_served`, zusammen 860.025. Der Text von `valencia.shelters.capacity.persons` („one for every resident of each catchment“) ist damit per Definition wahr. Die Standorte selbst haben 1.966.730 m² Geschossfläche (`building_floor_area_m2`), gebraucht werden 3.010.088 m² (`floor_area_needed_m2`), also 65 %. Der Rest kommt aus Gebäuden in 100 m (`floor_area_nearby_m2`). Vorschlag: zwei Zahlen getrennt ausweisen, die Plätze im Standort selbst und die Plätze mit den Nachbargebäuden, und den Text entsprechend fassen. Die Vergleichsversion nennt als Untergrenze nur das Erdgeschoss: 128.755 Plätze bei 3,5 m², 100.142 bei 4,5 m².
+  Antwort:
+- **V2. Schatten: Text passt nicht zum Lauf (wichtig).** `systems/shade_config.json` nennt in `plant_mode_why` Netz-Zahlen (61,5 km, 144.952 beschattete Einwohner). `systems/shade_meta.json` meldet aber `plant_mode` `streets` und `street_m_on_network` 0, weil `network/edges.geojson` auf `main` fehlt. Entweder den Text an den Lauf anpassen oder nach dem Merge des Netzes (#32) neu laufen lassen.
+  Antwort:
+- **V3. Schatten: Baumzahl fehlt.** Die Baumreihen haben Länge und Kronenfläche, aber keine Zahl der Bäume. Vorschlag: Zahl aus der gepflanzten Straßenlänge und einem zitierten Pflanzabstand. Die Vergleichsversion kommt mit 7,62 m Abstand auf 22.366 Bäume; die Quelle für den Abstand muss in der Config stehen.
+  Antwort:
+- **V4. Schutzräume: Abdeckung aufschlüsseln.** Die 100 % in 500 m setzen sich aus Wegen über Straßen, Luftlinie bis 150 m und 24 Neubauten zusammen, die 17.660 Einwohner versorgen. Vorschlag: die drei Anteile getrennt ausweisen. Dazu: `line_safe` prüft nur das 100-m-Raster, nicht das 50-m-Flutraster `b208de52e1b9ee72`; 111 von 330 Gebäuden haben eine angenommene Geschosszahl, Gebäude mit bekannter Geschosszahl sollten Vorrang haben.
+  Antwort:
+- **V5. Fluchtwege aus jeder Zonenzelle.** Mittlere Wege auf sicheren Grund über alle Straßen einschließlich `motorway` und `trunk` laut Vergleichsversion: Fluss 1.153 m, Küste 1.901 m, Waldbrand 1.801 m. Netzteile, die nur über die Stadtgrenze hinaus einen Ausweg haben, als eigene Kennzahl führen (dazu T8).
+  Antwort:
+- **V6. Schatten: Empfindlichkeit der Schwellen.** Ausweisen, wie sich Hitzezellen und beschattete Einwohner ändern, wenn die Schwelle für beschattet bei 0,15 oder 0,25 statt 0,20 liegt, und wie viele dichte Zellen 2 bis 5 % Bäume haben und knapp herausfallen.
   Antwort:
 
 ## K: Koordination
