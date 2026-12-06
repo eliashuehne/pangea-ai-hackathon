@@ -702,7 +702,12 @@ function formatValue(n: NumberEntry) {
 }
 
 /** The 3D twin of one project. Loads every layer, number and receipt from the API. */
-export function Twin({ project, name }: { project: string; name: string }) {
+export function Twin({ project, name, center, revision }: {
+  project: string;
+  name: string;
+  center?: { lon: number; lat: number };
+  revision: number | null;
+}) {
   const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
   // Start state from the URL, so that a recorder or a link can open one view:
@@ -811,22 +816,27 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
   // For the surface: which grids this project has. A switch that names a grid shows only where the project has it.
   const gridKeys = useMemo(() => (data.grids ? Object.keys(data.grids) : undefined), [data.grids]);
-  const layerContext = useMemo<LayerContext | null>(
-    () =>
-      data.meta
-        ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
-        : null,
-    [project, data.meta, data.grids, numbers, time, generated, meshes.buildings],
-  );
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
     () => new Map((data.numbers ?? []).map((n) => [n.id.startsWith(`${project}.`) ? n.id.slice(project.length + 1) : n.id, n])),
     [data.numbers, project],
   );
   const places = useMemo(() => (data.meta ? placesFor(data.meta) : []), [data.meta]);
-  const start = useMemo(
-    () => (data.meta ? placeGoal(data.meta, places[Math.min(places.length - 1, Math.max(0, Number(query.get("place")) || 0))], 0) : null),
-    [data.meta, places, query],
+  const start = useMemo(() => {
+    if (!data.meta) return null;
+    const place = query.get("place");
+    const index = Math.min(places.length - 1, Math.max(0, Math.trunc(Number(place) || 0)));
+    const initial = place === null && center
+      ? { name: "City center", lon: center.lon, lat: center.lat, dist: 700, height: 400 }
+      : places[index];
+    return placeGoal(data.meta, initial, 0);
+  }, [center, data.meta, places, query]);
+  const layerContext = useMemo<LayerContext | null>(
+    () =>
+      data.meta
+        ? { project, meta: data.meta, grids: data.grids, numbers, target, revision, previewPose: start, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
+        : null,
+    [project, data.meta, data.grids, numbers, revision, start, time, generated, meshes.buildings],
   );
   const error = dataError ?? meshError;
 
@@ -857,7 +867,10 @@ export function Twin({ project, name }: { project: string; name: string }) {
       } else id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      delete document.body.dataset.ready;
+    };
   }, [ready]);
 
   return (

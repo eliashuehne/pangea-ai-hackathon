@@ -349,9 +349,9 @@ class PostGISSource:
                     ).mappings()
                 }
                 thumbs = {
-                    row["project_id"]: row["sha256"]
+                    row["project_id"]: (row["sha256"], (row["meta"] or {}).get("view"))
                     for row in connection.execute(
-                        select(revision_assets.c.project_id, revision_assets.c.sha256)
+                        select(revision_assets.c.project_id, revision_assets.c.sha256, revision_assets.c.meta)
                         .select_from(revision_assets.join(projects, and_(
                             projects.c.id == revision_assets.c.project_id,
                             projects.c.current_revision == revision_assets.c.revision,
@@ -364,7 +364,9 @@ class PostGISSource:
         return [self._summary(row, jobs.get(row["id"]), thumbs.get(row["id"])) for row in rows]
 
     @staticmethod
-    def _summary(row, job, thumb_sha: str | None) -> Project:
+    def _summary(row, job, thumbnail: tuple[str, str | None] | None) -> Project:
+        thumb_sha, thumb_view = thumbnail or (None, None)
+        thumb_variant = "&view=city-center" if thumb_view == "city-center" else ""
         place = row["place"] or {}
         check = row["check"] or {}
         updated = row["updated_at"]
@@ -378,7 +380,7 @@ class PostGISSource:
             message=row["message"], updated_at=updated,
             job=JobProgress.model_validate({k: v for k, v in job.items() if k not in ("project_id", "updated_at")})
             if job is not None else None,
-            thumbnail=(f"/api/v1/projects/{row['id']}/assets/{THUMBNAIL_KEY}?v={thumb_sha}"
+            thumbnail=(f"/api/v1/projects/{row['id']}/assets/{THUMBNAIL_KEY}?v={thumb_sha}{thumb_variant}"
                        if thumb_sha else None),
         )
 
