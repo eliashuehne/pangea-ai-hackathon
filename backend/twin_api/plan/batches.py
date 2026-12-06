@@ -1,10 +1,9 @@
-#!/usr/bin/env python3
 """Split plan/districts.geojson into save_shapes batches (at most 50 features
 and 2,000 vertices per call) and print one batch as compact JSON, with only
 the properties save_shapes needs: id, residents, built_m2.
 
-Usage: python3 -I scripts/plan_batches.py            # list the batches
-       python3 -I scripts/plan_batches.py <n>        # print batch n (1-based)
+Usage: uv run python -m twin_api.plan.batches (from backend/)            # list the batches
+       uv run python -m twin_api.plan.batches (from backend/) <n>        # print batch n (1-based)
 """
 from __future__ import annotations
 
@@ -12,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from ..paths import REPO_ROOT as ROOT
 MAX_FEATURES, MAX_VERTICES = 50, 2000
 
 

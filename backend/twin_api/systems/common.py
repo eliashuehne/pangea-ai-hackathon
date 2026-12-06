@@ -16,7 +16,7 @@ from ..grid import read_grid
 from ..paths import REPO_ROOT as ROOT
 CONFIG = ROOT / "systems" / "config.json"
 CALLLOG = ROOT / "data" / "calllog.jsonl"
-INSET = 1e-6  # degrees, about 0.1 m, as in scripts/build_plan.py
+INSET = 1e-6  # degrees, about 0.1 m, as in backend/twin_api/plan/build.py
 WGS84_A = 6378137.0
 WGS84_E2 = 0.00669437999014
 

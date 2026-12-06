@@ -9,12 +9,12 @@ Every file under `data/` and `plan/` is listed in [`catalog.json`](catalog.json)
 | `data/calllog.jsonl` | One JSON line per call of the eight brief tools: arguments, full response, `call_id`, `data_version`, downloaded files | `scripts/calllog.py` (hook) |
 | `data/raw/` | Toolkit exports exactly as downloaded, named `<call_id>_<kind>`; never edited | the hook |
 | `data/layers.json` | `list_layers` (`e4ed8844b6adfe00`): unit, in-zone rule, grain and licence of every layer | toolkit |
-| `data/derived/` | Values computed from the raw exports (exposure per zone, network check) | `scripts/grid_stats.py`, `scripts/network_check.py` |
+| `data/derived/` | Values computed from the raw exports (exposure per zone, network check) | `twin_api.grid`, `twin_api.network` |
 | `data/screening/` | City screening with `check_city` | `scripts/screening_table.py` |
 | `data/bonus/` | Bonus model: satellite finds in the hazard zones | `scripts/bonus/` |
 | `data/numbers.d/` | Fragments of the number register, one per area | each owning session |
 | `data/numbers.json` | The register: every number of the README, twin and film with value, unit, source and receipt | `scripts/register.py build` |
-| `plan/` | Housing plan for Valencia: districts with receipts, freed land, moves, rules, per-cell table | `scripts/build_plan.py`, `scripts/verify_plan.py` |
+| `plan/` | Housing plan for Valencia: districts with receipts, freed land, moves, rules, per-cell table | `backend/twin_api/plan/build.py`, `backend/twin_api/plan/verify.py` |
 
 ## Rules for using the data
 
@@ -25,7 +25,7 @@ Every file under `data/` and `plan/` is listed in [`catalog.json`](catalog.json)
 
 ## Reading the grids
 
-GeoTIFFs from `export_grid` are lon/lat (EPSG:4326), float32, `NaN` outside the boundary. `scripts/grid_stats.py` reads them without numpy: `names, bands, meta = read_grid(path)` gives the band names, one flat row-major list per band, and `width`, `height`, `pixel_deg`, `west`, `north`. Bands named `<layer>:in_zone` give each cell's share inside the zone; population times that share, summed, reproduces `check_city`. Cells on the boundary hold only their inside part, measured on a 10 x 10 sub-grid.
+GeoTIFFs from `export_grid` are lon/lat (EPSG:4326), float32, `NaN` outside the boundary. `backend/twin_api/grid.py` reads them without numpy: `names, bands, meta = read_grid(path)` gives the band names, one flat row-major list per band, and `width`, `height`, `pixel_deg`, `west`, `north`. Bands named `<layer>:in_zone` give each cell's share inside the zone; population times that share, summed, reproduces `check_city`. Cells on the boundary hold only their inside part, measured on a 10 x 10 sub-grid.
 
 ## The plan in one table
 

@@ -32,12 +32,12 @@ Checks:
  7. Limits of the data, plan/limits.json: residents on cells without a
     liquefaction value today and after the plan, and residents who move
     10 km or more, each with its definition. With --write-limits the file
-    is written; this runs scripts/build_plan.py into a temporary folder to
+    is written; this runs backend/twin_api/plan/build.py into a temporary folder to
     get the residents per cell, checks that this build equals the districts
     in plan/, and leaves the files in plan/ untouched. Without the flag the
     values that follow from the plan files are compared with the file.
 
-Usage: python3 -I scripts/check_plan.py [--require-receipts] [--write-limits]
+Usage: uv run python -m twin_api.plan.check (from backend/) [--require-receipts] [--write-limits]
 Exit code 0 when every check passes, 1 otherwise. Standard library only.
 """
 import json
@@ -45,10 +45,9 @@ import math
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grid_stats import COMPARED, num, read_grid  # noqa: E402
+from ..grid import COMPARED, num, read_grid
 
-ROOT = Path(__file__).resolve().parent.parent
+from ..paths import REPO_ROOT as ROOT
 PLAN = ROOT / "plan"
 RAW = ROOT / "data/raw"
 GRID_A = RAW / "6b9539797ece4388_export-grid-population-built-surface-flo.tif"
@@ -72,7 +71,7 @@ def check(name: str, ok: bool, detail: str) -> None:
 
 
 def builder_cells():
-    """Run scripts/build_plan.py into a temporary folder and return the
+    """Run backend/twin_api/plan/build.py into a temporary folder and return the
     variables of its main() together with the districts it wrote. The builder
     keeps the residents per cell only in memory, so they are read from there.
     The files in plan/ are not touched."""
@@ -80,7 +79,7 @@ def builder_cells():
     import io
     import tempfile
 
-    import build_plan
+    from . import build as build_plan
 
     got = {}
 
@@ -354,20 +353,20 @@ def main(argv) -> int:
             return f["id"], f["geometry"], f["properties"]["residents"], f["properties"]["built_m2"]
         same_plan = [core(f) for f in rebuilt["features"]] == [core(f) for f in feats]
         check("a fresh build equals the districts", same_plan,
-              "ids, geometry, residents and built_m2 of scripts/build_plan.py against plan/districts.geojson")
+              "ids, geometry, residents and built_m2 of backend/twin_api/plan/build.py against plan/districts.geojson")
         staying = sum(num(pop[i]) for i in no_value if i in got["stay"])
         moving_in = sum(got["moved_in"].get(i, 0.0) for i in no_value)
         shaking = [bands[A["quake_pga"]][i] for i in no_value if i in owner]
         out = {
             "plan_version": meta.get("version"),
-            "written_by": "python3 -I scripts/check_plan.py --write-limits",
+            "written_by": "uv run python -m twin_api.plan.check (from backend/) --write-limits",
             "inputs": [str(GRID_A.relative_to(ROOT)), "plan/districts.geojson", "plan/moves.json",
-                       "plan/plan_meta.json", "scripts/build_plan.py"],
+                       "plan/plan_meta.json", "backend/twin_api/plan/build.py"],
             "liquefaction_no_value": {
                 "definition": (
                     "Cells of the 100 m grid inside the city boundary where the band liquefaction:in_zone "
                     "of export_grid 6b9539797ece4388 has no value. residents_today is the population band "
-                    "summed over these cells. residents_after_plan is what scripts/build_plan.py places on "
+                    "summed over these cells. residents_after_plan is what backend/twin_api/plan/build.py places on "
                     "these cells, residents who stay plus residents who move in, summed per cell before "
                     "the rounding to whole residents per district. housing_cells_after_plan counts those "
                     "of these cells that lie in a housing district."),
@@ -381,7 +380,7 @@ def main(argv) -> int:
                 "definition": (
                     "residents_moving_10km_or_more adds the residents of the flows in plan/moves.json whose "
                     "source block and target block have centres 10,000 m or more apart. A block is 10 x 10 "
-                    "cells of the 100 m grid; metres per cell as in scripts/build_plan.py. It counts by "
+                    "cells of the 100 m grid; metres per cell as in backend/twin_api/plan/build.py. It counts by "
                     "where residents move to. residents_with_nearest_receiving_cell_10km_or_more is a "
                     "different count: residents of source cells whose nearest receiving cell is 10,000 m "
                     "or more away, the bands 10000-15000 and 15000+ of long_moves in plan/plan_meta.json. "
