@@ -12,7 +12,24 @@
     "title": "Valencia Plaza, 13 March 2025: La Generalitat destina 34 millones de euros a reconstruir el puesto de mando y talleres de Valencia Sud",
     "step": "Figure as stated in the article; it covers the whole Valencia Sud site, not the control room alone."
    },
-   "used_in": ["readme"]
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.context.dana_2024.deaths_comunitat_valenciana",
+   "value": 222,
+   "unit": "deaths",
+   "text": "Confirmed deaths in the Comunitat Valenciana from the floods of 29 October 2024, as the Government of Spain reported on 29 November 2024.",
+   "source": {
+    "kind": "external",
+    "url": "https://www.lamoncloa.gob.es/info-dana/paginas/2024/291124-datos-seguimiento-actuaciones-gobierno.aspx",
+    "title": "La Moncloa, 29 November 2024: Actualizacion de datos del Gobierno de Espana [Info DANA]",
+    "step": "Figure as stated on the page: 230 confirmed deaths in Spain, 222 of them in the Comunitat Valenciana. Later updates of the same site give higher totals (223 in the Comunitat Valenciana on 13 December 2024)."
+   },
+   "used_in": [
+    "film"
+   ]
   }
  ]
 }

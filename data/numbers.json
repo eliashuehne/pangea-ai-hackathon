@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 2609,
- "verified": 2609,
+ "count": 2610,
+ "verified": 2610,
  "rejected_count": 0,
  "numbers": [
   {
@@ -2440,6 +2440,24 @@
    "used_in": [
     "readme",
     "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.context.dana_2024.deaths_comunitat_valenciana",
+   "value": 222,
+   "unit": "deaths",
+   "text": "Confirmed deaths in the Comunitat Valenciana from the floods of 29 October 2024, as the Government of Spain reported on 29 November 2024.",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://www.lamoncloa.gob.es/info-dana/paginas/2024/291124-datos-seguimiento-actuaciones-gobierno.aspx",
+    "title": "La Moncloa, 29 November 2024: Actualizacion de datos del Gobierno de Espana [Info DANA]",
+    "step": "Figure as stated on the page: 230 confirmed deaths in Spain, 222 of them in the Comunitat Valenciana. Later updates of the same site give higher totals (223 in the Comunitat Valenciana on 13 December 2024)."
+   },
+   "used_in": [
     "film"
    ]
   },

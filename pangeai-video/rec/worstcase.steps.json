@@ -1,0 +1,26 @@
+[
+ {
+  "eval": "new Promise(r=>{const c=()=>document.body.dataset.ready==='1'?r():setTimeout(c,50);c()})"
+ },
+ {
+  "eval": "(()=>{const s=document.createElement('style');s.textContent='body *{visibility:hidden !important} canvas{visibility:visible !important}';document.head.appendChild(s);const c=document.getElementById('__hv_cur');if(c)c.style.display='none';})()"
+ },
+ {
+  "wait": 0.3
+ },
+ {
+  "start": true
+ },
+ {
+  "eval": "[...document.querySelectorAll('button')].find(b=>(b.textContent.trim()||b.getAttribute('aria-label'))===\"River flood\").click()"
+ },
+ {
+  "wait": 3.0
+ },
+ {
+  "eval": "[...document.querySelectorAll('button')].find(b=>(b.textContent.trim()||b.getAttribute('aria-label'))===\"Whole city\").click()"
+ },
+ {
+  "wait": 3.4
+ }
+]

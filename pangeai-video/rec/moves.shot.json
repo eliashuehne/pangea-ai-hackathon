@@ -1,0 +1,6 @@
+{ "project": "valencia", "seconds": 6,
+  "path": "/projects/valencia/twin?look=model&time=day&ui=0&view=-0.372,39.462,15.2,55,320",
+  "view": {"time": "day"},
+  "setup": "window.twin.set({ mode: 'plan', plan: 0 }, { instant: true }); window.twin.set({ plan: 0 })",
+  "frame": "const u = Math.max(0, Math.min(1, (t - 0.5) / 3)), p = u * u * (3 - 2 * u); window.twin.set({ plan: p }); const k = Math.min(1, t / 6), e = k * k * (3 - 2 * k); window.twin.view.set({ longitude: -0.372, latitude: 39.462, zoom: 15.2 - 0.25 * e, pitch: 55, bearing: 320 + 5 * e });"
+}
