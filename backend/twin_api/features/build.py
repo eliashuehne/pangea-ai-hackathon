@@ -804,7 +804,8 @@ def early_warning(inp: Inputs, bridge_feats: list, park_feats: list, park_cells:
         }
         props.update(receipt_fields(rec, sid))
         feats.append({"type": "Feature", "geometry": point, "properties": props})
-    summary = {"gauges": len(merged), "sirens_bridge": len(bridge_feats), "sirens_park": len(comps),
+    summary = {"gauges": len(merged), "sirens": len(bridge_feats) + len(comps),
+               "sirens_bridge": len(bridge_feats), "sirens_park": len(comps),
                "park_parts": len(components(allpark))}
     return feats, summary
 

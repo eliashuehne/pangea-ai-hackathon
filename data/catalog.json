@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/ and plan/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 199,
+  "lines": 200,
   "tools": {
    "list_layers": 1,
    "find_place": 26,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 28,
-   "read_sites": 72,
+   "read_sites": 73,
    "save_shapes": 17,
    "find_scenes": 8
   },
   "status": {
-   "finished": 169,
+   "finished": 170,
    "error": 5,
    "call_again": 25
   },
@@ -1092,8 +1092,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2296697,
-   "sha256": "4430eda60ce93a19073341226040d96f6b37c90ce61201c022b7c1fca9ad29a5",
+   "bytes": 2313352,
+   "sha256": "cf5657026e348b8180d73fa85f764b9e7b11c3cbf122bf4bb910ef212f8eb19a",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1103,7 +1103,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 199
+    "lines": 200
    }
   },
   {
@@ -1262,8 +1262,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 1336,
-   "sha256": "2d11a44208a82946d715ed57ce62d20ffd3d2541425b058a25c4ceab3703cc92",
+   "bytes": 1546,
+   "sha256": "65ff813db6c2eb39e1520b7b077afcaeb8451be3e5471a3d5c3fbb9ed379a350",
    "format": "json",
    "in_git": true,
    "category": "other",
@@ -1346,6 +1346,21 @@
    "path": "data/numbers.d/energy.json",
    "bytes": 22629,
    "sha256": "80153c54d93604ec3014d90fa04eed30f1f72750f4321a2ef407f2e710844057",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/features.json",
+   "bytes": 10010,
+   "sha256": "b22e96f9a34328855609b4d5c4922f78e932f2e9178ced40c6efff7680d45b41",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1476,8 +1491,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1776071,
-   "sha256": "9980bac28f5aa55a2ab6eba7fd7b9e5bdcd6e62a5bb267609a423bc11d755cb6",
+   "bytes": 1787655,
+   "sha256": "1f3ddfa8912db74bfb3c59a8caf406af3900f1079f2712a8fdc1e94d3b0a4361",
    "format": "json",
    "in_git": true,
    "category": "register",

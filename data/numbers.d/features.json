@@ -140,41 +140,6 @@
    }
   },
   {
-   "id": "valencia.features.bridges.freeboard_m",
-   "unit": "m",
-   "value": 0.6,
-   "text": "Freeboard between the design flood level and the bridge soffit, after Devon County Council's bridges guidance.",
-   "source": {
-    "kind": "external",
-    "url": "https://www.devon.gov.uk/floodriskmanagement/land-drainage-consent/bridges-guidance/",
-    "title": "Devon County Council, Bridges Guidance (soffit and design flows)",
-    "call_id": null,
-    "step": "600 mm as quoted; the features apply it to the 1-in-500-year water level."
-   }
-  },
-  {
-   "id": "valencia.features.bridges.count",
-   "unit": "count",
-   "value": 11,
-   "text": "River crossings of the network model that become bridges above the 1-in-500-year flood level.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/features/build.py",
-    "command": "python3 -I backend/twin_api/features/build.py",
-    "inputs": [
-     "/private/tmp/claude-501/s/552510561212/scratchpad/u/crossings_netz.geojson"
-    ],
-    "call_ids": [
-     "15a0be95e91a020d",
-     "1c01dd2d9484541e",
-     "55801570df085ec6"
-    ],
-    "step": "Crossings of kind old_riverbed, river_channel or river_shallow in network/crossings.geojson.",
-    "output": "features/meta.json",
-    "path": "bridges.count"
-   }
-  },
-  {
    "id": "valencia.features.metro_control.distance_to_railways_m",
    "unit": "m",
    "text": "Distance from the second metro control centre to the nearest railway, from read_sites.",
@@ -288,7 +253,7 @@
   {
    "id": "valencia.features.early_warning.sirens_count",
    "unit": "count",
-   "value": 17,
+   "value": 6,
    "text": "Sirens at the bridges and in the larger parts of the flood park.",
    "source": {
     "kind": "script",

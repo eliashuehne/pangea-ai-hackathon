@@ -13,10 +13,6 @@
    "path": "plan/cells.csv",
    "sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719"
   },
-  "crossings": {
-   "path": "/private/tmp/claude-501/s/552510561212/scratchpad/u/crossings_netz.geojson",
-   "sha256": "55bb1f3d6f9ae027bfceaa35ad534c60703bfe3145d8f448f7967c038dcd4b84"
-  },
   "grid_rp500_100m": {
    "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
    "sha256": "2605571e7b4f1bd1b7d95827722a3597485677a0fe91835921d30f5aa1133c71"
@@ -82,10 +78,7 @@
   }
  },
  "bridges": {
-  "count": 11,
-  "freeboard_m": 0.6,
-  "source_file": "/private/tmp/claude-501/s/552510561212/scratchpad/u/crossings_netz.geojson",
-  "verified": 0
+  "missing": "network/crossings.geojson"
  },
  "metro": {
   "candidates": 562,
@@ -250,15 +243,16 @@
  },
  "early_warning": {
   "gauges": 2,
-  "sirens_bridge": 11,
+  "sirens": 6,
+  "sirens_bridge": 0,
   "sirens_park": 6,
   "park_parts": 32
  },
  "features": {
   "flood_park": 3,
-  "bridges": 11,
+  "bridges": 0,
   "metro_control": 13,
-  "early_warning": 19
+  "early_warning": 8
  },
  "verified": {
   "flood_park": 0,
