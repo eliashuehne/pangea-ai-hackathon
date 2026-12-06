@@ -30,6 +30,7 @@ const PLANT_LIMIT = 60000; // upper bound of planting sites, the lattice widens 
 const COVER_PATCH = 4; // lattice sites per side of one patch of a single land cover
 /** How freed land shows: "area" (E1 fill and edge, the rule), "edge" (edge only), "none" (only sunk buildings and planting). */
 const FREED_STYLE: "area" | "edge" | "none" = "area";
+const FREED_UNDER_WATER = 0.6; // share of its fill the freed area gives up while a flood plays
 const ROOF_OPACITY = 0.9;
 const ROOF_LIFT_M = 0.25; // the green roof lies this far above the roof of the scene
 const OUTLINE_PX = 1.5;
@@ -315,7 +316,10 @@ export function PlanLayer({ meta, districts, freed, buildings, register, time = 
     if (p <= 0) return;
     const quiet = 1 - DIM_UNDER_NETWORK * Math.min(1, Math.max(0, state.progress.network ?? 0));
     const f = ramp(p, T_FREED);
-    if (freedMat.current) freedMat.current.opacity = FREED_STYLE === "area" ? e1.freedFill * f : 0;
+    // When a flood plays over the plan, the water is drawn after the freed land (renderOrder 2, the zones 3, the river 4) and the
+    // area gives way to it, so the returning flood reads as water and not as faint depth lines.
+    const water = Math.max(state.progress.river ?? 0, state.progress.coast ?? 0);
+    if (freedMat.current) freedMat.current.opacity = FREED_STYLE === "area" ? e1.freedFill * f * (1 - FREED_UNDER_WATER * smooth(water)) : 0;
     if (freedLine.current?.material) {
       freedLine.current.visible = FREED_STYLE !== "none" && f > 0;
       freedLine.current.material.opacity = e1.edge.alpha * f;
@@ -355,7 +359,7 @@ export function PlanLayer({ meta, districts, freed, buildings, register, time = 
 
   return (
     <group ref={group} visible={false}>
-      <mesh geometry={freedMesh.geo} renderOrder={4} onClick={click(freedAreas, freedMesh.owner, "freed")}>
+      <mesh geometry={freedMesh.geo} renderOrder={2} onClick={click(freedAreas, freedMesh.owner, "freed")}>
         <meshStandardMaterial ref={freedMat} vertexColors transparent opacity={0} roughness={0.95} depthWrite={false} depthTest={!world.terrain} polygonOffset polygonOffsetFactor={-4} />
       </mesh>
       {freedEdge.length ? <Line ref={freedLine} points={freedEdge} segments color={hue} lineWidth={e1.edge.px} transparent opacity={0} depthWrite={false} renderOrder={5} /> : null}
