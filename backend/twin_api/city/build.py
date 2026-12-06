@@ -25,7 +25,7 @@ the exports in ``data/raw/``.
 Coordinates use a local equirectangular frame around ``origin``: x metres east,
 y metres north. Standard library only.
 
-Usage (from backend/): uv run python -m twin_api.city.build [--project valencia]
+Usage (from backend/): uv run python -m twin_api.city.build [--project valencia|sao_paulo|karachi]
 """
 
 from __future__ import annotations
@@ -59,6 +59,50 @@ VALENCIA = {
     "coast_level_number": "valencia.limits.flood_coast.level_m",
 }
 
+# São Paulo, the second city of the demo: the city boundary 38020ee22ff2a72c (find_place
+# 880c3362c486d1fe) is 1,524 km2, so the 3D city covers the 9 x 9 km window with the most
+# residents in zones (python -m twin_api.plan.city --focus-km 9). All exports below are for
+# that window (bbox). It holds more than 150,000 buildings, so the buildings come in the
+# four child areas the toolkit named. São Paulo was the stand-in while the search for the
+# second city ran; it was built and checked locally, its exports are not in the repo.
+SAO_PAULO = {
+    "project": "sao_paulo",
+    "boundary_ref": "38020ee22ff2a72c",
+    "bbox": [-46.717785, -23.518792, -46.62975, -23.437046],
+    "buildings": "e317b3046e43d9f6",
+    "more_buildings": ["376990645e6537b9", "0deaf303f4c1653b", "5a3a95ff7a21fa6c"],
+    "roads": "9cd22176bddae283",
+    "waterways": "c0c8ec719e9b0e55",
+    "flood_grid": "03682c3ec4500f50",
+    "height_grid": "896906b454621e5b",
+    "cover_grid": "01a8947382096317",
+    "wildfire_grids": ["883d3c87203e9b92"],
+    "zone_grid": "4b0e4a934dfa5f40",
+    "coast_level_number": None,  # check_city ac461b71c3457873: coast not modelled for 88.8 % of residents, 0 in the zone
+}
+
+# Karachi, the city where the Make Room rule takes the most residents out of the zones
+# (about 7.0 million, search of 05.12.2026): boundary 87004ad874975264 (find_place
+# c9f61ebf940d9799, Karachi Division, 5,840 km2). The 3D city covers the 8 x 8 km window
+# with the most residents in zones (python -m twin_api.plan.city --focus-km 8 on the 200 m grids).
+KARACHI = {
+    "project": "karachi",
+    "boundary_ref": "87004ad874975264",
+    "bbox": [66.974794, 24.813265, 67.053846, 24.88513],
+    "buildings": "1edee48758f97041",
+    "more_buildings": [],
+    "roads": "e03a3d6292e238fb",
+    "waterways": "33e6dd9966561f80",
+    "flood_grid": "b74ee8958702bde1",
+    "height_grid": "64446591891e3d94",
+    "cover_grid": "36ada82e2dac74e9",
+    "wildfire_grids": ["1464442bddaac3f3"],
+    "zone_grid": "8be366c43fa55da4",
+    "coast_level_number": "karachi.limits.flood_coast.level_m",
+}
+
+CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO, "karachi": KARACHI}
+
 ROAD_CLASSES = [
     "motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",
     "residential", "living_street", "service", "unknown", "track",
@@ -80,6 +124,7 @@ COVER_CLASSES = ["tree cover", "shrubland", "grassland", "cropland", "built-up",
                  "bare", "water", "wetland"]
 FLOOR_HEIGHT_M = 3.2
 DEPTH_STEP_M = 0.05  # one byte of depth covers 0 to 12.75 m
+ELEV_STEP_M, ELEV_OFFSET_M = 0.5, -20.0  # one byte of elevation covers -20 to 107.5 m
 # Drawn height of a tree without a tree_height value or OSM height tag; not a measured quantity.
 DEFAULT_TREE_HEIGHT_M = 6.0
 TREE_HEIGHT_RANGE_M = (3.0, 25.0)
@@ -121,6 +166,8 @@ class CityInputs:
     trees: Source | None = None  # optional OSM natural=tree points GeoJSON (open data)
     catastro_parts: Source | None = None  # optional Catastro building parts with floors (open data, Spain)
     coast_level: CoastLevel | None = None
+    zone_grid: Source | None = None  # optional 100 m hazard grid; its landslide:in_zone band becomes the landslide grid
+    more_buildings: list[Source] = field(default_factory=list)  # further buildings exports (the toolkit's child areas)
 
 
 class Frame:
@@ -215,6 +262,10 @@ def q_share(v: float) -> int:
 
 def q_depth(v: float) -> int:
     return 0 if math.isnan(v) or v <= 0 else max(1, min(255, round(v / DEPTH_STEP_M)))
+
+
+def q_elev(v: float) -> int:
+    return 0 if math.isnan(v) else max(0, min(255, round((v - ELEV_OFFSET_M) / ELEV_STEP_M)))
 
 
 def receipts(*sources: Source | None) -> list[str]:
@@ -327,7 +378,8 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
         counts["catastro"] = 0
     if height_grid is None:
         counts["default"] = 0
-    for feature in load_features(inputs.buildings):
+    features = [f for src in (inputs.buildings, *inputs.more_buildings) for f in load_features(src)]
+    for feature in features:
         props = feature.get("properties") or {}
         for ring in outer_rings(feature.get("geometry") or {"type": None}):
             pts = [frame.xy(lon, lat) for lon, lat, *_ in ring]
@@ -367,7 +419,8 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
     catastro = inputs.catastro_parts if parts is not None and counts.get("catastro") else None
     out = {
         "schema": SCHEMA,
-        "receipt_ids": receipts(inputs.buildings, inputs.height_grid if height_grid else None, catastro),
+        "receipt_ids": receipts(inputs.buildings, *inputs.more_buildings,
+                                inputs.height_grid if height_grid else None, catastro),
         "height_sources": counts,
         "floor_height_m": FLOOR_HEIGHT_M,
         "note": note,
@@ -643,11 +696,32 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
                      (f"Water depth drawn in the coastal flood zone: coastal flood level "
                       f"{coast_level} m ({level.number_id}) minus the cell's mean elevation, at least "
                       f"{DEPTH_STEP_M} m where the flood_coast zone share is above 0.")))
+        if "elevation" in flood:
+            flood_part.append(
+                grid("elevation", fmeta, [q_elev(v) for v in flood["elevation"]], "m",
+                     {"scale": ELEV_STEP_M, "offset": ELEV_OFFSET_M}, receipts(inputs.flood_grid),
+                     (f"Mean elevation above sea level of each 50 m cell (elevation band of the flood "
+                      f"export), in steps of {ELEV_STEP_M} m from {ELEV_OFFSET_M} m. Same cells as "
+                      "flood_river and flood_coast, so a flood surface is elevation plus depth. "
+                      "Cells outside the boundary read as the lowest step.")))
+
+    slide_part: list[dict] = []
+    if inputs.zone_grid is not None:
+        zones, zmeta = read_bands(inputs.zone_grid)
+        notes = {
+            "landslide": "landslide:in_zone share of each 100 m cell (susceptibility moderate or higher).",
+            "liquefaction": "liquefaction:in_zone share of each 100 m cell (class high and quake_pga at least 0.1 g).",
+        }
+        for key, note in notes.items():
+            band = zones.get(f"{key}:in_zone")
+            if band is not None and any(not math.isnan(v) and v > 0 for v in band):
+                slide_part.append(grid(key, zmeta, [q_share(v) for v in band], "share", {"scale": 1 / 255},
+                                       receipts(inputs.zone_grid), note))
 
     return {
         "schema": SCHEMA,
         "rows": "north to south, columns west to east",
-        "grids": cover_part + flood_part + fire_part,
+        "grids": cover_part + flood_part + fire_part + slide_part,
     }
 
 
@@ -766,6 +840,32 @@ def valencia_inputs(cfg: dict = VALENCIA) -> CityInputs:
     )
 
 
+def city_inputs(cfg: dict) -> CityInputs:
+    """CityInputs for a city whose exports cover cfg["bbox"] (a focus window)."""
+    def src(call_id: str | None) -> Source | None:
+        return Source(raw_path(call_id), [call_id]) if call_id else None
+
+    level = None
+    if cfg.get("coast_level_number"):
+        n = register_number(cfg["coast_level_number"])
+        level = CoastLevel(float(n["value"]), n["id"], n["call_id"])
+    return CityInputs(
+        project=cfg["project"],
+        boundary_ref=cfg["boundary_ref"],
+        bbox=list(cfg["bbox"]),
+        buildings=src(cfg["buildings"]),
+        roads=src(cfg.get("roads")),
+        waterways=src(cfg.get("waterways")),
+        flood_grid=src(cfg.get("flood_grid")),
+        height_grid=src(cfg.get("height_grid")),
+        cover_grids=[src(c) for c in cfg.get("wildfire_grids", [])],
+        tree_grid=src(cfg.get("cover_grid")),
+        coast_level=level,
+        zone_grid=src(cfg.get("zone_grid")),
+        more_buildings=[src(c) for c in cfg.get("more_buildings", [])],
+    )
+
+
 def write_parts(parts: dict[str, dict], out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, part in parts.items():
@@ -775,14 +875,15 @@ def write_parts(parts: dict[str, dict], out_dir: Path) -> Path:
 
 
 def build(cfg: dict = VALENCIA) -> Path:
-    return write_parts(build_parts(valencia_inputs(cfg)), REPO_ROOT / "data/city" / cfg["project"])
+    inputs = valencia_inputs(cfg) if cfg is VALENCIA else city_inputs(cfg)
+    return write_parts(build_parts(inputs), REPO_ROOT / "data/city" / cfg["project"])
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--project", default="valencia", choices=["valencia"])
-    parser.parse_args()
-    out = build(VALENCIA)
+    parser.add_argument("--project", default="valencia", choices=sorted(CITIES))
+    args = parser.parse_args()
+    out = build(CITIES[args.project])
     for path in sorted(out.iterdir()):
         print(f"{path.relative_to(REPO_ROOT)}  {path.stat().st_size / 1e6:.2f} MB")
     return 0

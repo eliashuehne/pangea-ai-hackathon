@@ -40,7 +40,14 @@ export const MODEL_SEA = "#56b6ea";
 export const MODEL_PLAN = { district: "#009e73", outline: "#009e73", freed: "#7cc8a4" };
 
 /** Hazard colours of the layer study E1, chosen on 5 December: river, coast, wildfire. */
-export const MODEL_HAZARD = { flood_river: "#1f66c9", flood_coast: "#56b4e9", wildfire: "#d24a1e" };
+export const MODEL_HAZARD = {
+  flood_river: "#1f66c9",
+  flood_coast: "#56b4e9",
+  wildfire: "#d24a1e",
+  // Not part of E1: the second cities need them (landslide in São Paulo, liquefaction in Karachi). Proposed tones, open for the design session.
+  landslide: "#9a5b2c",
+  liquefaction: "#7a6bb3",
+};
 
 export interface ModelAtmosphere {
   sun: string;

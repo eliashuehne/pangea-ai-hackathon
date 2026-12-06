@@ -4,21 +4,21 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 247,
+  "lines": 276,
   "tools": {
    "list_layers": 1,
-   "find_place": 27,
-   "check_city": 25,
-   "export_grid": 22,
-   "export_features": 32,
+   "find_place": 28,
+   "check_city": 26,
+   "export_grid": 40,
+   "export_features": 41,
    "read_sites": 103,
    "save_shapes": 29,
    "find_scenes": 8
   },
   "status": {
-   "finished": 213,
+   "finished": 225,
    "error": 6,
-   "call_again": 28
+   "call_again": 45
   },
   "data_versions": [
    "2026-12-02b"
@@ -270,6 +270,17 @@
     37.6403143,
     -122.2814578,
     37.9296678
+   ]
+  },
+  "87004ad874975264": {
+   "name": "Karachi Division, Sindh, Pakistan",
+   "find_place_call": "c9f61ebf940d9799",
+   "area_km2": 5839.9,
+   "bbox": [
+    66.2862312,
+    24.4273517,
+    67.5827753,
+    25.676796
    ]
   }
  },
@@ -1147,8 +1158,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 3023581,
-   "sha256": "38e48af0b4ee26ad830abc9d3114842d6b4d09e1ac7030851890e33e874c6933",
+   "bytes": 3106342,
+   "sha256": "36ad50ea88452b4627f4ced1d962897973bb61576bc3a27d789749dbd2f42a15",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1158,7 +1169,101 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 247
+    "lines": 276
+   }
+  },
+  {
+   "path": "data/city/karachi/buildings.json",
+   "bytes": 10087676,
+   "sha256": "8b0f8b28fb08a1d71012d10af6a4e88d474d78445533bb4d94eb58b4cf1f71dd",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "receipt_ids",
+     "height_sources",
+     "floor_height_m",
+     "note",
+     "count",
+     "buildings"
+    ]
+   }
+  },
+  {
+   "path": "data/city/karachi/grids.json",
+   "bytes": 792411,
+   "sha256": "987976f27341c2f0557596bd954c37fe8785c6f06eb8b30c10df3142c0e7f93b",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "rows",
+     "grids"
+    ]
+   }
+  },
+  {
+   "path": "data/city/karachi/meta.json",
+   "bytes": 654,
+   "sha256": "97f030a6c7d0b64c86b2a680c11d6ff9c31244c36332afda4a0fbce1df929137",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "project",
+     "boundary_ref",
+     "frame",
+     "extent",
+     "parts"
+    ]
+   }
+  },
+  {
+   "path": "data/city/karachi/roads.json",
+   "bytes": 1127325,
+   "sha256": "daf34e2a4f3677da6b1c227e8ac026b928054dbf7d2020a020cd6c2493880ffe",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "receipt_ids",
+     "classes",
+     "note",
+     "count",
+     "roads",
+     "waterways"
+    ]
+   }
+  },
+  {
+   "path": "data/city/karachi/trees.json",
+   "bytes": 941659,
+   "sha256": "326c5102b78de4e0eb86b27a204020524a3cc99c9266894d62aa1d1e0f92902b",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "schema",
+     "receipt_ids",
+     "per_source",
+     "note",
+     "count",
+     "trees"
+    ]
    }
   },
   {
@@ -1497,8 +1602,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 4673,
-   "sha256": "2152524ca38ca7280dd57a55bb0a77c9be8414999bf9c2324d2b1a97548b2efa",
+   "bytes": 5761,
+   "sha256": "9ac44e7cb5c9a2512f476b15a20ef54b9b55cccc5ce23ab1bcf742e23ba9e3a0",
    "format": "json",
    "in_git": true,
    "category": "backend",
@@ -1826,6 +1931,66 @@
    }
   },
   {
+   "path": "data/numbers.d/karachi/city.json",
+   "bytes": 410,
+   "sha256": "e5497a00690725c0f543f725496421525cda1f7212d908fccbdc93704889b162",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/karachi/limits.json",
+   "bytes": 506,
+   "sha256": "d54ce557efba4cea84ea66eaffa9512c0728d13f603f24dba66f4453841bd1f5",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/karachi/plan.json",
+   "bytes": 9757,
+   "sha256": "2aa568ecf05ac6ef7c1807b3365de16f785d5d71e32a005acb53425c0a571d11",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/karachi/today.json",
+   "bytes": 3074,
+   "sha256": "6ac86f6b2c240ff99867f4a4b115e35bb6057bf2ef40ecd2c2fcfe39c8b84725",
+   "format": "json",
+   "in_git": true,
+   "category": "data",
+   "description": null,
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/limits.json",
    "bytes": 8600,
    "sha256": "83e35a87d67749dca309825421670f04f3b2ad3fde7683a500b55a5db16524a8",
@@ -1996,8 +2161,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 3202528,
-   "sha256": "a82d8f690a497f2694f2e2792f29448bbc7e9750d2abde675ec8c8104cc81cae",
+   "bytes": 3218495,
+   "sha256": "59fe9e9049f84bdc337e8bc441460fedca2e85071e8f2bb9b1196adfd9035d84",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -2081,6 +2246,70 @@
    }
   },
   {
+   "path": "data/raw/1464442bddaac3f3_export-grid-land-cover-wildfire.tif",
+   "bytes": 179276,
+   "sha256": "da47e03e007a49d576f7d454b4292b6e486ab62ce15921d817e2a371e7456440",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 20 m grid of land_cover, wildfire for bounding box [66.974794, 24.813265, 67.053846, 24.88513]",
+   "provenance": {
+    "call_id": "1464442bddaac3f3",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "bbox": [
+       66.974794,
+       24.813265,
+       67.053846,
+       24.88513
+      ]
+     },
+     "layers": [
+      "land_cover",
+      "wildfire"
+     ],
+     "cell_m": 20
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:34:37.041Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "land_cover:tree cover",
+     "land_cover:shrubland",
+     "land_cover:grassland",
+     "land_cover:cropland",
+     "land_cover:built-up",
+     "land_cover:bare",
+     "land_cover:snow and ice",
+     "land_cover:water",
+     "land_cover:wetland",
+     "land_cover:mangroves",
+     "land_cover:moss and lichen",
+     "wildfire:water",
+     "wildfire:WUI intermix, forest/shrubland/wetland",
+     "wildfire:WUI interface, forest/shrubland/wetland",
+     "wildfire:WUI intermix, grassland",
+     "wildfire:WUI interface, grassland",
+     "wildfire:non-WUI wildland, forest/shrubland/wetland",
+     "wildfire:non-WUI wildland, grassland",
+     "wildfire:non-WUI dense built-up",
+     "wildfire:non-WUI other land cover",
+     "wildfire:in_zone"
+    ],
+    "width": 441,
+    "height": 400,
+    "pixel_deg": 0.0001796630568239043,
+    "west": 66.9746146597582,
+    "north": 24.885130000679,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
    "path": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
    "bytes": 24837747,
    "sha256": "31483c201edf69090aa1eebf4d5d6e2573603e860a004616e6b520d1354cebae",
@@ -2103,6 +2332,46 @@
    },
    "content": {
     "features": 43969,
+    "geometry_types": [
+     "MultiPolygon",
+     "Polygon"
+    ],
+    "property_keys": [
+     "height_m",
+     "height_source",
+     "id",
+     "num_floors"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/1edee48758f97041_export-features-buildings.geojson",
+   "bytes": 49004420,
+   "sha256": "5b548a7d5953f2d485facf20db178346504e936fee9f07007591da4ee8862ede",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: buildings for bounding box [66.974794, 24.813265, 67.053846, 24.88513]",
+   "provenance": {
+    "call_id": "1edee48758f97041",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "bbox": [
+       66.974794,
+       24.813265,
+       67.053846,
+       24.88513
+      ]
+     },
+     "kind": "buildings"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:37:15.023Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 135897,
     "geometry_types": [
      "MultiPolygon",
      "Polygon"
@@ -2246,6 +2515,115 @@
    }
   },
   {
+   "path": "data/raw/33e6dd9966561f80_export-features-waterways.geojson",
+   "bytes": 12874,
+   "sha256": "7467be34ae4ec90983ecafbddcd1eb21ff05cb396293d85c0642b929d6924824",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: waterways for bounding box [66.974794, 24.813265, 67.053846, 24.88513]",
+   "provenance": {
+    "call_id": "33e6dd9966561f80",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "bbox": [
+       66.974794,
+       24.813265,
+       67.053846,
+       24.88513
+      ]
+     },
+     "kind": "waterways"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:34:27.148Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 9,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "is_intermittent",
+     "name"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/36ada82e2dac74e9_export-grid-land-cover-elevation-slope-s.tif",
+   "bytes": 153114,
+   "sha256": "9edb431b7b3b7e9090ae9f58b6899a7cbd9b484d7cc926830708f8d5b73cb55a",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of land_cover, elevation, slope, solar_pvout, wind_power_100m, cooling_degree_days, greenness, tree_height, biomass, water_occurrence for bounding box [66.974794, 24.813265, 67.053846, 24.88513]",
+   "provenance": {
+    "call_id": "36ada82e2dac74e9",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "bbox": [
+       66.974794,
+       24.813265,
+       67.053846,
+       24.88513
+      ]
+     },
+     "layers": [
+      "land_cover",
+      "elevation",
+      "slope",
+      "solar_pvout",
+      "wind_power_100m",
+      "cooling_degree_days",
+      "greenness",
+      "tree_height",
+      "biomass",
+      "water_occurrence"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:34:45.954Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "land_cover:tree cover",
+     "land_cover:shrubland",
+     "land_cover:grassland",
+     "land_cover:cropland",
+     "land_cover:built-up",
+     "land_cover:bare",
+     "land_cover:snow and ice",
+     "land_cover:water",
+     "land_cover:wetland",
+     "land_cover:mangroves",
+     "land_cover:moss and lichen",
+     "elevation",
+     "slope",
+     "solar_pvout",
+     "wind_power_100m",
+     "cooling_degree_days",
+     "greenness",
+     "tree_height",
+     "biomass",
+     "water_occurrence"
+    ],
+    "width": 89,
+    "height": 80,
+    "pixel_deg": 0.0008983152841195216,
+    "west": 66.97389600753095,
+    "north": 24.885130000678984,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
    "path": "data/raw/376f12d44ec49e40_export-features-substations.geojson",
    "bytes": 9814,
    "sha256": "cb63ac30d140b46485e33c4d2077d7d201820cac30546b4652250685b04660f5",
@@ -2359,6 +2737,72 @@
    }
   },
   {
+   "path": "data/raw/500ea0b495c2caee_export-grid-land-cover-elevation-slope-s.tif",
+   "bytes": 3275910,
+   "sha256": "f09601781eb6b995e26e0238c27a880c967c9fb693fbee435cf76607713e3c16",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 200 m grid of land_cover, elevation, slope, solar_pvout, wind_power_100m, cooling_degree_days, greenness, tree_height, biomass, water_occurrence for Karachi Division (boundary 87004ad874975264)",
+   "provenance": {
+    "call_id": "500ea0b495c2caee",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "87004ad874975264"
+     },
+     "layers": [
+      "land_cover",
+      "elevation",
+      "slope",
+      "solar_pvout",
+      "wind_power_100m",
+      "cooling_degree_days",
+      "greenness",
+      "tree_height",
+      "biomass",
+      "water_occurrence"
+     ],
+     "cell_m": 200
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:33:29.912Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "land_cover:tree cover",
+     "land_cover:shrubland",
+     "land_cover:grassland",
+     "land_cover:cropland",
+     "land_cover:built-up",
+     "land_cover:bare",
+     "land_cover:snow and ice",
+     "land_cover:water",
+     "land_cover:wetland",
+     "land_cover:mangroves",
+     "land_cover:moss and lichen",
+     "elevation",
+     "slope",
+     "solar_pvout",
+     "wind_power_100m",
+     "cooling_degree_days",
+     "greenness",
+     "tree_height",
+     "biomass",
+     "water_occurrence"
+    ],
+    "width": 723,
+    "height": 696,
+    "pixel_deg": 0.0017966305682390433,
+    "west": 66.28488818461128,
+    "north": 25.677444081272398,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
    "path": "data/raw/558e0622b26fd534_export-features-waterways.geojson",
    "bytes": 453834,
    "sha256": "253e84224d8c297a8c419fc57652c9581a37fbde305b6db9da3833fbde207d8e",
@@ -2462,6 +2906,125 @@
     "pixel_deg": 0.0008983152841195216,
     "west": 12.166782208114824,
     "north": 45.57872088565628,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/64446591891e3d94_export-grid-building-height-100m.tif",
+   "bytes": 25127,
+   "sha256": "450755cc6e82452dd0603bf8edfb54ff2962135fabd6444b4454df285dd2a00b",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of building_height_100m for bounding box [66.974794, 24.813265, 67.053846, 24.88513]",
+   "provenance": {
+    "call_id": "64446591891e3d94",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "bbox": [
+       66.974794,
+       24.813265,
+       67.053846,
+       24.88513
+      ]
+     },
+     "layers": [
+      "building_height_100m"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:40:30.234Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "building_height_100m"
+    ],
+    "width": 89,
+    "height": 80,
+    "pixel_deg": 0.0008983152841195216,
+    "west": 66.97389600753095,
+    "north": 24.885130000678984,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/6492e73fa9c8ccda_export-grid-population-built-surface-flo.tif",
+   "bytes": 935180,
+   "sha256": "16199901d01b04547670aff6ea6a0222699d1d7604df6b473b504bf17abd97ea",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 200 m grid of population, built_surface, flood_river, flood_coast, liquefaction, landslide, wildfire, quake_pga, hot_days for Karachi Division (boundary 87004ad874975264)",
+   "provenance": {
+    "call_id": "6492e73fa9c8ccda",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "shapes_ref": "87004ad874975264"
+     },
+     "layers": [
+      "population",
+      "built_surface",
+      "flood_river",
+      "flood_coast",
+      "liquefaction",
+      "landslide",
+      "wildfire",
+      "quake_pga",
+      "hot_days"
+     ],
+     "cell_m": 200
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:32:23.610Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "population",
+     "built_surface",
+     "flood_river",
+     "flood_river:in_zone",
+     "flood_coast",
+     "liquefaction:very low",
+     "liquefaction:low",
+     "liquefaction:moderate",
+     "liquefaction:high",
+     "liquefaction:very high",
+     "liquefaction:in_zone",
+     "landslide:very low",
+     "landslide:low",
+     "landslide:moderate",
+     "landslide:high",
+     "landslide:very high",
+     "landslide:in_zone",
+     "wildfire:water",
+     "wildfire:WUI intermix, forest/shrubland/wetland",
+     "wildfire:WUI interface, forest/shrubland/wetland",
+     "wildfire:WUI intermix, grassland",
+     "wildfire:WUI interface, grassland",
+     "wildfire:non-WUI wildland, forest/shrubland/wetland",
+     "wildfire:non-WUI wildland, grassland",
+     "wildfire:non-WUI dense built-up",
+     "wildfire:non-WUI other land cover",
+     "wildfire:in_zone",
+     "quake_pga",
+     "quake_pga:in_zone",
+     "hot_days",
+     "hot_days:in_zone"
+    ],
+    "width": 723,
+    "height": 696,
+    "pixel_deg": 0.0017966305682390433,
+    "west": 66.28488818461128,
+    "north": 25.677444081272398,
     "crs": "EPSG:4326 (lon/lat)",
     "nodata": "NaN (outside the boundary)",
     "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
@@ -2639,6 +3202,87 @@
      "class",
      "name"
     ]
+   }
+  },
+  {
+   "path": "data/raw/8be366c43fa55da4_export-grid-population-built-surface-flo.tif",
+   "bytes": 95280,
+   "sha256": "1055cc52ebc67afdd72b61be85b7ed336c051046dafe91afce1d6d812227baad",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 100 m grid of population, built_surface, flood_river, flood_coast, liquefaction, landslide, wildfire, quake_pga, hot_days for bounding box [66.974794, 24.813265, 67.053846, 24.88513]",
+   "provenance": {
+    "call_id": "8be366c43fa55da4",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "bbox": [
+       66.974794,
+       24.813265,
+       67.053846,
+       24.88513
+      ]
+     },
+     "layers": [
+      "population",
+      "built_surface",
+      "flood_river",
+      "flood_coast",
+      "liquefaction",
+      "landslide",
+      "wildfire",
+      "quake_pga",
+      "hot_days"
+     ],
+     "cell_m": 100
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:34:54.258Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "population",
+     "built_surface",
+     "flood_river",
+     "flood_river:in_zone",
+     "flood_coast",
+     "liquefaction:very low",
+     "liquefaction:low",
+     "liquefaction:moderate",
+     "liquefaction:high",
+     "liquefaction:very high",
+     "liquefaction:in_zone",
+     "landslide:very low",
+     "landslide:low",
+     "landslide:moderate",
+     "landslide:high",
+     "landslide:very high",
+     "landslide:in_zone",
+     "wildfire:water",
+     "wildfire:WUI intermix, forest/shrubland/wetland",
+     "wildfire:WUI interface, forest/shrubland/wetland",
+     "wildfire:WUI intermix, grassland",
+     "wildfire:WUI interface, grassland",
+     "wildfire:non-WUI wildland, forest/shrubland/wetland",
+     "wildfire:non-WUI wildland, grassland",
+     "wildfire:non-WUI dense built-up",
+     "wildfire:non-WUI other land cover",
+     "wildfire:in_zone",
+     "quake_pga",
+     "quake_pga:in_zone",
+     "hot_days",
+     "hot_days:in_zone"
+    ],
+    "width": 89,
+    "height": 80,
+    "pixel_deg": 0.0008983152841195216,
+    "west": 66.97389600753095,
+    "north": 24.885130000678984,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
    }
   },
   {
@@ -2824,6 +3468,54 @@
     "pixel_deg": 0.0004491576420597608,
     "west": -0.4329879669456034,
     "north": 39.56674584668639,
+    "crs": "EPSG:4326 (lon/lat)",
+    "nodata": "NaN (outside the boundary)",
+    "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/b74ee8958702bde1_export-grid-flood-coast-flood-river-elev.tif",
+   "bytes": 91922,
+   "sha256": "7aef451ddd8869cc27c45fa2e7e450fa1c4704f1ba45867da0d2880b8e32f110",
+   "format": "tif",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_grid: 50 m grid of flood_coast, flood_river, elevation for bounding box [66.974794, 24.813265, 67.053846, 24.88513]",
+   "provenance": {
+    "call_id": "b74ee8958702bde1",
+    "tool": "export_grid",
+    "args": {
+     "area": {
+      "bbox": [
+       66.974794,
+       24.813265,
+       67.053846,
+       24.88513
+      ]
+     },
+     "layers": [
+      "flood_coast",
+      "flood_river",
+      "elevation"
+     ],
+     "cell_m": 50
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:34:30.815Z",
+    "in_calllog": true
+   },
+   "content": {
+    "bands": [
+     "flood_coast",
+     "flood_river",
+     "flood_river:in_zone",
+     "elevation"
+    ],
+    "width": 177,
+    "height": 160,
+    "pixel_deg": 0.0004491576420597608,
+    "west": 66.97434516517302,
+    "north": 24.885130000678984,
     "crs": "EPSG:4326 (lon/lat)",
     "nodata": "NaN (outside the boundary)",
     "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
@@ -3103,6 +3795,44 @@
      "height_source",
      "id",
      "num_floors"
+    ]
+   }
+  },
+  {
+   "path": "data/raw/e03a3d6292e238fb_export-features-roads.geojson",
+   "bytes": 6447385,
+   "sha256": "49237f8e5f956ee0491943b2057bb1a82413f686889cdccc86bacbb426977c93",
+   "format": "geojson",
+   "in_git": true,
+   "category": "raw_export",
+   "description": "export_features: roads for bounding box [66.974794, 24.813265, 67.053846, 24.88513]",
+   "provenance": {
+    "call_id": "e03a3d6292e238fb",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "bbox": [
+       66.974794,
+       24.813265,
+       67.053846,
+       24.88513
+      ]
+     },
+     "kind": "roads"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T06:35:12.409Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 22592,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "id",
+     "name"
     ]
    }
   },
@@ -3666,6 +4396,70 @@
      "hazard_proof_checks",
      "greenness_cross_check",
      "data_notes"
+    ]
+   }
+  },
+  {
+   "path": "plan/karachi/districts.geojson",
+   "bytes": 11629,
+   "sha256": "50ff956b454009fc0b8b1ad9f1141049d85e052f5e0d624244f45ab6f817415a",
+   "format": "geojson",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "features": 15,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "cells",
+     "id",
+     "residents_after",
+     "residents_moved_in"
+    ]
+   }
+  },
+  {
+   "path": "plan/karachi/freed_land.geojson",
+   "bytes": 13045,
+   "sha256": "26edef3136e5668fbe187017d7e95e40d0af5813fd007f29c36986dbb2b9d004",
+   "format": "geojson",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "features": 24,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "cells",
+     "id",
+     "residents_moved_out"
+    ]
+   }
+  },
+  {
+   "path": "plan/karachi/plan_meta.json",
+   "bytes": 1695,
+   "sha256": "29592486b4f0c6f6e67c9ddb53eea4e735e9d9545ae6735279c7a439b7892d57",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": "Karachi",
+   "description_by_owner": "Karachi",
+   "content": {
+    "keys": [
+     "project",
+     "name",
+     "rule",
+     "inputs",
+     "grid",
+     "stats",
+     "focus",
+     "layers",
+     "limits"
     ]
    }
   },
@@ -4723,6 +5517,11 @@
   ],
   "raw_files_without_calllog_entry": [],
   "files_without_description": [
+   "data/city/karachi/buildings.json",
+   "data/city/karachi/grids.json",
+   "data/city/karachi/meta.json",
+   "data/city/karachi/roads.json",
+   "data/city/karachi/trees.json",
    "data/city/valencia/buildings.json",
    "data/city/valencia/grids.json",
    "data/city/valencia/meta.json",
@@ -4736,8 +5535,14 @@
    "data/city/valencia/trees.json",
    "data/impact/scenario_results.json",
    "data/impact/scenarios.json",
+   "data/numbers.d/karachi/city.json",
+   "data/numbers.d/karachi/limits.json",
+   "data/numbers.d/karachi/plan.json",
+   "data/numbers.d/karachi/today.json",
    "plan/capacity.json",
    "plan/green_access_gaps.geojson",
+   "plan/karachi/districts.geojson",
+   "plan/karachi/freed_land.geojson",
    "plan/long_moves.json",
    "plan/phases.geojson",
    "plan/phases.json"
