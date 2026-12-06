@@ -2,11 +2,12 @@
 // of the bonus model. Contract for the sites: systems/README.md. Module contract: twin/README.md.
 // Layer ids start with "systems-".
 //
-// Sites: systems/sites.geojson (merged by scripts/systems/build_sites.py). While that file is missing
-// the module reads the per-system files that exist. Without any file the system draws nothing.
-// Feature properties used: id, system, kind, receipt, verified, call_ids, and every measure with the
-// unit in its name (capacity_people, pv_mwh_a, ...). Optional: name or title, why (one sentence on
-// why the site is where it is), numbers (ids in data/numbers.json, as a list or as {measure: id}).
+// Sites: systems/sites.geojson (merged by twin_api.systems.sites). While that file is missing the
+// module reads the per-system files that exist. Without any file the system draws nothing.
+// Feature properties used: id, system, kind, receipt, verified, call_ids, text, and every measure with
+// the unit in its name (capacity_people, mwh_per_year, ...). Optional: name, title or label, numbers
+// (ids in data/numbers.json, as a list or as {measure: id}), replaces (substation_new), in_zone
+// (substation_today), built (wind_cell), rank (crossing), walk_limit_m (shelters).
 //
 // Each kind has its own look (KIND below). An unknown kind is drawn by its geometry.
 // Finds: data/bonus/valencia/finds.geojson with the evidence cards in data/bonus/valencia/finds/.
@@ -20,72 +21,78 @@ const TREE_SPACING_M = 12; // one drawn tree per 12 m of a tree row
 const TREE_HEIGHT_M = 10; // drawn height of a planted tree
 const TREE_RADIUS_M = 3.2;
 const ROOF_LIFT_M = 0.6; // solar plate above the roof it sits on
-const BEACON = {
-  // drawn column per point site: height grows with the capacity measure, scale is a display choice
-  shelter: { height_m: 90, radius_m: 14, measure: 'capacity_people' },
-  substation_new: { height_m: 140, radius_m: 20, measure: 'cooling_peak_mw_served_after_plan' }
+const SHELTER_ROOF_LIFT_M = 1.2; // lit shelter roof, above a solar plate on the same roof
+const COLUMN = {
+  // drawn column per point site. With a measure, the height grows with the square root of the site's
+  // share of the largest site of its kind; the scale is a display choice.
+  new_shelter: { height_m: 90, radius_m: 14, measure: 'capacity_people', base: true },
+  existing_building: { height_m: 70, radius_m: 8, measure: 'capacity_people', base: false }, // stands on the building's own roof
+  substation_new: { height_m: 140, radius_m: 20, measure: null, base: true }
 };
-const DOT_RADIUS_M = { substation_today: 26, demand_point: 22, exit_point: 6 };
+const CANOPY_HEIGHT_M = 3; // ground solar: panel rows on canopies over paved yards
+const CANOPY_ROW_M = 6; // distance between two drawn panel rows
+const CANOPY_ROW_WIDTH_M = 3;
+const WIND_MAST_M = 100; // the wind figures of a wind cell are given at 100 m above ground (receipt value wind_power_100m)
+const WIND_MAST_RADIUS_M = 4;
+const WIND_RING_M = 50; // ring on the ground around a wind cell's point
+const DOT_RADIUS_M = { substation_today: 26, demand_point: 22 };
 const DOT_SIZE_MEASURE = { demand_point: 'residents' }; // dot area grows with this measure
-const LINE_WIDTH_M = { crossing: 14, route_out: 3, power_line_today: 4, tree_row: 3 };
-const LINE_ALPHA = { route_out: 120 }; // routes out of the zones cover every safe street there, so they stay faint
+const DOT_SIZE_REF = 500; // a dot of this many residents has the radius in DOT_RADIUS_M
+const LINE_WIDTH_M = { tree_row: 3 };
 const LINE_DEFAULT_M = 8;
-// solar plate on a roof: dim where the block's panels cover little of its cooling demand, bright from 100 %
+const CROSSING_WIDTH_M = { first: 18, last: 3 }; // crossing width from the first to the last rank
+// solar plate on a roof: dim where the block's panels cover little of its cooling demand, bright from 100 %.
+// Used only when the sites carry this measure; otherwise every plate has one colour.
 const ROOF_MEASURE = 'pv_share_of_cooling_pct';
 const roofColor = (share) => [...mix(rgb(PALETTE.buildingLit), rgb(PALETTE.energy), 0.3 + 0.7 * clamp01((Number(share) || 0) / 100)).slice(0, 3), 235];
+const ROOF_PLAIN = [...mix(rgb(PALETTE.buildingLit), rgb(PALETTE.energy), 0.8).slice(0, 3), 235];
 const ARC_HEIGHT = 0.6; // arc from a replaced substation to its new site
 const WATER_SHIMMER = 0.18; // share of the wetland opacity that pulses
-const CATCHMENT_M = 500; // ring drawn around a selected shelter (the walk distance in the card comes from the street network)
-const CATCHMENT_LIFT_M = 30; // the ring floats at roof level so buildings do not hide it
+const CATCHMENT_LIFT_M = 30; // the walk-limit ring of a selected shelter floats at roof level so buildings do not hide it
 const FIND_PIN_M = 70; // height of the label pin over a find
 const FIND_FILE = 'data/bonus/valencia/finds.geojson';
 const FIND_IMAGES = 'data/bonus/valencia/finds';
 
 const SYSTEMS = {
-  energy: { control: 'power', label: 'Power', note: 'rooftop solar, wind, substations', color: PALETTE.energy },
+  energy: { control: 'power', label: 'Power', note: 'rooftop and ground solar, wind, substations', color: PALETTE.energy },
   transit: { control: 'transit', label: 'Transit', note: 'demand and river crossings', color: PALETTE.transit },
   shade: { control: 'shade', label: 'Shade', note: 'tree rows and wetlands where heat lands', color: PALETTE.shade },
-  shelters: { control: 'shelters', label: 'Shelters', note: 'safe buildings within a 500 m walk', color: PALETTE.shelters }
+  shelters: { control: 'shelters', label: 'Shelters', note: 'safe buildings within a walk', color: PALETTE.shelters }
 };
 const SYSTEM_IDS = Object.keys(SYSTEMS);
 
-// kind -> how it is drawn. roof: solar plate on the roof. beacon: column. dot: flat disc.
-// line, faint: paths. trees: planted columns along a path. heat: hot area that cools with the plan.
-// water: wetland. gap: area that the system does not reach. area: plain fill.
+// kind -> how it is drawn. roof: solar plates on the roofs of the city buildings. canopy: rows of panels
+// over the ground. mast: thin column with a ring. column: column on the ground. lit: the shelter's
+// own building with a lit roof and a column on top. dot: flat disc. crossing: line, wider by rank.
+// trees: planted columns along a path. heat: hot area that cools with the plan. water: wetland.
 const KIND = {
   rooftop_pv: 'roof',
-  solar_pv: 'area',
-  wind_cell: 'area',
-  substation_new: 'beacon',
+  ground_pv: 'canopy',
+  wind_cell: 'mast',
+  substation_new: 'column',
   substation_today: 'dot',
-  power_line_today: 'faint',
-  crossing: 'line',
+  crossing: 'crossing',
   demand_point: 'dot',
   heat_spot: 'heat',
-  hot_cell: 'heat',
   tree_row: 'trees',
   wetland: 'water',
-  shelter: 'beacon',
-  gap_cell: 'gap',
-  route_out: 'line',
-  exit_point: 'dot'
+  existing_building: 'lit',
+  new_shelter: 'column'
 };
+// kind -> [one, many]
 const KIND_LABEL = {
-  rooftop_pv: 'rooftop solar',
-  wind_cell: 'wind cells',
-  substation_new: 'new substations',
-  substation_today: 'substations today',
-  power_line_today: 'power lines today',
-  crossing: 'river crossings',
-  demand_point: 'demand points',
-  heat_spot: 'heat spots',
-  hot_cell: 'hot cells',
-  tree_row: 'tree rows',
-  wetland: 'wetlands',
-  shelter: 'shelters',
-  gap_cell: 'cells beyond a 500 m walk',
-  route_out: 'routes out',
-  exit_point: 'exit points'
+  rooftop_pv: ['rooftop solar block', 'rooftop solar blocks'],
+  ground_pv: ['ground solar site', 'ground solar sites'],
+  wind_cell: ['wind cell', 'wind cells'],
+  substation_new: ['new substation', 'new substations'],
+  substation_today: ['substation today', 'substations today'],
+  crossing: ['river crossing', 'river crossings'],
+  demand_point: ['demand point', 'demand points'],
+  heat_spot: ['heat spot', 'heat spots'],
+  tree_row: ['tree row', 'tree rows'],
+  wetland: ['wetland', 'wetlands'],
+  existing_building: ['existing building as shelter', 'existing buildings as shelters'],
+  new_shelter: ['new shelter', 'new shelters']
 };
 // per-system file -> system and the kind its features have when they carry none
 const PER_SYSTEM_FILES = [
@@ -104,9 +111,28 @@ const FIND_CLASSES = {
 };
 const ZONE_NAMES = { flood_river: 'river flood', flood_coast: 'coastal flood', wildfire: 'wildfire', liquefaction: 'liquefaction', landslide: 'landslide' };
 
-const SKIP = new Set(['id', 'system', 'kind', 'name', 'title', 'spot', 'why', 'text', 'receipt', 'verified', 'call_ids', 'numbers', 'note', 'reason', 'centroid_lon', 'centroid_lat', 'building_id']);
+// properties that are no row of a card: identity, text, receipts, internal references
+const SKIP = new Set(['id', 'system', 'kind', 'name', 'title', 'label', 'spot', 'why', 'text', 'receipt', 'verified', 'call_ids', 'numbers', 'note', 'reason', 'centroid_lon', 'centroid_lat', 'building_id', 'source_file', 'values_from', 'zone_source', 'receipt_group', 'building_floors_source', 'zone_mid_lonlat']);
+// measure names whose unit is the whole name or whose words read badly
+const LABELS = {
+  kwp: ['Peak power', 'kWp'],
+  mwh_per_year: ['Energy', 'MWh per year'],
+  aep_mwh: ['Energy of one turbine', 'MWh per year'],
+  pvout_kwh_per_kwp_day: ['Solar yield', 'kWh per kWp a day'],
+  pvout_min: ['Solar yield, lowest cell', 'kWh per kWp a day'],
+  pvout_max: ['Solar yield, highest cell', 'kWh per kWp a day'],
+  pvout_city_percentile: ['Solar yield, percentile among the city cells', ''],
+  ghi_kwh_per_m2_day: ['Solar radiation', 'kWh per m² a day'],
+  max_depth_rp500_m: ['Deepest river flood on the line, 1 in 500 years', 'm'],
+  max_depth_rp500_100m_m: ['Deepest river flood on the line, 1 in 500 years, 100 m grid', 'm'],
+  max_depth_rp100_m: ['Deepest river flood on the line, 1 in 100 years', 'm'],
+  max_depth_rp10_m: ['Deepest river flood on the line, 1 in 10 years', 'm'],
+  benefit_residents_per_m: ['Residents linked per metre in the zone', ''],
+  receipt_not_modelled: ['Zones the toolkit does not model here', ''],
+  hazards: ['Hazard zones', '']
+};
 // unit suffixes of measure names, longest first
-const UNITS = [['_per_ha', 'per ha'], ['_m_s', 'm/s'], ['_w_m2', 'W/m²'], ['_mwh_a', 'MWh per year'], ['_km2', 'km²'], ['_m2', 'm²'], ['_m3', 'm³'], ['_gwh', 'GWh'], ['_mwh', 'MWh'], ['_kwh', 'kWh'], ['_kwp', 'kWp'], ['_mw', 'MW'], ['_kw', 'kW'], ['_kv', 'kV'], ['_km', 'km'], ['_ha', 'ha'], ['_pct', '%'], ['_people', 'people'], ['_m', 'm']];
+const UNITS = [['_per_ha', 'per ha'], ['_m_s', 'm/s'], ['_ms', 'm/s'], ['_w_m2', 'W/m²'], ['_mwh_a', 'MWh per year'], ['_km2', 'km²'], ['_m2', 'm²'], ['_m3', 'm³'], ['_gwh', 'GWh'], ['_mwh', 'MWh'], ['_kwh', 'kWh'], ['_kwp', 'kWp'], ['_mw', 'MW'], ['_kw', 'kW'], ['_kv', 'kV'], ['_km', 'km'], ['_ha', 'ha'], ['_pct', '%'], ['_people', 'people'], ['_m', 'm']];
 
 function words(s) {
   const t = String(s || '').replace(/_/g, ' ').trim();
@@ -114,8 +140,17 @@ function words(s) {
 }
 
 function measure(key) {
-  for (const [suffix, unit] of UNITS) if (key.endsWith(suffix)) return { label: words(key.slice(0, -suffix.length)), unit };
-  return { label: words(key), unit: /^residents/.test(key) ? 'residents' : '' };
+  if (LABELS[key]) return { label: LABELS[key][0], unit: LABELS[key][1] };
+  // zone keys inside a name read as the zone's name: length_in_flood_river_m -> Length in river flood
+  let name = key;
+  for (const [z, n] of Object.entries(ZONE_NAMES)) name = name.replace(z, n.replace(/ /g, '_'));
+  for (const [suffix, unit] of UNITS) if (name.endsWith(suffix)) return { label: words(name.slice(0, -suffix.length)), unit };
+  return { label: words(name), unit: /^residents/.test(key) ? 'residents' : '' };
+}
+
+function kindLabel(kind, n = 1) {
+  const l = KIND_LABEL[kind];
+  return l ? l[n === 1 ? 0 : 1] : words(kind).toLowerCase();
 }
 
 function ringCentroid(ring) {
@@ -152,6 +187,31 @@ function along(path, step) {
   return out;
 }
 
+/** East-west rows across a polygon every `step` metres: [[x0, y], [x1, y]] per row piece. */
+function rows(polygon, step) {
+  let y0 = Infinity;
+  let y1 = -Infinity;
+  for (const [, y] of polygon[0]) {
+    if (y < y0) y0 = y;
+    if (y > y1) y1 = y;
+  }
+  const dy = step / 110540;
+  const out = [];
+  for (let y = y0 + dy / 2; y < y1; y += dy) {
+    const xs = [];
+    for (const ring of polygon) {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i];
+        const [xj, yj] = ring[j];
+        if (yi > y !== yj > y) xs.push(xi + ((y - yi) * (xj - xi)) / (yj - yi));
+      }
+    }
+    xs.sort((a, b) => a - b);
+    for (let k = 0; k + 1 < xs.length; k += 2) out.push([[xs[k], y], [xs[k + 1], y]]);
+  }
+  return out;
+}
+
 function insidePolygon(x, y, polygon) {
   let inside = false;
   for (const ring of polygon) {
@@ -169,7 +229,7 @@ function lift(polygon, z) {
 }
 
 function emptyGroups() {
-  return { roof: [], roofEdge: [], area: [], heat: [], water: [], gap: [], line: [], faint: [], trees: [], dot: [], beacon: [], arc: [], plant: [] };
+  return { roof: [], roofEdge: [], area: [], heat: [], water: [], line: [], faint: [], canopy: [], mast: [], trees: [], dot: [], column: [], lit: [], arc: [], plant: [] };
 }
 
 export default {
@@ -217,20 +277,26 @@ export default {
       });
     }
 
-    // rooftop solar: the roofs of the city buildings inside a solar area get a plate
-    const roofs = features.some((f) => KIND[f.properties.kind] === 'roof');
-    let roofsIn = () => [];
-    if (roofs) roofsIn = await this.roofIndex(ctx);
+    // solar plates and lit shelters sit on the roofs the city module draws
+    const onRoofs = features.some((f) => KIND[f.properties.kind] === 'roof' || KIND[f.properties.kind] === 'lit');
+    this.roofs = onRoofs ? await this.buildingIndex(ctx) : null;
+    this.roofScale = features.some((f) => KIND[f.properties.kind] === 'roof' && f.properties[ROOF_MEASURE] != null);
 
     this.groups = {};
     this.count = {};
     this.kinds = {};
-    this.capMax = {};
+    this.sizeMax = {};
+    this.rankMax = {};
+    this.sized = {}; // kinds whose column height follows a measure
     for (const s of SYSTEM_IDS) this.groups[s] = emptyGroups();
     for (const f of features) {
       const p = f.properties;
-      const bm = BEACON[p.kind];
-      if (bm && Number(p[bm.measure]) > 0) this.capMax[p.kind] = Math.max(this.capMax[p.kind] || 0, Number(p[bm.measure]));
+      const c = COLUMN[p.kind];
+      if (c && c.measure && Number(p[c.measure]) > 0) {
+        this.sizeMax[p.kind] = Math.max(this.sizeMax[p.kind] || 0, Number(p[c.measure]));
+        this.sized[p.kind] = true;
+      }
+      if (Number(p.rank) > 0) this.rankMax[p.kind] = Math.max(this.rankMax[p.kind] || 0, Number(p.rank));
     }
     // the toolkit calls behind the sites, for the input rows of a card (the call log loads asynchronously)
     this.calls = {};
@@ -240,14 +306,19 @@ export default {
         const call = await ctx.calllog.get(c);
         if (!call) return;
         const a = call.args || {};
-        const what = a.kind || (a.layers ? [].concat(a.layers).join(', ') : a.name || (a.sites ? 'sites' : '')) || c;
+        const what = a.kind || (a.layers ? [].concat(a.layers).join(', ') : a.name || (a.sites ? 'sites' : a.boundary_ref ? 'city boundary' : '')) || c;
         this.calls[c] = { tool: call.tool, what: String(what) };
       } catch (e) {
         /* a call missing from the log keeps its bare id */
       }
     }));
     const byId = new Map(features.map((f) => [f.properties.id, f]));
-    for (const f of features) this.place(f, byId, roofsIn);
+    for (const f of features) this.place(f, byId);
+    // one column layer per radius: the data arrays are built here once, never per frame
+    for (const s of SYSTEM_IDS) {
+      const g = this.groups[s];
+      g.columnBy = [...new Set(g.column.map((d) => d.radius))].map((r) => ({ r, data: g.column.filter((d) => d.radius === r), base: g.column.filter((d) => d.radius === r && d.base) }));
+    }
 
     // ---- finds of the bonus model
     const findFile = ctx.params.get('finds') || FIND_FILE;
@@ -279,10 +350,12 @@ export default {
     this.slot = ctx.ui.slot('finds');
     this.slot.hidden = true;
     this.selected = null;
+    this.selectedRing = null;
     this.selectedCard = null;
     ctx.onFrame((dt, state) => {
       if (this.selectedCard && state.selection !== this.selectedCard) {
         this.selected = null;
+        this.selectedRing = null;
         this.selectedCard = null;
         this.slot.hidden = true;
         this.slot.replaceChildren();
@@ -293,16 +366,17 @@ export default {
   },
 
   /**
-   * Returns polygon -> city buildings whose centre lies inside it (with their drawn height h).
-   * Uses the buildings of the city module, so a plate sits on the same roof the city draws.
-   * Without the city module it returns no roofs and the solar area is drawn flat.
+   * Returns the city buildings that stand in the plan (safe and receiving), with their drawn height h:
+   * `inPolygon(polygon)` lists those whose centre lies inside it, `at(lon, lat)` the one whose footprint
+   * holds the point. Uses the buildings of the city module, so a plate sits on the same roof the city
+   * draws. Without the city module it returns null and the sites are drawn on the ground.
    */
-  async roofIndex(ctx) {
+  async buildingIndex(ctx) {
     let buildings = null;
     try {
       await ctx.ready('city');
       const c = ctx.shared.city;
-      if (c && c.safe) buildings = c.safe; // zoned buildings sink in the plan and get no panels
+      if (c) buildings = [...(c.safe || []), ...(c.receiving || [])]; // zoned buildings sink in the plan
     } catch (e) {
       buildings = null;
     }
@@ -314,31 +388,46 @@ export default {
       if (!buckets.has(key)) buckets.set(key, []);
       buckets.get(key).push(b);
     }
-    return (polygon) => {
-      const ring = polygon[0];
-      let x0 = Infinity;
-      let y0 = Infinity;
-      let x1 = -Infinity;
-      let y1 = -Infinity;
-      for (const [x, y] of ring) {
-        if (x < x0) x0 = x;
-        if (x > x1) x1 = x;
-        if (y < y0) y0 = y;
-        if (y > y1) y1 = y;
-      }
-      const out = [];
+    const near = (x0, y0, x1, y1, fn) => {
       for (let bx = Math.floor(x0 * k); bx <= Math.floor(x1 * k); bx++) {
         for (let by = Math.floor(y0 * k); by <= Math.floor(y1 * k); by++) {
           const list = buckets.get(`${bx},${by}`);
-          if (!list) continue;
-          for (const b of list) if (b.lon >= x0 && b.lon <= x1 && b.lat >= y0 && b.lat <= y1 && insidePolygon(b.lon, b.lat, polygon)) out.push(b);
+          if (list) for (const b of list) fn(b);
         }
       }
-      return out;
+    };
+    return {
+      inPolygon(polygon) {
+        let x0 = Infinity;
+        let y0 = Infinity;
+        let x1 = -Infinity;
+        let y1 = -Infinity;
+        for (const [x, y] of polygon[0]) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+        }
+        const out = [];
+        near(x0, y0, x1, y1, (b) => {
+          if (b.lon >= x0 && b.lon <= x1 && b.lat >= y0 && b.lat <= y1 && insidePolygon(b.lon, b.lat, polygon)) out.push(b);
+        });
+        return out;
+      },
+      at(lon, lat) {
+        // a footprint's centre lies within one bucket of any point inside it, except for very large buildings.
+        // Only the outline counts: a site point at the centre of a building with a courtyard lies in the courtyard.
+        const pad = 1 / k;
+        let found = null;
+        near(lon - pad, lat - pad, lon + pad, lat + pad, (b) => {
+          if (!found && insidePolygon(lon, lat, [b.polygon[0]])) found = b;
+        });
+        return found;
+      }
     };
   },
 
-  place(f, byId, roofsIn) {
+  place(f, byId) {
     const g = f.geometry;
     if (!g) return;
     const p = f.properties;
@@ -353,29 +442,54 @@ export default {
     const paths = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
     const points = g.type === 'Point' ? [g.coordinates] : g.type === 'MultiPoint' ? g.coordinates : [];
     let as = KIND[p.kind] || (points.length ? 'dot' : paths.length ? 'line' : 'area');
+    // a point kind given as an area is drawn at the area's centre
+    const at = points.length ? points : Number.isFinite(p.centroid_lon) ? [[p.centroid_lon, p.centroid_lat]] : polys.map((poly) => ringCentroid(poly[0]));
+    const column = (c, z = 0) => {
+      const spec = COLUMN[p.kind];
+      const v = spec.measure ? Number(p[spec.measure]) : NaN;
+      const share = this.sizeMax[p.kind] && v > 0 ? Math.sqrt(v / this.sizeMax[p.kind]) : 0.5;
+      return { p, position: [c[0], c[1], z], height: spec.height_m * (0.35 + 0.65 * share), radius: spec.radius_m, base: spec.base && z === 0, color: [...base.slice(0, 3), 235] };
+    };
 
-    // a point site drawn as a column or disc; an area site of a point kind is drawn at its centre
-    if (as === 'beacon' || as === 'dot') {
-      const at = points.length ? points : Number.isFinite(p.centroid_lon) ? [[p.centroid_lon, p.centroid_lat]] : polys.map((poly) => ringCentroid(poly[0]));
+    // the shelter's own building: its roof lights up and a column stands on it; without the building, a column on the ground
+    if (as === 'lit') {
       for (const c of at) {
-        if (as === 'beacon') {
-          const bm = BEACON[p.kind];
-          const cap = Number(p[bm.measure]);
-          const share = this.capMax[p.kind] && cap > 0 ? Math.sqrt(cap / this.capMax[p.kind]) : 0.5;
-          groups.beacon.push({ p, position: [c[0], c[1]], height: bm.height_m * (0.35 + 0.65 * share), radius: bm.radius_m, color: [...base.slice(0, 3), 235] });
-        } else {
-          const r0 = DOT_RADIUS_M[p.kind] || 20;
-          const m = DOT_SIZE_MEASURE[p.kind];
-          const r = m && Number(p[m]) > 0 ? r0 * Math.max(0.4, Math.min(2.2, Math.sqrt(Number(p[m]) / 500))) : r0;
-          const dim = p.kind === 'substation_today' || p.kind === 'exit_point';
-          groups.dot.push({ p, position: [c[0], c[1]], radius: r, color: dim ? mix(base, rgb(PALETTE.muted), 0.55).slice(0, 3).concat(170) : [...base.slice(0, 3), 210] });
-        }
+        const b = this.roofs ? this.roofs.at(c[0], c[1]) : null;
+        if (b) {
+          groups.lit.push({ p, position: [c[0], c[1]], polygon: lift(b.polygon, b.h + SHELTER_ROOF_LIFT_M), color: [...base.slice(0, 3), 240] });
+          groups.column.push(column(c, b.h + SHELTER_ROOF_LIFT_M));
+        } else groups.column.push({ ...column(c), base: true });
       }
-      if (as === 'beacon' && polys.length) for (const polygon of polys) groups.area.push({ p, polygon, color: [...base.slice(0, 3), 70] });
+      return;
+    }
+
+    if (as === 'column') {
+      for (const c of at) groups.column.push(column(c));
+      if (polys.length) for (const polygon of polys) groups.area.push({ p, polygon, color: [...base.slice(0, 3), 70] });
       // a new substation that replaces one of today's: an arc from the old site to the new one
-      if (p.kind === 'substation_new' && p.replaces && byId.has(p.replaces)) {
+      if (p.replaces && byId.has(p.replaces)) {
         const old = byId.get(p.replaces).geometry;
-        if (old && old.type === 'Point' && points.length) groups.arc.push({ p, from: old.coordinates, to: points[0], color: [...base.slice(0, 3), 230] });
+        if (old && old.type === 'Point' && at.length) groups.arc.push({ p, from: old.coordinates, to: at[0], color: [...base.slice(0, 3), 230] });
+      }
+      return;
+    }
+
+    if (as === 'mast') {
+      const built = p.built !== false;
+      for (const c of at) groups.mast.push({ p, position: [c[0], c[1]], color: [...base.slice(0, 3), built ? 235 : 110] });
+      return;
+    }
+
+    if (as === 'dot') {
+      for (const c of at) {
+        const r0 = DOT_RADIUS_M[p.kind] || 20;
+        const m = DOT_SIZE_MEASURE[p.kind];
+        const r = m && Number(p[m]) > 0 ? r0 * Math.max(0.4, Math.min(2.2, Math.sqrt(Number(p[m]) / DOT_SIZE_REF))) : r0;
+        if (p.kind === 'substation_today') {
+          // today's substations are muted; those in a hazard zone get an amber ring
+          const zoned = p.in_zone === true;
+          groups.dot.push({ p, position: [c[0], c[1]], radius: r, color: mix(base, rgb(PALETTE.muted), 0.55).slice(0, 3).concat(zoned ? 120 : 170), line: zoned ? rgb(PALETTE.warn, 240) : [255, 255, 255, 120], lineWidth: zoned ? 6 : 1 });
+        } else groups.dot.push({ p, position: [c[0], c[1]], radius: r, color: [...base.slice(0, 3), 210], line: [255, 255, 255, 120], lineWidth: 1 });
       }
       return;
     }
@@ -390,32 +504,35 @@ export default {
     }
 
     if (paths.length) {
-      const faint = as === 'faint';
-      for (const path of paths) {
-        groups[faint ? 'faint' : 'line'].push({
-          p,
-          path,
-          width: LINE_WIDTH_M[p.kind] || LINE_DEFAULT_M,
-          color: faint ? mix(base, rgb(PALETTE.muted), 0.5).slice(0, 3).concat(150) : [...base.slice(0, 3), LINE_ALPHA[p.kind] || 235]
-        });
+      // a crossing is wider and brighter the higher its rank (rank 1 links the most residents per metre in the zone)
+      let width = LINE_WIDTH_M[p.kind] || LINE_DEFAULT_M;
+      let alpha = 235;
+      if (as === 'crossing') {
+        const n = this.rankMax[p.kind] || 0;
+        const t = n > 1 && Number(p.rank) > 0 ? 1 - (Number(p.rank) - 1) / (n - 1) : 0.5;
+        width = CROSSING_WIDTH_M.last + (CROSSING_WIDTH_M.first - CROSSING_WIDTH_M.last) * t * t;
+        alpha = Math.round(70 + 185 * t);
       }
+      for (const path of paths) groups.line.push({ p, path, width, color: [...base.slice(0, 3), alpha] });
       return;
     }
 
     for (const polygon of polys) {
       if (!polygon.length || polygon[0].length < 4) continue;
       if (as === 'roof') {
-        const found = roofsIn ? roofsIn(polygon) : null;
+        const found = this.roofs ? this.roofs.inPolygon(polygon) : null;
         if (found && found.length) {
-          for (const b of found) groups.roof.push({ p, polygon: lift(b.polygon, b.h + ROOF_LIFT_M), color: roofColor(p[ROOF_MEASURE]) });
+          const color = this.roofScale ? roofColor(p[ROOF_MEASURE]) : ROOF_PLAIN;
+          for (const b of found) groups.roof.push({ p, polygon: lift(b.polygon, b.h + ROOF_LIFT_M), color });
           groups.roofEdge.push({ p, path: polygon[0], color: [...base.slice(0, 3), 120] });
         } else groups.area.push({ p, polygon, color: [...base.slice(0, 3), 70] });
+      } else if (as === 'canopy') {
+        groups.area.push({ p, polygon, color: [...mix(base, rgb(PALETTE.ground), 0.6).slice(0, 3), 150] });
+        for (const [a, b] of rows(polygon, CANOPY_ROW_M)) groups.canopy.push({ p, from: [a[0], a[1], CANOPY_HEIGHT_M], to: [b[0], b[1], CANOPY_HEIGHT_M] });
       } else if (as === 'heat') {
         groups.heat.push({ p, polygon, path: polygon[0] });
       } else if (as === 'water') {
         groups.water.push({ p, polygon, color: mix(rgb(PALETTE.coast), rgb(PALETTE.shade), 0.35).slice(0, 3).concat(170) });
-      } else if (as === 'gap') {
-        groups.gap.push({ p, polygon, path: polygon[0], color: [...rgb(PALETTE.warn).slice(0, 3), 70] });
       } else {
         groups.area.push({ p, polygon, color: [...base.slice(0, 3), 80] });
       }
@@ -436,10 +553,6 @@ export default {
       const id = (name) => `systems-${s}-${name}`;
       const grow = smooth(clamp01(q));
       if (g.area.length) out.push(new deck.SolidPolygonLayer({ id: id('area'), data: g.area, getPolygon: (d) => d.polygon, getFillColor: (d) => d.color, opacity: q, pickable: true }));
-      if (g.gap.length) {
-        out.push(new deck.SolidPolygonLayer({ id: id('gap'), data: g.gap, getPolygon: (d) => d.polygon, getFillColor: (d) => d.color, opacity: q, pickable: true }));
-        out.push(new deck.PathLayer({ id: id('gap-edge'), data: g.gap, getPath: (d) => d.path, getColor: rgb(PALETTE.warn, 200), getWidth: 2, widthUnits: 'meters', widthMinPixels: 1, opacity: q }));
-      }
       if (g.heat.length) {
         // hot before the plan, cooled after it: two fills cross-fade with state.plan
         const plan = smooth(clamp01(state.plan));
@@ -451,27 +564,30 @@ export default {
         const shimmer = 1 - WATER_SHIMMER + WATER_SHIMMER * Math.sin(state.t * 1.3);
         out.push(new deck.SolidPolygonLayer({ id: id('water'), data: g.water, getPolygon: (d) => d.polygon, getFillColor: (d) => d.color, opacity: q * shimmer, pickable: true }));
       }
+      if (g.canopy.length) out.push(new deck.LineLayer({ id: id('canopy'), data: g.canopy, getSourcePosition: (d) => d.from, getTargetPosition: (d) => d.to, getColor: rgb(PALETTE.energy, 230), getWidth: CANOPY_ROW_WIDTH_M, widthUnits: 'meters', widthMinPixels: 1, opacity: q, pickable: true }));
       if (g.roof.length) out.push(new deck.SolidPolygonLayer({ id: id('roof'), data: g.roof, getPolygon: (d) => d.polygon, getFillColor: (d) => d.color, opacity: q, pickable: true }));
       if (g.roofEdge.length) out.push(new deck.PathLayer({ id: id('roof-edge'), data: g.roofEdge, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: 3, widthUnits: 'meters', widthMinPixels: 1, opacity: q * 0.6 }));
+      if (g.lit.length) out.push(new deck.SolidPolygonLayer({ id: id('lit'), data: g.lit, getPolygon: (d) => d.polygon, getFillColor: (d) => d.color, opacity: q, pickable: true }));
       if (g.faint.length) out.push(new deck.PathLayer({ id: id('faint'), data: g.faint, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 1, capRounded: true, jointRounded: true, opacity: q, pickable: true }));
-      if (g.line.length) out.push(new deck.PathLayer({ id: id('line'), data: g.line, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 2, capRounded: true, jointRounded: true, opacity: q, pickable: true }));
+      if (g.line.length) out.push(new deck.PathLayer({ id: id('line'), data: g.line, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 1, capRounded: true, jointRounded: true, opacity: q, pickable: true }));
       if (g.plant.length) {
         out.push(new deck.ColumnLayer({ id: id('trees'), data: g.plant, getPosition: (d) => d.position, diskResolution: 6, radius: TREE_RADIUS_M, extruded: true, getElevation: TREE_HEIGHT_M, elevationScale: grow, getFillColor: rgb(PALETTE.shade, 235), material: { ambient: 0.55, diffuse: 0.5, shininess: 8 }, opacity: Math.min(1, q * 1.5), pickable: true }));
       }
-      if (g.dot.length) out.push(new deck.ScatterplotLayer({ id: id('dot'), data: g.dot, getPosition: (d) => d.position, getRadius: (d) => d.radius, radiusUnits: 'meters', radiusMinPixels: 2, getFillColor: (d) => d.color, stroked: true, getLineColor: [255, 255, 255, 120], lineWidthMinPixels: 0.5, opacity: q, pickable: true }));
+      if (g.dot.length) out.push(new deck.ScatterplotLayer({ id: id('dot'), data: g.dot, getPosition: (d) => d.position, getRadius: (d) => d.radius, radiusUnits: 'meters', radiusMinPixels: 2, getFillColor: (d) => d.color, stroked: true, getLineColor: (d) => d.line, getLineWidth: (d) => d.lineWidth, lineWidthUnits: 'meters', lineWidthMinPixels: 0.5, opacity: q, pickable: true }));
+      if (g.mast.length) {
+        out.push(new deck.ScatterplotLayer({ id: id('mast-ring'), data: g.mast, getPosition: (d) => d.position, getRadius: WIND_RING_M, radiusUnits: 'meters', filled: true, getFillColor: (d) => [...d.color.slice(0, 3), 30], stroked: true, getLineColor: (d) => d.color, lineWidthUnits: 'meters', getLineWidth: 3, lineWidthMinPixels: 1, opacity: q }));
+        out.push(new deck.ColumnLayer({ id: id('mast'), data: g.mast, getPosition: (d) => d.position, diskResolution: 8, radius: WIND_MAST_RADIUS_M, extruded: true, getElevation: WIND_MAST_M, elevationScale: grow, getFillColor: (d) => d.color, material: { ambient: 0.7, diffuse: 0.45, shininess: 40 }, opacity: q, pickable: true }));
+      }
       if (g.arc.length) out.push(new deck.ArcLayer({ id: id('arc'), data: g.arc, getSourcePosition: (d) => d.from, getTargetPosition: (d) => d.to, getSourceColor: rgb(PALETTE.muted, 200), getTargetColor: (d) => d.color, getWidth: 3, widthMinPixels: 2, getHeight: ARC_HEIGHT, opacity: q, pickable: true }));
-      if (g.beacon.length) {
-        for (const r of [...new Set(g.beacon.map((d) => d.radius))]) {
-          const data = g.beacon.filter((d) => d.radius === r);
-          out.push(new deck.ScatterplotLayer({ id: id(`beacon-base-${r}`), data, getPosition: (d) => d.position, getRadius: r * 3.2, radiusUnits: 'meters', filled: true, getFillColor: (d) => [...d.color.slice(0, 3), 45], stroked: true, getLineColor: (d) => d.color, lineWidthUnits: 'meters', getLineWidth: 2, lineWidthMinPixels: 1, opacity: q }));
-          out.push(new deck.ColumnLayer({ id: id(`beacon-${r}`), data, getPosition: (d) => d.position, diskResolution: 12, radius: r, extruded: true, getElevation: (d) => d.height, elevationScale: grow, getFillColor: (d) => d.color, material: { ambient: 0.7, diffuse: 0.45, shininess: 40 }, opacity: q, pickable: true }));
-        }
+      for (const { r, data, base } of g.columnBy) {
+        if (base.length) out.push(new deck.ScatterplotLayer({ id: id(`column-base-${r}`), data: base, getPosition: (d) => d.position, getRadius: r * 3.2, radiusUnits: 'meters', filled: true, getFillColor: (d) => [...d.color.slice(0, 3), 45], stroked: true, getLineColor: (d) => d.color, lineWidthUnits: 'meters', getLineWidth: 2, lineWidthMinPixels: 1, opacity: q }));
+        out.push(new deck.ColumnLayer({ id: id(`column-${r}`), data, getPosition: (d) => d.position, diskResolution: 12, radius: r, extruded: true, getElevation: (d) => d.height, elevationScale: grow, getFillColor: (d) => d.color, material: { ambient: 0.7, diffuse: 0.45, shininess: 40 }, opacity: q, pickable: true }));
       }
     }
 
-    // ring around a selected shelter: its 500 m catchment as a circle
-    if (this.selected && this.selected.p && this.selected.p.kind === 'shelter' && this.selected.position) {
-      out.push(new deck.ScatterplotLayer({ id: 'systems-selected-catchment', data: [this.selected], getPosition: (d) => [d.position[0], d.position[1], CATCHMENT_LIFT_M], getRadius: CATCHMENT_M, radiusUnits: 'meters', filled: true, getFillColor: rgb(PALETTE.shelters, 28), stroked: true, getLineColor: rgb(PALETTE.shelters, 230), lineWidthUnits: 'meters', getLineWidth: 6, lineWidthMinPixels: 1.5 }));
+    // ring around a selected shelter: its walk limit as a straight-line circle
+    if (this.selectedRing) {
+      out.push(new deck.ScatterplotLayer({ id: 'systems-selected-catchment', data: this.selectedRing, getPosition: (d) => d.position, getRadius: (d) => d.radius, radiusUnits: 'meters', filled: true, getFillColor: rgb(PALETTE.shelters, 28), stroked: true, getLineColor: rgb(PALETTE.shelters, 230), lineWidthUnits: 'meters', getLineWidth: 6, lineWidthMinPixels: 1.5 }));
     }
 
     // finds of the bonus model
@@ -491,10 +607,13 @@ export default {
     const d = info.object;
     if (!d || !d.p) return null;
     const lid = String(info.layer && info.layer.id);
-    const card = lid.startsWith('systems-finds') ? this.findCard(d.p) : this.siteCard(d, ctx);
-    this.selected = lid.startsWith('systems-finds') ? null : d;
+    const isFind = lid.startsWith('systems-finds');
+    const card = isFind ? this.findCard(d.p) : this.siteCard(d, ctx);
+    this.selected = isFind ? null : d;
+    const limit = !isFind && d.p.system === 'shelters' ? Number(d.p.walk_limit_m) : NaN;
+    this.selectedRing = limit > 0 && d.position ? [{ position: [d.position[0], d.position[1], CATCHMENT_LIFT_M], radius: limit }] : null;
     this.selectedCard = card;
-    if (lid.startsWith('systems-finds')) this.showEvidence(d.p);
+    if (isFind) this.showEvidence(d.p);
     else {
       this.slot.hidden = true;
       this.slot.replaceChildren();
@@ -513,8 +632,14 @@ export default {
     else if (p.numbers && typeof p.numbers === 'object') Object.assign(ids, p.numbers);
     const rows = [];
     for (const [key, value] of Object.entries(p)) {
-      if (SKIP.has(key) || key.startsWith('__') || value == null || typeof value === 'object') continue;
+      if (SKIP.has(key) || key.startsWith('__') || value == null) continue;
       const m = measure(key);
+      // a list of names or zones reads as text; other objects (receipt details, zone shares) stay out of the card
+      if (Array.isArray(value)) {
+        if (value.length && value.every((v) => typeof v === 'string')) rows.push({ label: m.label, value: value.map((v) => ZONE_NAMES[v] || v).join(', ') });
+        continue;
+      }
+      if (typeof value === 'object') continue;
       // the registry entry wins when it exists; until then the site's own value is shown as unverified
       if (ids[key] && ctx.numbers.has(ids[key])) rows.push({ label: m.label, number: ids[key], unit: m.unit || undefined });
       else if (typeof value === 'number') rows.push({ label: m.label, value, unit: m.unit, receipt, status });
@@ -526,13 +651,13 @@ export default {
       const call = this.calls[c];
       rows.push({ label: `Input: ${call ? call.tool : 'toolkit call'}`, value: call ? call.what : c, receipt: c });
     }
-    const kind = KIND_LABEL[p.kind] ? words(KIND_LABEL[p.kind]).replace(/s$/, '') : words(p.kind);
+    const kind = words(kindLabel(p.kind));
     return {
       kicker: `City system · ${system.label} · ${kind}`,
-      title: p.name || p.title || `${kind} ${p.id || ''}`.trim(),
+      title: p.name || p.title || p.label || `${kind} ${p.id || ''}`.trim(),
       rows,
-      note: p.why || p.text || p.reason || p.note || (p.kind === 'shelter' ? `The ring shows ${CATCHMENT_M} m around the shelter as a straight-line circle, drawn at roof level. The walk distances in this card come from the street network.` : ''),
-      source: p.__file || `${this.base}/sites.geojson`
+      note: p.why || p.text || p.reason || p.note || '',
+      source: p.source_file && p.__file && p.source_file !== p.__file ? `${p.__file}, from ${p.source_file}` : p.__file || `${this.base}/sites.geojson`
     };
   },
 
@@ -597,14 +722,29 @@ export default {
         if (this.files.length) blocks.push(`<b>${sys.label}</b> No ${sys.label.toLowerCase()} file in ${this.base}/ yet.`);
         continue;
       }
-      const parts = Object.entries(kinds).map(([k, n]) => `${n} ${KIND_LABEL[k] || words(k).toLowerCase()}`);
-      let rule = '';
-      if (s === 'energy' && kinds.rooftop_pv) rule = ` Solar plates sit on the roofs of the city buildings in each solar block. A roof is brighter the larger the share of the block's cooling demand its panels cover, full orange from 100 %.`;
-      if (s === 'energy' && kinds.substation_new) rule += ' Arcs run from a substation today to the new site that replaces it. Column height of a new substation grows with the cooling peak it serves.';
-      if (s === 'shade' && kinds.tree_row) rule = ` One tree is drawn per ${TREE_SPACING_M} m of tree row, ${TREE_HEIGHT_M} m high.`;
-      if (s === 'shade' && (kinds.heat_spot || kinds.hot_cell)) rule += ' Heat areas are pink today and turn green in the plan.';
-      if (s === 'shelters' && kinds.shelter) rule = ' Column height grows with the capacity of the shelter. Orange cells are farther than a 500 m walk from a shelter.';
-      blocks.push(`<span class="sw" style="background:${sys.color}"></span><b>${sys.label}</b> ${parts.join(', ')}.${rule} A click on a site opens its figures and receipts.`);
+      const parts = Object.entries(kinds).map(([k, n]) => `${n} ${kindLabel(k, n)}`);
+      const rules = [];
+      if (s === 'energy') {
+        if (kinds.rooftop_pv) rules.push(this.roofScale ? "Solar plates sit on the roofs of the city buildings in each rooftop solar block. A roof is brighter the larger the share of the block's cooling demand its panels cover, full orange from 100 %." : 'Solar plates sit on the roofs of the city buildings in each rooftop solar block.');
+        if (kinds.ground_pv) rules.push(`Ground solar is drawn as panel rows ${CANOPY_ROW_M} m apart on canopies ${CANOPY_HEIGHT_M} m above the paved yard.`);
+        if (kinds.wind_cell) rules.push(`A wind cell is a mast of ${WIND_MAST_M} m, the height its wind figures refer to; the mast is faint where the turbine was checked and not built.`);
+        if (kinds.substation_today) rules.push('Substations today in a hazard zone have an amber ring.');
+        if (kinds.substation_new) rules.push(`Arcs run from a substation today to the new site that replaces it.${this.sized.substation_new ? ' Column height of a new substation grows with the demand it serves.' : ''}`);
+      }
+      if (s === 'transit') {
+        if (kinds.demand_point) rules.push('A demand point is larger the more plan residents it pools.');
+        if (kinds.crossing && this.rankMax.crossing) rules.push('A river crossing is wider and brighter the higher its rank by residents linked per metre in the zone.');
+      }
+      if (s === 'shade') {
+        if (kinds.tree_row) rules.push(`One tree is drawn per ${TREE_SPACING_M} m of tree row, ${TREE_HEIGHT_M} m high.`);
+        if (kinds.heat_spot) rules.push('Heat spots are pink today and turn green in the plan.');
+      }
+      if (s === 'shelters') {
+        if (kinds.existing_building) rules.push('The roof of an existing building that serves as a shelter is lit, with a column on top.');
+        if (this.sized.existing_building || this.sized.new_shelter) rules.push('Column height grows with the capacity of the shelter.');
+        rules.push('A click on a shelter draws its walk limit as a straight-line circle at roof level; the walk distances in its card follow the street network.');
+      }
+      blocks.push(`<span class="sw" style="background:${sys.color}"></span><b>${sys.label}</b> ${parts.join(', ')}. ${rules.join(' ')}${rules.length ? ' ' : ''}A click on a site opens its figures and receipts.`);
     }
     if (anyOn && this.files.length) blocks.push(`Sites read from ${this.files.join(', ')}.`);
     if (state.on.finds) {
