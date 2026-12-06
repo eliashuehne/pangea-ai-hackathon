@@ -12,7 +12,7 @@
     "kind": "old_riverbed",
     "required": true,
     "rank": 9,
-    "order": 1519,
+    "order": 1512,
     "length_m": 1110.0,
     "zone_length_m": 570.6,
     "hazards": [
@@ -23,7 +23,9 @@
     },
     "depth_max_m": 5.33,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 26,
+    "depth_anchor_m": 5.33,
     "flood_level_m": 31.3,
     "level_source": "read_sites",
     "zone_share": {
@@ -45,10 +47,13 @@
     "verified": true,
     "geom": "1501841ebf48",
     "numbers": {
-     "length_m": "network.crossing.X1.length_m",
-     "zone_length_m": "network.crossing.X1.zone_length_m",
-     "depth_max_m": "network.crossing.X1.depth_max_m",
-     "flood_level_m": "network.crossing.X1.flood_level_m"
+     "length_m": "valencia.network.crossing_x1.length_m",
+     "zone_length_m": "valencia.network.crossing_x1.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x1.depth_max_m",
+     "ground_m": "valencia.network.crossing_x1.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x1.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x1.flood_level_m",
+     "flood_river_zone_share": "valencia.network.crossing_x1.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -361,7 +366,9 @@
     },
     "depth_max_m": 2.96,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": 10.06,
     "ground_m": 17,
+    "depth_anchor_m": 2.96,
     "flood_level_m": 20.0,
     "level_source": "read_sites",
     "zone_share": {
@@ -371,7 +378,7 @@
      -0.38403,
      39.482002
     ],
-    "trips_share": 0.2206,
+    "trips_share": 0.2166,
     "connects": [
      "P2",
      "P1"
@@ -383,10 +390,14 @@
     "verified": true,
     "geom": "fbb3a59aaab5",
     "numbers": {
-     "length_m": "network.crossing.X2.length_m",
-     "zone_length_m": "network.crossing.X2.zone_length_m",
-     "depth_max_m": "network.crossing.X2.depth_max_m",
-     "flood_level_m": "network.crossing.X2.flood_level_m"
+     "length_m": "valencia.network.crossing_x2.length_m",
+     "zone_length_m": "valencia.network.crossing_x2.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x2.depth_max_m",
+     "ground_m": "valencia.network.crossing_x2.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x2.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x2.flood_level_m",
+     "depth_suspect_max_m": "valencia.network.crossing_x2.depth_suspect_max_m",
+     "flood_river_zone_share": "valencia.network.crossing_x2.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -515,7 +526,9 @@
     },
     "depth_max_m": 3.87,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": 10.44,
     "ground_m": 9,
+    "depth_anchor_m": 3.87,
     "flood_level_m": 12.9,
     "level_source": "read_sites",
     "zone_share": {
@@ -525,7 +538,7 @@
      -0.3651,
      39.473528
     ],
-    "trips_share": 0.1126,
+    "trips_share": 0.115,
     "connects": [
      "P2",
      "P1"
@@ -537,10 +550,14 @@
     "verified": true,
     "geom": "7cae5ed041f5",
     "numbers": {
-     "length_m": "network.crossing.X3.length_m",
-     "zone_length_m": "network.crossing.X3.zone_length_m",
-     "depth_max_m": "network.crossing.X3.depth_max_m",
-     "flood_level_m": "network.crossing.X3.flood_level_m"
+     "length_m": "valencia.network.crossing_x3.length_m",
+     "zone_length_m": "valencia.network.crossing_x3.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x3.depth_max_m",
+     "ground_m": "valencia.network.crossing_x3.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x3.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x3.flood_level_m",
+     "depth_suspect_max_m": "valencia.network.crossing_x3.depth_suspect_max_m",
+     "flood_river_zone_share": "valencia.network.crossing_x3.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -653,7 +670,9 @@
     },
     "depth_max_m": 6.42,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 4,
+    "depth_anchor_m": 6.42,
     "flood_level_m": 10.4,
     "level_source": "read_sites",
     "zone_share": {
@@ -663,7 +682,7 @@
      -0.358701,
      39.46168
     ],
-    "trips_share": 0.1943,
+    "trips_share": 0.1939,
     "connects": [
      "P1",
      "P2"
@@ -675,10 +694,13 @@
     "verified": true,
     "geom": "1f0f8dc32ced",
     "numbers": {
-     "length_m": "network.crossing.X4.length_m",
-     "zone_length_m": "network.crossing.X4.zone_length_m",
-     "depth_max_m": "network.crossing.X4.depth_max_m",
-     "flood_level_m": "network.crossing.X4.flood_level_m"
+     "length_m": "valencia.network.crossing_x4.length_m",
+     "zone_length_m": "valencia.network.crossing_x4.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x4.depth_max_m",
+     "ground_m": "valencia.network.crossing_x4.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x4.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x4.flood_level_m",
+     "flood_river_zone_share": "valencia.network.crossing_x4.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -783,7 +805,9 @@
     },
     "depth_max_m": 2.34,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 6,
+    "depth_anchor_m": 2.34,
     "flood_level_m": 8.3,
     "level_source": "read_sites",
     "zone_share": {
@@ -805,10 +829,13 @@
     "verified": true,
     "geom": "d3447d2566ff",
     "numbers": {
-     "length_m": "network.crossing.X5.length_m",
-     "zone_length_m": "network.crossing.X5.zone_length_m",
-     "depth_max_m": "network.crossing.X5.depth_max_m",
-     "flood_level_m": "network.crossing.X5.flood_level_m"
+     "length_m": "valencia.network.crossing_x5.length_m",
+     "zone_length_m": "valencia.network.crossing_x5.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x5.depth_max_m",
+     "ground_m": "valencia.network.crossing_x5.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x5.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x5.flood_level_m",
+     "flood_river_zone_share": "valencia.network.crossing_x5.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -894,7 +921,7 @@
     "kind": "old_riverbed",
     "required": true,
     "rank": 10,
-    "order": 1994,
+    "order": 1987,
     "length_m": 935.1,
     "zone_length_m": 758.1,
     "hazards": [
@@ -907,7 +934,9 @@
     },
     "depth_max_m": 1.63,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 4,
+    "depth_anchor_m": 1.63,
     "flood_level_m": 5.6,
     "level_source": "read_sites",
     "zone_share": {
@@ -918,7 +947,7 @@
      -0.331851,
      39.457712
     ],
-    "trips_share": 0.0795,
+    "trips_share": 0.0789,
     "connects": [
      "P11",
      "P1"
@@ -930,10 +959,14 @@
     "verified": true,
     "geom": "ca565f690c4d",
     "numbers": {
-     "length_m": "network.crossing.X6.length_m",
-     "zone_length_m": "network.crossing.X6.zone_length_m",
-     "depth_max_m": "network.crossing.X6.depth_max_m",
-     "flood_level_m": "network.crossing.X6.flood_level_m"
+     "length_m": "valencia.network.crossing_x6.length_m",
+     "zone_length_m": "valencia.network.crossing_x6.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x6.depth_max_m",
+     "ground_m": "valencia.network.crossing_x6.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x6.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x6.flood_level_m",
+     "flood_coast_zone_share": "valencia.network.crossing_x6.flood_coast_zone_share",
+     "flood_river_zone_share": "valencia.network.crossing_x6.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -1151,7 +1184,7 @@
     "kind": "river_channel",
     "required": true,
     "rank": 8,
-    "order": 1747,
+    "order": 1740,
     "length_m": 738.8,
     "zone_length_m": 421.0,
     "hazards": [
@@ -1162,7 +1195,9 @@
     },
     "depth_max_m": 1.82,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 20,
+    "depth_anchor_m": 1.6,
     "flood_level_m": 21.6,
     "level_source": "read_sites",
     "zone_share": {
@@ -1172,9 +1207,9 @@
      -0.409433,
      39.452512
     ],
-    "trips_share": 0.0011,
+    "trips_share": 0.0016,
     "connects": [
-     "P20",
+     "P18",
      "P2"
     ],
     "receipt": "15a0be95e91a020d",
@@ -1184,10 +1219,13 @@
     "verified": true,
     "geom": "dbea7f16b5ee",
     "numbers": {
-     "length_m": "network.crossing.X7.length_m",
-     "zone_length_m": "network.crossing.X7.zone_length_m",
-     "depth_max_m": "network.crossing.X7.depth_max_m",
-     "flood_level_m": "network.crossing.X7.flood_level_m"
+     "length_m": "valencia.network.crossing_x7.length_m",
+     "zone_length_m": "valencia.network.crossing_x7.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x7.depth_max_m",
+     "ground_m": "valencia.network.crossing_x7.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x7.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x7.flood_level_m",
+     "flood_river_zone_share": "valencia.network.crossing_x7.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -1229,7 +1267,7 @@
     "kind": "river_channel",
     "required": true,
     "rank": 19,
-    "order": 1815,
+    "order": 1808,
     "length_m": 367.9,
     "zone_length_m": 302.8,
     "hazards": [
@@ -1240,7 +1278,9 @@
     },
     "depth_max_m": 3.92,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 11,
+    "depth_anchor_m": 3.92,
     "flood_level_m": 14.9,
     "level_source": "read_sites",
     "zone_share": {
@@ -1250,22 +1290,25 @@
      -0.389893,
      39.43745
     ],
-    "trips_share": 0.0531,
+    "trips_share": 0.0407,
     "connects": [
-     "P3",
+     "P5",
      "P2"
     ],
-    "receipt": "15a0be95e91a020d",
-    "receipt_site": "X9:line",
-    "receipt_anchor": "15a0be95e91a020d",
-    "receipt_anchor_site": "X9:deep",
+    "receipt": "fd34e4bc5d1fee9d",
+    "receipt_site": "X8:line",
+    "receipt_anchor": "fd34e4bc5d1fee9d",
+    "receipt_anchor_site": "X8:deep",
     "verified": true,
     "geom": "690f9dd9dcd0",
     "numbers": {
-     "length_m": "network.crossing.X8.length_m",
-     "zone_length_m": "network.crossing.X8.zone_length_m",
-     "depth_max_m": "network.crossing.X8.depth_max_m",
-     "flood_level_m": "network.crossing.X8.flood_level_m"
+     "length_m": "valencia.network.crossing_x8.length_m",
+     "zone_length_m": "valencia.network.crossing_x8.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x8.depth_max_m",
+     "ground_m": "valencia.network.crossing_x8.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x8.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x8.flood_level_m",
+     "flood_river_zone_share": "valencia.network.crossing_x8.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -1294,8 +1337,8 @@
     "name": "Camí del Molí de les Fonts",
     "kind": "river_channel",
     "required": true,
-    "rank": 11,
-    "order": 1968,
+    "rank": 12,
+    "order": 1961,
     "length_m": 1028.8,
     "zone_length_m": 929.5,
     "hazards": [
@@ -1306,7 +1349,9 @@
     },
     "depth_max_m": 2.67,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 5,
+    "depth_anchor_m": 2.67,
     "flood_level_m": 7.7,
     "level_source": "read_sites",
     "zone_share": {
@@ -1321,17 +1366,20 @@
      "P24",
      "P2"
     ],
-    "receipt": "15a0be95e91a020d",
-    "receipt_site": "X10:line",
-    "receipt_anchor": "15a0be95e91a020d",
-    "receipt_anchor_site": "X10:deep",
+    "receipt": "fd34e4bc5d1fee9d",
+    "receipt_site": "X9:line",
+    "receipt_anchor": "fd34e4bc5d1fee9d",
+    "receipt_anchor_site": "X9:deep",
     "verified": true,
     "geom": "d0a3b239b5b4",
     "numbers": {
-     "length_m": "network.crossing.X9.length_m",
-     "zone_length_m": "network.crossing.X9.zone_length_m",
-     "depth_max_m": "network.crossing.X9.depth_max_m",
-     "flood_level_m": "network.crossing.X9.flood_level_m"
+     "length_m": "valencia.network.crossing_x9.length_m",
+     "zone_length_m": "valencia.network.crossing_x9.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x9.depth_max_m",
+     "ground_m": "valencia.network.crossing_x9.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x9.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x9.flood_level_m",
+     "flood_river_zone_share": "valencia.network.crossing_x9.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -1541,7 +1589,7 @@
     "kind": "river_shallow",
     "required": true,
     "rank": 3,
-    "order": 1901,
+    "order": 1894,
     "length_m": 165.6,
     "zone_length_m": 112.0,
     "hazards": [
@@ -1552,7 +1600,9 @@
     },
     "depth_max_m": 0.2,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 27,
+    "depth_anchor_m": 0.2,
     "flood_level_m": 27.2,
     "level_source": "read_sites",
     "zone_share": {
@@ -1567,17 +1617,20 @@
      "P1",
      "P22"
     ],
-    "receipt": "15a0be95e91a020d",
-    "receipt_site": "X11:line",
-    "receipt_anchor": "15a0be95e91a020d",
-    "receipt_anchor_site": "X11:deep",
+    "receipt": "fd34e4bc5d1fee9d",
+    "receipt_site": "X10:line",
+    "receipt_anchor": "fd34e4bc5d1fee9d",
+    "receipt_anchor_site": "X10:deep",
     "verified": true,
     "geom": "4e046df38078",
     "numbers": {
-     "length_m": "network.crossing.X10.length_m",
-     "zone_length_m": "network.crossing.X10.zone_length_m",
-     "depth_max_m": "network.crossing.X10.depth_max_m",
-     "flood_level_m": "network.crossing.X10.flood_level_m"
+     "length_m": "valencia.network.crossing_x10.length_m",
+     "zone_length_m": "valencia.network.crossing_x10.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x10.depth_max_m",
+     "ground_m": "valencia.network.crossing_x10.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x10.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x10.flood_level_m",
+     "flood_river_zone_share": "valencia.network.crossing_x10.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -1690,7 +1743,9 @@
     },
     "depth_max_m": 0.37,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 6,
+    "depth_anchor_m": 0.37,
     "flood_level_m": 6.4,
     "level_source": "read_sites",
     "zone_share": {
@@ -1705,17 +1760,20 @@
      "P6",
      "P2"
     ],
-    "receipt": "1c01dd2d9484541e",
-    "receipt_site": "X12:line",
-    "receipt_anchor": "1c01dd2d9484541e",
-    "receipt_anchor_site": "X12:deep",
+    "receipt": "fd34e4bc5d1fee9d",
+    "receipt_site": "X11:line",
+    "receipt_anchor": "fd34e4bc5d1fee9d",
+    "receipt_anchor_site": "X11:deep",
     "verified": true,
     "geom": "e40df06642c0",
     "numbers": {
-     "length_m": "network.crossing.X11.length_m",
-     "zone_length_m": "network.crossing.X11.zone_length_m",
-     "depth_max_m": "network.crossing.X11.depth_max_m",
-     "flood_level_m": "network.crossing.X11.flood_level_m"
+     "length_m": "valencia.network.crossing_x11.length_m",
+     "zone_length_m": "valencia.network.crossing_x11.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x11.depth_max_m",
+     "ground_m": "valencia.network.crossing_x11.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x11.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x11.flood_level_m",
+     "flood_river_zone_share": "valencia.network.crossing_x11.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -1794,10 +1852,365 @@
    "properties": {
     "id": "X12",
     "name": "Pont de les Drassanes",
-    "kind": "coast",
+    "kind": "river_plain",
     "required": true,
     "rank": 17,
-    "order": 2137,
+    "order": 2124,
+    "length_m": 2200.6,
+    "zone_length_m": 2152.7,
+    "hazards": [
+     "flood_coast",
+     "flood_river"
+    ],
+    "zone_m": {
+     "flood_coast": 1757.0,
+     "flood_river": 1762.6
+    },
+    "depth_max_m": 2.64,
+    "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
+    "ground_m": 0,
+    "depth_anchor_m": 2.64,
+    "flood_level_m": 2.6,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.6756756756756757,
+     "flood_coast": 0.5315315315315315
+    },
+    "anchor": [
+     -0.328659,
+     39.452177
+    ],
+    "trips_share": 0.0726,
+    "connects": [
+     "P19",
+     "P11"
+    ],
+    "receipt": "fd34e4bc5d1fee9d",
+    "receipt_site": "X12:line",
+    "receipt_anchor": "fd34e4bc5d1fee9d",
+    "receipt_anchor_site": "X12:deep",
+    "verified": true,
+    "geom": "3f2e0efc422b",
+    "numbers": {
+     "length_m": "valencia.network.crossing_x12.length_m",
+     "zone_length_m": "valencia.network.crossing_x12.zone_length_m",
+     "depth_max_m": "valencia.network.crossing_x12.depth_max_m",
+     "ground_m": "valencia.network.crossing_x12.ground_m",
+     "depth_anchor_m": "valencia.network.crossing_x12.depth_anchor_m",
+     "flood_level_m": "valencia.network.crossing_x12.flood_level_m",
+     "flood_coast_zone_share": "valencia.network.crossing_x12.flood_coast_zone_share",
+     "flood_river_zone_share": "valencia.network.crossing_x12.flood_river_zone_share"
+    }
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.321283,
+      39.460281
+     ],
+     [
+      -0.321598,
+      39.460251
+     ],
+     [
+      -0.321924,
+      39.460197
+     ],
+     [
+      -0.322249,
+      39.460119
+     ],
+     [
+      -0.32252,
+      39.460033
+     ],
+     [
+      -0.322772,
+      39.459933
+     ],
+     [
+      -0.323032,
+      39.459809
+     ],
+     [
+      -0.323259,
+      39.459677
+     ],
+     [
+      -0.323483,
+      39.459522
+     ],
+     [
+      -0.323617,
+      39.459417
+     ],
+     [
+      -0.32381,
+      39.459244
+     ],
+     [
+      -0.326195,
+      39.456942
+     ],
+     [
+      -0.328029,
+      39.45529
+     ],
+     [
+      -0.328584,
+      39.454785
+     ],
+     [
+      -0.32878,
+      39.454583
+     ],
+     [
+      -0.328943,
+      39.454375
+     ],
+     [
+      -0.329042,
+      39.454178
+     ],
+     [
+      -0.329095,
+      39.453974
+     ],
+     [
+      -0.329111,
+      39.453785
+     ],
+     [
+      -0.329111,
+      39.453615
+     ],
+     [
+      -0.329076,
+      39.453328
+     ],
+     [
+      -0.329068,
+      39.453294
+     ],
+     [
+      -0.329056,
+      39.453255
+     ],
+     [
+      -0.328776,
+      39.452507
+     ],
+     [
+      -0.328647,
+      39.452143
+     ],
+     [
+      -0.328557,
+      39.451856
+     ],
+     [
+      -0.328429,
+      39.451493
+     ],
+     [
+      -0.328217,
+      39.450962
+     ],
+     [
+      -0.328081,
+      39.450665
+     ],
+     [
+      -0.327798,
+      39.449891
+     ],
+     [
+      -0.32788,
+      39.450025
+     ],
+     [
+      -0.327933,
+      39.450114
+     ],
+     [
+      -0.327987,
+      39.450221
+     ],
+     [
+      -0.328053,
+      39.45038
+     ],
+     [
+      -0.328116,
+      39.45052
+     ],
+     [
+      -0.328165,
+      39.450615
+     ],
+     [
+      -0.328278,
+      39.450834
+     ],
+     [
+      -0.328376,
+      39.451043
+     ],
+     [
+      -0.32847,
+      39.451252
+     ],
+     [
+      -0.328533,
+      39.451403
+     ],
+     [
+      -0.328573,
+      39.45152
+     ],
+     [
+      -0.328666,
+      39.451809
+     ],
+     [
+      -0.32875,
+      39.452069
+     ],
+     [
+      -0.328785,
+      39.452169
+     ],
+     [
+      -0.328834,
+      39.452212
+     ],
+     [
+      -0.328876,
+      39.452231
+     ],
+     [
+      -0.32892,
+      39.452244
+     ],
+     [
+      -0.328975,
+      39.452251
+     ],
+     [
+      -0.329034,
+      39.452253
+     ],
+     [
+      -0.329089,
+      39.452251
+     ],
+     [
+      -0.329297,
+      39.452213
+     ],
+     [
+      -0.329343,
+      39.452212
+     ],
+     [
+      -0.329392,
+      39.452216
+     ],
+     [
+      -0.329438,
+      39.452228
+     ],
+     [
+      -0.329498,
+      39.452264
+     ],
+     [
+      -0.329544,
+      39.452311
+     ],
+     [
+      -0.329648,
+      39.452424
+     ],
+     [
+      -0.32972,
+      39.452534
+     ],
+     [
+      -0.329801,
+      39.452624
+     ],
+     [
+      -0.330335,
+      39.453196
+     ],
+     [
+      -0.330665,
+      39.453566
+     ],
+     [
+      -0.330718,
+      39.453619
+     ],
+     [
+      -0.330771,
+      39.453661
+     ],
+     [
+      -0.330826,
+      39.453693
+     ],
+     [
+      -0.330888,
+      39.453718
+     ],
+     [
+      -0.330945,
+      39.453736
+     ],
+     [
+      -0.331081,
+      39.453749
+     ],
+     [
+      -0.331175,
+      39.453788
+     ],
+     [
+      -0.332016,
+      39.452863
+     ],
+     [
+      -0.332101,
+      39.452772
+     ],
+     [
+      -0.332263,
+      39.452609
+     ],
+     [
+      -0.332334,
+      39.452567
+     ],
+     [
+      -0.332429,
+      39.452527
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "X13",
+   "properties": {
+    "id": "X13",
+    "name": "Pont de les Drassanes",
+    "kind": "coast",
+    "required": true,
+    "rank": 16,
+    "order": 2139,
     "length_m": 2184.4,
     "zone_length_m": 2087.4,
     "hazards": [
@@ -1810,7 +2223,9 @@
     },
     "depth_max_m": 2.64,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 0,
+    "depth_anchor_m": 1.64,
     "flood_level_m": null,
     "level_source": "read_sites",
     "zone_share": {
@@ -1821,10 +2236,10 @@
      -0.326917,
      39.447426
     ],
-    "trips_share": 0.0526,
+    "trips_share": 0.0726,
     "connects": [
      "P11",
-     "P5"
+     "P4"
     ],
     "receipt": "1c01dd2d9484541e",
     "receipt_site": "X13:line",
@@ -1833,9 +2248,10 @@
     "verified": true,
     "geom": "f413ff37bfe7",
     "numbers": {
-     "length_m": "network.crossing.X12.length_m",
-     "zone_length_m": "network.crossing.X12.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X12.zone_share.flood_coast"
+     "length_m": "valencia.network.crossing_x13.length_m",
+     "zone_length_m": "valencia.network.crossing_x13.zone_length_m",
+     "flood_coast_zone_share": "valencia.network.crossing_x13.flood_coast_zone_share",
+     "flood_river_zone_share": "valencia.network.crossing_x13.flood_river_zone_share"
     }
    },
    "geometry": {
@@ -2282,617 +2698,243 @@
   },
   {
    "type": "Feature",
-   "id": "X13",
-   "properties": {
-    "id": "X13",
-    "name": "Passeig de la Calma",
-    "kind": "coast",
-    "required": true,
-    "rank": 14,
-    "order": 2120,
-    "length_m": 1405.0,
-    "zone_length_m": 1138.4,
-    "hazards": [
-     "flood_coast",
-     "flood_river"
-    ],
-    "zone_m": {
-     "flood_coast": 953.2,
-     "flood_river": 706.6
-    },
-    "depth_max_m": 2.33,
-    "depth_source": "read_sites",
-    "ground_m": 1,
-    "flood_level_m": null,
-    "level_source": "read_sites",
-    "zone_share": {
-     "flood_river": 0.33098591549295775,
-     "flood_coast": 0.4154929577464789
-    },
-    "anchor": [
-     -0.325281,
-     39.458231
-    ],
-    "trips_share": 0.0591,
-    "connects": [
-     "P11",
-     "P16"
-    ],
-    "receipt": "1c01dd2d9484541e",
-    "receipt_site": "X14:line",
-    "receipt_anchor": "118aa5b915fc502f",
-    "receipt_anchor_site": "X14:deep",
-    "verified": true,
-    "geom": "394f1136f52b",
-    "numbers": {
-     "length_m": "network.crossing.X13.length_m",
-     "zone_length_m": "network.crossing.X13.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X13.zone_share.flood_coast"
-    }
-   },
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      -0.332429,
-      39.452527
-     ],
-     [
-      -0.332334,
-      39.452567
-     ],
-     [
-      -0.332263,
-      39.452609
-     ],
-     [
-      -0.332101,
-      39.452772
-     ],
-     [
-      -0.332016,
-      39.452863
-     ],
-     [
-      -0.331175,
-      39.453788
-     ],
-     [
-      -0.330945,
-      39.454035
-     ],
-     [
-      -0.330661,
-      39.45434
-     ],
-     [
-      -0.330491,
-      39.454524
-     ],
-     [
-      -0.33026,
-      39.45478
-     ],
-     [
-      -0.330147,
-      39.454881
-     ],
-     [
-      -0.330088,
-      39.454973
-     ],
-     [
-      -0.330049,
-      39.455066
-     ],
-     [
-      -0.330018,
-      39.455107
-     ],
-     [
-      -0.330005,
-      39.455123
-     ],
-     [
-      -0.32996,
-      39.455177
-     ],
-     [
-      -0.329898,
-      39.455225
-     ],
-     [
-      -0.329888,
-      39.455231
-     ],
-     [
-      -0.329711,
-      39.455329
-     ],
-     [
-      -0.329612,
-      39.455379
-     ],
-     [
-      -0.329528,
-      39.455404
-     ],
-     [
-      -0.329456,
-      39.455417
-     ],
-     [
-      -0.329414,
-      39.455423
-     ],
-     [
-      -0.329318,
-      39.455429
-     ],
-     [
-      -0.329236,
-      39.455422
-     ],
-     [
-      -0.329169,
-      39.455401
-     ],
-     [
-      -0.329135,
-      39.455376
-     ],
-     [
-      -0.329087,
-      39.455393
-     ],
-     [
-      -0.329018,
-      39.455405
-     ],
-     [
-      -0.328919,
-      39.45541
-     ],
-     [
-      -0.328896,
-      39.455407
-     ],
-     [
-      -0.328819,
-      39.455393
-     ],
-     [
-      -0.328728,
-      39.455357
-     ],
-     [
-      -0.328652,
-      39.455303
-     ],
-     [
-      -0.328597,
-      39.455237
-     ],
-     [
-      -0.328566,
-      39.455162
-     ],
-     [
-      -0.328528,
-      39.455111
-     ],
-     [
-      -0.328462,
-      39.455167
-     ],
-     [
-      -0.328383,
-      39.455235
-     ],
-     [
-      -0.328334,
-      39.455265
-     ],
-     [
-      -0.328244,
-      39.455307
-     ],
-     [
-      -0.328201,
-      39.455339
-     ],
-     [
-      -0.328104,
-      39.455422
-     ],
-     [
-      -0.328001,
-      39.455534
-     ],
-     [
-      -0.327697,
-      39.455814
-     ],
-     [
-      -0.326007,
-      39.457374
-     ],
-     [
-      -0.325623,
-      39.457805
-     ],
-     [
-      -0.325403,
-      39.458073
-     ],
-     [
-      -0.325208,
-      39.458325
-     ],
-     [
-      -0.325035,
-      39.458549
-     ],
-     [
-      -0.324813,
-      39.458799
-     ],
-     [
-      -0.3246,
-      39.459032
-     ],
-     [
-      -0.324123,
-      39.459516
-     ],
-     [
-      -0.323926,
-      39.459685
-     ],
-     [
-      -0.323729,
-      39.459846
-     ],
-     [
-      -0.323521,
-      39.459979
-     ],
-     [
-      -0.323302,
-      39.460105
-     ],
-     [
-      -0.323049,
-      39.460231
-     ],
-     [
-      -0.322741,
-      39.460361
-     ],
-     [
-      -0.322422,
-      39.460471
-     ],
-     [
-      -0.322129,
-      39.460544
-     ],
-     [
-      -0.321879,
-      39.460601
-     ],
-     [
-      -0.321641,
-      39.460642
-     ],
-     [
-      -0.321409,
-      39.460665
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "X14",
    "properties": {
     "id": "X14",
-    "name": "Passeig de la Calma",
+    "name": null,
     "kind": "coast",
     "required": true,
-    "rank": 13,
-    "order": 2172,
-    "length_m": 1272.4,
-    "zone_length_m": 1028.9,
+    "rank": 11,
+    "order": 2234,
+    "length_m": 1000.6,
+    "zone_length_m": 810.4,
     "hazards": [
      "flood_coast"
     ],
     "zone_m": {
-     "flood_coast": 1028.9
+     "flood_coast": 810.4
     },
     "depth_max_m": 0,
     "depth_source": "read_sites",
-    "ground_m": 2,
+    "depth_suspect_max_m": null,
+    "ground_m": 1,
+    "depth_anchor_m": 0,
     "flood_level_m": null,
     "level_source": "read_sites",
     "zone_share": {
-     "flood_coast": 0.46511627906976744
+     "flood_coast": 0.5
     },
     "anchor": [
-     -0.31495,
-     39.456135
+     -0.315462,
+     39.455658
     ],
-    "trips_share": 0.02,
+    "trips_share": 0.0199,
     "connects": [
-     "P16",
-     "P13"
+     "P13",
+     "P19"
     ],
-    "receipt": "1c01dd2d9484541e",
-    "receipt_site": "X15:line",
-    "receipt_anchor": "118aa5b915fc502f",
-    "receipt_anchor_site": "X15:deep",
+    "receipt": "fd34e4bc5d1fee9d",
+    "receipt_site": "X14:line",
+    "receipt_anchor": "ef7ff7c2ba684b52",
+    "receipt_anchor_site": "X14:deep",
     "verified": true,
-    "geom": "641fed338d3d",
+    "geom": "c5f5118e438c",
     "numbers": {
-     "length_m": "network.crossing.X14.length_m",
-     "zone_length_m": "network.crossing.X14.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X14.zone_share.flood_coast"
+     "length_m": "valencia.network.crossing_x14.length_m",
+     "zone_length_m": "valencia.network.crossing_x14.zone_length_m",
+     "flood_coast_zone_share": "valencia.network.crossing_x14.flood_coast_zone_share"
     }
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      -0.320366,
-      39.460641
-     ],
-     [
-      -0.320159,
-      39.460606
-     ],
-     [
-      -0.319992,
-      39.460575
-     ],
-     [
-      -0.31984,
-      39.460538
-     ],
-     [
-      -0.319644,
-      39.460481
-     ],
-     [
-      -0.319549,
-      39.460446
-     ],
-     [
-      -0.319457,
-      39.460376
-     ],
-     [
-      -0.319278,
-      39.46017
-     ],
-     [
-      -0.319193,
-      39.460101
-     ],
-     [
-      -0.319035,
-      39.460002
-     ],
-     [
-      -0.318794,
-      39.459874
-     ],
-     [
-      -0.318709,
-      39.459821
-     ],
-     [
-      -0.318491,
-      39.459685
-     ],
-     [
-      -0.318307,
-      39.459536
-     ],
-     [
-      -0.318195,
-      39.459445
-     ],
-     [
-      -0.317882,
-      39.4591
-     ],
-     [
-      -0.316205,
-      39.456638
-     ],
-     [
-      -0.316133,
-      39.456534
-     ],
-     [
-      -0.316002,
-      39.456344
-     ],
-     [
-      -0.315871,
-      39.456229
-     ],
-     [
-      -0.315759,
-      39.456169
-     ],
-     [
-      -0.315591,
-      39.456125
-     ],
-     [
-      -0.315448,
-      39.45612
-     ],
-     [
-      -0.315316,
-      39.45614
-     ],
-     [
-      -0.315197,
-      39.456172
-     ],
-     [
-      -0.315085,
-      39.456175
-     ],
-     [
-      -0.315023,
-      39.45617
-     ],
-     [
-      -0.314969,
-      39.456149
-     ],
-     [
-      -0.314931,
-      39.45612
-     ],
-     [
-      -0.314906,
-      39.45609
-     ],
-     [
-      -0.314884,
-      39.456048
-     ],
-     [
-      -0.314892,
-      39.455977
-     ],
-     [
-      -0.314985,
-      39.455869
-     ],
-     [
-      -0.315063,
-      39.455818
-     ],
-     [
-      -0.315126,
-      39.455778
-     ],
-     [
-      -0.315211,
-      39.455774
-     ],
-     [
-      -0.3153,
-      39.45575
-     ],
-     [
-      -0.3154,
-      39.45571
-     ],
-     [
-      -0.315483,
-      39.455641
-     ],
-     [
-      -0.315526,
-      39.455572
-     ],
-     [
-      -0.315554,
-      39.455472
-     ],
-     [
-      -0.315554,
-      39.455593
-     ],
-     [
-      -0.315563,
-      39.45563
-     ],
-     [
-      -0.315597,
-      39.455672
-     ],
-     [
-      -0.315643,
-      39.455713
-     ],
-     [
-      -0.315852,
-      39.455827
-     ],
-     [
-      -0.315999,
-      39.455945
-     ],
-     [
-      -0.316101,
-      39.456063
-     ],
-     [
-      -0.316215,
-      39.456224
-     ],
-     [
-      -0.317063,
-      39.457443
-     ],
-     [
-      -0.317375,
-      39.457762
-     ],
-     [
-      -0.317563,
-      39.458055
-     ],
-     [
-      -0.317644,
-      39.458121
-     ],
-     [
-      -0.317746,
-      39.458254
-     ],
-     [
-      -0.317769,
-      39.458274
-     ],
-     [
-      -0.317804,
-      39.458288
-     ],
-     [
-      -0.317842,
-      39.458294
-     ],
-     [
-      -0.317876,
-      39.458291
-     ],
-     [
-      -0.318047,
-      39.458222
-     ],
-     [
-      -0.318087,
-      39.458205
-     ],
-     [
-      -0.318137,
-      39.458185
+      -0.318503,
+      39.458036
      ],
      [
       -0.318171,
       39.458171
      ],
      [
-      -0.318503,
-      39.458036
+      -0.318137,
+      39.458185
+     ],
+     [
+      -0.318087,
+      39.458205
+     ],
+     [
+      -0.318047,
+      39.458222
+     ],
+     [
+      -0.317876,
+      39.458291
+     ],
+     [
+      -0.317842,
+      39.458294
+     ],
+     [
+      -0.317804,
+      39.458288
+     ],
+     [
+      -0.317769,
+      39.458274
+     ],
+     [
+      -0.317746,
+      39.458254
+     ],
+     [
+      -0.317644,
+      39.458121
+     ],
+     [
+      -0.317563,
+      39.458055
+     ],
+     [
+      -0.317375,
+      39.457762
+     ],
+     [
+      -0.317063,
+      39.457443
+     ],
+     [
+      -0.316215,
+      39.456224
+     ],
+     [
+      -0.316101,
+      39.456063
+     ],
+     [
+      -0.315999,
+      39.455945
+     ],
+     [
+      -0.315852,
+      39.455827
+     ],
+     [
+      -0.315643,
+      39.455713
+     ],
+     [
+      -0.315597,
+      39.455672
+     ],
+     [
+      -0.315563,
+      39.45563
+     ],
+     [
+      -0.315554,
+      39.455593
+     ],
+     [
+      -0.315554,
+      39.455472
+     ],
+     [
+      -0.315526,
+      39.455572
+     ],
+     [
+      -0.315483,
+      39.455641
+     ],
+     [
+      -0.3154,
+      39.45571
+     ],
+     [
+      -0.3153,
+      39.45575
+     ],
+     [
+      -0.315211,
+      39.455774
+     ],
+     [
+      -0.315367,
+      39.455769
+     ],
+     [
+      -0.315474,
+      39.455775
+     ],
+     [
+      -0.315552,
+      39.455791
+     ],
+     [
+      -0.315622,
+      39.455817
+     ],
+     [
+      -0.315709,
+      39.455857
+     ],
+     [
+      -0.3158,
+      39.455913
+     ],
+     [
+      -0.315911,
+      39.455998
+     ],
+     [
+      -0.316016,
+      39.456099
+     ],
+     [
+      -0.31607,
+      39.456171
+     ],
+     [
+      -0.316121,
+      39.456239
+     ],
+     [
+      -0.316978,
+      39.45747
+     ],
+     [
+      -0.317743,
+      39.458574
+     ],
+     [
+      -0.317869,
+      39.458755
+     ],
+     [
+      -0.317996,
+      39.458932
+     ],
+     [
+      -0.31809,
+      39.45905
+     ],
+     [
+      -0.318181,
+      39.45915
+     ],
+     [
+      -0.318283,
+      39.459255
+     ],
+     [
+      -0.318392,
+      39.459354
+     ],
+     [
+      -0.318518,
+      39.45946
      ]
     ]
    }
@@ -2905,8 +2947,8 @@
     "name": null,
     "kind": "coast",
     "required": true,
-    "rank": 15,
-    "order": 2238,
+    "rank": 14,
+    "order": 2267,
     "length_m": 1605.5,
     "zone_length_m": 1280.2,
     "hazards": [
@@ -2917,7 +2959,9 @@
     },
     "depth_max_m": 0,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 1,
+    "depth_anchor_m": 0,
     "flood_level_m": null,
     "level_source": "read_sites",
     "zone_share": {
@@ -2929,19 +2973,19 @@
     ],
     "trips_share": 0.016,
     "connects": [
-     "P17",
+     "P16",
      "P13"
     ],
-    "receipt": "1c01dd2d9484541e",
-    "receipt_site": "X16:line",
-    "receipt_anchor": "118aa5b915fc502f",
-    "receipt_anchor_site": "X16:deep",
+    "receipt": "ef7ff7c2ba684b52",
+    "receipt_site": "X15:line",
+    "receipt_anchor": "ef7ff7c2ba684b52",
+    "receipt_anchor_site": "X15:deep",
     "verified": true,
     "geom": "cd9fd7da0256",
     "numbers": {
-     "length_m": "network.crossing.X15.length_m",
-     "zone_length_m": "network.crossing.X15.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X15.zone_share.flood_coast"
+     "length_m": "valencia.network.crossing_x15.length_m",
+     "zone_length_m": "valencia.network.crossing_x15.zone_length_m",
+     "flood_coast_zone_share": "valencia.network.crossing_x15.flood_coast_zone_share"
     }
    },
    "geometry": {
@@ -3302,8 +3346,8 @@
     "name": null,
     "kind": "coast",
     "required": true,
-    "rank": 12,
-    "order": 2294,
+    "rank": 13,
+    "order": 2287,
     "length_m": 1486.7,
     "zone_length_m": 1012.3,
     "hazards": [
@@ -3314,7 +3358,9 @@
     },
     "depth_max_m": 0,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 0,
+    "depth_anchor_m": 0,
     "flood_level_m": null,
     "level_source": "read_sites",
     "zone_share": {
@@ -3327,18 +3373,18 @@
     "trips_share": 0.0143,
     "connects": [
      "P9",
-     "P17"
+     "P16"
     ],
-    "receipt": "1c01dd2d9484541e",
-    "receipt_site": "X17:line",
-    "receipt_anchor": "118aa5b915fc502f",
-    "receipt_anchor_site": "X17:deep",
+    "receipt": "ef7ff7c2ba684b52",
+    "receipt_site": "X16:line",
+    "receipt_anchor": "ef7ff7c2ba684b52",
+    "receipt_anchor_site": "X16:deep",
     "verified": true,
     "geom": "d8cb3a60576c",
     "numbers": {
-     "length_m": "network.crossing.X16.length_m",
-     "zone_length_m": "network.crossing.X16.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X16.zone_share.flood_coast"
+     "length_m": "valencia.network.crossing_x16.length_m",
+     "zone_length_m": "valencia.network.crossing_x16.zone_length_m",
+     "flood_coast_zone_share": "valencia.network.crossing_x16.flood_coast_zone_share"
     }
    },
    "geometry": {
@@ -3584,7 +3630,7 @@
     "kind": "coast",
     "required": true,
     "rank": 7,
-    "order": 2302,
+    "order": 2291,
     "length_m": 767.6,
     "zone_length_m": 399.4,
     "hazards": [
@@ -3595,7 +3641,9 @@
     },
     "depth_max_m": 0,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 4,
+    "depth_anchor_m": 0,
     "flood_level_m": null,
     "level_source": "read_sites",
     "zone_share": {
@@ -3610,16 +3658,16 @@
      "P10",
      "P9"
     ],
-    "receipt": "f46495f71bb30c4c",
-    "receipt_site": "X18:line",
-    "receipt_anchor": "118aa5b915fc502f",
-    "receipt_anchor_site": "X18:deep",
+    "receipt": "ef7ff7c2ba684b52",
+    "receipt_site": "X17:line",
+    "receipt_anchor": "ef7ff7c2ba684b52",
+    "receipt_anchor_site": "X17:deep",
     "verified": true,
     "geom": "052a9ba7b089",
     "numbers": {
-     "length_m": "network.crossing.X17.length_m",
-     "zone_length_m": "network.crossing.X17.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X17.zone_share.flood_coast"
+     "length_m": "valencia.network.crossing_x17.length_m",
+     "zone_length_m": "valencia.network.crossing_x17.zone_length_m",
+     "flood_coast_zone_share": "valencia.network.crossing_x17.flood_coast_zone_share"
     }
    },
    "geometry": {
@@ -3708,8 +3756,8 @@
     "name": null,
     "kind": "wildfire",
     "required": true,
-    "rank": 16,
-    "order": 2287,
+    "rank": 15,
+    "order": 2271,
     "length_m": 2063.2,
     "zone_length_m": 1861.8,
     "hazards": [
@@ -3720,7 +3768,9 @@
     },
     "depth_max_m": 0,
     "depth_source": "read_sites",
+    "depth_suspect_max_m": null,
     "ground_m": 3,
+    "depth_anchor_m": 0,
     "flood_level_m": null,
     "level_source": "read_sites",
     "zone_share": {
@@ -3733,18 +3783,18 @@
     "trips_share": 0.012,
     "connects": [
      "P7",
-     "P5"
+     "P4"
     ],
-    "receipt": "f46495f71bb30c4c",
-    "receipt_site": "X19:line",
-    "receipt_anchor": "118aa5b915fc502f",
-    "receipt_anchor_site": "X19:deep",
+    "receipt": "ef7ff7c2ba684b52",
+    "receipt_site": "X18:line",
+    "receipt_anchor": "ef7ff7c2ba684b52",
+    "receipt_anchor_site": "X18:deep",
     "verified": true,
     "geom": "50b860ec50d5",
     "numbers": {
-     "length_m": "network.crossing.X18.length_m",
-     "zone_length_m": "network.crossing.X18.zone_length_m",
-     "zone_share_wildfire": "network.crossing.X18.zone_share.wildfire"
+     "length_m": "valencia.network.crossing_x18.length_m",
+     "zone_length_m": "valencia.network.crossing_x18.zone_length_m",
+     "wildfire_zone_share": "valencia.network.crossing_x18.wildfire_zone_share"
     }
    },
    "geometry": {

@@ -1,0 +1,780 @@
+{
+ "area": "growth",
+ "numbers": [
+  {
+   "id": "valencia.growth.grown.length_km",
+   "value": 128.16,
+   "unit": "km",
+   "text": "Length of the network grown by the adaptive model of Tero et al. 2010 on Valencia's safe roads.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Sum of the lengths of the tubes whose mean conductance D over the last tenth of the run is at least 1e-4 of the largest. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.length_km"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.tubes.count",
+   "value": 1448,
+   "unit": "count",
+   "text": "Road chains between junctions that the grown network keeps.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Count of tubes in the grown network. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.tubes"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.crossings.count",
+   "value": 15,
+   "unit": "count",
+   "text": "Places where the grown network passes through a counted zone.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Connected runs of kept tubes with zone length above 0, split where a kept safe tube or a district joins. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.crossings"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.regional_links.count",
+   "value": 2,
+   "unit": "count",
+   "text": "Places where the grown network leaves the city boundary on roads outside every zone.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Connected runs of kept tubes outside the boundary with no zone length. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.regional_links"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.zone_road_km",
+   "value": 15.24,
+   "unit": "km",
+   "text": "Length of road inside counted zones that the grown network uses and that would need hardening.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Sum over the kept tubes of their length inside counted zones, from the cell-by-cell zone reading of stage 1. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.zone_km"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.residents_connected_pct",
+   "value": 99.51,
+   "unit": "%",
+   "text": "Share of Valencia's residents in plan v0e whose district hangs on the main part of the grown network.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Residents of districts whose anchor lies in the part of the grown network with most residents, over 860,025, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.residents_connected_share_of_city",
+    "scale": 100,
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.growth.grown.fault_tolerance_pct",
+   "value": 71.9,
+   "unit": "%",
+   "text": "Share of single tube failures after which all districts of the grown network stay connected.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "1 minus the share of tubes in the main part that are bridges with districts on both sides, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.fault_tolerance_links",
+    "scale": 100,
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.growth.grown.fault_tolerance_residents_pct",
+   "value": 99.76,
+   "unit": "%",
+   "text": "Mean share of connected residents that stay connected when one tube of the grown network fails.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Mean over all tubes of the main part of the residents still on the larger side after removing that tube, over the connected residents, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.fault_tolerance_residents",
+    "scale": 100,
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.growth.grown.cost_tl_mst",
+   "value": 1.239,
+   "unit": "ratio",
+   "text": "Length of the grown network over the length of the cheapest tree that joins all districts on the same roads (TL_MST in Tero et al. 2010).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Main part length of the grown network divided by the length of the minimum spanning tree of the district anchors over road distances, laid on the roads. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.cost_tl_mst"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.trip_mean_m",
+   "value": 5693.0,
+   "unit": "m",
+   "text": "Mean trip length between districts on the grown network, weighted by the residents of both districts.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Shortest paths between all pairs of district anchors on the grown network, mean weighted by the product of residents. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.trip_mean_m_weighted"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.crossings_coast.count",
+   "value": 3,
+   "unit": "count",
+   "text": "Crossings of the grown network of kind coast.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.crossings_by_kind.coast"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.crossings_old_riverbed.count",
+   "value": 5,
+   "unit": "count",
+   "text": "Crossings of the grown network of kind old_riverbed.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.crossings_by_kind.old_riverbed"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.crossings_river_channel.count",
+   "value": 3,
+   "unit": "count",
+   "text": "Crossings of the grown network of kind river_channel.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.crossings_by_kind.river_channel"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.crossings_river_shallow.count",
+   "value": 2,
+   "unit": "count",
+   "text": "Crossings of the grown network of kind river_shallow.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.crossings_by_kind.river_shallow"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.crossings_wildfire.count",
+   "value": 2,
+   "unit": "count",
+   "text": "Crossings of the grown network of kind wildfire.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.crossings_by_kind.wildfire"
+   }
+  },
+  {
+   "id": "valencia.growth.shortest_paths.length_km",
+   "value": 323.05,
+   "unit": "km",
+   "text": "Length of the stage 1 network (shortest safe paths) on the same tube graph and districts.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Tubes whose every road piece lies on network/edges.geojson of stage 1, summed. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.stage1.length_km"
+   }
+  },
+  {
+   "id": "valencia.growth.shortest_paths.fault_tolerance_pct",
+   "value": 93.9,
+   "unit": "%",
+   "text": "Share of single tube failures after which all districts of the stage 1 network stay connected.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.stage1.fault_tolerance_links",
+    "scale": 100,
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.growth.shortest_paths.fault_tolerance_residents_pct",
+   "value": 99.95,
+   "unit": "%",
+   "text": "Mean share of connected residents that stay connected when one tube of the stage 1 network fails.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.stage1.fault_tolerance_residents",
+    "scale": 100,
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.growth.shortest_paths.cost_tl_mst",
+   "value": 3.123,
+   "unit": "ratio",
+   "text": "Length of the stage 1 network over the length of the cheapest tree on the same roads.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.stage1.cost_tl_mst"
+   }
+  },
+  {
+   "id": "valencia.growth.shortest_paths.trip_mean_m",
+   "value": 4793.7,
+   "unit": "m",
+   "text": "Mean trip length between districts on the stage 1 network, weighted by the residents of both districts.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.stage1.trip_mean_m_weighted"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.on_shortest_paths_pct",
+   "value": 88.2,
+   "unit": "%",
+   "text": "Share of the grown network's length that lies on the stage 1 network.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Length of the tubes in both networks over the length of the grown network, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.on_stage1_share",
+    "scale": 100,
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.growth.grown.length_share_of_shortest_paths_pct",
+   "unit": "%",
+   "text": "Length of the grown network as a share of the length of the stage 1 network on the same districts.",
+   "value": 39.7,
+   "source": {
+    "kind": "calc",
+    "expr": "100 * grown / stage1",
+    "round": 1,
+    "inputs": {
+     "grown": "valencia.growth.grown.length_km",
+     "stage1": "valencia.growth.shortest_paths.length_km"
+    }
+   }
+  },
+  {
+   "id": "valencia.growth.mst.length_km",
+   "value": 103.44,
+   "unit": "km",
+   "text": "Length of the cheapest tree that joins all districts on Valencia's safe roads and candidate crossings.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py build",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Minimum spanning tree of the district anchors over shortest road distances in the model domain, laid on the roads as the union of its paths. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/meta.json",
+    "path": "measures.mst.length_km"
+   }
+  }
+ ]
+}

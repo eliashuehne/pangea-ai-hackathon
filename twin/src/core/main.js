@@ -9,7 +9,7 @@ import { createNumbers, formatValue } from './numbers.js';
 import { createKeys } from './keys.js';
 import { createUI } from './ui.js';
 
-const MODULE_IDS = ['city', 'hazards', 'plan', 'network', 'systems']; // load list and draw order
+const MODULE_IDS = ['city', 'hazards', 'plan', 'network', 'systems', 'growth']; // load list and draw order
 const HOME = { longitude: -0.3745, latitude: 39.468, zoom: 12.3, pitch: 52, bearing: -16 };
 const LIMITS = { maxPitch: 85, minZoom: 8.5, maxZoom: 19.5 };
 const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];

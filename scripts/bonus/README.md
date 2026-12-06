@@ -2,7 +2,7 @@
 
 The brief asks for "a model that spots what already stands in a hazard zone from satellite images alone: buildings, building sites, parks, liveable areas". This folder trains such a model on a Sentinel-2 scene of the city and reports only finds it is very sure of, each inside a counted worst-case zone of the PangeAI toolkit and each with a toolkit receipt. The team's city is Valencia; the code runs for any city with a file in `cities/`.
 
-In short: a two-stage gradient-boosted classifier reads only the Sentinel-2 true-colour image of Valencia from 8 September 2026 and labels every 10 m pixel; its training labels come from Overture footprints, WorldCover 2021 and GHSL residents. Five-fold spatial cross-validation on 640 m blocks means every find was predicted by a model that never saw the labels of its own block. At a confidence of at least 0.9 the held-out precision is 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas. Building sites come from change against a second scene of 28 June 2025. Ten finds inside the counted zones, each confirmed in its zone and inside the city boundary by `read_sites`, are in `data/bonus/valencia/finds/` with before, after and zone views.
+In short: a two-stage gradient-boosted classifier reads only the Sentinel-2 true-colour image of Valencia from 8 September 2026 and labels every 10 m pixel; its training labels come from Overture footprints, WorldCover 2021 and GHSL residents. Five-fold spatial cross-validation on 640 m blocks means every find was predicted by a model that never saw the labels of its own block. At a confidence of at least 0.9 the held-out precision is 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas. Building sites come from change against a second scene of 28 June 2025. Ten finds inside the counted zones, each confirmed in its zone and inside the city boundary by `read_sites`, are in `data/bonus/valencia/finds/` with before, after and zone views. A series of eight scenes since September 2024 shows that one of them, F04, is a building site that started after the flood of October 2024, inside the 1-in-500 river zone, and that no map shows yet.
 
 ## Result for Valencia: ten finds for the jury
 
@@ -21,7 +21,7 @@ All ten on one sheet: [`data/bonus/valencia/finds/overview.jpg`](../../data/bonu
 | F09 | Building | 39.42921, -0.33410 | 0.95 | 0.56 ha | wildfire, WUI interface | [card](../../data/bonus/valencia/finds/F09_building.png) |
 | F10 | Liveable area | 39.44671, -0.33343 | 1.00 | 2.79 ha | river flood, 1.1 m | [card](../../data/bonus/valencia/finds/F10_liveable_area.png) |
 
-F04 is a new structure on a plot that was bare ground in June 2025; the card shows both dates. Ten reserves (R01 to R10: two building sites, two liveable areas, six parks) are confirmed the same way (`read_sites` call `2893bcc999c38f6f`) and have cards too. Outlines, points and receipts for all twenty: `data/bonus/valencia/finds.geojson` and `finds.csv`.
+F04 is a new structure on a plot that was bare ground in June 2025; the card shows both dates, and the time-lapse in the next section shows all eight scenes since September 2024. Ten reserves (R01 to R10: two building sites, two liveable areas, six parks) are confirmed the same way (`read_sites` call `2893bcc999c38f6f`) and have cards too. Outlines, points and receipts for all twenty: `data/bonus/valencia/finds.geojson` and `finds.csv`.
 
 ### How the ten were chosen
 
@@ -29,6 +29,21 @@ F04 is a new structure on a plot that was bare ground in June 2025; the card sho
 - 33 pass the rules below (confidence, size, evidence point at least 20 m inside, map labels agree on at least half the patch).
 - 4 were rejected at the visual check, with the reason in `cities/valencia.vetting.json`: a football pitch with artificial turf and a green strip by a road (both taken for parks), a dark farm field (park), and greenhouse roofs among fields (building site).
 - 10 jury finds and 10 reserves were spread over the four classes and the city; all 20 were confirmed by `read_sites`.
+
+### New in the zone: built after the 2024 flood, missing from the maps
+
+Eight cloud-free Sentinel-2 scenes from 26 September 2024, a month before the flood of 29 October 2024, to 27 November 2026 (`find_scenes` calls `52c0d823aecf814b`, `d1c5af926908f58a`, `dd9efb29af26b212`, `91475765981a8965`, `ddd7eaba90ba57d2`, `5e86f3794a32f8b5`, `ddcfed174bfed339`, `608c12326dea4868`). `new_in_zone.py` looks for patches inside a counted zone that the model calls built today, whose colour changed strongly against September 2024 on the model's scene and on the latest scene, whose change came as a step (stable before, stable at the end, unlike container yards and fields), and that Overture (release 2026-11-18.0, which includes OpenStreetMap) does not have on at least 90 % of their area.
+
+Five candidates passed; a time-lapse of each was checked by eye (`cities/valencia.vetting.json`, section `new_in_zone`).
+
+| Find | What the eight scenes show | Zone at the point (toolkit) | Not in Overture | Time-lapse |
+|---|---|---|---|---|
+| F04 (jury find) | plot levelled between 2025-01-24 and 2025-04-24; dark structures on it from 2025-11-25; the hall covers the patch on 2026-09-08 | river flood 1-in-500, 0.9 m; wildfire | 100 % of the patch | [card](../../data/bonus/valencia/new/F04_timelapse.png) |
+| N01 | two round dark tanks until 2025-06-28; a flat white structure in their place from 2025-11-25 | wildfire, WUI interface (`read_sites` `950169264f06292e`) | 93 % | [card](../../data/bonus/valencia/new/N01_timelapse.png) |
+
+Rejected at the visual check: cleared ground beside the F04 site, a junction in the port that was paved over, and a roof that turned dark (new roof or panels as likely as a new building). Outlines and receipts: `data/bonus/valencia/new_finds.geojson`.
+
+So F04 is a building site that started after the flood inside the 1-in-500 river zone and that no map shows yet; the time-lapse makes it checkable at a glance.
 
 ### Model quality (Valencia, held-out blocks, 1,273,847 labelled pixels)
 
@@ -101,6 +116,7 @@ Per city in `data/bonus/<city>/`:
 - `metrics.json`: cross-validated precision and recall per class.
 - `prediction_10m.tif`: the out-of-fold map (band 1 class, band 2 confidence x 100, band 3 liveable probability x 100) in the scene's UTM zone, for the twin.
 - `s2_<date>_tci.tif`: the two image clips.
+- `new_finds.geojson`, `new/*_timelapse.png`: structures new in the zones since September 2024, with eight-scene time-lapses.
 
 ## Run it for a city
 
@@ -125,6 +141,12 @@ export BONUS_CITY=<city>
 # read_sites on data/bonus/<city>/cache/sites_points.json, logged in data/calllog.jsonl
 .venv/bin/python scripts/bonus/select_finds.py attach <read_sites call ids>
 .venv/bin/python scripts/bonus/make_evidence.py
+# new in the zone: time series in series_calls, then check by eye and record in the vetting file
+.venv/bin/python scripts/bonus/clip_scene.py --series
+.venv/bin/python scripts/bonus/new_in_zone.py
+.venv/bin/python scripts/bonus/make_timelapse.py --candidates
+.venv/bin/python scripts/bonus/select_new.py
+.venv/bin/python scripts/bonus/make_timelapse.py
 ```
 
 No GPU is needed.
