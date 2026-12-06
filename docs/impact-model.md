@@ -86,7 +86,11 @@ The brief's locks become hard constraints. A scenario that breaks one is shown i
 
 ## 5. Score and optimizer
 
-**Score.** For each parameter k with a direction, `d_k = sign_k * (scenario_k - plan_k) / scale_k`, where `scale_k` is a fixed reference (1 % of the city total for counts and areas, 0.01 for shares) so that the weights compare like with like. The group score is the mean of its `d_k`; the total is the weighted sum of group scores with the player's weights (sliders per group in the twin, default 1 each, safety and locks are not weighted because they are hard). The score is a ranking aid; the twin shows the parameters, not only the score.
+**Score.** For each scored parameter k, `d_k = sign_k * (scenario_k - plan_k) / scale_k`. One point is 1 % of the city: `scale_k` is 1 % of the population (8,600 residents) for resident counts, 0.01 for shares, and 1 % of the city's total after the plan for areas, loads and floor area (green land, biomass carbon, cooling peak, and for `build.new_floor_m2` the whole floor area after the plan, 86.63 km², register `valencia.energy.floor_area.cooled_km2`, not the plan's new floor area). The group score is the mean of its scored `d_k`; the total is the weighted sum of group scores with the player's weights (sliders per group in the twin, default 1 each).
+
+Not scored, but shown: the safety parameters and the other locks with a fixed value (`residents.total`, `density.cells_over_cap`), because a lock decides on its own and a value that is almost always 0 would only dilute its group's mean; and `relocation.mean_m`, because the move is already counted by `relocation.residents` and `build.new_floor_m2`. `GET model` states `scored` for each parameter.
+
+Peter decided these rules on 2026-12-05 after the first engine run: with 1 % of the plan's new floor area as the scale, moving flood park stage 1 into the city scored -80.7, of which -67.7 came from new floor area alone. With the rules above the same move scores about -29.7 (population -16.2, construction -13.9, mobility -4.8, energy +3.0, green +1.2, heat +1.0). The score is a ranking aid; the twin shows the parameters, not only the score.
 
 **Optimizer.** Given an object type and size, optionally an object to move, and the weights:
 
