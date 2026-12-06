@@ -927,7 +927,9 @@ def districts_calls(path):
         plan = json.load(open(path, encoding="utf-8")).get("plan", {})
     except (OSError, ValueError):
         return []
-    out = [v for v in (plan.get("sources") or {}).values() if isinstance(v, str) and len(v) == 16]
+    # keys ending in _ref name a stored shape or boundary, not a toolkit call
+    out = [v for k, v in (plan.get("sources") or {}).items()
+           if isinstance(v, str) and len(v) == 16 and not k.endswith("_ref")]
     return out + [c for c in plan.get("save_shapes_calls") or [] if c not in out]
 
 
