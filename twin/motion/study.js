@@ -1157,6 +1157,10 @@ function draw(time, { camera = true } = {}) {
     const next = cam.shots[i + 1];
     if ((playing || stepping) && next && next.in === 'dissolve' && time >= next.from - SNAPSHOT_LEAD_S) armed = i + 1;
     if (s.in === 'dissolve' && snapshotFor === i) veil = 1 - CURVES.inOut(clamp01((time - s.from) / (s.in_s || 0.6)));
+    // The outgoing picture is a still. Scaled on at the zoom speed of its shot, it does not stand while it fades.
+    const before = cam.shots[i - 1];
+    const zoomRate = before ? (({ ...before.start, ...(before.end || {}) }).zoom - before.start.zoom) / (before.to - before.from) : 0;
+    dissolve.style.transform = veil > 0 ? `scale(${Math.pow(2, zoomRate * (time - s.from))})` : 'none';
   }
   dissolve.style.opacity = String(veil);
 }
