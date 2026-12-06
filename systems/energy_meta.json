@@ -39,7 +39,7 @@
   "footprint_m2_with_pv": 12715285,
   "kwp": 747658.8,
   "mwh_per_year": 1234566.2,
-  "blocks": 132
+  "blocks": 46
  },
  "ground_solar": {
   "pvout_threshold": 4.496,
@@ -95,8 +95,8 @@
  },
  "grid": {
   "substations": 18,
-  "substations_in_zone": 7,
-  "replacements": 7,
+  "substations_in_zone": 6,
+  "replacements": 6,
   "power_lines": 117,
   "power_plants_in_city": 0
  },
@@ -107,9 +107,9 @@
   "grid_import_gwh": 1684.1
  },
  "receipts": {
-  "sites": 154,
-  "with_receipt": 0,
-  "verified": 0
+  "sites": 67,
+  "with_receipt": 5,
+  "verified": 5
  },
  "limits": [
   "Ventilation heat is not in the cooling demand; the envelope area equals the floor area (own assumption).",

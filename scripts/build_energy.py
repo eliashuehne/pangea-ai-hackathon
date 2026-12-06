@@ -466,8 +466,16 @@ def substations(cfg: dict, grid: Grid, frac: list, freed: set, housing: set, rec
         }
         props["text"] = (f"Existing substation {sid} ({props['voltage'] or 'voltage unknown'} V): "
                          + (f"inside the {', '.join(hazards)} zone, replaced on safe ground." if hazards else "outside every counted hazard zone, kept."))
+        d_home = min((distance_m(lon, lat, *grid.center(j)) for j in housing), default=None)
+        props["nearest_plan_homes_m"] = round(d_home) if d_home is not None else None
+        retire = bool(hazards) and d_home is not None and d_home > rules["retire_if_no_homes_within_m"]
+        props["action"] = "keep" if not hazards else ("retire" if retire else "relocate")
+        if retire:
+            props["text"] = (f"Existing substation {sid} ({props['voltage'] or 'voltage unknown'} V): inside the {', '.join(hazards)} zone. "
+                             f"The plan moves everyone within {rules['retire_if_no_homes_within_m']:,} m away (nearest plan homes {d_home:,.0f} m), "
+                             "so it is retired with the freed land.")
         feats.append({"type": "Feature", "id": sid, "geometry": {"type": "Point", "coordinates": [lon, lat]}, "properties": props})
-        if not hazards:
+        if not hazards or retire:
             continue
         best = None
         for j in range(grid.n):
@@ -526,7 +534,13 @@ def attach_receipts(feats: list, receipts: dict) -> dict:
         site = rec["site"]
         exp = site.get("exposure") or {}
         shares = {h: (exp.get(h) or {}).get("zone_share") for h in COUNTED}
+        # The toolkit counts a hazard that is not modelled at a site as outside its zone.
+        unmodelled = [h for h in COUNTED if (exp.get(h) or {}).get("modelled") is False]
+        for h in unmodelled:
+            shares[h] = 0
         p["receipt_zone_shares"] = shares
+        if unmodelled:
+            p["receipt_not_modelled"] = unmodelled
         vals = {}
         for layer, v in (site.get("values") or {}).items():
             if v.get("value") is not None:

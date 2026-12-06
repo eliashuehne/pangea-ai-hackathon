@@ -66,7 +66,7 @@
       "kwp_per_m2": 0.20,
       "kwp_per_m2_source": "20 % module efficiency at 1 kW/m2; Fraunhofer ISE reports over 22 % for commercial wafer-based modules",
       "kwp_per_m2_url": "https://www.ise.fraunhofer.de/en/publications/studies/photovoltaics-report",
-      "block_cells": 10
+      "block_cells": 20
     },
     "ground": {
       "kwp_per_m2_land": 0.0865,
@@ -95,8 +95,8 @@
   },
   "grid": {
     "spain_mix_2024": {"renewable_share_pct": 56.8, "wind_share_pct": 23.2, "renewable_gwh": 148999, "source": "Red Electrica, press release on the Informe del sistema electrico espanol 2024 (18 March 2025): renewables 56.8 % of the mix, wind leads with 23.2 % of national generation", "url": "https://ree.es/sites/default/files/2025-03/1803_ISE_Nacional_1.pdf"},
-    "replacement_rules": {"max_green_share": 0.5, "inside_city_only": true, "not_on_plan_housing": true},
-    "replacement_note": "own rule: each substation in a counted zone gets a replacement site on the nearest cell outside every zone, not on green, not on freed land or plan housing"
+    "replacement_rules": {"max_green_share": 0.25, "inside_city_only": true, "not_on_plan_housing": false, "retire_if_no_homes_within_m": 2000},
+    "replacement_note": "own rule: each substation in a counted zone gets a replacement site on the nearest cell outside every zone, not on green and not on freed land; plan housing cells are allowed (compact substations sit inside urban blocks). A substation in a zone with no plan homes within 2 km is retired with the freed land instead."
   },
   "green": {
     "park_rule": {"min_tree_grass_share": 0.5, "max_built_share": 0.3, "radius_cells": 4},

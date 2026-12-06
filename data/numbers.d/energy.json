@@ -287,13 +287,15 @@
  },
  {
   "id": "energy.substations_in_zone",
-  "value": 7,
+  "value": 6,
   "unit": "substations",
-  "text": "7 of 18 substations stand in a counted hazard zone and get a replacement site on safe ground.",
+  "text": "6 of 18 substations stand in a counted hazard zone and get a replacement site on safe ground.",
   "source": {
    "script": "scripts/build_energy.py",
    "inputs": [
-    "ba6184d9d4c60671"
+    "ba6184d9d4c60671",
+    "486ec21dd092dbf9",
+    "9b82c437606a9f12"
    ],
    "step": "read_sites zone_share > 0 at each substation point"
   },
@@ -312,9 +314,9 @@
  },
  {
   "id": "energy.sites_verified",
-  "value": 0,
+  "value": 5,
   "unit": "sites",
-  "text": "0 of 154 new energy sites have a read_sites receipt showing zone share 0 for every counted hazard.",
+  "text": "5 of 67 new energy sites have a read_sites receipt showing zone share 0 for every counted hazard.",
   "source": {
    "script": "scripts/build_energy.py",
    "inputs": [
