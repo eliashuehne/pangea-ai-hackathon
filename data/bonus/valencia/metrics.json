@@ -188,6 +188,12 @@
    }
   }
  },
+ "stage1_trees_or_grass": {
+  "precision_at_0.9": 0.9121096625390542,
+  "pixels_at_0.9": 122266,
+  "precision_at_0.95": 0.9417079065485096,
+  "pixels_at_0.95": 86890
+ },
  "stage2_liveable": {
   "labelled_pixels": 288693,
   "accuracy": 0.9672039155781401,
@@ -219,11 +225,5 @@
     "pixels_at_0.95": 242060
    }
   }
- },
- "stage1_trees_or_grass": {
-  "precision_at_0.9": 0.9120976184244962,
-  "pixels_at_0.9": 122272,
-  "precision_at_0.95": 0.9417133780688528,
-  "pixels_at_0.95": 86881
  }
 }
