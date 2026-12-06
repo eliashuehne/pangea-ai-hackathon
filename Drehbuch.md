@@ -1,0 +1,57 @@
+# Drehbuch: Film und Flug durch den Twin
+
+Valencia mit „The Living City“. Stand: Samstag, 05.12.2026, 17:40 Ortszeit. Die englischen Texte sind die Bildtexte und Sprechsätze. Sie sagen nur, was zu sehen und was belegt ist. Eine Angabe in eckigen Klammern fehlt noch; ohne Beleg entfällt der Satz.
+
+## Zahlen mit Beleg
+
+- 860.025 Einwohner; in den Zonen heute: Fluss 83.230, Küste 13.808, Waldbrand 33.610 (`check_city` `9924905561477caa`).
+- Rund 111.000 Einwohner wohnen heute in mindestens einer Zone (eigene Rechnung, `scripts/grid_stats.py` auf `6b9539797ece4388`).
+- Plan v0, noch ungeprüft: 170.323 Einwohner ziehen um, im Mittel 1.768 m und höchstens 20.271 m; kein Block wird dichter als 313,9 Einwohner je Hektar, das ist die Dichte des dichtesten Zehntels von heute (`plan/plan_meta.json`).
+- Zwei Teile mit 355.624 und 312.692 Einwohnern, wenn die Straßen in den Zonen gesperrt sind (eigene Rechnung, `scripts/network_check.py`).
+- Altes Flussbett 3,01 m tief an der Ciutat de les Arts i les Ciències (`read_sites` `ef05635ff47b6ea2`, `9d918270b8249ce8`).
+- Leitstand der Metro: Valencia Plaza vom 18.11.2024 und 13.03.2025. Das ist eine Quelle, kein Toolkit-Beleg, und gehört mit Link ins README.
+
+## Was noch fehlt
+
+- [K]: die Zahl der Querungen über das alte Flussbett aus dem Netz.
+- [N] und [D]: die Zahl der Umzüge und die mittlere Umzugsweite aus dem geprüften Plan (Plan v0: 170.323 und 1.768 m).
+- Der Nachweis, dass nach dem Plan null Einwohner in jeder Zone wohnen (`read_sites` auf allen Wohnflächen).
+- Der Nachweis, dass nach dem Plan kein Stadtteil abgeschnitten ist (Netzprüfung mit den Querungen).
+- Der Beleg für die Lage des Veranstaltungsorts, 144 Townsend St.
+
+## Film: 60 Sekunden in der Struktur von demoreel
+
+Ohne Sprecher, mit Bildtexten und Musik aus der Bibliothek von demoreel. Aufnahme auf Johannes' Rechner im Bildschirm-Modus (`hv.py record`), Nachtlicht.
+
+| Zeit | Abschnitt | Bild | Text im Bild |
+|---|---|---|---|
+| 0 bis 3 | Intro | Vorspann von PangeAI | |
+| 3 bis 9 | Hook | Eigene Animation: Punkte, wo die Städte um Tokio liegen. Dazwischen wächst ein Netz und wird zum Bahnnetz. | In 2010 a slime mould grew a network similar to Tokyo's rail system. |
+| 9 bis 17 | Problem | Valencia bei Nacht im Twin. Die Flussflut steigt, das alte Flussbett füllt sich. Die Straßen in den Zonen erlöschen, die Stadt zerfällt in zwei Farben. | October 2024: a flood destroys the control room of Valencia's metro. Danach: With the streets in the hazard zones closed, Valencia splits into two parts. |
+| 17 bis 20 | Name | Titel | The Living City |
+| 20 bis 26 | Clip 1 | Die Häuser in den Zonen verblassen. Bögen führen in sichere Viertel. Die geräumten Flächen werden grün. | [N] residents move to safe land inside Valencia. |
+| 26 bis 32 | Clip 2 | Fäden wachsen aus den Vierteln entlang der heutigen Straßen und weichen vor den Zonen zurück. | The same growth rule, run on Valencia's streets: residents are the food, hazard zones are blocked. |
+| 32 bis 38 | Clip 3 | Die Fäden bündeln sich auf wenigen Brücken über dem alten Flussbett. Die Brücken leuchten, darunter steht Wasser. | The network crosses the old riverbed on [K] bridges raised above the flood level. |
+| 38 bis 45 | Clip 4 | Klick auf eine Querung und auf einen Schutzraum: Zahl und Beleg erscheinen. Solar- und Windstandorte leuchten auf. | Each number links to its toolkit receipt. |
+| 45 bis 51 | Ergebnis | Alle Worst Cases zugleich. Das Netz bleibt hell. Zwei Zähler. | All worst cases switched on: 0 residents in a hazard zone, 0 districts cut off. |
+| 51 bis 55 | Team | Teamkarte von demoreel | Elias, Peter, Johannes |
+| 55 bis 60 | Outro | Abspann von PangeAI | |
+
+## Flug durch den Twin: 3 Minuten, live
+
+Eine Person fliegt, eine spricht. Jede Szene liegt auf einer Taste.
+
+| Zeit | Taste | Bild | Sprechsatz |
+|---|---|---|---|
+| 0:00 bis 0:20 | 1 | San Francisco, Markierung am Veranstaltungsort, Zone eingeblendet | We are at 144 Townsend Street in San Francisco. In PangeAI's data this address lies [in the liquefaction zone]. Our project is about Valencia, where a flood in October 2024 shut down the whole metro. |
+| 0:20 bis 0:50 | 2 | Flug nach Valencia. Flussflut an, Zähler je Gefahr, die Stadt zerfällt. | Valencia has 860,025 residents. In the worst cases, 83,230 of them live in the river flood zone, 13,808 in the coastal flood zone and 33,610 in the wildfire zone. The old riverbed floods 3 metres deep. If the streets inside these zones are closed, the city splits into a northern part with 51 percent of the residents on safe land and a southern part with 45 percent. |
+| 0:50 bis 1:25 | 3 | Der Plan: Zonen leeren sich und werden grün, Viertel verdichten sich. Klick auf ein Viertel. | In our plan nobody lives in a hazard zone and nobody leaves Valencia. [N] residents move to safe land that is already built on, [D] metres on average. No block becomes denser than the densest tenth of Valencia is today. The cleared land becomes parkland. Each district shows a zone share of zero and the receipt for it. |
+| 1:25 bis 2:10 | 4 | Das Netz wächst. Querungen leuchten, Schutzräume an den Knoten. | The street network is designed with a rule from biology. In 2010, researchers fed a slime mould at points arranged like the cities around Tokyo, and it grew a network similar to Tokyo's rail system. We ran the same growth rule on Valencia's streets, with residents as the food and the hazard zones as blocked ground. The resulting network crosses the old riverbed on [K] bridges, which we raise above the flood level. Tram lines, tree rows, power cables and the routes to the shelters follow this network. |
+| 2:10 bis 2:35 | 5 | Solar- und Windstandorte, ein Fund des Satellitenmodells | The power supply is sized for the cooling demand of 2041 to 2060. Solar and wind sites are on the cells with the highest yield outside the zones. Our own model detects buildings and parks inside the zones from satellite images. Ten finds are documented in the repo. |
+| 2:35 bis 3:00 | 6 | Alle Worst Cases zugleich, zwei Zähler | All worst cases are now switched on together. [0] residents live in a hazard zone. [0] districts are cut off. Every number on screen links to its receipt. |
+
+## Ausweichfassungen
+
+- **Der Veranstaltungsort liegt nicht in einer Zone:** Szene 1 entfällt. Der Flug beginnt in Valencia mit dem Satz: In October 2024 a flood destroyed the control room of Valencia's metro, and no line could run.
+- **Das Wachstumsmodell wird nicht gebaut** (Entscheidung um 02:00): Dann hat keine Wachstumsregel das Netz erzeugt, und die Sätze über den Schleimpilz entfallen in Film und Flug. Der Hook des Films wird die Metro. Clip 2 heißt dann: The network connects every district by the shortest routes outside the hazard zones.
+- **Ein Zähler steht nicht auf null:** Dann nennt ihr die echte Zahl und den Grund.
