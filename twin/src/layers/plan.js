@@ -78,7 +78,7 @@ const useOf = (text) => USES.find((u) => u.match.test(text)) || USE_DEFAULT;
 const DISTRICT_LOW = mix(C('ground'), C('plan'), 0.45); // wash of the least dense district
 const DISTRICT_HIGH = C('plan'); // wash of the densest district
 const DISTRICT_LIGHT = mix(C('plan'), C('text'), 0.5); // outlines and columns
-const FLOW_COLOR = mix(C('plan'), C('text'), 0.6); // a move that leaves no counted zone (cells on the city edge)
+const FLOW_COLOR = mix(C('plan'), C('text'), 0.6); // a move from a block that has no freed land in freed_land.geojson
 // A move takes the colour of the zone it leaves. Keys are the values of `hazards` in freed_land.geojson.
 const FLOW_TINT = 0.4; // share of white light mixed into the zone colour
 const ZONES = [
@@ -403,7 +403,6 @@ export default {
         }
       }
     }
-    this.plantCount = [...this.plantGroups.values()].reduce((n, g) => n + g.data.length, 0);
   },
 
   // ---------------------------------------------------------------- moves
@@ -766,7 +765,7 @@ export default {
         `<b>Moves</b> ${esc(fmt(this.flowsDrawn))} flows from ${esc(SOURCES.moves.path)}, ` +
           'from the freed land of one block to the district of another. Width follows residents. Colour: a counted zone on the freed land the move leaves.<br>' +
           ZONES.filter((z) => this.zonesSeen.has(z)).map((z) => `${sw(z.color)}${esc(z.label)}`).join(' ') +
-          ` ${sw(FLOW_COLOR)}city edge<br>The place inside the block and the arc are a drawing.`
+          ` ${sw(FLOW_COLOR)}block without freed land<br>The place inside the block and the arc are a drawing.`
       );
     }
     return out.join('</div><div class="legend-block">');
