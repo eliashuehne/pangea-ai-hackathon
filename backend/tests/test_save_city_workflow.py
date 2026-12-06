@@ -29,7 +29,7 @@ def test_nim_uses_only_eligible_step_keys(monkeypatch):
         assert request.url == "https://integrate.api.nvidia.com/v1/chat/completions"
         assert request.headers["Authorization"] == "Bearer mock-key"
         body = json.loads(request.content)
-        assert body["model"] == "meta/llama-3.3-70b-instruct"
+        assert body["model"] == "nvidia/nemotron-3.5-bolt-e4b"
         assert body["max_tokens"] <= 100
         return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps({"step": choice})}}]})
 

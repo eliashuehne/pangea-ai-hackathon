@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 from typing import Any
 
 import httpx
 
 ENDPOINT = "https://integrate.api.nvidia.com/v1/chat/completions"
-DEFAULT_MODEL = "meta/llama-3.3-70b-instruct"
+DEFAULT_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
+log = logging.getLogger(__name__)
 TIMEOUT = httpx.Timeout(12.0, connect=3.0)
 
 
@@ -40,12 +42,16 @@ def choose_step(eligible: list[dict[str, Any]], *, client: httpx.Client | None =
         "temperature": 0,
         "max_tokens": 64,
     }
+    if body["model"] == DEFAULT_MODEL:
+        body["chat_template_kwargs"] = {"enable_thinking": False}
     post = client.post if client else httpx.post
     try:
         response = post(ENDPOINT, headers={"Authorization": f"Bearer {key}"},
                         json=body, timeout=TIMEOUT, follow_redirects=False)
         response.raise_for_status()
-    except httpx.HTTPError:
+    except httpx.HTTPError as exc:
+        status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+        log.warning("NVIDIA NIM decision failed (model=%s, HTTP=%s)", body["model"], status)
         raise NIMUnavailable("The NVIDIA model is unavailable. Retry to continue from the last completed step.") from None
     try:
         content = response.json()["choices"][0]["message"]["content"]
