@@ -112,6 +112,7 @@ def test_city_chat_langgraph_and_deterministic_fallback(monkeypatch):
     assert res.mode == "deterministic"
     assert res.reply
     assert "city_overview" in res.tools_used
+    assert "Verified figures:" not in res.reply
 
     # Also test the LangGraph create_react_agent tool-calling loop with a mocked LLM endpoint.
     monkeypatch.setenv("NVIDIA_API_KEY", "mock-key")
@@ -142,6 +143,11 @@ def test_city_chat_langgraph_and_deterministic_fallback(monkeypatch):
         assert llm_res.mode == "llm"
         assert "city_overview" in llm_res.tools_used
         assert "Valencia" in llm_res.reply
+        system_context = next(
+            message["content"] for message in llm_turns[0]["messages"] if message["role"] == "system"
+        )
+        assert projects_list[0].name in system_context
+        assert '"residents"' in system_context
 
     monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
 

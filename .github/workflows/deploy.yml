@@ -46,6 +46,7 @@ jobs:
       cancel-in-progress: false
     env:
       SHA: ${{ github.sha }}
+      TWIN_DEPLOY_NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
     steps:
       - uses: actions/checkout@v5
 
