@@ -270,7 +270,7 @@ export default {
     const holding = () => index >= 0 && sceneT >= scenes[index].duration_s;
 
     /** Start scene i from wherever the camera is. */
-    function enter(i, { carry = 0, jump = false, cam = null, vel = null } = {}) {
+    function enter(i, { carry = 0, age = 0, jump = false, cam = null, vel = null } = {}) {
       closeCard();
       index = i;
       const s = scenes[i];
@@ -280,6 +280,7 @@ export default {
       ctx.set(stateFor(i, false));
       showCaption(s.caption, s.sub);
       setAnchor(cam || ctx.view.get(), vel || velocity, jump ? Math.min(s.duration_s, Math.max(s._move, JUMP_MOVE_MIN_S)) : s._move);
+      anchor.t0 -= age; // the camera was at the anchor one frame ago, so the first frame already moves
       lastSet = null;
       cued = false;
       userMoved = false;
@@ -445,7 +446,7 @@ export default {
         if (sceneT < s.duration_s) break;
         if (auto && !single && index < scenes.length - 1) {
           fireSteps(Infinity);
-          enter(index + 1, { carry: sceneT - s.duration_s });
+          enter(index + 1, { carry: sceneT - s.duration_s, age: dt });
         } else {
           if (!endAnnounced) {
             endAnnounced = true;
