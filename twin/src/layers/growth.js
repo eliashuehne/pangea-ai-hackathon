@@ -166,6 +166,7 @@ export default {
   legend(state) {
     if (this.empty) return state.on.growth ? '<b>Growing network</b> The files in network/growth/ are not in this checkout yet.' : '';
     if (!state.on.growth) return '';
+    if (E1) return e1.legendGrowth(this);
     const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const past = this.events
       .filter((e) => this.at >= e.frame)

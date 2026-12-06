@@ -2,6 +2,7 @@
 // keep their data, their playback and their cards. When E1 is on they pass the layers they built through
 // network() or growth() below.
 
+import { PALETTE } from '../../core/style.js';
 import { CODE, tone } from './code.js';
 
 const WHITE = tone(CODE.network.casing.color, CODE.network.casing.alpha);
@@ -54,4 +55,18 @@ export function growth(layers) {
     out.push(l);
   }
   return out;
+}
+
+const sw = (hex) => `<span class="sw" style="background:${hex}"></span>`;
+
+/** One line for the living network. */
+export function legendNetwork(mod) {
+  const fixture = mod.meta && mod.meta.fixture ? ' <b>These are synthetic test data, not the network model.</b>' : '';
+  return `${sw(PALETTE.network)}<b>Living network</b> Line width follows the share of trips. Darker lines with a white casing are crossings through a zone.${fixture}`;
+}
+
+/** One line for the grown network. */
+export function legendGrowth(mod) {
+  const phase = mod.phase ? `, phase ${mod.phase}` : '';
+  return `${sw(PALETTE.network)}<b>Growing network</b> Model of Tero et al. 2010${phase}, model time ${mod.tAt.toFixed(1)}. Width follows the tube radius. Red tubes pass a counted zone.`;
 }

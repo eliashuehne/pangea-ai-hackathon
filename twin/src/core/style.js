@@ -123,6 +123,7 @@ if (WORLD) Object.assign(PALETTE, WORLD.palette);
 // were checked for colour vision deficiency on a light surface. The systems add no hue of their own:
 // power is a neutral slate, what the plan plants or builds is the plan green, transit is the network.
 export const E1 = LOOK === 'day' || !!WORLD;
+if (E1 && typeof document !== 'undefined') document.documentElement.dataset.e1 = '1'; // style.css: the title keeps the text colour
 if (E1) {
   Object.assign(PALETTE, {
     river: '#1f66c9',
