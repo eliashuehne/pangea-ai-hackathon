@@ -4,6 +4,7 @@ import type { MeshArrays } from "../geometry.worker";
 import type { TimeOfDay } from "../scene/Atmosphere";
 import { Buildings, Roads } from "../scene/CityMeshes";
 import { Ground, usePackedPhotos, type Photo } from "../scene/Ground";
+import type { Surround } from "../scene/surroundings";
 import { Trees } from "../scene/Trees";
 import { Sea } from "../scene/Water";
 import type { AssetDetail, ShadowQuality, TreeDetail } from "../viewPreferences";
@@ -15,6 +16,8 @@ export interface GeneratedWorldProps {
   trees?: CityTrees;
   photos: Photo[];
   photoGround: boolean;
+  /** Model look: the region outside the land cover grid (scene/surroundings.ts). */
+  surround?: Surround[];
   time: TimeOfDay;
   target: React.RefObject<THREE.Vector3>;
   shadows?: ShadowQuality;
@@ -30,6 +33,7 @@ export function GeneratedWorld({
   trees,
   photos,
   photoGround,
+  surround,
   time,
   target,
   shadows = "high",
@@ -40,8 +44,8 @@ export function GeneratedWorld({
   const packedPhotos = usePackedPhotos(photoGround ? photos : []);
   return (
     <>
-      {grids?.cover ? <Ground cover={grids.cover} photos={packedPhotos} mode={photoGround ? "photo" : "map"} shadows={shadowsOn} /> : null}
-      {grids?.water ? <Sea water={grids.water} shadows={shadowsOn} /> : null}
+      {grids?.cover ? <Ground cover={grids.cover} photos={packedPhotos} mode={photoGround ? "photo" : "map"} shadows={shadowsOn} surround={surround} /> : null}
+      {grids?.water ? <Sea water={grids.water} shadows={shadowsOn} surround={surround} /> : null}
       {roads && !photoGround ? <Roads meshes={roads} shadows={shadowsOn} /> : null}
       {roads && photoGround && time !== "day" ? <Roads meshes={roads} glowOnly /> : null}
       {buildings ? <Buildings tiles={buildings} photos={packedPhotos} shadows={shadowsOn} /> : null}
