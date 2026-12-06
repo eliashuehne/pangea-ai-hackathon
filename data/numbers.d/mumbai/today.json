@@ -1,0 +1,137 @@
+{
+ "area": "today",
+ "numbers": [
+  {
+   "id": "mumbai.today.flood_river.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Mumbai in the river flood zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=flood_river].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.flood_coast.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Mumbai in the coastal flood zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=flood_coast].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.liquefaction.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Mumbai in the liquefaction zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=liquefaction].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.landslide.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Mumbai in the landslide zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=landslide].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.wildfire.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Mumbai in the wildfire zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=wildfire].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.any_zone.residents_lower",
+   "unit": "residents",
+   "text": "Residents of Mumbai in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 200 m grid.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Largest zone share per cell times residents, summed.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_in_zones_lower",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.zone_cells.residents",
+   "unit": "residents",
+   "text": "Residents of Mumbai on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Residents of every cell with a zone share above 0, summed.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_on_zone_cells",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  }
+ ]
+}

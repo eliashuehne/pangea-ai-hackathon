@@ -219,6 +219,15 @@ data_migrations = Table(
     Column("applied_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
 
+# Runtime settings changed from the admin UI and shared between API and worker.
+app_settings = Table(
+    "app_settings",
+    metadata,
+    Column("key", Text, primary_key=True),
+    Column("value", JSONB, nullable=False, server_default="{}"),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
 # --- Revision history (docs/design/revision-history.md, migration 0007) -------------
 # Content-addressed objects: every hash is the SHA-256 of the object's canonical form
 # (twin_api.history.hashing). The tables are insert-only (database triggers).

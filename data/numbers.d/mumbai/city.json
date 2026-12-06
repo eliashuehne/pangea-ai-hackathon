@@ -1,0 +1,21 @@
+{
+ "area": "city",
+ "numbers": [
+  {
+   "id": "mumbai.city.population.residents",
+   "unit": "residents",
+   "text": "Residents of Mumbai in 2025 inside the boundary, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.population_2025",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  }
+ ]
+}

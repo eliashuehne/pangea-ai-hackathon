@@ -339,3 +339,24 @@ export interface AdminCleanupResult {
   freed_bytes: number;
   kept_files: number;
 }
+
+export type LlmProviderId = "nvidia" | "nous";
+
+export interface LlmProviderOption {
+  id: LlmProviderId;
+  label: string;
+  default_model: string;
+  models: string[];
+  key_env: string;
+}
+
+export interface SaveCityLlmSettings {
+  provider: LlmProviderId;
+  model: string;
+  providers: LlmProviderOption[];
+}
+
+export interface SaveCityLlmUpdate {
+  provider: LlmProviderId;
+  model: string;
+}

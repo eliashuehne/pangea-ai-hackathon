@@ -70,6 +70,16 @@ export interface TwinPatch {
   plan?: number;
 }
 
+/**
+ * ?pace=N plays every playback (worst cases, layers, plan) N times as fast, for recordings that need a
+ * short take (the film's closing sequence of five cities, 6 December). Default 1.
+ */
+const PACE = (() => {
+  if (typeof window === "undefined") return 1;
+  const v = Number(new URLSearchParams(window.location.search).get("pace"));
+  return Number.isFinite(v) && v > 0 ? v : 1;
+})();
+
 export const PLAN_UP_S = 5;
 export const PLAN_DOWN_S = 3;
 export const DURATION_S = 6;
@@ -166,8 +176,9 @@ export function createTwinStore() {
      * moves the twin with it.
      */
     step(dt: number) {
-      const d = Math.min(0.25, Math.max(0, dt));
-      state.t += d;
+      const d0 = Math.min(0.25, Math.max(0, dt));
+      state.t += d0;
+      const d = d0 * PACE;
       let moving = false;
       if (!manualPlan) {
         const target = state.mode === "plan" ? 1 : 0;

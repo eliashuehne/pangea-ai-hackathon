@@ -101,6 +101,39 @@ KARACHI = {
     "coast_level_number": "karachi.limits.flood_coast.level_m",
 }
 
+# Venice and Mumbai for the film's closing sequence; New York and San Francisco follow #277.
+VENICE = {
+    "project": "venice",
+    "boundary_ref": "7781969f1bfc4d67",
+    "bbox": [12.29, 45.415, 12.385, 45.458],
+    "buildings": "2a71d5ccd6e0826f",
+    "more_buildings": [],
+    "roads": "f91e9a267333d488",
+    "waterways": "5018c5283d407cc8",
+    "flood_grid": "7c67694261c07424",
+    "height_grid": "0780281e1d2d3770",
+    "cover_grid": "a7d58aff78a515c8",
+    "wildfire_grids": ["04d978db29cc48e2"],
+    "zone_grid": "fb778a145d6fea60",
+    "coast_level_number": "venice.limits.flood_coast.level_m",
+}
+
+MUMBAI = {
+    "project": "mumbai",
+    "boundary_ref": "582d96e715e4a7b2",
+    "bbox": [72.79, 18.89, 72.93, 19.07],
+    "buildings": None,
+    "more_buildings": [],
+    "roads": "235886c846ed6b4c",
+    "waterways": "01fec086f2cb8d6f",
+    "flood_grid": "2e2fd42e12e3a2f7",
+    "height_grid": "bc085b2ef75e4be6",
+    "cover_grid": "bdd931f849283fb8",
+    "wildfire_grids": ["ae2cbeea006f8894"],
+    "zone_grid": "2bc8003815741d6d",
+    "coast_level_number": "mumbai.limits.flood_coast.level_m",
+}
+
 # New York and San Francisco for the film's closing overview: whole-city windows from above, no
 # footprints or roads. Buildings are blocks from the 100 m height grid (grid_block_buildings); cover,
 # water, flood, elevation, wildfire and height come from one 100 m export, the zone bands from the
@@ -136,8 +169,8 @@ SAN_FRANCISCO = {
     "coast_level_number": "san_francisco.limits.flood_coast.level_m",
 }
 
-CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO, "karachi": KARACHI,
-          "new_york": NEW_YORK, "san_francisco": SAN_FRANCISCO}
+CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO, "karachi": KARACHI, "venice": VENICE,
+          "new_york": NEW_YORK, "san_francisco": SAN_FRANCISCO, "mumbai": MUMBAI}
 
 ROAD_CLASSES = [
     "motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",
@@ -415,6 +448,42 @@ def footprint_centroid(pts: list[tuple[float, float]]) -> tuple[float, float]:
     return cx / (3 * a), cy / (3 * a)
 
 
+BLOCK_MAX_SIDE = 0.82  # largest block side as a share of the cell side, so streets stay between blocks
+BLOCK_MIN_BUILT_M2 = 300.0  # cells with less built surface get no block
+
+
+def simplified_blocks(frame: Frame, inputs: CityInputs, height_grid: Raster | None) -> tuple[list, list]:
+    """One block per 100 m zone-grid cell with built surface (cities without a buildings export)."""
+    zones, meta = read_bands(inputs.zone_grid)
+    built = zones.get("built_surface")
+    if built is None:
+        return [], []
+    w, h, west, north, step = meta["width"], meta["height"], meta["west"], meta["north"], meta["pixel_deg"]
+    rows, footprints = [], []
+    for r in range(h):
+        for c in range(w):
+            b = built[r * w + c]
+            if math.isnan(b) or b < BLOCK_MIN_BUILT_M2:
+                continue
+            lon, lat = west + (c + 0.5) * step, north - (r + 0.5) * step
+            cell_x, cell_y = step * frame.mx, step * frame.my
+            share = min(1.0, b / (cell_x * cell_y))
+            side = min(BLOCK_MAX_SIDE, math.sqrt(share))
+            key = f"{c}_{r}"
+            jx = (stable_unit(key, "bx") - 0.5) * (1 - side) * cell_x * 0.5
+            jy = (stable_unit(key, "by") - 0.5) * (1 - side) * cell_y * 0.5
+            cx, cy = frame.xy(lon, lat)
+            cx, cy = cx + jx, cy + jy
+            hx, hy = side * cell_x / 2, side * cell_y / 2
+            height = height_grid.at(lon, lat) if height_grid is not None else 0.0
+            height = max(height, FLOOR_HEIGHT_M) * (0.85 + 0.3 * stable_unit(key, "h"))
+            pts = [(r1(cx - hx), r1(cy - hy)), (r1(cx + hx), r1(cy - hy)),
+                   (r1(cx + hx), r1(cy + hy)), (r1(cx - hx), r1(cy + hy))]
+            rows.append([r1(height)] + [v for p in pts for v in p])
+            footprints.append(pts)
+    return rows, footprints
+
+
 # A cell becomes a block when its land_cover built-up share reaches this; the block covers that share of the cell.
 BLOCK_MIN_BUILT = 0.25
 BLOCK_MAX_COVER = 0.7
@@ -505,6 +574,22 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
             flat = [c for p in dedup for c in p]
             rows.append([r1(height)] + flat)
             footprints.append(dedup)
+    if not features and inputs.zone_grid is not None:
+        counts = {"block": 0}
+        rows, footprints = simplified_blocks(frame, inputs, height_grid)
+        counts["block"] = len(rows)
+        return {
+            "schema": SCHEMA,
+            "receipt_ids": receipts(inputs.zone_grid, inputs.height_grid if height_grid else None),
+            "height_sources": counts,
+            "floor_height_m": FLOOR_HEIGHT_M,
+            "note": ("No buildings export: one simplified block per 100 m cell of the zone grid with built "
+                     "surface, its side the square root of the cell's built_surface share (at most "
+                     f"{BLOCK_MAX_SIDE:.0%} of the cell), its height the building_height_100m cell, else "
+                     "one floor_height_m. A drawing of built density, not of single buildings."),
+            "count": len(rows),
+            "buildings": rows,
+        }, footprints
     note = ("Height is the export's height_m, else num_floors x floor_height_m, else the "
             "building_height_100m grid cell at the footprint centre. Holes are not drawn.")
     if height_grid is None:
@@ -822,6 +907,11 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
             if band is not None and any(not math.isnan(v) and v > 0 for v in band):
                 slide_part.append(grid(key, zmeta, [q_share(v) for v in band], "share", {"scale": 1 / 255},
                                        receipts(inputs.zone_grid), note))
+        fire = zones.get("wildfire:in_zone")
+        if not fire_part and fire is not None and any(not math.isnan(v) and v > 0 for v in fire):
+            fire_part = [grid("wildfire", zmeta, [q_share(v) for v in fire], "share", {"scale": 1 / 255},
+                              receipts(inputs.zone_grid),
+                              f"wildfire:in_zone share of each {zone_cell} m cell (the cover tiles carry no wildfire band).")]
 
     return {
         "schema": SCHEMA,

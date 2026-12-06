@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
 from sqlalchemy.engine import Engine
 
+from ..save_city.nim import PROVIDERS, ProviderId, get_llm_settings, save_llm_settings
 from ..sources import PostGISSource
 from ..storage import default_storage
 from . import usage
@@ -114,6 +115,42 @@ class CleanupResult(BaseModel):
     kept_files: int  # unused files younger than six hours
 
 
+class LlmProviderOption(BaseModel):
+    id: ProviderId
+    label: str
+    default_model: str
+    models: list[str]
+    key_env: str
+
+
+class SaveCityLlmSettings(BaseModel):
+    provider: ProviderId
+    model: str
+    providers: list[LlmProviderOption]
+
+
+class SaveCityLlmUpdate(BaseModel):
+    provider: ProviderId
+    model: str | None = None
+
+
+def _llm_response(provider: ProviderId, model: str) -> SaveCityLlmSettings:
+    return SaveCityLlmSettings(
+        provider=provider,
+        model=model,
+        providers=[
+            LlmProviderOption(
+                id=spec.id,
+                label=spec.label,
+                default_model=spec.default_model,
+                models=list(spec.models),
+                key_env=spec.env_key,
+            )
+            for spec in PROVIDERS.values()
+        ],
+    )
+
+
 def _engine(request: Request) -> Engine:
     source = request.app.state.source
     if not isinstance(source, PostGISSource):
@@ -175,3 +212,17 @@ def cleanup(request: Request) -> CleanupResult:
     except usage.ProjectBusy as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from None
     return CleanupResult(**result.__dict__)
+
+
+@router.get("/llm")
+def llm_settings(request: Request) -> SaveCityLlmSettings:
+    """Return the active Save the city LLM provider and model options."""
+    provider, model = get_llm_settings(_engine(request))
+    return _llm_response(provider, model)
+
+
+@router.put("/llm")
+def update_llm_settings(body: SaveCityLlmUpdate, request: Request) -> SaveCityLlmSettings:
+    """Update the Save the city LLM provider and model used by the worker."""
+    provider, model = save_llm_settings(_engine(request), provider=body.provider, model=body.model)
+    return _llm_response(provider, model)
