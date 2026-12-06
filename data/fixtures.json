@@ -223,6 +223,41 @@
         "trees": "data/city/karachi/trees.json",
         "grids": "data/city/karachi/grids.json"
       }
+    },
+    {
+      "project": {
+        "id": "san_francisco",
+        "name": "San Francisco",
+        "boundary_ref": "f279439ff5347ad0"
+      },
+      "numbers": "data/numbers.json",
+      "layers": {
+        "plan.districts": {
+          "title": "Receiving districts of the Make Room rule in the 16 x 15 km window",
+          "path": "plan/san_francisco/districts.geojson",
+          "receipt_ids": [
+            "707d5acddaec4779",
+            "e1dbf74f11f59d6b",
+            "8be3bdb7e45f69b1"
+          ]
+        },
+        "plan.freed_land": {
+          "title": "Zone cells the Make Room rule empties in the 16 x 15 km window",
+          "path": "plan/san_francisco/freed_land.geojson",
+          "receipt_ids": [
+            "707d5acddaec4779",
+            "e1dbf74f11f59d6b",
+            "8be3bdb7e45f69b1"
+          ]
+        }
+      },
+      "city": {
+        "meta": "data/city/san_francisco/meta.json",
+        "buildings": "data/city/san_francisco/buildings.json",
+        "roads": "data/city/san_francisco/roads.json",
+        "trees": "data/city/san_francisco/trees.json",
+        "grids": "data/city/san_francisco/grids.json"
+      }
     }
   ]
 }

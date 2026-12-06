@@ -101,7 +101,35 @@ KARACHI = {
     "coast_level_number": "karachi.limits.flood_coast.level_m",
 }
 
-CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO, "karachi": KARACHI}
+# New York and San Francisco for the film's closing overview: whole-city windows from above, no
+# footprints or roads. Buildings are blocks from the 100 m height grid (grid_block_buildings); cover,
+# water, flood, elevation, wildfire and height come from one 100 m export, the zone bands from the
+# hazard grid of the same window (python -m twin_api.plan.city).
+NEW_YORK = {
+    "project": "new_york",
+    "boundary_ref": "5c5913cc240314cd",  # find_place dcd69cb4afb1fc00, New York, 1,219 km2
+    "bbox": [-74.09, 40.6, -73.82, 40.89],  # Manhattan, Brooklyn, west Queens, the Bronx, Jersey City
+    "grid_blocks": True,
+    "flood_grid": "NY_COVER",
+    "height_grid": "NY_COVER",
+    "wildfire_grids": ["NY_COVER"],
+    "zone_grid": "53ed6351aa95eac5",
+    "coast_level_number": "new_york.limits.flood_coast.level_m",
+}
+SAN_FRANCISCO = {
+    "project": "san_francisco",
+    "boundary_ref": "f279439ff5347ad0",  # find_place e8f80a7ed2a551b1, San Francisco county, 601 km2
+    "bbox": [-122.53, 37.7, -122.35, 37.84],  # the peninsula tip, the Golden Gate and the bay shore
+    "grid_blocks": True,
+    "flood_grid": "e1dbf74f11f59d6b",
+    "height_grid": "e1dbf74f11f59d6b",
+    "wildfire_grids": ["e1dbf74f11f59d6b"],
+    "zone_grid": "707d5acddaec4779",
+    "coast_level_number": "san_francisco.limits.flood_coast.level_m",
+}
+
+CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO, "karachi": KARACHI,
+          "new_york": NEW_YORK, "san_francisco": SAN_FRANCISCO}
 
 ROAD_CLASSES = [
     "motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",
@@ -163,7 +191,7 @@ class CityInputs:
     project: str
     boundary_ref: str
     bbox: list[float]  # west, south, east, north
-    buildings: Source  # export_features buildings GeoJSON (required)
+    buildings: Source | None  # export_features buildings GeoJSON (required unless grid_blocks)
     roads: Source | None = None
     waterways: Source | None = None
     flood_grid: Source | None = None  # export_grid with flood_coast, flood_river, elevation bands
@@ -175,6 +203,8 @@ class CityInputs:
     coast_level: CoastLevel | None = None
     zone_grid: Source | None = None  # optional 100 m hazard grid; its landslide:in_zone band becomes the landslide grid
     more_buildings: list[Source] = field(default_factory=list)  # further buildings exports (the toolkit's child areas)
+    # Whole-city overview without footprints: one block per 100 m cell of the height grid (grid_block_buildings).
+    grid_blocks: bool = False
 
 
 class Frame:
@@ -376,7 +406,53 @@ def footprint_centroid(pts: list[tuple[float, float]]) -> tuple[float, float]:
     return cx / (3 * a), cy / (3 * a)
 
 
+# A cell becomes a block when its land_cover built-up share reaches this; the block covers that share of the cell.
+BLOCK_MIN_BUILT = 0.25
+BLOCK_MAX_COVER = 0.7
+
+
+def grid_block_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
+    """Simplified buildings for a whole-city overview (film shots from above): one square block per
+    100 m cell of the height grid whose land_cover built-up share is at least BLOCK_MIN_BUILT. The block
+    is centred in the cell, covers min(built-up share, BLOCK_MAX_COVER) of its area and is as tall as the
+    cell's building_height_100m (at least one floor). Drawn shapes, not footprints."""
+    bands, meta = read_bands(inputs.height_grid)
+    height, built = bands["building_height_100m"], bands["land_cover:built-up"]
+    w, h, west, north, step = meta["width"], meta["height"], meta["west"], meta["north"], meta["pixel_deg"]
+    rows, footprints = [], []
+    for r in range(h):
+        for c in range(w):
+            k = r * w + c
+            b = built[k]
+            if math.isnan(b) or b < BLOCK_MIN_BUILT:
+                continue
+            hm = height[k]
+            hm = FLOOR_HEIGHT_M if math.isnan(hm) or hm < FLOOR_HEIGHT_M else hm
+            x0, y1 = frame.xy(west + c * step, north - r * step)
+            x1, y0 = frame.xy(west + (c + 1) * step, north - (r + 1) * step)
+            f = math.sqrt(min(b, BLOCK_MAX_COVER))
+            cx, cy, hx, hy = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * f / 2, (y1 - y0) * f / 2
+            pts = [(r1(cx - hx), r1(cy - hy)), (r1(cx + hx), r1(cy - hy)),
+                   (r1(cx + hx), r1(cy + hy)), (r1(cx - hx), r1(cy + hy))]
+            rows.append([r1(hm)] + [v for p in pts for v in p])
+            footprints.append(pts)
+    out = {
+        "schema": SCHEMA,
+        "receipt_ids": receipts(inputs.height_grid),
+        "height_sources": {"building_height_100m": len(rows)},
+        "floor_height_m": FLOOR_HEIGHT_M,
+        "note": (f"Simplified blocks for the whole-city view, not footprints: one block per 100 m cell whose "
+                 f"land_cover built-up share is at least {BLOCK_MIN_BUILT}, covering that share of the cell "
+                 f"(at most {BLOCK_MAX_COVER}), as tall as the cell's building_height_100m."),
+        "count": len(rows),
+        "buildings": rows,
+    }
+    return out, footprints
+
+
 def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
+    if inputs.grid_blocks:
+        return grid_block_buildings(frame, inputs)
     height_grid = band_raster(inputs.height_grid, "building_height_100m")
     parts = PartIndex(frame, inputs.catastro_parts) if inputs.catastro_parts is not None else None
     rows, footprints = [], []
@@ -870,7 +946,7 @@ def city_inputs(cfg: dict) -> CityInputs:
         project=cfg["project"],
         boundary_ref=cfg["boundary_ref"],
         bbox=list(cfg["bbox"]),
-        buildings=src(cfg["buildings"]),
+        buildings=src(cfg.get("buildings")),
         roads=src(cfg.get("roads")),
         waterways=src(cfg.get("waterways")),
         flood_grid=src(cfg.get("flood_grid")),
@@ -880,6 +956,7 @@ def city_inputs(cfg: dict) -> CityInputs:
         coast_level=level,
         zone_grid=src(cfg.get("zone_grid")),
         more_buildings=[src(c) for c in cfg.get("more_buildings", [])],
+        grid_blocks=bool(cfg.get("grid_blocks")),
     )
 
 
