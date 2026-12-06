@@ -36,6 +36,7 @@ class ObjectTypeInfo(BaseModel):
     min_size: float
     allowed_in_zone: bool
     ha_per_unit: float | None = None  # footprint in ha per unit of size
+    note: str | None = None  # where the object may stand, when a rule limits it
 
 
 class GroupInfo(BaseModel):

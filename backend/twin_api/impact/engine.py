@@ -17,7 +17,10 @@ OBJECT_TYPES = [
     {"key": "shelter", "label": "Shelter", "size_unit": "places", "default_size": 2000, "min_size": 100,
      "allowed_in_zone": False},
     {"key": "solar_field", "label": "Solar field", "size_unit": "MWp", "default_size": 10, "min_size": 1,
-     "allowed_in_zone": False},
+     "allowed_in_zone": False,
+     "note": ("An overlay on the land the ground solar rule of systems/energy.py allows: residents stay and "
+              "nobody moves. Planner fields may also stand on bare land and paved yards in inhabited cells; "
+              "the plan's energy system uses only cells with at most 1 resident.")},
     {"key": "wetland", "label": "Retention wetland", "size_unit": "ha", "default_size": 10, "min_size": 1,
      "allowed_in_zone": True},
 ]

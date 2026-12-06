@@ -55,7 +55,8 @@
       "default_size": 10,
       "min_size": 1,
       "allowed_in_zone": false,
-      "ha_per_unit": 1.156069
+      "ha_per_unit": 1.156069,
+      "note": "An overlay on the land the ground solar rule of systems/energy.py allows: residents stay and nobody moves. Planner fields may also stand on bare land and paved yards in inhabited cells; the plan's energy system uses only cells with at most 1 resident."
     },
     {
       "key": "wetland",
@@ -340,7 +341,7 @@
         "note": "the module counts OSM building footprints, the model the GHSL built surface of each cell"
       },
       "scale": 12.4322,
-      "definition": "Yield per kWp: solar_pvout of each 100 m cell (Global Solar Atlas through the toolkit, call 28b471bd4bc88dc6) times 365.25 days, so the yield per kWp varies by cell. Rooftops by the rule of systems/energy.py (29.4 % of the roof usable, 0.2 kWp per m2) on the built surface of each cell outside the counted zones; the scenario adds the model's change to the module's plan value. Ground fields: the plan's fields with their module yield; a placed field yields its size in kWp times the mean solar_pvout of its cells. Fields stand only where systems/energy.py allows ground solar.",
+      "definition": "Yield per kWp: solar_pvout of each 100 m cell (Global Solar Atlas through the toolkit, call 28b471bd4bc88dc6) times 365.25 days, so the yield per kWp varies by cell. Rooftops by the rule of systems/energy.py (29.4 % of the roof usable, 0.2 kWp per m2) on the built surface of each cell outside the counted zones; the scenario adds the model's change to the module's plan value. Ground fields: the plan's fields with their module yield; a placed field yields its size in kWp times the mean solar_pvout of its cells. Fields stand where the ground solar rule of systems/energy.py allows them. Planner fields may also stand on bare land and paved yards in inhabited cells; the plan's energy system uses only cells with at most 1 resident.",
       "scored": true
     },
     {
