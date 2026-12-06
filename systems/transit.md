@@ -2,7 +2,7 @@
 
 The brief asks for "transit and roads where people actually live". This folder gives the network model its inputs (where the residents of the housing plan live, and where the street and rail network can cross the river zone) and measures how many residents live within 400 m of a line.
 
-Rebuild everything with one command (standard library only, about 15 s):
+Rebuild everything with one command (standard library only, about 20 to 40 s):
 
 ```bash
 (cd backend && uv run python -m twin_api.systems.transit)
@@ -11,10 +11,10 @@ Rebuild everything with one command (standard library only, about 15 s):
 With the network model's lines (any number of files):
 
 ```bash
-(cd backend && uv run python -m twin_api.systems.transit) --lines systems/<lines>.geojson
+(cd backend && uv run python -m twin_api.systems.transit --lines systems/<lines>.geojson)
 ```
 
-Options: `--plan <districts.geojson>` reads another plan in the format of `plan/districts.geojson` (default: that file); `--radius <m>` changes the 400 m radius. The script prints which plan version it read (name and sha256) and writes it into every output.
+Options: `--plan <districts.geojson>` reads another plan in the format of `plan/districts.geojson` (default: that file); `--radius <m>` changes the 400 m radius. Relative paths are read from the repository root. The module prints which plan version it read (name and sha256) and writes it into every output. After a rebuild, `(cd backend && uv run python -m twin_api.systems.sites)` merges the two GeoJSON files into `systems/sites.geojson`.
 
 ## Files
 
@@ -37,6 +37,12 @@ All GeoJSON is a FeatureCollection in WGS84 (lon, lat) and follows the feature c
 | `component` | text | Road part the residents reach without using a zone segment: `north`, `south`, `part_NN` (smaller parts, numbered by today's residents), `part_z…` (parts with no residents today), `no_road` (no kept road in the cell or a neighbouring cell) |
 | `housing_area_m2` | m² | Housing area of the plan's districts inside the bin and part |
 | `district_ids` | list | Plan districts that contribute |
+| `metro_tram_distance_m` | m | Straight-line distance from the point to the nearest metro or tram line in today's railway data (`b7d392255c5ea965`, classes `subway` and `tram`), rounded to 10 m; `null` beyond 20 km |
+| `rail_any_distance_m` | m | Same for metro, tram or rail (class `standard_gauge`) |
+| `residents_near_metro_tram` | people | Residents of this point whose 50 m sample lies within 400 m (the `--radius`) of a metro or tram line. The point's own distance can exceed 400 m while some of its residents are near a line |
+| `residents_near_rail_any` | people | Same for metro, tram or rail |
+
+The collection holds `near_lines`: the radius, the classes per group, the sum of `residents_near_*` over all points and the city figure from `transit_coverage.json` for comparison. The two can differ by a few residents, from bins whose residents round to zero and therefore have no point. `residents - residents_near_metro_tram` is the number of residents of a point without a metro or tram line within the radius, the gap the network model has to close.
 
 ### `crossings.geojson` (LineString)
 
@@ -76,7 +82,7 @@ A GeoJSON FeatureCollection of LineString or MultiLineString features in WGS84. 
 1. **Demand points.** Each district of the plan is sampled on a 50 m lattice (the centres of the 50 m sub-cells of the 100 m grid). The plan declares residents per district only, so a district's residents are spread evenly over its samples. Samples are pooled into bins of 4 x 5 cells of the 100 m grid (about 400 m north-south by 390 m east-west) and split by road part. Each point sits at the centroid of its residents; residents are rounded with the largest-remainder method so they add up to the plan total.
 2. **Road parts.** The street network without the segments that run through a counted zone, built exactly as `scripts/network_check.py` builds its variant `without_paths_bridge_at_0.5`. Footways, paths, steps, cycleways, pedestrian ways, bridleways and tracks are left out. A segment is cut when a 25 m sample falls in a 100 m cell whose largest counted zone share is at least 0.5, unless both ends lie outside and at most 250 m run inside. A cell belongs to the part of the first kept segment that touches it or a neighbouring cell. The script stops unless it reproduces that variant's figures in `data/derived/valencia_network_check.json` for today's residents (355,624 north, 312,692 south, 2,016 without road, 696,433 on safe cells).
 3. **Crossings.** From every node where a populated part meets the rest of the network, a shortest-path search (at most 3 km) over the cut road segments, or along the railways, finds the nearest node of each other populated part. A rail node takes the part of the road network around its 100 m cell, or none if the cell's largest zone share is at least 0.5. Ways between the same two parts are duplicates when they share an in-zone edge, their in-zone midpoints are less than 120 m apart, they carry the same bridge name, or they share at least 30 % of their 50 m zone cells; the way with less length in the zones stays.
-4. **Reach.** Share of residents (plan: 50 m samples of the districts; today: four samples per 100 m cell of the population band) within 400 m of a line, measured in a local metric projection. The 400 m radius is the team's proposal in the briefing; 800 m is shown as a sensitivity.
+4. **Reach.** Share of residents (plan: 50 m samples of the districts; today: four samples per 100 m cell of the population band) within 400 m of a line, measured in a local metric projection. The 400 m radius is the team's proposal in the briefing; 800 m is shown as a sensitivity. The same samples give each demand point its residents near a line; they are rounded with the largest-remainder method over the points.
 
 ## Data, units and return periods
 
@@ -109,27 +115,27 @@ Today, 4 % of the residents on safe cells are in neither the north nor the south
 
 <!-- BEGIN GENERATED BY backend/twin_api/systems/transit.py -->
 
-Plan read: `plan/districts.geojson`, version `valencia_housing_v0`, sha256 `834655efca21320c`, 128 districts, 860,025 residents. Rebuild: `python3 -I backend/twin_api/systems/transit.py`.
+Plan read: `plan/districts.geojson`, version `valencia_housing_v0`, sha256 `9ea6dc900f54f7b6`, 128 districts, 860,025 residents. Rebuild: `cd backend && uv run python -m twin_api.systems.transit`.
 
 ### Network halves
 
 | | today (safe cells) | plan |
 |---|---:|---:|
-| north | 355,624 | 419,788 |
-| south | 312,692 | 369,017 |
-| neither half | 28,117 (4.0%) | 71,220 |
-| of which no road nearby | 2,016 | 6,898 |
+| north | 355,624 | 427,003 |
+| south | 312,692 | 362,350 |
+| neither half | 28,117 (4.0%) | 70,672 |
+| of which no road nearby | 2,016 | 6,852 |
 
 Parts with 1,000 or more residents today besides the two halves, and the zones on the cut road segments that touch them (metres of cut segment in cells where that zone's share is at least 0.5):
 
 | part | centre (lon, lat) | residents today | plan | cut by |
 |---|---|---:|---:|---|
-| part_03 | -0.3667, 39.4438 | 2,911 | 6,704 | flood_river 100% |
-| part_04 | -0.4033, 39.4784 | 1,823 | 2,061 | flood_river 100% |
-| part_05 | -0.4115, 39.4411 | 1,608 | 1,116 | no zone; reaches the city boundary |
-| part_06 | -0.3341, 39.45 | 1,533 | 3,095 | flood_river 96%, flood_coast 4% |
-| part_07 | -0.4058, 39.4956 | 1,108 | 1,502 | flood_river 100% |
-| part_08 | -0.3233, 39.4434 | 1,049 | 3,371 | flood_coast 66%, flood_river 34%; reaches the city boundary |
+| part_03 | -0.3667, 39.4438 | 2,911 | 6,696 | flood_river 100% |
+| part_04 | -0.4033, 39.4784 | 1,823 | 2,060 | flood_river 100% |
+| part_05 | -0.4115, 39.4411 | 1,608 | 1,108 | no zone; reaches the city boundary |
+| part_06 | -0.3341, 39.45 | 1,533 | 3,090 | flood_river 96%, flood_coast 4% |
+| part_07 | -0.4058, 39.4956 | 1,108 | 1,396 | flood_river 100% |
+| part_08 | -0.3233, 39.4434 | 1,049 | 3,367 | flood_coast 66%, flood_river 34%; reaches the city boundary |
 
 With footways, paths, steps, cycleways, pedestrian ways and tracks kept (variant all_ways_bridge_at_0.5 in `data/derived/valencia_network_check.json`), 18,956 of today's safe residents are in neither half.
 
@@ -139,28 +145,28 @@ Smaller parts today: 124 with 16,068 residents; by the zone with the most metres
 
 | rank | id | mode | names | in zone m | max depth RP500 50 m | RP500 / RP100 / RP10 100 m | catchment N / S | linked per m |
 |---:|---|---|---|---:|---:|---|---|---:|
-| 1 | `X-rail-1f21467f` | rail (metro; tunnel 442 m) | no name | 442 | 6.18 | 5.8 / 5.16 / 3.96 | 159,228 / 172,610 | 360.5 |
-| 2 | `X-rail-e3389fb1` | rail (unknown; tunnel 438 m) | Túnel passant | 438 | 6.98 | 6.55 / 6.09 / 5.24 | 72,772 / 74,603 | 166.0 |
-| 3 | `X-rail-23fb8e32` | rail (metro; tunnel 302 m) | no name | 284 | 3.87 | 3.62 / 3.32 / 7.57 | 88,686 / 31,712 | 111.6 |
-| 4 | `X-rail-542208da` | rail (unknown, tram; tunnel 0 m) | no name | 1,007 | 3.01 | 2.45 / 2.25 / 1.88 | 99,100 / 90,094 | 89.5 |
-| 6 | `X-road-a301db3c` | road | Pont de les Flors Alcaldessa Rita Barberá; Passeig de l'Albereda | 410 | 8.03 | 7.44 / 7.06 / 6.41 | 26,075 / 34,650 | 63.6 |
-| 7 | `X-road-5be2cb42` | road | Avinguda de Pius XII; Pont de les Glòries Valencianes | 431 | 6.19 | 3.74 / 3.24 / 2.4 | 68,752 / 25,086 | 58.3 |
-| 8 | `X-road-5c83308c` | road | Pont d'Aragó; Plaça de Saragossa | 345 | 6.94 | 6.55 / 6.09 / 5.24 | 54,160 / 14,894 | 43.2 |
-| 9 | `X-road-2ced2dae` | road | Pont de Montolivet; Plaça d'Europa | 402 | 3.85 | 3.57 / 3.35 / 2.96 | 16,286 / 35,927 | 40.5 |
-| 11 | `X-road-f2e0d767` | road | Pont de les Arts; Carrer del Pare Ferris | 425 | 2.96 | 2.61 / 8.23 / 7.16 | 58,908 / 13,344 | 31.4 |
-| 12 | `X-road-c51bdc35` | road | Pont de l'Assut de l'Or; Avinguda del Professor López Piñero (Historiador de la Medicina) | 686 | 3.01 | 2.45 / 2.25 / 1.88 | 74,687 / 21,345 | 31.1 |
-| 15 | `X-road-95d5009c` | road | Pont de l'Àngel Custodi; Carrer de l'Alcalde Reig | 327 | 6.43 | 5.6 / 5.23 / 4.53 | 7,996 / 65,725 | 24.5 |
-| 17 | `X-road-fb05b534` | road | Pont de Fusta; Carrer del Cronista Rivelles | 402 | 8.87 | 7.76 / 7.36 / 6.62 | 40,667 / 8,086 | 20.1 |
-| 18 | `X-road-9774c263` | road | Carrer d'Alboraia; Pont de la Trinitat | 289 | 6.57 | 6.75 / 6.4 / 5.76 | 42,311 / 4,756 | 16.5 |
-| 21 | `X-road-73536a54` | road | Pont del Real; Carrer del Pla del Real | 482 | 7.43 | 6.38 / 6.03 / 5.33 | 25,579 / 5,413 | 11.2 |
-| 36 | `X-road-533ed1cb` | road | Pont del Regne de València; Passeig de l'Albereda | 211 | 6.42 | 5.93 / 5.62 / 5.08 | 1,083 / 2,587 | 5.1 |
-| 51 | `X-road-bec6204b` | road | Pont de Campanar; Avinguda de Pérez Galdós | 297 | 8.0 | 7.59 / 7.2 / 6.5 | 682 / 71,307 | 2.3 |
-| 105 | `X-road-32a89756` | road | Avinguda de Manuel de Falla; Pont del Nou d'Octubre | 826 | 5.74 | 4.43 / 3.98 / 3.19 | 588 / 65,765 | 0.7 |
-| 128 | `X-road-c1c1d8df` | road | Pont de l'Exposició; Carrer d'Armando Palacio Valdés | 304 | 3.87 | 3.62 / 3.32 / 5.91 | 2,010 / 135 | 0.4 |
+| 1 | `X-rail-1f21467f` | rail (metro; tunnel 442 m) | no name | 442 | 6.18 | 5.8 / 5.16 / 3.96 | 158,929 / 172,701 | 359.9 |
+| 2 | `X-rail-e3389fb1` | rail (unknown; tunnel 438 m) | Túnel passant | 438 | 6.98 | 6.55 / 6.09 / 5.24 | 76,647 / 75,261 | 171.6 |
+| 3 | `X-rail-23fb8e32` | rail (metro; tunnel 302 m) | no name | 284 | 3.87 | 3.62 / 3.32 / 7.57 | 88,849 / 31,809 | 111.9 |
+| 4 | `X-rail-542208da` | rail (unknown, tram; tunnel 0 m) | no name | 1,007 | 3.01 | 2.45 / 2.25 / 1.88 | 102,575 / 82,579 | 82.0 |
+| 6 | `X-road-a301db3c` | road | Pont de les Flors Alcaldessa Rita Barberá; Passeig de l'Albereda | 410 | 8.03 | 7.44 / 7.06 / 6.41 | 26,606 / 35,155 | 64.9 |
+| 7 | `X-road-5be2cb42` | road | Avinguda de Pius XII; Pont de les Glòries Valencianes | 431 | 6.19 | 3.74 / 3.24 / 2.4 | 67,955 / 25,099 | 58.3 |
+| 8 | `X-road-5c83308c` | road | Pont d'Aragó; Plaça de Saragossa | 345 | 6.94 | 6.55 / 6.09 / 5.24 | 58,706 / 15,200 | 44.0 |
+| 9 | `X-road-2ced2dae` | road | Pont de Montolivet; Plaça d'Europa | 402 | 3.85 | 3.57 / 3.35 / 2.96 | 16,470 / 33,475 | 40.9 |
+| 10 | `X-road-f2e0d767` | road | Pont de les Arts; Carrer del Pare Ferris | 425 | 2.96 | 2.61 / 8.23 / 7.16 | 59,277 / 13,335 | 31.4 |
+| 13 | `X-road-c51bdc35` | road | Pont de l'Assut de l'Or; Avinguda del Professor López Piñero (Historiador de la Medicina) | 686 | 3.01 | 2.45 / 2.25 / 1.88 | 76,821 / 17,724 | 25.8 |
+| 15 | `X-road-95d5009c` | road | Pont de l'Àngel Custodi; Carrer de l'Alcalde Reig | 327 | 6.43 | 5.6 / 5.23 / 4.53 | 7,990 / 64,739 | 24.4 |
+| 17 | `X-road-fb05b534` | road | Pont de Fusta; Carrer del Cronista Rivelles | 402 | 8.87 | 7.76 / 7.36 / 6.62 | 40,757 / 8,081 | 20.1 |
+| 18 | `X-road-9774c263` | road | Carrer d'Alboraia; Pont de la Trinitat | 289 | 6.57 | 6.75 / 6.4 / 5.76 | 42,672 / 4,753 | 16.4 |
+| 21 | `X-road-73536a54` | road | Pont del Real; Carrer del Pla del Real | 482 | 7.43 | 6.38 / 6.03 / 5.33 | 25,328 / 5,411 | 11.2 |
+| 36 | `X-road-533ed1cb` | road | Pont del Regne de València; Passeig de l'Albereda | 211 | 6.42 | 5.93 / 5.62 / 5.08 | 1,083 / 2,563 | 5.1 |
+| 51 | `X-road-bec6204b` | road | Pont de Campanar; Avinguda de Pérez Galdós | 297 | 8.0 | 7.59 / 7.2 / 6.5 | 682 / 71,680 | 2.3 |
+| 101 | `X-road-32a89756` | road | Avinguda de Manuel de Falla; Pont del Nou d'Octubre | 826 | 5.74 | 4.43 / 3.98 / 3.19 | 641 / 65,001 | 0.8 |
+| 128 | `X-road-c1c1d8df` | road | Pont de l'Exposició; Carrer d'Armando Palacio Valdés | 304 | 3.87 | 3.62 / 3.32 / 5.91 | 2,013 / 135 | 0.4 |
 
 Besides these, `systems/crossings.geojson` holds 209 crossings to or between the smaller parts: 4 rail to north, 16 rail to parts, 5 rail to south, 36 road to north, 106 road to parts, 42 road to south.
 
-Largest connected part once road crossings are hardened in rank order: 5: 419,788, 6: 788,805, 7: 788,805, 8: 788,805, 9: 788,805, 11: 788,805.
+Largest connected part once road crossings are hardened in rank order: 5: 427,003, 6: 789,353, 7: 789,353, 8: 789,353, 9: 789,353, 10: 789,353.
 
 ### Reach: residents within 400 m of a line
 
@@ -168,10 +174,25 @@ Track km sums every line feature inside the boundary, so parallel tracks count m
 
 | lines | track km | plan 400 m | today 400 m | plan 800 m | today 800 m |
 |---|---:|---:|---:|---:|---:|
-| metro (today's railways) | 97.3 | 38.5% | 37.2% | 65.3% | 64.0% |
-| tram (today's railways) | 49.8 | 33.6% | 32.3% | 58.7% | 56.7% |
-| metro and tram (today's railways) | 147.1 | 61.0% | 58.8% | 85.6% | 85.5% |
-| rail (today's railways) | 302.5 | 21.2% | 19.3% | 39.7% | 37.5% |
-| metro tram rail (today's railways) | 449.6 | 72.3% | 69.2% | 97.0% | 94.6% |
+| metro (today's railways) | 97.3 | 38.8% | 37.2% | 65.9% | 64.0% |
+| tram (today's railways) | 49.8 | 34.0% | 32.3% | 59.4% | 56.7% |
+| metro and tram (today's railways) | 147.1 | 61.6% | 58.8% | 86.4% | 85.5% |
+| rail (today's railways) | 302.5 | 21.0% | 19.3% | 39.6% | 37.5% |
+| metro tram rail (today's railways) | 449.6 | 72.4% | 69.2% | 97.0% | 94.6% |
+
+Per demand point (`metro_tram_distance_m`, `residents_near_metro_tram`): 330,158 plan residents have no metro or tram line within 400 m. 347 points have none of their residents near such a line; together they hold 177,188 residents. The ten points with the most residents beyond the radius:
+
+| point | road part | residents | of them beyond the radius | distance of the point to metro or tram (m) |
+|---|---|---:|---:|---:|
+| `DP-028-017-north` | north | 5,095 | 5,095 | 690 |
+| `DP-031-012-south` | south | 4,678 | 4,678 | 840 |
+| `DP-031-013-south` | south | 4,678 | 4,678 | 820 |
+| `DP-028-018-north` | north | 5,167 | 4,650 | 550 |
+| `DP-029-018-north` | north | 4,650 | 4,650 | 800 |
+| `DP-030-013-south` | south | 4,678 | 4,620 | 630 |
+| `DP-025-012-south` | south | 4,487 | 4,487 | 710 |
+| `DP-025-011-south` | south | 4,908 | 4,479 | 560 |
+| `DP-029-019-north` | north | 4,650 | 4,456 | 580 |
+| `DP-025-013-south` | south | 5,015 | 4,421 | 520 |
 
 <!-- END GENERATED -->

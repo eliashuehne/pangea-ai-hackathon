@@ -14,7 +14,7 @@ Inputs (all files in the repo; the call_id is the file prefix):
 
 Rules:
 - Green = WorldCover tree cover, shrubland, grassland, cropland, wetland,
-  mangroves, moss and lichen (the list in scripts/build_plan.py).
+  mangroves, moss and lichen (the list in backend/twin_api/plan/build.py).
   Green area of a cell = green share x cell area. Cell area as in build_plan.py.
 - Today: the read_sites receipt on the city boundary (green class shares x
   area_m2; biomass total). Without a receipt in the call log, the grid sum.
