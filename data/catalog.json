@@ -3389,6 +3389,27 @@
    }
   },
   {
+   "path": "systems/receipt_batches.json",
+   "bytes": 286539,
+   "sha256": "c8f06513cce54a9c6a50bb9836c48e3d65a8dd73e362cd7edeae4cefa3b04855",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "generated_by",
+     "command",
+     "boundary_ref",
+     "method",
+     "limits",
+     "summary",
+     "calls_expected",
+     "requests"
+    ]
+   }
+  },
+  {
    "path": "systems/shade.geojson",
    "bytes": 965420,
    "sha256": "fa8ae2dfbbd0d5031a2f4b40ca180bb49ce1ddf4a0767a199bfa901c48de964c",
