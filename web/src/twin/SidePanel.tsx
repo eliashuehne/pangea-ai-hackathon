@@ -19,7 +19,8 @@ export function SidePanel({
   children: React.ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const headingId = titleId ?? useId();
+  const generatedId = useId();
+  const headingId = titleId ?? generatedId;
 
   useEffect(() => {
     const element = dialog.current;

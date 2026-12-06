@@ -1,5 +1,4 @@
 import { AlertCircle, ArrowLeft, Download, Loader2, Search } from "lucide-react";
-import { useMemo } from "react";
 import { Link, useParams } from "react-router";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -8,8 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "../api/client";
-import { useLocate, useProject, useProjectInvalidation, useReceipts, useStartImport } from "../api/hooks";
-import type { ProjectDetail, Receipt } from "../api/types";
+import { useLocate, useProject, useProjectInvalidation, useStartImport } from "../api/hooks";
+import type { ProjectDetail } from "../api/types";
 import { StatusBadge } from "../components/StatusBadge";
 import { LocateForm } from "./project/LocateForm";
 import { ReadyPanel } from "./project/ReadyPanel";
@@ -20,13 +19,7 @@ import { ReadyPanel } from "./project/ReadyPanel";
 export function ProjectRoute() {
   const { id = "" } = useParams();
   const project = useProject(id);
-  const receipts = useReceipts(id, project.isSuccess);
   useProjectInvalidation(id, project.data?.status, project.data?.revision);
-
-  const receiptMap = useMemo(
-    () => new Map((receipts.data?.receipts ?? []).map((receipt) => [receipt.call_id, receipt])),
-    [receipts.data],
-  );
 
   if (project.isPending) {
     return (
@@ -75,12 +68,12 @@ export function ProjectRoute() {
         <span className="text-muted-foreground font-mono text-xs">{data.id}</span>
       </div>
 
-      <StatusPanel project={data} receipts={receiptMap} />
+      <StatusPanel project={data} />
     </div>
   );
 }
 
-export function StatusPanel({ project, receipts }: { project: ProjectDetail; receipts: Map<string, Receipt> }) {
+export function StatusPanel({ project }: { project: ProjectDetail }) {
   switch (project.status) {
     case "new":
       return <NewPanel project={project} />;
@@ -118,7 +111,7 @@ export function StatusPanel({ project, receipts }: { project: ProjectDetail; rec
     case "importing":
       return <ImportingPanel project={project} />;
     case "ready":
-      return <ReadyPanel project={project} receipts={receipts} />;
+      return <ReadyPanel project={project} />;
     case "failed":
       return <FailedPanel project={project} />;
   }

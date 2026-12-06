@@ -538,8 +538,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
             </Link>
           </Button>
         </Card>
-        <ProjectDataPanel project={project} />
       </header>
+      <ProjectDataPanel project={project} />
 
       <Card className={cn("absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showUi && "hidden")}>
         <section className="grid gap-2">

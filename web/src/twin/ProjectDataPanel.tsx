@@ -13,6 +13,7 @@ import { CheckSection } from "../app/routes/project/CheckSection";
 import { CitySection } from "../app/routes/project/CitySection";
 import { DataSources } from "../app/routes/project/DataSources";
 import { ImportHistory } from "../app/routes/project/ImportHistory";
+import { LayersSection } from "../app/routes/project/LayersSection";
 import { ReceiptsSection } from "../app/routes/project/ReceiptsSection";
 import { SidePanel } from "./SidePanel";
 
@@ -23,7 +24,7 @@ export function ProjectDataPanel({ project }: { project: string }) {
   const open = searchParams.get("panel") === "data";
 
   const detail = useProject(project);
-  const receipts = useReceipts(project, detail.isSuccess);
+  const receipts = useReceipts(project, detail.isSuccess && open);
   useProjectInvalidation(project, detail.data?.status, detail.data?.revision);
 
   const receiptMap = useMemo(
@@ -73,12 +74,13 @@ export function ProjectDataPanel({ project }: { project: string }) {
               <TabsTrigger value="receipts">Receipts</TabsTrigger>
             </TabsList>
             <TabsContent value="overview" className="grid gap-6 pt-4">
-              <StatusPanel project={data} receipts={receiptMap} />
+              <StatusPanel project={data} />
               {data.place ? <CitySection place={data.place} receipts={receiptMap} /> : null}
               {data.check ? <CheckSection check={data.check} receipts={receiptMap} /> : null}
             </TabsContent>
-            <TabsContent value="sources" className="pt-4">
+            <TabsContent value="sources" className="grid gap-6 pt-4">
               <DataSources project={data} />
+              <LayersSection project={data} receipts={receiptMap} />
             </TabsContent>
             <TabsContent value="imports" className="pt-4">
               <ImportHistory project={data} />
