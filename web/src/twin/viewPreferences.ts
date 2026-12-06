@@ -49,7 +49,7 @@ export const QUALITY_PRESETS: Record<NamedQualityPreset, Omit<GraphicsSettings, 
   balanced: {
     resolutionScale: 1.5,
     shadows: "high",
-    ambientOcclusion: false,
+    ambientOcclusion: true,
     bloom: true,
     tiltShift: false,
     antialiasing: "smaa",
@@ -97,7 +97,7 @@ export const QUALITY_PRESET_INFO: {
     id: "balanced",
     label: "Balanced",
     tagline: "Recommended default",
-    summary: "Up to 1.5x DPR, 2048px shadows, SMAA, bloom, efficient meshes, and smart viewport culling.",
+    summary: "Up to 1.5x DPR, 2048px soft shadows, N8AO contact occlusion, SMAA, bloom, and smart viewport culling.",
   },
   {
     id: "high",

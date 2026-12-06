@@ -470,15 +470,15 @@ function PhotorealEffects({
 }) {
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      {ambientOcclusion ? <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" /> : <></>}
+      {ambientOcclusion ? <N8AO halfRes aoRadius={6} distanceFalloff={0.7} intensity={1.85} quality="medium" /> : <></>}
       {bloom ? (
-        <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
+        <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.25} luminanceThreshold={time === "night" ? 0.6 : 0.98} luminanceSmoothing={0.2} />
       ) : (
         <></>
       )}
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       {antialiasing === "smaa" ? <SMAA /> : <></>}
-      <Vignette eskil={false} offset={0.25} darkness={0.45} />
+      <Vignette eskil={false} offset={0.25} darkness={0.35} />
     </EffectComposer>
   );
 }
@@ -608,7 +608,11 @@ export function Twin({ project, name }: { project: string; name: string }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-  const [groundMode, setGroundMode] = useState<"map" | "photo">(query.get("ground") === "photo" ? "photo" : "map");
+  const [groundMode, setGroundMode] = useState<"map" | "photo">(() => {
+    const g = query.get("ground");
+    if (g === "map" || g === "photo") return g;
+    return MODEL ? "map" : "photo";
+  });
   // Base world: one provider behind one interface (web/src/twin/world). Overlays read ground heights
   // from it. Photoreal tiles carry real terrain, so overlays need the elevation grid there; without
   // it the proposal and the worst cases fall back to the generated city.
