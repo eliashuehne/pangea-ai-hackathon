@@ -642,11 +642,36 @@ async function loadTour() {
 }
 
 ui.sync();
-// <body data-ready="1"> is set when every module and the tour have loaded or failed and two
-// frames have been drawn. Recorders and tests can wait for it.
+// <body data-ready="1"> is set when every module and the tour have loaded or failed, every layer
+// reports that its data and images are loaded, and deck.gl has drawn READY_FRAMES frames in that
+// state. Recorders and tests can wait for it. If a layer never reports loaded, the signal comes
+// after READY_TIMEOUT_S, so a recorder does not wait for ever.
+const READY_FRAMES = 3;
+const READY_TIMEOUT_S = 30;
 Promise.allSettled([...modules.map(loadModule), loadTour()]).then(() => {
   dirty = true;
-  requestAnimationFrame(() => requestAnimationFrame(() => {
+  let drawn = 0;
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    deckgl.setProps({ onAfterRender: null });
     document.body.dataset.ready = '1';
-  }));
+  };
+  deckgl.setProps({
+    onAfterRender: () => {
+      const layers = deckgl.props.layers || [];
+      if (layers.length && layers.every((l) => l.isLoaded)) drawn += 1;
+      else drawn = 0;
+      if (drawn >= READY_FRAMES) finish();
+    }
+  });
+  // ask for one draw per animation frame until the signal is set; never from inside the render callback
+  const nudge = () => {
+    if (done) return;
+    deckgl.redraw('ready');
+    requestAnimationFrame(nudge);
+  };
+  requestAnimationFrame(nudge);
+  setTimeout(finish, READY_TIMEOUT_S * 1000);
 });
