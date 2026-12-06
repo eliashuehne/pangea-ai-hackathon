@@ -3,8 +3,8 @@
 import sqlalchemy as sa
 from alembic import op
 
-revision = "0004_open_data_receipts"
-down_revision = "0003_revision_assets"
+revision = "0005_open_data_receipts"
+down_revision = "0004_data_migrations"
 branch_labels = None
 depends_on = None
 
