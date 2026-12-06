@@ -378,7 +378,9 @@ def compare(project_id: str, request: Request, head: str, base: str = "baseline"
         grids: list[GridDiff] = []
         for c in changes:
             if c.layer is None:
-                grids.append(GridDiff(key=c.path[len(query.GRID_PREFIX):], op=c.op))
+                # Blob entries (for example blobs/proposal.state) keep their full path.
+                key = c.path[len(query.GRID_PREFIX):] if c.path.startswith(query.GRID_PREFIX) else c.path
+                grids.append(GridDiff(key=key, op=c.op))
                 continue
             entry = layers.setdefault(c.layer, LayerDiff(key=c.layer, layer=None, added=0, modified=0, deleted=0))
             if c.feature_id is None:
@@ -408,9 +410,9 @@ def state(project_id: str, request: Request, ref: str = "baseline") -> StateCont
         contents = query.state_contents(connection, project_id, digest)
         return StateContents(
             ref=ref, commit=digest.hex(),
-            layers=[StateLayer(key=l["key"], hash=l["hash"].hex(), title=l.get("title", l["key"]),
-                               feature_count=l.get("feature_count", 0), receipt_ids=l.get("receipt_ids", []))
-                    for l in contents["layers"]],
+            layers=[StateLayer(key=lay["key"], hash=lay["hash"].hex(), title=lay.get("title", lay["key"]),
+                               feature_count=lay.get("feature_count", 0), receipt_ids=lay.get("receipt_ids", []))
+                    for lay in contents["layers"]],
             grids=[StateGrid(key=g["key"], hash=g["hash"].hex(), title=g.get("title", g["key"]),
                              kind=g.get("kind", "grid"), media_type=g.get("media_type", ""),
                              bytes=g.get("bytes", 0), receipt_ids=g.get("receipt_ids", []))

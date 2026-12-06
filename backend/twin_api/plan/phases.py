@@ -29,6 +29,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from ..datacheck.geo import in_port, south_of_channel, turia_line
+from . import build as plan_build
+
 from ..grid import COMPARED, num, read_grid
 from ..paths import REPO_ROOT as ROOT
 from .build import CAP_PERCENTILE, GREEN, GRID_A, GRID_B, INSET, PARTIAL_BELOW, rectangles
@@ -109,6 +112,14 @@ def replay(inp: dict) -> dict:
     receive = [i for i in range(n)
                if inside[i] and not edge[i] and zone[i] == 0 and built[i] > 0
                and inp["builtup"][i] >= 0.5 and inp["green"][i] < 0.5]
+    if plan_build.EXCLUDE_V0F:  # v0f: no move-ins south of the Turia channel or on port land
+        line, m0 = turia_line(), inp["meta"]
+
+        def centre(i):
+            y, x = divmod(i, width)
+            return m0["west"] + (x + 0.5) * m0["pixel_deg"], m0["north"] - (y + 0.5) * m0["pixel_deg"]
+        receive = [i for i in receive
+                   if not south_of_channel(*centre(i), line) and not in_port(*centre(i))]
     sources = [i for i in range(n) if inside[i] and pop[i] > 0 and (zone[i] > 0 or edge[i])]
     room = {i: max(0.0, cap * area_ha(inp, i) - pop[i]) for i in receive}
     rxy = {i: divmod(i, width) for i in receive}

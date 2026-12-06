@@ -1,0 +1,21 @@
+{
+  "project": "Mycelium",
+  "team": [
+    "Elias",
+    "Peter",
+    "Johannes"
+  ],
+  "one_liner": "Moves homes out of hazard zones and links them on safe streets.",
+  "event": "TUM.ai SF Hackathon",
+  "music": "",
+  "music_start": "auto",
+  "beats": [
+    {
+      "id": "film_take",
+      "kind": "clip",
+      "src": "clips/valencia_karachi.mp4",
+      "frame": "full",
+      "sketch": "Valencia in one continuous take (score ?shot=film by session B, five takes from the night recordings), dissolve to Karachi. No text."
+    }
+  ]
+}

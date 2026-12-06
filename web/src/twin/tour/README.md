@@ -82,27 +82,22 @@ For a dissolve `Tour.tsx` copies the canvas after the frame is drawn into a seco
 
 ## The film's long shot
 
-`film.json` holds the scene `film`: one camera that moves through the city for 45 seconds, as Johannes asked for the film on 6 December 2026 (one camera, no visible cuts, slow moves), in the beats of version 6 of the film. The camera path is one list of `keys`; a key with `"speed": 0` lets the camera stand there for a moment. `steps` switch the layers at their seconds, and `tracks` set every playback value by the scene's clock, so the picture at any second is the same in every take. The top edge of the frame stays inside the data area in a window of 1920 by 1080 (checked for every tenth of a second; east of the data area lies the sea).
+`film.json` holds the scene `film`: one camera that moves through Valencia for 41 seconds, as Johannes asked for the film on 6 December 2026 (one camera, no visible cuts, slow moves, the worst cases one after the other and large, the moves one by one with their origin and reason clear). The camera path is one list of `keys`; a key with `"speed": 0` lets the camera stand there for a moment. `steps` switch the layers at their seconds, and `tracks` set every playback value by the scene's clock, so the picture at any second is the same in every take. The top edge of the frame stays inside the data area in a window of 1920 by 1080 (checked for every tenth of a second; east of the data area lies the sea).
 
 | Seconds | Light | What shows |
 |---|---|---|
-| 0 to 7 | night | The whole city as wide as the data area allows. The grown network glows and grows: the front spreads over three seconds from a slow start, the tubes thin out until six seconds, then the network stands. The camera stands from 6 to 7.6 seconds. The network shows only here. |
-| 7 to 12 | golden hour | Down to the Ciutat de les Arts i les Ciències and along the Turia garden, no layer |
-| 12 to 16 | day | The camera turns west over the southern districts |
-| 16 to 23 | day | Down to the old riverbed (the view of the earlier flood clip); the river flood rises over two seconds and stands, the buildings it reaches turn blue |
-| 23 to 31 | day | The same place: the residents of two blocks in the flood move out (circles and dots), the roofs where they arrive turn green; after the moves the plan: buildings on freed land sink, the flood recedes, the freed land shows and stands |
-| 31 to 36 | day | The same flood rises again over the planned city; no building turns blue |
-| 36 to 41 | night | The same camera drifting on, the replacement substations |
-| 41 to 45 | golden hour | The camera rises over the city; river flood, wildfire zone and heat on the plan |
+| 0 to 8.6 | night | The whole city. The grown network glows and grows: the front spreads over five seconds from a slow start, the tubes thin out over three seconds, then the network stands. The camera stands from 7.4 to 9 seconds. The network shows only here. |
+| 8.6 to 13 | golden hour | Down to the Ciutat de les Arts i les Ciències and along the Turia garden, no layer |
+| 13 to 23 | day | Up over the whole city: the river flood rises over one and a half seconds, then the coastal flood at the port, then the wildfire zone in the south; the buildings each one reaches take its colour |
+| 23 to 36 | day | One move out of each zone, one after the other (wildfire zone, river flood, coastal flood): the circle at the origin in the colour of the zone, the line with its dots, the circle at the destination, the roofs there turning green; after each move the buildings on freed land sink by a third and the freed land shows. The camera glides from move to move. |
+| 36 to 41 | day | The worst cases fade, the camera rises over the city: the zones are green freed land, the city stands |
+
+The three moves are the largest of `plan/moves.json` whose origin block has freed land of that hazard alone; origin is the centre of that freed land, destination the centre of the receiving district. A move can take its own stretch of the clock (`clock`), so the moves are told one by one with pauses for the camera.
 
 The time of day is a setting of the page, so each light is a take of its own with the same camera, and the editor dissolves between them:
 
 | Take | Address | Use |
 |---|---|---|
-| 1 | `?shot=film&ui=0&look=model&time=night&growth_glow=1` | 0 to 7 s |
-| 2 | `?shot=film&from=7&ui=0&look=model&time=golden` | 7 to 12 s; its first frame held under the end of take 1 (the camera stands from 6 to 7.6 s, and the network is gone from 7 s) |
-| 3 | `?shot=film&from=11.4&ui=0&look=model&time=day&tilt=0` | 12 to 36 s |
-| 4 | `?shot=film&from=35.4&ui=0&look=model&time=night` | 36 to 41 s |
-| 5 | `?shot=film&from=40.4&ui=0&look=model&time=golden` | 41 to 45 s |
-
-Layers that are not in the build (`growth`, `substations` from #177 and #185) are left out, and the shot runs without them.
+| 1 | `?shot=film&ui=0&look=model&time=night&growth_glow=1` | 0 to 8.6 s |
+| 2 | `?shot=film&from=8.6&ui=0&look=model&time=golden` | 8.6 to 13 s; its first frame held under the end of take 1 (the camera stands from 7.4 to 9 s, and the network is gone from 8.6 s) |
+| 3 | `?shot=film&from=12.6&ui=0&look=model&time=day&tilt=0` | 13 to 41 s, dissolve 12.6 to 13.4 s |

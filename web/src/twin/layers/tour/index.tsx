@@ -44,8 +44,12 @@ function Sentence({ tour, numbers }: { tour: TourEngine; numbers: LayerContext["
     // Without the register no number can be shown, so the caption waits until it is loaded.
     const caption = scene && numbers.size ? resolveCaption(scene, shown?.step == null ? null : scene.steps[shown.step], { numbers, controls: twin.controls() }) : null;
     if (!caption) return ui.caption("");
-    const small = [html(caption.sub), ...caption.receipts.map(receipt)].filter(Boolean).join(" · ");
-    ui.caption(html(caption.parts) + (small ? `<small>${small}</small>` : ""));
+    // The flight is read in passing: the box shows the line alone. The receipts of its numbers sit in the
+    // tooltip of the line, and every card and the data page show them in full.
+    const small = html(caption.sub);
+    const receipts = caption.receipts.map(receipt).join(" · ");
+    const line = receipts ? `<span title="${receipts}">${html(caption.parts)}</span>` : html(caption.parts);
+    ui.caption(line + (small ? `<small>${small}</small>` : ""));
   }, [tour, shown, numbers, registered]);
   useEffect(() => () => ui.caption(""), []);
   return null;

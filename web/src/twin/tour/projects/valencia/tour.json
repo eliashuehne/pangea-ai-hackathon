@@ -1,6 +1,6 @@
 {
-  "note": "The three-minute flight of Valencia. Format: README.md two folders up. Every caption is a full sentence that says what the picture shows. Texts hold no typed number: {{id}} is filled from the number register, {{control:<id>.note}} from the worst-case switch. `needs` names the switches a caption talks about; while one is not registered the scene shows `without`. The last scene has every worst case on.",
-  "target_s": 180,
+  "note": "The three-minute flight of Valencia. Format: README.md two folders up. Every caption is one short line around one key number, read in passing while the team presents; no small line. Texts hold no typed number: {{id}} is filled from the number register, {{control:<id>.note}} from the worst-case switch. `needs` names the switches a caption talks about; while one is not registered the scene shows `without`. The last scene has every worst case on.",
+  "target_s": 194,
   "reference_width_px": 1024,
   "chapters": [
     {
@@ -29,7 +29,7 @@
       "id": "today",
       "chapter": "today",
       "title": "Valencia today",
-      "caption": "Valencia has {{valencia.city.population.residents}} residents inside its city boundary.",
+      "caption": "{{valencia.city.population.residents}} residents live in Valencia.",
       "duration_s": 7,
       "move_s": 0,
       "view": {
@@ -49,11 +49,45 @@
       }
     },
     {
+      "id": "layers",
+      "chapter": "today",
+      "title": "The data layers of the twin",
+      "caption": "Every layer of the twin comes from a PangeAI toolkit call.",
+      "duration_s": 14,
+      "move_s": 0,
+      "view": {
+        "longitude": -0.385,
+        "latitude": 39.405,
+        "zoom": 10.0,
+        "pitch": 44,
+        "bearing": -88
+      },
+      "end": {
+        "zoom": 10.1,
+        "pitch": 56,
+        "bearing": -66
+      },
+      "set": {
+        "on": {
+          "stack": true
+        }
+      },
+      "steps": [
+        {
+          "at_s": 10.2,
+          "set": {
+            "on": {
+              "stack": false
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "riverbed",
       "chapter": "today",
       "title": "The old riverbed of the Turia",
-      "caption": "In the toolkit's river model the river flood runs through the old bed of the Turia, which is a park today, and stands {{valencia.today.ciutat_arts.flood_river_depth_m}} metres deep beside the Ciutat de les Arts i les Ciències.",
-      "sub": "The data show the river flood for this scenario: {{control:river.note}}.",
+      "caption": "The river flood stands {{valencia.today.ciutat_arts.flood_river_depth_m}} m deep at the Ciutat de les Arts.",
       "duration_s": 8,
       "move_s": 5,
       "view": {
@@ -78,8 +112,7 @@
       "id": "river",
       "chapter": "today",
       "title": "River flood",
-      "caption": "{{valencia.today.flood_river.residents_in_zone}} residents live in the river flood zone of the toolkit's river model today.",
-      "sub": "The data show the river flood for this scenario: {{control:river.note}}.",
+      "caption": "{{valencia.today.flood_river.residents_in_zone}} residents live in the river flood zone.",
       "duration_s": 9,
       "move_s": 5,
       "view": {
@@ -98,8 +131,7 @@
       "id": "coast",
       "chapter": "today",
       "title": "Harbour and coast",
-      "caption": "{{valencia.today.flood_coast.residents_in_zone}} residents live in the coastal flood zone today.",
-      "sub": "The data show the coastal flood for this scenario: {{control:coast.note}}. The toolkit gives a zone and no water depth.",
+      "caption": "{{valencia.today.flood_coast.residents_in_zone}} residents live in the coastal flood zone.",
       "duration_s": 7,
       "move_s": 4,
       "view": {
@@ -123,8 +155,7 @@
       "id": "fire",
       "chapter": "today",
       "title": "Albufera and the wildfire edges",
-      "caption": "{{valencia.today.wildfire.residents_in_zone}} residents live in the wildfire zone today.",
-      "sub": "The data count this as wildfire zone: {{control:fire.note}}.",
+      "caption": "{{valencia.today.wildfire.residents_in_zone}} residents live in the wildfire zone.",
       "duration_s": 8,
       "move_s": 6,
       "view": {
@@ -148,8 +179,7 @@
       "id": "split",
       "chapter": "today",
       "title": "Heat, and a city in parts",
-      "caption": "About {{valencia.today.any_zone.residents_about}} residents live in at least one of these zones today.",
-      "sub": "The heat tint covers the whole city because the heat layer has cells of {{valencia.limits.hot_days.grain_km}} kilometres.",
+      "caption": "About {{valencia.today.any_zone.residents_about}} residents live in a hazard zone.",
       "duration_s": 11,
       "move_s": 6,
       "view": {
@@ -171,18 +201,15 @@
       "steps": [
         {
           "at_s": 4.5,
-          "caption": "With the streets in the hazard zones closed, the street network splits into a northern part with {{valencia.today.network_split.north_pct}} percent of the residents on safe land and a southern part with {{valencia.today.network_split.south_pct}} percent."
+          "caption": "Without hazard streets, the city splits {{valencia.today.network_split.north_pct}}% north, {{valencia.today.network_split.south_pct}}% south."
         }
-      ],
-      "sub_needs": [
-        "heat"
       ]
     },
     {
       "id": "plan",
       "chapter": "plan",
       "title": "The plan",
-      "caption": "In the plan all {{valencia.plan.population.residents}} residents stay in Valencia and their homes lie outside the hazard zones.",
+      "caption": "In the plan, all {{valencia.plan.population.residents}} residents live outside the hazard zones.",
       "duration_s": 20,
       "move_s": 6,
       "view": {
@@ -202,9 +229,12 @@
       },
       "steps": [
         {
-          "at_s": 10,
-          "caption": "{{valencia.plan.moves.residents}} residents move to safe land that is already built on, {{valencia.plan.moves.mean_distance_m}} metres on average.",
-          "sub": "The cleared land, {{valencia.plan.freed_land.area_km2}} square kilometres, becomes floodable river park, tidal shoreline and dune park, or irrigated fire break with orchards, depending on the hazard."
+          "at_s": 8,
+          "caption": "{{valencia.plan.moves.residents}} residents move {{valencia.plan.moves.mean_distance_m}} m on average."
+        },
+        {
+          "at_s": 14,
+          "caption": "{{valencia.plan.freed_land.area_km2}} km² of hazard land become park, shoreline and fire break."
         }
       ]
     },
@@ -212,7 +242,7 @@
       "id": "district",
       "chapter": "plan",
       "title": "One district, its numbers and its receipt",
-      "caption": "A click on a district opens its numbers and the toolkit call behind each of them.",
+      "caption": "{{valencia.plan.districts.count}} housing districts, every number with its toolkit receipt.",
       "duration_s": 15,
       "move_s": 5,
       "view": {
@@ -230,14 +260,13 @@
           "at_s": 6,
           "pick": true
         }
-      ],
-      "sub": "The plan has {{valencia.plan.districts.count}} housing districts."
+      ]
     },
     {
       "id": "network",
       "chapter": "network",
       "title": "The living network",
-      "caption": "The network runs on today's streets outside every counted hazard zone. It joins the shortest routes between the housing districts, weighted by their residents.",
+      "caption": "The network grows on safe streets only.",
       "duration_s": 20,
       "move_s": 6,
       "view": {
@@ -256,17 +285,16 @@
           "growth": true
         }
       },
-      "sub": "The adaptive model grows on Valencia’s safe road network from the district nearest the centre of the plan population.",
       "needs": [
         "growth"
       ],
-      "without": "This twin does not draw the street network of the plan yet. The picture shows the planned city, with every home outside the counted hazard zones."
+      "without": "Every planned home lies outside the hazard zones."
     },
     {
       "id": "crossings",
       "chapter": "network",
       "title": "Crossings through the hazard zones",
-      "caption": "The grown network keeps {{valencia.growth.grown.crossings.count}} crossings. Pont del Regne de València crosses the old bed of the Turia. The bridge design has a soffit at {{valencia.features.bridge_x4.soffit_level_m}} m above sea level.",
+      "caption": "The grown network keeps {{valencia.growth.grown.crossings.count}} crossings through hazard zones.",
       "duration_s": 13,
       "move_s": 5,
       "view": {
@@ -287,14 +315,14 @@
       "needs": [
         "growth"
       ],
-      "alt": "The grown network keeps selected crossings through the hazard zones, including Pont del Regne de València over the old bed of the Turia.",
-      "without": "In the plan {{valencia.plan.flood_river.residents_in_zone}} residents live in the river flood zone of the toolkit's river model. The flood still runs through the old bed of the Turia, and the land in its path holds no homes."
+      "alt": "The grown network keeps a few crossings through hazard zones.",
+      "without": "In the plan, {{valencia.plan.flood_river.residents_in_zone}} residents live in the river flood zone."
     },
     {
       "id": "power",
       "chapter": "systems",
       "title": "Solar sites and replacement substations",
-      "caption": "Solar sites are sited on safe rooftops and open ground. Substations in counted zones give way to replacements on safe ground.",
+      "caption": "New solar and moved substations stand on safe ground.",
       "needs": [
         "substations"
       ],
@@ -318,13 +346,13 @@
           "substations": true
         }
       },
-      "without": "The plan relocates substations that stand in a counted zone to sites on safe ground."
+      "without": "Substations in hazard zones move to safe ground."
     },
     {
       "id": "shade",
       "chapter": "systems",
       "title": "Shade plan",
-      "caption": "Tree rows shade the streets of the heat spots. Retention wetlands sit on land freed by the housing plan.",
+      "caption": "Tree rows shade the hottest streets.",
       "needs": [
         "heat"
       ],
@@ -347,14 +375,13 @@
         "zoom": 13.4,
         "bearing": -152
       },
-      "without": "The plan places shade and water where the hottest parts of the city overlap the most people."
+      "without": "Shade goes where heat meets the most people."
     },
     {
       "id": "shelters",
       "chapter": "systems",
       "title": "Shelters",
-      "caption": "The plan sites {{valencia.shelters.sites.count}} shelters on safe ground. Its route model gives {{valencia.shelters.residents.within_limit_pct}} percent of residents a shelter within {{valencia.shelters.walk.limit_m}} metres on foot.",
-      "sub": "Select a shelter to see the checked site and example walks.",
+      "caption": "{{valencia.shelters.residents.within_limit_pct}}% of residents walk under {{valencia.shelters.walk.limit_m}} m to one of {{valencia.shelters.sites.count}} shelters.",
       "needs": [
         "heat"
       ],
@@ -385,13 +412,13 @@
           }
         }
       ],
-      "without": "The plan uses streets outside the counted zones for the routes to shelters."
+      "without": "Shelter routes use safe streets only."
     },
     {
       "id": "cut",
       "chapter": "finale",
       "title": "Network after the worst case",
-      "caption": "Roads inside the counted zones drop out of the simulation, except selected crossings. The model regrows a network over the roads that remain.",
+      "caption": "Hazard roads drop out and the network regrows.",
       "needs": [
         "growth_strike"
       ],
@@ -417,13 +444,13 @@
           "substations": false
         }
       },
-      "without": "All worst cases are switched on over the planned city."
+      "without": "Every worst case strikes the planned city."
     },
     {
       "id": "all",
       "chapter": "finale",
       "title": "All worst cases together",
-      "caption": "All worst cases are switched on together. In the plan {{valencia.plan.flood_river.residents_in_zone}} residents live in the river flood zone, {{valencia.plan.flood_coast.residents_in_zone}} in the coastal flood zone and {{valencia.plan.wildfire.residents_in_zone}} in the wildfire zone.",
+      "caption": "Every worst case on: {{valencia.plan.flood_river.residents_in_zone}} residents in river flood, {{valencia.plan.flood_coast.residents_in_zone}} coastal, {{valencia.plan.wildfire.residents_in_zone}} wildfire.",
       "duration_s": 20,
       "move_s": 7,
       "view": {
