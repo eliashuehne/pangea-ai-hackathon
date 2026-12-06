@@ -293,8 +293,8 @@
     {
       "id": "power",
       "chapter": "systems",
-      "title": "Replacement substations",
-      "caption": "Substations in counted zones give way to replacements on safe ground. The plan checks those sites against the same hazard maps used for housing.",
+      "title": "Solar sites and replacement substations",
+      "caption": "Solar sites are sited on safe rooftops and open ground. Substations in counted zones give way to replacements on safe ground.",
       "needs": [
         "substations"
       ],
@@ -315,10 +315,7 @@
         "on": {
           "river": false,
           "growth": false,
-          "substations": true,
-          "transit": false,
-          "shade": false,
-          "shelters": false
+          "substations": true
         }
       },
       "without": "The plan relocates substations that stand in a counted zone to sites on safe ground."
@@ -327,14 +324,14 @@
       "id": "shade",
       "chapter": "systems",
       "title": "Shade plan",
-      "caption": "The shade plan marks heat spots, tree rows along their streets and retention wetlands on freed land.",
+      "caption": "Tree rows shade the streets of the heat spots. Retention wetlands sit on land freed by the housing plan.",
       "needs": [
-        "shade"
+        "heat"
       ],
       "set": {
         "on": {
           "substations": false,
-          "shade": true
+          "heat": true
         }
       },
       "duration_s": 8,
@@ -350,21 +347,20 @@
         "zoom": 13.4,
         "bearing": -152
       },
-      "without": "This twin does not draw the shade plan yet. The picture shows the planned city."
+      "without": "The plan places shade and water where the hottest parts of the city overlap the most people."
     },
     {
       "id": "shelters",
       "chapter": "systems",
       "title": "Shelters",
-      "caption": "{{valencia.shelters.all.sites}} shelters stand on safe ground. {{valencia.shelters.residents.share_within_limit}} percent of the plan's residents reach one within a walk of {{valencia.shelters.walk.limit_m}} metres on streets outside every counted zone.",
-      "sub": "A click on a shelter opens its numbers.",
+      "caption": "The plan sites {{valencia.shelters.sites.count}} shelters on safe ground. Its route model gives {{valencia.shelters.residents.within_limit_pct}} percent of residents a shelter within {{valencia.shelters.walk.limit_m}} metres on foot.",
+      "sub": "Select a shelter to see the checked site and example walks.",
       "needs": [
-        "shelters"
+        "heat"
       ],
       "set": {
         "on": {
-          "shade": false,
-          "shelters": true
+          "heat": true
         }
       },
       "duration_s": 12,
@@ -389,7 +385,7 @@
           }
         }
       ],
-      "without": "This twin does not draw the shelters yet. The picture shows the planned city."
+      "without": "The plan uses streets outside the counted zones for the routes to shelters."
     },
     {
       "id": "cut",
@@ -418,10 +414,7 @@
         "on": {
           "growth": false,
           "growth_strike": true,
-          "substations": false,
-          "transit": false,
-          "shade": false,
-          "shelters": false
+          "substations": false
         }
       },
       "without": "All worst cases are switched on over the planned city."
