@@ -344,7 +344,7 @@ export function PlanLayer({ meta, districts, freed, buildings, register }: Props
       <mesh geometry={districtMesh.geo} onClick={click(districtAreas, districtMesh.owner, "district")}>
         <meshBasicMaterial transparent opacity={0} depthWrite={false} colorWrite={false} />
       </mesh>
-      {outlineSegments.length ? <Line ref={outline} points={outlineSegments} segments color={MODEL_PLAN.outline} lineWidth={OUTLINE_PX} transparent opacity={0} depthTest={false} renderOrder={6} /> : null}
+      {outlineSegments.length ? <Line ref={outline} points={outlineSegments} segments color={MODEL_PLAN.outline} lineWidth={OUTLINE_PX} transparent opacity={0} depthWrite={false} renderOrder={6} /> : null}
       {roofGeo ? (
         <mesh geometry={roofGeo} renderOrder={3}>
           <meshStandardMaterial ref={roofMat} color={MODEL_COVER[1]} transparent opacity={0} roughness={0.9} polygonOffset polygonOffsetFactor={-2} />
