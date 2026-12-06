@@ -6,8 +6,8 @@
  "plan": {
   "file": "plan/districts.geojson",
   "name": "valencia_housing_v0_districts",
-  "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
-  "districts": 128
+  "sha256": "10f71753d129802b3fc5dd69a085da1413c07fbc841fd8879ce0087e93f475b7",
+  "districts": 127
  },
  "inputs": {
   "shelters": "systems/shelters.geojson",
@@ -73,40 +73,40 @@
  },
  "summary": {
   "heat_spots": {
-   "count": 50
+   "count": 46
   },
   "heat_island_cells": {
-   "count": 1182,
-   "residents": 302768
+   "count": 1139,
+   "residents": 294441
   },
   "shelters": {
-   "existing_count": 330
+   "existing_count": 328
   },
   "refuges_from_shelters": {
-   "count": 127,
-   "residents_within": 138105,
-   "share_pct": 45.614133594039004
+   "count": 135,
+   "residents_within": 140451,
+   "share_pct": 47.70089763314213
   },
   "proposals": {
-   "candidates": 1776,
+   "candidates": 1793,
    "count": 171,
-   "footprint_m2": 494262.00661881873
+   "footprint_m2": 481377.3267059126
   },
   "with_proposals": {
-   "refuges": 298,
-   "residents_within": 283976,
-   "share_pct": 93.79326745230672,
-   "residents_beyond": 18792
+   "refuges": 306,
+   "residents_within": 285774,
+   "share_pct": 97.05645613212833,
+   "residents_beyond": 8667
   },
   "largest_gap": {
    "spot": "SH-H-06-10",
-   "residents_beyond_shelters": 10933
+   "residents_beyond_shelters": 12649
   }
  },
  "sensitivity_residents_within_m": {
   "500": {
-   "shelters_only": 285797,
-   "with_proposals": 293252
+   "shelters_only": 287926,
+   "with_proposals": 293496
   }
  },
  "sensitivity_proposals": [
@@ -114,55 +114,55 @@
    "min_footprint_m2": 500,
    "min_gain": 50,
    "proposals": 156,
-   "residents_within": 291009
+   "residents_within": 291123
   },
   {
    "min_footprint_m2": 500,
    "min_gain": 100,
    "proposals": 155,
-   "residents_within": 290913
+   "residents_within": 291027
   },
   {
    "min_footprint_m2": 500,
    "min_gain": 200,
-   "proposals": 146,
-   "residents_within": 289457
+   "proposals": 143,
+   "residents_within": 289139
   },
   {
    "min_footprint_m2": 1000,
    "min_gain": 50,
    "proposals": 172,
-   "residents_within": 284072
+   "residents_within": 285870
   },
   {
    "min_footprint_m2": 1000,
    "min_gain": 100,
    "proposals": 171,
-   "residents_within": 283976
+   "residents_within": 285774
   },
   {
    "min_footprint_m2": 1000,
    "min_gain": 200,
-   "proposals": 155,
-   "residents_within": 281363
+   "proposals": 157,
+   "residents_within": 283419
   },
   {
    "min_footprint_m2": 2000,
    "min_gain": 50,
-   "proposals": 145,
-   "residents_within": 245764
+   "proposals": 148,
+   "residents_within": 248914
   },
   {
    "min_footprint_m2": 2000,
    "min_gain": 100,
-   "proposals": 144,
-   "residents_within": 245668
+   "proposals": 147,
+   "residents_within": 248818
   },
   {
    "min_footprint_m2": 2000,
    "min_gain": 200,
-   "proposals": 133,
-   "residents_within": 243771
+   "proposals": 137,
+   "residents_within": 247173
   }
  ],
  "heat_spots": {
@@ -197,21 +197,21 @@
   "SH-H-03-10": {
    "title": "Heat spot 03-10 (Carrer de Lluís Lamarca)",
    "residents": 6432,
-   "residents_within_shelters": 3553,
+   "residents_within_shelters": 3790,
    "residents_within_with_proposals": 5359,
    "residents_beyond_with_proposals": 1073
   },
   "SH-H-03-11": {
    "title": "Heat spot 03-11 (Carrer de la Mare de Déu de la Cabeça)",
-   "residents": 2836,
-   "residents_within_shelters": 1965,
-   "residents_within_with_proposals": 2836,
+   "residents": 2839,
+   "residents_within_shelters": 1740,
+   "residents_within_with_proposals": 2839,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-03-12": {
    "title": "Heat spot 03-12 (Carrer del Professor Àngel Lacalle)",
    "residents": 2646,
-   "residents_within_shelters": 1491,
+   "residents_within_shelters": 1706,
    "residents_within_with_proposals": 2646,
    "residents_beyond_with_proposals": 0
   },
@@ -225,16 +225,16 @@
   "SH-H-04-08": {
    "title": "Heat spot 04-08 (Avinguda de Burjassot)",
    "residents": 13527,
-   "residents_within_shelters": 6499,
+   "residents_within_shelters": 7047,
    "residents_within_with_proposals": 13085,
    "residents_beyond_with_proposals": 442
   },
   "SH-H-04-09": {
    "title": "Heat spot 04-09 (Carrer de Joaquim Ballester)",
    "residents": 3421,
-   "residents_within_shelters": 1571,
-   "residents_within_with_proposals": 2396,
-   "residents_beyond_with_proposals": 1025
+   "residents_within_shelters": 2764,
+   "residents_within_with_proposals": 2764,
+   "residents_beyond_with_proposals": 657
   },
   "SH-H-04-10": {
    "title": "Heat spot 04-10 (Carrer de Joan Llorenç)",
@@ -245,23 +245,23 @@
   },
   "SH-H-04-11": {
    "title": "Heat spot 04-11 (Carrer de Tres Forques)",
-   "residents": 8363,
-   "residents_within_shelters": 5202,
-   "residents_within_with_proposals": 8363,
+   "residents": 8371,
+   "residents_within_shelters": 4132,
+   "residents_within_with_proposals": 8371,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-04-12": {
    "title": "Heat spot 04-12 (Carrer de Jerónima Galés (Impressora))",
    "residents": 7016,
-   "residents_within_shelters": 4766,
+   "residents_within_shelters": 3681,
    "residents_within_with_proposals": 7016,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-04-13": {
    "title": "Heat spot 04-13 (Carrer del Músic Cabanilles)",
-   "residents": 1956,
-   "residents_within_shelters": 985,
-   "residents_within_with_proposals": 1956,
+   "residents": 1959,
+   "residents_within_shelters": 705,
+   "residents_within_with_proposals": 1959,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-05-07": {
@@ -273,9 +273,9 @@
   },
   "SH-H-05-08": {
    "title": "Heat spot 05-08 (Carrer de Félix del Río (activista veïnal))",
-   "residents": 8114,
-   "residents_within_shelters": 3989,
-   "residents_within_with_proposals": 8114,
+   "residents": 8123,
+   "residents_within_shelters": 5332,
+   "residents_within_with_proposals": 8123,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-05-09": {
@@ -294,30 +294,37 @@
   },
   "SH-H-05-11": {
    "title": "Heat spot 05-11 (Carrer del Convent de Jerusalem)",
-   "residents": 8311,
-   "residents_within_shelters": 2789,
-   "residents_within_with_proposals": 8076,
-   "residents_beyond_with_proposals": 235
+   "residents": 8430,
+   "residents_within_shelters": 3698,
+   "residents_within_with_proposals": 8222,
+   "residents_beyond_with_proposals": 208
   },
   "SH-H-05-12": {
    "title": "Heat spot 05-12 (Carrer de l'Uruguai)",
-   "residents": 6394,
-   "residents_within_shelters": 1832,
-   "residents_within_with_proposals": 6394,
+   "residents": 6446,
+   "residents_within_shelters": 2696,
+   "residents_within_with_proposals": 6446,
+   "residents_beyond_with_proposals": 0
+  },
+  "SH-H-05-13": {
+   "title": "Heat spot 05-13 (Carrer de l'Illa Cabrera)",
+   "residents": 1311,
+   "residents_within_shelters": 949,
+   "residents_within_with_proposals": 1311,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-06-07": {
    "title": "Heat spot 06-07 (Carrer d'Alemany)",
    "residents": 3940,
-   "residents_within_shelters": 1720,
+   "residents_within_shelters": 2148,
    "residents_within_with_proposals": 3940,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-06-08": {
    "title": "Heat spot 06-08 (Carrer de Pere Patrici Mey)",
-   "residents": 14763,
-   "residents_within_shelters": 5702,
-   "residents_within_with_proposals": 14763,
+   "residents": 14789,
+   "residents_within_shelters": 5996,
+   "residents_within_with_proposals": 14789,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-06-09": {
@@ -330,58 +337,58 @@
   "SH-H-06-10": {
    "title": "Heat spot 06-10 (Carrer de Sant Vicent Màrtir)",
    "residents": 20852,
-   "residents_within_shelters": 9919,
+   "residents_within_shelters": 8203,
    "residents_within_with_proposals": 20852,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-06-11": {
    "title": "Heat spot 06-11 (Carrer de Ciril Amorós)",
-   "residents": 16117,
-   "residents_within_shelters": 6836,
-   "residents_within_with_proposals": 16117,
+   "residents": 17001,
+   "residents_within_shelters": 8531,
+   "residents_within_with_proposals": 17001,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-06-12": {
    "title": "Heat spot 06-12 (Carrer de Joaquín Benlloch)",
-   "residents": 8514,
-   "residents_within_shelters": 2011,
-   "residents_within_with_proposals": 8189,
-   "residents_beyond_with_proposals": 325
+   "residents": 8596,
+   "residents_within_shelters": 2251,
+   "residents_within_with_proposals": 8265,
+   "residents_beyond_with_proposals": 331
   },
   "SH-H-07-08": {
    "title": "Heat spot 07-08 (Carrer de Vinaròs)",
-   "residents": 6353,
-   "residents_within_shelters": 833,
-   "residents_within_with_proposals": 6353,
+   "residents": 6354,
+   "residents_within_shelters": 1692,
+   "residents_within_with_proposals": 6354,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-07-09": {
    "title": "Heat spot 07-09 (Carrer d'Alboraia)",
    "residents": 3795,
-   "residents_within_shelters": 2841,
+   "residents_within_shelters": 2503,
    "residents_within_with_proposals": 3795,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-07-10": {
    "title": "Heat spot 07-10 (Carrer del Comte de Salvatierra)",
    "residents": 5899,
-   "residents_within_shelters": 4450,
+   "residents_within_shelters": 3647,
    "residents_within_with_proposals": 5899,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-07-11": {
    "title": "Heat spot 07-11 (Carrer del Comte d'Altea)",
    "residents": 10832,
-   "residents_within_shelters": 4699,
+   "residents_within_shelters": 4183,
    "residents_within_with_proposals": 10542,
    "residents_beyond_with_proposals": 290
   },
   "SH-H-07-12": {
    "title": "Heat spot 07-12 (Carrer dels Sapadors)",
-   "residents": 5548,
-   "residents_within_shelters": 1301,
-   "residents_within_with_proposals": 5216,
-   "residents_beyond_with_proposals": 332
+   "residents": 5689,
+   "residents_within_shelters": 1050,
+   "residents_within_with_proposals": 5352,
+   "residents_beyond_with_proposals": 337
   },
   "SH-H-07-13": {
    "title": "Heat spot 07-13 (Avinguda d'Ausiàs March)",
@@ -392,29 +399,29 @@
   },
   "SH-H-08-08": {
    "title": "Heat spot 08-08 (Avinguda de Valladolid)",
-   "residents": 3108,
-   "residents_within_shelters": 1469,
-   "residents_within_with_proposals": 3108,
+   "residents": 3114,
+   "residents_within_shelters": 1465,
+   "residents_within_with_proposals": 3114,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-08-09": {
    "title": "Heat spot 08-09 (Carrer de Mistral)",
-   "residents": 3496,
-   "residents_within_shelters": 2163,
-   "residents_within_with_proposals": 3496,
+   "residents": 3902,
+   "residents_within_shelters": 2909,
+   "residents_within_with_proposals": 3902,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-08-10": {
    "title": "Heat spot 08-10 (Avinguda del Cardenal Benlloch)",
    "residents": 6777,
-   "residents_within_shelters": 2808,
-   "residents_within_with_proposals": 6498,
-   "residents_beyond_with_proposals": 279
+   "residents_within_shelters": 3436,
+   "residents_within_with_proposals": 6538,
+   "residents_beyond_with_proposals": 239
   },
   "SH-H-08-11": {
    "title": "Heat spot 08-11 (Carrer del Riu Escalona)",
    "residents": 5236,
-   "residents_within_shelters": 2307,
+   "residents_within_shelters": 1543,
    "residents_within_with_proposals": 4976,
    "residents_beyond_with_proposals": 260
   },
@@ -427,29 +434,29 @@
   },
   "SH-H-09-10": {
    "title": "Heat spot 09-10 (Carrer dels Sants Just i Pastor)",
-   "residents": 5941,
-   "residents_within_shelters": 1541,
-   "residents_within_with_proposals": 5941,
+   "residents": 6019,
+   "residents_within_shelters": 1833,
+   "residents_within_with_proposals": 6019,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-09-11": {
    "title": "Heat spot 09-11 (Carrer de Peris Brell)",
    "residents": 10182,
-   "residents_within_shelters": 4220,
+   "residents_within_shelters": 5934,
    "residents_within_with_proposals": 10182,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-10-10": {
    "title": "Heat spot 10-10 (Carrer de l'Enginyer Rafael Janini)",
-   "residents": 3636,
-   "residents_within_shelters": 1398,
-   "residents_within_with_proposals": 3636,
+   "residents": 4123,
+   "residents_within_shelters": 2210,
+   "residents_within_with_proposals": 4123,
    "residents_beyond_with_proposals": 0
   },
   "SH-H-10-11": {
    "title": "Heat spot 10-11 (Carrer de la Fusta)",
    "residents": 12867,
-   "residents_within_shelters": 7074,
+   "residents_within_shelters": 4957,
    "residents_within_with_proposals": 12867,
    "residents_beyond_with_proposals": 0
   },
@@ -462,15 +469,15 @@
   },
   "SH-H-11-09": {
    "title": "Heat spot 11-09 (Avinguda de la Malva-rosa)",
-   "residents": 5092,
-   "residents_within_shelters": 3438,
-   "residents_within_with_proposals": 4856,
-   "residents_beyond_with_proposals": 236
+   "residents": 5240,
+   "residents_within_shelters": 3607,
+   "residents_within_with_proposals": 5026,
+   "residents_beyond_with_proposals": 214
   },
   "SH-H-11-10": {
    "title": "Heat spot 11-10 (Carrer del Progrés)",
    "residents": 8064,
-   "residents_within_shelters": 3641,
+   "residents_within_shelters": 3433,
    "residents_within_with_proposals": 6120,
    "residents_beyond_with_proposals": 1944
   },
@@ -480,41 +487,6 @@
    "residents_within_shelters": 5918,
    "residents_within_with_proposals": 9264,
    "residents_beyond_with_proposals": 418
-  },
-  "SH-H-11-13": {
-   "title": "Heat spot 11-13",
-   "residents": 2886,
-   "residents_within_shelters": 1185,
-   "residents_within_with_proposals": 1185,
-   "residents_beyond_with_proposals": 1701
-  },
-  "SH-H-11-14": {
-   "title": "Heat spot 11-14",
-   "residents": 1805,
-   "residents_within_shelters": 0,
-   "residents_within_with_proposals": 0,
-   "residents_beyond_with_proposals": 1805
-  },
-  "SH-H-12-13": {
-   "title": "Heat spot 12-13",
-   "residents": 2405,
-   "residents_within_shelters": 737,
-   "residents_within_with_proposals": 737,
-   "residents_beyond_with_proposals": 1668
-  },
-  "SH-H-12-14": {
-   "title": "Heat spot 12-14",
-   "residents": 1924,
-   "residents_within_shelters": 0,
-   "residents_within_with_proposals": 0,
-   "residents_beyond_with_proposals": 1924
-  },
-  "SH-H-13-15": {
-   "title": "Heat spot 13-15",
-   "residents": 3071,
-   "residents_within_shelters": 490,
-   "residents_within_with_proposals": 490,
-   "residents_beyond_with_proposals": 2581
   }
  },
  "largest_gaps": [
@@ -522,24 +494,32 @@
    "spot": "SH-H-06-10",
    "title": "Heat spot 06-10 (Carrer de Sant Vicent Màrtir)",
    "residents": 20852,
-   "residents_within_shelters": 9919,
+   "residents_within_shelters": 8203,
    "residents_within_with_proposals": 20852,
-   "residents_beyond_with_proposals": 0
-  },
-  {
-   "spot": "SH-H-06-11",
-   "title": "Heat spot 06-11 (Carrer de Ciril Amorós)",
-   "residents": 16117,
-   "residents_within_shelters": 6836,
-   "residents_within_with_proposals": 16117,
    "residents_beyond_with_proposals": 0
   },
   {
    "spot": "SH-H-06-08",
    "title": "Heat spot 06-08 (Carrer de Pere Patrici Mey)",
-   "residents": 14763,
-   "residents_within_shelters": 5702,
-   "residents_within_with_proposals": 14763,
+   "residents": 14789,
+   "residents_within_shelters": 5996,
+   "residents_within_with_proposals": 14789,
+   "residents_beyond_with_proposals": 0
+  },
+  {
+   "spot": "SH-H-06-11",
+   "title": "Heat spot 06-11 (Carrer de Ciril Amorós)",
+   "residents": 17001,
+   "residents_within_shelters": 8531,
+   "residents_within_with_proposals": 17001,
+   "residents_beyond_with_proposals": 0
+  },
+  {
+   "spot": "SH-H-10-11",
+   "title": "Heat spot 10-11 (Carrer de la Fusta)",
+   "residents": 12867,
+   "residents_within_shelters": 4957,
+   "residents_within_with_proposals": 12867,
    "residents_beyond_with_proposals": 0
   },
   {
@@ -551,28 +531,28 @@
    "residents_beyond_with_proposals": 0
   },
   {
+   "spot": "SH-H-07-11",
+   "title": "Heat spot 07-11 (Carrer del Comte d'Altea)",
+   "residents": 10832,
+   "residents_within_shelters": 4183,
+   "residents_within_with_proposals": 10542,
+   "residents_beyond_with_proposals": 290
+  },
+  {
    "spot": "SH-H-04-08",
    "title": "Heat spot 04-08 (Avinguda de Burjassot)",
    "residents": 13527,
-   "residents_within_shelters": 6499,
+   "residents_within_shelters": 7047,
    "residents_within_with_proposals": 13085,
    "residents_beyond_with_proposals": 442
   },
   {
    "spot": "SH-H-06-12",
    "title": "Heat spot 06-12 (Carrer de Joaquín Benlloch)",
-   "residents": 8514,
-   "residents_within_shelters": 2011,
-   "residents_within_with_proposals": 8189,
-   "residents_beyond_with_proposals": 325
-  },
-  {
-   "spot": "SH-H-07-11",
-   "title": "Heat spot 07-11 (Carrer del Comte d'Altea)",
-   "residents": 10832,
-   "residents_within_shelters": 4699,
-   "residents_within_with_proposals": 10542,
-   "residents_beyond_with_proposals": 290
+   "residents": 8596,
+   "residents_within_shelters": 2251,
+   "residents_within_with_proposals": 8265,
+   "residents_beyond_with_proposals": 331
   },
   {
    "spot": "SH-H-04-10",
@@ -583,20 +563,12 @@
    "residents_beyond_with_proposals": 0
   },
   {
-   "spot": "SH-H-09-11",
-   "title": "Heat spot 09-11 (Carrer de Peris Brell)",
-   "residents": 10182,
-   "residents_within_shelters": 4220,
-   "residents_within_with_proposals": 10182,
-   "residents_beyond_with_proposals": 0
-  },
-  {
-   "spot": "SH-H-10-11",
-   "title": "Heat spot 10-11 (Carrer de la Fusta)",
-   "residents": 12867,
-   "residents_within_shelters": 7074,
-   "residents_within_with_proposals": 12867,
-   "residents_beyond_with_proposals": 0
+   "spot": "SH-H-05-11",
+   "title": "Heat spot 05-11 (Carrer del Convent de Jerusalem)",
+   "residents": 8430,
+   "residents_within_shelters": 3698,
+   "residents_within_with_proposals": 8222,
+   "residents_beyond_with_proposals": 208
   }
  ]
 }

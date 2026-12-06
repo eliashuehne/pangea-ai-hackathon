@@ -1,5 +1,5 @@
 import { skipToken, useQuery } from "@tanstack/react-query";
-import { api } from "./client";
+import { api, isGatewayError } from "./client";
 import type { SaveCityRun, SaveCityScene } from "./saveCity";
 
 // GET /api/v1/projects/{id}/utopia (backend/twin_api/utopia/): the most livable version of the city with
@@ -53,7 +53,10 @@ export function useUtopia(id: string, enabled: boolean) {
     queryFn: enabled ? ({ signal }) => api.getUtopia(id, signal) : skipToken,
     staleTime: Infinity,
     retry: 1,
-    refetchInterval: (query) => (query.state.data && !utopiaReady(query.state.data) ? 2000 : false),
+    refetchInterval: ({ state }) => {
+      if (isGatewayError(state.error)) return state.errorUpdateCount < 6 ? 10000 : false;
+      return state.data && !utopiaReady(state.data) ? 2000 : false;
+    },
   });
 }
 

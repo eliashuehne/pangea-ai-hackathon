@@ -2451,7 +2451,7 @@
   },
   {
    "id": "valencia.impact.baseline.heat_residents_in_heat_cells.plan",
-   "value": 314398,
+   "value": 301624,
    "unit": "residents",
    "text": "Residents in heat cells in plan v0f, the impact model's baseline.",
    "source": {
@@ -8878,7 +8878,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha_best.heat_residents_in_heat_cells.scenario",
-   "value": 314437,
+   "value": 301663,
    "unit": "residents",
    "text": "Residents in heat cells in the scenario: a new park of 5 ha on the optimizer's best place.",
    "source": {
@@ -16676,7 +16676,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.heat_residents_in_heat_cells.scenario",
-   "value": 314165,
+   "value": 301391,
    "unit": "residents",
    "text": "Residents in heat cells in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "source": {
@@ -16820,7 +16820,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.heat_residents_in_heat_cells.delta_pct",
-   "value": -0.07,
+   "value": -0.08,
    "unit": "%",
    "text": "Change of residents in heat cells against plan v0f in percent of the plan's value, in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "source": {

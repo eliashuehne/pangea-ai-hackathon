@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { toast } from "sonner";
-import { api } from "./client";
+import { api, isGatewayError } from "./client";
 import type { CityQuery, ProjectCreate, ProjectDetail, ProjectStatus, SaveCityLlmUpdate } from "./types";
 
 export const keys = {
@@ -58,7 +58,10 @@ export function useProject(id: string) {
   return useQuery({
     queryKey: keys.project(id),
     queryFn: () => api.getProject(id),
-    refetchInterval: (query) => (isBusy(query.state.data?.status) ? 2000 : false),
+    refetchInterval: ({ state }) => {
+      if (isGatewayError(state.error) && state.errorUpdateCount < 6) return 10000;
+      return isBusy(state.data?.status) ? 2000 : false;
+    },
   });
 }
 

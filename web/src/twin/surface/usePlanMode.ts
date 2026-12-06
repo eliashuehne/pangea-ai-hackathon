@@ -58,13 +58,6 @@ export function usePlanMode(project: string, recording: boolean) {
     return "default";
   }, [activeRef, requestedAlgo]);
 
-  // Background runs only open the popover when the user switches to Smart.
-  useEffect(() => {
-    if (activePlannerRun(latestRun) && latestRun?.mode === "smart" && !latestRun.raw?.background) {
-      setPopoverOpen(true);
-    }
-  }, [latestRun]);
-
   // When a triggered planner run completes, auto-select its top proposal and reveal it in Plan mode.
   useEffect(() => {
     if (!latestRun || latestRun.status !== "completed") return;

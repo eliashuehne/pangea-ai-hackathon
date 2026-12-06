@@ -28,13 +28,14 @@ Source: Tero, A., Takagi, S., Saigusa, T., Ito, K., Bebber, D. P., Fricker, M. D
 | `meta.json` | parameters with sources, rules, inputs with call ids, measures and comparison |
 | `panels.svg` | four moments of the run, laid out as Fig. 4 of the paper |
 | `strike/` | the worst case strikes: the network grows on all roads with the zones open, then the tubes in counted zones die except the candidate links of stage 1, and the network grows on. Same files as here; `frames.json` names the strike frame under `events` |
-| `seeds.json` | the same build with seeds 1, 2 and 3: key measures and the share of the network that all three runs keep |
-| `sweep.json`, `sweep.svg` | the model for the I0 range of Fig. 3 of the paper and for the values closest to the Tokyo rail network: cost against transport and fault tolerance |
+| `seeds.json` | the earlier housing plan's sensitivity analysis with seeds 1, 2 and 3: key measures and the share of the network that all three runs keep |
+| `sweep.json`, `sweep.svg` | the earlier housing plan's sensitivity analysis for the I0 range of Fig. 3 of the paper and for the values closest to the Tokyo rail network: cost against transport and fault tolerance |
 
 ## Reproduce
 
 ```
-python3 -I scripts/grow_network.py build
+cd backend
+python3 -m twin_api.network_growth build
 ```
 
-`python3 -I scripts/grow_network.py strike` writes `strike/`. The code is `backend/twin_api/network_growth.py`; it reads the stage 1 network from `network/` and the housing plan from `plan/districts.geojson`. Standard library only; about four minutes on a laptop. `sweep` runs the parameter range (`--workers` processes), `fragment` writes the register fragment again from `meta.json`. The run is seeded, so the same inputs give the same network. The numbers go to `data/numbers.d/growth.json`.
+`python3 -m twin_api.network_growth strike` writes `strike/`. The code is `backend/twin_api/network_growth.py`; it reads the stage 1 network from `network/` and the housing plan from `plan/districts.geojson`. Standard library only; about four minutes on a laptop. `sweep` runs the parameter range (`--workers` processes), `fragment` writes the register fragment again from `meta.json`. The run is seeded, so the same inputs give the same network. The numbers go to `data/numbers.d/growth.json`.

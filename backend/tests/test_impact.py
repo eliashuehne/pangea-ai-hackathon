@@ -127,7 +127,9 @@ def test_unchanged_plan_reproduces_the_repo(state):
     assert kpi(out, "transit.share_400m")["plan"] == transit["valencia.transit.metro_and_tram_400m.plan_share"] == 0.633
     assert kpi(out, "transit.share_400m")["today"] == transit["valencia.transit.metro_and_tram_400m.today_share"]
     assert kpi(out, "energy.cooling_peak_mw")["plan"] == 1414.8
-    assert kpi(out, "heat.residents_in_heat_cells")["plan"] == 314398
+    shade = json.loads((REPO_ROOT / "data/numbers.d/shade.json").read_text())["numbers"]
+    heat = next(row for row in shade if row["id"] == "valencia.shade.total.residents_in_heat_cells")
+    assert kpi(out, "heat.residents_in_heat_cells")["plan"] == heat["value"]
     assert kpi(out, "shelter.share_500m")["plan"] == 1.0
     assert kpi(out, "green_access.share")["plan"] == round(610986 / 860025, 4)  # plan v0f: valencia.green_access.plan.residents_within_300m
     for k in out["kpis"]:

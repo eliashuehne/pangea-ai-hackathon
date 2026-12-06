@@ -37,18 +37,24 @@ const made = new Map<string, TourEngine | null>();
 
 /** The flight of a project, or null if it has none. One flight per project and page. */
 export function tourOf(project: string): TourEngine | null {
-  if (!made.has(project)) {
+  const search = typeof window === "undefined" ? "" : window.location.search;
+  const name = wantedList(search);
+  const jury = name === "tour" && new URLSearchParams(search).get("jury") === "1";
+  const key = JSON.stringify([project, name, jury]);
+  if (!made.has(key)) {
     const lists = LISTS.get(project);
-    const name = typeof window === "undefined" ? "tour" : wantedList(window.location.search);
-    const file = lists?.get(name) as TourFile | undefined;
+    const original = lists?.get(name) as TourFile | undefined;
+    const file = original && jury
+      ? { ...original, rate: original.scenes.reduce((sum, scene) => sum + scene.duration_s, 0) / 180 }
+      : original;
     const tour = file ? createTour(file, file.camera ?? (lists?.get(`${name}.camera`) as CameraPlan | undefined) ?? {}) : null;
     if (tour) {
       const problems = [...tour.problems, ...typedNumbers(tour.scenes).map((where) => `${where} has a typed number in its text`)];
       if (problems.length) console.warn(`[twin] flight "${name}" of ${project}: ${problems.join("; ")}`);
     } else if (lists && name !== "tour") console.warn(`[twin] flight: ${project} has no scene list "${name}"`);
-    made.set(project, tour);
+    made.set(key, tour);
   }
-  return made.get(project) ?? null;
+  return made.get(key) ?? null;
 }
 
 /** The state of a flight in a component. Re-renders on discrete changes (scene, step, play, pause). */
