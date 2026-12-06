@@ -26,6 +26,7 @@ export interface GraphicsSettings {
 export interface ViewPreferences extends GraphicsSettings {
   time: TimeOfDay;
   model: CityModel;
+  trackpadOrbit: boolean;
 }
 
 export const timeOptions: { value: TimeOfDay; label: string }[] = [
@@ -168,6 +169,7 @@ export function defaultViewPreferences(): ViewPreferences {
   return {
     time: "golden",
     model: import.meta.env?.VITE_CESIUM_ION_TOKEN ? "photoreal" : "generated",
+    trackpadOrbit: false,
     preset: "balanced",
     ...QUALITY_PRESETS.balanced,
   };
@@ -188,6 +190,7 @@ export function readViewPreferences(project: string): ViewPreferences {
       model: saved.model === "generated" || saved.model === "photoreal"
         ? (saved.model === "photoreal" && !import.meta.env?.VITE_CESIUM_ION_TOKEN ? "generated" : saved.model)
         : defaults.model,
+      trackpadOrbit: typeof saved.trackpadOrbit === "boolean" ? saved.trackpadOrbit : defaults.trackpadOrbit,
       preset: defaults.preset,
       resolutionScale: VALID_RES.includes(saved.resolutionScale) ? saved.resolutionScale : defaults.resolutionScale,
       shadows: VALID_SHADOWS.includes(saved.shadows) ? saved.shadows : defaults.shadows,

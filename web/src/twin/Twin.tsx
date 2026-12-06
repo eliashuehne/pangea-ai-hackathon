@@ -232,6 +232,10 @@ type CameraCommand =
   | { kind: "pitch"; delta: number; id: number }
   | { kind: "north"; id: number };
 
+interface SafariGestureEvent extends Event {
+  rotation?: number;
+}
+
 function isTypingTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
   if (target.isContentEditable) return true;
@@ -240,13 +244,14 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return !!target.closest("dialog[open]");
 }
 
-/** Camera rig: map controls (pan/rotate/zoom), HUD rotation commands, keyboard orbit, and flyover flights. */
+/** Camera rig: map controls (pan/rotate/zoom), trackpad gestures, HUD rotation commands, keyboard orbit, and flyover flights. */
 function CameraRig({
   goal,
   target,
   start,
   meta,
   dragMode,
+  trackpadOrbit,
   command,
 }: {
   goal: { pos: THREE.Vector3; target: THREE.Vector3; id: number } | null;
@@ -254,12 +259,14 @@ function CameraRig({
   start: THREE.Vector3;
   meta: CityMeta;
   dragMode: DragMode;
+  trackpadOrbit: boolean;
   command: CameraCommand | null;
 }) {
   const controls = useRef<MapControlsImpl>(null);
   const flight = useRef<Flight | null>(null);
   const heldKeys = useRef(new Set<string>());
-  const { camera, size } = useThree();
+  const trackpadDelta = useRef({ yaw: 0, pitch: 0 });
+  const { camera, gl, size } = useThree();
 
   useEffect(() => {
     const c = controls.current;
@@ -278,6 +285,7 @@ function CameraRig({
     if (!command || !c) return;
     mapView.release();
     flight.current = null;
+    trackpadDelta.current = { yaw: 0, pitch: 0 };
     if (command.kind === "yaw") {
       c.setAzimuthalAngle(c.getAzimuthalAngle() + command.delta);
     } else if (command.kind === "pitch") {
@@ -286,6 +294,66 @@ function CameraRig({
       c.setAzimuthalAngle(0);
     }
   }, [command]);
+
+  useEffect(() => {
+    const el = gl.domElement;
+    let lastRotation = 0;
+    let twistActive = false;
+
+    const onWheel = (e: WheelEvent) => {
+      // Pinch-to-zoom on macOS trackpads arrives as ctrlKey + wheel; let MapControls zoom it.
+      if (e.ctrlKey || e.metaKey) return;
+      if (!trackpadOrbit && !e.altKey && !e.shiftKey) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      mapView.release();
+      flight.current = null;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? size.height : 1;
+      trackpadDelta.current.yaw -= e.deltaX * unit * 0.0045;
+      trackpadDelta.current.pitch -= e.deltaY * unit * 0.0035;
+    };
+
+    const onGestureStart = (e: Event) => {
+      e.preventDefault();
+      lastRotation = (e as SafariGestureEvent).rotation ?? 0;
+      twistActive = false;
+    };
+
+    const onGestureChange = (e: Event) => {
+      e.preventDefault();
+      const rotation = (e as SafariGestureEvent).rotation ?? 0;
+      if (!twistActive) {
+        if (Math.abs(rotation) <= 3) return;
+        twistActive = true;
+        lastRotation = rotation;
+        return;
+      }
+      const deltaDeg = rotation - lastRotation;
+      lastRotation = rotation;
+      if (Math.abs(deltaDeg) > 0.01) {
+        mapView.release();
+        flight.current = null;
+        trackpadDelta.current.yaw -= THREE.MathUtils.degToRad(deltaDeg);
+      }
+    };
+
+    const onGestureEnd = (e: Event) => {
+      e.preventDefault();
+      twistActive = false;
+    };
+
+    // Capture phase intercepts Option/Shift+scroll or trackpad-orbit mode before MapControls zooms.
+    el.addEventListener("wheel", onWheel, { capture: true, passive: false });
+    el.addEventListener("gesturestart", onGestureStart, { passive: false });
+    el.addEventListener("gesturechange", onGestureChange, { passive: false });
+    el.addEventListener("gestureend", onGestureEnd, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel, true);
+      el.removeEventListener("gesturestart", onGestureStart);
+      el.removeEventListener("gesturechange", onGestureChange);
+      el.removeEventListener("gestureend", onGestureEnd);
+    };
+  }, [gl, size.height, trackpadOrbit]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -320,6 +388,7 @@ function CameraRig({
   useEffect(() => {
     if (!goal || !controls.current) return;
     mapView.release();
+    trackpadDelta.current = { yaw: 0, pitch: 0 };
     flight.current = {
       from: { pos: camera.position.clone(), target: controls.current.target.clone() },
       to: { pos: goal.pos.clone(), target: goal.target.clone() },
@@ -341,9 +410,24 @@ function CameraRig({
       if (yaw !== 0 || pitch !== 0) {
         mapView.release();
         flight.current = null;
+        trackpadDelta.current = { yaw: 0, pitch: 0 };
         if (yaw !== 0) c.setAzimuthalAngle(c.getAzimuthalAngle() + yaw * dt * 1.35);
         if (pitch !== 0) c.setPolarAngle(THREE.MathUtils.clamp(c.getPolarAngle() + pitch * dt * 1.0, 0.05, 1.54));
       }
+    }
+    const pending = trackpadDelta.current;
+    if (Math.abs(pending.yaw) > 1e-5 || Math.abs(pending.pitch) > 1e-5) {
+      const alpha = Math.min(1, 1 - Math.exp(-18 * dt));
+      const stepYaw = pending.yaw * alpha;
+      const stepPitch = pending.pitch * alpha;
+      pending.yaw = Math.abs(pending.yaw - stepYaw) < 1e-5 ? 0 : pending.yaw - stepYaw;
+      pending.pitch = Math.abs(pending.pitch - stepPitch) < 1e-5 ? 0 : pending.pitch - stepPitch;
+      // Apply the smoothed increment directly so OrbitControls damping doesn't overwrite prior deltas.
+      const prevDamping = c.enableDamping;
+      c.enableDamping = false;
+      if (stepYaw !== 0) c.setAzimuthalAngle(c.getAzimuthalAngle() + stepYaw);
+      if (stepPitch !== 0) c.setPolarAngle(THREE.MathUtils.clamp(c.getPolarAngle() + stepPitch, 0.05, 1.54));
+      c.enableDamping = prevDamping;
     }
     const scripted = mapView.scripted();
     const f = scripted ? null : flight.current;
@@ -392,7 +476,10 @@ function CameraRig({
       minDistance={15}
       maxDistance={30000}
       screenSpacePanning={false}
-      onStart={() => mapView.release()}
+      onStart={() => {
+        mapView.release();
+        trackpadDelta.current = { yaw: 0, pitch: 0 };
+      }}
     />
   );
 }
@@ -694,7 +781,15 @@ export function Twin({ project, name }: { project: string; name: string }) {
               follow ? (
                 <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} />
               ) : (
-                <CameraRig goal={goal} target={target} start={start.target} meta={data.meta} dragMode={dragMode} command={cameraCommand} />
+                <CameraRig
+                  goal={goal}
+                  target={target}
+                  start={start.target}
+                  meta={data.meta}
+                  dragMode={dragMode}
+                  trackpadOrbit={view.trackpadOrbit}
+                  command={cameraCommand}
+                />
               )
             ) : null}
             <WorldContext.Provider value={world}>
@@ -913,10 +1008,10 @@ export function Twin({ project, name }: { project: string; name: string }) {
               aria-label="Drag mode"
               className="border-border/70 bg-background/80 rounded-lg border shadow-lg backdrop-blur-md"
             >
-              <ToggleGroupItem value="pan" title="Left-drag moves across the map (Right-drag or Shift+drag rotates). Press R to switch.">
+              <ToggleGroupItem value="pan" title="Left-drag moves across the map (Right-drag, Shift+drag, or Option+2-finger swipe rotates). Press R to switch.">
                 <Move /> <span className="hidden sm:inline">Move</span>
               </ToggleGroupItem>
-              <ToggleGroupItem value="rotate" title="Left-drag rotates in 3D space (Right-drag or Shift+drag moves). Press R to switch.">
+              <ToggleGroupItem value="rotate" title="Left-drag or Option+2-finger swipe rotates in 3D space (Right-drag or Shift+drag moves). Press R to switch.">
                 <Rotate3d /> <span className="hidden sm:inline">Rotate</span>
               </ToggleGroupItem>
             </ToggleGroup>
