@@ -59,4 +59,4 @@ Elias decided the architecture on 2026-12-05. A PR that does not fit it is rewri
 
 ## superpowers
 
-- Worktree directory: `.claude/worktrees/`. In `finishing-a-development-branch`, choose "Push and create a Pull Request", never the local merge into `main`. Plans stay in `docs/superpowers/plans/`; link the plan in the PR description.
+- Worktree directory: `.claude/worktrees/`. In `finishing-a-development-branch`, choose "Push and create a Pull Request", never the local merge into `main`. The draft PR exists already, so push and run `gh pr ready <number>` instead of creating a second PR. Plans stay in `docs/superpowers/plans/`; link the plan in the PR description.
