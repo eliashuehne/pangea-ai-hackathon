@@ -23,20 +23,20 @@ Options: `--plan <districts.geojson>` reads another plan in the format of `plan/
 | `systems/demand_points.geojson` | Plan residents pooled into points, one per bin of about 400 m and road part |
 | `systems/crossings.geojson` | Candidate crossings between populated road parts, with length in the zone, flood depth and residents linked |
 | `systems/transit_coverage.json` | Residents within 400 m (and 800 m) of today's railways and of any `--lines` file; network parts and why residents fall outside the two halves |
-| `data/numbers/transit.json` | Registry of the headline numbers, each with call IDs, script and formula |
+| `data/numbers.d/transit.json` | Registry fragment (area `transit`) with the headline numbers; each entry points to `summary` in `systems/transit_coverage.json`, so `scripts/register.py` can check the value |
 | `requests/transit.md` | Toolkit calls needed to verify the crossings |
 
-All GeoJSON is a FeatureCollection in WGS84 (lon, lat). Every feature has a stable `id`, `call_ids` and `verified: false` until a `read_sites` receipt exists. The collection carries `plan` (file, version, sha256), `generated_by`, `data_version` and `boundary_ref`.
+All GeoJSON is a FeatureCollection in WGS84 (lon, lat) and follows the feature contract in `systems/README.md`. Every feature has a stable `id`, `system: "transit"`, a `kind` (`demand_point` or `crossing`), `call_ids`, `receipt: null` and `verified: false` until a `read_sites` receipt exists. The collection carries `plan` (file, version, sha256), `generated_by`, `data_version` and `boundary_ref`.
 
 ### `demand_points.geojson` (Point)
 
 | Property | Unit | Meaning |
 |---|---|---|
-| `id` | – | `DP-<row>-<col>-<component>`: bin row and column on the 100 m grid of `6b9539797ece4388` (bins of 4 × 5 cells), plus the road part. Stable while the grid and the road network stay the same |
+| `id` | text | `DP-<row>-<col>-<component>`: bin row and column on the 100 m grid of `6b9539797ece4388` (bins of 4 x 5 cells), plus the road part. Stable while the grid and the road network stay the same |
 | `residents` | people | Plan residents in this bin and road part; all points add up to the plan total (860,025 for plan v0) |
-| `component` | – | Road part the residents reach without using a zone segment: `north`, `south`, `part_NN` (smaller parts, numbered by today's residents), `part_z…` (parts with no residents today), `no_road` (no kept road in the cell or a neighbouring cell) |
+| `component` | text | Road part the residents reach without using a zone segment: `north`, `south`, `part_NN` (smaller parts, numbered by today's residents), `part_z…` (parts with no residents today), `no_road` (no kept road in the cell or a neighbouring cell) |
 | `housing_area_m2` | m² | Housing area of the plan's districts inside the bin and part |
-| `district_ids` | – | Plan districts that contribute |
+| `district_ids` | list | Plan districts that contribute |
 
 ### `crossings.geojson` (LineString)
 
@@ -44,11 +44,11 @@ Each line runs from the last node of one populated road part (`side_a`) through 
 
 | Property | Unit | Meaning |
 |---|---|---|
-| `id` | – | `X-<mode>-<hash>`: hash of the geometry, independent of the plan |
-| `mode` | – | `road` (all roads except footways, paths, steps, cycleways, pedestrian ways, bridleways, tracks) or `rail` |
-| `rank` | – | Order by `benefit_residents_per_m`, over all crossings |
-| `crosses_river_zone` | – | At least one 25 m sample in the river zone of the 50 m grid |
-| `side_a`, `side_b` | – | Road parts joined |
+| `id` | text | `X-<mode>-<hash>`: hash of the geometry, independent of the plan |
+| `mode` | text | `road` (all roads except footways, paths, steps, cycleways, pedestrian ways, bridleways, tracks) or `rail` |
+| `rank` | count | Order by `benefit_residents_per_m`, over all crossings |
+| `crosses_river_zone` | true or false | At least one 25 m sample in the river zone of the 50 m grid |
+| `side_a`, `side_b` | text | Road parts joined |
 | `residents_side_a`, `residents_side_b` | people | Plan residents of each part |
 | `residents_joined` | people | Smaller of the two |
 | `residents_catchment_a`, `residents_catchment_b` | people | Plan residents of each part whose nearest crossing end on their side, among crossings of the same mode and pair of parts, is this one (50 m samples, straight-line distance) |
@@ -60,8 +60,8 @@ Each line runs from the last node of one populated road part (`side_a`) through 
 | `length_in_cut_cells_m` | m | Length in 100 m cells whose largest zone share is at least 0.5 (the rule that cuts the road network) |
 | `max_depth_rp500_m` | m | Deepest 1-in-500-year river flood depth over the 50 m cells in the river zone along the line |
 | `max_depth_rp500_100m_m`, `max_depth_rp100_m`, `max_depth_rp10_m` | m | Same at 100 m for 1-in-500, 1-in-100 and 1-in-10 years, on the same samples, for a like-for-like comparison |
-| `depth_suspect` | – | RP500 depth above 10 m, which the layer marks as suspect |
-| `names`, `bridge_names`, `classes` | – | Street or line names and classes on the in-zone stretch |
+| `depth_suspect` | true or false | RP500 depth above 10 m, which the layer marks as suspect |
+| `names`, `bridge_names`, `classes` | list | Street or line names and classes on the in-zone stretch |
 | `tunnel_in_zone_m`, `bridge_in_zone_m` | m | Rail only: in-zone length flagged as tunnel or bridge in the railway data |
 | `zone_mid_lonlat` | lon, lat | Midpoint of the in-zone stretch |
 
@@ -73,7 +73,7 @@ A GeoJSON FeatureCollection of LineString or MultiLineString features in WGS84. 
 
 ## Method
 
-1. **Demand points.** Each district of the plan is sampled on a 50 m lattice (the centres of the 50 m sub-cells of the 100 m grid). The plan declares residents per district only, so a district's residents are spread evenly over its samples. Samples are pooled into bins of 4 × 5 cells of the 100 m grid (about 400 m north–south by 390 m east–west) and split by road part. Each point sits at the centroid of its residents; residents are rounded with the largest-remainder method so they add up to the plan total.
+1. **Demand points.** Each district of the plan is sampled on a 50 m lattice (the centres of the 50 m sub-cells of the 100 m grid). The plan declares residents per district only, so a district's residents are spread evenly over its samples. Samples are pooled into bins of 4 x 5 cells of the 100 m grid (about 400 m north-south by 390 m east-west) and split by road part. Each point sits at the centroid of its residents; residents are rounded with the largest-remainder method so they add up to the plan total.
 2. **Road parts.** The street network without the segments that run through a counted zone, built exactly as `scripts/network_check.py` builds its variant `without_paths_bridge_at_0.5`. Footways, paths, steps, cycleways, pedestrian ways, bridleways and tracks are left out. A segment is cut when a 25 m sample falls in a 100 m cell whose largest counted zone share is at least 0.5, unless both ends lie outside and at most 250 m run inside. A cell belongs to the part of the first kept segment that touches it or a neighbouring cell. The script stops unless it reproduces that variant's figures in `data/derived/valencia_network_check.json` for today's residents (355,624 north, 312,692 south, 2,016 without road, 696,433 on safe cells).
 3. **Crossings.** From every node where a populated part meets the rest of the network, a shortest-path search (at most 3 km) over the cut road segments, or along the railways, finds the nearest node of each other populated part. A rail node takes the part of the road network around its 100 m cell, or none if the cell's largest zone share is at least 0.5. Ways between the same two parts are duplicates when they share an in-zone edge, their in-zone midpoints are less than 120 m apart, they carry the same bridge name, or they share at least 30 % of their 50 m zone cells; the way with less length in the zones stays.
 4. **Reach.** Share of residents (plan: 50 m samples of the districts; today: four samples per 100 m cell of the population band) within 400 m of a line, measured in a local metric projection. The 400 m radius is the team's proposal in the briefing; 800 m is shown as a sensitivity.
@@ -89,11 +89,11 @@ A GeoJSON FeatureCollection of LineString or MultiLineString features in WGS84. 
 | Railways (Overture) | `b7d392255c5ea965` | Rail crossings and today's lines |
 | Plan districts | sources listed in the file (`6b9539797ece4388`, `28b471bd4bc88dc6`, `9924905561477caa`, `e39384d8b7900f24`) | Residents after the moves |
 
-River flood depth is water depth in metres, the mean over each cell, from the JRC global river flood hazard maps v2.1 (GloFAS, 1979–2016 baseline). `flood_river` is the 1-in-500-year flood, which defines the counted river zone (`data/layers.json`: depth above 0 and not permanent water). `flood_river_rp100` and `flood_river_rp10` are value layers for 1-in-100 and 1-in-10 years.
+River flood depth is water depth in metres, the mean over each cell, from the JRC global river flood hazard maps v2.1 (GloFAS, 1979 to 2016 baseline). `flood_river` is the 1-in-500-year flood, which defines the counted river zone (`data/layers.json`: depth above 0 and not permanent water). `flood_river_rp100` and `flood_river_rp10` are value layers for 1-in-100 and 1-in-10 years.
 
 ## Limits
 
-- **The flood model shows the old riverbed as a river.** Valencia moved the Turia south of the city after the 1957 flood; the old bed is now a park. The model gives the old bed depths of several metres even at 1-in-10 years (see the crossing table), which matches a model that does not know the diversion rather than observed floods. The crossings are where the counted zone cuts the network, not a forecast of where water will flow.
+- **The flood model shows the old riverbed as a river.** After the flood of 1957 Valencia moved the Turia to a new channel south of the city (team briefing); the old bed is now a park. The model gives the old bed depths of several metres even at 1-in-10 years (see the crossing table), which matches a model that does not know the diversion rather than observed floods. The crossings are where the counted zone cuts the network, not a forecast of where water will flow.
 - In some cells the 1-in-100 and 1-in-10-year depths exceed the 1-in-500-year depth at 100 m (for example `X-road-f2e0d767`, Pont de les Arts). The cause is not confirmed; `requests/transit.md` asks for a `read_sites` check, which also returns the toolkit's suspect flags.
 - Distance is measured to the line, not to stations: the toolkit has no station layer. For metro and tram this overstates access; long-distance and freight tracks are counted under `rail` although trains do not stop there. Railway class `unknown` (for example "Túnel passant") is left out of the reach figures because its status is not in the data; it still appears as a crossing.
 - Residents are spread evenly within each plan district, since the plan declares residents per district only.
@@ -135,14 +135,14 @@ With footways, paths, steps, cycleways, pedestrian ways and tracks kept (variant
 
 Smaller parts today: 124 with 16,068 residents; by the zone with the most metres on the cut segments that touch them: none 9,286, boundary_edge 2,115, flood_coast 1,914, flood_river 1,909, wildfire 845.
 
-### North–south crossings over the river zone, ranked by linked residents per metre in a zone
+### North-south crossings over the river zone, ranked by linked residents per metre in a zone
 
 | rank | id | mode | names | in zone m | max depth RP500 50 m | RP500 / RP100 / RP10 100 m | catchment N / S | linked per m |
 |---:|---|---|---|---:|---:|---|---|---:|
-| 1 | `X-rail-1f21467f` | rail (metro; tunnel 442 m) | – | 442 | 6.18 | 5.8 / 5.16 / 3.96 | 159,228 / 172,610 | 360.5 |
+| 1 | `X-rail-1f21467f` | rail (metro; tunnel 442 m) | no name | 442 | 6.18 | 5.8 / 5.16 / 3.96 | 159,228 / 172,610 | 360.5 |
 | 2 | `X-rail-e3389fb1` | rail (unknown; tunnel 438 m) | Túnel passant | 438 | 6.98 | 6.55 / 6.09 / 5.24 | 72,772 / 74,603 | 166.0 |
-| 3 | `X-rail-23fb8e32` | rail (metro; tunnel 302 m) | – | 284 | 3.87 | 3.62 / 3.32 / 7.57 | 88,686 / 31,712 | 111.6 |
-| 4 | `X-rail-542208da` | rail (unknown, tram; tunnel 0 m) | – | 1,007 | 3.01 | 2.45 / 2.25 / 1.88 | 99,100 / 90,094 | 89.5 |
+| 3 | `X-rail-23fb8e32` | rail (metro; tunnel 302 m) | no name | 284 | 3.87 | 3.62 / 3.32 / 7.57 | 88,686 / 31,712 | 111.6 |
+| 4 | `X-rail-542208da` | rail (unknown, tram; tunnel 0 m) | no name | 1,007 | 3.01 | 2.45 / 2.25 / 1.88 | 99,100 / 90,094 | 89.5 |
 | 6 | `X-road-a301db3c` | road | Pont de les Flors Alcaldessa Rita Barberá; Passeig de l'Albereda | 410 | 8.03 | 7.44 / 7.06 / 6.41 | 26,075 / 34,650 | 63.6 |
 | 7 | `X-road-5be2cb42` | road | Avinguda de Pius XII; Pont de les Glòries Valencianes | 431 | 6.19 | 3.74 / 3.24 / 2.4 | 68,752 / 25,086 | 58.3 |
 | 8 | `X-road-5c83308c` | road | Pont d'Aragó; Plaça de Saragossa | 345 | 6.94 | 6.55 / 6.09 / 5.24 | 54,160 / 14,894 | 43.2 |

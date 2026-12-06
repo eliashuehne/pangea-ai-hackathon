@@ -46,7 +46,7 @@ Usage:
   python3 -I scripts/systems/transit.py [--plan plan/districts.geojson]
          [--lines lines.geojson ...] [--radius 400]
 Outputs: systems/demand_points.geojson, systems/crossings.geojson,
-systems/transit_coverage.json, data/numbers/transit.json and the generated
+systems/transit_coverage.json, data/numbers.d/transit.json and the generated
 block of systems/transit.md. Standard library only.
 """
 from __future__ import annotations
@@ -86,7 +86,7 @@ OUT = {
     "demand": "systems/demand_points.geojson",
     "crossings": "systems/crossings.geojson",
     "coverage": "systems/transit_coverage.json",
-    "numbers": "data/numbers/transit.json",
+    "numbers": "data/numbers.d/transit.json",
     "doc": "systems/transit.md",
 }
 
@@ -425,12 +425,19 @@ def main(argv) -> int:
     # ---- 1. plan samples and demand points
     plan = json.load(open(plan_path, encoding="utf-8"))
     plan_meta = plan.get("plan") or {}
+    logged = set()
+    for line in open(ROOT / "data/calllog.jsonl", encoding="utf-8"):
+        if line.strip():
+            logged.add(json.loads(line).get("call_id"))
+    plan_sources = plan_meta.get("sources", {})
     plan_info = {
         "file": str(plan_path.relative_to(ROOT)) if plan_path.is_absolute() and ROOT in plan_path.parents else str(plan_path),
         "version": plan_meta.get("plan") or plan.get("name"),
         "sha256": sha256(plan_path),
         "districts": len(plan["features"]),
-        "sources": plan_meta.get("sources", {}),
+        # only the plan's sources that are toolkit calls in the call log (the boundary is a shapes_ref)
+        "sources": {k: v for k, v in plan_sources.items() if v in logged},
+        "other_refs": {k: v for k, v in plan_sources.items() if v not in logged},
     }
     step = g.px / 2
     sample_m2 = (step * M_LON * math.cos(math.radians(lat0))) * (step * M_LAT)
@@ -489,11 +496,14 @@ def main(argv) -> int:
             "geometry": {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]},
             "properties": {
                 "id": pid,
+                "system": "transit",
+                "kind": "demand_point",
                 "residents": rounded[(by, bx, comp)],
                 "component": comp,
                 "housing_area_m2": round(bb["n"] * sample_m2),
                 "district_ids": sorted(bb["districts"]),
                 "call_ids": sorted(set(plan_info["sources"].values()) | {CALL["roads"]}),
+                "receipt": None,
                 "verified": False,
             }})
     point_comp_res = Counter()
@@ -719,7 +729,7 @@ def main(argv) -> int:
         c["id"] = cid
         ra, rb = round(plan_comp.get(c["side_a"], 0)), round(plan_comp.get(c["side_b"], 0))
         props = {
-            "id": cid, "mode": c["mode"], "rank": rank,
+            "id": cid, "system": "transit", "kind": "crossing", "mode": c["mode"], "rank": rank,
             "crosses_river_zone": c["tot"]["flood_river"] > 0,
             "side_a": c["side_a"], "side_b": c["side_b"],
             "residents_side_a": ra, "residents_side_b": rb,
@@ -743,6 +753,7 @@ def main(argv) -> int:
             "zone_mid_lonlat": [round(c["mid"][0], 6), round(c["mid"][1], 6)],
             "call_ids": sorted({CALL["roads"] if c["mode"] == "road" else CALL["railways"],
                                 CALL["grid_100m"], CALL["grid_50m"], CALL["grid_rp"]}),
+            "receipt": None,
             "verified": False,
         }
         if c["mode"] == "rail":
@@ -883,13 +894,13 @@ def main(argv) -> int:
             "plan_residents_by_component_points": dict(point_comp_res.most_common()),
         },
     }
+    numbers, summary = build_numbers(coverage, crossing_features, points, plan_info, radius)
+    coverage = {"summary": summary, **coverage}
     for k in ("demand", "crossings", "coverage", "numbers"):
         (ROOT / OUT[k]).parent.mkdir(parents=True, exist_ok=True)
-    json.dump(demand_fc, open(ROOT / OUT["demand"], "w", encoding="utf-8"), indent=1)
-    json.dump(crossings_fc, open(ROOT / OUT["crossings"], "w", encoding="utf-8"), indent=1)
-    json.dump(coverage, open(ROOT / OUT["coverage"], "w", encoding="utf-8"), indent=1)
-
-    numbers = build_numbers(coverage, crossing_features, crossings_fc, points, plan_info, radius)
+    json.dump(demand_fc, open(ROOT / OUT["demand"], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(crossings_fc, open(ROOT / OUT["crossings"], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(coverage, open(ROOT / OUT["coverage"], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     json.dump(numbers, open(ROOT / OUT["numbers"], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     write_doc(coverage, crossing_features, crossings_fc, points, plan_info, radius)
 
@@ -908,98 +919,130 @@ def main(argv) -> int:
 
 # ---------------------------------------------------------------- registry and doc
 
-def build_numbers(cov, crossings, cfc, points, plan_info, radius):
+def build_numbers(cov, crossings, points, plan_info, radius):
+    """Registry fragment for data/numbers.d/transit.json (format of scripts/register.py)
+    and the summary block it points into (transit_coverage.json, key summary)."""
     net = cov["network"]
     pc = net["plan_residents_by_component_points"]
     plan_cids = sorted(set(plan_info["sources"].values()))
+    plan_file = plan_info["file"]
     net_cids = [CALL["grid_100m"], CALL["roads"]]
-    nums = []
+    net_inputs = [FILES["grid_100m"], FILES["roads"], REFERENCE]
+    xc = [CALL["roads"], CALL["railways"], CALL["grid_100m"], CALL["grid_50m"], CALL["grid_rp"]]
+    x_inputs = [FILES["roads"], FILES["railways"], FILES["grid_100m"], FILES["grid_50m"], FILES["grid_rp"]]
+    summary, nums = {}, []
 
-    def add(id_, value, unit, what, call_ids, formula, note=""):
-        nums.append({"id": f"transit.{id_}", "value": value, "unit": unit, "what": what,
-                     "call_ids": sorted(set(call_ids)), "script": SCRIPT, "formula": formula,
-                     "note": (note + " " if note else "") + f"plan {plan_info['version']} sha256 {plan_info['sha256'][:16]}"})
+    def add(subject, measure, value, unit, text, call_ids, inputs, formula, note=""):
+        key = f"{subject}_{measure}"
+        summary[key] = value
+        cids = sorted(set(call_ids))
+        nums.append({
+            "id": f"valencia.transit.{subject}.{measure}",
+            "value": value, "unit": unit, "text": text,
+            "source": {"kind": "script", "script": SCRIPT, "command": f"python3 -I {SCRIPT}",
+                       "inputs": sorted(set(inputs)), "call_ids": cids, "step": formula,
+                       "output": OUT["coverage"], "path": f"summary.{key}"},
+            "data_version": "2026-12-02b",
+            "call_ids": cids,
+            "formula": formula,
+            "note": (note + " " if note else "") + f"Plan {plan_info['version']}, sha256 {plan_info['sha256'][:16]}.",
+        })
 
-    add("plan_residents", cov["residents_plan"], "people", "residents in the plan's housing districts",
-        plan_cids, "sum of residents over plan/districts.geojson")
-    add("demand_points", len(points), "points", "demand points handed to the network model",
-        plan_cids, f"400 m bins ({BIN_ROWS} x {BIN_COLS} cells of the 100 m grid) holding plan residents")
+    add("plan", "residents", cov["residents_plan"], "residents",
+        "Residents in the housing districts of the plan that the transit script read.",
+        plan_cids, [plan_file], "sum of residents over the plan districts")
+    add("demand_points", "count", len(points), "count",
+        "Demand points that the transit script hands to the network model, one per bin of about 400 m and road part.",
+        plan_cids + [CALL["roads"]], [plan_file, FILES["roads"]],
+        f"bins of {BIN_ROWS} x {BIN_COLS} cells of the 100 m grid, split by road part, holding plan residents")
     ref = net["reference_reproduced"]
-    add("today_north_residents", ref["north_or_largest"], "people",
-        "today's residents on safe cells in the larger half of the road network without zone segments",
-        net_cids, f"{REFERENCE_VARIANT} rebuilt from scripts/network_check.py",
-        f"matches {REFERENCE}")
-    add("today_south_residents", ref["second"], "people", "same, second half", net_cids,
-        f"{REFERENCE_VARIANT} rebuilt from scripts/network_check.py", f"matches {REFERENCE}")
-    add("today_outside_halves_residents", net["today_outside_two_halves"], "people",
-        "today's residents on safe cells in neither half (small parts or no road nearby)", net_cids,
-        "safe residents - north - south")
-    add("today_outside_halves_share", net["today_outside_two_halves_share"], "share",
-        "share of today's safe residents in neither half", net_cids,
-        "(safe residents - north - south) / safe residents")
-    add("today_outside_halves_with_footways_residents", net["today_outside_two_halves_with_footways"], "people",
-        "same, when footways, paths, steps, cycleways, pedestrian ways and tracks are kept",
-        net_cids, "safe - largest - second of all_ways_bridge_at_0.5", f"from {REFERENCE}")
-    add("plan_without_road_residents", pc.get("no_road", 0), "people",
-        "plan residents with no kept road segment in their cell or a neighbouring cell", plan_cids + [CALL["roads"]],
-        "sum of demand point residents with component no_road")
-    add("today_without_road_residents", net["today_without_road"], "people",
-        "today's safe residents with no kept road segment in their cell or a neighbouring cell", net_cids,
-        "network_check rule: road in the cell or one of the 8 neighbours")
+    add("today_north", "residents", ref["north_or_largest"], "residents",
+        "Residents on safe cells today in the north half of the road network once segments in counted zones are cut.",
+        net_cids, net_inputs, f"{REFERENCE_VARIANT} rebuilt from scripts/network_check.py",
+        f"Equals largest_part_residents of {REFERENCE_VARIANT} in {REFERENCE}.")
+    add("today_south", "residents", ref["second"], "residents",
+        "Residents on safe cells today in the south half of the road network once segments in counted zones are cut.",
+        net_cids, net_inputs, f"{REFERENCE_VARIANT} rebuilt from scripts/network_check.py",
+        f"Equals second_part_residents of {REFERENCE_VARIANT} in {REFERENCE}.")
+    add("today_outside_halves", "residents", net["today_outside_two_halves"], "residents",
+        "Residents on safe cells today who are in neither half of the cut road network.",
+        net_cids, net_inputs, "safe residents - north - south")
+    add("today_outside_halves", "share", net["today_outside_two_halves_share"], "share",
+        "Share of the residents on safe cells today who are in neither half of the cut road network.",
+        net_cids, net_inputs, "(safe residents - north - south) / safe residents")
+    add("today_outside_halves_with_footways", "residents", net["today_outside_two_halves_with_footways"],
+        "residents",
+        "Residents on safe cells today in neither half when footways, paths, steps, cycleways, pedestrian ways and tracks stay in the network.",
+        net_cids, net_inputs, "safe - largest - second of all_ways_bridge_at_0.5", f"Read from {REFERENCE}.")
+    add("today_without_road", "residents", net["today_without_road"], "residents",
+        "Residents on safe cells today with no kept road segment in their 100 m cell or a neighbouring cell.",
+        net_cids, net_inputs, "rule of scripts/network_check.py: kept road in the cell or one of its 8 neighbours")
     for comp in ("north", "south"):
-        add(f"plan_{comp}_residents", pc.get(comp, 0), "people",
-            f"plan residents in the {comp} half (sum over demand points)", plan_cids + [CALL["roads"]],
-            "sum of demand point residents with that component")
-    other = sum(v for k, v in pc.items() if k not in ("north", "south"))
-    add("plan_outside_halves_residents", other, "people",
-        "plan residents in neither half (other parts or no road)", plan_cids + [CALL["roads"]],
-        "plan total - north - south")
+        add(f"plan_{comp}", "residents", pc.get(comp, 0), "residents",
+            f"Residents of the plan in the {comp} half of the cut road network, summed over the demand points.",
+            plan_cids + net_cids, [plan_file] + net_inputs, "sum of demand point residents with that component")
+    add("plan_outside_halves", "residents", sum(v for k, v in pc.items() if k not in ("north", "south")),
+        "residents", "Residents of the plan in neither half of the cut road network.",
+        plan_cids + net_cids, [plan_file] + net_inputs, "plan total - plan north - plan south")
+    add("plan_without_road", "residents", pc.get("no_road", 0), "residents",
+        "Residents of the plan with no kept road segment in their 100 m cell or a neighbouring cell.",
+        plan_cids + net_cids, [plan_file] + net_inputs, "sum of demand point residents with component no_road")
     road = [f["properties"] for f in crossings if f["properties"]["mode"] == "road"]
     rail = [f["properties"] for f in crossings if f["properties"]["mode"] == "rail"]
-    river_road = [p for p in road if p["crosses_river_zone"] and {p["side_a"], p["side_b"]} == {"north", "south"}]
-    xc = [CALL["roads"], CALL["railways"], CALL["grid_100m"], CALL["grid_50m"], CALL["grid_rp"]]
-    add("crossings_road", len(road), "crossings", "road crossing candidates between populated parts",
-        xc, "deduplicated shortest ways over cut road segments")
-    add("crossings_rail", len(rail), "crossings", "railway crossing candidates between populated parts",
-        xc, "deduplicated shortest ways along railways")
-    add("crossings_road_north_south_river", len(river_road), "crossings",
-        "road candidates joining north and south over the river zone", xc,
-        "road candidates with side_a/side_b north and south and length in flood_river > 0")
-    if river_road:
-        best = river_road[0]
-        add("best_crossing_length_in_zone", best["length_in_zone_m"], "m",
-            f"metres in a counted zone on the best north-south road crossing {best['id']}", xc,
-            "sum of 25 m samples in a zone cell", ", ".join(best["names"]))
-        add("best_crossing_max_depth_rp500", best["max_depth_rp500_m"], "m",
-            f"deepest 1-in-500-year river flood cell (50 m) on {best['id']}", [CALL["grid_50m"]],
-            "max flood_river over the 50 m cells the crossing passes")
-        add("best_crossing_linked", best["residents_linked"], "people",
-            f"smaller of the two plan-resident catchments of {best['id']} (per side, residents nearer to "
-            f"its end than to any other north-south road crossing's end)",
-            plan_cids + xc, "min(catchment north, catchment south); nearest crossing end on the point's side, straight line")
-        depths = sorted(p["max_depth_rp500_m"] for p in river_road)
-        add("north_south_road_crossings_min_depth_rp500", depths[0], "m",
-            "shallowest maximum RP500 depth among north-south road crossings", [CALL["grid_50m"]],
-            "min over crossings of max flood_river on the crossing")
-    if river_road:
-        add("plan_halves_joined_by_one_crossing", pc.get("north", 0) + pc.get("south", 0), "people",
-            "plan residents in one connected road network once any one north-south crossing is hardened",
-            plan_cids + xc, "plan north + plan south (sum over demand points)")
-        add("plan_halves_joined_share", round((pc.get("north", 0) + pc.get("south", 0)) / cov["residents_plan"], 4),
-            "share", "same, as share of all plan residents", plan_cids + xc, "(north + south) / plan total")
-    for gname in ("metro_and_tram", "metro_tram_rail"):
+    ns_road = [q for q in road if q["crosses_river_zone"] and {q["side_a"], q["side_b"]} == {"north", "south"}]
+    ns_rail = [q for q in rail if q["crosses_river_zone"] and {q["side_a"], q["side_b"]} == {"north", "south"}]
+    add("crossings_road", "count", len(road), "count",
+        "Road crossing candidates between two populated parts of the cut road network.",
+        xc + plan_cids, x_inputs + [plan_file], "deduplicated shortest ways over cut road segments")
+    add("crossings_rail", "count", len(rail), "count",
+        "Railway crossing candidates between two populated parts of the cut road network.",
+        xc + plan_cids, x_inputs + [plan_file], "deduplicated shortest ways along railways")
+    add("crossings_north_south_road", "count", len(ns_road), "count",
+        "Road crossing candidates that join the north and south halves over the river zone.",
+        xc + plan_cids, x_inputs + [plan_file], "road candidates between north and south with length in flood_river above 0")
+    add("crossings_north_south_rail", "count", len(ns_rail), "count",
+        "Railway crossing candidates that join the north and south halves over the river zone.",
+        xc + plan_cids, x_inputs + [plan_file], "rail candidates between north and south with length in flood_river above 0")
+    if ns_road:
+        best = ns_road[0]
+        name = (best["bridge_names"] or best["names"] or [best["id"]])[0]
+        add("best_crossing", "length_in_zone_m", best["length_in_zone_m"], "m",
+            f"Length in a counted zone of the top-ranked north-south road crossing, {name} ({best['id']}).",
+            xc, x_inputs, "sum of 25 m samples in a zone cell (river and coast 50 m, other zones 100 m)")
+        add("best_crossing", "max_depth_rp500_m", best["max_depth_rp500_m"], "m",
+            f"Deepest 1-in-500-year river flood depth on the 50 m cells that {name} ({best['id']}) crosses.",
+            [CALL["grid_50m"]], [FILES["grid_50m"]], "max of flood_river over the 50 m river-zone cells on the crossing")
+        add("best_crossing", "residents_linked", best["residents_linked"], "residents",
+            f"Smaller of the two plan-resident catchments of {name} ({best['id']}), counting per side the residents "
+            "whose nearest north-south road crossing end it is.",
+            plan_cids + xc, [plan_file] + x_inputs, "min(catchment north, catchment south), straight-line distance")
+        add("north_south_road_crossings", "min_max_depth_rp500_m", min(q["max_depth_rp500_m"] for q in ns_road), "m",
+            "Smallest maximum 1-in-500-year river flood depth among the north-south road crossing candidates.",
+            [CALL["grid_50m"]] + xc, x_inputs, "min over north-south road crossings of max flood_river (50 m)")
+        add("plan_halves_joined", "residents", pc.get("north", 0) + pc.get("south", 0), "residents",
+            "Residents of the plan in one connected road network once any one north-south crossing is hardened.",
+            plan_cids + xc, [plan_file] + x_inputs, "plan north + plan south")
+        add("plan_halves_joined", "share",
+            round((pc.get("north", 0) + pc.get("south", 0)) / cov["residents_plan"], 4), "share",
+            "Share of the plan residents in one connected road network once any one north-south crossing is hardened.",
+            plan_cids + xc, [plan_file] + x_inputs, "(plan north + plan south) / plan total")
+    for gname, label in (("metro_and_tram", "a metro or tram line"),
+                         ("metro_tram_rail", "a metro, tram or standard-gauge railway line")):
         for who in ("plan", "today"):
             r = cov["baseline_railways"]["groups"][gname][f"{int(radius)}m"][who]
-            add(f"reach_{gname}_{int(radius)}m_{who}", r["share"], "share",
-                f"share of {who} residents within {int(radius)} m of a {gname.replace('_', ' ')} line",
+            whose = "Residents of the plan" if who == "plan" else "Residents today"
+            add(f"{gname}_{int(radius)}m", f"{who}_share", r["share"], "share",
+                f"Share of {whose.lower()} who live within {int(radius)} m of {label} in today's railway data.",
                 (plan_cids if who == "plan" else [CALL["grid_100m"]]) + [CALL["railways"]],
+                ([plan_file] if who == "plan" else [FILES["grid_100m"]]) + [FILES["railways"]],
                 "residents of 50 m samples within the radius of a line / all residents",
-                "distance to the line, not to stations: upper bound")
+                "Distance to the line, not to stations, so an upper bound for access.")
     for lf, r in cov["proposals"].items():
-        add(f"reach_proposal_{Path(lf).stem}_{int(radius)}m_plan", r["plan"]["share"], "share",
-            f"share of plan residents within {int(radius)} m of a line in {lf}", plan_cids,
-            "residents of 50 m samples within the radius of a line / all residents")
-    return nums
+        stem = "".join(ch if ch.isalnum() else "_" for ch in Path(lf).stem.lower())
+        add(f"lines_{stem}_{int(radius)}m", "plan_share", r["plan"]["share"], "share",
+            f"Share of the plan residents who live within {int(radius)} m of a line in {lf}.",
+            plan_cids, [plan_file, lf], "residents of 50 m samples within the radius of a line / all residents")
+    return {"area": "transit", "numbers": nums}, summary
 
 
 def write_doc(cov, crossings, cfc, points, plan_info, radius):
@@ -1037,7 +1080,7 @@ def write_doc(cov, crossings, cfc, points, plan_info, radius):
     L += ["", f"Smaller parts today: {sp['count']} with {sp['residents']:,} residents; by the zone with the most "
               "metres on the cut segments that touch them: "
               + ", ".join(f"{k} {v:,}" for k, v in sp["residents_by_main_cut"].items()) + ".", "",
-          "### North–south crossings over the river zone, ranked by linked residents per metre in a zone", "",
+          "### North-south crossings over the river zone, ranked by linked residents per metre in a zone", "",
           "| rank | id | mode | names | in zone m | max depth RP500 50 m | RP500 / RP100 / RP10 100 m | catchment N / S | linked per m |",
           "|---:|---|---|---|---:|---:|---|---|---:|"]
     ns = [f["properties"] for f in crossings
@@ -1049,7 +1092,7 @@ def write_doc(cov, crossings, cfc, points, plan_info, radius):
         if p["mode"] == "rail":
             extra = f" ({', '.join(p['classes'])}; tunnel {p['tunnel_in_zone_m']} m)"
         L.append(f"| {p['rank']} | `{p['id']}` | {p['mode']}{extra} | "
-                 f"{'; '.join(p['names'][:2]) or '–'} | {p['length_in_zone_m']:,} | {p['max_depth_rp500_m']} | "
+                 f"{'; '.join(p['names'][:2]) or 'no name'} | {p['length_in_zone_m']:,} | {p['max_depth_rp500_m']} | "
                  f"{p['max_depth_rp500_100m_m']} / {p['max_depth_rp100_m']} / {p['max_depth_rp10_m']} | "
                  f"{ca:,} / {cb:,} | {p['benefit_residents_per_m']} |")
     others = [f["properties"] for f in crossings if f["properties"] not in ns]
@@ -1070,7 +1113,7 @@ def write_doc(cov, crossings, cfc, points, plan_info, radius):
         L.append(f"| {gname.replace('_', ' ')} (today's railways) | {a['plan']['line_km']} | "
                  f"{a['plan']['share']:.1%} | {a['today']['share']:.1%} | {b['plan']['share']:.1%} | {b['today']['share']:.1%} |")
     for lf, r in cov["proposals"].items():
-        L.append(f"| `{lf}` | {r['plan']['line_km']} | {r['plan']['share']:.1%} | {r['today']['share']:.1%} | – | – |")
+        L.append(f"| `{lf}` | {r['plan']['line_km']} | {r['plan']['share']:.1%} | {r['today']['share']:.1%} | not run | not run |")
     L += ["", DOC_END]
     pre, rest = text.split(DOC_BEGIN, 1)
     post = rest.split(DOC_END, 1)[1]

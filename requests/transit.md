@@ -2,7 +2,7 @@
 
 From the transit work (`scripts/systems/transit.py`, `systems/transit.md`). All calls go through Johannes' account; please put the receipt files in `data/raw/` and the calls in `data/calllog.jsonl` as usual.
 
-## 1. Verify the north–south crossings (needed)
+## 1. Verify the north-south crossings (needed)
 
 - **Tool:** `read_sites`
 - **Sites:** the 18 features of `systems/crossings.geojson` whose `side_a` and `side_b` are `north` and `south` (14 road, 4 rail). Use each feature's `id` as the site id and its LineString as the geometry. If `read_sites` does not accept lines, send each feature's `zone_mid_lonlat` as a Point instead, with the same id.

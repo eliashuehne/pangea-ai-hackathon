@@ -10,7 +10,9 @@
    "grid_people_hazards": "6b9539797ece4388",
    "grid_land_cover": "28b471bd4bc88dc6",
    "check_city": "9924905561477caa",
-   "boundary_find_place": "6d3ee25abd3381f0",
+   "boundary_find_place": "6d3ee25abd3381f0"
+  },
+  "other_refs": {
    "boundary_ref": "e39384d8b7900f24"
   }
  },
@@ -1173,6 +1175,8 @@
    "id": "X-rail-1f21467f",
    "properties": {
     "id": "X-rail-1f21467f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 1,
     "crosses_river_zone": true,
@@ -1213,6 +1217,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 442,
     "bridge_in_zone_m": 442
@@ -1252,6 +1257,8 @@
    "id": "X-rail-e3389fb1",
    "properties": {
     "id": "X-rail-e3389fb1",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 2,
     "crosses_river_zone": true,
@@ -1278,7 +1285,7 @@
     "max_depth_rp10_m": 5.24,
     "depth_suspect": false,
     "names": [
-     "T\u00fanel passant"
+     "Túnel passant"
     ],
     "bridge_names": [],
     "classes": [
@@ -1294,6 +1301,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 438,
     "bridge_in_zone_m": 0
@@ -1329,6 +1337,8 @@
    "id": "X-rail-23fb8e32",
    "properties": {
     "id": "X-rail-23fb8e32",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 3,
     "crosses_river_zone": true,
@@ -1369,6 +1379,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 302,
     "bridge_in_zone_m": 0
@@ -1424,6 +1435,8 @@
    "id": "X-rail-542208da",
    "properties": {
     "id": "X-rail-542208da",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 4,
     "crosses_river_zone": true,
@@ -1465,6 +1478,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 230
@@ -1544,6 +1558,8 @@
    "id": "X-road-359a0a8f",
    "properties": {
     "id": "X-road-359a0a8f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 5,
     "crosses_river_zone": false,
@@ -1584,6 +1600,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -1621,6 +1638,8 @@
    "id": "X-road-a301db3c",
    "properties": {
     "id": "X-road-a301db3c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 6,
     "crosses_river_zone": true,
@@ -1647,13 +1666,13 @@
     "max_depth_rp10_m": 6.41,
     "depth_suspect": false,
     "names": [
-     "Pont de les Flors Alcaldessa Rita Barber\u00e1",
+     "Pont de les Flors Alcaldessa Rita Barberá",
      "Passeig de l'Albereda",
      "Carrer del General Gil Dolz"
     ],
     "bridge_names": [
      "Pont de les Flors",
-     "Pont de les Flors Alcaldessa Rita Barber\u00e1"
+     "Pont de les Flors Alcaldessa Rita Barberá"
     ],
     "classes": [
      "primary",
@@ -1671,6 +1690,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -1836,6 +1856,8 @@
    "id": "X-road-5be2cb42",
    "properties": {
     "id": "X-road-5be2cb42",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 7,
     "crosses_river_zone": true,
@@ -1863,11 +1885,11 @@
     "depth_suspect": false,
     "names": [
      "Avinguda de Pius XII",
-     "Pont de les Gl\u00f2ries Valencianes",
-     "Gran Via de Ferran el Cat\u00f2lic"
+     "Pont de les Glòries Valencianes",
+     "Gran Via de Ferran el Catòlic"
     ],
     "bridge_names": [
-     "Pont de les Gl\u00f2ries Valencianes"
+     "Pont de les Glòries Valencianes"
     ],
     "classes": [
      "primary"
@@ -1882,6 +1904,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -1959,6 +1982,8 @@
    "id": "X-road-5c83308c",
    "properties": {
     "id": "X-road-5c83308c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 8,
     "crosses_river_zone": true,
@@ -1985,12 +2010,12 @@
     "max_depth_rp10_m": 5.24,
     "depth_suspect": false,
     "names": [
-     "Pont d'Arag\u00f3",
-     "Pla\u00e7a de Saragossa",
+     "Pont d'Aragó",
+     "Plaça de Saragossa",
      "Avinguda del Port"
     ],
     "bridge_names": [
-     "Pont d'Arag\u00f3"
+     "Pont d'Aragó"
     ],
     "classes": [
      "primary"
@@ -2005,6 +2030,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -2118,6 +2144,8 @@
    "id": "X-road-2ced2dae",
    "properties": {
     "id": "X-road-2ced2dae",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 9,
     "crosses_river_zone": true,
@@ -2145,7 +2173,7 @@
     "depth_suspect": false,
     "names": [
      "Pont de Montolivet",
-     "Pla\u00e7a d'Europa"
+     "Plaça d'Europa"
     ],
     "bridge_names": [
      "Pont de Montolivet"
@@ -2163,6 +2191,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -2240,6 +2269,8 @@
    "id": "X-rail-13b71188",
    "properties": {
     "id": "X-rail-13b71188",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 10,
     "crosses_river_zone": true,
@@ -2280,6 +2311,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 35,
     "bridge_in_zone_m": 35
@@ -2303,6 +2335,8 @@
    "id": "X-road-f2e0d767",
    "properties": {
     "id": "X-road-f2e0d767",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 11,
     "crosses_river_zone": true,
@@ -2350,6 +2384,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -2455,6 +2490,8 @@
    "id": "X-road-c51bdc35",
    "properties": {
     "id": "X-road-c51bdc35",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 12,
     "crosses_river_zone": true,
@@ -2482,8 +2519,8 @@
     "depth_suspect": false,
     "names": [
      "Pont de l'Assut de l'Or",
-     "Avinguda del Professor L\u00f3pez Pi\u00f1ero (Historiador de la Medicina)",
-     "Pla\u00e7a de les Falleres Majors de Val\u00e8ncia"
+     "Avinguda del Professor López Piñero (Historiador de la Medicina)",
+     "Plaça de les Falleres Majors de València"
     ],
     "bridge_names": [
      "Pont de l'Assut de l'Or"
@@ -2501,6 +2538,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -2666,6 +2704,8 @@
    "id": "X-road-a036a85d",
    "properties": {
     "id": "X-road-a036a85d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 13,
     "crosses_river_zone": false,
@@ -2706,6 +2746,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -2731,6 +2772,8 @@
    "id": "X-road-878c0e28",
    "properties": {
     "id": "X-road-878c0e28",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 14,
     "crosses_river_zone": false,
@@ -2771,6 +2814,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -2792,6 +2836,8 @@
    "id": "X-road-95d5009c",
    "properties": {
     "id": "X-road-95d5009c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 15,
     "crosses_river_zone": true,
@@ -2818,12 +2864,12 @@
     "max_depth_rp10_m": 4.53,
     "depth_suspect": false,
     "names": [
-     "Pont de l'\u00c0ngel Custodi",
+     "Pont de l'Àngel Custodi",
      "Carrer de l'Alcalde Reig",
      "Avinguda de Peris i Valero"
     ],
     "bridge_names": [
-     "Pont de l'\u00c0ngel Custodi"
+     "Pont de l'Àngel Custodi"
     ],
     "classes": [
      "primary"
@@ -2838,6 +2884,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -2947,6 +2994,8 @@
    "id": "X-road-395a4a17",
    "properties": {
     "id": "X-road-395a4a17",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 16,
     "crosses_river_zone": false,
@@ -2987,6 +3036,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -3036,6 +3086,8 @@
    "id": "X-road-fb05b534",
    "properties": {
     "id": "X-road-fb05b534",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 17,
     "crosses_river_zone": true,
@@ -3084,6 +3136,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -3229,6 +3282,8 @@
    "id": "X-road-9774c263",
    "properties": {
     "id": "X-road-9774c263",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 18,
     "crosses_river_zone": true,
@@ -3275,6 +3330,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -3364,6 +3420,8 @@
    "id": "X-road-427a0964",
    "properties": {
     "id": "X-road-427a0964",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 19,
     "crosses_river_zone": true,
@@ -3408,6 +3466,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -3445,6 +3504,8 @@
    "id": "X-road-68a456ec",
    "properties": {
     "id": "X-road-68a456ec",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 20,
     "crosses_river_zone": true,
@@ -3471,8 +3532,8 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Avinguda de Su\u00e8cia",
-     "Carrer del Doctor Joan Regl\u00e0"
+     "Avinguda de Suècia",
+     "Carrer del Doctor Joan Reglà"
     ],
     "bridge_names": [],
     "classes": [
@@ -3489,6 +3550,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -3554,6 +3616,8 @@
    "id": "X-road-73536a54",
    "properties": {
     "id": "X-road-73536a54",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 21,
     "crosses_river_zone": true,
@@ -3582,7 +3646,7 @@
     "names": [
      "Pont del Real",
      "Carrer del Pla del Real",
-     "Pla\u00e7a de la Legi\u00f3 Espanyola"
+     "Plaça de la Legió Espanyola"
     ],
     "bridge_names": [
      "Pont del Real"
@@ -3601,6 +3665,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -3714,6 +3779,8 @@
    "id": "X-road-040c6181",
    "properties": {
     "id": "X-road-040c6181",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 22,
     "crosses_river_zone": true,
@@ -3758,6 +3825,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -3851,6 +3919,8 @@
    "id": "X-rail-c52bdbe7",
    "properties": {
     "id": "X-rail-c52bdbe7",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 23,
     "crosses_river_zone": true,
@@ -3891,6 +3961,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -3962,6 +4033,8 @@
    "id": "X-road-5aff71c4",
    "properties": {
     "id": "X-road-5aff71c4",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 24,
     "crosses_river_zone": true,
@@ -4005,6 +4078,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -4130,6 +4204,8 @@
    "id": "X-road-c0489c5e",
    "properties": {
     "id": "X-road-c0489c5e",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 25,
     "crosses_river_zone": false,
@@ -4170,6 +4246,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -4227,6 +4304,8 @@
    "id": "X-road-99e7fa1f",
    "properties": {
     "id": "X-road-99e7fa1f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 26,
     "crosses_river_zone": true,
@@ -4253,7 +4332,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Avinguda d'Ausi\u00e0s March",
+     "Avinguda d'Ausiàs March",
      "Avinguda d'Antonio Ferrandis (Actor)"
     ],
     "bridge_names": [],
@@ -4271,6 +4350,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -4348,6 +4428,8 @@
    "id": "X-road-05b6efdc",
    "properties": {
     "id": "X-road-05b6efdc",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 27,
     "crosses_river_zone": true,
@@ -4374,7 +4456,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrera de la Fonteta de Sant Llu\u00eds"
+     "Carrera de la Fonteta de Sant Lluís"
     ],
     "bridge_names": [],
     "classes": [
@@ -4390,6 +4472,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -4459,6 +4542,8 @@
    "id": "X-road-fcb683d7",
    "properties": {
     "id": "X-road-fcb683d7",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 28,
     "crosses_river_zone": false,
@@ -4499,6 +4584,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -4524,6 +4610,8 @@
    "id": "X-rail-d41936e6",
    "properties": {
     "id": "X-rail-d41936e6",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 29,
     "crosses_river_zone": true,
@@ -4564,6 +4652,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -4603,6 +4692,8 @@
    "id": "X-road-3a3fbc37",
    "properties": {
     "id": "X-road-3a3fbc37",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 30,
     "crosses_river_zone": false,
@@ -4643,6 +4734,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -4668,6 +4760,8 @@
    "id": "X-road-fb3a935c",
    "properties": {
     "id": "X-road-fb3a935c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 31,
     "crosses_river_zone": false,
@@ -4708,6 +4802,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -4749,6 +4844,8 @@
    "id": "X-rail-0805852b",
    "properties": {
     "id": "X-rail-0805852b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 32,
     "crosses_river_zone": true,
@@ -4789,6 +4886,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -4812,6 +4910,8 @@
    "id": "X-rail-1be04ace",
    "properties": {
     "id": "X-rail-1be04ace",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 33,
     "crosses_river_zone": true,
@@ -4852,6 +4952,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -4875,6 +4976,8 @@
    "id": "X-road-3b904f6a",
    "properties": {
     "id": "X-road-3b904f6a",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 34,
     "crosses_river_zone": true,
@@ -4901,7 +5004,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Avinguda d'Ausi\u00e0s March",
+     "Avinguda d'Ausiàs March",
      "Avinguda d'Antonio Ferrandis (Actor)"
     ],
     "bridge_names": [],
@@ -4919,6 +5022,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -4976,6 +5080,8 @@
    "id": "X-road-0f47cab1",
    "properties": {
     "id": "X-road-0f47cab1",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 35,
     "crosses_river_zone": true,
@@ -5004,7 +5110,7 @@
     "names": [
      "Avinguda d'Antonio Ferrandis (Actor)",
      "Pont de l'Assut de l'Or",
-     "Pla\u00e7a de les Falleres Majors de Val\u00e8ncia"
+     "Plaça de les Falleres Majors de València"
     ],
     "bridge_names": [
      "Pont de l'Assut de l'Or"
@@ -5022,6 +5128,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -5263,6 +5370,8 @@
    "id": "X-road-533ed1cb",
    "properties": {
     "id": "X-road-533ed1cb",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 36,
     "crosses_river_zone": true,
@@ -5289,11 +5398,11 @@
     "max_depth_rp10_m": 5.08,
     "depth_suspect": false,
     "names": [
-     "Pont del Regne de Val\u00e8ncia",
+     "Pont del Regne de València",
      "Passeig de l'Albereda"
     ],
     "bridge_names": [
-     "Pont del Regne de Val\u00e8ncia"
+     "Pont del Regne de València"
     ],
     "classes": [
      "secondary"
@@ -5308,6 +5417,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -5361,6 +5471,8 @@
    "id": "X-road-d2888ab0",
    "properties": {
     "id": "X-road-d2888ab0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 37,
     "crosses_river_zone": true,
@@ -5401,6 +5513,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -5466,6 +5579,8 @@
    "id": "X-road-1c0046bf",
    "properties": {
     "id": "X-road-1c0046bf",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 38,
     "crosses_river_zone": true,
@@ -5506,6 +5621,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -5547,6 +5663,8 @@
    "id": "X-road-f4977071",
    "properties": {
     "id": "X-road-f4977071",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 39,
     "crosses_river_zone": true,
@@ -5575,7 +5693,7 @@
     "names": [
      "Pont del Nou d'Octubre",
      "Avinguda de Manuel de Falla",
-     "Carrer d'Hern\u00e1ndez L\u00e1zaro"
+     "Carrer d'Hernández Lázaro"
     ],
     "bridge_names": [
      "Pont del Nou d'Octubre"
@@ -5595,6 +5713,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -5696,6 +5815,8 @@
    "id": "X-road-05fe9fa0",
    "properties": {
     "id": "X-road-05fe9fa0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 40,
     "crosses_river_zone": true,
@@ -5740,6 +5861,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -5785,6 +5907,8 @@
    "id": "X-road-0e392b36",
    "properties": {
     "id": "X-road-0e392b36",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 41,
     "crosses_river_zone": true,
@@ -5830,6 +5954,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -5899,6 +6024,8 @@
    "id": "X-road-ac0e2aeb",
    "properties": {
     "id": "X-road-ac0e2aeb",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 42,
     "crosses_river_zone": true,
@@ -5925,7 +6052,7 @@
     "max_depth_rp10_m": 1.49,
     "depth_suspect": false,
     "names": [
-     "Carrer d'Hern\u00e1ndez L\u00e1zaro"
+     "Carrer d'Hernández Lázaro"
     ],
     "bridge_names": [],
     "classes": [
@@ -5942,6 +6069,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -6023,6 +6151,8 @@
    "id": "X-rail-b42c1f7f",
    "properties": {
     "id": "X-rail-b42c1f7f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 43,
     "crosses_river_zone": true,
@@ -6063,6 +6193,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -6098,6 +6229,8 @@
    "id": "X-rail-07a051f0",
    "properties": {
     "id": "X-rail-07a051f0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 44,
     "crosses_river_zone": false,
@@ -6138,6 +6271,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -6161,6 +6295,8 @@
    "id": "X-road-70467661",
    "properties": {
     "id": "X-road-70467661",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 45,
     "crosses_river_zone": true,
@@ -6187,7 +6323,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Avinguda d'Ausi\u00e0s March",
+     "Avinguda d'Ausiàs March",
      "Avinguda d'Antonio Ferrandis (Actor)"
     ],
     "bridge_names": [],
@@ -6204,6 +6340,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -6273,6 +6410,8 @@
    "id": "X-rail-7319132d",
    "properties": {
     "id": "X-rail-7319132d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 46,
     "crosses_river_zone": true,
@@ -6313,6 +6452,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -6344,6 +6484,8 @@
    "id": "X-road-c0e1f08a",
    "properties": {
     "id": "X-road-c0e1f08a",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 47,
     "crosses_river_zone": true,
@@ -6387,6 +6529,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -6456,6 +6599,8 @@
    "id": "X-road-8d263f76",
    "properties": {
     "id": "X-road-8d263f76",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 48,
     "crosses_river_zone": false,
@@ -6496,6 +6641,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -6521,6 +6667,8 @@
    "id": "X-road-0c005afe",
    "properties": {
     "id": "X-road-0c005afe",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 49,
     "crosses_river_zone": true,
@@ -6547,7 +6695,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de la Il\u00b7lusi\u00f3",
+     "Carrer de la Il·lusió",
      "Avinguda de Fernando Abril Martorell"
     ],
     "bridge_names": [],
@@ -6566,6 +6714,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -6703,6 +6852,8 @@
    "id": "X-road-4c554511",
    "properties": {
     "id": "X-road-4c554511",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 50,
     "crosses_river_zone": true,
@@ -6745,6 +6896,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -6782,6 +6934,8 @@
    "id": "X-road-bec6204b",
    "properties": {
     "id": "X-road-bec6204b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 51,
     "crosses_river_zone": true,
@@ -6809,7 +6963,7 @@
     "depth_suspect": false,
     "names": [
      "Pont de Campanar",
-     "Avinguda de P\u00e9rez Gald\u00f3s",
+     "Avinguda de Pérez Galdós",
      "Avinguda de Manuel de Falla"
     ],
     "bridge_names": [
@@ -6828,6 +6982,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -6909,6 +7064,8 @@
    "id": "X-rail-c5110876",
    "properties": {
     "id": "X-rail-c5110876",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 52,
     "crosses_river_zone": false,
@@ -6949,6 +7106,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -6972,6 +7130,8 @@
    "id": "X-road-35cd5b9d",
    "properties": {
     "id": "X-road-35cd5b9d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 53,
     "crosses_river_zone": true,
@@ -7013,6 +7173,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -7098,6 +7259,8 @@
    "id": "X-road-a0585377",
    "properties": {
     "id": "X-road-a0585377",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 54,
     "crosses_river_zone": true,
@@ -7143,6 +7306,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -7524,6 +7688,8 @@
    "id": "X-road-b0f81255",
    "properties": {
     "id": "X-road-b0f81255",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 55,
     "crosses_river_zone": false,
@@ -7566,6 +7732,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -7615,6 +7782,8 @@
    "id": "X-rail-5d2ba93d",
    "properties": {
     "id": "X-rail-5d2ba93d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 56,
     "crosses_river_zone": true,
@@ -7655,6 +7824,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 1688
@@ -7918,6 +8088,8 @@
    "id": "X-road-e8416339",
    "properties": {
     "id": "X-road-e8416339",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 57,
     "crosses_river_zone": true,
@@ -7962,6 +8134,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -8019,6 +8192,8 @@
    "id": "X-road-d35013d0",
    "properties": {
     "id": "X-road-d35013d0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 58,
     "crosses_river_zone": true,
@@ -8045,9 +8220,9 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Avinguda del General Avil\u00e9s",
+     "Avinguda del General Avilés",
      "Carrer de la Serra Calderona",
-     "Carrer de Jorge Com\u00edn"
+     "Carrer de Jorge Comín"
     ],
     "bridge_names": [],
     "classes": [
@@ -8065,6 +8240,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -8366,6 +8542,8 @@
    "id": "X-road-31256392",
    "properties": {
     "id": "X-road-31256392",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 59,
     "crosses_river_zone": true,
@@ -8407,6 +8585,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -8864,6 +9043,8 @@
    "id": "X-road-77686d0b",
    "properties": {
     "id": "X-road-77686d0b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 60,
     "crosses_river_zone": true,
@@ -8909,6 +9090,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -8962,6 +9144,8 @@
    "id": "X-rail-8c2865a1",
    "properties": {
     "id": "X-rail-8c2865a1",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 61,
     "crosses_river_zone": true,
@@ -9002,6 +9186,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -9033,6 +9218,8 @@
    "id": "X-road-ae905e5d",
    "properties": {
     "id": "X-road-ae905e5d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 62,
     "crosses_river_zone": false,
@@ -9073,6 +9260,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -9094,6 +9282,8 @@
    "id": "X-road-5805a7d8",
    "properties": {
     "id": "X-road-5805a7d8",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 63,
     "crosses_river_zone": true,
@@ -9139,6 +9329,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -9712,6 +9903,8 @@
    "id": "X-road-8dfedabf",
    "properties": {
     "id": "X-road-8dfedabf",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 64,
     "crosses_river_zone": false,
@@ -9752,6 +9945,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -9781,6 +9975,8 @@
    "id": "X-rail-72caa5e9",
    "properties": {
     "id": "X-rail-72caa5e9",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 65,
     "crosses_river_zone": true,
@@ -9822,6 +10018,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 1448
@@ -10057,6 +10254,8 @@
    "id": "X-road-36134e74",
    "properties": {
     "id": "X-road-36134e74",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 66,
     "crosses_river_zone": true,
@@ -10083,9 +10282,9 @@
     "max_depth_rp10_m": 2.16,
     "depth_suspect": false,
     "names": [
-     "Carrer d'Eduardo Primo Y\u00fafera",
+     "Carrer d'Eduardo Primo Yúfera",
      "Carrer de les Barraques del Figuero",
-     "Avinguda del Professor L\u00f3pez Pi\u00f1ero (Historiador de la Medicina)"
+     "Avinguda del Professor López Piñero (Historiador de la Medicina)"
     ],
     "bridge_names": [],
     "classes": [
@@ -10103,6 +10302,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -10640,6 +10840,8 @@
    "id": "X-road-c65eb33c",
    "properties": {
     "id": "X-road-c65eb33c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 67,
     "crosses_river_zone": true,
@@ -10666,8 +10868,8 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de Juan Ram\u00f3n Jim\u00e9nez",
-     "Carrer de Joaqu\u00edn Benlloch"
+     "Carrer de Juan Ramón Jiménez",
+     "Carrer de Joaquín Benlloch"
     ],
     "bridge_names": [],
     "classes": [
@@ -10683,6 +10885,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -10768,6 +10971,8 @@
    "id": "X-rail-05fdf74e",
    "properties": {
     "id": "X-rail-05fdf74e",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 68,
     "crosses_river_zone": true,
@@ -10794,7 +10999,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "FFCC Val\u00e8ncia - Sant Vicen\u00e7 de Calders"
+     "FFCC València - Sant Vicenç de Calders"
     ],
     "bridge_names": [],
     "classes": [
@@ -10810,6 +11015,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -10837,6 +11043,8 @@
    "id": "X-rail-513a3a90",
    "properties": {
     "id": "X-rail-513a3a90",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 69,
     "crosses_river_zone": true,
@@ -10863,7 +11071,7 @@
     "max_depth_rp10_m": 2.43,
     "depth_suspect": false,
     "names": [
-     "FFCC Val\u00e8ncia - Sant Vicen\u00e7 de Calders"
+     "FFCC València - Sant Vicenç de Calders"
     ],
     "bridge_names": [],
     "classes": [
@@ -10879,6 +11087,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -10994,6 +11203,8 @@
    "id": "X-rail-8fe55552",
    "properties": {
     "id": "X-rail-8fe55552",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 70,
     "crosses_river_zone": false,
@@ -11034,6 +11245,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -11145,6 +11357,8 @@
    "id": "X-road-b67f08c5",
    "properties": {
     "id": "X-road-b67f08c5",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 71,
     "crosses_river_zone": true,
@@ -11172,7 +11386,7 @@
     "depth_suspect": false,
     "names": [
      "Carrer de Nino Bravo (Cantant)",
-     "Avinguda del Professor L\u00f3pez Pi\u00f1ero (Historiador de la Medicina)"
+     "Avinguda del Professor López Piñero (Historiador de la Medicina)"
     ],
     "bridge_names": [],
     "classes": [
@@ -11189,6 +11403,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -11242,6 +11457,8 @@
    "id": "X-road-77b8d4ce",
    "properties": {
     "id": "X-road-77b8d4ce",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 72,
     "crosses_river_zone": true,
@@ -11270,7 +11487,7 @@
     "names": [
      "Avinguda de Pio Baroja",
      "Pont del Nou d'Octubre",
-     "Carrer de la Democr\u00e0cia"
+     "Carrer de la Democràcia"
     ],
     "bridge_names": [
      "Pont del Nou d'Octubre"
@@ -11289,6 +11506,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -11374,6 +11592,8 @@
    "id": "X-road-2462bfb8",
    "properties": {
     "id": "X-road-2462bfb8",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 73,
     "crosses_river_zone": true,
@@ -11414,6 +11634,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -11587,6 +11808,8 @@
    "id": "X-road-6d953c1c",
    "properties": {
     "id": "X-road-6d953c1c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 74,
     "crosses_river_zone": true,
@@ -11627,6 +11850,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -11688,6 +11912,8 @@
    "id": "X-road-db7809c0",
    "properties": {
     "id": "X-road-db7809c0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 75,
     "crosses_river_zone": true,
@@ -11714,7 +11940,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer d'\u00c1ngel Villena",
+     "Carrer d'Ángel Villena",
      "Avinguda d'Amado Granell Mesado (Militar)"
     ],
     "bridge_names": [],
@@ -11732,6 +11958,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -11821,6 +12048,8 @@
    "id": "X-road-f185a32b",
    "properties": {
     "id": "X-road-f185a32b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 76,
     "crosses_river_zone": true,
@@ -11847,7 +12076,7 @@
     "max_depth_rp10_m": 2.44,
     "depth_suspect": false,
     "names": [
-     "Carrer d'Eduardo Primo Y\u00fafera",
+     "Carrer d'Eduardo Primo Yúfera",
      "Avinguda d'Antonio Ferrandis (Actor)",
      "Carrer de les Barraques del Figuero"
     ],
@@ -11867,6 +12096,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -12440,6 +12670,8 @@
    "id": "X-road-e296d486",
    "properties": {
     "id": "X-road-e296d486",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 77,
     "crosses_river_zone": false,
@@ -12480,6 +12712,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -12553,6 +12786,8 @@
    "id": "X-rail-b8e7ea09",
    "properties": {
     "id": "X-rail-b8e7ea09",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 78,
     "crosses_river_zone": true,
@@ -12579,7 +12814,7 @@
     "max_depth_rp10_m": 2.28,
     "depth_suspect": false,
     "names": [
-     "FFCC Val\u00e8ncia - Sant Vicen\u00e7 de Calders"
+     "FFCC València - Sant Vicenç de Calders"
     ],
     "bridge_names": [],
     "classes": [
@@ -12595,6 +12830,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 1346,
     "bridge_in_zone_m": 1346
@@ -12902,6 +13138,8 @@
    "id": "X-road-17601502",
    "properties": {
     "id": "X-road-17601502",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 79,
     "crosses_river_zone": true,
@@ -12930,7 +13168,7 @@
     "names": [
      "Pont de Montolivet",
      "Passeig de l'Albereda",
-     "Pla\u00e7a d'Europa"
+     "Plaça d'Europa"
     ],
     "bridge_names": [
      "Pont de Montolivet"
@@ -12950,6 +13188,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -13091,6 +13330,8 @@
    "id": "X-road-f08e041a",
    "properties": {
     "id": "X-road-f08e041a",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 80,
     "crosses_river_zone": true,
@@ -13137,6 +13378,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -13406,6 +13648,8 @@
    "id": "X-road-05ac5d17",
    "properties": {
     "id": "X-road-05ac5d17",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 81,
     "crosses_river_zone": true,
@@ -13433,8 +13677,8 @@
     "depth_suspect": false,
     "names": [
      "Avinguda d'Antonio Ferrandis (Actor)",
-     "Carrer de Blas G\u00e1mez Ortiz (subinspector)",
-     "Carrer d'\u00c1ngel Villena"
+     "Carrer de Blas Gámez Ortiz (subinspector)",
+     "Carrer d'Ángel Villena"
     ],
     "bridge_names": [],
     "classes": [
@@ -13453,6 +13697,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -13550,6 +13795,8 @@
    "id": "X-rail-3bac1e19",
    "properties": {
     "id": "X-rail-3bac1e19",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 82,
     "crosses_river_zone": true,
@@ -13590,6 +13837,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -13905,6 +14153,8 @@
    "id": "X-road-49681c97",
    "properties": {
     "id": "X-road-49681c97",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 83,
     "crosses_river_zone": true,
@@ -13947,6 +14197,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -14008,6 +14259,8 @@
    "id": "X-road-f44a5522",
    "properties": {
     "id": "X-road-f44a5522",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 84,
     "crosses_river_zone": true,
@@ -14035,8 +14288,8 @@
     "depth_suspect": false,
     "names": [
      "Avinguda del Mestre Rodrigo",
-     "Carrer del Camp de T\u00faria",
-     "Avinguda del General Avil\u00e9s"
+     "Carrer del Camp de Túria",
+     "Avinguda del General Avilés"
     ],
     "bridge_names": [],
     "classes": [
@@ -14054,6 +14307,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -14379,6 +14633,8 @@
    "id": "X-road-ea54d981",
    "properties": {
     "id": "X-road-ea54d981",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 85,
     "crosses_river_zone": true,
@@ -14423,6 +14679,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -14500,6 +14757,8 @@
    "id": "X-road-3975ae19",
    "properties": {
     "id": "X-road-3975ae19",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 86,
     "crosses_river_zone": true,
@@ -14526,7 +14785,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Cam\u00ed del Mol\u00ed de les Fonts"
+     "Camí del Molí de les Fonts"
     ],
     "bridge_names": [],
     "classes": [
@@ -14543,6 +14802,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -14704,6 +14964,8 @@
    "id": "X-road-2d1bf23e",
    "properties": {
     "id": "X-road-2d1bf23e",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 87,
     "crosses_river_zone": true,
@@ -14746,6 +15008,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -14819,6 +15082,8 @@
    "id": "X-road-d7648e5f",
    "properties": {
     "id": "X-road-d7648e5f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 88,
     "crosses_river_zone": true,
@@ -14846,7 +15111,7 @@
     "depth_suspect": false,
     "names": [
      "Avinguda de Manuel de Falla",
-     "Carrer de Hern\u00e1ndez L\u00e1zaro"
+     "Carrer de Hernández Lázaro"
     ],
     "bridge_names": [],
     "classes": [
@@ -14863,6 +15128,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -14988,6 +15254,8 @@
    "id": "X-road-3eb39f78",
    "properties": {
     "id": "X-road-3eb39f78",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 89,
     "crosses_river_zone": true,
@@ -15014,8 +15282,8 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de Blas G\u00e1mez Ortiz (subinspector)",
-     "Carrer d'\u00c1ngel Villena",
+     "Carrer de Blas Gámez Ortiz (subinspector)",
+     "Carrer d'Ángel Villena",
      "Avinguda d'Antonio Ferrandis (Actor)"
     ],
     "bridge_names": [],
@@ -15033,6 +15301,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -15086,6 +15355,8 @@
    "id": "X-road-edaf35e5",
    "properties": {
     "id": "X-road-edaf35e5",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 90,
     "crosses_river_zone": false,
@@ -15127,6 +15398,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -15380,6 +15652,8 @@
    "id": "X-road-2189b41d",
    "properties": {
     "id": "X-road-2189b41d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 91,
     "crosses_river_zone": true,
@@ -15423,6 +15697,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -15556,6 +15831,8 @@
    "id": "X-road-806f7ebf",
    "properties": {
     "id": "X-road-806f7ebf",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 92,
     "crosses_river_zone": true,
@@ -15599,6 +15876,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -15680,6 +15958,8 @@
    "id": "X-road-176fed4c",
    "properties": {
     "id": "X-road-176fed4c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 93,
     "crosses_river_zone": true,
@@ -15729,6 +16009,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -16270,6 +16551,8 @@
    "id": "X-rail-092557e9",
    "properties": {
     "id": "X-rail-092557e9",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 94,
     "crosses_river_zone": false,
@@ -16310,6 +16593,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -16425,6 +16709,8 @@
    "id": "X-road-161a9314",
    "properties": {
     "id": "X-road-161a9314",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 95,
     "crosses_river_zone": true,
@@ -16470,6 +16756,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -16643,6 +16930,8 @@
    "id": "X-road-ab22bc42",
    "properties": {
     "id": "X-road-ab22bc42",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 96,
     "crosses_river_zone": false,
@@ -16684,6 +16973,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -16869,6 +17159,8 @@
    "id": "X-road-2efa8400",
    "properties": {
     "id": "X-road-2efa8400",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 97,
     "crosses_river_zone": true,
@@ -16912,6 +17204,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -16985,6 +17278,8 @@
    "id": "X-road-c27c2629",
    "properties": {
     "id": "X-road-c27c2629",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 98,
     "crosses_river_zone": true,
@@ -17012,12 +17307,12 @@
     "depth_suspect": false,
     "names": [
      "Carrer del General Gil Dolz",
-     "Pont de les Flors Alcaldessa Rita Barber\u00e1",
-     "Avinguda de Su\u00e8cia"
+     "Pont de les Flors Alcaldessa Rita Barberá",
+     "Avinguda de Suècia"
     ],
     "bridge_names": [
      "Pont de les Flors",
-     "Pont de les Flors Alcaldessa Rita Barber\u00e1"
+     "Pont de les Flors Alcaldessa Rita Barberá"
     ],
     "classes": [
      "residential",
@@ -17035,6 +17330,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -17240,6 +17536,8 @@
    "id": "X-road-3b6d7d15",
    "properties": {
     "id": "X-road-3b6d7d15",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 99,
     "crosses_river_zone": true,
@@ -17268,7 +17566,7 @@
     "names": [
      "Avinguda del Mestre Rodrigo",
      "Carrer de Favanella",
-     "Carrer del Camp de T\u00faria"
+     "Carrer del Camp de Túria"
     ],
     "bridge_names": [],
     "classes": [
@@ -17287,6 +17585,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -17428,6 +17727,8 @@
    "id": "X-road-af9851b1",
    "properties": {
     "id": "X-road-af9851b1",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 100,
     "crosses_river_zone": true,
@@ -17472,6 +17773,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -17581,6 +17883,8 @@
    "id": "X-road-c969c0b0",
    "properties": {
     "id": "X-road-c969c0b0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 101,
     "crosses_river_zone": true,
@@ -17626,6 +17930,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -17983,6 +18288,8 @@
    "id": "X-road-4b30dea4",
    "properties": {
     "id": "X-road-4b30dea4",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 102,
     "crosses_river_zone": true,
@@ -18023,6 +18330,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -18348,6 +18656,8 @@
    "id": "X-road-e56b773b",
    "properties": {
     "id": "X-road-e56b773b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 103,
     "crosses_river_zone": false,
@@ -18388,6 +18698,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -18501,6 +18812,8 @@
    "id": "X-road-ba553567",
    "properties": {
     "id": "X-road-ba553567",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 104,
     "crosses_river_zone": true,
@@ -18546,6 +18859,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -19035,6 +19349,8 @@
    "id": "X-road-32a89756",
    "properties": {
     "id": "X-road-32a89756",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 105,
     "crosses_river_zone": true,
@@ -19063,7 +19379,7 @@
     "names": [
      "Avinguda de Manuel de Falla",
      "Pont del Nou d'Octubre",
-     "Carrer de la Democr\u00e0cia"
+     "Carrer de la Democràcia"
     ],
     "bridge_names": [
      "Pont del Nou d'Octubre"
@@ -19082,6 +19398,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -19263,6 +19580,8 @@
    "id": "X-road-bb422909",
    "properties": {
     "id": "X-road-bb422909",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 106,
     "crosses_river_zone": true,
@@ -19289,7 +19608,7 @@
     "max_depth_rp10_m": 2.16,
     "depth_suspect": false,
     "names": [
-     "Carrer d'Eduardo Primo Y\u00fafera",
+     "Carrer d'Eduardo Primo Yúfera",
      "Carrer de les Barraques del Figuero",
      "Pont de l'Assut de l'Or"
     ],
@@ -19311,6 +19630,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -19864,6 +20184,8 @@
    "id": "X-road-8cf159cc",
    "properties": {
     "id": "X-road-8cf159cc",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 107,
     "crosses_river_zone": false,
@@ -19905,6 +20227,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -20042,6 +20365,8 @@
    "id": "X-road-d7a09995",
    "properties": {
     "id": "X-road-d7a09995",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 108,
     "crosses_river_zone": true,
@@ -20070,7 +20395,7 @@
     "names": [
      "Avinguda del Mestre Rodrigo",
      "Avinguda de Pio Baroja",
-     "Carrer del Camp de T\u00faria"
+     "Carrer del Camp de Túria"
     ],
     "bridge_names": [],
     "classes": [
@@ -20087,6 +20412,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -20300,6 +20626,8 @@
    "id": "X-road-22b81c19",
    "properties": {
     "id": "X-road-22b81c19",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 109,
     "crosses_river_zone": true,
@@ -20326,7 +20654,7 @@
     "max_depth_rp10_m": 2.95,
     "depth_suspect": false,
     "names": [
-     "Cam\u00ed de l'Alqueria de Xirivelleta"
+     "Camí de l'Alqueria de Xirivelleta"
     ],
     "bridge_names": [],
     "classes": [
@@ -20342,6 +20670,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -20419,6 +20748,8 @@
    "id": "X-rail-00ef9f80",
    "properties": {
     "id": "X-rail-00ef9f80",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 110,
     "crosses_river_zone": true,
@@ -20445,7 +20776,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "FFCC Val\u00e8ncia - Sant Vicen\u00e7 de Calders"
+     "FFCC València - Sant Vicenç de Calders"
     ],
     "bridge_names": [],
     "classes": [
@@ -20461,6 +20792,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -20484,6 +20816,8 @@
    "id": "X-road-118ba7f6",
    "properties": {
     "id": "X-road-118ba7f6",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 111,
     "crosses_river_zone": true,
@@ -20526,6 +20860,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -20555,6 +20890,8 @@
    "id": "X-road-637a2152",
    "properties": {
     "id": "X-road-637a2152",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 112,
     "crosses_river_zone": true,
@@ -20581,7 +20918,7 @@
     "max_depth_rp10_m": 0.18,
     "depth_suspect": false,
     "names": [
-     "Cam\u00ed Vell de Torrent"
+     "Camí Vell de Torrent"
     ],
     "bridge_names": [],
     "classes": [
@@ -20597,6 +20934,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -20646,6 +20984,8 @@
    "id": "X-road-d260131e",
    "properties": {
     "id": "X-road-d260131e",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 113,
     "crosses_river_zone": false,
@@ -20686,6 +21026,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -20727,6 +21068,8 @@
    "id": "X-road-95b3d868",
    "properties": {
     "id": "X-road-95b3d868",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 114,
     "crosses_river_zone": true,
@@ -20755,7 +21098,7 @@
     "names": [
      "Pont del Nou d'Octubre",
      "Avinguda de Pio Baroja",
-     "Carrer de la Democr\u00e0cia"
+     "Carrer de la Democràcia"
     ],
     "bridge_names": [
      "Pont del Nou d'Octubre"
@@ -20775,6 +21118,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -20900,6 +21244,8 @@
    "id": "X-road-48f77fe2",
    "properties": {
     "id": "X-road-48f77fe2",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 115,
     "crosses_river_zone": true,
@@ -20945,6 +21291,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -21158,6 +21505,8 @@
    "id": "X-road-d497cec7",
    "properties": {
     "id": "X-road-d497cec7",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 116,
     "crosses_river_zone": true,
@@ -21184,8 +21533,8 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de Jorge Com\u00edn",
-     "Carrer d'Evaristo Crespo Azor\u00edn"
+     "Carrer de Jorge Comín",
+     "Carrer d'Evaristo Crespo Azorín"
     ],
     "bridge_names": [],
     "classes": [
@@ -21202,6 +21551,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -21303,6 +21653,8 @@
    "id": "X-road-81d1683c",
    "properties": {
     "id": "X-road-81d1683c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 117,
     "crosses_river_zone": true,
@@ -21343,6 +21695,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -21552,6 +21905,8 @@
    "id": "X-rail-0dd4d863",
    "properties": {
     "id": "X-rail-0dd4d863",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 118,
     "crosses_river_zone": true,
@@ -21592,6 +21947,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -21659,6 +22015,8 @@
    "id": "X-road-5a1b27e1",
    "properties": {
     "id": "X-road-5a1b27e1",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 119,
     "crosses_river_zone": true,
@@ -21707,6 +22065,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -21824,6 +22183,8 @@
    "id": "X-road-ceeb8edc",
    "properties": {
     "id": "X-road-ceeb8edc",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 120,
     "crosses_river_zone": true,
@@ -21864,6 +22225,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -22145,6 +22507,8 @@
    "id": "X-road-676da2dd",
    "properties": {
     "id": "X-road-676da2dd",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 121,
     "crosses_river_zone": true,
@@ -22193,6 +22557,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -22474,6 +22839,8 @@
    "id": "X-road-1b198aff",
    "properties": {
     "id": "X-road-1b198aff",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 122,
     "crosses_river_zone": true,
@@ -22500,12 +22867,12 @@
     "max_depth_rp10_m": 5.21,
     "depth_suspect": false,
     "names": [
-     "Avinguda de Men\u00e9ndez Pidal",
-     "Pont de les Gl\u00f2ries Valencianes",
-     "Carrer del Professor Beltr\u00e1n B\u00e1guena"
+     "Avinguda de Menéndez Pidal",
+     "Pont de les Glòries Valencianes",
+     "Carrer del Professor Beltrán Báguena"
     ],
     "bridge_names": [
-     "Pont de les Gl\u00f2ries Valencianes"
+     "Pont de les Glòries Valencianes"
     ],
     "classes": [
      "residential",
@@ -22521,6 +22888,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -22634,6 +23002,8 @@
    "id": "X-rail-784aac7d",
    "properties": {
     "id": "X-rail-784aac7d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 123,
     "crosses_river_zone": true,
@@ -22660,7 +23030,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "FFCC Val\u00e8ncia - Sant Vicen\u00e7 de Calders"
+     "FFCC València - Sant Vicenç de Calders"
     ],
     "bridge_names": [],
     "classes": [
@@ -22676,6 +23046,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -22711,6 +23082,8 @@
    "id": "X-road-6bfd80c8",
    "properties": {
     "id": "X-road-6bfd80c8",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 124,
     "crosses_river_zone": true,
@@ -22737,7 +23110,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de Vicent Marco Miranda (Pol\u00edtic)",
+     "Carrer de Vicent Marco Miranda (Polític)",
      "Avinguda de Fernando Abril Martorell"
     ],
     "bridge_names": [],
@@ -22754,6 +23127,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -22823,6 +23197,8 @@
    "id": "X-road-ab07b18f",
    "properties": {
     "id": "X-road-ab07b18f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 125,
     "crosses_river_zone": true,
@@ -22850,8 +23226,8 @@
     "depth_suspect": false,
     "names": [
      "Avinguda de Pius XII",
-     "Avinguda de Men\u00e9ndez Pidal",
-     "Carrer del Professor Beltr\u00e1n B\u00e1guena"
+     "Avinguda de Menéndez Pidal",
+     "Carrer del Professor Beltrán Báguena"
     ],
     "bridge_names": [],
     "classes": [
@@ -22868,6 +23244,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -22997,6 +23374,8 @@
    "id": "X-road-91fbc3d4",
    "properties": {
     "id": "X-road-91fbc3d4",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 126,
     "crosses_river_zone": true,
@@ -23037,6 +23416,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -23274,6 +23654,8 @@
    "id": "X-road-878da87a",
    "properties": {
     "id": "X-road-878da87a",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 127,
     "crosses_river_zone": true,
@@ -23314,6 +23696,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -23395,6 +23778,8 @@
    "id": "X-road-c1c1d8df",
    "properties": {
     "id": "X-road-c1c1d8df",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 128,
     "crosses_river_zone": true,
@@ -23421,12 +23806,12 @@
     "max_depth_rp10_m": 5.91,
     "depth_suspect": false,
     "names": [
-     "Pont de l'Exposici\u00f3",
-     "Carrer d'Armando Palacio Vald\u00e9s",
+     "Pont de l'Exposició",
+     "Carrer d'Armando Palacio Valdés",
      "Passeig de l'Albereda"
     ],
     "bridge_names": [
-     "Pont de l'Exposici\u00f3"
+     "Pont de l'Exposició"
     ],
     "classes": [
      "tertiary",
@@ -23442,6 +23827,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -23511,6 +23897,8 @@
    "id": "X-road-7b9cd3dd",
    "properties": {
     "id": "X-road-7b9cd3dd",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 129,
     "crosses_river_zone": true,
@@ -23538,7 +23926,7 @@
     "depth_suspect": false,
     "names": [
      "Avinguda de Manuel de Falla",
-     "Carrer d'Hern\u00e1ndez L\u00e1zaro"
+     "Carrer d'Hernández Lázaro"
     ],
     "bridge_names": [],
     "classes": [
@@ -23557,6 +23945,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -23750,6 +24139,8 @@
    "id": "X-road-ff4093c6",
    "properties": {
     "id": "X-road-ff4093c6",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 130,
     "crosses_river_zone": true,
@@ -23792,6 +24183,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -23857,6 +24249,8 @@
    "id": "X-road-7034a241",
    "properties": {
     "id": "X-road-7034a241",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 131,
     "crosses_river_zone": false,
@@ -23897,6 +24291,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -23950,6 +24345,8 @@
    "id": "X-road-0e77d955",
    "properties": {
     "id": "X-road-0e77d955",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 132,
     "crosses_river_zone": true,
@@ -23995,6 +24392,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -24316,6 +24714,8 @@
    "id": "X-road-3125cc57",
    "properties": {
     "id": "X-road-3125cc57",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 133,
     "crosses_river_zone": true,
@@ -24356,6 +24756,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -24601,6 +25002,8 @@
    "id": "X-road-b3e74d3f",
    "properties": {
     "id": "X-road-b3e74d3f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 134,
     "crosses_river_zone": true,
@@ -24628,8 +25031,8 @@
     "depth_suspect": false,
     "names": [
      "Carretera dels Rocs",
-     "Cam\u00ed del Salinar (Casa Bruno)",
-     "Entrada de Pedr\u00f3s"
+     "Camí del Salinar (Casa Bruno)",
+     "Entrada de Pedrós"
     ],
     "bridge_names": [],
     "classes": [
@@ -24649,6 +25052,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -24990,6 +25394,8 @@
    "id": "X-road-68ed9202",
    "properties": {
     "id": "X-road-68ed9202",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 135,
     "crosses_river_zone": true,
@@ -25017,8 +25423,8 @@
     "depth_suspect": false,
     "names": [
      "Avinguda de Fernando Abril Martorell",
-     "Carrer de Juan Ram\u00f3n Jim\u00e9nez",
-     "Carrer de Joaqu\u00edn Benlloch"
+     "Carrer de Juan Ramón Jiménez",
+     "Carrer de Joaquín Benlloch"
     ],
     "bridge_names": [],
     "classes": [
@@ -25034,6 +25440,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -25175,6 +25582,8 @@
    "id": "X-road-47de9946",
    "properties": {
     "id": "X-road-47de9946",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 136,
     "crosses_river_zone": true,
@@ -25202,7 +25611,7 @@
     "depth_suspect": false,
     "names": [
      "Avinguda d'Antonio Ferrandis (Actor)",
-     "Avinguda d'Ausi\u00e0s March"
+     "Avinguda d'Ausiàs March"
     ],
     "bridge_names": [],
     "classes": [
@@ -25220,6 +25629,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -25369,6 +25779,8 @@
    "id": "X-road-c01b8fb9",
    "properties": {
     "id": "X-road-c01b8fb9",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 137,
     "crosses_river_zone": true,
@@ -25413,6 +25825,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -25498,6 +25911,8 @@
    "id": "X-road-b13b2a7e",
    "properties": {
     "id": "X-road-b13b2a7e",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 138,
     "crosses_river_zone": false,
@@ -25540,6 +25955,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -25589,6 +26005,8 @@
    "id": "X-road-79a86f1d",
    "properties": {
     "id": "X-road-79a86f1d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 139,
     "crosses_river_zone": false,
@@ -25630,6 +26048,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -25883,6 +26302,8 @@
    "id": "X-road-d2759406",
    "properties": {
     "id": "X-road-d2759406",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 140,
     "crosses_river_zone": false,
@@ -25924,6 +26345,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -26037,6 +26459,8 @@
    "id": "X-road-f9651a97",
    "properties": {
     "id": "X-road-f9651a97",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 141,
     "crosses_river_zone": false,
@@ -26078,6 +26502,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -26203,6 +26628,8 @@
    "id": "X-road-627ddd04",
    "properties": {
     "id": "X-road-627ddd04",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 142,
     "crosses_river_zone": true,
@@ -26246,6 +26673,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -26747,6 +27175,8 @@
    "id": "X-road-e1f62c8b",
    "properties": {
     "id": "X-road-e1f62c8b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 143,
     "crosses_river_zone": true,
@@ -26773,7 +27203,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer del Camp de T\u00faria"
+     "Carrer del Camp de Túria"
     ],
     "bridge_names": [],
     "classes": [
@@ -26790,6 +27220,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -26891,6 +27322,8 @@
    "id": "X-road-8f7e6c87",
    "properties": {
     "id": "X-road-8f7e6c87",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 144,
     "crosses_river_zone": true,
@@ -26936,6 +27369,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -27521,6 +27955,8 @@
    "id": "X-rail-e3a9cfe0",
    "properties": {
     "id": "X-rail-e3a9cfe0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 145,
     "crosses_river_zone": false,
@@ -27561,6 +27997,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -27704,6 +28141,8 @@
    "id": "X-road-299cce1f",
    "properties": {
     "id": "X-road-299cce1f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 146,
     "crosses_river_zone": true,
@@ -27730,7 +28169,7 @@
     "max_depth_rp10_m": 2.16,
     "depth_suspect": false,
     "names": [
-     "Carrer d'Eduardo Primo Y\u00fafera",
+     "Carrer d'Eduardo Primo Yúfera",
      "Carrer de les Barraques del Figuero",
      "Pont de l'Assut de l'Or"
     ],
@@ -27753,6 +28192,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -28346,6 +28786,8 @@
    "id": "X-road-2a50074c",
    "properties": {
     "id": "X-road-2a50074c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 147,
     "crosses_river_zone": true,
@@ -28386,6 +28828,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -28675,6 +29118,8 @@
    "id": "X-road-889a9cbb",
    "properties": {
     "id": "X-road-889a9cbb",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 148,
     "crosses_river_zone": false,
@@ -28716,6 +29161,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -28977,6 +29423,8 @@
    "id": "X-road-5f317aa8",
    "properties": {
     "id": "X-road-5f317aa8",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 149,
     "crosses_river_zone": true,
@@ -29018,6 +29466,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -29103,6 +29552,8 @@
    "id": "X-road-5e245eb8",
    "properties": {
     "id": "X-road-5e245eb8",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 150,
     "crosses_river_zone": true,
@@ -29131,7 +29582,7 @@
     "names": [
      "Avinguda d'Antonio Ferrandis (Actor)",
      "Pont de l'Assut de l'Or",
-     "Pla\u00e7a de les Falleres Majors de Val\u00e8ncia"
+     "Plaça de les Falleres Majors de València"
     ],
     "bridge_names": [
      "Pont de l'Assut de l'Or"
@@ -29150,6 +29601,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -29355,6 +29807,8 @@
    "id": "X-road-9f855096",
    "properties": {
     "id": "X-road-9f855096",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 151,
     "crosses_river_zone": false,
@@ -29395,6 +29849,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -29532,6 +29987,8 @@
    "id": "X-road-2105179e",
    "properties": {
     "id": "X-road-2105179e",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 152,
     "crosses_river_zone": true,
@@ -29560,7 +30017,7 @@
     "names": [
      "Carrer dels Forners de Castellar",
      "Pista de Silla",
-     "Cam\u00ed de les Escoles de Malilla"
+     "Camí de les Escoles de Malilla"
     ],
     "bridge_names": [],
     "classes": [
@@ -29579,6 +30036,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -30004,6 +30462,8 @@
    "id": "X-road-0331706f",
    "properties": {
     "id": "X-road-0331706f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 153,
     "crosses_river_zone": true,
@@ -30048,6 +30508,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -30205,6 +30666,8 @@
    "id": "X-road-f9c9133e",
    "properties": {
     "id": "X-road-f9c9133e",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 154,
     "crosses_river_zone": false,
@@ -30245,6 +30708,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -30326,6 +30790,8 @@
    "id": "X-road-9e81159f",
    "properties": {
     "id": "X-road-9e81159f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 155,
     "crosses_river_zone": true,
@@ -30354,7 +30820,7 @@
     "names": [
      "Carrer d'Artur Ballester",
      "Avinguda del Mestre Rodrigo",
-     "Avinguda del General Avil\u00e9s"
+     "Avinguda del General Avilés"
     ],
     "bridge_names": [],
     "classes": [
@@ -30371,6 +30837,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -30504,6 +30971,8 @@
    "id": "X-road-6c54acce",
    "properties": {
     "id": "X-road-6c54acce",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 156,
     "crosses_river_zone": true,
@@ -30530,9 +30999,9 @@
     "max_depth_rp10_m": 0.72,
     "depth_suspect": false,
     "names": [
-     "Carrer d'Eug\u00e8nia Vi\u00f1es",
+     "Carrer d'Eugènia Viñes",
      "Carrer del Pintor Ferrandis",
-     "Passeig de Nept\u00fa"
+     "Passeig de Neptú"
     ],
     "bridge_names": [],
     "classes": [
@@ -30550,6 +31019,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -30863,6 +31333,8 @@
    "id": "X-rail-7011f72b",
    "properties": {
     "id": "X-rail-7011f72b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 157,
     "crosses_river_zone": true,
@@ -30903,6 +31375,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -30970,6 +31443,8 @@
    "id": "X-road-3967eff0",
    "properties": {
     "id": "X-road-3967eff0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 158,
     "crosses_river_zone": true,
@@ -31018,6 +31493,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -31263,6 +31739,8 @@
    "id": "X-road-25fc279d",
    "properties": {
     "id": "X-road-25fc279d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 159,
     "crosses_river_zone": true,
@@ -31289,9 +31767,9 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de la Il\u00b7lusi\u00f3",
+     "Carrer de la Il·lusió",
      "Avinguda de Fernando Abril Martorell",
-     "Avinguda d'Ausi\u00e0s March"
+     "Avinguda d'Ausiàs March"
     ],
     "bridge_names": [],
     "classes": [
@@ -31309,6 +31787,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -31494,6 +31973,8 @@
    "id": "X-road-f5d3e207",
    "properties": {
     "id": "X-road-f5d3e207",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 160,
     "crosses_river_zone": true,
@@ -31522,7 +32003,7 @@
     "names": [
      "Avinguda de Manuel de Falla",
      "Avinguda de Pio Baroja",
-     "Carrer d'Hern\u00e1ndez L\u00e1zaro"
+     "Carrer d'Hernández Lázaro"
     ],
     "bridge_names": [],
     "classes": [
@@ -31541,6 +32022,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -31838,6 +32320,8 @@
    "id": "X-road-e39f6da6",
    "properties": {
     "id": "X-road-e39f6da6",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 161,
     "crosses_river_zone": true,
@@ -31864,8 +32348,8 @@
     "max_depth_rp10_m": 2.95,
     "depth_suspect": false,
     "names": [
-     "Cam\u00ed de l'Alqueria de Xirivelleta",
-     "Cam\u00ed Vell de Torrent"
+     "Camí de l'Alqueria de Xirivelleta",
+     "Camí Vell de Torrent"
     ],
     "bridge_names": [],
     "classes": [
@@ -31881,6 +32365,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -31958,6 +32443,8 @@
    "id": "X-road-348953ea",
    "properties": {
     "id": "X-road-348953ea",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 162,
     "crosses_river_zone": false,
@@ -31999,6 +32486,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -32148,6 +32636,8 @@
    "id": "X-road-fcb917bc",
    "properties": {
     "id": "X-road-fcb917bc",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 163,
     "crosses_river_zone": true,
@@ -32176,7 +32666,7 @@
     "names": [
      "Avinguda de Manuel de Falla",
      "Avinguda de Tirso de Molina",
-     "Avinguda de Men\u00e9ndez Pidal"
+     "Avinguda de Menéndez Pidal"
     ],
     "bridge_names": [],
     "classes": [
@@ -32194,6 +32684,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -32463,6 +32954,8 @@
    "id": "X-road-97d8990e",
    "properties": {
     "id": "X-road-97d8990e",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 164,
     "crosses_river_zone": true,
@@ -32489,8 +32982,8 @@
     "max_depth_rp10_m": 0.9,
     "depth_suspect": false,
     "names": [
-     "Radial Val\u00e8ncia - Torrent",
-     "Circumval\u00b7laci\u00f3 de Val\u00e8ncia"
+     "Radial València - Torrent",
+     "Circumval·lació de València"
     ],
     "bridge_names": [],
     "classes": [
@@ -32506,6 +32999,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -32615,6 +33109,8 @@
    "id": "X-road-d4d9f577",
    "properties": {
     "id": "X-road-d4d9f577",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 165,
     "crosses_river_zone": true,
@@ -32643,7 +33139,7 @@
     "names": [
      "Avinguda de Manuel de Falla",
      "Avinguda de Tirso de Molina",
-     "Avinguda de Men\u00e9ndez Pidal"
+     "Avinguda de Menéndez Pidal"
     ],
     "bridge_names": [],
     "classes": [
@@ -32662,6 +33158,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -32979,6 +33476,8 @@
    "id": "X-road-a03cee61",
    "properties": {
     "id": "X-road-a03cee61",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 166,
     "crosses_river_zone": true,
@@ -33005,7 +33504,7 @@
     "max_depth_rp10_m": 0.7,
     "depth_suspect": false,
     "names": [
-     "Radial Val\u00e8ncia - Torrent"
+     "Radial València - Torrent"
     ],
     "bridge_names": [],
     "classes": [
@@ -33021,6 +33520,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -33062,6 +33562,8 @@
    "id": "X-road-956fa7a6",
    "properties": {
     "id": "X-road-956fa7a6",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 167,
     "crosses_river_zone": true,
@@ -33089,7 +33591,7 @@
     "depth_suspect": false,
     "names": [
      "Carrer de la Travessia",
-     "Carrer del Doctor Josep Juan D\u00f2mine",
+     "Carrer del Doctor Josep Juan Dòmine",
      "Carrer del Doctor Marcos Sopena"
     ],
     "bridge_names": [],
@@ -33109,6 +33611,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -33518,6 +34021,8 @@
    "id": "X-road-923ff554",
    "properties": {
     "id": "X-road-923ff554",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 168,
     "crosses_river_zone": true,
@@ -33561,6 +34066,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -33870,6 +34376,8 @@
    "id": "X-rail-9cb3fddf",
    "properties": {
     "id": "X-rail-9cb3fddf",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 169,
     "crosses_river_zone": true,
@@ -33910,6 +34418,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -34345,6 +34854,8 @@
    "id": "X-road-e39f0078",
    "properties": {
     "id": "X-road-e39f0078",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 170,
     "crosses_river_zone": false,
@@ -34385,6 +34896,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -34458,6 +34970,8 @@
    "id": "X-road-58fbe35c",
    "properties": {
     "id": "X-road-58fbe35c",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 171,
     "crosses_river_zone": true,
@@ -34504,6 +35018,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -34841,6 +35356,8 @@
    "id": "X-road-878f2129",
    "properties": {
     "id": "X-road-878f2129",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 172,
     "crosses_river_zone": true,
@@ -34867,7 +35384,7 @@
     "max_depth_rp10_m": 0.99,
     "depth_suspect": false,
     "names": [
-     "Radial Val\u00e8ncia - Torrent"
+     "Radial València - Torrent"
     ],
     "bridge_names": [],
     "classes": [
@@ -34883,6 +35400,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -34988,6 +35506,8 @@
    "id": "X-road-58892f2d",
    "properties": {
     "id": "X-road-58892f2d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 173,
     "crosses_river_zone": true,
@@ -35016,7 +35536,7 @@
     "names": [
      "Avinguda de Manuel de Falla",
      "Avinguda de Tirso de Molina",
-     "Avinguda de Men\u00e9ndez Pidal"
+     "Avinguda de Menéndez Pidal"
     ],
     "bridge_names": [],
     "classes": [
@@ -35035,6 +35555,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -35456,6 +35977,8 @@
    "id": "X-road-5f9fe75f",
    "properties": {
     "id": "X-road-5f9fe75f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 174,
     "crosses_river_zone": true,
@@ -35483,7 +36006,7 @@
     "depth_suspect": false,
     "names": [
      "Pont de l'Assut de l'Or",
-     "Pla\u00e7a de les Falleres Majors de Val\u00e8ncia",
+     "Plaça de les Falleres Majors de València",
      "Avinguda de l'Alcalde Gisbert Rico"
     ],
     "bridge_names": [
@@ -35505,6 +36028,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -35890,6 +36414,8 @@
    "id": "X-road-77ed1df3",
    "properties": {
     "id": "X-road-77ed1df3",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 175,
     "crosses_river_zone": false,
@@ -35931,6 +36457,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -36056,6 +36583,8 @@
    "id": "X-road-fc7ffd7f",
    "properties": {
     "id": "X-road-fc7ffd7f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 176,
     "crosses_river_zone": true,
@@ -36103,6 +36632,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -36484,6 +37014,8 @@
    "id": "X-road-97127a0d",
    "properties": {
     "id": "X-road-97127a0d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 177,
     "crosses_river_zone": true,
@@ -36531,6 +37063,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -36900,6 +37433,8 @@
    "id": "X-road-b449b121",
    "properties": {
     "id": "X-road-b449b121",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 178,
     "crosses_river_zone": true,
@@ -36928,7 +37463,7 @@
     "names": [
      "Pont de l'Assut de l'Or",
      "Passeig de l'Albereda",
-     "Pla\u00e7a de les Falleres Majors de Val\u00e8ncia"
+     "Plaça de les Falleres Majors de València"
     ],
     "bridge_names": [
      "Pont de l'Assut de l'Or"
@@ -36950,6 +37485,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -37375,6 +37911,8 @@
    "id": "X-road-c85e985a",
    "properties": {
     "id": "X-road-c85e985a",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 179,
     "crosses_river_zone": true,
@@ -37420,6 +37958,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -37865,6 +38404,8 @@
    "id": "X-road-72c6c4f1",
    "properties": {
     "id": "X-road-72c6c4f1",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 180,
     "crosses_river_zone": true,
@@ -37891,7 +38432,7 @@
     "max_depth_rp10_m": 1.81,
     "depth_suspect": false,
     "names": [
-     "Cam\u00ed del Pou d'Aparisi",
+     "Camí del Pou d'Aparisi",
      "Avinguda d'Antonio Ferrandis (Actor)"
     ],
     "bridge_names": [],
@@ -37909,6 +38450,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -37982,6 +38524,8 @@
    "id": "X-road-59ce8123",
    "properties": {
     "id": "X-road-59ce8123",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 181,
     "crosses_river_zone": true,
@@ -38008,7 +38552,7 @@
     "max_depth_rp10_m": 2.44,
     "depth_suspect": false,
     "names": [
-     "Carrer d'Eduardo Primo Y\u00fafera",
+     "Carrer d'Eduardo Primo Yúfera",
      "Carrer de les Barraques del Figuero",
      "Avinguda d'Antonio Ferrandis (Actor)"
     ],
@@ -38029,6 +38573,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -38614,6 +39159,8 @@
    "id": "X-road-57101020",
    "properties": {
     "id": "X-road-57101020",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 182,
     "crosses_river_zone": false,
@@ -38655,6 +39202,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -38920,6 +39468,8 @@
    "id": "X-road-92670422",
    "properties": {
     "id": "X-road-92670422",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 183,
     "crosses_river_zone": false,
@@ -38962,6 +39512,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -39239,6 +39790,8 @@
    "id": "X-road-cfffb610",
    "properties": {
     "id": "X-road-cfffb610",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 184,
     "crosses_river_zone": true,
@@ -39266,7 +39819,7 @@
     "depth_suspect": false,
     "names": [
      "Carrer de la Travessia",
-     "Carrer del Doctor Josep Juan D\u00f2mine",
+     "Carrer del Doctor Josep Juan Dòmine",
      "Carrer del Doctor Marcos Sopena"
     ],
     "bridge_names": [],
@@ -39287,6 +39840,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -39892,6 +40446,8 @@
    "id": "X-road-141b85c1",
    "properties": {
     "id": "X-road-141b85c1",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 185,
     "crosses_river_zone": true,
@@ -39918,7 +40474,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de la Il\u00b7lusi\u00f3",
+     "Carrer de la Il·lusió",
      "Avinguda d'Antonio Ferrandis (Actor)",
      "Avinguda de Fernando Abril Martorell"
     ],
@@ -39938,6 +40494,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -40227,6 +40784,8 @@
    "id": "X-road-f5b1da9b",
    "properties": {
     "id": "X-road-f5b1da9b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 186,
     "crosses_river_zone": true,
@@ -40274,6 +40833,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -40907,6 +41467,8 @@
    "id": "X-road-fad42619",
    "properties": {
     "id": "X-road-fad42619",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 187,
     "crosses_river_zone": true,
@@ -40934,7 +41496,7 @@
     "depth_suspect": false,
     "names": [
      "Carrer de la Travessia",
-     "Carrer del Doctor Josep Juan D\u00f2mine",
+     "Carrer del Doctor Josep Juan Dòmine",
      "Carrer del Doctor Marcos Sopena"
     ],
     "bridge_names": [
@@ -40956,6 +41518,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -41793,6 +42356,8 @@
    "id": "X-road-16f895b5",
    "properties": {
     "id": "X-road-16f895b5",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 188,
     "crosses_river_zone": true,
@@ -41820,8 +42385,8 @@
     "depth_suspect": false,
     "names": [
      "Avinguda d'Antonio Ferrandis (Actor)",
-     "Cam\u00ed del Pou d'Aparisi",
-     "Avinguda del Professor L\u00f3pez Pi\u00f1ero (Historiador de la Medicina)"
+     "Camí del Pou d'Aparisi",
+     "Avinguda del Professor López Piñero (Historiador de la Medicina)"
     ],
     "bridge_names": [],
     "classes": [
@@ -41838,6 +42403,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -41979,6 +42545,8 @@
    "id": "X-road-70b6b850",
    "properties": {
     "id": "X-road-70b6b850",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 189,
     "crosses_river_zone": true,
@@ -42006,7 +42574,7 @@
     "depth_suspect": false,
     "names": [
      "Avinguda del Mestre Rodrigo",
-     "Avinguda del General Avil\u00e9s",
+     "Avinguda del General Avilés",
      "Carrer d'Artur Ballester"
     ],
     "bridge_names": [],
@@ -42025,6 +42593,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -42234,6 +42803,8 @@
    "id": "X-road-939590db",
    "properties": {
     "id": "X-road-939590db",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 190,
     "crosses_river_zone": true,
@@ -42261,7 +42832,7 @@
     "depth_suspect": false,
     "names": [
      "Avinguda d'Antonio Ferrandis (Actor)",
-     "Cam\u00ed del Pou d'Aparisi",
+     "Camí del Pou d'Aparisi",
      "Carrer de l'Escriptor Rafael Ferreres"
     ],
     "bridge_names": [],
@@ -42280,6 +42851,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -42437,6 +43009,8 @@
    "id": "X-road-5d4071f5",
    "properties": {
     "id": "X-road-5d4071f5",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 191,
     "crosses_river_zone": true,
@@ -42465,7 +43039,7 @@
     "names": [
      "Avinguda d'Antonio Ferrandis (Actor)",
      "Pont de l'Assut de l'Or",
-     "Cam\u00ed del Pou d'Aparisi"
+     "Camí del Pou d'Aparisi"
     ],
     "bridge_names": [
      "Pont de l'Assut de l'Or"
@@ -42484,6 +43058,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -42725,6 +43300,8 @@
    "id": "X-road-cadb70c7",
    "properties": {
     "id": "X-road-cadb70c7",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 192,
     "crosses_river_zone": true,
@@ -42753,7 +43330,7 @@
     "names": [
      "Avinguda d'Antonio Ferrandis (Actor)",
      "Pont de l'Assut de l'Or",
-     "Cam\u00ed del Pou d'Aparisi"
+     "Camí del Pou d'Aparisi"
     ],
     "bridge_names": [
      "Pont de l'Assut de l'Or"
@@ -42774,6 +43351,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -43055,6 +43633,8 @@
    "id": "X-road-75134cb8",
    "properties": {
     "id": "X-road-75134cb8",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 193,
     "crosses_river_zone": true,
@@ -43081,7 +43661,7 @@
     "max_depth_rp10_m": 1.27,
     "depth_suspect": false,
     "names": [
-     "Circumval\u00b7laci\u00f3 de Val\u00e8ncia"
+     "Circumval·lació de València"
     ],
     "bridge_names": [],
     "classes": [
@@ -43097,6 +43677,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -43202,6 +43783,8 @@
    "id": "X-road-3277621b",
    "properties": {
     "id": "X-road-3277621b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 194,
     "crosses_river_zone": true,
@@ -43229,7 +43812,7 @@
     "depth_suspect": false,
     "names": [
      "Avinguda d'Antonio Ferrandis (Actor)",
-     "Cam\u00ed del Pou d'Aparisi",
+     "Camí del Pou d'Aparisi",
      "Avinguda de l'Alcalde Gisbert Rico"
     ],
     "bridge_names": [],
@@ -43250,6 +43833,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -43619,6 +44203,8 @@
    "id": "X-road-ba1d159a",
    "properties": {
     "id": "X-road-ba1d159a",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 195,
     "crosses_river_zone": true,
@@ -43645,7 +44231,7 @@
     "max_depth_rp10_m": 2.44,
     "depth_suspect": false,
     "names": [
-     "Carrer d'Eduardo Primo Y\u00fafera",
+     "Carrer d'Eduardo Primo Yúfera",
      "Carrer de les Barraques del Figuero",
      "Avinguda d'Antonio Ferrandis (Actor)"
     ],
@@ -43666,6 +44252,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -44239,6 +44826,8 @@
    "id": "X-road-84224a8f",
    "properties": {
     "id": "X-road-84224a8f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 196,
     "crosses_river_zone": false,
@@ -44265,8 +44854,8 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de Luis Garc\u00eda-Berlanga Mart\u00ed",
-     "Carrer de Vicente Beltr\u00e1n Grimal"
+     "Carrer de Luis García-Berlanga Martí",
+     "Carrer de Vicente Beltrán Grimal"
     ],
     "bridge_names": [],
     "classes": [
@@ -44282,6 +44871,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -44311,6 +44901,8 @@
    "id": "X-road-5694accb",
    "properties": {
     "id": "X-road-5694accb",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 197,
     "crosses_river_zone": false,
@@ -44355,6 +44947,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -44408,6 +45001,8 @@
    "id": "X-road-426e4c32",
    "properties": {
     "id": "X-road-426e4c32",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 198,
     "crosses_river_zone": false,
@@ -44448,6 +45043,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -44513,6 +45109,8 @@
    "id": "X-road-112ecea9",
    "properties": {
     "id": "X-road-112ecea9",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 199,
     "crosses_river_zone": true,
@@ -44539,7 +45137,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de Ricardo Mic\u00f3"
+     "Carrer de Ricardo Micó"
     ],
     "bridge_names": [],
     "classes": [
@@ -44556,6 +45154,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -44625,6 +45224,8 @@
    "id": "X-road-c68ca27b",
    "properties": {
     "id": "X-road-c68ca27b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 200,
     "crosses_river_zone": true,
@@ -44668,6 +45269,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -44713,6 +45315,8 @@
    "id": "X-road-6e62e276",
    "properties": {
     "id": "X-road-6e62e276",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 201,
     "crosses_river_zone": true,
@@ -44739,7 +45343,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Avinguda del General Avil\u00e9s",
+     "Avinguda del General Avilés",
      "Carrer de Terrateig"
     ],
     "bridge_names": [],
@@ -44757,6 +45361,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -44822,6 +45427,8 @@
    "id": "X-road-eca53c36",
    "properties": {
     "id": "X-road-eca53c36",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 202,
     "crosses_river_zone": false,
@@ -44862,6 +45469,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -44903,6 +45511,8 @@
    "id": "X-road-09826c4d",
    "properties": {
     "id": "X-road-09826c4d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 203,
     "crosses_river_zone": false,
@@ -44943,6 +45553,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -44976,6 +45587,8 @@
    "id": "X-road-c335ac79",
    "properties": {
     "id": "X-road-c335ac79",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 204,
     "crosses_river_zone": true,
@@ -45020,6 +45633,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -45097,6 +45711,8 @@
    "id": "X-rail-3a6db760",
    "properties": {
     "id": "X-rail-3a6db760",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "rail",
     "rank": 205,
     "crosses_river_zone": false,
@@ -45137,6 +45753,7 @@
      "b208de52e1b9ee72",
      "b7d392255c5ea965"
     ],
+    "receipt": null,
     "verified": false,
     "tunnel_in_zone_m": 0,
     "bridge_in_zone_m": 0
@@ -45212,6 +45829,8 @@
    "id": "X-road-ab7b92f7",
    "properties": {
     "id": "X-road-ab7b92f7",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 206,
     "crosses_river_zone": true,
@@ -45254,6 +45873,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -45323,6 +45943,8 @@
    "id": "X-road-398b03f5",
    "properties": {
     "id": "X-road-398b03f5",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 207,
     "crosses_river_zone": true,
@@ -45367,6 +45989,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -45436,6 +46059,8 @@
    "id": "X-road-d4c2addc",
    "properties": {
     "id": "X-road-d4c2addc",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 208,
     "crosses_river_zone": true,
@@ -45462,7 +46087,7 @@
     "max_depth_rp10_m": 0.9,
     "depth_suspect": false,
     "names": [
-     "Carrer d'Eduard Soler i P\u00e9rez",
+     "Carrer d'Eduard Soler i Pérez",
      "Avinguda de Manuel de Falla"
     ],
     "bridge_names": [],
@@ -45479,6 +46104,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -45576,6 +46202,8 @@
    "id": "X-road-f2793310",
    "properties": {
     "id": "X-road-f2793310",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 209,
     "crosses_river_zone": true,
@@ -45621,6 +46249,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -45810,6 +46439,8 @@
    "id": "X-road-798703f0",
    "properties": {
     "id": "X-road-798703f0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 210,
     "crosses_river_zone": true,
@@ -45837,7 +46468,7 @@
     "depth_suspect": false,
     "names": [
      "Carrer de Rafael Alberti",
-     "Carrer de Moss\u00e9n Rausell",
+     "Carrer de Mossén Rausell",
      "Avinguda del Mestre Rodrigo"
     ],
     "bridge_names": [],
@@ -45856,6 +46487,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -46021,6 +46653,8 @@
    "id": "X-road-e6147220",
    "properties": {
     "id": "X-road-e6147220",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 211,
     "crosses_river_zone": true,
@@ -46065,6 +46699,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -46258,6 +46893,8 @@
    "id": "X-road-5899e138",
    "properties": {
     "id": "X-road-5899e138",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 212,
     "crosses_river_zone": true,
@@ -46284,9 +46921,9 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer de la Il\u00b7lusi\u00f3",
+     "Carrer de la Il·lusió",
      "Avinguda de Fernando Abril Martorell",
-     "Avinguda d'Ausi\u00e0s March"
+     "Avinguda d'Ausiàs March"
     ],
     "bridge_names": [],
     "classes": [
@@ -46305,6 +46942,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -46442,6 +47080,8 @@
    "id": "X-road-9dc7fdbc",
    "properties": {
     "id": "X-road-9dc7fdbc",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 213,
     "crosses_river_zone": true,
@@ -46468,7 +47108,7 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Cam\u00ed Assagador del Morro"
+     "Camí Assagador del Morro"
     ],
     "bridge_names": [],
     "classes": [
@@ -46485,6 +47125,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -46582,6 +47223,8 @@
    "id": "X-road-aca1e7c5",
    "properties": {
     "id": "X-road-aca1e7c5",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 214,
     "crosses_river_zone": true,
@@ -46609,7 +47252,7 @@
     "depth_suspect": false,
     "names": [
      "Avinguda de Fernando Abril Martorell",
-     "Avinguda d'Ausi\u00e0s March"
+     "Avinguda d'Ausiàs March"
     ],
     "bridge_names": [],
     "classes": [
@@ -46627,6 +47270,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -46732,6 +47376,8 @@
    "id": "X-road-404783b0",
    "properties": {
     "id": "X-road-404783b0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 215,
     "crosses_river_zone": true,
@@ -46778,6 +47424,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -46999,6 +47646,8 @@
    "id": "X-road-e4a83904",
    "properties": {
     "id": "X-road-e4a83904",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 216,
     "crosses_river_zone": true,
@@ -47025,9 +47674,9 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Carrer del Camp de T\u00faria",
+     "Carrer del Camp de Túria",
      "Carrer de la Marina Baixa",
-     "Carrer de la Canal de Navarr\u00e9s"
+     "Carrer de la Canal de Navarrés"
     ],
     "bridge_names": [],
     "classes": [
@@ -47044,6 +47693,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -47141,6 +47791,8 @@
    "id": "X-road-0da4bad3",
    "properties": {
     "id": "X-road-0da4bad3",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 217,
     "crosses_river_zone": true,
@@ -47186,6 +47838,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -47383,6 +48036,8 @@
    "id": "X-road-620e0690",
    "properties": {
     "id": "X-road-620e0690",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 218,
     "crosses_river_zone": true,
@@ -47409,9 +48064,9 @@
     "max_depth_rp10_m": 5.43,
     "depth_suspect": false,
     "names": [
-     "Avinguda de Men\u00e9ndez Pidal",
+     "Avinguda de Menéndez Pidal",
      "Pont de les Arts",
-     "Carrer de Ricardo Mic\u00f3"
+     "Carrer de Ricardo Micó"
     ],
     "bridge_names": [
      "Pont de les Arts"
@@ -47432,6 +48087,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -47597,6 +48253,8 @@
    "id": "X-road-38c1112f",
    "properties": {
     "id": "X-road-38c1112f",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 219,
     "crosses_river_zone": true,
@@ -47623,8 +48281,8 @@
     "max_depth_rp10_m": 0.0,
     "depth_suspect": false,
     "names": [
-     "Cam\u00ed Assagador del Morro",
-     "Carrer de la Il\u00b7lusi\u00f3",
+     "Camí Assagador del Morro",
+     "Carrer de la Il·lusió",
      "Avinguda de Fernando Abril Martorell"
     ],
     "bridge_names": [],
@@ -47644,6 +48302,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -47825,6 +48484,8 @@
    "id": "X-road-9b5e62a1",
    "properties": {
     "id": "X-road-9b5e62a1",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 220,
     "crosses_river_zone": true,
@@ -47853,7 +48514,7 @@
     "names": [
      "Carrer dels Forners de Castellar",
      "Carrera de Malilla",
-     "Cam\u00ed de les Escoles de Malilla"
+     "Camí de les Escoles de Malilla"
     ],
     "bridge_names": [],
     "classes": [
@@ -47872,6 +48533,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -48225,6 +48887,8 @@
    "id": "X-road-b205e2a3",
    "properties": {
     "id": "X-road-b205e2a3",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 221,
     "crosses_river_zone": false,
@@ -48265,6 +48929,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -48330,6 +48995,8 @@
    "id": "X-road-86b83a9b",
    "properties": {
     "id": "X-road-86b83a9b",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 222,
     "crosses_river_zone": true,
@@ -48373,6 +49040,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -48574,6 +49242,8 @@
    "id": "X-road-eb9c4d4a",
    "properties": {
     "id": "X-road-eb9c4d4a",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 223,
     "crosses_river_zone": true,
@@ -48621,6 +49291,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -48822,6 +49493,8 @@
    "id": "X-road-2b96cb6d",
    "properties": {
     "id": "X-road-2b96cb6d",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 224,
     "crosses_river_zone": true,
@@ -48870,6 +49543,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -49119,6 +49793,8 @@
    "id": "X-road-3ec3f1d4",
    "properties": {
     "id": "X-road-3ec3f1d4",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 225,
     "crosses_river_zone": true,
@@ -49145,7 +49821,7 @@
     "max_depth_rp10_m": 7.03,
     "depth_suspect": false,
     "names": [
-     "Circumval\u00b7laci\u00f3 de Val\u00e8ncia"
+     "Circumval·lació de València"
     ],
     "bridge_names": [],
     "classes": [
@@ -49161,6 +49837,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -49266,6 +49943,8 @@
    "id": "X-road-27327fd0",
    "properties": {
     "id": "X-road-27327fd0",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 226,
     "crosses_river_zone": true,
@@ -49293,7 +49972,7 @@
     "depth_suspect": false,
     "names": [
      "Carretera dels Rocs",
-     "Cam\u00ed del Pou d'Aparisi",
+     "Camí del Pou d'Aparisi",
      "Entrada de Salvasio"
     ],
     "bridge_names": [],
@@ -49313,6 +49992,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {
@@ -49530,6 +50210,8 @@
    "id": "X-road-d5b74fe5",
    "properties": {
     "id": "X-road-d5b74fe5",
+    "system": "transit",
+    "kind": "crossing",
     "mode": "road",
     "rank": 227,
     "crosses_river_zone": true,
@@ -49573,6 +50255,7 @@
      "b0896891eb575025",
      "b208de52e1b9ee72"
     ],
+    "receipt": null,
     "verified": false
    },
    "geometry": {

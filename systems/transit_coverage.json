@@ -1,4 +1,32 @@
 {
+ "summary": {
+  "plan_residents": 860025,
+  "demand_points_count": 638,
+  "today_north_residents": 355624,
+  "today_south_residents": 312692,
+  "today_outside_halves_residents": 28117,
+  "today_outside_halves_share": 0.0404,
+  "today_outside_halves_with_footways_residents": 18956,
+  "today_without_road_residents": 2016,
+  "plan_north_residents": 419788,
+  "plan_south_residents": 369017,
+  "plan_outside_halves_residents": 71220,
+  "plan_without_road_residents": 6898,
+  "crossings_road_count": 198,
+  "crossings_rail_count": 29,
+  "crossings_north_south_road_count": 14,
+  "crossings_north_south_rail_count": 4,
+  "best_crossing_length_in_zone_m": 410,
+  "best_crossing_max_depth_rp500_m": 8.03,
+  "best_crossing_residents_linked": 26075,
+  "north_south_road_crossings_min_max_depth_rp500_m": 2.96,
+  "plan_halves_joined_residents": 788805,
+  "plan_halves_joined_share": 0.9172,
+  "metro_and_tram_400m_plan_share": 0.6096,
+  "metro_and_tram_400m_today_share": 0.5881,
+  "metro_tram_rail_400m_plan_share": 0.7226,
+  "metro_tram_rail_400m_today_share": 0.6919
+ },
  "plan": {
   "file": "plan/districts.geojson",
   "version": "valencia_housing_v0",
@@ -8,7 +36,9 @@
    "grid_people_hazards": "6b9539797ece4388",
    "grid_land_cover": "28b471bd4bc88dc6",
    "check_city": "9924905561477caa",
-   "boundary_find_place": "6d3ee25abd3381f0",
+   "boundary_find_place": "6d3ee25abd3381f0"
+  },
+  "other_refs": {
    "boundary_ref": "e39384d8b7900f24"
   }
  },
