@@ -37,12 +37,22 @@ export interface Utopia {
   limitations: string[];
 }
 
+/** The server answers 202 with this while it computes the draft of a large city. */
+export interface UtopiaPending {
+  status: "computing";
+  project_id: string;
+}
+
+export const utopiaReady = (data: Utopia | UtopiaPending | undefined): data is Utopia =>
+  !!data && !("status" in data && data.status === "computing");
+
 export function useUtopia(id: string, enabled: boolean) {
   return useQuery({
     queryKey: ["projects", id, "utopia"],
     queryFn: enabled ? ({ signal }) => api.getUtopia(id, signal) : skipToken,
     staleTime: Infinity,
     retry: 1,
+    refetchInterval: (query) => (query.state.data && !utopiaReady(query.state.data) ? 2000 : false),
   });
 }
 

@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import threading
+from concurrent.futures import Future, ThreadPoolExecutor
 from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
@@ -53,7 +55,10 @@ class Utopia(BaseModel):
 
 
 _cache: dict[tuple[str, Any], dict[str, Any]] = {}
+_running: dict[tuple[str, Any], Future] = {}
 _lock = threading.Lock()
+# One draft at a time: a large city takes minutes on the two cores of the server.
+_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="utopia")
 
 
 def _revision(source, project_id: str):
@@ -63,19 +68,37 @@ def _revision(source, project_id: str):
     return None
 
 
-@router.get("/utopia", response_model=Utopia, response_model_by_alias=True)
-def utopia(project_id: str, request: Request) -> dict[str, Any]:
+def _build(source, project_id: str, revision) -> dict[str, Any]:
+    return {**build_utopia(source, project_id), "revision": revision}
+
+
+@router.get("/utopia", response_model=Utopia, response_model_by_alias=True,
+            responses={202: {"description": "The draft is being computed; ask again."}})
+def utopia(project_id: str, request: Request, wait_s: float = 20.0):
+    """The draft of the current revision. A large city answers 202 until the draft is computed."""
     source = request.app.state.source
     revision = _revision(source, project_id)
     key = (project_id, revision)
     with _lock:
         cached = _cache.get(key)
+        job = _running.get(key)
+        if cached is None and job is None:
+            job = _running[key] = _pool.submit(_build, source, project_id, revision)
     if cached is not None:
         return cached
     try:
-        result = {**build_utopia(source, project_id), "revision": revision}
+        result = job.result(timeout=max(0.0, min(wait_s, 50.0)))
+    except TimeoutError:
+        return JSONResponse(status_code=202, content={"status": "computing", "project_id": project_id})
     except MissingInputs as exc:
+        with _lock:
+            _running.pop(key, None)
         raise HTTPException(status_code=409, detail=str(exc)) from None
+    except Exception:
+        with _lock:
+            _running.pop(key, None)
+        raise
     with _lock:
         _cache[key] = result
+        _running.pop(key, None)
     return result

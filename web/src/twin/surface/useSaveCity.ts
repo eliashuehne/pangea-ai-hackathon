@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useProject } from "@/app/api/hooks";
 import { activeRun, useSaveCityReadiness, useSaveCityRun, useStartSaveCityRun } from "@/app/api/saveCity";
-import { useUtopia, utopiaRun } from "@/app/api/utopia";
+import { useUtopia, utopiaReady, utopiaRun } from "@/app/api/utopia";
 import { projectTwinPath } from "@/app/routes/project/saveCityPresentation";
 import { twin } from "../core/store";
 import type { SurfaceMountProps } from "../core/surface";
@@ -96,7 +96,7 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
 
   useEffect(() => {
     const data = utopia.data;
-    if (!utopiaAsked || !data || !grids || revision == null || recording || !data.scenes.length) return;
+    if (!utopiaAsked || !utopiaReady(data) || !grids || revision == null || recording || !data.scenes.length) return;
     const identity = `${project}:${revision}`;
     if (openedUtopia.current === identity) return;
     const open = () => {
@@ -142,7 +142,8 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
   const stepCount = runStep && total > 1 ? `Step ${Math.min(finished + 1, total)} of ${total}: ` : "";
   const mutationError = start.error?.message;
   const utopiaText = utopiaAsked && !openedUtopia.current
-    ? (utopia.isFetching ? "Drawing the utopia draft of the city" : utopia.error ? `The utopia draft failed: ${utopia.error.message}` : null)
+    ? (utopia.error ? `The utopia draft failed: ${utopia.error.message}`
+      : utopia.isFetching || (utopia.data && !utopiaReady(utopia.data)) ? "Drawing the utopia draft of the city" : null)
     : null;
   const text = mutationError ?? utopiaText
     ?? (start.isPending ? "Starting Save the city"
@@ -163,7 +164,7 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
     utopia: () => {
       openedUtopia.current = null;
       if (!utopiaAsked) setUtopiaAsked(true);
-      else if (utopia.data && grids && revision != null) {
+      else if (utopiaReady(utopia.data) && grids && revision != null) {
         openedUtopia.current = `${project}:${revision}`;
         openChanges(utopiaRun(utopia.data, revision), boundary, grids, undefined, utopia.data.flight);
       }
