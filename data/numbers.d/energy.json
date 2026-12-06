@@ -5,7 +5,7 @@
    "id": "valencia.energy.cooling.degree_days",
    "value": 1816,
    "unit": "degree days per year (base 18 C)",
-   "text": "The hottest projected cell of Valencia has 1,816 cooling degree days a year in 2041-2060 (SSP5-8.5, 90th percentile of the climate models); the energy system is sized on it.",
+   "text": "Cooling degree days a year in Valencia's hottest projected cell, 2041-2060 (SSP5-8.5, 90th percentile of the climate models, base 18 C); the energy system is sized on it.",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -19,7 +19,7 @@
    "id": "valencia.energy.hot_days.max_days",
    "value": 50,
    "unit": "days per year above 35 C",
-   "text": "Valencia will see up to 50 days a year above 35 C in 2041-2060, so the cooling peak is sized for a 35 C day.",
+   "text": "Days a year above 35 C in Valencia in 2041-2060 at most; the cooling peak is sized for a 35 C day.",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -33,7 +33,7 @@
    "id": "valencia.energy.solar.pvout_max_kwh_per_kwp_day",
    "value": 4.538,
    "unit": "kWh per kWp per day",
-   "text": "Valencia's sunniest cell yields 4.538 kWh per installed kWp a day (Global Solar Atlas).",
+   "text": "Solar yield of Valencia's sunniest cell per installed kWp and day (Global Solar Atlas).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -47,7 +47,7 @@
    "id": "valencia.energy.wind.power_max_w_m2",
    "value": 243.1,
    "unit": "W/m2",
-   "text": "Valencia's windiest cell has 243 W/m2 of wind power at 100 m (Global Wind Atlas).",
+   "text": "Wind power density at 100 m in Valencia's windiest cell (Global Wind Atlas).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -61,7 +61,7 @@
    "id": "valencia.energy.formula.hours_per_degree_day",
    "value": 24,
    "unit": "h per degree day",
-   "text": "Cooling heat follows the degree-day method: UA times cooling degree days times 24 hours.",
+   "text": "Hours per degree day in the degree-day method: yearly cooling heat equals UA times cooling degree days times this factor.",
    "source": {
     "kind": "external",
     "url": "https://daniel-soto.gitbook.io/em/building-applications/heating-cooling-degree-days",
@@ -74,7 +74,7 @@
    "id": "valencia.energy.homes.floor_area_per_resident_m2",
    "value": 39.89,
    "unit": "m2 per resident",
-   "text": "A Valencia resident lives in 39.89 m2 of home on average (city indicator 02102360, 2020).",
+   "text": "Useful floor area of home per resident in Valencia (city indicator 02102360, 2020).",
    "source": {
     "kind": "external",
     "url": "https://www.valencia.es/estadistica/IndSoc/F02102360.pdf",
@@ -86,7 +86,7 @@
    "id": "valencia.energy.envelope.u_w_per_m2k",
    "value": 0.9,
    "unit": "W per m2 and K",
-   "text": "Homes are taken at the Spanish code limit for renovated envelopes in climate zone B: 0.90 W per m2 and K.",
+   "text": "Heat transfer through a home's envelope per m2 and kelvin, at the Spanish code limit for renovations in climate zone B.",
    "source": {
     "kind": "external",
     "url": "https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf",
@@ -98,7 +98,7 @@
    "id": "valencia.energy.ac.seer",
    "value": 4.6,
    "unit": "ratio",
-   "text": "Air conditioners convert electricity to cooling at the EU minimum seasonal efficiency of 4.6.",
+   "text": "Seasonal efficiency of air conditioners, the EU minimum for units under 6 kW.",
    "source": {
     "kind": "external",
     "url": "https://eur-lex.europa.eu/eli/reg/2012/206/oj",
@@ -110,7 +110,7 @@
    "id": "valencia.energy.ac.eer",
    "value": 3.2,
    "unit": "ratio",
-   "text": "At the hottest hour they convert at 3.2, the class A threshold of the EU label.",
+   "text": "Efficiency of air conditioners at the hottest hour, the class A threshold of the EU label.",
    "source": {
     "kind": "external",
     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32002L0031",
@@ -122,7 +122,7 @@
    "id": "valencia.energy.city_2020.electricity_gwh",
    "value": 2444.31,
    "unit": "GWh per year",
-   "text": "Valencia used 2,444 GWh of electricity in 2020.",
+   "text": "Electricity Valencia used in 2020 (city statistical yearbook).",
    "source": {
     "kind": "external",
     "url": "https://www.valencia.es/estadistica/Recull/Recull2022_Castellano.pdf",
@@ -134,7 +134,7 @@
    "id": "valencia.energy.city_2021.residents",
    "value": 797665,
    "unit": "residents",
-   "text": "Valencia had 797,665 registered residents on 1 January 2021.",
+   "text": "Registered residents of Valencia on 1 January 2021 (city statistical yearbook).",
    "source": {
     "kind": "external",
     "url": "https://www.valencia.es/estadistica/Recull/Recull2022_Castellano.pdf",
@@ -146,7 +146,7 @@
    "id": "valencia.energy.spain_grid.peak_mw",
    "value": 38272,
    "unit": "MW",
-   "text": "Spain's peninsular grid peaked at 38,272 MW in 2024.",
+   "text": "Highest load of Spain's peninsular grid in 2024 (Red Electrica).",
    "source": {
     "kind": "external",
     "url": "https://ree.es/sites/default/files/2024-12/1912_NP%20Cierre%202024.pdf",
@@ -158,7 +158,7 @@
    "id": "valencia.energy.spain_grid.demand_gwh",
    "value": 231808,
    "unit": "GWh per year",
-   "text": "Spain's peninsular grid delivered 231,808 GWh in 2024.",
+   "text": "Electricity delivered by Spain's peninsular grid in 2024 (Red Electrica).",
    "source": {
     "kind": "external",
     "url": "https://ree.es/sites/default/files/2025-01/03012025_NP_Demanda_DIC_Nacional.pdf",
@@ -170,7 +170,7 @@
    "id": "valencia.energy.spain_grid.peak_to_average",
    "value": 1.4503,
    "unit": "ratio",
-   "text": "The Spanish grid's peak is 1.45 times its average load.",
+   "text": "Ratio of the Spanish grid's peak to its average load in 2024.",
    "source": {
     "kind": "calc",
     "expr": "a / (b * 1000 / 8784)",
@@ -185,7 +185,7 @@
    "id": "valencia.energy.spain_grid.renewable_pct",
    "value": 56.8,
    "unit": "%",
-   "text": "Power from the grid was 56.8 % renewable in 2024, with wind the largest source at 23.2 %.",
+   "text": "Share of renewable power in Spain's electricity in 2024 (Red Electrica).",
    "source": {
     "kind": "external",
     "url": "https://ree.es/sites/default/files/2025-03/1803_ISE_Nacional_1.pdf",
@@ -197,7 +197,7 @@
    "id": "valencia.energy.rooftop.usable_share",
    "value": 0.294,
    "unit": "share of footprint",
-   "text": "0.294 of each roof carries panels: half of roofs suit PV, and 60 % of that is left after spacing and walkways.",
+   "text": "Share of a building's footprint that carries rooftop panels: suitable roofs times the area left after spacing and walkways.",
    "source": {
     "kind": "external",
     "url": "https://doi.org/10.1016/j.rser.2019.109309",
@@ -210,7 +210,7 @@
    "id": "valencia.energy.rooftop.kwp_per_m2",
    "value": 0.2,
    "unit": "kWp per m2",
-   "text": "Panels deliver 0.20 kWp per m2, below the 22 % efficiency of today's commercial modules.",
+   "text": "Installed solar power per m2 of panel area.",
    "source": {
     "kind": "external",
     "url": "https://www.ise.fraunhofer.de/en/publications/studies/photovoltaics-report",
@@ -222,7 +222,7 @@
    "id": "valencia.energy.ground.kwp_per_m2",
    "value": 0.0865,
    "unit": "kWp per m2 of land",
-   "text": "Ground solar packs 0.0865 kWp per m2 of land, the 2019 median of fixed-tilt plants.",
+   "text": "Installed solar power per m2 of land in a fixed-tilt ground plant (2019 median).",
    "source": {
     "kind": "external",
     "url": "https://emp.lbl.gov/publications/land-requirements-utility-scale-pv",
@@ -235,7 +235,7 @@
    "id": "valencia.energy.homes.floor_area_km2",
    "value": 34.31,
    "unit": "km2",
-   "text": "860,025 residents x 39.89 m2 = 34.31 km2 of homes to cool.",
+   "text": "Floor area of all homes to cool: residents times floor area per resident.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -258,7 +258,7 @@
    "id": "valencia.energy.cooling.heat_gwh",
    "value": 1346.0,
    "unit": "GWh per year",
-   "text": "Cooling every home through the hottest projected year takes 1,346 GWh of heat removal.",
+   "text": "Heat that air conditioning removes from all homes in the hottest projected year.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -280,7 +280,7 @@
    "id": "valencia.energy.cooling.electricity_gwh",
    "value": 292.6,
    "unit": "GWh per year",
-   "text": "That heat costs 293 GWh of electricity a year (340 kWh per resident).",
+   "text": "Electricity for cooling all homes in the hottest projected year.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -302,7 +302,7 @@
    "id": "valencia.energy.other.electricity_gwh",
    "value": 2635.4,
    "unit": "GWh per year",
-   "text": "All other electricity: 3,064 kWh per resident, as Valencia used in 2020, = 2,635 GWh.",
+   "text": "Electricity for everything except the new cooling demand, at Valencia's 2020 use per resident.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -324,7 +324,7 @@
    "id": "valencia.energy.demand.total_gwh",
    "value": 2928.0,
    "unit": "GWh per year",
-   "text": "Valencia's yearly electricity demand in the hottest projected case: 2,928 GWh.",
+   "text": "Valencia's yearly electricity demand in the hottest projected case: cooling plus all other uses.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -347,7 +347,7 @@
    "id": "valencia.energy.peak.cooling_mw",
    "value": 164.0,
    "unit": "MW",
-   "text": "Cooling peak on a 35 C day: 164 MW.",
+   "text": "Electric load of cooling on a 35 C day.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -369,7 +369,7 @@
    "id": "valencia.energy.peak.total_mw",
    "value": 600.3,
    "unit": "MW",
-   "text": "The grid is sized for 600 MW: 436 MW of other load at the Spanish peak-to-average ratio plus 164 MW of cooling.",
+   "text": "Peak load the grid is sized for: other load at the Spanish peak-to-average ratio plus the cooling peak.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -392,7 +392,7 @@
    "id": "valencia.energy.rooftop.buildings_count",
    "value": 33087,
    "unit": "buildings",
-   "text": "Rooftop solar goes on 33,087 buildings outside the freed land and the hazard zones.",
+   "text": "Buildings that get rooftop solar: outside the freed land and outside every counted hazard zone.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -416,7 +416,7 @@
    "id": "valencia.energy.rooftop.capacity_mwp",
    "value": 747.6,
    "unit": "MWp",
-   "text": "12.71 km2 of roofs x 0.294 x 0.20 kWp per m2 = 748 MWp.",
+   "text": "Installed rooftop solar power on those buildings.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -439,7 +439,7 @@
    "id": "valencia.energy.rooftop.yield_gwh",
    "value": 1234.4,
    "unit": "GWh per year",
-   "text": "Rooftop solar yields 1,234 GWh a year at each building's solar yield.",
+   "text": "Yearly rooftop solar yield at the solar yield of each building's cell.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -463,7 +463,7 @@
    "id": "valencia.energy.ground.capacity_mwp",
    "value": 5.34,
    "unit": "MWp",
-   "text": "Ground solar on 12 sites of bare land and paved yards outside every zone: 6.17 ha, 5.34 MWp.",
+   "text": "Installed ground solar power on bare land and paved yards outside every counted zone.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -486,7 +486,7 @@
    "id": "valencia.energy.ground.yield_gwh",
    "value": 8.82,
    "unit": "GWh per year",
-   "text": "Ground solar yields 8.82 GWh a year.",
+   "text": "Yearly ground solar yield.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -508,7 +508,7 @@
    "id": "valencia.energy.wind.turbines_count",
    "value": 0,
    "unit": "turbines",
-   "text": "No wind turbine fits: every safe cell is either green or close to homes, so the plan takes wind power from the grid.",
+   "text": "Wind turbines that fit on safe land that is not green and away from homes.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -531,7 +531,7 @@
    "id": "valencia.energy.wind_cell_01.turbine_gwh",
    "value": 8.07,
    "unit": "GWh per year",
-   "text": "The windiest safe cell has 242 W/m2 at 100 m; one 3.4 MW turbine there would make 8.1 GWh a year. Not built: 100 % green land.",
+   "text": "Yearly yield one 3.4 MW turbine would have on Valencia's windiest safe cell, which is green land and therefore not used.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -555,7 +555,7 @@
    "id": "valencia.energy.wind_cell_02.turbine_gwh",
    "value": 6.48,
    "unit": "GWh per year",
-   "text": "The windiest safe cell that is not green has 178 W/m2 at 100 m; one 3.4 MW turbine there would make 6.5 GWh a year. Not built: plan homes 154 m away, inside the 300 m clearance.",
+   "text": "Yearly yield one 3.4 MW turbine would have on the windiest safe cell that is not green, which lies too close to plan homes and is therefore not used.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -579,7 +579,7 @@
    "id": "valencia.energy.local.supply_gwh",
    "value": 1243.3,
    "unit": "GWh per year",
-   "text": "Sun and wind inside the city deliver 1,243 GWh a year.",
+   "text": "Yearly electricity from sun and wind inside the city.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -601,7 +601,7 @@
    "id": "valencia.energy.local.cover_pct",
    "value": 42.5,
    "unit": "%",
-   "text": "Local sun and wind cover 42 % of the yearly demand; the grid brings the rest.",
+   "text": "Share of the yearly demand that sun and wind inside the city cover; the grid brings the rest.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -624,7 +624,7 @@
    "id": "valencia.energy.substations.count",
    "value": 18,
    "unit": "substations",
-   "text": "The toolkit lists 18 substations in Valencia.",
+   "text": "Substations the toolkit lists in Valencia.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -645,7 +645,7 @@
    "id": "valencia.energy.substations.in_zone_count",
    "value": 6,
    "unit": "substations",
-   "text": "6 of 18 substations stand in a counted hazard zone; each gets a replacement site on safe ground.",
+   "text": "Substations that stand in a counted hazard zone at their point; each gets a replacement site on safe ground.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",
@@ -669,7 +669,7 @@
    "id": "valencia.energy.sites.verified_count",
    "value": 52,
    "unit": "sites",
-   "text": "52 of 65 new energy sites carry a read_sites receipt with zone share 0 for every counted hazard.",
+   "text": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/energy.py",

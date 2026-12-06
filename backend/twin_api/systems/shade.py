@@ -24,7 +24,7 @@ It then
 All thresholds and their reasons are in systems/shade_config.json.
 Residents after the plan per cell: each district's declared residents
 (plan/districts.geojson) are spread over its cells by the plan's own rule
-(scripts/build_plan.py): today's residents stay, newcomers fill the free
+(backend/twin_api/plan/build.py): today's residents stay, newcomers fill the free
 room of each cell up to the density cap in plan/plan_meta.json, in
 proportion to that room. Districts that do not fit the rule are spread by
 GHSL built surface. The meta file says which rule each district used.
@@ -54,6 +54,7 @@ from pathlib import Path
 
 from ..grid import COMPARED, num, read_grid
 from ..paths import REPO_ROOT as ROOT
+from ..register_entries import to_register
 
 SCRIPT = "backend/twin_api/systems/shade.py"
 INSET = 1e-6  # degrees, about 0.1 m
@@ -78,7 +79,7 @@ class Grid:
         self.bands.update({name: bb[i] for i, name in enumerate(nb)})
         pop = self.bands["population"]
         self.inside = [not math.isnan(v) for v in pop]
-        self.area = [0.0] * self.n  # m2, same formula as scripts/build_plan.py
+        self.area = [0.0] * self.n  # m2, same formula as backend/twin_api/plan/build.py
         for y in range(self.h):
             lat = self.north - (y + 0.5) * self.px
             a = (self.px * 111320 * math.cos(math.radians(lat))) * (self.px * 110574)
@@ -1022,9 +1023,20 @@ def main(argv=None) -> int:
         {"type": "FeatureCollection", "name": "valencia_shade_sites", "features": sites},
         indent=1, ensure_ascii=False))
     numbers = [e for e in numbers if e["value"] is not None]
+    numbers, ids, extra = to_register(
+        numbers, city="valencia", area="shade", script=SCRIPT,
+        command="uv run python -m twin_api.systems.shade (from backend/)",
+        outputs=["systems/shade.geojson", "systems/shade_meta.json"],
+        fallback=("systems/shade_meta.json", "register_values"))
+    for f in features:
+        f["properties"]["numbers"] = [ids.get(n, n) for n in f["properties"].get("numbers", [])]
+    (out_sys / "shade.geojson").write_text(json.dumps(fc, indent=1, ensure_ascii=False))
+    if extra:
+        meta["register_values"] = extra
+        (out_sys / "shade_meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
     nd = ROOT / "data/numbers.d"
     nd.mkdir(parents=True, exist_ok=True)
-    (nd / "shade.json").write_text(json.dumps(numbers, indent=1, ensure_ascii=False))
+    (nd / "shade.json").write_text(json.dumps({"area": "shade", "numbers": numbers}, indent=1, ensure_ascii=False))
     pts = sum(sum(len(r[0]) for r in f["geometry"]["coordinates"]) for f in sites)
     print(json.dumps({"totals": totals, "sites": len(sites), "site_points": pts,
                       "register_entries": len(numbers)}, indent=1))

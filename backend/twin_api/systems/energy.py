@@ -634,6 +634,49 @@ def receipt_requests(feats: list) -> list:
 CMD = "cd backend && python3 -m twin_api.systems.energy"
 
 
+
+# Register texts name what a number is, not the number itself (the register and the twin show the value).
+TEXTS = {
+    "cooling.degree_days": "Cooling degree days a year in Valencia's hottest projected cell, 2041-2060 (SSP5-8.5, 90th percentile of the climate models, base 18 C); the energy system is sized on it.",
+    "hot_days.max_days": "Days a year above 35 C in Valencia in 2041-2060 at most; the cooling peak is sized for a 35 C day.",
+    "solar.pvout_max_kwh_per_kwp_day": "Solar yield of Valencia's sunniest cell per installed kWp and day (Global Solar Atlas).",
+    "wind.power_max_w_m2": "Wind power density at 100 m in Valencia's windiest cell (Global Wind Atlas).",
+    "formula.hours_per_degree_day": "Hours per degree day in the degree-day method: yearly cooling heat equals UA times cooling degree days times this factor.",
+    "homes.floor_area_per_resident_m2": "Useful floor area of home per resident in Valencia (city indicator 02102360, 2020).",
+    "envelope.u_w_per_m2k": "Heat transfer through a home's envelope per m2 and kelvin, at the Spanish code limit for renovations in climate zone B.",
+    "ac.seer": "Seasonal efficiency of air conditioners, the EU minimum for units under 6 kW.",
+    "ac.eer": "Efficiency of air conditioners at the hottest hour, the class A threshold of the EU label.",
+    "city_2020.electricity_gwh": "Electricity Valencia used in 2020 (city statistical yearbook).",
+    "city_2021.residents": "Registered residents of Valencia on 1 January 2021 (city statistical yearbook).",
+    "spain_grid.peak_mw": "Highest load of Spain's peninsular grid in 2024 (Red Electrica).",
+    "spain_grid.demand_gwh": "Electricity delivered by Spain's peninsular grid in 2024 (Red Electrica).",
+    "spain_grid.peak_to_average": "Ratio of the Spanish grid's peak to its average load in 2024.",
+    "spain_grid.renewable_pct": "Share of renewable power in Spain's electricity in 2024 (Red Electrica).",
+    "rooftop.usable_share": "Share of a building's footprint that carries rooftop panels: suitable roofs times the area left after spacing and walkways.",
+    "rooftop.kwp_per_m2": "Installed solar power per m2 of panel area.",
+    "ground.kwp_per_m2": "Installed solar power per m2 of land in a fixed-tilt ground plant (2019 median).",
+    "homes.floor_area_km2": "Floor area of all homes to cool: residents times floor area per resident.",
+    "cooling.heat_gwh": "Heat that air conditioning removes from all homes in the hottest projected year.",
+    "cooling.electricity_gwh": "Electricity for cooling all homes in the hottest projected year.",
+    "other.electricity_gwh": "Electricity for everything except the new cooling demand, at Valencia's 2020 use per resident.",
+    "demand.total_gwh": "Valencia's yearly electricity demand in the hottest projected case: cooling plus all other uses.",
+    "peak.cooling_mw": "Electric load of cooling on a 35 C day.",
+    "peak.total_mw": "Peak load the grid is sized for: other load at the Spanish peak-to-average ratio plus the cooling peak.",
+    "rooftop.buildings_count": "Buildings that get rooftop solar: outside the freed land and outside every counted hazard zone.",
+    "rooftop.capacity_mwp": "Installed rooftop solar power on those buildings.",
+    "rooftop.yield_gwh": "Yearly rooftop solar yield at the solar yield of each building's cell.",
+    "ground.capacity_mwp": "Installed ground solar power on bare land and paved yards outside every counted zone.",
+    "ground.yield_gwh": "Yearly ground solar yield.",
+    "wind.turbines_count": "Wind turbines that fit on safe land that is not green and away from homes.",
+    "wind_cell_01.turbine_gwh": "Yearly yield one 3.4 MW turbine would have on Valencia's windiest safe cell, which is green land and therefore not used.",
+    "wind_cell_02.turbine_gwh": "Yearly yield one 3.4 MW turbine would have on the windiest safe cell that is not green, which lies too close to plan homes and is therefore not used.",
+    "local.supply_gwh": "Yearly electricity from sun and wind inside the city.",
+    "local.cover_pct": "Share of the yearly demand that sun and wind inside the city cover; the grid brings the rest.",
+    "substations.count": "Substations the toolkit lists in Valencia.",
+    "substations.in_zone_count": "Substations that stand in a counted hazard zone at their point; each gets a replacement site on safe ground.",
+    "sites.verified_count": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
+}
+
 def register_values(cfg, dem, roof, ground, wnd, ss, totals, rc) -> dict:
     """Values the register reads from systems/energy_meta.json (path register.<key>)."""
     checks = {c["id"]: c for c in wnd.get("checks", [])}
@@ -815,6 +858,8 @@ def numbers(cfg, reg, ss, wnd) -> dict:
           f"{reg['sites_verified_count']} of {reg['sites_count']} new energy sites carry a read_sites receipt with zone share 0 for every counted hazard.",
           sc("sites_verified_count", "match each site's geometry to a read_sites call and check zone_share", ["data/calllog.jsonl"], grids)),
     ]
+    for n in out:
+        n["text"] = TEXTS.get(n["id"].replace("valencia.energy.", ""), n["text"])
     return {"area": "energy", "numbers": out}
 
 
