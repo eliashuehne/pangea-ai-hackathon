@@ -29,6 +29,8 @@ Für die Aufnahme gilt laut Test:
 - Jede Aufnahme startet mit Johannes' Chrome: `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" python3.12 "$HV" webrec …`. Der mitgelieferte Browser zeichnet 3D in Software und bräuchte bei viel Bewegung über zwei Stunden.
 - Die Animationen des Twins laufen nach der Uhr und nicht in festen Schritten je Bild. Mit festen Schritten lief der Film im Test etwa zwanzigmal zu schnell.
 - Der eingeblendete Mauszeiger wird in Szenen ohne Klick ausgeblendet.
+- Die Musikdatei aus der Bibliothek von demoreel darf nicht weitergegeben werden. Der Ordner `pangeai-video/music/` kommt in die `.gitignore` und nicht ins Repo.
+- Der Film wird erst aufgenommen, wenn Flug und Aussehen des Twins stehen (Johannes, gegen 18:20).
 - Die Messung stammt vom Kern des Twins ohne alle Gebäude und Straßen. Mit dem fertigen Flug einmal wiederholen.
 
 | Zeit | Abschnitt | Bild | Text im Bild |
