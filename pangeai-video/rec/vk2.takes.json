@@ -1,0 +1,6 @@
+{"base": "http://localhost:5191",
+ "view": {"twin-view:2:venice": {"trafficDensity": "off"}, "twin-view:2:karachi": {"trafficDensity": "off"}},
+ "takes": [
+  {"id": "city-venice-nah", "path": "/projects/venice/twin?look=model&time=day&ui=0&film=1&pace=6&view=12.3375,45.4365,13.9,0,0", "seconds": 5, "start": "", "script": "zones-plan.js"},
+  {"id": "city-karachi-nah", "path": "/projects/karachi/twin?look=model&time=day&ui=0&film=1&pace=6&view=67.0143,24.8492,13.5,0,0", "seconds": 5, "start": "", "script": "zones-plan.js"}
+ ]}
