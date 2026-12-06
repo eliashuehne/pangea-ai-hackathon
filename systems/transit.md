@@ -33,7 +33,7 @@ All GeoJSON is a FeatureCollection in WGS84 (lon, lat) and follows the feature c
 | Property | Unit | Meaning |
 |---|---|---|
 | `id` | text | `DP-<row>-<col>-<component>`: bin row and column on the 100 m grid of `6b9539797ece4388` (bins of 4 x 5 cells), plus the road part. Stable while the grid and the road network stay the same |
-| `residents` | people | Plan residents in this bin and road part; all points add up to the plan total (860,025 for plan v0) |
+| `residents` | people | Plan residents in this bin and road part; all points add up to the plan total (860,025 for plan v0e) |
 | `component` | text | Road part the residents reach without using a zone segment: `north`, `south`, `part_NN` (smaller parts, numbered by today's residents), `part_z…` (parts with no residents today), `no_road` (no kept road in the cell or a neighbouring cell) |
 | `housing_area_m2` | m² | Housing area of the plan's districts inside the bin and part |
 | `district_ids` | list | Plan districts that contribute |
