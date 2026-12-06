@@ -253,11 +253,37 @@ def build_utopia(source, project_id: str) -> dict[str, Any]:
             return math.nan
         return float(cover.bands[name][j])
 
+    # Without mapped parks, a cell with at least half green land cover counts as a park (as plan.green_access).
+    green_cells: set[int] | None = None
+    near_green: set[int] = set()
+    park_label = "Residents within 300 m of a park of at least 0.5 ha"
+    park_word = "a park"
+    if park_receipts is None and cover is not None:
+        green_cells = set()
+        for i in map(int, np.flatnonzero(inside)):
+            share = np.nansum([cover_value("land_cover:" + name, i) for name in GREEN])
+            if share >= 0.5:
+                green_cells.add(i)
+        for i in green_cells:
+            near_green.update(reach(i))
+        park_receipts = set(cover.input.receipt_ids)
+        park_label = "Residents within 300 m of green land cover of at least 0.5 ha"
+        park_word = "green space"
+        limitations.append("Without mapped parks, a grid cell with at least half green land cover counts as a park.")
+
+    def has_park(j: int) -> bool:
+        return j in near_green if green_cells is not None else park_distance(j) < INF
+
+    def is_park(i: int) -> bool:
+        return i in green_cells if green_cells is not None else (park_index is not None and park_distance(i) == 0.0)
+
     candidates = []
     for i in map(int, np.flatnonzero(interior & (pop <= POCKET_MAX_RESIDENTS) & (built > 0) & ~exposed)):
+        if park_receipts is None:
+            break
         if i in keep or i in arrivals or i in freed or after[i] > POCKET_MAX_RESIDENTS:
             continue
-        if park_index is not None and park_distance(i) == 0.0:
+        if is_park(i):
             continue
         if cover is not None:
             built_up = cover_value("land_cover:built-up", i)
@@ -271,7 +297,7 @@ def build_utopia(source, project_id: str) -> dict[str, Any]:
     for i in freed:
         covered.update(reach(i))
     populated_after = [int(j) for j in np.flatnonzero(inside & (after > 0))]
-    deficit = {j: float(after[j]) for j in populated_after if park_distance(j) == INF and j not in covered}
+    deficit = {j: float(after[j]) for j in populated_after if not has_park(j) and j not in covered}
 
     def gain(i: int) -> float:
         return sum(deficit.get(j, 0.0) for j in reach(i))
@@ -330,9 +356,9 @@ def build_utopia(source, project_id: str) -> dict[str, Any]:
                      "receipt_ids": sorted(receipts)})
 
     if park_receipts is not None:
-        has_today = np.array([pop_in[i] > 0 and park_distance(i) < INF for i in cells])
-        has_after = np.array([after_in[i] > 0 and (park_distance(i) < INF or i in covered) for i in cells])
-        part(livability, "park_300m", "Residents within 300 m of a park of at least 0.5 ha",
+        has_today = np.array([pop_in[i] > 0 and has_park(i) for i in cells])
+        has_after = np.array([after_in[i] > 0 and (has_park(i) or i in covered) for i in cells])
+        part(livability, "park_300m", park_label,
              _share(pop_in, has_today), _share(after_in, has_after), shared | park_receipts)
     if cover is not None:
         cover_inside = boundary_mask(boundary, cover.west, cover.north, cover.px, cover.px, cover.w, cover.h).ravel()
@@ -417,7 +443,7 @@ def build_utopia(source, project_id: str) -> dict[str, Any]:
         lon, lat_ = grid.center(best)
         scenes.append(_scene(
             "utopia-park", "A park where none was in reach",
-            f"A park on built land without residents gives {served:,.0f} residents a park within 300 m.",
+            f"A park on built land without residents gives {served:,.0f} residents {park_word} within 300 m.",
             [_feature(_polygon(grid, best), "park_candidate", "Pocket park", residents_with_modeled_walk=round(served),
                       walk_limit_m=round(PARK_M), grid_resolution_m=grid.cell_m)]))
         scenes[-1]["bbox"] = _bbox([(lon, lat_)], PAD_M)
@@ -462,8 +488,8 @@ def build_utopia(source, project_id: str) -> dict[str, Any]:
             features.append(_feature(_cells_geometry(grid, rest_freed), "park_freed", "Parks on freed land",
                                      parks=len(rest_freed)))
         park_part = next((p for p in livability if p["key"] == "park_300m"), None)
-        tail = (f" {park_part['utopia']:.0f} % of residents have a park within 300 m, against {park_part['today']:.0f} % "
-                "today." if park_part else "")
+        tail = (f" {park_part['utopia']:.0f} % of residents have {park_word} within 300 m, against "
+                f"{park_part['today']:.0f} % today." if park_part else "")
         scenes.append(_scene(
             "utopia-parks", "Every new park from above",
             f"{len(new_parks)} pocket parks and {len(freed)} parks on freed land.{tail}", features))

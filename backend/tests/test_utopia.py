@@ -136,3 +136,14 @@ def test_utopia_without_population_band_is_refused(tmp_path):
         patch.setattr(app.state, "source", NoGrid(tmp_path))
         response = client.get("/api/v1/projects/inland-city/utopia")
     assert response.status_code == 409
+
+
+def test_utopia_without_mapped_parks_counts_green_land_cover(tmp_path):
+    fixture = CityFixture(tmp_path)
+    del fixture.layers["osm.parks"]
+    result = build_utopia(fixture, "inland-city")
+    parks = next(p for p in result["livability"]["parts"] if p["key"] == "park_300m")
+    assert parks["label"] == "Residents within 300 m of green land cover of at least 0.5 ha"
+    assert "grid.cover-receipt" in parks["receipt_ids"]
+    assert any("green land cover counts as a park" in text for text in result["limitations"])
+    assert "green space within 300 m" in result["scenes"][0]["caption"]
