@@ -25,7 +25,9 @@ Status of this draft: the city today, the boundary, the call log, the number reg
 
 ## Today and with the plan
 
-The table gives the residents and the built area in each counted zone. The today columns are check_city's numbers for the worst cases of the brief (call `9924905561477caa`). For the plan, the residents in a zone are the declared residents of each housing polygon times the polygon's share in the zone, summed over all polygons; `read_sites` returns both for every polygon, and the built area is counted the same way. All 128 housing polygons of the plan were read back with `read_sites` (`plan/verification.json`), and none lies outside the boundary. Heat counts the whole city as one zone, so check_city does not compare it, and it is not in the table.
+The plan is saved as one shapes ref, `44e956830d55e268` (`plan/verification.json`). The declared `residents` of all its housing polygons add up to 860,025, the population of the city today, so everyone stays in Valencia.
+
+The table gives the residents and the built area (footprint, as GHSL measures it) in each counted zone. The today columns are check_city's numbers for the worst cases of the brief (call `9924905561477caa`). For the plan, the residents in a zone are the declared residents of each housing polygon times the polygon's share in the zone, summed over all polygons; `read_sites` returns both for every polygon, and the built area is counted the same way. All 128 housing polygons of the plan were read back with `read_sites` (`plan/verification.json`), and none lies outside the boundary. Heat counts the whole city as one zone (`city_wide` in check_city), so it is neutral in the comparison and not in the table. Earthquake shaking is compared through the liquefaction zone.
 
 <!-- numbers:table:begin -->
 | Hazard (worst case of the brief) | Residents in the zone today | Residents in the zone with the plan | Built area in the zone today (m²) | Built area in the zone with the plan (m²) |
