@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 2032,
- "verified": 2032,
+ "count": 2033,
+ "verified": 2033,
  "rejected_count": 0,
  "numbers": [
   {
@@ -7669,6 +7669,48 @@
     "path": "liquefaction_gap_rule.max_quake_pga_g_in_city",
     "round": 4
    }
+  },
+  {
+   "id": "valencia.plan.liquefaction_gap.no_zone_share_count",
+   "value": 10,
+   "unit": "count",
+   "text": "Housing districts for which read_sites gives no liquefaction zone share, because the layer has no data under the whole polygon.",
+   "verified": true,
+   "call_id": "6a8df832842981c4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Count of districts where read_sites reports liquefaction as not modelled.",
+    "output": "plan/verification.json",
+    "path": "hazards.liquefaction.districts_not_modelled",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
   },
   {
    "id": "valencia.plan.liquefaction_gap.residents",

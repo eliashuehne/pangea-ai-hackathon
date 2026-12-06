@@ -240,6 +240,12 @@ add("valencia.plan.liquefaction_gap.count", "count",
     "Housing districts where read_sites has no liquefaction data under all or part of the polygon.",
     verify("data_gap_districts", "Districts with a data gap listed by verify_plan.py."),
     VER["data_gap_districts"])
+add("valencia.plan.liquefaction_gap.no_zone_share_count", "count",
+    "Housing districts for which read_sites gives no liquefaction zone share, because the layer has "
+    "no data under the whole polygon.",
+    verify("hazards.liquefaction.districts_not_modelled",
+           "Count of districts where read_sites reports liquefaction as not modelled."),
+    VER["hazards"]["liquefaction"]["districts_not_modelled"], ["readme"])
 add("valencia.plan.liquefaction_gap.residents", "residents",
     "Declared residents in the districts where read_sites has no liquefaction data under all or "
     "part of the polygon.",
