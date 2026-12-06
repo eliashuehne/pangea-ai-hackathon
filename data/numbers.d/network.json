@@ -473,10 +473,10 @@
    }
   },
   {
-   "id": "valencia.network.within_400m_residents.share_pct",
+   "id": "valencia.network.near_network_residents.share_pct",
    "value": 98.6,
    "unit": "%",
-   "text": "Share of the plan's residents who live within 400 m of a line of the safe network.",
+   "text": "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance of an edge of the safe street network (network/edges.geojson), residents spread evenly over their district's cells.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/safe_network.py",
@@ -537,10 +537,10 @@
    }
   },
   {
-   "id": "valencia.network.trunk_within_400m_residents.share_pct",
+   "id": "valencia.network.near_trunk_residents.share_pct",
    "value": 93.0,
    "unit": "%",
-   "text": "Share of the plan's residents who live within 400 m of a trunk line of the safe network.",
+   "text": "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance of a trunk edge of the safe street network (edges with flow of 0.01 or more).",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/safe_network.py",
@@ -562,7 +562,7 @@
      "9924905561477caa",
      "f890881da240e2da"
     ],
-    "step": "as within_400m_residents, with trunk edges only",
+    "step": "as near_network_residents, with trunk edges only",
     "output": "network/meta.json",
     "path": "coverage.share_trunk",
     "scale": 100,

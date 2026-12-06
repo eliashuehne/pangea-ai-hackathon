@@ -1111,16 +1111,18 @@ def register_fragment(meta, crossings, cross_features, park_feature, park_rec, s
            "roads.", "mean network trip divided by mean trip today, minus one", M, "trips.detour_share",
            scale=100, rnd=1)
     cov = m["coverage"]
-    script(nid("within_400m_residents", "share_pct"), round(100 * cov["share_network"], 1), "%",
-           "Share of the plan's residents who live within 400 m of a line of the safe network.",
+    script(nid("near_network_residents", "share_pct"), round(100 * cov["share_network"], 1), "%",
+           "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance "
+           "of an edge of the safe street network (network/edges.geojson), residents spread evenly over their district's cells.",
            "residents spread evenly over the 100 m cells of their district; cells whose centre lies within "
            "400 m of an edge", M, "coverage.share_network", scale=100, rnd=1)
     script(nid("trunk", "length_km"), cov["trunk_km"], "km",
            "Length of the trunk of the safe network, the edges that carry 1 % or more of the "
            "resident-weighted trips.", "sum of lengths of edges with flow of 0.01 or more", M, "coverage.trunk_km")
-    script(nid("trunk_within_400m_residents", "share_pct"), round(100 * cov["share_trunk"], 1), "%",
-           "Share of the plan's residents who live within 400 m of a trunk line of the safe network.",
-           "as within_400m_residents, with trunk edges only", M, "coverage.share_trunk", scale=100, rnd=1)
+    script(nid("near_trunk_residents", "share_pct"), round(100 * cov["share_trunk"], 1), "%",
+           "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance "
+           "of a trunk edge of the safe street network (edges with flow of 0.01 or more).",
+           "as near_network_residents, with trunk edges only", M, "coverage.share_trunk", scale=100, rnd=1)
     rc = m.get("receipts") or {}
     script(nid("sample_edges", "count"), rc.get("sample_edges", 0), "count",
            "Network edges read with read_sites as a sample.",
