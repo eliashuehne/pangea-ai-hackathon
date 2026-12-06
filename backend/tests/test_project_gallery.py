@@ -97,6 +97,9 @@ def test_list_has_summary_progress_and_thumbnail(database):
         headers = {"content-type": "image/webp"}
         assert client.put(f"{path}&revision={revision + 1}", content=WEBP, headers=headers).status_code == 409
         assert client.put(f"{path}&revision={revision}", content=WEBP, headers=headers).status_code == 204
+        assert client.put(f"{path}&build=not a build!", content=WEBP, headers=headers).status_code == 422
+        assert client.put(f"{path}&build=abc", content=WEBP, headers=headers).status_code == 204
+        assert listed()[ready]["thumbnail_build"] == "abc"
 
         href = listed()[ready]["thumbnail"]
         assert href and href.endswith("&view=city-center")

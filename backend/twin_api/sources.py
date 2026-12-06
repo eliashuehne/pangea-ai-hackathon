@@ -62,6 +62,7 @@ class Project(BaseModel):
     updated_at: datetime | None = None
     job: JobProgress | None = None  # the latest job, for progress while it runs
     thumbnail: str | None = None  # href of the 3D preview of the current revision
+    thumbnail_build: str | None = None  # deployed build the preview was captured on
 
 
 class JobProgress(BaseModel):
@@ -350,7 +351,7 @@ class PostGISSource:
                     ).mappings()
                 }
                 thumbs = {
-                    row["project_id"]: (row["sha256"], (row["meta"] or {}).get("view"))
+                    row["project_id"]: (row["sha256"], (row["meta"] or {}).get("view"), (row["meta"] or {}).get("build"))
                     for row in connection.execute(
                         select(revision_assets.c.project_id, revision_assets.c.sha256, revision_assets.c.meta)
                         .select_from(revision_assets.join(projects, and_(
@@ -365,8 +366,8 @@ class PostGISSource:
         return [self._summary(row, jobs.get(row["id"]), thumbs.get(row["id"])) for row in rows]
 
     @staticmethod
-    def _summary(row, job, thumbnail: tuple[str, str | None] | None) -> Project:
-        thumb_sha, thumb_view = thumbnail or (None, None)
+    def _summary(row, job, thumbnail: tuple[str, str | None, str | None] | None) -> Project:
+        thumb_sha, thumb_view, thumb_build = thumbnail or (None, None, None)
         thumb_variant = "&view=city-center" if thumb_view == "city-center" else ""
         place = row["place"] or {}
         check = row["check"] or {}
@@ -383,6 +384,7 @@ class PostGISSource:
             if job is not None else None,
             thumbnail=(f"/api/v1/projects/{row['id']}/assets/{THUMBNAIL_KEY}?v={thumb_sha}{thumb_variant}"
                        if thumb_sha else None),
+            thumbnail_build=thumb_build,
         )
 
     def list_layers(self, project_id: str) -> list[LayerInfo] | None:

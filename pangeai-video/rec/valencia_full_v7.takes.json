@@ -1,0 +1,7 @@
+{"fps": 60, "dissolve_s": 0.8,
+ "note": "B's score 99b8294 (PR #259) + #177 2ac3ecc + #206 bb6f195 + #258, recorded with rec/steprec-film.mjs; frame 0 of every take shows scene time from + 1/60 s, so lead_s = -1/60.",
+ "takes": [
+  {"file": "/Users/johannes/Projects/pangea-hackathon/_agent/entwuerfe/film/fahrt-v7/v7-t1-night.mp4",  "from": 0,    "use": [0, 8.6],     "lead_s": -0.016667},
+  {"file": "/Users/johannes/Projects/pangea-hackathon/_agent/entwuerfe/film/fahrt-v7/v7-t2-golden.mp4", "from": 8.6,  "use": [8.6, 13.4],  "lead_s": -0.016667, "hold_first_s": 1.0, "dissolve_s": 1.0},
+  {"file": "/Users/johannes/Projects/pangea-hackathon/_agent/entwuerfe/film/fahrt-v7/v7-t3-day.mp4",    "from": 12.6, "use": [12.6, 41.0], "lead_s": -0.016667, "dissolve_s": 0.8}
+ ]}
