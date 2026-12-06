@@ -10,6 +10,7 @@
 
 import { PALETTE, rgb, mix, clamp01, smooth } from '../core/style.js';
 import { SOURCES } from '../core/sources.js';
+import { WORLD } from '../core/world.js'; // design study: world looks (?world=w1 | w2 | w3)
 
 // ---- display assumptions (named in the legend) ------------------------------
 const FLOOR_M = 3; // storey height when only num_floors is known
@@ -23,7 +24,10 @@ const OUTLINE_MIN_PX = 0.6;
 const NETWORK_DIM = 0.45; // share by which the roof outlines fade while the living network is shown, so the network stays the brightest layer
 const RECEIVING_LIFT = 0.34; // extra ambient light on buildings in districts that take in residents, at plan = 1
 // Night look: little direct light, so roofs stay dark and only catch a soft sheen.
-const CITY_MATERIAL = { ambient: 0.26, diffuse: 0.34, shininess: 18, specularColor: [26, 32, 46] };
+const CITY_MATERIAL = WORLD ? WORLD.material : { ambient: 0.26, diffuse: 0.34, shininess: 18, specularColor: [26, 32, 46] };
+const ROOF_LOW_M = 10; // world w3: buildings below this height take a roof-tile colour
+const PHOTO_MIN_LUMA = 105; // world w2: roof colours from the photo are lifted to at least this brightness, so shadowed roofs do not turn black
+const PHOTO_NEUTRAL = 0.18; // world w2: share of light grey mixed into a roof colour from the photo
 const HAZARD_TINT = 0.82; // strongest share of the hazard colour on a building
 const GROUND_SCALE = 4; // ground image pixels per grid cell side (smoothing only)
 
@@ -212,10 +216,23 @@ export default {
     const counted = COUNTED.filter((n) => zones.has(n)).map((n) => ({ name: n, band: zones.band(n) }));
     const hazardBands = HAZARDS.map((h) => (zones.has(h.band) ? zones.band(h.band) : null));
     const cellHeight = heights && heights.has('building_height_100m') ? heights.band('building_height_100m') : null;
-    const low = mix(rgb(PALETTE.ground), rgb(PALETTE.building), 0.75);
-    const lit = mix(rgb(PALETTE.buildingLit), rgb(PALETTE.boundary), 0.45);
-    const edgeLow = rgb(PALETTE.roadMajor);
-    const edgeLit = rgb(PALETTE.muted);
+    const low = WORLD ? rgb(WORLD.buildings.low) : mix(rgb(PALETTE.ground), rgb(PALETTE.building), 0.75);
+    const lit = WORLD ? rgb(WORLD.buildings.high) : mix(rgb(PALETTE.buildingLit), rgb(PALETTE.boundary), 0.45);
+    // World looks: colour variation per building, roof-tile colours for low buildings (w3), roof colours from the aerial photo (w2).
+    const jit = WORLD ? WORLD.buildings.jitter : 0.28;
+    const tiles = WORLD && WORLD.buildings.roofs ? WORLD.buildings.roofs.map((h) => rgb(h)) : null;
+    let photoAt = null;
+    if (WORLD && WORLD.buildings.roofFromPhoto) {
+      await ctx.ready('ground').catch(() => null);
+      photoAt = ctx.shared.photo ? ctx.shared.photo.sample : null;
+    }
+    const fromPhoto = (c) => {
+      const luma = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
+      const lift = luma < PHOTO_MIN_LUMA ? Math.min(2.2, PHOTO_MIN_LUMA / Math.max(1, luma)) : 1;
+      return [0, 1, 2].map((i) => Math.min(255, c[i] * lift) * (1 - PHOTO_NEUTRAL) + 228 * PHOTO_NEUTRAL);
+    };
+    const edgeLow = WORLD && WORLD.buildings.edge ? rgb(WORLD.buildings.edge) : rgb(PALETTE.roadMajor);
+    const edgeLit = WORLD && WORLD.buildings.edge ? rgb(WORLD.buildings.edge) : rgb(PALETTE.muted);
 
     // Cells that take in residents in the plan. First choice: plan/cells.csv, one row per 100 m cell
     // with the columns x, y and moved_in. Fallback while that file is missing: the plan districts with
@@ -299,7 +316,7 @@ export default {
         }
         heightSources[src]++;
         const t = Math.min(1, h / TALL_M);
-        const k = 0.86 + 0.28 * jitter(n);
+        const k = 1 - jit / 2 + jit * jitter(n);
         const shade = (c) => [Math.min(255, c[0] * k), Math.min(255, c[1] * k), Math.min(255, c[2] * k)];
         const b = {
           polygon,
@@ -313,6 +330,11 @@ export default {
           color: shade(mix(low, lit, t)),
           edge: mix(edgeLow, edgeLit, t)
         };
+        if (tiles && h < ROOF_LOW_M) b.color = shade(tiles[Math.floor(jitter(n + 0.5) * tiles.length) % tiles.length]);
+        if (photoAt) {
+          const c = photoAt(lon, lat);
+          if (c) b.color = shade(fromPhoto(c));
+        }
         n++;
         let inZone = false;
         if (cell >= 0) for (const c of counted) if (c.band[cell] > 0) inZone = true;
@@ -431,7 +453,9 @@ export default {
     const zonedVisible = plan < 1;
     const zonedOpacity = plan < 0.5 ? 1 : Math.max(0, 1 - (plan - 0.5) * 2);
     // Roof outlines fade while the living network is shown.
-    const outlineOpacity = OUTLINE_OPACITY * (1 - NETWORK_DIM * clamp01(state.progress.network));
+    const outlineOpacity = OUTLINE_OPACITY * (WORLD ? WORLD.buildings.outline : 1) * (1 - NETWORK_DIM * clamp01(state.progress.network));
+    const lines = !(WORLD && state.sat); // streets, water lines and rail are part of the photo in photo mode
+    const outlines = outlineOpacity > 0;
     // Buildings in receiving districts get lighter with the plan. The material is a uniform, and the
     // object is reused while the value stays the same.
     const lift = Math.round(RECEIVING_LIFT * smooth(plan) * 100) / 100;
@@ -444,7 +468,7 @@ export default {
     // ground
     // The ground follows the filled grid cells. The outline is coarser than the grid, so it is only
     // used as a fill when the land-cover grid could not be loaded.
-    if (this.boundary && !this.ground) {
+    if (this.boundary && !this.ground && !WORLD) {
       out.push(
         new deck.GeoJsonLayer({
           id: 'city-ground',
@@ -459,6 +483,7 @@ export default {
       out.push(
         new deck.BitmapLayer({
           id: 'city-landcover',
+          visible: !WORLD, // a world look draws its ground in layers/ground.js
           image: this.ground.image,
           bounds: this.ground.bounds,
           opacity: 0.9
@@ -482,6 +507,8 @@ export default {
     out.push(
       new deck.PathLayer({
         id: 'city-waterways',
+        visible: lines,
+        shadowEnabled: !WORLD,
         data: this.waterways,
         getPath: (d) => d.path,
         getWidth: (d) => d.width,
@@ -496,6 +523,8 @@ export default {
       out.push(
         new deck.PathLayer({
           id: `city-roads-${g.id}`,
+          visible: lines,
+          shadowEnabled: !WORLD,
           data: this.roads[i],
           getPath: (d) => d.path,
           getColor: (d) => d.color,
@@ -510,6 +539,8 @@ export default {
     out.push(
       new deck.PathLayer({
         id: 'city-railways',
+        visible: lines,
+        shadowEnabled: !WORLD,
         data: this.railways,
         getPath: (d) => d.path,
         getColor: (d) => d.color,
@@ -546,6 +577,8 @@ export default {
     out.push(
       new deck.LineLayer({
         id: 'city-outline-safe',
+        visible: outlines,
+        shadowEnabled: !WORLD,
         data: this.safeOutline,
         getWidth: OUTLINE_WIDTH_M,
         widthUnits: 'meters',
@@ -576,7 +609,8 @@ export default {
       out.push(
         new deck.LineLayer({
           id: 'city-outline-zoned',
-          visible: zonedVisible,
+          visible: zonedVisible && outlines,
+          shadowEnabled: !WORLD,
           data: this.zonedOutline,
           getWidth: OUTLINE_WIDTH_M,
           widthUnits: 'meters',

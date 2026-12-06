@@ -5,6 +5,19 @@
   --line-strong: rgba(255, 255, 255, 0.18);
 }
 
+/* Day look (?look=day, set by style.js): paper behind the map, light panels. Colours come from the day palette. */
+:root[data-look="day"] {
+  color-scheme: light;
+  --panel: rgba(255, 255, 255, 0.9);
+  --line: rgba(20, 30, 40, 0.1);
+  --line-strong: rgba(20, 30, 40, 0.22);
+}
+:root[data-look="day"] #map { background: #f1efea; }
+:root[data-look="day"] #caption { background: rgba(255, 255, 255, 0.86); }
+:root[data-look="day"] #toast { background: rgba(255, 255, 255, 0.94); }
+:root[data-look="day"] #help { background: rgba(241, 239, 234, 0.7); }
+:root[data-look="day"] #panel, :root[data-look="day"] #card { box-shadow: 0 14px 40px rgba(40, 50, 60, 0.16); }
+
 html, body {
   margin: 0;
   height: 100%;
@@ -60,6 +73,8 @@ kbd {
   letter-spacing: -0.01em;
   color: var(--network);
 }
+/* With the look E1 the network hue belongs to the network layer, so the title takes the text colour. */
+:root[data-e1="1"] .brand { color: var(--text); }
 .sub { color: var(--muted); font-size: 12px; margin-top: 1px; }
 #panel h2 {
   margin: 16px 0 6px;
@@ -245,3 +260,59 @@ kbd {
 .hk { display: flex; gap: 12px; align-items: center; padding: 4px 0; }
 .hk kbd { min-width: 34px; }
 .help-box p { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+
+/* Design study (branch design-ui, not for merge): stand-in backgrounds for the surface study. */
+html[data-theme="light"] body, html[data-theme="photo"] body { background: #dfe7ef; }
+html[data-theme="light"] #map { background: linear-gradient(180deg, #c9dcef 0%, #e6edf3 38%, #eef1f2 100%); }
+/* behind the orthophoto: the colour of the open sea in the PNOA mosaic, for the area the WMS has no photo of */
+html[data-theme="photo"] #map { background: linear-gradient(180deg, #2a4753 0%, #1c3743 45%, #172f3a 100%); }
+
+/* ------------------------------------------------------------ world looks (design study, ?world=w1 | w2 | w3) */
+body[data-world] {
+  color-scheme: light;
+  --panel: rgba(255, 255, 255, 0.86);
+  --line: rgba(20, 30, 40, 0.1);
+  --line-strong: rgba(20, 30, 40, 0.2);
+}
+/* Sky: the page background behind the transparent canvas, light at the horizon line (--hz). */
+body[data-world] #map {
+  background: linear-gradient(to bottom, var(--sky-zenith) 0, var(--sky-horizon) max(0px, var(--hz, 0px)), var(--sky-horizon) 100%);
+}
+body[data-world] #map canvas { filter: var(--canvas-filter, none); }
+/* Haze: opaque on the horizon line, fading downward over the far ground. */
+#haze {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--hz, -4000px);
+  height: 36vh;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(var(--haze), 1) 0, rgba(var(--haze), 0.74) 13%, rgba(var(--haze), 0.36) 44%, rgba(var(--haze), 0) 100%);
+}
+/* Tilt shift: the far and the near edge of the frame are blurred, as in a photo of a model. */
+.tilt { position: fixed; left: 0; right: 0; pointer-events: none; z-index: 1; display: none; }
+body[data-tilt="1"] .tilt { display: block; }
+#tilt-top-a { top: 0; height: 40vh; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); mask-image: linear-gradient(to bottom, #000 0, #000 25%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 25%, transparent 100%); }
+#tilt-top-b { top: 0; height: 24vh; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); mask-image: linear-gradient(to bottom, #000 0, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0, transparent 100%); }
+#tilt-bot-a { bottom: 0; height: 30vh; backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px); mask-image: linear-gradient(to top, #000 0, #000 25%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0, #000 25%, transparent 100%); }
+#tilt-bot-b { bottom: 0; height: 16vh; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); mask-image: linear-gradient(to top, #000 0, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0, transparent 100%); }
+#attrib {
+  position: fixed;
+  right: 10px;
+  bottom: 6px;
+  z-index: 2;
+  pointer-events: none;
+  font-size: 10.5px;
+  color: rgba(20, 30, 40, 0.66);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+#attrib:empty { display: none; }
+body[data-world] #panel, body[data-world] #card { box-shadow: 0 14px 40px rgba(30, 40, 60, 0.16); }
+body[data-world] #caption { background: rgba(255, 255, 255, 0.84); box-shadow: 0 10px 30px rgba(30, 40, 60, 0.14); }
+body[data-world] #toast { background: rgba(255, 255, 255, 0.92); }
+body[data-world] #help { background: rgba(240, 242, 245, 0.6); }
+body[data-world] .seg button.on, body[data-world] .wide.on { background: rgba(20, 30, 40, 0.07); }
+body[data-world] .ctl.on .dot { box-shadow: none; }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Valencia twin · motion study</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The study lives in twin/motion/ and reads the same files as the twin. The base makes paths relative to twin/. -->
+  <base href="../">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="motion/study.css">
+</head>
+<body>
+  <div id="sky"></div>
+  <div id="map"></div>
+  <div id="haze"></div>
+  <canvas id="dissolve"></canvas>
+  <div id="caption"><span id="caption-text"></span></div>
+  <div id="hud" hidden></div>
+  <noscript>This study needs JavaScript and WebGL2.</noscript>
+  <script src="vendor/deck.gl.min.js"></script>
+  <script src="vendor/geotiff.js"></script>
+  <script type="module" src="motion/study.js"></script>
+</body>
+</html>

@@ -19,7 +19,8 @@
 // index, and the radii are interpolated between two frames. The phases come from the file, not from
 // this module.
 
-import { PALETTE, rgb } from '../core/style.js';
+import { PALETTE, rgb, E1 } from '../core/style.js';
+import * as e1 from './e1/network.js'; // the look E1, used when E1 is on
 
 const WIDTH_MAX_M = 34; // width of a tube with r = 255 (display choice)
 const WIDTH_MIN_PX = 0.7;
@@ -126,7 +127,7 @@ export default {
         pickable: true
       }));
     }
-    return layers;
+    return E1 ? e1.growth(layers) : layers;
   },
 
   onClick(info) {
@@ -165,6 +166,7 @@ export default {
   legend(state) {
     if (this.empty) return state.on.growth ? '<b>Growing network</b> The files in network/growth/ are not in this checkout yet.' : '';
     if (!state.on.growth) return '';
+    if (E1) return e1.legendGrowth(this);
     const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const past = this.events
       .filter((e) => this.at >= e.frame)
