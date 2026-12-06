@@ -41,7 +41,13 @@ export interface E1Uniforms {
   uE1DepthScale: THREE.IUniform<number>;
   /** Device pixels per CSS pixel, so line widths match on every screen and in the recorder. */
   uE1Px: THREE.IUniform<number>;
+  /** Receiving districts: 0 not drawn, 1 edge only, 2 edge and a faint tint. */
+  uE1District: THREE.IUniform<number>;
 }
+
+/** How districts that take residents in are marked where no single roofs can be coloured. */
+export type DistrictMark = "none" | "edge" | "faint";
+export const DISTRICT_MARK: Record<DistrictMark, number> = { none: 0, edge: 1, faint: 2 };
 
 const c = (hex: string) => {
   const col = new THREE.Color(hex);
@@ -52,7 +58,7 @@ const c = (hex: string) => {
 export const E1_GLSL = /* glsl */ `
 uniform sampler2D uE1River; uniform sampler2D uE1Coast; uniform sampler2D uE1Fire; uniform sampler2D uE1Plan;
 uniform vec4 uE1ExtFlood; uniform vec4 uE1ExtFire; uniform vec4 uE1ExtPlan;
-uniform vec4 uE1On; uniform float uE1DepthScale; uniform float uE1Px;
+uniform vec4 uE1On; uniform float uE1DepthScale; uniform float uE1Px; uniform float uE1District;
 
 vec2 e1Uv(vec2 xz, vec4 ext) { return vec2((xz.x - ext.x) / (ext.z - ext.x), (xz.y - ext.y) / (ext.w - ext.y)); }
 float e1In(vec2 uv) { return step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0); }
@@ -114,11 +120,13 @@ vec4 e1Draw(vec3 world, float riverArea) {
     vec2 uv = e1Uv(xz, uE1ExtPlan);
     vec3 p = texture2D(uE1Plan, uv).rgb * e1In(uv);
     acc = e1Over(acc, ${c(E1.freed)}, 0.84 * e1Area(p.r) * uE1On.w);
-    // Freed land and receiving districts do not overlap: the smoothed district mask stops at the freed area.
-    acc = e1Over(acc, ${c(E1.receiving)}, (0.15 + 0.5 * p.b) * e1Area(p.g) * (1.0 - e1Area(p.r)) * uE1On.w);
     acc = e1Over(acc, ${c(E1.plan)}, 0.9 * e1Edge(p.r, 2.4) * uE1On.w);
-    // District edges stay off where freed land already draws its edge on the same line.
-    acc = e1Over(acc, ${c(E1.plan)}, 0.7 * e1Edge(p.g, 1.4) * (1.0 - smoothstep(0.02, 0.2, p.r)) * uE1On.w);
+    // E1 has no area tint for districts: green lies on freed land and on the roofs of the buildings
+    // that take residents in. Tiles have no single roofs, so a district shows as a thin edge at
+    // most, or with a faint tint by the root of its inflow (uE1District). Both stop at freed land.
+    float outside = 1.0 - e1Area(p.r);
+    acc = e1Over(acc, ${c(E1.receiving)}, step(1.5, uE1District) * (0.05 + 0.09 * p.b) * e1Area(p.g) * outside * uE1On.w);
+    acc = e1Over(acc, ${c(E1.plan)}, step(0.5, uE1District) * 0.7 * e1Edge(p.g, 1.4) * (1.0 - smoothstep(0.02, 0.2, p.r)) * uE1On.w);
   }
   if (uE1On.z > 0.001) {
     vec2 uv = e1Uv(xz, uE1ExtFire);
@@ -324,6 +332,7 @@ export function createE1Uniforms({ meta, river, coast, fire, water, freed, distr
     uE1On: { value: new THREE.Vector4(0, 0, 0, 0) },
     uE1DepthScale: { value: river.encoding.scale ?? 1 },
     uE1Px: { value: 1 },
+    uE1District: { value: DISTRICT_MARK.edge },
   };
 }
 

@@ -280,7 +280,7 @@ function RealCity({ meta, grids, freed, districts, options, time, active, state,
   onReady: (ready: boolean) => void;
 }) {
   const shown: RealCityState = active ? state : { river: false, coast: false, fire: false, plan: false };
-  const uniforms = useE1(meta, grids, freed, districts, shown);
+  const uniforms = useE1(meta, grids, freed, districts, shown, options.districts);
   const surface = options.relief ? "flat" : "tiles";
   const flattenShapes = useMemo(() => {
     if (!freed) return null;
