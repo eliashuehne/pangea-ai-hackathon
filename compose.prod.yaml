@@ -44,3 +44,26 @@ services:
     environment: !reset {}
     ports: !override
       - "127.0.0.1:${WEB_PORT:-8080}:80"
+
+  # Public HTTPS with a Let's Encrypt certificate (HTTP-01 on port 80).
+  # Off until the server .env sets COMPOSE_PROFILES=public and SITE_DOMAIN,
+  # and ports 80/443 are open in Oracle and free on the host.
+  caddy:
+    image: caddy:2.10-alpine
+    profiles: [public]
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${SITE_DOMAIN:-localhost} --to web:80
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  caddy_config:

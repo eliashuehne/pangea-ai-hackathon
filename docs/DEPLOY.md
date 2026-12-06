@@ -10,6 +10,17 @@ docker compose -p pangea-twin -f compose.yaml -f compose.prod.yaml --env-file /s
 
 `compose.prod.yaml` swaps the Vite dev server for the static build behind nginx, adds restart policies and publishes the web port on `127.0.0.1:8080` only. Tailscale serve puts it on https://oracle-arm-vm.tailf637f4.ts.net (tailnet only for now). The database and the API have no published ports.
 
+## Public HTTPS
+
+The `caddy` service in `compose.prod.yaml` serves the app on a public name with a Let's Encrypt certificate, which Caddy requests and renews itself over port 80 and keeps in the `caddy_data` volume. It needs no token or GitHub secret. It starts only when `/srv/pangea-twin/.env` contains:
+
+```sh
+COMPOSE_PROFILES=public
+SITE_DOMAIN=berkeley-boys.duckdns.org
+```
+
+It also needs TCP 80 and 443 open in the Oracle security list and free on the host (k3s's bundled Traefik and its service load balancer disabled).
+
 ## Credentials
 
 - GitHub holds no secrets for the deploy. The runner authenticates with its own credentials in `/home/deploy/actions-runner`, created from a one-time registration token.
