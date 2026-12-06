@@ -20,13 +20,12 @@ export function Sea({ water, shadows = true }: { water: Grid; shadows?: boolean 
       transparent: false,
       waveScale: 1,
     });
-    if (MODEL) {
-      // The sea lies 12 cm above the ground. From far away the depth buffer cannot tell the two apart and
-      // the light sea of the model look showed stripes of ground colour. Pull the sea toward the camera.
-      m.polygonOffset = true;
-      m.polygonOffsetFactor = -8;
-      m.polygonOffsetUnits = -8;
-    }
+    // The sea lies 12 cm above the ground. From far away the depth buffer cannot tell the two apart and
+    // shows stripes or tile-cull blocks of ground colour. Pull the sea slightly toward the camera (while
+    // staying behind roads at -2 and overlays at -4); Ground also pushes itself back with positive offset.
+    m.polygonOffset = true;
+    m.polygonOffsetFactor = -1;
+    m.polygonOffsetUnits = -1;
     return { mask: tex, material: m };
   }, [water]);
 
@@ -39,7 +38,7 @@ export function Sea({ water, shadows = true }: { water: Grid; shadows?: boolean 
 
   return (
     <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={material} receiveShadow={shadows}>
-      <planeGeometry args={[90_000, 90_000]} />
+      <planeGeometry args={[90_000, 90_000, 32, 32]} />
     </mesh>
   );
 }

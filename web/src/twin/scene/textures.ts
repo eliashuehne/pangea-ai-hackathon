@@ -36,12 +36,13 @@ const COVER_COLORS = [
 export function coverTexture(grid: Grid): THREE.DataTexture {
   const { width, height, values } = grid;
   const rgba = new Uint8Array(width * height * 4);
-  const cols = (MODEL ? MODEL_COVER : COVER_COLORS).map((hex) => new THREE.Color(hex));
-  const baseR = cols.map((c) => c.r * 255);
-  const baseG = cols.map((c) => c.g * 255);
-  const baseB = cols.map((c) => c.b * 255);
+  const palette = MODEL ? MODEL_COVER : COVER_COLORS;
+  // Store raw sRGB bytes directly; tex.colorSpace = THREE.SRGBColorSpace handles linear conversion on upload.
+  const baseR = palette.map((hex) => (hex >> 16) & 255);
+  const baseG = palette.map((hex) => (hex >> 8) & 255);
+  const baseB = palette.map((hex) => hex & 255);
   for (let i = 0; i < values.length; i++) {
-    const cls = values[i] < cols.length ? values[i] : 0;
+    const cls = values[i] < palette.length ? values[i] : 0;
     // Fast integer hash instead of Math.sin across 1.4M+ cells.
     let h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b);
     h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
