@@ -2,7 +2,7 @@
 
 The brief asks for "transit and roads where people actually live". This folder gives the network model its inputs (where the residents of the housing plan live, and where the street and rail network can cross the river zone) and measures how many residents live within 400 m of a line.
 
-Rebuild everything with one command (standard library only, about 15 s):
+Rebuild everything with one command (standard library only, about 20 to 40 s):
 
 ```bash
 (cd backend && uv run python -m twin_api.systems.transit)
@@ -11,10 +11,10 @@ Rebuild everything with one command (standard library only, about 15 s):
 With the network model's lines (any number of files):
 
 ```bash
-(cd backend && uv run python -m twin_api.systems.transit) --lines systems/<lines>.geojson
+(cd backend && uv run python -m twin_api.systems.transit --lines systems/<lines>.geojson)
 ```
 
-Options: `--plan <districts.geojson>` reads another plan in the format of `plan/districts.geojson` (default: that file); `--radius <m>` changes the 400 m radius. The script prints which plan version it read (name and sha256) and writes it into every output.
+Options: `--plan <districts.geojson>` reads another plan in the format of `plan/districts.geojson` (default: that file); `--radius <m>` changes the 400 m radius. Relative paths are read from the repository root. The module prints which plan version it read (name and sha256) and writes it into every output. After a rebuild, `(cd backend && uv run python -m twin_api.systems.sites)` merges the two GeoJSON files into `systems/sites.geojson`.
 
 ## Files
 
@@ -23,7 +23,7 @@ Options: `--plan <districts.geojson>` reads another plan in the format of `plan/
 | `systems/demand_points.geojson` | Plan residents pooled into points, one per bin of about 400 m and road part |
 | `systems/crossings.geojson` | Candidate crossings between populated road parts, with length in the zone, flood depth and residents linked |
 | `systems/transit_coverage.json` | Residents within 400 m (and 800 m) of today's railways and of any `--lines` file; network parts and why residents fall outside the two halves |
-| `data/numbers.d/transit.json` | Registry fragment (area `transit`) with the headline numbers; each entry points to `summary` in `systems/transit_coverage.json`, so `backend/twin_api/register.py` can check the value |
+| `data/numbers.d/transit.json` | Registry fragment (area `transit`) with the headline numbers; each entry points to `summary` in `systems/transit_coverage.json`, so `scripts/register.py` can check the value |
 | `requests/transit.md` | Toolkit calls needed to verify the crossings |
 
 All GeoJSON is a FeatureCollection in WGS84 (lon, lat) and follows the feature contract in `systems/README.md`. Every feature has a stable `id`, `system: "transit"`, a `kind` (`demand_point` or `crossing`), `call_ids`, `receipt: null` and `verified: false` until a `read_sites` receipt exists. The collection carries `plan` (file, version, sha256), `generated_by`, `data_version` and `boundary_ref`.
@@ -37,6 +37,12 @@ All GeoJSON is a FeatureCollection in WGS84 (lon, lat) and follows the feature c
 | `component` | text | Road part the residents reach without using a zone segment: `north`, `south`, `part_NN` (smaller parts, numbered by today's residents), `part_z…` (parts with no residents today), `no_road` (no kept road in the cell or a neighbouring cell) |
 | `housing_area_m2` | m² | Housing area of the plan's districts inside the bin and part |
 | `district_ids` | list | Plan districts that contribute |
+| `metro_tram_distance_m` | m | Straight-line distance from the point to the nearest metro or tram line in today's railway data (`b7d392255c5ea965`, classes `subway` and `tram`), rounded to 10 m; `null` beyond 20 km |
+| `rail_any_distance_m` | m | Same for metro, tram or rail (class `standard_gauge`) |
+| `residents_near_metro_tram` | people | Residents of this point whose 50 m sample lies within 400 m (the `--radius`) of a metro or tram line. The point's own distance can exceed 400 m while some of its residents are near a line |
+| `residents_near_rail_any` | people | Same for metro, tram or rail |
+
+The collection holds `near_lines`: the radius, the classes per group, the sum of `residents_near_*` over all points and the city figure from `transit_coverage.json` for comparison. The two can differ by a few residents, from bins whose residents round to zero and therefore have no point. `residents - residents_near_metro_tram` is the number of residents of a point without a metro or tram line within the radius, the gap the network model has to close.
 
 ### `crossings.geojson` (LineString)
 
@@ -76,7 +82,7 @@ A GeoJSON FeatureCollection of LineString or MultiLineString features in WGS84. 
 1. **Demand points.** Each district of the plan is sampled on a 50 m lattice (the centres of the 50 m sub-cells of the 100 m grid). The plan declares residents per district only, so a district's residents are spread evenly over its samples. Samples are pooled into bins of 4 x 5 cells of the 100 m grid (about 400 m north-south by 390 m east-west) and split by road part. Each point sits at the centroid of its residents; residents are rounded with the largest-remainder method so they add up to the plan total.
 2. **Road parts.** The street network without the segments that run through a counted zone, built exactly as `scripts/network_check.py` builds its variant `without_paths_bridge_at_0.5`. Footways, paths, steps, cycleways, pedestrian ways, bridleways and tracks are left out. A segment is cut when a 25 m sample falls in a 100 m cell whose largest counted zone share is at least 0.5, unless both ends lie outside and at most 250 m run inside. A cell belongs to the part of the first kept segment that touches it or a neighbouring cell. The script stops unless it reproduces that variant's figures in `data/derived/valencia_network_check.json` for today's residents (355,624 north, 312,692 south, 2,016 without road, 696,433 on safe cells).
 3. **Crossings.** From every node where a populated part meets the rest of the network, a shortest-path search (at most 3 km) over the cut road segments, or along the railways, finds the nearest node of each other populated part. A rail node takes the part of the road network around its 100 m cell, or none if the cell's largest zone share is at least 0.5. Ways between the same two parts are duplicates when they share an in-zone edge, their in-zone midpoints are less than 120 m apart, they carry the same bridge name, or they share at least 30 % of their 50 m zone cells; the way with less length in the zones stays.
-4. **Reach.** Share of residents (plan: 50 m samples of the districts; today: four samples per 100 m cell of the population band) within 400 m of a line, measured in a local metric projection. The 400 m radius is the team's proposal in the briefing; 800 m is shown as a sensitivity.
+4. **Reach.** Share of residents (plan: 50 m samples of the districts; today: four samples per 100 m cell of the population band) within 400 m of a line, measured in a local metric projection. The 400 m radius is the team's proposal in the briefing; 800 m is shown as a sensitivity. The same samples give each demand point its residents near a line; they are rounded with the largest-remainder method over the points.
 
 ## Data, units and return periods
 
@@ -109,7 +115,7 @@ Today, 4 % of the residents on safe cells are in neither the north nor the south
 
 <!-- BEGIN GENERATED BY backend/twin_api/systems/transit.py -->
 
-Plan read: `plan/districts.geojson`, version `valencia_housing_v0`, sha256 `9ea6dc900f54f7b6`, 128 districts, 860,025 residents. Rebuild: `python3 -I backend/twin_api/systems/transit.py`.
+Plan read: `plan/districts.geojson`, version `valencia_housing_v0`, sha256 `9ea6dc900f54f7b6`, 128 districts, 860,025 residents. Rebuild: `cd backend && uv run python -m twin_api.systems.transit`.
 
 ### Network halves
 
@@ -173,5 +179,20 @@ Track km sums every line feature inside the boundary, so parallel tracks count m
 | metro and tram (today's railways) | 147.1 | 61.6% | 58.8% | 86.4% | 85.5% |
 | rail (today's railways) | 302.5 | 21.0% | 19.3% | 39.6% | 37.5% |
 | metro tram rail (today's railways) | 449.6 | 72.4% | 69.2% | 97.0% | 94.6% |
+
+Per demand point (`metro_tram_distance_m`, `residents_near_metro_tram`): 330,158 plan residents have no metro or tram line within 400 m. 347 points have none of their residents near such a line; together they hold 177,188 residents. The ten points with the most residents beyond the radius:
+
+| point | road part | residents | of them beyond the radius | distance of the point to metro or tram (m) |
+|---|---|---:|---:|---:|
+| `DP-028-017-north` | north | 5,095 | 5,095 | 690 |
+| `DP-031-012-south` | south | 4,678 | 4,678 | 840 |
+| `DP-031-013-south` | south | 4,678 | 4,678 | 820 |
+| `DP-028-018-north` | north | 5,167 | 4,650 | 550 |
+| `DP-029-018-north` | north | 4,650 | 4,650 | 800 |
+| `DP-030-013-south` | south | 4,678 | 4,620 | 630 |
+| `DP-025-012-south` | south | 4,487 | 4,487 | 710 |
+| `DP-025-011-south` | south | 4,908 | 4,479 | 560 |
+| `DP-029-019-north` | north | 4,650 | 4,456 | 580 |
+| `DP-025-013-south` | south | 5,015 | 4,421 | 520 |
 
 <!-- END GENERATED -->

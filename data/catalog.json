@@ -1130,8 +1130,8 @@
   },
   {
    "path": "data/numbers.d/transit.json",
-   "bytes": 34149,
-   "sha256": "7f09a97cfe13dd19192b5b4610dedec78ddb64d34ac8ddf17ea2f8bc45b596bb",
+   "bytes": 34383,
+   "sha256": "1750afadfc90b3ca2855f850a69ab71832f8b1a34c827534809013a38cfb5f95",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1145,8 +1145,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1768114,
-   "sha256": "2f39e77f020443bdd7e916b3fce8615f8b5daa6a37baf47f2ed46939b76d78f6",
+   "bytes": 1768348,
+   "sha256": "17c9691499eb92ba6eb785b02efcec7d50f4018c9864aeb3f4333bd0d7c9be82",
    "format": "json",
    "in_git": true,
    "category": "register",
