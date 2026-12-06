@@ -11,6 +11,7 @@ export interface SaveCityStep {
   receipt_ids?: string[];
   outputs?: string[];
   missing_inputs?: string[];
+  dataset_ids?: string[];
 }
 
 export interface LayerInspection extends LayerInfo {

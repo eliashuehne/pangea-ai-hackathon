@@ -231,9 +231,11 @@ export interface InventoryItem {
   asset_keys: string[];
   bytes: number | null;
   comparisons?: Comparison[];
+  dataset_ids?: string[];
 }
 
 export interface Inventory {
+  source?: string;
   revision: number | null;
   data_version: string | null;
   topics: { key: string; title: string; items: InventoryItem[] }[];

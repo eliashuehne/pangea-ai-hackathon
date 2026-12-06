@@ -26,6 +26,7 @@ from typing import Any
 
 from sqlalchemy.engine import Engine
 
+from ..city_datasets import DATASETS
 from ..opendata.base import Context
 from ..opendata.fetch import FetchError, Fetcher
 from ..pangeai.toolkit import Toolkit, ToolkitUnavailable, ToolResult, open_toolkit
@@ -385,7 +386,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                             if result.files and step.key != "find_scenes":
                                 if step.tool == "export_grid":
                                     bands = {band.get("layer") for band in (result.payload or {}).get("bands", [])}
-                                    keys = {key for key in keys if discovery.GRID_BANDS.get(key) in bands}
+                                    keys = {key for key in keys if DATASETS[key].band in bands}
                                 mark_download(keys, result.call_ids)
                                 if step.key in {"features.roads", "features.waterways"}:
                                     vector = next((path for path in result.files if path.suffix in (".geojson", ".json")), None)
@@ -451,12 +452,12 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                 if "ortho" in open_extras.city_parts:
                     sources["ortho"] = [r.call_id for r in open_extras.receipts if r.source == "ign-pnoa"]
                 for row in status.datasets:
-                    mapping = discovery.OPEN_OUTPUTS.get(row.id)
-                    if mapping and mapping[1] in sources and row.id not in downloaded:
-                        row.source = mapping[0]
-                        mark_download({row.id}, sources[mapping[1]])
+                    output = DATASETS[row.id].open_output
+                    if output and output.key in sources and row.id not in downloaded:
+                        row.source = output.provider
+                        mark_download({row.id}, sources[output.key])
                     elif row.status in {"planned", "downloading"}:
-                        selected_scene = results.get("find_scenes") if row.id == "satellite-imagery" else None
+                        selected_scene = results.get("find_scenes") if DATASETS[row.id].scene else None
                         if selected_scene and (selected_scene.payload or {}).get("scene"):
                             row.status = "planned"
                             row.receipt_ids = selected_scene.call_ids

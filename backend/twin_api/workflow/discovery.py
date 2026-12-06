@@ -11,47 +11,11 @@ from typing import Any
 
 import httpx
 
+from ..city_datasets import DATASETS, DISCOVERY_CATEGORIES
 from . import recipe
 from .import_status import Dataset
 
 log = logging.getLogger(__name__)
-CATALOGUE = {
-    "Terrain and imagery": "Elevation|Slope|Aspect|Contours|Terrain roughness|Soil type|Bedrock|LiDAR|Aerial imagery|Satellite imagery",
-    "Roads and streets": "Road centerlines|Road class|Intersections|Bridges|Tunnels|Speed limits|Lanes|Sidewalks|Cycleways|Pedestrian crossings",
-    "Public transport": "Transit stops|Bus routes|Rail lines|Tram lines|Metro lines|Stations|Timetables|Service frequency|Ridership|Transit depots",
-    "Rivers and coast": "River centerlines|Canals|Streams|Lakes|Shoreline|Tidal extent|Catchments|Wetlands|Flood storage|Surface water occurrence",
-    "Drinking water and drainage": "Water mains|Water sources|Reservoirs|Pumping stations|Treatment plants|Sewer network|Storm drains|Outfalls|Service areas|Water quality",
-    "Electricity and energy": "Power lines|Distribution lines|Substations|Power plants|Line voltage|Grid capacity|Solar potential|Wind potential|Energy demand|Storage sites",
-    "Population and housing": "Population|Housing footprints|Building heights|Building parts|Households|Residential density|Building use|Floor area|Housing tenure|Vacancy|Age distribution",
-    "Land use and buildings": "Land cover|Land parcels|Cadastral building footprints|Zoning|Building permits|Impervious surface|Industrial areas|Commercial areas|Heritage sites|Protected areas|Brownfields",
-    "Parks and ecology": "Park boundaries|Street trees|Tree canopy|Tree height|Greenness|Biomass|Soil carbon|Habitat areas|Green corridors|Playgrounds|Sports facilities",
-    "Hazards and climate": "River flood depth|Coastal flood depth|Heat projections|Wildfire zones|Seismic shaking|Liquefaction|Landslides|Rainfall|Wind climate|Air quality",
-    "Public services": "Hospitals|Clinics|Schools|Emergency shelters|Fire stations|Police stations|Cooling centers|Libraries|Emergency routes|Service catchments",
-    "Economy and utilities": "Employment centers|Freight terminals|Ports|Airports|Waste facilities|Waste collection routes|Telecommunications|Broadband coverage|District heating|Fuel networks",
-}
-GRID_BANDS = {
-    "elevation": "elevation", "slope": "slope", "population": "population",
-    "building-heights": "building_height_100m", "land-cover": "land_cover",
-    "surface-water-occurrence": "water_occurrence", "river-flood-depth": "flood_river",
-    "coastal-flood-depth": "flood_coast", "heat-projections": "hot_days", "wildfire-zones": "wildfire",
-    "seismic-shaking": "quake_pga", "liquefaction": "liquefaction", "landslides": "landslide",
-    "solar-potential": "solar_pvout", "wind-potential": "wind_power_100m", "greenness": "greenness",
-    "biomass": "biomass", "tree-height": "tree_height",
-}
-FEATURE_EXPORTS = {
-    "road-centerlines": "roads", "river-centerlines": "waterways", "rail-lines": "railways",
-    "power-lines": "power_lines", "substations": "substations", "housing-footprints": "buildings",
-    "protected-areas": "protected_areas",
-}
-OPEN_OUTPUTS = {
-    "transit-stops": ("OpenStreetMap via Overpass", "osm.transit_stops"),
-    "park-boundaries": ("OpenStreetMap via Overpass", "osm.parks"),
-    "street-trees": ("OpenStreetMap via Overpass", "osm.trees"),
-    "air-quality": ("Open-Meteo", "air.openmeteo"),
-    "aerial-imagery": ("Spanish IGN / PNOA", "ortho"),
-    "cadastral-building-footprints": ("Spanish Cadastre", "es.catastro.buildings"),
-    "building-parts": ("Spanish Cadastre", "catastro.parts"),
-}
 # A portal is a place to search, never evidence that a particular asset exists.
 EU = frozenset("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split())
 COUNTRY_ALIASES = {"SPAIN": "ES", "ESP": "ES", "UNITED STATES": "US", "USA": "US",
@@ -60,17 +24,6 @@ ARCGIS_URL = "https://www.arcgis.com/sharing/rest/search"
 EU_URL = "https://data.europa.eu/api/hub/search/search"
 DATA_GOV_URL = "https://catalog.data.gov/api/3/action/package_search"
 PUBLIC_ITEM = re.compile(r"[0-9a-f]{32}", re.IGNORECASE)
-ALIASES = {
-    "cycleways": ("carril bici", "carriles bici", "pistes cyclables", "radwege"),
-    "storm-drains": ("desagües pluviales", "eaux pluviales", "regenwasserkanäle"),
-    "sewer-network": ("red de saneamiento", "réseau d’assainissement"),
-    "water-mains": ("red de abastecimiento", "réseau d’eau potable"),
-    "land-parcels": ("parcelas catastrales", "parcelles cadastrales"),
-    "building-permits": ("licencias de obra", "permis de construire"),
-    "wetlands": ("humedales", "zones humides"),
-    "hospitals": ("hospitales", "hôpitaux", "krankenhäuser"),
-    "schools": ("centros educativos", "écoles", "schulen"),
-}
 DATA_GOV_ID = re.compile(r"[a-z0-9][a-z0-9_-]{0,180}", re.IGNORECASE)
 
 
@@ -95,30 +48,36 @@ def catalogue_hints(country: str) -> list[tuple[str, str]]:
 
 def checklist(steps: Iterable[recipe.Step], listed: set[str], country: str) -> list[Dataset]:
     keys = {step.key for step in steps}
+    code = country_code(country)
     rows = []
-    for category, names in CATALOGUE.items():
-        for title in names.split("|"):
-            key = title.lower().replace(" ", "-")
-            band, kind = GRID_BANDS.get(key), FEATURE_EXPORTS.get(key)
+    for category, datasets in DISCOVERY_CATEGORIES.items():
+        for dataset in datasets:
+            output = dataset.open_output
             source = None
-            if band in listed or (kind and f"features.{kind}" in keys) or (key == "satellite-imagery" and "find_scenes" in keys):
+            if (dataset.band in listed or (dataset.feature and f"features.{dataset.feature}" in keys)
+                    or (dataset.scene and dataset.scene in keys)):
                 source = "PangeAI"
-            elif key in OPEN_OUTPUTS and (key not in {"aerial-imagery", "cadastral-building-footprints", "building-parts"} or country_code(country) == "ES"):
-                source = OPEN_OUTPUTS[key][0]
-            rows.append(Dataset(id=key, category=category, title=title, source=source,
+            elif output and (output.country is None or code == output.country):
+                source = output.provider
+            rows.append(Dataset(id=dataset.id, category=category, title=dataset.title, source=source,
                                 status="planned" if source else "unavailable"))
     return rows
 
 
 def export_keys(row: Dataset, steps: Iterable[recipe.Step]) -> set[str]:
-    if row.source != "PangeAI":
+    dataset = DATASETS.get(row.id)
+    if row.source != "PangeAI" or dataset is None:
         return set()
-    if row.id == "satellite-imagery":
-        return {"find_scenes"}
-    if kind := FEATURE_EXPORTS.get(row.id):
-        return {f"features.{kind}"}
-    band = GRID_BANDS.get(row.id)
-    return {step.key for step in steps if band and band in step.args.get("layers", [])}
+    if dataset.scene:
+        return {dataset.scene}
+    if dataset.feature:
+        return {f"features.{dataset.feature}"}
+    return {step.key for step in steps if dataset.band and dataset.band in step.args.get("layers", [])}
+
+
+def search_terms(row: Dataset) -> tuple[str, ...]:
+    dataset = DATASETS.get(row.id)
+    return (row.title, *dataset.aliases) if dataset else (row.title,)
 
 
 def search_text(value: str) -> str:
@@ -128,7 +87,7 @@ def search_text(value: str) -> str:
 
 def matches_dataset(row: Dataset, title: str) -> bool:
     text = f" {search_text(title)} "
-    return any(f" {search_text(term)} " in text for term in (row.title, *ALIASES.get(row.id, ())))
+    return any(f" {search_text(term)} " in text for term in search_terms(row))
 
 
 def _match(rows: list[Dataset], items: list[tuple[str, str, str]]) -> dict[str, Dataset]:
@@ -169,7 +128,7 @@ async def search(city: str, country: str, bbox: list[float], rows: list[Dataset]
         return [row for row in results if isinstance(row, dict)] if isinstance(results, list) else []
 
     async def arcgis(terms: list[Dataset]) -> list[tuple[str, str, str]]:
-        q = " OR ".join(f'title:"{term}"' for row in terms for term in (row.title, *ALIASES.get(row.id, ())))
+        q = " OR ".join(f'title:"{term}"' for row in terms for term in search_terms(row))
         body = await query(ARCGIS_URL, {"q": f"({q}) AND access:public", "bbox": region, "f": "json", "num": 18})
         items = []
         for row in records(body):
@@ -206,7 +165,7 @@ async def search(city: str, country: str, bbox: list[float], rows: list[Dataset]
     async with httpx.AsyncClient(timeout=httpx.Timeout(4, connect=2)) as default:
         http = client or default
         gaps = [row for row in rows if row.status == "unavailable"]
-        groups = [[row for row in gaps if row.category == category] for category in CATALOGUE]
+        groups = [[row for row in gaps if row.category == category] for category in DISCOVERY_CATEGORIES]
         searches = [arcgis(group) for group in groups if group]
         if country_code(country) == "US":
             searches.append(data_gov())
@@ -238,22 +197,26 @@ def mark_imported(rows: list[Dataset], layers, assets, city_parts: dict[str, byt
                 bands.setdefault(name, set()).update(asset["receipt_ids"])
 
     for row in rows:
+        dataset = DATASETS.get(row.id)
+        if dataset is None:
+            continue
         ids = None
         provider = row.source
-        if kind := FEATURE_EXPORTS.get(row.id):
+        if kind := dataset.feature:
             ids = stored.get(f"osm.{kind}")
             provider = "PangeAI"
-        elif band := GRID_BANDS.get(row.id):
+        elif band := dataset.band:
             ids = bands.get(band)
             provider = "PangeAI"
-        elif row.id == "satellite-imagery" and "ortho/sentinel2.png" in city_parts:
+        elif dataset.scene and any(key in city_parts for key in dataset.storage_keys("city")):
             ids = row.receipt_ids
-        elif row.id == "aerial-imagery" and "ortho" in city_parts and row.status == "downloaded":
+        elif (dataset.open_output and dataset.open_output.kind == "city"
+              and dataset.open_output.key in city_parts and row.status == "downloaded"):
             ids = row.receipt_ids
-        elif mapping := OPEN_OUTPUTS.get(row.id):
-            provider, key = mapping
-            ids = stored.get(key)
-        public_ids = stored.get(f"public.{row.id}")
+        elif output := dataset.open_output:
+            provider = output.provider
+            ids = stored.get(output.key)
+        public_ids = stored.get(dataset.public_layer)
         if public_ids:
             ids = public_ids
             provider = row.source

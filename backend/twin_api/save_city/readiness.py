@@ -16,6 +16,7 @@ from sqlalchemy.dialects.postgresql import aggregate_order_by
 from sqlalchemy.exc import SQLAlchemyError
 
 from ..city.build import DRIVABLE, WALKABLE
+from ..city_datasets import dataset_id_for_storage
 from ..db import features, projects, revision_layers, revisions
 from ..grid import COMPARED, read_array
 from ..inventory import Inventory, build as build_inventory
@@ -55,6 +56,7 @@ class StepReadiness(BaseModel):
     missing_inputs: list[str]
     dependencies: list[str]
     outputs: list[str]
+    dataset_ids: list[str] = Field(default_factory=list)
 
 
 class CityReadiness(BaseModel):
@@ -306,6 +308,14 @@ class Requirement:
     asset_key: str | None = None
     fallback: str | None = None
 
+    @property
+    def dataset_id(self) -> str | None:
+        if self.kind == "band":
+            return dataset_id_for_storage("band", self.key)
+        if self.kind in ("vector", "walking", "driving"):
+            return dataset_id_for_storage("layer", self.key)
+        return None
+
 
 @dataclass(frozen=True)
 class Step:
@@ -368,7 +378,7 @@ STEPS = (
          (BOUNDARY, PARKS, WALKING, POPULATION_H, *(_band(name, LAND_SHARE[name], "grid.cover") for name in PARK_COVER)),
          ("park_candidates",),
          "Candidates on freed land are compared on mapped walking routes. Cell-to-road access links are modeled.",
-         ("housing",)),
+         ("housing", "roads")),
     Step("buildings", "Adapt buildings and land use",
          (_vector("buildings", "Building footprints"), _band("building_height_100m", "Building heights"), FLOOD,
           LAND_COVER, PROTECTED)),
@@ -474,6 +484,7 @@ def _step_report(step: Step, *, boundary_ref: str | None, has_boundary: bool, la
         reason = " ".join(filter(None, (step.limit, *notes))) or "Required baseline inputs are available."
     return StepReadiness(key=step.key, label=step.label, status=status, reason=reason, receipt_ids=sorted(receipts),
                          missing_inputs=missing, dependencies=list(step.dependencies),
+                         dataset_ids=list(dict.fromkeys(need.dataset_id for need in step.inputs if need.dataset_id)),
                          outputs=list(step.outputs) if status in ("ready", "limited") else [])
 
 
