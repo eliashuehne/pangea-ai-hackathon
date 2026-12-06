@@ -544,7 +544,8 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
     pNow.current = g;
     const shown = Math.max(g, sp > 0 ? 1 : 0);
     const fade = smooth(Math.min(1, shown * 8));
-    for (const z of zones) z.uniforms.uOpacity.value = ZONE_OPACITY * (params.glow ? 0.5 : 1) * (st.on.growth || strikeOn ? 1 : fade);
+    // with the glow the network shines alone: no zone tints (the grid cells read as coarse blocks at night)
+    for (const z of zones) z.uniforms.uOpacity.value = params.glow ? 0 : ZONE_OPACITY * (st.on.growth || strikeOn ? 1 : fade);
     veil.opacity = params.dark * (st.on.growth || strikeOn ? 1 : fade);
     if (!built) return;
     const dist = camera.position.distanceTo(target.current ?? new THREE.Vector3());
@@ -607,7 +608,7 @@ function Scene({ project, meta, grids, target, time }: LayerContext) {
           <planeGeometry args={[60_000, 60_000]} />
         </mesh>
       ) : null}
-      {zones.map((m, i) => (
+      {params.glow ? null : zones.map((m, i) => (
         <mesh key={i} rotation-x={-Math.PI / 2} position-y={0.45} material={m} renderOrder={4}>
           <planeGeometry args={[40_000, 40_000]} />
         </mesh>
