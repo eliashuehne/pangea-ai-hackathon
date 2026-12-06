@@ -119,7 +119,7 @@ export function AppSettingsRoute() {
               <details onToggle={(event) => setShowStorage(event.currentTarget.open)}>
                 <summary className="w-fit cursor-pointer text-sm font-medium">Storage details</summary>
                 <div className="mt-3 grid gap-3">
-                  {overview.isFetching ? <p role="status" className="text-sm">Measuring project storage and unused files…</p> : null}
+                  {overview.isFetching ? <p role="status" className="text-sm">Measuring project storage and unused files. This can take about 30 seconds.</p> : null}
                   {overview.isError && <LoadError label="storage details" retry={() => void overview.refetch()} />}
                   {storage && (
                     <>
