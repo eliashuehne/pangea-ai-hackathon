@@ -46,13 +46,13 @@ def compare_revision(*, pangeai_grids: dict[str, tuple[Path, list[str]]], city_g
     comparisons: list[Comparison] = []
     skipped: list[str] = []
     for pair in pairs:
-        first = _source(pair, 0, pangeai_grids, city_grids)
-        second = _source(pair, 1, pangeai_grids, city_grids)
-        if first is None or second is None:
-            continue
-        grid_a, source_a = first
-        grid_b, source_b = second
         try:
+            first = _source(pair, 0, pangeai_grids, city_grids)
+            second = _source(pair, 1, pangeai_grids, city_grids)
+            if first is None or second is None:
+                continue
+            grid_a, source_a = first
+            grid_b, source_b = second
             verdict, metrics, worst, note = grid_gap(
                 grid_a, grid_b, frame_origin=frame_origin, tolerance=pair.tolerance,
                 agree_share=pair.agree_share, partial_share=pair.partial_share)

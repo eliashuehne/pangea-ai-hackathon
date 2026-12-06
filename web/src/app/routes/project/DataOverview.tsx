@@ -30,7 +30,7 @@ export function DataOverview({ project }: { project: ProjectDetail }) {
                 {topic.title}
                 {(() => {
                   const toCheck = topic.items.reduce(
-                    (n, item) => n + item.comparisons.filter((c) => c.verdict === "partial" || c.verdict === "disagree").length,
+                    (n, item) => n + (item.comparisons ?? []).filter((c) => c.verdict === "partial" || c.verdict === "disagree").length,
                     0,
                   );
                   return toCheck ? (
@@ -52,7 +52,7 @@ export function DataOverview({ project }: { project: ProjectDetail }) {
                         {source.call_ids.length ? <span className="ml-2 break-all font-mono text-xs">{source.call_ids.join(", ")}</span> : null}
                       </p>
                     ))}
-                    {item.comparisons.map((comparison) => (
+                    {(item.comparisons ?? []).map((comparison) => (
                       <AgreementBox key={comparison.key} comparison={comparison} />
                     ))}
                   </li>

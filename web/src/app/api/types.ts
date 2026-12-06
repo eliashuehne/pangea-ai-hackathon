@@ -185,7 +185,7 @@ export interface Inventory {
         attribution: string | null;
         call_ids: string[];
       }[];
-      comparisons: Comparison[];
+      comparisons?: Comparison[];
     }[];
   }[];
 }

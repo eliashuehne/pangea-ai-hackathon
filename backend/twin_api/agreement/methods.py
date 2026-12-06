@@ -115,7 +115,8 @@ def grid_gap(a: Grid, b: Grid, *, frame_origin: dict | None, tolerance: float,
     enough = (fine_total > 0) & (fine_known * 2 >= fine_total)
     compared = coarse_known & enough
     cells_compared = int(compared.sum())
-    coverage = cells_compared / coarse.values.size if coarse.values.size else 0.0
+    coarse_data_cells = int(coarse_known.sum())
+    coverage = cells_compared / coarse_data_cells if coarse_data_cells else 0.0
 
     values_a = coarse.values if a_is_coarse else fine_mean
     values_b = fine_mean if a_is_coarse else coarse.values
@@ -137,7 +138,9 @@ def grid_gap(a: Grid, b: Grid, *, frame_origin: dict | None, tolerance: float,
     if cells_compared < MIN_CELLS:
         reasons.append(f"only {cells_compared:,} cells compared, under {MIN_CELLS:,}")
     if coverage < MIN_COVERAGE:
-        reasons.append(f"the finer source covers {coverage:.0%} of the compared grid, under {MIN_COVERAGE:.0%}")
+        reasons.append(
+            f"the finer source covers {coverage:.0%} of the cells the coarser source has data for, "
+            f"under {MIN_COVERAGE:.0%}")
     if reasons:
         return "not_comparable", metrics, [], "; ".join(reasons)
 

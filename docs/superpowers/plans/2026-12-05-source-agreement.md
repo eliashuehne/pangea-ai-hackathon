@@ -49,7 +49,7 @@
 - [ ] **Step 1: Write the failing tests** in `backend/tests/test_agreement.py`:
   - `test_identical_grids_agree`: same 40x40 grid (> 1,000 cells) as a and b: verdict `agree`, `share_within == 1.0`, `median_abs_gap == 0`, `bias == 0`.
   - `test_constant_offset_disagrees_with_bias`: b = a + 3.0: verdict `disagree`, `bias == pytest.approx(3.0)`, `share_within == 0`.
-  - `test_nan_cells_are_excluded`: half of a's cells NaN: `cells_compared == 800`, `coverage == pytest.approx(0.5)`, no NaN in metrics.
+  - `test_nan_cells_are_excluded`: half of a's cells NaN: `cells_compared == 800`, `coverage == pytest.approx(1.0)` (coverage counts only cells where the coarser grid has data), no NaN in metrics.
   - `test_fine_local_grid_is_binned_into_coarse_degree_grid`: a 4326 grid of 50 m pixels, b a local 10 m grid built so each coarse cell's mean is known: binned means match; a coarse cell with fewer than half its fine cells known is not compared.
   - `test_low_coverage_is_not_comparable`: b covers 10 % of a: verdict `not_comparable`, `note` names the coverage.
   - `test_too_few_cells_is_not_comparable`: 20x20 grids: `not_comparable`.

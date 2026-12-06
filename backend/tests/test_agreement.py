@@ -57,7 +57,7 @@ def test_nan_cells_are_excluded():
     values[:20] = np.nan
     verdict, metrics, _, _ = gap(deg_grid(values), deg_grid(np.full((40, 40), 15.0)))
     assert metrics["cells_compared"] == 800
-    assert metrics["coverage"] == pytest.approx(0.5)
+    assert metrics["coverage"] == pytest.approx(1.0)  # every cell the coarser grid has data for
     assert all(math.isfinite(v) for v in metrics.values())
 
 
@@ -86,10 +86,11 @@ def test_fine_local_grid_is_binned_into_coarse_degree_grid():
 
 
 def test_low_coverage_is_not_comparable():
-    a = deg_grid(np.full((40, 40), 15.0))
+    values_a = np.full((40, 40), 15.0)
+    values_a[36:] = np.nan  # the coarser grid has data on 90 % of its cells
     b_values = np.full((40, 40), np.nan)
-    b_values[:4] = 15.0  # 10 % of the cells
-    verdict, metrics, _, note = gap(a, deg_grid(b_values))
+    b_values.flat[:144] = 15.0  # 10 % of the cells the coarser grid has data for
+    verdict, metrics, _, note = gap(deg_grid(values_a), deg_grid(b_values))
     assert verdict == "not_comparable" and "10%" in note.replace(" ", "")
 
 
@@ -231,6 +232,19 @@ def test_stage_skips_pair_without_lidar_silently(tmp_path):
 
     pangeai, _, _ = stage_inputs(tmp_path)
     assert compare_revision(pangeai_grids=pangeai, city_grids=[], frame_origin=FRAME) == ([], [])
+
+
+def test_stage_turns_source_error_into_skip_line(tmp_path):
+    from twin_api.agreement.stage import compare_revision
+
+    pangeai, grids, _ = stage_inputs(tmp_path)
+    tif = tmp_path / "no_elevation.tif"
+    write_grid_tif(tif, {"flood_river": np.zeros((4, 4))}, west=FRAME["lon"], north=FRAME["lat"], step=0.001)
+    comparisons, skipped = compare_revision(
+        pangeai_grids={"grid.flood": (tif, ["call_flood_1"])}, city_grids=grids, frame_origin=FRAME)
+    assert comparisons == []
+    assert len(skipped) == 1 and skipped[0].startswith(
+        "Agreement elevation.pangeai_lidar: KeyError")
 
 
 def test_stage_turns_method_error_into_skip_line(tmp_path, monkeypatch):

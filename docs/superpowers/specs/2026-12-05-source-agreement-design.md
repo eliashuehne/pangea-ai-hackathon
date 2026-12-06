@@ -147,8 +147,7 @@ is new.
    (uint16, 0.1 m steps), so the import and the CLI share one decode path; the 0.05 m
    rounding is far below the 2 m tolerance.
 2. Over the cells where both have data, compute the difference source 2 minus source 1 and:
-   - `cells_compared` and `coverage` (compared cells over cells of the coarser grid in the
-     city extent);
+   - `cells_compared` and `coverage` (compared cells over cells where the coarser grid has data);
    - `share_within` (share of compared cells with an absolute gap at or under the
      tolerance);
    - `median_abs_gap`, `p95_abs_gap`;
