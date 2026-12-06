@@ -4,7 +4,8 @@ locate: find_place for the name the user typed, then check_city for the boundary
 returns. The project waits in ``located`` (or ``not_found``) for the user to confirm.
 
 import: the PangeAI exports of twin_api.workflow.recipe, polled until they finish,
-then one new revision in PostGIS: boundary, feature layers and the check numbers.
+then one new revision in PostGIS: boundary, feature layers, the check numbers and
+the grid files as assets (twin_api.workflow.assets).
 
 Project states: locating -> located | not_found | failed; located -> importing ->
 ready | failed. A failed import of a project that already has a revision keeps it.
@@ -21,6 +22,7 @@ from typing import Any
 from sqlalchemy.engine import Engine
 
 from ..pangeai.toolkit import Toolkit, ToolkitUnavailable, ToolResult, open_toolkit
+from . import assets as grid_assets
 from . import check, recipe, store
 
 log = logging.getLogger(__name__)
@@ -141,6 +143,10 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
             files = [f for f in (result.files if result else []) if f.suffix in (".geojson", ".json")]
             if result and files:
                 feature_layers.append((f"osm.{kind}", recipe.FEATURE_TITLES[kind], [result.call_id], files[0]))
+        # Grid exports become revision assets; an invalid grid is skipped, not fatal.
+        assets, skipped_grids = grid_assets.collect(steps, results)
+        skipped += skipped_grids
+
         receipt_ids = [r.call_id for r in results.values() if r.call_id]
         checked = project["check"] or {}
         receipt_ids += [c for c in [place.get("call_id"), checked.get("call_id")] if c]
@@ -151,6 +157,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
             receipt_ids=receipt_ids,
             feature_layers=feature_layers,
             numbers=checked.get("numbers") or [],
+            assets=assets,
         )
         message = ("Skipped: " + " | ".join(skipped)) if skipped else None
         store.update_job(engine, job_id, state="succeeded", step=None, steps_done=len(steps),

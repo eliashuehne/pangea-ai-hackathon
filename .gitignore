@@ -13,3 +13,6 @@ web/dist/
 
 # Worktrees of agent sessions (AGENTS.md)
 .claude/worktrees/
+
+# Revision assets of local runs (twin_api.storage)
+.assets/

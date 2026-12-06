@@ -13,7 +13,15 @@ from sqlalchemy import func, insert, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.engine import Connection, Engine
 
-from ..db import project_jobs, projects, receipts, revision_layers, revision_numbers, revisions
+from ..db import (
+    project_jobs,
+    projects,
+    receipts,
+    revision_assets,
+    revision_layers,
+    revision_numbers,
+    revisions,
+)
 from ..pangeai.toolkit import ToolResult
 
 FEATURE_BATCH = 2000
@@ -102,11 +110,13 @@ def publish_revision(
     receipt_ids: list[str],
     feature_layers: list[tuple[str, str, list[str], Path]],
     numbers: list[dict[str, Any]],
+    assets: list[dict[str, Any]] | None = None,
 ) -> int:
     """Write a new revision with all its rows, then point the project at it.
 
     One transaction: a failure leaves the previous revision published and no partial rows.
-    feature_layers holds (key, title, receipt_ids, GeoJSON file) per layer.
+    feature_layers holds (key, title, receipt_ids, GeoJSON file) per layer; assets holds
+    revision_assets rows without project and revision (twin_api.workflow.assets.collect).
     """
     with engine.begin() as connection:
         number = connection.scalar(
@@ -151,6 +161,10 @@ def publish_revision(
         if numbers:
             connection.execute(insert(revision_numbers), [
                 {"project_id": project_id, "revision": number, "id": n["id"], "entry": n} for n in numbers
+            ])
+        if assets:
+            connection.execute(insert(revision_assets), [
+                {**asset, "project_id": project_id, "revision": number} for asset in assets
             ])
         connection.execute(update(projects).where(projects.c.id == project_id).values(
             current_revision=number, status="ready", message=None, updated_at=func.now(),

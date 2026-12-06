@@ -9,6 +9,8 @@ x-backend: &backend
     DATABASE_URL: postgresql://twin:twin@db:5432/twin
     TWIN_DATA_SOURCE: ${TWIN_DATA_SOURCE:-postgis}
     TWIN_FIXTURE_ROOT: /app/repo
+    # Revision assets (grid GeoTIFFs), content-addressed (twin_api.storage).
+    TWIN_ASSET_ROOT: /app/assets/store
   volumes:
     - assets:/app/assets
     - ./:/app/repo:ro
@@ -54,6 +56,7 @@ services:
       DATABASE_URL: postgresql://twin:twin@db:5432/twin
       TWIN_DATA_SOURCE: ${TWIN_DATA_SOURCE:-postgis}
       TWIN_FIXTURE_ROOT: /app/repo
+      TWIN_ASSET_ROOT: /app/assets/store
       # live with a token from `python -m twin_api.pangeai login`, otherwise replay
       # from the repo's data/calllog.jsonl (see docs/project-workflow.md).
       PANGEAI_TOOLKIT: ${PANGEAI_TOOLKIT:-auto}

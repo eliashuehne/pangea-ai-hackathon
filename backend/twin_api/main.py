@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from .assets_api import router as assets_router
 from .projects_api import router as projects_router
 from .sources import (
     DataSource,
@@ -52,6 +53,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Pangea Digital Twin", lifespan=lifespan)
 app.include_router(projects_router)
+app.include_router(assets_router)
 
 
 @app.exception_handler(SourceUnavailable)
