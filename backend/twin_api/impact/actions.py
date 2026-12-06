@@ -278,6 +278,8 @@ def footprint(s: CityState, geom: dict | None, object_id: str | None) -> list[in
 
 
 def apply_action(scn: Scenario, a: dict) -> None:
+    """Apply one action. Internal callers (the optimizer) may pass ``to_cells`` and
+    ``from_cells`` (grid indices) instead of polygons."""
     s = scn.s
     kind, otype = a.get("kind"), a.get("object_type")
     oid = a.get("object_id")
@@ -288,13 +290,13 @@ def apply_action(scn: Scenario, a: dict) -> None:
     size = a.get("size")
     fill = a.get("fill_origin")
     if kind == "place":
-        cells = footprint(s, a.get("to"), None)
+        cells = a.get("to_cells") or footprint(s, a.get("to"), None)
         if not cells:
             raise ActionError(f"action {a.get('id')}: the target polygon covers no cell centre of the city")
         occupy(scn, otype, cells, size)
     elif kind == "move":
-        origin = footprint(s, a.get("from"), oid)
-        target = footprint(s, a.get("to"), None)
+        origin = a.get("from_cells") or footprint(s, a.get("from"), oid)
+        target = a.get("to_cells") or footprint(s, a.get("to"), None)
         if not origin or not target:
             raise ActionError(f"action {a.get('id')}: origin or target covers no cell centre of the city")
         tset = set(target)

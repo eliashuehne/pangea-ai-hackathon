@@ -216,7 +216,8 @@ class GreenAccess:
             for i in comp:
                 self.comp[i] = cid
             self.comps.append(comp)
-        self.counted = [sum(s.area_ha[i] for i in c) >= s.green_min_ha for c in self.comps]
+        self.comp_area = [sum(s.area_ha[i] for i in c) for c in self.comps]
+        self.counted = [a >= s.green_min_ha for a in self.comp_area]
         self.cov = [0] * s.n
         for cid, comp in enumerate(self.comps):
             if self.counted[cid]:
@@ -229,6 +230,8 @@ class GreenAccess:
         s, w, h = self.s, self.s.w, self.s.h
         if not flips_on and not flips_off:
             return {}
+        if not flips_off:
+            return self._delta_merge(flips_on)
         touched = {self.comp[i] for i in flips_off if self.comp[i] >= 0}
         for i in flips_on:
             y, x = divmod(i, w)
@@ -258,6 +261,57 @@ class GreenAccess:
             for j in s.neighbours(i, s.green_offsets):
                 d[j] = d.get(j, 0) + 1
         return {j: v for j, v in d.items() if v}
+
+
+    def _delta_merge(self, flips_on: set) -> dict:
+        """Cells only turn green: green spaces can only merge and grow, never split, so a
+        union of the touched spaces and the new cells gives the new counted cells without
+        walking the cells of large green spaces."""
+        s, w, h = self.s, self.s.w, self.s.h
+        parent = {}
+
+        def find(a):
+            while parent.setdefault(a, a) != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        def union(a, b):
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[rb] = ra
+
+        for i in flips_on:
+            find(("n", i))
+            y, x = divmod(i, w)
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if not (dy or dx):
+                        continue
+                    yy, xx = y + dy, x + dx
+                    if 0 <= yy < h and 0 <= xx < w:
+                        j = yy * w + xx
+                        if j in flips_on:
+                            union(("n", i), ("n", j))
+                        elif self.comp[j] >= 0:
+                            union(("n", i), ("c", self.comp[j]))
+        area, members = {}, {}
+        for node in list(parent):
+            r = find(node)
+            kind, v = node
+            area[r] = area.get(r, 0.0) + (self.comp_area[v] if kind == "c" else s.area_ha[v])
+            members.setdefault(r, []).append(node)
+        d = {}
+        for r, nodes in members.items():
+            if area[r] < s.green_min_ha:
+                continue
+            for kind, v in nodes:
+                if kind == "c" and self.counted[v]:
+                    continue
+                for i in (self.comps[v] if kind == "c" else (v,)):
+                    for j in s.neighbours(i, s.green_offsets):
+                        d[j] = d.get(j, 0) + 1
+        return d
 
 
 def shelter_delta_cov(state: CityState, added: list, removed: set) -> dict:

@@ -248,3 +248,4 @@ class Optimization(BaseModel):
     candidates: list[Candidate]
     method: Method
     receipt_ids: list[str]
+    notes: list[str] = []
