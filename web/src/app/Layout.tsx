@@ -18,8 +18,6 @@ export function Layout({ children }: PropsWithChildren) {
             </span>
             savethecity
           </Link>
-          <span className="bg-border hidden h-4 w-px sm:block" aria-hidden />
-          <span className="text-muted-foreground hidden text-sm sm:inline">City projects with PangeAI receipts</span>
           <NavLink
             to="/settings"
             aria-label="Project administration"
