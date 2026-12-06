@@ -99,13 +99,23 @@ Peter decided these rules on 2026-12-05 after the first engine run: with 1 % of 
 2. Suitability surface: the score of placing the object at each anchor, computed with delta evaluation. Sums change only on the footprint and the relocation targets; the distance-based parameters (green access, transit, shelters, services) are kept as per-cell coverage counts, so a placement changes them only within the radius around the footprint. Delta evaluation must equal full evaluation; tests check that on random scenarios.
 3. Footprint: from each of the best anchors, grow the footprint cell by cell, always adding the neighbour with the best marginal score, until the size is reached.
 4. Top k with a minimum separation (default 500 m), then a swap search that tries moving each footprint cell to a neighbour while the score improves.
-5. Several objects: place them one after another, then repeat the swap search over all of them.
+5. Several objects: place them one after another, then repeat the swap search over all of them. This step is not built: the API takes one object per call and scores it against the unchanged plan.
 
 The surface is returned as a grid in the encoding of `city-grids` (uint8, 0 means not allowed), so the twin draws it like any other grid layer. Top candidates get a `read_sites` receipt through the worker when the PangeAI connection is available; until then they carry `verified: false`, as the systems do.
 
 Performance targets: evaluate under 300 ms so that dragging feels live; optimize for one object under 10 s. The analysis stays in the standard library, as the rest of `backend/twin_api/`.
 
 Reproducibility: the optimizer reads no clock and draws no random number. Its budgets count cell evaluations (`SURFACE_WORK` for the surface lattice, `GROW_WORK` for greedy growth and swap search, in `backend/twin_api/impact/optimize.py`), and ties go to the lower cell index, so the same request on the same data returns the same surface and candidates on any machine. On 2026-12-05, on a laptop under load from other sessions (load average 16), one call took 0.1 to 3.3 s for the requests in the tests and for moving wetland SH-W-07-10, and 4.4 s for moving flood park FP-S1 (1,077 cells).
+
+Limits of the search, from the check of 2026-12-06 (`backend/tests/test_impact_optimize.py`):
+
+- A candidate shows the score, the locks and the parameter changes that `evaluate` gives when the planner applies it. For 268 candidates of 55 requests (new objects of all five types, moves of all parks, wetlands and solar fields, of eight districts and four shelters, ten sets of weights) the scenario was also computed by a full pass over all cells: the values equal those of the delta evaluation to 14 digits, every lock holds, all residents stay and nobody lives in a counted zone.
+- A new object needs a size above 0 and covers at most 375 cells (`MAX_NEW_CELLS`, 288 ha for a park or a wetland); a larger one gets no candidates and a note. Before this limit a new park of 400 ha took 6 s, one of 800 ha 44 s, one of 3,000 ha more than 6 minutes with the state lock held, and a size of 10 million ha took the server's memory until the system killed the process. The planner's size field has no upper bound.
+- The search is a heuristic with a fixed budget, not a proof of the best place. A search without budget (every allowed anchor, growth and swaps over the whole frontier until no swap improves) found a higher score for a new park: 0.5497 against 0.5286 for 1 ha, 1.7921 against 1.3072 for 5 ha and 3.3047 against 1.9174 for 10 ha. It took 3 s, 22 s and 119 s; the optimizer about 1 s.
+- Each place is scored against the unchanged plan. Actions the player has already made are not part of the search, so a candidate applied on top of them can score differently in `evaluate`.
+- A candidate with a score below 0 is worse than the unchanged plan, and the notes say so. For 65 of the 128 districts every place found scores below 0.
+- In the plan the 500 m reach of the shelter sites already covers the residents (all but 0.3 of 860,025 in the model's straight-line count), so no place for another shelter changes a parameter that shows after rounding. The answer still lists places, with score 0.0000 and a note.
+- The drawn surface gives a cell without a scored lattice cell of its own the value of the nearest scored one at most two lattice steps away. Before, 7 % of the allowed cells of a new 5 ha park and up to 44 % for a moved flood park were drawn as 0, the value for not allowed.
 
 ## 6. Data: what we have, what we add
 
