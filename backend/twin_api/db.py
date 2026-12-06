@@ -139,6 +139,27 @@ revision_city_parts = Table(
     ),
 )
 
+# Files of a revision (export_grid GeoTIFFs), stored by twin_api.storage under their
+# SHA-256. meta holds width, height, cell_m, extent and bands.
+revision_assets = Table(
+    "revision_assets",
+    metadata,
+    Column("project_id", Text, primary_key=True),
+    Column("revision", Integer, primary_key=True),
+    Column("key", Text, primary_key=True),
+    Column("kind", Text, nullable=False),  # grid
+    Column("title", Text, nullable=False),
+    Column("storage_key", Text, nullable=False),
+    Column("media_type", Text, nullable=False),
+    Column("bytes", BigInteger, nullable=False),
+    Column("sha256", Text, nullable=False),
+    Column("receipt_ids", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("meta", JSONB, nullable=False, server_default="{}"),
+    ForeignKeyConstraint(
+        ["project_id", "revision"], ["revisions.project_id", "revisions.revision"], ondelete="CASCADE"
+    ),
+)
+
 # Every finished PangeAI call a job made, as written to the call log.
 receipts = Table(
     "receipts",
