@@ -98,6 +98,8 @@ export type Transition = "move" | "cut" | "dissolve";
 /** A view the camera passes at `t` seconds into the scene. It lists only what changes against the view before. */
 export interface CameraKey extends Partial<MapView> {
   t: number;
+  /** Scales the speed of the camera at this key: 0 makes it stand for a moment, 1 (default) passes through. */
+  speed?: number;
 }
 
 /** How the camera gets into one scene, and optionally its path and playback values. */
@@ -235,23 +237,23 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     // A path through several views: every key starts from the view before it.
     let path: Scene["path"] = null;
     if (own.keys?.length) {
-      const points: { t: number; v: MapView }[] = [{ t: 0, v: start }];
+      const points: { t: number; v: MapView; speed?: number }[] = [{ t: 0, v: start }];
       for (const key of [...own.keys].sort((a, b) => a.t - b.t)) {
         const v = { ...points[points.length - 1].v };
         for (const k of VIEW_KEYS) if (typeof key[k] === "number" && Number.isFinite(key[k])) v[k] = key[k] as number;
         const t = Math.max(0, Math.min(D, key.t));
-        if (t <= points[points.length - 1].t) points[points.length - 1] = { t: points[points.length - 1].t, v };
-        else points.push({ t, v });
+        if (t <= points[points.length - 1].t) points[points.length - 1] = { t: points[points.length - 1].t, v, speed: key.speed };
+        else points.push({ t, v, speed: key.speed });
       }
       if (points[points.length - 1].t < D) points.push({ t: D, v: { ...points[points.length - 1].v } });
       const n = points.length - 1;
       path = points.map((p, j) => {
         const a = points[Math.max(0, j - 1)];
         const b = points[Math.min(n, j + 1)];
-        const scale = j === 0 ? (own.start_speed ?? 1) : j === n ? (own.end_speed ?? 1) : 1;
+        const scale = p.speed ?? (j === 0 ? (own.start_speed ?? 1) : j === n ? (own.end_speed ?? 1) : 1);
         const m = zeroVelocity();
         for (const k of VIEW_KEYS) m[k] = (scale * (b.v[k] - a.v[k])) / Math.max(1e-6, b.t - a.t);
-        return { ...p, m };
+        return { t: p.t, v: p.v, m };
       });
       for (const k of VIEW_KEYS) endView[k] = points[n].v[k];
     }
