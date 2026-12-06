@@ -5,10 +5,169 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1793,
- "verified": 1793,
+ "count": 1804,
+ "verified": 1804,
  "rejected_count": 0,
  "numbers": [
+  {
+   "id": "san_francisco.venue.elevation.value_m",
+   "value": 14,
+   "unit": "m",
+   "text": "Height of the surface at the venue point in GLO-30, a surface model that includes buildings.",
+   "verified": true,
+   "call_id": "dca5dee6abeb0b7d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "dca5dee6abeb0b7d",
+    "path": "payload.sites[0].values.elevation.value",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "readme"
+   ]
+  },
+  {
+   "id": "san_francisco.venue.flood_coast.zone_share",
+   "value": 0,
+   "unit": "share",
+   "text": "Share of the venue point inside the coastal flood zone of the 1-in-1000-year storm tide on the sea level of 2100.",
+   "verified": true,
+   "call_id": "dca5dee6abeb0b7d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "dca5dee6abeb0b7d",
+    "path": "payload.sites[0].exposure.flood_coast.zone_share",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "readme"
+   ]
+  },
+  {
+   "id": "san_francisco.venue.flood_river.depth_m",
+   "value": 0,
+   "unit": "m",
+   "text": "River flood depth of the 1-in-500-year flood at the venue point.",
+   "verified": true,
+   "call_id": "dca5dee6abeb0b7d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "dca5dee6abeb0b7d",
+    "path": "payload.sites[0].values.flood_river.value",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "readme"
+   ]
+  },
+  {
+   "id": "san_francisco.venue.liquefaction.class_high_share",
+   "value": 1,
+   "unit": "share",
+   "text": "Share of the venue point in liquefaction susceptibility class high: the point lies in class high.",
+   "verified": true,
+   "call_id": "dca5dee6abeb0b7d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "dca5dee6abeb0b7d",
+    "path": "payload.sites[0].values.liquefaction.shares.high",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "readme"
+   ]
+  },
+  {
+   "id": "san_francisco.venue.liquefaction.zone_share",
+   "value": 1,
+   "unit": "share",
+   "text": "Share of the hackathon venue point (144 Townsend Street) inside the liquefaction zone, as read_sites reports it.",
+   "verified": true,
+   "call_id": "dca5dee6abeb0b7d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "dca5dee6abeb0b7d",
+    "path": "payload.sites[0].exposure.liquefaction.zone_share",
+    "round": 0
+   },
+   "used_in": [
+    "film",
+    "readme"
+   ]
+  },
+  {
+   "id": "san_francisco.venue.location.lat_deg",
+   "value": 37.7801049,
+   "unit": "deg",
+   "text": "Latitude of the centre of the building at 144 Townsend Street (OpenStreetMap way 129176910).",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://nominatim.openstreetmap.org/ui/details.html?osmtype=W&osmid=129176910&class=building",
+    "title": "Nominatim details for OpenStreetMap way 129176910",
+    "step": "Centre point (lat,lon) on the details page."
+   },
+   "used_in": [
+    "film",
+    "readme"
+   ]
+  },
+  {
+   "id": "san_francisco.venue.location.lon_deg",
+   "value": -122.3919228,
+   "unit": "deg",
+   "text": "Longitude of the centre of the building at 144 Townsend Street (OpenStreetMap way 129176910).",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://nominatim.openstreetmap.org/ui/details.html?osmtype=W&osmid=129176910&class=building",
+    "title": "Nominatim details for OpenStreetMap way 129176910",
+    "step": "Centre point (lat,lon) on the details page."
+   },
+   "used_in": [
+    "film",
+    "readme"
+   ]
+  },
+  {
+   "id": "san_francisco.venue.quake_pga.value_g",
+   "value": 0.41,
+   "unit": "g",
+   "text": "475-year peak ground acceleration on rock at the venue point (GEM 2023).",
+   "verified": true,
+   "call_id": "dca5dee6abeb0b7d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "dca5dee6abeb0b7d",
+    "path": "payload.sites[0].values.quake_pga.value",
+    "round": 2
+   },
+   "raw": 0.4118041396141052,
+   "used_in": [
+    "film",
+    "readme"
+   ]
+  },
   {
    "id": "valencia.bonus.f01.flood_river_depth_m",
    "value": 6.5,
@@ -2872,6 +3031,33 @@
    ]
   },
   {
+   "id": "valencia.limits.flood_river.min_catchment_km2",
+   "value": 500,
+   "unit": "km2",
+   "text": "Smallest river catchment that the river flood layer models; smaller catchments are not in the layer.",
+   "verified": true,
+   "call_id": "e4ed8844b6adfe00",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/limits.py",
+    "command": "uv run python -m twin_api.limits (from backend/)",
+    "inputs": [
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e4ed8844b6adfe00"
+    ],
+    "step": "Read the catchment threshold from the rule_source of the flood_river layer in the list_layers answer.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "flood_river_min_catchment_km2",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
    "id": "valencia.limits.hot_days.grain_km",
    "value": 27.8,
    "unit": "km",
@@ -4220,6 +4406,37 @@
    ]
   },
   {
+   "id": "valencia.plan.moves_10km_or_more.residents",
+   "value": 8140,
+   "unit": "residents",
+   "text": "Residents in the flows of plan/moves.json whose source and target blocks lie 10 km or more apart.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/check.py",
+    "command": "uv run python -m twin_api.plan.check --write-limits (from backend/)",
+    "inputs": [
+     "plan/moves.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da"
+    ],
+    "output": "plan/limits.json",
+    "round": 0,
+    "path": "long_moves.residents_moving_10km_or_more",
+    "step": "Sum of the residents of the block-to-block flows with a centre distance of 10 km or more."
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
    "id": "valencia.plan.moves_from_boundary_cells.residents",
    "value": 6657,
    "unit": "residents",
@@ -4305,6 +4522,37 @@
     "path": "long_moves.residents_by_distance_to_nearest_receiving_cell_m[\"10000-15000\"]",
     "round": 0
    }
+  },
+  {
+   "id": "valencia.plan.moves_nearest_10km_or_more.residents",
+   "value": 8065,
+   "unit": "residents",
+   "text": "Residents of source cells whose nearest receiving cell lies 10 km or more away.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/check.py",
+    "command": "uv run python -m twin_api.plan.check --write-limits (from backend/)",
+    "inputs": [
+     "plan/moves.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da"
+    ],
+    "output": "plan/limits.json",
+    "round": 0,
+    "path": "long_moves.residents_with_nearest_receiving_cell_10km_or_more",
+    "step": "Sum of the residents of the source cells whose nearest eligible cell is 10 km or more away."
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
   },
   {
    "id": "valencia.plan.moves_nearest_over_15km.residents",
