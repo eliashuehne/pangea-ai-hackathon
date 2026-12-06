@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Shade for Valencia: trees and water where the heat lands.
 
 The toolkit gives heat only in cells of about 28 km (hot_days and
@@ -35,8 +34,8 @@ saved ref; the script then reads those read_sites responses from
 data/calllog.jsonl, attaches call ids and checks to every project, and writes
 the register entries with call-id sources.
 
-Usage:
-  python3 -I scripts/build_shade.py [--config systems/shade_config.json]
+Usage (from backend/):
+  uv run python -m twin_api.systems.shade [--config systems/shade_config.json]
 Outputs:
   systems/shade.geojson      projects (heat spots, tree rows, wetlands)
   systems/shade_meta.json    totals, method, thresholds, limits
@@ -53,11 +52,10 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
-from grid_stats import COMPARED, num, read_grid  # noqa: E402
+from ..grid import COMPARED, num, read_grid
+from ..paths import REPO_ROOT as ROOT
 
-SCRIPT = "scripts/build_shade.py"
+SCRIPT = "backend/twin_api/systems/shade.py"
 INSET = 1e-6  # degrees, about 0.1 m
 OTHER_GREEN = ("shrubland", "grassland", "cropland", "wetland", "mangroves", "moss and lichen")
 ZONE_NAMES = {"flood_river:in_zone": "flood_river", "flood_coast": "flood_coast",
@@ -771,19 +769,22 @@ def main(argv=None) -> int:
         lines = []
         for fid in dict.fromkeys(p[0] for p in pieces):
             lines.extend(chain([(a, bb) for f_, a, bb in pieces if f_ == fid], dec))
-        features.append({"type": "Feature", "id": tid,
-                         "geometry": {"type": "MultiLineString", "coordinates": lines},
-                         "properties": {"id": tid, "kind": "tree_row",
-                                        "title": f"Tree rows {key}" + (f": {', '.join(names)}" if names else ""),
-                                        **props_common, "heat_spot": sid, "streets": names,
-                                        "street_m": s["street_m"], "on_network_m": round(on_network_m[b]),
-                                        "crown_m2_added": s["crown_m2_added"],
-                                        "crown_m2_per_street_m": round(crown_per_m, 2),
-                                        "tree_share_before": s["tree_share_before"],
-                                        "tree_share_after": s["tree_share_after"],
-                                        "residents_after": s["residents_after"],
-                                        "residents_shaded_after": s["residents_shaded_after"],
-                                        "numbers": nums_t + nums_h}})
+        # A heat spot without a plantable street gets no tree-row feature: an empty
+        # geometry breaks the sites contract. Its zero values stay in the register.
+        if lines:
+            features.append({"type": "Feature", "id": tid,
+                           "geometry": {"type": "MultiLineString", "coordinates": lines},
+                           "properties": {"id": tid, "kind": "tree_row",
+                                          "title": f"Tree rows {key}" + (f": {', '.join(names)}" if names else ""),
+                                          **props_common, "heat_spot": sid, "streets": names,
+                                          "street_m": s["street_m"], "on_network_m": round(on_network_m[b]),
+                                          "crown_m2_added": s["crown_m2_added"],
+                                          "crown_m2_per_street_m": round(crown_per_m, 2),
+                                          "tree_share_before": s["tree_share_before"],
+                                          "tree_share_after": s["tree_share_after"],
+                                          "residents_after": s["residents_after"],
+                                          "residents_shaded_after": s["residents_shaded_after"],
+                                          "numbers": nums_t + nums_h}})
         sites.append({"type": "Feature", "id": sid, "geometry": multipolygon(grid, cs, dec),
                       "properties": {"kind": "heat_spot", "note": "shade project: tree rows in a heat spot"}})
         rc = rec["call_id"] if rec else None
