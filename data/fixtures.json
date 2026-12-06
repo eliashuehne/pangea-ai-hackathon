@@ -10,12 +10,26 @@
         "plan.districts": {
           "title": "Housing districts of the plan",
           "path": "plan/districts.geojson",
-          "receipt_ids": ["6b9539797ece4388", "28b471bd4bc88dc6", "9924905561477caa"]
+          "receipt_ids": [
+            "6b9539797ece4388",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
         },
         "plan.freed_land": {
           "title": "Land freed by the plan",
           "path": "plan/freed_land.geojson",
-          "receipt_ids": ["6b9539797ece4388", "28b471bd4bc88dc6", "9924905561477caa"]
+          "receipt_ids": [
+            "6b9539797ece4388",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "systems.sites": {
+          "title": "Sites of the four city systems",
+          "path": "systems/sites.geojson",
+          "receipt_ids": [],
+          "receipts_per_feature": true
         }
       }
     }

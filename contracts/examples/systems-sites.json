@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "shade-tree-row-0001",
+        "system": "shade",
+        "kind": "tree_row",
+        "length_m": 420,
+        "call_ids": ["6b9539797ece4388", "28b471bd4bc88dc6"],
+        "receipt": null,
+        "verified": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-0.3763, 39.4699], [-0.3721, 39.4712]]
+      }
+    }
+  ]
+}
