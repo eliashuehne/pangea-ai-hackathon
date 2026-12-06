@@ -12,7 +12,7 @@ import {
   Undo2,
   X,
 } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useReceipts } from "@/app/api/hooks";
 import { ReceiptChip } from "@/app/components/ReceiptChip";
@@ -129,7 +129,16 @@ function PlannerOn({ project }: { project: string }) {
             <Loader2 className="size-4 animate-spin" /> Loading the impact model
           </p>
         ) : (
-          <Results project={project} model={model} objects={objects} evaluation={evalQ.data} loading={evalQ.isFetching} evalError={evalQ.error} optimization={optQ.data} />
+          <Results
+            project={project}
+            model={model}
+            objects={objects}
+            evaluation={evalQ.data}
+            loading={evalQ.isFetching}
+            evalError={evalQ.error}
+            optimization={optQ.data}
+            optimizing={optQ.isFetching}
+          />
         )}
       </Card>
     </>
@@ -248,6 +257,42 @@ function Toolbar({ model, objects, optimizing }: { model?: ImpactModel; objects:
 
 // ---- Results ---------------------------------------------------------------
 
+/** Colours of the heat map ramp, the same stops as the shader in PlannerScene. */
+const RAMP = "linear-gradient(90deg, rgb(41 13 92), rgb(158 31 133) 33%, rgb(245 107 51) 66%, rgb(255 235 107))";
+
+function HeatLegend({ encoding }: { encoding: { score_min?: number; score_max?: number } }) {
+  return (
+    <div className="grid gap-1">
+      <div className="h-2 rounded-full" style={{ background: RAMP }} />
+      <div className="text-muted-foreground flex justify-between font-mono text-[10px]">
+        <span>{encoding.score_min != null ? formatScore(encoding.score_min) : "low"}</span>
+        <span>score of the place</span>
+        <span>{encoding.score_max != null ? formatScore(encoding.score_max) : "high"}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Shown while the optimizer runs (1 to 10 s); the scene stays usable meanwhile. */
+function OptimizerProgress() {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <section className="grid gap-2 rounded-md border border-yellow-300/30 bg-yellow-300/5 px-3 py-2">
+      <p className="flex items-center gap-2 text-xs font-medium">
+        <Loader2 className="size-3.5 animate-spin" /> Searching the best place, {seconds} s
+      </p>
+      <div className="bg-muted h-1 overflow-hidden rounded-full">
+        <div className="h-full w-1/3 animate-pulse rounded-full" style={{ background: RAMP }} />
+      </div>
+      <p className="text-muted-foreground text-[11px]">The optimizer scores every allowed cell, grows the best footprints and improves them by swaps. This takes 1 to 10 s; the city stays usable.</p>
+    </section>
+  );
+}
+
 function Results({
   project,
   model,
@@ -256,6 +301,7 @@ function Results({
   loading,
   evalError,
   optimization,
+  optimizing,
 }: {
   project: string;
   model: ImpactModel;
@@ -264,6 +310,7 @@ function Results({
   loading: boolean;
   evalError: Error | null;
   optimization?: ReturnType<typeof useOptimization>["data"];
+  optimizing: boolean;
 }) {
   const receiptsQ = useReceipts(project, true);
   const receipts = useMemo(() => new Map((receiptsQ.data?.receipts ?? []).map((r) => [r.call_id, r])), [receiptsQ.data]);
@@ -351,6 +398,8 @@ function Results({
         </section>
       ) : null}
 
+      {optimizing ? <OptimizerProgress /> : optimization ? <Candidates model={model} objects={objects} optimization={optimization} kpiDefs={kpiDefs} /> : null}
+
       <Separator />
 
       <section className="grid gap-3">
@@ -383,13 +432,6 @@ function Results({
       <Separator />
       <Weights model={model} />
 
-      {optimization ? (
-        <>
-          <Separator />
-          <Candidates model={model} objects={objects} optimization={optimization} kpiDefs={kpiDefs} />
-        </>
-      ) : null}
-
       <Separator />
       <ActionList model={model} objects={objects} />
 
@@ -416,7 +458,12 @@ function KpiRow({ def, result, model }: { def: KpiDef; result?: KpiResult; model
   return (
     <div className={cn("rounded-md px-2 py-1.5", result && !result.lock_ok ? "bg-rose-500/10 ring-1 ring-rose-500/50" : "bg-muted/40")}>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-xs leading-snug">{def.label}</p>
+        <p className="text-xs leading-snug">
+          {def.label}
+          {def.scored === false ? (
+            <span className="text-muted-foreground ml-1.5 text-[10px] whitespace-nowrap" title="Shown, but not counted in the score">not scored</span>
+          ) : null}
+        </p>
         <Tooltip>
           <TooltipTrigger asChild>
             <button type="button" aria-label={`Sources of ${def.label}`} className="text-muted-foreground hover:text-foreground mt-0.5 shrink-0">
@@ -424,8 +471,12 @@ function KpiRow({ def, result, model }: { def: KpiDef; result?: KpiResult; model
             </button>
           </TooltipTrigger>
           <TooltipContent className="max-w-sm">
+            {def.definition ? <p className="mb-1">{def.definition}</p> : null}
             <p className="font-mono text-[10px] opacity-70">{def.key}</p>
-            <p className="mt-1">Better: {def.better}. Unit: {unitLabel(def.unit)}. Phase {def.phase}.</p>
+            <p className="mt-1">
+              Better: {def.better}. Unit: {unitLabel(def.unit)}. Phase {def.phase}.{" "}
+              {def.scored === false ? "Not counted in the score." : def.scale != null ? `Score scale ${def.scale.toLocaleString("en-US")} ${unitLabel(def.unit)}.` : ""}
+            </p>
             {def.lock ? <p>Lock: {model.locks.find((l) => l.key === def.lock?.key)?.rule ?? def.lock.key}</p> : null}
             {def.calibration ? (
               <p className="mt-1">
@@ -512,7 +563,8 @@ function Candidates({
     <section className="grid gap-2">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-          Best places for a {type?.label.toLowerCase() ?? optimization.object_type} of {optimization.size.toLocaleString("en-US")} {unitLabel(type?.size_unit ?? "")}
+          {optimization.candidates.length ? "Best places" : "No place found"} for a {type?.label.toLowerCase() ?? optimization.object_type} of{" "}
+          {optimization.size.toLocaleString("en-US")} {unitLabel(type?.size_unit ?? "")}
         </h3>
         <Button size="icon-sm" variant="ghost" className="size-6" aria-label="Clear the optimizer result" onClick={() => setPlanner({ optimize: null, optimizeFor: null })}>
           <X />
@@ -522,9 +574,21 @@ function Candidates({
         <Label htmlFor="planner-heat" className="text-xs">Suitability heat map</Label>
         <Switch id="planner-heat" checked={showHeat} onCheckedChange={(c) => setPlanner({ showHeat: c })} />
       </div>
+      <HeatLegend encoding={optimization.suitability.encoding} />
       <p className="text-muted-foreground text-[11px]">
-        {optimization.method.name}: {optimization.method.anchors_evaluated.toLocaleString("en-US")} anchors in {(optimization.method.elapsed_ms / 1000).toFixed(1)} s. Click a candidate to apply it.
+        {optimization.method.name}: {optimization.method.anchors_evaluated.toLocaleString("en-US")} anchors in {(optimization.method.elapsed_ms / 1000).toFixed(1)} s.
+        {optimization.candidates.length ? " Click a candidate to apply it." : ""}
       </p>
+      {optimization.notes?.length ? (
+        <ul className={cn("grid list-disc gap-0.5 pl-4 text-[11px]", optimization.candidates.length ? "text-muted-foreground" : "text-amber-200")}>
+          {optimization.notes.map((n, i) => (
+            <li key={i}>{n}</li>
+          ))}
+        </ul>
+      ) : null}
+      {!optimization.candidates.length && !optimization.notes?.length ? (
+        <p className="text-[11px] text-amber-200">The optimizer found no place that keeps every lock.</p>
+      ) : null}
       {optimization.candidates.map((c) => (
         <button
           key={c.rank}
