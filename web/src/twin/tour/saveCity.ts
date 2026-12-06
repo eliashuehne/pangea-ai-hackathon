@@ -3,10 +3,14 @@ import type { SaveCityRun, SaveCityScene } from "@/app/api/saveCity";
 import { shared } from "../core/expose";
 import { twin, type Card, type Mode } from "../core/store";
 import { view as mapView, type MapView } from "../core/view";
-import { createTour, type TourEngine, type TourScene, type TourState } from "./engine";
+import { createTour, type CameraPlan, type TourEngine, type TourScene, type TourState, type Transition } from "./engine";
+
+/** Per scene id: its length and the way into it, for flights whose scenes come with timing (the utopia). */
+export type FlightHints = Record<string, { duration_s?: number | null; in?: Transition | null; in_s?: number | null }>;
 
 interface CityChanges {
   project: string;
+  runId: string;
   commit: string;
   scenes: SaveCityScene[];
   tour: TourEngine;
@@ -69,7 +73,7 @@ export function playableScenes(run: SaveCityRun | null | undefined): SaveCitySce
   });
 }
 
-function makeTour(scenes: SaveCityScene[], boundary: unknown, grids: readonly string[]) {
+function makeTour(scenes: SaveCityScene[], boundary: unknown, grids: readonly string[], flight: FlightHints = {}) {
   const supported = new Set(twin.controls()
     .filter((control) => (control.group ?? "worst") === "worst" && (control.grid ? grids.includes(control.grid) : control.id === "heat" && grids.includes("hot_days")))
     .map((control) => control.id));
@@ -81,7 +85,7 @@ function makeTour(scenes: SaveCityScene[], boundary: unknown, grids: readonly st
       id: scene.id,
       title: scene.title,
       view: frameBounds(scene.bbox),
-      duration_s: index === scenes.length - 1 ? 12 : 9,
+      duration_s: flight[scene.id]?.duration_s ?? (index === scenes.length - 1 ? 12 : 9),
       move_s: 6,
       caption,
       set: { mode: "today", all: false, on },
@@ -99,7 +103,12 @@ function makeTour(scenes: SaveCityScene[], boundary: unknown, grids: readonly st
       set: { mode: "today", all: false },
     });
   }
-  return createTour({ scenes: scenesForPlayer }, { default: { in: "move", in_s: 6 } });
+  const camera: CameraPlan = {
+    default: { in: "move", in_s: 6 },
+    scenes: Object.fromEntries(Object.entries(flight).flatMap(([id, hint]) =>
+      hint.in ? [[id, { in: hint.in, ...(hint.in_s ? { in_s: hint.in_s } : {}) }]] : [])),
+  };
+  return createTour({ scenes: scenesForPlayer }, camera);
 }
 
 export function changeMode(changes: CityChanges, state: TourState = changes.tour.get()): Mode {
@@ -135,15 +144,15 @@ export function sceneEvidence(scene: SaveCityScene, reason?: string): Card {
   };
 }
 
-export function openChanges(run: SaveCityRun, boundary: unknown, grids: readonly string[], sceneId?: string) {
+export function openChanges(run: SaveCityRun, boundary: unknown, grids: readonly string[], sceneId?: string, flight?: FlightHints) {
   const scenes = playableScenes(run);
   if (!scenes.length || !run.manifest) return;
   const commit = run.manifest.proposal_commit;
   const current = currentChanges(run.project_id);
   if (!current) (shared.tour as { pause?(): void } | undefined)?.pause?.();
-  const tour = current?.commit === commit ? current.tour : makeTour(scenes, boundary, grids);
+  const tour = current?.commit === commit && current.runId === run.id ? current.tour : makeTour(scenes, boundary, grids, flight);
   const reasons = Object.fromEntries(run.steps.flatMap((step) => step.reason ? [[step.key, step.reason]] : []));
-  const next: CityChanges = { project: run.project_id, commit, scenes, tour, comparison: null, reasons };
+  const next: CityChanges = { project: run.project_id, runId: run.id, commit, scenes, tour, comparison: null, reasons };
   twin.select(null);
   twin.set({ mode: "today", plan: 0, on: Object.fromEntries(twin.controls().map(({ id }) => [id, false])) }, { instant: true });
   if (sceneId) {
