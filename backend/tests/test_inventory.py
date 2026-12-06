@@ -1,5 +1,6 @@
 """Data inventory: what a project's revision holds, grouped by topic."""
 
+import json
 import os
 import subprocess
 import sys
@@ -81,3 +82,48 @@ def test_sentinel_image_is_not_counted_as_aerial_photo():
     by_key = {e.key: e for e in CATALOGUE}
     assert _item(by_key["satellite"], ev).status == "available"
     assert _item(by_key["aerial"], ev).status == "missing"
+
+
+class _FakeSource:
+    name = "fixture"
+
+    def __init__(self, comparisons):
+        self._comparisons = comparisons
+
+    def list_layers(self, project_id):
+        return []
+
+    def list_assets(self, project_id):
+        return []
+
+    def list_numbers(self, project_id):
+        return []
+
+    def get_city(self, project_id, part):
+        return None
+
+    def comparisons(self, project_id):
+        return self._comparisons
+
+
+def test_inventory_attaches_comparisons_to_their_item():
+    from twin_api.agreement.models import Comparison
+    from twin_api.inventory import build
+
+    comparison = Comparison.model_validate(json.loads(
+        (EXAMPLE.parent / "comparison.json").read_text()))
+    inventory = build(_FakeSource([comparison]), "valencia")
+    items = {i.key: i for t in inventory.topics for i in t.items}
+    assert [c.key for c in items["elevation"].comparisons] == ["elevation.pangeai_lidar"]
+    assert items["population"].comparisons == []
+
+
+def test_fixture_inventory_has_no_comparisons(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("TWIN_DATA_SOURCE", "fixture")
+    from twin_api.main import app
+
+    with TestClient(app) as client:
+        body = client.get("/api/v1/projects/valencia/inventory").json()
+    items = [i for t in body["topics"] for i in t["items"]]
+    assert items and all(i["comparisons"] == [] for i in items)

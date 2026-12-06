@@ -242,6 +242,10 @@ def test_publish_revision_stores_comparisons(database):
             select(revision_comparisons.c.key, revision_comparisons.c.entry)
             .where(revision_comparisons.c.project_id == "agreement-test")).all()
     assert [(r.key, r.entry["verdict"]) for r in rows] == [("elevation.pangeai_lidar", "partial")]
+    from twin_api.agreement.models import Comparison
+    from twin_api.sources import PostGISSource
+
+    assert PostGISSource(engine).comparisons("agreement-test") == [Comparison.model_validate(entry)]
     with engine.begin() as connection:
         connection.execute(text("DELETE FROM projects WHERE id = 'agreement-test'"))
         connection.execute(text("DELETE FROM procrastinate_jobs"))
