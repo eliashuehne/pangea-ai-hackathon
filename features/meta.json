@@ -246,7 +246,8 @@
    }
   ],
   "tunnel_portals_near_river_zone": 16,
-  "tunnel_gates": 10
+  "tunnel_gates": 10,
+  "tunnel_gates_in_river_zone": 3
  },
  "early_warning": {
   "gauges": 2,

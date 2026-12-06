@@ -748,7 +748,9 @@ def metro(inp: Inputs) -> tuple[list, dict]:
                                                  "line_m": round(best["line_m"]), "sub_m": round(best["sub_m"]),
                                                  "substation": best["sub"]["name"]} if best else None,
                "substations": [{"name": s["name"], "lonlat": s["lonlat"], "zone_m": round(s["zone_m"])} for s in subs],
-               "tunnel_portals_near_river_zone": len(portals), "tunnel_gates": len(merged)}
+               "tunnel_portals_near_river_zone": len(portals), "tunnel_gates": len(merged),
+               "tunnel_gates_in_river_zone": sum(1 for f in feats if f["properties"]["kind"] == "tunnel_flood_gate"
+                                                 and f["properties"].get("receipt_zone_share_flood_river") == 1)}
     return feats, summary
 
 
@@ -1010,6 +1012,12 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
              "source": script("Tunnel portals are line ends where a tunnel and an open segment of the railways export meet; "
                               "portals within 300 m of a river-zone cell, merged within 50 m.", "metro.tunnel_gates",
                               [inp.cfg["railways"]["call_id"], g500["call_id"]], [inp.cfg["railways"]["path"], rel(inp.plan_dir / "cells.csv")])})
+    if gates and all(f["properties"]["verified"] for f in gates):
+        add({"id": "valencia.features.tunnel_gates.in_river_zone_count", "unit": "count",
+             "value": summary["metro"]["tunnel_gates_in_river_zone"],
+             "text": "Tunnel flood gates whose read_sites check puts them inside the river zone (zone share 1).",
+             "source": script("Count of tunnel gates whose read_sites receipt reports exposure.flood_river.zone_share = 1.",
+                              "metro.tunnel_gates_in_river_zone", [f["properties"]["receipt"] for f in gates], [])})
     g = [f for f in ew_f if f["properties"]["kind"] == "river_gauge"]
     sirens = [f for f in ew_f if f["properties"]["kind"].startswith("siren")]
     if g:

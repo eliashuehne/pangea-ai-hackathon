@@ -927,6 +927,25 @@
    }
   },
   {
+   "id": "valencia.features.tunnel_gates.in_river_zone_count",
+   "unit": "count",
+   "value": 3,
+   "text": "Tunnel flood gates whose read_sites check puts them inside the river zone (zone share 1).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [],
+    "call_ids": [
+     "4a8f3f45e4cb86d0",
+     "7a78a88c309aac62"
+    ],
+    "step": "Count of tunnel gates whose read_sites receipt reports exposure.flood_river.zone_share = 1.",
+    "output": "features/meta.json",
+    "path": "metro.tunnel_gates_in_river_zone"
+   }
+  },
+  {
    "id": "valencia.features.early_warning.gauges_count",
    "unit": "count",
    "value": 2,

@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1854,
- "verified": 1854,
+ "count": 1855,
+ "verified": 1855,
  "rejected_count": 0,
  "numbers": [
   {
@@ -2560,6 +2560,28 @@
     "step": "Tunnel portals are line ends where a tunnel and an open segment of the railways export meet; portals within 300 m of a river-zone cell, merged within 50 m.",
     "output": "features/meta.json",
     "path": "metro.tunnel_gates"
+   }
+  },
+  {
+   "id": "valencia.features.tunnel_gates.in_river_zone_count",
+   "value": 3,
+   "unit": "count",
+   "text": "Tunnel flood gates whose read_sites check puts them inside the river zone (zone share 1).",
+   "verified": true,
+   "call_id": "4a8f3f45e4cb86d0",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [],
+    "call_ids": [
+     "4a8f3f45e4cb86d0",
+     "7a78a88c309aac62"
+    ],
+    "step": "Count of tunnel gates whose read_sites receipt reports exposure.flood_river.zone_share = 1.",
+    "output": "features/meta.json",
+    "path": "metro.tunnel_gates_in_river_zone"
    }
   },
   {
