@@ -98,6 +98,8 @@ export function Atmosphere({
     scene.background = look ? new THREE.Color(look.horizon) : time === "night" ? new THREE.Color("#060a14") : null;
     scene.environmentIntensity = preset.envIntensity;
     shared.uNight.value = preset.night;
+    // Ground and sea of the model look fade into the sky's colour at the horizon (scene/Ground.tsx).
+    shared.uHaze.value.set(look ? look.horizon : preset.fog);
   }, [scene, preset, time, look]);
 
   useEffect(() => {
