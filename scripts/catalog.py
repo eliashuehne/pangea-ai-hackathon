@@ -2,7 +2,7 @@
 """Write data/catalog.json: one entry for every data file in the repo, with
 what it is, where it came from and how to read it.
 
-For each tracked file under data/ and plan/ (and new files there):
+For each tracked file under data/, plan/ and systems/ (and new files there):
   path, bytes, sha256, format, category, description,
   provenance: the toolkit call (call_id, tool, arguments without geometry,
   data_version, time) for raw exports, or the script and command that made a
@@ -91,17 +91,28 @@ KNOWN = [
      "One row per 100 m grid cell inside the boundary: position, residents and built area "
      "today, zone flags, land cover, role in the plan, residents with the plan, district.",
      {"script": "scripts/build_plan.py", "command": "python3 -I scripts/build_plan.py"}),
+    ("data/fixtures.json", "backend",
+     "Fixture data source of the backend (twin_api): projects with the layers and files the "
+     "API serves in fixture mode.", None),
+    ("systems/README.md", "doc", "Overview of the city systems layers in systems/.", None),
+    ("systems/*_meta.json", "systems", "Metadata of a city systems layer: sources, method and totals.", None),
+    ("systems/*config.json", "systems", "Configuration of a city systems layer.", None),
+    ("systems/*.md", "doc", "Notes on a city systems layer.", None),
+    ("systems/*.geojson", "systems",
+     "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.", None),
     ("data/bonus/*", "bonus",
      "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.", None),
 ]
 
 
 def known(path: str):
+    """(category, description, produced_by, generic) for a known file; generic is True
+    when only a wildcard pattern matched, so the file's own description wins."""
     for pattern, cat, desc, prod in KNOWN:
         if pattern.endswith("/*") and path.startswith(pattern[:-1]):
-            return cat, desc, prod
+            return cat, desc, prod, True
         if Path(path).match(pattern):
-            return cat, desc, prod
+            return cat, desc, prod, "*" in pattern
     return None
 
 
@@ -182,9 +193,9 @@ def main() -> int:
                                "feature_count": r["payload"].get("feature_count"),
                                "first_ids": ids, "append_to": (e.get("args") or {}).get("append_to")}
 
-    tracked = subprocess.run(["git", "ls-files", "data", "plan"], cwd=ROOT, capture_output=True,
+    tracked = subprocess.run(["git", "ls-files", "data", "plan", "systems"], cwd=ROOT, capture_output=True,
                              text=True, check=True).stdout.split()
-    untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "data", "plan"],
+    untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "data", "plan", "systems"],
                                cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     files = []
     for rel in sorted(set(tracked) | set(untracked)):
@@ -225,13 +236,29 @@ def main() -> int:
             })
         else:
             k = known(rel)
+            generic = True
             if k:
-                cat, desc, prod = k
+                cat, desc, prod, generic = k
                 item.update({"category": cat, "description": desc})
                 if prod:
                     item["produced_by"] = prod
             else:
-                item.update({"category": "other", "description": None})
+                item.update({"category": rel.split("/")[0], "description": None})
+            if path.suffix == ".json":
+                try:
+                    d = json.loads(path.read_text(encoding="utf-8"))
+                except Exception:
+                    d = None
+                if isinstance(d, dict):
+                    own = next((d[k] for k in ("what", "description", "title", "name")
+                                if isinstance(d.get(k), str)), None)
+                    if own:
+                        item["description_by_owner"] = own[:300]
+                        if generic or not item.get("description"):
+                            item["description"] = own[:300]
+                    cids = d.get("call_ids")
+                    if isinstance(cids, list) and cids:
+                        item.setdefault("provenance", {})["call_ids"] = cids[:50]
         if item["format"] in ("tif", "tiff", "geojson", "csv", "json", "jsonl"):
             item["content"] = content(path)
         files.append(item)
@@ -245,7 +272,7 @@ def main() -> int:
     out = {
         "schema": 1,
         "generated_by": "python3 -I scripts/catalog.py",
-        "how_to_use": "Every file under data/ and plan/ is listed with its source. Raw exports "
+        "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports "
                       "carry their toolkit call_id in the file name; look the call up in "
                       "data/calllog.jsonl by call_id. Numbers for the README, twin and film come "
                       "from the register (data/numbers.json, built from data/numbers.d).",
