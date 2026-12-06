@@ -2,3061 +2,3515 @@
  {
   "from_block": "00-00",
   "to_block": "00-00",
-  "residents": 53
- },
- {
-  "from_block": "00-00",
-  "to_block": "03-03",
-  "residents": 16
+  "residents": 59,
+  "distance_m_mean": 261,
+  "distance_m_max": 434
  },
  {
   "from_block": "00-01",
   "to_block": "00-00",
-  "residents": 44
- },
- {
-  "from_block": "00-01",
-  "to_block": "03-03",
-  "residents": 9
+  "residents": 53,
+  "distance_m_mean": 510,
+  "distance_m_max": 1255
  },
  {
   "from_block": "00-06",
   "to_block": "00-06",
-  "residents": 192
+  "residents": 87,
+  "distance_m_mean": 60,
+  "distance_m_max": 126
  },
  {
   "from_block": "00-07",
   "to_block": "00-07",
-  "residents": 171
+  "residents": 37,
+  "distance_m_mean": 99,
+  "distance_m_max": 126
  },
  {
   "from_block": "00-13",
   "to_block": "01-13",
-  "residents": 14
+  "residents": 17,
+  "distance_m_mean": 748,
+  "distance_m_max": 1102
  },
  {
   "from_block": "00-13",
   "to_block": "01-14",
-  "residents": 8
+  "residents": 5,
+  "distance_m_mean": 276,
+  "distance_m_max": 503
  },
  {
   "from_block": "00-14",
   "to_block": "01-14",
-  "residents": 48
+  "residents": 32,
+  "distance_m_mean": 103,
+  "distance_m_max": 184
  },
  {
   "from_block": "01-01",
   "to_block": "00-00",
-  "residents": 271
+  "residents": 324,
+  "distance_m_mean": 1340,
+  "distance_m_max": 1468
  },
  {
   "from_block": "01-01",
   "to_block": "02-02",
-  "residents": 85
- },
- {
-  "from_block": "01-01",
-  "to_block": "03-02",
-  "residents": 44
- },
- {
-  "from_block": "01-01",
-  "to_block": "03-03",
-  "residents": 43
+  "residents": 116,
+  "distance_m_mean": 1350,
+  "distance_m_max": 1464
  },
  {
   "from_block": "01-02",
   "to_block": "00-00",
-  "residents": 87
+  "residents": 49,
+  "distance_m_mean": 1435,
+  "distance_m_max": 1464
  },
  {
   "from_block": "01-02",
   "to_block": "02-02",
-  "residents": 47
+  "residents": 202,
+  "distance_m_mean": 1311,
+  "distance_m_max": 1418
  },
  {
   "from_block": "01-02",
   "to_block": "03-02",
-  "residents": 3
- },
- {
-  "from_block": "01-02",
-  "to_block": "03-03",
-  "residents": 161
- },
- {
-  "from_block": "01-06",
-  "to_block": "00-06",
-  "residents": 64
+  "residents": 47,
+  "distance_m_mean": 1031,
+  "distance_m_max": 1102
  },
  {
   "from_block": "01-06",
   "to_block": "01-06",
-  "residents": 353
+  "residents": 284,
+  "distance_m_mean": 79,
+  "distance_m_max": 99
  },
  {
   "from_block": "01-06",
   "to_block": "01-07",
-  "residents": 175
+  "residents": 105,
+  "distance_m_mean": 118,
+  "distance_m_max": 126
  },
  {
   "from_block": "01-07",
   "to_block": "01-07",
-  "residents": 417
- },
- {
-  "from_block": "01-07",
-  "to_block": "02-07",
-  "residents": 153
+  "residents": 377,
+  "distance_m_mean": 92,
+  "distance_m_max": 199
  },
  {
   "from_block": "01-08",
   "to_block": "00-08",
-  "residents": 39
+  "residents": 34,
+  "distance_m_mean": 796,
+  "distance_m_max": 961
  },
  {
   "from_block": "01-08",
   "to_block": "01-07",
-  "residents": 8
+  "residents": 4,
+  "distance_m_mean": 718,
+  "distance_m_max": 1005
  },
  {
   "from_block": "01-08",
   "to_block": "01-08",
-  "residents": 5
+  "residents": 5,
+  "distance_m_mean": 569,
+  "distance_m_max": 585
+ },
+ {
+  "from_block": "01-08",
+  "to_block": "02-08",
+  "residents": 3,
+  "distance_m_mean": 971,
+  "distance_m_max": 976
  },
  {
   "from_block": "01-09",
   "to_block": "00-08",
-  "residents": 35
+  "residents": 5,
+  "distance_m_mean": 1045,
+  "distance_m_max": 1045
  },
  {
   "from_block": "01-09",
-  "to_block": "01-07",
-  "residents": 30
+  "to_block": "02-09",
+  "residents": 59,
+  "distance_m_mean": 984,
+  "distance_m_max": 1176
+ },
+ {
+  "from_block": "01-10",
+  "to_block": "01-10",
+  "residents": 132,
+  "distance_m_mean": 146,
+  "distance_m_max": 184
  },
  {
   "from_block": "01-10",
   "to_block": "02-10",
-  "residents": 149
+  "residents": 112,
+  "distance_m_mean": 155,
+  "distance_m_max": 184
  },
  {
   "from_block": "01-10",
   "to_block": "02-11",
-  "residents": 338
+  "residents": 238,
+  "distance_m_mean": 602,
+  "distance_m_max": 629
  },
  {
   "from_block": "01-11",
   "to_block": "01-10",
-  "residents": 156
+  "residents": 25,
+  "distance_m_mean": 194,
+  "distance_m_max": 199
  },
  {
   "from_block": "01-11",
   "to_block": "02-10",
-  "residents": 1
+  "residents": 200,
+  "distance_m_mean": 238,
+  "distance_m_max": 305
  },
  {
-  "from_block": "01-11",
-  "to_block": "02-11",
-  "residents": 107
+  "from_block": "01-12",
+  "to_block": "01-12",
+  "residents": 76,
+  "distance_m_mean": 297,
+  "distance_m_max": 550
  },
  {
   "from_block": "01-12",
   "to_block": "01-13",
-  "residents": 31
- },
- {
-  "from_block": "01-12",
-  "to_block": "02-11",
-  "residents": 25
+  "residents": 8,
+  "distance_m_mean": 567,
+  "distance_m_max": 585
  },
  {
   "from_block": "01-12",
   "to_block": "02-12",
-  "residents": 47
+  "residents": 34,
+  "distance_m_mean": 340,
+  "distance_m_max": 367
  },
  {
   "from_block": "01-12",
   "to_block": "02-13",
-  "residents": 48
+  "residents": 15,
+  "distance_m_mean": 482,
+  "distance_m_max": 585
  },
  {
   "from_block": "01-14",
   "to_block": "01-14",
-  "residents": 38
+  "residents": 23,
+  "distance_m_mean": 298,
+  "distance_m_max": 548
  },
  {
   "from_block": "01-14",
   "to_block": "02-14",
-  "residents": 3
+  "residents": 3,
+  "distance_m_mean": 318,
+  "distance_m_max": 474
  },
  {
   "from_block": "02-01",
-  "to_block": "03-03",
-  "residents": 1
+  "to_block": "02-02",
+  "residents": 1,
+  "distance_m_mean": 1170,
+  "distance_m_max": 1170
  },
  {
   "from_block": "02-02",
   "to_block": "02-02",
-  "residents": 243
+  "residents": 8,
+  "distance_m_mean": 1087,
+  "distance_m_max": 1132
  },
  {
   "from_block": "02-02",
   "to_block": "03-02",
-  "residents": 95
+  "residents": 363,
+  "distance_m_mean": 889,
+  "distance_m_max": 1087
  },
  {
   "from_block": "02-02",
   "to_block": "03-03",
-  "residents": 829
+  "residents": 779,
+  "distance_m_mean": 746,
+  "distance_m_max": 918
  },
  {
   "from_block": "02-03",
   "to_block": "03-03",
-  "residents": 207
+  "residents": 166,
+  "distance_m_mean": 544,
+  "distance_m_max": 733
  },
  {
   "from_block": "02-07",
   "to_block": "02-07",
-  "residents": 154
- },
- {
-  "from_block": "02-07",
-  "to_block": "03-07",
-  "residents": 4
+  "residents": 165,
+  "distance_m_mean": 96,
+  "distance_m_max": 252
  },
  {
   "from_block": "02-08",
   "to_block": "02-07",
-  "residents": 1021
+  "residents": 930,
+  "distance_m_mean": 323,
+  "distance_m_max": 601
  },
  {
   "from_block": "02-08",
   "to_block": "02-08",
-  "residents": 125
+  "residents": 199,
+  "distance_m_mean": 294,
+  "distance_m_max": 520
  },
  {
   "from_block": "02-08",
-  "to_block": "03-07",
-  "residents": 13
+  "to_block": "03-08",
+  "residents": 6,
+  "distance_m_mean": 407,
+  "distance_m_max": 429
  },
  {
-  "from_block": "02-09",
-  "to_block": "01-07",
-  "residents": 1
+  "from_block": "02-08",
+  "to_block": "03-09",
+  "residents": 5,
+  "distance_m_mean": 429,
+  "distance_m_max": 429
  },
  {
   "from_block": "02-09",
   "to_block": "02-07",
-  "residents": 125
+  "residents": 67,
+  "distance_m_mean": 1655,
+  "distance_m_max": 1655
+ },
+ {
+  "from_block": "02-09",
+  "to_block": "02-09",
+  "residents": 306,
+  "distance_m_mean": 543,
+  "distance_m_max": 801
+ },
+ {
+  "from_block": "02-09",
+  "to_block": "02-10",
+  "residents": 635,
+  "distance_m_mean": 959,
+  "distance_m_max": 1253
  },
  {
   "from_block": "02-09",
   "to_block": "02-11",
-  "residents": 511
+  "residents": 2,
+  "distance_m_mean": 1393,
+  "distance_m_max": 1393
  },
  {
   "from_block": "02-09",
-  "to_block": "03-07",
-  "residents": 1
+  "to_block": "03-09",
+  "residents": 178,
+  "distance_m_mean": 633,
+  "distance_m_max": 900
  },
  {
   "from_block": "02-09",
-  "to_block": "03-11",
-  "residents": 740
+  "to_block": "03-10",
+  "residents": 184,
+  "distance_m_mean": 626,
+  "distance_m_max": 884
  },
  {
   "from_block": "02-10",
   "to_block": "02-10",
-  "residents": 574
+  "residents": 508,
+  "distance_m_mean": 469,
+  "distance_m_max": 671
  },
  {
   "from_block": "02-10",
   "to_block": "02-11",
-  "residents": 796
+  "residents": 523,
+  "distance_m_mean": 664,
+  "distance_m_max": 798
+ },
+ {
+  "from_block": "02-10",
+  "to_block": "03-10",
+  "residents": 33,
+  "distance_m_mean": 508,
+  "distance_m_max": 585
  },
  {
   "from_block": "02-10",
   "to_block": "03-11",
-  "residents": 538
+  "residents": 166,
+  "distance_m_mean": 728,
+  "distance_m_max": 761
  },
  {
   "from_block": "02-11",
   "to_block": "02-10",
-  "residents": 269
+  "residents": 123,
+  "distance_m_mean": 199,
+  "distance_m_max": 199
  },
  {
   "from_block": "02-11",
   "to_block": "02-11",
-  "residents": 586
+  "residents": 261,
+  "distance_m_mean": 158,
+  "distance_m_max": 298
  },
  {
   "from_block": "02-12",
-  "to_block": "01-13",
-  "residents": 3
+  "to_block": "01-12",
+  "residents": 97,
+  "distance_m_mean": 274,
+  "distance_m_max": 377
  },
  {
   "from_block": "02-12",
   "to_block": "02-11",
-  "residents": 18
+  "residents": 11,
+  "distance_m_mean": 166,
+  "distance_m_max": 426
  },
  {
   "from_block": "02-12",
   "to_block": "02-12",
-  "residents": 354
+  "residents": 324,
+  "distance_m_mean": 204,
+  "distance_m_max": 426
  },
  {
   "from_block": "02-12",
   "to_block": "02-13",
-  "residents": 190
+  "residents": 79,
+  "distance_m_mean": 245,
+  "distance_m_max": 336
  },
  {
-  "from_block": "02-13",
-  "to_block": "01-13",
-  "residents": 11
+  "from_block": "02-12",
+  "to_block": "03-12",
+  "residents": 25,
+  "distance_m_mean": 77,
+  "distance_m_max": 77
  },
  {
   "from_block": "02-13",
   "to_block": "02-12",
-  "residents": 16
+  "residents": 11,
+  "distance_m_mean": 232,
+  "distance_m_max": 252
  },
  {
   "from_block": "02-13",
   "to_block": "02-13",
-  "residents": 36
+  "residents": 45,
+  "distance_m_mean": 216,
+  "distance_m_max": 399
+ },
+ {
+  "from_block": "02-13",
+  "to_block": "03-12",
+  "residents": 24,
+  "distance_m_mean": 127,
+  "distance_m_max": 184
  },
  {
   "from_block": "02-13",
   "to_block": "03-13",
-  "residents": 32
+  "residents": 9,
+  "distance_m_mean": 192,
+  "distance_m_max": 377
  },
  {
   "from_block": "02-14",
   "to_block": "02-14",
-  "residents": 20
+  "residents": 19,
+  "distance_m_mean": 20,
+  "distance_m_max": 154
  },
  {
   "from_block": "02-14",
   "to_block": "03-14",
-  "residents": 2
- },
- {
-  "from_block": "03-02",
-  "to_block": "03-02",
-  "residents": 54
+  "residents": 1,
+  "distance_m_mean": 262,
+  "distance_m_max": 305
  },
  {
   "from_block": "03-02",
   "to_block": "03-03",
-  "residents": 228
+  "residents": 183,
+  "distance_m_mean": 219,
+  "distance_m_max": 460
  },
  {
   "from_block": "03-03",
   "to_block": "03-03",
-  "residents": 114
- },
- {
-  "from_block": "03-05",
-  "to_block": "04-05",
-  "residents": 1
+  "residents": 81,
+  "distance_m_mean": 112,
+  "distance_m_max": 671
  },
  {
   "from_block": "03-06",
   "to_block": "04-05",
-  "residents": 1
+  "residents": 1,
+  "distance_m_mean": 828,
+  "distance_m_max": 828
  },
  {
   "from_block": "03-06",
   "to_block": "04-07",
-  "residents": 14
+  "residents": 6,
+  "distance_m_mean": 674,
+  "distance_m_max": 881
  },
  {
   "from_block": "03-07",
   "to_block": "03-07",
-  "residents": 51
+  "residents": 127,
+  "distance_m_mean": 126,
+  "distance_m_max": 199
  },
  {
   "from_block": "03-07",
   "to_block": "04-07",
-  "residents": 12
+  "residents": 22,
+  "distance_m_mean": 170,
+  "distance_m_max": 252
  },
  {
   "from_block": "03-08",
   "to_block": "02-07",
-  "residents": 236
+  "residents": 76,
+  "distance_m_mean": 362,
+  "distance_m_max": 520
+ },
+ {
+  "from_block": "03-08",
+  "to_block": "02-08",
+  "residents": 122,
+  "distance_m_mean": 230,
+  "distance_m_max": 308
  },
  {
   "from_block": "03-08",
   "to_block": "03-07",
-  "residents": 2611
+  "residents": 1848,
+  "distance_m_mean": 362,
+  "distance_m_max": 828
  },
  {
   "from_block": "03-08",
   "to_block": "03-08",
-  "residents": 1662
+  "residents": 2282,
+  "distance_m_mean": 381,
+  "distance_m_max": 761
  },
  {
   "from_block": "03-08",
-  "to_block": "04-07",
-  "residents": 59
+  "to_block": "03-09",
+  "residents": 81,
+  "distance_m_mean": 356,
+  "distance_m_max": 377
  },
  {
   "from_block": "03-08",
   "to_block": "04-08",
-  "residents": 179
+  "residents": 428,
+  "distance_m_mean": 634,
+  "distance_m_max": 961
  },
  {
   "from_block": "03-09",
   "to_block": "02-07",
-  "residents": 353
- },
- {
-  "from_block": "03-09",
-  "to_block": "02-09",
-  "residents": 577
+  "residents": 72,
+  "distance_m_mean": 1585,
+  "distance_m_max": 1585
  },
  {
   "from_block": "03-09",
   "to_block": "02-10",
-  "residents": 771
+  "residents": 1051,
+  "distance_m_mean": 1130,
+  "distance_m_max": 1522
  },
  {
   "from_block": "03-09",
-  "to_block": "03-07",
-  "residents": 125
+  "to_block": "02-11",
+  "residents": 2,
+  "distance_m_mean": 1560,
+  "distance_m_max": 1560
  },
  {
   "from_block": "03-09",
   "to_block": "03-08",
-  "residents": 2654
+  "residents": 1861,
+  "distance_m_mean": 749,
+  "distance_m_max": 1555
  },
  {
   "from_block": "03-09",
   "to_block": "03-09",
-  "residents": 615
+  "residents": 393,
+  "distance_m_mean": 457,
+  "distance_m_max": 617
  },
  {
   "from_block": "03-09",
   "to_block": "03-10",
-  "residents": 492
+  "residents": 445,
+  "distance_m_mean": 965,
+  "distance_m_max": 1005
  },
  {
   "from_block": "03-09",
   "to_block": "03-11",
-  "residents": 677
- },
- {
-  "from_block": "03-09",
-  "to_block": "04-07",
-  "residents": 15
+  "residents": 1458,
+  "distance_m_mean": 1287,
+  "distance_m_max": 1589
  },
  {
   "from_block": "03-09",
   "to_block": "04-08",
-  "residents": 3000
+  "residents": 2876,
+  "distance_m_mean": 1076,
+  "distance_m_max": 1559
  },
  {
   "from_block": "03-09",
   "to_block": "04-09",
-  "residents": 3944
+  "residents": 3971,
+  "distance_m_mean": 722,
+  "distance_m_max": 1087
  },
  {
   "from_block": "03-09",
   "to_block": "04-10",
-  "residents": 309
- },
- {
-  "from_block": "03-09",
-  "to_block": "05-10",
-  "residents": 106
+  "residents": 84,
+  "distance_m_mean": 961,
+  "distance_m_max": 961
  },
  {
   "from_block": "03-10",
   "to_block": "02-10",
-  "residents": 999
+  "residents": 511,
+  "distance_m_mean": 763,
+  "distance_m_max": 916
  },
  {
   "from_block": "03-10",
   "to_block": "02-11",
-  "residents": 86
+  "residents": 143,
+  "distance_m_mean": 910,
+  "distance_m_max": 974
  },
  {
   "from_block": "03-10",
   "to_block": "03-10",
-  "residents": 1725
+  "residents": 1728,
+  "distance_m_mean": 585,
+  "distance_m_max": 828
  },
  {
   "from_block": "03-10",
   "to_block": "03-11",
-  "residents": 2675
+  "residents": 1693,
+  "distance_m_mean": 827,
+  "distance_m_max": 1192
  },
  {
   "from_block": "03-10",
   "to_block": "04-10",
-  "residents": 454
- },
- {
-  "from_block": "03-10",
-  "to_block": "04-11",
-  "residents": 119
+  "residents": 613,
+  "distance_m_mean": 768,
+  "distance_m_max": 859
  },
  {
   "from_block": "03-12",
   "to_block": "03-12",
-  "residents": 25
+  "residents": 19,
+  "distance_m_mean": 0,
+  "distance_m_max": 0
  },
  {
   "from_block": "03-13",
   "to_block": "02-13",
-  "residents": 17
+  "residents": 15,
+  "distance_m_mean": 326,
+  "distance_m_max": 386
  },
  {
   "from_block": "03-13",
   "to_block": "03-13",
-  "residents": 769
+  "residents": 640,
+  "distance_m_mean": 143,
+  "distance_m_max": 367
  },
  {
   "from_block": "03-13",
   "to_block": "03-14",
-  "residents": 13
+  "residents": 13,
+  "distance_m_mean": 397,
+  "distance_m_max": 397
  },
  {
   "from_block": "03-14",
   "to_block": "03-14",
-  "residents": 146
+  "residents": 64,
+  "distance_m_mean": 252,
+  "distance_m_max": 308
  },
  {
   "from_block": "03-14",
   "to_block": "04-14",
-  "residents": 1
- },
- {
-  "from_block": "03-15",
-  "to_block": "03-14",
-  "residents": 6
+  "residents": 1,
+  "distance_m_mean": 77,
+  "distance_m_max": 77
  },
  {
   "from_block": "03-15",
   "to_block": "03-15",
-  "residents": 33
+  "residents": 26,
+  "distance_m_mean": 127,
+  "distance_m_max": 377
+ },
+ {
+  "from_block": "03-15",
+  "to_block": "04-15",
+  "residents": 3,
+  "distance_m_mean": 305,
+  "distance_m_max": 305
  },
  {
   "from_block": "04-03",
   "to_block": "05-04",
-  "residents": 2
+  "residents": 1,
+  "distance_m_mean": 259,
+  "distance_m_max": 305
  },
  {
   "from_block": "04-04",
   "to_block": "05-04",
-  "residents": 5
+  "residents": 11,
+  "distance_m_mean": 239,
+  "distance_m_max": 550
  },
  {
   "from_block": "04-07",
   "to_block": "04-07",
-  "residents": 5
+  "residents": 1,
+  "distance_m_mean": 126,
+  "distance_m_max": 126
+ },
+ {
+  "from_block": "04-09",
+  "to_block": "03-10",
+  "residents": 11,
+  "distance_m_mean": 367,
+  "distance_m_max": 367
  },
  {
   "from_block": "04-09",
   "to_block": "04-08",
-  "residents": 568
+  "residents": 461,
+  "distance_m_mean": 1059,
+  "distance_m_max": 1253
  },
  {
   "from_block": "04-09",
   "to_block": "04-09",
-  "residents": 3011
+  "residents": 2830,
+  "distance_m_mean": 452,
+  "distance_m_max": 859
  },
  {
   "from_block": "04-09",
   "to_block": "04-10",
-  "residents": 521
- },
- {
-  "from_block": "04-09",
-  "to_block": "04-11",
-  "residents": 250
+  "residents": 602,
+  "distance_m_mean": 479,
+  "distance_m_max": 853
  },
  {
   "from_block": "04-09",
   "to_block": "05-08",
-  "residents": 81
+  "residents": 177,
+  "distance_m_mean": 1015,
+  "distance_m_max": 1214
+ },
+ {
+  "from_block": "04-09",
+  "to_block": "05-09",
+  "residents": 92,
+  "distance_m_mean": 504,
+  "distance_m_max": 504
  },
  {
   "from_block": "04-09",
   "to_block": "05-10",
-  "residents": 485
+  "residents": 292,
+  "distance_m_mean": 624,
+  "distance_m_max": 755
  },
  {
-  "from_block": "04-09",
-  "to_block": "05-11",
-  "residents": 192
+  "from_block": "04-10",
+  "to_block": "03-10",
+  "residents": 80,
+  "distance_m_mean": 601,
+  "distance_m_max": 601
  },
  {
   "from_block": "04-10",
   "to_block": "03-11",
-  "residents": 191
+  "residents": 78,
+  "distance_m_mean": 1109,
+  "distance_m_max": 1117
  },
  {
   "from_block": "04-10",
   "to_block": "04-10",
-  "residents": 1162
+  "residents": 1113,
+  "distance_m_mean": 619,
+  "distance_m_max": 1132
  },
  {
   "from_block": "04-10",
   "to_block": "04-11",
-  "residents": 725
+  "residents": 467,
+  "distance_m_mean": 809,
+  "distance_m_max": 884
  },
  {
   "from_block": "04-10",
   "to_block": "05-10",
-  "residents": 245
- },
- {
-  "from_block": "04-10",
-  "to_block": "05-11",
-  "residents": 91
+  "residents": 679,
+  "distance_m_mean": 754,
+  "distance_m_max": 1007
  },
  {
   "from_block": "04-14",
   "to_block": "04-14",
-  "residents": 201
- },
- {
-  "from_block": "04-14",
-  "to_block": "05-14",
-  "residents": 8
- },
- {
-  "from_block": "04-15",
-  "to_block": "03-14",
-  "residents": 1
- },
- {
-  "from_block": "04-15",
-  "to_block": "03-15",
-  "residents": 8
- },
- {
-  "from_block": "04-15",
-  "to_block": "04-14",
-  "residents": 29
+  "residents": 204,
+  "distance_m_mean": 91,
+  "distance_m_max": 213
  },
  {
   "from_block": "04-15",
   "to_block": "04-15",
-  "residents": 306
+  "residents": 213,
+  "distance_m_mean": 78,
+  "distance_m_max": 252
  },
  {
   "from_block": "04-26",
-  "to_block": "03-14",
-  "residents": 3
- },
- {
-  "from_block": "04-26",
-  "to_block": "03-15",
-  "residents": 3
+  "to_block": "04-15",
+  "residents": 6,
+  "distance_m_mean": 10851,
+  "distance_m_max": 11225
  },
  {
   "from_block": "04-28",
-  "to_block": "03-14",
-  "residents": 3
+  "to_block": "04-15",
+  "residents": 3,
+  "distance_m_mean": 12422,
+  "distance_m_max": 12425
  },
  {
   "from_block": "05-03",
   "to_block": "05-04",
-  "residents": 5
+  "residents": 3,
+  "distance_m_mean": 177,
+  "distance_m_max": 308
  },
  {
   "from_block": "05-04",
   "to_block": "05-04",
-  "residents": 59
+  "residents": 36,
+  "distance_m_mean": 55,
+  "distance_m_max": 184
  },
  {
   "from_block": "05-09",
   "to_block": "04-08",
-  "residents": 185
+  "residents": 14,
+  "distance_m_mean": 573,
+  "distance_m_max": 629
  },
  {
   "from_block": "05-09",
   "to_block": "04-09",
-  "residents": 383
+  "residents": 433,
+  "distance_m_mean": 290,
+  "distance_m_max": 399
  },
  {
   "from_block": "05-09",
   "to_block": "05-08",
-  "residents": 2533
+  "residents": 1515,
+  "distance_m_mean": 610,
+  "distance_m_max": 1194
  },
  {
   "from_block": "05-09",
   "to_block": "05-09",
-  "residents": 1663
+  "residents": 1823,
+  "distance_m_mean": 335,
+  "distance_m_max": 610
  },
  {
   "from_block": "05-09",
   "to_block": "05-10",
-  "residents": 1250
- },
- {
-  "from_block": "05-09",
-  "to_block": "05-11",
-  "residents": 54
+  "residents": 687,
+  "distance_m_mean": 765,
+  "distance_m_max": 1192
  },
  {
   "from_block": "05-09",
   "to_block": "06-08",
-  "residents": 192
+  "residents": 42,
+  "distance_m_mean": 1198,
+  "distance_m_max": 1202
  },
  {
   "from_block": "05-09",
   "to_block": "06-09",
-  "residents": 211
+  "residents": 129,
+  "distance_m_mean": 234,
+  "distance_m_max": 252
  },
  {
   "from_block": "05-14",
-  "to_block": "04-14",
-  "residents": 34
+  "to_block": "05-13",
+  "residents": 3,
+  "distance_m_mean": 284,
+  "distance_m_max": 397
  },
  {
   "from_block": "05-14",
   "to_block": "05-14",
-  "residents": 177
- },
- {
-  "from_block": "05-15",
-  "to_block": "04-14",
-  "residents": 41
+  "residents": 180,
+  "distance_m_mean": 326,
+  "distance_m_max": 618
  },
  {
   "from_block": "05-15",
   "to_block": "05-14",
-  "residents": 69
+  "residents": 71,
+  "distance_m_mean": 724,
+  "distance_m_max": 916
  },
  {
   "from_block": "05-24",
-  "to_block": "03-14",
-  "residents": 1
+  "to_block": "04-15",
+  "residents": 1,
+  "distance_m_mean": 9343,
+  "distance_m_max": 9391
  },
  {
   "from_block": "05-25",
-  "to_block": "03-14",
-  "residents": 2
+  "to_block": "04-15",
+  "residents": 2,
+  "distance_m_mean": 9482,
+  "distance_m_max": 9490
  },
  {
   "from_block": "05-27",
-  "to_block": "03-14",
-  "residents": 12
+  "to_block": "04-15",
+  "residents": 12,
+  "distance_m_mean": 12219,
+  "distance_m_max": 12272
  },
  {
   "from_block": "06-04",
   "to_block": "05-04",
-  "residents": 12
+  "residents": 14,
+  "distance_m_mean": 655,
+  "distance_m_max": 869
  },
  {
   "from_block": "06-04",
   "to_block": "06-05",
-  "residents": 7
+  "residents": 2,
+  "distance_m_mean": 661,
+  "distance_m_max": 853
  },
  {
   "from_block": "06-05",
   "to_block": "06-05",
-  "residents": 36
+  "residents": 26,
+  "distance_m_mean": 482,
+  "distance_m_max": 554
  },
  {
   "from_block": "06-06",
   "to_block": "06-06",
-  "residents": 6
+  "residents": 6,
+  "distance_m_mean": 659,
+  "distance_m_max": 686
  },
  {
   "from_block": "06-06",
   "to_block": "07-07",
-  "residents": 8
+  "residents": 6,
+  "distance_m_mean": 647,
+  "distance_m_max": 733
  },
  {
   "from_block": "06-09",
   "to_block": "05-08",
-  "residents": 135
+  "residents": 218,
+  "distance_m_mean": 751,
+  "distance_m_max": 884
  },
  {
   "from_block": "06-09",
   "to_block": "05-09",
-  "residents": 179
+  "residents": 257,
+  "distance_m_mean": 511,
+  "distance_m_max": 793
  },
  {
   "from_block": "06-09",
   "to_block": "05-10",
-  "residents": 342
- },
- {
-  "from_block": "06-09",
-  "to_block": "05-11",
-  "residents": 35
+  "residents": 456,
+  "distance_m_mean": 773,
+  "distance_m_max": 1135
  },
  {
   "from_block": "06-09",
   "to_block": "06-08",
-  "residents": 1631
+  "residents": 1010,
+  "distance_m_mean": 756,
+  "distance_m_max": 1194
  },
  {
   "from_block": "06-09",
   "to_block": "06-09",
-  "residents": 1215
+  "residents": 1443,
+  "distance_m_mean": 368,
+  "distance_m_max": 601
  },
  {
   "from_block": "06-09",
   "to_block": "06-10",
-  "residents": 1179
- },
- {
-  "from_block": "06-09",
-  "to_block": "06-11",
-  "residents": 110
+  "residents": 808,
+  "distance_m_mean": 535,
+  "distance_m_max": 810
  },
  {
   "from_block": "06-09",
   "to_block": "07-08",
-  "residents": 339
+  "residents": 112,
+  "distance_m_mean": 803,
+  "distance_m_max": 974
+ },
+ {
+  "from_block": "06-09",
+  "to_block": "07-09",
+  "residents": 116,
+  "distance_m_mean": 305,
+  "distance_m_max": 305
+ },
+ {
+  "from_block": "06-09",
+  "to_block": "07-10",
+  "residents": 22,
+  "distance_m_mean": 503,
+  "distance_m_max": 503
  },
  {
   "from_block": "06-09",
   "to_block": "08-09",
-  "residents": 123
+  "residents": 47,
+  "distance_m_mean": 932,
+  "distance_m_max": 932
+ },
+ {
+  "from_block": "06-10",
+  "to_block": "05-10",
+  "residents": 1,
+  "distance_m_mean": 1098,
+  "distance_m_max": 1098
  },
  {
   "from_block": "06-10",
   "to_block": "06-10",
-  "residents": 809
+  "residents": 514,
+  "distance_m_mean": 406,
+  "distance_m_max": 551
  },
  {
   "from_block": "06-10",
   "to_block": "06-11",
-  "residents": 30
+  "residents": 111,
+  "distance_m_mean": 674,
+  "distance_m_max": 1170
  },
  {
-  "from_block": "06-10",
-  "to_block": "07-10",
-  "residents": 108
- },
- {
-  "from_block": "06-10",
-  "to_block": "07-11",
-  "residents": 123
+  "from_block": "06-13",
+  "to_block": "05-13",
+  "residents": 75,
+  "distance_m_mean": 469,
+  "distance_m_max": 723
  },
  {
   "from_block": "06-13",
   "to_block": "06-13",
-  "residents": 1641
- },
- {
-  "from_block": "06-13",
-  "to_block": "07-13",
-  "residents": 13
- },
- {
-  "from_block": "06-14",
-  "to_block": "04-14",
-  "residents": 11
+  "residents": 1519,
+  "distance_m_mean": 345,
+  "distance_m_max": 734
  },
  {
   "from_block": "06-14",
   "to_block": "05-13",
-  "residents": 289
+  "residents": 324,
+  "distance_m_mean": 768,
+  "distance_m_max": 1096
  },
  {
   "from_block": "06-14",
   "to_block": "05-14",
-  "residents": 235
+  "residents": 198,
+  "distance_m_mean": 877,
+  "distance_m_max": 1221
  },
  {
   "from_block": "06-14",
   "to_block": "06-13",
-  "residents": 230
- },
- {
-  "from_block": "06-15",
-  "to_block": "04-14",
-  "residents": 168
- },
- {
-  "from_block": "06-15",
-  "to_block": "05-13",
-  "residents": 4
+  "residents": 151,
+  "distance_m_mean": 514,
+  "distance_m_max": 854
  },
  {
   "from_block": "06-15",
   "to_block": "05-14",
-  "residents": 772
+  "residents": 902,
+  "distance_m_mean": 1177,
+  "distance_m_max": 1586
  },
  {
   "from_block": "06-28",
-  "to_block": "03-14",
-  "residents": 2
- },
- {
-  "from_block": "06-28",
-  "to_block": "03-15",
-  "residents": 6
+  "to_block": "04-15",
+  "residents": 8,
+  "distance_m_mean": 13082,
+  "distance_m_max": 13104
  },
  {
   "from_block": "07-04",
   "to_block": "08-04",
-  "residents": 4
- },
- {
-  "from_block": "07-04",
-  "to_block": "08-05",
-  "residents": 1
+  "residents": 1,
+  "distance_m_mean": 978,
+  "distance_m_max": 1038
  },
  {
   "from_block": "07-05",
   "to_block": "06-05",
-  "residents": 9
+  "residents": 1,
+  "distance_m_mean": 626,
+  "distance_m_max": 626
+ },
+ {
+  "from_block": "07-05",
+  "to_block": "07-05",
+  "residents": 24,
+  "distance_m_mean": 165,
+  "distance_m_max": 686
  },
  {
   "from_block": "07-05",
   "to_block": "08-05",
-  "residents": 61
+  "residents": 13,
+  "distance_m_mean": 342,
+  "distance_m_max": 429
  },
  {
   "from_block": "07-06",
   "to_block": "06-05",
-  "residents": 20
+  "residents": 9,
+  "distance_m_mean": 793,
+  "distance_m_max": 793
+ },
+ {
+  "from_block": "07-06",
+  "to_block": "07-05",
+  "residents": 15,
+  "distance_m_mean": 754,
+  "distance_m_max": 805
  },
  {
   "from_block": "07-06",
   "to_block": "07-07",
-  "residents": 99
- },
- {
-  "from_block": "07-06",
-  "to_block": "08-05",
-  "residents": 32
+  "residents": 80,
+  "distance_m_mean": 328,
+  "distance_m_max": 798
  },
  {
   "from_block": "07-07",
   "to_block": "07-07",
-  "residents": 204
+  "residents": 145,
+  "distance_m_mean": 190,
+  "distance_m_max": 463
  },
  {
   "from_block": "07-09",
   "to_block": "06-08",
-  "residents": 194
+  "residents": 144,
+  "distance_m_mean": 305,
+  "distance_m_max": 305
  },
  {
   "from_block": "07-09",
   "to_block": "06-09",
-  "residents": 378
+  "residents": 225,
+  "distance_m_mean": 463,
+  "distance_m_max": 616
  },
  {
   "from_block": "07-09",
   "to_block": "06-10",
-  "residents": 152
+  "residents": 233,
+  "distance_m_mean": 349,
+  "distance_m_max": 551
  },
  {
   "from_block": "07-09",
   "to_block": "07-08",
-  "residents": 1949
+  "residents": 1662,
+  "distance_m_mean": 409,
+  "distance_m_max": 974
  },
  {
   "from_block": "07-09",
   "to_block": "07-09",
-  "residents": 1398
+  "residents": 1464,
+  "distance_m_mean": 316,
+  "distance_m_max": 617
  },
  {
   "from_block": "07-09",
   "to_block": "08-08",
-  "residents": 453
+  "residents": 150,
+  "distance_m_mean": 438,
+  "distance_m_max": 474
  },
  {
   "from_block": "07-09",
   "to_block": "08-09",
-  "residents": 2503
+  "residents": 1471,
+  "distance_m_mean": 515,
+  "distance_m_max": 974
  },
  {
   "from_block": "07-09",
   "to_block": "08-10",
-  "residents": 97
+  "residents": 4,
+  "distance_m_mean": 702,
+  "distance_m_max": 702
  },
  {
   "from_block": "07-10",
   "to_block": "05-10",
-  "residents": 42
+  "residents": 44,
+  "distance_m_mean": 850,
+  "distance_m_max": 850
  },
  {
   "from_block": "07-10",
   "to_block": "06-10",
-  "residents": 315
+  "residents": 885,
+  "distance_m_mean": 574,
+  "distance_m_max": 873
  },
  {
   "from_block": "07-10",
   "to_block": "06-11",
-  "residents": 1010
+  "residents": 618,
+  "distance_m_mean": 848,
+  "distance_m_max": 1087
  },
  {
   "from_block": "07-10",
   "to_block": "07-09",
-  "residents": 481
+  "residents": 317,
+  "distance_m_mean": 465,
+  "distance_m_max": 520
  },
  {
   "from_block": "07-10",
   "to_block": "07-10",
-  "residents": 636
+  "residents": 953,
+  "distance_m_mean": 362,
+  "distance_m_max": 504
  },
  {
   "from_block": "07-10",
   "to_block": "07-11",
-  "residents": 1312
+  "residents": 1096,
+  "distance_m_mean": 646,
+  "distance_m_max": 924
  },
  {
   "from_block": "07-10",
   "to_block": "08-09",
-  "residents": 1187
+  "residents": 812,
+  "distance_m_mean": 551,
+  "distance_m_max": 671
  },
  {
   "from_block": "07-10",
   "to_block": "08-10",
-  "residents": 1508
+  "residents": 990,
+  "distance_m_mean": 432,
+  "distance_m_max": 1100
  },
  {
   "from_block": "07-10",
-  "to_block": "09-10",
-  "residents": 58
+  "to_block": "08-11",
+  "residents": 210,
+  "distance_m_mean": 401,
+  "distance_m_max": 503
+ },
+ {
+  "from_block": "07-11",
+  "to_block": "06-11",
+  "residents": 28,
+  "distance_m_mean": 691,
+  "distance_m_max": 735
  },
  {
   "from_block": "07-11",
   "to_block": "07-11",
-  "residents": 1127
+  "residents": 810,
+  "distance_m_mean": 500,
+  "distance_m_max": 679
  },
  {
   "from_block": "07-12",
   "to_block": "07-12",
-  "residents": 124
- },
- {
-  "from_block": "07-12",
-  "to_block": "07-13",
-  "residents": 78
- },
- {
-  "from_block": "07-13",
-  "to_block": "06-12",
-  "residents": 42
+  "residents": 176,
+  "distance_m_mean": 344,
+  "distance_m_max": 504
  },
  {
   "from_block": "07-13",
   "to_block": "06-13",
-  "residents": 101
+  "residents": 152,
+  "distance_m_mean": 733,
+  "distance_m_max": 974
  },
  {
   "from_block": "07-13",
   "to_block": "07-12",
-  "residents": 72
+  "residents": 67,
+  "distance_m_mean": 857,
+  "distance_m_max": 1005
  },
  {
   "from_block": "07-13",
   "to_block": "07-13",
-  "residents": 519
+  "residents": 429,
+  "distance_m_mean": 471,
+  "distance_m_max": 884
  },
  {
   "from_block": "07-14",
   "to_block": "05-13",
-  "residents": 188
+  "residents": 193,
+  "distance_m_mean": 1163,
+  "distance_m_max": 1647
  },
  {
   "from_block": "07-14",
   "to_block": "05-14",
-  "residents": 24
- },
- {
-  "from_block": "07-14",
-  "to_block": "06-12",
-  "residents": 17
+  "residents": 1,
+  "distance_m_mean": 1224,
+  "distance_m_max": 1281
  },
  {
   "from_block": "07-14",
   "to_block": "06-13",
-  "residents": 494
+  "residents": 392,
+  "distance_m_mean": 1054,
+  "distance_m_max": 1400
  },
  {
   "from_block": "07-14",
   "to_block": "07-13",
-  "residents": 729
- },
- {
-  "from_block": "07-15",
-  "to_block": "04-14",
-  "residents": 114
+  "residents": 795,
+  "distance_m_mean": 1074,
+  "distance_m_max": 1735
  },
  {
   "from_block": "07-15",
   "to_block": "05-13",
-  "residents": 152
+  "residents": 45,
+  "distance_m_mean": 1663,
+  "distance_m_max": 1708
  },
  {
   "from_block": "07-15",
   "to_block": "05-14",
-  "residents": 1197
+  "residents": 1474,
+  "distance_m_mean": 1639,
+  "distance_m_max": 1728
  },
  {
   "from_block": "07-15",
   "to_block": "05-15",
-  "residents": 1413
+  "residents": 1777,
+  "distance_m_mean": 1611,
+  "distance_m_max": 1725
  },
  {
   "from_block": "07-15",
   "to_block": "06-13",
-  "residents": 400
+  "residents": 1160,
+  "distance_m_mean": 1774,
+  "distance_m_max": 1842
  },
  {
   "from_block": "07-15",
   "to_block": "06-14",
-  "residents": 1070
+  "residents": 660,
+  "distance_m_mean": 1602,
+  "distance_m_max": 1678
  },
  {
   "from_block": "07-15",
   "to_block": "06-15",
-  "residents": 639
+  "residents": 37,
+  "distance_m_mean": 1622,
+  "distance_m_max": 1653
  },
  {
   "from_block": "07-15",
   "to_block": "07-13",
-  "residents": 1284
+  "residents": 1077,
+  "distance_m_mean": 1650,
+  "distance_m_max": 1798
  },
  {
-  "from_block": "07-16",
-  "to_block": "04-14",
-  "residents": 60
- },
- {
-  "from_block": "07-16",
-  "to_block": "05-14",
-  "residents": 531
+  "from_block": "07-15",
+  "to_block": "07-14",
+  "residents": 39,
+  "distance_m_mean": 1616,
+  "distance_m_max": 1644
  },
  {
   "from_block": "07-16",
   "to_block": "05-15",
-  "residents": 294
+  "residents": 210,
+  "distance_m_mean": 1572,
+  "distance_m_max": 1589
+ },
+ {
+  "from_block": "07-16",
+  "to_block": "06-15",
+  "residents": 675,
+  "distance_m_mean": 1618,
+  "distance_m_max": 1898
  },
  {
   "from_block": "07-28",
-  "to_block": "03-15",
-  "residents": 7
+  "to_block": "04-15",
+  "residents": 7,
+  "distance_m_mean": 13168,
+  "distance_m_max": 13178
  },
  {
   "from_block": "07-29",
-  "to_block": "03-15",
-  "residents": 6
+  "to_block": "04-15",
+  "residents": 6,
+  "distance_m_mean": 13733,
+  "distance_m_max": 13747
  },
  {
   "from_block": "08-04",
   "to_block": "08-04",
-  "residents": 70
+  "residents": 49,
+  "distance_m_mean": 418,
+  "distance_m_max": 853
  },
  {
   "from_block": "08-05",
   "to_block": "08-04",
-  "residents": 2
+  "residents": 1,
+  "distance_m_mean": 368,
+  "distance_m_max": 429
  },
  {
   "from_block": "08-05",
   "to_block": "08-05",
-  "residents": 47
- },
- {
-  "from_block": "08-07",
-  "to_block": "07-07",
-  "residents": 113
+  "residents": 41,
+  "distance_m_mean": 101,
+  "distance_m_max": 184
  },
  {
   "from_block": "08-07",
   "to_block": "08-07",
-  "residents": 310
+  "residents": 365,
+  "distance_m_mean": 69,
+  "distance_m_max": 325
  },
  {
   "from_block": "08-07",
   "to_block": "08-08",
-  "residents": 78
+  "residents": 9,
+  "distance_m_mean": 198,
+  "distance_m_max": 252
  },
  {
   "from_block": "08-08",
   "to_block": "08-08",
-  "residents": 45
- },
- {
-  "from_block": "08-10",
-  "to_block": "07-10",
-  "residents": 272
+  "residents": 23,
+  "distance_m_mean": 135,
+  "distance_m_max": 309
  },
  {
   "from_block": "08-10",
   "to_block": "07-11",
-  "residents": 20
+  "residents": 19,
+  "distance_m_mean": 554,
+  "distance_m_max": 554
  },
  {
   "from_block": "08-10",
   "to_block": "08-10",
-  "residents": 2291
+  "residents": 2184,
+  "distance_m_mean": 485,
+  "distance_m_max": 695
  },
  {
   "from_block": "08-10",
   "to_block": "08-11",
-  "residents": 395
+  "residents": 295,
+  "distance_m_mean": 388,
+  "distance_m_max": 551
  },
  {
   "from_block": "08-11",
   "to_block": "07-11",
-  "residents": 1195
+  "residents": 1961,
+  "distance_m_mean": 591,
+  "distance_m_max": 1159
  },
  {
   "from_block": "08-11",
   "to_block": "07-12",
-  "residents": 157
+  "residents": 54,
+  "distance_m_mean": 961,
+  "distance_m_max": 1080
  },
  {
   "from_block": "08-11",
   "to_block": "08-10",
-  "residents": 84
+  "residents": 57,
+  "distance_m_mean": 777,
+  "distance_m_max": 1093
  },
  {
   "from_block": "08-11",
   "to_block": "08-11",
-  "residents": 1486
+  "residents": 606,
+  "distance_m_mean": 471,
+  "distance_m_max": 907
  },
  {
   "from_block": "08-11",
   "to_block": "09-10",
-  "residents": 153
+  "residents": 55,
+  "distance_m_mean": 1099,
+  "distance_m_max": 1214
  },
  {
   "from_block": "08-11",
   "to_block": "09-11",
-  "residents": 166
+  "residents": 14,
+  "distance_m_mean": 700,
+  "distance_m_max": 700
  },
  {
   "from_block": "08-12",
   "to_block": "07-11",
-  "residents": 224
+  "residents": 348,
+  "distance_m_mean": 670,
+  "distance_m_max": 805
  },
  {
   "from_block": "08-12",
   "to_block": "07-12",
-  "residents": 3043
- },
- {
-  "from_block": "08-12",
-  "to_block": "07-13",
-  "residents": 261
+  "residents": 2802,
+  "distance_m_mean": 711,
+  "distance_m_max": 1081
  },
  {
   "from_block": "08-12",
   "to_block": "08-11",
-  "residents": 106
+  "residents": 709,
+  "distance_m_mean": 622,
+  "distance_m_max": 828
  },
  {
   "from_block": "08-12",
   "to_block": "08-12",
-  "residents": 902
- },
- {
-  "from_block": "08-12",
-  "to_block": "09-10",
-  "residents": 27
- },
- {
-  "from_block": "08-12",
-  "to_block": "09-11",
-  "residents": 44
- },
- {
-  "from_block": "08-13",
-  "to_block": "06-12",
-  "residents": 109
- },
- {
-  "from_block": "08-13",
-  "to_block": "06-13",
-  "residents": 45
+  "residents": 95,
+  "distance_m_mean": 595,
+  "distance_m_max": 618
  },
  {
   "from_block": "08-13",
   "to_block": "07-12",
-  "residents": 437
+  "residents": 248,
+  "distance_m_mean": 638,
+  "distance_m_max": 1159
  },
  {
   "from_block": "08-13",
   "to_block": "07-13",
-  "residents": 292
+  "residents": 388,
+  "distance_m_mean": 985,
+  "distance_m_max": 1181
  },
  {
-  "from_block": "08-14",
-  "to_block": "05-13",
-  "residents": 43
- },
- {
-  "from_block": "08-14",
-  "to_block": "06-12",
-  "residents": 189
- },
- {
-  "from_block": "08-14",
-  "to_block": "06-13",
-  "residents": 270
- },
- {
-  "from_block": "08-14",
-  "to_block": "07-12",
-  "residents": 180
+  "from_block": "08-13",
+  "to_block": "08-12",
+  "residents": 77,
+  "distance_m_mean": 685,
+  "distance_m_max": 1231
  },
  {
   "from_block": "08-14",
   "to_block": "07-13",
-  "residents": 1491
+  "residents": 2098,
+  "distance_m_mean": 1436,
+  "distance_m_max": 1735
+ },
+ {
+  "from_block": "08-14",
+  "to_block": "08-12",
+  "residents": 12,
+  "distance_m_mean": 1352,
+  "distance_m_max": 1372
  },
  {
   "from_block": "08-14",
   "to_block": "08-13",
-  "residents": 30
- },
- {
-  "from_block": "08-15",
-  "to_block": "04-14",
-  "residents": 46
- },
- {
-  "from_block": "08-15",
-  "to_block": "05-13",
-  "residents": 294
- },
- {
-  "from_block": "08-15",
-  "to_block": "05-14",
-  "residents": 304
+  "residents": 56,
+  "distance_m_mean": 1486,
+  "distance_m_max": 1492
  },
  {
   "from_block": "08-15",
   "to_block": "06-13",
-  "residents": 289
+  "residents": 54,
+  "distance_m_mean": 1768,
+  "distance_m_max": 1768
+ },
+ {
+  "from_block": "08-15",
+  "to_block": "06-14",
+  "residents": 319,
+  "distance_m_mean": 1700,
+  "distance_m_max": 2198
+ },
+ {
+  "from_block": "08-15",
+  "to_block": "06-15",
+  "residents": 81,
+  "distance_m_mean": 1696,
+  "distance_m_max": 1801
  },
  {
   "from_block": "08-15",
   "to_block": "07-13",
-  "residents": 526
+  "residents": 818,
+  "distance_m_mean": 1624,
+  "distance_m_max": 2131
+ },
+ {
+  "from_block": "08-15",
+  "to_block": "07-14",
+  "residents": 175,
+  "distance_m_mean": 1623,
+  "distance_m_max": 2091
+ },
+ {
+  "from_block": "08-15",
+  "to_block": "08-13",
+  "residents": 12,
+  "distance_m_mean": 1808,
+  "distance_m_max": 1943
  },
  {
   "from_block": "08-16",
-  "to_block": "04-14",
-  "residents": 106
+  "to_block": "06-14",
+  "residents": 71,
+  "distance_m_mean": 1910,
+  "distance_m_max": 2196
  },
  {
   "from_block": "08-16",
-  "to_block": "05-13",
-  "residents": 15
+  "to_block": "06-15",
+  "residents": 39,
+  "distance_m_mean": 1935,
+  "distance_m_max": 2196
  },
  {
   "from_block": "08-16",
-  "to_block": "05-14",
-  "residents": 57
+  "to_block": "07-14",
+  "residents": 68,
+  "distance_m_mean": 2130,
+  "distance_m_max": 2256
  },
  {
   "from_block": "08-28",
-  "to_block": "03-14",
-  "residents": 3
+  "to_block": "04-15",
+  "residents": 3,
+  "distance_m_mean": 13226,
+  "distance_m_max": 13296
  },
  {
   "from_block": "09-02",
   "to_block": "10-02",
-  "residents": 4
+  "residents": 4,
+  "distance_m_mean": 312,
+  "distance_m_max": 325
  },
  {
   "from_block": "09-04",
   "to_block": "08-04",
-  "residents": 4
+  "residents": 4,
+  "distance_m_mean": 400,
+  "distance_m_max": 474
  },
  {
   "from_block": "09-08",
   "to_block": "08-08",
-  "residents": 8
+  "residents": 5,
+  "distance_m_mean": 407,
+  "distance_m_max": 434
+ },
+ {
+  "from_block": "09-08",
+  "to_block": "09-08",
+  "residents": 4,
+  "distance_m_mean": 218,
+  "distance_m_max": 367
  },
  {
   "from_block": "09-08",
   "to_block": "09-09",
-  "residents": 14
+  "residents": 6,
+  "distance_m_mean": 445,
+  "distance_m_max": 460
  },
  {
   "from_block": "09-11",
-  "to_block": "08-11",
-  "residents": 214
+  "to_block": "08-10",
+  "residents": 89,
+  "distance_m_mean": 1041,
+  "distance_m_max": 1095
  },
  {
   "from_block": "09-11",
-  "to_block": "09-11",
-  "residents": 171
- },
- {
-  "from_block": "09-12",
-  "to_block": "07-11",
-  "residents": 77
+  "to_block": "09-10",
+  "residents": 153,
+  "distance_m_mean": 1150,
+  "distance_m_max": 1192
  },
  {
   "from_block": "09-12",
   "to_block": "07-12",
-  "residents": 1328
- },
- {
-  "from_block": "09-12",
-  "to_block": "07-13",
-  "residents": 299
+  "residents": 1201,
+  "distance_m_mean": 1352,
+  "distance_m_max": 1779
  },
  {
   "from_block": "09-12",
   "to_block": "08-11",
-  "residents": 434
+  "residents": 1049,
+  "distance_m_mean": 907,
+  "distance_m_max": 1555
  },
  {
   "from_block": "09-12",
   "to_block": "08-12",
-  "residents": 773
- },
- {
-  "from_block": "09-12",
-  "to_block": "08-13",
-  "residents": 604
+  "residents": 1366,
+  "distance_m_mean": 761,
+  "distance_m_max": 1152
  },
  {
   "from_block": "09-12",
   "to_block": "09-10",
-  "residents": 190
+  "residents": 620,
+  "distance_m_mean": 1565,
+  "distance_m_max": 1829
  },
  {
   "from_block": "09-12",
   "to_block": "09-11",
-  "residents": 2077
+  "residents": 2647,
+  "distance_m_mean": 978,
+  "distance_m_max": 1585
  },
  {
   "from_block": "09-12",
   "to_block": "09-12",
-  "residents": 131
+  "residents": 33,
+  "distance_m_mean": 814,
+  "distance_m_max": 828
+ },
+ {
+  "from_block": "09-12",
+  "to_block": "10-10",
+  "residents": 82,
+  "distance_m_mean": 1795,
+  "distance_m_max": 1803
  },
  {
   "from_block": "09-12",
   "to_block": "10-11",
-  "residents": 1853
+  "residents": 1655,
+  "distance_m_mean": 1065,
+  "distance_m_max": 1539
  },
  {
   "from_block": "09-12",
   "to_block": "10-12",
-  "residents": 916
- },
- {
-  "from_block": "09-12",
-  "to_block": "11-12",
-  "residents": 880
+  "residents": 242,
+  "distance_m_mean": 829,
+  "distance_m_max": 1039
  },
  {
   "from_block": "09-13",
-  "to_block": "06-12",
-  "residents": 1
+  "to_block": "08-12",
+  "residents": 248,
+  "distance_m_mean": 975,
+  "distance_m_max": 1384
  },
  {
   "from_block": "09-13",
-  "to_block": "07-12",
-  "residents": 663
+  "to_block": "09-12",
+  "residents": 131,
+  "distance_m_mean": 889,
+  "distance_m_max": 1005
  },
  {
   "from_block": "09-13",
-  "to_block": "07-13",
-  "residents": 44
+  "to_block": "10-12",
+  "residents": 135,
+  "distance_m_mean": 905,
+  "distance_m_max": 1098
  },
  {
   "from_block": "09-13",
-  "to_block": "12-14",
-  "residents": 34
+  "to_block": "10-13",
+  "residents": 105,
+  "distance_m_mean": 1221,
+  "distance_m_max": 1403
  },
  {
-  "from_block": "09-14",
-  "to_block": "06-12",
-  "residents": 112
- },
- {
-  "from_block": "09-14",
-  "to_block": "06-13",
-  "residents": 55
- },
- {
-  "from_block": "09-14",
-  "to_block": "07-12",
-  "residents": 717
+  "from_block": "09-13",
+  "to_block": "11-13",
+  "residents": 119,
+  "distance_m_mean": 1187,
+  "distance_m_max": 1288
  },
  {
   "from_block": "09-14",
   "to_block": "07-13",
-  "residents": 842
+  "residents": 888,
+  "distance_m_mean": 1579,
+  "distance_m_max": 1694
  },
  {
   "from_block": "09-14",
+  "to_block": "08-12",
+  "residents": 109,
+  "distance_m_mean": 1451,
+  "distance_m_max": 1591
+ },
+ {
+  "from_block": "09-14",
+  "to_block": "08-13",
+  "residents": 300,
+  "distance_m_mean": 1494,
+  "distance_m_max": 1797
+ },
+ {
+  "from_block": "09-14",
+  "to_block": "10-12",
+  "residents": 65,
+  "distance_m_mean": 1374,
+  "distance_m_max": 1420
+ },
+ {
+  "from_block": "09-14",
+  "to_block": "10-13",
+  "residents": 211,
+  "distance_m_mean": 1525,
+  "distance_m_max": 1735
+ },
+ {
+  "from_block": "09-14",
+  "to_block": "11-13",
+  "residents": 851,
+  "distance_m_mean": 1679,
+  "distance_m_max": 1837
+ },
+ {
+  "from_block": "09-15",
+  "to_block": "07-13",
+  "residents": 13,
+  "distance_m_mean": 1883,
+  "distance_m_max": 1986
+ },
+ {
+  "from_block": "09-15",
+  "to_block": "07-14",
+  "residents": 2,
+  "distance_m_mean": 2152,
+  "distance_m_max": 2203
+ },
+ {
+  "from_block": "09-15",
+  "to_block": "08-13",
+  "residents": 115,
+  "distance_m_mean": 1977,
+  "distance_m_max": 2388
+ },
+ {
+  "from_block": "09-15",
+  "to_block": "11-13",
+  "residents": 404,
+  "distance_m_mean": 1879,
+  "distance_m_max": 2381
+ },
+ {
+  "from_block": "09-15",
   "to_block": "11-14",
-  "residents": 419
+  "residents": 2,
+  "distance_m_mean": 2368,
+  "distance_m_max": 2391
  },
  {
-  "from_block": "09-14",
-  "to_block": "12-14",
-  "residents": 291
+  "from_block": "09-16",
+  "to_block": "07-14",
+  "residents": 49,
+  "distance_m_mean": 2456,
+  "distance_m_max": 2768
  },
  {
-  "from_block": "09-15",
-  "to_block": "05-13",
-  "residents": 37
+  "from_block": "09-16",
+  "to_block": "11-13",
+  "residents": 7,
+  "distance_m_mean": 2425,
+  "distance_m_max": 2425
  },
  {
-  "from_block": "09-15",
-  "to_block": "06-12",
-  "residents": 54
- },
- {
-  "from_block": "09-15",
-  "to_block": "06-13",
-  "residents": 113
- },
- {
-  "from_block": "09-15",
-  "to_block": "07-12",
-  "residents": 52
- },
- {
-  "from_block": "09-15",
-  "to_block": "07-13",
-  "residents": 43
- },
- {
-  "from_block": "09-15",
+  "from_block": "09-16",
   "to_block": "11-14",
-  "residents": 65
- },
- {
-  "from_block": "09-15",
-  "to_block": "12-14",
-  "residents": 173
- },
- {
-  "from_block": "09-16",
-  "to_block": "04-14",
-  "residents": 27
- },
- {
-  "from_block": "09-16",
-  "to_block": "05-13",
-  "residents": 186
- },
- {
-  "from_block": "09-16",
-  "to_block": "05-14",
-  "residents": 11
- },
- {
-  "from_block": "09-16",
-  "to_block": "06-13",
-  "residents": 52
+  "residents": 220,
+  "distance_m_mean": 2554,
+  "distance_m_max": 2722
  },
  {
   "from_block": "09-17",
-  "to_block": "04-14",
-  "residents": 37
+  "to_block": "06-15",
+  "residents": 28,
+  "distance_m_mean": 3327,
+  "distance_m_max": 3620
+ },
+ {
+  "from_block": "09-17",
+  "to_block": "10-14",
+  "residents": 8,
+  "distance_m_mean": 3109,
+  "distance_m_max": 3197
  },
  {
   "from_block": "09-18",
-  "to_block": "04-14",
-  "residents": 1
+  "to_block": "06-15",
+  "residents": 1,
+  "distance_m_mean": 3697,
+  "distance_m_max": 3697
  },
  {
   "from_block": "09-22",
-  "to_block": "03-15",
-  "residents": 3
- },
- {
-  "from_block": "09-22",
-  "to_block": "04-14",
-  "residents": 1
+  "to_block": "05-15",
+  "residents": 5,
+  "distance_m_mean": 7463,
+  "distance_m_max": 7487
  },
  {
   "from_block": "09-23",
-  "to_block": "03-14",
-  "residents": 1
- },
- {
-  "from_block": "09-23",
-  "to_block": "04-14",
-  "residents": 8
+  "to_block": "05-15",
+  "residents": 9,
+  "distance_m_mean": 8338,
+  "distance_m_max": 8351
  },
  {
   "from_block": "09-27",
-  "to_block": "03-14",
-  "residents": 6
+  "to_block": "05-15",
+  "residents": 6,
+  "distance_m_mean": 12447,
+  "distance_m_max": 12506
  },
  {
   "from_block": "10-01",
   "to_block": "10-02",
-  "residents": 8
+  "residents": 7,
+  "distance_m_mean": 277,
+  "distance_m_max": 679
  },
  {
   "from_block": "10-02",
   "to_block": "10-02",
-  "residents": 36
+  "residents": 18,
+  "distance_m_mean": 205,
+  "distance_m_max": 252
+ },
+ {
+  "from_block": "10-02",
+  "to_block": "11-02",
+  "residents": 4,
+  "distance_m_mean": 473,
+  "distance_m_max": 735
+ },
+ {
+  "from_block": "10-08",
+  "to_block": "09-08",
+  "residents": 1,
+  "distance_m_mean": 111,
+  "distance_m_max": 232
  },
  {
   "from_block": "10-08",
   "to_block": "10-09",
-  "residents": 17
+  "residents": 7,
+  "distance_m_mean": 462,
+  "distance_m_max": 548
+ },
+ {
+  "from_block": "10-08",
+  "to_block": "11-09",
+  "residents": 5,
+  "distance_m_mean": 519,
+  "distance_m_max": 554
  },
  {
   "from_block": "10-09",
   "to_block": "10-09",
-  "residents": 29
+  "residents": 32,
+  "distance_m_mean": 283,
+  "distance_m_max": 377
  },
  {
   "from_block": "10-11",
-  "to_block": "10-11",
-  "residents": 420
+  "to_block": "09-10",
+  "residents": 84,
+  "distance_m_mean": 1465,
+  "distance_m_max": 1467
  },
  {
-  "from_block": "10-12",
-  "to_block": "07-12",
-  "residents": 25
+  "from_block": "10-11",
+  "to_block": "10-10",
+  "residents": 222,
+  "distance_m_mean": 1513,
+  "distance_m_max": 1597
  },
  {
   "from_block": "10-12",
   "to_block": "09-10",
-  "residents": 392
- },
- {
-  "from_block": "10-12",
-  "to_block": "09-11",
-  "residents": 163
+  "residents": 558,
+  "distance_m_mean": 1681,
+  "distance_m_max": 1918
  },
  {
   "from_block": "10-12",
   "to_block": "10-10",
-  "residents": 843
+  "residents": 1032,
+  "distance_m_mean": 1579,
+  "distance_m_max": 2494
  },
  {
   "from_block": "10-12",
   "to_block": "10-11",
-  "residents": 1769
+  "residents": 2135,
+  "distance_m_mean": 957,
+  "distance_m_max": 1773
+ },
+ {
+  "from_block": "10-12",
+  "to_block": "10-12",
+  "residents": 377,
+  "distance_m_mean": 587,
+  "distance_m_max": 946
+ },
+ {
+  "from_block": "10-12",
+  "to_block": "11-10",
+  "residents": 13,
+  "distance_m_mean": 1696,
+  "distance_m_max": 1696
  },
  {
   "from_block": "10-12",
   "to_block": "11-11",
-  "residents": 758
+  "residents": 27,
+  "distance_m_mean": 908,
+  "distance_m_max": 946
  },
  {
   "from_block": "10-12",
-  "to_block": "11-13",
-  "residents": 328
- },
- {
-  "from_block": "10-12",
-  "to_block": "11-14",
-  "residents": 154
- },
- {
-  "from_block": "10-12",
-  "to_block": "12-13",
-  "residents": 355
- },
- {
-  "from_block": "10-12",
-  "to_block": "12-14",
-  "residents": 74
+  "to_block": "11-12",
+  "residents": 467,
+  "distance_m_mean": 721,
+  "distance_m_max": 805
  },
  {
   "from_block": "10-13",
   "to_block": "07-12",
-  "residents": 587
+  "residents": 271,
+  "distance_m_mean": 2658,
+  "distance_m_max": 2867
  },
  {
   "from_block": "10-13",
   "to_block": "09-10",
-  "residents": 34
+  "residents": 10,
+  "distance_m_mean": 2791,
+  "distance_m_max": 2791
  },
  {
   "from_block": "10-13",
   "to_block": "10-10",
-  "residents": 162
+  "residents": 190,
+  "distance_m_mean": 2539,
+  "distance_m_max": 2593
+ },
+ {
+  "from_block": "10-13",
+  "to_block": "10-11",
+  "residents": 118,
+  "distance_m_mean": 1930,
+  "distance_m_max": 2191
+ },
+ {
+  "from_block": "10-13",
+  "to_block": "10-12",
+  "residents": 110,
+  "distance_m_mean": 841,
+  "distance_m_max": 1231
+ },
+ {
+  "from_block": "10-13",
+  "to_block": "11-12",
+  "residents": 923,
+  "distance_m_mean": 934,
+  "distance_m_max": 1258
  },
  {
   "from_block": "10-13",
   "to_block": "11-13",
-  "residents": 141
- },
- {
-  "from_block": "10-13",
-  "to_block": "11-14",
-  "residents": 923
+  "residents": 313,
+  "distance_m_mean": 1042,
+  "distance_m_max": 1240
  },
  {
   "from_block": "10-13",
   "to_block": "12-13",
-  "residents": 54
+  "residents": 538,
+  "distance_m_mean": 1136,
+  "distance_m_max": 1486
  },
  {
   "from_block": "10-13",
   "to_block": "12-14",
-  "residents": 777
+  "residents": 124,
+  "distance_m_mean": 1268,
+  "distance_m_max": 1332
  },
  {
   "from_block": "10-13",
   "to_block": "14-13",
-  "residents": 13
- },
- {
-  "from_block": "10-13",
-  "to_block": "14-14",
-  "residents": 13
- },
- {
-  "from_block": "10-14",
-  "to_block": "06-12",
-  "residents": 60
- },
- {
-  "from_block": "10-14",
-  "to_block": "06-13",
-  "residents": 27
+  "residents": 22,
+  "distance_m_mean": 2580,
+  "distance_m_max": 2580
  },
  {
   "from_block": "10-14",
   "to_block": "07-12",
-  "residents": 416
+  "residents": 61,
+  "distance_m_mean": 3116,
+  "distance_m_max": 3203
  },
  {
   "from_block": "10-14",
-  "to_block": "11-14",
-  "residents": 56
+  "to_block": "11-12",
+  "residents": 34,
+  "distance_m_mean": 1383,
+  "distance_m_max": 1420
+ },
+ {
+  "from_block": "10-14",
+  "to_block": "11-13",
+  "residents": 472,
+  "distance_m_mean": 1421,
+  "distance_m_max": 1708
+ },
+ {
+  "from_block": "10-14",
+  "to_block": "12-13",
+  "residents": 57,
+  "distance_m_mean": 1274,
+  "distance_m_max": 1342
  },
  {
   "from_block": "10-14",
   "to_block": "12-14",
-  "residents": 213
+  "residents": 40,
+  "distance_m_mean": 1328,
+  "distance_m_max": 1525
  },
  {
   "from_block": "10-14",
   "to_block": "14-13",
-  "residents": 26
+  "residents": 3,
+  "distance_m_mean": 2720,
+  "distance_m_max": 2720
  },
  {
   "from_block": "10-14",
   "to_block": "14-14",
-  "residents": 27
+  "residents": 119,
+  "distance_m_mean": 2699,
+  "distance_m_max": 2733
  },
  {
   "from_block": "10-15",
-  "to_block": "05-13",
-  "residents": 7
- },
- {
-  "from_block": "10-15",
-  "to_block": "06-12",
-  "residents": 178
- },
- {
-  "from_block": "10-15",
-  "to_block": "06-13",
-  "residents": 137
- },
- {
-  "from_block": "10-15",
-  "to_block": "07-12",
-  "residents": 156
+  "to_block": "11-13",
+  "residents": 409,
+  "distance_m_mean": 1875,
+  "distance_m_max": 2300
  },
  {
   "from_block": "10-15",
   "to_block": "11-14",
-  "residents": 74
+  "residents": 104,
+  "distance_m_mean": 1703,
+  "distance_m_max": 2103
  },
  {
   "from_block": "10-15",
   "to_block": "12-14",
-  "residents": 76
- },
- {
-  "from_block": "10-15",
-  "to_block": "14-14",
-  "residents": 55
+  "residents": 171,
+  "distance_m_mean": 1478,
+  "distance_m_max": 2051
  },
  {
   "from_block": "10-16",
-  "to_block": "05-13",
-  "residents": 182
- },
- {
-  "from_block": "10-16",
-  "to_block": "05-14",
-  "residents": 15
- },
- {
-  "from_block": "10-16",
-  "to_block": "06-12",
-  "residents": 7
- },
- {
-  "from_block": "10-16",
-  "to_block": "06-13",
-  "residents": 246
- },
- {
-  "from_block": "10-16",
-  "to_block": "07-12",
-  "residents": 60
+  "to_block": "11-13",
+  "residents": 508,
+  "distance_m_mean": 2354,
+  "distance_m_max": 2438
  },
  {
   "from_block": "10-16",
   "to_block": "11-14",
-  "residents": 488
+  "residents": 1624,
+  "distance_m_mean": 2405,
+  "distance_m_max": 2885
  },
  {
   "from_block": "10-16",
   "to_block": "12-14",
-  "residents": 76
- },
- {
-  "from_block": "10-16",
-  "to_block": "12-15",
-  "residents": 633
- },
- {
-  "from_block": "10-16",
-  "to_block": "13-15",
-  "residents": 641
- },
- {
-  "from_block": "10-16",
-  "to_block": "14-13",
-  "residents": 50
- },
- {
-  "from_block": "10-16",
-  "to_block": "14-14",
-  "residents": 85
+  "residents": 350,
+  "distance_m_mean": 2349,
+  "distance_m_max": 2528
  },
  {
   "from_block": "10-17",
-  "to_block": "04-14",
-  "residents": 54
+  "to_block": "10-14",
+  "residents": 52,
+  "distance_m_mean": 3578,
+  "distance_m_max": 3775
  },
  {
   "from_block": "10-17",
-  "to_block": "05-13",
-  "residents": 46
- },
- {
-  "from_block": "10-17",
-  "to_block": "05-14",
-  "residents": 136
- },
- {
-  "from_block": "10-17",
-  "to_block": "06-13",
-  "residents": 6
+  "to_block": "11-14",
+  "residents": 190,
+  "distance_m_mean": 3282,
+  "distance_m_max": 3579
  },
  {
   "from_block": "10-18",
-  "to_block": "04-14",
-  "residents": 35
+  "to_block": "10-14",
+  "residents": 37,
+  "distance_m_mean": 4161,
+  "distance_m_max": 4669
  },
  {
   "from_block": "10-18",
-  "to_block": "05-13",
-  "residents": 4
- },
- {
-  "from_block": "10-18",
-  "to_block": "05-14",
-  "residents": 7
+  "to_block": "11-14",
+  "residents": 9,
+  "distance_m_mean": 4508,
+  "distance_m_max": 4684
  },
  {
   "from_block": "10-19",
-  "to_block": "04-14",
-  "residents": 39
+  "to_block": "11-14",
+  "residents": 39,
+  "distance_m_mean": 5336,
+  "distance_m_max": 5662
  },
  {
   "from_block": "10-20",
-  "to_block": "04-14",
-  "residents": 55
+  "to_block": "11-14",
+  "residents": 55,
+  "distance_m_mean": 5958,
+  "distance_m_max": 6556
  },
  {
   "from_block": "10-22",
-  "to_block": "04-14",
-  "residents": 3
+  "to_block": "06-15",
+  "residents": 3,
+  "distance_m_mean": 8342,
+  "distance_m_max": 8500
  },
  {
   "from_block": "10-23",
-  "to_block": "03-14",
-  "residents": 3
+  "to_block": "06-15",
+  "residents": 3,
+  "distance_m_mean": 8773,
+  "distance_m_max": 8827
  },
  {
   "from_block": "10-27",
-  "to_block": "03-15",
-  "residents": 8
+  "to_block": "05-15",
+  "residents": 8,
+  "distance_m_mean": 13149,
+  "distance_m_max": 13149
  },
  {
   "from_block": "11-02",
-  "to_block": "10-02",
-  "residents": 32
+  "to_block": "11-02",
+  "residents": 25,
+  "distance_m_mean": 215,
+  "distance_m_max": 520
+ },
+ {
+  "from_block": "11-03",
+  "to_block": "11-02",
+  "residents": 1,
+  "distance_m_mean": 569,
+  "distance_m_max": 596
  },
  {
   "from_block": "11-08",
-  "to_block": "10-09",
-  "residents": 9
+  "to_block": "11-09",
+  "residents": 9,
+  "distance_m_mean": 425,
+  "distance_m_max": 503
  },
  {
   "from_block": "11-09",
   "to_block": "10-09",
-  "residents": 158
+  "residents": 119,
+  "distance_m_mean": 303,
+  "distance_m_max": 488
  },
  {
   "from_block": "11-09",
   "to_block": "11-09",
-  "residents": 2334
+  "residents": 2186,
+  "distance_m_mean": 335,
+  "distance_m_max": 671
+ },
+ {
+  "from_block": "11-09",
+  "to_block": "11-10",
+  "residents": 33,
+  "distance_m_mean": 342,
+  "distance_m_max": 367
  },
  {
   "from_block": "11-10",
   "to_block": "11-09",
-  "residents": 172
+  "residents": 58,
+  "distance_m_mean": 215,
+  "distance_m_max": 252
  },
  {
   "from_block": "11-10",
   "to_block": "11-10",
-  "residents": 2058
+  "residents": 1445,
+  "distance_m_mean": 252,
+  "distance_m_max": 836
  },
  {
   "from_block": "11-10",
   "to_block": "11-11",
-  "residents": 52
+  "residents": 105,
+  "distance_m_mean": 272,
+  "distance_m_max": 305
  },
  {
   "from_block": "11-11",
   "to_block": "10-10",
-  "residents": 200
+  "residents": 61,
+  "distance_m_mean": 1512,
+  "distance_m_max": 1636
  },
  {
   "from_block": "11-11",
   "to_block": "10-11",
-  "residents": 33
+  "residents": 7,
+  "distance_m_mean": 671,
+  "distance_m_max": 671
  },
  {
   "from_block": "11-11",
   "to_block": "11-10",
-  "residents": 713
+  "residents": 1339,
+  "distance_m_mean": 966,
+  "distance_m_max": 1490
  },
  {
   "from_block": "11-11",
   "to_block": "11-11",
-  "residents": 1179
+  "residents": 378,
+  "distance_m_mean": 379,
+  "distance_m_max": 695
  },
  {
   "from_block": "11-12",
   "to_block": "10-10",
-  "residents": 619
+  "residents": 713,
+  "distance_m_mean": 2018,
+  "distance_m_max": 2601
  },
  {
   "from_block": "11-12",
   "to_block": "10-11",
-  "residents": 120
+  "residents": 185,
+  "distance_m_mean": 957,
+  "distance_m_max": 1901
  },
  {
   "from_block": "11-12",
   "to_block": "11-10",
-  "residents": 343
+  "residents": 652,
+  "distance_m_mean": 1872,
+  "distance_m_max": 2526
  },
  {
   "from_block": "11-12",
   "to_block": "11-11",
-  "residents": 781
+  "residents": 1032,
+  "distance_m_mean": 1154,
+  "distance_m_max": 1894
  },
  {
   "from_block": "11-12",
   "to_block": "11-12",
-  "residents": 184
+  "residents": 115,
+  "distance_m_mean": 390,
+  "distance_m_max": 488
  },
  {
   "from_block": "11-12",
-  "to_block": "11-13",
-  "residents": 298
+  "to_block": "12-11",
+  "residents": 204,
+  "distance_m_mean": 755,
+  "distance_m_max": 916
  },
  {
   "from_block": "11-12",
   "to_block": "12-12",
-  "residents": 118
+  "residents": 53,
+  "distance_m_mean": 730,
+  "distance_m_max": 735
  },
  {
   "from_block": "11-12",
   "to_block": "12-13",
-  "residents": 601
- },
- {
-  "from_block": "11-12",
-  "to_block": "12-14",
-  "residents": 372
+  "residents": 24,
+  "distance_m_mean": 1140,
+  "distance_m_max": 1258
  },
  {
   "from_block": "11-13",
   "to_block": "07-12",
-  "residents": 12
+  "residents": 259,
+  "distance_m_mean": 3191,
+  "distance_m_max": 3456
  },
  {
   "from_block": "11-13",
   "to_block": "10-10",
-  "residents": 320
+  "residents": 837,
+  "distance_m_mean": 2820,
+  "distance_m_max": 3641
  },
  {
   "from_block": "11-13",
-  "to_block": "10-13",
-  "residents": 378
+  "to_block": "10-11",
+  "residents": 171,
+  "distance_m_mean": 2111,
+  "distance_m_max": 2484
  },
  {
   "from_block": "11-13",
   "to_block": "11-10",
-  "residents": 18
+  "residents": 271,
+  "distance_m_mean": 2838,
+  "distance_m_max": 3391
+ },
+ {
+  "from_block": "11-13",
+  "to_block": "11-11",
+  "residents": 1054,
+  "distance_m_mean": 2013,
+  "distance_m_max": 2290
  },
  {
   "from_block": "11-13",
   "to_block": "11-12",
-  "residents": 313
+  "residents": 18,
+  "distance_m_mean": 601,
+  "distance_m_max": 601
  },
  {
   "from_block": "11-13",
   "to_block": "11-13",
-  "residents": 2296
- },
- {
-  "from_block": "11-13",
-  "to_block": "11-14",
-  "residents": 412
+  "residents": 25,
+  "distance_m_mean": 535,
+  "distance_m_max": 585
  },
  {
   "from_block": "11-13",
   "to_block": "12-13",
-  "residents": 140
+  "residents": 1433,
+  "distance_m_mean": 861,
+  "distance_m_max": 1163
  },
  {
   "from_block": "11-13",
   "to_block": "12-14",
-  "residents": 361
+  "residents": 74,
+  "distance_m_mean": 1175,
+  "distance_m_max": 1342
  },
  {
   "from_block": "11-13",
   "to_block": "14-13",
-  "residents": 195
+  "residents": 269,
+  "distance_m_mean": 2145,
+  "distance_m_max": 2549
  },
  {
   "from_block": "11-14",
   "to_block": "07-12",
-  "residents": 217
+  "residents": 301,
+  "distance_m_mean": 3427,
+  "distance_m_max": 3708
  },
  {
   "from_block": "11-14",
-  "to_block": "10-10",
-  "residents": 26
+  "to_block": "11-13",
+  "residents": 123,
+  "distance_m_mean": 1108,
+  "distance_m_max": 1212
  },
  {
   "from_block": "11-14",
-  "to_block": "11-14",
-  "residents": 1561
+  "to_block": "12-13",
+  "residents": 455,
+  "distance_m_mean": 992,
+  "distance_m_max": 1221
  },
  {
   "from_block": "11-14",
   "to_block": "12-14",
-  "residents": 231
+  "residents": 1030,
+  "distance_m_mean": 1016,
+  "distance_m_max": 1303
  },
  {
   "from_block": "11-14",
   "to_block": "14-13",
-  "residents": 148
+  "residents": 38,
+  "distance_m_mean": 2405,
+  "distance_m_max": 2543
  },
  {
   "from_block": "11-14",
   "to_block": "14-14",
-  "residents": 109
- },
- {
-  "from_block": "11-15",
-  "to_block": "06-12",
-  "residents": 50
- },
- {
-  "from_block": "11-15",
-  "to_block": "06-13",
-  "residents": 22
- },
- {
-  "from_block": "11-15",
-  "to_block": "07-12",
-  "residents": 239
+  "residents": 227,
+  "distance_m_mean": 2463,
+  "distance_m_max": 2673
  },
  {
   "from_block": "11-15",
   "to_block": "11-14",
-  "residents": 145
+  "residents": 147,
+  "distance_m_mean": 1452,
+  "distance_m_max": 1467
  },
  {
   "from_block": "11-15",
   "to_block": "12-14",
-  "residents": 38
- },
- {
-  "from_block": "11-15",
-  "to_block": "14-13",
-  "residents": 49
- },
- {
-  "from_block": "11-15",
-  "to_block": "14-14",
-  "residents": 85
+  "residents": 481,
+  "distance_m_mean": 1369,
+  "distance_m_max": 1802
  },
  {
   "from_block": "11-16",
-  "to_block": "05-13",
-  "residents": 2
+  "to_block": "11-14",
+  "residents": 3,
+  "distance_m_mean": 2751,
+  "distance_m_max": 2771
  },
  {
   "from_block": "11-16",
-  "to_block": "06-13",
-  "residents": 11
+  "to_block": "12-14",
+  "residents": 10,
+  "distance_m_mean": 2796,
+  "distance_m_max": 2864
  },
  {
   "from_block": "11-17",
-  "to_block": "04-14",
-  "residents": 33
+  "to_block": "11-14",
+  "residents": 157,
+  "distance_m_mean": 3435,
+  "distance_m_max": 3676
  },
  {
   "from_block": "11-17",
-  "to_block": "05-13",
-  "residents": 73
- },
- {
-  "from_block": "11-17",
-  "to_block": "05-14",
-  "residents": 77
- },
- {
-  "from_block": "11-17",
-  "to_block": "06-13",
-  "residents": 13
+  "to_block": "12-14",
+  "residents": 39,
+  "distance_m_mean": 2971,
+  "distance_m_max": 3772
  },
  {
   "from_block": "11-18",
-  "to_block": "04-14",
-  "residents": 292
+  "to_block": "11-14",
+  "residents": 39,
+  "distance_m_mean": 4314,
+  "distance_m_max": 4671
  },
  {
   "from_block": "11-18",
-  "to_block": "05-13",
-  "residents": 12
+  "to_block": "12-14",
+  "residents": 266,
+  "distance_m_mean": 4503,
+  "distance_m_max": 4745
  },
  {
   "from_block": "11-19",
-  "to_block": "04-14",
-  "residents": 253
+  "to_block": "11-14",
+  "residents": 301,
+  "distance_m_mean": 5348,
+  "distance_m_max": 5670
  },
  {
   "from_block": "11-19",
-  "to_block": "04-15",
-  "residents": 19
- },
- {
-  "from_block": "11-19",
-  "to_block": "14-14",
-  "residents": 59
+  "to_block": "12-14",
+  "residents": 30,
+  "distance_m_mean": 5422,
+  "distance_m_max": 5670
  },
  {
   "from_block": "11-20",
-  "to_block": "04-14",
-  "residents": 112
- },
- {
-  "from_block": "11-20",
-  "to_block": "04-15",
-  "residents": 58
+  "to_block": "11-14",
+  "residents": 334,
+  "distance_m_mean": 6041,
+  "distance_m_max": 6655
  },
  {
   "from_block": "11-20",
   "to_block": "12-14",
-  "residents": 72
- },
- {
-  "from_block": "11-20",
-  "to_block": "14-13",
-  "residents": 51
- },
- {
-  "from_block": "11-20",
-  "to_block": "14-14",
-  "residents": 56
+  "residents": 16,
+  "distance_m_mean": 6354,
+  "distance_m_max": 6361
  },
  {
   "from_block": "11-21",
-  "to_block": "04-14",
-  "residents": 11
+  "to_block": "11-14",
+  "residents": 11,
+  "distance_m_mean": 7112,
+  "distance_m_max": 7648
  },
  {
   "from_block": "11-22",
-  "to_block": "04-14",
-  "residents": 44
+  "to_block": "11-14",
+  "residents": 26,
+  "distance_m_mean": 8551,
+  "distance_m_max": 8647
+ },
+ {
+  "from_block": "11-22",
+  "to_block": "12-14",
+  "residents": 17,
+  "distance_m_mean": 8635,
+  "distance_m_max": 8645
  },
  {
   "from_block": "11-23",
-  "to_block": "04-14",
-  "residents": 42
+  "to_block": "11-14",
+  "residents": 29,
+  "distance_m_mean": 8902,
+  "distance_m_max": 9159
+ },
+ {
+  "from_block": "11-23",
+  "to_block": "12-14",
+  "residents": 13,
+  "distance_m_mean": 8929,
+  "distance_m_max": 8943
  },
  {
   "from_block": "11-27",
-  "to_block": "03-14",
-  "residents": 2
+  "to_block": "11-14",
+  "residents": 2,
+  "distance_m_mean": 13118,
+  "distance_m_max": 13321
  },
  {
   "from_block": "12-00",
-  "to_block": "10-02",
-  "residents": 11
+  "to_block": "11-02",
+  "residents": 1,
+  "distance_m_mean": 2417,
+  "distance_m_max": 2715
  },
  {
   "from_block": "12-09",
   "to_block": "11-09",
-  "residents": 315
+  "residents": 440,
+  "distance_m_mean": 203,
+  "distance_m_max": 252
  },
  {
-  "from_block": "12-09",
-  "to_block": "11-10",
-  "residents": 125
+  "from_block": "12-10",
+  "to_block": "11-09",
+  "residents": 8,
+  "distance_m_mean": 305,
+  "distance_m_max": 305
  },
  {
   "from_block": "12-10",
   "to_block": "11-10",
-  "residents": 561
+  "residents": 546,
+  "distance_m_mean": 290,
+  "distance_m_max": 610
  },
  {
   "from_block": "12-10",
   "to_block": "11-11",
-  "residents": 105
- },
- {
-  "from_block": "12-11",
-  "to_block": "10-10",
-  "residents": 12
+  "residents": 20,
+  "distance_m_mean": 358,
+  "distance_m_max": 377
  },
  {
   "from_block": "12-11",
   "to_block": "11-10",
-  "residents": 931
+  "residents": 234,
+  "distance_m_mean": 1211,
+  "distance_m_max": 2062
  },
  {
   "from_block": "12-11",
   "to_block": "11-11",
-  "residents": 193
+  "residents": 315,
+  "distance_m_mean": 424,
+  "distance_m_max": 1403
  },
  {
-  "from_block": "12-12",
-  "to_block": "10-10",
-  "residents": 54
+  "from_block": "12-11",
+  "to_block": "12-11",
+  "residents": 223,
+  "distance_m_mean": 304,
+  "distance_m_max": 793
  },
  {
   "from_block": "12-12",
   "to_block": "11-10",
-  "residents": 287
+  "residents": 752,
+  "distance_m_mean": 1831,
+  "distance_m_max": 2391
  },
  {
   "from_block": "12-12",
   "to_block": "11-11",
-  "residents": 493
+  "residents": 543,
+  "distance_m_mean": 1248,
+  "distance_m_max": 1684
+ },
+ {
+  "from_block": "12-12",
+  "to_block": "11-12",
+  "residents": 20,
+  "distance_m_mean": 511,
+  "distance_m_max": 550
  },
  {
   "from_block": "12-12",
   "to_block": "12-11",
-  "residents": 660
+  "residents": 246,
+  "distance_m_mean": 562,
+  "distance_m_max": 916
  },
  {
   "from_block": "12-12",
   "to_block": "12-12",
-  "residents": 522
+  "residents": 614,
+  "distance_m_mean": 425,
+  "distance_m_max": 836
  },
  {
   "from_block": "12-12",
   "to_block": "12-13",
-  "residents": 660
- },
- {
-  "from_block": "12-12",
-  "to_block": "12-14",
-  "residents": 69
+  "residents": 100,
+  "distance_m_mean": 838,
+  "distance_m_max": 1117
  },
  {
   "from_block": "12-12",
   "to_block": "13-12",
-  "residents": 205
+  "residents": 149,
+  "distance_m_mean": 451,
+  "distance_m_max": 772
  },
  {
   "from_block": "12-12",
   "to_block": "13-13",
-  "residents": 10
+  "residents": 116,
+  "distance_m_mean": 837,
+  "distance_m_max": 1159
  },
  {
   "from_block": "12-12",
   "to_block": "14-13",
-  "residents": 409
+  "residents": 617,
+  "distance_m_mean": 1289,
+  "distance_m_max": 1861
  },
  {
   "from_block": "12-13",
   "to_block": "10-10",
-  "residents": 138
+  "residents": 3,
+  "distance_m_mean": 3059,
+  "distance_m_max": 3469
  },
  {
   "from_block": "12-13",
   "to_block": "11-10",
-  "residents": 90
+  "residents": 244,
+  "distance_m_mean": 3470,
+  "distance_m_max": 3810
+ },
+ {
+  "from_block": "12-13",
+  "to_block": "11-12",
+  "residents": 52,
+  "distance_m_mean": 454,
+  "distance_m_max": 504
  },
  {
   "from_block": "12-13",
   "to_block": "12-13",
-  "residents": 635
+  "residents": 125,
+  "distance_m_mean": 626,
+  "distance_m_max": 712
  },
  {
   "from_block": "12-13",
   "to_block": "12-14",
-  "residents": 78
+  "residents": 19,
+  "distance_m_mean": 410,
+  "distance_m_max": 671
+ },
+ {
+  "from_block": "12-13",
+  "to_block": "13-13",
+  "residents": 9,
+  "distance_m_mean": 542,
+  "distance_m_max": 873
  },
  {
   "from_block": "12-13",
   "to_block": "14-13",
-  "residents": 32
+  "residents": 227,
+  "distance_m_mean": 1515,
+  "distance_m_max": 1821
  },
  {
   "from_block": "12-14",
   "to_block": "07-12",
-  "residents": 34
+  "residents": 10,
+  "distance_m_mean": 3888,
+  "distance_m_max": 3888
  },
  {
   "from_block": "12-14",
   "to_block": "10-10",
-  "residents": 90
+  "residents": 20,
+  "distance_m_mean": 3778,
+  "distance_m_max": 3929
  },
  {
   "from_block": "12-14",
   "to_block": "11-10",
-  "residents": 61
+  "residents": 93,
+  "distance_m_mean": 4008,
+  "distance_m_max": 4139
  },
  {
   "from_block": "12-14",
   "to_block": "12-14",
-  "residents": 60
+  "residents": 50,
+  "distance_m_mean": 742,
+  "distance_m_max": 828
+ },
+ {
+  "from_block": "12-14",
+  "to_block": "14-13",
+  "residents": 27,
+  "distance_m_mean": 1397,
+  "distance_m_max": 1595
  },
  {
   "from_block": "12-14",
   "to_block": "14-14",
-  "residents": 36
- },
- {
-  "from_block": "12-15",
-  "to_block": "06-12",
-  "residents": 15
+  "residents": 44,
+  "distance_m_mean": 1509,
+  "distance_m_max": 1573
  },
  {
   "from_block": "12-15",
   "to_block": "07-12",
-  "residents": 133
- },
- {
-  "from_block": "12-15",
-  "to_block": "10-10",
-  "residents": 19
- },
- {
-  "from_block": "12-15",
-  "to_block": "11-10",
-  "residents": 19
+  "residents": 165,
+  "distance_m_mean": 4647,
+  "distance_m_max": 4805
  },
  {
   "from_block": "12-15",
   "to_block": "12-14",
-  "residents": 147
- },
- {
-  "from_block": "12-15",
-  "to_block": "12-15",
-  "residents": 571
- },
- {
-  "from_block": "12-15",
-  "to_block": "13-15",
-  "residents": 350
+  "residents": 601,
+  "distance_m_mean": 1361,
+  "distance_m_max": 1894
  },
  {
   "from_block": "12-15",
   "to_block": "14-13",
-  "residents": 76
+  "residents": 19,
+  "distance_m_mean": 1831,
+  "distance_m_max": 1831
+ },
+ {
+  "from_block": "12-15",
+  "to_block": "14-14",
+  "residents": 395,
+  "distance_m_mean": 1774,
+  "distance_m_max": 1898
  },
  {
   "from_block": "12-16",
-  "to_block": "06-12",
-  "residents": 10
- },
- {
-  "from_block": "12-16",
-  "to_block": "06-13",
-  "residents": 3
- },
- {
-  "from_block": "12-16",
-  "to_block": "07-12",
-  "residents": 14
+  "to_block": "12-14",
+  "residents": 27,
+  "distance_m_mean": 2053,
+  "distance_m_max": 2198
  },
  {
   "from_block": "12-20",
-  "to_block": "04-14",
-  "residents": 46
+  "to_block": "12-14",
+  "residents": 46,
+  "distance_m_mean": 6491,
+  "distance_m_max": 6656
  },
  {
   "from_block": "12-21",
-  "to_block": "04-14",
-  "residents": 42
+  "to_block": "12-14",
+  "residents": 42,
+  "distance_m_mean": 7143,
+  "distance_m_max": 7251
  },
  {
   "from_block": "12-22",
-  "to_block": "04-14",
-  "residents": 94
+  "to_block": "12-14",
+  "residents": 88,
+  "distance_m_mean": 8246,
+  "distance_m_max": 8643
+ },
+ {
+  "from_block": "12-22",
+  "to_block": "14-14",
+  "residents": 6,
+  "distance_m_mean": 8575,
+  "distance_m_max": 8643
  },
  {
   "from_block": "12-23",
-  "to_block": "04-14",
-  "residents": 232
- },
- {
-  "from_block": "12-23",
-  "to_block": "04-15",
-  "residents": 189
+  "to_block": "11-14",
+  "residents": 458,
+  "distance_m_mean": 9177,
+  "distance_m_max": 9588
  },
  {
   "from_block": "12-23",
   "to_block": "12-14",
-  "residents": 69
- },
- {
-  "from_block": "12-23",
-  "to_block": "13-15",
-  "residents": 51
- },
- {
-  "from_block": "12-23",
-  "to_block": "14-13",
-  "residents": 24
+  "residents": 204,
+  "distance_m_mean": 8914,
+  "distance_m_max": 9039
  },
  {
   "from_block": "12-23",
   "to_block": "14-14",
-  "residents": 267
+  "residents": 171,
+  "distance_m_mean": 8861,
+  "distance_m_max": 9399
  },
  {
   "from_block": "12-24",
-  "to_block": "03-14",
-  "residents": 1
- },
- {
-  "from_block": "12-24",
-  "to_block": "04-14",
-  "residents": 94
- },
- {
-  "from_block": "12-24",
-  "to_block": "04-15",
-  "residents": 16
- },
- {
-  "from_block": "12-24",
-  "to_block": "12-14",
-  "residents": 35
+  "to_block": "11-14",
+  "residents": 147,
+  "distance_m_mean": 9851,
+  "distance_m_max": 10563
  },
  {
   "from_block": "12-25",
-  "to_block": "03-14",
-  "residents": 8
- },
- {
-  "from_block": "12-25",
-  "to_block": "03-15",
-  "residents": 3
- },
- {
-  "from_block": "12-25",
-  "to_block": "04-14",
-  "residents": 52
+  "to_block": "11-14",
+  "residents": 64,
+  "distance_m_mean": 11107,
+  "distance_m_max": 11573
  },
  {
   "from_block": "12-26",
-  "to_block": "03-14",
-  "residents": 11
+  "to_block": "11-14",
+  "residents": 150,
+  "distance_m_mean": 12183,
+  "distance_m_max": 12486
  },
  {
   "from_block": "12-26",
-  "to_block": "03-15",
-  "residents": 20
- },
- {
-  "from_block": "12-26",
-  "to_block": "04-14",
-  "residents": 97
- },
- {
-  "from_block": "12-26",
-  "to_block": "04-15",
-  "residents": 23
+  "to_block": "14-14",
+  "residents": 1,
+  "distance_m_mean": 12046,
+  "distance_m_max": 12068
  },
  {
   "from_block": "12-27",
-  "to_block": "03-14",
-  "residents": 38
+  "to_block": "11-14",
+  "residents": 125,
+  "distance_m_mean": 12915,
+  "distance_m_max": 13460
  },
  {
   "from_block": "12-27",
-  "to_block": "03-15",
-  "residents": 21
- },
- {
-  "from_block": "12-27",
-  "to_block": "04-14",
-  "residents": 97
- },
- {
-  "from_block": "12-27",
-  "to_block": "04-15",
-  "residents": 12
+  "to_block": "14-14",
+  "residents": 42,
+  "distance_m_mean": 13175,
+  "distance_m_max": 13460
  },
  {
   "from_block": "12-28",
-  "to_block": "03-14",
-  "residents": 10
- },
- {
-  "from_block": "12-28",
-  "to_block": "03-15",
-  "residents": 20
- },
- {
-  "from_block": "12-28",
-  "to_block": "04-14",
-  "residents": 84
- },
- {
-  "from_block": "12-28",
-  "to_block": "04-15",
-  "residents": 93
+  "to_block": "11-14",
+  "residents": 222,
+  "distance_m_mean": 13931,
+  "distance_m_max": 14251
  },
  {
   "from_block": "12-28",
   "to_block": "14-14",
-  "residents": 173
+  "residents": 158,
+  "distance_m_mean": 14044,
+  "distance_m_max": 14357
  },
  {
   "from_block": "12-29",
-  "to_block": "03-14",
-  "residents": 6
- },
- {
-  "from_block": "12-29",
-  "to_block": "03-15",
-  "residents": 3
- },
- {
-  "from_block": "12-29",
-  "to_block": "04-15",
-  "residents": 11
+  "to_block": "12-15",
+  "residents": 21,
+  "distance_m_mean": 13731,
+  "distance_m_max": 13906
  },
  {
   "from_block": "13-00",
-  "to_block": "10-02",
-  "residents": 3
- },
- {
-  "from_block": "13-01",
-  "to_block": "10-02",
-  "residents": 1
+  "to_block": "11-02",
+  "residents": 3,
+  "distance_m_mean": 3027,
+  "distance_m_max": 3130
  },
  {
   "from_block": "13-11",
-  "to_block": "11-10",
-  "residents": 18
+  "to_block": "12-11",
+  "residents": 4,
+  "distance_m_mean": 519,
+  "distance_m_max": 686
+ },
+ {
+  "from_block": "13-11",
+  "to_block": "12-12",
+  "residents": 1,
+  "distance_m_mean": 377,
+  "distance_m_max": 377
+ },
+ {
+  "from_block": "13-11",
+  "to_block": "13-12",
+  "residents": 13,
+  "distance_m_mean": 632,
+  "distance_m_max": 836
  },
  {
   "from_block": "13-12",
   "to_block": "11-10",
-  "residents": 233
+  "residents": 178,
+  "distance_m_mean": 2817,
+  "distance_m_max": 3134
+ },
+ {
+  "from_block": "13-12",
+  "to_block": "11-11",
+  "residents": 2,
+  "distance_m_mean": 1403,
+  "distance_m_max": 1403
+ },
+ {
+  "from_block": "13-12",
+  "to_block": "12-11",
+  "residents": 37,
+  "distance_m_mean": 688,
+  "distance_m_max": 1159
  },
  {
   "from_block": "13-12",
   "to_block": "12-12",
-  "residents": 135
+  "residents": 8,
+  "distance_m_mean": 631,
+  "distance_m_max": 798
  },
  {
   "from_block": "13-12",
   "to_block": "13-12",
-  "residents": 34
+  "residents": 114,
+  "distance_m_mean": 377,
+  "distance_m_max": 551
+ },
+ {
+  "from_block": "13-12",
+  "to_block": "13-13",
+  "residents": 102,
+  "distance_m_mean": 510,
+  "distance_m_max": 733
  },
  {
   "from_block": "13-12",
   "to_block": "14-13",
-  "residents": 766
- },
- {
-  "from_block": "13-13",
-  "to_block": "10-10",
-  "residents": 17
+  "residents": 483,
+  "distance_m_mean": 1080,
+  "distance_m_max": 1671
  },
  {
   "from_block": "13-13",
   "to_block": "11-10",
-  "residents": 266
+  "residents": 182,
+  "distance_m_mean": 3112,
+  "distance_m_max": 3676
  },
  {
   "from_block": "13-13",
   "to_block": "12-14",
-  "residents": 142
- },
- {
-  "from_block": "13-13",
-  "to_block": "13-12",
-  "residents": 169
+  "residents": 12,
+  "distance_m_mean": 648,
+  "distance_m_max": 649
  },
  {
   "from_block": "13-13",
   "to_block": "13-13",
-  "residents": 517
+  "residents": 391,
+  "distance_m_mean": 464,
+  "distance_m_max": 695
  },
  {
   "from_block": "13-13",
   "to_block": "14-13",
-  "residents": 474
+  "residents": 863,
+  "distance_m_mean": 855,
+  "distance_m_max": 1221
  },
  {
   "from_block": "13-14",
-  "to_block": "10-10",
-  "residents": 3
+  "to_block": "12-14",
+  "residents": 1,
+  "distance_m_mean": 890,
+  "distance_m_max": 1007
+ },
+ {
+  "from_block": "13-14",
+  "to_block": "14-14",
+  "residents": 2,
+  "distance_m_mean": 969,
+  "distance_m_max": 976
  },
  {
   "from_block": "13-15",
-  "to_block": "10-10",
-  "residents": 62
+  "to_block": "07-12",
+  "residents": 241,
+  "distance_m_mean": 5320,
+  "distance_m_max": 5605
  },
  {
   "from_block": "13-15",
   "to_block": "11-10",
-  "residents": 54
+  "residents": 61,
+  "distance_m_mean": 5208,
+  "distance_m_max": 5249
  },
  {
   "from_block": "13-15",
   "to_block": "12-14",
-  "residents": 40
- },
- {
-  "from_block": "13-15",
-  "to_block": "13-15",
-  "residents": 551
- },
- {
-  "from_block": "13-15",
-  "to_block": "14-13",
-  "residents": 25
+  "residents": 8,
+  "distance_m_mean": 1131,
+  "distance_m_max": 1131
  },
  {
   "from_block": "13-15",
   "to_block": "14-14",
-  "residents": 183
+  "residents": 411,
+  "distance_m_mean": 1324,
+  "distance_m_max": 1948
  },
  {
   "from_block": "13-16",
   "to_block": "07-12",
-  "residents": 40
+  "residents": 4,
+  "distance_m_mean": 5326,
+  "distance_m_max": 5368
  },
  {
   "from_block": "13-16",
-  "to_block": "10-10",
-  "residents": 5
+  "to_block": "12-14",
+  "residents": 7,
+  "distance_m_mean": 2121,
+  "distance_m_max": 2121
  },
  {
   "from_block": "13-16",
-  "to_block": "11-10",
-  "residents": 11
+  "to_block": "14-14",
+  "residents": 45,
+  "distance_m_mean": 2090,
+  "distance_m_max": 2138
  },
  {
   "from_block": "13-23",
-  "to_block": "04-14",
-  "residents": 49
- },
- {
-  "from_block": "13-23",
-  "to_block": "04-15",
-  "residents": 55
+  "to_block": "14-14",
+  "residents": 104,
+  "distance_m_mean": 9253,
+  "distance_m_max": 9391
  },
  {
   "from_block": "13-25",
-  "to_block": "04-14",
-  "residents": 6
+  "to_block": "14-14",
+  "residents": 4,
+  "distance_m_mean": 11460,
+  "distance_m_max": 11526
  },
  {
   "from_block": "13-26",
-  "to_block": "03-14",
-  "residents": 2
+  "to_block": "11-14",
+  "residents": 18,
+  "distance_m_mean": 12300,
+  "distance_m_max": 12532
  },
  {
   "from_block": "13-26",
-  "to_block": "03-15",
-  "residents": 6
- },
- {
-  "from_block": "13-26",
-  "to_block": "04-14",
-  "residents": 15
+  "to_block": "14-14",
+  "residents": 5,
+  "distance_m_mean": 12270,
+  "distance_m_max": 12440
  },
  {
   "from_block": "13-27",
-  "to_block": "03-14",
-  "residents": 10
- },
- {
-  "from_block": "13-27",
-  "to_block": "03-15",
-  "residents": 10
- },
- {
-  "from_block": "13-27",
-  "to_block": "04-14",
-  "residents": 90
- },
- {
-  "from_block": "13-27",
-  "to_block": "04-15",
-  "residents": 61
- },
- {
-  "from_block": "13-27",
-  "to_block": "14-13",
-  "residents": 12
+  "to_block": "11-14",
+  "residents": 15,
+  "distance_m_mean": 12797,
+  "distance_m_max": 12827
  },
  {
   "from_block": "13-27",
   "to_block": "14-14",
-  "residents": 40
+  "residents": 208,
+  "distance_m_mean": 12859,
+  "distance_m_max": 13447
  },
  {
   "from_block": "13-28",
-  "to_block": "03-14",
-  "residents": 5
- },
- {
-  "from_block": "13-28",
-  "to_block": "03-15",
-  "residents": 12
- },
- {
-  "from_block": "13-28",
-  "to_block": "04-14",
-  "residents": 8
+  "to_block": "14-14",
+  "residents": 25,
+  "distance_m_mean": 13837,
+  "distance_m_max": 14339
  },
  {
   "from_block": "13-29",
-  "to_block": "03-14",
-  "residents": 1
+  "to_block": "13-15",
+  "residents": 1,
+  "distance_m_mean": 13715,
+  "distance_m_max": 13715
  },
  {
   "from_block": "14-00",
-  "to_block": "10-02",
-  "residents": 53
+  "to_block": "11-02",
+  "residents": 53,
+  "distance_m_mean": 3344,
+  "distance_m_max": 3555
  },
  {
   "from_block": "14-01",
-  "to_block": "10-02",
-  "residents": 12
+  "to_block": "11-02",
+  "residents": 12,
+  "distance_m_mean": 2943,
+  "distance_m_max": 3143
  },
  {
   "from_block": "14-11",
-  "to_block": "11-10",
-  "residents": 29
+  "to_block": "13-12",
+  "residents": 28,
+  "distance_m_mean": 934,
+  "distance_m_max": 1152
  },
  {
   "from_block": "14-12",
-  "to_block": "11-10",
-  "residents": 11
+  "to_block": "13-12",
+  "residents": 7,
+  "distance_m_mean": 836,
+  "distance_m_max": 1122
+ },
+ {
+  "from_block": "14-12",
+  "to_block": "14-13",
+  "residents": 3,
+  "distance_m_mean": 1187,
+  "distance_m_max": 1187
  },
  {
   "from_block": "14-13",
   "to_block": "11-10",
-  "residents": 284
+  "residents": 342,
+  "distance_m_mean": 3963,
+  "distance_m_max": 4512
  },
  {
   "from_block": "14-13",
   "to_block": "14-13",
-  "residents": 282
+  "residents": 178,
+  "distance_m_mean": 348,
+  "distance_m_max": 946
+ },
+ {
+  "from_block": "14-14",
+  "to_block": "10-10",
+  "residents": 13,
+  "distance_m_mean": 4807,
+  "distance_m_max": 5014
  },
  {
   "from_block": "14-14",
   "to_block": "11-10",
-  "residents": 52
+  "residents": 39,
+  "distance_m_mean": 4687,
+  "distance_m_max": 5014
+ },
+ {
+  "from_block": "14-14",
+  "to_block": "14-14",
+  "residents": 13,
+  "distance_m_mean": 505,
+  "distance_m_max": 520
  },
  {
   "from_block": "14-25",
-  "to_block": "04-14",
-  "residents": 6
+  "to_block": "14-14",
+  "residents": 6,
+  "distance_m_mean": 11466,
+  "distance_m_max": 11525
  },
  {
   "from_block": "14-27",
-  "to_block": "04-14",
-  "residents": 39
- },
- {
-  "from_block": "14-27",
-  "to_block": "04-15",
-  "residents": 38
+  "to_block": "14-14",
+  "residents": 77,
+  "distance_m_mean": 12956,
+  "distance_m_max": 13410
  },
  {
   "from_block": "14-28",
-  "to_block": "03-14",
-  "residents": 1
- },
- {
-  "from_block": "14-28",
-  "to_block": "03-15",
-  "residents": 6
- },
- {
-  "from_block": "14-28",
-  "to_block": "04-14",
-  "residents": 83
- },
- {
-  "from_block": "14-28",
-  "to_block": "04-15",
-  "residents": 63
+  "to_block": "14-14",
+  "residents": 153,
+  "distance_m_mean": 14090,
+  "distance_m_max": 14309
  },
  {
   "from_block": "14-29",
-  "to_block": "03-14",
-  "residents": 2
+  "to_block": "12-15",
+  "residents": 16,
+  "distance_m_mean": 14139,
+  "distance_m_max": 14395
  },
  {
   "from_block": "14-29",
-  "to_block": "03-15",
-  "residents": 11
- },
- {
-  "from_block": "14-29",
-  "to_block": "04-14",
-  "residents": 16
+  "to_block": "13-15",
+  "residents": 13,
+  "distance_m_mean": 13923,
+  "distance_m_max": 14265
  },
  {
   "from_block": "15-00",
-  "to_block": "10-02",
-  "residents": 7
+  "to_block": "11-02",
+  "residents": 7,
+  "distance_m_mean": 3615,
+  "distance_m_max": 3687
  },
  {
   "from_block": "15-01",
-  "to_block": "10-02",
-  "residents": 2
+  "to_block": "11-02",
+  "residents": 2,
+  "distance_m_mean": 3398,
+  "distance_m_max": 3589
  },
  {
   "from_block": "15-13",
-  "to_block": "11-10",
-  "residents": 3
- },
- {
-  "from_block": "15-28",
-  "to_block": "04-14",
-  "residents": 26
- },
- {
-  "from_block": "15-28",
-  "to_block": "04-15",
-  "residents": 71
- },
- {
-  "from_block": "15-28",
-  "to_block": "13-15",
-  "residents": 172
- },
- {
-  "from_block": "15-28",
-  "to_block": "14-14",
-  "residents": 80
- },
- {
-  "from_block": "15-29",
-  "to_block": "03-15",
-  "residents": 9
- },
- {
-  "from_block": "15-29",
-  "to_block": "04-14",
-  "residents": 152
- },
- {
-  "from_block": "15-29",
-  "to_block": "04-15",
-  "residents": 272
- },
- {
-  "from_block": "15-29",
-  "to_block": "13-15",
-  "residents": 405
- },
- {
-  "from_block": "15-29",
-  "to_block": "14-14",
-  "residents": 434
- },
- {
-  "from_block": "15-30",
-  "to_block": "03-14",
-  "residents": 1
- },
- {
-  "from_block": "15-30",
-  "to_block": "03-15",
-  "residents": 3
- },
- {
-  "from_block": "15-30",
-  "to_block": "04-14",
-  "residents": 100
- },
- {
-  "from_block": "15-30",
-  "to_block": "04-15",
-  "residents": 68
- },
- {
-  "from_block": "15-30",
   "to_block": "14-13",
-  "residents": 25
+  "residents": 3,
+  "distance_m_mean": 1018,
+  "distance_m_max": 1163
+ },
+ {
+  "from_block": "15-28",
+  "to_block": "12-15",
+  "residents": 66,
+  "distance_m_mean": 13755,
+  "distance_m_max": 13767
+ },
+ {
+  "from_block": "15-28",
+  "to_block": "13-15",
+  "residents": 78,
+  "distance_m_mean": 13707,
+  "distance_m_max": 13724
+ },
+ {
+  "from_block": "15-28",
+  "to_block": "14-14",
+  "residents": 205,
+  "distance_m_mean": 14237,
+  "distance_m_max": 14314
+ },
+ {
+  "from_block": "15-29",
+  "to_block": "12-15",
+  "residents": 837,
+  "distance_m_mean": 13987,
+  "distance_m_max": 14588
+ },
+ {
+  "from_block": "15-29",
+  "to_block": "13-15",
+  "residents": 435,
+  "distance_m_mean": 14162,
+  "distance_m_max": 14325
+ },
+ {
+  "from_block": "15-30",
+  "to_block": "12-15",
+  "residents": 8,
+  "distance_m_mean": 14774,
+  "distance_m_max": 14784
+ },
+ {
+  "from_block": "15-30",
+  "to_block": "13-15",
+  "residents": 189,
+  "distance_m_mean": 15021,
+  "distance_m_max": 15340
  },
  {
   "from_block": "15-31",
-  "to_block": "03-14",
-  "residents": 1
- },
- {
-  "from_block": "15-31",
-  "to_block": "03-15",
-  "residents": 6
- },
- {
-  "from_block": "15-31",
-  "to_block": "04-14",
-  "residents": 11
- },
- {
-  "from_block": "15-31",
-  "to_block": "04-15",
-  "residents": 50
+  "to_block": "13-15",
+  "residents": 68,
+  "distance_m_mean": 15811,
+  "distance_m_max": 15911
  },
  {
   "from_block": "16-12",
-  "to_block": "11-10",
-  "residents": 2
- },
- {
-  "from_block": "16-29",
-  "to_block": "04-14",
-  "residents": 2
- },
- {
-  "from_block": "16-29",
-  "to_block": "04-15",
-  "residents": 37
- },
- {
-  "from_block": "16-29",
-  "to_block": "13-15",
-  "residents": 346
- },
- {
-  "from_block": "16-30",
-  "to_block": "04-14",
-  "residents": 99
- },
- {
-  "from_block": "16-30",
-  "to_block": "04-15",
-  "residents": 343
- },
- {
-  "from_block": "16-30",
-  "to_block": "13-15",
-  "residents": 1476
- },
- {
-  "from_block": "16-30",
-  "to_block": "14-14",
-  "residents": 374
- },
- {
-  "from_block": "16-31",
-  "to_block": "03-14",
-  "residents": 3
- },
- {
-  "from_block": "16-31",
-  "to_block": "03-15",
-  "residents": 14
- },
- {
-  "from_block": "16-31",
-  "to_block": "04-14",
-  "residents": 178
- },
- {
-  "from_block": "16-31",
-  "to_block": "04-15",
-  "residents": 314
- },
- {
-  "from_block": "16-31",
-  "to_block": "13-15",
-  "residents": 474
- },
- {
-  "from_block": "16-31",
-  "to_block": "14-14",
-  "residents": 419
- },
- {
-  "from_block": "17-31",
-  "to_block": "03-15",
-  "residents": 3
- },
- {
-  "from_block": "17-31",
-  "to_block": "04-14",
-  "residents": 40
- },
- {
-  "from_block": "17-31",
-  "to_block": "04-15",
-  "residents": 88
- },
- {
-  "from_block": "17-31",
-  "to_block": "13-15",
-  "residents": 289
- },
- {
-  "from_block": "17-31",
   "to_block": "14-13",
-  "residents": 25
+  "residents": 2,
+  "distance_m_mean": 1719,
+  "distance_m_max": 1719
+ },
+ {
+  "from_block": "16-29",
+  "to_block": "12-15",
+  "residents": 258,
+  "distance_m_mean": 14539,
+  "distance_m_max": 14601
+ },
+ {
+  "from_block": "16-29",
+  "to_block": "13-15",
+  "residents": 127,
+  "distance_m_mean": 14601,
+  "distance_m_max": 14613
+ },
+ {
+  "from_block": "16-30",
+  "to_block": "12-15",
+  "residents": 223,
+  "distance_m_mean": 14750,
+  "distance_m_max": 14822
+ },
+ {
+  "from_block": "16-30",
+  "to_block": "13-15",
+  "residents": 2068,
+  "distance_m_mean": 15061,
+  "distance_m_max": 15436
+ },
+ {
+  "from_block": "16-31",
+  "to_block": "13-15",
+  "residents": 1402,
+  "distance_m_mean": 15737,
+  "distance_m_max": 16232
  },
  {
   "from_block": "17-31",
-  "to_block": "14-14",
-  "residents": 286
+  "to_block": "13-15",
+  "residents": 732,
+  "distance_m_mean": 16031,
+  "distance_m_max": 16246
  },
  {
   "from_block": "17-32",
-  "to_block": "04-14",
-  "residents": 10
- },
- {
-  "from_block": "17-32",
-  "to_block": "04-15",
-  "residents": 47
+  "to_block": "13-15",
+  "residents": 57,
+  "distance_m_mean": 16304,
+  "distance_m_max": 16479
  }
 ]

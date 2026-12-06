@@ -1,29 +1,201 @@
 {
- "plan": "valencia_housing_v0",
+ "plan": "valencia_housing_v1",
  "sources": {
   "grid_people_hazards": "6b9539797ece4388",
   "grid_land_cover": "28b471bd4bc88dc6",
+  "grid_flood_50m": "b208de52e1b9ee72",
+  "grid_wildfire_20m_north": "f918acca8b8e9845",
+  "grid_wildfire_20m_south": "3196f065595ece15",
+  "buildings": "1c93ea29099c3ea4",
   "check_city": "9924905561477caa",
   "boundary_find_place": "6d3ee25abd3381f0",
   "boundary_ref": "e39384d8b7900f24"
  },
- "geometry": "MultiPolygon of 100 m grid cells, inset 0.1 m",
+ "geometry": "MultiPolygon of sub-cell rectangles (1/10 of a 100 m cell), inset 0.1 m",
  "density_cap_per_ha": 313.9,
  "density_cap_rule": "P90 of residents per ha over 10139 populated interior cells",
  "population_declared": 860025,
  "population_grid": 860025.26,
- "residents_moved": 170323,
- "residents_moved_from_zone_cells": 163279,
- "residents_moved_from_safe_edge_cells": 7044,
- "move_distance_mean_m": 1768,
- "move_distance_max_m": 20271,
- "receiving_cells_used": 1825,
- "receiving_cells_eligible": 3958,
- "districts": 128,
- "district_vertices_total": 3075,
- "freed_features": 322,
- "freed_cells": 5258,
- "freed_area_m2": 40345328,
- "freed_built_m2_before": 6428291,
- "max_district_density_per_ha": 510.8
+ "residents_in_zone_today_lower": 110419,
+ "residents_in_zone_today_upper": 111526,
+ "residents_moved": 151257,
+ "move_distance_mean_m": 1808,
+ "move_distance_median_m": 850,
+ "move_distance_p95_m": 12914,
+ "move_distance_max_m": 16479,
+ "residents_moved_over_5km": 10484,
+ "residents_moved_from_zone_cells_100m": 142263,
+ "residents_moved_from_safe_cells_100m": 8994,
+ "allocation_order": "hardest_first",
+ "allocation_orders_compared": {
+  "largest_first": {
+   "residents_moved": 151257,
+   "move_distance_mean_m": 1792,
+   "move_distance_median_m": 761,
+   "move_distance_p95_m": 13310,
+   "move_distance_max_m": 20061,
+   "residents_moved_over_5km": 11133
+  },
+  "hardest_first": {
+   "residents_moved": 151257,
+   "move_distance_mean_m": 1808,
+   "move_distance_median_m": 850,
+   "move_distance_p95_m": 12914,
+   "move_distance_max_m": 16479,
+   "residents_moved_over_5km": 10484
+  }
+ },
+ "v0_baseline": {
+  "residents_moved": 170323,
+  "move_distance_mean_m": 1768,
+  "move_distance_median_m": 810,
+  "move_distance_p95_m": 10444,
+  "move_distance_max_m": 20271,
+  "residents_moved_over_5km": 11461,
+  "residents_moved_from_zone_cells": 163279,
+  "residents_moved_from_safe_edge_cells": 7044
+ },
+ "cells_cut": 1362,
+ "residents_staying_in_cut_cells": 53891,
+ "cut_cells_capped_at_today_density_or_cap": 110,
+ "receiving_cells_eligible_block_rows_16_plus": 0,
+ "residents_moved_from_block_rows_16_plus": 15041,
+ "zone_mask": {
+  "flood_river:in_zone": {
+   "native_pixel_subcells": 3,
+   "possible_zone_pixels": 65483,
+   "grid_cells_with_share_50m": 24494,
+   "cells_count_exact": 25403,
+   "cells_count_above": 5884,
+   "cells_count_short_blocked_whole": 347,
+   "zone_subcells": 601462,
+   "margin_subcells": 2
+  },
+  "flood_coast": {
+   "native_pixel_subcells": 3,
+   "possible_zone_pixels": 87030,
+   "grid_cells_with_share_50m": 31252,
+   "cells_count_exact": 33745,
+   "cells_count_above": 5359,
+   "cells_count_short_blocked_whole": 672,
+   "zone_subcells": 808482,
+   "margin_subcells": 2
+  },
+  "wildfire:in_zone": {
+   "grid_cells_with_share_20m": 346982,
+   "cells_count_exact": 342221,
+   "cells_count_above": 8804,
+   "cells_count_short_blocked_whole": 134,
+   "zone_subcells": 1395124,
+   "margin_subcells": 2
+  },
+  "liquefaction:in_zone": {
+   "grid_cells_with_share_100m": 0,
+   "zone_subcells": 0,
+   "margin_subcells": 10
+  },
+  "landslide:in_zone": {
+   "grid_cells_with_share_100m": 0,
+   "zone_subcells": 0,
+   "margin_subcells": 10
+  }
+ },
+ "receiving_cells_used": 1747,
+ "receiving_cells_eligible": 4113,
+ "receiving_cells_eligible_cut": 420,
+ "districts": 146,
+ "district_rectangles_total": 1189,
+ "district_vertices_total": 5945,
+ "district_vertices_max": 140,
+ "freed_features": 299,
+ "freed_cells": 5630,
+ "freed_area_m2": 37394313,
+ "freed_built_m2_before": 5989024,
+ "max_district_density_per_ha": 469.2,
+ "cells_above_cap_today": 1014,
+ "residents_in_cells_above_cap_today": 300637,
+ "max_cell_density_today_per_ha": 960.1,
+ "max_staying_cell_density_per_ha": 960.1,
+ "self_check": {
+  "zone_check_passed": true,
+  "zone_check_rule": "(1) every district rectangle, read back by its lon/lat bounds, overlaps no cell with a zone share above 0 on the finest grid of each hazard (decisive: 50 m river and coast, 20 m wildfire, 100 m liquefaction and landslide); the 100 m river, coast and wildfire bands are listed for information only: a cut cell overlaps a 100 m cell whose zone share is above 0 while its own sub-cells lie outside the zone. (2) no rectangle comes closer than the margin to the 10 m zone mask",
+  "per_band": {
+   "flood_river:in_zone@100m": {
+    "rectangles_on_cells_with_zone_share": 386,
+    "decisive": false
+   },
+   "flood_coast@100m": {
+    "rectangles_on_cells_with_zone_share": 140,
+    "decisive": false
+   },
+   "liquefaction:in_zone@100m": {
+    "rectangles_on_cells_with_zone_share": 0,
+    "decisive": true
+   },
+   "landslide:in_zone@100m": {
+    "rectangles_on_cells_with_zone_share": 0,
+    "decisive": true
+   },
+   "wildfire:in_zone@100m": {
+    "rectangles_on_cells_with_zone_share": 75,
+    "decisive": false
+   },
+   "flood_river:in_zone@50m": {
+    "rectangles_on_cells_with_zone_share": 0,
+    "decisive": false
+   },
+   "flood_coast@50m": {
+    "rectangles_on_cells_with_zone_share": 0,
+    "decisive": false
+   },
+   "wildfire:in_zone@20m_north": {
+    "rectangles_on_cells_with_zone_share": 0,
+    "decisive": true
+   },
+   "wildfire:in_zone@20m_south": {
+    "rectangles_on_cells_with_zone_share": 0,
+    "decisive": true
+   }
+  },
+  "margin": {
+   "flood_river:in_zone": {
+    "margin_subcells": 2,
+    "rectangles_closer_than_margin": 0
+   },
+   "flood_coast": {
+    "margin_subcells": 2,
+    "rectangles_closer_than_margin": 0
+   },
+   "liquefaction:in_zone": {
+    "margin_subcells": 10,
+    "rectangles_closer_than_margin": 0
+   },
+   "landslide:in_zone": {
+    "margin_subcells": 10,
+    "rectangles_closer_than_margin": 0
+   },
+   "wildfire:in_zone": {
+    "margin_subcells": 2,
+    "rectangles_closer_than_margin": 0
+   }
+  },
+  "read_sites_calibration": {
+   "available": true,
+   "save_shapes": "cbfeb3748c7412d0",
+   "read_sites": "80c57338d4b30dcc",
+   "site": "test_mixed_5000",
+   "subcells_in_polygon": 3250,
+   "read_sites_zone_share": 0.5941538461538461,
+   "read_sites_zone_subcells": 1931.0,
+   "zone_subcells_allowed_by_50m_counts": [
+    1928,
+    1938
+   ],
+   "zone_subcells_in_superset_mask": 2129,
+   "match": true
+  },
+  "population_ok": true,
+  "max_receiving_cell_density_per_ha": 313.9,
+  "receiving_cells_within_cap": true
+ }
 }
