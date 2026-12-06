@@ -3,9 +3,8 @@
 // branch design-world): pastel ground, cream walls, terracotta roofs on low buildings, light streets,
 // a strong sky light and no film tone curve. ?look=model selects it; without it nothing changes.
 //
-// The time of day stays a setting of its own. For golden hour and night the model look keeps the sun
-// position and sun colour of PRESETS in scene/Atmosphere.tsx and only raises the sky light, so that a
-// building in the shade stays readable.
+// The time of day stays a setting of its own. MODEL_ATMOSPHERE holds the light of the model look for
+// day, golden hour and night; what it does not set comes from PRESETS in scene/Atmosphere.tsx.
 
 export type LookId = "photoreal" | "model";
 export type Time = "day" | "golden" | "night";
@@ -49,6 +48,25 @@ export const MODEL_HAZARD = {
   liquefaction: "#7a6bb3",
 };
 
+/**
+ * Post-processing of the model look (scene/ModelEffects.tsx), from the design study.
+ * ao: contact shade with a radius in screen pixels; `near` applies up to its camera distance in
+ * metres, `far` from its distance on, blended between. tilt: blur of the frame edges at the first
+ * pitch and from the second pitch on (degrees, 0 looks straight down).
+ */
+export const MODEL_POST = {
+  ao: { near: { distance: 1800, intensity: 3, radiusPx: 22 }, far: { distance: 6500, intensity: 1.5, radiusPx: 14 }, falloff: 0.6, color: "#566283" },
+  tilt: { blur: [0.025, 0.11], pitch: [45, 72], taper: 0.5, samples: 12 },
+  saturation: 0.14,
+};
+
+/**
+ * Shadows of the model look. `reach` is how far the shadow box may reach from the point the camera
+ * looks at, in metres, per shadow quality: farther than in the other look, so that a view of a whole
+ * district has shadows as well. `radius` softens the edge.
+ */
+export const MODEL_SHADOW = { reach: { medium: 1800, high: 3500, ultra: 7000 }, radius: 2.5 };
+
 export interface ModelAtmosphere {
   sun: string;
   sunIntensity: number;
@@ -59,18 +77,25 @@ export interface ModelAtmosphere {
   hemi: number;
   env: number;
   fog: string;
+  fogDensity?: number; // overrides the preset when set
   zenith: string;
   horizon: string;
 }
 
 export const MODEL_ATMOSPHERE: Record<Time, ModelAtmosphere> = {
   // Day: sun position, sun colour and sky light colours of the model look (looks.js, light). The
-  // intensities are lower than in the study, because this scene converts colours to linear light and
-  // adds image light from the sky; with the study's values a roof in the sun would clip to white.
-  day: { sun: "#ffe4bd", sunIntensity: 1.9, elevation: 35, azimuth: 225, hemiSky: "#cfe2ff", hemiGround: "#f0e6d2", hemi: 1.45, env: 0.06, fog: "#f3ede2", zenith: "#a9cdf0", horizon: "#f3ede2" },
-  // Golden hour and night: sun position and sun colour of PRESETS, sky light raised for the model look.
-  // The sun colour of the preset (#ffad5c) is mixed half toward white: with the full orange the model city
-  // turned one orange tone and the hazard colours for heat and wildfire were hard to tell from it.
-  golden: { sun: "#ffd0a0", sunIntensity: 2.1, hemiSky: "#f2e8e0", hemiGround: "#e9dccb", hemi: 1.3, env: 0.08, fog: "#efdfcd", zenith: "#9db8d8", horizon: "#f2dfc8" },
+  // intensities are lower than in the study (2.9 and 2.4), because this scene adds image light from the
+  // sky; with the study's values a roof in the sun clipped to white. With 1.9 and 1.45 a sunlit cream
+  // wall reached about eight tenths of its colour and the city read grey next to the study; 2.5 and
+  // 2.0 bring a sunlit wall to its full colour.
+  day: { sun: "#ffe4bd", sunIntensity: 2.5, elevation: 35, azimuth: 225, hemiSky: "#cfe2ff", hemiGround: "#f0e6d2", hemi: 2.0, env: 0.06, fog: "#f3ede2", zenith: "#a9cdf0", horizon: "#f3ede2" },
+  // Golden hour: a low sun. The sun colour of the preset (#ffad5c) is mixed toward white: with the full
+  // orange the model city turned one orange tone and the hazard colours for heat and wildfire were hard to
+  // tell from it. The sky light is strong and slightly blue, so ground and shade keep their own colours
+  // and only the faces toward the sun turn warm; with a weak, warm sky light (1.3) the whole city read
+  // khaki. The sun stands at 14 degrees instead of the preset's 11, which shortens the shadows from five
+  // to four building heights.
+  golden: { sun: "#ffc890", sunIntensity: 3.0, elevation: 14, azimuth: 250, hemiSky: "#dfe6f6", hemiGround: "#eadfd6", hemi: 2.0, env: 0.08, fog: "#f6e6d2", fogDensity: 0.00005, zenith: "#a8c0e0", horizon: "#fbe3c4" },
+  // Night: sun position and sun colour of PRESETS, sky light raised so that a building in the shade stays readable.
   night: { sun: "#8fa6ff", sunIntensity: 0.5, hemiSky: "#5068a8", hemiGround: "#1a2238", hemi: 0.75, env: 0.03, fog: "#0c1322", zenith: "#060a14", horizon: "#16203a" },
 };
