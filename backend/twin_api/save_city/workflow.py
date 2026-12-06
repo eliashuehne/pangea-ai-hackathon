@@ -10,6 +10,9 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, ValidationError
 from sqlalchemy.engine import Engine
 
+from .compare import (
+    BASE_VARIANT, COMPARISON_VERSION, VARIANTS, compare_drafts, has_alternative, index_steps,
+)
 from .evaluate import evaluate_step
 from .models import Scene, SceneFeatures
 from .nim import NIMUnavailable, choose_step
@@ -113,15 +116,54 @@ def make_graph(source: RevisionSource, project_id: str, revision: int,
         save(checkpoint)
         return {"checkpoint": checkpoint}
 
+    def compare(state: State) -> dict:
+        checkpoint = state["checkpoint"]
+        if checkpoint.get("comparison_version") == COMPARISON_VERSION:
+            return {"checkpoint": checkpoint}
+        results = checkpoint["results"]
+        if not has_alternative(results):
+            checkpoint["comparison_version"] = COMPARISON_VERSION
+            save(checkpoint)
+            return {"checkpoint": checkpoint}
+        baseline = index_steps(results)
+        alternatives = checkpoint.setdefault("alternative_results", {})
+        steps = index_steps(checkpoint["readiness"]["steps"])
+        tested = {BASE_VARIANT: results}
+        for variant, recompute in VARIANTS.items():
+            if variant == "short_crossing" and not baseline.get("roads", {}).get("changes"):
+                continue
+            draft = alternatives.setdefault(variant, {})
+            independent = {key: result for key, result in baseline.items() if key not in recompute}
+            for key in recompute:
+                if key in draft or key not in baseline or steps[key]["status"] not in {"ready", "limited"}:
+                    continue
+                checkpoint["active"] = "compare-drafts"
+                save(checkpoint)
+                raw = evaluate_step(source, project_id, revision, key, prior={**independent, **draft}, variant=variant)
+                draft[key] = _step_result(source.engine, steps[key], raw)
+                save(checkpoint)
+            tested[variant] = [draft.get(result["key"], result) for result in results]
+        comparison = compare_drafts(list(tested.items()))
+        checkpoint["comparison"] = comparison
+        checkpoint["comparison_version"] = COMPARISON_VERSION
+        if comparison["selected"]:
+            checkpoint["results"] = tested[comparison["selected"]]
+        checkpoint.pop("alternative_results", None)
+        checkpoint.pop("active", None)
+        save(checkpoint)
+        return {"checkpoint": checkpoint}
+
     graph = StateGraph(State)
     graph.add_node("inspect", inspect)
     graph.add_node("select", select_step)
     graph.add_node("evaluate", evaluate)
+    graph.add_node("compare", compare)
     graph.add_edge(START, "inspect")
     graph.add_edge("inspect", "select")
-    graph.add_conditional_edges("select", lambda state: "evaluate" if state["next_step"] else END,
-                                {"evaluate": "evaluate", END: END})
+    graph.add_conditional_edges("select", lambda state: "evaluate" if state["next_step"] else "compare",
+                                {"evaluate": "evaluate", "compare": "compare"})
     graph.add_edge("evaluate", "select")
+    graph.add_edge("compare", END)
     return graph.compile()
 
 
@@ -135,8 +177,9 @@ def run(engine: Engine, project_id: str, job_id: str, queue_id: int) -> None:
                            lambda checkpoint: save_checkpoint(engine, job_id, queue_id, checkpoint))
         state = graph.invoke({"checkpoint": attempt.checkpoint, "next_step": None},
                              config={"recursion_limit": 60})
+        checkpoint = state["checkpoint"]
         publish(engine, project_id, job_id, queue_id, bytes(attempt.baseline_commit),
-                state["checkpoint"]["results"])
+                checkpoint["results"], comparison=checkpoint.get("comparison"))
     except SupersededAttempt:
         log.info("Ignoring superseded Save the city attempt %s", queue_id)
     except NIMUnavailable as exc:

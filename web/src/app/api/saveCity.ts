@@ -57,6 +57,21 @@ export interface SaveCityManifest {
   scenes: SaveCityScene[];
 }
 
+export interface DraftComparison {
+  selected: string | null;
+  decision: string;
+  priorities: string[];
+  candidates: Array<{
+    id: string;
+    label: string;
+    status: "modeled" | "partial" | "rejected";
+    reason: string | null;
+    metrics: Record<string, number | null>;
+    exposure_regressions: string[];
+    receipt_ids: string[];
+  }>;
+}
+
 export interface SaveCityRun {
   id: string;
   project_id: string;
@@ -65,6 +80,8 @@ export interface SaveCityRun {
   steps: SaveCityStep[];
   manifest: SaveCityManifest | null;
   error: string | null;
+  comparison?: DraftComparison | null;
+  can_recompare?: boolean;
 }
 
 export const activeRun = (run: SaveCityRun | null | undefined) => run?.status === "queued" || run?.status === "running";

@@ -307,6 +307,49 @@ export function ProjectDataRoute() {
                 </CardHeader>
                 <CardContent className="grid gap-4">
                   {manifest?.warnings?.map((warning) => <p key={warning} className="text-muted-foreground text-sm">{warning}</p>)}
+                  {run.data.comparison ? (
+                    <section className="grid gap-3 text-sm" aria-label="Draft comparison">
+                      <div>
+                        <h2 className="font-medium">Draft comparison</h2>
+                        <p className="text-muted-foreground">{run.data.comparison.decision}</p>
+                      </div>
+                      <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
+                        {run.data.comparison.priorities.map((priority) => <li key={priority}>{priority}</li>)}
+                      </ol>
+                      <ul className="divide-y">
+                        {run.data.comparison.candidates.map((candidate) => (
+                          <li key={candidate.id} className="grid gap-1 py-3">
+                            <p className="font-medium">
+                              {candidate.label}
+                              {candidate.id === run.data?.comparison?.selected ? " · Selected" : ""}
+                              {candidate.status === "partial" ? " · Partial" : candidate.status === "rejected" ? " · Rejected" : ""}
+                            </p>
+                            {candidate.reason ? <p className="text-muted-foreground">{candidate.reason}</p> : null}
+                            <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
+                              {Object.entries({
+                                unplaced_residents: "Residents left unplaced",
+                                unknown_residents: "Residents with unknown hazard coverage",
+                                residents_connected: "Residents connected in modeled flood",
+                                residents_with_flood_park_access: "Residents with park access in modeled flood",
+                                residents_with_park_access: "Residents with modeled park access",
+                                mean_move_m: "Mean move distance",
+                                crossing_exposed_m: "Crossing length exposed to modeled flood",
+                              }).map(([key, label]) => (
+                                <div key={key} className="contents">
+                                  <dt className="text-muted-foreground">{label}</dt>
+                                  <dd className="text-right font-mono">
+                                    {candidate.metrics[key] == null ? "Unavailable" :
+                                      `${Math.round(candidate.metrics[key]).toLocaleString()}${key.endsWith("_m") ? " m" : ""}`}
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                            {candidate.receipt_ids.length ? <ReceiptLinks ids={candidate.receipt_ids} /> : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ) : null}
                   {manifest?.scenes.map((scene) => (
                     <section key={scene.id} className="grid gap-1 text-sm">
                       <p className="font-medium">{scene.title}</p>
