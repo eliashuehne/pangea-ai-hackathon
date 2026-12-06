@@ -86,11 +86,11 @@ For a dissolve `Tour.tsx` copies the canvas after the frame is drawn into a seco
 
 | Seconds | Light | What shows |
 |---|---|---|
-| 0 to 7 | night | The whole city, kept to the left of the frame. The grown network glows and grows: the front spreads over three seconds from a slow start, the tubes thin out until six seconds, then the network stands. The camera stands from 6 to 7.6 seconds. |
+| 0 to 7 | night | The whole city as wide as the data area allows. The grown network glows and grows: the front spreads over three seconds from a slow start, the tubes thin out until six seconds, then the network stands. The camera stands from 6 to 7.6 seconds. The network shows only here. |
 | 7 to 12 | golden hour | Down to the Ciutat de les Arts i les Ciències and along the Turia garden, no layer |
 | 12 to 16 | day | The camera turns west over the southern districts |
 | 16 to 23 | day | Down to the old riverbed (the view of the earlier flood clip); the river flood rises over two seconds and stands, the buildings it reaches turn blue |
-| 23 to 31 | day | The same place, a little wider: the residents of two blocks in the flood move out (circles and dots), the roofs where they arrive turn green, the plan: buildings on freed land sink, the flood recedes, the freed land shows |
+| 23 to 31 | day | The same place: the residents of two blocks in the flood move out (circles and dots), the roofs where they arrive turn green; after the moves the plan: buildings on freed land sink, the flood recedes, the freed land shows and stands |
 | 31 to 36 | day | The same flood rises again over the planned city; no building turns blue |
 | 36 to 41 | night | The same camera drifting on, the replacement substations |
 | 41 to 45 | golden hour | The camera rises over the city; river flood, wildfire zone and heat on the plan |
