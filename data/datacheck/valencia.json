@@ -1,0 +1,126 @@
+{
+ "about": "Our check of the toolkit data for Valencia; see backend/twin_api/datacheck/findings.py.",
+ "inputs": {
+  "call_ids": [
+   "6b9539797ece4388",
+   "9c59901d217b616d",
+   "9800863458d2fb85"
+  ],
+  "files": [
+   "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+   "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+   "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+   "plan/cells.csv"
+  ]
+ },
+ "river_zone": {
+  "old_bed": {
+   "residents_in_zone": 56149,
+   "residents_in_zone_on_rp10_wet_cells": 36910,
+   "share_pct": 67.5
+  },
+  "port": {
+   "residents_in_zone": 5554,
+   "residents_in_zone_on_rp10_wet_cells": 4424,
+   "share_pct": 6.7
+  },
+  "beach": {
+   "residents_in_zone": 5115,
+   "residents_in_zone_on_rp10_wet_cells": 3850,
+   "share_pct": 6.1
+  },
+  "channel": {
+   "residents_in_zone": 6080,
+   "residents_in_zone_on_rp10_wet_cells": 4139,
+   "share_pct": 7.3
+  },
+  "south": {
+   "residents_in_zone": 7331,
+   "residents_in_zone_on_rp10_wet_cells": 5820,
+   "share_pct": 8.8
+  },
+  "north": {
+   "residents_in_zone": 3001,
+   "residents_in_zone_on_rp10_wet_cells": 0,
+   "share_pct": 3.6
+  },
+  "total": {
+   "residents_in_zone": 83230
+  }
+ },
+ "moves": {
+  "residents_moving": 169936,
+  "residents_leaving_old_bed_cells_with_river_zone_only": 91266,
+  "note": "Source cells are the same in plan v0e and v0f."
+ },
+ "move_ins_v0e": {
+  "port": {
+   "cells": 128,
+   "moved_in": 26185,
+   "residents_today": 4602,
+   "residents_after": 30787
+  },
+  "south_faitanar": {
+   "cells": 8,
+   "moved_in": 546,
+   "residents_today": 116,
+   "residents_after": 662
+  },
+  "south_la_torre_sociopolis": {
+   "cells": 47,
+   "moved_in": 6964,
+   "residents_today": 1781,
+   "residents_after": 8745
+  },
+  "south_pinedo": {
+   "cells": 4,
+   "moved_in": 962,
+   "residents_today": 0,
+   "residents_after": 962
+  },
+  "south_of_channel": {
+   "cells": 59,
+   "moved_in": 8472,
+   "residents_today": 1897,
+   "residents_after": 10369
+  },
+  "south_and_port": {
+   "moved_in": 34657
+  }
+ },
+ "move_ins_v0f": {
+  "south_of_channel": {
+   "cells": 0,
+   "moved_in": 0,
+   "residents_today": 0,
+   "residents_after": 0
+  },
+  "port": {
+   "cells": 0,
+   "moved_in": 0,
+   "residents_today": 0,
+   "residents_after": 0
+  },
+  "south_la_torre_sociopolis": {
+   "cells": 0,
+   "moved_in": 0,
+   "residents_today": 0,
+   "residents_after": 0
+  },
+  "south_faitanar": {
+   "cells": 0,
+   "moved_in": 0,
+   "residents_today": 0,
+   "residents_after": 0
+  },
+  "south_pinedo": {
+   "cells": 0,
+   "moved_in": 0,
+   "residents_today": 0,
+   "residents_after": 0
+  },
+  "south_and_port": {
+   "moved_in": 0
+  }
+ }
+}

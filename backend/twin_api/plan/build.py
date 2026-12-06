@@ -78,6 +78,9 @@ SOURCES = {
     "waterways_turia_channel": WATERWAYS_CALL,
 }
 VERSION = "v0f"
+# v0f rules on receiving cells; twin_api.datacheck.findings switches them off to
+# rebuild v0e in a temporary folder for the before-and-after counts.
+EXCLUDE_V0F = True
 POPULATION_2025 = 860025  # check_city 9924905561477caa reports 860,025.26
 CAP_PERCENTILE = 90
 BLOCK = 10
@@ -216,7 +219,7 @@ def main(argv) -> int:
                     if inside[i] and not edge[i] and zone[i] == 0 and num(built[i]) > 0
                     and num(builtup[i]) >= 0.5 and green[i] < 0.5]
     excluded = {}
-    for i in eligible_v0e:
+    for i in (eligible_v0e if EXCLUDE_V0F else []):
         lon, lat = centre(i)
         if south_of_channel(lon, lat, turia):
             excluded[i] = "south_of_turia_channel"
