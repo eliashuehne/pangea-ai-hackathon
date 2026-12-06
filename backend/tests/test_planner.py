@@ -128,10 +128,17 @@ def test_city_chat_langgraph_and_deterministic_fallback(monkeypatch):
                     "id": "call_1",
                     "type": "function",
                     "function": {"name": "city_overview", "arguments": "{}"},
+                }, {
+                    "id": "show_areas",
+                    "type": "function",
+                    "function": {
+                        "name": "offer_hazard_overlays",
+                        "arguments": '{"layers": ["river", "coast", "river"]}',
+                    },
                 }],
             }}]})
         return httpx.Response(200, json={"choices": [{"message": {
-            "content": "Valencia faces flood and liquefaction risks based on city_overview.",
+            "content": "The river and coastal flood zones are mapped.",
         }}]})
 
     with httpx.Client(transport=httpx.MockTransport(respond_chat)) as client:
@@ -142,7 +149,11 @@ def test_city_chat_langgraph_and_deterministic_fallback(monkeypatch):
         )
         assert llm_res.mode == "llm"
         assert "city_overview" in llm_res.tools_used
-        assert "Valencia" in llm_res.reply
+        assert llm_res.reply == "The river and coastal flood zones are mapped."
+        assert llm_res.model_dump()["map_actions"] == [
+            {"type": "show_hazard", "layer": "river"},
+            {"type": "show_hazard", "layer": "coast"},
+        ]
         system_context = next(
             message["content"] for message in llm_turns[0]["messages"] if message["role"] == "system"
         )

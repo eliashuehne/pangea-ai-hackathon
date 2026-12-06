@@ -261,7 +261,7 @@ a.o2-menu-row { text-decoration: none; }
 .o2-share i { display: block; height: 100%; border-radius: 3px; background: var(--o2-ink-2); }
 
 /* numbers, flags, receipts */
-.o2-num { font-variant-numeric: tabular-nums; font-weight: inherit; border-radius: 6px; padding: 0 3px; margin: 0 -3px; transition: background 0.15s; }
+.o2-num { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: inherit; border-radius: 6px; padding: 0 3px; margin: 0 -3px; transition: background 0.15s; }
 .o2-lead .o2-num, .o2-line .o2-num { text-decoration: underline dotted 1.5px; text-decoration-color: var(--o2-ink-3); text-underline-offset: 4px; }
 .o2 button.o2-num:hover, .o2-num.open { background: color-mix(in srgb, var(--o2-accent) 13%, transparent); text-decoration-color: transparent; }
 .o2-lead .o2-num.norec, .o2-line .o2-num.norec { text-decoration-color: color-mix(in srgb, var(--o2-warn) 70%, transparent); }
