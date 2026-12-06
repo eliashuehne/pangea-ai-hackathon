@@ -39,6 +39,7 @@ const RAIL_ALPHA = 210; // opacity 0..255 of rail above ground
 const RAIL_TUNNEL_ALPHA = 90; // tunnels and subway
 const OUTSIDE_DIM = 0.3; // streets, rail and waterways outside the city grid are drawn this much fainter
 
+const CELLS_PATH = 'plan/cells.csv'; // one row per 100 m cell with its role in the plan (written by the data session)
 const UNIT_TEXT = { m2: 'm²', km2: 'km²' }; // how registry units are written on screen
 
 // ---- zones, same rule as scripts/build_plan.py -------------------------------
@@ -181,9 +182,10 @@ export default {
 
   async load(ctx) {
     const t0 = performance.now();
-    const [boundaryFile, districts, zones, heights, land, buildings, roads, waterways, railways] = await Promise.all([
+    const [boundaryFile, districts, cellsCsv, zones, heights, land, buildings, roads, waterways, railways] = await Promise.all([
       SOURCES.boundary ? ctx.optionalJson(SOURCES.boundary.path, null) : null,
       SOURCES.districts ? ctx.optionalJson(SOURCES.districts.path, null) : null,
+      ctx.text(SOURCES.cells ? SOURCES.cells.path : CELLS_PATH).catch(() => null), // optional: arrives with main
       ctx.grid(SOURCES.grid100.path),
       ctx.grid(SOURCES.gridHeight.path).catch(() => null),
       ctx.grid(SOURCES.gridLand.path).catch(() => null),
@@ -215,10 +217,30 @@ export default {
     const edgeLow = rgb(PALETTE.roadMajor);
     const edgeLit = rgb(PALETTE.muted);
 
-    // Cells of plan districts that take in residents (residents_moved_in above 0). A district is a
-    // MultiPolygon of rectangles on the 100 m grid, so each rectangle maps to a block of cells.
+    // Cells that take in residents in the plan. First choice: plan/cells.csv, one row per 100 m cell
+    // with the columns x, y and moved_in. Fallback while that file is missing: the plan districts with
+    // residents_moved_in above 0. A district is a MultiPolygon of rectangles on the 100 m grid, so each
+    // rectangle maps to a block of cells.
     const receivingCells = new Set();
-    for (const f of (districts && districts.features) || []) {
+    const cellsPath = SOURCES.cells ? SOURCES.cells.path : CELLS_PATH;
+    let receivingSource = null;
+    if (cellsCsv) {
+      const rows = cellsCsv.split('\n');
+      const head = rows[0].trim().split(',');
+      const ix = head.indexOf('x');
+      const iy = head.indexOf('y');
+      const im = head.indexOf('moved_in');
+      if (ix >= 0 && iy >= 0 && im >= 0) {
+        for (let r = 1; r < rows.length; r++) {
+          const c = rows[r].split(',');
+          if (Number(c[im]) > 0) receivingCells.add(Number(c[iy]) * zones.width + Number(c[ix]));
+        }
+        receivingSource = cellsPath;
+      }
+    }
+    const districtFeatures = receivingSource ? [] : (districts && districts.features) || [];
+    if (!receivingSource && districts) receivingSource = SOURCES.districts.path;
+    for (const f of districtFeatures) {
       if (!f.geometry || !(Number(f.properties && f.properties.residents_moved_in) > 0)) continue;
       const polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : [];
       for (const poly of polys) {
@@ -346,6 +368,7 @@ export default {
       buildings: n,
       safe: safe.length + receiving.length,
       receiving: receiving.length,
+      receivingSource,
       zoned: zoned.length,
       inHazard: Object.fromEntries(HAZARDS.map((h, i) => [h.id, byHazard[i].length])),
       heightSources
@@ -665,8 +688,8 @@ export default {
       );
       if (this.receiving && this.receiving.length) {
         out.push(
-          `${sw(PALETTE.buildingLit)}Buildings in districts that take in residents are drawn lighter. ` +
-            `The districts and their intake come from ${SOURCES.districts.path} (residents_moved_in).`
+          `${sw(PALETTE.buildingLit)}Buildings in 100 m cells that take in residents are drawn lighter. ` +
+            `The intake per cell comes from ${this.counts.receivingSource}.`
         );
       }
     }
