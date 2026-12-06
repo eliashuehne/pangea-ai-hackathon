@@ -61,7 +61,7 @@
    },
    "properties": {
     "id": "RS-00-00",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 27,
     "cells": 6,
     "footprint_m2": 5931,
@@ -80,6 +80,12 @@
      ]
     },
     "text": "Rooftop solar on 27 buildings (1,744 m2 of usable roof), 0.3 MWp, 0.6 GWh a year at 4.51 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -200,7 +206,7 @@
    },
    "properties": {
     "id": "RS-00-05",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 4,
     "cells": 4,
     "footprint_m2": 465,
@@ -219,6 +225,12 @@
      ]
     },
     "text": "Rooftop solar on 4 buildings (137 m2 of usable roof), 0.0 MWp, 0.0 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -315,7 +327,7 @@
    },
    "properties": {
     "id": "RS-00-06",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 4,
     "cells": 3,
     "footprint_m2": 742,
@@ -334,6 +346,12 @@
      ]
     },
     "text": "Rooftop solar on 4 buildings (218 m2 of usable roof), 0.0 MWp, 0.1 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -910,7 +928,7 @@
    },
    "properties": {
     "id": "RS-01-01",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 528,
     "cells": 53,
     "footprint_m2": 65231,
@@ -929,6 +947,12 @@
      ]
     },
     "text": "Rooftop solar on 528 buildings (19,178 m2 of usable roof), 3.8 MWp, 6.3 GWh a year at 4.51 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -1001,7 +1025,7 @@
    },
    "properties": {
     "id": "RS-01-02",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 6,
     "cells": 2,
     "footprint_m2": 573,
@@ -1020,6 +1044,12 @@
      ]
     },
     "text": "Rooftop solar on 6 buildings (168 m2 of usable roof), 0.0 MWp, 0.1 GWh a year at 4.51 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -1068,7 +1098,7 @@
    },
    "properties": {
     "id": "RS-01-03",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 1,
     "cells": 1,
     "footprint_m2": 52,
@@ -1087,6 +1117,12 @@
      ]
     },
     "text": "Rooftop solar on 1 buildings (15 m2 of usable roof), 0.0 MWp, 0.0 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -1135,7 +1171,7 @@
    },
    "properties": {
     "id": "RS-01-04",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 1,
     "cells": 1,
     "footprint_m2": 10,
@@ -1154,6 +1190,12 @@
      ]
     },
     "text": "Rooftop solar on 1 buildings (3 m2 of usable roof), 0.0 MWp, 0.0 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "50389e0d4a570d75",
     "verified": true,
     "receipt_zone_shares": {
@@ -1877,7 +1919,7 @@
    },
    "properties": {
     "id": "RS-01-05",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 108,
     "cells": 45,
     "footprint_m2": 14615,
@@ -1896,6 +1938,12 @@
      ]
     },
     "text": "Rooftop solar on 108 buildings (4,297 m2 of usable roof), 0.9 MWp, 1.4 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -2088,7 +2136,7 @@
    },
    "properties": {
     "id": "RS-02-01",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 14,
     "cells": 9,
     "footprint_m2": 1532,
@@ -2107,6 +2155,12 @@
      ]
     },
     "text": "Rooftop solar on 14 buildings (450 m2 of usable roof), 0.1 MWp, 0.1 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -3691,7 +3745,7 @@
    },
    "properties": {
     "id": "RS-02-02",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 791,
     "cells": 148,
     "footprint_m2": 127319,
@@ -3710,6 +3764,12 @@
      ]
     },
     "text": "Rooftop solar on 791 buildings (37,432 m2 of usable roof), 7.5 MWp, 12.4 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -4694,7 +4754,7 @@
    },
    "properties": {
     "id": "RS-02-03",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 342,
     "cells": 64,
     "footprint_m2": 57519,
@@ -4713,6 +4773,12 @@
      ]
     },
     "text": "Rooftop solar on 342 buildings (16,911 m2 of usable roof), 3.4 MWp, 5.6 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -5361,7 +5427,7 @@
    },
    "properties": {
     "id": "RS-02-04",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 179,
     "cells": 41,
     "footprint_m2": 41987,
@@ -5380,6 +5446,12 @@
      ]
     },
     "text": "Rooftop solar on 179 buildings (12,344 m2 of usable roof), 2.5 MWp, 4.1 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -6028,7 +6100,7 @@
    },
    "properties": {
     "id": "RS-03-00",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 1777,
     "cells": 147,
     "footprint_m2": 518803,
@@ -6047,6 +6119,12 @@
      ]
     },
     "text": "Rooftop solar on 1777 buildings (152,528 m2 of usable roof), 30.5 MWp, 50.3 GWh a year at 4.51 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "b43efd2c8e287fa2",
     "verified": true,
     "receipt_zone_shares": {
@@ -6791,7 +6869,7 @@
    },
    "properties": {
     "id": "RS-03-01",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 265,
     "cells": 67,
     "footprint_m2": 80724,
@@ -6810,6 +6888,12 @@
      ]
     },
     "text": "Rooftop solar on 265 buildings (23,733 m2 of usable roof), 4.7 MWp, 7.8 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -8490,7 +8574,7 @@
    },
    "properties": {
     "id": "RS-03-02",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 814,
     "cells": 207,
     "footprint_m2": 293827,
@@ -8509,6 +8593,12 @@
      ]
     },
     "text": "Rooftop solar on 814 buildings (86,385 m2 of usable roof), 17.3 MWp, 28.5 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -9661,7 +9751,7 @@
    },
    "properties": {
     "id": "RS-03-03",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 548,
     "cells": 127,
     "footprint_m2": 222250,
@@ -9680,6 +9770,12 @@
      ]
     },
     "text": "Rooftop solar on 548 buildings (65,341 m2 of usable roof), 13.1 MWp, 21.6 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -9920,7 +10016,7 @@
    },
    "properties": {
     "id": "RS-03-04",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 49,
     "cells": 22,
     "footprint_m2": 17736,
@@ -9939,6 +10035,12 @@
      ]
     },
     "text": "Rooftop solar on 49 buildings (5,214 m2 of usable roof), 1.0 MWp, 1.7 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -10131,7 +10233,7 @@
    },
    "properties": {
     "id": "RS-04-00",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 11,
     "cells": 8,
     "footprint_m2": 3954,
@@ -10150,6 +10252,12 @@
      ]
     },
     "text": "Rooftop solar on 11 buildings (1,163 m2 of usable roof), 0.2 MWp, 0.4 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -10942,7 +11050,7 @@
    },
    "properties": {
     "id": "RS-04-01",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 485,
     "cells": 73,
     "footprint_m2": 151706,
@@ -10961,6 +11069,12 @@
      ]
     },
     "text": "Rooftop solar on 485 buildings (44,602 m2 of usable roof), 8.9 MWp, 14.7 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -11849,7 +11963,7 @@
    },
    "properties": {
     "id": "RS-04-02",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 2111,
     "cells": 289,
     "footprint_m2": 951708,
@@ -11868,6 +11982,12 @@
      ]
     },
     "text": "Rooftop solar on 2111 buildings (279,802 m2 of usable roof), 56.0 MWp, 92.5 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -12948,7 +13068,7 @@
    },
    "properties": {
     "id": "RS-04-03",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 2153,
     "cells": 267,
     "footprint_m2": 986220,
@@ -12967,6 +13087,12 @@
      ]
     },
     "text": "Rooftop solar on 2153 buildings (289,949 m2 of usable roof), 58.0 MWp, 95.8 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -14311,7 +14437,7 @@
    },
    "properties": {
     "id": "RS-04-04",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 1222,
     "cells": 215,
     "footprint_m2": 569112,
@@ -14330,6 +14456,12 @@
      ]
     },
     "text": "Rooftop solar on 1222 buildings (167,319 m2 of usable roof), 33.5 MWp, 55.2 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -14930,7 +15062,7 @@
    },
    "properties": {
     "id": "RS-04-05",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 650,
     "cells": 109,
     "footprint_m2": 272360,
@@ -14949,6 +15081,12 @@
      ]
     },
     "text": "Rooftop solar on 650 buildings (80,074 m2 of usable roof), 16.0 MWp, 26.3 GWh a year at 4.49 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -15045,7 +15183,7 @@
    },
    "properties": {
     "id": "RS-05-00",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 10,
     "cells": 5,
     "footprint_m2": 8522,
@@ -15064,6 +15202,12 @@
      ]
     },
     "text": "Rooftop solar on 10 buildings (2,506 m2 of usable roof), 0.5 MWp, 0.8 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -16024,7 +16168,7 @@
    },
    "properties": {
     "id": "RS-05-01",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 1202,
     "cells": 241,
     "footprint_m2": 694428,
@@ -16043,6 +16187,12 @@
      ]
     },
     "text": "Rooftop solar on 1202 buildings (204,162 m2 of usable roof), 40.8 MWp, 67.4 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -16691,7 +16841,7 @@
    },
    "properties": {
     "id": "RS-05-02",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 3451,
     "cells": 370,
     "footprint_m2": 1490719,
@@ -16710,6 +16860,12 @@
      ]
     },
     "text": "Rooftop solar on 3451 buildings (438,271 m2 of usable roof), 87.7 MWp, 144.9 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "c0191159b5f68aff",
     "verified": true,
     "receipt_zone_shares": {
@@ -17382,7 +17538,7 @@
    },
    "properties": {
     "id": "RS-05-03",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 3899,
     "cells": 311,
     "footprint_m2": 1424279,
@@ -17401,6 +17557,12 @@
      ]
     },
     "text": "Rooftop solar on 3899 buildings (418,738 m2 of usable roof), 83.7 MWp, 138.4 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -18433,7 +18595,7 @@
    },
    "properties": {
     "id": "RS-05-04",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 1924,
     "cells": 312,
     "footprint_m2": 1055273,
@@ -18452,6 +18614,12 @@
      ]
     },
     "text": "Rooftop solar on 1924 buildings (310,250 m2 of usable roof), 62.1 MWp, 102.4 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -19388,7 +19556,7 @@
    },
    "properties": {
     "id": "RS-05-05",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 4206,
     "cells": 295,
     "footprint_m2": 1001412,
@@ -19407,6 +19575,12 @@
      ]
     },
     "text": "Rooftop solar on 4206 buildings (294,415 m2 of usable roof), 58.9 MWp, 96.7 GWh a year at 4.50 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -20199,7 +20373,7 @@
    },
    "properties": {
     "id": "RS-06-00",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 76,
     "cells": 46,
     "footprint_m2": 32127,
@@ -20218,6 +20392,12 @@
      ]
     },
     "text": "Rooftop solar on 76 buildings (9,445 m2 of usable roof), 1.9 MWp, 3.1 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -21418,7 +21598,7 @@
    },
    "properties": {
     "id": "RS-06-01",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 716,
     "cells": 176,
     "footprint_m2": 392841,
@@ -21437,6 +21617,12 @@
      ]
     },
     "text": "Rooftop solar on 716 buildings (115,495 m2 of usable roof), 23.1 MWp, 38.2 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -22805,7 +22991,7 @@
    },
    "properties": {
     "id": "RS-06-02",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 2031,
     "cells": 295,
     "footprint_m2": 864153,
@@ -22824,6 +23010,12 @@
      ]
     },
     "text": "Rooftop solar on 2031 buildings (254,061 m2 of usable roof), 50.8 MWp, 84.1 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -24192,7 +24384,7 @@
    },
    "properties": {
     "id": "RS-06-03",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 1928,
     "cells": 260,
     "footprint_m2": 705569,
@@ -24211,6 +24403,12 @@
      ]
     },
     "text": "Rooftop solar on 1928 buildings (207,437 m2 of usable roof), 41.5 MWp, 68.7 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -24715,7 +24913,7 @@
    },
    "properties": {
     "id": "RS-06-04",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 265,
     "cells": 57,
     "footprint_m2": 135347,
@@ -24734,6 +24932,12 @@
      ]
     },
     "text": "Rooftop solar on 265 buildings (39,792 m2 of usable roof), 8.0 MWp, 13.1 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -25286,7 +25490,7 @@
    },
    "properties": {
     "id": "RS-06-05",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 336,
     "cells": 32,
     "footprint_m2": 84955,
@@ -25305,6 +25509,12 @@
      ]
     },
     "text": "Rooftop solar on 336 buildings (24,977 m2 of usable roof), 5.0 MWp, 8.2 GWh a year at 4.50 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -25449,7 +25659,7 @@
    },
    "properties": {
     "id": "RS-06-06",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 15,
     "cells": 7,
     "footprint_m2": 51666,
@@ -25468,6 +25678,12 @@
      ]
     },
     "text": "Rooftop solar on 15 buildings (15,190 m2 of usable roof), 3.0 MWp, 5.0 GWh a year at 4.47 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -25663,7 +25879,7 @@
    },
    "properties": {
     "id": "RS-06-07",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 56,
     "cells": 10,
     "footprint_m2": 9701,
@@ -25682,6 +25898,12 @@
      ]
     },
     "text": "Rooftop solar on 56 buildings (2,852 m2 of usable roof), 0.6 MWp, 0.9 GWh a year at 4.46 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -25877,7 +26099,7 @@
    },
    "properties": {
     "id": "RS-07-00",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 13,
     "cells": 10,
     "footprint_m2": 3348,
@@ -25896,6 +26118,12 @@
      ]
     },
     "text": "Rooftop solar on 13 buildings (984 m2 of usable roof), 0.2 MWp, 0.3 GWh a year at 4.51 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "909dc0ec972b04b0",
     "verified": true,
     "receipt_zone_shares": {
@@ -26736,7 +26964,7 @@
    },
    "properties": {
     "id": "RS-07-01",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 245,
     "cells": 71,
     "footprint_m2": 38945,
@@ -26755,6 +26983,12 @@
      ]
     },
     "text": "Rooftop solar on 245 buildings (11,450 m2 of usable roof), 2.3 MWp, 3.8 GWh a year at 4.52 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "9d80b260c590744b",
     "verified": true,
     "receipt_zone_shares": {
@@ -27643,7 +27877,7 @@
    },
    "properties": {
     "id": "RS-07-02",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 536,
     "cells": 113,
     "footprint_m2": 265324,
@@ -27662,6 +27896,12 @@
      ]
     },
     "text": "Rooftop solar on 536 buildings (78,005 m2 of usable roof), 15.6 MWp, 25.8 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "9d80b260c590744b",
     "verified": true,
     "receipt_zone_shares": {
@@ -27878,7 +28118,7 @@
    },
    "properties": {
     "id": "RS-07-03",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 73,
     "cells": 12,
     "footprint_m2": 21739,
@@ -27897,6 +28137,12 @@
      ]
     },
     "text": "Rooftop solar on 73 buildings (6,391 m2 of usable roof), 1.3 MWp, 2.1 GWh a year at 4.53 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "9d80b260c590744b",
     "verified": true,
     "receipt_zone_shares": {
@@ -28017,7 +28263,7 @@
    },
    "properties": {
     "id": "RS-07-05",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 8,
     "cells": 4,
     "footprint_m2": 6785,
@@ -28036,6 +28282,12 @@
      ]
     },
     "text": "Rooftop solar on 8 buildings (1,995 m2 of usable roof), 0.4 MWp, 0.7 GWh a year at 4.49 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "9d80b260c590744b",
     "verified": true,
     "receipt_zone_shares": {
@@ -28111,7 +28363,7 @@
    },
    "properties": {
     "id": "RS-07-06",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 5,
     "cells": 3,
     "footprint_m2": 2390,
@@ -28130,6 +28382,12 @@
      ]
     },
     "text": "Rooftop solar on 5 buildings (703 m2 of usable roof), 0.1 MWp, 0.2 GWh a year at 4.46 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "9d80b260c590744b",
     "verified": true,
     "receipt_zone_shares": {
@@ -28181,7 +28439,7 @@
    },
    "properties": {
     "id": "RS-07-07",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 1,
     "cells": 1,
     "footprint_m2": 40109,
@@ -28200,6 +28458,12 @@
      ]
     },
     "text": "Rooftop solar on 1 buildings (11,792 m2 of usable roof), 2.4 MWp, 3.8 GWh a year at 4.46 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "9d80b260c590744b",
     "verified": true,
     "receipt_zone_shares": {
@@ -28251,7 +28515,7 @@
    },
    "properties": {
     "id": "RS-12-06",
-    "kind": "rooftop_solar",
+    "kind": "rooftop_pv",
     "buildings": 1,
     "cells": 1,
     "footprint_m2": 8,
@@ -28270,6 +28534,12 @@
      ]
     },
     "text": "Rooftop solar on 1 buildings (2 m2 of usable roof), 0.0 MWp, 0.0 GWh a year at 4.44 kWh per kWp a day; every building sits outside the counted hazard zones.",
+    "system": "energy",
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "9d80b260c590744b",
     "verified": true,
     "receipt_zone_shares": {
@@ -28342,7 +28612,7 @@
    },
    "properties": {
     "id": "GS-01",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 2,
     "bare_m2": 0,
     "paved_m2": 9569,
@@ -28356,6 +28626,12 @@
     "residents_today": 0.4,
     "zone_share_max": 0,
     "text": "Ground solar on 9,569 m2 of paved yards under solar canopies, 0.83 MWp, 1.36 GWh a year; solar yield 4.513 kWh per kWp a day (at or above 58 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28394,7 +28670,7 @@
    },
    "properties": {
     "id": "GS-02",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 0,
     "paved_m2": 7688,
@@ -28408,6 +28684,12 @@
     "residents_today": 0.8,
     "zone_share_max": 0,
     "text": "Ground solar on 7,688 m2 of paved yards under solar canopies, 0.67 MWp, 1.10 GWh a year; solar yield 4.519 kWh per kWp a day (at or above 70 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28446,7 +28728,7 @@
    },
    "properties": {
     "id": "GS-03",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 6485,
     "paved_m2": 0,
@@ -28460,6 +28742,12 @@
     "residents_today": 1.0,
     "zone_share_max": 0,
     "text": "Ground solar on 6,485 m2 of bare land, 0.56 MWp, 0.93 GWh a year; solar yield 4.525 kWh per kWp a day (at or above 86 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28498,7 +28786,7 @@
    },
    "properties": {
     "id": "GS-04",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 0,
     "paved_m2": 5630,
@@ -28512,6 +28800,12 @@
     "residents_today": 0.0,
     "zone_share_max": 0,
     "text": "Ground solar on 5,630 m2 of paved yards under solar canopies, 0.49 MWp, 0.81 GWh a year; solar yield 4.528 kWh per kWp a day (at or above 93 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28550,7 +28844,7 @@
    },
    "properties": {
     "id": "GS-05",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 0,
     "paved_m2": 4624,
@@ -28564,6 +28858,12 @@
     "residents_today": 0.0,
     "zone_share_max": 0,
     "text": "Ground solar on 4,624 m2 of paved yards under solar canopies, 0.40 MWp, 0.66 GWh a year; solar yield 4.522 kWh per kWp a day (at or above 77 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28602,7 +28902,7 @@
    },
    "properties": {
     "id": "GS-06",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 0,
     "paved_m2": 4552,
@@ -28616,6 +28916,12 @@
     "residents_today": 0.5,
     "zone_share_max": 0,
     "text": "Ground solar on 4,552 m2 of paved yards under solar canopies, 0.39 MWp, 0.65 GWh a year; solar yield 4.529 kWh per kWp a day (at or above 94 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28654,7 +28960,7 @@
    },
    "properties": {
     "id": "GS-07",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 3085,
     "paved_m2": 1350,
@@ -28668,6 +28974,12 @@
     "residents_today": 0.0,
     "zone_share_max": 0,
     "text": "Ground solar on 4,435 m2 of bare land, 0.38 MWp, 0.63 GWh a year; solar yield 4.518 kWh per kWp a day (at or above 68 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28706,7 +29018,7 @@
    },
    "properties": {
     "id": "GS-08",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 4161,
     "paved_m2": 0,
@@ -28720,6 +29032,12 @@
     "residents_today": 0.0,
     "zone_share_max": 0,
     "text": "Ground solar on 4,161 m2 of bare land, 0.36 MWp, 0.59 GWh a year; solar yield 4.525 kWh per kWp a day (at or above 86 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28758,7 +29076,7 @@
    },
    "properties": {
     "id": "GS-09",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 0,
     "paved_m2": 4088,
@@ -28772,6 +29090,12 @@
     "residents_today": 0.0,
     "zone_share_max": 0,
     "text": "Ground solar on 4,088 m2 of paved yards under solar canopies, 0.35 MWp, 0.58 GWh a year; solar yield 4.528 kWh per kWp a day (at or above 93 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28810,7 +29134,7 @@
    },
    "properties": {
     "id": "GS-10",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 3930,
     "paved_m2": 0,
@@ -28824,6 +29148,12 @@
     "residents_today": 0.0,
     "zone_share_max": 0,
     "text": "Ground solar on 3,930 m2 of bare land, 0.34 MWp, 0.56 GWh a year; solar yield 4.518 kWh per kWp a day (at or above 68 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28862,7 +29192,7 @@
    },
    "properties": {
     "id": "GS-11",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 0,
     "paved_m2": 3853,
@@ -28876,6 +29206,12 @@
     "residents_today": 0.0,
     "zone_share_max": 0,
     "text": "Ground solar on 3,853 m2 of paved yards under solar canopies, 0.33 MWp, 0.55 GWh a year; solar yield 4.522 kWh per kWp a day (at or above 77 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28889,24 +29225,24 @@
      [
       [
        [
-        -0.3602234,
-        39.5303651
+        -0.4105291,
+        39.4611948
        ],
        [
-        -0.3593271,
-        39.5303651
+        -0.4096328,
+        39.4611948
        ],
        [
-        -0.3593271,
-        39.5312614
+        -0.4096328,
+        39.4620911
        ],
        [
-        -0.3602234,
-        39.5312614
+        -0.4105291,
+        39.4620911
        ],
        [
-        -0.3602234,
-        39.5303651
+        -0.4105291,
+        39.4611948
        ]
       ]
      ]
@@ -28914,59 +29250,7 @@
    },
    "properties": {
     "id": "GS-12",
-    "kind": "ground_solar",
-    "cells": 1,
-    "bare_m2": 0,
-    "paved_m2": 3292,
-    "panel_area_m2": 3292,
-    "kwp": 284.8,
-    "mwh_per_year": 470.6,
-    "pvout_kwh_per_kwp_day": 4.525,
-    "pvout_city_percentile": 86.2,
-    "ghi_kwh_per_m2_day": 4.734,
-    "green_share": 0.48,
-    "residents_today": 0.2,
-    "zone_share_max": 0,
-    "text": "Ground solar on 3,292 m2 of paved yards under solar canopies, 0.28 MWp, 0.47 GWh a year; solar yield 4.525 kWh per kWp a day (at or above 86 % of the city's cells); outside every counted hazard zone, nobody lives there.",
-    "receipt": null,
-    "verified": false
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "GS-13",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.4105291,
-        39.4611948
-       ],
-       [
-        -0.4096328,
-        39.4611948
-       ],
-       [
-        -0.4096328,
-        39.4620911
-       ],
-       [
-        -0.4105291,
-        39.4620911
-       ],
-       [
-        -0.4105291,
-        39.4611948
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "GS-13",
-    "kind": "ground_solar",
+    "kind": "ground_pv",
     "cells": 1,
     "bare_m2": 2699,
     "paved_m2": 0,
@@ -28980,6 +29264,12 @@
     "residents_today": 0.0,
     "zone_share_max": 0,
     "text": "Ground solar on 2,699 m2 of bare land, 0.23 MWp, 0.39 GWh a year; solar yield 4.523 kWh per kWp a day (at or above 80 % of the city's cells); outside every counted hazard zone, nobody lives there.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": null,
     "verified": false
    }
@@ -28996,7 +29286,7 @@
    },
    "properties": {
     "id": "WC-01",
-    "kind": "wind_check",
+    "kind": "wind_cell",
     "built": false,
     "label": "windiest safe cell",
     "wind_power_w_m2": 241.5,
@@ -29011,6 +29301,12 @@
     "reason_not_built": "100 % green land",
     "zone_share_max": 0,
     "text": "Wind check, not built: the windiest safe cell has 242 W/m2 and 5.36 m/s at 100 m. One 3.4 MW turbine would make about 8.1 GWh a year. Not used: 100 % green land.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
     "receipt": "02831327866b1b18",
     "verified": true,
     "receipt_zone_shares": {
@@ -29034,42 +29330,35 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -0.359775,
-     39.530813
+     -0.374148,
+     39.504762
     ]
    },
    "properties": {
     "id": "WC-02",
-    "kind": "wind_check",
+    "kind": "wind_cell",
     "built": false,
     "label": "windiest safe cell that is not green",
-    "wind_power_w_m2": 207.0,
-    "wind_speed_ms": 4.848,
-    "weibull_k": 1.418,
-    "weibull_c_ms": 5.329,
-    "aep_mwh": 6809.1,
-    "capacity_factor": 0.2307,
+    "wind_power_w_m2": 178.1,
+    "wind_speed_ms": 4.761,
+    "weibull_k": 1.509,
+    "weibull_c_ms": 5.277,
+    "aep_mwh": 6478.3,
+    "capacity_factor": 0.2194,
     "share_of_demand_pct": null,
-    "green_share": 0.48,
-    "distance_to_plan_homes_m": 126,
-    "reason_not_built": "plan homes 126 m away, inside the 300 m clearance",
+    "green_share": 0.46,
+    "distance_to_plan_homes_m": 154,
+    "reason_not_built": "plan homes 154 m away, inside the 300 m clearance",
     "zone_share_max": 0,
-    "text": "Wind check, not built: the windiest safe cell that is not green has 207 W/m2 and 4.85 m/s at 100 m. One 3.4 MW turbine would make about 6.8 GWh a year. Not used: plan homes 126 m away, inside the 300 m clearance.",
-    "receipt": "02831327866b1b18",
-    "verified": true,
-    "receipt_zone_shares": {
-     "flood_river": 0,
-     "flood_coast": 0,
-     "liquefaction": 0,
-     "landslide": 0,
-     "wildfire": 0
-    },
-    "receipt_values": {
-     "land_cover": {
-      "built-up": 1
-     },
-     "wind_power_100m": 206.9720001220703
-    }
+    "text": "Wind check, not built: the windiest safe cell that is not green has 178 W/m2 and 4.76 m/s at 100 m. One 3.4 MW turbine would make about 6.5 GWh a year. Not used: plan homes 154 m away, inside the 300 m clearance.",
+    "system": "energy",
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
+    "receipt": null,
+    "verified": false
    }
   },
   {
@@ -29084,7 +29373,7 @@
    },
    "properties": {
     "id": "SS-01",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": null,
     "voltage": "66000",
     "in_zone": true,
@@ -29103,7 +29392,14 @@
     "receipt": "9b82c437606a9f12",
     "text": "Existing substation SS-01 (66000 V): inside the flood_river, wildfire zone, replaced on safe ground.",
     "nearest_plan_homes_m": 1306,
-    "action": "relocate"
+    "action": "relocate",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29118,7 +29414,7 @@
    },
    "properties": {
     "id": "SS-02",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": null,
     "voltage": null,
     "in_zone": false,
@@ -29134,7 +29430,14 @@
     "receipt": "9b82c437606a9f12",
     "text": "Existing substation SS-02 (voltage unknown V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 23,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29149,7 +29452,7 @@
    },
    "properties": {
     "id": "SS-03",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": null,
     "voltage": null,
     "in_zone": false,
@@ -29165,7 +29468,14 @@
     "receipt": "9b82c437606a9f12",
     "text": "Existing substation SS-03 (voltage unknown V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 42,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29180,7 +29490,7 @@
    },
    "properties": {
     "id": "SS-04",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "SET Viveros",
     "voltage": "220000;66000;20000",
     "in_zone": false,
@@ -29196,7 +29506,14 @@
     "receipt": "9b82c437606a9f12",
     "text": "Existing substation SS-04 (220000;66000;20000 V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 18,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29211,7 +29528,7 @@
    },
    "properties": {
     "id": "SS-05",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "ST Nou Moles",
     "voltage": "220000;20000",
     "in_zone": false,
@@ -29227,7 +29544,14 @@
     "receipt": "9b82c437606a9f12",
     "text": "Existing substation SS-05 (220000;20000 V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 38,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29242,7 +29566,7 @@
    },
    "properties": {
     "id": "SS-06",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": null,
     "voltage": null,
     "in_zone": false,
@@ -29258,7 +29582,14 @@
     "receipt": "9b82c437606a9f12",
     "text": "Existing substation SS-06 (voltage unknown V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 39,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29273,7 +29604,7 @@
    },
    "properties": {
     "id": "SS-07",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "SET Cabanyal",
     "voltage": "132000;20000",
     "in_zone": false,
@@ -29289,7 +29620,14 @@
     "receipt": "9b82c437606a9f12",
     "text": "Existing substation SS-07 (132000;20000 V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 22,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29304,7 +29642,7 @@
    },
    "properties": {
     "id": "SS-08",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "Subestación de La Punta",
     "voltage": "132000;20000",
     "in_zone": true,
@@ -29322,7 +29660,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-08 (132000;20000 V): inside the flood_river zone, replaced on safe ground.",
     "nearest_plan_homes_m": 685,
-    "action": "relocate"
+    "action": "relocate",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29337,7 +29682,7 @@
    },
    "properties": {
     "id": "SS-09",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "Subestació del Grau",
     "voltage": "220000;132000;66000;20000",
     "in_zone": false,
@@ -29353,7 +29698,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-09 (220000;132000;66000;20000 V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 38,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29368,7 +29720,7 @@
    },
    "properties": {
     "id": "SS-10",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "ST Alameda",
     "voltage": "220000;132000;20000",
     "in_zone": true,
@@ -29386,7 +29738,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-10 (220000;132000;20000 V): inside the flood_river zone, replaced on safe ground.",
     "nearest_plan_homes_m": 197,
-    "action": "relocate"
+    "action": "relocate",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29401,7 +29760,7 @@
    },
    "properties": {
     "id": "SS-11",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": null,
     "voltage": null,
     "in_zone": true,
@@ -29419,7 +29778,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-11 (voltage unknown V): inside the flood_river zone, replaced on safe ground.",
     "nearest_plan_homes_m": 207,
-    "action": "relocate"
+    "action": "relocate",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29434,7 +29800,7 @@
    },
    "properties": {
     "id": "SS-12",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": null,
     "voltage": null,
     "in_zone": false,
@@ -29450,7 +29816,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-12 (voltage unknown V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 19,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29465,7 +29838,7 @@
    },
    "properties": {
     "id": "SS-13",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": null,
     "voltage": null,
     "in_zone": true,
@@ -29483,7 +29856,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-13 (voltage unknown V): inside the flood_river zone, replaced on safe ground.",
     "nearest_plan_homes_m": 130,
-    "action": "relocate"
+    "action": "relocate",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29498,7 +29878,7 @@
    },
    "properties": {
     "id": "SS-14",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": null,
     "voltage": null,
     "in_zone": false,
@@ -29514,7 +29894,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-14 (voltage unknown V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 39,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29529,7 +29916,7 @@
    },
    "properties": {
     "id": "SS-15",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "ST Parque Central",
     "voltage": "220000;20000",
     "in_zone": false,
@@ -29545,7 +29932,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-15 (220000;20000 V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 27,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29560,7 +29954,7 @@
    },
    "properties": {
     "id": "SS-16",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "Subestació elèctrica de Patraix",
     "voltage": null,
     "in_zone": false,
@@ -29576,7 +29970,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-16 (voltage unknown V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 40,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29591,7 +29992,7 @@
    },
    "properties": {
     "id": "SS-17",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "SET Fuente San Luis",
     "voltage": "220000;132000;20000",
     "in_zone": true,
@@ -29609,7 +30010,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-17 (220000;132000;20000 V): inside the flood_river zone, replaced on safe ground.",
     "nearest_plan_homes_m": 116,
-    "action": "relocate"
+    "action": "relocate",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29624,7 +30032,7 @@
    },
    "properties": {
     "id": "SS-18",
-    "kind": "substation_existing",
+    "kind": "substation_today",
     "name": "SET Beniferri",
     "voltage": "220000;132000;20000",
     "in_zone": false,
@@ -29640,7 +30048,14 @@
     "receipt": "486ec21dd092dbf9",
     "text": "Existing substation SS-18 (220000;132000;20000 V): outside every counted hazard zone, kept.",
     "nearest_plan_homes_m": 79,
-    "action": "keep"
+    "action": "keep",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "verified": true
    }
   },
   {
@@ -29655,7 +30070,7 @@
    },
    "properties": {
     "id": "SR-01",
-    "kind": "substation_replacement",
+    "kind": "substation_new",
     "replaces": "SS-01",
     "voltage": "66000",
     "distance_m": 8256,
@@ -29664,6 +30079,12 @@
     "bare_share": 0.28,
     "zone_share_max": 0,
     "text": "Replacement for substation SS-01, 8256 m away on a cell outside every counted hazard zone (69 % built-up, 3 % green).",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "02831327866b1b18",
     "verified": true,
     "receipt_zone_shares": {
@@ -29696,7 +30117,7 @@
    },
    "properties": {
     "id": "SR-08",
-    "kind": "substation_replacement",
+    "kind": "substation_new",
     "replaces": "SS-08",
     "voltage": "132000;20000",
     "distance_m": 685,
@@ -29705,6 +30126,12 @@
     "bare_share": 0.23,
     "zone_share_max": 0,
     "text": "Replacement for substation SS-08, 685 m away on a cell outside every counted hazard zone (56 % built-up, 21 % green).",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "02831327866b1b18",
     "verified": true,
     "receipt_zone_shares": {
@@ -29737,7 +30164,7 @@
    },
    "properties": {
     "id": "SR-10",
-    "kind": "substation_replacement",
+    "kind": "substation_new",
     "replaces": "SS-10",
     "voltage": "220000;132000;20000",
     "distance_m": 201,
@@ -29746,6 +30173,12 @@
     "bare_share": 0.0,
     "zone_share_max": 0,
     "text": "Replacement for substation SS-10, 201 m away on a cell outside every counted hazard zone (89 % built-up, 11 % green).",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "50389e0d4a570d75",
     "verified": true,
     "receipt_zone_shares": {
@@ -29775,7 +30208,7 @@
    },
    "properties": {
     "id": "SR-11",
-    "kind": "substation_replacement",
+    "kind": "substation_new",
     "replaces": "SS-11",
     "voltage": null,
     "distance_m": 219,
@@ -29784,6 +30217,12 @@
     "bare_share": 0.0,
     "zone_share_max": 0,
     "text": "Replacement for substation SS-11, 219 m away on a cell outside every counted hazard zone (89 % built-up, 11 % green).",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "50389e0d4a570d75",
     "verified": true,
     "receipt_zone_shares": {
@@ -29813,7 +30252,7 @@
    },
    "properties": {
     "id": "SR-13",
-    "kind": "substation_replacement",
+    "kind": "substation_new",
     "replaces": "SS-13",
     "voltage": null,
     "distance_m": 182,
@@ -29822,6 +30261,12 @@
     "bare_share": 0.01,
     "zone_share_max": 0,
     "text": "Replacement for substation SS-13, 182 m away on a cell outside every counted hazard zone (95 % built-up, 4 % green).",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "50389e0d4a570d75",
     "verified": true,
     "receipt_zone_shares": {
@@ -29851,7 +30296,7 @@
    },
    "properties": {
     "id": "SR-17",
-    "kind": "substation_replacement",
+    "kind": "substation_new",
     "replaces": "SS-17",
     "voltage": "220000;132000;20000",
     "distance_m": 116,
@@ -29860,6 +30305,12 @@
     "bare_share": 0.6,
     "zone_share_max": 0,
     "text": "Replacement for substation SS-17, 116 m away on a cell outside every counted hazard zone (28 % built-up, 12 % green).",
+    "system": "energy",
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
     "receipt": "02831327866b1b18",
     "verified": true,
     "receipt_zone_shares": {
