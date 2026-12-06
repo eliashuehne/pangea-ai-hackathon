@@ -3,17 +3,23 @@ import { Link, Outlet } from "react-router";
 
 export function Layout() {
   return (
-    <div className="min-h-svh">
-      <header className="border-b">
+    <div className="flex min-h-svh flex-col">
+      <header className="bg-background/80 supports-[backdrop-filter]:bg-background/65 sticky top-0 z-40 border-b backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-6">
-          <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight whitespace-nowrap">
-            <Building2 className="size-5 text-sky-400" aria-hidden />
+          <Link
+            to="/"
+            className="focus-visible:ring-ring/50 flex items-center gap-2.5 rounded-md font-semibold tracking-tight whitespace-nowrap outline-none focus-visible:ring-[3px]"
+          >
+            <span className="bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-lg shadow-sm">
+              <Building2 className="size-4" aria-hidden />
+            </span>
             Digital Twin
           </Link>
+          <span className="bg-border hidden h-4 w-px sm:block" aria-hidden />
           <span className="text-muted-foreground hidden text-sm sm:inline">City projects with PangeAI receipts</span>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-6 py-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
         <Outlet />
       </main>
     </div>
