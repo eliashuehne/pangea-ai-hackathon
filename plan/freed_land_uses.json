@@ -1,0 +1,168 @@
+{
+ "name": "valencia_freed_land_uses",
+ "what": "New use of every freed area, by the counted hazards that cover it. On every freed area residents = 0 and built_m2 = 0; no use below allows housing.",
+ "key_rule": "Key = the feature's 'hazards' list from plan/freed_land.geojson (zone names without ':in_zone'), sorted alphabetically and joined with '+', e.g. 'flood_coast+flood_river'. Look up uses[key]; if the key is missing, take the single-hazard entry of the first hazard in 'fallback_priority' that the key contains.",
+ "fallback_priority": ["flood_coast", "flood_river", "liquefaction", "landslide", "wildfire"],
+ "fallback_reason": "The coast comes first because sea-level rise to 2100 is permanent and the coastal strip is legally closed to housing (Ley de Costas); then the river (repeated inundation); then unstable ground; wildfire last, because removing the homes removes the interface itself.",
+ "green_accounting": "converts_to_green lists the WorldCover classes that become green on the freed area. Classes already green (tree cover, shrubland, grassland, cropland, wetland, mangroves, moss and lichen) stay green. Water always stays water. Where flood_coast is in the key, bare land stays bare, because on the coast it is beach and open dune sand. Used by scripts/green_balance.py.",
+ "uses": {
+  "flood_river": {
+   "use_id": "river_retention_park",
+   "new_use": "river retention park (floodable meadow and trees, like the Jardí del Túria)",
+   "residents": 0,
+   "built_m2": 0,
+   "housing_allowed": false,
+   "target_cover": ["grassland", "tree cover"],
+   "converts_to_green": ["built-up", "bare"],
+   "biomass_analog": "floodable_city_park",
+   "reason": "Land that the 1-in-500-year river flood reaches is given back to the river as a park that may flood. Valencia did this once already: after the 1957 flood the Turia was diverted (Plan Sur) and its old bed became the Jardí del Túria instead of a motorway. Room for the River in the Netherlands made the same choice at national scale.",
+   "sources": [
+    {"title": "Turia Garden (park in the former Turia riverbed after the 1957 flood and the Plan Sur diversion)", "url": "https://en.wikipedia.org/wiki/Turia_Garden"},
+    {"title": "Rijkswaterstaat: Room for the River", "url": "https://www.rijkswaterstaat.nl/en/water/water-safety/room-for-the-rivers"}
+   ],
+   "v0_new_use": "floodable river park"
+  },
+  "flood_coast": {
+   "use_id": "dune_wetland_belt",
+   "new_use": "dune and coastal wetland belt",
+   "residents": 0,
+   "built_m2": 0,
+   "housing_allowed": false,
+   "target_cover": ["grassland", "shrubland", "wetland"],
+   "converts_to_green": ["built-up"],
+   "biomass_analog": "albufera_dune_wetland",
+   "reason": "Land below the 2100 storm-tide level becomes a belt of dunes and marsh that takes the sea's surge. Spanish coastal law already bars homes from the coastal protection strip, and Valencia restored the dune front of the Devesa de l'Albufera after a 1960s housing plan had levelled it. Beach sand stays sand.",
+   "sources": [
+    {"title": "Ley 22/1988 de Costas, art. 23 (protection strip of 100 m inland) and art. 25 (no buildings for residence in it)", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1988-18762"},
+    {"title": "MITECO: Preguntas frecuentes sobre la Ley de Costas", "url": "https://www.miteco.gob.es/es/costas/preguntas-frecuentes/index2010-10-29_22_56_32_8360.html"},
+    {"title": "Ajuntament de València: La restauración de las dunas litorales de la Devesa de l'Albufera de València", "url": "https://albufera.valencia.es/sites/default/files/la%20restauracion%20de%20las%20dunas%20litorales%20de%20la%20devesa%20de%20lalbufera%20de%20valencia%20es.pdf"}
+   ],
+   "v0_new_use": "tidal shoreline and dune park"
+  },
+  "wildfire": {
+   "use_id": "irrigated_orchard_firebreak",
+   "new_use": "irrigated fire break with orchards and huerta fields",
+   "residents": 0,
+   "built_m2": 0,
+   "housing_allowed": false,
+   "target_cover": ["cropland"],
+   "converts_to_green": ["built-up", "bare"],
+   "biomass_analog": "horta_fields",
+   "reason": "Where the city meets wildland, the cleared strip becomes irrigated orchards and fields. They stay green and moist in the fire season and break the continuous fuel between the remaining city and the wildland. Mosaic farmland as a fire break is standard European advice, and the irrigation network of the Horta de València already exists.",
+   "sources": [
+    {"title": "Moreira et al. 2011, Landscape-wildfire interactions in southern Europe: implications for landscape management, Journal of Environmental Management 92(10):2389-2402", "url": "https://doi.org/10.1016/j.jenvman.2011.06.028"},
+    {"title": "European Commission 2021, Land-based wildfire prevention: principles and experiences on managing landscapes, forests and woodlands for safety and resilience in Europe", "url": "https://civil-protection-knowledge-network.europa.eu/media/land-based-wildfire-prevention"},
+    {"title": "FAO GIAHS: Historical Irrigation System at l'Horta de València", "url": "https://www.fao.org/giahs/giahs-around-the-world/spain-valencia-historical-irrigation-system/en"}
+   ],
+   "v0_new_use": "irrigated fire break with orchards"
+  },
+  "liquefaction": {
+   "use_id": "open_park_soft_ground",
+   "new_use": "open park on soft ground, no buildings",
+   "residents": 0,
+   "built_m2": 0,
+   "housing_allowed": false,
+   "target_cover": ["grassland", "tree cover"],
+   "converts_to_green": ["built-up", "bare"],
+   "biomass_analog": "city_park",
+   "reason": "No homes on ground that can liquefy. After the 2010-2011 Canterbury earthquakes Christchurch bought out the liquefied residential red zone and turned the Avon river corridor into green space.",
+   "sources": [
+    {"title": "Ōtākaro Avon River Corridor Regeneration Plan (2019)", "url": "https://www.dpmc.govt.nz/OARCplan"},
+    {"title": "Residential red zone (Christchurch)", "url": "https://en.wikipedia.org/wiki/Residential_red_zone"}
+   ],
+   "v0_new_use": "park on soft ground",
+   "present_in_v0": false
+  },
+  "landslide": {
+   "use_id": "protective_slope_forest",
+   "new_use": "protective slope forest",
+   "residents": 0,
+   "built_m2": 0,
+   "housing_allowed": false,
+   "target_cover": ["tree cover"],
+   "converts_to_green": ["built-up", "bare"],
+   "biomass_analog": "tree_stand",
+   "reason": "No homes on slopes that can slide; a permanent forest holds the soil. Switzerland manages such stands as protection forest by federal guideline.",
+   "sources": [
+    {"title": "Frehner, Wasser, Schwitter 2005, Nachhaltigkeit und Erfolgskontrolle im Schutzwald (NaiS), BUWAL/BAFU", "url": "https://www.bafu.admin.ch/nais"}
+   ],
+   "v0_new_use": "slope forest",
+   "present_in_v0": false
+  },
+  "flood_coast+flood_river": {
+   "use_id": "coastal_retention_marsh",
+   "new_use": "coastal wetland and retention marsh",
+   "residents": 0,
+   "built_m2": 0,
+   "housing_allowed": false,
+   "target_cover": ["wetland", "grassland"],
+   "converts_to_green": ["built-up"],
+   "biomass_analog": "albufera_dune_wetland",
+   "reason": "Low land that both the river and the sea reach becomes marsh: it stores river water and tolerates salt water. The coast sets the stricter rule (permanent sea-level rise, Ley de Costas), so it follows the coastal belt; the marsh of the Albufera is the local model.",
+   "sources": [
+    {"title": "Decret 89/1986 del Consell, Parc Natural de l'Albufera (DOGV 23.07.1986)", "url": "https://dogv.gva.es/datos/1986/07/23/pdf/1986_901159.pdf"},
+    {"title": "Ley 22/1988 de Costas, art. 23 and art. 25", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1988-18762"},
+    {"title": "Rijkswaterstaat: Room for the River", "url": "https://www.rijkswaterstaat.nl/en/water/water-safety/room-for-the-rivers"}
+   ],
+   "v0_new_use": "floodable river park / tidal shoreline and dune park"
+  },
+  "flood_coast+wildfire": {
+   "use_id": "dune_wet_slack_belt",
+   "new_use": "dune and wet-slack belt, no new pine stands next to the city",
+   "residents": 0,
+   "built_m2": 0,
+   "housing_allowed": false,
+   "target_cover": ["grassland", "shrubland", "wetland"],
+   "converts_to_green": ["built-up"],
+   "biomass_analog": "albufera_dune_wetland",
+   "reason": "Coastal land at the wildland edge. The coast sets the use (dune and marsh belt, no homes by law); the fire part is met by keeping the belt open and wet (dune slacks, as in the Devesa) instead of planting pine next to the remaining homes. Without homes the wildland-urban interface itself disappears there.",
+   "sources": [
+    {"title": "Ajuntament de València: La restauración de las dunas litorales de la Devesa de l'Albufera de València", "url": "https://albufera.valencia.es/sites/default/files/la%20restauracion%20de%20las%20dunas%20litorales%20de%20la%20devesa%20de%20lalbufera%20de%20valencia%20es.pdf"},
+    {"title": "Ley 22/1988 de Costas, art. 23 and art. 25", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1988-18762"},
+    {"title": "European Commission 2021, Land-based wildfire prevention", "url": "https://civil-protection-knowledge-network.europa.eu/media/land-based-wildfire-prevention"}
+   ],
+   "v0_new_use": "tidal shoreline and dune park / irrigated fire break with orchards"
+  },
+  "flood_river+wildfire": {
+   "use_id": "floodable_huerta_firebreak",
+   "new_use": "floodable irrigated huerta (orchards and fields) as fire break",
+   "residents": 0,
+   "built_m2": 0,
+   "housing_allowed": false,
+   "target_cover": ["cropland"],
+   "converts_to_green": ["built-up", "bare"],
+   "biomass_analog": "horta_fields",
+   "reason": "Irrigated huerta meets both hazards: fields and orchards can take a flood and recover, and they stay green in the fire season. The Horta de València has farmed the Turia floodplain with its irrigation channels for centuries.",
+   "sources": [
+    {"title": "FAO GIAHS: Historical Irrigation System at l'Horta de València", "url": "https://www.fao.org/giahs/giahs-around-the-world/spain-valencia-historical-irrigation-system/en"},
+    {"title": "Moreira et al. 2011, Journal of Environmental Management 92(10):2389-2402", "url": "https://doi.org/10.1016/j.jenvman.2011.06.028"}
+   ],
+   "v0_new_use": "floodable river park / irrigated fire break with orchards"
+  },
+  "flood_coast+flood_river+wildfire": {
+   "use_id": "rice_paddy_marsh",
+   "new_use": "rice paddies and marsh (Albufera type)",
+   "residents": 0,
+   "built_m2": 0,
+   "housing_allowed": false,
+   "target_cover": ["cropland", "wetland"],
+   "converts_to_green": ["built-up"],
+   "biomass_analog": "albufera_rice",
+   "reason": "Low land reached by river, sea and fire, as around the villages inside the Albufera park. Rice paddies store flood water, lie under water through the summer growing season (the fire season) and are flooded again in winter (perellonà). This is the land use that already surrounds these places.",
+   "sources": [
+    {"title": "Ajuntament de València, Devesa-Albufera: Environment (rice cycle, winter flooding)", "url": "https://www.valencia.es/web/albufera/eng/discover-it/environment"},
+    {"title": "Decret 89/1986 del Consell, Parc Natural de l'Albufera (DOGV 23.07.1986)", "url": "https://dogv.gva.es/datos/1986/07/23/pdf/1986_901159.pdf"}
+   ],
+   "v0_new_use": "floodable river park / tidal shoreline and dune park / irrigated fire break with orchards"
+  }
+ },
+ "biomass_analogs": {
+  "floodable_city_park": "Urban park cells in the river flood zone outside the Albufera park: green share >= 0.6, tree cover + grassland >= 0.5, cropland < 0.1, wetland < 0.1, and the 24 surrounding cells on average >= 0.5 built-up: green cells enclosed by city that the river flood reaches, the floodable-park type of the Jardí del Túria.",
+  "albufera_dune_wetland": "Cells inside the Parc Natural de l'Albufera (protected_areas 856950611c608c50) and in the coastal flood zone: green share >= 0.6, cropland < 0.1, tree cover < 0.3 (open dune, scrub and marsh of the Devesa; pine stands left out, since the belt plants none).",
+  "albufera_rice": "Cells inside the Parc Natural de l'Albufera with cropland >= 0.6 (the rice paddies).",
+  "horta_fields": "Cells outside the Parc Natural de l'Albufera with cropland >= 0.6 (the irrigated huerta fields and orchards).",
+  "city_park": "Urban park cells as for floodable_city_park, in any zone or none.",
+  "tree_stand": "Cells with tree cover >= 0.6."
+ },
+ "analog_rules_common": "All analogs use interior cells of the 100 m grids 6b9539797ece4388 and 28b471bd4bc88dc6 (edge cells hold only part of their area inside the city and are left out). The biomass of a new use is the median, over its analog cells with a biomass value, of biomass per hectare of green: biomass / (green share x cell area). Rules are coded in scripts/green_balance.py (ANALOGS)."
+}

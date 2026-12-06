@@ -3,14 +3,16 @@
  "name": "valencia_housing_v0_freed_land",
  "plan": {
   "plan": "valencia_housing_v0",
+  "version": "v0e",
   "sources": {
    "grid_people_hazards": "6b9539797ece4388",
    "grid_land_cover": "28b471bd4bc88dc6",
+   "grid_bbox_for_inside_share": "f890881da240e2da",
    "check_city": "9924905561477caa",
    "boundary_find_place": "6d3ee25abd3381f0",
    "boundary_ref": "e39384d8b7900f24"
   },
-  "geometry": "MultiPolygon of 100 m grid cells, inset 0.1 m"
+  "geometry": "MultiPolygon of 100 m grid cells, inset 0.1 m; sides facing the city boundary set back 10 m"
  },
  "features": [
   {

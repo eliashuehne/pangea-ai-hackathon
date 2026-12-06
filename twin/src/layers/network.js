@@ -16,7 +16,7 @@ import { PALETTE, rgb } from '../core/style.js';
 
 const LIFT_M = 6; // display assumption: a crossing is drawn this far above the 1-in-500 water depth
 const WIDTH_MIN_M = 4; // line width at flow 0
-const WIDTH_MAX_M = 34; // line width at flow 1
+const WIDTH_MAX_M = 34; // line width of the street with the largest flow in the file
 const TIP_SHARE = 0.035; // length of the bright growing tip, as a share of the whole growth
 const HAZARD_OF = { flood_river: 'river', flood_coast: 'coast', wildfire: 'fire' };
 
@@ -61,6 +61,9 @@ export default {
         return { path: c, times, flow: Math.max(0, Math.min(1, p.flow || 0)), crossing: p.crossing || null };
       });
     this.tMax = tMax || 1;
+    // widths are relative to the largest flow in the file
+    const flowMax = this.edges.reduce((m, e) => Math.max(m, e.flow), 0) || 1;
+    for (const e of this.edges) e.rel = e.flow / flowMax;
 
     // A crossing is drawn as an arc that rises above the water depth of the 1-in-500 flood.
     this.crossings = ((crossings && crossings.features) || [])
@@ -100,7 +103,7 @@ export default {
     if (p <= 0) return [];
     const now = p * this.tMax;
     const yellow = rgb(PALETTE.network);
-    const width = (d) => WIDTH_MIN_M + (WIDTH_MAX_M - WIDTH_MIN_M) * Math.sqrt(d.flow);
+    const width = (d) => WIDTH_MIN_M + (WIDTH_MAX_M - WIDTH_MIN_M) * Math.sqrt(d.rel);
     const layers = [];
 
     // Today's streets inside a zone that is switched on: the worst case cuts them.

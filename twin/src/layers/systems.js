@@ -28,7 +28,7 @@ const PER_SYSTEM_FILES = {
 };
 const POINT_RADIUS_M = 45; // display size of a point site
 const LINE_WIDTH_M = 10; // display width of a line site
-const SKIP = new Set(['id', 'system', 'kind', 'name', 'title', 'spot', 'why', 'receipt', 'verified', 'call_ids', 'numbers', 'note']);
+const SKIP = new Set(['id', 'system', 'kind', 'name', 'title', 'spot', 'why', 'text', 'receipt', 'verified', 'call_ids', 'numbers', 'note']);
 // unit suffixes of measure names, longest first
 const UNITS = [['_per_ha', 'per ha'], ['_km2', 'km²'], ['_m2', 'm²'], ['_gwh', 'GWh'], ['_mwh', 'MWh'], ['_kwh', 'kWh'], ['_mw', 'MW'], ['_kw', 'kW'], ['_km', 'km'], ['_ha', 'ha'], ['_pct', '%'], ['_people', 'people'], ['_m', 'm']];
 
@@ -162,7 +162,7 @@ export default {
       kicker: `City system · ${system.label}`,
       title: p.name || p.title || `${words(p.kind)} ${p.id || ''}`.trim(),
       rows,
-      note: p.why || p.note || '',
+      note: p.why || p.text || p.note || '',
       source: p.__file || `${this.base}/sites.geojson`
     };
   },

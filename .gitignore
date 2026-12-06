@@ -1,3 +1,15 @@
 __pycache__/
 *.pyc
 data/.calllog.lock
+
+.env
+.venv/
+.pytest_cache/
+node_modules/
+web/dist/
+
+# demoreel: library tracks may not be shared as audio files (licence in the plugin README)
+**/pangeai-video/music/
+
+# Worktrees of agent sessions (AGENTS.md)
+.claude/worktrees/
