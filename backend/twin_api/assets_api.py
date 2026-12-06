@@ -11,6 +11,7 @@ Model: AssetList. Example: contracts/examples/asset-list.json.
 from __future__ import annotations
 
 import os
+import re
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
@@ -81,19 +82,19 @@ _IMAGE_MAGIC = {
     "image/png": lambda b: b[:8] == b"\x89PNG\r\n\x1a\n",
 }
 THUMBNAIL_MAX_BYTES = 1_500_000
-# The twin tags a preview taken at the geocoded city center. v2: earlier "city-center" captures could show the first
-# place of the twin when the name lookup failed (València against Valencia), so they are taken again once.
-CITY_CENTER_VIEW = "city-center-v2"
 
 
 @router.put("/projects/{project_id}/thumbnail", status_code=204)
 async def put_thumbnail(
     project_id: str, request: Request, view: str | None = None, revision: int | None = None,
+    build: str | None = None,
 ) -> Response:
     """Store the twin's 3D preview of the current revision. A new upload replaces the old one."""
     source = _source(request)
     if not isinstance(source, PostGISSource):
         raise HTTPException(status_code=409, detail="Thumbnails are stored only with TWIN_DATA_SOURCE=postgis")
+    if build is not None and not re.fullmatch(r"[0-9a-zA-Z._-]{1,64}", build):
+        raise HTTPException(status_code=422, detail="build must match [0-9a-zA-Z._-], up to 64 chars")
     media_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
     if media_type not in _IMAGE_MAGIC:
         raise HTTPException(status_code=415, detail="Send image/webp, image/jpeg or image/png")
@@ -129,7 +130,8 @@ async def put_thumbnail(
         "bytes": stored.bytes, "sha256": stored.sha256, "receipt_ids": [],
         "meta": {
             "captured_at": datetime.now(UTC).isoformat(timespec="seconds"),
-            **({"view": CITY_CENTER_VIEW} if view == CITY_CENTER_VIEW else {}),
+            **({"view": "city-center"} if view == "city-center" else {}),
+            **({"build": build} if build is not None else {}),
         },
     }
     statement = insert(revision_assets).values(

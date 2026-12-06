@@ -5,6 +5,8 @@
 //   Every scene has a path: the camera drifts at constant speed from `view` to `end` over the scene's
 //   duration. camera.json says how the camera gets onto that path when the scene starts:
 //     "dissolve"  the scene starts on its own path, and the last picture of the scene before fades out over it
+//     "wipe"      as "dissolve", but the last picture leaves from left to right behind a thin line: a before and
+//                 after of the same view
 //     "cut"       the scene starts on its own path
 //     "move"      the camera blends from where it is, and from how fast it was moving, onto the path over
 //                 the scene's `move_s`
@@ -89,11 +91,16 @@ export interface TourFile {
   camera?: CameraPlan;
   target_s?: number;
   reference_width_px?: number;
+  /** Plays the whole list this many times as fast as its seconds say, layers included (default 1). */
+  rate?: number;
   chapters?: { id: string; title: string }[];
   scenes: TourScene[];
 }
 
-export type Transition = "move" | "cut" | "dissolve";
+export type Transition = "move" | "cut" | "dissolve" | "wipe";
+
+/** A dissolve and a wipe both lay the last picture of the scene before over the new one. */
+const veiled = (way: Transition | undefined) => way === "dissolve" || way === "wipe";
 
 /** A view the camera passes at `t` seconds into the scene. It lists only what changes against the view before. */
 export interface CameraKey extends Partial<MapView> {
@@ -193,6 +200,8 @@ export interface FrameOut {
   push: number;
   /** True: copy the picture after this frame is drawn, then call copied(). */
   arm: boolean;
+  /** True while the copied picture leaves as a wipe: `veil` is then the share of the width it still covers. */
+  wipe: boolean;
 }
 
 interface Anchor {
@@ -303,11 +312,13 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
   let openedCard = false;
   let endAnnounced = false;
   let pending: { left: number; index: number; begin: () => void } | null = null; // the wait on the start frame, counted in dt
+  const rate = Number(file.rate) > 0 ? Number(file.rate) : 1; // scene seconds per real second
   let cued = false; // true after cue(): the start frame is shown, the scene has not begun
   let caption: TourState["caption"] = null;
   let lastWidth = 0;
   // dissolve
   let veilS = 0; // length of the dissolve that runs from the start of the current scene, 0: none
+  let veilWipe = false; // the veil leaves as a wipe from left to right, not by fading
   let haveCopy = false; // the page holds a copy of the picture
   let later: (() => void) | null = null; // an entry that waits until the picture is copied
   let laterFrames = 0;
@@ -569,7 +580,8 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
       const from = cam ?? currentCam();
       if (from) setAnchor(from, vel ?? velocity, s.move).t0 -= age;
     }
-    veilS = way === "dissolve" && haveCopy ? Math.min(s.duration_s, in_s ?? s.in_s) : 0;
+    veilS = veiled(way) && haveCopy ? Math.min(s.duration_s, in_s ?? s.in_s) : 0;
+    veilWipe = way === "wipe";
     lastSet = null;
     cued = false;
     userMoved = false;
@@ -677,7 +689,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
         run();
         emit("start", { only });
       };
-      if (!own && scenes[i].in === "dissolve") whenCopied(play);
+      if (!own && veiled(scenes[i].in)) whenCopied(play);
       else play();
     };
     if (lead_s > 0) pending = { left: lead_s, index: i, begin };
@@ -729,7 +741,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
         run();
         emit("start", { only: false });
       };
-      if (scenes[i].in === "dissolve") whenCopied(play);
+      if (veiled(scenes[i].in)) whenCopied(play);
       else play();
       return;
     }
@@ -754,7 +766,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
         enter(i);
         run();
       };
-      if (scenes[i].in === "dissolve") whenCopied(play);
+      if (veiled(scenes[i].in)) whenCopied(play);
       else play();
       return;
     }
@@ -796,7 +808,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
   // ---------------------------------------------------------------- frame
   /** One frame. Call it once per drawn frame, before the camera rig, with the frame's dt in seconds. */
   function frame(frameDt: number): FrameOut {
-    const dt = Math.min(MAX_DT_S, Math.max(0, Number(frameDt) || 0));
+    const dt = Math.min(MAX_DT_S, Math.max(0, Number(frameDt) || 0)) * rate;
 
     // The scene gave the camera back: the user grabbed it, or a "fly to" of the surface began.
     if (holdsCamera && view.scripted() === null) {
@@ -853,8 +865,8 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     // The picture is copied while a dissolve is near: before the next scene of the running flight, during
     // the wait on a start frame, and for one frame before a jump.
     const s = index >= 0 ? scenes[index] : null;
-    const nextDissolves = phase === "run" && auto && !single && !!s && index < last && scenes[index + 1].in === "dissolve" && s.duration_s - sceneT <= ARM_S;
-    const leadDissolves = !!pending && scenes[pending.index].in === "dissolve";
+    const nextDissolves = phase === "run" && auto && !single && !!s && index < last && veiled(scenes[index + 1].in) && s.duration_s - sceneT <= ARM_S;
+    const leadDissolves = !!pending && veiled(scenes[pending.index].in);
     const arm = !!later || nextDissolves || leadDissolves;
     let veil = 0;
     if (veilS > 0 && haveCopy && s) {
@@ -864,7 +876,8 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     if (!arm && veilS === 0) haveCopy = false;
 
     for (const fn of frameListeners) fn();
-    return { veil, push: 1 + PUSH * (1 - veil), arm };
+    const wipe = veilWipe && veil > 0;
+    return { veil, push: wipe ? 1 : 1 + PUSH * (1 - veil), arm, wipe };
   }
 
   const find = (id: string | number) => (typeof id === "number" ? (id >= 0 && id <= last ? id : -1) : scenes.findIndex((s) => s.id === id));
@@ -883,6 +896,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
   const api = {
     scenes,
     total_s: total,
+    rate,
     log,
     play: () => (phase === "run" && !holding() ? undefined : toggle()),
     pause: () => pause(),

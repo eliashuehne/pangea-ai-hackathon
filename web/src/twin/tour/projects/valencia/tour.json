@@ -1,6 +1,7 @@
 {
-  "note": "The three-minute flight of Valencia. Format: README.md two folders up. Every caption is one short line around one key number, read in passing while the team presents; no small line. Texts hold no typed number: {{id}} is filled from the number register, {{control:<id>.note}} from the worst-case switch. `needs` names the switches a caption talks about; while one is not registered the scene shows `without`. The last scene has every worst case on.",
-  "target_s": 180,
+  "note": "The three-minute flight of Valencia, played behind the pitch. Order: the residents and the three worst cases today, the plan and how residents move, each worst case switched from today to the plan, then the other functions of the twin, and every worst case on the planned city. Format: README.md two folders up. Every caption is one short line around one key number, read in passing while the team presents; no small line. Texts hold no typed number: {{id}} is filled from the number register. `needs` names the switches a caption talks about; while one is not registered the scene shows `without`.",
+  "target_s": 181,
+  "rate": 1.25,
   "reference_width_px": 1024,
   "chapters": [
     {
@@ -9,15 +10,11 @@
     },
     {
       "id": "plan",
-      "title": "The plan"
+      "title": "The plan: who moves and who is safe"
     },
     {
-      "id": "network",
-      "title": "The living network"
-    },
-    {
-      "id": "systems",
-      "title": "City systems"
+      "id": "functions",
+      "title": "What else the twin plans"
     },
     {
       "id": "finale",
@@ -53,7 +50,7 @@
       "chapter": "today",
       "title": "The old riverbed of the Turia",
       "caption": "The river flood stands {{valencia.today.ciutat_arts.flood_river_depth_m}} m deep at the Ciutat de les Arts.",
-      "duration_s": 8,
+      "duration_s": 7,
       "move_s": 5,
       "view": {
         "longitude": -0.355,
@@ -78,7 +75,7 @@
       "chapter": "today",
       "title": "River flood",
       "caption": "{{valencia.today.flood_river.residents_in_zone}} residents live in the river flood zone.",
-      "duration_s": 9,
+      "duration_s": 8,
       "move_s": 5,
       "view": {
         "longitude": -0.375,
@@ -121,7 +118,7 @@
       "chapter": "today",
       "title": "Albufera and the wildfire edges",
       "caption": "{{valencia.today.wildfire.residents_in_zone}} residents live in the wildfire zone.",
-      "duration_s": 8,
+      "duration_s": 7,
       "move_s": 6,
       "view": {
         "longitude": -0.325,
@@ -141,11 +138,11 @@
       }
     },
     {
-      "id": "split",
+      "id": "exposed",
       "chapter": "today",
-      "title": "Heat, and a city in parts",
-      "caption": "About {{valencia.today.any_zone.residents_about}} residents live in a hazard zone.",
-      "duration_s": 11,
+      "title": "Everyone in a hazard zone today",
+      "caption": "About {{valencia.today.any_zone.residents_about}} residents live in a hazard zone today.",
+      "duration_s": 8,
       "move_s": 6,
       "view": {
         "longitude": -0.371,
@@ -160,23 +157,19 @@
       },
       "set": {
         "on": {
-          "heat": true
+          "river": true,
+          "coast": true,
+          "fire": true
         }
-      },
-      "steps": [
-        {
-          "at_s": 4.5,
-          "caption": "Without hazard streets, the city splits {{valencia.today.network_split.north_pct}}% north, {{valencia.today.network_split.south_pct}}% south."
-        }
-      ]
+      }
     },
     {
       "id": "plan",
       "chapter": "plan",
       "title": "The plan",
-      "caption": "In the plan, all {{valencia.plan.population.residents}} residents live outside the hazard zones.",
-      "duration_s": 20,
-      "move_s": 6,
+      "caption": "In the plan, {{valencia.plan.any_zone.residents}} residents live in a hazard zone.",
+      "duration_s": 9,
+      "move_s": 5,
       "view": {
         "longitude": -0.376,
         "latitude": 39.462,
@@ -191,24 +184,221 @@
       "set": {
         "mode": "plan",
         "all": false
+      }
+    },
+    {
+      "id": "moves",
+      "chapter": "plan",
+      "title": "How residents move",
+      "caption": "{{valencia.plan.moves.residents}} residents move to safe ground nearby.",
+      "needs": [
+        "moves"
+      ],
+      "without": "{{valencia.plan.moves.residents}} residents move to safe ground nearby.",
+      "duration_s": 16,
+      "move_s": 5,
+      "view": {
+        "longitude": -0.3475,
+        "latitude": 39.4615,
+        "zoom": 13.0,
+        "pitch": 46,
+        "bearing": -18
       },
-      "steps": [
+      "end": {
+        "zoom": 13.1,
+        "bearing": -6
+      },
+      "set": {
+        "mode": "plan",
+        "all": false,
+        "on": {
+          "river": true,
+          "coast": true,
+          "moves": true
+        }
+      },
+      "moves": [
         {
-          "at_s": 8,
-          "caption": "{{valencia.plan.moves.residents}} residents move {{valencia.plan.moves.mean_distance_m}} m on average."
+          "from": [
+            -0.355607,
+            39.454596
+          ],
+          "to": [
+            -0.365764,
+            39.455056
+          ],
+          "radius_m": 125,
+          "marks": 9,
+          "hazard": "river",
+          "clock": [
+            0.04,
+            0.36
+          ]
         },
         {
-          "at_s": 14,
+          "from": [
+            -0.347061,
+            39.454113
+          ],
+          "to": [
+            -0.347232,
+            39.465436
+          ],
+          "ctrl": [
+            -0.345108,
+            39.459793
+          ],
+          "radius_m": 104,
+          "marks": 6,
+          "hazard": "river",
+          "clock": [
+            0.34,
+            0.66
+          ]
+        },
+        {
+          "from": [
+            -0.328963,
+            39.460745
+          ],
+          "to": [
+            -0.330855,
+            39.473021
+          ],
+          "radius_m": 75,
+          "marks": 3,
+          "hazard": "coast",
+          "clock": [
+            0.64,
+            0.96
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "at_s": 6,
+          "caption": "They move {{valencia.plan.moves.mean_distance_m}} m on average."
+        },
+        {
+          "at_s": 11,
           "caption": "{{valencia.plan.freed_land.area_km2}} km² of hazard land become park, shoreline and fire break."
         }
       ]
     },
     {
-      "id": "district",
+      "id": "safe_river",
       "chapter": "plan",
+      "title": "River flood: today and plan",
+      "caption": "River flood today: {{valencia.today.flood_river.residents_in_zone}} residents in the zone.",
+      "duration_s": 8,
+      "move_s": 4,
+      "view": {
+        "longitude": -0.375,
+        "latitude": 39.447,
+        "zoom": 12.2,
+        "pitch": 54,
+        "bearing": -12
+      },
+      "end": {
+        "zoom": 12.1,
+        "bearing": 0
+      },
+      "set": {
+        "mode": "today",
+        "all": false,
+        "on": {
+          "river": true,
+          "moves": false
+        }
+      },
+      "steps": [
+        {
+          "at_s": 3.5,
+          "set": {
+            "mode": "plan"
+          },
+          "caption": "River flood with the plan: {{valencia.plan.flood_river.residents_in_zone}} residents in the zone."
+        }
+      ]
+    },
+    {
+      "id": "safe_coast",
+      "chapter": "plan",
+      "title": "Coastal flood: today and plan",
+      "caption": "Coastal flood today: {{valencia.today.flood_coast.residents_in_zone}} residents in the zone.",
+      "duration_s": 8,
+      "move_s": 4,
+      "view": {
+        "longitude": -0.327,
+        "latitude": 39.458,
+        "zoom": 12.9,
+        "pitch": 58,
+        "bearing": 24
+      },
+      "end": {
+        "latitude": 39.463,
+        "bearing": 34
+      },
+      "set": {
+        "mode": "today",
+        "all": false,
+        "on": {
+          "coast": true,
+          "moves": false
+        }
+      },
+      "steps": [
+        {
+          "at_s": 3.5,
+          "set": {
+            "mode": "plan"
+          },
+          "caption": "Coastal flood with the plan: {{valencia.plan.flood_coast.residents_in_zone}} residents in the zone."
+        }
+      ]
+    },
+    {
+      "id": "safe_fire",
+      "chapter": "plan",
+      "title": "Wildfire: today and plan",
+      "caption": "Wildfire today: {{valencia.today.wildfire.residents_in_zone}} residents in the zone.",
+      "duration_s": 8,
+      "move_s": 4,
+      "view": {
+        "longitude": -0.325,
+        "latitude": 39.362,
+        "zoom": 12.0,
+        "pitch": 60,
+        "bearing": 10
+      },
+      "end": {
+        "latitude": 39.37,
+        "bearing": 2
+      },
+      "set": {
+        "mode": "today",
+        "all": false,
+        "on": {
+          "fire": true,
+          "moves": false
+        }
+      },
+      "steps": [
+        {
+          "at_s": 3.5,
+          "set": {
+            "mode": "plan"
+          },
+          "caption": "Wildfire with the plan: {{valencia.plan.wildfire.residents_in_zone}} residents in the zone."
+        }
+      ]
+    },
+    {
+      "id": "district",
+      "chapter": "functions",
       "title": "One district, its numbers and its receipt",
       "caption": "{{valencia.plan.districts.count}} housing districts, every number with its toolkit receipt.",
-      "duration_s": 15,
+      "duration_s": 11,
       "move_s": 5,
       "view": {
         "longitude": -0.39,
@@ -225,14 +415,18 @@
           "at_s": 6,
           "pick": true
         }
-      ]
+      ],
+      "set": {
+        "mode": "plan",
+        "all": false
+      }
     },
     {
       "id": "network",
-      "chapter": "network",
+      "chapter": "functions",
       "title": "The living network",
       "caption": "The network grows on safe streets only.",
-      "duration_s": 20,
+      "duration_s": 15,
       "move_s": 6,
       "view": {
         "longitude": -0.376,
@@ -257,10 +451,10 @@
     },
     {
       "id": "crossings",
-      "chapter": "network",
+      "chapter": "functions",
       "title": "Crossings through the hazard zones",
       "caption": "The grown network keeps {{valencia.growth.grown.crossings.count}} crossings through hazard zones.",
-      "duration_s": 13,
+      "duration_s": 9,
       "move_s": 5,
       "view": {
         "longitude": -0.3587,
@@ -285,13 +479,13 @@
     },
     {
       "id": "power",
-      "chapter": "systems",
+      "chapter": "functions",
       "title": "Solar sites and replacement substations",
       "caption": "New solar and moved substations stand on safe ground.",
       "needs": [
         "substations"
       ],
-      "duration_s": 10,
+      "duration_s": 9,
       "move_s": 5,
       "view": {
         "longitude": -0.3635,
@@ -315,7 +509,7 @@
     },
     {
       "id": "shade",
-      "chapter": "systems",
+      "chapter": "functions",
       "title": "Shade plan",
       "caption": "Tree rows shade the hottest streets.",
       "needs": [
@@ -327,7 +521,7 @@
           "heat": true
         }
       },
-      "duration_s": 8,
+      "duration_s": 7,
       "move_s": 4,
       "view": {
         "longitude": -0.376,
@@ -344,7 +538,7 @@
     },
     {
       "id": "shelters",
-      "chapter": "systems",
+      "chapter": "functions",
       "title": "Shelters",
       "caption": "{{valencia.shelters.residents.within_limit_pct}}% of residents walk under {{valencia.shelters.walk.limit_m}} m to one of {{valencia.shelters.sites.count}} shelters.",
       "needs": [
@@ -355,7 +549,7 @@
           "heat": true
         }
       },
-      "duration_s": 12,
+      "duration_s": 11,
       "move_s": 5,
       "view": {
         "longitude": -0.380404,
@@ -387,7 +581,7 @@
       "needs": [
         "growth_strike"
       ],
-      "duration_s": 12,
+      "duration_s": 10,
       "move_s": 5,
       "view": {
         "longitude": -0.366,
@@ -416,7 +610,7 @@
       "chapter": "finale",
       "title": "All worst cases together",
       "caption": "Every worst case on: {{valencia.plan.flood_river.residents_in_zone}} residents in river flood, {{valencia.plan.flood_coast.residents_in_zone}} coastal, {{valencia.plan.wildfire.residents_in_zone}} wildfire.",
-      "duration_s": 20,
+      "duration_s": 16,
       "move_s": 7,
       "view": {
         "longitude": -0.37,

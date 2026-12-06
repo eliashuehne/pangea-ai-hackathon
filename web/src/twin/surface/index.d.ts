@@ -91,11 +91,15 @@ export interface SurfaceHost {
     retry: boolean;
     text: string | null;
     canPlay: boolean;
+    /** The utopia draft of the city can be played (GET /utopia). */
+    canUtopia?: boolean;
     active: boolean;
     scenes: { id: string; title: string }[];
     warnings: string[];
     start(): void;
     play(scene?: string): void;
+    /** Plays the utopia draft: new parks, moves out of the zones, the city from above, then today and after. */
+    utopia?(): void;
     close(): void;
     hasEvidence(): boolean;
     evidence(): void;

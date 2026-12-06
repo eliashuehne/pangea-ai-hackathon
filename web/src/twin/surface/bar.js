@@ -71,6 +71,7 @@ function menuHTML(S, st) {
     ${S.pieces.about ? `<button class="o2-menu-row" data-act="about"><span class="o2-tick"></span><span class="o2-lbl">About the data</span>${keyOfAbout(S) ? `<kbd>${esc(keyLabel(keyOfAbout(S)))}</kbd>` : ''}</button>` : ''}
     ${tools.length ? `<div class="o2-menu-sep"></div>${tools.map((t) => `<button class="o2-menu-row${t.on ? ' on' : ''}" data-tool="${esc(t.id)}"><span class="o2-tick">${t.on ? ICON.check : ''}</span><span class="o2-lbl">${esc(t.label)}</span></button>`).join('')}` : ''}
     ${city?.canStart ? cityAction(city.retry ? 'Retry Save the city' : 'Save the city', 'save-city') : ''}
+    ${city?.canUtopia ? cityAction('Play utopia', 'play-utopia') : ''}
     ${city?.canPlay ? `<div class="o2-menu-sep"></div>
       ${cityAction('Play changes', 'play-changes')}
       ${cityAction('What changed', 'what-changed', `aria-expanded="${!!S.view.changes}"`)}
@@ -183,11 +184,12 @@ export function click(S, e) {
   else if (act === 'flight') host.toggleFlight && host.toggleFlight();
   else if (act === 'menu') (S.view.menu = !S.view.menu), render(S);
   else if (act === 'what-changed') (S.view.changes = !S.view.changes), render(S);
-  else if (['save-city', 'play-changes', 'open-change', 'close-changes'].includes(act)) {
+  else if (['save-city', 'play-changes', 'open-change', 'close-changes', 'play-utopia'].includes(act)) {
     const city = host.saveCity?.();
     S.view.menu = false;
     render(S);
     if (act === 'save-city') city?.start();
+    else if (act === 'play-utopia') city?.utopia?.();
     else if (act === 'close-changes') city?.close();
     else city?.play(a.dataset.change);
   }

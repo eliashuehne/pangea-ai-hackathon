@@ -34,6 +34,7 @@ const INTERACTIVE = 'input, textarea, select, button, a, [contenteditable="true"
 export function Tour({ tour, fromUrl = true }: { tour: TourEngine; fromUrl?: boolean }) {
   const gl = useThree((s) => s.gl);
   const copy = useRef<HTMLCanvasElement | null>(null);
+  const wipeEdge = useRef<HTMLDivElement | null>(null);
   const arm = useRef(false);
   const begun = useRef(false);
 
@@ -71,6 +72,12 @@ export function Tour({ tour, fromUrl = true }: { tour: TourEngine; fromUrl?: boo
     canvas.setAttribute("aria-hidden", "true");
     Object.assign(canvas.style, { position: "absolute", inset: "0", width: "100%", height: "100%", pointerEvents: "none", visibility: "hidden", transformOrigin: "50% 50%" });
     gl.domElement.parentElement?.appendChild(canvas);
+    // The edge of a wipe: a thin white line where the picture before ends.
+    const edge = document.createElement("div");
+    edge.setAttribute("aria-hidden", "true");
+    Object.assign(edge.style, { position: "absolute", top: "0", bottom: "0", width: "2px", marginLeft: "-1px", background: "rgba(255,255,255,0.92)", boxShadow: "0 0 0 1px rgba(0,0,0,0.08)", pointerEvents: "none", visibility: "hidden" });
+    gl.domElement.parentElement?.appendChild(edge);
+    wipeEdge.current = edge;
     const signal = () => window.dispatchEvent(new Event("twin:tour"));
     const unsubscribe = fromUrl ? undefined : tour.subscribe(signal);
     signal();
@@ -79,7 +86,9 @@ export function Tour({ tour, fromUrl = true }: { tour: TourEngine; fromUrl?: boo
       window.removeEventListener("keydown", onKey);
       unsubscribe?.();
       canvas.remove();
+      edge.remove();
       copy.current = null;
+      wipeEdge.current = null;
       if (shared.tour === tour.api) delete shared.tour;
     };
   }, [tour, gl, fromUrl]);
@@ -98,11 +107,29 @@ export function Tour({ tour, fromUrl = true }: { tour: TourEngine; fromUrl?: boo
     arm.current = out.arm;
     const canvas = copy.current;
     if (!canvas) return;
+    const edge = wipeEdge.current;
     if (out.veil > 0) {
       canvas.style.visibility = "visible";
-      canvas.style.opacity = String(out.veil);
-      canvas.style.transform = `scale(${out.push})`;
-    } else if (canvas.style.visibility !== "hidden") canvas.style.visibility = "hidden";
+      if (out.wipe) {
+        // A wipe keeps the picture before whole and moves its left edge across the screen.
+        const at = `${((1 - out.veil) * 100).toFixed(2)}%`;
+        canvas.style.opacity = "1";
+        canvas.style.transform = "none";
+        canvas.style.clipPath = `inset(0 0 0 ${at})`;
+        if (edge) {
+          edge.style.left = at;
+          edge.style.visibility = "visible";
+        }
+      } else {
+        canvas.style.opacity = String(out.veil);
+        canvas.style.transform = `scale(${out.push})`;
+        canvas.style.clipPath = "none";
+        if (edge) edge.style.visibility = "hidden";
+      }
+    } else {
+      if (canvas.style.visibility !== "hidden") canvas.style.visibility = "hidden";
+      if (edge && edge.style.visibility !== "hidden") edge.style.visibility = "hidden";
+    }
   }, -1);
 
   // After the picture is drawn (the effect composer draws at priority 1): copy it while a dissolve is near.
