@@ -199,3 +199,18 @@ def test_sandbox_without_copy_on_write_links_raw_and_copies_the_rest(repo, tmp_p
     box = jury.make_sandbox(repo.root, tmp_path, cow=False)
     assert (box / "data" / "raw").is_symlink() and not (box / "scripts").is_symlink()
     assert (box / "data" / "calllog.jsonl").read_text() == repo.log.read_text()
+
+
+def test_calc_note_uses_scaled_unrounded_inputs(repo, tmp_path):
+    # register raw is the source value before scale: 12.34 residents -> 0.01234 thousand
+    area = toolkit("valencia.today.people.thousands", 0.012, round=3, scale=0.001)
+    area["raw"] = 12.34
+    exact = {"id": "valencia.today.people.back", "value": 12, "unit": "residents", "text": "t.",
+             "source": {"kind": "calc", "expr": "a * 1000", "inputs": {"a": area["id"]}, "round": 0}}
+    res = check(repo, [area, exact], tmp_path)
+    assert res[area["id"]].status == jury.OK and res[exact["id"]].status == jury.OK
+    assert res[exact["id"]].notes == []
+    exact["source"]["round"] = 1
+    exact["value"] = 12.0
+    res = check(repo, [area, exact], tmp_path)
+    assert res[exact["id"]].notes == ["from the unrounded inputs the value is 12.3"]

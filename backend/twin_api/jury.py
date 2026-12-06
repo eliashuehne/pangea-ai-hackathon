@@ -276,7 +276,9 @@ def check_calc(entry: dict, by_id: dict, check) -> Result:
         if res.status == CANNOT:
             return Result(eid, CANNOT, "input_cannot", reason=f"input {ref} cannot be checked: {res.reason}")
         env[name] = dep.get("value")
-        env_raw[name] = dep.get("raw", dep.get("value"))
+        raw = dep.get("raw")  # the source value before scale and round
+        env_raw[name] = (raw * (dep.get("source") or {}).get("scale", 1)
+                         if R.is_number(raw) else dep.get("value"))
     try:
         raw = R.calc(src.get("expr", ""), env)
         raw_unrounded = R.calc(src.get("expr", ""), env_raw)
