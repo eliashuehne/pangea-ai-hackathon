@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/ and plan/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 179,
+  "lines": 182,
   "tools": {
    "list_layers": 1,
    "find_place": 26,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 28,
-   "read_sites": 58,
+   "read_sites": 61,
    "save_shapes": 17,
    "find_scenes": 2
   },
   "status": {
-   "finished": 149,
+   "finished": 152,
    "error": 5,
    "call_again": 25
   },
@@ -821,8 +821,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 1998668,
-   "sha256": "a81e095cc7a29ddf105be0b4dc2038ede3832aab789bde438eefe3205d3ed0ad",
+   "bytes": 2070700,
+   "sha256": "894dee198cce163e923c0022d7ba9f2011e91da6e5205e2325cbe1801f903dc0",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -832,7 +832,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 179
+    "lines": 182
    }
   },
   {
@@ -1160,8 +1160,8 @@
   },
   {
    "path": "data/numbers.d/shelters.json",
-   "bytes": 1128670,
-   "sha256": "bd31e66c69d3db403bb36ac4c4a7f72c7cb033d0710b870241752434a22f6a60",
+   "bytes": 1132568,
+   "sha256": "f00f1becb09a42c0d013bf7808f84abe55115f95703cc8f4d7b77cc989b407ba",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1205,8 +1205,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1763413,
-   "sha256": "1f306de11cbe12e3353e5557d48f559f1fd9488ccce8dc8f3c43396d9256ac86",
+   "bytes": 1767733,
+   "sha256": "c9592f342a1c1abbaa6a65c3dfb8d16ca3ceee75da6a6e95984420cb19367e12",
    "format": "json",
    "in_git": true,
    "category": "register",
