@@ -44,7 +44,8 @@ const modules = MODULE_IDS.map((id) => {
 
 const io = createIO();
 const keys = createKeys();
-const numbers = await createNumbers(io);
+// ?numbers=<path> reads the registry from another file (for tests before the registry is merged).
+const numbers = await createNumbers(io, params.get('numbers') || SOURCES.numbers.path);
 
 // ---------------------------------------------------------------- state changes
 function approach(cur, target, dt, upS, downS) {
