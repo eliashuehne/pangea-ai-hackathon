@@ -300,16 +300,30 @@ def _road_candidates(inputs, prior, *, variant: str = "balanced"):
         feasible.append((score, line, props, served, segment["len_any"]))
     if not feasible:
         raise MissingInputs("No single modeled crossing joins two populated road components.")
-    best = max(feasible, key=lambda fit: fit[0])
     if variant == "short_crossing":
         threshold = MIN_SHORT_CROSSING_SHARE * max(fit[3] for fit in feasible)
-        best = min((fit for fit in feasible if fit[3] >= threshold),
-                   key=lambda fit: (fit[4], -fit[3], -fit[0][1], _walking_nodes(fit[1])))
-    _, line, props, served, exposed = best
+        ranked = sorted(
+            feasible,
+            key=lambda fit: (fit[3] < threshold, fit[4], -fit[3], -fit[0][1], _walking_nodes(fit[1])),
+        )
+    else:
+        ranked = sorted(feasible, key=lambda fit: fit[0], reverse=True)
+    _, line, props, served, exposed = ranked[0]
     label = str(props.get("name") or "Crossing candidate")
     features = [_feature({"type": "LineString", "coordinates": line}, "bridge_candidate", label,
                          residents_connected=round(served), exposed_m=round(exposed),
                          largest_component_before=round(current), grid_resolution_m=grid.cell_m)]
+    candidates_out = [
+        {
+            "rank": rank,
+            "name": str(c_props.get("name") or "Crossing candidate"),
+            "residents_connected": round(c_served),
+            "gain_residents": round(max(0.0, c_served - current)),
+            "exposed_m": round(c_exposed),
+            "geometry": {"type": "LineString", "coordinates": c_line},
+        }
+        for rank, (_, c_line, c_props, c_served, c_exposed) in enumerate(ranked[:20], 1)
+    ]
     return {"status": "limited",
             "reason": "Compared modeled road closures and reconnection. Structural feasibility remains unevaluated.",
             "scene": _scene("roads", "Reconnect roads across the flood",
@@ -317,28 +331,38 @@ def _road_candidates(inputs, prior, *, variant: str = "balanced"):
                             features, on=("river",)),
             "outputs": {"largest_component_before": round(current),
                         "largest_component_with_crossing": round(max(current, served)),
-                        "crossing_exposed_m": round(exposed)}}
+                        "crossing_exposed_m": round(exposed),
+                        "candidates": candidates_out}}
 
 
 def _transmission(inputs, _prior):
     grid, band = _flood(inputs, regional=False)
-    best = None
+    exposed_lines = []
     for line, props in _lines(inputs.features("osm.power_lines")):
         segment = sample_road(line, grid.cell_of, band)
         if segment["cells"] and all(math.isfinite(band[i]) for i in segment["cells"]) and segment["len_any"] > 0:
-            if best is None or segment["len_any"] > best[0]:
-                best = segment["len_any"], line, props
-    if best is None:
+            exposed_lines.append((segment["len_any"], line, props))
+    if not exposed_lines:
         raise MissingInputs("No transmission line with modeled flood exposure was found.")
-    exposed, line, props = best
+    exposed_lines.sort(key=lambda row: -row[0])
+    exposed, line, props = exposed_lines[0]
     features = [_feature({"type": "LineString", "coordinates": line}, "harden_line",
                          str(props.get("name") or "Exposed transmission line"),
                          exposed_m=round(exposed), grid_resolution_m=grid.cell_m)]
+    candidates_out = [
+        {
+            "rank": rank,
+            "name": str(c_props.get("name") or "Exposed transmission line"),
+            "exposed_m": round(c_exposed),
+            "geometry": {"type": "LineString", "coordinates": c_line},
+        }
+        for rank, (c_exposed, c_line, c_props) in enumerate(exposed_lines[:20], 1)
+    ]
     return {"status": "limited",
             "reason": "Found a hardening candidate. Corridor, load and capacity checks are unavailable.",
             "scene": _scene("transmission", "Protect an exposed transmission line",
                             "We flag this flood-exposed line for hardening.", features, on=("river",)),
-            "outputs": {"exposed_length_m": round(exposed)}}
+            "outputs": {"exposed_length_m": round(exposed), "candidates": candidates_out}}
 
 
 def _walking_nodes(line):
@@ -467,6 +491,7 @@ def _parks(inputs, prior):
 
     best_score = (0.0, 0.0)
     best = None
+    ranked_parks: list[tuple[tuple[float, float], int]] = []
     gap_anchors = {}
     for i in sorted(freed):
         y, x = divmod(i, grid.w)
@@ -500,10 +525,11 @@ def _parks(inputs, prior):
                 extra, node = gap_anchors[j]
                 if node is not None and extra + entry_dist <= PARK_ACCESS_M:
                     nearby.append((node, extra, population[j], j))
-        if not nearby or sum(amount for _, _, amount, _ in nearby) < best_score[0]:
+        cutoff = ranked_parks[-1][0][0] if len(ranked_parks) >= 20 else 0.0
+        if not nearby or sum(amount for _, _, amount, _ in nearby) < cutoff:
             continue
         served = count_within_walk(adjacency, entry, entry_dist, nearby)
-        if served <= 0 or served < best_score[0]:
+        if served <= 0 or served < cutoff:
             continue
         flood_nearby = []
         if flood_graphs and dry_access(i, entry):
@@ -511,6 +537,9 @@ def _parks(inputs, prior):
         # Keep ordinary walking coverage comparable and prefer flood continuity when daily coverage ties.
         flood_walk_open = count_within_walk(flood_graphs[0], entry, entry_dist, flood_nearby) if flood_nearby else 0
         score = served, flood_walk_open
+        ranked_parks.append((score, i))
+        ranked_parks.sort(key=lambda row: (row[0][0], row[0][1], -row[1]), reverse=True)
+        del ranked_parks[20:]
         if score > best_score:
             best_score = score
             best = i, count_within_walk(flood_graphs[1], entry, entry_dist, flood_nearby) if flood_nearby else 0
@@ -518,8 +547,19 @@ def _parks(inputs, prior):
         raise MissingInputs("No freed land candidate improved modeled walking access to parks.")
     i, flood_walk_closed = best
     served, flood_walk_open = best_score
+    candidates_out = [
+        {
+            "rank": rank,
+            "cell": int(c_i),
+            "lon": round(grid.center(c_i)[0], 6),
+            "lat": round(grid.center(c_i)[1], 6),
+            "residents_with_modeled_walk": round(c_served),
+            **({"residents_with_modeled_flood_walk": round(c_flood)} if flood_graphs else {}),
+        }
+        for rank, ((c_served, c_flood), c_i) in enumerate(ranked_parks, 1)
+    ]
     outputs = {"residents_with_modeled_walk": round(served), "walk_limit_m": PARK_ACCESS_M,
-               "walking_scope": "ordinary_network_only"}
+               "walking_scope": "ordinary_network_only", "candidates": candidates_out}
     limitations = "Access includes straight-line links from cell centers to mapped roads. Hydraulic effects are untested."
     if flood_graphs and math.isfinite(river[i]):
         outputs.update(walking_scope="conditional_river_flood",
@@ -710,7 +750,7 @@ def _shelters(inputs, _prior):
         shelters.append((anchor, flooded))
     if not len(at_risk):
         return {"status": "completed", "reason": "No resident lives in the modeled river flood zone.",
-                "outputs": {"residents_in_flood_zone": 0, "shelters_mapped": len(shelters)}}
+                "outputs": {"residents_in_flood_zone": 0, "shelters_mapped": len(shelters), "candidates": []}}
     lat0 = grid.north - grid.h * grid.px / 2
     centres = np.array([grid.center(int(i)) for i in at_risk])
     rx, ry = _xy(centres[:, 0], centres[:, 1], lat0)
@@ -745,7 +785,12 @@ def _shelters(inputs, _prior):
     outputs = {"residents_in_flood_zone": round(total), "residents_near_dry_shelter_today": round(today),
                "residents_near_dry_shelter_after": round(after), "shelters_mapped": len(shelters),
                "shelters_flooded": sum(1 for _, flooded in shelters if flooded), "new_sites": len(sites),
-               "reach_m": SHELTER_REACH_M}
+               "reach_m": SHELTER_REACH_M,
+               "candidates": [
+                   {"rank": rank, "lon": round(anchor[0], 6), "lat": round(anchor[1], 6),
+                    "residents_reached": gain, "reach_m": SHELTER_REACH_M}
+                   for rank, (anchor, gain) in enumerate(sites, 1)
+               ]}
     features = [_feature(_point(*anchor), "shelter_candidate", "Candidate shelter site",
                          residents_reached=gain, reach_m=SHELTER_REACH_M, grid_resolution_m=grid.cell_m)
                 for anchor, gain in sites]
@@ -785,7 +830,14 @@ def _heat(inputs, _prior):
     outputs = {"residents_modeled": round(sum(row[1] for row in rows)), "hot_days_threshold": round(threshold, 1),
                "residents_hot_without_shade": round(sum(row[1] for row in exposed)),
                "residents_in_planting_sites": round(sum(row[1] for row in picked)), "planting_sites": len(picked),
-               "shade_tree_m": SHADE_TREE_M}
+               "shade_tree_m": SHADE_TREE_M,
+               "candidates": [
+                   {"rank": rank, "cell": i, "lon": round(homes.center(i)[0], 6),
+                    "lat": round(homes.center(i)[1], 6), "residents": round(n),
+                    "hot_days": round(days, 1), "tree_height_m": round(canopy, 1),
+                    "score": round(n * days, 1)}
+                   for rank, (i, n, days, canopy) in enumerate(picked, 1)
+               ]}
     if not picked:
         return {"status": "completed", "reason": "Every populated hot cell already has trees of shade height.",
                 "outputs": outputs}
@@ -801,9 +853,20 @@ def _heat(inputs, _prior):
             "outputs": outputs}
 
 
+from ..planner.evaluators_extra import (
+    evaluate_active_travel,
+    evaluate_buildings,
+    evaluate_clean_power,
+    evaluate_habitat,
+    evaluate_transit,
+    evaluate_wetlands,
+)
+
 EVALUATORS = {
     "housing": _housing, "roads": _road_candidates, "transmission": _transmission,
     "parks": _parks, "stress_test": _stress, "services": _services, "shelters": _shelters, "heat": _heat,
+    "buildings": evaluate_buildings, "active_travel": evaluate_active_travel, "transit": evaluate_transit,
+    "clean_power": evaluate_clean_power, "wetlands": evaluate_wetlands, "habitat": evaluate_habitat,
 }
 
 

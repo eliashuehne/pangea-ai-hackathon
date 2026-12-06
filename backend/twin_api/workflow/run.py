@@ -513,7 +513,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                     if row.status == "planned":
                         row.status = "skipped"
                 status.phase, status.completed = "complete", status.total
-                return await asyncio.to_thread(
+                rev = await asyncio.to_thread(
                     store.publish_revision, engine, project_id, job_id,
                     data_version=",".join(sorted(versions)) or checked.get("data_version"),
                     receipt_ids=receipt_ids + extras.receipt_ids,
@@ -522,6 +522,10 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                     import_progress=status.model_dump(mode="json"),
                     import_message=("Skipped: " + " | ".join(skipped)) if skipped else None,
                 )
+                from ..planner.runner import run_auto_quick_after_import
+
+                await asyncio.to_thread(run_auto_quick_after_import, engine, project_id, rev)
+                return rev
 
             await ingestion.run_graph(discover, fetch, publish,
                                       permanent=(RequiredExportFailed, ToolkitUnavailable))
