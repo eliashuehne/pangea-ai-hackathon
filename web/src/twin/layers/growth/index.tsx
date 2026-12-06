@@ -37,11 +37,11 @@ import type { LayerContext, LayerDef } from "../types";
 // ---- display assumptions (not model values) ----------------------------------------------------
 // Colours come from e1/code.ts (row "Network" of docs/twin-design.md); lifts follow the network layer of package 2.
 const CASING_DAY = "#ffffff"; // casing of the network line by day and at golden hour (docs/twin-design.md)
-const CASING_PX = 1.2; // the casing shows this many pixels on each side of the line
+const CASING_PX = 0.6; // the casing shows this many pixels on each side of the line
 const ZONE_OPACITY = 0.14; // the counted zones as faint flat tints in their E1 hues
 const WIDTH_MAX_M = 26; // width of a tube with r = 255
-const WIDTH_MIN_PX = 1.2; // a tube that is alive is at least this many pixels wide
-const WIDTH_MAX_PX = 5.5; // on screen a tube with r = 255 is at least this many pixels wide
+const WIDTH_MIN_PX = 1.6; // a tube that is alive is at least this many pixels wide
+const WIDTH_MAX_PX = 9; // on screen a tube with r = 255 is at least this many pixels wide
 const GROUND_LIFT_M = 0.9; // the tubes lie this far above the ground, over the street surface
 const CROSSING_WIDTH_M = 16;
 const CROSSING_LIFT_M = 1.4;
@@ -209,7 +209,7 @@ function tubeMaterial(color: string, extraPx: number, depthTest: boolean) {
       void main() {
         float alive = step(1.0, aR) * step(aReach, uFront);
         float k = aR / 255.0;
-        float w = alive * (max(uWidthMax * k, (uMinPx + (uMaxPx - uMinPx) * k) * uMPerPx) + 2.0 * uExtraPx * smoothstep(0.0, 0.35, k) * uMPerPx);
+        float w = alive * (max(uWidthMax * k, (uMinPx + (uMaxPx - uMinPx) * k * k) * uMPerPx) + 2.0 * uExtraPx * smoothstep(0.0, 0.35, k) * uMPerPx);
         vec3 p = position + vec3(aOffset.x, 0.0, aOffset.y) * 0.5 * w;
         vR = alive * aR;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
