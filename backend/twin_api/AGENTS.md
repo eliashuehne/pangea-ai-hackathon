@@ -18,6 +18,7 @@ The root [AGENTS.md](../../AGENTS.md) and [docs/decisions.md](../../docs/decisio
 | Valencia analysis | `plan/`, `systems/`, `features/`, `network.py`, `safe_network.py`, `network_growth.py`, `boundary.py`, `limits.py` | Command-line modules for the submission. Run from `backend/` with `uv run python -m twin_api.<module>`. They write files in the repo and register fragments in `data/numbers.d/`. |
 | Register and jury | `register.py`, `register_entries.py`, `jury.py` | Build and check `data/numbers.json`; re-run the commands behind each number. |
 | City health | `health/` | City Health engine (locks and pillars), auto-utopia proposal generator and derivation cache behind `/api/v1/projects/{id}/evaluations` and `proposals/auto`. |
+| Utopia flight | `utopia/` | The most livable version of any city from its stored revision (moves out of the counted zones through the Save the city allocator, parks on freed land and pocket parks), a livability and a resilience score today and after, and the scenes of its flight, behind `/api/v1/projects/{id}/utopia`. The twin plays it with the Save the city player (`?utopia=1`). |
 
 ## Reuse these, do not copy them
 
