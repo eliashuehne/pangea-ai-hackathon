@@ -7,7 +7,7 @@
   "grid_50m": "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
   "roads": "data/raw/b0896891eb575025_export-features-roads.geojson",
   "buildings": "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
-  "network_edges": null
+  "network_edges": "network/edges.geojson"
  },
  "call_ids": {
   "grid_100m": "6b9539797ece4388",
@@ -15,7 +15,8 @@
   "roads": "b0896891eb575025",
   "buildings": "1c93ea29099c3ea4",
   "check_city": "9924905561477caa",
-  "boundary_ref": "e39384d8b7900f24"
+  "boundary_ref": "e39384d8b7900f24",
+  "network_edges": null
  },
  "walk_limit_m": 500,
  "walk_limit_reason": "Every resident reaches a shelter within this walking distance on streets outside all counted zones. 500 m was proposed in the team briefing; at a slow walking pace it is a walk of about ten minutes, short enough for a flash flood without warning.",
@@ -27,7 +28,12 @@
  },
  "design_share": 1.0,
  "design_share_reason": "Each shelter holds every resident of its catchment at the same time. This is the upper bound: after the plan nobody lives in a counted zone, so a real event sends only part of the catchment to the shelter.",
- "walk_exclude_classes": ["motorway", "trunk"],
+ "walk_exclude_classes": [
+  "motorway",
+  "trunk"
+ ],
+ "street_zone_rule": "both_grids",
+ "street_zone_rule_reason": "both_grids: a street edge is safe when it lies outside every counted zone in the 100 m grid and outside river and coast in the 50 m grid. flood_from_50m takes river and coast from the 50 m grid only, as the network model does; on plan v0 it saves 8 of 356 sites.",
  "sample_step_m": 10,
  "site_margin_m": 25,
  "snap_max_m": 150,
@@ -38,8 +44,17 @@
  "metres_per_floor": 3.0,
  "cluster_radius_m": 100,
  "cluster_radius_reason": "Floor area of the buildings on safe ground within this distance of a site is reported, because one building is often too small for a whole catchment.",
- "park_exit_hazards": ["flood_river", "flood_coast"],
+ "park_exit_hazards": [
+  "flood_river",
+  "flood_coast"
+ ],
  "park_snap_max_m": 500,
- "sensitivity_limits_m": [300, 400, 500, 750],
- "data_version": "2026-12-02b"
+ "sensitivity_limits_m": [
+  300,
+  400,
+  500,
+  750
+ ],
+ "data_version": "2026-12-02b",
+ "network_note": "When network/edges.geojson (Living City network) exists, every route reports its length on the network and every shelter its walk to the network. Routes stay the shortest walks on safe streets."
 }
