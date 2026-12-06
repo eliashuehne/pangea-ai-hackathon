@@ -35,15 +35,16 @@ URL parameters: `?network=<folder>`, `?growth=<folder>`, `?systems=<folder>`, `?
 
 ## The surface "one bar"
 
-`?skin=o2` replaces the panel by the surface that Johannes chose on 5 December (design O2): one bar at the bottom with the worst cases, today and plan, the ground, the time of day and the flight, and one statement at the top that changes with the selection. Use it with a world look, for example `?skin=o2&world=w3`. Without the parameter the panel stays as it is.
+The twin opens with the surface that Johannes chose on 5 December (design O2): one bar at the bottom with the worst cases, today and plan, the ground, the time of day and the flight, and one statement at the top that changes with the selection. It is made for the world looks, for example `?world=w3`. `?skin=classic` shows the panel of `ui.js` instead.
 
 - A click on a number opens its receipt. A missing registry id shows "receipt missing".
+- A clicked object reads as one sentence with its figures behind "All figures".
 - The ground switch of the bar changes between the drawn world and the aerial photo (key `S`). A switch for the time of day appears as soon as a part of the twin offers times of day (`ctx.shared.time`).
 - The button with three dots opens the other layers. "About the data" (key `I`) holds the legends of the modules and the list of keys.
 - While the flight runs, the bar shows pause, the scenes and the time. `?cap=film` shows the caption without a box.
-- `?ui=0`, the key `H` and the selectors below work as before. `#all` sits in the menu behind `#o2-more`; the key `0` does the same.
+- `?ui=0`, the key `H` and the selectors below work as before. The switches of the worst cases are in the bar. `#all` and the switches of the other layers (`#ctl-power` and the like) exist while the menu behind `#o2-more` is open; their keys and `window.twin.toggle(id)` work at any time.
 
-The surface is separate from the twin: `src/core/surface/` holds it and its interface (`src/core/surface/README.md`), `src/core/surface-twin.js` connects it to this twin. `src/core/ui.js` is unchanged.
+The surface is separate from the twin: `src/core/surface/` holds it and its interface (`src/core/surface/README.md`), `src/core/surface-twin.js` connects it to this twin, `src/core/surface-leads.js` gives each kind of object its sentence.
 
 ## Recording with demoreel
 
