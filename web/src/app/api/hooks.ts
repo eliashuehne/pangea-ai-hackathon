@@ -119,12 +119,16 @@ export function useStartImport(id: string) {
   });
 }
 
-// Settings page. Polls every 5 s while a project locates or imports, so status and sizes stay current.
-export function useAdminOverview() {
+export function useServerStatus() {
+  return useQuery({ queryKey: ["admin", "status"], queryFn: api.serverStatus, retry: false });
+}
+
+export function useAdminOverview(enabled: boolean) {
   return useQuery({
     queryKey: keys.admin,
     queryFn: api.adminOverview,
-    refetchInterval: (query) => (query.state.data?.projects.some((p) => isBusy(p.status)) ? 5000 : false),
+    enabled,
+    retry: false,
   });
 }
 

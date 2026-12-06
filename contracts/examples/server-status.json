@@ -1,0 +1,12 @@
+{
+  "disk": {
+    "total": 270553174016,
+    "used": 11578613760,
+    "free": 62231908352
+  },
+  "queue": {
+    "available": true,
+    "jobs": {},
+    "workers_alive": 0
+  }
+}

@@ -21,8 +21,8 @@ export function Layout() {
           <span className="text-muted-foreground hidden text-sm sm:inline">City projects with PangeAI receipts</span>
           <NavLink
             to="/settings"
-            aria-label="Settings"
-            title="Settings: storage and projects"
+            aria-label="Project administration"
+            title="Project administration"
             className="text-muted-foreground hover:text-foreground ml-auto aria-[current=page]:text-foreground focus-visible:ring-ring/50 -mr-2 flex size-8 items-center justify-center rounded-full outline-none focus-visible:ring-[3px]"
           >
             <Settings className="size-4" aria-hidden />

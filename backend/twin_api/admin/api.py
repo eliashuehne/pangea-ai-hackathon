@@ -87,6 +87,11 @@ class QueueStatus(BaseModel):
     workers_alive: int | None
 
 
+class ServerStatus(BaseModel):
+    disk: Disk | None
+    queue: QueueStatus
+
+
 class AdminOverview(BaseModel):
     login: str | None
     projects: list[ProjectStorage]
@@ -114,6 +119,16 @@ def _engine(request: Request) -> Engine:
     if not isinstance(source, PostGISSource):
         raise HTTPException(status_code=409, detail="The admin page needs TWIN_DATA_SOURCE=postgis")
     return source.engine
+
+
+@router.get("/status")
+def server_status(request: Request) -> ServerStatus:
+    with _engine(request).connect() as connection:
+        queue = usage.queue_status(connection)
+    return ServerStatus(
+        disk=usage.disk_status(default_storage()),
+        queue=QueueStatus.model_validate(queue),
+    )
 
 
 @router.get("/overview")

@@ -248,14 +248,17 @@ def store_status(storage: LocalStorage, referenced: set[str]) -> dict[str, Any]:
         if key not in referenced:
             unused += 1
             unused_bytes += stat.st_size
+    return {"files": files, "bytes": size, "unused_files": unused, "unused_bytes": unused_bytes,
+            "disk": disk_status(storage)}
+
+
+def disk_status(storage: LocalStorage) -> dict[str, int] | None:
     probe = storage.root if storage.root.exists() else storage.root.parent
-    disk = None
     try:
         total, used, free = shutil.disk_usage(probe)
-        disk = {"total": total, "used": used, "free": free}
     except OSError:
-        pass
-    return {"files": files, "bytes": size, "unused_files": unused, "unused_bytes": unused_bytes, "disk": disk}
+        return None
+    return {"total": total, "used": used, "free": free}
 
 
 # --- changing ------------------------------------------------------------------------

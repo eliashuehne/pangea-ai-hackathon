@@ -278,6 +278,11 @@ export interface ProjectStorage {
   last_job: { kind: string; state: string; step: string | null; message: string | null; updated_at: string } | null;
 }
 
+export interface ServerStatus {
+  disk: AdminOverview["store"]["disk"];
+  queue: AdminOverview["queue"];
+}
+
 export interface AdminOverview {
   login: string | null;
   projects: ProjectStorage[];
