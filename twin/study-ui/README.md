@@ -1,6 +1,6 @@
 # Surface study for the Valencia twin
 
-Design study, not for merge. It shows three surfaces for the twin over captures of the world, in the same five states, so that Johannes can choose one. The chosen surface is then ported to React components in `web/`.
+Design study, not for merge. It shows three surfaces for the twin over captures of the world, in the same five states, so that Johannes can choose one. The technology of the world behind it is open, so the surface is plain HTML and CSS without a framework and lies over any map. The chosen surface is then wired into the twin.
 
 ## Open it
 
@@ -40,7 +40,7 @@ The orthophoto is the PNOA of the IGN (CC BY 4.0). The surface shows the attribu
 
 ## Pieces to port
 
-| Piece | In the study | Notes for React |
+| Piece | In the study | Notes for the port |
 |---|---|---|
 | `Num` | `num()`, `fileNum()`, `delta()` | a button with the value; opens the receipt; states: verified, not verified yet, receipt missing, no receipt |
 | `Receipt` | `receiptHTML()`, `callHTML()` | registry text, tool, data version, time, arguments, call id |
@@ -48,3 +48,13 @@ The orthophoto is the PNOA of the IGN (CC BY 4.0). The surface shows the attribu
 | `Compare` | `compare()` | two bars, today and plan, widths from the two values; the difference as a chip |
 | `Segmented`, `Folds`, `About`, `Caption` | `seg()`, `foldsHTML()`, `aboutHTML()`, `captionHTML()` | shared by all three surfaces |
 | Surface | `renderO1()`, `renderO2()`, `renderO3()` | composition only; each is 30 to 40 lines here |
+
+## Wiring it into the deck.gl twin
+
+Counted on `twin` at `ba0fab7`.
+
+- `twin/src/core/ui.js` (260 lines): about 230 lines are replaced (panel template, `sync()`, `card()`, `rowHTML()`, `showReceipt()`, caption, help). `slot()`, `toast()`, `status()`, `setHidden()` and the interface to `main.js` stay. About 350 lines come from `study.js`.
+- `twin/src/core/style.css` (247 lines): all but about 25 lines are replaced by `tokens.css`, the shared part of `study.css` and the block of the chosen surface, about 250 lines together.
+- `twin/src/tour.js` can stay as it is. The surface hides the slot `tour` and draws the flight button, pause and time from `ctx.shared.tour`.
+- A card from a module has kicker, title, rows, note and source. For a statement with a comparison, as the district has in the study, a card needs two optional fields: the sentence and the comparison of today and plan. Without them the surface shows the title and the first row.
+- A switch for the aerial photo at run time depends on the world. `?theme=photo` on this branch is chosen at load time and is a stand-in.
