@@ -31,6 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "data" / "calllog.jsonl"
+LOCK = ROOT / "data" / ".calllog.lock"
 RAW = ROOT / "data" / "raw"
 
 # Only the eight tools of the hackathon brief. Judges re-run random numbers
@@ -220,10 +221,24 @@ def existing_ids() -> set[str]:
     return ids
 
 
-def record(tool_full: str, args, response, tool_use_id: str, *, source: str,
-           session: str | None, ts: str | None, is_error: bool = False,
-           do_download: bool = True) -> dict | None:
+def record(tool_full: str, args, response, tool_use_id: str, **kw) -> dict | None:
+    """Log one call. The hook and a transcript sync can run at the same time,
+    so the whole check-download-append runs under one lock, and a call that is
+    already in the log is neither downloaded nor written again."""
     LOG.parent.mkdir(parents=True, exist_ok=True)
+    with open(LOCK, "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if tool_use_id in existing_ids():
+            return None
+        entry = _build_entry(tool_full, args, response, tool_use_id, **kw)
+        with open(LOG, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    return entry
+
+
+def _build_entry(tool_full: str, args, response, tool_use_id: str, *, source: str,
+                 session: str | None, ts: str | None, is_error: bool = False,
+                 do_download: bool = True) -> dict:
     tool = short_tool(tool_full)
     text = to_text(response)
     parsed = parse_json(text)
@@ -252,20 +267,6 @@ def record(tool_full: str, args, response, tool_use_id: str, *, source: str,
     # Store the response with signed-link tokens removed.
     clean = URL_RE.sub(lambda m: redact(m.group(0)), text)
     entry["response"] = parse_json(clean) if parsed is not None else clean
-
-    with open(LOG, "a+", encoding="utf-8") as fh:
-        fcntl.flock(fh, fcntl.LOCK_EX)
-        fh.seek(0)
-        for line in fh:
-            try:
-                if json.loads(line).get("tool_use_id") == tool_use_id:
-                    fcntl.flock(fh, fcntl.LOCK_UN)
-                    return None
-            except ValueError:
-                continue
-        fh.seek(0, os.SEEK_END)
-        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
-        fcntl.flock(fh, fcntl.LOCK_UN)
     return entry
 
 
