@@ -523,33 +523,49 @@ export default {
     let how;
     if (b.src === 'height_m') {
       rows.push({ label: 'Building height', value: b.height_m, unit: 'm', receipt: SOURCES.buildings.call_id });
-      how = 'Drawn at its recorded height.';
+      how = 'The twin draws the building at the height recorded in the building data.';
     } else if (b.src === 'num_floors') {
       rows.push({ label: 'Storeys', value: b.floors, receipt: SOURCES.buildings.call_id });
-      how = `Drawn at storeys × ${FLOOR_M} m (display assumption).`;
+      how = `The building data records storeys and no height, so the twin draws the building at storeys × ${FLOOR_M} m. The ${FLOOR_M} m per storey is a display assumption.`;
     } else if (b.src === 'cell') {
       rows.push({ label: 'Mean building height of its 100 m cell', value: b.h, unit: 'm', receipt: SOURCES.gridHeight.call_id });
-      how = 'No height or storeys recorded. Drawn at the mean building height of its cell.';
+      how = 'The building data records no height and no storeys, so the twin draws the building at the mean building height of its 100 m cell.';
     } else {
-      how = `No height recorded. Drawn at ${DEFAULT_M} m (display assumption).`;
+      how = `No source gives a height for this building, so the twin draws it at ${DEFAULT_M} m. The ${DEFAULT_M} m is a display assumption.`;
     }
     return {
       kicker: 'City today · building in a counted zone',
       title: `${b.lat.toFixed(4)}° N, ${Math.abs(b.lon).toFixed(4)}° ${b.lon < 0 ? 'W' : 'E'}`,
       rows,
-      note: `Zones are read from the 100 m cell under the building's centre. In the plan nobody lives here. ${how}`,
+      note: `The zones are read from the 100 m cell under the building's centre. In the plan nobody lives in this cell. ${how}`,
       source: SOURCES.buildings.path
     };
   },
 
   legend(state) {
+    const src = (key) => `${SOURCES[key].tool} ${SOURCES[key].call_id}`;
+    const sw = (color) => `<span class="sw" style="background:${color}"></span>`;
     const out = [
-      `<span class="sw" style="background:${PALETTE.buildingLit}"></span><b>Buildings</b> Overture footprints. Height: height_m, else storeys × ${FLOOR_M} m, else the mean building height of the 100 m cell (GHSL), else ${DEFAULT_M} m. Storey height and the last value are display assumptions.`,
-      `<span class="sw" style="background:${PALETTE.green}"></span><b>Ground</b> land cover shares and water occurrence per 100 m cell. <span class="sw" style="background:${PALETTE.roadMajor}"></span>Streets by class. <span class="sw" style="background:${PALETTE.rail}"></span>Rail.`
+      `${sw(PALETTE.buildingLit)}<b>Buildings</b> The footprints come from Overture (${src('buildings')}). ` +
+        `A building is drawn at its recorded height_m. If height_m is missing, the height is its storeys × ${FLOOR_M} m. ` +
+        `If storeys are missing too, the height is the mean building height of its 100 m cell from GHSL (${src('gridHeight')}). ` +
+        `All other buildings are drawn at ${DEFAULT_M} m. The ${FLOOR_M} m per storey and the ${DEFAULT_M} m are display assumptions.`,
+      `${sw(PALETTE.green)}<b>Ground</b> The ground shows the land cover shares and the water occurrence of each 100 m cell (${src('gridLand')}). ` +
+        `${sw(PALETTE.roadMajor)}Streets are drawn by road class (${src('roads')}). ${sw(PALETTE.rail)}Rail lines come from ${src('railways')}.`
     ];
     const active = HAZARDS.filter((h) => state.on[h.id]);
-    if (active.length) out.push(`<b>Coloured buildings</b> stand in a 100 m cell that touches the zone: ${active.map((h) => `<span class="sw" style="background:${h.color}"></span>${h.label.toLowerCase()}`).join(' ')}.`);
-    if (state.mode === 'plan') out.push('<b>Plan</b> buildings in cells that touch a counted zone (river, coast, soft ground, landslide, wildfire) are removed.');
+    if (active.length) {
+      out.push(
+        `<b>Coloured buildings</b> A building takes the colour of a worst case when the 100 m cell under its centre touches that zone (${src('grid100')}): ` +
+          `${active.map((h) => `${sw(h.color)}${h.label.toLowerCase()}`).join(', ')}.`
+      );
+    }
+    if (state.mode === 'plan') {
+      out.push(
+        `<b>Plan</b> The twin removes every building whose 100 m cell touches a counted zone (${src('grid100')}). ` +
+          'The counted zones are river flood, coastal flood, soft ground, landslide and wildfire.'
+      );
+    }
     return out.join('<br>');
   }
 };
