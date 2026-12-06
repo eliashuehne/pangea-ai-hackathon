@@ -10,7 +10,7 @@ Status of this draft: the city today, the boundary, the call log, the number reg
 
 | Part | What it is | Where | How it is made again |
 |---|---|---|---|
-| Code | Python scripts, standard library only, except the bonus model | `scripts/` | see each part below |
+| Code | Data and register scripts (Python standard library; the bonus model needs scikit-learn); platform code in `backend/` and `web/` | `scripts/`, `backend/`, `web/` | see each part below |
 | Data | Toolkit exports, named after their call id; results derived from them. Start with `data/README.md`; `data/catalog.json` lists every data file with its source and checksum | `data/` | `python3 -I scripts/catalog.py` for the catalog; the toolkit calls in the call log and the scripts below for the data |
 | City boundary | Outline of boundary ref `e39384d8b7900f24` | `data/boundary.geojson` | `python3 -I scripts/boundary.py` |
 | Call log | Every toolkit call with arguments, call id, data version and full answer | `data/calllog.jsonl` | `python3 -I scripts/calllog.py sync --transcript <session.jsonl>`, or the hook in `.claude/settings.json` |
@@ -67,7 +67,7 @@ The name of the project comes from a 2010 experiment: researchers placed oat fla
 
 ## Systems (open)
 
-Power for the cooling demand, solar and wind sites, and green land after the plan are being built.
+Modules in `backend/twin_api/systems/` write one GeoJSON per system to `systems/` (power for the cooling demand, transit, shade, shelters); `systems/README.md` describes the files and their contract. Their numbers go to the register under `valencia.energy.`, `valencia.shade.`, `valencia.shelters.` and `valencia.green.`. The main numbers of each system follow here once its fragment passes `python3 -I scripts/register.py check`.
 
 ## Bonus model
 
@@ -75,7 +75,7 @@ Power for the cooling demand, solar and wind sites, and green land after the pla
 
 ## Twin (open)
 
-`twin/` is a 3D twin of Valencia in the browser. It shows the city today, plays the worst cases, switches between today and the plan, and shows each number with its receipt from `data/numbers.json`. Start it with `python3 twin/serve.py` and open http://localhost:8000/twin/ . Open: the branch with the twin is being merged; the hosted address is not decided yet.
+The submission uses one viewer; which one is open. The platform in `web/` runs with `docker compose up --build -d --wait` at http://localhost:5173 (last section). The static twin `twin/` runs with `python3 twin/serve.py` at http://localhost:8000/twin/ ; it shows the city today, plays the worst cases, switches between today and the plan, and shows each number with its receipt from `data/numbers.json`. The hosted address is not decided yet.
 
 ## Film (open)
 
