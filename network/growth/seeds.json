@@ -96,5 +96,57 @@
   "seed1_length_in_seed2_share": 0.935,
   "seed1_length_in_seed3_share": 0.94,
   "seed1_length_in_all_three_share": 0.901
+ },
+ "strike": {
+  "note": "The worst-case scenario (strike) with seeds 1 to 3: crossings of the river zone and of the old riverbed before and after the strike.",
+  "commands": {
+   "1": "python3 -I scripts/grow_network.py strike",
+   "2": "python3 -I scripts/grow_network.py strike --seed 2 --out <folder>",
+   "3": "python3 -I scripts/grow_network.py strike --seed 3 --out <folder>"
+  },
+  "runs": [
+   {
+    "seed": 1,
+    "old_riverbed_before": 14,
+    "river_before": 35,
+    "old_riverbed_after": 6,
+    "river_after": 16,
+    "old_riverbed_stage1": 6,
+    "crossings_stage1": 18,
+    "zone_km_before": 26.08,
+    "zone_km_after": 16.47,
+    "length_km_after": 118.49,
+    "residents_connected_after": 855825,
+    "on_grown_share_after": 0.8439
+   },
+   {
+    "seed": 2,
+    "old_riverbed_before": 16,
+    "river_before": 33,
+    "old_riverbed_after": 4,
+    "river_after": 12,
+    "old_riverbed_stage1": 6,
+    "crossings_stage1": 18,
+    "zone_km_before": 24.68,
+    "zone_km_after": 16.57,
+    "length_km_after": 121.49,
+    "residents_connected_after": 855825,
+    "on_grown_share_after": 0.8561
+   },
+   {
+    "seed": 3,
+    "old_riverbed_before": 15,
+    "river_before": 35,
+    "old_riverbed_after": 4,
+    "river_after": 15,
+    "old_riverbed_stage1": 6,
+    "crossings_stage1": 18,
+    "zone_km_before": 26.18,
+    "zone_km_after": 17.87,
+    "length_km_after": 121.28,
+    "residents_connected_after": 855825,
+    "on_grown_share_after": 0.8376
+   }
+  ]
  }
 }
