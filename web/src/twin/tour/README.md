@@ -6,7 +6,7 @@ The flight plays a list of scenes in the three.js scene: the three-minute flight
 |---|---|---|
 | `projects/<project>/tour.json` | The flight of a project: scenes in order, texts, what each scene switches, steps, camera path | the flight session (content and wording) |
 | `projects/<project>/tour.camera.json` | How the camera gets into each scene of `tour.json` | the motion session |
-| `projects/<project>/film.json` | The shots of the film, one scene each, with their camera inside the file | the motion session |
+| `projects/<project>/film.json` | The shots of the film, one scene each, with their camera inside the file: `shot3` from the sea to the old riverbed, `shot5` the river flood rises and the camera pulls back, `shot6` two moves of residents and the freed land | the motion session |
 | `engine.ts` | The player: scene clock, camera, steps, jumps, events. No DOM, no React, no city | |
 | `sceneState.ts`, `captions.ts`, `Caption.tsx` | The switches of a scene, the text of a caption, the caption on screen | the flight session |
 | `Tour.tsx` | Inside the canvas: passes the frame's `dt`, shows dissolves, keys, start from the address | |
@@ -56,6 +56,7 @@ The page fires the window event `twin:tour` with `detail.type` `start`, `scene`,
 | `set` | What the scene switches: `mode`, `on` (switches by id), `all` (every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. A switch no layer has registered is left out, so the scene still runs. |
 | `steps` | Things that happen inside the scene at `at_s`: `set`, a new `caption` and `sub`, `pick`, `"select": null` (closes the card). |
 | `caption`, `sub`, `alt`, `needs`, `without`, `sub_needs` | The texts (`captions.ts`). No number is typed into a text: `{{id}}` is filled from the number register if the entry is backed. |
+| `moves` | The moves of residents the scene tells: `[{ "from": [lon, lat], "to": [lon, lat], "ctrl": [lon, lat], "radius_m", "marks", "hazard" }]`. The layer `layers/moves/` draws them as circles and dots while the scene is on and its switch `moves` plays (`"set": { "on": { "moves": true } }`). |
 
 ## The way into a scene
 

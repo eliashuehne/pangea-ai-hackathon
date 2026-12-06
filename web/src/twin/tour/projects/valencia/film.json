@@ -1,22 +1,73 @@
 {
-  "note": "Shots of the one-minute film, one scene each, opened with ?shot=<n> (README.md two folders up). No captions: the film sets its texts itself. The numbers are the shots of the film's shot list. Zooms count for a window 1024 wide, like tour.json.",
+  "note": "Shots of the one-minute film, one scene each, opened with ?shot=<n> (README.md two folders up). No captions: the film sets its texts itself. The numbers are the shots of the film's shot list. Zooms count for a window 1024 wide, like tour.json. The two moves of shot6 are the two largest moves out of the river flood zone in this view, as the motion study picked them from the plan (score U1F): origin and destination are the centres of the buildings that are left and of those that take the residents in.",
   "reference_width_px": 1024,
   "camera": {
-    "default": { "in": "cut" },
+    "default": {
+      "in": "cut"
+    },
     "scenes": {
       "shot3": {
         "keys": [
-          { "t": 4, "longitude": -0.3552, "latitude": 39.4606, "zoom": 13.55, "pitch": 62, "bearing": -48 }
+          {
+            "t": 4,
+            "longitude": -0.3552,
+            "latitude": 39.4606,
+            "zoom": 13.55,
+            "pitch": 62,
+            "bearing": -48
+          }
         ],
         "end_speed": 0.45
       },
       "shot5": {
         "keys": [
-          { "t": 3.2, "longitude": -0.356, "latitude": 39.4612, "zoom": 14.0, "bearing": -36 },
-          { "t": 6, "longitude": -0.3575, "latitude": 39.4612, "zoom": 13.1, "pitch": 44, "bearing": -20 }
+          {
+            "t": 3.2,
+            "longitude": -0.356,
+            "latitude": 39.4612,
+            "zoom": 14.0,
+            "bearing": -36
+          },
+          {
+            "t": 6,
+            "longitude": -0.3575,
+            "latitude": 39.4612,
+            "zoom": 13.1,
+            "pitch": 44,
+            "bearing": -20
+          }
         ],
         "end_speed": 0.5,
-        "tracks": { "river": [[0.3, 0], [3.6, 1]] }
+        "tracks": {
+          "river": [
+            [0.3, 0],
+            [3.6, 1]
+          ]
+        }
+      },
+      "shot6": {
+        "keys": [
+          {
+            "t": 7,
+            "zoom": 13.24,
+            "bearing": -16
+          }
+        ],
+        "tracks": {
+          "river": [
+            [0, 1],
+            [5.4, 1],
+            [6.6, 0]
+          ],
+          "moves": [
+            [0.3, 0],
+            [5.9, 1]
+          ],
+          "plan": [
+            [2.4, 0],
+            [6.6, 1]
+          ]
+        }
       }
     }
   },
@@ -25,15 +76,74 @@
       "id": "shot3",
       "title": "From the sea to the old riverbed",
       "duration_s": 4,
-      "view": { "longitude": -0.3185, "latitude": 39.452, "zoom": 12.75, "pitch": 58, "bearing": -76 },
-      "set": { "mode": "today", "all": false }
+      "view": {
+        "longitude": -0.3185,
+        "latitude": 39.452,
+        "zoom": 12.75,
+        "pitch": 58,
+        "bearing": -76
+      },
+      "set": {
+        "mode": "today",
+        "all": false
+      }
     },
     {
       "id": "shot5",
       "title": "The river flood rises in the old bed, then the camera pulls back",
       "duration_s": 6,
-      "view": { "longitude": -0.3548, "latitude": 39.46, "zoom": 13.9, "pitch": 66, "bearing": -44 },
-      "set": { "mode": "today", "all": false, "on": { "river": true } }
+      "view": {
+        "longitude": -0.3548,
+        "latitude": 39.46,
+        "zoom": 13.9,
+        "pitch": 66,
+        "bearing": -44
+      },
+      "set": {
+        "mode": "today",
+        "all": false,
+        "on": {
+          "river": true
+        }
+      }
+    },
+    {
+      "id": "shot6",
+      "title": "Two moves of residents out of the river flood zone, and the freed land turns into a park",
+      "duration_s": 7,
+      "view": {
+        "longitude": -0.3575,
+        "latitude": 39.4612,
+        "zoom": 13.18,
+        "pitch": 44,
+        "bearing": -18
+      },
+      "set": {
+        "mode": "plan",
+        "all": false,
+        "on": {
+          "river": true,
+          "moves": true
+        }
+      },
+      "moves": [
+        {
+          "from": [-0.347061, 39.454113],
+          "to": [-0.347232, 39.465436],
+          "ctrl": [-0.345108, 39.459793],
+          "radius_m": 104,
+          "marks": 6,
+          "hazard": "river"
+        },
+        {
+          "from": [-0.357116, 39.453329],
+          "to": [-0.366588, 39.456964],
+          "ctrl": [-0.361198, 39.456178],
+          "radius_m": 125,
+          "marks": 9,
+          "hazard": "river"
+        }
+      ]
     }
   ]
 }

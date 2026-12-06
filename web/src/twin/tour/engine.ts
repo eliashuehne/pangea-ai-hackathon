@@ -22,6 +22,7 @@ import { shared } from "../core/expose";
 import { twin, type Card } from "../core/store";
 import { view, type MapView } from "../core/view";
 import type { CaptionSource } from "./captions";
+import type { MoveFlow } from "../layers/moves/model";
 import { stateFor, stepPatch, type SceneSet } from "./sceneState";
 
 // ---------------------------------------------------------------- display and timing assumptions
@@ -79,6 +80,8 @@ export interface TourScene extends CaptionSource {
   end?: Partial<MapView>;
   set?: SceneSet | null;
   steps?: TourStep[];
+  /** The moves of residents this scene tells. The layer "moves" draws them while the scene is on. */
+  moves?: MoveFlow[];
 }
 
 export interface TourFile {
