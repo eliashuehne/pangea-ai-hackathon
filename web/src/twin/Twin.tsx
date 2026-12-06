@@ -45,6 +45,7 @@ import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
 import { Flood, HazardOverlay } from "./scene/Water";
 
+import { ProjectDataPanel } from "./ProjectDataPanel";
 import { ViewerSettings } from "./ViewerSettings";
 import { readViewPreferences, saveViewPreferences, type ViewPreferences } from "./viewPreferences";
 
@@ -532,11 +533,12 @@ export function Twin({ project, name }: { project: string; name: string }) {
         <Card className="pointer-events-auto flex-row items-center gap-1 border-border/70 bg-background/85 p-1 shadow-lg backdrop-blur-md">
           <ViewerSettings value={view} onChange={changeView} />
           <Button asChild variant="ghost" size="sm">
-            <Link to={`/projects/${encodeURIComponent(project)}/data`}>
+            <Link to={{ search: "?panel=data" }}>
               <Database /> Data overview
             </Link>
           </Button>
         </Card>
+        <ProjectDataPanel project={project} />
       </header>
 
       <Card className={cn("absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showUi && "hidden")}>
@@ -612,7 +614,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
             <p className="text-muted-foreground mt-1 text-sm">Open the data overview to check the last import or start a new one.</p>
           </div>
           <Button asChild variant="outline" className="self-start">
-            <Link to={`/projects/${encodeURIComponent(project)}/data`}>Check project data</Link>
+            <Link to={{ search: "?panel=data" }}>Check project data</Link>
           </Button>
         </Card>
       ) : loading.length || error ? (
