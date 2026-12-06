@@ -8,6 +8,7 @@ from pydantic import BaseModel
 
 from .city.models import CITY_PARTS
 from .assets_api import router as assets_router
+from .impact.api import router as impact_router
 from .projects_api import router as projects_router
 from .sources import (
     DataSource,
@@ -57,6 +58,7 @@ app = FastAPI(title="Pangea Digital Twin", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=5)
 app.include_router(projects_router)
 app.include_router(assets_router)
+app.include_router(impact_router)
 
 
 @app.exception_handler(SourceUnavailable)
