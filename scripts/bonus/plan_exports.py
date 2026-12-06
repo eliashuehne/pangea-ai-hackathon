@@ -34,12 +34,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--grid100-call", required=True)
     ap.add_argument("--today", default=dt.date.today().isoformat())
+    ap.add_argument("--populated", action="store_true",
+                    help="plan for the bbox of cells with residents only (clip_to: populated)")
     ns = ap.parse_args()
     path = config.raw_file(ns.grid100_call)
     with rasterio.open(path) as src:
         w, s, e, n = src.bounds
         names = list(src.descriptions)
         pop = src.read(names.index("population") + 1, masked=True)
+        if ns.populated:
+            rr, cc = np.nonzero(pop.filled(0) > 0)
+            w, n = src.xy(rr.min(), cc.min(), offset="ul")
+            e, s = src.xy(rr.max(), cc.max(), offset="lr")
         rows, cols = np.nonzero(~np.ma.getmaskarray(pop) & (pop.filled(0) > 0))
         weights = pop.filled(0)[rows, cols]
         lon_c, lat_c = src.xy(int(np.average(rows, weights=weights)), int(np.average(cols, weights=weights)))

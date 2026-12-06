@@ -45,6 +45,14 @@ def clip_main(city: config.City) -> None:
     out = city.scene_path("main")
     with rasterio.open(city.grid100) as grid:
         bounds_ll = grid.bounds
+        if city.clip_to == "populated":
+            names = list(grid.descriptions)
+            pop = grid.read(names.index("population") + 1, masked=True).filled(0)
+            rows, cols = np.nonzero(pop > 0)
+            west, north = grid.xy(rows.min(), cols.min(), offset="ul")
+            east, south = grid.xy(rows.max(), cols.max(), offset="lr")
+            bounds_ll = (west, south, east, north)
+            print(f"clip to populated cells: {[round(v, 4) for v in bounds_ll]}")
     with rasterio.open("/vsicurl/" + sc["href"]) as src:
         west, south, east, north = transform_bounds("EPSG:4326", src.crs, *bounds_ll)
         win = from_bounds(west - MARGIN_M, south - MARGIN_M, east + MARGIN_M, north + MARGIN_M,

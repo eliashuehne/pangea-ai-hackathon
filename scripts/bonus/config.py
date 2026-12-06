@@ -16,6 +16,10 @@ City file fields:
                      tile (plan_exports.py prints the tiles)
   scene_call         find_scenes: the scene the model learns from and reads
   before_call        find_scenes: an earlier scene for the building-site rule
+  clip_to            "grid" (default): the whole 100 m grid; "populated": only
+                     the bbox of cells with residents, for boundaries that reach
+                     far out over water or empty land (San Francisco includes
+                     the Farallon Islands, about 40 km offshore)
 """
 from __future__ import annotations
 
@@ -61,6 +65,7 @@ class City:
     landcover20: list[Path]
     scene_call: str
     before_call: str | None
+    clip_to: str = "grid"
     out: Path = field(init=False)
 
     def __post_init__(self):
@@ -97,6 +102,7 @@ def load(name: str | None = None) -> City:
         landcover20=[raw_file(c) for c in cfg["landcover20_calls"]],
         scene_call=cfg["scene_call"],
         before_call=cfg.get("before_call"),
+        clip_to=cfg.get("clip_to", "grid"),
     )
 
 
