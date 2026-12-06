@@ -5,11 +5,12 @@ import * as THREE from 'three';
 // building owns a fixed stretch of its vertices (four per wall, then one per roof corner, in the order
 // of the list). The adapter finds those stretches and changes heights and colours in place:
 //
-//   a building on cleared land   takes the colour of the zone with `affected`, then sinks into the
-//                                ground when the marks of its block leave, and is hidden
+//   a building on cleared land   takes the colour of the zone (when the flood reaches it, or with the
+//                                track `affected`), then sinks into the ground when the marks of its
+//                                block leave, and is hidden
 //   a building near a landing    takes the tint of the plan and grows when the marks arrive
 //
-// Another scene needs its own adapter with the same single method: update(P, affected).
+// Another scene needs its own adapter with the same single method: update(P, layers).
 
 const SINK = 0.014; // share of the clock a building takes to sink or to change
 const HIDDEN_Y = -80; // sunk buildings wait below the ground
@@ -67,6 +68,8 @@ export function createWorldBuildings(world, data, moves) {
     if (!r) return;
     it.order = r.order;
     it.shown = -1; // last drawn state, so only changes are written
+    it.role = r;
+    it.marked = -1;
     if (r.kind === 'leave') leaving.push(it);
     else {
       it.degree = r.degree;
@@ -103,13 +106,9 @@ export function createWorldBuildings(world, data, moves) {
   };
   const touch = (it) => pos.addUpdateRange(it.start * 3, 5 * it.n * 3);
 
-  let lastAffected = -1;
-  function update(P, affected) {
+  function update(P, layers) {
     let moved = false;
     let coloured = false;
-    const mark = 0.86 * clamp01(affected);
-    const remark = mark !== lastAffected;
-    lastAffected = mark;
     for (const it of leaving) {
       const e = clamp01((P - it.order) / SINK);
       if (e !== it.shown) {
@@ -124,7 +123,9 @@ export function createWorldBuildings(world, data, moves) {
         touch(it);
         moved = true;
       }
-      if (remark && e < 1) {
+      const mark = 0.86 * moves.markedShare(it.role, layers || {});
+      if (mark !== it.marked && e < 1) {
+        it.marked = mark;
         setColour(it, zone, mark);
         coloured = true;
       }

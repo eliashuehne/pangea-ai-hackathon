@@ -15,7 +15,7 @@ import { useFrame } from '@react-three/fiber';
 //   toScene    (longitude, latitude, height_m) => [x, y, z]
 //   layers     a ref whose .current holds the layer values of this frame, as PlaybackCamera's
 //              onFrame reports them: { moves, affected, green, ... }
-//   buildings  optional { update(P, affected) }: called every frame with the clock of the moves
+//   buildings  optional { update(P, layers) }: called every frame with the clock of the moves and the layer values
 //   lift       height in metres at which the flat marks are drawn (default 3)
 //
 // Everything is drawn without a depth test, over the buildings, like a drawing on the city.
@@ -174,7 +174,7 @@ export function MovesLayer({ moves, toScene, layers, buildings, lift = 3 }) {
     if (!parts) return;
     const L = (layers && layers.current) || {};
     const P = L.moves || 0;
-    const affected = L.affected || 0;
+    const affected = moves.originsOf(L);
     parts.parkMesh.material.opacity = 0.92 * (L.green || 0);
     parts.parkMesh.visible = (L.green || 0) > 0;
     const state = moves.stateAt(P, affected);
@@ -197,7 +197,7 @@ export function MovesLayer({ moves, toScene, layers, buildings, lift = 3 }) {
       }
     });
     for (const d of [parts.outline, parts.origin, parts.originRim, parts.landing, parts.landingRim, parts.rims, parts.marks]) d.done();
-    if (buildings) buildings.update(P, affected);
+    if (buildings) buildings.update(P, L);
   });
 
   return parts ? <primitive object={parts.group} /> : null;

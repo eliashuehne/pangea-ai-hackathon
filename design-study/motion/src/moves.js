@@ -29,6 +29,18 @@ export function createMoves(file, id) {
   const blockOf = (lon, lat) => `${pad2(Math.floor((lon - g.west) / g.dx / g.block_cells))}-${pad2(Math.floor((g.north - lat) / g.dy / g.block_cells))}`;
   const metres = (a, b) => Math.hypot((a[0] - b[0]) * mPerLon, (a[1] - b[1]) * M_PER_LAT);
   const flows = sc.flows;
+  // When the river flood reaches a place: the depth rank of the water cell there (deepest first, 0 to 1), or null.
+  const wg = file.water && file.water.grid;
+  const waterRank = new Map(file.water ? file.water.cells.map((c, i) => [c, file.water.ranks[i]]) : []);
+  const rankAt = (lon, lat) => {
+    if (!wg) return null;
+    const x = Math.floor((lon - wg.west) / wg.dx);
+    const y = Math.floor((wg.north - lat) / wg.dy);
+    if (x < 0 || y < 0 || x >= wg.width || y >= wg.height) return null;
+    const r = waterRank.get(y * wg.width + x);
+    return r == null ? null : r;
+  };
+  const markSoft = (file.water && file.water.soft) || 0.04;
   const leaveOf = new Map(flows.map((f) => [f.from_block, f]));
   const rules = sc.rules || {};
 
@@ -50,7 +62,8 @@ export function createMoves(file, id) {
 
   /**
    * What happens to the buildings of a scene. centres: [[longitude, latitude], ...], one per building.
-   * Returns one entry per building: null, { kind: 'leave', order } or { kind: 'tint', order, degree }.
+   * Returns one entry per building: null, { kind: 'leave', order, mark } or { kind: 'tint', order, degree }.
+   * mark is the depth rank at which the flood reaches a leaving building, or null if no river water lies under it.
    * order is the position of the clock at which the building goes or changes. degree, from 0 to 1,
    * says how strongly it is tinted and how much it grows.
    */
@@ -59,7 +72,7 @@ export function createMoves(file, id) {
     centres.forEach((c, i) => {
       if (!freed.has(cellOf(c[0], c[1]))) return;
       const f = leaveOf.get(blockOf(c[0], c[1])) || sc.rest;
-      roles[i] = { kind: 'leave', order: f.dep0 + (f.depN - f.dep0 + f.travel * 0.5) * hash(i, 21) };
+      roles[i] = { kind: 'leave', order: f.dep0 + (f.depN - f.dep0 + f.travel * 0.5) * hash(i, 21), mark: rankAt(c[0], c[1]) };
     });
     for (const f of flows) {
       const R = f.tint_radius_m;
@@ -80,7 +93,17 @@ export function createMoves(file, id) {
     return roles;
   }
 
-  /** Circles, lines and marks at the position P of the clock; affected is the layer track of the same name. */
+  /**
+   * How far a leaving building is marked in the colour of the zone, from 0 to 1.
+   * With mark "water" the flood marks it when the water level passes its rank; else all buildings follow `affected`.
+   */
+  function markedShare(role, layers) {
+    if (sc.mark !== 'water') return clamp01(layers.affected || 0);
+    if (role.mark == null) return 0;
+    return clamp01(((layers.water || 0) * (1 + markSoft) - role.mark) / markSoft);
+  }
+
+  /** Circles, lines and marks at the position P of the clock; origins is the share to which the circles at the origins have appeared. */
   function stateAt(P, affected) {
     return flows.map((f) => {
       const left = clamp01((P - f.dep0) / (f.depN - f.dep0));
@@ -147,5 +170,8 @@ export function createMoves(file, id) {
     return { canvas: soft, bounds: [g.west, g.north - g.height * g.dy, g.west + g.width * g.dx, g.north] };
   }
 
-  return { id, palette: sc.palette, flows, mPerLon, mPerLat: M_PER_LAT, assign, stateAt, flowPoint, atLanding, parkPicture };
+  /** The share to which the circles at the origins have appeared: the track `origins`, or `affected` in scores without it. */
+  const originsOf = (layers) => (sc.mark === 'water' ? layers.origins || 0 : layers.affected || 0);
+
+  return { id, mark: sc.mark || 'affected', palette: sc.palette, flows, mPerLon, mPerLat: M_PER_LAT, assign, stateAt, markedShare, originsOf, flowPoint, atLanding, parkPicture };
 }

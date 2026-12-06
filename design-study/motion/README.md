@@ -45,9 +45,9 @@ const moves = createMoves(movesFile, 'SEL');
 <MovesLayer moves={moves} toScene={toScene} layers={layerValues} buildings={adapter} />
 ```
 
-`layers` is a ref with the layer values of the frame, as `PlaybackCamera` reports them in `onFrame`. `buildings` is optional: an adapter with one method, `update(P, affected)`, that changes the scene's own buildings. Hiding and tinting buildings cannot be done from outside a scene, so each scene brings its adapter.
+`layers` is a ref with the layer values of the frame, as `PlaybackCamera` reports them in `onFrame`. `buildings` is optional: an adapter with one method, `update(P, layers)`, that changes the scene's own buildings. Hiding and tinting buildings cannot be done from outside a scene, so each scene brings its adapter.
 
-`src/worldBuildings.js` is the adapter for the model city of the world study. That study draws all buildings as one mesh; each building owns a fixed stretch of its vertices. The adapter asks the model for the role of every building and changes heights and colours in place: a building on cleared land takes the colour of the zone, sinks when the marks of its block leave and is hidden; a building near a landing point takes the tint of the plan and grows when the marks arrive.
+`src/worldBuildings.js` is the adapter for the model city of the world study. That study draws all buildings as one mesh; each building owns a fixed stretch of its vertices. The adapter asks the model for the role of every building and changes heights and colours in place: a building on cleared land takes the colour of the zone (in scores with `mark: "water"` at the moment the flood reaches it, `moves.markedShare(role, layers)` says how far), sinks when the marks of its block leave and is hidden; a building near a landing point takes the tint of the plan and grows when the marks arrive.
 
 ## The trial
 
