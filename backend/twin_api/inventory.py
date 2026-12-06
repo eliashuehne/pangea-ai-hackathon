@@ -24,7 +24,7 @@ from sqlalchemy import func, select
 
 from .agreement.models import Comparison
 from .db import projects, receipts, revision_city_parts, revision_layers, revisions
-from .sources import DataSource, GridMeta, PostGISSource
+from .sources import AssetInfo, DataSource, GridMeta, LayerInfo, PostGISSource
 
 
 class Source(BaseModel):
@@ -113,7 +113,7 @@ CATALOGUE = [
           numbers=(".analysis.heat_priority.",)),
     Entry("hazards", "climate", "Climate (Open-Meteo)", assets=("climate.openmeteo",), numbers=(".climate.",)),
     Entry("hazards", "air", "Air quality (Open-Meteo)", assets=("air.openmeteo",), numbers=(".air.",)),
-    Entry("people", "population", "Population per 100 m cell", bands=("population",),
+    Entry("people", "population", "Population per cell", bands=("population",),
           numbers=(".population.residents",)),
     Entry("people", "built_surface", "Built surface", bands=("built_surface",)),
     Entry("people", "housing_plan", "Housing plan districts", layers=("plan.districts", "plan.freed_land", "plan.phases"),
@@ -314,15 +314,19 @@ def _source(kind: str, label: str, ids: set[str], ev: Evidence) -> Source:
                   license="; ".join(sorted(licenses)) or None, attribution="; ".join(sorted(credits)) or None)
 
 
-def build(source: DataSource, project_id: str) -> Inventory | None:
-    layers = source.list_layers(project_id)
+def build(source: DataSource, project_id: str, *, layers: list[LayerInfo] | None = None,
+          assets: list[AssetInfo] | None = None) -> Inventory | None:
+    if layers is None:
+        layers = source.list_layers(project_id)
     if layers is None:
         return None
     ev = Evidence()
     for layer in layers:
         if layer.available:
             ev.layers[layer.key] = {"title": layer.title, "receipts": layer.receipt_ids, "count": None}
-    for asset in source.list_assets(project_id) or []:
+    if assets is None:
+        assets = source.list_assets(project_id) or []
+    for asset in assets:
         if asset.kind == "thumbnail":  # the gallery preview is not data
             continue
         record = {"key": asset.key, "bytes": asset.bytes, "receipts": asset.receipt_ids, "detail": asset.kind}
@@ -348,10 +352,13 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
     if isinstance(source, PostGISSource):
         with source.engine.connect() as connection:
             project = connection.execute(select(projects).where(projects.c.id == project_id)).mappings().one()
-            revision = project["current_revision"]
+            pinned = source._project_row(connection, project_id)
+            revision = pinned.current_revision
             check = project["check"] or {}
-            ev.check_call = check.get("call_id")
-            ev.hazards = {h["layer"]: h for h in check.get("hazards") or []}
+            if revision == project["current_revision"]:
+                ev.check_call = check.get("call_id")
+                ev.hazards = {h["layer"]: h for h in check.get("hazards") or []}
+            rev = None
             if revision is not None:
                 rev = connection.execute(select(revisions).where(
                     revisions.c.project_id == project_id, revisions.c.revision == revision)).mappings().one()
@@ -368,10 +375,16 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
                            revision_city_parts.c.revision == revision)
                 ).all())
             extra = [c for c in ("source", "license", "attribution") if c in receipts.c]
-            for row in connection.execute(
-                select(receipts.c.tool, receipts.c.call_id, *(receipts.c[c] for c in extra))
-                .where(receipts.c.project_id == project_id)
-            ).mappings():
+            receipt_query = select(receipts.c.tool, receipts.c.call_id, *(receipts.c[c] for c in extra)).where(
+                receipts.c.project_id == project_id,
+            )
+            if rev is not None and revision != project["current_revision"]:
+                recorded = set(rev["receipt_ids"])
+                for entry in (*ev.layers.values(), *ev.assets.values()):
+                    recorded.update(entry["receipts"])
+                recorded.update(n.call_id for n in ev.numbers if n.call_id)
+                receipt_query = receipt_query.where(receipts.c.call_id.in_(recorded))
+            for row in connection.execute(receipt_query).mappings():
                 ev.receipts.setdefault(row["tool"], []).append(row["call_id"])
                 if extra:
                     ev.providers[row["call_id"]] = {c: row[c] for c in extra}
