@@ -10,6 +10,7 @@ import { ApiError } from "../api/client";
 import { useAdminCleanup, useAdminOverview, useProjects, useServerStatus } from "../api/hooks";
 import type { AdminOverview } from "../api/types";
 import { formatBytes, formatInt } from "../lib/format";
+import { LlmSettingsSection } from "./settings/LlmSettingsSection";
 import { ProjectStorageTable } from "./settings/ProjectStorageTable";
 
 function CleanupButton({ data }: { data: AdminOverview }) {
@@ -112,6 +113,8 @@ export function AppSettingsRoute() {
                 </p>
               )}
           </section>
+
+          <LlmSettingsSection enabled={Boolean(status)} />
 
           <section className="grid gap-3 border-t pt-5" aria-labelledby="admin-maintenance">
             <h2 id="admin-maintenance" className="text-base font-semibold">Maintenance</h2>

@@ -18,6 +18,7 @@ The root [AGENTS.md](../../AGENTS.md) and [docs/decisions.md](../../docs/decisio
 | Valencia analysis | `plan/`, `systems/`, `features/`, `network.py`, `safe_network.py`, `network_growth.py`, `boundary.py`, `limits.py` | Command-line modules for the submission. Run from `backend/` with `uv run python -m twin_api.<module>`. They write files in the repo and register fragments in `data/numbers.d/`. |
 | Register and jury | `register.py`, `register_entries.py`, `jury.py` | Build and check `data/numbers.json`; re-run the commands behind each number. |
 | City health | `health/` | City Health engine (locks and pillars), auto-utopia proposal generator and derivation cache behind `/api/v1/projects/{id}/evaluations` and `proposals/auto`. |
+| Unified city planner | `planner/` | Proposal resolution for `plan.*` layers, 126-dataset map, shared proposal evaluation (`derivations` cache), min-cost flow quick planner, and LLM strategy smart planner under `/api/v1/projects/{id}/planner`. |
 
 ## Reuse these, do not copy them
 

@@ -1,0 +1,17 @@
+{
+  "id": "b1c2d3e4f5a60718293a4b5c6d7e8f90",
+  "project_id": "valencia",
+  "mode": "smart",
+  "status": "running",
+  "step_index": 2,
+  "steps_total": 6,
+  "step_label": "Step 2 of 6: Managed retreat & flood buffer",
+  "proposals": [
+    "proposals/smart-b1c2d3e4-1"
+  ],
+  "summary": null,
+  "error": null,
+  "created_at": "2026-12-06T12:00:00Z",
+  "updated_at": "2026-12-06T12:00:15Z",
+  "raw": null
+}

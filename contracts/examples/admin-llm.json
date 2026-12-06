@@ -1,0 +1,25 @@
+{
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-bolt-e4b",
+  "providers": [
+    {
+      "id": "nvidia",
+      "label": "NVIDIA NIM",
+      "default_model": "nvidia/nemotron-3.5-bolt-e4b",
+      "models": [
+        "nvidia/nemotron-3.5-bolt-e4b",
+        "meta/llama-3.3-70b-instruct"
+      ],
+      "key_env": "NVIDIA_API_KEY"
+    },
+    {
+      "id": "nous",
+      "label": "Nous Research",
+      "default_model": "stealth/tinsel-alpha",
+      "models": [
+        "stealth/tinsel-alpha"
+      ],
+      "key_env": "NOUS_API_KEY"
+    }
+  ]
+}

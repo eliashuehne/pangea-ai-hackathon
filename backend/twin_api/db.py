@@ -49,6 +49,7 @@ projects = Table(
     Column("message", Text),
     Column("boundary", Geometry),
     Column("current_revision", Integer),
+    Column("selected_proposal", Text),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
@@ -59,7 +60,7 @@ project_jobs = Table(
     metadata,
     Column("id", Text, primary_key=True),
     Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False),
-    Column("kind", Text, nullable=False),  # locate, import, save_city
+    Column("kind", Text, nullable=False),  # locate, import, save_city, planner
     Column("state", Text, nullable=False),  # queued, running, succeeded, failed
     Column("step", Text),
     Column("steps_done", Integer, nullable=False, server_default="0"),
@@ -77,6 +78,8 @@ save_city_runs = Table(
     metadata,
     Column("job_id", Text, ForeignKey("project_jobs.id", ondelete="CASCADE"), primary_key=True),
     Column("baseline_commit", BYTEA, nullable=False),
+    Column("mode", Text, nullable=False, server_default="save_city"),
+    Column("params", JSONB, nullable=False, server_default="{}"),
     Column("checkpoint", JSONB, nullable=False, server_default="{}"),
     Column("manifest", JSONB),
 )
@@ -214,6 +217,15 @@ data_migrations = Table(
     Column("id", Text, primary_key=True),
     Column("description", Text, nullable=False),
     Column("applied_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# Runtime settings changed from the admin UI and shared between API and worker.
+app_settings = Table(
+    "app_settings",
+    metadata,
+    Column("key", Text, primary_key=True),
+    Column("value", JSONB, nullable=False, server_default="{}"),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
 
 # --- Revision history (docs/design/revision-history.md, migration 0007) -------------

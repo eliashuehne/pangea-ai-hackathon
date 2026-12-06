@@ -41,6 +41,32 @@ def test_nim_uses_only_eligible_step_keys(monkeypatch):
     assert choose_step([{"key": "housing"}, {"key": "parks"}]) == "housing"
 
 
+def test_nous_tinsel_alpha_uses_reasoning_budget_and_falls_back_on_null(monkeypatch):
+    from twin_api.save_city.nim import choose_step
+
+    monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
+    monkeypatch.delenv("SAVE_CITY_LLM_PROVIDER", raising=False)
+    monkeypatch.setenv("NOUS_API_KEY", "nous-mock-key")
+
+    reply_content: str | None = json.dumps({"step": "parks"})
+
+    def respond(request):
+        assert request.url == "https://inference-api.nousresearch.com/v1/chat/completions"
+        assert request.headers["Authorization"] == "Bearer nous-mock-key"
+        body = json.loads(request.content)
+        assert body["model"] == "stealth/tinsel-alpha"
+        assert body["reasoning"] == {"effort": "low"}
+        assert body["max_tokens"] >= 1024
+        return httpx.Response(200, json={"choices": [{"message": {"content": reply_content}}]})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        assert choose_step([{"key": "housing"}, {"key": "parks"}], client=client) == "parks"
+        reply_content = None
+        assert choose_step([{"key": "housing"}, {"key": "parks"}], client=client) == "housing"
+    monkeypatch.delenv("NOUS_API_KEY")
+    assert choose_step([{"key": "housing"}, {"key": "parks"}], provider="nous") == "housing"
+
+
 def test_run_example_and_invalid_scene():
     from twin_api.save_city.models import Run, Scene
 

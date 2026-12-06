@@ -21,6 +21,7 @@ import { twinHost } from "./host";
 import { createSurface, type Surface } from "./index.js";
 import { keys } from "./keys";
 import { withLead } from "./leads.js";
+import { ProposalPanel } from "./ProposalPanel";
 import { connect, ui } from "./ui";
 import { useSaveCity } from "./useSaveCity";
 import "./surface.css";
@@ -49,6 +50,7 @@ export default function SurfaceMount(props: SurfaceMountProps) {
   // statement step away and the surface keeps one way back. The viewer settings open as a side panel.
   const plannerOn = usePlanner((s) => s.on);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [proposalsOpen, setProposalsOpen] = useState(false);
   const saveCity = useSaveCity(props, plannerOn);
 
   // What the host reads. It always sees the latest render, so it never holds stale state.
@@ -68,13 +70,15 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       open: (href) => latest.current.navigate(href),
       saveCity: () => latest.current.saveCity,
       tools: () => [
+        { id: "proposals", label: "Proposals" },
         { id: "planner", label: "Planner", on: latest.current.plannerOn },
         { id: "settings", label: "Viewer settings" },
         { id: "data", label: "Data overview" },
         { id: "project", label: "Project details" },
       ],
       openTool(id) {
-        if (id === "planner") setPlanner({ on: !latest.current.plannerOn });
+        if (id === "proposals") setProposalsOpen(true);
+        else if (id === "planner") setPlanner({ on: !latest.current.plannerOn });
         else if (id === "settings") setSettingsOpen(true);
         else if (id === "data") latest.current.navigate(`/projects/${encodeURIComponent(props.project)}/data`);
         else if (id === "project") latest.current.navigate({ search: "?panel=data" });
@@ -161,6 +165,7 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       <SidePanel open={settingsOpen} onOpenChange={setSettingsOpen} title="Viewer settings" titleId="surface-viewer-settings-title">
         <ViewOptions value={props.view} onChange={props.changeView} layout="compact" />
       </SidePanel>
+      <ProposalPanel project={props.project} open={proposalsOpen} onOpenChange={setProposalsOpen} />
     </>
   );
 }
