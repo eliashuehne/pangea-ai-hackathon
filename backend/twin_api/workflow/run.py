@@ -350,7 +350,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
 
             async def fetch() -> None:
                 nonlocal acquired
-                candidates = [row for row in status.datasets if public_vectors.can_download(row)][:6]
+                candidates = [row for row in status.datasets if public_vectors.can_download(row)][:public_vectors.MAX_DATASETS]
                 status.phase, status.completed, status.total = "download", 0, len(exports) + len(candidates) + 1
                 for row in status.datasets:
                     for key in discovery.export_keys(row, exports):
@@ -359,6 +359,9 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                 limit = asyncio.Semaphore(3)
 
                 async def download(step: recipe.Step) -> None:
+                    if step.key in results:  # finished in an earlier attempt of this node
+                        status.completed += 1
+                        return
                     async with limit:
                         keys = export_for.get(step.key, set())
                         for row in status.datasets:
@@ -417,13 +420,26 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                             outcome = None
                         if outcome and outcome.layers:
                             mark_download({row.id}, outcome.layers[0].receipt_ids)
+                        else:
+                            row.status = "skipped"  # the record keeps its link; its data was not usable
                         status.completed += 1
                         report("Checking public sources")
                         return outcome
 
+                def adapter_progress(title: str) -> None:
+                    report(title)
+
+                def open_data(which):
+                    return asyncio.to_thread(
+                        pipeline.download_open_data, project=project, boundary=boundary, results=dict(results),
+                        progress=adapter_progress, workdir=workdir, fetcher=fetcher, which=which,
+                    )
+
+                # Open data that does not read the PangeAI exports downloads side by side with them.
+                early_task = asyncio.create_task(open_data(lambda a: not pipeline.needs_exports(a)))
                 export_tasks = [asyncio.create_task(download(step)) for step in exports]
                 public_tasks = [asyncio.create_task(public_download(row)) for row in candidates]
-                tasks = export_tasks + public_tasks
+                tasks = [early_task, *export_tasks, *public_tasks]
                 try:
                     await asyncio.gather(*tasks)
                 finally:
@@ -432,13 +448,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                             task.cancel()
                     await asyncio.gather(*tasks, return_exceptions=True)
 
-                def adapter_progress(title: str) -> None:
-                    report(title)
-
-                acquired = await asyncio.to_thread(
-                    pipeline.download_open_data, project=project, boundary=boundary, results=results,
-                    progress=adapter_progress, workdir=workdir, fetcher=fetcher,
-                )
+                acquired = pipeline.merge_open_data(early_task.result(), await open_data(pipeline.needs_exports))
                 open_extras, _ = acquired
                 for task in public_tasks:
                     outcome = task.result()
@@ -513,7 +523,8 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
                     import_message=("Skipped: " + " | ".join(skipped)) if skipped else None,
                 )
 
-            await ingestion.run_graph(discover, fetch, publish)
+            await ingestion.run_graph(discover, fetch, publish,
+                                      permanent=(RequiredExportFailed, ToolkitUnavailable))
     except (ToolkitUnavailable, RequiredExportFailed) as exc:
         _fail(engine, project_id, job_id, str(exc), keep_ready=project["current_revision"] is not None)
     except Exception as exc:  # noqa: BLE001 - the job records why it failed

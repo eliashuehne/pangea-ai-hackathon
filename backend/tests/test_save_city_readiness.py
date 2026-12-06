@@ -134,17 +134,17 @@ def test_discovery_match_does_not_set_baseline_status(tmp_path, stored):
 
     rows = checklist([], set(), "ES")
     link = "https://www.arcgis.com/home/item.html?id=" + "a" * 32
-    match = _match(rows, [("Valencia Storm Drains", "City", link)])["storm-drains"]
+    match = _match(rows, [("Valencia Zoning", "City", link)])["zoning"]
     assert match.status == "candidate"
     assert match.url == link
 
-    layers = {"public.storm-drains": [_line({})]} if stored else {}
+    layers = {"public.zoning": [_line({})]} if stored else {}
     report = _report(_project_source(tmp_path, extra_layers=layers))
     item = next(item for topic in report["inventory"]["topics"] for item in topic["items"] if item["key"] == match.id)
     assert item["title"] == match.title
     assert item["dataset_ids"] == [match.id]
     assert item["status"] == ("available" if stored else "missing")
-    assert item["layer_keys"] == (["public.storm-drains"] if stored else [])
+    assert item["layer_keys"] == (["public.zoning"] if stored else [])
 
 
 def test_grid_reports_measured_zero_separately_from_no_data(tmp_path):

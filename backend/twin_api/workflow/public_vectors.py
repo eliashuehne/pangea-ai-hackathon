@@ -23,8 +23,10 @@ ITEM = re.compile(r"https://www\.arcgis\.com/home/item\.html\?id=([0-9a-f]{32})"
 SERVICE = re.compile(
     r"https://services[0-9]*\.arcgis\.com/[a-zA-Z0-9]+/arcgis/rest/services/[a-zA-Z0-9_-]+/FeatureServer(?:/[0-9]{1,4})?"
 )
-MAX_BYTES = 8 * 1024 * 1024
-MAX_FEATURES = 2000
+MAX_BYTES = 32 * 1024 * 1024  # per response
+MAX_FEATURES = 50_000  # per dataset, fetched in pages of the service's maxRecordCount
+PAGE = 2000
+MAX_DATASETS = 24  # catalogue records tried per import
 # A vector catalogue cannot supply the raster, temporal, or scalar data
 # requested by other checklist items, even when their titles match.
 VECTOR_DATASETS = frozenset({
@@ -36,11 +38,29 @@ VECTOR_DATASETS = frozenset({
     "green-corridors", "playgrounds", "sports-facilities", "hospitals", "clinics", "schools",
     "emergency-shelters", "fire-stations", "police-stations", "cooling-centers", "libraries",
     "emergency-routes", "freight-terminals", "ports", "airports", "waste-facilities",
+    # Gaps that OpenStreetMap does not map either: city and census vector data.
+    "bus-routes", "tram-lines", "metro-lines", "intersections", "contours", "soil-type", "bedrock",
+    "tidal-extent", "flood-storage", "service-areas", "households", "residential-density", "building-use",
+    "housing-tenure", "vacancy", "age-distribution", "building-permits", "service-catchments",
+    "waste-collection-routes", "employment-centers", "broadband-coverage", "district-heating",
 })
+# Reference in the item's licenseInfo (case-folded) -> licence code. First match wins.
 LICENSES = {
     "creativecommons.org/licenses/by/4.0": "CC-BY-4.0",
+    "creativecommons.org/licenses/by/3.0": "CC-BY-3.0",
+    "creativecommons.org/licenses/by/2.0": "CC-BY-2.0",
     "creativecommons.org/publicdomain/zero/1.0": "CC0-1.0",
+    "creativecommons.org/publicdomain/mark": "Public-Domain",
+    "opendatacommons.org/licenses/odbl": "ODbL-1.0",
+    "opendatacommons.org/licenses/pddl": "PDDL-1.0",
+    "opendatacommons.org/licenses/by": "ODC-BY-1.0",
     "nationalarchives.gov.uk/doc/open-government-licence/version/3": "OGL-UK-3.0",
+    "cc by 4.0": "CC-BY-4.0",
+    "cc0": "CC0-1.0",
+    "public domain": "Public-Domain",
+    "open government licence": "OGL",
+    "licence ouverte": "Etalab-2.0",
+    "datenlizenz deutschland": "DL-DE",
 }
 
 
@@ -106,11 +126,17 @@ def download(row: Dataset, ctx: Context) -> AdapterResult:
     count = read(f"{service}/query", {**params, "f": "json", "returnCountOnly": "true"}, "count").get("count")
     if type(count) is not int or not 0 < count <= MAX_FEATURES:
         return result
-    collection = read(f"{service}/query", {**params, "f": "geojson", "outSR": 4326, "outFields": "*",
-                                         "returnZ": "false", "returnM": "false"}, "features", license, attribution)
-    features = collection.get("features")
-    if (collection.get("type") != "FeatureCollection" or collection.get("exceededTransferLimit")
-            or not isinstance(features, list) or len(features) != count):
+    features: list[Any] = []
+    while len(features) < count:
+        page = read(f"{service}/query", {**params, "f": "geojson", "outSR": 4326, "outFields": "*",
+                                         "returnZ": "false", "returnM": "false",
+                                         "resultOffset": len(features), "resultRecordCount": PAGE},
+                    "features" if not features else f"features-{len(features)}", license, attribution)
+        got = page.get("features")
+        if page.get("type") != "FeatureCollection" or not isinstance(got, list) or not got:
+            return result
+        features += got
+    if len(features) != count:
         return result
     clip = Clip(ctx.boundary)
     valid = []
