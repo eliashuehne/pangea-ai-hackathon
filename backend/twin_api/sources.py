@@ -39,6 +39,7 @@ from .db import (
     revision_numbers,
 )
 from .paths import REPO_ROOT
+from .register import for_project
 from .storage import default_storage, sha256_file
 
 
@@ -246,7 +247,7 @@ class FixtureSource:
         if path is None or not path.is_file():
             return []
         register = json.loads(path.read_text(encoding="utf-8"))
-        return [NumberEntry.model_validate(n) for n in register["numbers"]]
+        return [NumberEntry.model_validate(n) for n in for_project(register["numbers"], project_id)]
 
     def comparisons(self, project_id: str) -> list[Comparison] | None:
         entry = self._projects.get(project_id)
