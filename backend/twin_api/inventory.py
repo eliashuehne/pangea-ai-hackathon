@@ -22,6 +22,7 @@ from typing import Any
 from pydantic import BaseModel
 from sqlalchemy import func, select
 
+from .agreement.models import Comparison
 from .db import projects, receipts, revision_city_parts, revision_layers, revisions
 from .sources import DataSource, GridMeta, PostGISSource
 
@@ -44,6 +45,7 @@ class InventoryItem(BaseModel):
     layer_keys: list[str] = []  # GeoJSON layers to open (/layers/{key})
     asset_keys: list[str] = []  # grid files (/assets/{key})
     bytes: int | None = None
+    comparisons: list[Comparison] = []  # source agreement results for this item
 
 
 class InventoryTopic(BaseModel):
@@ -374,10 +376,14 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
                 if extra:
                     ev.providers[row["call_id"]] = {c: row[c] for c in extra}
 
+    comparisons = source.comparisons(project_id) or []
     topics = [
         InventoryTopic(key=key, title=title, items=[_item(e, ev) for e in CATALOGUE if e.topic == key])
         for key, title in TOPICS
     ]
+    for topic in topics:
+        for item in topic.items:
+            item.comparisons = [c for c in comparisons if c.item == item.key]
     plan = next(t for t in topics if t.key == "plan")
     verified = sum(1 for n in ev.numbers if n.verified)
     plan.items.append(InventoryItem(

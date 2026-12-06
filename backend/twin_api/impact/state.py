@@ -243,6 +243,21 @@ class CityState:
         floor_today = [fa["floor"][i] if self.inside[i] else 0.0 for i in range(n)]
         self.storey_m = fa["storey_m"]
         self.solar_kwp_per_m2_land = cfg["supply"]["ground"]["kwp_per_m2_land"]  # systems.energy ground solar
+        # ---- solar (systems.energy): where a ground field may stand, and rooftop yield per m2 of roof
+        from ..systems.common import inside_fractions
+        from ..systems.energy import ROOT as ENERGY_ROOT
+        from ..systems.energy import ground_solar_cells, plan_cells
+        frac = inside_fractions(grid, cfg)
+        freed_e = set().union(set(), *plan_cells(grid, ENERGY_ROOT / cfg["inputs"]["plan_freed_land"]).values())
+        housing_e = set().union(set(), *plan_cells(grid, ENERGY_ROOT / cfg["inputs"]["plan_districts"]).values())
+        # planner fields: the ground solar rule without its resident step (residents stay under the panels)
+        ok, _, self.pvout_min = ground_solar_cells(cfg, grid, frac, freed_e, housing_e, inhabited=True)
+        self.solar_ok = bytearray(1 if i in ok else 0 for i in range(n))
+        self.pv_days = cfg["supply"]["pvout"]["days_per_year"]
+        self.pvout = [grid.v("solar_pvout", i) if grid.valid[i] else 0.0 for i in range(n)]
+        rt = cfg["supply"]["rooftop"]
+        roof_k = rt["usable_share_of_footprint"] * rt["kwp_per_m2"] * self.pv_days / 1000.0
+        self.roof_mwh_per_m2 = [0.0 if self.any_zone[i] else roof_k * self.pvout[i] for i in range(n)]
         self.floor_per_res = sum(fa["floor"]) / cfg["inputs"]["check_city"]["population"]
         city = call_response(C_CITY_READ)
         k = demand_constants(cfg, city)
@@ -334,6 +349,10 @@ class CityState:
         # ---- module values for anchors and calibration
         self.modules = self._module_values()
         self.objects = self._load_objects()
+        for oid, o in self.objects.items():  # the plan's ground solar fields (systems/energy.geojson)
+            if o["type"] == "solar_field":
+                for i in self.object_cells(oid):
+                    self.plan["use"][i] = "solar"
         self.lock = threading.Lock()
 
     # ------------------------------------------------------------------ helpers
@@ -454,6 +473,8 @@ class CityState:
                 "today": ga["today"]["residents_within_300m"] / ga["today"]["residents_total"],
                 "plan": ga["plan"]["residents_within_300m"] / ga["plan"]["residents_total"]},
             "heat": {"plan": shade["residents_in_heat_cells"]},
+            "solar": {"plan": _json("systems/energy_meta.json")["register"]["rooftop_yield_gwh"]
+                      + _json("systems/energy_meta.json")["register"]["ground_yield_gwh"]},
             "energy": {"plan": energy["peak_cooling_mw"],
                        "floor_new_m2": energy["floor_area_new_km2"] * 1e6,
                        "floor_today_m2": energy["floor_area_today_km2"] * 1e6},
@@ -490,7 +511,8 @@ class CityState:
                 objs[f"solar:{p['id']}"] = {
                     "type": "solar_field", "label": f"Ground solar {p['id']}",
                     "size": round(p["kwp"] / 1000, 2), "size_unit": "MWp",
-                    "source": "systems/energy.geojson", "geometry": f["geometry"]}
+                    "source": "systems/energy.geojson", "geometry": f["geometry"],
+                    "mwh": p["mwh_per_year"]}
         for f in _json("systems/shade.geojson")["features"]:
             p = f["properties"]
             if p.get("kind") == "wetland":

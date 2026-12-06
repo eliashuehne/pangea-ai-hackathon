@@ -123,8 +123,8 @@
       "key": "relocation.residents",
       "today": 0,
       "plan": 0,
-      "scenario": 1274,
-      "delta": 1274,
+      "scenario": 1683,
+      "delta": 1683,
       "delta_pct": null,
       "effect": "worse",
       "lock_ok": true
@@ -133,8 +133,8 @@
       "key": "relocation.mean_m",
       "today": 0,
       "plan": 0,
-      "scenario": 215,
-      "delta": 215,
+      "scenario": 479,
+      "delta": 479,
       "delta_pct": null,
       "effect": "worse",
       "lock_ok": true
@@ -153,18 +153,18 @@
       "key": "green.area_ha",
       "today": 6282.9,
       "plan": 7859.9,
-      "scenario": 7859.9,
-      "delta": 0.0,
-      "delta_pct": 0.0,
-      "effect": "same",
+      "scenario": 7859.4,
+      "delta": -0.5,
+      "delta_pct": -0.01,
+      "effect": "worse",
       "lock_ok": true
     },
     {
       "key": "green.biomass_t",
       "today": 29228,
       "plan": 31215,
-      "scenario": 31224,
-      "delta": 9,
+      "scenario": 31223,
+      "delta": 8,
       "delta_pct": 0.03,
       "effect": "better",
       "lock_ok": true
@@ -173,9 +173,9 @@
       "key": "green_access.share",
       "today": 0.6403,
       "plan": 0.7125,
-      "scenario": 0.7377,
-      "delta": 0.0252,
-      "delta_pct": 3.54,
+      "scenario": 0.719,
+      "delta": 0.0065,
+      "delta_pct": 0.92,
       "effect": "better",
       "lock_ok": true
     },
@@ -183,29 +183,39 @@
       "key": "heat.residents_in_heat_cells",
       "today": 261525,
       "plan": 314398,
-      "scenario": 313795,
-      "delta": -603,
-      "delta_pct": -0.19,
-      "effect": "better",
+      "scenario": 314412,
+      "delta": 14,
+      "delta_pct": 0.0,
+      "effect": "worse",
       "lock_ok": true
     },
     {
       "key": "energy.cooling_peak_mw",
       "today": 1574.3,
       "plan": 1414.8,
-      "scenario": 1413.9,
-      "delta": -0.9,
-      "delta_pct": -0.06,
+      "scenario": 1413.7,
+      "delta": -1.1,
+      "delta_pct": -0.08,
       "effect": "better",
+      "lock_ok": true
+    },
+    {
+      "key": "energy.solar_yield_gwh",
+      "today": null,
+      "plan": 1243.2,
+      "scenario": 1242.0,
+      "delta": -1.2,
+      "delta_pct": -0.1,
+      "effect": "worse",
       "lock_ok": true
     },
     {
       "key": "transit.share_400m",
       "today": 0.5881,
       "plan": 0.6161,
-      "scenario": 0.6168,
-      "delta": 0.0007,
-      "delta_pct": 0.11,
+      "scenario": 0.6176,
+      "delta": 0.0015,
+      "delta_pct": 0.25,
       "effect": "better",
       "lock_ok": true
     },
@@ -214,8 +224,8 @@
       "today": null,
       "plan": 1.0,
       "scenario": 1.0,
-      "delta": -0.0,
-      "delta_pct": -0.0,
+      "delta": 0.0,
+      "delta_pct": 0.0,
       "effect": "same",
       "lock_ok": true
     },
@@ -223,33 +233,21 @@
       "key": "build.new_floor_m2",
       "today": 0,
       "plan": 17780000,
-      "scenario": 17913320,
-      "delta": 133320,
-      "delta_pct": 0.75,
+      "scenario": 17855909,
+      "delta": 75909,
+      "delta_pct": 0.43,
       "effect": "worse",
       "lock_ok": true
     },
     {
       "key": "heat.residents_near_park_cooling",
-      "today": null,
-      "plan": null,
-      "scenario": null,
-      "delta": null,
-      "delta_pct": null,
-      "effect": "unavailable",
-      "lock_ok": true,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet"
-    },
-    {
-      "key": "energy.rooftop_pv_gwh",
-      "today": null,
-      "plan": null,
-      "scenario": null,
-      "delta": null,
-      "delta_pct": null,
-      "effect": "unavailable",
-      "lock_ok": true,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet"
+      "today": 326719,
+      "plan": 451696,
+      "scenario": 473187,
+      "delta": 21490,
+      "delta_pct": 4.76,
+      "effect": "better",
+      "lock_ok": true
     },
     {
       "key": "transit.north_south",
@@ -286,25 +284,23 @@
     },
     {
       "key": "services.school_share",
-      "today": null,
-      "plan": null,
-      "scenario": null,
-      "delta": null,
-      "delta_pct": null,
-      "effect": "unavailable",
-      "lock_ok": true,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet"
+      "today": 0.7452,
+      "plan": 0.7606,
+      "scenario": 0.7606,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "effect": "same",
+      "lock_ok": true
     },
     {
       "key": "services.health_share",
-      "today": null,
-      "plan": null,
-      "scenario": null,
-      "delta": null,
-      "delta_pct": null,
-      "effect": "unavailable",
-      "lock_ok": true,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet"
+      "today": 0.6938,
+      "plan": 0.7203,
+      "scenario": 0.7198,
+      "delta": -0.0004,
+      "delta_pct": -0.06,
+      "effect": "worse",
+      "lock_ok": true
     },
     {
       "key": "services.fire_share",
@@ -315,18 +311,17 @@
       "delta_pct": null,
       "effect": "unavailable",
       "lock_ok": true,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet"
+      "unavailable_reason": "fire_response_radius_m has no source: no Spanish rule sets a response time in metres and no source gives the share of call handling or a road to straight-line factor (data/impact/README.md)"
     },
     {
       "key": "build.embodied_co2_t",
-      "today": null,
-      "plan": null,
-      "scenario": null,
-      "delta": null,
-      "delta_pct": null,
-      "effect": "unavailable",
-      "lock_ok": true,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet"
+      "today": 0,
+      "plan": 5956300,
+      "scenario": 5981729,
+      "delta": 25429,
+      "delta_pct": 0.43,
+      "effect": "worse",
+      "lock_ok": true
     }
   ],
   "locks": [
@@ -361,22 +356,22 @@
     {
       "key": "greener_than_today",
       "ok": true,
-      "value": 7859.9,
+      "value": 7859.4,
       "limit": 6282.9,
-      "detail": "Green land 7,859.9 ha, today 6,282.9 ha; biomass 31,224 t, today 29,228 t."
+      "detail": "Green land 7,859.4 ha, today 6,282.9 ha; biomass 31,223 t, today 29,228 t."
     }
   ],
   "score": {
-    "total": 0.7462,
+    "total": 1.3105,
     "by_group": {
-      "population": -0.1482,
-      "green": 0.8509,
-      "heat": 0.0702,
-      "energy": 0.0614,
-      "mobility": 0.0658,
+      "population": -0.1957,
+      "green": 0.2247,
+      "heat": 1.2486,
+      "energy": -0.0103,
+      "mobility": 0.1531,
       "emergency": 0.0,
-      "services": null,
-      "construction": -0.1539
+      "services": -0.0223,
+      "construction": -0.0876
     },
     "weights": {
       "population": 1.0,
@@ -390,59 +385,848 @@
     }
   },
   "relocations": {
-    "residents": 1274,
-    "mean_distance_m": 215,
-    "max_distance_m": 305,
+    "residents": 1683,
+    "mean_distance_m": 479,
+    "max_distance_m": 548,
     "flows": [
       {
         "from": [
-          -0.38852,
-          39.46074
+          -0.35349,
+          39.47602
         ],
         "to": [
-          -0.38966,
-          39.46085
+          -0.35002,
+          39.47929
         ],
-        "residents": 500
+        "residents": 1104
       },
       {
         "from": [
-          -0.38852,
-          39.46074
+          -0.35349,
+          39.47602
         ],
         "to": [
-          -0.38944,
-          39.4588
+          -0.35323,
+          39.48039
         ],
-        "residents": 441
+        "residents": 514
       },
       {
         "from": [
-          -0.38852,
-          39.46074
+          -0.35349,
+          39.47602
         ],
         "to": [
-          -0.38639,
-          39.4617
+          -0.3504,
+          39.47537
         ],
-        "residents": 283
-      },
-      {
-        "from": [
-          -0.38852,
-          39.46074
-        ],
-        "to": [
-          -0.38583,
-          39.45895
-        ],
-        "residents": 51
+        "residents": 65
       }
     ]
   },
   "changed_cells": {
     "type": "FeatureCollection",
     "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.354835,
+                39.480058
+              ],
+              [
+                -0.353936,
+                39.480058
+              ],
+              [
+                -0.353936,
+                39.480957
+              ],
+              [
+                -0.354835,
+                39.480957
+              ],
+              [
+                -0.354835,
+                39.480058
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 87,
+          "y": 96,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 191.9,
+          "residents_after": 240.4,
+          "green_share_before": 0.24,
+          "green_share_after": 0.24
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.353936,
+                39.480058
+              ],
+              [
+                -0.353038,
+                39.480058
+              ],
+              [
+                -0.353038,
+                39.480957
+              ],
+              [
+                -0.353936,
+                39.480957
+              ],
+              [
+                -0.353936,
+                39.480058
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 88,
+          "y": 96,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 37.5,
+          "residents_after": 240.4,
+          "green_share_before": 0.22,
+          "green_share_after": 0.22
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.353038,
+                39.480058
+              ],
+              [
+                -0.35214,
+                39.480058
+              ],
+              [
+                -0.35214,
+                39.480957
+              ],
+              [
+                -0.353038,
+                39.480957
+              ],
+              [
+                -0.353038,
+                39.480058
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 89,
+          "y": 96,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 45.3,
+          "residents_after": 240.4,
+          "green_share_before": 0.0,
+          "green_share_after": 0.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.35214,
+                39.480058
+              ],
+              [
+                -0.351241,
+                39.480058
+              ],
+              [
+                -0.351241,
+                39.480957
+              ],
+              [
+                -0.35214,
+                39.480957
+              ],
+              [
+                -0.35214,
+                39.480058
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 90,
+          "y": 96,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 45.3,
+          "residents_after": 240.4,
+          "green_share_before": 0.21,
+          "green_share_after": 0.21
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.351241,
+                39.480058
+              ],
+              [
+                -0.350343,
+                39.480058
+              ],
+              [
+                -0.350343,
+                39.480957
+              ],
+              [
+                -0.351241,
+                39.480957
+              ],
+              [
+                -0.351241,
+                39.480058
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 91,
+          "y": 96,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 7.2,
+          "residents_after": 39.2,
+          "green_share_before": 0.02,
+          "green_share_after": 0.02
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.353936,
+                39.47916
+              ],
+              [
+                -0.353038,
+                39.47916
+              ],
+              [
+                -0.353038,
+                39.480058
+              ],
+              [
+                -0.353936,
+                39.480058
+              ],
+              [
+                -0.353936,
+                39.47916
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 88,
+          "y": 97,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 172.7,
+          "residents_after": 240.4,
+          "green_share_before": 0.09,
+          "green_share_after": 0.09
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.351241,
+                39.47916
+              ],
+              [
+                -0.350343,
+                39.47916
+              ],
+              [
+                -0.350343,
+                39.480058
+              ],
+              [
+                -0.351241,
+                39.480058
+              ],
+              [
+                -0.351241,
+                39.47916
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 91,
+          "y": 97,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 19.8,
+          "residents_after": 240.4,
+          "green_share_before": 0.17,
+          "green_share_after": 0.17
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.350343,
+                39.47916
+              ],
+              [
+                -0.349445,
+                39.47916
+              ],
+              [
+                -0.349445,
+                39.480058
+              ],
+              [
+                -0.350343,
+                39.480058
+              ],
+              [
+                -0.350343,
+                39.47916
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 92,
+          "y": 97,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 6.1,
+          "residents_after": 240.4,
+          "green_share_before": 0.02,
+          "green_share_after": 0.02
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.349445,
+                39.478262
+              ],
+              [
+                -0.348546,
+                39.478262
+              ],
+              [
+                -0.348546,
+                39.47916
+              ],
+              [
+                -0.349445,
+                39.47916
+              ],
+              [
+                -0.349445,
+                39.478262
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 93,
+          "y": 98,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 20.7,
+          "residents_after": 240.4,
+          "green_share_before": 0.43,
+          "green_share_after": 0.43
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.351241,
+                39.477363
+              ],
+              [
+                -0.350343,
+                39.477363
+              ],
+              [
+                -0.350343,
+                39.478262
+              ],
+              [
+                -0.351241,
+                39.478262
+              ],
+              [
+                -0.351241,
+                39.477363
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 91,
+          "y": 99,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 235.7,
+          "residents_after": 240.4,
+          "green_share_before": 0.01,
+          "green_share_after": 0.01
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.350343,
+                39.477363
+              ],
+              [
+                -0.349445,
+                39.477363
+              ],
+              [
+                -0.349445,
+                39.478262
+              ],
+              [
+                -0.350343,
+                39.478262
+              ],
+              [
+                -0.350343,
+                39.477363
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 92,
+          "y": 99,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 226.1,
+          "residents_after": 240.4,
+          "green_share_before": 0.02,
+          "green_share_after": 0.02
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.349445,
+                39.477363
+              ],
+              [
+                -0.348546,
+                39.477363
+              ],
+              [
+                -0.348546,
+                39.478262
+              ],
+              [
+                -0.349445,
+                39.478262
+              ],
+              [
+                -0.349445,
+                39.477363
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 93,
+          "y": 99,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 148.5,
+          "residents_after": 240.4,
+          "green_share_before": 0.08,
+          "green_share_after": 0.08
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.348546,
+                39.477363
+              ],
+              [
+                -0.347648,
+                39.477363
+              ],
+              [
+                -0.347648,
+                39.478262
+              ],
+              [
+                -0.348546,
+                39.478262
+              ],
+              [
+                -0.348546,
+                39.477363
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 94,
+          "y": 99,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 148.5,
+          "residents_after": 240.4,
+          "green_share_before": 0.04,
+          "green_share_after": 0.04
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.356631,
+                39.476465
+              ],
+              [
+                -0.355733,
+                39.476465
+              ],
+              [
+                -0.355733,
+                39.477363
+              ],
+              [
+                -0.356631,
+                39.477363
+              ],
+              [
+                -0.356631,
+                39.476465
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 85,
+          "y": 100,
+          "use_before": "residential",
+          "use_after": "wetland",
+          "residents_before": 240.4,
+          "residents_after": 0.0,
+          "green_share_before": 0.18,
+          "green_share_after": 1.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.355733,
+                39.476465
+              ],
+              [
+                -0.354835,
+                39.476465
+              ],
+              [
+                -0.354835,
+                39.477363
+              ],
+              [
+                -0.355733,
+                39.477363
+              ],
+              [
+                -0.355733,
+                39.476465
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 86,
+          "y": 100,
+          "use_before": "residential",
+          "use_after": "wetland",
+          "residents_before": 240.4,
+          "residents_after": 0.0,
+          "green_share_before": 0.14,
+          "green_share_after": 1.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.354835,
+                39.476465
+              ],
+              [
+                -0.353936,
+                39.476465
+              ],
+              [
+                -0.353936,
+                39.477363
+              ],
+              [
+                -0.354835,
+                39.477363
+              ],
+              [
+                -0.354835,
+                39.476465
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 87,
+          "y": 100,
+          "use_before": "residential",
+          "use_after": "wetland",
+          "residents_before": 240.4,
+          "residents_after": 0.0,
+          "green_share_before": 0.06,
+          "green_share_after": 1.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.353936,
+                39.476465
+              ],
+              [
+                -0.353038,
+                39.476465
+              ],
+              [
+                -0.353038,
+                39.477363
+              ],
+              [
+                -0.353936,
+                39.477363
+              ],
+              [
+                -0.353936,
+                39.476465
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 88,
+          "y": 100,
+          "use_before": "residential",
+          "use_after": "wetland",
+          "residents_before": 240.4,
+          "residents_after": 0.0,
+          "green_share_before": 0.01,
+          "green_share_after": 1.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.353936,
+                39.475567
+              ],
+              [
+                -0.353038,
+                39.475567
+              ],
+              [
+                -0.353038,
+                39.476465
+              ],
+              [
+                -0.353936,
+                39.476465
+              ],
+              [
+                -0.353936,
+                39.475567
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 88,
+          "y": 101,
+          "use_before": "residential",
+          "use_after": "wetland",
+          "residents_before": 240.4,
+          "residents_after": 0.0,
+          "green_share_before": 0.24,
+          "green_share_after": 1.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.35214,
+                39.475567
+              ],
+              [
+                -0.351241,
+                39.475567
+              ],
+              [
+                -0.351241,
+                39.476465
+              ],
+              [
+                -0.35214,
+                39.476465
+              ],
+              [
+                -0.35214,
+                39.475567
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 90,
+          "y": 101,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 198.8,
+          "residents_after": 240.4,
+          "green_share_before": 0.0,
+          "green_share_after": 0.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.353038,
+                39.474669
+              ],
+              [
+                -0.35214,
+                39.474669
+              ],
+              [
+                -0.35214,
+                39.475567
+              ],
+              [
+                -0.353038,
+                39.475567
+              ],
+              [
+                -0.353038,
+                39.474669
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 89,
+          "y": 102,
+          "use_before": "residential",
+          "use_after": "wetland",
+          "residents_before": 240.4,
+          "residents_after": 0.0,
+          "green_share_before": 0.0,
+          "green_share_after": 1.0
+        }
+      },
       {
         "type": "Feature",
         "geometry": {
@@ -481,6 +1265,86 @@
           "residents_after": 0.0,
           "green_share_before": 1.0,
           "green_share_after": 0.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.353936,
+                39.47377
+              ],
+              [
+                -0.353038,
+                39.47377
+              ],
+              [
+                -0.353038,
+                39.474669
+              ],
+              [
+                -0.353936,
+                39.474669
+              ],
+              [
+                -0.353936,
+                39.47377
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 88,
+          "y": 103,
+          "use_before": "residential",
+          "use_after": "wetland",
+          "residents_before": 240.4,
+          "residents_after": 0.0,
+          "green_share_before": 0.0,
+          "green_share_after": 1.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.348546,
+                39.47377
+              ],
+              [
+                -0.347648,
+                39.47377
+              ],
+              [
+                -0.347648,
+                39.474669
+              ],
+              [
+                -0.348546,
+                39.474669
+              ],
+              [
+                -0.348546,
+                39.47377
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 94,
+          "y": 103,
+          "use_before": "residential",
+          "use_after": "residential",
+          "residents_before": 217.2,
+          "residents_after": 240.4,
+          "green_share_before": 0.32,
+          "green_share_after": 0.32
         }
       },
       {
@@ -722,1096 +1586,16 @@
           "green_share_before": 0.99,
           "green_share_after": 0.0
         }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.388971,
-                39.46299
-              ],
-              [
-                -0.388072,
-                39.46299
-              ],
-              [
-                -0.388072,
-                39.463889
-              ],
-              [
-                -0.388971,
-                39.463889
-              ],
-              [
-                -0.388971,
-                39.46299
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 49,
-          "y": 115,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 174.7,
-          "residents_after": 240.4,
-          "green_share_before": 0.04,
-          "green_share_after": 0.04
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.389869,
-                39.462092
-              ],
-              [
-                -0.388971,
-                39.462092
-              ],
-              [
-                -0.388971,
-                39.46299
-              ],
-              [
-                -0.389869,
-                39.46299
-              ],
-              [
-                -0.389869,
-                39.462092
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 48,
-          "y": 116,
-          "use_before": "residential",
-          "use_after": "wetland",
-          "residents_before": 169.0,
-          "residents_after": 0.0,
-          "green_share_before": 0.0,
-          "green_share_after": 1.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.388971,
-                39.462092
-              ],
-              [
-                -0.388072,
-                39.462092
-              ],
-              [
-                -0.388072,
-                39.46299
-              ],
-              [
-                -0.388971,
-                39.46299
-              ],
-              [
-                -0.388971,
-                39.462092
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 49,
-          "y": 116,
-          "use_before": "residential",
-          "use_after": "wetland",
-          "residents_before": 258.7,
-          "residents_after": 0.0,
-          "green_share_before": 0.0,
-          "green_share_after": 1.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.388072,
-                39.462092
-              ],
-              [
-                -0.387174,
-                39.462092
-              ],
-              [
-                -0.387174,
-                39.46299
-              ],
-              [
-                -0.388072,
-                39.46299
-              ],
-              [
-                -0.388072,
-                39.462092
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 50,
-          "y": 116,
-          "use_before": "residential",
-          "use_after": "wetland",
-          "residents_before": 130.6,
-          "residents_after": 0.0,
-          "green_share_before": 0.0,
-          "green_share_after": 1.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.387174,
-                39.462092
-              ],
-              [
-                -0.386276,
-                39.462092
-              ],
-              [
-                -0.386276,
-                39.46299
-              ],
-              [
-                -0.387174,
-                39.46299
-              ],
-              [
-                -0.387174,
-                39.462092
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 51,
-          "y": 116,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 130.6,
-          "residents_after": 240.4,
-          "green_share_before": 0.02,
-          "green_share_after": 0.02
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.391665,
-                39.461194
-              ],
-              [
-                -0.390767,
-                39.461194
-              ],
-              [
-                -0.390767,
-                39.462092
-              ],
-              [
-                -0.391665,
-                39.462092
-              ],
-              [
-                -0.391665,
-                39.461194
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 46,
-          "y": 117,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 215.3,
-          "residents_after": 240.4,
-          "green_share_before": 0.0,
-          "green_share_after": 0.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.390767,
-                39.461194
-              ],
-              [
-                -0.389869,
-                39.461194
-              ],
-              [
-                -0.389869,
-                39.462092
-              ],
-              [
-                -0.390767,
-                39.462092
-              ],
-              [
-                -0.390767,
-                39.461194
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 47,
-          "y": 117,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 215.3,
-          "residents_after": 240.4,
-          "green_share_before": 0.0,
-          "green_share_after": 0.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.389869,
-                39.461194
-              ],
-              [
-                -0.388971,
-                39.461194
-              ],
-              [
-                -0.388971,
-                39.462092
-              ],
-              [
-                -0.389869,
-                39.462092
-              ],
-              [
-                -0.389869,
-                39.461194
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 48,
-          "y": 117,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 221.9,
-          "residents_after": 240.4,
-          "green_share_before": 0.0,
-          "green_share_after": 0.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.388072,
-                39.461194
-              ],
-              [
-                -0.387174,
-                39.461194
-              ],
-              [
-                -0.387174,
-                39.462092
-              ],
-              [
-                -0.388072,
-                39.462092
-              ],
-              [
-                -0.388072,
-                39.461194
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 50,
-          "y": 117,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 217.6,
-          "residents_after": 240.4,
-          "green_share_before": 0.0,
-          "green_share_after": 0.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.387174,
-                39.461194
-              ],
-              [
-                -0.386276,
-                39.461194
-              ],
-              [
-                -0.386276,
-                39.462092
-              ],
-              [
-                -0.387174,
-                39.462092
-              ],
-              [
-                -0.387174,
-                39.461194
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 51,
-          "y": 117,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 217.6,
-          "residents_after": 240.4,
-          "green_share_before": 0.0,
-          "green_share_after": 0.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.386276,
-                39.461194
-              ],
-              [
-                -0.385377,
-                39.461194
-              ],
-              [
-                -0.385377,
-                39.462092
-              ],
-              [
-                -0.386276,
-                39.462092
-              ],
-              [
-                -0.386276,
-                39.461194
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 52,
-          "y": 117,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 159.3,
-          "residents_after": 240.4,
-          "green_share_before": 0.03,
-          "green_share_after": 0.03
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.39436,
-                39.460295
-              ],
-              [
-                -0.393462,
-                39.460295
-              ],
-              [
-                -0.393462,
-                39.461194
-              ],
-              [
-                -0.39436,
-                39.461194
-              ],
-              [
-                -0.39436,
-                39.460295
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 43,
-          "y": 118,
-          "use_before": "residential",
-          "use_after": "wetland",
-          "residents_before": 314.5,
-          "residents_after": 0.0,
-          "green_share_before": 0.0,
-          "green_share_after": 1.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.391665,
-                39.460295
-              ],
-              [
-                -0.390767,
-                39.460295
-              ],
-              [
-                -0.390767,
-                39.461194
-              ],
-              [
-                -0.391665,
-                39.461194
-              ],
-              [
-                -0.391665,
-                39.460295
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 46,
-          "y": 118,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 173.7,
-          "residents_after": 240.4,
-          "green_share_before": 0.09,
-          "green_share_after": 0.09
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.390767,
-                39.460295
-              ],
-              [
-                -0.389869,
-                39.460295
-              ],
-              [
-                -0.389869,
-                39.461194
-              ],
-              [
-                -0.390767,
-                39.461194
-              ],
-              [
-                -0.390767,
-                39.460295
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 47,
-          "y": 118,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 173.7,
-          "residents_after": 240.4,
-          "green_share_before": 0.08,
-          "green_share_after": 0.08
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.389869,
-                39.460295
-              ],
-              [
-                -0.388971,
-                39.460295
-              ],
-              [
-                -0.388971,
-                39.461194
-              ],
-              [
-                -0.389869,
-                39.461194
-              ],
-              [
-                -0.389869,
-                39.460295
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 48,
-          "y": 118,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 213.7,
-          "residents_after": 240.4,
-          "green_share_before": 0.04,
-          "green_share_after": 0.04
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.388971,
-                39.460295
-              ],
-              [
-                -0.388072,
-                39.460295
-              ],
-              [
-                -0.388072,
-                39.461194
-              ],
-              [
-                -0.388971,
-                39.461194
-              ],
-              [
-                -0.388971,
-                39.460295
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 49,
-          "y": 118,
-          "use_before": "residential",
-          "use_after": "wetland",
-          "residents_before": 100.1,
-          "residents_after": 0.0,
-          "green_share_before": 0.01,
-          "green_share_after": 1.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.388072,
-                39.460295
-              ],
-              [
-                -0.387174,
-                39.460295
-              ],
-              [
-                -0.387174,
-                39.461194
-              ],
-              [
-                -0.388072,
-                39.461194
-              ],
-              [
-                -0.388072,
-                39.460295
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 50,
-          "y": 118,
-          "use_before": "residential",
-          "use_after": "wetland",
-          "residents_before": 150.6,
-          "residents_after": 0.0,
-          "green_share_before": 0.0,
-          "green_share_after": 1.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.387174,
-                39.460295
-              ],
-              [
-                -0.386276,
-                39.460295
-              ],
-              [
-                -0.386276,
-                39.461194
-              ],
-              [
-                -0.387174,
-                39.461194
-              ],
-              [
-                -0.387174,
-                39.460295
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 51,
-          "y": 118,
-          "use_before": "residential",
-          "use_after": "wetland",
-          "residents_before": 150.6,
-          "residents_after": 0.0,
-          "green_share_before": 0.0,
-          "green_share_after": 1.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.389869,
-                39.459397
-              ],
-              [
-                -0.388971,
-                39.459397
-              ],
-              [
-                -0.388971,
-                39.460295
-              ],
-              [
-                -0.389869,
-                39.460295
-              ],
-              [
-                -0.389869,
-                39.459397
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 48,
-          "y": 119,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 109.7,
-          "residents_after": 240.4,
-          "green_share_before": 0.37,
-          "green_share_after": 0.37
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.388971,
-                39.459397
-              ],
-              [
-                -0.388072,
-                39.459397
-              ],
-              [
-                -0.388072,
-                39.460295
-              ],
-              [
-                -0.388971,
-                39.460295
-              ],
-              [
-                -0.388971,
-                39.459397
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 49,
-          "y": 119,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 165.8,
-          "residents_after": 240.4,
-          "green_share_before": 0.07,
-          "green_share_after": 0.07
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.386276,
-                39.459397
-              ],
-              [
-                -0.385377,
-                39.459397
-              ],
-              [
-                -0.385377,
-                39.460295
-              ],
-              [
-                -0.386276,
-                39.460295
-              ],
-              [
-                -0.386276,
-                39.459397
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 52,
-          "y": 119,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 193.9,
-          "residents_after": 240.4,
-          "green_share_before": 0.47,
-          "green_share_after": 0.47
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.391665,
-                39.458499
-              ],
-              [
-                -0.390767,
-                39.458499
-              ],
-              [
-                -0.390767,
-                39.459397
-              ],
-              [
-                -0.391665,
-                39.459397
-              ],
-              [
-                -0.391665,
-                39.458499
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 46,
-          "y": 120,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 175.7,
-          "residents_after": 240.4,
-          "green_share_before": 0.0,
-          "green_share_after": 0.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.390767,
-                39.458499
-              ],
-              [
-                -0.389869,
-                39.458499
-              ],
-              [
-                -0.389869,
-                39.459397
-              ],
-              [
-                -0.390767,
-                39.459397
-              ],
-              [
-                -0.390767,
-                39.458499
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 47,
-          "y": 120,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 175.7,
-          "residents_after": 240.4,
-          "green_share_before": 0.32,
-          "green_share_after": 0.32
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.389869,
-                39.458499
-              ],
-              [
-                -0.388971,
-                39.458499
-              ],
-              [
-                -0.388971,
-                39.459397
-              ],
-              [
-                -0.389869,
-                39.459397
-              ],
-              [
-                -0.389869,
-                39.458499
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 48,
-          "y": 120,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 112.0,
-          "residents_after": 240.4,
-          "green_share_before": 0.21,
-          "green_share_after": 0.21
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.388971,
-                39.458499
-              ],
-              [
-                -0.388072,
-                39.458499
-              ],
-              [
-                -0.388072,
-                39.459397
-              ],
-              [
-                -0.388971,
-                39.459397
-              ],
-              [
-                -0.388971,
-                39.458499
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 49,
-          "y": 120,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 127.8,
-          "residents_after": 240.4,
-          "green_share_before": 0.25,
-          "green_share_after": 0.25
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.386276,
-                39.458499
-              ],
-              [
-                -0.385377,
-                39.458499
-              ],
-              [
-                -0.385377,
-                39.459397
-              ],
-              [
-                -0.386276,
-                39.459397
-              ],
-              [
-                -0.386276,
-                39.458499
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 52,
-          "y": 120,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 160.4,
-          "residents_after": 211.0,
-          "green_share_before": 0.0,
-          "green_share_after": 0.0
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Polygon",
-          "coordinates": [
-            [
-              [
-                -0.388971,
-                39.457601
-              ],
-              [
-                -0.388072,
-                39.457601
-              ],
-              [
-                -0.388072,
-                39.458499
-              ],
-              [
-                -0.388971,
-                39.458499
-              ],
-              [
-                -0.388971,
-                39.457601
-              ]
-            ]
-          ]
-        },
-        "properties": {
-          "x": 49,
-          "y": 121,
-          "use_before": "residential",
-          "use_after": "residential",
-          "residents_before": 170.2,
-          "residents_after": 240.4,
-          "green_share_before": 0.0,
-          "green_share_after": 0.0
-        }
       }
     ]
   },
   "explanations": [
     "7 origin cells lie in a counted zone or at the city edge, where residents may not move; those cells become bare land.",
-    "1,274 residents move, 215 m on average and 305 m at most; 1,274 of them by the plan's rule to the nearest safe, built, not green cells below 313.5 residents per ha.",
-    "Share of residents within 300 m of a green space of at least 1 ha improves: 0.7125 in the plan, 0.7377 in the scenario.",
-    "Floor area to build for residents who move gets worse: 17,780,000 m2 in the plan, 17,913,320 m2 in the scenario.",
-    "Residents in heat cells improves: 314,398 residents in the plan, 313,795 residents in the scenario.",
-    "Share of residents within 400 m of a metro or tram line improves: 0.6161 in the plan, 0.6168 in the scenario."
+    "1,683 residents move, 479 m on average and 548 m at most; 1,683 of them by the plan's rule to the nearest safe, built, not green cells below 313.5 residents per ha.",
+    "Residents within 350 m of a green space of 10 ha or more improves: 451,696 residents in the plan, 473,187 residents in the scenario.",
+    "Share of residents within 300 m of a green space of at least 1 ha improves: 0.7125 in the plan, 0.7190 in the scenario.",
+    "Embodied carbon of the floor area to build gets worse: 5,956,300 t in the plan, 5,981,729 t in the scenario.",
+    "Share of residents within 400 m of a metro or tram line improves: 0.6161 in the plan, 0.6176 in the scenario."
   ],
   "receipt_ids": [
     "1c93ea29099c3ea4",
@@ -1832,6 +1616,12 @@
     "e54371a0c1e50938",
     "f918acca8b8e9845"
   ],
-  "assumption_keys": [],
-  "elapsed_ms": 5
+  "assumption_keys": [
+    "embodied_co2_kg_per_m2_new_residential",
+    "health_walk_radius_m",
+    "park_cooling_distance_m",
+    "park_cooling_min_area_ha",
+    "school_walk_radius_m"
+  ],
+  "elapsed_ms": 9
 }

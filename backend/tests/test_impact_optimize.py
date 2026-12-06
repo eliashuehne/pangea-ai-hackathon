@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from twin_api.impact import kpis as K
 from twin_api.impact import models as M
-from twin_api.impact.actions import build_scenario
+from twin_api.impact.actions import Scenario, apply_action, build_scenario, relocate
 from twin_api.impact.engine import evaluate
 from twin_api.impact.optimize import Search, footprint_cells, optimize
 from twin_api.impact.state import get_state
@@ -39,7 +39,7 @@ def test_delta_equals_full_for_optimizer_footprints(state):
     near_green = [i for i in state.cells if se.allowed[i] and state.plan["green"][i] < 0.5
                   and any(state.plan["green"][j] >= 0.5 for j in state.neighbours(i, RING))]
     built = [i for i in state.cells if se.allowed[i] and state.plan["res"][i] > 50]
-    for otype, pool in (("park", near_green), ("park", built), ("wetland", near_green), ("solar_field", built)):
+    for otype, pool in (("park", near_green), ("park", built), ("wetland", near_green), ("housing", built)):
         for _ in range(4):
             cells = se.compact(rng.choice(pool))
             scn = build_scenario(state, [{"id": "t", "kind": "place", "object_type": otype,
@@ -135,3 +135,46 @@ def test_api_optimize(client):
     assert out.candidates and out.method.elapsed_ms < 10000
     bad = dict(body, move_object_id="park:none")
     assert client.post("/api/v1/projects/valencia/impact/optimize", json=bad).status_code == 422
+
+
+def test_solar_field_candidates_move_nobody(state):
+    """Planner fields use the ground solar rule of systems/energy.py without its resident step."""
+    free = [i for i in state.cells if state.solar_ok[i] and state.plan["use"][i] != "solar"]
+    assert len(free) > 13
+    out = optimize(state, {"object_type": "solar_field", "size": 10, "top_k": 3, "min_separation_m": 500})
+    M.Optimization.model_validate(out)
+    assert out["candidates"] and out["method"]["elapsed_ms"] < 10000
+    for c in out["candidates"]:
+        cells = state.rasterize(c["geometry"])
+        assert cells and all(state.solar_ok[i] and state.plan["use"][i] != "solar" for i in cells)
+        ev = evaluate(state, {"actions": [{"id": "s", "kind": "place", "object_type": "solar_field",
+                                           "to": c["geometry"], "size": 10}]})
+        assert ev["relocations"]["residents"] == 0
+        assert next(k for k in ev["kpis"] if k["key"] == "relocation.residents")["scenario"] == 0
+        assert all(lk["ok"] for lk in ev["locks"])
+        assert next(k for k in ev["kpis"] if k["key"] == "energy.solar_yield_gwh")["delta"] > 0
+        assert ev["score"]["total"] == pytest.approx(c["score"], abs=1e-3)
+
+
+def test_solar_field_on_an_inhabited_cell_moves_nobody(state):
+    """In the plan no eligible cell keeps residents (the free cells are edge cells the plan empties),
+    so the scenario puts 50 residents on one first: the field stands there and they stay."""
+    cell = next(i for i in state.cells if state.solar_ok[i] and state.plan["use"][i] != "solar")
+    scn = Scenario(state)
+    scn.set("res", cell, 50.0)
+    apply_action(scn, {"id": "s", "kind": "place", "object_type": "solar_field", "to_cells": [cell], "size": 1})
+    relocate(scn)
+    assert scn.get("use", cell) == "solar" and scn.get("res", cell) == 50.0
+    assert not any(v > 1e-9 for v in scn.displaced.values()) and scn.moves == [] and scn.rule_moved == 0
+    gid = next(o for o in state.objects if o.startswith("solar:"))
+    ev = evaluate(state, {"actions": [{"id": "r", "kind": "remove", "object_id": gid}]})
+    row = next(k for k in ev["kpis"] if k["key"] == "energy.solar_yield_gwh")
+    assert row["delta"] == pytest.approx(-state.objects[gid]["mwh"] / 1000, abs=0.06)
+    assert ev["relocations"]["residents"] == 0
+
+
+def test_every_optimize_call_is_under_10_s(state):
+    for req in ({"object_type": "wetland", "size": 8}, {"object_type": "shelter", "size": 500},
+                {"object_type": "housing", "size": 25338, "move_object_id": "district:D-06-10"}):
+        out = optimize(state, dict(req, top_k=3, min_separation_m=500))
+        assert out["method"]["elapsed_ms"] < 10000, req

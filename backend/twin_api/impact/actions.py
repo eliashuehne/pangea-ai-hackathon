@@ -24,7 +24,7 @@ from collections import defaultdict
 from ..plan.build import BLOCK, fill_nearest, serve_order
 from .state import CLEARED_USES, FIELDS, GREEN_USES, CityState, receive_index
 
-OBJECT_USE = {"park": "park", "wetland": "wetland", "solar_field": "solar"}
+OBJECT_USE = {"park": "park", "wetland": "wetland"}  # objects that clear their cells
 ANALOG = {"park": "city_park", "floodable_park": "floodable_city_park",
           "wetland": "albufera_dune_wetland", "huerta": "horta_fields"}
 ALLOWED_IN_ZONE = {"park": True, "wetland": True, "housing": False, "shelter": False,
@@ -46,6 +46,8 @@ class Scenario:
         self.moves = []                       # (from cell, to cell, residents, metres)
         self.sites_added: list[dict] = []
         self.sites_removed: set[str] = set()
+        self.pv_added: list[dict] = []        # solar fields placed: {"kwp", "cells"}
+        self.pv_removed: set[str] = set()     # solar field objects moved away or removed
         self.unplaced = 0.0                   # residents the rule found no room for
         self.rule_moved = 0.0                 # residents moved by the plan's rule
         self.added = 0.0                      # residents a new housing block adds to the city
@@ -170,7 +172,8 @@ def can_house(s: CityState, i: int) -> bool:
 
 # ---------------------------------------------------------------- objects on cells
 
-def occupy(scn: Scenario, otype: str, cells: list[int], size: float | None, movers: float | None = None):
+def occupy(scn: Scenario, otype: str, cells: list[int], size: float | None, movers: float | None = None,
+           own=()):
     """The object takes the cells. For housing, ``movers`` residents arrive (a move) or
     ``size`` residents are added to the city (a new block)."""
     s = scn.s
@@ -199,6 +202,18 @@ def occupy(scn: Scenario, otype: str, cells: list[int], size: float | None, move
             else:
                 # movers who do not fit on the target move by the plan's rule from its centre
                 scn.displaced[centre_cell(s, cells)] += left
+    elif otype == "solar_field":
+        # an overlay on bare land and paved yards: buildings, green and residents stay
+        ok = [i for i in cells if solar_cell_ok(scn, i, own)]
+        if not ok:
+            raise ActionError("the solar field covers no free cell where the ground solar rule of systems/energy.py "
+                              "allows it (bare land or paved yards, outside every counted zone, no other field)")
+        if len(ok) < len(cells):
+            scn.warnings.append(f"The solar field stands on {len(ok)} of its {len(cells)} cells; the others are "
+                                "not land systems/energy.py allows for ground solar.")
+        for i in ok:
+            scn.set("use", i, "solar")
+        scn.pv_added.append({"kwp": float(size or 0) * 1000.0, "cells": ok})
     elif otype == "shelter":
         c = centre_cell(s, cells)
         lon, lat = s.lonlat(c)
@@ -212,11 +227,25 @@ def occupy(scn: Scenario, otype: str, cells: list[int], size: float | None, move
         raise ActionError(f"unknown object type {otype}")
 
 
+def solar_cell_ok(scn: Scenario, i: int, own=()) -> bool:
+    """A solar field may stand where the ground solar rule of systems/energy.py, without its
+    resident step, allows it and no other field stands (``own``: the cells of the field being
+    moved). Residents of the cell stay under the panels."""
+    return bool(scn.s.solar_ok[i]) and (scn.get("use", i) != "solar" or i in own)
+
+
 def vacate(scn: Scenario, otype: str, cells: list[int], fill: str | None, swap: dict | None,
            object_id: str | None) -> None:
     """The object leaves the cells. ``swap``: what stood on the target, it moves here.
     Otherwise the cells get the use in ``fill`` (default bare)."""
     s = scn.s
+    if otype == "solar_field":
+        if object_id and s.objects.get(object_id, {}).get("type") == "solar_field":
+            scn.pv_removed.add(object_id)
+        for i in cells:
+            if scn.get("use", i) == "solar":
+                scn.set("use", i, fill if fill in ("bare", "park", "huerta") else "bare")
+        return
     if otype == "shelter":
         sid = s.objects.get(object_id or "", {}).get("site")
         if sid:
@@ -302,7 +331,9 @@ def apply_action(scn: Scenario, a: dict) -> None:
         tset = set(target)
         origin_only = [i for i in origin if i not in tset]
         swap = None
-        if fill in (None, "swap"):
+        if otype == "solar_field" and size is None:
+            size = s.objects[oid]["size"] if oid else 0.0
+        if fill in (None, "swap") and otype != "solar_field":
             target_only = [i for i in target if i not in set(origin)]
             swap = snapshot(scn, target_only or target)
             swap["cells"] = target_only or target
@@ -327,7 +358,7 @@ def apply_action(scn: Scenario, a: dict) -> None:
                 r = scn.get("res", i)
                 if r > 0:
                     scn.set("res", i, 0.0)
-        occupy(scn, otype, target, size, movers=movers)
+        occupy(scn, otype, target, size, movers=movers, own=set(origin) if otype == "solar_field" else ())
         if otype == "housing" and movers:
             scn.moves.append((centre_cell(s, origin), centre_cell(s, target), movers,
                               centroid_dist_m(s, origin, target)))

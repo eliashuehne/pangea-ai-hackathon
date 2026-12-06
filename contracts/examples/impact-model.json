@@ -59,6 +59,7 @@
       "default_size": 10,
       "min_size": 1,
       "allowed_in_zone": false,
+      "note": "An overlay on the land the ground solar rule of systems/energy.py allows: residents stay and nobody moves. Planner fields may also stand on bare land and paved yards in inhabited cells; the plan's energy system uses only cells with at most 1 resident.",
       "ha_per_unit": 1.156069
     },
     {
@@ -608,6 +609,32 @@
       "scored": true
     },
     {
+      "key": "energy.solar_yield_gwh",
+      "group": "energy",
+      "label": "Yearly yield of rooftop and ground solar",
+      "unit": "GWh",
+      "better": "higher",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "28b471bd4bc88dc6",
+        "1c93ea29099c3ea4"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": {
+        "module": "twin_api.systems.energy",
+        "module_value": 1243.2,
+        "model_value": 1163.8,
+        "note": "the module counts OSM building footprints, the model the GHSL built surface of each cell"
+      },
+      "scale": 12.4322,
+      "definition": "Yield per kWp: solar_pvout of each 100 m cell (Global Solar Atlas through the toolkit, call 28b471bd4bc88dc6) times 365.25 days, so the yield per kWp varies by cell. Rooftops by the rule of systems/energy.py (29.4 % of the roof usable, 0.2 kWp per m2) on the built surface of each cell outside the counted zones; the scenario adds the model's change to the module's plan value. Ground fields: the plan's fields with their module yield; a placed field yields its size in kWp times the mean solar_pvout of its cells. Fields stand where the ground solar rule of systems/energy.py allows them. Planner fields may also stand on bare land and paved yards in inhabited cells; the plan's energy system uses only cells with at most 1 resident.",
+      "scored": true
+    },
+    {
       "key": "transit.share_400m",
       "group": "mobility",
       "label": "Share of residents within 400 m of a metro or tram line",
@@ -692,7 +719,7 @@
     {
       "key": "heat.residents_near_park_cooling",
       "group": "heat",
-      "label": "Residents within the cooling distance of a park",
+      "label": "Residents within 350 m of a green space of 10 ha or more",
       "unit": "residents",
       "better": "higher",
       "phase": 2,
@@ -701,32 +728,14 @@
         "6b9539797ece4388"
       ],
       "assumption_keys": [
-        "park_cooling_distance_m"
+        "park_cooling_distance_m",
+        "park_cooling_min_area_ha"
       ],
-      "available": false,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "available": true,
+      "unavailable_reason": null,
       "calibration": null,
-      "scale": null,
-      "definition": null,
-      "scored": true
-    },
-    {
-      "key": "energy.rooftop_pv_gwh",
-      "group": "energy",
-      "label": "Yearly rooftop solar yield",
-      "unit": "GWh",
-      "better": "higher",
-      "phase": 2,
-      "lock": null,
-      "receipt_ids": [
-        "6b9539797ece4388"
-      ],
-      "assumption_keys": [],
-      "available": false,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
-      "calibration": null,
-      "scale": null,
-      "definition": null,
+      "scale": 8600.25,
+      "definition": "Parks of more than 10 ha cool by 1 to 2 degrees C up to 350 m from their edge (Aram et al. 2019). Green spaces as in green access (public green share of the cell at least 0.5, cells joined by 8-connectivity), straight-line distance from the cell centre. Smaller parks also cool, so the count understates their effect.",
       "scored": true
     },
     {
@@ -789,7 +798,7 @@
     {
       "key": "services.school_share",
       "group": "services",
-      "label": "Share of residents within the walk radius of a school",
+      "label": "Share of residents within 300 m of a school (all 214 schools, overstates primary school access)",
       "unit": "share",
       "better": "higher",
       "phase": 2,
@@ -800,17 +809,17 @@
       "assumption_keys": [
         "school_walk_radius_m"
       ],
-      "available": false,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "available": true,
+      "unavailable_reason": null,
       "calibration": null,
-      "scale": null,
-      "definition": null,
+      "scale": 0.01,
+      "definition": "All 214 OpenStreetMap points with amenity=school inside the city (data/impact/services.geojson, (c) OpenStreetMap contributors). They include secondary schools and vocational centres, so the share overstates access to a primary school. Radius 300 m for primary schools (Spanish urban sustainability indicator CHS.07.41), straight line from the cell centre.",
       "scored": true
     },
     {
       "key": "services.health_share",
       "group": "services",
-      "label": "Share of residents within the walk radius of a health centre",
+      "label": "Share of residents within 600 m of a public primary care centre (36 centres)",
       "unit": "share",
       "better": "higher",
       "phase": 2,
@@ -821,11 +830,11 @@
       "assumption_keys": [
         "health_walk_radius_m"
       ],
-      "available": false,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "available": true,
+      "unavailable_reason": null,
       "calibration": null,
-      "scale": null,
-      "definition": null,
+      "scale": 0.01,
+      "definition": "The 36 OpenStreetMap health points named Centre de Salut, Centro de Salud or Consultori (data/impact/services.geojson, (c) OpenStreetMap contributors); hospitals and private clinics are left out. Radius 600 m for a centro de salud (indicator CHS.07.41), straight line from the cell centre.",
       "scored": true
     },
     {
@@ -843,7 +852,7 @@
         "fire_response_radius_m"
       ],
       "available": false,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
+      "unavailable_reason": "fire_response_radius_m has no source: no Spanish rule sets a response time in metres and no source gives the share of call handling or a road to straight-line factor (data/impact/README.md)",
       "calibration": null,
       "scale": null,
       "definition": null,
@@ -861,14 +870,19 @@
         "6b9539797ece4388"
       ],
       "assumption_keys": [
-        "embodied_co2_kg_per_m2"
+        "embodied_co2_kg_per_m2_new_residential"
       ],
-      "available": false,
-      "unavailable_reason": "phase 2 parameter, not computed by the impact engine yet",
-      "calibration": null,
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": {
+        "module": "twin_api.systems.energy",
+        "module_value": 5956300,
+        "model_value": 5956089,
+        "note": "the floor area to build of systems.energy times the embodied carbon per m2"
+      },
       "scale": null,
-      "definition": null,
-      "scored": true
+      "definition": "Floor area to build times 335 kg CO2e per m2 of gross floor area for new residential buildings (Roeck et al. 2020). Not scored: it follows the floor area to build, which is scored.",
+      "scored": false
     }
   ],
   "locks": [
@@ -898,5 +912,69 @@
       "rule": "Green land at least 6,282.9 ha and biomass carbon at least 29,228 t."
     }
   ],
-  "assumptions": []
+  "assumptions": [
+    {
+      "key": "embodied_co2_kg_per_m2_new_residential",
+      "value": 335,
+      "unit": "kg CO2e per m² of gross floor area",
+      "sentence": "Embodied greenhouse gas emissions of a new residential building built to current energy regulations, over its life cycle without operational energy, per m² of gross floor area: the source's average of 6.7 kg CO2e per m² and year times its 50-year reference study period.",
+      "source": "Röck M, Saade MRM, Balouktsi M, Rasmussen FN, Birgisdottir H, Frischknecht R, Habert G, Lützkendorf T, Passer A (2020), Embodied GHG emissions of buildings: The hidden challenge for effective climate change mitigation, Applied Energy 258:114107, section 3.1, p. 7 (residential, class new standard, 6.7 kgCO2eq/m2a) and section 2.2.1 (values per m² gross floor area, normalised to a 50-year reference study period)",
+      "url": "https://doi.org/10.1016/j.apenergy.2019.114107",
+      "accessed": "2026-12-06"
+    },
+    {
+      "key": "embodied_co2_kg_per_m2_residential_eu_benchmark",
+      "value": 591,
+      "unit": "kg CO2e per m² of gross floor area",
+      "sentence": "Mean embodied carbon of 634 residential buildings in Belgium, Denmark, Finland, France and the Netherlands over a 50-year period (modules A1 to A5, B1 to B4 and C1 to C4, without operational energy), a European cross-check that is higher than the Röck value partly because it covers more life-cycle modules.",
+      "source": "Röck M, Sørensen A, Tozan B, Steinmann J, Horup LH, Le Den X, Birgisdottir H (2022), Towards embodied carbon benchmarks for buildings in Europe, #2 Setting the baseline: A bottom-up approach, Ramboll, Aalborg University and KU Leuven, section 3.2.1 and Table 6 (residential, EU-ECB column)",
+      "url": "https://doi.org/10.5281/zenodo.5895051",
+      "accessed": "2026-12-06"
+    },
+    {
+      "key": "health_walk_radius_m",
+      "value": 600,
+      "unit": "m",
+      "sentence": "Proximity radius within which a home should have a primary care health centre (centro de salud), from the same Spanish indicator; it is an indicator threshold, not binding law, and the source does not say whether it is a street or straight-line distance.",
+      "source": "Agencia de Ecología Urbana de Barcelona for the Ministerio de Fomento (2012), Guía metodológica para los sistemas de auditoría, certificación o acreditación de la calidad y sostenibilidad en el medio urbano, ISBN 978-84-498-0914-9, indicator CHS.07.41 Proximidad a equipamientos, table on p. 438 (row Centro de salud / Centro de urgencias, < 600 m)",
+      "url": "https://static.construible.es/media/2016/12/20120731-guia-metodologica-sistemas-auditoria-certificacion-sostenibilidad-medio-urbano.pdf",
+      "accessed": "2026-12-06"
+    },
+    {
+      "key": "park_cooling_delta_c",
+      "value": 0.94,
+      "unit": "°C",
+      "sentence": "Mean daytime air temperature difference between a park and its built-up surroundings in a meta-analysis of 26 effect sizes from 16 studies (95 % confidence interval 0.71 to 1.16 °C); the distance source (Aram et al. 2019) gives only a range of 1 to 2 °C for parks above 10 ha, so the mean comes from this meta-analysis.",
+      "source": "Bowler DE, Buyung-Ali L, Knight TM, Pullin AS (2010), Urban greening to cool towns and cities: A systematic review of the empirical evidence, Landscape and Urban Planning 97(3):147-155, section 4.1, p. 149",
+      "url": "https://doi.org/10.1016/j.landurbplan.2010.05.006",
+      "accessed": "2026-12-06"
+    },
+    {
+      "key": "park_cooling_distance_m",
+      "value": 350,
+      "unit": "m",
+      "sentence": "Distance from the park boundary over which parks larger than 10 ha lower the temperature by 1 to 2 °C, as the review concludes from the field and satellite studies it covers.",
+      "source": "Aram F, Higueras García E, Solgi E, Mansournia S (2019), Urban green space cooling effect in cities, Heliyon 5(4):e01339, section 3 (conclusion of the review)",
+      "url": "https://doi.org/10.1016/j.heliyon.2019.e01339",
+      "accessed": "2026-12-06"
+    },
+    {
+      "key": "park_cooling_min_area_ha",
+      "value": 10,
+      "unit": "ha",
+      "sentence": "Park area above which the review finds the longest cooling distance and the strongest cooling, so the 350 m distance applies to parks of at least this size; it is not a size below which cooling stops, and Bowler et al. (2010, p. 154) state that a minimum size threshold is not established.",
+      "source": "Aram F, Higueras García E, Solgi E, Mansournia S (2019), Urban green space cooling effect in cities, Heliyon 5(4):e01339, abstract and section 3 (conclusion of the review)",
+      "url": "https://doi.org/10.1016/j.heliyon.2019.e01339",
+      "accessed": "2026-12-06"
+    },
+    {
+      "key": "school_walk_radius_m",
+      "value": 300,
+      "unit": "m",
+      "sentence": "Proximity radius within which a home should have a primary school, from the Spanish urban sustainability indicator on proximity to facilities; it is an indicator threshold, not binding law, and the source does not say whether it is a street or straight-line distance.",
+      "source": "Agencia de Ecología Urbana de Barcelona for the Ministerio de Fomento (2012), Guía metodológica para los sistemas de auditoría, certificación o acreditación de la calidad y sostenibilidad en el medio urbano, ISBN 978-84-498-0914-9, indicator CHS.07.41 Proximidad a equipamientos, table on p. 438 (row Primaria, < 300 m)",
+      "url": "https://static.construible.es/media/2016/12/20120731-guia-metodologica-sistemas-auditoria-certificacion-sostenibilidad-medio-urbano.pdf",
+      "accessed": "2026-12-06"
+    }
+  ]
 }
