@@ -14,6 +14,12 @@ interface Binding {
 }
 
 const bound = new Map<string, Binding>();
+// The switches that show for this project. The host sets it; until then every registered switch counts.
+let shown: () => Control[] = () => twin.controls();
+/** The host names the switches that show, so the digits follow the bar. */
+export function showSwitches(fn: () => Control[]) {
+  shown = fn;
+}
 
 const NAMES: Record<string, string> = { " ": "space", spacebar: "space", arrowleft: "left", arrowright: "right", arrowup: "up", arrowdown: "down", esc: "escape" };
 const norm = (key: string) => {
@@ -24,7 +30,7 @@ const norm = (key: string) => {
 const isWorst = (c: Control) => (c.group ?? "worst") === "worst";
 
 /** The key of every switch: its own `key`, else for a worst case the next free digit from 1. */
-export function switchKeys(controls: Control[] = twin.controls()): Map<string, string> {
+export function switchKeys(controls: Control[] = shown()): Map<string, string> {
   const out = new Map<string, string>();
   const taken = new Set<string>(bound.keys());
   for (const c of controls) {
@@ -82,7 +88,7 @@ export const keys = {
   },
   /** Every key with what it does, the switches first: for the sheet "About the data". */
   list(): { key: string; description: string }[] {
-    const controls = twin.controls();
+    const controls = shown();
     const byId = new Map(controls.map((c) => [c.id, c]));
     const out = [...switchKeys(controls)].map(([id, key]) => ({ key, description: `${byId.get(id)?.label ?? id} on / off` }));
     for (const [key, b] of bound) if (b.description) out.push({ key, description: b.description });

@@ -60,8 +60,8 @@ The selectors of the deck.gl twin hold: `#mode-today`, `#mode-plan`, `#ctl-<id>`
 - No number is typed in the surface. A number comes from the register by its id or from a row of a card, and it opens its receipt on click.
 - A register id that is missing shows "receipt missing". An entry that is not verified shows "not verified yet".
 - The colours of the worst cases come from the switches (`color` of the control). The surface defines none.
-- A worst case that counts residents shows in the bar when the register of the city has residents in its zone today. With no count or a count of zero it stays out of the bar unless it is on.
-- Until the numbers are loaded, the surface shows only its notices.
+- A switch whose control names a `grid` shows only for a project that has this grid. The aerial ground shows only where the project has aerial photos, the button "Flight" only when a part publishes `shared.tour`.
+- Until the numbers and the grids are loaded, the surface shows only its notices.
 - The bar marks the ground that shows. With a worst case on, the scene can fall back from the 3D tiles to the generated city, and the bar follows.
 
 ## Open

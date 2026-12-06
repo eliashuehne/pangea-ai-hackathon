@@ -11,7 +11,7 @@ import { twin, type Control } from "../core/store";
 import type { SurfaceMountProps } from "../core/surface";
 import { timeOptions } from "../viewPreferences";
 import type { LoggedCall, SurfaceFlight, SurfaceHost, SurfaceOption } from "./index.js";
-import { keys, switchKeys } from "./keys";
+import { keys, showSwitches, switchKeys } from "./keys";
 import { legendBlocks } from "./legends";
 
 /** The flight as the deck.gl twin publishes it under shared.tour. */
@@ -88,6 +88,15 @@ export function twinHost(input: HostInput): SurfaceHost {
     return null;
   };
 
+  // A switch that names a grid shows only for a project that has this grid (Valencia has no landslide grid,
+  // Karachi no aerial photo and no landslide grid). A switch that is on stays, so it can be switched off.
+  const visible = (): Control[] => {
+    const grids = input.props().grids;
+    const on = twin.get().on;
+    return twin.controls().filter((c) => !c.grid || !grids || grids.includes(c.grid) || !!on[c.id]);
+  };
+  showSwitches(visible);
+
   const ground = () => {
     const p = input.props();
     // What shows, not what was asked for: with overlays on, the scene can fall back from the 3D tiles to the generated city.
@@ -115,25 +124,14 @@ export function twinHost(input: HostInput): SurfaceHost {
       }
       return { mode: s.mode, on: s.on, progress: s.progress, ground: ground(), time: input.props().view.time, flight };
     },
-    // The register is there, or loading it failed (then the numbers show as missing, which is the case).
-    ready: () => input.props().numbers !== undefined || !!input.props().error,
+    // The register and the grids are there, or loading failed (then the numbers show as missing, which is the case).
+    ready() {
+      const p = input.props();
+      return (p.numbers !== undefined && p.grids !== undefined) || !!p.error;
+    },
     controls() {
       const key = switchKeys();
-      const s = twin.get();
-      const register = numbers();
-      // A switch that counts residents shows when the register of this city has residents in its zone today.
-      // Without a count, or with a count of zero (landslide in Valencia: check_city counts nobody there and
-      // the scene has no grid to draw), it stays out of the bar unless it is on.
-      const hasData = (c: Control) => {
-        const today = typeof c.counter === "string" ? c.counter : c.counter?.today;
-        if (!today || register.size === 0 || s.on[c.id]) return true;
-        const n = register.get(today);
-        return !!n && n.value !== 0;
-      };
-      return twin
-        .controls()
-        .filter(hasData)
-        .map((c) => ({ id: c.id, label: c.label, note: c.note, color: c.color, group: c.group, counter: c.counter, key: key.get(c.id) }));
+      return visible().map((c) => ({ id: c.id, label: c.label, note: c.note, color: c.color, group: c.group, counter: c.counter, key: key.get(c.id) }));
     },
     grounds() {
       const p = input.props();

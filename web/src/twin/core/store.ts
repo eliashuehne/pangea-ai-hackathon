@@ -22,6 +22,8 @@ export interface Control {
   fade_s?: number;
   /** Ids of the number register that the surface shows with the switch. */
   counter?: string | { today?: string; plan?: string };
+  /** The key of the grid the switch draws (GET /city/grids). The surface shows the switch only for a project that has this grid. */
+  grid?: string;
 }
 
 /** One row of a card. `receipt` is a call id; `number` is an id of the register (value, unit and receipt come from there). */
