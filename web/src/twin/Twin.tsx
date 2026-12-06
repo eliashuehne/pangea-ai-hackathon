@@ -35,12 +35,15 @@ import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geo
 import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
 import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
-import { Buildings, Roads } from "./scene/CityMeshes";
-import { GoogleCredits, GoogleTiles, ionToken, type Credit } from "./scene/GoogleTiles";
-import { Ground, type Photo } from "./scene/Ground";
+import { GoogleCredits, ionToken, type Credit } from "./scene/GoogleTiles";
+import { WorldContext } from "./world/context";
+import { GeneratedWorld } from "./world/GeneratedWorld";
+import { PhotorealWorld } from "./world/PhotorealWorld";
+import { WORLDS } from "./world/registry";
+import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
+import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
-import { Trees } from "./scene/Trees";
-import { Flood, HazardOverlay, Sea } from "./scene/Water";
+import { Flood, HazardOverlay } from "./scene/Water";
 
 type HazardKey = "flood_river" | "flood_coast" | "wildfire";
 
@@ -264,11 +267,18 @@ export function Twin({ project }: { project: string }) {
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
   const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
-  // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
-  // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
-  // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.
-  const [photoreal, setPhotoreal] = useState(!!ionToken);
-  const generated = !photoreal || scenario === "proposal" || Object.values(hazards).some(Boolean);
+  // Base world: one provider behind one interface (web/src/twin/world). Overlays read ground heights
+  // from it. Photoreal tiles carry real terrain, so overlays need the elevation grid there; without
+  // it the proposal and the worst cases fall back to the generated city.
+  const [worldKind, setWorldKind] = useState<WorldKind>(ionToken ? "photoreal" : "generated");
+  const elevation = useMemo(() => elevationSampler(data.grids?.elevation), [data.grids]);
+  const overlaysOn = scenario === "proposal" || Object.values(hazards).some(Boolean);
+  const activeKind: WorldKind = worldKind === "photoreal" && (elevation || !overlaysOn) ? "photoreal" : "generated";
+  const world = useMemo<World>(
+    () => (activeKind === "photoreal" ? { kind: "photoreal", terrain: true, surfaceY: elevation ?? (() => 0) } : FLAT_WORLD),
+    [activeKind, elevation],
+  );
+  const generated = activeKind === "generated";
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
@@ -309,27 +319,37 @@ export function Twin({ project }: { project: string }) {
           <Suspense fallback={null}>
             <Atmosphere time={time} target={target} />
             <CameraRig goal={goal} target={target} start={start.target} />
-            {data.grids ? (
-              <>
-                {generated ? <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} /> : null}
-                {generated ? <Sea water={data.grids.water} /> : null}
-                <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
-                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
-                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
-              </>
-            ) : null}
-            {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
-            {meshes.roads && generated && !photoGround ? <Roads meshes={meshes.roads.meshes} /> : null}
-            {meshes.roads && generated && photoGround && time !== "day" ? <Roads meshes={meshes.roads.meshes} glowOnly /> : null}
-            {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
-            {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
-            {meshes.roads && traffic && generated ? (
-              <>
-                <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
-                <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
-              </>
-            ) : null}
-            {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+            <WorldContext.Provider value={world}>
+              {generated ? (
+                <GeneratedWorld
+                  grids={data.grids}
+                  buildings={meshes.buildings?.tiles}
+                  roads={meshes.roads?.meshes}
+                  trees={data.trees}
+                  photos={photos}
+                  photoGround={photoGround}
+                  time={time}
+                  target={target}
+                />
+              ) : data.meta ? (
+                <PhotorealWorld meta={data.meta} time={time} onCredits={setCredits} />
+              ) : null}
+              {/* Overlays: the same on every base world. */}
+              {data.grids ? (
+                <>
+                  <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
+                  <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
+                  <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
+                </>
+              ) : null}
+              {meshes.roads && traffic ? (
+                <>
+                  <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
+                  <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
+                </>
+              ) : null}
+              {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+            </WorldContext.Provider>
             <EffectComposer multisampling={0} enableNormalPass={false}>
               <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
               <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
@@ -363,10 +383,11 @@ export function Twin({ project }: { project: string }) {
           <ToggleGroupItem value="today">Today</ToggleGroupItem>
           <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
         </ToggleGroup>
-        {ionToken ? (
-          <ToggleGroup type="single" value={photoreal ? "photo" : "gen"} onValueChange={(v) => v && setPhotoreal(v === "photo")} aria-label="City model" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
-            <ToggleGroupItem value="photo" title="Google Photorealistic 3D Tiles via Cesium ion">Photoreal</ToggleGroupItem>
-            <ToggleGroupItem value="gen" title="Buildings, roads and trees from the PangeAI exports">Generated</ToggleGroupItem>
+        {WORLDS.length > 1 ? (
+          <ToggleGroup type="single" value={worldKind} onValueChange={(v) => v && setWorldKind(v as WorldKind)} aria-label="Base world" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
+            {WORLDS.map((w) => (
+              <ToggleGroupItem key={w.kind} value={w.kind} title={w.title}>{w.label}</ToggleGroupItem>
+            ))}
           </ToggleGroup>
         ) : null}
         <ToggleGroup type="single" value={time} onValueChange={(v) => v && setTime(v as TimeOfDay)} aria-label="Time of day" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">

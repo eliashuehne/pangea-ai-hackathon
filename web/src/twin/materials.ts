@@ -172,6 +172,8 @@ export function createWaterMaterial(opts: {
   waveScale: number;
   /** Metres per mask byte; when set, opacity grows with water depth (deeper reads darker). */
   depthStep?: number;
+  /** When set, vertices rise by their aDepth attribute times uniforms.uRise (0 to 1). */
+  rising?: boolean;
 }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: opts.color,
@@ -187,12 +189,17 @@ export function createWaterMaterial(opts: {
     uThreshold: { value: opts.threshold },
     uWave: { value: opts.waveScale },
     uDepthStep: { value: opts.depthStep ?? 0 },
+    uRise: { value: 1 },
   };
   material.userData.uniforms = uniforms;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms, { uTime: shared.uTime });
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", `#include <common>\nvarying vec3 vWorld;`)
+      .replace(
+        "#include <common>",
+        `#include <common>\nvarying vec3 vWorld;\n${opts.rising ? "attribute float aDepth;\nuniform float uRise;" : ""}`,
+      )
+      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${opts.rising ? "transformed.y += aDepth * uRise;" : ""}`)
       .replace(
         "#include <worldpos_vertex>",
         `#include <worldpos_vertex>\nvWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
@@ -240,7 +247,7 @@ export function createWaterMaterial(opts: {
         normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`,
       );
   };
-  material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}`;
+  material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}`;
   return material;
 }
 
