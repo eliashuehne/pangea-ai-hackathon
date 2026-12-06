@@ -49,6 +49,54 @@
           "path": "features/utopia.geojson",
           "receipt_ids": [],
           "receipts_per_feature": true
+        },
+        "network.growth_tubes": {
+          "title": "Tubes of the growth model on today's safe roads; their radius over time is in network.growth_frames",
+          "path": "network/growth/tubes.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_frames": {
+          "title": "Tube radius per tube and frame of the growth model (format living-city-growth/1)",
+          "path": "network/growth/frames.json",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_final": {
+          "title": "Network grown by the adaptive model of Tero et al. 2010",
+          "path": "network/growth/final.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
+        },
+        "network.growth_crossings": {
+          "title": "Crossings of counted zones on the grown network",
+          "path": "network/growth/crossings.geojson",
+          "receipt_ids": [
+            "b0896891eb575025",
+            "6b9539797ece4388",
+            "b208de52e1b9ee72",
+            "9800863458d2fb85",
+            "28b471bd4bc88dc6",
+            "9924905561477caa"
+          ]
         }
       }
     }
