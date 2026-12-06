@@ -1,14 +1,16 @@
-import { ArrowUp, Loader2, MessageSquare, Sparkles } from "lucide-react";
+import { ArrowUp, Loader2, Map, MessageSquare, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useCityChat, type ChatMessage } from "@/app/api/planner";
+import { useCityChat, type ChatMessage, type ChatMapAction } from "@/app/api/planner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SidePanel } from "../SidePanel";
+import { twin } from "../core/store";
 
 interface ThreadItem extends ChatMessage {
   tools?: string[];
   receipts?: string[];
+  mapActions?: ChatMapAction[];
 }
 
 const TOOL_LABELS: Record<string, string> = {
@@ -29,11 +31,13 @@ const STARTERS = [
 export function CityChatPanel({
   project,
   cityName,
+  grids,
   open,
   onOpenChange,
 }: {
   project: string;
   cityName: string;
+  grids?: string[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -41,11 +45,9 @@ export function CityChatPanel({
   const [draft, setDraft] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
   const chat = useCityChat(project);
-
-  useEffect(() => {
-    setMessages([]);
-    setDraft("");
-  }, [project]);
+  const hazardControls = twin.controls().filter(
+    (control) => (control.group ?? "worst") === "worst" && control.grid && grids?.includes(control.grid),
+  );
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -68,6 +70,7 @@ export function CityChatPanel({
               content: res.reply,
               tools: res.tools_used,
               receipts: res.receipt_ids,
+              mapActions: res.map_actions,
             },
           ]);
         },
@@ -139,6 +142,31 @@ export function CityChatPanel({
                 >
                   {m.content}
                 </div>
+                {m.mapActions?.length ? (
+                  <div className="flex max-w-[90%] flex-wrap gap-1.5">
+                    {m.mapActions.map((action) => {
+                      const control = action.type === "show_hazard"
+                        ? hazardControls.find(({ id }) => id === action.layer)
+                        : undefined;
+                      if (!control) return null;
+                      return (
+                        <Button
+                          key={control.id}
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => {
+                            twin.set({ on: { [control.id]: true }, progress: { [control.id]: 1 } });
+                            onOpenChange(false);
+                          }}
+                        >
+                          <Map aria-hidden="true" />
+                          Show {control.label.toLowerCase()}
+                        </Button>
+                      );
+                    })}
+                  </div>
+                ) : null}
                 {m.role === "assistant" && (m.tools?.length || m.receipts?.length) ? (
                   <div className="flex max-w-[90%] flex-wrap gap-1 px-1">
                     {m.tools?.map((t) => (
