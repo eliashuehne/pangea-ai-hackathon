@@ -1,9 +1,139 @@
 {
   "checked_by": "Claude (bonus-model session), visual check of the 2026-09-08 and 2025-06-28 clips, 2026-12-05",
   "rejected": [
-    {"cls": "building_site", "point": [-0.29105, 39.29172], "reason": "white roofs among fields at El Saler; the change between the two dates is in the fields, no construction visible"},
-    {"cls": "park", "point": [-0.38215, 39.48115], "reason": "dark green rectangle is a football pitch with artificial turf, not a park"},
-    {"cls": "park", "point": [-0.34635, 39.43751], "reason": "narrow green strip beside a road and a large building, not clearly a park"},
-    {"cls": "park", "point": [-0.28390, 39.28516], "reason": "dark field among farmland at El Saler, not a park"}
-  ]
+    {
+      "cls": "building_site",
+      "point": [
+        -0.29105,
+        39.29172
+      ],
+      "reason": "white roofs among fields at El Saler; the change between the two dates is in the fields, no construction visible"
+    },
+    {
+      "cls": "park",
+      "point": [
+        -0.38215,
+        39.48115
+      ],
+      "reason": "dark green rectangle is a football pitch with artificial turf, not a park"
+    },
+    {
+      "cls": "park",
+      "point": [
+        -0.34635,
+        39.43751
+      ],
+      "reason": "narrow green strip beside a road and a large building, not clearly a park"
+    },
+    {
+      "cls": "park",
+      "point": [
+        -0.2839,
+        39.28516
+      ],
+      "reason": "dark field among farmland at El Saler, not a park"
+    }
+  ],
+  "new_in_zone": {
+    "checked_by": "Claude (bonus-model session), eight-scene time-lapse 2024-09-26 to 2026-11-27, 2026-12-05",
+    "accepted": [
+      {
+        "candidate_point": [
+          -0.33784,
+          39.4346
+        ],
+        "as": "F04",
+        "story": "plot levelled between 2025-01-24 and 2025-04-24; dark structures on it from 2025-11-25; the hall covers the patch on 2026-09-08",
+        "note": "same building site as jury find F04; the candidate is part of the F04 outline"
+      },
+      {
+        "candidate_point": [
+          -0.343734,
+          39.431457
+        ],
+        "as": "N01",
+        "story": "two round dark tanks until 2025-06-28; a flat white structure in their place from 2025-11-25",
+        "note": "new structure; what it is (tank cover or new building) is not visible at 10 m"
+      }
+    ],
+    "rejected": [
+      {
+        "candidate_point": [
+          -0.337814,
+          39.436401
+        ],
+        "reason": "cleared ground beside the F04 site; no structure visible"
+      },
+      {
+        "candidate_point": [
+          -0.315067,
+          39.456419
+        ],
+        "reason": "a dark patch at a road junction in the port turned light; no building visible"
+      },
+      {
+        "candidate_point": [
+          -0.348323,
+          39.435108
+        ],
+        "reason": "a light surface in an industrial block turned dark; a new roof or panels on an existing building is as likely as a new building"
+      }
+    ]
+  },
+  "aerial_check": {
+    "checked_by": "side session 'Bonus: Luftbild-Prüfkarten für die Funde' (PNOA orthophotos, flight May 2024, 25 cm), data/bonus/valencia/aerial/check.csv",
+    "rule": "only finds the aerial photo confirms are counted; PangeAI draws ten at random from all counted finds",
+    "dropped": [
+      {
+        "id": "F04",
+        "cls": "building_site",
+        "point": [
+          -0.337848,
+          39.434689
+        ],
+        "verdict": "zweifelhaft",
+        "reason": "aerial photo (May 2024) predates the building and no newer high-resolution image exists; shown as a new-in-the-zone example, not counted"
+      },
+      {
+        "id": "F06",
+        "cls": "building",
+        "point": [
+          -0.332,
+          39.45089
+        ],
+        "verdict": "zweifelhaft",
+        "reason": "the hall is real, but the evidence point lies on the paved square next to it"
+      },
+      {
+        "id": "R01",
+        "cls": "building_site",
+        "point": [
+          -0.347867,
+          39.435301
+        ],
+        "verdict": "zweifelhaft",
+        "reason": "the dark surface of 2026 has exactly the outline of the 2024 car park and may be new asphalt"
+      },
+      {
+        "id": "R02",
+        "cls": "building_site",
+        "point": [
+          -0.357698,
+          39.436819
+        ],
+        "verdict": "zweifelhaft",
+        "reason": "the darkening of 2026 cannot be checked on the aerial photo and may be new asphalt"
+      },
+      {
+        "id": "R10",
+        "cls": "park",
+        "point": [
+          -0.336568,
+          39.4395
+        ],
+        "verdict": "falsch",
+        "reason": "scrubland on an empty plot, not a park (aerial check: wrong)"
+      }
+    ]
+  }
 }

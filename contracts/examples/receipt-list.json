@@ -1,0 +1,50 @@
+{
+  "receipts": [
+    {
+      "call_id": "6d3ee25abd3381f0",
+      "tool": "find_place",
+      "args": {
+        "name": "València",
+        "country": "Spain",
+        "admin_level": 8
+      },
+      "data_version": "2026-12-02b",
+      "summary": "Valencia, Comarca de València, Valencia, Valencian Community, Spain: 140 km2",
+      "ts_utc": "2026-12-05T22:54:21.614Z"
+    },
+    {
+      "call_id": "9924905561477caa",
+      "tool": "check_city",
+      "args": {
+        "boundary_ref": "e39384d8b7900f24"
+      },
+      "data_version": "2026-12-02b",
+      "summary": "860,025 residents (meets the 100,000 lock); 4 of 6 hazards reach the threshold",
+      "ts_utc": "2026-12-05T22:55:25.457Z"
+    },
+    {
+      "call_id": "6b9539797ece4388",
+      "tool": "export_grid",
+      "args": {
+        "area": {
+          "shapes_ref": "e39384d8b7900f24"
+        },
+        "cell_m": 100,
+        "layers": [
+          "population",
+          "built_surface",
+          "flood_river",
+          "flood_coast",
+          "liquefaction",
+          "landslide",
+          "wildfire",
+          "quake_pga",
+          "hot_days"
+        ]
+      },
+      "data_version": "2026-12-02b",
+      "summary": "31 bands, 179 x 322 cells of 100 m over 140 km2",
+      "ts_utc": "2026-12-05T23:04:14.741Z"
+    }
+  ]
+}

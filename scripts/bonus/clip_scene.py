@@ -101,12 +101,65 @@ def clip_before(city: config.City) -> None:
           f"{(data_out == 0).all(axis=0).mean():.1%} without data")
 
 
+# Scene classification (SCL) codes treated as no clear view: no data,
+# saturated, cloud shadow, cloud medium and high probability, thin cirrus.
+NOT_CLEAR = (0, 1, 3, 8, 9, 10)
+
+
+def clip_series(city: config.City) -> None:
+    """Warp every time-series scene and its cloud mask onto the main grid.
+
+    The clips go to the cache (they can be rebuilt from the logged links);
+    only the finds and their time-lapse cards are committed.
+    """
+    with rasterio.open(city.scene_path("main")) as ref:
+        h, w, tr, crs = ref.height, ref.width, ref.transform, ref.crs
+        ref_profile = ref.profile.copy()
+    bounds = rasterio.transform.array_bounds(h, w, tr)
+    for sc in city.series():
+        sc["tci"].parent.mkdir(parents=True, exist_ok=True)
+        rgb = np.zeros((3, h, w), np.uint8)
+        clouds = np.ones((h, w), np.uint8)
+        for name, out, resampling in (("TCI", rgb, Resampling.cubic), ("SCL", clouds, Resampling.nearest)):
+            href = sc["href"].rsplit("/", 1)[0] + f"/{name}.tif"
+            with rasterio.open("/vsicurl/" + href) as src:
+                win = from_bounds(*transform_bounds(crs, src.crs, *bounds), src.transform)
+                win = win.round_offsets().round_lengths()
+                win = Window(win.col_off - 4, win.row_off - 4, win.width + 8, win.height + 8)
+                win = win.intersection(Window(0, 0, src.width, src.height))
+                data = src.read(window=win)
+                if name == "SCL":
+                    data = np.isin(data, NOT_CLEAR).astype(np.uint8)
+                for b in range(data.shape[0]):
+                    dst = out[b] if out.ndim == 3 else out
+                    reproject(data[b], dst, src_transform=src.window_transform(win), src_crs=src.crs,
+                              src_nodata=None, dst_transform=tr, dst_crs=crs, resampling=resampling)
+        prof = ref_profile.copy()
+        prof.update(compress="deflate", predictor=2)
+        prof.pop("photometric", None)
+        with rasterio.open(sc["tci"], "w", photometric="RGB", **prof) as dst:
+            dst.write(rgb)
+            dst.update_tags(source=sc["href"], find_scenes_call_id=sc["call_id"], scene_date=sc["date"])
+        prof.update(count=1)
+        with rasterio.open(sc["clouds"], "w", **prof) as dst:
+            dst.write(clouds[None])
+        inside = np.ones((h, w), bool)
+        print(f"{sc['date']} ({sc['call_id']}): not clear {clouds[inside].mean():.1%}, "
+              f"no data {(rgb == 0).all(axis=0).mean():.1%}")
+
+
 def main() -> None:
     ap = config.city_arg(argparse.ArgumentParser())
     ap.add_argument("--before", action="store_true", help="clip the earlier comparison scene")
+    ap.add_argument("--series", action="store_true", help="clip the time series (series_calls)")
     ns = ap.parse_args()
     city = config.load(ns.city)
-    clip_before(city) if ns.before else clip_main(city)
+    if ns.series:
+        clip_series(city)
+    elif ns.before:
+        clip_before(city)
+    else:
+        clip_main(city)
 
 
 if __name__ == "__main__":

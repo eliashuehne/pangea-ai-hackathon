@@ -7,7 +7,17 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
 from .city.models import CITY_PARTS
-from .sources import DataSource, LayerInfo, NumberEntry, Project, SourceUnavailable, create_data_source
+from .assets_api import router as assets_router
+from .projects_api import router as projects_router
+from .sources import (
+    DataSource,
+    LayerInfo,
+    NumberEntry,
+    PostGISSource,
+    Project,
+    SourceUnavailable,
+    create_data_source,
+)
 
 
 class ProjectList(BaseModel):
@@ -28,14 +38,25 @@ class LayerList(BaseModel):
 async def lifespan(app: FastAPI):
     source = create_data_source()
     app.state.source = source
+    app.state.queue = None
     try:
-        yield
+        if isinstance(source, PostGISSource):
+            # The job queue lives in the same database; the API only defers tasks.
+            from .jobs import make_app
+
+            async with make_app().open_async() as queue:
+                app.state.queue = queue
+                yield
+        else:
+            yield
     finally:
         source.close()
 
 
 app = FastAPI(title="Pangea Digital Twin", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=5)
+app.include_router(projects_router)
+app.include_router(assets_router)
 
 
 @app.exception_handler(SourceUnavailable)

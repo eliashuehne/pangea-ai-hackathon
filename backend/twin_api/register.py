@@ -48,6 +48,7 @@ Path syntax, into the logged toolkit response or into the script's output
       (declared residents times zone share, summed over the sites)
   A toolkit path that starts with args. reads the logged call arguments.
 
+Schema, source kinds and examples for fragment writers: data/numbers.d/README.md.
 Standard library only. Run: uv run python -m twin_api.register (from backend/) <command>
 """
 from __future__ import annotations
