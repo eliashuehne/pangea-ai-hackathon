@@ -151,7 +151,6 @@ export function html(S, t) {
   const folds = [];
   if (rest.length) folds.push(fold('figures', `All figures (${rest.length})`));
   if (t.note) folds.push(fold('note', 'How this was checked'));
-  if (!t.city && S.pieces.about) folds.push(fold('about', 'Assumptions and data limits', 'about'));
   const head = t.object
     ? `<div class="o2-head"><span class="o2-dot"></span><span>${t.lead ? `<b>${esc(t.title)}</b> · ` : ''}${esc(t.kicker)}</span><button class="o2-x" id="card-close" data-act="close-object" aria-label="Close" title="Close (Esc)">${ICON.close}</button></div>${t.lead ? '' : `<h2 class="o2-title">${esc(t.title)}</h2>`}`
     : t.kicker
@@ -181,7 +180,6 @@ export function click(S, e) {
   if (act === 'play-changes') return S.host.saveCity?.()?.play(), true;
   if (act === 'change-evidence') return S.host.saveCity?.()?.evidence(), true;
   if (act === 'fold') return (S.view.fold = S.view.fold === a.dataset.fold ? null : a.dataset.fold), S.renderSay(), true;
-  if (act === 'about') return (S.view.about = !S.view.about), S.update(), true;
   if (act === 'close-object') return S.host.select && S.host.select(null), true;
   return false;
 }
