@@ -130,6 +130,10 @@ class Grid:
     def band(self, name):
         return self.bands[name]
 
+    def gxy(self, lon, lat):
+        """Fractional column and row of the point (0, 0 is the north-west corner)."""
+        return (lon - self.west) / self.px, (self.north - lat) / self.px
+
     def cell_of(self, lon, lat):
         """Index of the cell that holds the point, None outside the grid."""
         c = math.floor((lon - self.west) / self.px)
