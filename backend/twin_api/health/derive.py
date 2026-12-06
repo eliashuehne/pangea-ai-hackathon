@@ -25,7 +25,7 @@ from ..db import blobs, derivation_outputs, derived_numbers, derivations
 from ..sources import DataSource, FixtureSource
 from .engine import RECIPE, evaluate_city_health
 from .models import CityHealthEvaluation
-from .state_loader import load_from_fixture, load_from_postgis
+from .state_loader import CitySnapshot, load_from_fixture, load_from_postgis
 
 KIND = "health_evaluation"
 OUTPUT_NAME = "evaluation.json"
@@ -38,12 +38,14 @@ def _params_hash(params: dict[str, Any]) -> str:
 
 
 def _fixture_eval(source: FixtureSource, project_id: str, ref: str, compare_to: str,
-                  force: bool) -> CityHealthEvaluation:
+                  force: bool, current: CitySnapshot | None = None,
+                  base: CitySnapshot | None = None) -> CityHealthEvaluation:
     key = (project_id, ref, compare_to)
     if not force and key in _FIXTURE_CACHE:
         return _FIXTURE_CACHE[key].model_copy(update={"cached": True})
-    current = load_from_fixture(source.root, project_id, ref)
-    base = current if ref == compare_to else load_from_fixture(source.root, project_id, compare_to)
+    current = current or load_from_fixture(source.root, project_id, ref)
+    base = base or (current if ref == compare_to
+                    else load_from_fixture(source.root, project_id, compare_to))
     ev = evaluate_city_health(current, base)
     _FIXTURE_CACHE[key] = ev
     return ev
@@ -121,7 +123,8 @@ def _store(connection: Connection, project_id: str, tree_hash: bytes, commit_has
 
 
 def _postgis_eval(engine: Engine, project_id: str, ref: str, compare_to: str,
-                  force: bool) -> CityHealthEvaluation:
+                  force: bool, current: CitySnapshot | None = None,
+                  base: CitySnapshot | None = None) -> CityHealthEvaluation:
     with engine.begin() as connection:
         commit_bytes = history_query.resolve(connection, project_id, ref)
         tree_hash = history_query.root_of(connection, project_id, commit_bytes).hash
@@ -134,19 +137,26 @@ def _postgis_eval(engine: Engine, project_id: str, ref: str, compare_to: str,
             if cached is not None:
                 return CityHealthEvaluation.model_validate_json(cached).model_copy(
                     update={"cached": True})
-        current = load_from_postgis(connection, project_id, ref)
-        base = current if ref == compare_to else load_from_postgis(connection, project_id, compare_to)
+        current = current or load_from_postgis(connection, project_id, ref)
+        base = base or (current if ref == compare_to
+                        else load_from_postgis(connection, project_id, compare_to))
         ev = evaluate_city_health(current, base)
         _store(connection, project_id, bytes(tree_hash), bytes(commit_bytes), params, ev)
         return ev
 
 
 def get_or_evaluate(source: DataSource, project_id: str, ref: str = "baseline",
-                    compare_to: str = "baseline", force: bool = False) -> CityHealthEvaluation:
-    """The City Health evaluation of ``ref`` against ``compare_to``, cached."""
+                    compare_to: str = "baseline", force: bool = False,
+                    current: CitySnapshot | None = None,
+                    base: CitySnapshot | None = None) -> CityHealthEvaluation:
+    """The City Health evaluation of ``ref`` against ``compare_to``, cached.
+
+    ``current`` and ``base`` skip the snapshot loads when the caller already has
+    them (the auto-utopia endpoint holds the source snapshot in memory).
+    """
     if isinstance(source, FixtureSource):
-        return _fixture_eval(source, project_id, ref, compare_to, force)
+        return _fixture_eval(source, project_id, ref, compare_to, force, current, base)
     from ..sources import PostGISSource
     if isinstance(source, PostGISSource):
-        return _postgis_eval(source.engine, project_id, ref, compare_to, force)
+        return _postgis_eval(source.engine, project_id, ref, compare_to, force, current, base)
     raise RuntimeError(f"data source {source.name} cannot evaluate city health")

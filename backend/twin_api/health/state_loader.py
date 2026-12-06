@@ -301,8 +301,13 @@ def list_fixture_branches(project_id: str) -> list[dict[str, str]]:
     if project_id == "valencia" and (fixture_root() / "plan/cells.csv").is_file():
         out.append({"name": "proposals/utopia", "kind": "branch",
                     "title": "Housing plan v0e", "commit": "fixture-valencia-plan-v0e"})
+    by_name = {r["name"]: r for r in out}
     for (pid, branch), rec in sorted(_FIXTURE_BRANCHES.items()):
-        if pid == project_id and branch != "baseline":
+        if pid != project_id or branch == "baseline":
+            continue
+        if branch in by_name:
+            by_name[branch]["commit"] = rec["commit_hash"]
+        else:
             out.append({"name": branch, "kind": "branch", "title": branch, "commit": rec["commit_hash"]})
     return out
 

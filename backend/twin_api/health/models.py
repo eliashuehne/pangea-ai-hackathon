@@ -105,7 +105,7 @@ class AuthorIn(BaseModel):
 
 class AutoUtopiaRequest(BaseModel):
     source_ref: str = "baseline"
-    target_branch: str = "proposals/utopia"
+    target_branch: str = "proposals/auto-utopia"
     author: AuthorIn | None = None
 
 

@@ -1,6 +1,6 @@
 {
  "source_ref": "baseline",
- "target_branch": "proposals/utopia",
+ "target_branch": "proposals/auto-utopia",
  "author": {
   "kind": "agent",
   "name": "health-auto-utopia"

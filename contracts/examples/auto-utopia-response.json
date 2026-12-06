@@ -1,6 +1,6 @@
 {
  "project_id": "valencia",
- "branch": "proposals/utopia",
+ "branch": "proposals/auto-utopia",
  "commit_hash": "fixture-valencia-plan-v0e",
  "stats": {
   "residents_exposed_today": 163279,
@@ -22,7 +22,7 @@
  },
  "evaluation": {
   "project_id": "valencia",
-  "ref": "proposals/utopia",
+  "ref": "proposals/auto-utopia",
   "commit_hash": "fixture-valencia-baseline",
   "compare_to_ref": "baseline",
   "compare_to_commit": "fixture-valencia-baseline",

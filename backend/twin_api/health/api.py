@@ -9,6 +9,7 @@ dashboard can pick. Works on both data sources (fixture files and PostGIS).
 
 from __future__ import annotations
 
+import dataclasses
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
@@ -19,7 +20,14 @@ from ..history import query as history_query
 from ..sources import FixtureSource, PostGISSource
 from .derive import get_or_evaluate
 from .models import AutoUtopiaRequest, AutoUtopiaResponse, CityHealthEvaluation, EvaluateRequest
-from .state_loader import list_fixture_branches, load_from_fixture, load_from_postgis, set_fixture_branch
+from .state_loader import (
+    CitySnapshot,
+    FeatureLayer,
+    list_fixture_branches,
+    load_from_fixture,
+    load_from_postgis,
+    set_fixture_branch,
+)
 from .utopia import generate_utopia_proposal
 
 router = APIRouter(prefix="/api/v1/projects/{project_id}", tags=["health"])
@@ -36,9 +44,11 @@ def _project(request: Request, project_id: str) -> None:
 
 
 def _evaluate(request: Request, project_id: str, ref: str, compare_to: str,
-              force: bool) -> CityHealthEvaluation:
+              force: bool, current: CitySnapshot | None = None,
+              base: CitySnapshot | None = None) -> CityHealthEvaluation:
     try:
-        return get_or_evaluate(request.app.state.source, project_id, ref, compare_to, force)
+        return get_or_evaluate(request.app.state.source, project_id, ref, compare_to, force,
+                               current, base)
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from None
     except ValueError as exc:
@@ -105,13 +115,32 @@ def auto_utopia(project_id: str, body: AutoUtopiaRequest, request: Request) -> A
                 commit_hex = commit.hex()
         else:
             raise HTTPException(status_code=409, detail="The configured data source has no revision history")
+        # The committed state is the source snapshot plus the proposal, so the
+        # evaluation does not load it back from the store.
+        current = dataclasses.replace(
+            snap,
+            ref=body.target_branch,
+            commit_hash=commit_hex,
+            proposal_state=state,
+            layers={
+                **snap.layers,
+                "proposal.interventions": FeatureLayer(
+                    key="proposal.interventions",
+                    features=features,
+                    receipt_ids=list(state.receipt_ids),
+                ),
+            },
+            receipt_ids=sorted({*snap.receipt_ids, *state.receipt_ids}),
+        )
     except LookupError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from None
     except history_commits.StaleBase as exc:
         raise HTTPException(status_code=409, detail="target branch moved; retry") from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from None
-    evaluation = _evaluate(request, project_id, body.target_branch, "baseline", True)
+    baseline = snap if body.source_ref == "baseline" else None
+    evaluation = _evaluate(request, project_id, body.target_branch, "baseline", True,
+                           current=current, base=baseline)
     return AutoUtopiaResponse(
         project_id=project_id,
         branch=body.target_branch,

@@ -1,5 +1,5 @@
 import { MapControls } from "@react-three/drei";
-import { ArrowLeft, ChevronDown, ChevronUp, Compass, Database, Loader2, MapPin, Move, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Compass, Database, HeartPulse, Loader2, MapPin, Move, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
 import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -54,6 +54,7 @@ import { useSurroundings } from "./scene/surroundings";
 import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
+import { HealthPanel } from "./health/HealthPanel";
 import { ViewerSettings } from "./ViewerSettings";
 import {
   applyQueryOverrides,
@@ -1053,9 +1054,15 @@ export function Twin({ project, name }: { project: string; name: string }) {
               <Database /> <span className="hidden sm:inline">Data overview</span>
             </Link>
           </Button>
+          <Button asChild variant="ghost" size="sm">
+            <Link to={{ search: "?panel=health" }}>
+              <HeartPulse /> <span className="hidden sm:inline">City health</span>
+            </Link>
+          </Button>
         </Card>
       </header>
       <ProjectDataPanel project={project} />
+      <HealthPanel project={project} />
 
       <Card className={cn("absolute top-20 left-4 z-10 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
         <section className="grid gap-2">

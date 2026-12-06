@@ -14,6 +14,8 @@ import math
 from collections import defaultdict
 from typing import Any
 
+import numpy as np
+
 from ..plan.build import fill_nearest, serve_order
 from ..systems.common import geom_centroid, polygon_area_m2
 from .engine import _cell_geometry, _cell_of, _cover_arrays, _density_cap, _hazard_arrays
@@ -168,8 +170,29 @@ def generate_utopia_proposal(snapshot: CitySnapshot) -> tuple[ProposalStateBlob,
 
     receive = [i for i in range(n) if _receiving_ok(i)]
     room = {i: max(0.0, cap_per_ha * row_ha[i // w] - pop[i]) for i in receive}
-    order, _nearest = serve_order(sources, need, receive, w, kx, ky)
-    legs, left = fill_nearest(order, need, receive, room, w, kx, ky)
+    # Cell metres of the receiving cells, for the vectorised nearest/candidates
+    # hooks of serve_order and fill_nearest (receive is sorted by cell index, so
+    # a stable argsort on squared distance keeps the (distance, cell) tie order).
+    rcells = np.asarray(receive, dtype=np.int64)
+    rx = (rcells % w).astype(np.float64)
+    ry = (rcells // w).astype(np.float64)
+
+    def nearest_fn(s: int) -> tuple[float, int]:
+        sy, sx = divmod(s, w)
+        d2 = ((rx - sx) * kx) ** 2 + ((ry - sy) * ky) ** 2
+        j = int(np.argmin(d2))
+        return float(d2[j]), int(rcells[j])
+
+    def candidates(s: int):
+        sy, sx = divmod(s, w)
+        d2 = ((rx - sx) * kx) ** 2 + ((ry - sy) * ky) ** 2
+        for j in np.argsort(d2, kind="stable"):
+            r = int(rcells[j])
+            if room[r] > 0:
+                yield float(d2[j]), r
+
+    order, _nearest = serve_order(sources, need, receive, w, kx, ky, nearest_fn=nearest_fn)
+    legs, left = fill_nearest(order, need, receive, room, w, kx, ky, candidates=candidates)
 
     res = list(pop)
     moved = 0.0
