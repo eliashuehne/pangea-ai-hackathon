@@ -140,6 +140,41 @@
         "ortho": "data/city/valencia/ortho.json"
       },
       "city_assets": "data/city/valencia/ortho"
+    },
+    {
+      "project": {
+        "id": "karachi",
+        "name": "Karachi",
+        "boundary_ref": "87004ad874975264"
+      },
+      "numbers": "data/numbers.json",
+      "layers": {
+        "plan.districts": {
+          "title": "Receiving districts of the Make Room rule in the 8 km window",
+          "path": "plan/karachi/districts.geojson",
+          "receipt_ids": [
+            "6492e73fa9c8ccda",
+            "500ea0b495c2caee",
+            "bf503fc01fe10a36"
+          ]
+        },
+        "plan.freed_land": {
+          "title": "Zone cells the Make Room rule empties in the 8 km window",
+          "path": "plan/karachi/freed_land.geojson",
+          "receipt_ids": [
+            "6492e73fa9c8ccda",
+            "500ea0b495c2caee",
+            "bf503fc01fe10a36"
+          ]
+        }
+      },
+      "city": {
+        "meta": "data/city/karachi/meta.json",
+        "buildings": "data/city/karachi/buildings.json",
+        "roads": "data/city/karachi/roads.json",
+        "trees": "data/city/karachi/trees.json",
+        "grids": "data/city/karachi/grids.json"
+      }
     }
   ]
 }
