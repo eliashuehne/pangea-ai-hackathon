@@ -1,37 +1,42 @@
 from contextlib import asynccontextmanager
+from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from sqlalchemy import select, text
-from sqlalchemy.exc import SQLAlchemyError
 
-from .db import create_database_engine, database_url, projects
-
-
-class Project(BaseModel):
-    id: str
-    name: str
-    boundary_ref: str
+from .sources import DataSource, LayerInfo, Project, SourceUnavailable, create_data_source
 
 
 class ProjectList(BaseModel):
     projects: list[Project]
 
 
+class LayerList(BaseModel):
+    source: str
+    layers: list[LayerInfo]
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    url = database_url()
-    engine = create_database_engine(url) if url is not None else None
-    app.state.engine = engine
+    source = create_data_source()
+    app.state.source = source
     try:
         yield
     finally:
-        if engine is not None:
-            engine.dispose()
+        source.close()
 
 
 app = FastAPI(title="Pangea Digital Twin", lifespan=lifespan)
+
+
+@app.exception_handler(SourceUnavailable)
+def source_unavailable(request: Request, exc: SourceUnavailable):
+    return JSONResponse(status_code=503, content={"detail": "Data source unavailable"})
+
+
+def _source(request: Request) -> DataSource:
+    return request.app.state.source
 
 
 @app.get("/healthz")
@@ -41,25 +46,28 @@ def healthz():
 
 @app.get("/readyz")
 def readyz(request: Request):
-    engine = request.app.state.engine
-    if engine is not None:
-        try:
-            with engine.connect() as connection:
-                connection.execute(text("SELECT postgis_version()"))
-            return {"status": "ready"}
-        except SQLAlchemyError:
-            pass
+    if _source(request).ready():
+        return {"status": "ready"}
     return JSONResponse(status_code=503, content={"status": "not_ready"})
 
 
 @app.get("/api/v1/projects")
 def list_projects(request: Request) -> ProjectList:
-    engine = request.app.state.engine
-    if engine is None:
-        raise HTTPException(status_code=503, detail="Database unavailable")
-    try:
-        with engine.connect() as connection:
-            rows = connection.execute(select(projects).order_by(projects.c.id)).mappings()
-            return ProjectList(projects=[Project.model_validate(row) for row in rows])
-    except SQLAlchemyError:
-        raise HTTPException(status_code=503, detail="Database unavailable") from None
+    return ProjectList(projects=_source(request).list_projects())
+
+
+@app.get("/api/v1/projects/{project_id}/layers")
+def list_layers(project_id: str, request: Request) -> LayerList:
+    source = _source(request)
+    layers = source.list_layers(project_id)
+    if layers is None:
+        raise HTTPException(status_code=404, detail="Unknown project")
+    return LayerList(source=source.name, layers=layers)
+
+
+@app.get("/api/v1/projects/{project_id}/layers/{key}")
+def get_layer(project_id: str, key: str, request: Request) -> dict[str, Any]:
+    layer = _source(request).get_layer(project_id, key)
+    if layer is None:
+        raise HTTPException(status_code=404, detail="Unknown or unbuilt layer")
+    return layer
