@@ -30,8 +30,15 @@ import {
   type Grid,
   type NumberEntry,
 } from "./api";
+import { exposeTwin, startFromUrl } from "./core/expose";
+import { createNumbers } from "./core/numbers";
+import { SurfaceMount } from "./core/surface";
+import { twin, useTwin } from "./core/store";
+import { applyMapView, mapViewOf, view as mapView } from "./core/view";
 import { lonLatToWorld } from "./frame";
-import { LOOK_ID, MODEL, MODEL_HAZARD } from "./look";
+import { LAYERS } from "./layers/registry";
+import type { LayerContext } from "./layers/types";
+import { LOOK_ID, MODEL } from "./look";
 import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geometry.worker";
 import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
@@ -43,7 +50,6 @@ import { PhotorealWorld } from "./world/PhotorealWorld";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
-import { Flood, HazardOverlay } from "./scene/Water";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
 import { ViewerSettings } from "./ViewerSettings";
@@ -71,6 +77,22 @@ const HAZARDS: { key: HazardKey; label: string; detail: string; numbers: string[
     numbers: ["today.wildfire.residents_in_zone", "plan.wildfire.residents_in_zone"],
   },
 ];
+
+// The switches come from the layers (layers/registry.ts registers them when it loads). The names of this
+// scene map onto their ids.
+const HAZARD_ID: Record<HazardKey, string> = { flood_river: "river", flood_coast: "coast", wildfire: "fire" };
+if (typeof window !== "undefined") {
+  exposeTwin();
+  startFromUrl(window.location.search);
+}
+
+/** Moves the clock of the store once per frame. Everything that plays reads the store, not a clock of its own. */
+function TwinClock() {
+  useFrame((_, dt) => {
+    twin.step(dt);
+  });
+  return null;
+}
 
 interface Place {
   name: string;
@@ -202,13 +224,14 @@ interface Flight {
 }
 
 /** Camera rig: map controls plus smooth flights between places; exposes the look-at point. */
-function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target: THREE.Vector3; id: number } | null; target: React.RefObject<THREE.Vector3>; start: THREE.Vector3 }) {
+function CameraRig({ goal, target, start, meta }: { goal: { pos: THREE.Vector3; target: THREE.Vector3; id: number } | null; target: React.RefObject<THREE.Vector3>; start: THREE.Vector3; meta: CityMeta }) {
   const controls = useRef<MapControlsImpl>(null);
   const flight = useRef<Flight | null>(null);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
 
   useEffect(() => {
     if (!goal || !controls.current) return;
+    mapView.release();
     flight.current = {
       from: { pos: camera.position.clone(), target: controls.current.target.clone() },
       to: { pos: goal.pos.clone(), target: goal.target.clone() },
@@ -219,7 +242,15 @@ function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target
   useFrame((_, dt) => {
     const c = controls.current;
     if (!c) return;
-    const f = flight.current;
+    const scripted = mapView.scripted();
+    const f = scripted ? null : flight.current;
+    if (scripted) {
+      // A flight or ?view= holds the camera, in map terms (core/view.ts). The controls keep the same
+      // target, so the free camera goes on from here once the user grabs it.
+      flight.current = null;
+      applyMapView(camera as THREE.PerspectiveCamera, size.height, meta, scripted, c.target);
+      mapView.report(scripted);
+    }
     if (f) {
       f.t = Math.min(1, f.t + dt / 3.2);
       const e = f.t < 0.5 ? 4 * f.t ** 3 : 1 - (-2 * f.t + 2) ** 3 / 2;
@@ -229,7 +260,10 @@ function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target
       c.target.lerpVectors(f.from.target, f.to.target, e);
       if (f.t >= 1) flight.current = null;
     }
-    c.update();
+    if (!scripted) {
+      c.update();
+      mapView.report(mapViewOf(camera as THREE.PerspectiveCamera, c.target, size.height, meta));
+    }
     target.current?.copy(c.target);
     // Keep depth precision where the camera looks: push the near plane out as it rises.
     const near = THREE.MathUtils.clamp(camera.position.distanceTo(c.target) / 250, 1, 80);
@@ -250,6 +284,7 @@ function CameraRig({ goal, target, start }: { goal: { pos: THREE.Vector3; target
       minDistance={15}
       maxDistance={30000}
       screenSpacePanning={false}
+      onStart={() => mapView.release()}
     />
   );
 }
@@ -358,11 +393,25 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
   // Start state from the URL, so that a recorder or a link can open one view:
-  // ?time=day|golden|night  ?scenario=proposal  ?on=flood_river,flood_coast,wildfire  ?place=<index>  ?ground=photo  ?ui=0  ?tilt=0
+  // ?time=day|golden|night  ?place=<index>  ?ground=photo  ?ui=0  ?tilt=0. Mode, switches and camera: core/expose.ts.
   const query = useMemo(() => new URLSearchParams(window.location.search), []);
-  const on = useMemo(() => new Set((query.get("on") ?? "").split(",")), [query]);
-  const [scenario, setScenario] = useState<"today" | "proposal">(query.get("scenario") === "proposal" ? "proposal" : "today");
-  const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: on.has("flood_river"), flood_coast: on.has("flood_coast"), wildfire: on.has("wildfire") });
+  // Mode and switches live in the store (core/store.ts), so that the surface, a flight and every layer see
+  // the same state. The names of this scene map onto it: "proposal" is the mode "plan".
+  const mode = useTwin((st) => st.mode);
+  const switches = useTwin((st) => st.on);
+  const scenario: "today" | "proposal" = mode === "plan" ? "proposal" : "today";
+  const setScenario = (v: "today" | "proposal") => twin.set({ mode: v === "proposal" ? "plan" : "today" });
+  const hazards = useMemo<Record<HazardKey, boolean>>(
+    () => ({ flood_river: !!switches.river, flood_coast: !!switches.coast, wildfire: !!switches.fire }),
+    [switches],
+  );
+  const setHazards = (update: (current: Record<HazardKey, boolean>) => Record<HazardKey, boolean>) => {
+    const next = update(hazards);
+    twin.set({ on: Object.fromEntries((Object.keys(next) as HazardKey[]).map((k) => [HAZARD_ID[k], next[k]])) });
+  };
+  useEffect(() => {
+    document.body.dataset.mode = mode;
+  }, [mode]);
   const [view, setView] = useState<ViewPreferences>(() => {
     const saved = readViewPreferences(project);
     const t = query.get("time");
@@ -381,6 +430,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
     return () => window.removeEventListener("message", onMessage);
   }, [follow]);
   const showUi = query.get("ui") !== "0" && !follow;
+  // The scene's own panels show while no surface is mounted (core/surface.ts).
+  const showPanels = showUi && !SurfaceMount;
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
   const [groundMode, setGroundMode] = useState<"map" | "photo">(query.get("ground") === "photo" ? "photo" : "map");
@@ -406,6 +457,11 @@ export function Twin({ project, name }: { project: string; name: string }) {
     saveViewPreferences(project, next);
   }
 
+  const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
+  const layerContext = useMemo<LayerContext | null>(
+    () => (data.meta ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated } : null),
+    [project, data.meta, data.grids, numbers, time, generated],
+  );
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
     () => new Map((data.numbers ?? []).map((n) => [n.id.startsWith(`${project}.`) ? n.id.slice(project.length + 1) : n.id, n])),
@@ -459,7 +515,14 @@ export function Twin({ project, name }: { project: string; name: string }) {
         >
           <Suspense fallback={null}>
             <Atmosphere time={time} target={target} />
-            {follow && data.meta ? <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} /> : <CameraRig goal={goal} target={target} start={start.target} />}
+            <TwinClock />
+            {data.meta ? (
+              follow ? (
+                <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} />
+              ) : (
+                <CameraRig goal={goal} target={target} start={start.target} meta={data.meta} />
+              )
+            ) : null}
             <WorldContext.Provider value={world}>
               {generated ? (
                 <GeneratedWorld
@@ -476,15 +539,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
                 <PhotorealWorld meta={data.meta} time={time} onCredits={setCredits} />
               ) : null}
               {/* Overlays: the same on every base world. */}
-              {data.grids?.flood_river ? (
-                <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color={MODEL ? MODEL_HAZARD.flood_river : "#8a7650"} />
-              ) : null}
-              {data.grids?.flood_coast ? (
-                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color={MODEL ? MODEL_HAZARD.flood_coast : "#2f5560"} />
-              ) : null}
-              {data.grids?.wildfire ? (
-                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color={MODEL ? MODEL_HAZARD.wildfire : "#ff5a1f"} />
-              ) : null}
+              {/* LAYERS: every folder in web/src/twin/layers/ draws here, in its order (core/README.md). */}
+              {layerContext ? LAYERS.map((l) => (l.Scene ? <l.Scene key={l.id} {...layerContext} /> : null)) : null}
               {meshes.roads && traffic && (generated || elevation) ? (
                 <>
                   <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
@@ -508,7 +564,26 @@ export function Twin({ project, name }: { project: string; name: string }) {
         </Canvas>
       ) : null}
 
-      <header className={`pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3 ${showUi ? "" : "hidden"}`}>
+      {/* SURFACE: web/src/twin/surface/mount.tsx mounts here when it exists (core/surface.ts). The header, the
+          panel and the footer below then give way. ?ui=0 hides both. */}
+      {SurfaceMount && showUi ? (
+        <SurfaceMount
+          project={project}
+          cityName={data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)}` : project}
+          view={view}
+          changeView={changeView}
+          groundMode={groundMode}
+          setGroundMode={setGroundMode}
+          activeKind={activeKind}
+          photoGround={photoGround}
+          photorealAvailable={!!ionToken}
+          loading={loading}
+          error={error}
+          numbers={data.numbers}
+        />
+      ) : null}
+
+      <header className={`pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3 ${showPanels ? "" : "hidden"}`}>
         <Card className="pointer-events-auto mr-auto flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md">
           <Button asChild variant="ghost" size="icon-sm" aria-label="All projects">
             <Link to="/">
@@ -541,7 +616,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
       </header>
       <ProjectDataPanel project={project} />
 
-      <Card className={cn("absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showUi && "hidden")}>
+      <Card className={cn("absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
         <section className="grid gap-2">
           <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Worst cases</h2>
           {HAZARDS.map((h) => (
@@ -599,7 +674,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
 
       {!generated ? <GoogleCredits credits={credits} /> : null}
 
-      <footer className={`pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)] ${showUi ? "" : "hidden"}`}>
+      <footer className={`pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)] ${showPanels ? "" : "hidden"}`}>
         <span>Data: PangeAI toolkit exports, receipts</span>
         {receipts.map((r) => (
           <Badge key={r} variant="outline" className="border-white/15 bg-black/40 font-mono text-[10px] text-white/90">{r}</Badge>
