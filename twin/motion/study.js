@@ -50,6 +50,7 @@ const WATER_PX = 2; // pixels per 50 m cell in the soft picture of the flood
 const WATER_LEVELS = 10; // pictures of the spreading flood; the layer fades from one to the next
 const HEAD_M = 95; // length of the arrowhead at the landing point
 const PARK_PX = 8; // pixels per 100 m cell in the picture of the cleared land
+const MARK_SOFT = 0.04; // soft edge of the marking that follows the water, in units of the depth rank
 const SNAPSHOT_LEAD_S = 0.25; // how long before a dissolve the outgoing picture is copied each frame
 const LIMITS = { maxPitch: 85, minZoom: 8.5, maxZoom: 19.5 };
 const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
@@ -535,6 +536,15 @@ if (edgesFile && edgesFile.features) {
   for (const e of D.edges) e.w = 5 + 28 * Math.sqrt(e.flow / (flowMax || 1));
 }
 
+// When the river flood reaches a building: the rank of the water cell under it (deepest cells first, 0 to 1).
+// A building on cleared land with no river water under it gets 3 and is never marked by this flood.
+{
+  const rankOf = new Map(D.water.map((c) => [c.cell, c.rank]));
+  for (const d of D.bLeaving) {
+    const r = rankOf.get(g50.index(d.pos[0], d.pos[1]));
+    d.markOrder = r == null ? 3 : r;
+  }
+}
 D.ground = gLand ? groundImage(gLand) : null;
 D.bStay = [...D.bStatic, ...D.bReceiving]; // every building the plan keeps
 D.bTint = [];
@@ -894,6 +904,7 @@ const lighting = new deck.LightingEffect({
 });
 if (SHADOW) lighting.shadowColor = [20, 30, 50, 0.22];
 const filterExt = new deck.DataFilterExtension({ filterSize: 1 });
+const filterExt2 = new deck.DataFilterExtension({ filterSize: 2 });
 const NAV = params.get('nav') === 'tuned'
   ? { inertia: Number(params.get('inertia')) || 600, scrollZoom: { smooth: true, speed: Number(params.get('zoomspeed')) || 0.003 }, dragRotate: true, touchRotate: true, keyboard: true }
   : { inertia: 250, touchRotate: true, dragRotate: true }; // the twin's settings today (core/main.js)
@@ -945,6 +956,9 @@ function layersAt(S) {
   const L = deck;
   const overlay = { depthCompare: 'always', depthWriteEnabled: false };
   const softWater = !!(LOOK.waterSteps && waterSoft);
+  const markByWater = score.mark === 'water'; // buildings take the colour of the zone as the water reaches them
+  const W = S.water * (1 + MARK_SOFT);
+  const circles = score.tracks.origins ? S.origins : S.affected; // the circles at the origins appear with this
   const wave = score.wave && score.wave.type !== 'none';
   const soft = (score.wave && score.wave.soft) || 0.12;
   const open = [-1, 2];
@@ -1011,7 +1025,7 @@ function layersAt(S) {
       getFilterValue: (d) => d.order,
       filterRange: [-1, P], filterSoftRange: [-1, P - FS], extensions: [filterExt]
     }),
-    new L.SolidPolygonLayer({
+    !(flowMode && markByWater) && new L.SolidPolygonLayer({
       id: 'b-leaving', data: D.bLeaving, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
       getFillColor: mixRgb(LOOK.building, LOOK.affected, S.affected).map(Math.round), material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
       visible: flowMode ? P < 1 : S.vacate < 1,
@@ -1022,20 +1036,34 @@ function layersAt(S) {
       filterRange: flowMode ? [P, 2] : wave ? [gone, 2] : open, filterSoftRange: flowMode ? [P + FS, 2] : wave ? [gone + soft, 2] : open,
       extensions: [filterExt]
     }),
+    // Marking that follows the water: each leaving building is drawn plain until the flood reaches it and in the
+    // colour of the zone from then on. Two values filter it: when it leaves, and when the water marks it.
+    flowMode && markByWater && P < 1 && new L.SolidPolygonLayer({
+      id: 'b-leaving-plain', data: D.bLeaving, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
+      getFillColor: LOOK.building, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
+      getFilterValue: (d) => [d.order, d.markOrder], updateTriggers: { getFilterValue: orderKey },
+      filterRange: [[P, 2], [W, 4]], filterSoftRange: [[P + FS, 2], [W + MARK_SOFT, 4]], extensions: [filterExt2]
+    }),
+    flowMode && markByWater && P < 1 && S.water > 0 && new L.SolidPolygonLayer({
+      id: 'b-leaving-marked', data: D.bLeaving, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
+      getFillColor: LOOK.affected, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
+      getFilterValue: (d) => [d.order, d.markOrder], updateTriggers: { getFilterValue: orderKey },
+      filterRange: [[P, 2], [-1, W]], filterSoftRange: [[P + FS, 2], [-1, W - MARK_SOFT]], extensions: [filterExt2]
+    }),
     // ---- flows: every other flow as a hairline, the featured ones with circles, a line and marks
     // where residents leave: the outline stays, so the origin can still be read when everyone has left
-    flowMode && S.affected > 0 && new L.ScatterplotLayer({
+    flowMode && circles > 0 && new L.ScatterplotLayer({
       id: 'flow-from-outline', data: D.featured, getPosition: (d) => [d.from[0], d.from[1], 6],
-      getRadius: (d) => d.radius * CURVES.out(S.affected), radiusUnits: 'meters', filled: false, stroked: true,
+      getRadius: (d) => d.radius * CURVES.out(circles), radiusUnits: 'meters', filled: false, stroked: true,
       getLineColor: [...LOOK.from, 150], getLineWidth: 1.5, lineWidthUnits: 'pixels',
-      parameters: overlay, updateTriggers: { getRadius: [S.affected, orderKey], getPosition: orderKey }
+      parameters: overlay, updateTriggers: { getRadius: [circles, orderKey], getPosition: orderKey }
     }),
-    flowMode && (S.affected > 0 || P > 0) && new L.ScatterplotLayer({
+    flowMode && (circles > 0 || P > 0) && new L.ScatterplotLayer({
       id: 'flow-from', data: D.featured, getPosition: (d) => [d.from[0], d.from[1], 6],
       // the circle shows the residents who still live here: it appears with the marked buildings and shrinks as the marks leave
-      getRadius: (d) => d.radius * CURVES.out(S.affected) * Math.sqrt(1 - clamp01((P - d.dep0) / (d.depN - d.dep0))),
+      getRadius: (d) => d.radius * CURVES.out(circles) * Math.sqrt(1 - clamp01((P - d.dep0) / (d.depN - d.dep0))),
       radiusUnits: 'meters', getFillColor: [...LOOK.from, 110], stroked: true, getLineColor: [...LOOK.from, 255], getLineWidth: 2.5, lineWidthUnits: 'pixels',
-      parameters: overlay, updateTriggers: { getRadius: [P, S.affected, orderKey], getPosition: orderKey }
+      parameters: overlay, updateTriggers: { getRadius: [P, circles, orderKey], getPosition: orderKey }
     }),
     flowMode && P > 0 && new L.ScatterplotLayer({
       id: 'flow-to', data: D.featured, getPosition: (d) => [d.to[0], d.to[1], 6],
@@ -1131,7 +1159,7 @@ function layersAt(S) {
 
 function stateAt(time) {
   const S = {};
-  for (const name of ['water', 'vacate', 'green', 'moves', 'moves_lines', 'receive', 'network', 'affected']) S[name] = clamp01(trackAt(score.tracks[name], time, 0));
+  for (const name of ['water', 'vacate', 'green', 'moves', 'moves_lines', 'receive', 'network', 'affected', 'origins']) S[name] = clamp01(trackAt(score.tracks[name], time, 0));
   S.water_alpha = clamp01(trackAt(score.tracks.water_alpha, time, 1));
   return S;
 }
@@ -1257,6 +1285,7 @@ function exportMoves() {
       dep0: r4(f.dep0), depN: r4(f.depN), travel: r4(f.travel),
       marks: D.marks.filter((m) => m.f === f).map((m) => ({ dep: r4(m.dep), arr: r4(m.arr) }))
     })),
+    mark: score.mark || 'affected', // 'water': a leaving building takes the colour of the zone when the water level reaches the rank of its cell
     // every other building on cleared land leaves in this window of the clock
     rest: { dep0: r4(share + 0.02 + 0.26 * w), depN: r4(share + 0.02 + 0.6 * w), travel: r4(0.32 * w) },
     rules: { tint_chance_exponent: 0.6, tint_grow: RECEIVE_GROW, leave_spread: 'order = dep0 + (depN - dep0 + travel / 2) * random', tint_order: 'order = dep0 + travel + (depN - dep0) * (0.15 + 0.85 * distance / tint_radius_m)' }
@@ -1267,6 +1296,8 @@ function exportMovesBase() {
   return {
     grid: { west: g100.west, north: g100.north, dx: g100.dx, dy: g100.dy, width: g100.width, height: g100.height, block_cells: BLOCK_CELLS },
     freed_cells: [...freedCells].sort((a, b) => a - b),
+    // river flood: the 50 m cells with water and their rank by depth (deepest first, 0 to 1), for marking that follows the water
+    water: { grid: { west: g50.west, north: g50.north, dx: g50.dx, dy: g50.dy, width: g50.width, height: g50.height }, cells: D.water.map((c) => c.cell), ranks: D.water.map((c) => Math.round(c.rank * 1e4) / 1e4), soft: MARK_SOFT },
     intake_cells: [...intakeCells].sort((a, b) => a - b)
   };
 }

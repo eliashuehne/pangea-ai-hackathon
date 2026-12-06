@@ -31,7 +31,7 @@ SAMPLE_S = 0.25
 M_PER_LAT = 110574.0
 M_PER_LON = 111320.0 * math.cos(math.radians(ORIGIN[1]))
 CHANNELS = ("longitude", "latitude", "zoom", "pitch", "bearing")
-TRACKS = {"water": 0, "water_alpha": 1, "affected": 0, "vacate": 0, "green": 0, "moves": 0, "moves_lines": 0, "receive": 0, "network": 0}
+TRACKS = {"water": 0, "water_alpha": 1, "affected": 0, "origins": 0, "vacate": 0, "green": 0, "moves": 0, "moves_lines": 0, "receive": 0, "network": 0}
 
 
 def clamp01(v):

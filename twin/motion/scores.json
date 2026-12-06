@@ -36,6 +36,12 @@
    0.06,
    0.68,
    0.19
+  ],
+  "settle": [
+   0.25,
+   0.25,
+   0.45,
+   1
   ]
  },
  "scores": {
@@ -619,17 +625,6 @@
       "ease": "inOut"
      }
     ],
-    "affected": [
-     {
-      "t": 6.6,
-      "v": 0
-     },
-     {
-      "t": 8.2,
-      "v": 1,
-      "ease": "inOut"
-     }
-    ],
     "water_alpha": [
      {
       "t": 6.6,
@@ -671,6 +666,17 @@
       "v": 1,
       "ease": "out"
      }
+    ],
+    "origins": [
+     {
+      "t": 6.6,
+      "v": 0
+     },
+     {
+      "t": 8.2,
+      "v": 1,
+      "ease": "inOut"
+     }
     ]
    },
    "captions": [
@@ -693,7 +699,8 @@
      "out_s": 0.3
     }
    ],
-   "palette": "e1"
+   "palette": "e1",
+   "mark": "water"
   },
   "U2": {
    "title": "Blocks",
@@ -875,17 +882,6 @@
       "v": 1
      }
     ],
-    "affected": [
-     {
-      "t": 0.3,
-      "v": 0
-     },
-     {
-      "t": 1.5,
-      "v": 1,
-      "ease": "inOut"
-     }
-    ],
     "water_alpha": [
      {
       "t": 0.3,
@@ -927,6 +923,17 @@
       "v": 1,
       "ease": "out"
      }
+    ],
+    "origins": [
+     {
+      "t": 0.3,
+      "v": 0
+     },
+     {
+      "t": 1.5,
+      "v": 1,
+      "ease": "inOut"
+     }
     ]
    },
    "captions": [
@@ -941,11 +948,12 @@
      "out_s": 0.3
     }
    ],
-   "palette": "e1"
+   "palette": "e1",
+   "mark": "water"
   },
   "SEL": {
-   "title": "Selected: shots, moves as circles and dots, the same flood again from above",
-   "duration_s": 33,
+   "title": "Selected: shots, the flood marks the houses, zoom out, moves as circles and dots, the same flood again from above",
+   "duration_s": 34,
    "palette": "e1",
    "camera": {
     "mode": "shots",
@@ -969,11 +977,9 @@
      },
      {
       "from": 3.2,
-      "to": 9,
+      "to": 9.4,
       "in": "cut",
-      "ease": "linear",
-      "lens_mm": 60,
-      "focus": "target",
+      "ease": "settle",
       "start": {
        "longitude": -0.3548,
        "latitude": 39.46,
@@ -989,11 +995,30 @@
       }
      },
      {
-      "from": 9,
-      "to": 27,
-      "in": "dissolve",
-      "in_s": 0.8,
-      "ease": "linear",
+      "from": 9.4,
+      "to": 12.4,
+      "in": "cut",
+      "ease": "inOut",
+      "start": {
+       "longitude": -0.356,
+       "latitude": 39.4612,
+       "zoom": 14.35,
+       "pitch": 66,
+       "bearing": -36
+      },
+      "end": {
+       "longitude": -0.3575,
+       "latitude": 39.4612,
+       "zoom": 13.42,
+       "pitch": 44,
+       "bearing": -20
+      }
+     },
+     {
+      "from": 12.4,
+      "to": 28,
+      "in": "cut",
+      "ease": "inOut",
       "start": {
        "longitude": -0.3575,
        "latitude": 39.4612,
@@ -1002,13 +1027,12 @@
        "bearing": -20
       },
       "end": {
-       "zoom": 13.56,
        "bearing": -14
       }
      },
      {
-      "from": 27,
-      "to": 33,
+      "from": 28,
+      "to": 34,
       "in": "dissolve",
       "in_s": 0.8,
       "ease": "linear",
@@ -1050,85 +1074,85 @@
       "v": 0
      },
      {
-      "t": 7,
+      "t": 8,
       "v": 1,
-      "ease": "out"
+      "ease": "inOut"
      },
      {
-      "t": 25.5,
+      "t": 27.3,
       "v": 1
      },
      {
-      "t": 25.51,
+      "t": 27.31,
       "v": 0
      },
      {
-      "t": 27.6,
+      "t": 28.6,
       "v": 0
      },
      {
-      "t": 30.6,
+      "t": 31.6,
       "v": 1,
       "ease": "linear"
      }
     ],
-    "affected": [
-     {
-      "t": 9.8,
-      "v": 0
-     },
-     {
-      "t": 11.2,
-      "v": 1,
-      "ease": "inOut"
-     }
-    ],
     "water_alpha": [
      {
-      "t": 9.8,
+      "t": 9.4,
       "v": 1
      },
      {
-      "t": 11.2,
+      "t": 12.4,
       "v": 0.4,
       "ease": "inOut"
      },
      {
-      "t": 23.2,
+      "t": 25.2,
       "v": 0.4
      },
      {
-      "t": 25,
+      "t": 27,
       "v": 0,
       "ease": "inOut"
      },
      {
-      "t": 26.99,
+      "t": 27.99,
       "v": 0
      },
      {
-      "t": 27,
+      "t": 28,
       "v": 0.6
+     }
+    ],
+    "origins": [
+     {
+      "t": 12.6,
+      "v": 0
+     },
+     {
+      "t": 13.6,
+      "v": 1,
+      "ease": "out"
      }
     ],
     "moves": [
      {
-      "t": 12,
+      "t": 14,
       "v": 0
      },
      {
-      "t": 23,
+      "t": 25,
       "v": 1,
       "ease": "linear"
      }
     ],
     "green": [
      {
-      "t": 23.2,
+      "t": 25.2,
       "v": 0
      },
      {
-      "t": 25.6,
+      "t": 27.6,
       "v": 1,
       "ease": "out"
      }
@@ -1136,16 +1160,16 @@
    },
    "captions": [
     {
-     "from": 7.2,
-     "to": 8.8,
+     "from": 8.2,
+     "to": 10.4,
      "scene": "river",
      "count": "none",
      "in_s": 0.3,
-     "out_s": 0.2
+     "out_s": 0.3
     },
     {
-     "from": 12.2,
-     "to": 26.8,
+     "from": 14.2,
+     "to": 27.6,
      "scene": "plan",
      "step": 0,
      "follow": "moves",
@@ -1153,7 +1177,8 @@
      "in_s": 0.4,
      "out_s": 0.3
     }
-   ]
+   ],
+   "mark": "water"
   }
  }
 }
