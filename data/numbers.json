@@ -1759,8 +1759,8 @@
    "unit": "Mg C per ha of green",
    "text": "Today's Albufera dune and marsh cells in Valencia hold a median of 2.979 Mg of carbon per hectare of green (1,111 cells with a biomass value).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -1773,6 +1773,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "856950611c608c50"
     ],
     "step": "median over analog cells with a biomass value of biomass / (green share x cell area)",
     "output": "plan/green_balance.json",
@@ -1792,8 +1797,8 @@
    "unit": "Mg C per ha of green",
    "text": "Today's Albufera rice paddy cells in Valencia hold a median of 1.639 Mg of carbon per hectare of green (520 cells with a biomass value).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -1806,6 +1811,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "856950611c608c50"
     ],
     "step": "median over analog cells with a biomass value of biomass / (green share x cell area)",
     "output": "plan/green_balance.json",
@@ -1825,8 +1835,8 @@
    "unit": "Mg C per ha of green",
    "text": "Today's city park cells in Valencia hold a median of 0.785 Mg of carbon per hectare of green (362 cells with a biomass value).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -1838,6 +1848,10 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388"
     ],
     "step": "median over analog cells with a biomass value of biomass / (green share x cell area)",
     "output": "plan/green_balance.json",
@@ -1856,8 +1870,8 @@
    "unit": "Mg C per ha of green",
    "text": "Today's floodable city park cells in Valencia hold a median of 0.824 Mg of carbon per hectare of green (174 cells with a biomass value).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -1870,6 +1884,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "856950611c608c50"
     ],
     "step": "median over analog cells with a biomass value of biomass / (green share x cell area)",
     "output": "plan/green_balance.json",
@@ -1889,8 +1908,8 @@
    "unit": "Mg C per ha of green",
    "text": "Today's huerta field cells in Valencia hold a median of 1.096 Mg of carbon per hectare of green (1,075 cells with a biomass value).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -1903,6 +1922,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "856950611c608c50"
     ],
     "step": "median over analog cells with a biomass value of biomass / (green share x cell area)",
     "output": "plan/green_balance.json",
@@ -1922,8 +1946,8 @@
    "unit": "Mg C per ha of green",
    "text": "Today's tree stand cells in Valencia hold a median of 11.438 Mg of carbon per hectare of green (972 cells with a biomass value).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -1935,6 +1959,10 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388"
     ],
     "step": "median over analog cells with a biomass value of biomass / (green share x cell area)",
     "output": "plan/green_balance.json",
@@ -1953,8 +1981,8 @@
    "unit": "ha",
    "text": "Valencia covers 13,953.4 ha inside the boundary e39384d8b7900f24 (read_sites e53002a64899f76c).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -1965,6 +1993,9 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "e53002a64899f76c"
     ],
     "step": "read_sites e53002a64899f76c: area_m2 / 10,000",
     "output": "plan/green_balance.json",
@@ -1982,8 +2013,8 @@
    "unit": "Mg C",
    "text": "With every grid cell at its full area, housing plan valencia_housing_v0 would change Valencia's above-ground biomass carbon by +2,293 Mg.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -1996,6 +2027,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "856950611c608c50"
     ],
     "step": "as city_biomass.delta_mgc with edge weight 1",
     "output": "plan/green_balance.json",
@@ -2015,8 +2051,8 @@
    "unit": "Mg C",
    "text": "Housing plan valencia_housing_v0 changes Valencia's above-ground biomass carbon by +1,987 Mg against today, with new green valued at the measured median of today's cells of the same use.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2030,6 +2066,12 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "6d3ee25abd3381f0"
     ],
     "step": "sum over freed cell parts of [max(today's biomass of the part, green area of the part in the plan x analog median Mg C per ha of green) - today's biomass of the part]; on cells without a biomass value only newly green area x analog median; biomass is not edge-weighted, since the sum band already holds only the part inside the city",
     "output": "plan/green_balance.json",
@@ -2050,8 +2092,8 @@
    "unit": "%",
    "text": "Housing plan valencia_housing_v0 changes Valencia's above-ground biomass carbon by +6.8 % against today.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2065,6 +2107,13 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "856950611c608c50",
+     "e53002a64899f76c"
     ],
     "step": "100 x delta_mgc / today_mgc",
     "output": "plan/green_balance.json",
@@ -2086,8 +2135,8 @@
    "unit": "Mg C",
    "text": "In housing plan valencia_housing_v0, Valencia's above-ground biomass holds 31,215 Mg of carbon.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2101,6 +2150,13 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "856950611c608c50",
+     "e53002a64899f76c"
     ],
     "step": "valencia.green.city_biomass.today_mgc + valencia.green.city_biomass.delta_mgc",
     "output": "plan/green_balance.json",
@@ -2122,8 +2178,8 @@
    "unit": "Mg C",
    "text": "If every district cell that takes or could take new residents lost all of its biomass, Valencia would hold 29,596 Mg of above-ground biomass carbon in housing plan valencia_housing_v0.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2137,6 +2193,13 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "856950611c608c50",
+     "e53002a64899f76c"
     ],
     "step": "plan_mgc - biomass of district cells that have no residents today or meet the v0 receiving rule",
     "output": "plan/green_balance.json",
@@ -2158,8 +2221,8 @@
    "unit": "Mg C",
    "text": "Valencia's above-ground living biomass holds 29,228 Mg of carbon today, from read_sites e53002a64899f76c on the city boundary (2010 layer).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2171,6 +2234,10 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "28b471bd4bc88dc6"
     ],
     "step": "read_sites e53002a64899f76c on the city boundary: values.biomass.mean, which for this sum layer is the city total",
     "output": "plan/green_balance.json",
@@ -2189,8 +2256,8 @@
    "unit": "ha",
    "text": "With every grid cell at its full area, housing plan valencia_housing_v0 would change Valencia's green land by +1,676.2 ha.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2202,6 +2269,10 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388"
     ],
     "step": "as delta_ha with edge weight 1; cell area = (pixel_deg x 111320 x cos(lat)) x (pixel_deg x 110574) m2, as in build_plan.py",
     "output": "plan/green_balance.json",
@@ -2220,8 +2291,8 @@
    "unit": "ha",
    "text": "Housing plan valencia_housing_v0 changes Valencia's green land by +1,577.0 ha against today, because built-up land on the freed areas turns green.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2234,6 +2305,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0"
     ],
     "step": "sum over freed cell parts of part area x share of the classes in converts_to_green; freed cell part area = cover fraction x cell area x edge weight; cell area = (pixel_deg x 111320 x cos(lat)) x (pixel_deg x 110574) m2, as in build_plan.py; edge cells weighted by 0.5389 = (official area - interior cell area) / edge cell area, official area from find_place 6d3ee25abd3381f0",
     "output": "plan/green_balance.json",
@@ -2253,8 +2329,8 @@
    "unit": "%",
    "text": "Housing plan valencia_housing_v0 changes Valencia's green land by +25.1 % against today.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2267,6 +2343,12 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "e53002a64899f76c"
     ],
     "step": "100 x delta_ha / today_ha",
     "output": "plan/green_balance.json",
@@ -2287,8 +2369,8 @@
    "unit": "ha",
    "text": "If every district cell that takes or could take new residents lost all of its green, housing plan valencia_housing_v0 would change Valencia's green land by +1,297.6 ha.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2301,6 +2383,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0"
     ],
     "step": "delta_ha - green in district cells that have no residents today or meet the v0 receiving rule (cover fraction x green share x cell area)",
     "output": "plan/green_balance.json",
@@ -2320,8 +2407,8 @@
    "unit": "ha",
    "text": "In housing plan valencia_housing_v0, Valencia has 7,859.9 ha of green land.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2334,6 +2421,12 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "e53002a64899f76c"
     ],
     "step": "valencia.green.city_green_area.today_ha + valencia.green.city_green_area.delta_ha",
     "output": "plan/green_balance.json",
@@ -2354,8 +2447,8 @@
    "unit": "%",
    "text": "Green land covers 56.33 % of Valencia in housing plan valencia_housing_v0.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2368,6 +2461,12 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0",
+     "e53002a64899f76c"
     ],
     "step": "100 x plan_ha / valencia.green.city_area.ha",
     "output": "plan/green_balance.json",
@@ -2388,8 +2487,8 @@
    "unit": "ha",
    "text": "Valencia has 6,282.9 ha of green land today, from read_sites e53002a64899f76c on the city boundary (WorldCover 2021 classes).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2400,6 +2499,9 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "e53002a64899f76c"
     ],
     "step": "read_sites e53002a64899f76c on the city boundary: (sum of the land_cover shares of the green classes) x area_m2 / 10,000; green share = sum of the WorldCover shares tree cover, shrubland, grassland, cropland, wetland, mangroves, moss and lichen",
     "output": "plan/green_balance.json",
@@ -2417,8 +2519,8 @@
    "unit": "%",
    "text": "Green land covers 45.03 % of Valencia today.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "e53002a64899f76c",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2429,6 +2531,9 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "e53002a64899f76c"
     ],
     "step": "100 x today_ha / valencia.green.city_area.ha",
     "output": "plan/green_balance.json",
@@ -2446,8 +2551,8 @@
    "unit": "NDVI",
    "text": "Valencia's area-weighted mean greenness would be 0.2361 in housing plan valencia_housing_v0, with each freed area at least at the median NDVI of today's cells of the same use.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2461,6 +2566,12 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "856950611c608c50",
+     "6d3ee25abd3381f0"
     ],
     "step": "as today, with each freed part at max(today's NDVI, analog median NDVI)",
     "output": "plan/green_balance.json",
@@ -2481,8 +2592,8 @@
    "unit": "NDVI",
    "text": "Valencia's area-weighted mean greenness (MODIS NDVI, 2024 median) is 0.2214 today.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2494,6 +2605,10 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6d3ee25abd3381f0"
     ],
     "step": "sum(NDVI x cell area x edge weight) / sum(cell area x edge weight) over cells with an NDVI value; edge cells weighted by 0.5389 = (official area - interior cell area) / edge cell area, official area from find_place 6d3ee25abd3381f0",
     "output": "plan/green_balance.json",
@@ -2512,8 +2627,8 @@
    "unit": "ha",
    "text": "The freed land of housing plan valencia_housing_v0 covers 3,768.1 ha inside Valencia.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2525,6 +2640,10 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0"
     ],
     "step": "sum over freed cell parts of part area; freed cell part area = cover fraction x cell area x edge weight; cell area = (pixel_deg x 111320 x cos(lat)) x (pixel_deg x 110574) m2, as in build_plan.py; edge cells weighted by 0.5389 = (official area - interior cell area) / edge cell area, official area from find_place 6d3ee25abd3381f0",
     "output": "plan/green_balance.json",
@@ -2543,8 +2662,8 @@
    "unit": "ha",
    "text": "168.8 ha of bare land on coastal freed areas stay beach and open dune.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2557,6 +2676,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0"
     ],
     "step": "sum over freed cell parts whose hazard key contains flood_coast of part area x WorldCover bare share; freed cell part area = cover fraction x cell area x edge weight; cell area = (pixel_deg x 111320 x cos(lat)) x (pixel_deg x 110574) m2, as in build_plan.py; edge cells weighted by 0.5389 = (official area - interior cell area) / edge cell area, official area from find_place 6d3ee25abd3381f0",
     "output": "plan/green_balance.json",
@@ -2576,8 +2700,8 @@
    "unit": "m2",
    "text": "Housing plan valencia_housing_v0 keeps 0 m2 of built surface on the freed land.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2588,6 +2712,9 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
     ],
     "step": "sum of the property built_m2 over plan/freed_land.geojson",
     "output": "plan/green_balance.json",
@@ -2605,8 +2732,8 @@
    "unit": "ha",
    "text": "1,484.8 ha of the freed land are built-up today (WorldCover 2021).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2619,6 +2746,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0"
     ],
     "step": "sum over freed cell parts of part area x WorldCover built-up share; freed cell part area = cover fraction x cell area x edge weight; cell area = (pixel_deg x 111320 x cos(lat)) x (pixel_deg x 110574) m2, as in build_plan.py; edge cells weighted by 0.5389 = (official area - interior cell area) / edge cell area, official area from find_place 6d3ee25abd3381f0",
     "output": "plan/green_balance.json",
@@ -2638,8 +2770,8 @@
    "unit": "ha",
    "text": "1,813.9 ha of the freed land are green already today (WorldCover 2021).",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2652,6 +2784,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0"
     ],
     "step": "sum over freed cell parts of part area x green share; freed cell part area = cover fraction x cell area x edge weight; cell area = (pixel_deg x 111320 x cos(lat)) x (pixel_deg x 110574) m2, as in build_plan.py; edge cells weighted by 0.5389 = (official area - interior cell area) / edge cell area, official area from find_place 6d3ee25abd3381f0",
     "output": "plan/green_balance.json",
@@ -2671,8 +2808,8 @@
    "unit": "ha",
    "text": "1,577.0 ha of the freed land turn green in housing plan valencia_housing_v0: today's built-up land, and bare land away from the coast.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2685,6 +2822,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0"
     ],
     "step": "sum over freed cell parts of part area x share of the converts_to_green classes; freed cell part area = cover fraction x cell area x edge weight; cell area = (pixel_deg x 111320 x cos(lat)) x (pixel_deg x 110574) m2, as in build_plan.py; edge cells weighted by 0.5389 = (official area - interior cell area) / edge cell area, official area from find_place 6d3ee25abd3381f0",
     "output": "plan/green_balance.json",
@@ -2704,8 +2846,8 @@
    "unit": "residents",
    "text": "Housing plan valencia_housing_v0 houses 0 residents on the freed land.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2716,6 +2858,9 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
     ],
     "step": "sum of the property residents over plan/freed_land.geojson",
     "output": "plan/green_balance.json",
@@ -2733,8 +2878,8 @@
    "unit": "ha",
    "text": "208.4 ha of the freed land are water today (WorldCover 2021) and stay water.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2747,6 +2892,11 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "6d3ee25abd3381f0"
     ],
     "step": "sum over freed cell parts of part area x WorldCover water share; freed cell part area = cover fraction x cell area x edge weight; cell area = (pixel_deg x 111320 x cos(lat)) x (pixel_deg x 110574) m2, as in build_plan.py; edge cells weighted by 0.5389 = (official area - interior cell area) / edge cell area, official area from find_place 6d3ee25abd3381f0",
     "output": "plan/green_balance.json",
@@ -2766,8 +2916,8 @@
    "unit": "r",
    "text": "Across 19,081 cells of Valencia, the WorldCover green share and the MODIS NDVI correlate with r = 0.685.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2778,6 +2928,9 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6"
     ],
     "step": "Pearson r over cells with an NDVI value",
     "output": "plan/green_balance.json",
@@ -2795,8 +2948,8 @@
    "unit": "cells",
    "text": "0 of the 27 district cells without residents today break the receiving rule of build_plan.py.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2808,6 +2961,10 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388"
     ],
     "step": "GHSL built surface > 0, WorldCover built-up >= 0.5, green < 0.5 (build_plan.py v0)",
     "output": "plan/green_balance.json",
@@ -2826,8 +2983,8 @@
    "unit": "share",
    "text": "The highest green share among those district cells is 0.499, under the limit of 0.5 in the receiving rule of build_plan.py.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2839,6 +2996,10 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388"
     ],
     "step": "max green share over the same cells, rounded down to 3 decimals",
     "output": "plan/green_balance.json",
@@ -2857,8 +3018,8 @@
    "unit": "share",
    "text": "The 3,955 district cells that take or could take new residents have a mean green share of 0.094 today.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "28b471bd4bc88dc6",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2870,6 +3031,10 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388"
     ],
     "step": "mean green share over district cells with no residents today or meeting the v0 receiving rule",
     "output": "plan/green_balance.json",
@@ -2888,8 +3053,8 @@
    "unit": "m2",
    "text": "0 m2 of GHSL built surface lie in counted-zone cells of the 100 m grid that housing plan valencia_housing_v0 does not free.",
    "verified": true,
-   "call_id": null,
-   "data_version": null,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_balance.py",
@@ -2900,6 +3065,9 @@
      "plan/freed_land.geojson",
      "plan/districts.geojson",
      "plan/freed_land_uses.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
     ],
     "step": "sum over cells with any counted zone of built surface x (1 - freed cover fraction)",
     "output": "plan/green_balance.json",
