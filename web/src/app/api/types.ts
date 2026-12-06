@@ -239,6 +239,8 @@ export interface Inventory {
   revision: number | null;
   data_version: string | null;
   topics: { key: string; title: string; items: InventoryItem[] }[];
+  /** The checklist categories of twin_api.city_datasets, for the coverage tiles. */
+  categories?: { title: string; dataset_ids: string[]; dataset_titles: string[] }[];
 }
 
 export interface ProjectAsset {
