@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Energy system for the Valencia plan: demand, supply sites, grid.
 
 Demand: cooling electricity from the toolkit's cooling degree days
@@ -18,7 +17,7 @@ Outputs: systems/energy.geojson, systems/energy_meta.json,
 data/numbers.d/energy.json; with --requests PATH also the read_sites calls
 still needed for receipts (at most 50 sites each).
 
-Usage: python3 -I scripts/build_energy.py [--plan DIR] [--requests PATH]
+Usage: uv run python -m twin_api.systems.energy (from backend/) [--plan DIR] [--requests PATH]
 Standard library only.
 """
 from __future__ import annotations
@@ -28,8 +27,7 @@ import math
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from systems_common import (  # noqa: E402
+from .common import (  # noqa: E402
     ROOT, Grid, call_response, cells_to_multipolygon, distance_m, geom_centroid, geom_key,
     get_path, inside_fractions, load_config, percentile, plan_cells, polygon_area_m2,
     read_sites_receipts, write_json,
@@ -38,7 +36,7 @@ from systems_common import (  # noqa: E402
 OUT_GEOJSON = ROOT / "systems" / "energy.geojson"
 OUT_META = ROOT / "systems" / "energy_meta.json"
 OUT_NUMBERS = ROOT / "data" / "numbers.d" / "energy.json"
-SCRIPT = "scripts/build_energy.py"
+SCRIPT = "backend/twin_api/systems/energy.py"
 COUNTED = ["flood_river", "flood_coast", "liquefaction", "landslide", "wildfire"]
 ZONE_LAYERS = ["flood_river", "flood_coast", "liquefaction", "landslide", "wildfire"]
 

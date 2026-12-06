@@ -1,7 +1,7 @@
 {
  "system": "energy",
  "data_version": "2026-12-02b",
- "script": "scripts/build_energy.py",
+ "script": "backend/twin_api/systems/energy.py",
  "plan_files": {
   "districts": "plan/districts.geojson",
   "freed_land": "plan/freed_land.geojson",

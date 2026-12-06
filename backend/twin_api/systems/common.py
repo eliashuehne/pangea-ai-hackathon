@@ -1,10 +1,8 @@
-#!/usr/bin/env python3
 """Shared helpers for the energy and green systems (standard library only).
 
 Loads systems/config.json, the toolkit grids (all exports share one 100 m
 cell layout over the Valencia boundary), the plan cells, the call log, and
-offers small geometry helpers. Used by scripts/build_energy.py and
-scripts/green_balance.py.
+offers small geometry helpers. Used by twin_api.systems.energy.
 """
 from __future__ import annotations
 
@@ -13,10 +11,9 @@ import math
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grid_stats import read_grid  # noqa: E402
+from ..grid import read_grid
 
-ROOT = Path(__file__).resolve().parent.parent
+from ..paths import REPO_ROOT as ROOT
 CONFIG = ROOT / "systems" / "config.json"
 CALLLOG = ROOT / "data" / "calllog.jsonl"
 INSET = 1e-6  # degrees, about 0.1 m, as in scripts/build_plan.py
