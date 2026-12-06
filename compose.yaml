@@ -63,6 +63,8 @@ services:
       # live with a token from `python -m twin_api.pangeai login`, otherwise replay
       # from the repo's data/calllog.jsonl (see docs/project-workflow.md).
       PANGEAI_TOOLKIT: ${PANGEAI_TOOLKIT:-auto}
+      # Open data for what PangeAI lacks (twin_api.opendata): live, replay or auto.
+      OPENDATA_MODE: ${OPENDATA_MODE:-auto}
       PANGEAI_TOKEN_FILE: /app/auth/pangeai.json
       # The worker's receipts and downloads: <root>/data/calllog.jsonl and data/raw/.
       CALLLOG_ROOT: /app/assets/pangeai

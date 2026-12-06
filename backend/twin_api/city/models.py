@@ -94,7 +94,7 @@ class CityGrids(BaseModel):
 
 
 class OrthoImage(BaseModel):
-    file: str = Field(pattern=r"^[a-z0-9_-]+\.jpg$")
+    file: str = Field(pattern=r"^[a-z0-9_-]+\.(jpg|png)$")
     bounds_lonlat: list[float] = Field(min_length=4, max_length=4, description="west, south, east, north")
     width: int
     height: int
@@ -111,6 +111,7 @@ class CityOrtho(BaseModel):
     attribution: str
     fetched: str
     note: str
+    receipt_ids: list[str] = Field(default_factory=list, description="call ids of the scene search and the image requests")
     images: list[OrthoImage]
 
 

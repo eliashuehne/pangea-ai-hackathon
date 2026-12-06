@@ -16,14 +16,16 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import tempfile
 import time
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy.engine import Engine
 
 from ..pangeai.toolkit import Toolkit, ToolkitUnavailable, ToolResult, open_toolkit
 from . import assets as grid_assets
-from . import check, recipe, store
+from . import check, pipeline, recipe, store
 
 log = logging.getLogger(__name__)
 
@@ -151,16 +153,36 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
         checked = project["check"] or {}
         receipt_ids += [c for c in [place.get("call_id"), checked.get("call_id")] if c]
         versions = {r.data_version for r in results.values() if r.data_version}
-        revision = store.publish_revision(
-            engine, project_id, job_id,
-            data_version=",".join(sorted(versions)) or checked.get("data_version"),
-            receipt_ids=receipt_ids,
-            feature_layers=feature_layers,
-            numbers=checked.get("numbers") or [],
-            assets=assets,
-        )
+        check_numbers = checked.get("numbers") or []
+
+        # Open data for the gaps, 3D city, aerial image, analysis (workflow.pipeline).
+        store.update_job(engine, job_id, steps_total=len(steps) + pipeline.STAGES, steps_done=len(steps))
+        done = [len(steps)]
+
+        def progress(title: str) -> None:
+            store.update_job(engine, job_id, step=title, steps_done=min(done[0], len(steps) + pipeline.STAGES - 1),
+                             message=None)
+            done[0] += 1
+
+        with tempfile.TemporaryDirectory(prefix=f"import-{project_id}-") as tmp:
+            extras = await asyncio.to_thread(
+                pipeline.run_stages, project=project, boundary=store.get_boundary(engine, project_id),
+                results=results, feature_layers=feature_layers, check_numbers=check_numbers,
+                progress=progress, workdir=Path(tmp))
+            for receipt in extras.receipts:
+                store.save_source_receipt(engine, project_id, job_id, receipt)
+            skipped += extras.skipped
+            revision = store.publish_revision(
+                engine, project_id, job_id,
+                data_version=",".join(sorted(versions)) or checked.get("data_version"),
+                receipt_ids=receipt_ids + extras.receipt_ids,
+                feature_layers=feature_layers + extras.feature_layers,
+                numbers=check_numbers + extras.numbers,
+                assets=assets + extras.assets,
+                city_parts=extras.city_parts,
+            )
         message = ("Skipped: " + " | ".join(skipped)) if skipped else None
-        store.update_job(engine, job_id, state="succeeded", step=None, steps_done=len(steps),
+        store.update_job(engine, job_id, state="succeeded", step=None, steps_done=len(steps) + pipeline.STAGES,
                          revision=revision, message=message)
     except Exception as exc:  # noqa: BLE001 - the job records why it failed
         log.exception("import %s failed", project_id)

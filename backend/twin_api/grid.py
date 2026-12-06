@@ -44,7 +44,11 @@ def read_tags(data: bytes):
     return bo, tags
 
 
-def read_grid(path: str):
+def read_grid(path: str, keep=None):
+    """Band names, bands (flat row-major lists, NaN = no data) and grid metadata.
+
+    keep: optional set of band names; other bands come back as None, which saves
+    memory on large grids (a 20 m tile has about 15 million values)."""
     data = open(path, "rb").read()
     bo, t = read_tags(data)
     width, height = t[256][0], t[257][0]
@@ -59,7 +63,8 @@ def read_grid(path: str):
     band_names = [None] * spp
     for s, name in names:
         band_names[int(s)] = name
-    bands = [[math.nan] * (width * height) for _ in range(spp)]
+    wanted = [b for b in range(spp) if keep is None or band_names[b] in keep]
+    bands = [[math.nan] * (width * height) if b in wanted else None for b in range(spp)]
     tiles_across = (width + tw - 1) // tw
     for k, (to, tb) in enumerate(zip(t[324], t[325])):
         raw = zlib.decompress(data[to:to + tb])
@@ -75,7 +80,7 @@ def read_grid(path: str):
                     break
                 base = (r * tw + c) * spp
                 idx = y * width + x
-                for b in range(spp):
+                for b in wanted:
                     bands[b][idx] = vals[base + b]
     scale = t[33550]
     tie = t[33922]
@@ -88,19 +93,18 @@ def num(v: float) -> float:
     return 0.0 if (v is None or math.isnan(v)) else v
 
 
-def main() -> int:
-    path = sys.argv[1]
-    out = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
-    names, bands, meta = read_grid(path)
+def exposure(names, bands, compared=COMPARED) -> dict:
+    """Exposure of one 100 m grid: totals, per compared zone, any zone and outside every zone.
+
+    The one implementation of this measure: the command line below and
+    twin_api.analyze.exposure both call it."""
     col = {n: i for i, n in enumerate(names)}
     pop = bands[col["population"]]
     built = bands[col["built_surface"]]
-    present = [h for h in COMPARED if h in col]
-    res = {"file": path, "grid": meta, "bands_used": ["population", "built_surface"] + present}
-    total_pop = sum(num(v) for v in pop)
-    total_built = sum(num(v) for v in built)
-    res["population_total"] = round(total_pop)
-    res["built_m2_total"] = round(total_built)
+    present = [h for h in compared if h in col]
+    res = {"bands_used": ["population", "built_surface"] + present}
+    res["population_total"] = round(sum(num(v) for v in pop))
+    res["built_m2_total"] = round(sum(num(v) for v in built))
     per = {}
     for h in present:
         z = bands[col[h]]
@@ -114,7 +118,7 @@ def main() -> int:
     for i in range(len(pop)):
         shares = [num(bands[col[h]][i]) for h in present]
         p, b = num(pop[i]), num(built[i])
-        mx, sm = max(shares), min(1.0, sum(shares))
+        mx, sm = max(shares, default=0.0), min(1.0, sum(shares))
         lo += p * mx
         hi += p * sm
         if mx == 0 and not math.isnan(pop[i]):
@@ -129,6 +133,14 @@ def main() -> int:
     res["built_cells_outside_all_zones"] = built_safe_cells
     res["residents_outside_all_zones"] = round(safe_pop)
     res["built_m2_outside_all_zones"] = round(safe_built)
+    return res
+
+
+def main() -> int:
+    path = sys.argv[1]
+    out = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
+    names, bands, meta = read_grid(path)
+    res = {"file": path, "grid": meta, **exposure(names, bands)}
     print(json.dumps(res, indent=1))
     if out:
         with open(out, "w", encoding="utf-8") as fh:

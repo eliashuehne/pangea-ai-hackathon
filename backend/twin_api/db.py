@@ -160,7 +160,8 @@ revision_assets = Table(
     ),
 )
 
-# Every finished PangeAI call a job made, as written to the call log.
+# Every finished PangeAI call a job made, as written to the call log, and every
+# open-data request (twin_api.opendata, source != "pangeai", call_id "src_...").
 receipts = Table(
     "receipts",
     metadata,
@@ -173,8 +174,21 @@ receipts = Table(
     Column("summary", Text),
     Column("files", JSONB, nullable=False, server_default="[]"),
     Column("ts_utc", Text),
+    Column("source", Text, nullable=False, server_default="pangeai"),
+    Column("license", Text),
+    Column("attribution", Text),
+    Column("sha256", Text),
 )
 
+
+# Data migrations that have run, by id (see twin_api/data_migrations/).
+data_migrations = Table(
+    "data_migrations",
+    metadata,
+    Column("id", Text, primary_key=True),
+    Column("description", Text, nullable=False),
+    Column("applied_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
 
 def database_url() -> URL | None:
     value = os.environ.get("DATABASE_URL")
