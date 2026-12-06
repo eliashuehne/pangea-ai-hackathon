@@ -1,0 +1,137 @@
+{
+ "area": "today",
+ "numbers": [
+  {
+   "id": "venice.today.flood_river.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the river flood zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=flood_river].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.flood_coast.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the coastal flood zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=flood_coast].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.liquefaction.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the liquefaction zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=liquefaction].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.landslide.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the landslide zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=landslide].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.wildfire.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the wildfire zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=wildfire].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.any_zone.residents_lower",
+   "unit": "residents",
+   "text": "Residents of Venice in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 200 m grid.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Largest zone share per cell times residents, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zones_lower",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.zone_cells.residents",
+   "unit": "residents",
+   "text": "Residents of Venice on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents of every cell with a zone share above 0, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_on_zone_cells",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  }
+ ]
+}

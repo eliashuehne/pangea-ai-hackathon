@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 2565,
- "verified": 2565,
+ "count": 2653,
+ "verified": 2653,
  "rejected_count": 0,
  "numbers": [
   {
@@ -609,6 +609,1811 @@
     "round": 0
    },
    "raw": 8137916.5,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.city.population.residents",
+   "value": 15107785,
+   "unit": "residents",
+   "text": "Residents of Mumbai in 2025 inside the boundary, as check_city counts them.",
+   "verified": true,
+   "call_id": "d68545157903354e",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.population_2025",
+    "round": 0
+   },
+   "raw": 15107785.02618082,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.limits.flood_coast.level_m",
+   "value": 5.617,
+   "unit": "m",
+   "text": "Coastal flood level for Mumbai: sea level of 2100 (SSP5-8.5) plus the 1-in-1000-year storm tide, as check_city reports it; the twin draws water where the flood_coast zone share is above 0.",
+   "verified": true,
+   "call_id": "d68545157903354e",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.coastal.level_m",
+    "round": 3
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "mumbai.plan.any_zone.residents_lower",
+   "value": 13471829,
+   "unit": "residents",
+   "text": "Residents of Mumbai in at least one counted zone after the Make Room rule, lower bound: per cell the largest zone share times the residents after the moves, summed over the 200 m grid.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_in_zones_after_plan_lower",
+    "round": 0
+   },
+   "raw": 13471829.2,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.plan.density_cap.residents_per_ha",
+   "value": 965.3,
+   "unit": "residents per ha",
+   "text": "Density cap of the rule: the 90th percentile of residents per hectare over today's populated cells of Mumbai.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "90th percentile of residents per hectare over populated cells.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.density_cap_per_ha",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "mumbai.plan.flood_coast.residents_in_zone",
+   "value": 425419,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the coastal flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_coast",
+    "round": 0
+   },
+   "raw": 425419.33350669243,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.plan.flood_river.residents_in_zone",
+   "value": 1932682,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the river flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_river",
+    "round": 0
+   },
+   "raw": 1932682.237470758,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.plan.landslide.residents_in_zone",
+   "value": 1108109,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the landslide zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.landslide",
+    "round": 0
+   },
+   "raw": 1108109.4369866052,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.plan.liquefaction.residents_in_zone",
+   "value": 9438001,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the liquefaction zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.liquefaction",
+    "round": 0
+   },
+   "raw": 9438001.270508457,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.plan.moves.max_distance_m",
+   "value": 38321,
+   "unit": "m",
+   "text": "Longest straight-line distance of a move, between the centres of 1000 m blocks.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.longest_move_m",
+    "round": 0
+   },
+   "raw": 38320.9,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "mumbai.plan.moves.mean_distance_m",
+   "value": 19284,
+   "unit": "m",
+   "text": "Mean straight-line distance of a move, between the centres of 1000 m blocks, weighted by residents.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.mean_move_m",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "mumbai.plan.moves.residents",
+   "value": 323782,
+   "unit": "residents",
+   "text": "Residents of Mumbai who move off cells in a counted zone under the Make Room rule, counted on the 200 m grid.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.moved",
+    "round": 0
+   },
+   "raw": 323781.7,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.plan.out_of_zones.residents_lower",
+   "value": 323782,
+   "unit": "residents",
+   "text": "Residents of Mumbai the Make Room rule takes out of the counted zones: residents in at least one zone today minus after the moves, both as lower bounds on the 200 m grid.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_out_of_zones_lower",
+    "round": 0
+   },
+   "raw": 323781.7,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.plan.unhoused.residents",
+   "value": 14017308,
+   "unit": "residents",
+   "text": "Residents of Mumbai on zone cells for whom the rule finds no room on safe built land below the density cap.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.not_housed",
+    "round": 0
+   },
+   "raw": 14017308.1,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "mumbai.plan.wildfire.residents_in_zone",
+   "value": 5981883,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the wildfire zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.wildfire",
+    "round": 0
+   },
+   "raw": 5981882.638501182,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.plan.zone_cells.residents",
+   "value": 14017308,
+   "unit": "residents",
+   "text": "Residents of Mumbai still on cells with any share in a counted zone after the Make Room rule, counted whole: the residents the rule finds no room for, on the cells with the smallest zone shares.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_on_zone_cells_after",
+    "round": 0
+   },
+   "raw": 14017308.1,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.any_zone.residents_lower",
+   "value": 13795611,
+   "unit": "residents",
+   "text": "Residents of Mumbai in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 200 m grid.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Largest zone share per cell times residents, summed.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_in_zones_lower",
+    "round": 0
+   },
+   "raw": 13795610.9,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.flood_coast.residents_in_zone",
+   "value": 385880,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the coastal flood zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d68545157903354e",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=flood_coast].residents_in_zone",
+    "round": 0
+   },
+   "raw": 385880.20922176365,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.flood_river.residents_in_zone",
+   "value": 1900565,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the river flood zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d68545157903354e",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=flood_river].residents_in_zone",
+    "round": 0
+   },
+   "raw": 1900565.0436664023,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.landslide.residents_in_zone",
+   "value": 1134882,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the landslide zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d68545157903354e",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=landslide].residents_in_zone",
+    "round": 0
+   },
+   "raw": 1134881.5213716049,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.liquefaction.residents_in_zone",
+   "value": 9704867,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the liquefaction zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d68545157903354e",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=liquefaction].residents_in_zone",
+    "round": 0
+   },
+   "raw": 9704867.357715784,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.wildfire.residents_in_zone",
+   "value": 6095728,
+   "unit": "residents",
+   "text": "Residents of Mumbai in the wildfire zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d68545157903354e",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.hazards[layer=wildfire].residents_in_zone",
+    "round": 0
+   },
+   "raw": 6095728.201020342,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "mumbai.today.zone_cells.residents",
+   "value": 14341090,
+   "unit": "residents",
+   "text": "Residents of Mumbai on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "verified": true,
+   "call_id": "94f57155f32d660f",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project mumbai --hazards 94f57155f32d660f --cover dbaf216a445990ac --check d68545157903354e (from backend/)",
+    "inputs": [
+     "data/raw/94f57155f32d660f_export-grid-population-built-surface-flo.tif",
+     "data/raw/dbaf216a445990ac_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "94f57155f32d660f",
+     "dbaf216a445990ac"
+    ],
+    "step": "Residents of every cell with a zone share above 0, summed.",
+    "output": "plan/mumbai/plan_meta.json",
+    "path": "stats.residents_on_zone_cells",
+    "round": 0
+   },
+   "raw": 14341089.8,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.city.population.residents",
+   "value": 8459932,
+   "unit": "residents",
+   "text": "Residents of New York in 2025 inside the boundary, as check_city counts them.",
+   "verified": true,
+   "call_id": "d13f33687cb14339",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d13f33687cb14339",
+    "path": "payload.population_2025",
+    "round": 0
+   },
+   "raw": 8459931.965786673,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.limits.flood_coast.level_m",
+   "value": 5.32,
+   "unit": "m",
+   "text": "Coastal flood level for New York: sea level of 2100 (SSP5-8.5) plus the 1-in-1000-year storm tide, as check_city reports it; the twin draws water where the flood_coast zone share is above 0.",
+   "verified": true,
+   "call_id": "d13f33687cb14339",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d13f33687cb14339",
+    "path": "payload.coastal.level_m",
+    "round": 3
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "new_york.plan.any_zone.residents_lower",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of New York in at least one counted zone after the Make Room rule, lower bound: per cell the largest zone share times the residents after the moves, summed over the 200 m grid.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_in_zones_after_plan_lower",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.plan.density_cap.residents_per_ha",
+   "value": 322.1,
+   "unit": "residents per ha",
+   "text": "Density cap of the rule: the 90th percentile of residents per hectare over today's populated cells of New York.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "90th percentile of residents per hectare over populated cells.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.density_cap_per_ha",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "new_york.plan.flood_coast.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of New York in the coastal flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_coast",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.plan.flood_river.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of New York in the river flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_river",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.plan.landslide.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of New York in the landslide zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.landslide",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.plan.liquefaction.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of New York in the liquefaction zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.liquefaction",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.plan.moves.max_distance_m",
+   "value": 10925,
+   "unit": "m",
+   "text": "Longest straight-line distance of a move, between the centres of 1000 m blocks.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.longest_move_m",
+    "round": 0
+   },
+   "raw": 10925.1,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "new_york.plan.moves.mean_distance_m",
+   "value": 2705,
+   "unit": "m",
+   "text": "Mean straight-line distance of a move, between the centres of 1000 m blocks, weighted by residents.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.mean_move_m",
+    "round": 0
+   },
+   "raw": 2704.5,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "new_york.plan.moves.residents",
+   "value": 2288718,
+   "unit": "residents",
+   "text": "Residents of New York who move off cells in a counted zone under the Make Room rule, counted on the 200 m grid.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.moved",
+    "round": 0
+   },
+   "raw": 2288718.4,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.plan.out_of_zones.residents_lower",
+   "value": 1515230,
+   "unit": "residents",
+   "text": "Residents of New York the Make Room rule takes out of the counted zones: residents in at least one zone today minus after the moves, both as lower bounds on the 200 m grid.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_out_of_zones_lower",
+    "round": 0
+   },
+   "raw": 1515229.7,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.plan.unhoused.residents",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of New York on zone cells for whom the rule finds no room on safe built land below the density cap.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.not_housed",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "new_york.plan.wildfire.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of New York in the wildfire zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.wildfire",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.plan.zone_cells.residents",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of New York still on cells with any share in a counted zone after the Make Room rule, counted whole: the residents the rule finds no room for, on the cells with the smallest zone shares.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_on_zone_cells_after",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.today.any_zone.residents_lower",
+   "value": 1515230,
+   "unit": "residents",
+   "text": "Residents of New York in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 200 m grid.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Largest zone share per cell times residents, summed.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_in_zones_lower",
+    "round": 0
+   },
+   "raw": 1515229.7,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.today.flood_coast.residents_in_zone",
+   "value": 222261,
+   "unit": "residents",
+   "text": "Residents of New York in the coastal flood zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d13f33687cb14339",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d13f33687cb14339",
+    "path": "payload.hazards[layer=flood_coast].residents_in_zone",
+    "round": 0
+   },
+   "raw": 222261.1033375596,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.today.flood_river.residents_in_zone",
+   "value": 883203,
+   "unit": "residents",
+   "text": "Residents of New York in the river flood zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d13f33687cb14339",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d13f33687cb14339",
+    "path": "payload.hazards[layer=flood_river].residents_in_zone",
+    "round": 0
+   },
+   "raw": 883202.8237499122,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.today.landslide.residents_in_zone",
+   "value": 294103,
+   "unit": "residents",
+   "text": "Residents of New York in the landslide zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d13f33687cb14339",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d13f33687cb14339",
+    "path": "payload.hazards[layer=landslide].residents_in_zone",
+    "round": 0
+   },
+   "raw": 294103.0107612445,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.today.liquefaction.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of New York in the liquefaction zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d13f33687cb14339",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d13f33687cb14339",
+    "path": "payload.hazards[layer=liquefaction].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.today.wildfire.residents_in_zone",
+   "value": 277249,
+   "unit": "residents",
+   "text": "Residents of New York in the wildfire zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "d13f33687cb14339",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d13f33687cb14339",
+    "path": "payload.hazards[layer=wildfire].residents_in_zone",
+    "round": 0
+   },
+   "raw": 277248.9436189198,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "new_york.today.zone_cells.residents",
+   "value": 2288718,
+   "unit": "residents",
+   "text": "Residents of New York on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "verified": true,
+   "call_id": "a0851c7fd1d7f466",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project new_york --hazards a0851c7fd1d7f466 --cover 6f33f10b23cc2bfd --check d13f33687cb14339 (from backend/)",
+    "inputs": [
+     "data/raw/a0851c7fd1d7f466_export-grid-population-built-surface-flo.tif",
+     "data/raw/6f33f10b23cc2bfd_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "a0851c7fd1d7f466",
+     "6f33f10b23cc2bfd"
+    ],
+    "step": "Residents of every cell with a zone share above 0, summed.",
+    "output": "plan/new_york/plan_meta.json",
+    "path": "stats.residents_on_zone_cells",
+    "round": 0
+   },
+   "raw": 2288718.4,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.city.population.residents",
+   "value": 832183,
+   "unit": "residents",
+   "text": "Residents of San Francisco in 2025 inside the boundary, as check_city counts them.",
+   "verified": true,
+   "call_id": "8be3bdb7e45f69b1",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "8be3bdb7e45f69b1",
+    "path": "payload.population_2025",
+    "round": 0
+   },
+   "raw": 832183.1455402407,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.limits.flood_coast.level_m",
+   "value": 2.827,
+   "unit": "m",
+   "text": "Coastal flood level for San Francisco: sea level of 2100 (SSP5-8.5) plus the 1-in-1000-year storm tide, as check_city reports it; the twin draws water where the flood_coast zone share is above 0.",
+   "verified": true,
+   "call_id": "8be3bdb7e45f69b1",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "8be3bdb7e45f69b1",
+    "path": "payload.coastal.level_m",
+    "round": 3
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.any_zone.residents_lower",
+   "value": 220785,
+   "unit": "residents",
+   "text": "Residents of San Francisco in at least one counted zone after the Make Room rule, lower bound: per cell the largest zone share times the residents after the moves, summed over the 200 m grid.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_in_zones_after_plan_lower",
+    "round": 0
+   },
+   "raw": 220784.7,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.density_cap.residents_per_ha",
+   "value": 155.5,
+   "unit": "residents per ha",
+   "text": "Density cap of the rule: the 90th percentile of residents per hectare over today's populated cells of San Francisco.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "90th percentile of residents per hectare over populated cells.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.density_cap_per_ha",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.flood_coast.residents_in_zone",
+   "value": 3340,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the coastal flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_coast",
+    "round": 0
+   },
+   "raw": 3340.4024571050554,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.flood_river.residents_in_zone",
+   "value": 29,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the river flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_river",
+    "round": 0
+   },
+   "raw": 28.86579323599807,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.landslide.residents_in_zone",
+   "value": 168506,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the landslide zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.landslide",
+    "round": 0
+   },
+   "raw": 168506.14787999997,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.liquefaction.residents_in_zone",
+   "value": 45089,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the liquefaction zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.liquefaction",
+    "round": 0
+   },
+   "raw": 45088.65288153999,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.moves.max_distance_m",
+   "value": 12406,
+   "unit": "m",
+   "text": "Longest straight-line distance of a move, between the centres of 1000 m blocks.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.longest_move_m",
+    "round": 0
+   },
+   "raw": 12405.8,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.moves.mean_distance_m",
+   "value": 4135,
+   "unit": "m",
+   "text": "Mean straight-line distance of a move, between the centres of 1000 m blocks, weighted by residents.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.mean_move_m",
+    "round": 0
+   },
+   "raw": 4135.1,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.moves.residents",
+   "value": 213479,
+   "unit": "residents",
+   "text": "Residents of San Francisco who move off cells in a counted zone under the Make Room rule, counted on the 200 m grid.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.moved",
+    "round": 0
+   },
+   "raw": 213479.4,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.out_of_zones.residents_lower",
+   "value": 213479,
+   "unit": "residents",
+   "text": "Residents of San Francisco the Make Room rule takes out of the counted zones: residents in at least one zone today minus after the moves, both as lower bounds on the 200 m grid.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_out_of_zones_lower",
+    "round": 0
+   },
+   "raw": 213479.4,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.unhoused.residents",
+   "value": 280923,
+   "unit": "residents",
+   "text": "Residents of San Francisco on zone cells for whom the rule finds no room on safe built land below the density cap.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.not_housed",
+    "round": 0
+   },
+   "raw": 280923.3,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.wildfire.residents_in_zone",
+   "value": 30873,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the wildfire zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.wildfire",
+    "round": 0
+   },
+   "raw": 30872.86045548331,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.plan.zone_cells.residents",
+   "value": 280923,
+   "unit": "residents",
+   "text": "Residents of San Francisco still on cells with any share in a counted zone after the Make Room rule, counted whole: the residents the rule finds no room for, on the cells with the smallest zone shares.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_on_zone_cells_after",
+    "round": 0
+   },
+   "raw": 280923.3,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.today.any_zone.residents_lower",
+   "value": 434264,
+   "unit": "residents",
+   "text": "Residents of San Francisco in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 200 m grid.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Largest zone share per cell times residents, summed.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_in_zones_lower",
+    "round": 0
+   },
+   "raw": 434264.1,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.today.flood_coast.residents_in_zone",
+   "value": 2292,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the coastal flood zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "8be3bdb7e45f69b1",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "8be3bdb7e45f69b1",
+    "path": "payload.hazards[layer=flood_coast].residents_in_zone",
+    "round": 0
+   },
+   "raw": 2291.6445214576192,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.today.flood_river.residents_in_zone",
+   "value": 43,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the river flood zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "8be3bdb7e45f69b1",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "8be3bdb7e45f69b1",
+    "path": "payload.hazards[layer=flood_river].residents_in_zone",
+    "round": 0
+   },
+   "raw": 42.59888781151306,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.today.landslide.residents_in_zone",
+   "value": 318480,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the landslide zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "8be3bdb7e45f69b1",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "8be3bdb7e45f69b1",
+    "path": "payload.hazards[layer=landslide].residents_in_zone",
+    "round": 0
+   },
+   "raw": 318480.4284267679,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.today.liquefaction.residents_in_zone",
+   "value": 92675,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the liquefaction zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "8be3bdb7e45f69b1",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "8be3bdb7e45f69b1",
+    "path": "payload.hazards[layer=liquefaction].residents_in_zone",
+    "round": 0
+   },
+   "raw": 92675.32628261934,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.today.wildfire.residents_in_zone",
+   "value": 86158,
+   "unit": "residents",
+   "text": "Residents of San Francisco in the wildfire zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "8be3bdb7e45f69b1",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "8be3bdb7e45f69b1",
+    "path": "payload.hazards[layer=wildfire].residents_in_zone",
+    "round": 0
+   },
+   "raw": 86158.16091986978,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "san_francisco.today.zone_cells.residents",
+   "value": 494403,
+   "unit": "residents",
+   "text": "Residents of San Francisco on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "verified": true,
+   "call_id": "3b077f72a0564f1a",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project san_francisco --hazards 3b077f72a0564f1a --cover af7c502d4e7ca6c4 --check 8be3bdb7e45f69b1 (from backend/)",
+    "inputs": [
+     "data/raw/3b077f72a0564f1a_export-grid-population-built-surface-flo.tif",
+     "data/raw/af7c502d4e7ca6c4_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "3b077f72a0564f1a",
+     "af7c502d4e7ca6c4"
+    ],
+    "step": "Residents of every cell with a zone share above 0, summed.",
+    "output": "plan/san_francisco/plan_meta.json",
+    "path": "stats.residents_on_zone_cells",
+    "round": 0
+   },
+   "raw": 494402.7,
    "used_in": [
     "twin",
     "film"
@@ -89871,6 +91676,608 @@
     "b0896891eb575025"
    ],
    "formula": "rule of twin_api.network: kept road in the cell or one of its 8 neighbours"
+  },
+  {
+   "id": "venice.city.population.residents",
+   "value": 261998,
+   "unit": "residents",
+   "text": "Residents of Venice in 2025 inside the boundary, as check_city counts them.",
+   "verified": true,
+   "call_id": "cfd6485b740a304d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.population_2025",
+    "round": 0
+   },
+   "raw": 261998.22058326149,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.limits.flood_coast.level_m",
+   "value": 2.633,
+   "unit": "m",
+   "text": "Coastal flood level for Venice: sea level of 2100 (SSP5-8.5) plus the 1-in-1000-year storm tide, as check_city reports it; the twin draws water where the flood_coast zone share is above 0.",
+   "verified": true,
+   "call_id": "cfd6485b740a304d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.coastal.level_m",
+    "round": 3
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "venice.plan.any_zone.residents_lower",
+   "value": 12323,
+   "unit": "residents",
+   "text": "Residents of Venice in at least one counted zone after the Make Room rule, lower bound: per cell the largest zone share times the residents after the moves, summed over the 200 m grid.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zones_after_plan_lower",
+    "round": 0
+   },
+   "raw": 12323.2,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.density_cap.residents_per_ha",
+   "value": 76.7,
+   "unit": "residents per ha",
+   "text": "Density cap of the rule: the 90th percentile of residents per hectare over today's populated cells of Venice.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "90th percentile of residents per hectare over populated cells.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.density_cap_per_ha",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "venice.plan.flood_coast.residents_in_zone",
+   "value": 10458,
+   "unit": "residents",
+   "text": "Residents of Venice in the coastal flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_coast",
+    "round": 0
+   },
+   "raw": 10457.812465927404,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.flood_river.residents_in_zone",
+   "value": 2374,
+   "unit": "residents",
+   "text": "Residents of Venice in the river flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_river",
+    "round": 0
+   },
+   "raw": 2373.635438331441,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.landslide.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of Venice in the landslide zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.landslide",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.liquefaction.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of Venice in the liquefaction zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.liquefaction",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.moves.max_distance_m",
+   "value": 21402,
+   "unit": "m",
+   "text": "Longest straight-line distance of a move, between the centres of 1000 m blocks.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.longest_move_m",
+    "round": 0
+   },
+   "raw": 21401.5,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "venice.plan.moves.mean_distance_m",
+   "value": 9646,
+   "unit": "m",
+   "text": "Mean straight-line distance of a move, between the centres of 1000 m blocks, weighted by residents.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.mean_move_m",
+    "round": 0
+   },
+   "raw": 9645.5,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "venice.plan.moves.residents",
+   "value": 42841,
+   "unit": "residents",
+   "text": "Residents of Venice who move off cells in a counted zone under the Make Room rule, counted on the 200 m grid.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.moved",
+    "round": 0
+   },
+   "raw": 42841.1,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.out_of_zones.residents_lower",
+   "value": 34049,
+   "unit": "residents",
+   "text": "Residents of Venice the Make Room rule takes out of the counted zones: residents in at least one zone today minus after the moves, both as lower bounds on the 200 m grid.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_out_of_zones_lower",
+    "round": 0
+   },
+   "raw": 34048.5,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.unhoused.residents",
+   "value": 63798,
+   "unit": "residents",
+   "text": "Residents of Venice on zone cells for whom the rule finds no room on safe built land below the density cap.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.not_housed",
+    "round": 0
+   },
+   "raw": 63798.3,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "venice.plan.wildfire.residents_in_zone",
+   "value": 963,
+   "unit": "residents",
+   "text": "Residents of Venice in the wildfire zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.wildfire",
+    "round": 0
+   },
+   "raw": 962.8966110337976,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.zone_cells.residents",
+   "value": 63798,
+   "unit": "residents",
+   "text": "Residents of Venice still on cells with any share in a counted zone after the Make Room rule, counted whole: the residents the rule finds no room for, on the cells with the smallest zone shares.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_on_zone_cells_after",
+    "round": 0
+   },
+   "raw": 63798.3,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.any_zone.residents_lower",
+   "value": 46372,
+   "unit": "residents",
+   "text": "Residents of Venice in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 200 m grid.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Largest zone share per cell times residents, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zones_lower",
+    "round": 0
+   },
+   "raw": 46371.8,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.flood_coast.residents_in_zone",
+   "value": 30165,
+   "unit": "residents",
+   "text": "Residents of Venice in the coastal flood zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "cfd6485b740a304d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=flood_coast].residents_in_zone",
+    "round": 0
+   },
+   "raw": 30164.51005502556,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.flood_river.residents_in_zone",
+   "value": 10658,
+   "unit": "residents",
+   "text": "Residents of Venice in the river flood zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "cfd6485b740a304d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=flood_river].residents_in_zone",
+    "round": 0
+   },
+   "raw": 10657.817511467656,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.landslide.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents of Venice in the landslide zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "cfd6485b740a304d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=landslide].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.liquefaction.residents_in_zone",
+   "value": 283,
+   "unit": "residents",
+   "text": "Residents of Venice in the liquefaction zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "cfd6485b740a304d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=liquefaction].residents_in_zone",
+    "round": 0
+   },
+   "raw": 282.87779346626763,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.wildfire.residents_in_zone",
+   "value": 12109,
+   "unit": "residents",
+   "text": "Residents of Venice in the wildfire zone today, as check_city counts them.",
+   "verified": true,
+   "call_id": "cfd6485b740a304d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.hazards[layer=wildfire].residents_in_zone",
+    "round": 0
+   },
+   "raw": 12109.051748579228,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.today.zone_cells.residents",
+   "value": 106639,
+   "unit": "residents",
+   "text": "Residents of Venice on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "verified": true,
+   "call_id": "93cac3d7cd87c624",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents of every cell with a zone share above 0, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_on_zone_cells",
+    "round": 0
+   },
+   "raw": 106639.3,
+   "used_in": [
+    "twin",
+    "film"
+   ]
   }
  ],
  "rejected": []

@@ -320,6 +320,20 @@ def window_of(result: dict, km: float) -> dict:
     return {"km": km, "cells": [x, y, wx, wy], "bbox": bbox, "residents_moving_out": round(total)}
 
 
+def window_at(result: dict, bbox: list[float]) -> dict:
+    """The cells of the plan grid inside bbox [west, south, east, north] (a fixed 3D window)."""
+    g = result["grid"]
+    px, west, north = g["pixel_deg"], g["west"], g["north"]
+    x0 = max(0, int(math.floor((bbox[0] - west) / px)))
+    y0 = max(0, int(math.floor((north - bbox[3]) / px)))
+    x1 = min(g["width"], int(math.ceil((bbox[2] - west) / px)))
+    y1 = min(g["height"], int(math.ceil((north - bbox[1]) / px)))
+    total = sum(v for s, v in result["moved_out"].items()
+                if x0 <= s % g["width"] < x1 and y0 <= s // g["width"] < y1)
+    return {"km": None, "cells": [x0, y0, x1 - x0, y1 - y0], "bbox": [round(v, 6) for v in bbox],
+            "residents_moving_out": round(total)}
+
+
 def features(result: dict, cells: dict[int, float], kind: str, window: list[int] | None) -> dict:
     g = result["grid"]
     width, px, west, north = g["width"], g["pixel_deg"], g["west"], g["north"]
@@ -459,6 +473,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cover", required=True, help="call id of the 100 m cover grid")
     ap.add_argument("--check", required=True, help="call id of check_city on the same boundary")
     ap.add_argument("--focus-km", type=float, default=None)
+    ap.add_argument("--bbox", type=float, nargs=4, default=None, metavar=("W", "S", "E", "N"),
+                    help="cut the layers to this window (the 3D window of twin_api.city.build) instead of --focus-km")
     args = ap.parse_args(argv)
     name = args.name or args.project.replace("_", " ").title()
     result = plan_city(raw_path(args.hazards), raw_path(args.cover))
@@ -470,6 +486,8 @@ def main(argv: list[str] | None = None) -> int:
     if check is None or "payload" not in check:
         raise SystemExit(f"check_city {args.check} not found with a payload in data/calllog.jsonl")
     window = window_of(result, args.focus_km) if args.focus_km else None
+    if args.bbox:
+        window = window_at(result, args.bbox)
     out = REPO_ROOT / "plan" / args.project
     out.mkdir(parents=True, exist_ok=True)
     cells = window["cells"] if window else None
