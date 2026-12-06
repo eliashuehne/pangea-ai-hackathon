@@ -93,7 +93,7 @@ export function Atmosphere({
   const dir = useMemo(() => sunVector(preset), [preset]);
   const { scene, gl } = useThree();
   const shadowsOn = shadows !== "off";
-  const shadowMapSize = shadows === "off" ? 1024 : SHADOW_MAP_SIZES[shadows];
+  const shadowMapSize = shadows === "off" ? 1024 : Math.max(SHADOW_MAP_SIZES[shadows], look?.shadowMap ?? 0);
   // The model look keeps shadows in views of a whole district (MODEL_SHADOW).
   const maxShadowReach = look
     ? MODEL_SHADOW.reach[shadows === "off" ? "medium" : shadows]
@@ -136,7 +136,7 @@ export function Atmosphere({
     }
     // Quantize shadow box size to 25 m steps so damping does not rebuild projection every frame,
     // while keeping street-level views crisp (~15-25 cm shadow texels).
-    const rawReach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * 0.65, 160, maxShadowReach);
+    const rawReach = THREE.MathUtils.clamp(state.camera.position.distanceTo(t) * (look?.shadowReach ?? 0.65), 160, maxShadowReach);
     const reach = Math.round(rawReach / 25) * 25;
     // The light stands far enough away that the whole box lies in front of it; 3 km covers a box of up
     // to about 1.8 km, the model look's box reaches farther.
@@ -186,13 +186,20 @@ export function Atmosphere({
       ) : (
         <hemisphereLight args={[time === "night" ? "#263656" : "#d6e6ff", time === "night" ? "#0b0f16" : "#9c8a72", preset.ambient]} />
       )}
+      {look?.fill ? (
+        <directionalLight
+          color={look.fill.color}
+          intensity={look.fill.intensity}
+          position={sunVector({ ...preset, elevation: look.fill.elevation, azimuth: look.fill.azimuth }).multiplyScalar(1000)}
+        />
+      ) : null}
       <directionalLight
         ref={sun}
         color={preset.sun}
         intensity={preset.sunIntensity}
         castShadow={shadowsOn}
         shadow-mapSize={[shadowMapSize, shadowMapSize]}
-        shadow-radius={look ? MODEL_SHADOW.radius : 2.0}
+        shadow-radius={look ? (look.shadowRadius ?? MODEL_SHADOW.radius) : 2.0}
         shadow-bias={-0.0004}
         shadow-normalBias={0.6}
         shadow-camera-near={10}

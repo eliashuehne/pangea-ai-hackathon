@@ -444,7 +444,7 @@
   {
    "id": "valencia.today.biomass.total_mgc",
    "unit": "Mg C",
-   "text": "Carbon in above-ground biomass inside the city boundary today, summed by read_sites over the boundary polygon (the answer labels the unit Mg C per hectare; the field holds the sum).",
+   "text": "Carbon in above-ground biomass inside the city boundary today. The read_sites response stores the aggregate in mean and labels the total unit Mg C in total_units.",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -453,7 +453,7 @@
     "round": 0
    },
    "used_in": [
-    "twin"
+    "readme"
    ]
   }
  ]

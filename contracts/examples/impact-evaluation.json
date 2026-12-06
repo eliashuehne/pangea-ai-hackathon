@@ -202,8 +202,8 @@
     {
       "key": "energy.solar_yield_gwh",
       "today": null,
-      "plan": 1243.2,
-      "scenario": 1242.3,
+      "plan": 1238.5,
+      "scenario": 1237.6,
       "delta": -1.0,
       "delta_pct": -0.08,
       "effect": "worse",
@@ -369,12 +369,12 @@
     }
   ],
   "score": {
-    "total": 1.5643,
+    "total": 1.5641,
     "by_group": {
       "population": -0.1957,
       "green": 0.1256,
       "heat": 1.585,
-      "energy": -0.0178,
+      "energy": -0.018,
       "mobility": 0.1907,
       "emergency": 0.0,
       "services": -0.0236,
@@ -1550,5 +1550,5 @@
     "park_cooling_min_area_ha",
     "school_walk_radius_m"
   ],
-  "elapsed_ms": 8
+  "elapsed_ms": 5
 }

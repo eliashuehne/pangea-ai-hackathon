@@ -246,7 +246,7 @@ def test_move_score_does_not_depend_on_the_order_of_the_cells(state):
 
 
 @pytest.mark.parametrize("oid, size", [("wetland:SH-W-11-10", None), ("district:D-12-00", None),
-                                       ("solar:GS-01", 99.0)])
+                                       ("solar:GS-04", 99.0)])
 def test_move_candidates_score_as_the_planner_applies_them(state, oid, size):
     """Every candidate of a move shows the score, the locks and the parameter changes the
     planner gets when it applies it. A moved solar field keeps its own MWp: the size of the
