@@ -13,7 +13,10 @@
 // colours from the photo.
 
 import { PALETTE, rgb } from '../core/style.js';
-import { WORLD, PHOTO } from '../core/world.js';
+import { WORLD, PHOTO, SAT_START } from '../core/world.js';
+
+const WIDE = ['far', 'context']; // wide satellite images, always loaded
+const SHARP = ['city', 'core', 'oldtown']; // sharper aerial photos, loaded with the aerial ground
 
 // 20 m land cover, north and south half of the municipality (export_grid).
 const COVER_20M = [
@@ -21,6 +24,7 @@ const COVER_20M = [
   { path: 'data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif', call_id: '3196f065595ece15' }
 ];
 const COVER_SCALE = 3; // canvas pixels per 20 m cell side (smoothing only)
+const SHARE_STEPS = 200; // saved tree-cover share: pixel value / 200, so quarters and halves are exact
 const FEATHER = 0.045; // share of the width over which the painted ground fades out at the edge of the export
 const BACKDROP = [[-3.2, 37.4], [2.4, 37.4], [2.4, 41.4], [-3.2, 41.4]]; // far beyond the saved photos, so no view ends in empty space
 const TILE_EXTENT = [-0.47, 39.25, -0.24, 39.6]; // tiles are requested for the municipality only; outside it the saved photos are enough
@@ -271,44 +275,79 @@ export default {
 
   async load(ctx) {
     const t0 = performance.now();
+    const parts = {}; // milliseconds per step, for the load report
+    const lap = (name, since) => { parts[name] = Math.round(performance.now() - since); };
     const index = await ctx.optionalJson(PHOTO.index, null);
-    this.photos = [];
-    if (index && index.images) {
-      const loaded = await Promise.allSettled(index.images.map((m) => loadImage(ctx.url ? ctx.url(PHOTO.folder + m.file) : '../' + PHOTO.folder + m.file)));
-      index.images.forEach((m, i) => {
+    const entries = (index && index.images) || [];
+    const fetchPhotos = async (names) => {
+      const list = entries.filter((m) => names.includes(m.file.replace(/\.\w+$/, '')));
+      const loaded = await Promise.allSettled(list.map((m) => loadImage(ctx.url ? ctx.url(PHOTO.folder + m.file) : '../' + PHOTO.folder + m.file)));
+      const out = [];
+      list.forEach((m, i) => {
         if (loaded[i].status !== 'fulfilled') return;
-        const img = loaded[i].value;
-        const [w, s, e, n] = m.bounds_lonlat;
         const name = m.file.replace(/\.\w+$/, '');
-        // The wide satellite image covers the sea; the sharper photos end offshore.
-        const wide = name === 'context' || name === 'far';
-        this.photos.push({ name, wide, image: wide ? img : withoutEmptySea(img, [w, s, e, n]), bounds: [w, s, e, n], m_per_px: m.m_per_px });
+        out.push({ name, wide: WIDE.includes(name), image: loaded[i].value, bounds: m.bounds_lonlat.slice(), m_per_px: m.m_per_px });
       });
-    }
-    // Faded copies of the two wide photos, as the surroundings of the painted ground.
-    this.washed = WORLD && WORLD.wash
-      ? this.photos.filter((p) => p.wide || p.name === 'city').flatMap((p) => pieces(p.name, washed(p.image, WORLD.wash, PALETTE.waterBody, p.wide), p.bounds))
-      : [];
-    this.photoPieces = this.photos.flatMap((p) => pieces(p.name, p.image, p.bounds));
+      return out;
+    };
+    this.photos = [];
+    this.washed = [];
+    this.photoPieces = [];
+    this.sharp = 'no'; // 'no' | 'loading' | 'ready': the sharper photos of the aerial ground
 
-    // Sampler for roof colours: the sharpest saved photo that covers the point.
-    const samplers = this.photos
-      .filter((p) => !p.wide)
-      .sort((a, b) => a.m_per_px - b.m_per_px)
-      .map((p) => {
-        const c = document.createElement('canvas');
-        const iw = p.image.naturalWidth || p.image.width;
-        const ih = p.image.naturalHeight || p.image.height;
-        const scale = Math.min(1, 2048 / Math.max(iw, ih));
-        c.width = Math.round(iw * scale);
-        c.height = Math.round(ih * scale);
-        const g = c.getContext('2d', { willReadFrequently: true });
-        g.drawImage(p.image, 0, 0, c.width, c.height);
-        return { bounds: p.bounds, width: c.width, height: c.height, data: g.getImageData(0, 0, c.width, c.height).data };
-      });
+    // The two wide satellite images are always needed: faded, they are the surroundings of the painted
+    // ground; as they are, they are the sea and the far land of the aerial ground.
+    let t = performance.now();
+    const wide = await fetchPhotos(WIDE);
+    this.photos.push(...wide);
+    this.photoPieces = wide.flatMap((p) => pieces(p.name, p.image, p.bounds));
+    lap('wide_photos', t);
+    t = performance.now();
+    if (WORLD && WORLD.wash) this.washed = wide.flatMap((p) => pieces(p.name, washed(p.image, WORLD.wash, PALETTE.waterBody, true), p.bounds));
+    lap('fade_and_sea', t);
+
+    // The sharper photos (8 MB with their processing) are loaded when the aerial ground is first shown:
+    // at the start with ?sat=1 or a world whose ground is the photo, else on the first switch (layers()).
+    // A world that takes roof colours from the photo needs them at the start as well.
+    const roofs = !!(WORLD && WORLD.buildings.roofFromPhoto);
+    this.loadSharp = async () => {
+      if (this.sharp !== 'no') return;
+      this.sharp = 'loading';
+      const sharp = await fetchPhotos(SHARP);
+      // The aerial survey ends a little offshore: make the empty sea of the sharper photos transparent.
+      for (const p of sharp) p.image = withoutEmptySea(p.image, p.bounds);
+      sharp.sort((a, b) => b.m_per_px - a.m_per_px); // coarsest first, so the sharpest is drawn on top
+      this.photos.push(...sharp);
+      this.photoPieces = this.photos.flatMap((p) => pieces(p.name, p.image, p.bounds));
+      this.sharp = 'ready';
+      if (ctx.requestRender) ctx.requestRender();
+    };
+    t = performance.now();
+    if (SAT_START || roofs) await this.loadSharp();
+    lap('sharp_photos', t);
+
+    // Sampler for roof colours (only for a world that asks for it): the sharpest saved photo that covers the point.
+    t = performance.now();
+    const samplers = !roofs
+      ? []
+      : this.photos
+          .filter((p) => !p.wide)
+          .sort((a, b) => a.m_per_px - b.m_per_px)
+          .map((p) => {
+            const c = document.createElement('canvas');
+            const iw = p.image.naturalWidth || p.image.width;
+            const ih = p.image.naturalHeight || p.image.height;
+            const scale = Math.min(1, 2048 / Math.max(iw, ih));
+            c.width = Math.round(iw * scale);
+            c.height = Math.round(ih * scale);
+            const g = c.getContext('2d', { willReadFrequently: true });
+            g.drawImage(p.image, 0, 0, c.width, c.height);
+            return { bounds: p.bounds, width: c.width, height: c.height, data: g.getImageData(0, 0, c.width, c.height).data };
+          });
+    lap('roof_sampler', t);
     ctx.shared.photo = {
       attribution: PHOTO.attribution,
-      /** [r, g, b] of the saved photo at a point, or null outside the saved photos. */
+      /** [r, g, b] of the saved photo at a point, or null outside the saved photos (and in worlds that do not sample roofs). */
       sample(lon, lat) {
         for (const s of samplers) {
           const [w, so, e, n] = s.bounds;
@@ -322,49 +361,128 @@ export default {
       }
     };
 
-    // Painted ground from the 20 m land cover; the 100 m grid is the fallback.
+    t = performance.now();
+    // Painted ground and model trees. For a world with saved files (twin/assets/world/<id>/, written by
+    // twin/tools/bake_ground.cjs) the twin only loads two images and one small raster. Without them, or
+    // when the colours of the world no longer match the saved ones, it reads the 20 m land cover itself
+    // (about 1.4 s); the 100 m grid is the last fallback.
     this.cover = [];
     this.trees = [];
-    if (WORLD && WORLD.cover) {
-      const grids = await Promise.all(COVER_20M.map((s) => ctx.grid(s.path).catch(() => null)));
-      grids.forEach((g, i) => {
-        // The first grid is the north half, the second the south half; they meet without a fade.
-        const c = g && coverCanvas(g, WORLD.cover, { w: true, e: true, n: i === 0, s: i === grids.length - 1 });
-        if (c) this.cover.push(...pieces(`c${i}`, c.image, c.bounds));
-      });
-      if (!this.cover.length) {
-        const g = await ctx.grid(ctx.sources.gridLand.path).catch(() => null);
-        const c = g && coverCanvas(g, WORLD.cover);
-        if (c) this.cover.push(...pieces('c', c.image, c.bounds));
+    this.bake = null;
+    const baking = ctx.params && ctx.params.get('bake') === 'ground';
+    const greens = ['#5faf4c', '#6dbb58', '#55a34a', '#7cc566'].map((h) => rgb(h));
+    let treeIndex = 0;
+    /** Model trees of one raster of tree-cover shares (0..1), rows from the north-west corner. */
+    const addTrees = (share, width, height, west, north, dx, dy) => {
+      for (let i = 0; i < width * height; i++) {
+        const v = share(i);
+        if (!(v > 0.25)) continue;
+        const count = Math.max(1, Math.round(v * TREE_MAX_PER_CELL));
+        const x = i % width;
+        const y = (i - x) / width;
+        const lon = west + (x + 0.5) * dx;
+        const lat = north - (y + 0.5) * dy;
+        for (let j = 0; j < count; j++, treeIndex++) {
+          const k = treeIndex;
+          this.trees.push({
+            position: [lon + (hash(k) - 0.5) * dx * 0.8, lat + (hash(k + 0.5) - 0.5) * dy * 0.8],
+            size: 0.75 + 0.5 * hash(k + 0.25),
+            color: greens[k % greens.length]
+          });
+        }
       }
-      if (WORLD.trees) {
-        const greens = ['#5faf4c', '#6dbb58', '#55a34a', '#7cc566'].map((h) => rgb(h));
-        let k = 0;
+    };
+    if (WORLD && WORLD.cover) {
+      const folder = `twin/assets/world/${WORLD.id}/`;
+      // Only a world that says so has saved files; asking for a missing file would put a 404 in the console.
+      const saved = baking || !WORLD.savedGround ? null : await ctx.optionalJson(folder + 'ground.json', null);
+      if (saved && saved.cover_colors === JSON.stringify(WORLD.cover) && saved.feather === FEATHER && saved.scale === COVER_SCALE && saved.share_steps === SHARE_STEPS) {
+        const url = (f) => (ctx.url ? ctx.url(folder + f) : '../' + folder + f);
+        const [covers, rasters] = await Promise.all([
+          Promise.all(saved.cover.map((c) => loadImage(url(c.file)))),
+          Promise.all((WORLD.trees ? saved.tree_cover : []).map((c) => loadImage(url(c.file))))
+        ]);
+        saved.cover.forEach((c, i) => this.cover.push(...pieces(`c${i}`, covers[i], c.bounds)));
+        rasters.forEach((img, i) => {
+          const r = saved.tree_cover[i];
+          const c = document.createElement('canvas');
+          c.width = r.width;
+          c.height = r.height;
+          const g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(img, 0, 0);
+          const d = g.getImageData(0, 0, r.width, r.height).data;
+          addTrees((k) => d[k * 4] / SHARE_STEPS, r.width, r.height, r.west, r.north, r.dx, r.dy);
+        });
+        parts.ground_from = 'saved files';
+      } else {
+        const grids = await Promise.all(COVER_20M.map((src) => ctx.grid(src.path).catch(() => null)));
+        if (baking) this.bake = { cover: [], tree_cover: [] };
+        grids.forEach((g, i) => {
+          // The first grid is the north half, the second the south half; they meet without a fade.
+          const c = g && coverCanvas(g, WORLD.cover, { w: true, e: true, n: i === 0, s: i === grids.length - 1 });
+          if (!c) return;
+          this.cover.push(...pieces(`c${i}`, c.image, c.bounds));
+          if (this.bake) this.bake.cover.push({ canvas: c.image, bounds: c.bounds });
+        });
+        if (!this.cover.length) {
+          const g = await ctx.grid(ctx.sources.gridLand.path).catch(() => null);
+          const c = g && coverCanvas(g, WORLD.cover);
+          if (c) this.cover.push(...pieces('c', c.image, c.bounds));
+        }
         for (const g of grids) {
           if (!g || !g.has('land_cover:tree cover')) continue;
           const band = g.band('land_cover:tree cover');
-          for (let i = 0; i < band.length; i++) {
-            const share = band[i];
-            if (!(share > 0.25)) continue;
-            const count = Math.max(1, Math.round(share * TREE_MAX_PER_CELL));
-            const [lon, lat] = g.center(i);
-            for (let j = 0; j < count; j++, k++) {
-              this.trees.push({
-                position: [lon + (hash(k) - 0.5) * g.dx * 0.8, lat + (hash(k + 0.5) - 0.5) * g.dy * 0.8],
-                size: 0.75 + 0.5 * hash(k + 0.25),
-                color: greens[k % greens.length]
-              });
+          if (WORLD.trees) addTrees((k) => band[k], g.width, g.height, g.west, g.north, g.dx, g.dy);
+          if (this.bake) {
+            // Tree-cover share as an 8-bit raster, one pixel per 20 m cell, in steps of 1 / SHARE_STEPS.
+            const c = document.createElement('canvas');
+            c.width = g.width;
+            c.height = g.height;
+            const gc = c.getContext('2d');
+            const img = gc.createImageData(g.width, g.height);
+            for (let k = 0; k < band.length; k++) {
+              const v = band[k] > 0 ? Math.round(Math.min(1, band[k]) * SHARE_STEPS) : 0;
+              img.data[k * 4] = img.data[k * 4 + 1] = img.data[k * 4 + 2] = v;
+              img.data[k * 4 + 3] = 255;
             }
+            gc.putImageData(img, 0, 0);
+            this.bake.tree_cover.push({ canvas: c, width: g.width, height: g.height, west: g.west, north: g.north, dx: g.dx, dy: g.dy });
           }
         }
+        parts.ground_from = '20 m land cover';
       }
     }
-    console.info('[twin] ground ready', JSON.stringify({ photos: this.photos.map((p) => p.name), cover: this.cover.length, trees: this.trees.length, ms: Math.round(performance.now() - t0) }));
+    if (this.bake) {
+      // ?bake=ground: the files of twin/assets/world/<id>/ as data URLs, collected by twin/tools/bake_ground.cjs.
+      const bake = this.bake;
+      window.__groundBake = () => ({
+        folder: `twin/assets/world/${WORLD.id}/`,
+        manifest: {
+          world: WORLD.id,
+          made_from: COVER_20M.map((src) => src.path),
+          call_ids: COVER_20M.map((src) => src.call_id),
+          note: 'Saved result of twin/src/layers/ground.js for this world: the painted ground and the tree-cover share of the 20 m land cover. Written by twin/tools/bake_ground.cjs. The twin ignores these files when the colours of the world, the fade or the scale differ.',
+          cover_colors: JSON.stringify(WORLD.cover),
+          feather: FEATHER,
+          scale: COVER_SCALE,
+          share_steps: SHARE_STEPS,
+          cover: bake.cover.map((c, i) => ({ file: `cover-${i}.webp`, bounds: c.bounds })),
+          tree_cover: bake.tree_cover.map((c, i) => ({ file: `tree-cover-${i}.png`, width: c.width, height: c.height, west: c.west, north: c.north, dx: c.dx, dy: c.dy }))
+        },
+        files: Object.fromEntries([
+          ...bake.cover.map((c, i) => [`cover-${i}.webp`, c.canvas.toDataURL('image/webp', 0.92)]),
+          ...bake.tree_cover.map((c, i) => [`tree-cover-${i}.png`, c.canvas.toDataURL('image/png')])
+        ])
+      });
+    }
+    lap('cover_and_trees', t);
+    console.info('[twin] ground ready', JSON.stringify({ photos: this.photos.map((p) => p.name), cover: this.cover.length, trees: this.trees.length, ms: Math.round(performance.now() - t0), parts }));
   },
 
   layers(state, ctx) {
     const { deck } = ctx;
     const sat = !!state.sat;
+    if (sat && this.sharp === 'no') this.loadSharp(); // first switch to the aerial ground: the wide images show until the sharper ones arrive
     const LNGLAT = deck.COORDINATE_SYSTEM.LNGLAT;
     const out = [];
     out.push(
