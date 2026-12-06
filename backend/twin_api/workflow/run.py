@@ -17,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+from dataclasses import replace
 import tempfile
 import time
 from pathlib import Path
@@ -34,6 +35,8 @@ log = logging.getLogger(__name__)
 # The toolkit asks to call again after retry_after_s while exports build.
 MAX_WAIT_S = float(os.environ.get("PANGEAI_MAX_WAIT_S", 45 * 60))
 MIN_RETRY_S, MAX_RETRY_S = 5.0, 120.0
+# A refused export_grid is asked again at a coarser cell_m, at most this often.
+MAX_CELL_RETRIES = 2
 
 
 async def call_until_done(toolkit: Toolkit, tool: str, args: dict[str, Any], *, session: str,
@@ -51,6 +54,27 @@ async def call_until_done(toolkit: Toolkit, tool: str, args: dict[str, Any], *, 
         if on_wait:
             on_wait(result, delay)
         await sleep(delay)
+
+
+async def call_step(toolkit: Toolkit, step: recipe.Step, *, session: str,
+                    on_wait=None, sleep=asyncio.sleep, on_retry=None) -> ToolResult:
+    """One recipe step. An export_grid refused as too large is asked again with a coarser
+    cell_m (recipe.coarser_cell_m reads the limits out of the toolkit's message), at most
+    MAX_CELL_RETRIES times. on_retry(result, old_cell_m, new_cell_m) fires per retry."""
+    args = dict(step.args)
+    retries = 0
+    while True:
+        result = await call_until_done(toolkit, step.tool, args, session=session,
+                                       on_wait=on_wait, sleep=sleep)
+        if result.finished or step.tool != "export_grid" or retries >= MAX_CELL_RETRIES:
+            return result
+        coarser = recipe.coarser_cell_m(int(args.get("cell_m") or 0), result.message)
+        if coarser is None:
+            return result
+        if on_retry:
+            on_retry(result, args["cell_m"], coarser)
+        args = {**args, "cell_m": coarser}
+        retries += 1
 
 
 def _strip_preview(candidate: dict[str, Any]) -> dict[str, Any]:
@@ -138,18 +162,25 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
             def waiting(result: ToolResult, delay: float, step=step) -> None:
                 store.update_job(engine, job_id, message=f"PangeAI is building this export; next try in {int(delay)} s. {result.summary or ''}".strip())
 
-            result = await call_until_done(toolkit, step.tool, step.args, session=session,
-                                           on_wait=waiting, sleep=sleep)
+            def retried(result: ToolResult, old_m: int, new_m: int, i=i) -> None:
+                store.save_receipt(engine, project_id, job_id, result)
+                steps[i] = replace(steps[i], args={**steps[i].args, "cell_m": new_m},
+                                   title=steps[i].title.replace(f"({old_m} m)", f"({new_m} m)"))
+                store.update_job(engine, job_id, step=steps[i].title,
+                                 message=f"The grid is too large at {old_m} m; PangeAI is asked again at {new_m} m.")
+
+            result = await call_step(toolkit, step, session=session,
+                                     on_wait=waiting, sleep=sleep, on_retry=retried)
             store.save_receipt(engine, project_id, job_id, result)
             if result.finished:
                 results[step.key] = result
                 continue
             reason = result.message or result.status
             if step.required:
-                _fail(engine, project_id, job_id, f"{step.title}: {reason}",
+                _fail(engine, project_id, job_id, f"{steps[i].title}: {reason}",
                       keep_ready=project["current_revision"] is not None)
                 return
-            skipped.append(f"{step.title}: {reason}")
+            skipped.append(f"{steps[i].title}: {reason}")
 
         feature_layers = []
         for kind in recipe.FEATURE_KINDS:

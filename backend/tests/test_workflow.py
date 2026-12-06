@@ -16,9 +16,14 @@ from fastapi.testclient import TestClient
 
 from twin_api.pangeai.toolkit import ReplayToolkit, ToolResult
 from twin_api.workflow import recipe
-from twin_api.workflow.run import call_until_done
+from twin_api.workflow.run import call_step, call_until_done
 
 VALENCIA_BBOX = [-0.4325512, 39.2784496, -0.2725205, 39.566609]
+KARACHI_BBOX = [66.2862312, 24.4273517, 67.5827753, 25.676796]
+
+# result.message of the Karachi export_grid refusal on the live app.
+KARACHI_MESSAGE = ("1444 x 1392 cells with 31 bands is over 1,000,000 cells or 16,000,000 "
+                   "across bands use a larger cell_m, a smaller area or fewer layers")
 
 
 def test_wildfire_tiles_stay_under_the_tile_size():
@@ -35,6 +40,86 @@ def test_import_steps_reuse_the_valencia_calls():
     assert results["grid.hazards"].call_id == "6b9539797ece4388"
     assert results["features.buildings"].call_id == "1c93ea29099c3ea4"
     assert results["features.buildings"].files[0].is_file()
+
+
+def test_wildfire_cell_m_caps_the_tile_count():
+    # Karachi Division's bbox is about 18,000 km2; 20 m tiles would need ~83 calls.
+    cell = recipe.wildfire_cell_m(KARACHI_BBOX)
+    assert cell == 70
+    tile_km2 = recipe.WILDFIRE_TILE_KM2 * (cell / recipe.WILDFIRE_CELL_M) ** 2
+    tiles = recipe.wildfire_tiles(KARACHI_BBOX, tile_km2)
+    assert len(tiles) == 7
+    assert all(recipe.bbox_km2(t) <= tile_km2 + 0.5 for t in tiles)
+    steps = [s for s in recipe.import_steps("x", KARACHI_BBOX) if s.key.startswith("grid.wildfire.")]
+    assert len(steps) == 7
+    assert all(s.args["cell_m"] == 70 and f"({cell} m)" in s.title for s in steps)
+
+
+def test_wildfire_cell_m_keeps_small_bboxes_at_20m():
+    assert recipe.wildfire_cell_m(VALENCIA_BBOX) == recipe.WILDFIRE_CELL_M == 20
+
+
+def test_coarser_cell_m_fits_the_cell_and_band_limits():
+    # Karachi: 100 m -> 200 m gives 722 x 696 = 502,512 cells, 15,577,872 across 31 bands.
+    assert recipe.coarser_cell_m(100, KARACHI_MESSAGE) == 200
+
+
+def test_coarser_cell_m_cell_limit_only():
+    # One band never reaches the across-bands limit; the cell count alone asks for 150 m.
+    message = "1200 x 1200 cells with 1 bands is over 1,000,000 cells or 16,000,000 across bands"
+    assert recipe.coarser_cell_m(100, message) == 150
+
+
+def test_coarser_cell_m_ignores_other_messages():
+    assert recipe.coarser_cell_m(100, "the area does not intersect any usable cells") is None
+    assert recipe.coarser_cell_m(100, None) is None
+
+
+class Refusing:
+    """A toolkit that refuses export_grid below cell_m 200 and finishes everything else."""
+
+    name = "refusing"
+
+    def __init__(self):
+        self.calls = []
+
+    async def call(self, tool, args, *, session):
+        self.calls.append({"tool": tool, **args})
+        if tool == "export_features" or args.get("layers") == ["mystery"]:
+            return ToolResult(tool=tool, args=args, status="refused", call_id=None, data_version=None,
+                              summary=None, payload=None, retry_after_s=None, message="no such layer")
+        if tool == "export_grid" and args.get("cell_m", 0) < 200:
+            return ToolResult(tool=tool, args=args, status="refused", call_id=None, data_version=None,
+                              summary=None, payload=None, retry_after_s=None, message=KARACHI_MESSAGE)
+        return ToolResult(tool=tool, args=args, status="finished", call_id="c" * 16,
+                          data_version=None, summary="ok", payload={}, retry_after_s=None, message=None)
+
+    async def aclose(self):
+        pass
+
+
+def test_call_step_retries_a_too_large_grid_coarser():
+    step = recipe.Step("grid.hazards", "Hazard grid (100 m)", "export_grid",
+                       {"area": {}, "layers": ["population"], "cell_m": 100}, required=True)
+    retries = []
+    toolkit = Refusing()
+    result = asyncio.run(call_step(toolkit, step, session="t",
+                                   on_retry=lambda r, old, new: retries.append((old, new))))
+    assert result.finished
+    assert [c["cell_m"] for c in toolkit.calls] == [100, 200]
+    assert retries == [(100, 200)]
+
+
+def test_call_step_does_not_retry_other_failures():
+    toolkit = Refusing()
+    features = recipe.Step("features.buildings", "Buildings", "export_features", {"area": {}, "kind": "buildings"})
+    refused = asyncio.run(call_step(toolkit, features, session="t"))
+    assert refused.status == "refused" and len(toolkit.calls) == 1
+
+    unknown = recipe.Step("grid.x", "X grid (100 m)", "export_grid",
+                          {"area": {}, "layers": ["mystery"], "cell_m": 100})
+    refused = asyncio.run(call_step(toolkit, unknown, session="t"))
+    assert refused.status == "refused" and len(toolkit.calls) == 2
 
 
 def test_replay_matches_place_names_without_accents():
