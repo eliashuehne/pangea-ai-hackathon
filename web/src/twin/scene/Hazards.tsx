@@ -12,12 +12,15 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { CityMeta, Grid } from "../api";
 import { smooth, twin, type Card, type CardRow } from "../core/store";
+import { e1Set } from "../e1/code";
+import { shared } from "../materials";
 import { useWorld } from "../world/context";
 import { worldExtent } from "./textures";
 
 // ---- display assumptions (colours, widths and class limits of E1, twin/e1/manifest.json)
 const DEPTH_SCALE = 1; // vertical exaggeration of the water depth; 1 = true scale
 const DEPTH_CLASS_M: [number, number] = [1, 3]; // limits of the three depth classes
+const NIGHT_RIVER = e1Set("night").river; // the river flood on a dark ground: at night the unlit surface would read as snow
 const RIVER = { shallow: "#c4dbf5", mid: "#92bbeb", deep: "#5c93dc", edge: "#1f66c9", line: "#ffffff", opacity: 0.85 };
 const COAST = { tint: "#56b4e9", edge: "#268bcc", opacity: 0.2 };
 const FIRE = { tint: "#d24a1e", edge: "#d24a1e", opacity: 0.17 };
@@ -70,12 +73,96 @@ function maskOf(g: Grid, inside: (v: number) => boolean): Uint8Array {
   return out;
 }
 
+// ---- where the coastal flood comes in from (display assumptions, not a flood model)
+const SEA_EDGE_SHARE = 0.03; // share of the grid's shorter side that counts as its edge
+const SEA_EDGE_WATER = 0.5; // an edge whose mean water share reaches this is open sea
+const WATER_CELL = 0.5; // a land cover cell with at least this water share is water
+
+type SeaSide = "north" | "south" | "east" | "west";
+
+/** Mean of value() over the edge strip of each side. Rows run north to south, columns west to east. */
+function edgeMeans(g: Grid, value: (v: number) => number): Record<SeaSide, number> {
+  const { width: W, height: H, values } = g;
+  const k = Math.max(1, Math.round(SEA_EDGE_SHARE * Math.min(W, H)));
+  const mean = (x0: number, x1: number, y0: number, y1: number) => {
+    let sum = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) sum += value(values[y * W + x]);
+    return sum / ((x1 - x0) * (y1 - y0));
+  };
+  return { north: mean(0, W, 0, k), south: mean(0, W, H - k, H), west: mean(0, k, 0, H), east: mean(W - k, W, 0, H) };
+}
+
+const largest = (m: Record<SeaSide, number>) => (Object.keys(m) as SeaSide[]).reduce((a, b) => (m[b] > m[a] ? b : a));
+
+/** One seed per row (sea east or west) or column (sea north or south): its first zone cell seen from the sea. */
+function edgeSeeds(g: Grid, side: SeaSide): number[] {
+  const { width: W, height: H, values } = g;
+  const out: number[] = [];
+  const lines = side === "east" || side === "west" ? H : W;
+  const steps = side === "east" || side === "west" ? W : H;
+  for (let a = 0; a < lines; a++) {
+    for (let n = 0; n < steps; n++) {
+      const i =
+        side === "east" ? a * W + (W - 1 - n) : side === "west" ? a * W + n : side === "south" ? (H - 1 - n) * W + a : n * W + a;
+      if (values[i]) {
+        out.push(i);
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+/** Zone cells that touch water in the land cover grid (within one zone cell): where the zone meets the sea. */
+function waterSeeds(g: Grid, water: Grid): number[] {
+  const [gx0, gz0, gx1, gz1] = worldExtent(g);
+  const [wx0, wz0, wx1, wz1] = worldExtent(water);
+  const cw = (gx1 - gx0) / g.width;
+  const ch = (gz1 - gz0) / g.height;
+  const scale = water.encoding.scale ?? 1;
+  const col = (x: number) => Math.floor(((x - wx0) / (wx1 - wx0)) * water.width);
+  const row = (z: number) => Math.floor(((z - wz0) / (wz1 - wz0)) * water.height);
+  const out: number[] = [];
+  for (let r = 0; r < g.height; r++) {
+    for (let c = 0; c < g.width; c++) {
+      const i = r * g.width + c;
+      if (!g.values[i]) continue;
+      const c0 = Math.max(0, col(gx0 + (c - 1) * cw)), c1 = Math.min(water.width - 1, col(gx0 + (c + 2) * cw));
+      const r0 = Math.max(0, row(gz0 + (r - 1) * ch)), r1 = Math.min(water.height - 1, row(gz0 + (r + 2) * ch));
+      let wet = false;
+      for (let y = r0; y <= r1 && !wet; y++) for (let x = c0; x <= c1; x++) if (water.values[y * water.width + x] * scale >= WATER_CELL) { wet = true; break; }
+      if (wet) out.push(i);
+    }
+  }
+  return out;
+}
+
 /**
- * Display order of the coastal zone, 0 at the sea to 255: distance from the sea edge, walked through
- * the cells of the zone. The sea edge is the easternmost zone cell of each row (the coast of Valencia
- * faces east). This orders the drawing. It is not a flood model.
+ * Where the coastal flood starts, from the data. When one edge of the land cover grid is open sea (mean
+ * water share 0.5 or more), the zone cell nearest that edge in each row or column: Valencia, whose east
+ * edge has a water share of 0.995, keeps the order it had. Otherwise the zone cells that touch water: in
+ * the window of Karachi the sea is the harbour inside the window, with land and mangroves at its edges.
+ * Without a land cover grid, the edge the zone touches most; east when nothing decides.
  */
-function coastOrder(g: Grid): Uint8Array {
+function coastSeeds(g: Grid, water?: Grid): number[] {
+  if (water) {
+    const scale = water.encoding.scale ?? 1;
+    const means = edgeMeans(water, (v) => v * scale);
+    const side = largest(means);
+    if (means[side] >= SEA_EDGE_WATER) return edgeSeeds(g, side);
+    const wet = waterSeeds(g, water);
+    if (wet.length) return wet;
+  }
+  const touch = edgeMeans(g, (v) => (v > 0 ? 1 : 0));
+  const side = largest(touch);
+  return edgeSeeds(g, touch[side] > 0 ? side : "east");
+}
+
+/**
+ * Display order of the coastal zone, 0 at the sea to 255: distance from the seeds of `coastSeeds`,
+ * walked through the cells of the zone. This orders the drawing. It is not a flood model.
+ */
+function coastOrder(g: Grid, seeds: number[]): Uint8Array {
   const { width: W, height: H, values } = g;
   const [x0, , x1] = worldExtent(g);
   const [, y0, , y1] = g.extent;
@@ -115,14 +202,9 @@ function coastOrder(g: Grid): Uint8Array {
     }
     return top;
   };
-  for (let y = 0; y < H; y++) {
-    for (let x = W - 1; x >= 0; x--) {
-      const i = y * W + x;
-      if (!values[i]) continue;
-      dist[i] = 0;
-      push([0, i]);
-      break;
-    }
+  for (const i of seeds) {
+    dist[i] = 0;
+    push([0, i]);
   }
   let max = 0;
   while (heap.length) {
@@ -293,6 +375,13 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
         uLine: { value: new THREE.Color(RIVER.line) },
         uOpacity: { value: RIVER.opacity },
         uFade: { value: 1 },
+        uNight: shared.uNight,
+        // The set for a dark ground (e1/code.ts), taken over as the scene's night rises.
+        uShallowN: { value: new THREE.Color(NIGHT_RIVER.steps[0]) },
+        uMidN: { value: new THREE.Color(NIGHT_RIVER.steps[1]) },
+        uDeepN: { value: new THREE.Color(NIGHT_RIVER.steps[2]) },
+        uEdgeN: { value: new THREE.Color(NIGHT_RIVER.edge) },
+        uOpacityN: { value: NIGHT_RIVER.fill },
       },
       vertexShader: `
         attribute float aDepth0; attribute float aDepth1; attribute float aDepth2;
@@ -307,17 +396,18 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
         }`,
       fragmentShader: `
         uniform float uMin; uniform vec2 uClass; uniform vec3 uShallow; uniform vec3 uMid; uniform vec3 uDeep; uniform vec3 uEdge; uniform vec3 uLine;
-        uniform float uOpacity; uniform float uFade;
+        uniform float uOpacity; uniform float uFade; uniform float uNight;
+        uniform vec3 uShallowN; uniform vec3 uMidN; uniform vec3 uDeepN; uniform vec3 uEdgeN; uniform float uOpacityN;
         varying float vDepth;
         void main() {
           if (vDepth < uMin) discard;
           float w = max(fwidth(vDepth), 1e-5);
-          vec3 colour = vDepth < uClass.x ? uShallow : vDepth < uClass.y ? uMid : uDeep;
+          vec3 colour = vDepth < uClass.x ? mix(uShallow, uShallowN, uNight) : vDepth < uClass.y ? mix(uMid, uMidN, uNight) : mix(uDeep, uDeepN, uNight);
           float line = 1.0 - smoothstep(0.6, 1.4, min(abs(vDepth - uClass.x), abs(vDepth - uClass.y)) / w);
           colour = mix(colour, uLine, line * 0.9);
           float edge = 1.0 - smoothstep(1.2, 2.4, (vDepth - uMin) / w);
-          colour = mix(colour, uEdge, edge);
-          gl_FragColor = vec4(colour, mix(uOpacity, 1.0, edge) * uFade);
+          colour = mix(colour, mix(uEdge, uEdgeN, uNight), edge);
+          gl_FragColor = vec4(colour, mix(mix(uOpacity, uOpacityN, uNight), 1.0, edge) * uFade);
           #include <colorspace_fragment>
         }`,
     });
@@ -326,16 +416,39 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
 
   useFrame(() => {
     const p = twin.get().progress.river ?? 0;
-    const n = stages.length;
-    // Playback position to level: stage k begins at k / n, rises over RISE_SHARE of its time and then rests.
-    const seg = Math.min(p * n, n - 1e-6);
-    const k = Math.floor(seg);
-    const level = p >= 1 ? n : k + smooth(Math.min(1, (seg - k) / RISE_SHARE));
-    material.uniforms.uLevel.value = level;
+    material.uniforms.uLevel.value = riverLevel(p, stages.length);
     if (mesh.current) mesh.current.visible = p > 0;
   });
 
   return <mesh ref={mesh} geometry={geometry} material={material} visible={false} renderOrder={4} />;
+}
+
+/**
+ * Playback position of the river flood to the level of its surface (0 to the number of stages): stage k
+ * begins at k / n, rises over RISE_SHARE of its time and then rests. The night layer reads the same level.
+ */
+export function riverLevel(progress: number, n: number): number {
+  if (n <= 0 || progress <= 0) return 0;
+  const seg = Math.min(progress * n, n - 1e-6);
+  const k = Math.floor(seg);
+  return progress >= 1 ? n : k + smooth(Math.min(1, (seg - k) / RISE_SHARE));
+}
+
+/** The playback position at which riverLevel reaches `level` (0 to n): its inverse, for a recording that sets the level. */
+export function progressForLevel(level: number, n: number): number {
+  if (n <= 0 || level <= 0) return 0;
+  if (level >= n) return 1;
+  const k = Math.floor(level);
+  const f = level - k;
+  // smooth(x) = f, solved for x in [0, 1] by bisection
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const mid = (lo + hi) / 2;
+    if (smooth(mid) < f) lo = mid;
+    else hi = mid;
+  }
+  return (k + RISE_SHARE * ((lo + hi) / 2)) / n;
 }
 
 /** The stage of the river flood that a playback position shows (1-based), for a caption or a card. */
@@ -391,7 +504,7 @@ export function Hazards({ grids, meta }: { grids?: Partial<Record<string, Grid>>
   const stages = useMemo(() => floodStages(grids), [grids]);
   const coast = useMemo(() => {
     const g = grids?.flood_coast;
-    return g ? { mask: maskOf(g, (v) => v > 0), reveal: coastOrder(g), grid: g, extent: worldExtent(g) } : null;
+    return g ? { mask: maskOf(g, (v) => v > 0), reveal: coastOrder(g, coastSeeds(g, grids?.water)), grid: g, extent: worldExtent(g) } : null;
   }, [grids]);
   const fire = useMemo(() => {
     const g = grids?.wildfire;

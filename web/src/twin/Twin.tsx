@@ -268,6 +268,15 @@ function usePhotos(project: string, meta?: CityMeta, ortho?: CityOrtho, wanted =
   return photos;
 }
 
+/**
+ * Largest distance of the free camera: about the mean side of the city, so the area with data fills
+ * most of the frame and the surroundings stay a margin (Valencia 22 km, Karachi 8 km; it was 30 km for every city).
+ */
+function maxCameraDistance(meta: CityMeta): number {
+  const [x0, y0, x1, y1] = meta.extent;
+  return THREE.MathUtils.clamp(1.05 * Math.sqrt((x1 - x0) * (y1 - y0)), 6000, 30000);
+}
+
 interface Flight {
   from: { pos: THREE.Vector3; target: THREE.Vector3 };
   to: { pos: THREE.Vector3; target: THREE.Vector3 };
@@ -523,7 +532,7 @@ function CameraRig({
       minPolarAngle={0.05}
       maxPolarAngle={1.54}
       minDistance={15}
-      maxDistance={30000}
+      maxDistance={maxCameraDistance(meta)}
       screenSpacePanning={false}
       onStart={() => {
         mapView.release();

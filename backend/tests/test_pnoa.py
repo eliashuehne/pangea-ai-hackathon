@@ -46,7 +46,7 @@ def test_plan_for_valencia():
     images = plan(VALENCIA)
     names = [im.file for im in images]
     assert names[:2] == ["far.jpg", "city.jpg"]
-    assert names[2:] == [f"core_r{r}_c{c}.jpg" for r in range(3) for c in range(3)]
+    assert names[2:] == [f"core_r{r}_c{c}.jpg" for r in range(2) for c in range(3)]
     far, city, core = images[0], images[1], images[2:]
     assert max(far.width, far.height) == 2048
     assert max(city.width, city.height) == 4096
@@ -55,17 +55,17 @@ def test_plan_for_valencia():
     res = [im.m_per_px for im in images]
     assert res[0] > res[1] > res[2] and len(set(res[2:])) == 1
     assert all(im.m_per_px == pytest.approx(0.25, abs=0.005) for im in core)
-    assert core[0].width == core[0].height == 4000
+    assert core[0].width == core[0].height == 4096
     # The far image covers the bbox with a margin of half its size on each side.
     w, s, e, n = VALENCIA
     assert far.bounds[0] == pytest.approx(w - (e - w) / 2) and far.bounds[3] == pytest.approx(n + (n - s) / 2)
     assert list(city.bounds) == pytest.approx(VALENCIA)
-    # The core grid is a square of about 3 km around the bbox centre, rows north to south.
+    # The core grid is a 3 x 2 km rectangle around the bbox centre, rows north to south.
     cw, cn = core[0].bounds[0], core[0].bounds[3]
     ce, cs = core[-1].bounds[2], core[-1].bounds[1]
     assert (cw + ce) / 2 == pytest.approx((w + e) / 2, abs=1e-6)
     assert (cs + cn) / 2 == pytest.approx((s + n) / 2, abs=1e-6)
-    assert (cn - cs) * 110_574 == pytest.approx(3000, abs=1)
+    assert (cn - cs) * 110_574 == pytest.approx(2048, abs=1)
     assert core[0].bounds[1] == pytest.approx(core[3].bounds[3])
     assert core[0].bounds[2] == pytest.approx(core[1].bounds[0])
     params = city.params()
@@ -87,7 +87,7 @@ def test_fetch_builds_the_ortho_part(tmp_path, fake_wms):
     calls, _ = fake_wms
     out = PnoaOrthoAdapter().run(ctx_for(tmp_path))
     assert out.skipped == []
-    assert len(calls) == 11
+    assert len(calls) == 8
     files = [f"ortho/{im.file}" for im in plan(VALENCIA)]
     assert set(out.city_parts) == set(files) | {"ortho"}
     assert all(out.city_parts[f] == TINY_JPEG for f in files)
@@ -95,13 +95,13 @@ def test_fetch_builds_the_ortho_part(tmp_path, fake_wms):
     assert ortho.attribution == "PNOA CC BY 4.0 scne.es"
     assert [im.file for im in ortho.images] == [f.removeprefix("ortho/") for f in files]
     assert ortho.receipt_ids == [r.call_id for r in out.receipts]
-    assert all(r.startswith("src_") for r in ortho.receipt_ids) and len(set(ortho.receipt_ids)) == 11
+    assert all(r.startswith("src_") for r in ortho.receipt_ids) and len(set(ortho.receipt_ids)) == 8
     assert all(r.license == "CC BY 4.0" and r.attribution == "PNOA CC BY 4.0 scne.es" and r.tool == "wms_getmap"
                for r in out.receipts)
     assert "no number" in ortho.note
     request = urllib.parse.urlsplit(ortho.images[1].request)
     assert dict(urllib.parse.parse_qsl(request.query, keep_blank_values=True))["LAYERS"] == "OI.OrthoimageCoverage"
-    assert (tmp_path / "data" / "sourcelog.jsonl").read_text().count("ign-pnoa") == 11
+    assert (tmp_path / "data" / "sourcelog.jsonl").read_text().count("ign-pnoa") == 8
 
 
 def test_xml_error_is_skipped(tmp_path, fake_wms):
@@ -112,7 +112,7 @@ def test_xml_error_is_skipped(tmp_path, fake_wms):
     assert len(out.skipped) == 1 and out.skipped[0].startswith("city.jpg: the WMS answered with no JPEG")
     assert "ortho/city.jpg" not in out.city_parts
     ortho = CityOrtho.model_validate(json.loads(out.city_parts["ortho"]))
-    assert "city.jpg" not in [im.file for im in ortho.images] and len(ortho.images) == 10
+    assert "city.jpg" not in [im.file for im in ortho.images] and len(ortho.images) == 7
 
 
 def test_every_image_failing_gives_no_part(tmp_path, monkeypatch):
@@ -125,7 +125,7 @@ def test_every_image_failing_gives_no_part(tmp_path, monkeypatch):
 def test_download_cap(tmp_path, fake_wms):
     out = PnoaOrthoAdapter(max_bytes=2 * len(TINY_JPEG)).run(ctx_for(tmp_path))
     assert [k for k in out.city_parts if k != "ortho"] == ["ortho/far.jpg", "ortho/city.jpg"]
-    assert "download cap" in out.skipped[0] and "core_r2_c2.jpg" in out.skipped[0]
+    assert "download cap" in out.skipped[0] and "core_r1_c2.jpg" in out.skipped[0]
 
 
 def test_outside_spain_is_skipped(tmp_path, fake_wms):

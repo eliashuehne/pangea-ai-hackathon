@@ -6,7 +6,7 @@ import { MODEL, MODEL_GROUND_GLOW, MODEL_SEA } from "../look";
 import { createWaterMaterial } from "../materials";
 import { useWorld } from "../world/context";
 import { NO_SURROUND, type Surround } from "./surroundings";
-import { bridgeEmptyLines, byteTexture, worldExtent } from "./textures";
+import { bridgeEmptyLines, byteTexture, hazeWidth, worldExtent } from "./textures";
 
 /**
  * Sea, port and lagoon: an opaque surface (early-Z friendly) where water cover exceeds half. In the
@@ -28,6 +28,7 @@ export function Sea({ water, shadows = true, surround = NO_SURROUND }: { water: 
       waveScale: 1,
       outer: MODEL ? surround : undefined,
       glow: MODEL ? MODEL_GROUND_GLOW : 0,
+      hazeWidth: MODEL ? hazeWidth(water) : 0,
     });
     // The sea lies 12 cm above the ground. From far away the depth buffer cannot tell the two apart and
     // shows stripes or tile-cull blocks of ground colour. Pull the sea slightly toward the camera (while

@@ -3,8 +3,8 @@
  "source": "IGN Spain (Instituto Geografico Nacional), WMS https://www.ign.es/wms-inspire/pnoa-ma, layer OI.OrthoimageCoverage",
  "licence": "CC BY 4.0 scne.es",
  "attribution": "PNOA CC BY 4.0 scne.es",
- "fetched": "2026-12-05",
- "note": "Aerial photos (PNOA orthoimagery, IGN Spain) brought in by Johannes's twin world study (PR #78). They are a picture of the ground, not a data source: no number in the twin comes from them. Images are served at /api/v1/projects/{id}/city/ortho/{file}, coarsest first.",
+ "fetched": "2026-12-06",
+ "note": "Aerial photos (PNOA orthoimagery, IGN Spain, CC BY 4.0) with 0.25 m/px 4096x4096 core tiles over central Valencia (Old Town, Eixample, Turia Garden, City of Arts and Sciences). They are a picture of the ground and roofs, not a data source: no number in the twin comes from them.",
  "images": [
   {
    "file": "far.jpg",
@@ -70,6 +70,84 @@
    "height": 2897,
    "m_per_px": 0.84,
    "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.464,-0.392,39.486,-0.362&WIDTH=3072&HEIGHT=2897&FORMAT=image/jpeg"
+  },
+  {
+   "file": "core_r0_c0.jpg",
+   "bounds_lonlat": [
+    -0.3833725,
+    39.4638,
+    -0.3714575,
+    39.4730608
+   ],
+   "width": 4096,
+   "height": 4096,
+   "m_per_px": 0.25,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.4638,-0.3833725,39.4730608,-0.3714575&WIDTH=4096&HEIGHT=4096&FORMAT=image/jpeg"
+  },
+  {
+   "file": "core_r0_c1.jpg",
+   "bounds_lonlat": [
+    -0.3714575,
+    39.4638,
+    -0.3595425,
+    39.4730608
+   ],
+   "width": 4096,
+   "height": 4096,
+   "m_per_px": 0.25,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.4638,-0.3714575,39.4730608,-0.3595425&WIDTH=4096&HEIGHT=4096&FORMAT=image/jpeg"
+  },
+  {
+   "file": "core_r0_c2.jpg",
+   "bounds_lonlat": [
+    -0.3595425,
+    39.4638,
+    -0.3476275,
+    39.4730608
+   ],
+   "width": 4096,
+   "height": 4096,
+   "m_per_px": 0.25,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.4638,-0.3595425,39.4730608,-0.3476275&WIDTH=4096&HEIGHT=4096&FORMAT=image/jpeg"
+  },
+  {
+   "file": "core_r1_c0.jpg",
+   "bounds_lonlat": [
+    -0.3833725,
+    39.4545392,
+    -0.3714575,
+    39.4638
+   ],
+   "width": 4096,
+   "height": 4096,
+   "m_per_px": 0.25,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.4545392,-0.3833725,39.4638,-0.3714575&WIDTH=4096&HEIGHT=4096&FORMAT=image/jpeg"
+  },
+  {
+   "file": "core_r1_c1.jpg",
+   "bounds_lonlat": [
+    -0.3714575,
+    39.4545392,
+    -0.3595425,
+    39.4638
+   ],
+   "width": 4096,
+   "height": 4096,
+   "m_per_px": 0.25,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.4545392,-0.3714575,39.4638,-0.3595425&WIDTH=4096&HEIGHT=4096&FORMAT=image/jpeg"
+  },
+  {
+   "file": "core_r1_c2.jpg",
+   "bounds_lonlat": [
+    -0.3595425,
+    39.4545392,
+    -0.3476275,
+    39.4638
+   ],
+   "width": 4096,
+   "height": 4096,
+   "m_per_px": 0.25,
+   "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.4545392,-0.3595425,39.4638,-0.3476275&WIDTH=4096&HEIGHT=4096&FORMAT=image/jpeg"
   }
  ]
 }

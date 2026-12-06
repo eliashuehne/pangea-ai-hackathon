@@ -184,7 +184,11 @@ export function twinHost(input: HostInput): SurfaceHost {
     },
     credits() {
       const o = input.ortho();
-      return o && ground() === "aerial" ? [`Aerial photo: ${o.attribution}`] : [];
+      if (!o) return [];
+      // The model ground draws the region around the city from the same aerial photos
+      // (scene/surroundings.ts), so their licence line shows there too.
+      const g = ground();
+      return g === "aerial" ? [`Aerial photo: ${o.attribution}`] : g === "model" ? [`Surroundings: ${o.attribution}`] : [];
     },
     links: () => [{ label: "All projects", href: "/" }],
     open: (href) => input.open(href),

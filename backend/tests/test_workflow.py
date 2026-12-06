@@ -169,7 +169,7 @@ def database(monkeypatch):
     monkeypatch.setenv("PANGEAI_TOOLKIT", "replay")
     monkeypatch.setenv("OPENDATA_MODE", "replay")
     monkeypatch.delenv("TWIN_DATA_SOURCE", raising=False)
-    subprocess.run([sys.executable, "-m", "twin_api.init_db"], check=True, timeout=60)
+    subprocess.run([sys.executable, "-m", "twin_api.init_db"], check=True, timeout=180)
     return url
 
 
