@@ -10,8 +10,10 @@
 //   as the scripted flight.
 //
 // Time
-//   The flight runs on the wall clock (performance.now), not on the frame count. At two frames
-//   per second it still takes exactly the scripted time.
+//   The flight follows the page clock (performance.now), the same clock the core's frame loop and
+//   deck.gl use, so a recorder that slows the page clock records it at the right speed. It does
+//   not use the dt of ctx.onFrame, because the core caps that at a quarter of a second: below four
+//   frames per second the flight would run long. It counts no frames.
 
 // ---------------------------------------------------------------- display and timing assumptions
 const DEFAULT_MOVE_S = 4; // blend onto a scene's path when the scene gives no move_s
@@ -50,7 +52,9 @@ const STYLE = `
   #slot-tour .tour-seg:hover { height: 8px; }
   #slot-tour .tour-seg i { position: absolute; inset: 0; background: var(--network); transform-origin: left center; transform: scaleX(0); }
   #slot-tour .tour-seg.done i { transform: scaleX(1); opacity: 0.55; }
-  #slot-tour .tour-keys { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.9; }
+  #slot-tour .tour-keys { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+  #slot-tour .tour-keys button { font: inherit; font-size: 11px; color: var(--muted); background: transparent; border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent); border-radius: 7px; padding: 3px 7px; cursor: pointer; }
+  #slot-tour .tour-keys button:hover { color: var(--text); border-color: color-mix(in srgb, var(--muted) 60%, transparent); }
 `;
 
 export default {
@@ -151,9 +155,14 @@ export default {
         const c = ctx.controls.find((x) => x.id === id);
         return c && c[field] ? esc(c[field]) : '<span class="badge missing">label missing</span>';
       }
-      const n = ctx.numbers.get(key);
-      if (!n) return `<span class="badge missing" title="${esc(key)} is not in data/numbers.json">receipt missing</span>`;
-      receipts.add(n.call_id ? `receipt ${n.call_id}` : 'no receipt yet');
+      // Only a verified registry entry with a value becomes a number on screen.
+      const n = ctx.numbers.verified ? ctx.numbers.verified(key) : ctx.numbers.get(key);
+      if (!n) {
+        const why = ctx.numbers.has && ctx.numbers.has(key) ? 'is not verified yet' : 'is not in data/numbers.json';
+        return `<span class="badge missing" title="${esc(key)} ${why}">receipt missing</span>`;
+      }
+      const receipt = ctx.numbers.receipt ? ctx.numbers.receipt(key) : n.call_id;
+      if (receipt) receipts.add(`receipt ${esc(receipt)}`);
       return `<b>${esc(ctx.formatValue(n.value))}</b>`;
     }
 
@@ -479,15 +488,28 @@ export default {
       <div class="tour-chapter" data-t="chapter"></div>
       <div class="tour-time"><span data-t="left"></span><span data-t="total"></span></div>
       <div class="tour-bar">${scenes
-        .map((s, i) => `<button class="tour-seg${i > 0 && s.chapter !== scenes[i - 1].chapter ? ' gap' : ''}" data-i="${i}" style="flex:${s.duration_s} 1 0" title="${esc(s.title || s.id)}"><i></i></button>`)
+        .map((s, i) => `<button class="tour-seg${i > 0 && s.chapter !== scenes[i - 1].chapter ? ' gap' : ''}" id="tour-scene-${esc(s.id)}" data-i="${i}" style="flex:${s.duration_s} 1 0" title="${esc(s.title || s.id)}" aria-label="Go to scene: ${esc(s.title || s.id)}"><i></i></button>`)
         .join('')}</div>
-      <div class="tour-keys"><kbd>Space</kbd> play / pause &nbsp; <kbd>←</kbd> <kbd>→</kbd> scene &nbsp; <kbd>R</kbd> restart</div>`;
+      <div class="tour-keys">
+        <button id="tour-play" data-act="toggle" aria-label="Play or pause the flight"><kbd>Space</kbd> <span data-t="play">play</span></button>
+        <button id="tour-prev" data-act="prev" aria-label="Previous scene"><kbd>←</kbd></button>
+        <button id="tour-next" data-act="next" aria-label="Next scene"><kbd>→</kbd></button>
+        <button id="tour-restart" data-act="restart" aria-label="Back to the first frame"><kbd>R</kbd> restart</button>
+      </div>`;
     const el = Object.fromEntries([...slot.querySelectorAll('[data-t]')].map((n) => [n.dataset.t, n]));
     const segs = [...slot.querySelectorAll('.tour-seg')];
     const fills = segs.map((n) => n.firstElementChild);
     slot.querySelector('.tour-bar').addEventListener('click', (e) => {
       const b = e.target.closest('.tour-seg');
-      if (b) go(Number(b.dataset.i));
+      if (!b) return;
+      b.blur(); // keep the keyboard on the page, so Space does not press the button again
+      go(Number(b.dataset.i));
+    });
+    slot.querySelector('.tour-keys').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-act]');
+      if (!b) return;
+      b.blur();
+      ({ toggle, prev, next, restart })[b.dataset.act]();
     });
     let shownSecond = -1;
 
@@ -497,6 +519,7 @@ export default {
       else if (phase === 'run' && holding()) label = index >= scenes.length - 1 && !single ? 'Finished' : 'Holding';
       else if (phase === 'run') label = 'Playing';
       el.state.textContent = label;
+      el.play.textContent = phase === 'run' && !holding() ? 'pause' : 'play';
       el.count.textContent = index >= 0 ? `· scene ${index + 1} of ${scenes.length}` : `· ${scenes.length} scenes`;
     }
 

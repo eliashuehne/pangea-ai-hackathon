@@ -15,7 +15,9 @@ Dragging, rotating or zooming the map by hand pauses the flight. `Space` continu
 
 Before `Space` was pressed once, the arrow keys step through the scenes by hand: each scene plays and then holds with a slow orbit until the next key. After `Space`, scenes follow each other by themselves.
 
-The panel shows the scene, the time left in it and the time of the whole flight. A click on a segment of the bar jumps to that scene.
+The panel shows the scene, the time left in it and the time of the whole flight. A click on a segment of the bar jumps to that scene. The buttons under the bar do the same as the keys.
+
+Fixed selectors for recorders and tests: `#tour-play`, `#tour-prev`, `#tour-next`, `#tour-restart`, and `#tour-scene-<id>` for the segment of a scene.
 
 ## Recording
 
@@ -33,7 +35,7 @@ The scene ids are the `id` fields in `tour.json`. After a scene or the flight ha
 
 For a tool that needs to know when a take is over: the page fires the window event `twin:tour` with `detail.type` `start`, `scene`, `hold` (a single scene ended) and `end` (the flight ended). The same list is in `twin.shared.tour.log`. `twin.shared.tour` also has `start(id)`, `go(id)`, `showEnd(id)`, `pause()`, `state()`.
 
-The flight runs on the wall clock. On a slow machine it drops frames and still takes exactly the scripted time.
+The flight follows the page clock (`performance.now`), the same clock the core's frame loop uses. A recorder that slows the page clock, as demoreel does, records it at the right speed. On a slow machine the flight drops frames and still takes exactly the scripted time. A recorder can wait for `body[data-ready="1"]`, which the core sets after loading; the take then starts after the lead time.
 
 ## A scene
 
@@ -42,9 +44,9 @@ The flight runs on the wall clock. On a slow machine it drops frames and still t
   "id": "riverbed",
   "chapter": "today",
   "title": "The old riverbed of the Turia",
-  "caption": "The old riverbed of the Turia floods {{valencia.today.flood_river.riverbed_depth_m}} metres deep.",
-  "sub": "River flood, {{control:river.note}}",
-  "duration_s": 9,
+  "caption": "The river flood fills the old bed of the Turia {{valencia.today.ciutat_arts.flood_river_depth_m}} metres deep beside the Ciutat de les Arts i les Ciències.",
+  "sub": "The data show the river flood for this scenario: {{control:river.note}}.",
+  "duration_s": 8,
   "move_s": 5,
   "view": { "longitude": -0.355, "latitude": 39.461, "zoom": 13.8, "pitch": 64, "bearing": -40 },
   "end": { "longitude": -0.361, "latitude": 39.467, "bearing": -30 },
@@ -66,25 +68,26 @@ Keep bearings close between neighbouring scenes. The camera turns the short way,
 
 ## Texts and numbers
 
+Every caption is a full sentence that says what the picture shows and, where it holds a number, where the number comes from. No slogans, no fragments. Scene titles in the panel may be short.
+
 No number is typed into a caption. The module reports a typed digit in the panel.
 
-- `{{<id>}}` is filled from `data/numbers.json` and the receipt of that number is added to the small line. If the id is not in the registry, the caption shows "receipt missing" in its place.
+- `{{<id>}}` is filled from `data/numbers.json` through `ctx.numbers.verified(id)`, and the receipt of that number is added to the small line. If the id is not in the registry, or its entry is not verified yet, the caption shows "receipt missing" in its place.
 - `{{control:<id>.note}}` is the scenario label of a worst-case switch, taken from the hazards module (for example the return period of the river flood).
 
-Ids the captions use today:
+Ids the captions use:
 
-| Id | Meaning | Source named in the script |
+| Scene | Id | In the registry |
 |---|---|---|
-| `valencia.today.residents` | residents of Valencia | `check_city` |
-| `valencia.today.flood_river.residents_in_zone` | residents in the river flood zone | `check_city` |
-| `valencia.today.flood_coast.residents_in_zone` | residents in the coastal flood zone | `check_city` |
-| `valencia.today.wildfire.residents_in_zone` | residents in the wildfire zone | `check_city` |
-| `valencia.today.flood_river.riverbed_depth_m` | water depth in the old riverbed, metres | `read_sites` |
-| `valencia.today.network.parts` | parts the city splits into when streets in the zones are closed | `scripts/network_check.py` |
-| `valencia.plan.residents_moved` | residents who move in the plan | checked plan |
-| `valencia.plan.mean_move_m` | mean distance of a move, metres | checked plan |
-| `valencia.plan.network.riverbed_crossings` | crossings of the network over the old riverbed | network model |
-| `valencia.plan.residents_in_zone` | residents in any hazard zone after the plan | `read_sites` on all housing |
-| `valencia.plan.districts_cut_off` | districts cut off after the plan | network check |
+| `today` | `valencia.city.population.residents` | yes |
+| `riverbed` | `valencia.today.ciutat_arts.flood_river_depth_m` | yes |
+| `river` | `valencia.today.flood_river.residents_in_zone` | yes |
+| `coast` | `valencia.today.flood_coast.residents_in_zone` | yes |
+| `fire` | `valencia.today.wildfire.residents_in_zone` | yes |
+| `split` | `valencia.today.any_zone.residents_about`, `valencia.limits.hot_days.grain_km`, `valencia.today.network_split.north_pct`, `valencia.today.network_split.south_pct` | yes |
+| `plan` | `valencia.plan.population.residents`, `valencia.plan.moves.residents`, `valencia.plan.moves.mean_distance_m`, `valencia.plan.freed_land.area_km2` | announced |
+| `district` | `valencia.plan.districts.count` | announced |
+| `crossings` | `valencia.network.crossings.count` | announced |
+| `all` | `valencia.plan.flood_river.residents_in_zone`, `valencia.plan.flood_coast.residents_in_zone`, `valencia.plan.wildfire.residents_in_zone` | announced |
 
-If the registry uses other ids, change them in `tour.json`; nothing else depends on them.
+"In the registry" refers to `data/numbers.json` on the branch `register-readme`. If an announced id gets another name, change it in `tour.json`; nothing else depends on it.
