@@ -1,0 +1,29 @@
+{
+ "plan": "valencia_housing_v0",
+ "sources": {
+  "grid_people_hazards": "6b9539797ece4388",
+  "grid_land_cover": "28b471bd4bc88dc6",
+  "check_city": "9924905561477caa",
+  "boundary_find_place": "6d3ee25abd3381f0",
+  "boundary_ref": "e39384d8b7900f24"
+ },
+ "geometry": "MultiPolygon of 100 m grid cells, inset 0.1 m",
+ "density_cap_per_ha": 313.9,
+ "density_cap_rule": "P90 of residents per ha over 10139 populated interior cells",
+ "population_declared": 860025,
+ "population_grid": 860025.26,
+ "residents_moved": 170323,
+ "residents_moved_from_zone_cells": 163279,
+ "residents_moved_from_safe_edge_cells": 7044,
+ "move_distance_mean_m": 1768,
+ "move_distance_max_m": 20271,
+ "receiving_cells_used": 1825,
+ "receiving_cells_eligible": 3958,
+ "districts": 128,
+ "district_vertices_total": 3075,
+ "freed_features": 322,
+ "freed_cells": 5258,
+ "freed_area_m2": 40345328,
+ "freed_built_m2_before": 6428291,
+ "max_district_density_per_ha": 510.8
+}
