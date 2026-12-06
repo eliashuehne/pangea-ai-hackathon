@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "project_id": "valencia",
+  "note": "Fixed inputs of the impact model's named scenarios. Each scenario is one request to the engine, written as the twin's planner sends it; 'cd backend && python3 -m twin_api.impact.cli run' runs them in this order and writes data/impact/scenario_results.json, the register fragment data/numbers.d/impact.json and the API examples contracts/examples/impact-*.json. An apply_candidate action needs its optimize scenario earlier in the list. Scenario names become the subject of the register ids (valencia.impact.<name>.<measure>).",
+  "examples": {
+    "evaluate": "wetland_sh_w_07_10_moved",
+    "optimize": "park_new_5ha"
+  },
+  "scenarios": [
+    {
+      "name": "plan_unchanged",
+      "kind": "evaluate",
+      "title": "plan v0e without any change",
+      "used_in": ["film", "twin"],
+      "request": {"actions": []}
+    },
+    {
+      "name": "park_new_5ha",
+      "kind": "optimize",
+      "title": "best places for a new park of 5 ha, all group weights 1",
+      "used_in": ["film", "twin"],
+      "request": {"object_type": "park", "size": 5}
+    },
+    {
+      "name": "park_new_5ha_best",
+      "kind": "evaluate",
+      "title": "a new park of 5 ha on the optimizer's best place",
+      "used_in": ["film", "twin"],
+      "request": {"actions": [{"apply_candidate": {"scenario": "park_new_5ha", "rank": 1}}]}
+    },
+    {
+      "name": "wetland_sh_w_07_10_better",
+      "kind": "optimize",
+      "title": "better places for retention wetland SH-W-07-10, all group weights 1",
+      "used_in": ["film", "twin"],
+      "request": {"object_type": "wetland", "size": 5.4, "move_object_id": "wetland:SH-W-07-10"}
+    },
+    {
+      "name": "wetland_sh_w_07_10_moved",
+      "kind": "evaluate",
+      "title": "retention wetland SH-W-07-10 moved to the optimizer's best place for it",
+      "used_in": ["film", "twin"],
+      "request": {"actions": [{"apply_candidate": {"scenario": "wetland_sh_w_07_10_better", "rank": 1}}]}
+    },
+    {
+      "name": "flood_park_fp_ob_better",
+      "kind": "optimize",
+      "title": "better places for flood park FP-OB, all group weights 1",
+      "used_in": ["film", "twin"],
+      "request": {"object_type": "park", "size": 108.1, "move_object_id": "flood_park:FP-OB"}
+    },
+    {
+      "name": "flood_park_fp_ob_moved",
+      "kind": "evaluate",
+      "title": "flood park FP-OB moved to the optimizer's best place for it",
+      "used_in": ["film", "twin"],
+      "request": {"actions": [{"apply_candidate": {"scenario": "flood_park_fp_ob_better", "rank": 1}}]}
+    }
+  ]
+}
