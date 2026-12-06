@@ -1189,6 +1189,22 @@ def write_fragment(ns, meta):
               "Length of the stage 1 network over the length of the cheapest tree on the same roads.",
               "As for the grown network, on the stage 1 tubes."),
         ]
+    if s1:
+        nums += [
+            e("shortest_paths.trip_mean_m", "measures.stage1.trip_mean_m_weighted", "m",
+              "Mean trip length between districts on the stage 1 network, weighted by the residents of both districts.",
+              "As for the grown network, on the stage 1 tubes."),
+            e("grown.on_shortest_paths_pct", "measures.grown.on_stage1_share", "%",
+              "Share of the grown network's length that lies on the stage 1 network.",
+              "Length of the tubes in both networks over the length of the grown network, times 100.",
+              value=round(100 * g["on_stage1_share"], 1), scale=100, rnd=1),
+            {"id": "valencia.growth.grown.length_share_of_shortest_paths_pct", "unit": "%",
+             "text": "Length of the grown network as a share of the length of the stage 1 network on the same districts.",
+             "value": round(100 * g["length_km"] / s1["length_km"], 1),
+             "source": {"kind": "calc", "expr": "100 * grown / stage1", "round": 1,
+                        "inputs": {"grown": "valencia.growth.grown.length_km",
+                                   "stage1": "valencia.growth.shortest_paths.length_km"}}},
+        ]
     nums.append(e("mst.length_km", "measures.mst.length_km", "km",
                   "Length of the cheapest tree that joins all districts on Valencia's safe roads and candidate crossings.",
                   "Minimum spanning tree of the district anchors over shortest road distances in the model domain, laid on the roads as the union of its paths."))
@@ -1225,7 +1241,7 @@ def svg_scatter(path, rows, title):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
            f'<text x="{pad}" y="28" font-family="Helvetica,Arial" font-size="15" fill="#222">{title}</text>']
-    for k, (key, label, y0, y1) in enumerate((("md", "Transport MD_MST (lower is better)", 0.5, 1.05),
+    for k, (key, label, y0, y1) in enumerate((("md", "Transport MD_MST (lower is better)", 0.4, 1.05),
                                               ("ft", "Fault tolerance FT (share of single failures)", 0.0, 1.0))):
         ox, oy = pad + k * (pw + pad), pad + 10
         out.append(f'<rect x="{ox}" y="{oy}" width="{pw}" height="{ph}" fill="none" stroke="#999"/>')
@@ -1236,24 +1252,49 @@ def svg_scatter(path, rows, title):
             yv = y0 + (y1 - y0) * t / 4
             out.append(f'<text x="{ox + pw * t / 4}" y="{oy + ph + 16}" text-anchor="middle" font-family="Helvetica,Arial" font-size="10" fill="#555">{xv:.2f}</text>')
             out.append(f'<text x="{ox - 6}" y="{oy + ph - ph * t / 4 + 4}" text-anchor="end" font-family="Helvetica,Arial" font-size="10" fill="#555">{yv:.2f}</text>')
+        placed = []
         for r in rows:
             y = r[key]
             if y is None:
                 continue
             px = ox + pw * (r["x"] - x0) / (x1 - x0)
             py = oy + ph - ph * (y - y0) / (y1 - y0)
+            ly = py - 6
+            while any(abs(ly - q) < 12 and abs(px - qx) < 60 for qx, q in placed):
+                ly += 12
+            placed.append((px, ly))
             out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="{r["color"]}" fill-opacity="0.85"/>')
-            out.append(f'<text x="{px + 7:.1f}" y="{py - 6:.1f}" font-family="Helvetica,Arial" font-size="10" fill="#333">{r["label"]}</text>')
+            out.append(f'<text x="{px + 7:.1f}" y="{ly:.1f}" font-family="Helvetica,Arial" font-size="10" fill="#333">{r["label"]}</text>')
     out.append("</svg>")
     Path(path).write_text("\n".join(out), encoding="utf-8")
 
 
+def sweep_rows(doc):
+    ref, runs, stage1 = doc["mst"], doc["runs"], doc.get("stage1")
+    rows = [{"x": r["cost_tl_mst"], "md": r["transport_md_mst"], "ft": r["fault_tolerance_links"],
+             "label": f"I0 {r['I0']:g}" + (f", g {r['gamma']:g}" if r["gamma"] != 1.8 else ""),
+             "color": "#d62728"} for r in runs]
+    rows.append({"x": 1.0, "md": 1.0, "ft": ref["fault_tolerance_links"], "label": "MST", "color": "#555"})
+    if stage1:
+        rows.append({"x": stage1["cost_tl_mst"], "md": stage1["transport_md_mst"],
+                     "ft": stage1["fault_tolerance_links"], "label": "stage 1", "color": "#1f77b4"})
+    return rows
+
+
+SWEEP_TITLE = "Valencia: cost, transport and fault tolerance of the grown networks (as Fig. 3 of Tero et al. 2010)"
+
+
 def cmd_sweep(ns):
     from multiprocessing import Pool
-    dpath = Path(ns.districts)
-    dpath = dpath if dpath.is_absolute() else ROOT / dpath
     out = Path(ns.out)
     out = out if out.is_absolute() else ROOT / out
+    if ns.replot:
+        doc = json.load(open(out / "sweep.json", encoding="utf-8"))
+        svg_scatter(out / "sweep.svg", sweep_rows(doc), SWEEP_TITLE)
+        log(f"wrote {out / 'sweep.svg'}")
+        return
+    dpath = Path(ns.districts)
+    dpath = dpath if dpath.is_absolute() else ROOT / dpath
     model = prepare(dpath, None)
     m = len(model["edges"])
     ref = network_measures(model, mst_reference(model, set(range(m))))
@@ -1280,15 +1321,15 @@ def cmd_sweep(ns):
                       "districts": ns.districts, "districts_git": ns.districts_git, "districts_sha256": sha256(dpath)},
            "runs": runs, "mst": ref, "stage1": stage1}
     bn.write_json(out / "sweep.json", doc, indent=1)
-    rows = [{"x": r["cost_tl_mst"], "md": r["transport_md_mst"], "ft": r["fault_tolerance_links"],
-             "label": f"I0 {r['I0']:g}" + (f", g {r['gamma']:g}" if r["gamma"] != 1.8 else ""),
-             "color": "#d62728"} for r in runs]
-    rows.append({"x": 1.0, "md": 1.0, "ft": ref["fault_tolerance_links"], "label": "MST", "color": "#555"})
-    if stage1:
-        rows.append({"x": stage1["cost_tl_mst"], "md": stage1["transport_md_mst"],
-                     "ft": stage1["fault_tolerance_links"], "label": "stage 1", "color": "#1f77b4"})
-    svg_scatter(out / "sweep.svg", rows, "Valencia: cost, transport and fault tolerance of the grown networks (as Fig. 3 of Tero et al. 2010)")
+    svg_scatter(out / "sweep.svg", sweep_rows(doc), SWEEP_TITLE)
     log(f"wrote {out / 'sweep.json'}")
+
+
+def cmd_fragment(ns):
+    """Write the register fragment again from network/growth/meta.json, without a model run."""
+    meta = json.load(open(ROOT / "network/growth/meta.json", encoding="utf-8"))
+    write_fragment(ns, meta)
+    log(f"wrote {ns.fragment}")
 
 
 def cmd_test(ns):
@@ -1346,6 +1387,10 @@ def main() -> int:
     p.add_argument("--alive", type=float, default=ALIVE_REL)
     p.add_argument("--light", type=float, default=LIGHT)
     p.add_argument("--workers", type=int, default=7)
+    p.add_argument("--replot", action="store_true", help="only redraw sweep.svg from sweep.json")
+    p = sub.add_parser("fragment", help="write data/numbers.d/growth.json again from network/growth/meta.json")
+    p.add_argument("--stage1", default="network")
+    p.add_argument("--fragment", default="data/numbers.d/growth.json")
     ns = ap.parse_args()
     if ns.cmd == "prepare":
         cmd_prepare(ns)
@@ -1355,6 +1400,8 @@ def main() -> int:
         cmd_build(ns)
     elif ns.cmd == "sweep":
         cmd_sweep(ns)
+    elif ns.cmd == "fragment":
+        cmd_fragment(ns)
     return 0
 
 

@@ -624,6 +624,91 @@
    }
   },
   {
+   "id": "valencia.growth.shortest_paths.trip_mean_m",
+   "value": 4793.7,
+   "unit": "m",
+   "text": "Mean trip length between districts on the stage 1 network, weighted by the residents of both districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/grow_network.py",
+    "command": "python3 -I scripts/grow_network.py build --stage1 network/growth/stage1_v0e",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "As for the grown network, on the stage 1 tubes. Districts: housing plan file with sha256 9ea6dc900f54 (origin/plan-v0e d0b857f plan/districts.geojson).",
+    "output": "network/growth/meta.json",
+    "path": "measures.stage1.trip_mean_m_weighted"
+   }
+  },
+  {
+   "id": "valencia.growth.grown.on_shortest_paths_pct",
+   "value": 88.2,
+   "unit": "%",
+   "text": "Share of the grown network's length that lies on the stage 1 network.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/grow_network.py",
+    "command": "python3 -I scripts/grow_network.py build --stage1 network/growth/stage1_v0e",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Length of the tubes in both networks over the length of the grown network, times 100. Districts: housing plan file with sha256 9ea6dc900f54 (origin/plan-v0e d0b857f plan/districts.geojson).",
+    "output": "network/growth/meta.json",
+    "path": "measures.grown.on_stage1_share",
+    "scale": 100,
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.growth.grown.length_share_of_shortest_paths_pct",
+   "unit": "%",
+   "text": "Length of the grown network as a share of the length of the stage 1 network on the same districts.",
+   "value": 39.7,
+   "source": {
+    "kind": "calc",
+    "expr": "100 * grown / stage1",
+    "round": 1,
+    "inputs": {
+     "grown": "valencia.growth.grown.length_km",
+     "stage1": "valencia.growth.shortest_paths.length_km"
+    }
+   }
+  },
+  {
    "id": "valencia.growth.mst.length_km",
    "value": 103.44,
    "unit": "km",

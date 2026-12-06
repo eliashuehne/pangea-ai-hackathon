@@ -27,6 +27,7 @@ Source: Tero, A., Takagi, S., Saigusa, T., Ito, K., Bebber, D. P., Fricker, M. D
 | `crossings.geojson` | the places where the grown network passes a counted zone or leaves the city boundary, with the stage 1 crossings on the same tubes |
 | `meta.json` | parameters with sources, rules, inputs with call ids, measures and comparison |
 | `panels.svg` | four moments of the run, laid out as Fig. 4 of the paper |
+| `sweep.json`, `sweep.svg` | the model for the I0 range of Fig. 3 of the paper and for the values closest to the Tokyo rail network: cost against transport and fault tolerance |
 | `stage1_v0e/` | stage 1 (`scripts/build_network.py`) run on housing plan v0e, the reference for the comparison until stage 1 itself is rebuilt on that plan |
 
 ## Reproduce
@@ -35,4 +36,4 @@ Source: Tero, A., Takagi, S., Saigusa, T., Ito, K., Bebber, D. P., Fricker, M. D
 python3 -I scripts/grow_network.py build --stage1 network/growth/stage1_v0e
 ```
 
-Standard library only; about four minutes on a laptop. The run is seeded, so the same inputs give the same network. The numbers go to `data/numbers.d/growth.json`.
+Standard library only; about four minutes on a laptop. `sweep` runs the parameter range (`--workers` processes), `fragment` writes the register fragment again from `meta.json`. The run is seeded, so the same inputs give the same network. The numbers go to `data/numbers.d/growth.json`.
