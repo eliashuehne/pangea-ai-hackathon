@@ -2,6 +2,8 @@
 
 A study of the design session "camera and animation" (directions B1 to B3). It is not part of the twin. It shows the same sequence three times, each in another motion language: the approach to the old bed of the Turia, the river flood rising, and the change to the plan.
 
+Two more scores, U1 and U2, came from Johannes' feedback on the first round (the moves were hard to read, too fast, too much at once). They show the change to the plan one step at a time over 25 seconds: the flood, the buildings in the flood zone, four moves one after another, the park. U1 moves dots along a line, U2 flies blocks over the city.
+
 The world is a light stand-in (light ground, light buildings, light sky) so that the motion can be judged apart from the colours. The data are the Valencia files of the repo: buildings, roads, land cover, the river flood depth of the 1-in-500-year scenario, the plan and the network.
 
 ## Open it
@@ -14,7 +16,7 @@ Then open http://localhost:8824/twin/motion/ .
 
 | URL | What it does |
 |---|---|
-| `?dir=B1`, `?dir=B2`, `?dir=B3` | Which score. |
+| `?dir=B1`, `?dir=B2`, `?dir=B3`, `?dir=U1`, `?dir=U2` | Which score. |
 | `&t=<seconds>` | A still of that moment. |
 | `&autoplay=1`, `&loop=1` | Play once, or again and again. |
 | `&hud=1` | Score time and frames per second. |
@@ -65,6 +67,8 @@ Everything on screen is a pure function of the score time `t`. While a score pla
 | `tracks.moves`, `tracks.moves_lines` | The moves of residents as travelling marks, or as still lines for the largest moves. |
 | `tracks.receive` | Buildings in districts where at least 20 percent of the plan residents move in get a warm tone and grow by 22 percent. Both are display assumptions of this study. |
 | `tracks.network` | Growth of the network, in order of the distance along the network. |
+| `tracks.affected` | Buildings on land that the plan clears take the colour of the origin, and a circle appears at each origin of a featured flow. |
+| `flows` | Moves that play one after another, with `tracks.moves` as their clock. The `count` largest flows whose two ends lie within `radius_m` of `centre` and whose length is between `min_m` and `max_m` are featured, one per block at each end, in the order given by `sweep_bearing`. They share the first `featured_share` of the clock in turn. In its turn a flow shows its line, then its marks leave one by one (`marks`: `"dots"` on the line or `"blocks"` through the air, one mark per `residents_per_mark`), then they arrive. The circle at the origin shrinks with the residents who have left, the circle at the destination grows with those who have arrived; the area of a circle follows the residents of the flow. Buildings follow the flow of their block. Every other flow follows together in the rest of the clock, without a line. A flow runs from where the leaving buildings of its block stand to where the buildings of the receiving districts in its block stand (`plan/moves.json` names blocks of 1 km). |
 | `wave` | The order in which `vacate`, `green` and the start of each move pass over the city: `"none"` (all at once), `"radial"` (outwards from `origin` over `radius_m`) or `"directional"` (along `bearing` from `origin` over `length_m`). `soft` is the width of the soft edge. |
 | `moves_style` | `"arcs"` with a peak height as a share of the length and a travelling mark of length `trail`, or `"tokens"`: one dot per move slides over the ground. |
 | `captions` | Text from `twin/tour/tour.json`: `scene` is the scene id, `step` an index into its `steps`. The texts are not changed. `count` says how the first number of the caption appears: `"continuous"` follows the track named in `follow`, `"steps"` follows it in that many steps, `"none"` shows the final number at once. Numbers come from `data/numbers.json`. |

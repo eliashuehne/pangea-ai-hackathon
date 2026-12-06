@@ -38,6 +38,11 @@ const BLOCK_CELLS = 10; // a block of moves.json is 10 x 10 cells of the 100 m g
 const MOVE_SEGMENTS = 20;
 const MOVE_MIN_M = 120; // shorter moves are not drawn
 const MOVE_MAJOR_SHARE = 0.6; // still lines show only the largest moves that together carry this share of the moving residents
+const FLOW_SEGMENTS = 28; // points on the path of a flow
+const FLOW_BOW = 0.14; // sideways bow of a flow path, as a share of its length
+const FLOW_RADIUS_M = 2.1; // radius of a flow circle in metres per square root of its residents
+const BLOCK_RADIUS_M = 58; // size of a flying block
+const BLOCK_HEIGHT_M = 50;
 const SNAPSHOT_LEAD_S = 0.25; // how long before a dissolve the outgoing picture is copied each frame
 const LIMITS = { maxPitch: 85, minZoom: 8.5, maxZoom: 19.5 };
 const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
@@ -48,7 +53,7 @@ const LOOK = {
   far: [229, 225, 216],
   building: [252, 251, 248],
   buildingLine: [150, 156, 166, 120],
-  receiving: [255, 222, 170],
+  receiving: [255, 228, 186],
   road: [255, 255, 255],
   waterBody: [176, 208, 234],
   floodShallow: [150, 202, 246],
@@ -57,6 +62,9 @@ const LOOK = {
   parkCoast: [196, 214, 160],
   parkFire: [186, 200, 128],
   moves: [58, 68, 84],
+  affected: [242, 150, 136], // buildings that stand in the flood zone
+  from: [224, 84, 68], // where residents leave
+  to: [232, 138, 20], // where they arrive
   network: [236, 138, 18],
   networkTip: [255, 196, 70]
 };
@@ -301,10 +309,30 @@ function groundImage(g) {
 }
 
 const D = {};
+const pad2 = (n) => String(n).padStart(2, '0');
+const blockOf = (lon, lat) => `${pad2(Math.floor((lon - g100.west) / g100.dx / BLOCK_CELLS))}-${pad2(Math.floor((g100.north - lat) / g100.dy / BLOCK_CELLS))}`;
+const blockCentre = (key) => {
+  const m = /^(\d+)-(\d+)$/.exec(String(key));
+  return m ? [g100.west + (Number(m[1]) + 0.5) * BLOCK_CELLS * g100.dx, g100.north - (Number(m[2]) + 0.5) * BLOCK_CELLS * g100.dy] : null;
+};
+// per block: where the buildings stand that leave, and where buildings stand in districts that take residents in
+const blockSums = { leave: new Map(), intake: new Map() };
+const addTo = (map, key, pos) => {
+  const sum = map.get(key) || [0, 0, 0];
+  sum[0] += pos[0];
+  sum[1] += pos[1];
+  sum[2]++;
+  map.set(key, sum);
+};
+const centroidOf = (map, key) => {
+  const sum = map.get(key);
+  return sum ? [sum[0] / sum[2], sum[1] / sum[2]] : null;
+};
 
 // ---- plan cells: land that is cleared, districts that take in residents
 const freedCells = new Set();
 const receivingCells = new Set();
+const intakeCells = new Set(); // cells of every district that takes in residents
 D.freed = [];
 for (const f of (freedFile && freedFile.features) || []) {
   const polys = polysOf(f);
@@ -315,7 +343,9 @@ for (const f of (freedFile && freedFile.features) || []) {
 }
 for (const f of (districtsFile && districtsFile.features) || []) {
   const p = f.properties || {};
-  if (!(Number(p.residents_moved_in) > 0) || Number(p.residents_moved_in) / Math.max(1, Number(p.residents)) < RECEIVE_MIN_SHARE) continue;
+  if (!(Number(p.residents_moved_in) > 0)) continue;
+  cellsInside(polysOf(f), intakeCells);
+  if (Number(p.residents_moved_in) / Math.max(1, Number(p.residents)) < RECEIVE_MIN_SHARE) continue;
   cellsInside(polysOf(f), receivingCells);
 }
 
@@ -338,10 +368,15 @@ D.bReceiving = [];
         if (hc > 0) h = hc;
       }
       const cell = g100.index(pos[0], pos[1]);
-      const row = { polygon, h, pos, order: 0 };
-      if (freedCells.has(cell)) D.bLeaving.push(row);
-      else if (receivingCells.has(cell)) D.bReceiving.push(row);
-      else D.bStatic.push(row);
+      const row = { polygon, h, pos, order: 0, block: blockOf(pos[0], pos[1]) };
+      if (freedCells.has(cell)) {
+        D.bLeaving.push(row);
+        addTo(blockSums.leave, row.block, pos);
+      } else {
+        if (intakeCells.has(cell)) addTo(blockSums.intake, row.block, pos);
+        if (receivingCells.has(cell)) D.bReceiving.push(row);
+        else D.bStatic.push(row);
+      }
     }
   }
 }
@@ -428,6 +463,32 @@ D.moves = [];
   }
 }
 
+// ---- flows: one per entry of moves.json, from where the leaving buildings of its block stand
+// to where the buildings of the receiving districts in its block stand
+D.flows = [];
+{
+  const list = Array.isArray(movesFile) ? movesFile : (movesFile && movesFile.moves) || [];
+  list.forEach((m, i) => {
+    const residents = Number(m.residents) || 0;
+    const from = centroidOf(blockSums.leave, m.from_block) || blockCentre(m.from_block);
+    const to = centroidOf(blockSums.intake, m.to_block) || blockCentre(m.to_block);
+    if (residents <= 0 || !from || !to) return;
+    const dx = (to[0] - from[0]) * M_PER_LON;
+    const dy = (to[1] - from[1]) * M_PER_LAT;
+    const length = Math.hypot(dx, dy);
+    if (length < MOVE_MIN_M) return;
+    // the path bows to the right of the direction of travel, so two flows between neighbours do not lie on each other
+    const ctrl = [(from[0] + to[0]) / 2 + ((dy / length) * FLOW_BOW * length) / M_PER_LON, (from[1] + to[1]) / 2 - ((dx / length) * FLOW_BOW * length) / M_PER_LAT];
+    D.flows.push({ i, residents, fromBlock: m.from_block, toBlock: m.to_block, from, to, ctrl, length, radius: FLOW_RADIUS_M * Math.sqrt(residents) });
+  });
+}
+const flowPoint = (f, e) => {
+  const a = (1 - e) * (1 - e);
+  const b = 2 * (1 - e) * e;
+  const c = e * e;
+  return [a * f.from[0] + b * f.ctrl[0] + c * f.to[0], a * f.from[1] + b * f.ctrl[1] + c * f.to[1]];
+};
+
 // ---- network: every vertex gets the distance at which the growth reaches it
 D.edges = [];
 D.tMax = 1;
@@ -480,9 +541,89 @@ function setScore(id) {
     r.t0 = (score.wave && score.wave.type !== 'none' ? r.order : hash(r.i, 7)) * (1 - r.travel);
     r.times = r.u.map((u) => r.t0 + r.travel * u);
   }
+  D.featured = [];
+  D.restFlows = [];
+  D.marks = [];
+  if (score.flows) prepareFlows(score.flows);
   orderKey++;
   snapshotFor = -1;
   dirty = true;
+}
+
+/**
+ * Flows that play one after another. The track `moves` is their clock: the featured flows share its
+ * first part in turn, every other flow follows together in the last part.
+ * Inside its turn a flow shows: the line, then its marks leaving one by one, then their arrival.
+ */
+function prepareFlows(cfg) {
+  const [cx, cy] = cfg.centre;
+  const near = (q) => Math.hypot((q[0] - cx) * M_PER_LON, (q[1] - cy) * M_PER_LAT) <= cfg.radius_m;
+  const candidates = D.flows.filter((f) => near(f.from) && near(f.to) && f.length >= (cfg.min_m || 0) && f.length <= (cfg.max_m || Infinity)).sort((a, b) => b.residents - a.residents);
+  const usedFrom = new Set();
+  const usedTo = new Set();
+  const featured = [];
+  for (const f of candidates) {
+    if (featured.length >= cfg.count) break;
+    if (usedFrom.has(f.fromBlock) || usedTo.has(f.toBlock)) continue; // one flow per block at each end reads clearly
+    usedFrom.add(f.fromBlock);
+    usedTo.add(f.toBlock);
+    featured.push(f);
+  }
+  // play order: along one direction across the picture, so the eye travels once
+  const sweep = ((cfg.sweep_bearing ?? 0) * Math.PI) / 180;
+  const along = (f) => (f.from[0] - cx) * M_PER_LON * Math.sin(sweep) + (f.from[1] - cy) * M_PER_LAT * Math.cos(sweep);
+  featured.sort((a, b) => along(a) - along(b));
+  const share = cfg.featured_share ?? 0.86;
+  const per = cfg.residents_per_mark || 800;
+  const arcs = cfg.marks === 'blocks';
+  const set = new Set(featured);
+  const timing = (f, t0, t1, isFeatured) => {
+    const w = t1 - t0;
+    f.featured = isFeatured;
+    f.t0 = t0;
+    f.t1 = t1;
+    f.dep0 = t0 + 0.26 * w; // first mark leaves
+    f.depN = t0 + 0.6 * w; // last mark leaves
+    f.travel = 0.32 * w;
+    f.peak = arcs ? Math.max(110, 0.22 * f.length) : 0;
+    f.path = [];
+    f.lineTimes = [];
+    for (let k = 0; k <= FLOW_SEGMENTS; k++) {
+      const u = k / FLOW_SEGMENTS;
+      const q = flowPoint(f, u);
+      f.path.push([q[0], q[1], 10 + Math.sin(Math.PI * u) * f.peak]);
+      f.lineTimes.push(t0 + (0.06 + 0.3 * u) * w);
+    }
+  };
+  featured.forEach((f, k) => timing(f, (k * share) / featured.length, ((k + 1) * share) / featured.length, true));
+  const rest = D.flows.filter((f) => !set.has(f));
+  for (const f of rest) timing(f, share + 0.02, 1, false);
+  D.featured = featured;
+  D.restFlows = rest;
+  for (const f of featured) {
+    const count = Math.max(2, Math.min(12, Math.round(f.residents / per)));
+    f.marks = count;
+    for (let j = 0; j < count; j++) {
+      const dep = f.dep0 + ((f.depN - f.dep0) * j) / (count - 1);
+      D.marks.push({ f, j, dep, arr: dep + f.travel });
+    }
+  }
+  // buildings follow the flow of their block: they go when its marks leave, and change when they arrive
+  const leaveOf = new Map();
+  const arriveOf = new Map();
+  for (const f of [...rest, ...featured]) {
+    leaveOf.set(f.fromBlock, f);
+    arriveOf.set(f.toBlock, f);
+  }
+  const restStart = share + 0.02;
+  D.bLeaving.forEach((d, i) => {
+    const f = leaveOf.get(d.block);
+    d.order = f ? f.dep0 + (f.depN - f.dep0 + f.travel * 0.5) * hash(i, 21) : restStart + (1 - restStart) * (0.2 + 0.6 * hash(i, 21));
+  });
+  D.bReceiving.forEach((d, i) => {
+    const f = arriveOf.get(d.block);
+    d.order = f ? f.dep0 + f.travel + (f.depN - f.dep0) * hash(i, 22) : restStart + (1 - restStart) * (0.5 + 0.45 * hash(i, 22));
+  });
 }
 
 // ---------------------------------------------------------------- captions
@@ -600,6 +741,12 @@ function layersAt(S) {
   const style = score.moves_style || {};
   const trail = style.trail || 0.2;
   const tokens = style.kind === 'tokens';
+  const flowMode = !!score.flows;
+  const P = S.moves; // the clock of the flows
+  const FS = 0.02; // soft edge of buildings that go or change with their flow
+  const overlay = { depthCompare: 'always', depthWriteEnabled: false };
+  const blocks = flowMode && score.flows.marks === 'blocks';
+  const markState = (m) => clamp01((P - m.dep) / (m.arr - m.dep));
   return [
     new L.SolidPolygonLayer({ id: 'far', data: D.far, getPolygon: (d) => d.polygon, getFillColor: LOOK.far, material: false }),
     D.ground && new L.BitmapLayer({ id: 'ground', image: D.ground.image, bounds: D.ground.bounds }),
@@ -626,21 +773,97 @@ function layersAt(S) {
       getPolygonOffset: ({ layerIndex }) => [0, -layerIndex * 100 - WATER_LIFT_M * 200]
     }),
     new L.SolidPolygonLayer({ id: 'b-static', data: D.bStatic, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h, getFillColor: LOOK.building, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine }),
-    new L.SolidPolygonLayer({
+    !flowMode && new L.SolidPolygonLayer({
       id: 'b-receiving', data: D.bReceiving, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
       elevationScale: 1 + RECEIVE_GROW * S.receive,
       getFillColor: mixRgb(LOOK.building, LOOK.receiving, S.receive).map(Math.round), material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine
     }),
+    // with flows, a receiving building changes when the flow of its block arrives: the plain one goes, the grown one comes
+    flowMode && new L.SolidPolygonLayer({
+      id: 'b-receiving-today', data: D.bReceiving, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
+      getFillColor: LOOK.building, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
+      visible: P < 1,
+      getFilterValue: (d) => d.order, updateTriggers: { getFilterValue: orderKey },
+      filterRange: [P, 2], filterSoftRange: [P + FS, 2], extensions: [filterExt]
+    }),
+    flowMode && new L.SolidPolygonLayer({
+      id: 'b-receiving-plan', data: D.bReceiving, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
+      elevationScale: 1 + RECEIVE_GROW,
+      getFillColor: LOOK.receiving, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
+      visible: P > 0,
+      getFilterValue: (d) => d.order, updateTriggers: { getFilterValue: orderKey },
+      filterRange: [-1, P], filterSoftRange: [-1, P - FS], extensions: [filterExt]
+    }),
     new L.SolidPolygonLayer({
       id: 'b-leaving', data: D.bLeaving, getPolygon: (d) => d.polygon, extruded: true, getElevation: (d) => d.h,
-      getFillColor: LOOK.building, material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
-      visible: S.vacate < 1,
+      getFillColor: mixRgb(LOOK.building, LOOK.affected, S.affected).map(Math.round), material: BUILDING_MATERIAL, wireframe: WIRE, getLineColor: LOOK.buildingLine,
+      visible: flowMode ? P < 1 : S.vacate < 1,
       // without a wave all leaving buildings sink together and fade at the end of the way down
-      elevationScale: wave ? 1 : Math.max(0.02, 1 - S.vacate),
-      opacity: wave ? 1 : 1 - S.vacate * S.vacate * S.vacate,
+      elevationScale: wave || flowMode ? 1 : Math.max(0.02, 1 - S.vacate),
+      opacity: wave || flowMode ? 1 : 1 - S.vacate * S.vacate * S.vacate,
       getFilterValue: (d) => d.order, updateTriggers: { getFilterValue: orderKey },
-      filterRange: wave ? [gone, 2] : open, filterSoftRange: wave ? [gone + soft, 2] : open,
+      filterRange: flowMode ? [P, 2] : wave ? [gone, 2] : open, filterSoftRange: flowMode ? [P + FS, 2] : wave ? [gone + soft, 2] : open,
       extensions: [filterExt]
+    }),
+    // ---- flows: every other flow as a hairline, the featured ones with circles, a line and marks
+    // where residents leave: the outline stays, so the origin can still be read when everyone has left
+    flowMode && S.affected > 0 && new L.ScatterplotLayer({
+      id: 'flow-from-outline', data: D.featured, getPosition: (d) => [d.from[0], d.from[1], 6],
+      getRadius: (d) => d.radius * CURVES.out(S.affected), radiusUnits: 'meters', filled: false, stroked: true,
+      getLineColor: [...LOOK.from, 150], getLineWidth: 1.5, lineWidthUnits: 'pixels',
+      parameters: overlay, updateTriggers: { getRadius: [S.affected, orderKey], getPosition: orderKey }
+    }),
+    flowMode && (S.affected > 0 || P > 0) && new L.ScatterplotLayer({
+      id: 'flow-from', data: D.featured, getPosition: (d) => [d.from[0], d.from[1], 6],
+      // the circle shows the residents who still live here: it appears with the marked buildings and shrinks as the marks leave
+      getRadius: (d) => d.radius * CURVES.out(S.affected) * Math.sqrt(1 - clamp01((P - d.dep0) / (d.depN - d.dep0))),
+      radiusUnits: 'meters', getFillColor: [...LOOK.from, 110], stroked: true, getLineColor: [...LOOK.from, 255], getLineWidth: 2.5, lineWidthUnits: 'pixels',
+      parameters: overlay, updateTriggers: { getRadius: [P, S.affected, orderKey], getPosition: orderKey }
+    }),
+    flowMode && P > 0 && new L.ScatterplotLayer({
+      id: 'flow-to', data: D.featured, getPosition: (d) => [d.to[0], d.to[1], 6],
+      // the circle shows the residents who have arrived
+      getRadius: (d) => d.radius * Math.sqrt(clamp01((P - (d.dep0 + d.travel)) / (d.depN - d.dep0))),
+      radiusUnits: 'meters', getFillColor: [...LOOK.to, 110], stroked: true, getLineColor: [...LOOK.to, 255], getLineWidth: 2.5, lineWidthUnits: 'pixels',
+      parameters: overlay, updateTriggers: { getRadius: [P, orderKey], getPosition: orderKey }
+    }),
+    flowMode && P > 0 && new L.TripsLayer({
+      id: 'flow-lines', data: D.featured, getPath: (d) => d.path, getTimestamps: (d) => d.lineTimes,
+      currentTime: P, trailLength: 10, fadeTrail: false, getColor: LOOK.moves, getWidth: 12, widthUnits: 'meters', widthMinPixels: 2,
+      capRounded: true, jointRounded: true, opacity: 0.85, parameters: blocks ? {} : overlay, updateTriggers: { getPath: orderKey, getTimestamps: orderKey }
+    }),
+    // marks as dots: they slide along the line and change from the colour of the zone to the colour of the safe district
+    flowMode && !blocks && P > 0 && P < 1 && new L.ScatterplotLayer({
+      id: 'flow-dots', data: D.marks,
+      getPosition: (m) => {
+        const q = flowPoint(m.f, smooth(markState(m)));
+        return [q[0], q[1], 12];
+      },
+      getFillColor: (m) => {
+        const u = markState(m);
+        return [...mixRgb(LOOK.from, LOOK.to, smooth(u)).map(Math.round), u > 0 && u < 1 ? 255 : 0];
+      },
+      getLineColor: (m) => {
+        const u = markState(m);
+        return [255, 255, 255, u > 0 && u < 1 ? 255 : 0];
+      },
+      getRadius: 44, radiusUnits: 'meters', radiusMinPixels: 6, stroked: true, getLineWidth: 1.8, lineWidthUnits: 'pixels',
+      parameters: overlay, updateTriggers: { getPosition: [P, orderKey], getFillColor: [P, orderKey], getLineColor: [P, orderKey] }
+    }),
+    // marks as blocks: each lifts off, flies over the city and lands on the stack of its district
+    blocks && P > 0 && new L.ColumnLayer({
+      id: 'flow-blocks', data: D.marks, diskResolution: 4, angle: 45, radius: BLOCK_RADIUS_M, extruded: true,
+      getPosition: (m) => {
+        const u = markState(m);
+        if (u <= 0) return [m.f.from[0], m.f.from[1], -900];
+        const e = smooth(u);
+        const q = flowPoint(m.f, e);
+        return [q[0], q[1], 4 + Math.sin(Math.PI * e) * m.f.peak + e * m.j * (BLOCK_HEIGHT_M + 4)];
+      },
+      getElevation: BLOCK_HEIGHT_M,
+      getFillColor: (m) => mixRgb(LOOK.from, LOOK.to, smooth(markState(m))).map(Math.round),
+      material: { ambient: 0.7, diffuse: 0.5, shininess: 8, specularColor: [30, 30, 30] },
+      updateTriggers: { getPosition: [P, orderKey], getFillColor: [P, orderKey] }
     }),
     D.edges.length && S.network > 0 && new L.TripsLayer({
       id: 'network', data: D.edges, getPath: (d) => d.path, getTimestamps: (d) => d.times,
@@ -656,7 +879,7 @@ function layersAt(S) {
       id: 'moves-lines', data: D.movesMajor, getPath: (d) => d.path, getWidth: (d) => d.width * 1.1, widthUnits: 'meters', widthMinPixels: 0.8,
       getColor: LOOK.moves, opacity: 0.62 * S.moves_lines, capRounded: true, jointRounded: true, updateTriggers: { getPath: orderKey }
     }),
-    !tokens && S.moves > 0 && S.moves < 1 && new L.TripsLayer({
+    !flowMode && !tokens && S.moves > 0 && S.moves < 1 && new L.TripsLayer({
       id: 'moves', data: D.moves, getPath: (d) => d.path, getTimestamps: (d) => d.times,
       currentTime: S.moves * (1 + trail), trailLength: trail, fadeTrail: true,
       getColor: LOOK.moves, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 1.6,
@@ -664,7 +887,7 @@ function layersAt(S) {
       updateTriggers: { getPath: orderKey, getTimestamps: orderKey }
     }),
     // tokens: one dot per move slides over the ground from its block to its district
-    tokens && S.moves > 0 && S.moves < 1 && new L.ScatterplotLayer({
+    !flowMode && tokens && S.moves > 0 && S.moves < 1 && new L.ScatterplotLayer({
       id: 'moves-tokens', data: D.moves,
       getPosition: (d) => {
         const e = smooth(clamp01((S.moves - d.t0) / d.travel));
@@ -687,7 +910,7 @@ function layersAt(S) {
 
 function stateAt(time) {
   const S = {};
-  for (const name of ['water', 'vacate', 'green', 'moves', 'moves_lines', 'receive', 'network']) S[name] = clamp01(trackAt(score.tracks[name], time, 0));
+  for (const name of ['water', 'vacate', 'green', 'moves', 'moves_lines', 'receive', 'network', 'affected']) S[name] = clamp01(trackAt(score.tracks[name], time, 0));
   S.water_alpha = clamp01(trackAt(score.tracks.water_alpha, time, 1));
   return S;
 }
@@ -789,6 +1012,7 @@ function free() {
 }
 
 window.study = {
+  data: D,
   play,
   seek,
   step,
