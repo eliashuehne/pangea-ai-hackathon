@@ -45,7 +45,7 @@ import { GoogleCredits, ionToken, type Credit } from "./scene/GoogleTiles";
 import { WorldContext } from "./world/context";
 import { GeneratedWorld } from "./world/GeneratedWorld";
 import { PhotorealWorld } from "./world/PhotorealWorld";
-import { freedLandShapes } from "./scene/Proposal";
+import { freedLandShapes } from "./scene/freedLand";
 import { realCityOptions, TerrainFlood, TerrainRelief, TilesDrape, TilesReady, usePlanShapes, useE1, type RealCityOptions, type RealCityState } from "./scene/RealCity";
 import { tilesFrame } from "./scene/terrain";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
@@ -835,8 +835,11 @@ export function Twin({ project, name }: { project: string; name: string }) {
 
   const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
   const layerContext = useMemo<LayerContext | null>(
-    () => (data.meta ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated } : null),
-    [project, data.meta, data.grids, numbers, time, generated],
+    () =>
+      data.meta
+        ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
+        : null,
+    [project, data.meta, data.grids, numbers, time, generated, meshes.buildings],
   );
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
