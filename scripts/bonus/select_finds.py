@@ -18,11 +18,14 @@ confidence and size (see
 RULES): buildings must be compact blocks or large buildings (0.4 to 2 ha;
 bigger patches are neighbourhoods and count as liveable areas), parks at
 least 0.8 ha. Finds stay at least 400 m apart, finds of one class 800 m.
-The first ten places follow quotas (three each for buildings, parks and
-liveable areas, one building site; a class without enough sure candidates
-hands its place on); ten more follow by rank. All twenty count the same:
-PangeAI draws ten finds at random from everything the model reports in the
-zones (Discord, 2026-12-05), so every listed find has to hold.
+The first ten (F01 to F10) follow quotas (three each for buildings, parks
+and liveable areas, one building site; a class without enough sure
+candidates hands its place on); ten more (R01 to R10) follow by rank. After
+an independent check on 25 cm aerial photos, `attach` drops every find the
+photo does not confirm (section aerial_check of the vetting file). The rest
+all count the same: PangeAI draws ten finds at random from everything the
+model reports in the zones (Discord, 2026-12-05), so every listed find has
+to hold. The ids stay as first given, so cards, photos and receipts match.
 
 Visual check: scripts/bonus/cities/<city>.vetting.json lists candidates a
 person looked at and rejected, each with the reason (for example a red sports
@@ -144,8 +147,8 @@ def prepare(ns) -> None:
 
     for i, c in enumerate(picked, 1):
         c["id"] = f"F{i:02d}"
-    for i, c in enumerate(reserve, len(picked) + 1):
-        c["id"] = f"F{i:02d}"
+    for i, c in enumerate(reserve, 1):
+        c["id"] = f"R{i:02d}"
     sel = picked + reserve
     (CACHE / "selection.json").write_text(json.dumps(sel, indent=1))
     sites = [{"id": c["id"], "geometry": {"type": "Point", "coordinates": c["point"]},
@@ -181,8 +184,14 @@ def toolkit_answers(call_ids: list[str]) -> list[tuple[list[float], dict]]:
 def attach(ns) -> None:
     sel = json.loads((CACHE / "selection.json").read_text())
     answers = toolkit_answers(ns.call_ids)
+    vet_path = config.CITIES / f"{ns.city_name}.vetting.json"
+    dropped = json.loads(vet_path.read_text()).get("aerial_check", {}).get("dropped", []) if vet_path.exists() else []
     feats, rows = [], []
     for c in sel:
+        drop = next((d for d in dropped if dist_m(d["point"], c["point"]) <= 1), None)
+        if drop:
+            print(f"{c['id']}: not counted after the aerial check ({drop['reason']})")
+            continue
         a = next((site for pt, site in reversed(answers) if dist_m(pt, c["point"]) <= 1), None)
         if not a:
             print(f"{c['id']}: no read_sites answer, dropped")

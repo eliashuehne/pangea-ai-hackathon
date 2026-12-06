@@ -250,7 +250,7 @@ def main() -> None:
         out = outdir / f"{p['id']}_aerial.jpg"
         card.save(out, quality=88, optimize=True)
         entries[p["id"]] = {
-            "id": p["id"], "cls": p["cls"], "jury": p.get("jury", True), "point": p["point"],
+            "id": p["id"], "cls": p["cls"], "counted": p.get("counted", p.get("jury", True)), "point": p["point"],
             "crs": crs, "bbox": [round(v, 2) for v in (x0, y0, x1, y1)], "side_m": side,
             "size_px": SIZE_PX, "getmap": map_url, "flights": flights, "flight_months": months,
             "pixel_m": pixels, "attribution": attribution,
