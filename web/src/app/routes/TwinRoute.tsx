@@ -10,18 +10,26 @@ import { useCityCenterCandidates, useProject } from "../api/hooks";
 import type { ProjectDetail } from "../api/types";
 import { ProjectRoute } from "./ProjectRoute";
 
+/** Lower case without accents, for comparing place names. */
+function fold(text: string): string {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
 function ProjectTwin({ project, search }: { project: ProjectDetail; search: string }) {
   const { id, name, query, place } = project;
   const city = query?.name ?? name;
   const bbox = place?.bbox;
   const candidates = useCityCenterCandidates(city, bbox?.length === 4);
-  const country = query?.country?.toLowerCase();
-  const center = bbox?.length === 4 ? candidates.data?.suggestions.find((candidate) =>
-    candidate.name.toLowerCase() === city.toLowerCase() &&
-    (!country || [candidate.country.toLowerCase(), candidate.country_code.toLowerCase()].includes(country)) &&
+  const country = fold(query?.country ?? "");
+  // The geocoded point of the city itself, inside the project's box. Names are compared without accents
+  // ("València" is "Valencia" in the geocoder); without an exact name, the most populous place in the box counts.
+  const inBox = bbox?.length === 4 ? (candidates.data?.suggestions ?? []).filter((candidate) =>
+    (!country || [fold(candidate.country), fold(candidate.country_code)].includes(country)) &&
     candidate.lon >= bbox[0] && candidate.lon <= bbox[2] &&
     candidate.lat >= bbox[1] && candidate.lat <= bbox[3]
-  ) : undefined;
+  ) : [];
+  const center = inBox.find((candidate) => fold(candidate.name) === fold(city)) ??
+    [...inBox].sort((a, b) => b.population - a.population)[0];
   useLayoutEffect(() => {
     // A Data overview preview can open a different twin state without reloading the app.
     view.release();
