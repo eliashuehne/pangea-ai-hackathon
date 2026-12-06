@@ -9,6 +9,7 @@ import { shared } from "../core/expose";
 import { createNumbers, type Numbers, type RegisterNumber } from "../core/numbers";
 import { twin, type Control } from "../core/store";
 import type { SurfaceMountProps } from "../core/surface";
+import { MODEL } from "../look";
 import { timeOptions } from "../viewPreferences";
 import type { LoggedCall, SurfaceFlight, SurfaceHost, SurfaceOption } from "./index.js";
 import { keys, showSwitches, switchKeys } from "./keys";
@@ -184,7 +185,11 @@ export function twinHost(input: HostInput): SurfaceHost {
     },
     credits() {
       const o = input.ortho();
-      return o && ground() === "aerial" ? [`Aerial photo: ${o.attribution}`] : [];
+      if (!o) return [];
+      if (ground() === "aerial") return [`Aerial photo: ${o.attribution}`];
+      // The model look paints the region around the city from the wide aerial photos of the project
+      // (scene/surroundings.ts), so their credit stays on screen with the painted ground as well.
+      return MODEL && ground() === "model" && o.images.length ? [`Surroundings: ${o.attribution}`] : [];
     },
     links: () => [{ label: "All projects", href: "/" }],
     open: (href) => input.open(href),
