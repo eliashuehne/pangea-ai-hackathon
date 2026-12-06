@@ -1816,8 +1816,8 @@
   },
   {
    "path": "data/impact/scenario_results.json",
-   "bytes": 236241,
-   "sha256": "065ed884b6ccbcefa06c5f44b79d117fd8c3cbaedf039d411eb826b2064d1015",
+   "bytes": 238530,
+   "sha256": "19a27b7105fef224646352918c037a0058e73e4d360d2fa8e2f4a1888fbb386d",
    "format": "json",
    "in_git": true,
    "category": "data",
@@ -2093,8 +2093,8 @@
   },
   {
    "path": "data/numbers.d/impact.json",
-   "bytes": 853263,
-   "sha256": "a82903d9af8d5c30e0a4f0a007cacb27c1beb20a3f49d3fc4f52312d3b13f279",
+   "bytes": 864695,
+   "sha256": "3e1a68ce5004c6862ac55ac65eb9a73fed5b9b88599fd2e48eb4bdec14948449",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -2250,7 +2250,7 @@
    "bytes": 14633,
    "sha256": "35bd74a015ee3d84f4741c1fb6d58a0150419c1e751e78936dcff3fa65ed7f13",
    "format": "json",
-   "in_git": false,
+   "in_git": true,
    "category": "register",
    "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
    "content": {
@@ -2337,8 +2337,8 @@
   },
   {
    "path": "data/numbers.d/transit.json",
-   "bytes": 115229,
-   "sha256": "96a4cc491020612a11c5c9630a06e033ca4bc8d504ca0fe1ca90c34c5f36d29b",
+   "bytes": 117725,
+   "sha256": "96c967c2af2ce7b04de3f27d9f2695275c2f0c9ce9cf53e0157f6ba184d48c02",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -2367,8 +2367,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 3266541,
-   "sha256": "fc97b7aac3bc3378d0aa44b205761a4fa2541961b2b85f626e4fa1afcec685b2",
+   "bytes": 3265415,
+   "sha256": "b54fa9fe8cdc30d652829e161bf18f8505159b2c22e96871437f78aaec6e5b43",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -4582,7 +4582,7 @@
    "bytes": 1610,
    "sha256": "6e536aec48504a6dee13059a35ba4928f04b56174b1c855261d08c9d124d13d4",
    "format": "json",
-   "in_git": false,
+   "in_git": true,
    "category": "plan",
    "description": null,
    "content": {
@@ -5075,8 +5075,8 @@
   },
   {
    "path": "systems/crossings.geojson",
-   "bytes": 783760,
-   "sha256": "1e1718b19cfba345389dd7562d61292dd34bfe6ddbad67984dcc5c60db2a4343",
+   "bytes": 783459,
+   "sha256": "bdfa29396ddd7fab66190af71a673068b9a2a09306695fb1a6566bd71718e385",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -5129,8 +5129,8 @@
   },
   {
    "path": "systems/crossings_events.json",
-   "bytes": 62260,
-   "sha256": "5b95767d9db794579bef4f54df29153863318b3223e13619f5a489df943d4411",
+   "bytes": 62307,
+   "sha256": "1bffbd93c11f3aba6787edf39c8a8b1f49b01b6bb29342a938f9859f50286201",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -5166,14 +5166,14 @@
   },
   {
    "path": "systems/demand_points.geojson",
-   "bytes": 499589,
-   "sha256": "43bf8066132f4116b4d0c94ada6d4052e46887d976200fc22fb9c28e3161b5e1",
+   "bytes": 512418,
+   "sha256": "774765ae5dfc7deec2296e3274a5d1e5929193a6445aba3068f6b709d31a027c",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
    "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
    "content": {
-    "features": 641,
+    "features": 637,
     "geometry_types": [
      "Point"
     ],
@@ -5735,8 +5735,8 @@
   },
   {
    "path": "systems/transit.md",
-   "bytes": 29789,
-   "sha256": "c1364dcf1bce2b7d13d2d23f8f3d7fc4d2b6a7cab4430a2b2abd0bc9d40ef9dd",
+   "bytes": 29784,
+   "sha256": "3dca41b7980dd57d012d91e317e13ef8beb48a476fcd9fa38f1f7b67f1a3f744",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -5744,8 +5744,8 @@
   },
   {
    "path": "systems/transit_coverage.json",
-   "bytes": 13015,
-   "sha256": "e2bd20b1a73aca85b3931f98ecb780d2181d14eeceda542fd56724e336175011",
+   "bytes": 13013,
+   "sha256": "bd531f3937c804d13b07144fcf9a47694fee22269155d0383d20effb9f390f7d",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -5774,8 +5774,8 @@
   },
   {
    "path": "systems/transit_moves.json",
-   "bytes": 3686,
-   "sha256": "610a6b072e4987cd55d9e6ae4d0f827ac50ec6c3bdf5696ebd2e9a83705b8264",
+   "bytes": 3732,
+   "sha256": "7569c12dfeeef53c0bfbc61cea4cd9288245cfaf18e6c2590ba6315ebb78c849",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -5854,9 +5854,6 @@
    "plan/phases.json"
   ],
   "logged_downloads_missing_in_repo": [],
-  "files_not_in_git": [
-   "data/numbers.d/plan_freed.json",
-   "plan/freed_land_verification.json"
-  ]
+  "files_not_in_git": []
  }
 }
