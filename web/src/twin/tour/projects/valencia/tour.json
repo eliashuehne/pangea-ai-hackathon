@@ -1,6 +1,6 @@
 {
   "note": "The three-minute flight of Valencia, played behind the pitch. Order: the residents and the three worst cases today, the plan and how residents move, each worst case switched from today to the plan, then the other functions of the twin, and every worst case on the planned city. Format: README.md two folders up. Every caption is one short line around one key number, read in passing while the team presents; no small line. Texts hold no typed number: {{id}} is filled from the number register. `needs` names the switches a caption talks about; while one is not registered the scene shows `without`.",
-  "target_s": 181,
+  "target_s": 225,
   "rate": 1.25,
   "reference_width_px": 1024,
   "chapters": [
@@ -281,6 +281,128 @@
         },
         {
           "at_s": 11,
+          "caption": "{{valencia.plan.freed_land.area_km2}} km² of hazard land become park, shoreline and fire break."
+        }
+      ]
+    },
+    {
+      "id": "moves_close_west",
+      "chapter": "plan",
+      "title": "Close: a move out of the river zone",
+      "caption": "Residents leave buildings in the river flood zone for buildings on safe ground nearby.",
+      "needs": [
+        "moves"
+      ],
+      "without": "Residents leave buildings in the river flood zone for buildings on safe ground nearby.",
+      "duration_s": 22,
+      "move_s": 4,
+      "view": {
+        "longitude": -0.3545,
+        "latitude": 39.4538,
+        "zoom": 16.4,
+        "pitch": 62,
+        "bearing": -80
+      },
+      "end": {
+        "longitude": -0.3645,
+        "latitude": 39.4548,
+        "zoom": 16.1,
+        "bearing": -95
+      },
+      "set": {
+        "mode": "plan",
+        "all": false,
+        "on": {
+          "river": true,
+          "coast": false,
+          "moves": true
+        }
+      },
+      "moves": [
+        {
+          "from": [
+            -0.355607,
+            39.454596
+          ],
+          "to": [
+            -0.365764,
+            39.455056
+          ],
+          "radius_m": 125,
+          "marks": 9,
+          "hazard": "river",
+          "clock": [
+            0.12,
+            0.85
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "at_s": 12,
+          "caption": "They move {{valencia.plan.moves.mean_distance_m}} m on average."
+        }
+      ]
+    },
+    {
+      "id": "moves_close_north",
+      "chapter": "plan",
+      "title": "Close: a move north to safe ground",
+      "caption": "The plan moves {{valencia.plan.moves.residents}} residents to safe ground nearby.",
+      "needs": [
+        "moves"
+      ],
+      "without": "The plan moves {{valencia.plan.moves.residents}} residents to safe ground nearby.",
+      "duration_s": 22,
+      "move_s": 4,
+      "view": {
+        "longitude": -0.3468,
+        "latitude": 39.4528,
+        "zoom": 16.3,
+        "pitch": 60,
+        "bearing": -10
+      },
+      "end": {
+        "longitude": -0.3466,
+        "latitude": 39.4642,
+        "zoom": 16.0,
+        "bearing": 8
+      },
+      "set": {
+        "mode": "plan",
+        "all": false,
+        "on": {
+          "river": true,
+          "coast": false,
+          "moves": true
+        }
+      },
+      "moves": [
+        {
+          "from": [
+            -0.347061,
+            39.454113
+          ],
+          "to": [
+            -0.347232,
+            39.465436
+          ],
+          "ctrl": [
+            -0.345108,
+            39.459793
+          ],
+          "radius_m": 104,
+          "marks": 6,
+          "hazard": "river",
+          "clock": [
+            0.12,
+            0.85
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "at_s": 12,
           "caption": "{{valencia.plan.freed_land.area_km2}} km² of hazard land become park, shoreline and fire break."
         }
       ]
