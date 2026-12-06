@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, Loader2 } from "lucide-react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { z } from "zod";
@@ -8,6 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { ViewOptions } from "@/twin/ViewOptions";
+import { defaultViewPreferences, saveViewPreferences } from "@/twin/viewPreferences";
 import { useCreateProject } from "../api/hooks";
 import { ANY_LEVEL, CityFields, cityShape, toCityQuery } from "../components/CityFields";
 
@@ -21,6 +24,7 @@ type Values = z.infer<typeof schema>;
 export function NewProjectRoute() {
   const navigate = useNavigate();
   const create = useCreateProject();
+  const [view, setView] = useState(defaultViewPreferences);
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { name: "", city: "", country: "", adminLevel: ANY_LEVEL },
@@ -28,8 +32,11 @@ export function NewProjectRoute() {
 
   function onSubmit(values: Values) {
     create.mutate(
-      { name: values.name.trim(), city: toCityQuery(values) },
-      { onSuccess: (project) => navigate(`/projects/${encodeURIComponent(project.id)}`) },
+      { name: values.name.trim(), city: toCityQuery(values), auto_import: true },
+      { onSuccess: (project) => {
+        saveViewPreferences(project.id, view);
+        navigate(`/projects/${encodeURIComponent(project.id)}`);
+      } },
     );
   }
 
@@ -44,14 +51,13 @@ export function NewProjectRoute() {
         <CardHeader>
           <CardTitle className="text-xl">New project</CardTitle>
           <CardDescription>
-            The worker looks up the city boundary with find_place and checks residents and hazards with
-            check_city. The hackathon requires at least 100,000 residents and two hazards that reach the
-            threshold.
+            Choose a city and its opening view. The 3D viewer opens when the city is ready.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-6" noValidate>
+              <CityFields control={form.control} />
               <FormField
                 control={form.control}
                 name="name"
@@ -66,7 +72,10 @@ export function NewProjectRoute() {
                 )}
               />
               <Separator />
-              <CityFields control={form.control} />
+              <fieldset className="grid gap-3">
+                <legend className="mb-3 text-sm font-semibold">Opening view</legend>
+                <ViewOptions value={view} onChange={setView} />
+              </fieldset>
               <div className="flex justify-end gap-2">
                 <Button asChild variant="outline">
                   <Link to="/">Cancel</Link>
