@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /**
  * Loads the pinned tevy.dev CC0 agent models from web/public/agents/ (see
@@ -99,14 +100,22 @@ const WHEEL_RE = /^wheel_(FL|FR|RL|RR)$/i;
 const CLIP_FPS = 30;
 
 function isPaint(material: THREE.Material): boolean {
-  const phys = material as THREE.MeshPhysicalMaterial;
-  if (typeof phys.clearcoat === "number" && phys.clearcoat > 0) return true;
-  return /paint|body|carosserie|carroceria/i.test(material.name);
+  return /^paint(_.*)?$/i.test(material.name);
 }
 
 /** Clone a material so each InstancedMesh owns its shader program and uniforms. */
 function cloneMaterial(material: THREE.Material): THREE.Material {
   const m = material.clone();
+  const phys = m as THREE.MeshPhysicalMaterial;
+  // Transmission makes the renderer draw the scene a second time for a
+  // transmission pass, which roughly doubles draw calls; plain alpha glass
+  // looks close enough at agent scale.
+  if (typeof phys.transmission === "number" && phys.transmission > 0) {
+    phys.transmission = 0;
+    phys.transparent = true;
+    phys.opacity = Math.min(phys.opacity ?? 1, 0.5);
+    phys.depthWrite = false;
+  }
   return m;
 }
 
@@ -120,6 +129,41 @@ interface WheelNode {
 // Models face +Z; the agent matrices map +X onto the heading, so every baked
 // transform is pre-rotated by 90 deg about Y.
 const FWD = new THREE.Matrix4().makeRotationY(Math.PI / 2);
+
+// One shared material for every merged non-paint part: the material colour of
+// each source primitive is baked into vertex colours instead.
+const TRIM_MATERIAL = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.35 });
+
+/** Keep only position/normal and bake the material colour into vertex colours so many primitives merge into one. */
+function colorize(geo: THREE.BufferGeometry, color: THREE.Color): THREE.BufferGeometry {
+  const out = new THREE.BufferGeometry();
+  out.setAttribute("position", geo.getAttribute("position"));
+  if (geo.getAttribute("normal")) out.setAttribute("normal", geo.getAttribute("normal"));
+  if (geo.index) out.setIndex(geo.index);
+  const n = out.getAttribute("position").count;
+  const colors = new Float32Array(n * 3);
+  const existing = geo.getAttribute("color") as THREE.BufferAttribute | undefined;
+  for (let i = 0; i < n; i++) {
+    colors[i * 3] = color.r * (existing ? existing.getX(i) : 1);
+    colors[i * 3 + 1] = color.g * (existing ? existing.getY(i) : 1);
+    colors[i * 3 + 2] = color.b * (existing ? existing.getZ(i) : 1);
+  }
+  out.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  return out;
+}
+
+/** Strip to position/normal (+index) so primitives merge regardless of extra attributes. */
+function slim(geo: THREE.BufferGeometry): THREE.BufferGeometry {
+  const out = new THREE.BufferGeometry();
+  out.setAttribute("position", geo.getAttribute("position"));
+  if (geo.getAttribute("normal")) out.setAttribute("normal", geo.getAttribute("normal"));
+  if (geo.index) out.setIndex(geo.index);
+  return out;
+}
+
+function materialColor(material: THREE.Material): THREE.Color {
+  return (material as THREE.MeshStandardMaterial).color ?? new THREE.Color(1, 1, 1);
+}
 
 function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean): CarLod {
   const root = gltf.scene;
@@ -137,13 +181,16 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean): CarLod {
   });
   const wheelNodeSet = new Set(wheelNodes.map((w) => w.node));
 
-  const parts: CarPart[] = [];
-  const wheels: WheelPart[] = [];
+  const paintGeos: THREE.BufferGeometry[] = [];
+  const trimGeos: THREE.BufferGeometry[] = [];
+  let paintMaterial: THREE.Material | null = null;
+  // Per wheel node: merged node-local geometry, so the pivot transform spins it.
+  const wheelGeos = new Map<THREE.Object3D, THREE.BufferGeometry[]>();
   const inv = new THREE.Matrix4();
+
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
-    // Find the wheel node this mesh belongs to, if any.
     let p: THREE.Object3D | null = mesh;
     let wheel: WheelNode | null = null;
     while (p) {
@@ -153,24 +200,53 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean): CarLod {
       }
       p = p.parent;
     }
-    const geo = mesh.geometry.clone();
+    const mat = mesh.material as THREE.Material;
     if (wheel && includeWheelsSeparately) {
-      // Bake the geometry into the wheel node's local frame so the instance
-      // matrix can place the pivot.
       inv.copy(wheel.node.matrixWorld).invert().multiply(mesh.matrixWorld);
-      geo.applyMatrix4(inv);
+      const geo = colorize(slim(mesh.geometry), materialColor(mat)).applyMatrix4(inv);
+      let list = wheelGeos.get(wheel.node);
+      if (!list) wheelGeos.set(wheel.node, (list = []));
+      list.push(geo);
+      return;
+    }
+    const geo = mesh.geometry.clone().applyMatrix4(tmpM.copy(FWD).multiply(mesh.matrixWorld));
+    if (isPaint(mat)) {
+      if (!paintMaterial) {
+        paintMaterial = cloneMaterial(mat);
+        // The palette supplies the hue through instanceColor, so the paint
+        // base colour must be white (the authored colour is one paint option).
+        (paintMaterial as THREE.MeshStandardMaterial).color?.set(0xffffff);
+      }
+      paintGeos.push(slim(geo));
+    } else {
+      trimGeos.push(colorize(slim(geo), materialColor(mat)));
+    }
+  });
+
+  const parts: CarPart[] = [];
+  const wheels: WheelPart[] = [];
+  if (paintGeos.length && paintMaterial) {
+    const merged = mergeGeometries(paintGeos, false)!;
+    parts.push({ geometry: merged, material: paintMaterial, paint: true });
+  }
+  if (trimGeos.length) {
+    const merged = mergeGeometries(trimGeos, false)!;
+    parts.push({ geometry: merged, material: TRIM_MATERIAL, paint: false });
+  }
+  if (includeWheelsSeparately) {
+    // Wheels sharing the same primitive set get deduplicated in Agents (keyed
+    // by geometry), so keep one merged geometry per wheel node.
+    for (const w of wheelNodes) {
+      const geos = wheelGeos.get(w.node);
+      if (!geos?.length) continue;
+      const geo = geos.length > 1 ? mergeGeometries(geos, false)! : geos[0];
       geo.computeBoundingBox();
       const size = new THREE.Vector3();
       geo.boundingBox!.getSize(size);
       const radius = Math.max(size.x, size.y, size.z) / 2 || 0.35;
-      const mat = cloneMaterial(mesh.material as THREE.Material);
-      wheels.push({ geometry: geo, material: mat, position: wheel.position, rest: wheel.rest, front: wheel.front, radius });
-    } else {
-      geo.applyMatrix4(tmpM.copy(FWD).multiply(mesh.matrixWorld));
-      const m = mesh.material as THREE.Material;
-      parts.push({ geometry: geo, material: cloneMaterial(m), paint: isPaint(m) });
+      wheels.push({ geometry: geo, material: TRIM_MATERIAL, position: w.position, rest: w.rest, front: w.front, radius });
     }
-  });
+  }
   return { parts, wheels };
 }
 

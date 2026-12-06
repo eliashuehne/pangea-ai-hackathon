@@ -458,6 +458,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       frustum: new THREE.Frustum(),
       sphere: new THREE.Sphere(new THREE.Vector3(), 120),
       lineCars: new Map<number, number[]>(),
+      lastTiers: { near: 0, mid: 0, far: 0 },
       nearSel: [] as { d: number; i: number }[],
       counters: new Int32Array(64),
       m: new THREE.Matrix4(),
@@ -514,8 +515,8 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       // fullscreen quad, so accumulate manually to count the whole frame.
       state.gl.info.autoReset = false;
       const info = state.gl.info.render;
-      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number } };
-      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1 };
+      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number; tiers?: unknown } };
+      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1, tiers: scratch.lastTiers };
       state.gl.info.reset();
     }
     if (count <= 0) return;
@@ -851,6 +852,11 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       }
     }
 
+    let nearTotal = 0;
+    for (let mi = 0; mi < modelList!.length; mi++) nearTotal += Math.min(counts[mi], nearCap);
+    let midTotal = 0;
+    for (let mi = 0; mi < modelList!.length; mi++) midTotal += counts[modelList!.length + mi];
+    scratch.lastTiers = { near: nearTotal, mid: midTotal, far: farCount };
     // Publish counts and visibility per mesh.
     meshes[0].count = farCount;
     meshes[0].visible = farCount > 0;
