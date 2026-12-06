@@ -28,7 +28,7 @@ The model adds no new hazard math. It reads the plan's 100 m cell table and the 
 | `park` | ha | yes | use `park` (or `floodable_park` in the river zone), green share 1, residents 0, built area 0. A park of at least 1 ha counts for the 300 m green access rule. |
 | `housing` | residents | no | use `residential`, residents up to the density cap of 313.5 per ha, built area and floor area at the plan's floor area per resident |
 | `shelter` | places | no | marks a facility cell; capacity at 3.5 m² per person (`shelters_config.json`) |
-| `solar_field` | MWp | no (as the energy system) | use `solar`, green share 0, yield from `solar_pvout` as in `systems/energy.py` |
+| `solar_field` | MWp | no (as the energy system) | an overlay on the cells that `ground_solar_cells()` in `systems/energy.py` allows; moves nobody; yield from `solar_pvout` as in `systems/energy.py` |
 | `wetland` | ha | yes | use `wetland`, green share 1, biomass analog for Albufera marsh |
 
 Actions, each with a GeoJSON polygon in longitude and latitude, rasterized to cells whose centre lies in the polygon:
@@ -56,19 +56,19 @@ Phase 1 parameters ship first; phase 2 follows when phase 1 runs in the twin. "B
 | green | `green.biomass_t` | carbon in above-ground biomass, analog values per use | higher | at least today, 29,228 t | `plan/green_balance.py` | 1 |
 | green | `green_access.share` | residents within 300 m of a green space of at least 1 ha | higher | none | `plan/green_access.py` | 1 |
 | heat | `heat.residents_in_heat_cells` | residents in heat cells (rule of `shade_config.json`) | lower | none | `systems/shade.py` | 1 |
-| heat | `heat.residents_near_park_cooling` | residents within the cooling distance of a park (assumption) | higher | none | new | 2 |
+| heat | `heat.residents_near_park_cooling` | residents within 350 m of a park of at least 10 ha (Aram et al. 2019, `data/impact/assumptions.json`) | higher | none | new | 2 |
 | energy | `energy.cooling_peak_mw` | peak cooling demand at 46.8 °C | lower | none | `systems/energy.py` | 1 |
-| energy | `energy.rooftop_pv_gwh` | yearly rooftop solar yield | higher | none | `systems/energy.py` | 2 |
+| energy | `energy.solar_yield_gwh` | yearly solar yield of rooftops and ground fields, `solar_pvout` per cell; replaces the planned `energy.rooftop_pv_gwh` | higher | none | `systems/energy.py` | 2 |
 | mobility | `transit.share_400m` | residents within 400 m of a metro or tram line | higher | none | `systems/transit.py` | 1 |
 | mobility | `transit.north_south` | residents north and south of the river cut | none (shown) | none | `systems/transit.py` | 2 |
 | emergency | `shelter.share_500m` | residents within a 500 m safe street walk of a shelter | higher | none | `systems/shelters.py` | 1 |
 | emergency | `shelter.capacity_gap` | residents in catchments without covered space | lower | none | `systems/shelters.py` | 2 |
 | emergency | `park_exit.longest_m` | longest walk out of a park in the river zone | lower | none | `systems/shelters.py` | 2 |
-| services | `services.school_share` | residents within the walk radius of a school | higher | none | new, data from section 6 | 2 |
-| services | `services.health_share` | residents within the walk radius of a health centre | higher | none | new | 2 |
-| services | `services.fire_share` | residents within the response radius of a fire station | higher | none | new | 2 |
+| services | `services.school_share` | residents within 300 m of a school (all 214 OpenStreetMap schools, so it overstates primary school access) | higher | none | new, data from section 6 | 2 |
+| services | `services.health_share` | residents within 600 m of one of the 36 public primary care centres | higher | none | new | 2 |
+| services | `services.fire_share` | residents within the response radius of a fire station; unavailable, because no source gives the radius (`data/impact/README.md`) | higher | none | new | 2 |
 | construction | `build.new_floor_m2` | floor area to build for relocated residents | lower | none | `systems/energy.py` (floor area per resident) | 1 |
-| construction | `build.embodied_co2_t` | embodied carbon of that floor area (assumption) | lower | none | new | 2 |
+| construction | `build.embodied_co2_t` | embodied carbon of that floor area at 335 kg CO2e per m² (Röck et al. 2020); shown, not scored, because it follows `build.new_floor_m2` | lower | none | new | 2 |
 
 Each parameter in the API carries `receipt_ids` (the call ids of every input) and `assumption_keys`. A parameter whose inputs are missing is returned with `available: false` and a reason; it never gets a made-up value.
 
