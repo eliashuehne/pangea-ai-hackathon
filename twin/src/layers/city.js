@@ -35,7 +35,7 @@ const WATERWAY_WIDTH_M = { river: 26, canal: 4 };
 const RAIL_WIDTH_M = 3;
 const RAIL_ALPHA = 210; // opacity 0..255 of rail above ground
 const RAIL_TUNNEL_ALPHA = 90; // tunnels and subway
-const OUTSIDE_DIM = 0.3; // streets and rail outside the city boundary are drawn this much fainter
+const OUTSIDE_DIM = 0.3; // streets, rail and waterways outside the city grid are drawn this much fainter
 
 const UNIT_TEXT = { m2: 'm²', km2: 'km²' }; // how registry units are written on screen
 
@@ -196,6 +196,9 @@ export default {
       boundaryFile && (boundaryFile.features || boundaryFile.geometry)
         ? boundaryFile
         : boundaryFrom(await ctx.calllog.get(ctx.city.find_place_call_id), ctx.city.boundary_ref);
+    // Properties of the boundary file (areas, call id). Empty when the outline comes from the call log.
+    const bf = this.boundary && this.boundary.features ? this.boundary.features[0] : this.boundary;
+    this.boundaryInfo = (bf && bf.properties) || {};
     this.zones = zones;
     this.ground = land ? groundImage(land) : null;
     const tGround = performance.now();
@@ -334,7 +337,15 @@ export default {
       const group = ROAD_GROUPS[g];
       this.roads[g].push({ path, color: rgb(group.color, inside(path) ? group.alpha : group.alpha * OUTSIDE_DIM) });
     }
-    this.waterways = lines(waterways).map((f) => ({ path: f.geometry.coordinates, width: WATERWAY_WIDTH_M[f.properties.class] || WATERWAY_WIDTH_M.canal }));
+    const waterColor = mix(rgb(PALETTE.waterBody), rgb(PALETTE.river), 0.3);
+    this.waterways = lines(waterways).map((f) => {
+      const path = f.geometry.coordinates;
+      return {
+        path,
+        width: WATERWAY_WIDTH_M[f.properties.class] || WATERWAY_WIDTH_M.canal,
+        color: [waterColor[0], waterColor[1], waterColor[2], inside(path) ? 255 : 255 * OUTSIDE_DIM]
+      };
+    });
     this.railways = lines(railways).map((f) => {
       const path = f.geometry.coordinates;
       const alpha = (f.properties.is_tunnel || f.properties.class === 'subway' ? RAIL_TUNNEL_ALPHA : RAIL_ALPHA) * (inside(path) ? 1 : OUTSIDE_DIM);
@@ -366,7 +377,9 @@ export default {
     const out = [];
 
     // ground
-    if (this.boundary) {
+    // The ground follows the filled grid cells. The outline is coarser than the grid, so it is only
+    // used as a fill when the land-cover grid could not be loaded.
+    if (this.boundary && !this.ground) {
       out.push(
         new deck.GeoJsonLayer({
           id: 'city-ground',
@@ -407,7 +420,7 @@ export default {
         data: this.waterways,
         getPath: (d) => d.path,
         getWidth: (d) => d.width,
-        getColor: mix(rgb(PALETTE.waterBody), rgb(PALETTE.river), 0.3),
+        getColor: (d) => d.color,
         widthUnits: 'meters',
         widthMinPixels: 0.8,
         capRounded: true,
@@ -567,6 +580,17 @@ export default {
       `${sw(PALETTE.green)}<b>Ground</b> The ground shows the land cover shares and the water occurrence of each 100 m cell (${src('gridLand')}). ` +
         `${sw(PALETTE.roadMajor)}Streets are drawn by road class (${src('roads')}). ${sw(PALETTE.rail)}Rail lines come from ${src('railways')}.`
     ];
+    // City boundary: the areas come from the properties of data/boundary.geojson at run time.
+    const bi = this.boundaryInfo || {};
+    const fmt = (v) => (ctx && ctx.formatValue ? ctx.formatValue(v) : String(v));
+    const boundaryCall = bi.call_id || (SOURCES.boundary && SOURCES.boundary.call_id) || '';
+    let boundaryText =
+      `${sw(PALETTE.boundary)}<b>City boundary</b> The line is the simplified outline that find_place returns for ${bi.name || (ctx && ctx.city && ctx.city.name) || 'the city'} (find_place ${boundaryCall}). ` +
+      'The toolkit computes its numbers on its own full boundary, so 100 m cells can reach past the line.';
+    if (bi.area_km2_outline > 0 && bi.area_km2_toolkit > 0) {
+      boundaryText += ` The outline covers ${fmt(bi.area_km2_outline)} km², and the toolkit reports ${fmt(bi.area_km2_toolkit)} km² for the full boundary.`;
+    }
+    out.push(boundaryText);
     const active = HAZARDS.filter((h) => state.on[h.id]);
     if (active.length) {
       out.push(
