@@ -1,0 +1,329 @@
+import * as THREE from "three";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+
+/**
+ * Loads the pinned tevy.dev CC0 agent models from web/public/agents/ (see
+ * scripts/fetch_agent_models.py and manifest.json) and prepares them for
+ * GPU instancing: cars become a list of body primitives plus wheel parts
+ * (spin applied per instance), people become skinned geometry whose bone
+ * matrices are baked into a float texture the vertex shader samples.
+ */
+
+export interface CarModel {
+  slug: string;
+  weight: number;
+  /** Minimum road width in metres this model may spawn on (city bus). */
+  minWidth: number;
+  /** Recolourable paint: instances take a per-instance colour. */
+  hasPaint: boolean;
+  /** Force every instance of this model to white (Valencia taxis). */
+  forceWhite: boolean;
+  near: CarLod;
+  /** lod2 with wheels kept separate, used for the near tier at "efficient". */
+  nearEff: CarLod;
+  mid: CarLod;
+}
+
+export interface CarPart {
+  geometry: THREE.BufferGeometry;
+  material: THREE.Material;
+  /** True when the material is the clearcoat car paint. */
+  paint: boolean;
+}
+
+export interface WheelPart {
+  geometry: THREE.BufferGeometry;
+  material: THREE.Material;
+  /** Rest position of the wheel node (pivot) in model space, +Z forward. */
+  position: THREE.Vector3;
+  rest: THREE.Quaternion;
+  front: boolean;
+  radius: number;
+}
+
+export interface CarLod {
+  parts: CarPart[];
+  wheels: WheelPart[];
+}
+
+export interface PersonModel {
+  slug: string;
+  weight: number;
+  near: PersonLod;
+  mid: PersonLod;
+}
+
+export interface PersonPart {
+  geometry: THREE.BufferGeometry;
+  material: THREE.Material;
+  depthMaterial: THREE.Material;
+  /** Shared uniforms of the patched materials; uTime drives the walk clip. */
+  uniforms: { uTime: { value: number } }[];
+}
+
+export interface PersonLod {
+  parts: PersonPart[];
+  clipDuration: number;
+  frames: number;
+}
+
+export interface AgentAssets {
+  cars: CarModel[];
+  people: PersonModel[];
+}
+
+const CAR_SPECS: { slug: string; weight: number; minWidth?: number; forceWhite?: boolean; nearLod?: number }[] = [
+  { slug: "hatchback", weight: 25 },
+  { slug: "estate-car", weight: 15 },
+  { slug: "suv", weight: 18 },
+  // lod1 is 60k triangles, over the 25k budget for the near tier; near uses lod2.
+  { slug: "family-sedan", weight: 15, nearLod: 2 },
+  { slug: "city-taxi", weight: 8, forceWhite: true },
+  { slug: "delivery-van", weight: 9 },
+  { slug: "police-car", weight: 2 },
+  { slug: "pickup-truck", weight: 3 },
+  { slug: "city-bus", weight: 5, minWidth: 9 },
+];
+
+const PERSON_SPECS: { slug: string; weight: number }[] = [
+  { slug: "casual-walker", weight: 35 },
+  { slug: "dog-walker", weight: 20 },
+  { slug: "hiker", weight: 20 },
+  { slug: "cyclist", weight: 15 },
+  { slug: "road-worker", weight: 10 },
+];
+
+const WHEEL_RE = /^wheel_(FL|FR|RL|RR)$/i;
+const CLIP_FPS = 30;
+
+function isPaint(material: THREE.Material): boolean {
+  const phys = material as THREE.MeshPhysicalMaterial;
+  if (typeof phys.clearcoat === "number" && phys.clearcoat > 0) return true;
+  return /paint|body|carosserie|carroceria/i.test(material.name);
+}
+
+/** Clone a material so each InstancedMesh owns its shader program and uniforms. */
+function cloneMaterial(material: THREE.Material): THREE.Material {
+  const m = material.clone();
+  return m;
+}
+
+interface WheelNode {
+  node: THREE.Object3D;
+  front: boolean;
+  position: THREE.Vector3;
+  rest: THREE.Quaternion;
+}
+
+// Models face +Z; the agent matrices map +X onto the heading, so every baked
+// transform is pre-rotated by 90 deg about Y.
+const FWD = new THREE.Matrix4().makeRotationY(Math.PI / 2);
+
+function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean): CarLod {
+  const root = gltf.scene;
+  root.updateMatrixWorld(true);
+  const tmpM = new THREE.Matrix4();
+  const wheelNodes: WheelNode[] = [];
+  root.traverse((o) => {
+    const m = WHEEL_RE.exec(o.name);
+    if (!m) return;
+    const pos = new THREE.Vector3();
+    const rest = new THREE.Quaternion();
+    const scl = new THREE.Vector3();
+    tmpM.copy(FWD).multiply(o.matrixWorld).decompose(pos, rest, scl);
+    wheelNodes.push({ node: o, front: m[1][0].toUpperCase() === "F", position: pos, rest });
+  });
+  const wheelNodeSet = new Set(wheelNodes.map((w) => w.node));
+
+  const parts: CarPart[] = [];
+  const wheels: WheelPart[] = [];
+  const inv = new THREE.Matrix4();
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    // Find the wheel node this mesh belongs to, if any.
+    let p: THREE.Object3D | null = mesh;
+    let wheel: WheelNode | null = null;
+    while (p) {
+      if (wheelNodeSet.has(p)) {
+        wheel = wheelNodes.find((w) => w.node === p)!;
+        break;
+      }
+      p = p.parent;
+    }
+    const geo = mesh.geometry.clone();
+    if (wheel && includeWheelsSeparately) {
+      // Bake the geometry into the wheel node's local frame so the instance
+      // matrix can place the pivot.
+      inv.copy(wheel.node.matrixWorld).invert().multiply(mesh.matrixWorld);
+      geo.applyMatrix4(inv);
+      geo.computeBoundingBox();
+      const size = new THREE.Vector3();
+      geo.boundingBox!.getSize(size);
+      const radius = Math.max(size.x, size.y, size.z) / 2 || 0.35;
+      const mat = cloneMaterial(mesh.material as THREE.Material);
+      wheels.push({ geometry: geo, material: mat, position: wheel.position, rest: wheel.rest, front: wheel.front, radius });
+    } else {
+      geo.applyMatrix4(tmpM.copy(FWD).multiply(mesh.matrixWorld));
+      const m = mesh.material as THREE.Material;
+      parts.push({ geometry: geo, material: cloneMaterial(m), paint: isPaint(m) });
+    }
+  });
+  return { parts, wheels };
+}
+
+/** Bake an animation clip's bone matrices into a float DataTexture (frames x bones x 4 RGBA texels). */
+function bakeBoneTexture(gltf: GLTF, clipName: string) {
+  let found: THREE.SkinnedMesh | null = null;
+  gltf.scene.traverse((o) => {
+    if ((o as THREE.SkinnedMesh).isSkinnedMesh && !found) found = o as THREE.SkinnedMesh;
+  });
+  const skinned = found as THREE.SkinnedMesh | null;
+  const clip = gltf.animations.find((c) => c.name === clipName) ?? gltf.animations[0];
+  if (!skinned || !clip) return null;
+  const mixer = new THREE.AnimationMixer(gltf.scene);
+  const action = mixer.clipAction(clip);
+  action.play();
+  const skeleton = skinned.skeleton;
+  const bones = skeleton.bones.length;
+  const frames = Math.max(2, Math.round(clip.duration * CLIP_FPS));
+  const data = new Float32Array(frames * bones * 16);
+  for (let f = 0; f < frames; f++) {
+    mixer.setTime((f / CLIP_FPS) % clip.duration);
+    gltf.scene.updateMatrixWorld(true);
+    skeleton.update();
+    data.set(skeleton.boneMatrices!, f * bones * 16);
+  }
+  const tex = new THREE.DataTexture(data, bones * 4, frames, THREE.RGBAFormat, THREE.FloatType);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.needsUpdate = true;
+  return { tex, bones, frames, duration: clip.duration, skinned };
+}
+
+const SKIN_PARS = /* glsl */ `
+attribute vec4 skinIndex;
+attribute vec4 skinWeight;
+attribute vec2 aAnim;
+uniform sampler2D uBoneTex;
+uniform vec2 uBoneTexSize;
+uniform float uTime;
+uniform vec3 uClip;
+uniform mat4 uBindMatrix;
+uniform mat4 uBindMatrixInverse;
+vec4 agentBoneTexel(float bone, float frame, float k) {
+  return texture2D(uBoneTex, vec2((bone * 4.0 + k + 0.5) / uBoneTexSize.x, (frame + 0.5) / uBoneTexSize.y));
+}
+mat4 agentBoneMatrix(float bone, float frame) {
+  return mat4(
+    agentBoneTexel(bone, frame, 0.0),
+    agentBoneTexel(bone, frame, 1.0),
+    agentBoneTexel(bone, frame, 2.0),
+    agentBoneTexel(bone, frame, 3.0)
+  );
+}
+`;
+
+const SKIN_VERT = /* glsl */ `
+{
+  float frame = floor(mod((uTime + aAnim.x) * aAnim.y, uClip.x) * uClip.y);
+  mat4 skin =
+    skinWeight.x * agentBoneMatrix(skinIndex.x, frame) +
+    skinWeight.y * agentBoneMatrix(skinIndex.y, frame) +
+    skinWeight.z * agentBoneMatrix(skinIndex.z, frame) +
+    skinWeight.w * agentBoneMatrix(skinIndex.w, frame);
+  vec4 sv = uBindMatrix * vec4(transformed, 1.0);
+  transformed = (uBindMatrixInverse * skin * sv).xyz;
+}
+`;
+
+function patchSkinning(material: THREE.Material, baked: { tex: THREE.DataTexture; frames: number; duration: number; skinned: THREE.SkinnedMesh }) {
+  const uniforms = {
+    uBoneTex: { value: baked.tex },
+    uBoneTexSize: { value: new THREE.Vector2(baked.tex.image.width, baked.tex.image.height) },
+    uTime: { value: 0 },
+    uClip: { value: new THREE.Vector3(baked.duration, CLIP_FPS, baked.frames) },
+    uBindMatrix: { value: baked.skinned.bindMatrix.clone() },
+    uBindMatrixInverse: { value: baked.skinned.bindMatrixInverse.clone() },
+  };
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <skinning_pars_vertex>", SKIN_PARS)
+      .replace("#include <skinning_vertex>", SKIN_VERT);
+  };
+  // Distinct program per patched material.
+  material.customProgramCacheKey = () => `agent-skin-${baked.frames}`;
+  return uniforms;
+}
+
+function extractPersonLod(gltf: GLTF): PersonLod | null {
+  const baked = bakeBoneTexture(gltf, "walk");
+  if (!baked) return null;
+  const parts: PersonPart[] = [];
+  gltf.scene.traverse((o) => {
+    const mesh = o as THREE.SkinnedMesh;
+    if (!mesh.isSkinnedMesh) return;
+    const material = cloneMaterial(Array.isArray(mesh.material) ? mesh.material[0] : mesh.material);
+    const uniforms = patchSkinning(material, baked);
+    const depthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+    const depthUniforms = patchSkinning(depthMaterial, baked);
+    const geo = mesh.geometry.clone();
+    geo.setAttribute("aAnim", new THREE.InstancedBufferAttribute(new Float32Array(0), 2));
+    parts.push({ geometry: geo, material, depthMaterial, uniforms: [uniforms, depthUniforms] });
+  });
+  return { parts, clipDuration: baked.duration, frames: baked.frames };
+}
+
+const loaders = new WeakMap<THREE.WebGLRenderer, GLTFLoader>();
+
+function loaderFor(renderer: THREE.WebGLRenderer): GLTFLoader {
+  let l = loaders.get(renderer);
+  if (!l) {
+    const ktx2 = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(renderer);
+    l = new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
+    loaders.set(renderer, l);
+  }
+  return l;
+}
+
+async function loadGlb(loader: GLTFLoader, slug: string, lod: number): Promise<GLTF> {
+  return loader.loadAsync(`/agents/${slug}/v1/lod${lod}.glb`);
+}
+
+/** Load every pinned model once. Resolves to null when the manifest or files fail. */
+export async function loadAgentAssets(renderer: THREE.WebGLRenderer): Promise<AgentAssets | null> {
+  const loader = loaderFor(renderer);
+  const cars: CarModel[] = [];
+  const people: PersonModel[] = [];
+  for (const spec of CAR_SPECS) {
+    const nearLod = spec.nearLod ?? 1;
+    const [nearGltf, midGltf] = await Promise.all([
+      loadGlb(loader, spec.slug, nearLod),
+      nearLod === 2 ? Promise.resolve(null) : loadGlb(loader, spec.slug, 2),
+    ]);
+    const lod2 = nearLod === 2 ? nearGltf : midGltf!;
+    const mid = extractCarLod(lod2, false);
+    const near = extractCarLod(nearGltf, true);
+    const nearEff = nearLod === 2 ? near : extractCarLod(lod2, true);
+    cars.push({
+      slug: spec.slug,
+      weight: spec.weight,
+      minWidth: spec.minWidth ?? 0,
+      hasPaint: near.parts.some((p) => p.paint),
+      forceWhite: spec.forceWhite ?? false,
+      near,
+      nearEff,
+      mid,
+    });
+  }
+  for (const spec of PERSON_SPECS) {
+    const [nearGltf, midGltf] = await Promise.all([loadGlb(loader, spec.slug, 1), loadGlb(loader, spec.slug, 2)]);
+    const near = extractPersonLod(nearGltf);
+    const mid = extractPersonLod(midGltf);
+    if (near && mid) people.push({ slug: spec.slug, weight: spec.weight, near, mid });
+  }
+  return { cars, people };
+}
