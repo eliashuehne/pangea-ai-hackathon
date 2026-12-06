@@ -1,83 +1,871 @@
 // Package 5: the plan (housing districts, freed land, the move from today to the plan).
-// This is the walking skeleton: both files as flat areas, a click opens numbers and receipt.
-// Contract: twin/README.md. Layer ids must start with "plan-".
+// Contract: twin/README.md. Layer ids start with "plan-".
+//
+// What state.plan (0 to 1) plays, in this order:
+//   1. the land in the counted zones turns green and its planting grows,
+//   2. the moves of plan/moves.json travel as arcs from the freed land to the districts,
+//   3. the districts light up and a column per district rises with the residents moving in.
+// With state.plan at 0 this module draws nothing.
+//
+// Every number on screen is read at run time from plan/*.json. The constants below are
+// display assumptions and are named in the legend.
 
-import { PALETTE, rgb } from '../core/style.js';
+import { PALETTE, rgb, mix, clamp01, smooth } from '../core/style.js';
 import { SOURCES } from '../core/sources.js';
+
+// ---- structure of the plan files (scripts/build_plan.py)
+const BLOCK_CELLS = 10; // a block of moves.json is 10 x 10 cells of the 100 m grid
+const USE_SEPARATOR = ' / '; // new_use joins one use per hazard
+
+// ---- key figures of the plan
+// id: the entry in data/numbers.json (announced ids, built from data/numbers.d/plan.json).
+// key: the same figure as the plan declares it in plan/plan_meta.json; scale converts it to `unit`.
+// A figure is shown from the registry only when the registry marks it verified with a receipt.
+// Otherwise the value of plan_meta.json is shown and labelled as declared by the plan.
+const NUMBER_PREFIX = 'valencia.plan.';
+const FIGURES = [
+  { id: 'population.residents', key: 'population_declared', label: 'Residents housed', unit: 'residents' },
+  { id: 'any_zone.residents', label: 'Residents in a counted zone today', unit: 'residents' },
+  { id: 'moves.residents', key: 'residents_moved', label: 'Residents who move', unit: 'residents' },
+  { id: 'moves.mean_distance_m', key: 'move_distance_mean_m', label: 'Mean move', unit: 'm' },
+  { id: 'moves.max_distance_m', key: 'move_distance_max_m', label: 'Longest move', unit: 'm' },
+  { id: 'freed_land.area_km2', key: 'freed_area_m2', scale: 1e-6, label: 'Land freed', unit: 'km²' },
+  { key: 'freed_built_m2_before', scale: 1e-6, label: 'Built footprint freed', unit: 'km²' },
+  { id: 'density.cap_per_ha', key: 'density_cap_per_ha', label: 'Density cap', unit: 'residents per ha' },
+  { key: 'max_district_density_per_ha', label: 'Densest district', unit: 'residents per ha' },
+  { id: 'districts.count', key: 'districts', label: 'Housing districts', unit: 'districts' }
+];
+// Per counted zone, card only: valencia.plan.<zone>.residents_in_zone and .built_m2_in_zone
+const ZONE_FIGURES = [
+  { zone: 'flood_river', label: 'river flood zone' },
+  { zone: 'flood_coast', label: 'coastal flood zone' },
+  { zone: 'wildfire', label: 'wildfire zone' }
+];
+const PLAN_VALUE = 'plan value, not verified yet';
+
+// ---- display assumptions (drawings, not data)
+const INTAKE_COLUMN_MAX_M = 800; // height of the column of the district with the most residents moving in
+const INTAKE_COLUMN_RADIUS_M = 34;
+const INTAKE_HALO_RADIUS_M = 78;
+const INTAKE_BASE_RADIUS_M = 115; // glowing disc on the ground under each column
+const FLOW_ARC_HEIGHT = 0.22; // peak height of a move arc as a share of its length
+const FLOW_ARC_MIN_M = 60; // lowest peak, so short moves still read as arcs
+const FLOW_WIDTH_MIN_M = 6; // line width of the smallest move
+const FLOW_WIDTH_MAX_M = 46; // line width of the largest move (width follows the square root of residents)
+const FLOW_SEGMENTS = 22;
+const FLOW_TRAIL = 0.22; // length of the travelling light, as a share of the move phase
+const PLANT_SPACING_M = 34; // planting sites lie on a lattice of this spacing
+const PLANT_LIMIT = 90000; // upper bound of planting sites, the lattice widens beyond it
+
+// ---- timing inside state.plan: [start, end] of each part
+const T_FREED = [0.0, 0.42];
+const T_PLANTS = [0.22, 1.0];
+const T_FLOWS = [0.1, 0.9];
+const T_DISTRICTS = [0.3, 0.8];
+const T_COLUMNS = [0.42, 1.0];
+const FLOW_LINE_OPACITY = 0.2; // the still arcs while the moves travel
+const FLOW_REST_OPACITY = 0.5; // share of that which stays visible in the finished plan
+const FLOW_REST_WIDTH = 0.12; // in the finished plan the arcs thin out to hairlines
+
+// ---- looks per use of freed land. A use is matched by words in new_use, so new wordings still land somewhere.
+const C = (name, a) => rgb(PALETTE[name], a);
+const LAND = mix(C('green'), C('freed'), 0.38); // base tone of freed land
+const LEAF = mix(C('freed'), C('green'), 0.25); // base tone of planting
+// density: share of lattice sites planted. jitter: 0 = rows, 1 = scattered. height and radius in metres.
+const USES = [
+  {
+    key: 'river park', match: /river|flood/i, label: 'Floodable river park',
+    ground: mix(LAND, C('river'), 0.16), plant: mix(LEAF, C('river'), 0.12),
+    density: 0.32, jitter: 0.95, height: [9, 22], radius: 8
+  },
+  {
+    key: 'shoreline', match: /shore|tidal|dune|coast/i, label: 'Tidal shoreline and dune park',
+    ground: mix(LAND, C('coast'), 0.2), plant: mix(LEAF, C('coast'), 0.22),
+    density: 0.2, jitter: 0.95, height: [2, 5], radius: 6
+  },
+  {
+    key: 'orchard', match: /orchard|fire/i, label: 'Irrigated fire break with orchards',
+    ground: mix(LAND, C('network'), 0.1), plant: mix(LEAF, C('network'), 0.3),
+    density: 1, jitter: 0, height: [4, 6], radius: 5.5
+  },
+  {
+    key: 'forest', match: /forest|slope/i, label: 'Slope forest',
+    ground: mix(LAND, C('green'), 0.3), plant: mix(LEAF, C('green'), 0.3),
+    density: 0.75, jitter: 0.95, height: [12, 24], radius: 9
+  }
+];
+const USE_DEFAULT = {
+  key: 'park', match: /./, label: 'Park',
+  ground: LAND, plant: LEAF,
+  density: 0.3, jitter: 0.95, height: [8, 16], radius: 8
+};
+const useOf = (text) => USES.find((u) => u.match.test(text)) || USE_DEFAULT;
+
+const DISTRICT_LOW = mix(C('ground'), C('plan'), 0.45); // wash of the least dense district
+const DISTRICT_HIGH = C('plan'); // wash of the densest district
+const DISTRICT_LIGHT = mix(C('plan'), C('text'), 0.5); // outlines and columns
+const FLOW_COLOR = mix(C('plan'), C('text'), 0.6); // a move from a block that has no freed land in freed_land.geojson
+// A move takes the colour of the zone it leaves. Keys are the values of `hazards` in freed_land.geojson.
+const FLOW_TINT = 0.4; // share of white light mixed into the zone colour
+const ZONES = [
+  { match: /river/i, label: 'river flood zone', color: mix(C('river'), C('text'), FLOW_TINT) },
+  { match: /coast/i, label: 'coastal flood zone', color: mix(C('coast'), C('text'), FLOW_TINT) },
+  { match: /fire/i, label: 'wildfire zone', color: mix(C('fire'), C('text'), FLOW_TINT) },
+  { match: /./, label: 'other counted zone', color: mix(C('quake'), C('text'), FLOW_TINT) }
+];
+const zoneOf = (hazard) => ZONES.find((z) => z.match.test(hazard));
+const PLANT_MATERIAL = { ambient: 0.42, diffuse: 0.7, shininess: 6, specularColor: [30, 45, 30] };
+const css = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+// ---- small helpers
+const ramp = (p, [a, b]) => smooth(clamp01((p - a) / (b - a)));
+const lerp = (a, b, t) => a + (b - a) * t;
+const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+const pad2 = (n) => String(n).padStart(2, '0');
+
+/** Deterministic 0..1 from two integers and a salt. */
+function hash(x, y, salt = 0) {
+  let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(salt | 0, 2147483647)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+/** Polygon and MultiPolygon alike: a list of polygons, each a list of rings. */
+function polygonsOf(feature) {
+  const g = feature && feature.geometry;
+  if (!g) return [];
+  if (g.type === 'Polygon') return [g.coordinates];
+  if (g.type === 'MultiPolygon') return g.coordinates;
+  if (g.type === 'GeometryCollection') return (g.geometries || []).flatMap((x) => polygonsOf({ geometry: x }));
+  return [];
+}
+
+/** Signed area (degrees squared) and centroid of a ring. */
+function ringStats(ring) {
+  let a = 0;
+  let cx = 0;
+  let cy = 0;
+  for (let i = 0; i < ring.length - 1; i++) {
+    const [x0, y0] = ring[i];
+    const [x1, y1] = ring[i + 1];
+    const k = x0 * y1 - x1 * y0;
+    a += k;
+    cx += (x0 + x1) * k;
+    cy += (y0 + y1) * k;
+  }
+  if (Math.abs(a) < 1e-18) return { area: 0, cx: ring[0][0], cy: ring[0][1] };
+  return { area: a / 2, cx: cx / (3 * a), cy: cy / (3 * a) };
+}
+
+/** Area-weighted centroid of a feature (holes are subtracted). */
+function centroidOf(polys) {
+  let A = 0;
+  let X = 0;
+  let Y = 0;
+  for (const poly of polys) {
+    poly.forEach((ring, r) => {
+      const s = ringStats(ring);
+      const w = Math.abs(s.area) * (r === 0 ? 1 : -1);
+      A += w;
+      X += s.cx * w;
+      Y += s.cy * w;
+    });
+  }
+  if (A <= 0) {
+    const first = polys[0] && polys[0][0] && polys[0][0][0];
+    return first ? [first[0], first[1]] : null;
+  }
+  return [X / A, Y / A];
+}
+
+/** Centres of the pieces of a feature with their areas: [{at: [lon, lat], w, tag}]. */
+function placesOf(polys, tag) {
+  return polys.map((poly) => {
+    const s = ringStats(poly[0]);
+    return { at: [s.cx, s.cy], w: Math.abs(s.area), tag };
+  });
+}
+
+/** One place out of a list, chosen by area with a number 0..1. */
+function pickPlace(places, r) {
+  if (!places || !places.length) return null;
+  const total = places.reduce((s, p) => s + p.w, 0);
+  let acc = 0;
+  for (const p of places) {
+    acc += p.w;
+    if (r * total <= acc) return p;
+  }
+  return places[places.length - 1];
+}
+
+function inRing(x, y, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const inPolygon = (x, y, poly) => inRing(x, y, poly[0]) && !poly.slice(1).some((h) => inRing(x, y, h));
+
+/**
+ * Outline of a set of polygons that lie on the 100 m grid: edges shared by two polygons
+ * cancel, the rest is chained into closed paths. Polygons that do not lie on the grid
+ * keep their own rings. Returns a list of paths [[lon, lat], ...].
+ */
+function outlineOf(polys, grid) {
+  const paths = [];
+  const edges = new Map(); // "x0,y0>x1,y1" in grid corner units, unit length
+  const TOL = 0.02;
+  const corner = ([lon, lat]) => [(lon - grid.west) / grid.dx, (grid.north - lat) / grid.dy];
+  const snapped = (v) => Math.abs(v - Math.round(v)) <= TOL;
+  for (const poly of polys) {
+    const onGrid = poly.every((ring) =>
+      ring.every((pt, i) => {
+        const [u, v] = corner(pt);
+        if (!snapped(u) || !snapped(v)) return false;
+        if (i === 0) return true;
+        const [pu, pv] = corner(ring[i - 1]);
+        return Math.round(u) === Math.round(pu) || Math.round(v) === Math.round(pv); // axis-parallel
+      })
+    );
+    if (!onGrid) {
+      for (const ring of poly) paths.push(ring);
+      continue;
+    }
+    for (const ring of poly) {
+      for (let i = 0; i < ring.length - 1; i++) {
+        const [u0, v0] = corner(ring[i]).map(Math.round);
+        const [u1, v1] = corner(ring[i + 1]).map(Math.round);
+        const steps = Math.abs(u1 - u0) + Math.abs(v1 - v0);
+        const du = Math.sign(u1 - u0);
+        const dv = Math.sign(v1 - v0);
+        for (let s = 0; s < steps; s++) {
+          const a = `${u0 + du * s},${v0 + dv * s}`;
+          const b = `${u0 + du * (s + 1)},${v0 + dv * (s + 1)}`;
+          if (edges.has(`${b}>${a}`)) edges.delete(`${b}>${a}`);
+          else edges.set(`${a}>${b}`, [a, b]);
+        }
+      }
+    }
+  }
+  const out = new Map(); // start corner -> edge keys
+  for (const [key, [a]] of edges) {
+    if (!out.has(a)) out.set(a, []);
+    out.get(a).push(key);
+  }
+  const lonLat = (c) => {
+    const [u, v] = c.split(',').map(Number);
+    return [grid.west + u * grid.dx, grid.north - v * grid.dy];
+  };
+  for (const startKey of edges.keys()) {
+    if (!edges.has(startKey)) continue;
+    const path = [];
+    let key = startKey;
+    let guard = edges.size + 2;
+    while (key && edges.has(key) && guard-- > 0) {
+      const [a, b] = edges.get(key);
+      edges.delete(key);
+      const prev = path.length >= 2 ? path[path.length - 2] : null;
+      // drop the middle point of a straight run
+      if (prev && (prev.split(',')[0] === b.split(',')[0] || prev.split(',')[1] === b.split(',')[1])) path.pop();
+      if (!path.length) path.push(a);
+      path.push(b);
+      key = (out.get(b) || []).find((k) => edges.has(k));
+    }
+    if (path.length > 2) paths.push(path.map(lonLat));
+  }
+  return paths;
+}
 
 export default {
   id: 'plan',
 
   async load(ctx) {
-    this.districts = await ctx.optionalJson(SOURCES.districts.path, null);
-    this.freed = await ctx.optionalJson(SOURCES.freedLand.path, null);
+    const [districts, freed, moves, meta, grid] = await Promise.all([
+      ctx.optionalJson(SOURCES.districts.path, null),
+      ctx.optionalJson(SOURCES.freedLand.path, null),
+      ctx.optionalJson(SOURCES.moves.path, null),
+      ctx.optionalJson(SOURCES.planMeta.path, null),
+      ctx.grid(SOURCES.grid100.path).catch(() => null)
+    ]);
+    this.meta = meta;
+    this.grid = grid;
+    this.missing = [
+      !districts && SOURCES.districts.path, !freed && SOURCES.freedLand.path,
+      !moves && SOURCES.moves.path, !meta && SOURCES.planMeta.path
+    ].filter(Boolean);
+
+    // metres per degree at the city, from the grid (fallback: the first district)
+    const lat0 = grid ? grid.north - (grid.height * grid.dy) / 2 : 39.47;
+    this.mPerLon = grid ? grid.metres.x / grid.dx : 111320 * Math.cos((lat0 * Math.PI) / 180);
+    this.mPerLat = grid ? grid.metres.y / grid.dy : 110574;
+
+    const blockKey = (lon, lat) => {
+      if (!grid) return null;
+      const bx = Math.floor((lon - grid.west) / grid.dx / BLOCK_CELLS);
+      const by = Math.floor((grid.north - lat) / grid.dy / BLOCK_CELLS);
+      return `${pad2(bx)}-${pad2(by)}`;
+    };
+    const blockCentre = (key) => {
+      const m = /^(\d+)-(\d+)$/.exec(String(key));
+      if (!m || !grid) return null;
+      return [
+        grid.west + (Number(m[1]) + 0.5) * BLOCK_CELLS * grid.dx,
+        grid.north - (Number(m[2]) + 0.5) * BLOCK_CELLS * grid.dy
+      ];
+    };
+
+    this.prepareDistricts(districts, blockKey);
+    this.prepareFreed(freed, blockKey);
+    this.prepareMoves(moves, blockCentre);
+    this.legendShown = false;
+
+    // A button in the panel opens the key figures as a card, where each receipt can be opened.
+    this.ctx = ctx;
+    const slot = ctx.ui.slot('plan');
+    slot.hidden = true;
+    const button = document.createElement('button');
+    button.className = 'wide';
+    button.id = 'plan-figures';
+    button.textContent = 'Plan figures and receipts';
+    button.setAttribute('aria-label', 'Open the key figures of the plan with their receipts');
+    button.addEventListener('click', () => {
+      this.selected = null;
+      ctx.select(this.figuresCard(ctx));
+    });
+    slot.replaceChildren(button);
+    this.slot = slot;
   },
 
+  /**
+   * One key figure: from the registry when it is verified there, else as the plan declares it.
+   * Returns {state: 'verified' | 'plan', value, unit, receipt, id} or null when neither has it.
+   */
+  figure(fig, ctx) {
+    const id = fig.id ? NUMBER_PREFIX + fig.id : null;
+    const n = id ? ctx.numbers.verified(id) : null;
+    if (n) return { state: 'verified', value: n.value, unit: n.unit || fig.unit, receipt: ctx.numbers.receipt(id), id };
+    const v = fig.key && this.meta ? this.meta[fig.key] : null;
+    if (Number.isFinite(v)) return { state: 'plan', value: v * (fig.scale || 1), unit: fig.unit, receipt: null, id };
+    return null;
+  },
+
+  figuresCard(ctx) {
+    const rows = [];
+    for (const fig of FIGURES) {
+      const f = this.figure(fig, ctx);
+      if (f && f.state === 'verified') rows.push({ label: fig.label, number: f.id });
+      else if (f) rows.push({ label: fig.label, value: f.value, unit: f.unit, receipt: null, status: PLAN_VALUE });
+      else if (fig.id) rows.push({ label: fig.label, number: NUMBER_PREFIX + fig.id });
+    }
+    for (const z of ZONE_FIGURES) {
+      rows.push({ label: `Residents in the ${z.label} today`, number: `${NUMBER_PREFIX}${z.zone}.residents_in_zone` });
+      rows.push({ label: `Built footprint in the ${z.label} today`, number: `${NUMBER_PREFIX}${z.zone}.built_m2_in_zone` });
+    }
+    return {
+      kicker: this.meta && this.meta.plan ? `Plan · key figures · ${this.meta.plan}` : 'Plan · key figures',
+      title: 'Key figures of the plan',
+      rows,
+      note:
+        `A row with a call id is verified in ${SOURCES.numbers.path}, and the call id opens the logged toolkit call. ` +
+        `A row marked "${PLAN_VALUE}" is declared by the plan in ${SOURCES.planMeta.path}. ` +
+        `A row marked "receipt missing" has no entry in ${SOURCES.numbers.path} yet.`,
+      source: `${SOURCES.numbers.path}, ${SOURCES.planMeta.path}`
+    };
+  },
+
+  // ---------------------------------------------------------------- districts
+  prepareDistricts(fc, blockKey) {
+    const features = (fc && fc.features) || [];
+    this.districtTiles = []; // one entry per polygon, flat fill
+    this.districtOutlines = []; // one entry per outline path
+    this.districtColumns = []; // one entry per district with residents moving in
+    this.districtAt = new Map(); // block key -> places in the district of that block (centres of its pieces)
+    let maxDensity = 0;
+    let minDensity = Infinity;
+    let maxIntake = 0;
+    for (const f of features) {
+      const p = f.properties || {};
+      maxDensity = Math.max(maxDensity, num(p.density_per_ha));
+      minDensity = Math.min(minDensity, num(p.density_per_ha));
+      maxIntake = Math.max(maxIntake, num(p.residents_moved_in));
+    }
+    this.maxDensity = maxDensity;
+    this.minDensity = Number.isFinite(minDensity) ? minDensity : maxDensity;
+    this.maxIntake = maxIntake;
+    this.districtCount = features.length;
+    this.districtsVerified = features.filter((f) => f.properties && f.properties.verified && f.properties.receipt).length;
+    for (const f of features) {
+      const p = f.properties || {};
+      const polys = polygonsOf(f);
+      if (!polys.length) continue;
+      const t = maxDensity > 0 ? Math.sqrt(num(p.density_per_ha) / maxDensity) : 0;
+      const fill = mix(DISTRICT_LOW, DISTRICT_HIGH, t);
+      fill[3] = Math.round(lerp(18, 90, t));
+      const line = mix(C('plan'), C('text'), 0.25 + 0.35 * t);
+      for (const poly of polys) this.districtTiles.push({ polygon: poly, fill, feature: f });
+      const outline = this.grid ? outlineOf(polys, this.grid) : polys.flat();
+      for (const path of outline) this.districtOutlines.push({ path, line, feature: f });
+      const centre = centroidOf(polys);
+      if (!centre) continue;
+      const key = blockKey(centre[0], centre[1]);
+      if (key) this.districtAt.set(key, placesOf(polys));
+      const intake = num(p.residents_moved_in);
+      if (intake > 0 && maxIntake > 0) {
+        this.districtColumns.push({ position: centre, height: (intake / maxIntake) * INTAKE_COLUMN_MAX_M, feature: f });
+      }
+    }
+  },
+
+  // ---------------------------------------------------------------- freed land
+  prepareFreed(fc, blockKey) {
+    const features = (fc && fc.features) || [];
+    this.freedTiles = [];
+    this.plantGroups = new Map(); // use key -> {use, data}
+    this.freedAt = new Map(); // block key -> places on the freed land of that block (centres of its pieces)
+    this.usesSeen = new Map(); // use key -> use, for the legend
+    const prepared = [];
+    let area = 0;
+    for (const f of features) {
+      const p = f.properties || {};
+      const polys = polygonsOf(f);
+      if (!polys.length) continue;
+      const parts = String(p.new_use || '').split(USE_SEPARATOR).map((s) => s.trim()).filter(Boolean);
+      const uses = (parts.length ? parts : ['']).map(useOf);
+      for (const u of uses) this.usesSeen.set(u.key, u);
+      let ground = uses[0].ground;
+      for (let i = 1; i < uses.length; i++) ground = mix(ground, uses[i].ground, 1 / (i + 1));
+      for (const poly of polys) this.freedTiles.push({ polygon: poly, ground, feature: f });
+      prepared.push({ polys, uses });
+      area += polys.reduce((s, poly) => s + Math.abs(ringStats(poly[0]).area), 0);
+
+      const centre = centroidOf(polys);
+      const key = centre && blockKey(centre[0], centre[1]);
+      if (key) this.freedAt.set(key, (this.freedAt.get(key) || []).concat(placesOf(polys, p.hazards || [])));
+    }
+
+    // Planting: sites on one lattice across the city, so neighbouring pieces join without seams.
+    let spacing = PLANT_SPACING_M;
+    const areaM2 = area * this.mPerLon * this.mPerLat;
+    if (areaM2 / (spacing * spacing) > PLANT_LIMIT) spacing = Math.sqrt(areaM2 / PLANT_LIMIT);
+    const sx = spacing / this.mPerLon;
+    const sy = spacing / this.mPerLat;
+    for (const { polys, uses } of prepared) {
+      for (const poly of polys) {
+        let w = Infinity;
+        let e = -Infinity;
+        let s = Infinity;
+        let n = -Infinity;
+        for (const [x, y] of poly[0]) {
+          if (x < w) w = x;
+          if (x > e) e = x;
+          if (y < s) s = y;
+          if (y > n) n = y;
+        }
+        for (let i = Math.ceil(w / sx - 0.5); (i + 0.5) * sx < e; i++) {
+          for (let j = Math.ceil(s / sy - 0.5); (j + 0.5) * sy < n; j++) {
+            const use = uses[Math.floor(hash(i, j, 1) * uses.length) % uses.length];
+            if (hash(i, j, 2) >= use.density) continue;
+            const x = (i + 0.5 + (hash(i, j, 3) - 0.5) * use.jitter) * sx;
+            const y = (j + 0.5 + (hash(i, j, 4) - 0.5) * use.jitter) * sy;
+            if (!inPolygon(x, y, poly)) continue;
+            const shade = 0.7 + 0.3 * hash(i, j, 6);
+            if (!this.plantGroups.has(use.key)) this.plantGroups.set(use.key, { use, data: [] });
+            this.plantGroups.get(use.key).data.push({
+              position: [x, y],
+              height: lerp(use.height[0], use.height[1], hash(i, j, 5)),
+              color: [use.plant[0] * shade, use.plant[1] * shade, use.plant[2] * shade, 255]
+            });
+          }
+        }
+      }
+    }
+  },
+
+  // ---------------------------------------------------------------- moves
+  prepareMoves(raw, blockCentre) {
+    const list = Array.isArray(raw) ? raw : (raw && raw.moves) || [];
+    this.flows = [];
+    this.zonesSeen = new Set();
+    let maxResidents = 0;
+    let maxLength = 0;
+    const rows = [];
+    for (const m of list) {
+      const residents = num(m.residents);
+      if (residents <= 0) continue;
+      // One place per move, so the arcs of a block do not all share one point.
+      const n = rows.length;
+      const origin = pickPlace(this.freedAt.get(m.from_block), hash(n, 11, 12));
+      const target = pickPlace(this.districtAt.get(m.to_block), hash(n, 13, 14));
+      const from = origin ? origin.at : blockCentre(m.from_block);
+      const to = target ? target.at : blockCentre(m.to_block);
+      if (!from || !to) continue;
+      const hazards = (origin && origin.tag) || [];
+      const zone = hazards.length ? zoneOf(String(hazards[Math.floor(hash(n, 15, 16) * hazards.length) % hazards.length])) : null;
+      if (zone) this.zonesSeen.add(zone);
+      const length = Math.hypot((to[0] - from[0]) * this.mPerLon, (to[1] - from[1]) * this.mPerLat);
+      maxResidents = Math.max(maxResidents, residents);
+      maxLength = Math.max(maxLength, length);
+      rows.push({ move: m, from, to, residents, length, tone: zone ? zone.color : FLOW_COLOR });
+    }
+    rows.forEach((r, index) => {
+      const peak = Math.max(FLOW_ARC_MIN_M, r.length * FLOW_ARC_HEIGHT);
+      const path = [];
+      const timestamps = [];
+      // Each move leaves at its own moment and takes longer the further it goes; all arrive by 1.
+      const travel = 0.3 + 0.3 * (maxLength > 0 ? r.length / maxLength : 0);
+      const start = hash(index, 7, 8) * (1 - travel);
+      for (let i = 0; i <= FLOW_SEGMENTS; i++) {
+        const t = i / FLOW_SEGMENTS;
+        path.push([lerp(r.from[0], r.to[0], t), lerp(r.from[1], r.to[1], t), Math.sin(Math.PI * t) * peak]);
+        timestamps.push(start + travel * smooth(t));
+      }
+      const share = maxResidents > 0 ? Math.sqrt(r.residents / maxResidents) : 0;
+      this.flows.push({
+        move: r.move, path, timestamps, length: r.length,
+        width: lerp(FLOW_WIDTH_MIN_M, FLOW_WIDTH_MAX_M, share),
+        color: [r.tone[0], r.tone[1], r.tone[2], Math.round(lerp(130, 255, share))]
+      });
+    });
+    this.flowsDrawn = this.flows.length;
+    this.flowsListed = list.length;
+  },
+
+  // ---------------------------------------------------------------- drawing
   layers(state, ctx) {
     const { deck } = ctx;
-    if (state.plan <= 0) return [];
+    const p = state.plan;
+    const shown = p > 0 || state.mode === 'plan';
+    if (shown !== this.legendShown) {
+      this.legendShown = shown;
+      if (this.slot) this.slot.hidden = !shown;
+      ctx.ui.legendChanged();
+    }
+    if (p <= 0) return [];
+
+    const freed = ramp(p, T_FREED);
+    const plants = ramp(p, T_PLANTS);
+    const districts = ramp(p, T_DISTRICTS);
+    const columns = ramp(p, T_COLUMNS);
+    const flowTime = clamp01((p - T_FLOWS[0]) / (T_FLOWS[1] - T_FLOWS[0])) * (1 + FLOW_TRAIL);
+    const flowRest = ramp(p, [T_FLOWS[1] - 0.15, 1]);
+    const flowLines = ramp(p, [T_FLOWS[0], T_FLOWS[0] + 0.2]) * lerp(1, FLOW_REST_OPACITY, flowRest);
+
     return [
-      this.freed &&
-        new deck.GeoJsonLayer({
+      freed > 0 && this.freedTiles.length &&
+        new deck.SolidPolygonLayer({
           id: 'plan-freed',
-          data: this.freed,
-          filled: true,
-          stroked: false,
-          getFillColor: rgb(PALETTE.freed, 150),
-          opacity: state.plan,
+          data: this.freedTiles,
+          getPolygon: (d) => d.polygon,
+          getFillColor: (d) => d.ground,
+          opacity: 0.92 * freed,
           pickable: true
         }),
-      this.districts &&
-        new deck.GeoJsonLayer({
+      districts > 0 && this.districtTiles.length &&
+        new deck.SolidPolygonLayer({
           id: 'plan-districts',
-          data: this.districts,
-          filled: true,
+          data: this.districtTiles,
+          getPolygon: (d) => d.polygon,
+          getFillColor: (d) => d.fill,
+          opacity: districts,
+          // drawn over the buildings, so the colour of a district also washes its roofs
+          parameters: { depthCompare: 'always', depthWriteEnabled: false },
+          pickable: true
+        }),
+      ...(plants > 0
+        ? [...this.plantGroups.values()].map(
+            (g) =>
+              new deck.ColumnLayer({
+                id: `plan-plants-${g.use.key.replace(/\W+/g, '-')}`,
+                data: g.data,
+                diskResolution: 6,
+                radius: g.use.radius,
+                getPosition: (d) => d.position,
+                getElevation: (d) => d.height,
+                getFillColor: (d) => d.color,
+                coverage: 0.3 + 0.7 * plants, // the crown widens with the plan
+                elevationScale: plants,
+                extruded: true,
+                opacity: Math.min(1, plants * 3),
+                material: PLANT_MATERIAL
+              })
+          )
+        : []),
+      districts > 0 && this.districtOutlines.length &&
+        new deck.PathLayer({
+          id: 'plan-district-outlines',
+          data: this.districtOutlines,
+          getPath: (d) => d.path,
+          getColor: (d) => d.line,
+          getWidth: 6,
+          widthUnits: 'meters',
+          widthMinPixels: 1.2,
+          jointRounded: true,
+          opacity: 0.9 * districts
+        }),
+      flowLines > 0 && this.flows.length &&
+        new deck.PathLayer({
+          id: 'plan-flow-lines',
+          data: this.flows,
+          getPath: (d) => d.path,
+          getColor: (d) => d.color,
+          getWidth: (d) => d.width,
+          widthScale: lerp(1, FLOW_REST_WIDTH, flowRest),
+          widthUnits: 'meters',
+          widthMinPixels: 0.8,
+          jointRounded: true,
+          capRounded: true,
+          opacity: FLOW_LINE_OPACITY * flowLines,
+          pickable: p < T_FLOWS[1] // in the finished plan a click goes to the district under the arc
+        }),
+      flowTime > 0 && flowTime < 1 + FLOW_TRAIL && this.flows.length &&
+        new deck.TripsLayer({
+          id: 'plan-flow-lights',
+          data: this.flows,
+          getPath: (d) => d.path,
+          getTimestamps: (d) => d.timestamps,
+          getColor: (d) => d.color,
+          getWidth: (d) => d.width * 1.5,
+          widthUnits: 'meters',
+          widthMinPixels: 2.2,
+          jointRounded: true,
+          capRounded: true,
+          fadeTrail: true,
+          trailLength: FLOW_TRAIL,
+          currentTime: flowTime,
+          opacity: 1
+        }),
+      this.selected && state.selection === this.selected.card &&
+        new deck.PathLayer({
+          id: 'plan-selected',
+          data: this.selected.paths,
+          getPath: (d) => d.path,
+          getColor: C('text'),
+          getWidth: 14,
+          widthUnits: 'meters',
+          widthMinPixels: 2.5,
+          jointRounded: true,
+          opacity: Math.min(1, p * 3),
+          parameters: { depthCompare: 'always', depthWriteEnabled: false }
+        }),
+      columns > 0 && this.districtColumns.length &&
+        new deck.ScatterplotLayer({
+          id: 'plan-intake-base',
+          data: this.districtColumns,
+          getPosition: (d) => d.position,
+          getRadius: INTAKE_BASE_RADIUS_M,
+          radiusScale: 0.4 + 0.6 * columns,
+          getFillColor: C('plan'),
           stroked: true,
-          getFillColor: rgb(PALETTE.plan, 60),
-          getLineColor: rgb(PALETTE.plan, 230),
+          getLineColor: DISTRICT_LIGHT,
+          getLineWidth: 5,
           lineWidthMinPixels: 1,
-          opacity: state.plan,
+          opacity: 0.18 * columns,
+          parameters: { depthCompare: 'always', depthWriteEnabled: false }
+        }),
+      columns > 0 && this.districtColumns.length &&
+        new deck.ColumnLayer({
+          id: 'plan-intake-halo',
+          data: this.districtColumns,
+          diskResolution: 20,
+          radius: INTAKE_HALO_RADIUS_M,
+          getPosition: (d) => d.position,
+          getElevation: (d) => d.height,
+          getFillColor: C('plan'),
+          elevationScale: columns,
+          extruded: true,
+          opacity: 0.1 * columns,
+          material: false
+        }),
+      columns > 0 && this.districtColumns.length &&
+        new deck.ColumnLayer({
+          id: 'plan-intake',
+          data: this.districtColumns,
+          diskResolution: 20,
+          radius: INTAKE_COLUMN_RADIUS_M,
+          getPosition: (d) => d.position,
+          getElevation: (d) => d.height,
+          getFillColor: DISTRICT_LIGHT,
+          elevationScale: columns,
+          extruded: true,
+          opacity: 0.95 * Math.min(1, columns * 2),
+          material: false,
           pickable: true
         })
     ];
   },
 
+  // ---------------------------------------------------------------- cards
   onClick(info) {
-    const f = info.object;
-    if (!f || !f.properties) return null;
-    const p = f.properties;
-    if (info.layer.id === 'plan-districts') {
-      // receipt is the read_sites call_id; null until the district is checked
-      const receipt = p.receipt ?? null;
-      const status = p.verified ? undefined : 'not verified yet';
-      return {
-        kicker: 'Plan · housing district',
-        title: p.id,
-        rows: [
-          { label: 'Residents in the plan', value: p.residents, unit: 'residents', receipt, status },
-          { label: 'Residents here today', value: p.residents_today, unit: 'residents', receipt, status },
-          { label: 'Residents moving in', value: p.residents_moved_in, unit: 'residents', receipt, status },
-          { label: 'Built footprint', value: p.built_m2, unit: 'm²', receipt, status },
-          { label: 'Density in the plan', value: p.density_per_ha, unit: 'residents per ha', receipt, status }
-        ],
-        note: 'Housing lies outside every counted hazard zone. Numbers are declared by the plan and checked with read_sites.',
-        source: SOURCES.districts.path
-      };
+    const d = info.object;
+    if (!d) return null;
+    const id = info.layer.id;
+    let card = null;
+    let paths = [];
+    if ((id === 'plan-districts' || id === 'plan-intake') && d.feature) {
+      card = this.districtCard(d.feature);
+      paths = this.outline(d.feature);
+    } else if (id === 'plan-freed' && d.feature) {
+      card = this.freedCard(d.feature);
+      paths = this.outline(d.feature);
+    } else if (id === 'plan-flow-lines' && d.move) {
+      card = this.moveCard(d);
+      paths = [d.path];
     }
-    if (info.layer.id === 'plan-freed') {
-      return {
-        kicker: 'Plan · freed land',
-        title: p.new_use || p.id,
-        rows: [
-          { label: 'Hazards on this land', value: (p.hazards || []).join(', ') },
-          { label: 'Residents before', value: p.residents_before, unit: 'residents', receipt: null },
-          { label: 'Residents in the plan', value: p.residents, unit: 'residents', receipt: null },
-          { label: 'Built footprint before', value: p.built_m2_before, unit: 'm²', receipt: null },
-          { label: 'Area', value: p.area_m2, unit: 'm²', receipt: null }
-        ],
-        source: SOURCES.freedLand.path
-      };
+    // the clicked object stays outlined while its card is open
+    this.selected = card ? { card, paths: paths.map((path) => ({ path })) } : null;
+    return card;
+  },
+
+  outline(feature) {
+    const polys = polygonsOf(feature);
+    return this.grid ? outlineOf(polys, this.grid) : polys.flat();
+  },
+
+  districtCard(f) {
+    const p = f.properties || {};
+    // receipt is the read_sites call_id; null until the district is checked.
+    // A plan number counts as confirmed only when `verified` is true and a receipt exists.
+    const receipt = p.receipt || null;
+    const confirmed = !!(p.verified && receipt);
+    const status = confirmed ? undefined : 'not verified yet';
+    const row = (label, value, unit) => ({ label, value, unit, receipt, status });
+    const check = confirmed
+      ? 'confirmed by read_sites'
+      : receipt
+        ? 'receipt logged, result not confirmed'
+        : 'not verified yet';
+    return {
+      kicker: confirmed ? 'Plan · housing district' : 'Plan · housing district · declared, not verified',
+      title: p.id || 'District',
+      rows: [
+        { label: 'Check with read_sites', value: check },
+        row('Residents in the plan', p.residents, 'residents'),
+        row('Residents here today', p.residents_today, 'residents'),
+        row('Residents moving in', p.residents_moved_in, 'residents'),
+        row('Built footprint, unchanged', p.built_m2, 'm²'),
+        row('Density in the plan', p.density_per_ha, 'residents per ha'),
+        row('Area', p.area_m2, 'm²')
+      ].filter((r) => r.value != null),
+      note:
+        'The plan places this district outside every counted hazard zone, on land that is built today (rules in scripts/build_plan.py). ' +
+        (confirmed
+          ? 'read_sites has checked this district. The call id next to each number opens that check.'
+          : receipt
+            ? 'A read_sites call for this district is logged, but the plan file does not mark the district as verified.'
+            : 'The check of this district with read_sites is pending, so the numbers on this card are declared by the plan and not yet verified.'),
+      source: SOURCES.districts.path
+    };
+  },
+
+  freedCard(f) {
+    const p = f.properties || {};
+    const receipt = p.receipt || null;
+    const confirmed = !!(p.verified && receipt);
+    const status = confirmed ? undefined : 'not verified yet';
+    const row = (label, value, unit) => ({ label, value, unit, receipt, status });
+    return {
+      kicker: p.id ? `Plan · freed land · ${p.id}` : 'Plan · freed land',
+      title: 'Freed land',
+      rows: [
+        { label: 'New use', value: p.new_use },
+        { label: 'Counted zones on this land', value: (p.hazards || []).join(', ') },
+        row('Residents today', p.residents_before, 'residents'),
+        row('Residents in the plan', p.residents, 'residents'),
+        row('Built footprint today', p.built_m2_before, 'm²'),
+        row('Built footprint in the plan', p.built_m2, 'm²'),
+        row('Area', p.area_m2, 'm²')
+      ].filter((r) => r.value != null && r.value !== ''),
+      note: `In the plan, the residents of this land move to housing districts (${SOURCES.moves.path}). The planting on the map illustrates the new use and does not count trees. The check with read_sites is pending.`,
+      source: SOURCES.freedLand.path
+    };
+  },
+
+  moveCard(d) {
+    const m = d.move;
+    return {
+      kicker: 'Plan · move',
+      title: `${m.from_block} → ${m.to_block}`,
+      rows: [
+        { label: 'Residents moving', value: m.residents, unit: 'residents', receipt: null, status: 'not verified yet' },
+        { label: 'From block', value: m.from_block },
+        { label: 'To block', value: m.to_block }
+      ],
+      note: `A block is ${BLOCK_CELLS} × ${BLOCK_CELLS} cells of the 100 m grid. ${SOURCES.moves.path} names only the two blocks. The twin draws the arc from one piece of freed land in the first block to one piece of the district in the second block.`,
+      source: SOURCES.moves.path
+    };
+  },
+
+  // ---------------------------------------------------------------- legend
+  legend(state, ctx) {
+    if (!(state.plan > 0 || state.mode === 'plan')) return '';
+    const fmt = ctx.formatValue;
+    const meta = this.meta || {};
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const sw = (c) => `<span class="sw" style="background:${css(c)}"></span>`;
+    const dot = (filled) =>
+      `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;box-sizing:border-box;` +
+      (filled ? `background:${PALETTE.plan}` : `border:1px solid ${PALETTE.warn}`) + '"></span>';
+    let verifiedCount = 0;
+    let declaredCount = 0;
+    const figures = FIGURES.map((fig) => {
+      const f = this.figure(fig, ctx);
+      if (!f) return '';
+      if (f.state === 'verified') verifiedCount++;
+      else declaredCount++;
+      const title = f.state === 'verified' ? `Verified in ${SOURCES.numbers.path}, receipt ${f.receipt}.` : `Declared by the plan in ${SOURCES.planMeta.path}, not verified yet.`;
+      return (
+        `<div style="display:flex;justify-content:space-between;gap:10px" title="${esc(title)}">` +
+        `<span>${dot(f.state === 'verified')}${esc(fig.label)}</span>` +
+        `<span style="text-align:right"><b>${esc(fmt(f.value))}</b> ${esc(f.unit === 'residents' || f.unit === 'districts' ? '' : f.unit)}</span></div>`
+      );
+    }).join('');
+    const figureKey =
+      (verifiedCount ? `${dot(true)}A filled dot marks a figure that ${esc(SOURCES.numbers.path)} lists as verified with a receipt. ` : '') +
+      (declaredCount ? `${dot(false)}An open dot marks a figure that the plan declares in ${esc(SOURCES.planMeta.path)} and that is not verified yet. ` : '') +
+      'The button "Plan figures and receipts" opens every figure with its receipt.';
+
+    const src = (path) => esc(path);
+    const out = [];
+    out.push(
+      `<b>The plan</b>${meta.plan ? ` ${esc(meta.plan)}` : ''}<br>` +
+        `read_sites has confirmed <b>${esc(fmt(this.districtsVerified))}</b> of <b>${esc(fmt(this.districtCount))}</b> districts in ${src(SOURCES.districts.path)} so far.` +
+        (figures ? `<div style="margin-top:6px">${figures}</div><div style="margin-top:6px">${figureKey}</div>` : '') +
+        (meta.density_cap_rule ? `<div style="margin-top:4px">The plan defines the density cap as: ${esc(meta.density_cap_rule)}.</div>` : '')
+    );
+    if (this.missing.length) {
+      out.push(`<span style="color:${PALETTE.warn}">The twin could not load these plan files: ${esc(this.missing.join(', '))}.</span>`);
     }
-    return null;
+
+    const uses = [...this.usesSeen.values()];
+    if (uses.length) {
+      out.push(
+        `<b>Freed land</b> is coloured by its new use in ${src(SOURCES.freedLand.path)}. The planting illustrates the use and does not count trees.<br>` +
+          uses.map((u) => `${sw(mix(u.ground, u.plant, 0.7))}${esc(u.label)}`).join('<br>')
+      );
+    }
+    if (this.districtCount) {
+      out.push(
+        `<b>Housing districts</b> are coloured by residents per ha in the plan (density_per_ha in ${src(SOURCES.districts.path)}), ` +
+          `from ${esc(fmt(this.minDensity))} to ${esc(fmt(this.maxDensity))}.<br>` +
+          `<span style="display:inline-block;width:120px;height:8px;border-radius:2px;vertical-align:middle;background:linear-gradient(90deg,${css(DISTRICT_LOW)},${css(DISTRICT_HIGH)})"></span><br>` +
+          `${sw(DISTRICT_LIGHT)}<b>Columns</b> show the residents moving into each district (residents_moved_in in the same file). ` +
+          `The twin draws the tallest column ${INTAKE_COLUMN_MAX_M} m high. The height is a display scale and does not show a building height.`
+      );
+    }
+    if (this.flowsDrawn) {
+      const zones = ZONES.filter((z) => this.zonesSeen.has(z));
+      out.push(
+        `<b>Moves</b> The twin draws ${esc(fmt(this.flowsDrawn))} flows from ${src(SOURCES.moves.path)}. ` +
+          'Each flow runs from the freed land of one block to the district of another block, and its width follows the number of residents. ' +
+          `The colour shows a counted zone on the freed land that the flow leaves (hazards in ${src(SOURCES.freedLand.path)}).<br>` +
+          zones.map((z) => `${sw(z.color)}${esc(z.label)}`).join(' ') +
+          ` ${sw(FLOW_COLOR)}block without freed land<br>` +
+          'The file names only blocks, so the twin chooses the place inside each block and the shape of the arc.'
+      );
+    }
+    return out.join('</div><div class="legend-block">');
   }
 };
