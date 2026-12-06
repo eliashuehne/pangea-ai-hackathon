@@ -26,6 +26,13 @@ const POST = Q.get('post') !== '0';
 const LENS = Q.get('lens') !== '0';
 const CAPTION = Q.get('caption') !== '0';
 const MOVES = Q.get('moves') !== '0';
+const SHADOWS = Q.get('shadows') !== '0';
+const DEPTH_PER_RUN = Q.get('depth') !== 'frame'; // near and far plane held still inside a run
+// The world study puts the near plane at a sixtieth of the camera distance. From that far away the depth
+// buffer cannot tell roofs apart that lie a few centimetres above each other (overlapping footprints in the
+// data), and whole roofs swap in single frames while the distance changes. In the views of a score nothing
+// is closer to the camera than about 0.6 of the distance to the target, so the near plane can sit at 0.3.
+const NEAR_SHARE = Q.has('near') ? Number(Q.get('near')) : 0.3;
 const SNAPSHOT_LEAD_S = 0.25; // how long before a dissolve the outgoing picture is copied each frame
 
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -59,7 +66,7 @@ function Stage({ data }) {
   const tilt = useRef();
   const tilt2 = useRef();
   const frames = useRef(0);
-  const live = useRef({ armed: false, veil: 0, have: false });
+  const live = useRef({ armed: false, veil: 0, have: false, push: 0 });
   const target = useMemo(() => new THREE.Vector3(), []);
   const origin = data.meta.frame.origin;
   // The one thing the playback camera needs from the scene: x east, y up, z south, metres from the origin of the city data.
@@ -70,6 +77,21 @@ function Stage({ data }) {
   const captionText = useMemo(() => document.getElementById('caption-text'), []);
   const overlay = useMemo(() => document.getElementById('dissolve'), []);
   const shown = useRef('');
+  // The world study sizes and places its shadow by the camera distance and the target, and snaps it to the
+  // shadow texels. While the camera pushes in slowly, that snap flips to and fro in single frames and the
+  // shadows of the whole city jump. A take therefore holds the shadow still inside a run: one distance and
+  // one target per run. Only a run in which the distance changes a lot gets its shadow in a few coarse steps.
+  const shadowOf = useMemo(() => {
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    return playbackFile.scores[DIR].runs.map((run) => {
+      const rows = run.samples.map((r) => ({ p: toScene(...r.position), q: toScene(...r.target) }));
+      const ds = rows.map((r) => dist(r.p, r.q));
+      const max = Math.max(...ds);
+      const mean = rows.reduce((acc, r) => [acc[0] + r.q[0] / rows.length, acc[1] + r.q[1] / rows.length, acc[2] + r.q[2] / rows.length], [0, 0, 0]);
+      return { fixed: max / Math.min(...ds) < 1.3, distance: max, near: Math.min(...ds), target: new THREE.Vector3(...mean) };
+    });
+  }, [toScene]);
+  const shadowTarget = useMemo(() => new THREE.Vector3(), []);
   // the moves of the score, if it has any, and the adapter that changes the buildings of this scene
   const layerValues = useRef({});
   const moves = useMemo(() => (MOVES ? createMoves(movesFile, DIR) : null), []);
@@ -103,16 +125,27 @@ function Stage({ data }) {
     };
   }, [scene, fog]);
 
-  const onFrame = ({ t, camera, target: q, distance, transition, nextDissolve, layers, caption }) => {
+  const onFrame = ({ t, camera, target: q, distance, state, transition, nextDissolve, layers, caption }) => {
     const cam = scene.userData.camera;
     target.set(q[0], q[1], q[2]);
     // near and far plane, fog and shadows follow the distance, as in the world study
-    cam.near = distance / LOOK.camera.nearDiv;
-    cam.far = distance * LOOK.camera.farMul;
+    // Near and far plane follow the distance, as in the world study, but inside a run they hold still:
+    // when they change from frame to frame, surfaces at almost the same depth swap in single frames.
+    const hold = DEPTH_PER_RUN && shadowOf[state.run].fixed ? shadowOf[state.run] : null;
+    cam.near = (hold ? hold.near : distance) * NEAR_SHARE;
+    cam.far = (hold ? hold.distance : distance) * LOOK.camera.farMul;
     cam.updateProjectionMatrix();
     fog.near = LOOK.fog.near * distance;
     fog.far = LOOK.fog.far * distance;
-    world.update(cam, target, distance);
+    const sh = shadowOf[state.run];
+    if (sh.fixed) world.update(cam, sh.target, sh.distance);
+    else {
+      // coarse steps of 15 percent in distance and of a fifth of the distance in place
+      const step = Math.pow(1.15, Math.ceil(Math.log(distance) / Math.log(1.15)));
+      const grid = step / 5;
+      shadowTarget.set(Math.round(q[0] / grid) * grid, 0, Math.round(q[2] / grid) * grid);
+      world.update(cam, shadowTarget, step);
+    }
     if (tilt.current) {
       const pitch = (Math.acos(clamp01((camera[1] - q[1]) / distance)) * 180) / Math.PI;
       const f = THREE.MathUtils.smoothstep(pitch, 45, 72);
@@ -135,6 +168,18 @@ function Stage({ data }) {
     // dissolve: keep the outgoing picture shortly before the cut, fade it out over the new shot
     live.current.armed = !!(nextDissolve && nextDissolve.at_s - t <= SNAPSHOT_LEAD_S && nextDissolve.at_s > t);
     live.current.veil = transition && live.current.have ? 1 - smooth(clamp01(transition.progress)) : 0;
+    // The outgoing picture is a still. Scaled on at the speed of its last push, it does not stand while it fades.
+    if (transition && live.current.have) {
+      const run = playbackFile.scores[DIR].runs[transition.run];
+      overlay.style.transform = `scale(${Math.exp(live.current.push * transition.progress * (run.in_s || 0))})`;
+    } else overlay.style.transform = 'none';
+    if (live.current.armed) {
+      // rate of the push of the outgoing run, per second, from the camera distance of this frame and the last
+      const prev = live.current.lastDistance;
+      if (prev && live.current.lastT != null && t > live.current.lastT) live.current.push = Math.max(-0.05, Math.min(0.05, -(distance - prev) / prev / (t - live.current.lastT)));
+    }
+    live.current.lastDistance = distance;
+    live.current.lastT = t;
     if (!transition && !live.current.armed) live.current.have = false;
     overlay.style.opacity = String(live.current.veil);
   };
@@ -184,7 +229,7 @@ function App() {
   return (
     <>
       {data && (
-        <Canvas flat shadows="percentage" dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'high-performance' }} camera={{ fov: LOOK.camera.fov, near: 50, far: 200000, position: [0, 5000, 5000] }}>
+        <Canvas flat shadows={SHADOWS ? 'percentage' : false} dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'high-performance' }} camera={{ fov: LOOK.camera.fov, near: 50, far: 200000, position: [0, 5000, 5000] }}>
           <Stage data={data} />
         </Canvas>
       )}
