@@ -31,8 +31,6 @@ const tour = (): Tour | null => {
 
 // Register ids of the statements, without the id of the project: the register finds both forms.
 const FIGURES = {
-  population: "city.population.residents",
-  anyToday: "today.any_zone.residents_about",
   anyPlan: "plan.any_zone.residents",
   moves: "plan.moves.residents",
   moveMean: "plan.moves.mean_distance_m",

@@ -16,7 +16,8 @@ def test_catalogue_priority_and_geography(country, catalogue):
     assert len(rows) >= 100
     assert by_key["population"].source == "PangeAI"
     assert by_key["power-lines"].source == "PangeAI"
-    assert by_key["storm-drains"].status == "unavailable"
+    assert by_key["zoning"].status == "unavailable"
+    assert by_key["bus-routes"].source == "OpenStreetMap via Overpass"  # any city, not a catalogue guess
     assert catalogue in [name for name, _ in discovery.catalogue_hints(country)]
 
 
@@ -47,22 +48,29 @@ def test_search_prioritizes_pangeai_and_preserves_the_catalogue_link():
             if request.url.host == "data.europa.eu":
                 return httpx.Response(200, json={"result": {"results": [
                     {"id": "cycleways-belgium", "country": {"id": "be"}, "title": {"en": "Cycleways"}},
-                    {"id": "valencia-water", "country": {"id": "es"}, "title": {"es": "Red de saneamiento de Valencia"}},
+                    {"id": "valencia-parcels", "country": {"id": "es"}, "title": {"es": "Parcelas catastrales de Valencia"}},
                 ]}})
             assert request.url.host == "www.arcgis.com"
             assert request.url.params["bbox"] == "-1.0,39.0,0.0,40.0"
             return httpx.Response(200, json={"results": [
-                {"id": "a" * 32, "title": "Valencia Storm Drains", "owner": "City"},
-                {"id": "b" * 32, "title": "Valencia Population", "owner": "City"},
+                {"id": "a" * 32, "title": "Valencia Zoning", "owner": "City",
+                 "extent": [[-0.5, 39.4], [-0.3, 39.6]]},
+                {"id": "c" * 32, "title": "Centennial Zoning", "owner": "msimmons@centennialco.gov_Centennial",
+                 "extent": [[-104.9, 39.5], [-104.7, 39.7]]},
+                {"id": "d" * 32, "title": "Zoning of the United States", "owner": "Esri",
+                 "extent": [[-125.0, 24.0], [-66.0, 49.0]]},
+                {"id": "b" * 32, "title": "Valencia Population", "owner": "City",
+                 "extent": [[-0.5, 39.4], [-0.3, 39.6]]},
             ]})
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
             return await discovery.search("Valencia", "ES", [-1, 39, 0, 40], rows, client=client)
 
     found = asyncio.run(run())
-    assert set(found) == {"storm-drains", "sewer-network"}
-    assert found["sewer-network"].source == "European Data Portal"
-    assert found["storm-drains"].status == "candidate"
-    assert found["storm-drains"].url == "https://www.arcgis.com/home/item.html?id=" + "a" * 32
+    assert set(found) == {"zoning", "land-parcels"}
+    assert found["land-parcels"].source == "European Data Portal"
+    assert found["zoning"].status == "candidate"
+    assert found["zoning"].source == "ArcGIS Online: Valencia Zoning"
+    assert found["zoning"].url == "https://www.arcgis.com/home/item.html?id=" + "a" * 32
 
 
 @pytest.mark.parametrize("valid_host", [True, False])
@@ -97,6 +105,7 @@ def test_download_discovers_licensed_city_vector(tmp_path, valid_host):
     boundary = {"type": "Polygon", "coordinates": [[[-1,39],[0,39],[0,40],[-1,40],[-1,39]]]}
     ctx = Context("city", "City", [-1, 39, 0, 40], boundary, fetcher, tmp_path)
     dataset = next(row for row in discovery.checklist([], set(), "ES") if row.id == "storm-drains")
+    dataset.status = "candidate"
     dataset.url = "https://www.arcgis.com/home/item.html?id=" + "a" * 32
     result = public_vectors.download(dataset, ctx)
     if valid_host:
@@ -215,7 +224,9 @@ def test_karachi_import_uses_its_own_boundary_and_reports_missing_sources(monkey
             assert rows["population"]["status"] == "imported"
             assert rows["housing-footprints"]["receipt_ids"] == ["feed000000000002"]
             assert rows["power-lines"]["status"] == "skipped"
-            assert rows["storm-drains"]["status"] == "unavailable"
+            assert rows["storm-drains"]["status"] == "skipped"  # OSM was chosen but gave nothing here
+            assert rows["storm-drains"]["source"] == "OpenStreetMap via Overpass"
+            assert rows["zoning"]["status"] == "unavailable"
             assert client.get(f"/api/v1/projects/{project_id}/city/meta").json()["project"] == project_id
     finally:
         with engine.begin() as connection:
