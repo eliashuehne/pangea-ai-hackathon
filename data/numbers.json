@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 2204,
- "verified": 2204,
+ "count": 2213,
+ "verified": 2213,
  "rejected_count": 0,
  "numbers": [
   {
@@ -2354,7 +2354,7 @@
   },
   {
    "id": "valencia.energy.sites.verified_count",
-   "value": 52,
+   "value": 53,
    "unit": "sites",
    "text": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
    "verified": true,
@@ -2374,6 +2374,7 @@
      "9d80b260c590744b",
      "b43efd2c8e287fa2",
      "c0191159b5f68aff",
+     "f7fefcea294fcfca",
      "6b9539797ece4388",
      "28b471bd4bc88dc6"
     ],
@@ -2665,6 +2666,21 @@
    "raw": 243.0757293701172
   },
   {
+   "id": "valencia.energy.wind.threshold_w_m2",
+   "value": 300,
+   "unit": "W/m2 at 50 m",
+   "text": "Lowest wind power density of wind power class 3 ('Fair') at 50 m; classes 1 and 2 are 'Poor' and 'Marginal' (NREL wind resource atlas).",
+   "verified": true,
+   "call_id": null,
+   "data_version": null,
+   "source": {
+    "kind": "external",
+    "url": "https://support.ul-renewables.com/windographer/def-wind-power-class.htm",
+    "title": "NREL Wind Energy Resource Atlas of the United States, wind power classes, as tabled by UL Windographer",
+    "step": "wind power class 3 ('Fair') starts at 300 W/m2 at 50 m; class 1 (0-200 W/m2) is 'Poor' and class 2 (200-300 W/m2) 'Marginal'"
+   }
+  },
+  {
    "id": "valencia.energy.wind.turbines_count",
    "value": 0,
    "unit": "turbines",
@@ -2716,6 +2732,23 @@
    }
   },
   {
+   "id": "valencia.energy.wind_cell_02.power_w_m2",
+   "value": 178.1,
+   "unit": "W/m2 at 100 m",
+   "text": "Wind power density at 100 m on the windiest cell outside every counted zone that is not green; it falls short of the class 3 threshold, so the plan builds no wind turbine.",
+   "verified": true,
+   "call_id": "f7fefcea294fcfca",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "f7fefcea294fcfca",
+    "path": "payload.sites[id=WC-02].values.wind_power_100m.value",
+    "round": 1
+   },
+   "raw": 178.0934295654297
+  },
+  {
    "id": "valencia.energy.wind_cell_02.turbine_gwh",
    "value": 6.48,
    "unit": "GWh per year",
@@ -2745,7 +2778,7 @@
    "id": "valencia.features.bridge_x1.depth_rp500_m",
    "value": 5.33,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X1, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X1 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -2775,7 +2808,7 @@
   },
   {
    "id": "valencia.features.bridge_x1.soffit_level_m",
-   "value": 31.9,
+   "value": 31.93,
    "unit": "m",
    "text": "Soffit of the bridge at crossing X1: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
@@ -2784,36 +2817,36 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x1.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
     }
-   },
-   "raw": 31.900000000000002
+   }
   },
   {
    "id": "valencia.features.bridge_x1.water_level_m",
-   "value": 31.3,
+   "value": 31.33,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X1: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X1: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x1.ground_m",
      "b": "valencia.features.bridge_x1.depth_rp500_m"
     }
-   },
-   "raw": 31.33
+   }
   },
   {
    "id": "valencia.features.bridge_x10.depth_rp500_m",
    "value": 0.2,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X10, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X10 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
@@ -2852,6 +2885,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x10.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -2862,13 +2896,14 @@
    "id": "valencia.features.bridge_x10.water_level_m",
    "value": 27.2,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X10: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X10: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x10.ground_m",
      "b": "valencia.features.bridge_x10.depth_rp500_m"
@@ -2879,7 +2914,7 @@
    "id": "valencia.features.bridge_x11.depth_rp500_m",
    "value": 0.37,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X11, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X11 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
@@ -2918,6 +2953,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x11.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -2928,13 +2964,14 @@
    "id": "valencia.features.bridge_x11.water_level_m",
    "value": 6.37,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X11: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X11: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x11.ground_m",
      "b": "valencia.features.bridge_x11.depth_rp500_m"
@@ -2952,6 +2989,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 3,
     "inputs": {
      "a": "valencia.features.bridge_x12.storm_tide_m",
      "b": "valencia.features.bridge_x12.sea_level_rise_m"
@@ -2962,7 +3000,7 @@
    "id": "valencia.features.bridge_x12.depth_rp500_m",
    "value": 2.64,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X12, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X12 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "456afc6bfded0152",
    "data_version": "2026-12-02b",
@@ -3017,6 +3055,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x12.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -3043,13 +3082,14 @@
    "id": "valencia.features.bridge_x12.water_level_m",
    "value": 2.64,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X12: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X12: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "456afc6bfded0152",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x12.ground_m",
      "b": "valencia.features.bridge_x12.depth_rp500_m"
@@ -3060,7 +3100,7 @@
    "id": "valencia.features.bridge_x2.depth_rp500_m",
    "value": 2.96,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X2, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X2 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -3072,6 +3112,23 @@
     "round": 2
    },
    "raw": 2.9649999141693115
+  },
+  {
+   "id": "valencia.features.bridge_x2.depth_suspect_m",
+   "value": 10.06,
+   "unit": "m",
+   "text": "Deepest 1-in-500-year river flood depth on crossing X2, which read_sites lists as suspect (over 10 m) and leaves out of its statistics; the bridge is designed for it.",
+   "verified": true,
+   "call_id": "55801570df085ec6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "55801570df085ec6",
+    "path": "payload.sites[id=X2:line].values.flood_river.suspect|max",
+    "round": 2
+   },
+   "raw": 10.057999610900879
   },
   {
    "id": "valencia.features.bridge_x2.ground_m",
@@ -3090,7 +3147,7 @@
   },
   {
    "id": "valencia.features.bridge_x2.soffit_level_m",
-   "value": 20.6,
+   "value": 27.66,
    "unit": "m",
    "text": "Soffit of the bridge at crossing X2: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
@@ -3099,6 +3156,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x2.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -3107,27 +3165,28 @@
   },
   {
    "id": "valencia.features.bridge_x2.water_level_m",
-   "value": 20.0,
+   "value": 27.06,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X2: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X2: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x2.ground_m",
-     "b": "valencia.features.bridge_x2.depth_rp500_m"
+     "b": "valencia.features.bridge_x2.depth_suspect_m"
     }
    },
-   "raw": 19.96
+   "raw": 27.060000000000002
   },
   {
    "id": "valencia.features.bridge_x3.depth_rp500_m",
    "value": 3.87,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X3, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X3 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -3139,6 +3198,23 @@
     "round": 2
    },
    "raw": 3.865000009536743
+  },
+  {
+   "id": "valencia.features.bridge_x3.depth_suspect_m",
+   "value": 10.44,
+   "unit": "m",
+   "text": "Deepest 1-in-500-year river flood depth on crossing X3, which read_sites lists as suspect (over 10 m) and leaves out of its statistics; the bridge is designed for it.",
+   "verified": true,
+   "call_id": "55801570df085ec6",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "55801570df085ec6",
+    "path": "payload.sites[id=X3:line].values.flood_river.suspect|max",
+    "round": 2
+   },
+   "raw": 10.442999839782715
   },
   {
    "id": "valencia.features.bridge_x3.ground_m",
@@ -3157,7 +3233,7 @@
   },
   {
    "id": "valencia.features.bridge_x3.soffit_level_m",
-   "value": 13.5,
+   "value": 20.04,
    "unit": "m",
    "text": "Soffit of the bridge at crossing X3: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
@@ -3166,35 +3242,38 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x3.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
     }
-   }
+   },
+   "raw": 20.040000000000003
   },
   {
    "id": "valencia.features.bridge_x3.water_level_m",
-   "value": 12.9,
+   "value": 19.44,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X3: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X3: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x3.ground_m",
-     "b": "valencia.features.bridge_x3.depth_rp500_m"
+     "b": "valencia.features.bridge_x3.depth_suspect_m"
     }
    },
-   "raw": 12.870000000000001
+   "raw": 19.439999999999998
   },
   {
    "id": "valencia.features.bridge_x4.depth_rp500_m",
    "value": 6.42,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X4, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X4 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -3224,7 +3303,7 @@
   },
   {
    "id": "valencia.features.bridge_x4.soffit_level_m",
-   "value": 11.0,
+   "value": 11.02,
    "unit": "m",
    "text": "Soffit of the bridge at crossing X4: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
@@ -3233,6 +3312,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x4.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -3241,27 +3321,27 @@
   },
   {
    "id": "valencia.features.bridge_x4.water_level_m",
-   "value": 10.4,
+   "value": 10.42,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X4: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X4: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x4.ground_m",
      "b": "valencia.features.bridge_x4.depth_rp500_m"
     }
-   },
-   "raw": 10.42
+   }
   },
   {
    "id": "valencia.features.bridge_x5.depth_rp500_m",
    "value": 2.34,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X5, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X5 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -3300,6 +3380,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x5.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -3310,13 +3391,14 @@
    "id": "valencia.features.bridge_x5.water_level_m",
    "value": 8.34,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X5: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X5: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x5.ground_m",
      "b": "valencia.features.bridge_x5.depth_rp500_m"
@@ -3334,6 +3416,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 3,
     "inputs": {
      "a": "valencia.features.bridge_x6.storm_tide_m",
      "b": "valencia.features.bridge_x6.sea_level_rise_m"
@@ -3344,7 +3427,7 @@
    "id": "valencia.features.bridge_x6.depth_rp500_m",
    "value": 1.63,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X6, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X6 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -3399,6 +3482,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x6.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -3426,13 +3510,14 @@
    "id": "valencia.features.bridge_x6.water_level_m",
    "value": 5.63,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X6: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X6: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x6.ground_m",
      "b": "valencia.features.bridge_x6.depth_rp500_m"
@@ -3443,7 +3528,7 @@
    "id": "valencia.features.bridge_x7.depth_rp500_m",
    "value": 1.6,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X7, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X7 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
@@ -3482,6 +3567,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x7.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -3493,13 +3579,14 @@
    "id": "valencia.features.bridge_x7.water_level_m",
    "value": 21.6,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X7: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X7: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "f46e09ab837c4cb0",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x7.ground_m",
      "b": "valencia.features.bridge_x7.depth_rp500_m"
@@ -3510,7 +3597,7 @@
    "id": "valencia.features.bridge_x8.depth_rp500_m",
    "value": 3.92,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X8, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X8 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
@@ -3540,7 +3627,7 @@
   },
   {
    "id": "valencia.features.bridge_x8.soffit_level_m",
-   "value": 15.5,
+   "value": 15.52,
    "unit": "m",
    "text": "Soffit of the bridge at crossing X8: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
    "verified": true,
@@ -3549,6 +3636,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x8.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -3557,27 +3645,27 @@
   },
   {
    "id": "valencia.features.bridge_x8.water_level_m",
-   "value": 14.9,
+   "value": 14.92,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X8: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X8: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x8.ground_m",
      "b": "valencia.features.bridge_x8.depth_rp500_m"
     }
-   },
-   "raw": 14.92
+   }
   },
   {
    "id": "valencia.features.bridge_x9.depth_rp500_m",
    "value": 2.67,
    "unit": "m",
-   "text": "1-in-500-year river flood depth at the deepest point of crossing X9, from read_sites.",
+   "text": "1-in-500-year river flood depth at the anchor point of crossing X9 (the deepest point the network model found), from read_sites.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
@@ -3616,6 +3704,7 @@
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x9.water_level_m",
      "b": "valencia.features.bridges.freeboard_m"
@@ -3626,13 +3715,14 @@
    "id": "valencia.features.bridge_x9.water_level_m",
    "value": 7.67,
    "unit": "m",
-   "text": "1-in-500-year water level at crossing X9: ground plus flood depth.",
+   "text": "1-in-500-year water level at crossing X9: ground at the anchor plus the flood depth the bridge is designed for.",
    "verified": true,
    "call_id": "33778160c1c1cc8e",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "calc",
     "expr": "a + b",
+    "round": 2,
     "inputs": {
      "a": "valencia.features.bridge_x9.ground_m",
      "b": "valencia.features.bridge_x9.depth_rp500_m"
@@ -3652,7 +3742,7 @@
     "script": "backend/twin_api/features/build.py",
     "command": "python3 -I backend/twin_api/features/build.py",
     "inputs": [
-     "features/inputs/network_crossings.geojson"
+     "network/crossings.geojson"
     ],
     "call_ids": [
      "33778160c1c1cc8e",
@@ -3678,6 +3768,27 @@
     "title": "Devon County Council, Bridges Guidance (soffit and design flows)",
     "call_id": null,
     "step": "600 mm as quoted; the features apply it to the 1-in-500-year water level."
+   }
+  },
+  {
+   "id": "valencia.features.bridges.old_riverbed_count",
+   "value": 6,
+   "unit": "count",
+   "text": "Bridges above the flood level that cross the old Turia bed.",
+   "verified": true,
+   "call_id": "f46e09ab837c4cb0",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [],
+    "call_ids": [
+     "f46e09ab837c4cb0"
+    ],
+    "step": "Bridges whose crossing has kind old_riverbed in network/crossings.geojson.",
+    "output": "features/meta.json",
+    "path": "bridges.old_riverbed"
    }
   },
   {
@@ -3764,6 +3875,83 @@
     "round": -3
    },
    "raw": 18807368.18654479
+  },
+  {
+   "id": "valencia.features.flood_park_old_bed.area_km2",
+   "value": 1.08,
+   "unit": "km2",
+   "text": "Area of the old Turia bed within the flood park, as read_sites measures the polygon of the network model.",
+   "verified": true,
+   "call_id": "377e448ca05db55d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "377e448ca05db55d",
+    "path": "payload.sites[id=PARK:area].area_m2",
+    "scale": 1e-06,
+    "round": 2
+   },
+   "raw": 1081213.0371082425
+  },
+  {
+   "id": "valencia.features.flood_park_old_bed.inside_park_share",
+   "value": 0.996,
+   "unit": "share",
+   "text": "Share of the old Turia bed's 50 m cells that lie in stages 1 to 3 of the flood park.",
+   "verified": true,
+   "call_id": "377e448ca05db55d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "features/inputs/network_flood_park.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "377e448ca05db55d",
+     "b208de52e1b9ee72"
+    ],
+    "step": "50 m cells of the network model's old-bed polygon whose centre falls in a 100 m cell of stages 1 to 3, divided by all its 50 m cells.",
+    "output": "features/meta.json",
+    "path": "flood_park.old_bed.inside_park_share"
+   }
+  },
+  {
+   "id": "valencia.features.flood_park_old_bed.mean_depth_rp500_m",
+   "value": 4.49,
+   "unit": "m",
+   "text": "Mean 1-in-500-year river flood depth over the old Turia bed, from read_sites.",
+   "verified": true,
+   "call_id": "377e448ca05db55d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "377e448ca05db55d",
+    "path": "payload.sites[id=PARK:area].values.flood_river.mean",
+    "round": 2
+   },
+   "raw": 4.490898803874407
+  },
+  {
+   "id": "valencia.features.flood_park_old_bed.water_rp500_m3",
+   "value": 4856000,
+   "unit": "m3",
+   "text": "Water on the old Turia bed in the 1-in-500-year flood: area times mean depth from read_sites. It is part of the flood park's total.",
+   "verified": true,
+   "call_id": "377e448ca05db55d",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "377e448ca05db55d",
+    "path": "payload.sites|sumprod:area_m2*values.flood_river.mean",
+    "round": -3
+   },
+   "raw": 4855618.335082821
   },
   {
    "id": "valencia.features.flood_park_stage1.area_km2",

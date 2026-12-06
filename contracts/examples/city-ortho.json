@@ -5,6 +5,7 @@
   "attribution": "PNOA CC BY 4.0 scne.es",
   "fetched": "2026-12-05",
   "note": "Aerial photos (PNOA orthoimagery, IGN Spain) brought in by Johannes's twin world study (PR #78). They are a picture of the ground, not a data source: no number in the twin comes from them. Images are served at /api/v1/projects/{id}/city/ortho/{file}, coarsest first.",
+  "receipt_ids": [],
   "images": [
     {
       "file": "oldtown.jpg",

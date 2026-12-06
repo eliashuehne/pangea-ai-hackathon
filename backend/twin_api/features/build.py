@@ -506,13 +506,65 @@ def flood_park(inp: Inputs) -> tuple[list, dict]:
             props["receipt_mean_depth_rp500_m"] = value(rec, "flood_river", "mean")
             props["receipt_zone_share_flood_river"] = zone_shares(rec).get("flood_river")
         feats.append({"type": "Feature", "geometry": geom, "properties": props})
+    ob_summary = None
+    ob = cfg.get("old_bed")
+    if ob and (REPO_ROOT / ob["path"]).exists():
+        src = load_json(REPO_ROOT / ob["path"])["features"][0]
+        g = src["geometry"]
+        mp = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        rec = inp.receipts.get(ob["receipt_site"])
+        if rec is not None and rec["call_id"] != ob["receipt"]:
+            rec = None
+        m = inp.meta50
+        xs = [pt[0] for poly in mp for ring in poly for pt in ring]
+        ys = [pt[1] for poly in mp for ring in poly for pt in ring]
+        total, inside = 0, {1: 0, 2: 0, 3: 0}
+        for j in range(int((m["north"] - max(ys)) / m["pixel_deg"]) - 1, int((m["north"] - min(ys)) / m["pixel_deg"]) + 2):
+            for i in range(int((min(xs) - m["west"]) / m["pixel_deg"]) - 1, int((max(xs) - m["west"]) / m["pixel_deg"]) + 2):
+                c = (m["west"] + (i + 0.5) * m["pixel_deg"], m["north"] - (j + 0.5) * m["pixel_deg"])
+                if not point_in_multipolygon(c, mp):
+                    continue
+                total += 1
+                cell = cells.at(*c)
+                if cell is not None:
+                    key = (int(cell["x"]), int(cell["y"]))
+                    for st in (1, 2, 3):
+                        if key in stages[st]:
+                            inside[st] += 1
+        area = rec["site"].get("area_m2") if rec else src["properties"].get("area_m2")
+        mean = value(rec, "flood_river", "mean") if rec else src["properties"].get("depth_mean_m")
+        n_in = sum(inside.values())
+        ob_summary = {"cells_50m": total, "cells_50m_in_stage": {str(k): v for k, v in inside.items()},
+                      "inside_park_share": round(n_in / total, 3) if total else None,
+                      "area_m2": round(area) if area else None, "mean_depth_rp500_m": round(mean, 2) if mean else None}
+        props = {
+            "id": "FP-OB", "feature": "flood_park", "system": "feature", "kind": "park_old_riverbed",
+            "title": "Flood park: the old Turia bed",
+            "text": ("The old riverbed of the Turia, a park today, stays open as a floodway. In the toolkit's river model it carries "
+                     f"the 1-in-500-year flood, {round(mean, 2)} m deep on average. It is part of stages 1 to 3 of the flood park and has no homes."),
+            "why_here": ("River-zone cells (50 m) with a 1-in-500-year depth of 2 m or more, more than 500 m from the Turia channel, "
+                         "connected to the crossings of the old riverbed. The network model built and checked this part "
+                         f"(shapes ref {ob['shapes_ref']}). {n_in} of its {total} cells lie in stages 1 to 3, so it is not added to their area."),
+            "area_m2": round(area) if area else None,
+            "mean_depth_rp500_m": round(mean, 2) if mean else None,
+            "water_rp500_m3": round(area * mean) if area and mean else None,
+            "residents": 0,
+            "part_of": [f"FP-S{k}" for k, v in inside.items() if v],
+            "inside_park_share": ob_summary["inside_park_share"],
+            "numbers": ["valencia.features.flood_park_old_bed.area_km2", "valencia.features.flood_park_old_bed.water_rp500_m3"],
+            "call_ids": [ob["save_shapes"]],
+            "source_file": ob["path"], "built_by": "network model (branch netzmodell)",
+        }
+        props.update(receipt_fields(rec, ob["receipt_site"]))
+        feats.append({"type": "Feature", "geometry": g, "properties": props})
     summary = {
+        "old_bed": ob_summary,
         "hazard_key": cfg["hazard_key"], "use": use,
         "stages": {str(s): {k: (round(v, 2) if isinstance(v, float) else v) for k, v in stats[s].items()} for s in stats},
         "area_m2": round(sum(st["area_m2"] for st in stats.values())),
         "water_rp500_m3": round(sum(st["water_rp500_m3"] for st in stats.values())),
         "edge_cells_left_out": skipped_edge, "suspect_depth_cells": suspect,
-        "vertices": {f"FP-S{s}": vertex_count(f["geometry"]["coordinates"]) for s, f in zip((1, 2, 3), feats)},
+        "vertices": {f"FP-S{s}": vertex_count(f["geometry"]["coordinates"]) for s, f in zip((1, 2, 3), feats[:3])},
     }
     return feats, summary
 
@@ -542,6 +594,18 @@ def bridges(inp: Inputs) -> tuple[list, dict]:
             rec = None
         if level is None:
             continue
+        depth_anchor, suspect, suspect_rec = depth, None, None
+        if rec is not None and p.get("receipt") and p.get("receipt_site"):
+            srec = inp.receipts.get(p["receipt_site"])
+            if srec is not None and srec["call_id"] == p["receipt"]:
+                sus = [v for v in (value(srec, "flood_river", "suspect") or []) if isinstance(v, (int, float))]
+                if sus:
+                    suspect, suspect_rec = max(sus), srec
+        if suspect is not None and suspect > depth:
+            depth = suspect
+            level = ground + depth
+            level_src = ("read_sites: elevation at the anchor plus the deepest flood_river value on the crossing, "
+                         "which read_sites lists as suspect")
         coast_rec = inp.receipts.get(f"{sid}-COAST", point) if "flood_coast" in (p.get("hazards") or []) else None
         tide, sea = value(coast_rec, "storm_tide_rp1000"), value(coast_rec, "sea_level_2100")
         coast_level = round(tide + sea, 3) if tide is not None and sea is not None else None
@@ -555,13 +619,18 @@ def bridges(inp: Inputs) -> tuple[list, dict]:
             "crossing": p["id"], "crossing_kind": p.get("kind"), "name": p.get("name") or None,
             "title": f"Bridge {p['id']}" + (f": {p['name']}" if p.get("name") else ""),
             "text": (f"The bridge spans the {round(p.get('zone_length_m') or 0)} m of river zone without piers in the flow. "
-                     f"Its soffit lies at {soffit} m, {fb} m above the 1-in-500-year water level of {round(level, 2)} m."),
+                     f"Its soffit lies at {soffit} m, {fb} m above the 1-in-500-year water level of {round(level, 2)} m."
+                     + (f" read_sites lists the deepest value on this crossing, {round(suspect, 2)} m, as suspect (over 10 m) "
+                        "and leaves it out of its statistics; the bridge is designed for it anyway." if suspect_rec else "")),
             "why_here": (f"Crossing {p['id']} of the network model links parts of the city that the river zone separates. "
                          f"It carries {round(100 * (p.get('trips_share') or 0), 1)} % of the resident-weighted trips. "
                          "The water level is the ground plus the 1-in-500-year flood depth at the deepest point of the crossing."),
             "span_m": round(p.get("zone_length_m") or 0),
             "length_m": round(p.get("length_m") or 0),
-            "ground_m": ground, "depth_rp500_m": depth,
+            "ground_m": ground, "depth_rp500_m": depth, "depth_anchor_m": depth_anchor,
+            "depth_suspect_max_m": round(suspect, 3) if suspect_rec else None,
+            "suspect_receipt": suspect_rec["call_id"] if suspect_rec else None,
+            "suspect_site": p.get("receipt_site") if suspect_rec else None,
             "water_level_rp500_m": round(level, 2), "freeboard_m": fb,
             "soffit_level_m": soffit, "clearance_above_ground_m": round(soffit - ground, 2) if ground is not None else None,
             "level_source": level_src,
@@ -576,6 +645,8 @@ def bridges(inp: Inputs) -> tuple[list, dict]:
         feats.append({"type": "Feature", "geometry": f["geometry"], "properties": props})
         rows.append((p["id"], soffit))
     return feats, {"count": len(feats), "freeboard_m": fb, "source_file": rel(inp.crossings_path),
+                   "old_riverbed": sum(1 for f in feats if f["properties"]["crossing_kind"] == "old_riverbed"),
+                   "suspect_depth_used": [f["properties"]["crossing"] for f in feats if f["properties"]["suspect_receipt"]],
                    "verified": sum(1 for f in feats if f["properties"]["verified"])}
 
 
@@ -888,7 +959,8 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
     g500 = inp.cfg["grids"]["rp500_100m"]
     g10 = inp.cfg["grids"]["rp10_rp100_100m"]
     grid_inputs = [g500["path"], g10["path"], rel(inp.plan_dir / "cells.csv")]
-    for f in park:
+    stages_f = [f for f in park if f["properties"]["kind"].startswith("park_stage")]
+    for f in stages_f:
         p = f["properties"]
         s = p["kind"][-1]
         if p["verified"]:
@@ -916,8 +988,8 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
                  "source": script("Sum over the stage's cells of the 1-in-500-year depth (export_grid band flood_river, cell mean, "
                                   "depths over 10 m left out) times the cell area.",
                                   f"flood_park.stages.{s}.water_rp500_m3", [g500["call_id"]], grid_inputs) | {"round": -3}})
-    park_calls = {f["properties"]["receipt"] for f in park}
-    if park and all(f["properties"]["verified"] for f in park) and len(park_calls) == 1:
+    park_calls = {f["properties"]["receipt"] for f in stages_f}
+    if stages_f and all(f["properties"]["verified"] for f in stages_f) and len(park_calls) == 1:
         cid = park_calls.pop()
         add({"id": "valencia.features.flood_park.area_km2", "unit": "km2",
              "text": "Area of the flood park on the river-zone land that the housing plan frees: the three stages as read_sites measures them.",
@@ -927,6 +999,30 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
              "text": "Water that the whole flood park holds in the 1-in-500-year flood: area times mean depth of each stage from read_sites, summed.",
              "source": {"kind": "toolkit", "tool": "read_sites", "call_id": cid,
                         "path": "payload.sites|sumprod:area_m2*values.flood_river.mean", "round": -3}})
+    for f in park:
+        p = f["properties"]
+        if p["kind"] != "park_old_riverbed" or not p["verified"]:
+            continue
+        site = f"payload.sites[id={p['receipt_site']}]"
+        add({"id": "valencia.features.flood_park_old_bed.area_km2", "unit": "km2",
+             "text": "Area of the old Turia bed within the flood park, as read_sites measures the polygon of the network model.",
+             "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["receipt"],
+                        "path": f"{site}.area_m2", "scale": 0.000001, "round": 2}})
+        add({"id": "valencia.features.flood_park_old_bed.mean_depth_rp500_m", "unit": "m",
+             "text": "Mean 1-in-500-year river flood depth over the old Turia bed, from read_sites.",
+             "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["receipt"],
+                        "path": f"{site}.values.flood_river.mean", "round": 2}})
+        add({"id": "valencia.features.flood_park_old_bed.water_rp500_m3", "unit": "m3",
+             "text": "Water on the old Turia bed in the 1-in-500-year flood: area times mean depth from read_sites. It is part of the flood park's total.",
+             "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["receipt"],
+                        "path": "payload.sites|sumprod:area_m2*values.flood_river.mean", "round": -3}})
+        add({"id": "valencia.features.flood_park_old_bed.inside_park_share", "unit": "share",
+             "value": summary["flood_park"]["old_bed"]["inside_park_share"],
+             "text": "Share of the old Turia bed's 50 m cells that lie in stages 1 to 3 of the flood park.",
+             "source": script("50 m cells of the network model's old-bed polygon whose centre falls in a 100 m cell of stages 1 to 3, "
+                              "divided by all its 50 m cells.", "flood_park.old_bed.inside_park_share",
+                              [p["receipt"], inp.cfg["grids"]["zones_50m"]["call_id"]],
+                              [p["source_file"], rel(inp.plan_dir / "cells.csv")])})
     # bridges
     fbs = inp.cfg["bridges"]["freeboard_source"]
     if bridges_f:
@@ -941,6 +1037,13 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
                               "(network model, branch netzmodell), each confirmed by a read_sites check at its deepest point.",
                               "bridges.count", [f["properties"]["receipt"] for f in bridges_f if f["properties"]["receipt"]],
                               [rel(inp.crossings_path)] if inside_repo else [])})
+    if bridges_f:
+        add({"id": "valencia.features.bridges.old_riverbed_count", "unit": "count",
+             "value": summary["bridges"]["old_riverbed"],
+             "text": "Bridges above the flood level that cross the old Turia bed.",
+             "source": script("Bridges whose crossing has kind old_riverbed in network/crossings.geojson.",
+                              "bridges.old_riverbed", [f["properties"]["receipt"] for f in bridges_f
+                                                       if f["properties"]["crossing_kind"] == "old_riverbed" and f["properties"]["receipt"]], [])})
     for f in bridges_f:
         p = f["properties"]
         num = p["crossing"].lower()
@@ -951,12 +1054,20 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
              "text": f"Ground height (GLO-30 surface model) at the deepest point of crossing {p['crossing']}, from read_sites.",
              "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["receipt"], "path": f"{base}.elevation.value"}})
         add({"id": f"valencia.features.bridge_{num}.depth_rp500_m", "unit": "m",
-             "text": f"1-in-500-year river flood depth at the deepest point of crossing {p['crossing']}, from read_sites.",
+             "text": f"1-in-500-year river flood depth at the anchor point of crossing {p['crossing']} (the deepest point the network model found), from read_sites.",
              "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["receipt"], "path": f"{base}.flood_river.value", "round": 2}})
+        depth_id = f"valencia.features.bridge_{num}.depth_rp500_m"
+        if p.get("suspect_receipt"):
+            depth_id = f"valencia.features.bridge_{num}.depth_suspect_m"
+            add({"id": depth_id, "unit": "m",
+                 "text": (f"Deepest 1-in-500-year river flood depth on crossing {p['crossing']}, which read_sites lists as suspect "
+                          "(over 10 m) and leaves out of its statistics; the bridge is designed for it."),
+                 "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["suspect_receipt"],
+                            "path": f"payload.sites[id={p['suspect_site']}].values.flood_river.suspect|max", "round": 2}})
         add({"id": f"valencia.features.bridge_{num}.water_level_m", "unit": "m",
-             "text": f"1-in-500-year water level at crossing {p['crossing']}: ground plus flood depth.",
-             "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": f"valencia.features.bridge_{num}.ground_m",
-                                                                    "b": f"valencia.features.bridge_{num}.depth_rp500_m"}}})
+             "text": f"1-in-500-year water level at crossing {p['crossing']}: ground at the anchor plus the flood depth the bridge is designed for.",
+             "source": {"kind": "calc", "expr": "a + b", "round": 2, "inputs": {"a": f"valencia.features.bridge_{num}.ground_m",
+                                                                                "b": depth_id}}})
         level_id = f"valencia.features.bridge_{num}.water_level_m"
         if p.get("coast_receipt"):
             cbase = f"payload.sites[id={p['id']}-COAST].values"
@@ -968,14 +1079,14 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
                  "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["coast_receipt"], "path": f"{cbase}.sea_level_2100.value"}})
             add({"id": f"valencia.features.bridge_{num}.coast_level_m", "unit": "m",
                  "text": f"Coastal flood level at crossing {p['crossing']}: storm tide plus sea-level rise, before the inland fall of 0.5 m per km.",
-                 "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": f"valencia.features.bridge_{num}.storm_tide_m",
-                                                                        "b": f"valencia.features.bridge_{num}.sea_level_rise_m"}}})
+                 "source": {"kind": "calc", "expr": "a + b", "round": 3, "inputs": {"a": f"valencia.features.bridge_{num}.storm_tide_m",
+                                                                                    "b": f"valencia.features.bridge_{num}.sea_level_rise_m"}}})
             if p.get("governing_flood") == "coast":
                 level_id = f"valencia.features.bridge_{num}.coast_level_m"
         add({"id": f"valencia.features.bridge_{num}.soffit_level_m", "unit": "m",
              "text": f"Soffit of the bridge at crossing {p['crossing']}: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
-             "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": level_id,
-                                                                    "b": "valencia.features.bridges.freeboard_m"}}})
+             "source": {"kind": "calc", "expr": "a + b", "round": 2, "inputs": {"a": level_id,
+                                                                                "b": "valencia.features.bridges.freeboard_m"}}})
     # metro
     for f in metro_f:
         p = f["properties"]

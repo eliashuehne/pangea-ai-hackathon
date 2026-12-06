@@ -12,6 +12,16 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: imresamu/postgis:17-3.5
+        env:
+          POSTGRES_DB: twin
+          POSTGRES_USER: twin
+          POSTGRES_PASSWORD: twin
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U twin -d twin" --health-interval 3s --health-timeout 3s --health-retries 20
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
@@ -21,6 +31,10 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: uv run --project backend --locked pytest backend/tests
+        env:
+          # Runs the schema and data migrations and the other database tests.
+          TEST_DATABASE_URL: postgresql://twin:twin@127.0.0.1:5432/twin
+          PYTHONPATH: backend
       - run: npm --prefix web ci
       - run: npm --prefix web run build
 
@@ -47,6 +61,22 @@ jobs:
       # files under the running containers (the backend mounts the repo read-only).
       - name: Sync checkout to the app folder
         run: rsync -a --delete --exclude .git ./ "$APP_DIR/"
+
+      # Dump the database before the migrate service changes it. Keeps the newest 14.
+      # Restore: see docs/DEPLOY.md.
+      - name: Back up the database
+        env:
+          BACKUP_DIR: /srv/pangea-twin/backups
+        run: |
+          db=$(docker compose -p pangea-twin ps -q db 2>/dev/null || true)
+          if [ -z "$db" ]; then echo "no running database yet, nothing to back up"; exit 0; fi
+          install -d -m 700 "$BACKUP_DIR"
+          file="$BACKUP_DIR/twin-$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_SHA::7}.dump"
+          docker exec "$db" pg_dump -U twin -d twin -Fc > "$file.part"
+          mv "$file.part" "$file"
+          echo "backup: $file ($(du -h "$file" | cut -f1))"
+          ls -1t "$BACKUP_DIR"/twin-*.dump | tail -n +15 | xargs -r rm --
+          rm -f "$BACKUP_DIR"/*.part
 
       - name: Build and start the stack
         working-directory: /srv/pangea-twin/app

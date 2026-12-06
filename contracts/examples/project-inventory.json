@@ -1,0 +1,361 @@
+{
+  "project_id": "valencia",
+  "source": "postgis",
+  "revision": 1,
+  "revision_created_at": "2026-12-06T04:11:55.420609Z",
+  "data_version": "2026-12-02b",
+  "topics": [
+    {
+      "key": "hazards",
+      "title": "Hazards (worst cases)",
+      "items": [
+        {
+          "key": "flood_river",
+          "title": "River flood, 1-in-500 years",
+          "status": "available",
+          "summary": "83,230 residents in the zone today; meets the hazard threshold",
+          "details": [
+            "flood_river: 358 x 642 cells of 50 m in grid.flood",
+            "flood_river: 179 x 322 cells of 100 m in grid.hazards",
+            "3 register numbers"
+          ],
+          "sources": [
+            {
+              "kind": "pangeai",
+              "label": "PangeAI export_grid",
+              "call_ids": [
+                "6b9539797ece4388",
+                "b208de52e1b9ee72"
+              ]
+            },
+            {
+              "kind": "pangeai",
+              "label": "PangeAI check_city",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            },
+            {
+              "kind": "derived",
+              "label": "Register numbers",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            }
+          ],
+          "layer_keys": [],
+          "asset_keys": [
+            "grid.flood",
+            "grid.hazards"
+          ],
+          "bytes": 495010
+        },
+        {
+          "key": "flood_coast",
+          "title": "Coastal flood, worst case",
+          "status": "available",
+          "summary": "13,808 residents in the zone today; meets the hazard threshold",
+          "details": [
+            "flood_coast: 358 x 642 cells of 50 m in grid.flood",
+            "flood_coast: 179 x 322 cells of 100 m in grid.hazards",
+            "4 register numbers"
+          ],
+          "sources": [
+            {
+              "kind": "pangeai",
+              "label": "PangeAI export_grid",
+              "call_ids": [
+                "6b9539797ece4388",
+                "b208de52e1b9ee72"
+              ]
+            },
+            {
+              "kind": "pangeai",
+              "label": "PangeAI check_city",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            },
+            {
+              "kind": "derived",
+              "label": "Register numbers",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            }
+          ],
+          "layer_keys": [],
+          "asset_keys": [
+            "grid.flood",
+            "grid.hazards"
+          ],
+          "bytes": 495010
+        },
+        {
+          "key": "wildfire",
+          "title": "Wildfire (wildland-urban interface)",
+          "status": "available",
+          "summary": "33,610 residents in the zone today; meets the hazard threshold",
+          "details": [
+            "wildfire: 179 x 322 cells of 100 m in grid.hazards",
+            "3 register numbers"
+          ],
+          "sources": [
+            {
+              "kind": "pangeai",
+              "label": "PangeAI export_grid",
+              "call_ids": [
+                "6b9539797ece4388"
+              ]
+            },
+            {
+              "kind": "pangeai",
+              "label": "PangeAI check_city",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            },
+            {
+              "kind": "derived",
+              "label": "Register numbers",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            }
+          ],
+          "layer_keys": [],
+          "asset_keys": [
+            "grid.hazards"
+          ],
+          "bytes": 230734
+        },
+        {
+          "key": "quake_pga",
+          "title": "Earthquake shaking",
+          "status": "available",
+          "summary": "0 residents in the zone today; below the hazard threshold",
+          "details": [
+            "quake_pga: 179 x 322 cells of 100 m in grid.hazards",
+            "3 register numbers"
+          ],
+          "sources": [
+            {
+              "kind": "pangeai",
+              "label": "PangeAI export_grid",
+              "call_ids": [
+                "6b9539797ece4388"
+              ]
+            },
+            {
+              "kind": "pangeai",
+              "label": "PangeAI check_city",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            },
+            {
+              "kind": "derived",
+              "label": "Register numbers",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            }
+          ],
+          "layer_keys": [],
+          "asset_keys": [
+            "grid.hazards"
+          ],
+          "bytes": 230734
+        },
+        {
+          "key": "liquefaction",
+          "title": "Liquefaction",
+          "status": "available",
+          "summary": "0 residents in the zone today; below the hazard threshold",
+          "details": [
+            "liquefaction: 179 x 322 cells of 100 m in grid.hazards",
+            "3 register numbers"
+          ],
+          "sources": [
+            {
+              "kind": "pangeai",
+              "label": "PangeAI export_grid",
+              "call_ids": [
+                "6b9539797ece4388"
+              ]
+            },
+            {
+              "kind": "pangeai",
+              "label": "PangeAI check_city",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            },
+            {
+              "kind": "derived",
+              "label": "Register numbers",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            }
+          ],
+          "layer_keys": [],
+          "asset_keys": [
+            "grid.hazards"
+          ],
+          "bytes": 230734
+        },
+        {
+          "key": "landslide",
+          "title": "Landslide",
+          "status": "available",
+          "summary": "0 residents in the zone today; below the hazard threshold",
+          "details": [
+            "landslide: 179 x 322 cells of 100 m in grid.hazards",
+            "3 register numbers"
+          ],
+          "sources": [
+            {
+              "kind": "pangeai",
+              "label": "PangeAI export_grid",
+              "call_ids": [
+                "6b9539797ece4388"
+              ]
+            },
+            {
+              "kind": "pangeai",
+              "label": "PangeAI check_city",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            },
+            {
+              "kind": "derived",
+              "label": "Register numbers",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            }
+          ],
+          "layer_keys": [],
+          "asset_keys": [
+            "grid.hazards"
+          ],
+          "bytes": 230734
+        },
+        {
+          "key": "hot_days",
+          "title": "Heat (hot days)",
+          "status": "available",
+          "summary": "860,025 residents in the zone today; meets the hazard threshold",
+          "details": [
+            "hot_days: 179 x 322 cells of 100 m in grid.hazards",
+            "cooling_degree_days: 179 x 322 cells of 100 m in grid.cover",
+            "3 register numbers"
+          ],
+          "sources": [
+            {
+              "kind": "pangeai",
+              "label": "PangeAI export_grid",
+              "call_ids": [
+                "28b471bd4bc88dc6",
+                "6b9539797ece4388"
+              ]
+            },
+            {
+              "kind": "pangeai",
+              "label": "PangeAI check_city",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            },
+            {
+              "kind": "derived",
+              "label": "Register numbers",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            }
+          ],
+          "layer_keys": [],
+          "asset_keys": [
+            "grid.hazards",
+            "grid.cover"
+          ],
+          "bytes": 670996
+        }
+      ]
+    },
+    {
+      "key": "people",
+      "title": "People and housing",
+      "items": [
+        {
+          "key": "population",
+          "title": "Population per 100 m cell",
+          "status": "available",
+          "summary": null,
+          "details": [
+            "population: 179 x 322 cells of 100 m in grid.hazards",
+            "1 register numbers"
+          ],
+          "sources": [
+            {
+              "kind": "pangeai",
+              "label": "PangeAI export_grid",
+              "call_ids": [
+                "6b9539797ece4388"
+              ]
+            },
+            {
+              "kind": "derived",
+              "label": "Register numbers",
+              "call_ids": [
+                "9924905561477caa"
+              ]
+            }
+          ],
+          "layer_keys": [],
+          "asset_keys": [
+            "grid.hazards"
+          ],
+          "bytes": 230734
+        },
+        {
+          "key": "built_surface",
+          "title": "Built surface",
+          "status": "available",
+          "summary": null,
+          "details": [
+            "built_surface: 179 x 322 cells of 100 m in grid.hazards"
+          ],
+          "sources": [
+            {
+              "kind": "pangeai",
+              "label": "PangeAI export_grid",
+              "call_ids": [
+                "6b9539797ece4388"
+              ]
+            }
+          ],
+          "layer_keys": [],
+          "asset_keys": [
+            "grid.hazards"
+          ],
+          "bytes": 230734
+        },
+        {
+          "key": "housing_plan",
+          "title": "Housing plan districts",
+          "status": "missing",
+          "summary": null,
+          "details": [],
+          "sources": [],
+          "layer_keys": [],
+          "asset_keys": [],
+          "bytes": null
+        }
+      ]
+    }
+  ]
+}

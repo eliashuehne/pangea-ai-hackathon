@@ -119,7 +119,8 @@ def get_city_photo(project_id: str, name: str, request: Request) -> Response:
     body = _source(request).get_city_asset(project_id, name)
     if body is None:
         raise HTTPException(status_code=404, detail="Unknown photo")
-    return Response(content=body, media_type="image/jpeg",
+    media_type = "image/png" if name.endswith(".png") else "image/jpeg"
+    return Response(content=body, media_type=media_type,
                     headers={"Cache-Control": "public, max-age=86400"})
 
 

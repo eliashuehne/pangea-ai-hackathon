@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 241,
+  "lines": 245,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 32,
-   "read_sites": 100,
-   "save_shapes": 26,
+   "read_sites": 103,
+   "save_shapes": 27,
    "find_scenes": 8
   },
   "status": {
-   "finished": 207,
+   "finished": 211,
    "error": 6,
    "call_again": 28
   },
@@ -1131,8 +1131,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2923252,
-   "sha256": "a4c384973512d7da86bcad31be571fc4fea4be68cf1ae970b75f66888f312123",
+   "bytes": 2975047,
+   "sha256": "eb0697b48d04ec59d2665ec12ffb65e12903b58429c869b0079299ea94cdca1c",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1142,7 +1142,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 241
+    "lines": 245
    }
   },
   {
@@ -1587,8 +1587,8 @@
   },
   {
    "path": "data/numbers.d/energy.json",
-   "bytes": 55257,
-   "sha256": "b88ecb5b840134144cbf881f6f7957a8a7b3dd4394203432953911cfaf47319a",
+   "bytes": 56470,
+   "sha256": "dfb4d4fe45b41c3a523818320228322134b3a4e9c056fb89bd624c9688e99792",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1602,8 +1602,8 @@
   },
   {
    "path": "data/numbers.d/features.json",
-   "bytes": 30740,
-   "sha256": "7f1fc9541ca31bb119034077a347bd76d9626c087c42467a9c5c60549ac13c18",
+   "bytes": 35636,
+   "sha256": "ad7415b2a1ad2df8a953e3f496ad144102518096cae19af2919d838082184bf0",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1839,8 +1839,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 2304437,
-   "sha256": "efb9d897b24eac31ad7e32beff72f313f2eb8fad7dfc2b5bdaba367b4c44dc2e",
+   "bytes": 2311500,
+   "sha256": "eb2cdadf4d26c210358d5443db7f067a543141a46265c511c86a0e662762df17",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3711,8 +3711,8 @@
   },
   {
    "path": "systems/config.json",
-   "bytes": 18189,
-   "sha256": "b953e7969cc7158026702d5cb3ac54452e7163526268ebe47e46d1db7ca308cc",
+   "bytes": 18746,
+   "sha256": "f1342b1052a3166329de4a2f14233ecf01e35241fd087d36837d309d15ac18c7",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -3928,8 +3928,8 @@
   },
   {
    "path": "systems/energy.geojson",
-   "bytes": 924921,
-   "sha256": "c7e687f61aa1595ed7338b037f9edf3a404a7c7c7c34efd5a6d97996d83cdd1f",
+   "bytes": 925240,
+   "sha256": "28bc2bf3c148717db26c44fbbc53e55e154bca7b70fd8b60f230f1739828e58a",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -4007,8 +4007,8 @@
   },
   {
    "path": "systems/energy_meta.json",
-   "bytes": 9670,
-   "sha256": "d99dca6bec00d4d7bd07b03def57ae73921866378672bf9969e088e8619d1c18",
+   "bytes": 10311,
+   "sha256": "48ece530ade82533f1c7da1d6b422fefd7b37eb43ade9ad86301c1eed186dba0",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4029,6 +4029,7 @@
      "districts",
      "load_profile",
      "register",
+     "wind_decision",
      "limits",
      "sources"
     ]
@@ -4385,8 +4386,8 @@
   },
   {
    "path": "systems/sites.geojson",
-   "bytes": 2674649,
-   "sha256": "921504966b68629b3000d421b9638d8abe7f102ed44f791e94a0665a5170960e",
+   "bytes": 2674876,
+   "sha256": "a38b28c903b356c8c2a4f258b345d6b8bccbe5521c822773d331a321f5783ffb",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -4527,10 +4528,13 @@
  ],
  "checks": {
   "calllog_duplicate_call_ids": [
+   "01cb89345f508a3f",
    "02489ca30b8f9837",
    "02831327866b1b18",
+   "377e448ca05db55d",
    "486ec21dd092dbf9",
    "50389e0d4a570d75",
+   "55801570df085ec6",
    "909dc0ec972b04b0",
    "9aed114ea5cbf034",
    "9b82c437606a9f12",
