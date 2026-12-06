@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 242,
+  "lines": 245,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 32,
-   "read_sites": 101,
-   "save_shapes": 26,
+   "read_sites": 103,
+   "save_shapes": 27,
    "find_scenes": 8
   },
   "status": {
-   "finished": 208,
+   "finished": 211,
    "error": 6,
    "call_again": 28
   },
@@ -1131,8 +1131,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2930649,
-   "sha256": "68f735a4d6af826a9ea98b8e1331a3290fbf492f5b2a3a8b659d142da7b5f1a6",
+   "bytes": 2975047,
+   "sha256": "eb0697b48d04ec59d2665ec12ffb65e12903b58429c869b0079299ea94cdca1c",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1142,7 +1142,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 242
+    "lines": 245
    }
   },
   {
@@ -1602,8 +1602,8 @@
   },
   {
    "path": "data/numbers.d/features.json",
-   "bytes": 30740,
-   "sha256": "7f1fc9541ca31bb119034077a347bd76d9626c087c42467a9c5c60549ac13c18",
+   "bytes": 35636,
+   "sha256": "ad7415b2a1ad2df8a953e3f496ad144102518096cae19af2919d838082184bf0",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1839,8 +1839,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 2305766,
-   "sha256": "9104104d49f29f07e9788232e4648587f857db7925bc1af75c8de85135df0a44",
+   "bytes": 2311500,
+   "sha256": "eb2cdadf4d26c210358d5443db7f067a543141a46265c511c86a0e662762df17",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -4528,10 +4528,13 @@
  ],
  "checks": {
   "calllog_duplicate_call_ids": [
+   "01cb89345f508a3f",
    "02489ca30b8f9837",
    "02831327866b1b18",
+   "377e448ca05db55d",
    "486ec21dd092dbf9",
    "50389e0d4a570d75",
+   "55801570df085ec6",
    "909dc0ec972b04b0",
    "9aed114ea5cbf034",
    "9b82c437606a9f12",
