@@ -23,35 +23,9 @@ Valencia mit „The Living City“. Stand: Samstag, 05.12.2026, 17:40 Ortszeit. 
 ## Was noch fehlt
 
 
-## Film: 60 Sekunden in der Struktur von demoreel
+## Film: 60 Sekunden
 
-Ohne Sprecher, mit Bildtexten und Musik aus der Bibliothek von demoreel (zehn Stücke, die Wahl trifft Johannes). Aufnahme auf Johannes' Rechner: demoreel 0.5.0 nimmt den Twin direkt auf, wenn es mit seinem Chrome läuft. Ein Film von 60 Sekunden braucht dann gut 12 Minuten Aufnahmezeit, eine Bildschirmaufnahme ist nicht nötig (Test der Orchestrierung, `2026-12-05-film-werkzeug.md`). Nachtlicht.
-
-Für die Aufnahme gilt laut Test:
-
-- Jede Aufnahme startet mit Johannes' Chrome: `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" python3.12 "$HV" webrec …`. Der mitgelieferte Browser zeichnet 3D in Software und bräuchte bei viel Bewegung über zwei Stunden.
-- Die Animationen des Twins laufen nach der Uhr und nicht in festen Schritten je Bild. Mit festen Schritten lief der Film im Test etwa zwanzigmal zu schnell.
-- Der eingeblendete Mauszeiger wird in Szenen ohne Klick ausgeblendet.
-- Die Musikdatei aus der Bibliothek von demoreel darf nicht weitergegeben werden. Der Ordner `pangeai-video/music/` kommt in die `.gitignore` und nicht ins Repo.
-- Der Film wird erst aufgenommen, wenn Flug und Aussehen des Twins stehen (Johannes, gegen 18:20).
-- Vollbild ist erlaubt: Laut PangeAI (Brittany Perera in Discord, 18:44, über die Benefits-Sitzung) darf der Stil des Films geändert werden, etwa die Stadt im Vollbild statt im kleinen Fenster. Pflicht bleiben das Logo und das Intro von PangeAI. In demoreel bekommt ein Clip dafür `"frame": "full"`. Ob die Twin-Clips im Vollbild laufen, entscheidet Johannes.
-- Der Film ist eine Aufnahme des 3D-Twins (PangeAI, Brittany Perera in Discord, 19:08, über die Discord-Sitzung). Alles, was der Film zeigt, muss im Twin vorhanden sein. Eine eigene Animation des Tokio-Versuchs außerhalb des Twins entfällt deshalb; der Hook ist eine Szene des Twins. Die Markierung am Veranstaltungsort in Szene 1 des Flugs braucht ebenfalls eine Ansicht im Twin.
-- Neue Elemente und Umbauten der Stadt sind erwünscht, wenn Code oder Film begründen, dass sie sinnvoll sind, keine große Gefährdung erzeugen und einen Nutzen bringen. Die Bildtexte nennen deshalb zu jedem neuen Element den Grund, etwa die Höhe der Querungen über dem Wasserstand.
-- Die Messung stammt vom Kern des Twins ohne alle Gebäude und Straßen. Mit dem fertigen Flug einmal wiederholen.
-
-| Zeit | Abschnitt | Bild | Text im Bild |
-|---|---|---|---|
-| 0 bis 3 | Intro | Vorspann von PangeAI | |
-| 3 bis 9 | Hook | Im Twin: Valencia von oben bei Nacht. Aus den Wohnvierteln wachsen die ersten Fäden des Netzes. | This street network was grown with a rule from a slime mould experiment of 2010. |
-| 9 bis 17 | Problem | Valencia bei Nacht im Twin, ohne Markierung am Leitstand. Mit dem zweiten Text steigt die Flussflut des Toolkits, das alte Flussbett füllt sich. Die Straßen in den Zonen erlöschen, die Stadt zerfällt in zwei Farben. | October 2024: a flash flood destroys the control room of Valencia's metro. Danach: In the toolkit's worst case, closed streets split Valencia into two parts. |
-| 17 bis 20 | Name | Titel | The Living City |
-| 20 bis 26 | Clip 1 | Die Häuser in den Zonen verblassen. Bögen führen in sichere Viertel. Die geräumten Flächen werden grün. | {valencia.plan.moves.residents} residents move to safe land inside Valencia. |
-| 26 bis 32 | Clip 2 | Fäden wachsen aus den Vierteln entlang der heutigen Straßen und weichen vor den Zonen zurück. | The same growth rule, run on Valencia's streets: residents are the food, hazard zones are blocked. |
-| 32 bis 38 | Clip 3 | Die Flussflut steigt. Fäden in der Flusszone erlöschen, das Netz sucht sich neue Wege über wenige Querungen. | With the river zone flooded, the grown network keeps {valencia.growth.strike_after.crossings_river.count} of {valencia.growth.strike_before.crossings_river.count} crossings. Everyone connected today stays connected. |
-| 38 bis 45 | Clip 4 | Die gehärteten Querungen leuchten, darunter steht Wasser. Klick auf eine Querung: Zahl und Beleg erscheinen. | The plan hardens {valencia.network.crossings.count} crossings above the flood level, {valencia.network.crossings.old_riverbed_count} of them over the old riverbed. Each number links to its toolkit receipt. |
-| 45 bis 51 | Ergebnis | Alle Worst Cases zugleich. Das Netz bleibt hell. Zwei Zahlen. | All worst cases switched on: {valencia.plan.any_zone.residents} residents in a hazard zone, {valencia.network.connected_residents.all_share_pct} percent of residents connected by the network. |
-| 51 bis 55 | Team | Teamkarte von demoreel | Elias, Peter, Johannes |
-| 55 bis 60 | Outro | Abspann von PangeAI | |
+Ersetzt seit 05.12., 22:26. Johannes hat den Film in der Sitzung „Mycelium city planning 1min video“ neu geplant. Maßgeblich ist die Shotliste `_agent/notizen/2026-12-05-film-shotliste.md`; diese Sitzung verantwortet den Film. Die Regeln zur Aufnahme oben gelten weiter.
 
 ## Flug durch den Twin: 3 Minuten, live
 
