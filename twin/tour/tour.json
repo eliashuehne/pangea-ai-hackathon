@@ -125,7 +125,8 @@
       "duration_s": 16,
       "move_s": 6,
       "view": { "longitude": -0.376, "latitude": 39.472, "zoom": 12.5, "pitch": 48, "bearing": -62 },
-      "end": { "zoom": 12.7, "bearing": -80 }
+      "end": { "zoom": 12.7, "bearing": -80 },
+      "set": { "on": { "network": true } }
     },
     {
       "id": "crossings",

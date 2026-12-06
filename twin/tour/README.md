@@ -60,7 +60,7 @@ The flight follows the page clock (`performance.now`), the same clock the core's
 | `view`, `end` | The camera drifts at constant speed from `view` to `end` during the whole scene. `end` lists only what changes. Press `C` in the twin to copy the current camera. |
 | `move_s` | How long the camera takes to blend from the scene before onto this path. `0` cuts. |
 | `duration_s` | Length of the scene. `target_s` at the top of the file is the length of the whole flight; the panel reports a difference. |
-| `set` | What the scene switches: `mode` (`today` or `plan`), `on` (single worst cases by id), `all` (`true` or `false` for every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. |
+| `set` | What the scene switches: `mode` (`today` or `plan`), `on` (single worst cases by id), `all` (`true` or `false` for every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. `on` also takes switches that are not worst cases: the scene `network` sets `network`, which starts the growth of the network and stays on until the end of the flight. `all` leaves such switches untouched. |
 | `steps` | Things that happen inside the scene at `at_s`: `set`, a new `caption` and `sub`, `"pick": true` (clicks the object in the middle of the screen and opens its card), `"pick": {"longitude": …, "latitude": …}`, `"select": null` (closes the card). |
 | `caption`, `sub` | The line on screen and the small line under it. |
 

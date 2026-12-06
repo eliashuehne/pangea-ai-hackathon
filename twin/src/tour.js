@@ -128,10 +128,14 @@ export default {
       if (patch.on) for (const [id, v] of Object.entries(patch.on)) st.on[id] = !!v;
     }
 
+    // Every switch a scene names (for example `network`) starts off, like the worst cases. So a jump
+    // back to an earlier scene also switches off what a later scene had switched on.
+    const namedIds = [...new Set(scenes.flatMap((s) => [s.set, ...s._steps.map((p) => p.set)]).flatMap((p) => Object.keys((p && p.on) || {})))];
+
     /** State after every scene before `i`, plus the start of scene `i` (or its end, with its steps). */
     function stateFor(i, withSteps) {
       const worst = worstIds();
-      const st = { mode: 'today', on: Object.fromEntries(worst.map((id) => [id, false])) };
+      const st = { mode: 'today', on: Object.fromEntries([...worst, ...namedIds].map((id) => [id, false])) };
       for (let k = 0; k <= i; k++) {
         applyPatch(st, scenes[k].set, worst);
         if (k < i || withSteps) for (const p of scenes[k]._steps) applyPatch(st, p.set, worst);
