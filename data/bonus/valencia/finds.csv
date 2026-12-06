@@ -1,0 +1,21 @@
+id,cls,jury,lat,lon,confidence_mean,confidence_min,area_m2,label_support,zones,toolkit_zones_at_point,point,river_depth_m_at_point,coast_depth_m_at_point,wildfire_classes_at_point,outside_boundary,read_sites_call_id
+F01,park,True,39.475526,-0.367929,0.9852,0.9025,52800,0.994,"[""flood_river""]","[""flood_river""]","[-0.367929, 39.475526]",6.51,,"[""non-WUI dense built-up""]",False,b9b210ba610e0c56
+F02,building,True,39.477972,-0.398383,0.9802,0.8569,4600,0.804,"[""flood_river""]","[""flood_river""]","[-0.398383, 39.477972]",0.9,,"[""non-WUI dense built-up""]",False,b9b210ba610e0c56
+F03,liveable_area,True,39.429758,-0.365141,0.9999,0.9619,177400,0.682,"[""wildfire""]","[""wildfire""]","[-0.365141, 39.429758]",0,,"[""WUI interface, forest/shrubland/wetland""]",False,b9b210ba610e0c56
+F04,building_site,True,39.434689,-0.337848,0.8084,0.6017,7800,0.0,"[""flood_river"", ""wildfire""]","[""flood_river"", ""wildfire""]","[-0.337848, 39.434689]",0.95,,"[""WUI interface, forest/shrubland/wetland""]",False,b9b210ba610e0c56
+F05,park,True,39.4786,-0.389231,0.9771,0.9015,25400,0.976,"[""flood_river""]","[""flood_river""]","[-0.389231, 39.4786]",7.05,,"[""non-WUI dense built-up""]",False,b9b210ba610e0c56
+F06,building,True,39.45089,-0.332,0.9494,0.8569,4200,0.595,"[""flood_river""]","[""flood_river""]","[-0.332, 39.45089]",1.64,,"[""non-WUI dense built-up""]",False,b9b210ba610e0c56
+F07,liveable_area,True,39.485148,-0.365371,1.0,1.0,12000,0.883,"[""flood_river""]","[""flood_river""]","[-0.365371, 39.485148]",0.6,,"[""non-WUI dense built-up""]",False,b9b210ba610e0c56
+F08,park,True,39.492117,-0.40442,0.9766,0.9022,33200,0.991,"[""flood_river""]","[""flood_river""]","[-0.40442, 39.492117]",4.8,,"[""non-WUI dense built-up""]",False,b9b210ba610e0c56
+F09,building,True,39.429212,-0.334102,0.9464,0.855,5600,0.554,"[""wildfire""]","[""wildfire""]","[-0.334102, 39.429212]",0,,"[""WUI interface, forest/shrubland/wetland""]",False,b9b210ba610e0c56
+F10,liveable_area,True,39.446706,-0.333427,1.0,1.0,27900,0.556,"[""flood_river""]","[""flood_river""]","[-0.333427, 39.446706]",1.05,,"[""non-WUI dense built-up""]",False,b9b210ba610e0c56
+R01,building_site,False,39.435301,-0.347867,0.8806,0.6617,7000,0.0,"[""wildfire""]","[""wildfire""]","[-0.347867, 39.435301]",0,,"[""WUI interface, forest/shrubland/wetland""]",False,2893bcc999c38f6f
+R02,building_site,False,39.436819,-0.357698,0.8574,0.6588,4500,0.0,"[""wildfire""]","[""flood_river"", ""wildfire""]","[-0.357698, 39.436819]",0.19,,"[""WUI interface, forest/shrubland/wetland""]",False,2893bcc999c38f6f
+R03,liveable_area,False,39.482137,-0.397656,0.9995,0.9951,11800,0.78,"[""flood_river""]","[""flood_river""]","[-0.397656, 39.482137]",1.06,,"[""non-WUI dense built-up""]",False,2893bcc999c38f6f
+R04,liveable_area,False,39.423402,-0.363789,0.9979,0.957,21000,0.876,"[""wildfire""]","[""wildfire""]","[-0.363789, 39.423402]",0,,"[""WUI interface, forest/shrubland/wetland""]",False,2893bcc999c38f6f
+R05,park,False,39.467502,-0.361963,0.9747,0.9052,30800,1.0,"[""flood_river""]","[""flood_river""]","[-0.361963, 39.467502]",2.76,,"[""non-WUI dense built-up""]",False,2893bcc999c38f6f
+R06,park,False,39.473763,-0.406779,0.9709,0.9034,11000,1.0,"[""flood_river""]","[""flood_river""]","[-0.406779, 39.473763]",4.97,,"[""non-WUI dense built-up""]",False,2893bcc999c38f6f
+R07,park,False,39.454272,-0.345988,0.9704,0.9009,26300,0.932,"[""flood_river""]","[""flood_river"", ""flood_coast""]","[-0.345988, 39.454272]",1.75,,"[""non-WUI dense built-up""]",False,2893bcc999c38f6f
+R08,park,False,39.479754,-0.368133,0.967,0.9002,8800,1.0,"[""flood_river""]","[""flood_river""]","[-0.368133, 39.479754]",2.3,,"[""non-WUI dense built-up""]",False,2893bcc999c38f6f
+R09,park,False,39.456767,-0.350059,0.9596,0.9006,15300,1.0,"[""flood_river""]","[""flood_river""]","[-0.350059, 39.456767]",1.17,,"[""non-WUI dense built-up""]",False,2893bcc999c38f6f
+R10,park,False,39.4395,-0.336568,0.9501,0.9014,8500,1.0,"[""flood_river""]","[""flood_river""]","[-0.336568, 39.4395]",1.38,,"[""non-WUI dense built-up""]",False,2893bcc999c38f6f

@@ -1,0 +1,85 @@
+{
+  "project_id": "valencia",
+  "proposal_id": "example-proposal",
+  "revision_id": "example-rev-1",
+  "baseline_snapshot_id": "valencia-baseline-v1",
+  "illustrative": true,
+  "geometry": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "example-retirement",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.394,
+                39.477
+              ],
+              [
+                -0.393,
+                39.477
+              ],
+              [
+                -0.393,
+                39.478
+              ],
+              [
+                -0.394,
+                39.478
+              ],
+              [
+                -0.394,
+                39.477
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "kind": "retirement",
+          "residents": 100,
+          "built_m2": 1200
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "example-addition",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.397,
+                39.461
+              ],
+              [
+                -0.396,
+                39.461
+              ],
+              [
+                -0.396,
+                39.462
+              ],
+              [
+                -0.397,
+                39.462
+              ],
+              [
+                -0.397,
+                39.461
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "kind": "addition",
+          "residents": 100,
+          "built_m2": 1400
+        }
+      }
+    ]
+  },
+  "note": "Synthetic edits and allocations for contract development. Site suitability and exposure have not been assessed for these polygons."
+}

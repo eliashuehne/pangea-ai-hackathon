@@ -1,0 +1,9 @@
+{
+  "checked_by": "Claude (bonus-model session), visual check of the 2026-09-08 and 2025-06-28 clips, 2026-12-05",
+  "rejected": [
+    {"cls": "building_site", "point": [-0.29105, 39.29172], "reason": "white roofs among fields at El Saler; the change between the two dates is in the fields, no construction visible"},
+    {"cls": "park", "point": [-0.38215, 39.48115], "reason": "dark green rectangle is a football pitch with artificial turf, not a park"},
+    {"cls": "park", "point": [-0.34635, 39.43751], "reason": "narrow green strip beside a road and a large building, not clearly a park"},
+    {"cls": "park", "point": [-0.28390, 39.28516], "reason": "dark field among farmland at El Saler, not a park"}
+  ]
+}
