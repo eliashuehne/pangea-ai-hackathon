@@ -3,21 +3,22 @@
  "name": "valencia_housing_v0_districts",
  "plan": {
   "plan": "valencia_housing_v0",
-  "version": "v0e",
+  "version": "v0f",
   "sources": {
    "grid_people_hazards": "6b9539797ece4388",
    "grid_land_cover": "28b471bd4bc88dc6",
    "grid_bbox_for_inside_share": "f890881da240e2da",
    "check_city": "9924905561477caa",
    "boundary_find_place": "6d3ee25abd3381f0",
-   "boundary_ref": "e39384d8b7900f24"
+   "boundary_ref": "e39384d8b7900f24",
+   "waterways_turia_channel": "9800863458d2fb85"
   },
   "geometry": "MultiPolygon of 100 m grid cells, inset 0.1 m; sides facing the city boundary set back 10 m",
-  "shapes_ref": "44e956830d55e268",
+  "shapes_ref": "c473cfccb002d4f1",
   "save_shapes_calls": [
-   "a0b06b473997ecca",
-   "9b19979eb334a073",
-   "59b60275c55592e9"
+   "ea8614806adf4c12",
+   "5200f1631c041a38",
+   "84855dc07cd99dcc"
   ]
  },
  "features": [
@@ -57,7 +58,7 @@
     "id": "D-00-00",
     "residents": 406,
     "built_m2": 8282,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 36,
     "residents_moved_in": 369,
@@ -132,7 +133,7 @@
     "id": "D-12-00",
     "residents": 0,
     "built_m2": 33,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 0,
     "residents_moved_in": 0,
@@ -207,7 +208,7 @@
     "id": "D-13-00",
     "residents": 13,
     "built_m2": 1300,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 13,
     "residents_moved_in": 0,
@@ -258,7 +259,7 @@
     "id": "D-10-01",
     "residents": 16,
     "built_m2": 1787,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 16,
     "residents_moved_in": 0,
@@ -309,7 +310,7 @@
     "id": "D-02-02",
     "residents": 493,
     "built_m2": 5656,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 119,
     "residents_moved_in": 374,
@@ -360,7 +361,7 @@
     "id": "D-03-02",
     "residents": 480,
     "built_m2": 3190,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 89,
     "residents_moved_in": 392,
@@ -603,7 +604,7 @@
     "id": "D-10-02",
     "residents": 235,
     "built_m2": 9007,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 71,
     "residents_moved_in": 165,
@@ -702,7 +703,7 @@
     "id": "D-11-02",
     "residents": 25,
     "built_m2": 3630,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 25,
     "residents_moved_in": 0,
@@ -823,20 +824,20 @@
    },
    "properties": {
     "id": "D-02-03",
-    "residents": 123,
+    "residents": 122,
     "built_m2": 9326,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 122,
     "residents_moved_in": 0,
     "cells": 19,
     "area_m2": 145552,
-    "density_per_ha": 8.5,
+    "density_per_ha": 8.4,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 14,
     "vertices": 20,
     "area_m2_read_sites": 117143,
-    "density_per_ha_read_sites": 10.5,
+    "density_per_ha_read_sites": 10.4,
     "data_gaps": []
    }
   },
@@ -1044,7 +1045,7 @@
     "id": "D-03-03",
     "residents": 2180,
     "built_m2": 31608,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 747,
     "residents_moved_in": 1432,
@@ -1095,7 +1096,7 @@
     "id": "D-05-03",
     "residents": 1,
     "built_m2": 62,
-    "receipt": "6a8df832842981c4",
+    "receipt": "ae55bcfbd3b71663",
     "verified": true,
     "residents_today": 1,
     "residents_moved_in": 0,
@@ -1170,7 +1171,7 @@
     "id": "D-10-03",
     "residents": 55,
     "built_m2": 5042,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 55,
     "residents_moved_in": 0,
@@ -1413,7 +1414,7 @@
     "id": "D-04-04",
     "residents": 98,
     "built_m2": 11120,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 97,
     "residents_moved_in": 0,
@@ -1752,7 +1753,7 @@
     "id": "D-05-04",
     "residents": 512,
     "built_m2": 48878,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 439,
     "residents_moved_in": 73,
@@ -1947,7 +1948,7 @@
     "id": "D-06-04",
     "residents": 50,
     "built_m2": 4463,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 50,
     "residents_moved_in": 0,
@@ -2142,7 +2143,7 @@
     "id": "D-07-04",
     "residents": 27,
     "built_m2": 2780,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 27,
     "residents_moved_in": 0,
@@ -2481,7 +2482,7 @@
     "id": "D-08-04",
     "residents": 285,
     "built_m2": 18936,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 194,
     "residents_moved_in": 90,
@@ -2556,7 +2557,7 @@
     "id": "D-03-05",
     "residents": 27,
     "built_m2": 2793,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 27,
     "residents_moved_in": 0,
@@ -2823,7 +2824,7 @@
     "id": "D-04-05",
     "residents": 429,
     "built_m2": 44735,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 428,
     "residents_moved_in": 2,
@@ -3136,9 +3137,9 @@
    },
    "properties": {
     "id": "D-05-05",
-    "residents": 401,
+    "residents": 400,
     "built_m2": 35432,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 400,
     "residents_moved_in": 0,
@@ -3149,7 +3150,7 @@
     "cells_set_back_from_boundary": 29,
     "vertices": 60,
     "area_m2_read_sites": 523327,
-    "density_per_ha_read_sites": 7.7,
+    "density_per_ha_read_sites": 7.6,
     "data_gaps": []
    }
   },
@@ -3549,7 +3550,7 @@
     "id": "D-06-05",
     "residents": 580,
     "built_m2": 43075,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 533,
     "residents_moved_in": 47,
@@ -3624,7 +3625,7 @@
     "id": "D-07-05",
     "residents": 4,
     "built_m2": 305,
-    "receipt": "be419d0e4084ce45",
+    "receipt": "50df6968353374e6",
     "verified": true,
     "residents_today": 4,
     "residents_moved_in": 0,
@@ -3793,9 +3794,9 @@
    },
    "properties": {
     "id": "D-08-05",
-    "residents": 399,
+    "residents": 398,
     "built_m2": 17064,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 260,
     "residents_moved_in": 139,
@@ -3806,7 +3807,7 @@
     "cells_set_back_from_boundary": 18,
     "vertices": 30,
     "area_m2_read_sites": 145564,
-    "density_per_ha_read_sites": 27.4,
+    "density_per_ha_read_sites": 27.3,
     "data_gaps": []
    }
   },
@@ -3894,7 +3895,7 @@
     "id": "D-00-06",
     "residents": 1216,
     "built_m2": 63366,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 1003,
     "residents_moved_in": 213,
@@ -3969,7 +3970,7 @@
     "id": "D-01-06",
     "residents": 1199,
     "built_m2": 18241,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 874,
     "residents_moved_in": 326,
@@ -4114,20 +4115,20 @@
    },
    "properties": {
     "id": "D-03-06",
-    "residents": 35,
+    "residents": 34,
     "built_m2": 3534,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 34,
     "residents_moved_in": 0,
     "cells": 12,
     "area_m2": 91962,
-    "density_per_ha": 3.8,
+    "density_per_ha": 3.7,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 11,
     "vertices": 25,
     "area_m2_read_sites": 68429,
-    "density_per_ha_read_sites": 5.1,
+    "density_per_ha_read_sites": 5.0,
     "data_gaps": []
    }
   },
@@ -4359,7 +4360,7 @@
     "id": "D-04-06",
     "residents": 328,
     "built_m2": 30307,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 328,
     "residents_moved_in": 0,
@@ -4602,7 +4603,7 @@
     "id": "D-05-06",
     "residents": 809,
     "built_m2": 55763,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 809,
     "residents_moved_in": 0,
@@ -4965,7 +4966,7 @@
     "id": "D-06-06",
     "residents": 268,
     "built_m2": 22923,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 252,
     "residents_moved_in": 16,
@@ -5088,7 +5089,7 @@
     "id": "D-07-06",
     "residents": 66,
     "built_m2": 2757,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 66,
     "residents_moved_in": 0,
@@ -5235,7 +5236,7 @@
     "id": "D-00-07",
     "residents": 4393,
     "built_m2": 149292,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 4305,
     "residents_moved_in": 88,
@@ -5358,7 +5359,7 @@
     "id": "D-01-07",
     "residents": 11745,
     "built_m2": 208578,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 11170,
     "residents_moved_in": 575,
@@ -5577,7 +5578,7 @@
     "id": "D-02-07",
     "residents": 2123,
     "built_m2": 26054,
-    "receipt": "d0c78db540309135",
+    "receipt": "464d5b6c6db1433c",
     "verified": true,
     "residents_today": 784,
     "residents_moved_in": 1338,
@@ -5676,7 +5677,7 @@
     "id": "D-03-07",
     "residents": 5621,
     "built_m2": 68328,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 3144,
     "residents_moved_in": 2477,
@@ -5847,7 +5848,7 @@
     "id": "D-04-07",
     "residents": 10861,
     "built_m2": 149012,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 10631,
     "residents_moved_in": 230,
@@ -6066,7 +6067,7 @@
     "id": "D-05-07",
     "residents": 5028,
     "built_m2": 96385,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 5028,
     "residents_moved_in": 0,
@@ -6261,7 +6262,7 @@
     "id": "D-06-07",
     "residents": 7540,
     "built_m2": 118748,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 7540,
     "residents_moved_in": 0,
@@ -6528,7 +6529,7 @@
     "id": "D-07-07",
     "residents": 4264,
     "built_m2": 88049,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 4030,
     "residents_moved_in": 234,
@@ -6745,20 +6746,20 @@
    },
    "properties": {
     "id": "D-08-07",
-    "residents": 711,
+    "residents": 710,
     "built_m2": 20548,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 413,
     "residents_moved_in": 298,
     "cells": 34,
     "area_m2": 260601,
-    "density_per_ha": 27.3,
+    "density_per_ha": 27.2,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 17,
     "vertices": 40,
     "area_m2_read_sites": 213116,
-    "density_per_ha_read_sites": 33.4,
+    "density_per_ha_read_sites": 33.3,
     "data_gaps": []
    }
   },
@@ -6798,7 +6799,7 @@
     "id": "D-00-08",
     "residents": 50,
     "built_m2": 599,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 6,
     "residents_moved_in": 44,
@@ -7017,7 +7018,7 @@
     "id": "D-01-08",
     "residents": 208,
     "built_m2": 8691,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 203,
     "residents_moved_in": 5,
@@ -7092,7 +7093,7 @@
     "id": "D-02-08",
     "residents": 254,
     "built_m2": 4117,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 129,
     "residents_moved_in": 125,
@@ -7287,7 +7288,7 @@
     "id": "D-03-08",
     "residents": 11430,
     "built_m2": 112008,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 7124,
     "residents_moved_in": 4305,
@@ -7338,7 +7339,7 @@
     "id": "D-04-08",
     "residents": 25000,
     "built_m2": 292492,
-    "receipt": "480d3d3a5d83dcb1",
+    "receipt": "c72b4e659d10305d",
     "verified": true,
     "residents_today": 20922,
     "residents_moved_in": 4078,
@@ -7387,20 +7388,20 @@
    },
    "properties": {
     "id": "D-05-08",
-    "residents": 22175,
+    "residents": 22279,
     "built_m2": 253770,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 19229,
-    "residents_moved_in": 2945,
+    "residents_moved_in": 3050,
     "cells": 100,
     "area_m2": 766562,
-    "density_per_ha": 289.3,
+    "density_per_ha": 290.6,
     "cells_above_cap_today": 26,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770393,
-    "density_per_ha_read_sites": 287.8,
+    "density_per_ha_read_sites": 289.2,
     "data_gaps": []
    }
   },
@@ -7438,20 +7439,20 @@
    },
    "properties": {
     "id": "D-06-08",
-    "residents": 26469,
+    "residents": 26543,
     "built_m2": 301561,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 24374,
-    "residents_moved_in": 2095,
+    "residents_moved_in": 2169,
     "cells": 100,
     "area_m2": 766562,
-    "density_per_ha": 345.3,
+    "density_per_ha": 346.3,
     "cells_above_cap_today": 45,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770384,
-    "density_per_ha_read_sites": 343.6,
+    "density_per_ha_read_sites": 344.5,
     "data_gaps": []
    }
   },
@@ -7489,20 +7490,20 @@
    },
    "properties": {
     "id": "D-07-08",
-    "residents": 22760,
+    "residents": 22917,
     "built_m2": 230790,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 20023,
-    "residents_moved_in": 2737,
+    "residents_moved_in": 2894,
     "cells": 100,
     "area_m2": 766562,
-    "density_per_ha": 296.9,
+    "density_per_ha": 299.0,
     "cells_above_cap_today": 35,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770393,
-    "density_per_ha_read_sites": 295.4,
+    "density_per_ha_read_sites": 297.5,
     "data_gaps": []
    }
   },
@@ -7660,20 +7661,20 @@
    },
    "properties": {
     "id": "D-08-08",
-    "residents": 9960,
+    "residents": 10192,
     "built_m2": 140721,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 9349,
-    "residents_moved_in": 611,
+    "residents_moved_in": 842,
     "cells": 72,
     "area_m2": 551931,
-    "density_per_ha": 180.5,
+    "density_per_ha": 184.7,
     "cells_above_cap_today": 14,
     "cells_set_back_from_boundary": 14,
     "vertices": 30,
     "area_m2_read_sites": 511736,
-    "density_per_ha_read_sites": 194.6,
+    "density_per_ha_read_sites": 199.2,
     "data_gaps": []
    }
   },
@@ -7809,7 +7810,7 @@
     "id": "D-09-08",
     "residents": 66,
     "built_m2": 5416,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 66,
     "residents_moved_in": 0,
@@ -8004,7 +8005,7 @@
     "id": "D-02-09",
     "residents": 1099,
     "built_m2": 13315,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 523,
     "residents_moved_in": 576,
@@ -8175,7 +8176,7 @@
     "id": "D-03-09",
     "residents": 5965,
     "built_m2": 60625,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 5355,
     "residents_moved_in": 610,
@@ -8322,7 +8323,7 @@
     "id": "D-04-09",
     "residents": 15950,
     "built_m2": 159528,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 8626,
     "residents_moved_in": 7323,
@@ -8493,7 +8494,7 @@
     "id": "D-05-09",
     "residents": 10100,
     "built_m2": 116166,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 8267,
     "residents_moved_in": 1833,
@@ -8712,7 +8713,7 @@
     "id": "D-06-09",
     "residents": 14034,
     "built_m2": 151098,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 12239,
     "residents_moved_in": 1795,
@@ -8859,7 +8860,7 @@
     "id": "D-07-09",
     "residents": 9472,
     "built_m2": 97533,
-    "receipt": "d0c4e9b4cccfa7b9",
+    "receipt": "66e24e3c0b419845",
     "verified": true,
     "residents_today": 7599,
     "residents_moved_in": 1873,
@@ -8908,20 +8909,20 @@
    },
    "properties": {
     "id": "D-08-09",
-    "residents": 20423,
+    "residents": 22566,
     "built_m2": 229222,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 16905,
-    "residents_moved_in": 3519,
+    "residents_moved_in": 5661,
     "cells": 100,
     "area_m2": 766661,
-    "density_per_ha": 266.4,
+    "density_per_ha": 294.3,
     "cells_above_cap_today": 23,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770474,
-    "density_per_ha_read_sites": 265.1,
+    "density_per_ha_read_sites": 292.9,
     "data_gaps": []
    }
   },
@@ -9007,20 +9008,20 @@
    },
    "properties": {
     "id": "D-09-09",
-    "residents": 4602,
+    "residents": 6669,
     "built_m2": 182034,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 4590,
-    "residents_moved_in": 11,
+    "residents_moved_in": 2079,
     "cells": 99,
     "area_m2": 758995,
-    "density_per_ha": 60.6,
+    "density_per_ha": 87.9,
     "cells_above_cap_today": 3,
     "cells_set_back_from_boundary": 8,
     "vertices": 15,
     "area_m2_read_sites": 736554,
-    "density_per_ha_read_sites": 62.5,
+    "density_per_ha_read_sites": 90.5,
     "data_gaps": []
    }
   },
@@ -9178,20 +9179,20 @@
    },
    "properties": {
     "id": "D-10-09",
-    "residents": 3586,
+    "residents": 8282,
     "built_m2": 187532,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 3446,
-    "residents_moved_in": 139,
+    "residents_moved_in": 4836,
     "cells": 81,
     "area_m2": 621002,
-    "density_per_ha": 57.7,
+    "density_per_ha": 133.4,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 7,
     "vertices": 30,
     "area_m2_read_sites": 611781,
-    "density_per_ha_read_sites": 58.6,
+    "density_per_ha_read_sites": 135.4,
     "data_gaps": []
    }
   },
@@ -9421,20 +9422,20 @@
    },
    "properties": {
     "id": "D-11-09",
-    "residents": 10668,
+    "residents": 11018,
     "built_m2": 125142,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 7033,
-    "residents_moved_in": 3635,
+    "residents_moved_in": 3984,
     "cells": 47,
     "area_m2": 360339,
-    "density_per_ha": 296.1,
+    "density_per_ha": 305.8,
     "cells_above_cap_today": 3,
     "cells_set_back_from_boundary": 5,
     "vertices": 45,
     "area_m2_read_sites": 354198,
-    "density_per_ha_read_sites": 301.2,
+    "density_per_ha_read_sites": 311.1,
     "data_gaps": []
    }
   },
@@ -9474,7 +9475,7 @@
     "id": "D-01-10",
     "residents": 480,
     "built_m2": 3100,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 325,
     "residents_moved_in": 156,
@@ -9573,7 +9574,7 @@
     "id": "D-02-10",
     "residents": 7984,
     "built_m2": 63778,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 5097,
     "residents_moved_in": 2887,
@@ -9744,7 +9745,7 @@
     "id": "D-03-10",
     "residents": 11961,
     "built_m2": 124518,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 9756,
     "residents_moved_in": 2206,
@@ -9867,7 +9868,7 @@
     "id": "D-04-10",
     "residents": 20864,
     "built_m2": 235510,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 18432,
     "residents_moved_in": 2432,
@@ -9918,7 +9919,7 @@
     "id": "D-05-10",
     "residents": 24540,
     "built_m2": 287468,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 22084,
     "residents_moved_in": 2456,
@@ -10017,7 +10018,7 @@
     "id": "D-06-10",
     "residents": 25338,
     "built_m2": 319428,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 22895,
     "residents_moved_in": 2443,
@@ -10236,7 +10237,7 @@
     "id": "D-07-10",
     "residents": 8892,
     "built_m2": 102720,
-    "receipt": "c09f631b243191a0",
+    "receipt": "c30694ced765637a",
     "verified": true,
     "residents_today": 7882,
     "residents_moved_in": 1011,
@@ -10357,15 +10358,15 @@
    },
    "properties": {
     "id": "D-08-10",
-    "residents": 22292,
+    "residents": 22291,
     "built_m2": 199159,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 17865,
     "residents_moved_in": 4426,
     "cells": 86,
     "area_m2": 659411,
-    "density_per_ha": 338.1,
+    "density_per_ha": 338.0,
     "cells_above_cap_today": 33,
     "cells_set_back_from_boundary": 0,
     "vertices": 20,
@@ -10408,20 +10409,20 @@
    },
    "properties": {
     "id": "D-09-10",
-    "residents": 23634,
+    "residents": 25206,
     "built_m2": 229782,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 20839,
-    "residents_moved_in": 2795,
+    "residents_moved_in": 4367,
     "cells": 100,
     "area_m2": 766760,
-    "density_per_ha": 308.2,
+    "density_per_ha": 328.7,
     "cells_above_cap_today": 38,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770589,
-    "density_per_ha_read_sites": 306.7,
+    "density_per_ha_read_sites": 327.1,
     "data_gaps": []
    }
   },
@@ -10459,20 +10460,20 @@
    },
    "properties": {
     "id": "D-10-10",
-    "residents": 21711,
+    "residents": 24656,
     "built_m2": 214813,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 15662,
-    "residents_moved_in": 6049,
+    "residents_moved_in": 8994,
     "cells": 100,
     "area_m2": 766760,
-    "density_per_ha": 283.2,
+    "density_per_ha": 321.6,
     "cells_above_cap_today": 23,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770580,
-    "density_per_ha_read_sites": 281.7,
+    "density_per_ha_read_sites": 320.0,
     "data_gaps": []
    }
   },
@@ -10656,7 +10657,7 @@
     "id": "D-11-10",
     "residents": 16278,
     "built_m2": 176295,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 9191,
     "residents_moved_in": 7087,
@@ -10825,20 +10826,20 @@
    },
    "properties": {
     "id": "D-02-11",
-    "residents": 9302,
+    "residents": 9335,
     "built_m2": 207490,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 7276,
-    "residents_moved_in": 2026,
+    "residents_moved_in": 2059,
     "cells": 69,
     "area_m2": 529132,
-    "density_per_ha": 175.8,
+    "density_per_ha": 176.4,
     "cells_above_cap_today": 8,
     "cells_set_back_from_boundary": 16,
     "vertices": 30,
     "area_m2_read_sites": 498019,
-    "density_per_ha_read_sites": 186.8,
+    "density_per_ha_read_sites": 187.4,
     "data_gaps": []
    }
   },
@@ -10876,20 +10877,20 @@
    },
    "properties": {
     "id": "D-03-11",
-    "residents": 19046,
+    "residents": 19130,
     "built_m2": 234614,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 14127,
-    "residents_moved_in": 4919,
+    "residents_moved_in": 5003,
     "cells": 100,
     "area_m2": 766859,
-    "density_per_ha": 248.4,
+    "density_per_ha": 249.5,
     "cells_above_cap_today": 15,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770669,
-    "density_per_ha_read_sites": 247.1,
+    "density_per_ha_read_sites": 248.2,
     "data_gaps": []
    }
   },
@@ -10927,20 +10928,20 @@
    },
    "properties": {
     "id": "D-04-11",
-    "residents": 21477,
+    "residents": 21552,
     "built_m2": 266149,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 20050,
-    "residents_moved_in": 1427,
+    "residents_moved_in": 1502,
     "cells": 100,
     "area_m2": 766859,
-    "density_per_ha": 280.1,
+    "density_per_ha": 281.0,
     "cells_above_cap_today": 31,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770678,
-    "density_per_ha_read_sites": 278.7,
+    "density_per_ha_read_sites": 279.6,
     "data_gaps": []
    }
   },
@@ -10978,20 +10979,20 @@
    },
    "properties": {
     "id": "D-05-11",
-    "residents": 20731,
+    "residents": 21594,
     "built_m2": 256561,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 20239,
-    "residents_moved_in": 491,
+    "residents_moved_in": 1355,
     "cells": 100,
     "area_m2": 766859,
-    "density_per_ha": 270.3,
+    "density_per_ha": 281.6,
     "cells_above_cap_today": 28,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770678,
-    "density_per_ha_read_sites": 269.0,
+    "density_per_ha_read_sites": 280.2,
     "data_gaps": []
    }
   },
@@ -11029,20 +11030,20 @@
    },
    "properties": {
     "id": "D-06-11",
-    "residents": 23472,
+    "residents": 25956,
     "built_m2": 282947,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 21427,
-    "residents_moved_in": 2046,
+    "residents_moved_in": 4530,
     "cells": 100,
     "area_m2": 766859,
-    "density_per_ha": 306.1,
+    "density_per_ha": 338.5,
     "cells_above_cap_today": 35,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770669,
-    "density_per_ha_read_sites": 304.6,
+    "density_per_ha_read_sites": 336.8,
     "data_gaps": []
    }
   },
@@ -11154,7 +11155,7 @@
     "id": "D-07-11",
     "residents": 21121,
     "built_m2": 230384,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 16749,
     "residents_moved_in": 4372,
@@ -11373,7 +11374,7 @@
     "id": "D-08-11",
     "residents": 15030,
     "built_m2": 156114,
-    "receipt": "a5b224a287a175fd",
+    "receipt": "b72923a0d9441aac",
     "verified": true,
     "residents_today": 12405,
     "residents_moved_in": 2624,
@@ -11448,7 +11449,7 @@
     "id": "D-09-11",
     "residents": 25316,
     "built_m2": 251635,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 22708,
     "residents_moved_in": 2608,
@@ -11547,7 +11548,7 @@
     "id": "D-10-11",
     "residents": 25307,
     "built_m2": 276037,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 21131,
     "residents_moved_in": 4176,
@@ -11694,7 +11695,7 @@
     "id": "D-11-11",
     "residents": 13289,
     "built_m2": 167176,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 9741,
     "residents_moved_in": 3548,
@@ -11767,20 +11768,20 @@
    },
    "properties": {
     "id": "D-12-11",
-    "residents": 516,
+    "residents": 97,
     "built_m2": 5061,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 97,
-    "residents_moved_in": 419,
+    "residents_moved_in": 0,
     "cells": 3,
     "area_m2": 23007,
-    "density_per_ha": 224.3,
+    "density_per_ha": 42.2,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 3,
     "vertices": 10,
     "area_m2_read_sites": 18077,
-    "density_per_ha_read_sites": 285.5,
+    "density_per_ha_read_sites": 53.7,
     "data_gaps": [
      "liquefaction not modelled"
     ]
@@ -11822,7 +11823,7 @@
     "id": "D-00-12",
     "residents": 39,
     "built_m2": 4064,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 39,
     "residents_moved_in": 0,
@@ -11943,20 +11944,20 @@
    },
    "properties": {
     "id": "D-01-12",
-    "residents": 295,
+    "residents": 64,
     "built_m2": 4542,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 64,
-    "residents_moved_in": 231,
+    "residents_moved_in": 0,
     "cells": 16,
     "area_m2": 122719,
-    "density_per_ha": 24.0,
+    "density_per_ha": 5.2,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 11,
     "vertices": 20,
     "area_m2_read_sites": 101930,
-    "density_per_ha_read_sites": 28.9,
+    "density_per_ha_read_sites": 6.3,
     "data_gaps": []
    }
   },
@@ -12162,20 +12163,20 @@
    },
    "properties": {
     "id": "D-02-12",
-    "residents": 1460,
+    "residents": 1954,
     "built_m2": 92623,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 1178,
-    "residents_moved_in": 282,
+    "residents_moved_in": 776,
     "cells": 31,
     "area_m2": 237753,
-    "density_per_ha": 61.4,
+    "density_per_ha": 82.2,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 1,
     "vertices": 40,
     "area_m2_read_sites": 236755,
-    "density_per_ha_read_sites": 61.7,
+    "density_per_ha_read_sites": 82.5,
     "data_gaps": []
    }
   },
@@ -12311,7 +12312,7 @@
     "id": "D-03-12",
     "residents": 11095,
     "built_m2": 222200,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 11070,
     "residents_moved_in": 25,
@@ -12362,7 +12363,7 @@
     "id": "D-04-12",
     "residents": 17760,
     "built_m2": 256020,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 17760,
     "residents_moved_in": 0,
@@ -12459,20 +12460,20 @@
    },
    "properties": {
     "id": "D-05-12",
-    "residents": 14150,
+    "residents": 15149,
     "built_m2": 247481,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 14150,
-    "residents_moved_in": 0,
+    "residents_moved_in": 999,
     "cells": 99,
     "area_m2": 759289,
-    "density_per_ha": 186.4,
+    "density_per_ha": 199.5,
     "cells_above_cap_today": 17,
     "cells_set_back_from_boundary": 0,
     "vertices": 15,
     "area_m2_read_sites": 762902,
-    "density_per_ha_read_sites": 185.5,
+    "density_per_ha_read_sites": 198.6,
     "data_gaps": []
    }
   },
@@ -12510,20 +12511,20 @@
    },
    "properties": {
     "id": "D-06-12",
-    "residents": 23390,
+    "residents": 26852,
     "built_m2": 234571,
-    "receipt": "b8d74a5cbcbe2948",
+    "receipt": "77f1ffdb0812e901",
     "verified": true,
     "residents_today": 23306,
-    "residents_moved_in": 84,
+    "residents_moved_in": 3546,
     "cells": 100,
     "area_m2": 766958,
-    "density_per_ha": 305.0,
+    "density_per_ha": 350.1,
     "cells_above_cap_today": 46,
     "cells_set_back_from_boundary": 0,
     "vertices": 5,
     "area_m2_read_sites": 770776,
-    "density_per_ha_read_sites": 303.5,
+    "density_per_ha_read_sites": 348.4,
     "data_gaps": []
    }
   },
@@ -12585,20 +12586,20 @@
    },
    "properties": {
     "id": "D-07-12",
-    "residents": 20482,
+    "residents": 21555,
     "built_m2": 217292,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 12458,
-    "residents_moved_in": 8024,
+    "residents_moved_in": 9097,
     "cells": 96,
     "area_m2": 736278,
-    "density_per_ha": 278.2,
+    "density_per_ha": 292.8,
     "cells_above_cap_today": 12,
     "cells_set_back_from_boundary": 0,
     "vertices": 10,
     "area_m2_read_sites": 739800,
-    "density_per_ha_read_sites": 276.9,
+    "density_per_ha_read_sites": 291.4,
     "data_gaps": []
    }
   },
@@ -12806,7 +12807,7 @@
     "id": "D-08-12",
     "residents": 9067,
     "built_m2": 87712,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 7396,
     "residents_moved_in": 1671,
@@ -12881,7 +12882,7 @@
     "id": "D-09-12",
     "residents": 5875,
     "built_m2": 30511,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 5745,
     "residents_moved_in": 131,
@@ -13028,7 +13029,7 @@
     "id": "D-10-12",
     "residents": 2455,
     "built_m2": 24139,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 1542,
     "residents_moved_in": 913,
@@ -13149,20 +13150,20 @@
    },
    "properties": {
     "id": "D-11-12",
-    "residents": 1923,
+    "residents": 1351,
     "built_m2": 19721,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 549,
-    "residents_moved_in": 1375,
+    "residents_moved_in": 802,
     "cells": 8,
     "area_m2": 61358,
-    "density_per_ha": 313.4,
+    "density_per_ha": 220.2,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 0,
     "vertices": 20,
     "area_m2_read_sites": 61503,
-    "density_per_ha_read_sites": 312.7,
+    "density_per_ha_read_sites": 219.7,
     "data_gaps": []
    }
   },
@@ -13248,20 +13249,20 @@
    },
    "properties": {
     "id": "D-12-12",
-    "residents": 1202,
+    "residents": 429,
     "built_m2": 15465,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 429,
-    "residents_moved_in": 773,
+    "residents_moved_in": 0,
     "cells": 5,
     "area_m2": 38346,
-    "density_per_ha": 313.5,
+    "density_per_ha": 111.9,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 0,
     "vertices": 15,
     "area_m2_read_sites": 38417,
-    "density_per_ha_read_sites": 312.9,
+    "density_per_ha_read_sites": 111.7,
     "data_gaps": [
      "liquefaction not modelled"
     ]
@@ -13325,20 +13326,20 @@
    },
    "properties": {
     "id": "D-13-12",
-    "residents": 480,
+    "residents": 74,
     "built_m2": 9690,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 74,
-    "residents_moved_in": 407,
+    "residents_moved_in": 0,
     "cells": 2,
     "area_m2": 15339,
-    "density_per_ha": 312.9,
+    "density_per_ha": 48.2,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 1,
     "vertices": 10,
     "area_m2_read_sites": 13700,
-    "density_per_ha_read_sites": 350.4,
+    "density_per_ha_read_sites": 54.0,
     "data_gaps": [
      "liquefaction not modelled"
     ]
@@ -13620,7 +13621,7 @@
     "id": "D-00-13",
     "residents": 114,
     "built_m2": 11708,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 114,
     "residents_moved_in": 0,
@@ -13933,20 +13934,20 @@
    },
    "properties": {
     "id": "D-01-13",
-    "residents": 280,
+    "residents": 241,
     "built_m2": 23977,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 241,
-    "residents_moved_in": 39,
+    "residents_moved_in": 0,
     "cells": 68,
     "area_m2": 521597,
-    "density_per_ha": 5.4,
+    "density_per_ha": 4.6,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 34,
     "vertices": 60,
     "area_m2_read_sites": 456982,
-    "density_per_ha_read_sites": 6.1,
+    "density_per_ha_read_sites": 5.3,
     "data_gaps": []
    }
   },
@@ -14176,20 +14177,20 @@
    },
    "properties": {
     "id": "D-02-13",
-    "residents": 1313,
+    "residents": 1071,
     "built_m2": 52007,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 1071,
-    "residents_moved_in": 242,
+    "residents_moved_in": 0,
     "cells": 63,
     "area_m2": 483251,
-    "density_per_ha": 27.2,
+    "density_per_ha": 22.2,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 7,
     "vertices": 45,
     "area_m2_read_sites": 459107,
-    "density_per_ha_read_sites": 28.6,
+    "density_per_ha_read_sites": 23.3,
     "data_gaps": []
    }
   },
@@ -14395,20 +14396,20 @@
    },
    "properties": {
     "id": "D-03-13",
-    "residents": 2784,
+    "residents": 2951,
     "built_m2": 132921,
-    "receipt": "306602071a3c59e9",
+    "receipt": "48ca01925ab52ab2",
     "verified": true,
     "residents_today": 1982,
-    "residents_moved_in": 802,
+    "residents_moved_in": 969,
     "cells": 48,
     "area_m2": 368178,
-    "density_per_ha": 75.6,
+    "density_per_ha": 80.2,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 0,
     "vertices": 40,
     "area_m2_read_sites": 369381,
-    "density_per_ha_read_sites": 75.4,
+    "density_per_ha_read_sites": 79.9,
     "data_gaps": []
    }
   },
@@ -14518,20 +14519,20 @@
    },
    "properties": {
     "id": "D-04-13",
-    "residents": 10365,
+    "residents": 10833,
     "built_m2": 170696,
-    "receipt": "65918d89ffc7305b",
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 10364,
-    "residents_moved_in": 0,
+    "residents_moved_in": 468,
     "cells": 98,
     "area_m2": 751715,
-    "density_per_ha": 137.9,
+    "density_per_ha": 144.1,
     "cells_above_cap_today": 12,
     "cells_set_back_from_boundary": 0,
     "vertices": 20,
     "area_m2_read_sites": 755124,
-    "density_per_ha_read_sites": 137.3,
+    "density_per_ha_read_sites": 143.5,
     "data_gaps": []
    }
   },
@@ -14545,30 +14546,6 @@
       [
        [
         -0.3880712,
-        39.4486184
-       ],
-       [
-        -0.37909,
-        39.4486184
-       ],
-       [
-        -0.37909,
-        39.450413
-       ],
-       [
-        -0.3880712,
-        39.450413
-       ],
-       [
-        -0.3880712,
-        39.4486184
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.3880712,
         39.4441268
        ],
        [
@@ -14577,11 +14554,11 @@
        ],
        [
         -0.37909,
-        39.4477181
+        39.450413
        ],
        [
         -0.3880712,
-        39.4477181
+        39.450413
        ],
        [
         -0.3880712,
@@ -14610,54 +14587,6 @@
        [
         -0.3880712,
         39.4414319
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.3880712,
-        39.4477201
-       ],
-       [
-        -0.3844799,
-        39.4477201
-       ],
-       [
-        -0.3844799,
-        39.4486164
-       ],
-       [
-        -0.3880712,
-        39.4486164
-       ],
-       [
-        -0.3880712,
-        39.4477201
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.3826813,
-        39.4477201
-       ],
-       [
-        -0.37909,
-        39.4477201
-       ],
-       [
-        -0.37909,
-        39.4486164
-       ],
-       [
-        -0.3826813,
-        39.4486164
-       ],
-       [
-        -0.3826813,
-        39.4477201
        ]
       ]
      ],
@@ -14737,20 +14666,20 @@
    },
    "properties": {
     "id": "D-05-13",
-    "residents": 7092,
-    "built_m2": 144118,
-    "receipt": "65918d89ffc7305b",
+    "residents": 13431,
+    "built_m2": 154934,
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 6370,
-    "residents_moved_in": 722,
-    "cells": 96,
-    "area_m2": 736374,
-    "density_per_ha": 96.3,
+    "residents_moved_in": 7061,
+    "cells": 98,
+    "area_m2": 751715,
+    "density_per_ha": 178.7,
     "cells_above_cap_today": 5,
     "cells_set_back_from_boundary": 0,
-    "vertices": 40,
-    "area_m2_read_sites": 739356,
-    "density_per_ha_read_sites": 95.9,
+    "vertices": 25,
+    "area_m2_read_sites": 755105,
+    "density_per_ha_read_sites": 177.9,
     "data_gaps": []
    }
   },
@@ -14956,20 +14885,20 @@
    },
    "properties": {
     "id": "D-06-13",
-    "residents": 9111,
+    "residents": 10186,
     "built_m2": 91914,
-    "receipt": "65918d89ffc7305b",
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 5423,
-    "residents_moved_in": 3688,
+    "residents_moved_in": 4763,
     "cells": 57,
     "area_m2": 437216,
-    "density_per_ha": 208.4,
+    "density_per_ha": 233.0,
     "cells_above_cap_today": 3,
     "cells_set_back_from_boundary": 0,
     "vertices": 40,
     "area_m2_read_sites": 438755,
-    "density_per_ha_read_sites": 207.7,
+    "density_per_ha_read_sites": 232.2,
     "data_gaps": []
    }
   },
@@ -15249,7 +15178,7 @@
     "id": "D-07-13",
     "residents": 12108,
     "built_m2": 132213,
-    "receipt": "65918d89ffc7305b",
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 5699,
     "residents_moved_in": 6409,
@@ -15420,7 +15349,7 @@
     "id": "D-08-13",
     "residents": 795,
     "built_m2": 15410,
-    "receipt": "65918d89ffc7305b",
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 162,
     "residents_moved_in": 633,
@@ -15471,7 +15400,7 @@
     "id": "D-10-13",
     "residents": 961,
     "built_m2": 11451,
-    "receipt": "65918d89ffc7305b",
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 586,
     "residents_moved_in": 376,
@@ -15595,11 +15524,11 @@
         39.4414319
        ],
        [
-        -0.3251911,
+        -0.3260894,
         39.4414319
        ],
        [
-        -0.3251911,
+        -0.3260894,
         39.4423282
        ],
        [
@@ -15616,22 +15545,22 @@
    },
    "properties": {
     "id": "D-11-13",
-    "residents": 4088,
-    "built_m2": 61669,
-    "receipt": "65918d89ffc7305b",
+    "residents": 1202,
+    "built_m2": 54242,
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 1031,
-    "residents_moved_in": 3058,
-    "cells": 17,
-    "area_m2": 130404,
-    "density_per_ha": 313.5,
+    "residents_moved_in": 171,
+    "cells": 16,
+    "area_m2": 122733,
+    "density_per_ha": 97.9,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 0,
     "vertices": 25,
-    "area_m2_read_sites": 130731,
-    "density_per_ha_read_sites": 312.7,
+    "area_m2_read_sites": 123036,
+    "density_per_ha_read_sites": 97.7,
     "data_gaps": [
-     "liquefaction not modelled on 53% of the footprint"
+     "liquefaction not modelled on 50% of the footprint"
     ]
    }
   },
@@ -15693,11 +15622,11 @@
       [
        [
         -0.3251891,
-        39.4414319
+        39.4423302
        ],
        [
         -0.3215979,
-        39.4414319
+        39.4423302
        ],
        [
         -0.3215979,
@@ -15709,6 +15638,30 @@
        ],
        [
         -0.3251891,
+        39.4423302
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -0.3233925,
+        39.4414319
+       ],
+       [
+        -0.3215979,
+        39.4414319
+       ],
+       [
+        -0.3215979,
+        39.4423282
+       ],
+       [
+        -0.3233925,
+        39.4423282
+       ],
+       [
+        -0.3233925,
         39.4414319
        ]
       ]
@@ -15717,22 +15670,22 @@
    },
    "properties": {
     "id": "D-12-13",
-    "residents": 3367,
-    "built_m2": 65603,
-    "receipt": "65918d89ffc7305b",
+    "residents": 928,
+    "built_m2": 50970,
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 927,
-    "residents_moved_in": 2440,
-    "cells": 14,
-    "area_m2": 107392,
-    "density_per_ha": 313.5,
+    "residents_moved_in": 0,
+    "cells": 12,
+    "area_m2": 92050,
+    "density_per_ha": 100.8,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 3,
-    "vertices": 15,
-    "area_m2_read_sites": 101351,
-    "density_per_ha_read_sites": 332.2,
+    "vertices": 20,
+    "area_m2_read_sites": 85892,
+    "density_per_ha_read_sites": 108.0,
     "data_gaps": [
-     "liquefaction not modelled on 92% of the footprint"
+     "liquefaction not modelled on 91% of the footprint"
     ]
    }
   },
@@ -15794,20 +15747,20 @@
    },
    "properties": {
     "id": "D-13-13",
-    "residents": 721,
+    "residents": 195,
     "built_m2": 10705,
-    "receipt": "65918d89ffc7305b",
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 195,
-    "residents_moved_in": 526,
+    "residents_moved_in": 0,
     "cells": 3,
     "area_m2": 23011,
-    "density_per_ha": 313.3,
+    "density_per_ha": 84.7,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 2,
     "vertices": 10,
     "area_m2_read_sites": 20626,
-    "density_per_ha_read_sites": 349.6,
+    "density_per_ha_read_sites": 94.5,
     "data_gaps": [
      "liquefaction not modelled"
     ]
@@ -15898,11 +15851,11 @@
         39.4477201
        ],
        [
-        -0.3045299,
+        -0.3054282,
         39.4477201
        ],
        [
-        -0.3045299,
+        -0.3054282,
         39.4486164
        ],
        [
@@ -15991,20 +15944,20 @@
    },
    "properties": {
     "id": "D-14-13",
-    "residents": 3155,
-    "built_m2": 44415,
-    "receipt": "65918d89ffc7305b",
+    "residents": 477,
+    "built_m2": 37453,
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 477,
-    "residents_moved_in": 2678,
-    "cells": 14,
-    "area_m2": 107389,
-    "density_per_ha": 293.8,
+    "residents_moved_in": 0,
+    "cells": 13,
+    "area_m2": 99718,
+    "density_per_ha": 47.8,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 11,
     "vertices": 35,
-    "area_m2_read_sites": 84835,
-    "density_per_ha_read_sites": 371.9,
+    "area_m2_read_sites": 77140,
+    "density_per_ha_read_sites": 61.8,
     "data_gaps": [
      "liquefaction not modelled"
     ]
@@ -16188,20 +16141,20 @@
    },
    "properties": {
     "id": "D-01-14",
-    "residents": 275,
+    "residents": 197,
     "built_m2": 10007,
-    "receipt": "65918d89ffc7305b",
+    "receipt": "12de3776bf2efe40",
     "verified": true,
     "residents_today": 197,
-    "residents_moved_in": 78,
+    "residents_moved_in": 0,
     "cells": 27,
     "area_m2": 207126,
-    "density_per_ha": 13.3,
+    "density_per_ha": 9.5,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 21,
     "vertices": 35,
     "area_m2_read_sites": 170467,
-    "density_per_ha_read_sites": 16.1,
+    "density_per_ha_read_sites": 11.6,
     "data_gaps": []
    }
   },
@@ -16335,20 +16288,20 @@
    },
    "properties": {
     "id": "D-02-14",
-    "residents": 1106,
+    "residents": 1098,
     "built_m2": 37803,
-    "receipt": "9f4cd23b096bcf7c",
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 1098,
-    "residents_moved_in": 8,
+    "residents_moved_in": 0,
     "cells": 47,
     "area_m2": 360551,
-    "density_per_ha": 30.7,
+    "density_per_ha": 30.5,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 21,
     "vertices": 25,
     "area_m2_read_sites": 326562,
-    "density_per_ha_read_sites": 33.9,
+    "density_per_ha_read_sites": 33.6,
     "data_gaps": []
    }
   },
@@ -16506,20 +16459,20 @@
    },
    "properties": {
     "id": "D-03-14",
-    "residents": 1264,
+    "residents": 1084,
     "built_m2": 45725,
-    "receipt": "9f4cd23b096bcf7c",
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 1084,
-    "residents_moved_in": 179,
+    "residents_moved_in": 0,
     "cells": 59,
     "area_m2": 452624,
-    "density_per_ha": 27.9,
+    "density_per_ha": 23.9,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 12,
     "vertices": 30,
     "area_m2_read_sites": 430836,
-    "density_per_ha_read_sites": 29.3,
+    "density_per_ha_read_sites": 25.2,
     "data_gaps": []
    }
   },
@@ -16725,20 +16678,20 @@
    },
    "properties": {
     "id": "D-04-14",
-    "residents": 5675,
+    "residents": 7220,
     "built_m2": 118061,
-    "receipt": "9f4cd23b096bcf7c",
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 5015,
-    "residents_moved_in": 661,
+    "residents_moved_in": 2205,
     "cells": 65,
     "area_m2": 498654,
-    "density_per_ha": 113.8,
+    "density_per_ha": 144.8,
     "cells_above_cap_today": 2,
     "cells_set_back_from_boundary": 5,
     "vertices": 40,
     "area_m2_read_sites": 484792,
-    "density_per_ha_read_sites": 117.1,
+    "density_per_ha_read_sites": 148.9,
     "data_gaps": []
    }
   },
@@ -16968,20 +16921,20 @@
    },
    "properties": {
     "id": "D-05-14",
-    "residents": 5103,
+    "residents": 3008,
     "built_m2": 69983,
-    "receipt": "9f4cd23b096bcf7c",
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 1932,
-    "residents_moved_in": 3171,
+    "residents_moved_in": 1076,
     "cells": 51,
     "area_m2": 391250,
-    "density_per_ha": 130.4,
+    "density_per_ha": 76.9,
     "cells_above_cap_today": 2,
     "cells_set_back_from_boundary": 8,
     "vertices": 45,
     "area_m2_read_sites": 379035,
-    "density_per_ha_read_sites": 134.6,
+    "density_per_ha_read_sites": 79.4,
     "data_gaps": []
    }
   },
@@ -17115,20 +17068,20 @@
    },
    "properties": {
     "id": "D-06-14",
-    "residents": 1287,
+    "residents": 859,
     "built_m2": 15514,
-    "receipt": "9f4cd23b096bcf7c",
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 218,
-    "residents_moved_in": 1069,
+    "residents_moved_in": 641,
     "cells": 11,
     "area_m2": 84386,
-    "density_per_ha": 152.5,
+    "density_per_ha": 101.8,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 0,
     "vertices": 25,
     "area_m2_read_sites": 84586,
-    "density_per_ha_read_sites": 152.2,
+    "density_per_ha_read_sites": 101.6,
     "data_gaps": []
    }
   },
@@ -17192,7 +17145,7 @@
     "id": "D-07-14",
     "residents": 26,
     "built_m2": 1653,
-    "receipt": "9f4cd23b096bcf7c",
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 26,
     "residents_moved_in": 0,
@@ -17243,7 +17196,7 @@
     "id": "D-08-14",
     "residents": 12,
     "built_m2": 1541,
-    "receipt": "9f4cd23b096bcf7c",
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 12,
     "residents_moved_in": 0,
@@ -17295,11 +17248,11 @@
         39.440623
        ],
        [
-        -0.3251911,
+        -0.3260894,
         39.440623
        ],
        [
-        -0.3251911,
+        -0.3260894,
         39.4414299
        ],
        [
@@ -17412,20 +17365,20 @@
    },
    "properties": {
     "id": "D-11-14",
-    "residents": 5329,
-    "built_m2": 74148,
-    "receipt": "9f4cd23b096bcf7c",
+    "residents": 1039,
+    "built_m2": 66763,
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 1039,
-    "residents_moved_in": 4290,
-    "cells": 24,
-    "area_m2": 184110,
-    "density_per_ha": 289.4,
+    "residents_moved_in": 0,
+    "cells": 23,
+    "area_m2": 176439,
+    "density_per_ha": 58.9,
     "cells_above_cap_today": 0,
-    "cells_set_back_from_boundary": 6,
+    "cells_set_back_from_boundary": 5,
     "vertices": 30,
-    "area_m2_read_sites": 170992,
-    "density_per_ha_read_sites": 311.7,
+    "area_m2_read_sites": 164065,
+    "density_per_ha_read_sites": 63.3,
     "data_gaps": [
      "liquefaction not modelled"
     ]
@@ -17440,7 +17393,7 @@
      [
       [
        [
-        -0.3250738,
+        -0.3232772,
         39.4397247
        ],
        [
@@ -17452,8 +17405,32 @@
         39.4413404
        ],
        [
-        -0.3250738,
+        -0.3232772,
         39.4413404
+       ],
+       [
+        -0.3232772,
+        39.4397247
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -0.3250738,
+        39.4397247
+       ],
+       [
+        -0.3244081,
+        39.4397247
+       ],
+       [
+        -0.3244081,
+        39.4405315
+       ],
+       [
+        -0.3250738,
+        39.4405315
        ],
        [
         -0.3250738,
@@ -17489,20 +17466,20 @@
    },
    "properties": {
     "id": "D-12-14",
-    "residents": 3607,
-    "built_m2": 73535,
-    "receipt": "9f4cd23b096bcf7c",
+    "residents": 184,
+    "built_m2": 51469,
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 184,
-    "residents_moved_in": 3424,
-    "cells": 15,
-    "area_m2": 115068,
-    "density_per_ha": 313.5,
+    "residents_moved_in": 0,
+    "cells": 12,
+    "area_m2": 92054,
+    "density_per_ha": 20.0,
     "cells_above_cap_today": 0,
-    "cells_set_back_from_boundary": 7,
-    "vertices": 10,
-    "area_m2_read_sites": 99516,
-    "density_per_ha_read_sites": 362.5,
+    "cells_set_back_from_boundary": 6,
+    "vertices": 15,
+    "area_m2_read_sites": 76905,
+    "density_per_ha_read_sites": 23.9,
     "data_gaps": [
      "liquefaction not modelled"
     ]
@@ -17518,11 +17495,11 @@
       [
        [
         -0.3044126,
-        39.4361314
+        39.440623
        ],
        [
         -0.3028486,
-        39.4361314
+        39.440623
        ],
        [
         -0.3028486,
@@ -17534,7 +17511,55 @@
        ],
        [
         -0.3044126,
+        39.440623
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -0.3044126,
         39.4361314
+       ],
+       [
+        -0.3028486,
+        39.4361314
+       ],
+       [
+        -0.3028486,
+        39.4395438
+       ],
+       [
+        -0.3044126,
+        39.4395438
+       ],
+       [
+        -0.3044126,
+        39.4361314
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -0.3044126,
+        39.4397247
+       ],
+       [
+        -0.3036316,
+        39.4397247
+       ],
+       [
+        -0.3036316,
+        39.4404421
+       ],
+       [
+        -0.3044126,
+        39.4404421
+       ],
+       [
+        -0.3044126,
+        39.4397247
        ]
       ]
      ]
@@ -17542,20 +17567,20 @@
    },
    "properties": {
     "id": "D-14-14",
-    "residents": 2886,
-    "built_m2": 31836,
-    "receipt": "9f4cd23b096bcf7c",
+    "residents": 109,
+    "built_m2": 26271,
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 109,
-    "residents_moved_in": 2778,
-    "cells": 12,
-    "area_m2": 92056,
-    "density_per_ha": 313.5,
+    "residents_moved_in": 0,
+    "cells": 11,
+    "area_m2": 84385,
+    "density_per_ha": 12.9,
     "cells_above_cap_today": 0,
-    "cells_set_back_from_boundary": 12,
-    "vertices": 5,
-    "area_m2_read_sites": 77867,
-    "density_per_ha_read_sites": 370.6,
+    "cells_set_back_from_boundary": 11,
+    "vertices": 15,
+    "area_m2_read_sites": 67090,
+    "density_per_ha_read_sites": 16.2,
     "data_gaps": [
      "liquefaction not modelled"
     ]
@@ -17667,20 +17692,20 @@
    },
    "properties": {
     "id": "D-03-15",
-    "residents": 432,
+    "residents": 396,
     "built_m2": 20106,
-    "receipt": "9f4cd23b096bcf7c",
+    "receipt": "4b807f174ef2e1f9",
     "verified": true,
     "residents_today": 396,
-    "residents_moved_in": 36,
+    "residents_moved_in": 0,
     "cells": 23,
     "area_m2": 176462,
-    "density_per_ha": 24.5,
+    "density_per_ha": 22.4,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 10,
     "vertices": 20,
     "area_m2_read_sites": 152927,
-    "density_per_ha_read_sites": 28.2,
+    "density_per_ha_read_sites": 25.9,
     "data_gaps": []
    }
   },
@@ -17766,20 +17791,20 @@
    },
    "properties": {
     "id": "D-04-15",
-    "residents": 2054,
+    "residents": 1604,
     "built_m2": 42174,
-    "receipt": "50211c3f686b9f9e",
+    "receipt": "a96af6f94ea5f522",
     "verified": true,
     "residents_today": 1604,
-    "residents_moved_in": 450,
+    "residents_moved_in": 0,
     "cells": 37,
     "area_m2": 283875,
-    "density_per_ha": 72.4,
+    "density_per_ha": 56.5,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 14,
     "vertices": 15,
     "area_m2_read_sites": 256328,
-    "density_per_ha_read_sites": 80.1,
+    "density_per_ha_read_sites": 62.6,
     "data_gaps": []
    }
   },
@@ -17865,20 +17890,20 @@
    },
    "properties": {
     "id": "D-05-15",
-    "residents": 2164,
+    "residents": 234,
     "built_m2": 27381,
-    "receipt": "50211c3f686b9f9e",
+    "receipt": "a96af6f94ea5f522",
     "verified": true,
     "residents_today": 233,
-    "residents_moved_in": 1932,
+    "residents_moved_in": 0,
     "cells": 9,
     "area_m2": 69049,
-    "density_per_ha": 313.4,
+    "density_per_ha": 33.9,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 6,
     "vertices": 15,
     "area_m2_read_sites": 59644,
-    "density_per_ha_read_sites": 362.8,
+    "density_per_ha_read_sites": 39.2,
     "data_gaps": []
    }
   },
@@ -17940,98 +17965,21 @@
    },
    "properties": {
     "id": "D-06-15",
-    "residents": 721,
+    "residents": 84,
     "built_m2": 7691,
-    "receipt": "50211c3f686b9f9e",
+    "receipt": "a96af6f94ea5f522",
     "verified": true,
     "residents_today": 84,
-    "residents_moved_in": 638,
+    "residents_moved_in": 0,
     "cells": 3,
     "area_m2": 23016,
-    "density_per_ha": 313.3,
+    "density_per_ha": 36.5,
     "cells_above_cap_today": 0,
     "cells_set_back_from_boundary": 0,
     "vertices": 10,
     "area_m2_read_sites": 23055,
-    "density_per_ha_read_sites": 312.7,
+    "density_per_ha_read_sites": 36.4,
     "data_gaps": []
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "D-12-15",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.3180026,
-        39.4279571
-       ],
-       [
-        -0.3163233,
-        39.4279571
-       ],
-       [
-        -0.3163233,
-        39.4296623
-       ],
-       [
-        -0.3180026,
-        39.4296623
-       ],
-       [
-        -0.3180026,
-        39.4279571
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.3171043,
-        39.4270588
-       ],
-       [
-        -0.316208,
-        39.4270588
-       ],
-       [
-        -0.316208,
-        39.4279551
-       ],
-       [
-        -0.3171043,
-        39.4279551
-       ],
-       [
-        -0.3171043,
-        39.4270588
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "D-12-15",
-    "residents": 1202,
-    "built_m2": 31585,
-    "receipt": "50211c3f686b9f9e",
-    "verified": true,
-    "residents_today": 0,
-    "residents_moved_in": 1203,
-    "cells": 5,
-    "area_m2": 38362,
-    "density_per_ha": 313.3,
-    "cells_above_cap_today": 0,
-    "cells_set_back_from_boundary": 1,
-    "vertices": 10,
-    "area_m2_read_sites": 35053,
-    "density_per_ha_read_sites": 342.9,
-    "data_gaps": [
-     "liquefaction not modelled"
-    ]
    }
   },
   {
@@ -18043,30 +17991,6 @@
      [
       [
        [
-        -0.316206,
-        39.4270588
-       ],
-       [
-        -0.3126147,
-        39.4270588
-       ],
-       [
-        -0.3126147,
-        39.4279551
-       ],
-       [
-        -0.316206,
-        39.4279551
-       ],
-       [
-        -0.316206,
-        39.4270588
-       ]
-      ]
-     ],
-     [
-      [
-       [
         -0.3108161,
         39.4298432
        ],
@@ -18092,11 +18016,11 @@
       [
        [
         -0.316206,
-        39.4279571
+        39.4288555
        ],
        [
         -0.3145266,
-        39.4279571
+        39.4288555
        ],
        [
         -0.3145266,
@@ -18108,6 +18032,30 @@
        ],
        [
         -0.316206,
+        39.4288555
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -0.3153077,
+        39.4279571
+       ],
+       [
+        -0.3144113,
+        39.4279571
+       ],
+       [
+        -0.3144113,
+        39.4288535
+       ],
+       [
+        -0.3153077,
+        39.4288535
+       ],
+       [
+        -0.3153077,
         39.4279571
        ]
       ]
@@ -18115,31 +18063,31 @@
      [
       [
        [
-        -0.316206,
-        39.4253516
+        -0.3153077,
+        39.4270588
        ],
        [
-        -0.31273,
-        39.4253516
+        -0.3126147,
+        39.4270588
        ],
        [
-        -0.31273,
-        39.4261585
+        -0.3126147,
+        39.4279551
        ],
        [
-        -0.316206,
-        39.4261585
+        -0.3153077,
+        39.4279551
        ],
        [
-        -0.316206,
-        39.4253516
+        -0.3153077,
+        39.4270588
        ]
       ]
      ],
      [
       [
        [
-        -0.316206,
+        -0.313511,
         39.4262499
        ],
        [
@@ -18151,60 +18099,12 @@
         39.4270568
        ],
        [
-        -0.316206,
+        -0.313511,
         39.4270568
        ],
        [
-        -0.316206,
+        -0.313511,
         39.4262499
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.3153077,
-        39.4244533
-       ],
-       [
-        -0.31273,
-        39.4244533
-       ],
-       [
-        -0.31273,
-        39.4252602
-       ],
-       [
-        -0.3153077,
-        39.4252602
-       ],
-       [
-        -0.3153077,
-        39.4244533
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -0.3144093,
-        39.423555
-       ],
-       [
-        -0.3136283,
-        39.423555
-       ],
-       [
-        -0.3136283,
-        39.4243619
-       ],
-       [
-        -0.3144093,
-        39.4243619
-       ],
-       [
-        -0.3144093,
-        39.423555
        ]
       ]
      ]
@@ -18212,20 +18112,20 @@
    },
    "properties": {
     "id": "D-13-15",
-    "residents": 5055,
-    "built_m2": 122738,
-    "receipt": "50211c3f686b9f9e",
+    "residents": 305,
+    "built_m2": 33631,
+    "receipt": "a96af6f94ea5f522",
     "verified": true,
     "residents_today": 305,
-    "residents_moved_in": 4750,
-    "cells": 23,
-    "area_m2": 176471,
-    "density_per_ha": 286.4,
+    "residents_moved_in": 0,
+    "cells": 10,
+    "area_m2": 76725,
+    "density_per_ha": 39.8,
     "cells_above_cap_today": 0,
-    "cells_set_back_from_boundary": 8,
-    "vertices": 35,
-    "area_m2_read_sites": 156671,
-    "density_per_ha_read_sites": 322.6,
+    "cells_set_back_from_boundary": 5,
+    "vertices": 25,
+    "area_m2_read_sites": 68724,
+    "density_per_ha_read_sites": 44.4,
     "data_gaps": [
      "liquefaction not modelled"
     ]
@@ -18267,7 +18167,7 @@
     "id": "D-11-22",
     "residents": 0,
     "built_m2": 1,
-    "receipt": "50211c3f686b9f9e",
+    "receipt": "a96af6f94ea5f522",
     "verified": true,
     "residents_today": 0,
     "residents_moved_in": 0,
@@ -18342,7 +18242,7 @@
     "id": "D-13-25",
     "residents": 2,
     "built_m2": 152,
-    "receipt": "50211c3f686b9f9e",
+    "receipt": "a96af6f94ea5f522",
     "verified": true,
     "residents_today": 1,
     "residents_moved_in": 0,

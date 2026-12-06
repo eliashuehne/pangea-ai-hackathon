@@ -17,10 +17,18 @@ Rules:
   surface above 0, WorldCover built-up share at least 0.5 and green share
   (tree, shrub, grass, crop, wetland, mangrove, moss) below 0.5. Never onto
   green land.
-- No cell may exceed the density cap: the 90th percentile of residents per
-  hectare over today's populated interior cells, i.e. the density of the
-  densest tenth of Valencia's cells today. Cells already above it keep their
-  residents and take nobody new.
+- v0f: no receiving cell south of today's Turia channel (OSM "Riu Túria",
+  export_features 9800863458d2fb85) and none on port land (polygon traced on
+  the PNOA aerial photo, backend/twin_api/datacheck/geo.py). South of the
+  channel the Rambla del Poyo (422.3 km2, below the 500 km2 that the river
+  model computes) flooded La Torre on 29 October 2024; the port holds
+  container terminals, a car terminal and a tank farm.
+- No cell may exceed the density cap. The cap starts at the 90th percentile
+  of residents per hectare over today's populated interior cells (the
+  density of the densest tenth of Valencia's cells, v0e). If the receiving
+  cells cannot take everyone who moves at that cap, the cap is the lowest
+  value, rounded up to 0.1, at which they can. Cells already above it keep
+  their residents and take nobody new.
 - Allocation: source cells are served in order of the distance to their
   nearest receiving cell, farthest first, so the remote villages in the
   south get the nearest safe built land before anyone else; ties go to the
@@ -50,6 +58,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from ..datacheck.geo import (PORT_POLYGON, PORT_SOURCE, WATERWAYS_CALL, in_port,
+                             south_of_channel, turia_line)
 from ..grid import COMPARED, num, read_grid
 
 from ..paths import REPO_ROOT as ROOT
@@ -65,7 +75,9 @@ SOURCES = {
     "check_city": "9924905561477caa",
     "boundary_find_place": "6d3ee25abd3381f0",
     "boundary_ref": "e39384d8b7900f24",
+    "waterways_turia_channel": WATERWAYS_CALL,
 }
+VERSION = "v0f"
 POPULATION_2025 = 860025  # check_city 9924905561477caa reports 860,025.26
 CAP_PERCENTILE = 90
 BLOCK = 10
@@ -190,15 +202,43 @@ def main(argv) -> int:
     sure_in = [not u for u in unsure]
     dens = sorted(num(pop[i]) / area_ha(i) for i in range(n_cells)
                   if inside[i] and not edge[i] and num(pop[i]) > 0)
-    cap = dens[int(round(CAP_PERCENTILE / 100 * (len(dens) - 1)))]
+    cap_p90 = dens[int(round(CAP_PERCENTILE / 100 * (len(dens) - 1)))]
 
     stay = {i for i in range(n_cells)
             if inside[i] and not edge[i] and zone[i] == 0 and num(pop[i]) > 0}
-    receive = [i for i in range(n_cells)
-               if inside[i] and not edge[i] and zone[i] == 0 and num(built[i]) > 0
-               and num(builtup[i]) >= 0.5 and green[i] < 0.5]
+    turia = turia_line()
+
+    def centre(i):
+        y, x = divmod(i, width)
+        return west + (x + 0.5) * px, north - (y + 0.5) * px
+
+    eligible_v0e = [i for i in range(n_cells)
+                    if inside[i] and not edge[i] and zone[i] == 0 and num(built[i]) > 0
+                    and num(builtup[i]) >= 0.5 and green[i] < 0.5]
+    excluded = {}
+    for i in eligible_v0e:
+        lon, lat = centre(i)
+        if south_of_channel(lon, lat, turia):
+            excluded[i] = "south_of_turia_channel"
+        elif in_port(lon, lat):
+            excluded[i] = "port_land"
+    receive = [i for i in eligible_v0e if i not in excluded]
     sources = [i for i in range(n_cells)
                if inside[i] and num(pop[i]) > 0 and (zone[i] > 0 or edge[i])]
+
+    # Lowest cap at which the receiving cells take everyone who moves: room is
+    # max(0, cap x area - residents today) per cell, which grows with the cap.
+    need_total = sum(num(pop[s]) for s in sources)
+
+    def room_at(c):
+        return sum(max(0.0, c * area_ha(i) - num(pop[i])) for i in receive)
+    lo_c, hi_c = 0.0, max(num(pop[i]) / area_ha(i) for i in receive) + need_total
+    for _ in range(100):
+        mid = (lo_c + hi_c) / 2
+        lo_c, hi_c = (mid, hi_c) if room_at(mid) < need_total else (lo_c, mid)
+    cap_min = hi_c
+    cap = max(cap_p90, math.ceil(cap_min * 10) / 10)
+    cap_rank = sum(1 for d in dens if d <= cap) / len(dens) * 100
     room = {i: max(0.0, cap * area_ha(i) - num(pop[i])) for i in receive}
     rxy = {i: divmod(i, width) for i in receive}
     lat0 = math.radians(north - height * px / 2)
@@ -335,7 +375,7 @@ def main(argv) -> int:
         })
 
     PLAN.mkdir(exist_ok=True)
-    meta_props = {"plan": "valencia_housing_v0", "version": "v0e", "sources": SOURCES,
+    meta_props = {"plan": "valencia_housing_v0", "version": VERSION, "sources": SOURCES,
                   "geometry": "MultiPolygon of 100 m grid cells, inset 0.1 m; "
                               "sides facing the city boundary set back 10 m"}
     if sample:
@@ -404,9 +444,25 @@ def main(argv) -> int:
             "People move only onto safe interior cells that are already built "
             "(GHSL built surface above 0, WorldCover built-up share at least 0.5) "
             "and not green (green share below 0.5). No new land is built on.",
-            f"The density cap of {cap:.1f} residents per hectare is the density of the densest "
-            f"tenth of Valencia's populated cells today (90th percentile over {len(dens)} cells). "
-            "It limits move-ins only: a receiving cell is filled up to the cap and no further.",
+            "v0f: nobody moves onto a cell south of today's Turia channel (OSM Riu Túria, "
+            f"export_features {WATERWAYS_CALL}) or onto port land. South of the channel the "
+            "Rambla del Poyo, a catchment of 422.3 km2 that the toolkit's river model leaves out "
+            "(it computes catchments of 500 km2 and more), flooded La Torre on 29 October 2024. "
+            "The port holds container terminals, a car terminal and a tank farm (PNOA aerial photo).",
+            (f"The density cap of {cap:.1f} residents per hectare is the density of the densest "
+             f"tenth of Valencia's populated cells today (90th percentile over {len(dens)} cells), "
+             "as in v0e. Without the cells south of the channel and on port land the receiving "
+             f"cells still have room for {room_at(cap_p90):.0f} residents at this cap, more than "
+             f"the {need_total:.0f} who move; the lowest cap at which everyone fits would be "
+             f"{cap_min:.1f}. "
+             if cap == cap_p90 else
+             f"The density cap of {cap:.1f} residents per hectare is the lowest cap, rounded up to "
+             "0.1, at which the remaining receiving cells take everyone who moves. The cap of v0e, "
+             f"{cap_p90:.1f}, is the density of the densest tenth of Valencia's populated cells "
+             f"today (90th percentile over {len(dens)} cells); without the cells south of the "
+             f"channel and on port land it leaves {need_total - room_at(cap_p90):.0f} residents "
+             f"without room. {cap:.1f} is the {cap_rank:.1f}th percentile of today's densities. ")
+            + "The cap limits move-ins only: a receiving cell is filled up to the cap and no further.",
             f"{len(hot)} safe cells are already denser than the cap today (up to "
             f"{max(num(pop[i]) / area_ha(i) for i in hot):.1f} per hectare). Their residents stay "
             "and they take nobody new. A district above the cap is above it only because it "
@@ -467,7 +523,40 @@ def main(argv) -> int:
             "safe_built_cells_nearer_for": lonlat(far),
         },
         "density_cap_per_ha": round(cap, 1),
-        "density_cap_rule": f"P{CAP_PERCENTILE} of residents per ha over {len(dens)} populated interior cells",
+        "density_cap_rule": (f"lowest cap, rounded up to 0.1, at which the receiving cells take "
+                             f"everyone who moves; at least P{CAP_PERCENTILE} of residents per ha "
+                             f"over {len(dens)} populated interior cells"),
+        "density_cap_derivation": {
+            "p90_per_ha": round(cap_p90, 1),
+            "residents_moving": round(need_total),
+            "room_at_p90": round(room_at(cap_p90)),
+            "residents_without_room_at_p90": round(max(0.0, need_total - room_at(cap_p90))),
+            "lowest_cap_that_fits_per_ha": round(cap_min, 3),
+            "cap_per_ha": round(cap, 1),
+            "room_at_cap": round(room_at(cap)),
+            "cap_percentile_of_today": round(cap_rank, 1),
+            "populated_interior_cells": len(dens),
+            "method": "bisection on the room max(0, cap x area - residents today) summed over "
+                      "the receiving cells, against the residents of all source cells",
+        },
+        "receiving_cell_exclusions": {
+            "eligible_cells_by_v0e_rule": len(eligible_v0e),
+            "south_of_turia_channel_cells": sum(1 for v in excluded.values()
+                                                if v == "south_of_turia_channel"),
+            "port_land_cells": sum(1 for v in excluded.values() if v == "port_land"),
+            "eligible_cells_v0f": len(receive),
+            "south_of_turia_channel_rule": (
+                "cell centre south of the OSM way Riu Túria at its longitude; east of the mouth, "
+                f"south of the mouth's latitude (export_features {WATERWAYS_CALL})"),
+            "south_of_turia_channel_reason": (
+                "Rambla del Poyo, 422.3 km2 (CEDEX, via es.wikipedia Rambla del Poyo), below the "
+                "500 km2 the toolkit's river model computes (list_layers e4ed8844b6adfe00); it "
+                "flooded La Torre on 29 October 2024 (Ultima Hora 30 October 2024; Maldita "
+                "8 November 2024)"),
+            "port_land_rule": "cell centre inside port_polygon_lonlat",
+            "port_polygon_lonlat": [list(p) for p in PORT_POLYGON],
+            "port_polygon_source": PORT_SOURCE,
+        },
         "population_declared": sum(f["properties"]["residents"] for f in features),
         "population_grid": round(sum(num(pop[i]) for i in range(n_cells) if inside[i]), 2),
         "residents_moved": round(moved_total),
