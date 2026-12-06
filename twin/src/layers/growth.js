@@ -78,6 +78,12 @@ export default {
     const p = state.progress.growth ?? 0;
     if (p <= 0) return [];
     this.radii(p);
+    // the legend names the phase and the model time: refresh it when either changes
+    const shown = `${this.phase}|${Math.round(this.tAt)}`;
+    if (shown !== this.shown) {
+      this.shown = shown;
+      ctx.ui.legendChanged();
+    }
     const { deck } = ctx;
     const key = Math.round(p * 4000);
     const yellow = rgb(PALETTE.network);
