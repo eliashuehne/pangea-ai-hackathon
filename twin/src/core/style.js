@@ -23,6 +23,11 @@ export const PALETTE = {
   freed: '#2fae6a', // freed land
   network: '#f4d646', // the living network (slime mould yellow)
 
+  energy: '#ff9f43', // city systems: power
+  transit: '#f4d646', // city systems: transit, same as the network
+  shade: '#7be08a', // city systems: shade and trees
+  shelters: '#8fd3ff', // city systems: shelters
+
   text: '#e8edf4',
   muted: '#8a97a9',
   warn: '#ffb020',

@@ -49,7 +49,20 @@ export const SOURCES = {
   moves: { path: 'plan/moves.json' },
   planMeta: { path: 'plan/plan_meta.json' },
 
-  // Registry of every number shown anywhere, built by scripts/numbers.py from data/numbers.d/.
+  // The living network (network format v1, branch netzmodell, scripts/build_network.py).
+  // edges: order, dist_m, length_m, class, crossing, flow. crossings: id, name, required, depth_max_m,
+  // flood_level_m, anchor, zone_length_m, trips_share, receipt, verified, numbers. cut: hazards.
+  networkEdges: { path: 'network/edges.geojson' },
+  networkCrossings: { path: 'network/crossings.geojson' },
+  networkCut: { path: 'network/cut.geojson' },
+  networkMeta: { path: 'network/meta.json' },
+
+  // City systems (contract in systems/README.md): one merged file from scripts/systems/build_sites.py.
+  // Feature: id, system (energy, transit, shade, shelters), kind, measures with the unit in the name,
+  // call_ids, receipt, verified; optional name, why, numbers.
+  systemSites: { path: 'systems/sites.geojson' },
+
+  // Registry of every number shown anywhere, built by scripts/register.py from data/numbers.d/.
   // Entry: {id, value, unit, text, source, data_version, verified, call_id}. Ids look like
   // valencia.today.flood_river.residents_in_zone and valencia.plan.flood_river.residents_in_zone.
   numbers: { path: 'data/numbers.json' },
