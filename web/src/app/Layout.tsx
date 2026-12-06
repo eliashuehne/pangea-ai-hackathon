@@ -14,7 +14,7 @@ export function Layout() {
             <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-full">
               <Building2 className="size-4" aria-hidden />
             </span>
-            Digital Twin
+            savethecity
           </Link>
           <span className="bg-border hidden h-4 w-px sm:block" aria-hidden />
           <span className="text-muted-foreground hidden text-sm sm:inline">City projects with PangeAI receipts</span>
