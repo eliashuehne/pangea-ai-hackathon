@@ -52,10 +52,17 @@ class ToolResult:
     files: list[Path] = field(default_factory=list)  # absolute paths of downloaded exports
     file_records: list[dict[str, Any]] = field(default_factory=list)  # as in the call log
     ts_utc: str | None = None
+    # A result merged from tiles (workflow.tiling) lists every part's call id here.
+    part_call_ids: list[str] = field(default_factory=list)
 
     @property
     def finished(self) -> bool:
         return self.status == "finished" and self.call_id is not None
+
+    @property
+    def receipt_ids(self) -> list[str]:
+        """The call ids behind this result: its parts' when merged, else its own."""
+        return list(self.part_call_ids) or ([self.call_id] if self.call_id else [])
 
 
 def result_from_entry(entry: dict[str, Any], root: Path) -> ToolResult:

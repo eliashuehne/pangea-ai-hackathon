@@ -17,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import shutil
 import tempfile
 import time
 from pathlib import Path
@@ -27,7 +28,7 @@ from sqlalchemy.engine import Engine
 from ..opendata.fetch import Fetcher
 from ..pangeai.toolkit import Toolkit, ToolkitUnavailable, ToolResult, open_toolkit
 from . import assets as grid_assets
-from . import check, pipeline, recipe, store
+from . import check, pipeline, recipe, store, tiling
 
 log = logging.getLogger(__name__)
 
@@ -51,6 +52,86 @@ async def call_until_done(toolkit: Toolkit, tool: str, args: dict[str, Any], *, 
         if on_wait:
             on_wait(result, delay)
         await sleep(delay)
+
+
+# Splitting stops after this many levels (each level splits a refused part again).
+MAX_SPLIT_DEPTH = 3
+
+
+def _area_bbox(step_args: dict[str, Any], bbox: list[float]) -> list[float]:
+    area = step_args.get("area") or {}
+    return list(area.get("bbox") or bbox)
+
+
+async def fetch_sized(toolkit: Toolkit, step: recipe.Step, bbox: list[float], *, session: str,
+                      boundary: dict[str, Any] | None, workdir: Path, save, on_wait=None,
+                      sleep=asyncio.sleep, on_part=None) -> ToolResult:
+    """Call a step; when the toolkit refuses it as too large, fetch it in tiles and merge.
+
+    export_grid parts are planned from the refusal's cell and band counts
+    (workflow.tiling.grid_tiles), export_features parts by quadrants; a refused part is
+    split again, up to MAX_SPLIT_DEPTH levels. Every part is saved as a receipt and the
+    merged result lists all their call ids. Other tools are returned unchanged.
+    """
+    result = await call_until_done(toolkit, step.tool, step.args, session=session, on_wait=on_wait, sleep=sleep)
+    save(result)
+    if result.finished or step.tool not in ("export_grid", "export_features") \
+            or not tiling.is_size_refusal(result.message):
+        return result
+
+    def plan(area: list[float], refused: ToolResult) -> list[list[float]]:
+        if step.tool == "export_features":
+            return tiling.quadrants(area)
+        size = tiling.refused_size(refused.message) or tiling.estimate_size(
+            area, float(step.args.get("cell_m") or 100), len(step.args.get("layers") or [1]))
+        tiles = tiling.grid_tiles(area, *size)
+        return tiles if len(tiles) > 1 else tiling.quadrants(area)
+
+    parts: list[ToolResult] = []
+
+    async def fetch(area: list[float], refused: ToolResult, depth: int) -> str | None:
+        tiles = plan(area, refused)
+        for n, tile in enumerate(tiles):
+            if on_part:
+                on_part(f"part {len(parts) + 1}, level {depth}, tile {n + 1} of {len(tiles)}")
+            args = {**step.args, "area": {"bbox": tile}}
+            part = await call_until_done(toolkit, step.tool, args, session=session, on_wait=on_wait, sleep=sleep)
+            save(part)
+            if part.finished:
+                parts.append(part)
+                continue
+            if tiling.is_size_refusal(part.message) and depth < MAX_SPLIT_DEPTH:
+                problem = await fetch(tile, part, depth + 1)
+                if problem:
+                    return problem
+                continue
+            return part.message or part.status
+        return None
+
+    problem = await fetch(_area_bbox(step.args, bbox), result, 1)
+    if problem:
+        result.message = f"split into tiles after the toolkit refused the size; a tile failed: {problem}"
+        return result
+    workdir.mkdir(parents=True, exist_ok=True)
+    first = parts[0]
+    if step.tool == "export_grid":
+        files = [next(f for f in p.files if f.suffix.lower() in (".tif", ".tiff")) for p in parts]
+        out = workdir / f"{step.key}.tif"
+        merged = await asyncio.to_thread(tiling.mosaic, files, out, boundary)
+        payload = {**(first.payload or {}), "width": merged["width"], "height": merged["height"],
+                   "tiles": len(parts)}
+    else:
+        files = [next(f for f in p.files if f.suffix in (".geojson", ".json")) for p in parts]
+        out = workdir / f"{step.key}.geojson"
+        count = await asyncio.to_thread(tiling.merge_features, files, out)
+        payload = {**(first.payload or {}), "count": count, "tiles": len(parts)}
+    return ToolResult(
+        tool=step.tool, args=step.args, status="finished", call_id=first.call_id,
+        data_version=first.data_version,
+        summary=f"merged from {len(parts)} tiles under the toolkit's size limits",
+        payload=payload, retry_after_s=None, message=None, files=[out],
+        file_records=[], ts_utc=first.ts_utc, part_call_ids=[p.call_id for p in parts if p.call_id],
+    )
 
 
 def _strip_preview(candidate: dict[str, Any]) -> dict[str, Any]:
@@ -129,18 +210,24 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
     except ToolkitUnavailable as exc:
         _fail(engine, project_id, job_id, str(exc), keep_ready=project["current_revision"] is not None)
         return
+    tiles_dir = Path(tempfile.mkdtemp(prefix=f"tiles-{project_id}-"))
     try:
         results: dict[str, ToolResult] = {}
         skipped: list[str] = []
+        boundary = store.get_boundary(engine, project_id)
         for i, step in enumerate(steps):
             store.update_job(engine, job_id, step=step.title, steps_done=i, message=None)
 
             def waiting(result: ToolResult, delay: float, step=step) -> None:
                 store.update_job(engine, job_id, message=f"PangeAI is building this export; next try in {int(delay)} s. {result.summary or ''}".strip())
 
-            result = await call_until_done(toolkit, step.tool, step.args, session=session,
-                                           on_wait=waiting, sleep=sleep)
-            store.save_receipt(engine, project_id, job_id, result)
+            def part(note: str, step=step) -> None:
+                store.update_job(engine, job_id, step=f"{step.title}: too large for one call, {note}")
+
+            result = await fetch_sized(
+                toolkit, step, place["bbox"], session=session, boundary=boundary, workdir=tiles_dir,
+                save=lambda r: store.save_receipt(engine, project_id, job_id, r),
+                on_wait=waiting, sleep=sleep, on_part=part)
             if result.finished:
                 results[step.key] = result
                 continue
@@ -156,12 +243,12 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
             result = results.get(f"features.{kind}")
             files = [f for f in (result.files if result else []) if f.suffix in (".geojson", ".json")]
             if result and files:
-                feature_layers.append((f"osm.{kind}", recipe.FEATURE_TITLES[kind], [result.call_id], files[0]))
+                feature_layers.append((f"osm.{kind}", recipe.FEATURE_TITLES[kind], result.receipt_ids, files[0]))
         # Grid exports become revision assets; an invalid grid is skipped, not fatal.
         assets, skipped_grids = grid_assets.collect(steps, results)
         skipped += skipped_grids
 
-        receipt_ids = [r.call_id for r in results.values() if r.call_id]
+        receipt_ids = [c for r in results.values() for c in r.receipt_ids]
         checked = project["check"] or {}
         receipt_ids += [c for c in [place.get("call_id"), checked.get("call_id")] if c]
         versions = {r.data_version for r in results.values() if r.data_version}
@@ -202,6 +289,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
         _fail(engine, project_id, job_id, f"{type(exc).__name__}: {exc}",
               keep_ready=project["current_revision"] is not None)
     finally:
+        shutil.rmtree(tiles_dir, ignore_errors=True)
         if own and toolkit is not None:
             await toolkit.aclose()
 

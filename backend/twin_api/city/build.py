@@ -749,9 +749,10 @@ def _pick(result: Any, suffixes: tuple[str, ...]) -> Source | None:
         return None
     files = [Path(f) for f in (getattr(result, "files", None) or [])]
     call_id = getattr(result, "call_id", None)
+    ids = list(getattr(result, "part_call_ids", None) or []) or ([call_id] if call_id else [])
     for f in files:
         if f.suffix.lower() in suffixes:
-            return Source(f, [call_id] if call_id else [])
+            return Source(f, ids)
     return None
 
 

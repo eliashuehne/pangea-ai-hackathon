@@ -116,6 +116,12 @@ class Receipt(BaseModel):
     data_version: str | None
     summary: str | None
     ts_utc: str | None
+    # "pangeai" for toolkit calls; the provider (osm-overpass, catastro-inspire, ign-pnoa,
+    # open-meteo, ...) for open-data requests, whose call ids start with "src_".
+    source: str = "pangeai"
+    license: str | None = None
+    attribution: str | None = None
+    sha256: str | None = None
 
 
 class ReceiptList(BaseModel):
