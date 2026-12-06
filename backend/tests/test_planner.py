@@ -309,3 +309,42 @@ def test_city_chat_discovers_layers_in_the_published_project_revision(monkeypatc
         with engine.begin() as connection:
             connection.execute(projects.delete().where(projects.c.id.in_((project_id, other_id))))
         engine.dispose()
+
+
+@pytest.mark.parametrize(
+    ("question", "model_reply", "expected"),
+    [
+        (
+            "Which areas are most exposed to flooding?",
+            "The river and coastal flood zones have the most exposure.",
+            ["river", "coast"],
+        ),
+        (
+            "Show me both of those.",
+            'offer_hazard_overlays(layers=["river", "coast"])',
+            ["river", "coast"],
+        ),
+        (
+            "How many people live in the flood zone?",
+            "The project's verified figures give the affected population.",
+            [],
+        ),
+    ],
+)
+def test_city_chat_map_actions_when_model_skips_tool(monkeypatch, question, model_reply, expected):
+    from twin_api.planner.chat import run_city_chat
+    from twin_api.sources import FixtureSource
+
+    monkeypatch.setenv("SAVE_CITY_LLM_PROVIDER", "nvidia")
+    monkeypatch.setenv("NVIDIA_API_KEY", "mock-key")
+    source = FixtureSource(REPO_ROOT)
+
+    def respond(request):
+        return httpx.Response(200, request=request, json={"choices": [{"message": {"content": model_reply}}]})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        answer = run_city_chat(source, "valencia", [models.ChatMessageIn(role="user", content=question)], client=client)
+
+    assert answer.mode == "llm"
+    assert [action.layer for action in answer.map_actions] == expected
+    assert "offer_hazard_overlays" not in answer.reply
