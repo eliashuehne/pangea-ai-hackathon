@@ -21,14 +21,13 @@ import { floodStages, riverLevel } from "../../scene/Hazards";
 import { useWorld } from "../../world/context";
 import type { LayerContext, LayerDef } from "../types";
 
-// ---- display assumptions. Proposed row for the colour table of docs/twin-design.md, not decided yet:
-// Substation | light ground #37424f | dark ground #e6ebf0 | a square post; in service in the colour of the ground,
-// once the flood reaches it the other colour of the pair (dark at night); a replacement site with a ring in the
-// plan hue. Both colours are neutral, so they keep apart from every hue of the table in colour vision deficiency.
-// No light of its own, no glow.
+// ---- display assumptions. City systems take no hue of their own; power is the neutral slate of E1
+// (docs/twin-design.md, section 3): #3e4e68 on a light ground, #aab6c8 on a dark ground. A square post without
+// light of its own, no glow, no label. In service it stands in the colour of the ground set; once the flood reaches
+// it, it takes the other colour of the pair and stays so. A replacement site of the plan has a ring in the plan hue.
 const POST = { size: 16, height: 48 };
 const RING = { inner: 34, outer: 40 }; // marks a replacement site on the ground
-const COLOR = { day: "#37424f", night: "#e6ebf0" };
+const COLOR = { day: "#3e4e68", night: "#aab6c8" }; // E1 power slate (docs/twin-design.md section 3)
 
 const HAZARD_NAME: Record<string, string> = {
   flood_river: "river flood",
