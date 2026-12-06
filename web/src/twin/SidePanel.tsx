@@ -33,7 +33,7 @@ export function SidePanel({
       ref={dialog}
       aria-labelledby={headingId}
       className={cn(
-        "bg-background text-foreground border-border fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full overflow-y-auto border-l px-6 py-5 shadow-2xl backdrop:bg-black/35",
+        "bg-background text-foreground border-border pointer-events-auto fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full overflow-y-auto border-l px-6 py-5 shadow-2xl backdrop:bg-black/35",
         widthClassName,
       )}
       onClose={() => onOpenChange(false)}
