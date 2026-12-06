@@ -120,7 +120,7 @@ def fetch_summary(title: str) -> dict[str, Any] | None:
 CURATED_PHOTO_WIDTH = 1920
 CURATED_PHOTOS: dict[str, str] = {
     "hamburg": "Hamburg, Hafen, Elbphilharmonie -- 2016 -- 3129.jpg",
-    "san francisco": "Golden Gate Bridge and San Francisco skyline from Hawk Hill at Blue Hour dllu.jpg",
+    "san francisco": "San Francisco from the Marin Headlands in March 2019.jpg",
     "valencia": "Hemispheric Twilight - Valencia, Spain - Jan 2007.jpg",
     "new york": "Lower Manhattan from Jersey City September 2020 panorama.jpg",
     "venice": "Canal Grande Chiesa della Salute e Dogana dal ponte dell Accademia.jpg",

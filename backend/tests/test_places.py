@@ -137,5 +137,5 @@ def test_curated_title_photo_is_used_before_the_wikipedia_lookup(client, monkeyp
 
 def test_curated_photo_matches_city_inside_project_name_and_ignores_accents():
     assert "Valencia" in places.curated_photo_url("València flood plan")
-    assert "Golden%20Gate" in places.curated_photo_url("San Francisco")
+    assert "Marin%20Headlands" in places.curated_photo_url("San Francisco")
     assert places.curated_photo_url("Karachi") is None
