@@ -57,13 +57,18 @@ The flight has one time source: the `dt` of the core's frame loop, which comes f
 
 | Field | Meaning |
 |---|---|
-| `view`, `end` | The camera drifts at constant speed from `view` to `end` during the whole scene. `end` lists only what changes. Press `C` in the twin to copy the current camera. |
+| `view`, `end` | The camera drifts at constant speed from `view` to `end` during the whole scene. `end` lists only what changes. Press `C` in the twin to copy the current camera. The zoom is the zoom in a window that is `reference_width_px` wide (see below). |
 | `move_s` | How long the camera takes to blend from the scene before onto this path. `0` cuts. |
 | `duration_s` | Length of the scene. `target_s` at the top of the file is the length of the whole flight; the panel reports a difference. |
-| `set` | What the scene switches: `mode` (`today` or `plan`), `on` (single worst cases by id), `all` (`true` or `false` for every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. `on` also takes switches that are not worst cases: the scene `network` sets `network`, which starts the growth of the network, and the scene `power` sets `systems`, which shows the sites of the city systems. Both stay on until the end of the flight. `all` leaves such switches untouched. |
+| `set` | What the scene switches: `mode` (`today` or `plan`), `on` (single worst cases by id), `all` (`true` or `false` for every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. `on` also takes switches that are not worst cases: the scene `network` sets `network`, which starts the growth of the network, and the scene `power` sets `systems`, which shows the sites of the city systems. The network stays on until the end of the flight; the scene `cut` switches the city systems off again, so the last pictures show water, freed land and the network. `all` leaves such switches untouched. |
 | `steps` | Things that happen inside the scene at `at_s`: `set`, a new `caption` and `sub`, `"pick": true` (clicks the object in the middle of the screen and opens its card), `"pick": {"longitude": …, "latitude": …, "layer": "network"}` (clicks that point; with `layer`, only an object of that module answers), `"select": null` (closes the card). |
 | `caption`, `sub` | The line on screen and the small line under it. |
+| `alt` | The caption without its number. It is shown while a number of the caption has no verified entry in the registry, so a finished sentence never reads "receipt missing". Without `alt` the placeholder shows "receipt missing". |
 | `needs` | The id of a layer module the scene depends on (`network`, `systems`), or a list of ids. While that module has no data, the caption says that the files for the layer are not in this checkout yet, in place of the scene's own text. |
+
+**Window width.** The same zoom level shows twice as much ground in a window twice as wide. `reference_width_px` at the top of `tour.json` is the window width the cameras were framed at. The flight adds the difference, so every scene shows the same stretch of the city from left to right on a laptop, on a projector and in the film at 1600 by 900. In a wider format the picture loses a strip at the top and at the bottom. When you copy a camera with `C` in a window of another width, subtract log2(window width / reference width) from its zoom.
+
+**Data edges.** With a flat camera the upper part of the picture reaches far. Aim such a camera into the city, never across the city boundary, and check the scene at 1600 by 900.
 
 Keep bearings close between neighbouring scenes. The camera turns the short way, and a turn of more than about 40 degrees within one `move_s` reads as a swing. Bearings may run past 180 or below minus 180 to keep an orbit going in one direction.
 
