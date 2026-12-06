@@ -8,4 +8,4 @@ Jede Windprüfung hat einen Beleg.
 
 ## 2. Weitere Standorte ohne Beleg
 
-Keine.
+wind_turbine: 1. Die Argumente schreibt `cd backend && python3 -m twin_api.systems.energy --requests <Datei>` (höchstens 50 Standorte je Aufruf).

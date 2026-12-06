@@ -1467,6 +1467,7 @@ def main() -> int:
                              inp["grid_height"]["call_id"]] + grids,
         "rooftop_pv": [inp["buildings"]["call_id"]] + grids,
         "ground_pv": grids + [inp["grid_ghi_wind_speed"]["call_id"]],
+        "wind_turbine": grids + [inp["grid_ghi_wind_speed"]["call_id"]],
         "wind_cell": grids + [inp["grid_ghi_wind_speed"]["call_id"]],
         "substation_today": [inp["substations"]["call_id"]] + grids,
         "substation_new": [inp["substations"]["call_id"]] + grids,

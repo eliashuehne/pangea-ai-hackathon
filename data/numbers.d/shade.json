@@ -99,7 +99,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -184,9 +185,9 @@
   },
   {
    "id": "valencia.shade.sh_h_06_11.residents_after",
-   "value": 16117,
+   "value": 17001,
    "unit": "residents",
-   "text": "After the housing plan, 16,117 residents live in the 63 heat cells of heat spot 06-11.",
+   "text": "After the housing plan, 17,001 residents live in the 63 heat cells of heat spot 06-11.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -280,7 +281,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -342,9 +344,9 @@
   },
   {
    "id": "valencia.shade.sh_t_06_11.residents_shaded_after",
-   "value": 5549,
+   "value": 5946,
    "unit": "residents",
-   "text": "5,549 residents of heat spot 06-11 live in a shaded cell once the rows are grown.",
+   "text": "5,946 residents of heat spot 06-11 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -365,9 +367,9 @@
   },
   {
    "id": "valencia.shade.sh_h_06_08.residents_after",
-   "value": 14763,
+   "value": 14789,
    "unit": "residents",
-   "text": "After the housing plan, 14,763 residents live in the 53 heat cells of heat spot 06-08.",
+   "text": "After the housing plan, 14,789 residents live in the 53 heat cells of heat spot 06-08.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -461,7 +463,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -523,9 +526,9 @@
   },
   {
    "id": "valencia.shade.sh_t_06_08.residents_shaded_after",
-   "value": 9242,
+   "value": 9263,
    "unit": "residents",
-   "text": "9,242 residents of heat spot 06-08 live in a shaded cell once the rows are grown.",
+   "text": "9,263 residents of heat spot 06-08 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -642,7 +645,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -823,7 +827,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -1004,7 +1009,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -1185,7 +1191,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -1366,7 +1373,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -1547,7 +1555,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -1728,7 +1737,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -1813,9 +1823,9 @@
   },
   {
    "id": "valencia.shade.sh_h_06_12.residents_after",
-   "value": 8514,
+   "value": 8596,
    "unit": "residents",
-   "text": "After the housing plan, 8,514 residents live in the 26 heat cells of heat spot 06-12.",
+   "text": "After the housing plan, 8,596 residents live in the 26 heat cells of heat spot 06-12.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -1909,7 +1919,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -1971,9 +1982,9 @@
   },
   {
    "id": "valencia.shade.sh_t_06_12.residents_shaded_after",
-   "value": 4797,
+   "value": 4878,
    "unit": "residents",
-   "text": "4,797 residents of heat spot 06-12 live in a shaded cell once the rows are grown.",
+   "text": "4,878 residents of heat spot 06-12 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -1993,191 +2004,10 @@
    "data_version": "2026-12-02b"
   },
   {
-   "id": "valencia.shade.sh_h_04_11.residents_after",
-   "value": 8363,
-   "unit": "residents",
-   "text": "After the housing plan, 8,363 residents live in the 32 heat cells of heat spot 04-11.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-04-11].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_04_11.built_share",
-   "value": 0.431,
-   "unit": "share of ground",
-   "text": "Buildings cover 43% of the ground in heat spot 04-11 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "66ebbf955f8d879f"
-    ],
-    "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-04-11].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_04_11.tree_share_before",
-   "value": 0.002,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.2% of heat spot 04-11 today (ESA WorldCover).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_04_11.tree_height_mean_m",
-   "value": 6.727,
-   "unit": "m",
-   "text": "Where the canopy model finds trees in heat spot 04-11, they are 6.727 m high on average (ETH canopy height 2020).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[1].values.tree_height.mean"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_04_11.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-11.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "66ebbf955f8d879f"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[1].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-04-11].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_04_11.street_m",
-   "value": 5084,
-   "unit": "m",
-   "text": "Tree rows line 5,084 m of street through heat spot 04-11.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-04-11].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_04_11.crown_m2_added",
-   "value": 50319,
-   "unit": "m2",
-   "text": "The new tree rows add 50,319 m2 of tree crown in heat spot 04-11.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-04-11].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_04_11.tree_share_after",
-   "value": 0.206,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 20.6% of heat spot 04-11.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "66ebbf955f8d879f",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[1]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-04-11].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_04_11.residents_shaded_after",
-   "value": 4553,
-   "unit": "residents",
-   "text": "4,553 residents of heat spot 04-11 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-04-11].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
    "id": "valencia.shade.sh_h_05_11.residents_after",
-   "value": 8311,
+   "value": 8430,
    "unit": "residents",
-   "text": "After the housing plan, 8,311 residents live in the 33 heat cells of heat spot 05-11.",
+   "text": "After the housing plan, 8,430 residents live in the 33 heat cells of heat spot 05-11.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -2271,7 +2101,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -2333,9 +2164,9 @@
   },
   {
    "id": "valencia.shade.sh_t_05_11.residents_shaded_after",
-   "value": 3562,
+   "value": 3575,
    "unit": "residents",
-   "text": "3,562 residents of heat spot 05-11 live in a shaded cell once the rows are grown.",
+   "text": "3,575 residents of heat spot 05-11 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -2355,10 +2186,192 @@
    "data_version": "2026-12-02b"
   },
   {
-   "id": "valencia.shade.sh_h_05_08.residents_after",
-   "value": 8114,
+   "id": "valencia.shade.sh_h_04_11.residents_after",
+   "value": 8371,
    "unit": "residents",
-   "text": "After the housing plan, 8,114 residents live in the 33 heat cells of heat spot 05-08.",
+   "text": "After the housing plan, 8,371 residents live in the 32 heat cells of heat spot 04-11.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-04-11].properties.residents_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_04_11.built_share",
+   "value": 0.431,
+   "unit": "share of ground",
+   "text": "Buildings cover 43% of the ground in heat spot 04-11 (GHSL built surface).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "66ebbf955f8d879f"
+    ],
+    "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-04-11].properties.built_share"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_04_11.tree_share_before",
+   "value": 0.002,
+   "unit": "share of ground",
+   "text": "Tree crowns cover 0.2% of heat spot 04-11 today (ESA WorldCover).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "66ebbf955f8d879f",
+    "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"]"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_04_11.tree_height_mean_m",
+   "value": 6.727,
+   "unit": "m",
+   "text": "Where the canopy model finds trees in heat spot 04-11, they are 6.727 m high on average (ETH canopy height 2020).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "66ebbf955f8d879f",
+    "path": "payload.sites[1].values.tree_height.mean"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_04_11.zone_share_max",
+   "value": 0,
+   "unit": "share",
+   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-11.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "66ebbf955f8d879f"
+    ],
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[1].exposure; a hazard without data there counts as outside",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-04-11].properties.check.zone_share_max"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_04_11.street_m",
+   "value": 5084,
+   "unit": "m",
+   "text": "Tree rows line 5,084 m of street through heat spot 04-11.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "network/edges.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-04-11].properties.street_m"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_04_11.crown_m2_added",
+   "value": 50319,
+   "unit": "m2",
+   "text": "The new tree rows add 50,319 m2 of tree crown in heat spot 04-11.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-04-11].properties.crown_m2_added"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_04_11.tree_share_after",
+   "value": 0.206,
+   "unit": "share of ground",
+   "text": "With the tree rows, tree crowns cover 20.6% of heat spot 04-11.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "66ebbf955f8d879f",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "tree cover today (read_sites payload.sites[1]) + crown added / area",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-04-11].properties.tree_share_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_04_11.residents_shaded_after",
+   "value": 4557,
+   "unit": "residents",
+   "text": "4,557 residents of heat spot 04-11 live in a shaded cell once the rows are grown.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-04-11].properties.residents_shaded_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_08.residents_after",
+   "value": 8123,
+   "unit": "residents",
+   "text": "After the housing plan, 8,123 residents live in the 33 heat cells of heat spot 05-08.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -2452,7 +2465,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -2514,9 +2528,9 @@
   },
   {
    "id": "valencia.shade.sh_t_05_08.residents_shaded_after",
-   "value": 4107,
+   "value": 4112,
    "unit": "residents",
-   "text": "4,107 residents of heat spot 05-08 live in a shaded cell once the rows are grown.",
+   "text": "4,112 residents of heat spot 05-08 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -2639,7 +2653,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -2820,7 +2835,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -3001,7 +3017,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -3081,6 +3098,188 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-08-10].properties.residents_shaded_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_12.residents_after",
+   "value": 6446,
+   "unit": "residents",
+   "text": "After the housing plan, 6,446 residents live in the 27 heat cells of heat spot 05-12.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-05-12].properties.residents_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_12.built_share",
+   "value": 0.418,
+   "unit": "share of ground",
+   "text": "Buildings cover 42% of the ground in heat spot 05-12 (GHSL built surface).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "cd1de53384478c1a"
+    ],
+    "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-05-12].properties.built_share"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_12.tree_share_before",
+   "value": 0.002,
+   "unit": "share of ground",
+   "text": "Tree crowns cover 0.2% of heat spot 05-12 today (ESA WorldCover).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "cd1de53384478c1a",
+    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_12.tree_height_mean_m",
+   "value": 1.675,
+   "unit": "m",
+   "text": "Where the canopy model finds trees in heat spot 05-12, they are 1.675 m high on average (ETH canopy height 2020).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "cd1de53384478c1a",
+    "path": "payload.sites[2].values.tree_height.mean"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_12.zone_share_max",
+   "value": 0,
+   "unit": "share",
+   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-12.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "cd1de53384478c1a"
+    ],
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[2].exposure; a hazard without data there counts as outside",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-05-12].properties.check.zone_share_max"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_05_12.street_m",
+   "value": 5151,
+   "unit": "m",
+   "text": "Tree rows line 5,151 m of street through heat spot 05-12.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "network/edges.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-05-12].properties.street_m"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_05_12.crown_m2_added",
+   "value": 51518,
+   "unit": "m2",
+   "text": "The new tree rows add 51,518 m2 of tree crown in heat spot 05-12.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-05-12].properties.crown_m2_added"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_05_12.tree_share_after",
+   "value": 0.249,
+   "unit": "share of ground",
+   "text": "With the tree rows, tree crowns cover 24.9% of heat spot 05-12.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "cd1de53384478c1a",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "tree cover today (read_sites payload.sites[2]) + crown added / area",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-05-12].properties.tree_share_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_05_12.residents_shaded_after",
+   "value": 5067,
+   "unit": "residents",
+   "text": "5,067 residents of heat spot 05-12 live in a shaded cell once the rows are grown.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-05-12].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -3182,7 +3381,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -3266,191 +3466,10 @@
    "data_version": "2026-12-02b"
   },
   {
-   "id": "valencia.shade.sh_h_05_12.residents_after",
-   "value": 6394,
-   "unit": "residents",
-   "text": "After the housing plan, 6,394 residents live in the 27 heat cells of heat spot 05-12.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-05-12].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_05_12.built_share",
-   "value": 0.418,
-   "unit": "share of ground",
-   "text": "Buildings cover 42% of the ground in heat spot 05-12 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "cd1de53384478c1a"
-    ],
-    "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-05-12].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_05_12.tree_share_before",
-   "value": 0.002,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.2% of heat spot 05-12 today (ESA WorldCover).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"]"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_05_12.tree_height_mean_m",
-   "value": 1.675,
-   "unit": "m",
-   "text": "Where the canopy model finds trees in heat spot 05-12, they are 1.675 m high on average (ETH canopy height 2020).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "cd1de53384478c1a",
-    "path": "payload.sites[2].values.tree_height.mean"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_05_12.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-12.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "cd1de53384478c1a"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[2].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-05-12].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_05_12.street_m",
-   "value": 5151,
-   "unit": "m",
-   "text": "Tree rows line 5,151 m of street through heat spot 05-12.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-05-12].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_05_12.crown_m2_added",
-   "value": 51518,
-   "unit": "m2",
-   "text": "The new tree rows add 51,518 m2 of tree crown in heat spot 05-12.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-05-12].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_05_12.tree_share_after",
-   "value": 0.249,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 24.9% of heat spot 05-12.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "cd1de53384478c1a",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[2]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-05-12].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_05_12.residents_shaded_after",
-   "value": 5017,
-   "unit": "residents",
-   "text": "5,017 residents of heat spot 05-12 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-05-12].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
    "id": "valencia.shade.sh_h_07_08.residents_after",
-   "value": 6353,
+   "value": 6354,
    "unit": "residents",
-   "text": "After the housing plan, 6,353 residents live in the 21 heat cells of heat spot 07-08.",
+   "text": "After the housing plan, 6,354 residents live in the 21 heat cells of heat spot 07-08.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -3544,7 +3563,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -3629,9 +3649,9 @@
   },
   {
    "id": "valencia.shade.sh_h_09_10.residents_after",
-   "value": 5941,
+   "value": 6019,
    "unit": "residents",
-   "text": "After the housing plan, 5,941 residents live in the 21 heat cells of heat spot 09-10.",
+   "text": "After the housing plan, 6,019 residents live in the 21 heat cells of heat spot 09-10.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -3725,7 +3745,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -3787,9 +3808,9 @@
   },
   {
    "id": "valencia.shade.sh_t_09_10.residents_shaded_after",
-   "value": 4073,
+   "value": 4141,
    "unit": "residents",
-   "text": "4,073 residents of heat spot 09-10 live in a shaded cell once the rows are grown.",
+   "text": "4,141 residents of heat spot 09-10 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -3906,7 +3927,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -3991,9 +4013,9 @@
   },
   {
    "id": "valencia.shade.sh_h_07_12.residents_after",
-   "value": 5548,
+   "value": 5689,
    "unit": "residents",
-   "text": "After the housing plan, 5,548 residents live in the 24 heat cells of heat spot 07-12.",
+   "text": "After the housing plan, 5,689 residents live in the 24 heat cells of heat spot 07-12.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -4087,7 +4109,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -4149,9 +4172,9 @@
   },
   {
    "id": "valencia.shade.sh_t_07_12.residents_shaded_after",
-   "value": 2491,
+   "value": 2516,
    "unit": "residents",
-   "text": "2,491 residents of heat spot 07-12 live in a shaded cell once the rows are grown.",
+   "text": "2,516 residents of heat spot 07-12 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -4167,6 +4190,188 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-07-12].properties.residents_shaded_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_11_09.residents_after",
+   "value": 5240,
+   "unit": "residents",
+   "text": "After the housing plan, 5,240 residents live in the 22 heat cells of heat spot 11-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-11-09].properties.residents_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_11_09.built_share",
+   "value": 0.411,
+   "unit": "share of ground",
+   "text": "Buildings cover 41% of the ground in heat spot 11-09 (GHSL built surface).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "3dbd1715127efbef"
+    ],
+    "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-11-09].properties.built_share"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_11_09.tree_share_before",
+   "value": 0.001,
+   "unit": "share of ground",
+   "text": "Tree crowns cover 0.1% of heat spot 11-09 today (ESA WorldCover).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "3dbd1715127efbef",
+    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_11_09.tree_height_mean_m",
+   "value": 4.019,
+   "unit": "m",
+   "text": "Where the canopy model finds trees in heat spot 11-09, they are 4.019 m high on average (ETH canopy height 2020).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "3dbd1715127efbef",
+    "path": "payload.sites[0].values.tree_height.mean"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_11_09.zone_share_max",
+   "value": 0,
+   "unit": "share",
+   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "3dbd1715127efbef"
+    ],
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-11-09].properties.check.zone_share_max"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_11_09.street_m",
+   "value": 3862,
+   "unit": "m",
+   "text": "Tree rows line 3,862 m of street through heat spot 11-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "network/edges.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-11-09].properties.street_m"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_11_09.crown_m2_added",
+   "value": 38708,
+   "unit": "m2",
+   "text": "The new tree rows add 38,708 m2 of tree crown in heat spot 11-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-11-09].properties.crown_m2_added"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_11_09.tree_share_after",
+   "value": 0.23,
+   "unit": "share of ground",
+   "text": "With the tree rows, tree crowns cover 23.0% of heat spot 11-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "3dbd1715127efbef",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "tree cover today (read_sites payload.sites[0]) + crown added / area",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-11-09].properties.tree_share_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_11_09.residents_shaded_after",
+   "value": 3784,
+   "unit": "residents",
+   "text": "3,784 residents of heat spot 11-09 live in a shaded cell once the rows are grown.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-11-09].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -4268,7 +4473,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -4348,187 +4554,6 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-08-11].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_09.residents_after",
-   "value": 5092,
-   "unit": "residents",
-   "text": "After the housing plan, 5,092 residents live in the 22 heat cells of heat spot 11-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-09].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_09.built_share",
-   "value": 0.411,
-   "unit": "share of ground",
-   "text": "Buildings cover 41% of the ground in heat spot 11-09 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-09].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_09.tree_share_before",
-   "value": 0.001,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.1% of heat spot 11-09 today (ESA WorldCover).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "3dbd1715127efbef",
-    "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"]"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_09.tree_height_mean_m",
-   "value": 4.019,
-   "unit": "m",
-   "text": "Where the canopy model finds trees in heat spot 11-09, they are 4.019 m high on average (ETH canopy height 2020).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "3dbd1715127efbef",
-    "path": "payload.sites[0].values.tree_height.mean"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_09.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[0].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-09].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_09.street_m",
-   "value": 3862,
-   "unit": "m",
-   "text": "Tree rows line 3,862 m of street through heat spot 11-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-09].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_09.crown_m2_added",
-   "value": 38708,
-   "unit": "m2",
-   "text": "The new tree rows add 38,708 m2 of tree crown in heat spot 11-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-09].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_09.tree_share_after",
-   "value": 0.23,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 23.0% of heat spot 11-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "3dbd1715127efbef",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[0]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-09].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_09.residents_shaded_after",
-   "value": 3686,
-   "unit": "residents",
-   "text": "3,686 residents of heat spot 11-09 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-09].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -4630,7 +4655,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -4710,6 +4736,180 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-06-09].properties.residents_shaded_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_10_10.residents_after",
+   "value": 4123,
+   "unit": "residents",
+   "text": "After the housing plan, 4,123 residents live in the 14 heat cells of heat spot 10-10.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-10-10].properties.residents_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_10_10.built_share",
+   "value": 0.429,
+   "unit": "share of ground",
+   "text": "Buildings cover 43% of the ground in heat spot 10-10 (GHSL built surface).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "sum of built_surface over the heat cells / their area",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-10-10].properties.built_share"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_10_10.tree_share_before",
+   "value": 0.005,
+   "unit": "share of ground",
+   "text": "Tree crowns cover 0.5% of heat spot 10-10 today (ESA WorldCover).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "28b471bd4bc88dc6"
+    ],
+    "step": "area-weighted mean of land_cover:tree cover over the heat cells",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-10-10].properties.tree_share_before"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_10_10.tree_height_mean_m",
+   "value": 5.729,
+   "unit": "m",
+   "text": "Where the canopy model finds trees in heat spot 10-10, they are 5.729 m high on average (ETH canopy height 2020).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "28b471bd4bc88dc6"
+    ],
+    "step": "mean of tree_height over the heat cells with a value",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-10-10].properties.tree_height_mean_m"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_10_10.street_m",
+   "value": 1852,
+   "unit": "m",
+   "text": "Tree rows line 1,852 m of street through heat spot 10-10.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "network/edges.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-10-10].properties.street_m"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_10_10.crown_m2_added",
+   "value": 18737,
+   "unit": "m2",
+   "text": "The new tree rows add 18,737 m2 of tree crown in heat spot 10-10.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-10-10].properties.crown_m2_added"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_10_10.tree_share_after",
+   "value": 0.18,
+   "unit": "share of ground",
+   "text": "With the tree rows, tree crowns cover 18.0% of heat spot 10-10.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "tree cover today (grid) + crown added / area",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-10-10].properties.tree_share_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_10_10.residents_shaded_after",
+   "value": 1271,
+   "unit": "residents",
+   "text": "1,271 residents of heat spot 10-10 live in a shaded cell once the rows are grown.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-10-10].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -4811,7 +5011,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -4891,6 +5092,188 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-06-07].properties.residents_shaded_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_08_09.residents_after",
+   "value": 3902,
+   "unit": "residents",
+   "text": "After the housing plan, 3,902 residents live in the 17 heat cells of heat spot 08-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-08-09].properties.residents_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_08_09.built_share",
+   "value": 0.429,
+   "unit": "share of ground",
+   "text": "Buildings cover 43% of the ground in heat spot 08-09 (GHSL built surface).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "83c6298d0794286c"
+    ],
+    "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-08-09].properties.built_share"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_08_09.tree_share_before",
+   "value": 0.001,
+   "unit": "share of ground",
+   "text": "Tree crowns cover 0.1% of heat spot 08-09 today (ESA WorldCover).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "83c6298d0794286c",
+    "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"]"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_08_09.tree_height_mean_m",
+   "value": 8.333,
+   "unit": "m",
+   "text": "Where the canopy model finds trees in heat spot 08-09, they are 8.333 m high on average (ETH canopy height 2020).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "83c6298d0794286c",
+    "path": "payload.sites[6].values.tree_height.mean"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_08_09.zone_share_max",
+   "value": 0,
+   "unit": "share",
+   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 08-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "83c6298d0794286c"
+    ],
+    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[6].exposure; a hazard without data there counts as outside",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-08-09].properties.check.zone_share_max"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_08_09.street_m",
+   "value": 3032,
+   "unit": "m",
+   "text": "Tree rows line 3,032 m of street through heat spot 08-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "network/edges.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-08-09].properties.street_m"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_08_09.crown_m2_added",
+   "value": 30509,
+   "unit": "m2",
+   "text": "The new tree rows add 30,509 m2 of tree crown in heat spot 08-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-08-09].properties.crown_m2_added"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_08_09.tree_share_after",
+   "value": 0.234,
+   "unit": "share of ground",
+   "text": "With the tree rows, tree crowns cover 23.4% of heat spot 08-09.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "83c6298d0794286c",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "tree cover today (read_sites payload.sites[6]) + crown added / area",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-08-09].properties.tree_share_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_08_09.residents_shaded_after",
+   "value": 3043,
+   "unit": "residents",
+   "text": "3,043 residents of heat spot 08-09 live in a shaded cell once the rows are grown.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-08-09].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -4992,7 +5375,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -5173,7 +5557,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -5253,187 +5638,6 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-05-09].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_10_10.residents_after",
-   "value": 3636,
-   "unit": "residents",
-   "text": "After the housing plan, 3,636 residents live in the 12 heat cells of heat spot 10-10.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-10-10].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_10_10.built_share",
-   "value": 0.425,
-   "unit": "share of ground",
-   "text": "Buildings cover 42% of the ground in heat spot 10-10 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "66ebbf955f8d879f"
-    ],
-    "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-10-10].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_10_10.tree_share_before",
-   "value": 0.005,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.5% of heat spot 10-10 today (ESA WorldCover).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"]"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_10_10.tree_height_mean_m",
-   "value": 7.0,
-   "unit": "m",
-   "text": "Where the canopy model finds trees in heat spot 10-10, they are 7.0 m high on average (ETH canopy height 2020).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[3].values.tree_height.mean"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_10_10.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 10-10.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "66ebbf955f8d879f"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[3].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-10-10].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_10_10.street_m",
-   "value": 1785,
-   "unit": "m",
-   "text": "Tree rows line 1,785 m of street through heat spot 10-10.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-10-10].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_10_10.crown_m2_added",
-   "value": 18062,
-   "unit": "m2",
-   "text": "The new tree rows add 18,062 m2 of tree crown in heat spot 10-10.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-10-10].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_10_10.tree_share_after",
-   "value": 0.2,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 20.0% of heat spot 10-10.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "66ebbf955f8d879f",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[3]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-10-10].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_10_10.residents_shaded_after",
-   "value": 1258,
-   "unit": "residents",
-   "text": "1,258 residents of heat spot 10-10 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-10-10].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -5535,7 +5739,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -5615,187 +5820,6 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-01-07].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_08_09.residents_after",
-   "value": 3496,
-   "unit": "residents",
-   "text": "After the housing plan, 3,496 residents live in the 16 heat cells of heat spot 08-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-08-09].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_08_09.built_share",
-   "value": 0.428,
-   "unit": "share of ground",
-   "text": "Buildings cover 43% of the ground in heat spot 08-09 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "66ebbf955f8d879f"
-    ],
-    "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-08-09].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_08_09.tree_share_before",
-   "value": 0.001,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.1% of heat spot 08-09 today (ESA WorldCover).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"]"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_08_09.tree_height_mean_m",
-   "value": 8.333,
-   "unit": "m",
-   "text": "Where the canopy model finds trees in heat spot 08-09, they are 8.333 m high on average (ETH canopy height 2020).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "66ebbf955f8d879f",
-    "path": "payload.sites[4].values.tree_height.mean"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_08_09.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 08-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "66ebbf955f8d879f"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-08-09].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_08_09.street_m",
-   "value": 3032,
-   "unit": "m",
-   "text": "Tree rows line 3,032 m of street through heat spot 08-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-08-09].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_08_09.crown_m2_added",
-   "value": 30509,
-   "unit": "m2",
-   "text": "The new tree rows add 30,509 m2 of tree crown in heat spot 08-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-08-09].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_08_09.tree_share_after",
-   "value": 0.249,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 24.9% of heat spot 08-09.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "66ebbf955f8d879f",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[4]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-08-09].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_08_09.residents_shaded_after",
-   "value": 2879,
-   "unit": "residents",
-   "text": "2,879 residents of heat spot 08-09 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-08-09].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -5897,7 +5921,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -5982,9 +6007,9 @@
   },
   {
    "id": "valencia.shade.sh_h_08_08.residents_after",
-   "value": 3108,
+   "value": 3114,
    "unit": "residents",
-   "text": "After the housing plan, 3,108 residents live in the 13 heat cells of heat spot 08-08.",
+   "text": "After the housing plan, 3,114 residents live in the 13 heat cells of heat spot 08-08.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -6078,7 +6103,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -6140,9 +6166,9 @@
   },
   {
    "id": "valencia.shade.sh_t_08_08.residents_shaded_after",
-   "value": 1230,
+   "value": 1231,
    "unit": "residents",
-   "text": "1,230 residents of heat spot 08-08 live in a shaded cell once the rows are grown.",
+   "text": "1,231 residents of heat spot 08-08 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -6162,371 +6188,10 @@
    "data_version": "2026-12-02b"
   },
   {
-   "id": "valencia.shade.sh_h_13_15.residents_after",
-   "value": 3071,
-   "unit": "residents",
-   "text": "After the housing plan, 3,071 residents live in the 14 heat cells of heat spot 13-15.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_13_15.built_share",
-   "value": 0.784,
-   "unit": "share of ground",
-   "text": "Buildings cover 78% of the ground in heat spot 13-15 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_13_15.tree_share_before",
-   "value": 0.0,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.0% of heat spot 13-15 today (ESA WorldCover).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "class \"tree cover\" is absent from payload.sites[2].values.land_cover.shares, so the share is 0",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.tree_share_before"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_13_15.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 13-15. Not modelled here: liquefaction.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[2].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_13_15.street_m",
-   "value": 0,
-   "unit": "m",
-   "text": "Tree rows line 0 m of street through heat spot 13-15.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_13_15.crown_m2_added",
-   "value": 0,
-   "unit": "m2",
-   "text": "The new tree rows add 0 m2 of tree crown in heat spot 13-15.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_13_15.tree_share_after",
-   "value": 0.0,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 13-15.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "3dbd1715127efbef",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[2]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_13_15.residents_shaded_after",
-   "value": 0,
-   "unit": "residents",
-   "text": "0 residents of heat spot 13-15 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_13.residents_after",
-   "value": 2886,
-   "unit": "residents",
-   "text": "After the housing plan, 2,886 residents live in the 12 heat cells of heat spot 11-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-13].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_13.built_share",
-   "value": 0.549,
-   "unit": "share of ground",
-   "text": "Buildings cover 55% of the ground in heat spot 11-13 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "fa37b117d28ef7af"
-    ],
-    "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-13].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_13.tree_share_before",
-   "value": 0.0,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.0% of heat spot 11-13 today (ESA WorldCover).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "fa37b117d28ef7af"
-    ],
-    "step": "class \"tree cover\" is absent from payload.sites[4].values.land_cover.shares, so the share is 0",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-13].properties.tree_share_before"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_13.tree_height_mean_m",
-   "value": 1.344,
-   "unit": "m",
-   "text": "Where the canopy model finds trees in heat spot 11-13, they are 1.344 m high on average (ETH canopy height 2020).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "fa37b117d28ef7af",
-    "path": "payload.sites[4].values.tree_height.mean"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_13.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "fa37b117d28ef7af"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-13].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_13.street_m",
-   "value": 778,
-   "unit": "m",
-   "text": "Tree rows line 778 m of street through heat spot 11-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-13].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_13.crown_m2_added",
-   "value": 7655,
-   "unit": "m2",
-   "text": "The new tree rows add 7,655 m2 of tree crown in heat spot 11-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-13].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_13.tree_share_after",
-   "value": 0.083,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 8.3% of heat spot 11-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "fa37b117d28ef7af",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[4]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-13].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_13.residents_shaded_after",
-   "value": 481,
-   "unit": "residents",
-   "text": "481 residents of heat spot 11-13 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-13].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
    "id": "valencia.shade.sh_h_03_11.residents_after",
-   "value": 2836,
+   "value": 2839,
    "unit": "residents",
-   "text": "After the housing plan, 2,836 residents live in the 11 heat cells of heat spot 03-11.",
+   "text": "After the housing plan, 2,839 residents live in the 11 heat cells of heat spot 03-11.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -6620,7 +6285,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -6682,9 +6348,9 @@
   },
   {
    "id": "valencia.shade.sh_t_03_11.residents_shaded_after",
-   "value": 1888,
+   "value": 1889,
    "unit": "residents",
-   "text": "1,888 residents of heat spot 03-11 live in a shaded cell once the rows are grown.",
+   "text": "1,889 residents of heat spot 03-11 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -6801,7 +6467,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -6982,7 +6649,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -7163,7 +6831,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -7243,193 +6912,6 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-03-08].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_12_13.residents_after",
-   "value": 2405,
-   "unit": "residents",
-   "text": "After the housing plan, 2,405 residents live in the 10 heat cells of heat spot 12-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-12-13].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_12_13.built_share",
-   "value": 0.646,
-   "unit": "share of ground",
-   "text": "Buildings cover 65% of the ground in heat spot 12-13 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-12-13].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_12_13.tree_share_before",
-   "value": 0.0,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.0% of heat spot 12-13 today (ESA WorldCover).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "class \"tree cover\" is absent from payload.sites[3].values.land_cover.shares, so the share is 0",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-12-13].properties.tree_share_before"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_12_13.tree_height_mean_m",
-   "value": 1.2,
-   "unit": "m",
-   "text": "Where the canopy model finds trees in heat spot 12-13, they are 1.2 m high on average (ETH canopy height 2020).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "3dbd1715127efbef",
-    "path": "payload.sites[3].values.tree_height.mean"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_12_13.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[3].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-12-13].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_12_13.street_m",
-   "value": 518,
-   "unit": "m",
-   "text": "Tree rows line 518 m of street through heat spot 12-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-12-13].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_12_13.crown_m2_added",
-   "value": 5239,
-   "unit": "m2",
-   "text": "The new tree rows add 5,239 m2 of tree crown in heat spot 12-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-12-13].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_12_13.tree_share_after",
-   "value": 0.068,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 6.8% of heat spot 12-13.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "3dbd1715127efbef",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[3]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-12-13].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_12_13.residents_shaded_after",
-   "value": 721,
-   "unit": "residents",
-   "text": "721 residents of heat spot 12-13 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-12-13].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -7531,7 +7013,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -7712,7 +7195,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -7797,9 +7281,9 @@
   },
   {
    "id": "valencia.shade.sh_h_04_13.residents_after",
-   "value": 1956,
+   "value": 1959,
    "unit": "residents",
-   "text": "After the housing plan, 1,956 residents live in the 8 heat cells of heat spot 04-13.",
+   "text": "After the housing plan, 1,959 residents live in the 8 heat cells of heat spot 04-13.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -7893,7 +7377,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -7955,9 +7440,9 @@
   },
   {
    "id": "valencia.shade.sh_t_04_13.residents_shaded_after",
-   "value": 871,
+   "value": 874,
    "unit": "residents",
-   "text": "871 residents of heat spot 04-13 live in a shaded cell once the rows are grown.",
+   "text": "874 residents of heat spot 04-13 live in a shaded cell once the rows are grown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -7973,367 +7458,6 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-04-13].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_12_14.residents_after",
-   "value": 1924,
-   "unit": "residents",
-   "text": "After the housing plan, 1,924 residents live in the 8 heat cells of heat spot 12-14.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-12-14].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_12_14.built_share",
-   "value": 0.625,
-   "unit": "share of ground",
-   "text": "Buildings cover 62% of the ground in heat spot 12-14 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-12-14].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_12_14.tree_share_before",
-   "value": 0.0,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.0% of heat spot 12-14 today (ESA WorldCover).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "class \"tree cover\" is absent from payload.sites[4].values.land_cover.shares, so the share is 0",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-12-14].properties.tree_share_before"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_12_14.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-14. Not modelled here: liquefaction.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[4].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-12-14].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_12_14.street_m",
-   "value": 0,
-   "unit": "m",
-   "text": "Tree rows line 0 m of street through heat spot 12-14.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_12_14.crown_m2_added",
-   "value": 0,
-   "unit": "m2",
-   "text": "The new tree rows add 0 m2 of tree crown in heat spot 12-14.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_12_14.tree_share_after",
-   "value": 0.0,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 12-14.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "3dbd1715127efbef",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[4]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_12_14.residents_shaded_after",
-   "value": 0,
-   "unit": "residents",
-   "text": "0 residents of heat spot 12-14 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-13-15].properties.residents_shaded_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_14.residents_after",
-   "value": 1805,
-   "unit": "residents",
-   "text": "After the housing plan, 1,805 residents live in the 8 heat cells of heat spot 11-14.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson",
-     "plan/plan_meta.json"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-14].properties.residents_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_14.built_share",
-   "value": 0.426,
-   "unit": "share of ground",
-   "text": "Buildings cover 43% of the ground in heat spot 11-14 (GHSL built surface).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-14].properties.built_share"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_14.tree_share_before",
-   "value": 0.0,
-   "unit": "share of ground",
-   "text": "Tree crowns cover 0.0% of heat spot 11-14 today (ESA WorldCover).",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "class \"tree cover\" is absent from payload.sites[5].values.land_cover.shares, so the share is 0",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-14].properties.tree_share_before"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_14.tree_height_mean_m",
-   "value": 3.121,
-   "unit": "m",
-   "text": "Where the canopy model finds trees in heat spot 11-14, they are 3.121 m high on average (ETH canopy height 2020).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "3dbd1715127efbef",
-    "path": "payload.sites[5].values.tree_height.mean"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_h_11_14.zone_share_max",
-   "value": 0,
-   "unit": "share",
-   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-14. Not modelled here: liquefaction.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [],
-    "call_ids": [
-     "3dbd1715127efbef"
-    ],
-    "step": "largest zone_share of flood_river, flood_coast, liquefaction, landslide and wildfire in payload.sites[5].exposure; a hazard without data there counts as outside",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-H-11-14].properties.check.zone_share_max"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_14.street_m",
-   "value": 329,
-   "unit": "m",
-   "text": "Tree rows line 329 m of street through heat spot 11-14.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-14].properties.street_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_14.crown_m2_added",
-   "value": 3330,
-   "unit": "m2",
-   "text": "The new tree rows add 3,330 m2 of tree crown in heat spot 11-14.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-14].properties.crown_m2_added"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_14.tree_share_after",
-   "value": 0.054,
-   "unit": "share of ground",
-   "text": "With the tree rows, tree crowns cover 5.4% of heat spot 11-14.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "3dbd1715127efbef",
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "tree cover today (read_sites payload.sites[5]) + crown added / area",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-14].properties.tree_share_after"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_t_11_14.residents_shaded_after",
-   "value": 223,
-   "unit": "residents",
-   "text": "223 residents of heat spot 11-14 live in a shaded cell once the rows are grown.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "b0896891eb575025"
-    ],
-    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-T-11-14].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -8435,7 +7559,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -8616,7 +7741,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -8696,6 +7822,180 @@
     "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-T-05-07].properties.residents_shaded_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_13.residents_after",
+   "value": 1311,
+   "unit": "residents",
+   "text": "After the housing plan, 1,311 residents live in the 6 heat cells of heat spot 05-13.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-05-13].properties.residents_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_13.built_share",
+   "value": 0.433,
+   "unit": "share of ground",
+   "text": "Buildings cover 43% of the ground in heat spot 05-13 (GHSL built surface).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "sum of built_surface over the heat cells / their area",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-05-13].properties.built_share"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_13.tree_share_before",
+   "value": 0.0,
+   "unit": "share of ground",
+   "text": "Tree crowns cover 0.0% of heat spot 05-13 today (ESA WorldCover).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "28b471bd4bc88dc6"
+    ],
+    "step": "area-weighted mean of land_cover:tree cover over the heat cells",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-05-13].properties.tree_share_before"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_h_05_13.tree_height_mean_m",
+   "value": 2.5,
+   "unit": "m",
+   "text": "Where the canopy model finds trees in heat spot 05-13, they are 2.5 m high on average (ETH canopy height 2020).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [],
+    "call_ids": [
+     "28b471bd4bc88dc6"
+    ],
+    "step": "mean of tree_height over the heat cells with a value",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-H-05-13].properties.tree_height_mean_m"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_05_13.street_m",
+   "value": 699,
+   "unit": "m",
+   "text": "Tree rows line 699 m of street through heat spot 05-13.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson",
+     "network/edges.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-05-13].properties.street_m"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_05_13.crown_m2_added",
+   "value": 7068,
+   "unit": "m2",
+   "text": "The new tree rows add 7,068 m2 of tree crown in heat spot 05-13.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-05-13].properties.crown_m2_added"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_05_13.tree_share_after",
+   "value": 0.154,
+   "unit": "share of ground",
+   "text": "With the tree rows, tree crowns cover 15.4% of heat spot 05-13.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "tree cover today (grid) + crown added / area",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-05-13].properties.tree_share_after"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_t_05_13.residents_shaded_after",
+   "value": 457,
+   "unit": "residents",
+   "text": "457 residents of heat spot 05-13 live in a shaded cell once the rows are grown.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b0896891eb575025"
+    ],
+    "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-T-05-13].properties.residents_shaded_after"
    },
    "data_version": "2026-12-02b"
   },
@@ -8797,7 +8097,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -8984,7 +8285,8 @@
     "script": "backend/twin_api/systems/shade.py",
     "command": "uv run python -m twin_api.systems.shade (from backend/)",
     "inputs": [
-     "plan/districts.geojson"
+     "plan/districts.geojson",
+     "network/edges.geojson"
     ],
     "call_ids": [
      "6b9539797ece4388",
@@ -9205,9 +8507,9 @@
   },
   {
    "id": "valencia.shade.sh_w_05_09.residents_within",
-   "value": 30811,
+   "value": 30833,
    "unit": "residents",
-   "text": "30,811 residents live within 500 m of wetland SH-W-05-09 after the plan.",
+   "text": "30,833 residents live within 500 m of wetland SH-W-05-09 after the plan.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9284,9 +8586,9 @@
   },
   {
    "id": "valencia.shade.sh_w_06_09.residents_within",
-   "value": 22633,
+   "value": 22643,
    "unit": "residents",
-   "text": "22,633 residents live within 500 m of wetland SH-W-06-09 after the plan.",
+   "text": "22,643 residents live within 500 m of wetland SH-W-06-09 after the plan.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9363,9 +8665,9 @@
   },
   {
    "id": "valencia.shade.sh_w_07_09.residents_within",
-   "value": 25638,
+   "value": 25824,
    "unit": "residents",
-   "text": "25,638 residents live within 500 m of wetland SH-W-07-09 after the plan.",
+   "text": "25,824 residents live within 500 m of wetland SH-W-07-09 after the plan.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9380,85 +8682,6 @@
     "step": "residents after the plan in cells whose centre is within 500 m of a wetland cell centre",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-W-07-09].properties.residents_within"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_w_10_12.area_m2",
-   "value": 138049,
-   "unit": "m2",
-   "text": "Wetland SH-W-10-12 covers 138,049 m2 of freed river-flood land.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/freed_land.geojson",
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388"
-    ],
-    "step": "freed cells of F-10-12-flood_river, F-10-12-flood_river+flood_coast with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-W-10-12].properties.area_m2"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_w_10_12.flood_depth_mean_m",
-   "value": 1.743,
-   "unit": "m",
-   "text": "The 1-in-500 river flood stands 1.74 m deep on average where wetland SH-W-10-12 goes.",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "c63a95d9e14642b4",
-    "path": "payload.sites[0].values.flood_river.mean"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_w_10_12.distance_to_heat_m",
-   "value": 126,
-   "unit": "m",
-   "text": "Wetland SH-W-10-12 lies 126 m from the nearest heat cell.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/freed_land.geojson",
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388"
-    ],
-    "step": "smallest distance between wetland and heat cell centres",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-W-10-12].properties.distance_to_heat_m"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.shade.sh_w_10_12.residents_within",
-   "value": 17217,
-   "unit": "residents",
-   "text": "17,217 residents live within 500 m of wetland SH-W-10-12 after the plan.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/shade.py",
-    "command": "uv run python -m twin_api.systems.shade (from backend/)",
-    "inputs": [
-     "plan/freed_land.geojson",
-     "plan/districts.geojson"
-    ],
-    "call_ids": [
-     "6b9539797ece4388"
-    ],
-    "step": "residents after the plan in cells whose centre is within 500 m of a wetland cell centre",
-    "output": "systems/shade.geojson",
-    "path": "features[id=SH-W-10-12].properties.residents_within"
    },
    "data_version": "2026-12-02b"
   },
@@ -9538,6 +8761,85 @@
     "step": "residents after the plan in cells whose centre is within 500 m of a wetland cell centre",
     "output": "systems/shade.geojson",
     "path": "features[id=SH-W-03-10].properties.residents_within"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_w_10_12.area_m2",
+   "value": 138049,
+   "unit": "m2",
+   "text": "Wetland SH-W-10-12 covers 138,049 m2 of freed river-flood land.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/freed_land.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "freed cells of F-10-12-flood_river, F-10-12-flood_river+flood_coast with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-W-10-12].properties.area_m2"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_w_10_12.flood_depth_mean_m",
+   "value": 1.743,
+   "unit": "m",
+   "text": "The 1-in-500 river flood stands 1.74 m deep on average where wetland SH-W-10-12 goes.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "c63a95d9e14642b4",
+    "path": "payload.sites[0].values.flood_river.mean"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_w_10_12.distance_to_heat_m",
+   "value": 126,
+   "unit": "m",
+   "text": "Wetland SH-W-10-12 lies 126 m from the nearest heat cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/freed_land.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "smallest distance between wetland and heat cell centres",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-W-10-12].properties.distance_to_heat_m"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.shade.sh_w_10_12.residents_within",
+   "value": 16820,
+   "unit": "residents",
+   "text": "16,820 residents live within 500 m of wetland SH-W-10-12 after the plan.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/shade.py",
+    "command": "uv run python -m twin_api.systems.shade (from backend/)",
+    "inputs": [
+     "plan/freed_land.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "residents after the plan in cells whose centre is within 500 m of a wetland cell centre",
+    "output": "systems/shade.geojson",
+    "path": "features[id=SH-W-10-12].properties.residents_within"
    },
    "data_version": "2026-12-02b"
   },
@@ -9701,9 +9003,9 @@
   },
   {
    "id": "valencia.shade.total.heat_cells",
-   "value": 1229,
+   "value": 1171,
    "unit": "cells of 1 ha",
-   "text": "1,229 cells of 100 m are heat cells: at least 200 residents per ha after the plan, buildings on at least 35% of the ground and tree crowns on at most 2%.",
+   "text": "1,171 cells of 100 m are heat cells: at least 200 residents per ha after the plan, buildings on at least 35% of the ground and tree crowns on at most 2%.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9724,9 +9026,9 @@
   },
   {
    "id": "valencia.shade.total.residents_in_heat_cells",
-   "value": 314398,
+   "value": 301624,
    "unit": "residents",
-   "text": "After the housing plan, 314,398 residents (37%) live in heat cells.",
+   "text": "After the housing plan, 301,624 residents (35%) live in heat cells.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9747,9 +9049,9 @@
   },
   {
    "id": "valencia.shade.total.heat_spots",
-   "value": 50,
+   "value": 46,
    "unit": "heat spots",
-   "text": "The heat cells form 50 heat spots of at least 5 cells in the plan's 1 km blocks.",
+   "text": "The heat cells form 46 heat spots of at least 5 cells in the plan's 1 km blocks.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9790,9 +9092,9 @@
   },
   {
    "id": "valencia.shade.total.street_m_planted",
-   "value": 170433,
+   "value": 169573,
    "unit": "m",
-   "text": "Tree rows line 170,433 m of street through the heat spots.",
+   "text": "Tree rows line 169,573 m of street through the heat spots.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9813,9 +9115,9 @@
   },
   {
    "id": "valencia.shade.total.crown_m2_added",
-   "value": 1696362,
+   "value": 1687880,
    "unit": "m2",
-   "text": "The tree rows add 1,696,362 m2 of tree crown.",
+   "text": "The tree rows add 1,687,880 m2 of tree crown.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9878,7 +9180,7 @@
   },
   {
    "id": "valencia.shade.total.tree_share_heat_before",
-   "value": 0.0021,
+   "value": 0.0022,
    "unit": "share of heat-spot area",
    "text": "Tree crowns cover 0.2% of the heat spots today.",
    "source": {
@@ -9901,9 +9203,9 @@
   },
   {
    "id": "valencia.shade.total.tree_share_heat_after",
-   "value": 0.1892,
+   "value": 0.1954,
    "unit": "share of heat-spot area",
-   "text": "With the tree rows, tree crowns cover 18.9% of the heat spots.",
+   "text": "With the tree rows, tree crowns cover 19.5% of the heat spots.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9944,9 +9246,9 @@
   },
   {
    "id": "valencia.shade.total.residents_shaded_before",
-   "value": 120489,
+   "value": 127545,
    "unit": "residents",
-   "text": "With today's trees, 120,489 residents (14%) would live in a shaded cell after the plan.",
+   "text": "With today's trees, 127,545 residents (15%) would live in a shaded cell after the plan.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9967,9 +9269,9 @@
   },
   {
    "id": "valencia.shade.total.residents_shaded_after",
-   "value": 271523,
+   "value": 278554,
    "unit": "residents",
-   "text": "With the tree rows, 271,523 residents (32%) live in a shaded cell.",
+   "text": "With the tree rows, 278,554 residents (32%) live in a shaded cell.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -9990,9 +9292,9 @@
   },
   {
    "id": "valencia.shade.total.residents_benchmark_before",
-   "value": 67140,
+   "value": 71342,
    "unit": "residents",
-   "text": "67,140 residents would live in a cell with at least 30% tree cover with today's trees (3-30-300 rule, https://doi.org/10.1007/s11676-022-01523-z).",
+   "text": "71,342 residents would live in a cell with at least 30% tree cover with today's trees (3-30-300 rule, https://doi.org/10.1007/s11676-022-01523-z).",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
@@ -10013,9 +9315,9 @@
   },
   {
    "id": "valencia.shade.total.residents_benchmark_after",
-   "value": 117058,
+   "value": 121064,
    "unit": "residents",
-   "text": "With the tree rows, 117,058 residents live in a cell with at least 30% tree cover.",
+   "text": "With the tree rows, 121,064 residents live in a cell with at least 30% tree cover.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/systems/shade.py",
