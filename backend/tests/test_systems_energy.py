@@ -48,3 +48,27 @@ def test_rasterize_counts_the_share_of_each_cell():
     half = {"type": "Polygon", "coordinates": [[[0.0, 0.003], [0.0005, 0.003], [0.0005, 0.004],
                                                 [0.0, 0.004], [0.0, 0.003]]]}
     assert energy.rasterize(half, Toy) == {0: 0.5}
+
+
+def test_sun_times_and_the_night_integral():
+    sunrise, sunset = energy.sun_times(39.47, -0.37, "2023-08-10", 2)
+    assert 21.0 < sunset < 21.2 and 7.0 < sunrise < 7.3
+    rise, set_ = energy.sun_times(0.0, 0.0, "2023-03-20", 0)
+    assert 12.0 < set_ - rise < 12.2
+    line = [(0.0, 0.0), (2.0, 2.0), (4.0, 0.0)]
+    assert energy.linear_integral(line, 0.0, 4.0) == 4.0
+    assert energy.linear_integral(line, 1.0, 2.0) == 1.5
+
+
+def test_district_balances_add_up_and_match_the_register():
+    feats = [f["properties"] for f in json.loads(GEOJSON.read_text())["features"]
+             if f["properties"]["kind"] == "district_balance"]
+    entries = {e["id"]: e["value"] for e in json.loads(FRAGMENT.read_text())["numbers"]}
+    assert len(feats) == entries["valencia.energy.districts.count"]
+    for p in feats:
+        assert abs(p["demand_gwh"] - p["cooling_gwh"] - p["other_gwh"]) <= 0.002
+        if p["rooftop_pv_gwh"] != p["demand_gwh"]:  # equal after rounding: the unrounded values decide
+            assert p["self_sufficient"] == (p["rooftop_pv_gwh"] > p["demand_gwh"])
+        assert p["night_storage_mwh"] >= p["evening_peak_mw"]
+    self_sufficient = sum(p["residents"] for p in feats if p["self_sufficient"])
+    assert self_sufficient == entries["valencia.energy.districts.self_sufficient_residents"]

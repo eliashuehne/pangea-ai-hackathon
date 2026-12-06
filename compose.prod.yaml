@@ -1,0 +1,46 @@
+# Hosted stack on the oc server, layered on top of compose.yaml:
+#   docker compose -f compose.yaml -f compose.prod.yaml --env-file /srv/pangea-twin/.env up -d --build --wait
+# The env file lives only on the server (mode 600, owner deploy). It holds the
+# database password and any PangeAI credentials, so none of them sit in git or GitHub.
+
+x-prod-backend-env: &prod-backend-env
+  DATABASE_URL: postgresql://twin:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the server env file}@db:5432/twin
+  TWIN_DATA_SOURCE: ${TWIN_DATA_SOURCE:-postgis}
+  TWIN_FIXTURE_ROOT: /app/repo
+
+x-secrets: &secrets
+  env_file:
+    - path: ${TWIN_ENV_FILE:-/srv/pangea-twin/.env}
+      required: false
+
+services:
+  db:
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the server env file}
+
+  migrate:
+    image: pangea-digital-twin-backend:prod
+    environment: *prod-backend-env
+
+  api:
+    <<: *secrets
+    image: pangea-digital-twin-backend:prod
+    restart: unless-stopped
+    environment: *prod-backend-env
+
+  worker:
+    <<: *secrets
+    image: pangea-digital-twin-backend:prod
+    restart: unless-stopped
+    environment: *prod-backend-env
+
+  web:
+    image: pangea-digital-twin-web:prod
+    build:
+      context: ./web
+      target: prod
+    restart: unless-stopped
+    environment: !reset {}
+    ports: !override
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
