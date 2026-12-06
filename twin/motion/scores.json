@@ -92,6 +92,7 @@
         "water_alpha": [ { "t": 5.8, "v": 1 }, { "t": 5.81, "v": 0.6 } ],
         "vacate": [ { "t": 6, "v": 0 }, { "t": 8.2, "v": 1, "ease": "linear" } ],
         "moves": [ { "t": 6.2, "v": 0 }, { "t": 9.6, "v": 1, "ease": "linear" } ],
+        "moves_lines": [ { "t": 6.2, "v": 0 }, { "t": 6.8, "v": 0.45, "ease": "linear" }, { "t": 9.2, "v": 0.45 }, { "t": 10, "v": 0, "ease": "linear" } ],
         "green": [ { "t": 7, "v": 0 }, { "t": 9.4, "v": 1, "ease": "linear" } ],
         "receive": [ { "t": 8, "v": 0 }, { "t": 9.6, "v": 1, "ease": "linear" } ],
         "network": [ { "t": 8.6, "v": 0 }, { "t": 11.4, "v": 1, "ease": "linear" } ]

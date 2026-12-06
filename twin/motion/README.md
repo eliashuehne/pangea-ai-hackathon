@@ -19,12 +19,18 @@ Then open http://localhost:8824/twin/motion/ .
 | `&autoplay=1`, `&loop=1` | Play once, or again and again. |
 | `&hud=1` | Score time and frames per second. |
 | `&caption=0` | No caption. |
-| `&nav=twin`, `&nav=tuned` | Free navigation with the twin's controller settings, or with the settings this study proposes. |
+| `&nav=twin`, `&nav=tuned` | Free navigation with the twin's controller settings, or with the settings this study proposes. `&inertia=<ms>` and `&zoomspeed=<n>` try other values. |
 | `&dpr=1` | Render at lower resolution. |
 
 Keys: `Space` plays the current score, `1` `2` `3` play B1 to B3, `F` hands the camera to the mouse.
 
-For a recorder: wait for `body[data-ready="1"]`, then call `study.play()`. The page fires the window event `study` with `detail.type` `start` and `end`. `study.seek(t, dir)` shows a still.
+For a recorder: wait for `body[data-ready="1"]`. Then either call `study.play()` (the page runs on its clock), or set the time of every frame yourself with `await study.step(t)` and take one screenshot after each call. The page fires the window event `study` with `detail.type` `start` and `end`. `study.seek(t, dir)` shows a still.
+
+## Recording: what was measured
+
+demoreel `webrec` slows the page clock tenfold and expects one screenshot every 167 ms. On this page at 2560 x 1440 one screenshot took 214 to 350 ms (headless Chrome 158 on an M3 Pro, measured on 5 December). The recorder then runs late, the page clock runs on, and the film plays up to twice as fast as the score in those passages. A panel with `backdrop-filter` alone added about 120 ms per screenshot, so the caption here has none.
+
+The clips of this study were therefore taken frame by frame with `study.step(n / 60)`: the recorder sets the time, waits for the picture and takes the screenshot. The length of a take then does not depend on the speed of the machine. 14 seconds of film took 93 to 117 seconds to capture with three takes running at once.
 
 ## Time
 
@@ -60,7 +66,7 @@ Everything on screen is a pure function of the score time `t`. While a score pla
 | `tracks.receive` | Buildings in districts where at least 20 percent of the plan residents move in get a warm tone and grow by 22 percent. Both are display assumptions of this study. |
 | `tracks.network` | Growth of the network, in order of the distance along the network. |
 | `wave` | The order in which `vacate`, `green` and the start of each move pass over the city: `"none"` (all at once), `"radial"` (outwards from `origin` over `radius_m`) or `"directional"` (along `bearing` from `origin` over `length_m`). `soft` is the width of the soft edge. |
-| `moves_style` | `"arcs"` with a peak height as a share of the length, or `"tokens"` that slide over the ground. `trail` is the length of the mark. |
+| `moves_style` | `"arcs"` with a peak height as a share of the length and a travelling mark of length `trail`, or `"tokens"`: one dot per move slides over the ground. |
 | `captions` | Text from `twin/tour/tour.json`: `scene` is the scene id, `step` an index into its `steps`. The texts are not changed. `count` says how the first number of the caption appears: `"continuous"` follows the track named in `follow`, `"steps"` follows it in that many steps, `"none"` shows the final number at once. Numbers come from `data/numbers.json`. |
 | `curves` | Name to cubic-bezier control points `[x1, y1, x2, y2]`, as in CSS. |
 

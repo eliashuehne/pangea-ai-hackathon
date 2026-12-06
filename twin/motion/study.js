@@ -18,6 +18,7 @@
 //   ?autoplay=1     play once after loading   ?loop=1  play again and again
 //   ?hud=1          score time and frames per second
 //   ?nav=tuned      free navigation with the controller settings this study proposes
+//                   (&inertia=<ms> and &zoomspeed=<n> try other values); ?nav=twin uses the twin's settings
 //   ?dpr=1          render at lower resolution
 
 import { createIO } from '../src/core/io.js';
@@ -476,8 +477,8 @@ function setScore(id) {
   for (const r of D.moves) {
     const peak = Math.max(60, r.length * (style.height || 0));
     r.path = style.height > 0 ? r.flat.map((q, k) => [q[0], q[1], 2 + r.unit[k] * peak]) : r.flat;
-    const start = (score.wave && score.wave.type !== 'none' ? r.order : hash(r.i, 7)) * (1 - r.travel);
-    r.times = r.u.map((u) => start + r.travel * u);
+    r.t0 = (score.wave && score.wave.type !== 'none' ? r.order : hash(r.i, 7)) * (1 - r.travel);
+    r.times = r.u.map((u) => r.t0 + r.travel * u);
   }
   orderKey++;
   snapshotFor = -1;
@@ -540,7 +541,7 @@ const lighting = new deck.LightingEffect({
 if (SHADOW) lighting.shadowColor = [20, 30, 50, 0.22];
 const filterExt = new deck.DataFilterExtension({ filterSize: 1 });
 const NAV = params.get('nav') === 'tuned'
-  ? { inertia: 900, scrollZoom: { smooth: true, speed: 0.006 }, dragRotate: true, touchRotate: true, keyboard: true }
+  ? { inertia: Number(params.get('inertia')) || 600, scrollZoom: { smooth: true, speed: Number(params.get('zoomspeed')) || 0.003 }, dragRotate: true, touchRotate: true, keyboard: true }
   : { inertia: 250, touchRotate: true, dragRotate: true }; // the twin's settings today (core/main.js)
 
 const WIRE = params.get('wire') !== '0'; // fine roof and wall lines, so light buildings read on a light ground
@@ -552,6 +553,7 @@ let armed = -1;
 let playing = false;
 let dirty = true;
 let fixed = true; // false once the user may move the camera freely
+let stepping = false; // true while a recorder sets the time of every frame with study.step(t)
 
 setScore(scoreId);
 let t = params.has('t') ? Math.max(0, Number(params.get('t')) || 0) : 0;
@@ -654,12 +656,31 @@ function layersAt(S) {
       id: 'moves-lines', data: D.movesMajor, getPath: (d) => d.path, getWidth: (d) => d.width * 1.1, widthUnits: 'meters', widthMinPixels: 0.8,
       getColor: LOOK.moves, opacity: 0.62 * S.moves_lines, capRounded: true, jointRounded: true, updateTriggers: { getPath: orderKey }
     }),
-    S.moves > 0 && S.moves < 1 && new L.TripsLayer({
+    !tokens && S.moves > 0 && S.moves < 1 && new L.TripsLayer({
       id: 'moves', data: D.moves, getPath: (d) => d.path, getTimestamps: (d) => d.times,
-      currentTime: S.moves * (1 + trail), trailLength: trail, fadeTrail: !tokens,
-      getColor: LOOK.moves, getWidth: (d) => d.width * (tokens ? 2.6 : 1), widthUnits: 'meters', widthMinPixels: tokens ? 3.5 : 1.6,
-      capRounded: true, jointRounded: true, opacity: tokens ? 0.9 : 0.8,
+      currentTime: S.moves * (1 + trail), trailLength: trail, fadeTrail: true,
+      getColor: LOOK.moves, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 1.6,
+      capRounded: true, jointRounded: true, opacity: 0.8,
       updateTriggers: { getPath: orderKey, getTimestamps: orderKey }
+    }),
+    // tokens: one dot per move slides over the ground from its block to its district
+    tokens && S.moves > 0 && S.moves < 1 && new L.ScatterplotLayer({
+      id: 'moves-tokens', data: D.moves,
+      getPosition: (d) => {
+        const e = smooth(clamp01((S.moves - d.t0) / d.travel));
+        return [lerp(d.from[0], d.to[0], e), lerp(d.from[1], d.to[1], e), 8];
+      },
+      getFillColor: (d) => {
+        const u = (S.moves - d.t0) / d.travel;
+        return [LOOK.moves[0], LOOK.moves[1], LOOK.moves[2], u > 0 && u < 1 ? 235 : 0];
+      },
+      getLineColor: (d) => {
+        const u = (S.moves - d.t0) / d.travel;
+        return [255, 255, 255, u > 0 && u < 1 ? 235 : 0];
+      },
+      getRadius: (d) => d.width * 3.6, radiusUnits: 'meters', radiusMinPixels: 4.5,
+      stroked: true, getLineWidth: 1.5, lineWidthUnits: 'pixels',
+      updateTriggers: { getPosition: S.moves, getFillColor: S.moves, getLineColor: S.moves }
     })
   ];
 }
@@ -690,7 +711,7 @@ function draw(time, { camera = true } = {}) {
     const i = shotIndexAt(cam, time);
     const s = cam.shots[i];
     const next = cam.shots[i + 1];
-    if (playing && next && next.in === 'dissolve' && time >= next.from - SNAPSHOT_LEAD_S) armed = i + 1;
+    if ((playing || stepping) && next && next.in === 'dissolve' && time >= next.from - SNAPSHOT_LEAD_S) armed = i + 1;
     if (s.in === 'dissolve' && snapshotFor === i) veil = 1 - CURVES.inOut(clamp01((time - s.from) / (s.in_s || 0.6)));
   }
   dissolve.style.opacity = String(veil);
@@ -730,9 +751,10 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-function play(id) {
+function play(id, from = 0) {
   if (id) setScore(String(id).toUpperCase());
-  t = 0;
+  stepping = false;
+  t = Math.max(0, Number(from) || 0);
   fixed = true;
   playing = true;
   dirty = true;
@@ -740,11 +762,25 @@ function play(id) {
 }
 function seek(time, id) {
   if (id) setScore(String(id).toUpperCase());
+  stepping = false;
   playing = false;
   fixed = true;
   t = Math.max(0, Math.min(score.duration_s, Number(time) || 0));
   dirty = true;
 }
+/**
+ * For a recorder that sets the time of every frame itself: draws the moment `time` as part of a take
+ * (dissolves included) and resolves once the picture is on screen. Call it with rising times.
+ */
+function step(time) {
+  playing = false;
+  stepping = true;
+  fixed = true;
+  t = Math.max(0, Math.min(score.duration_s, Number(time) || 0));
+  draw(t);
+  return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(t))));
+}
+
 /** Leave the score: the layers stay as they are, the camera belongs to the user. */
 function free() {
   playing = false;
@@ -755,6 +791,7 @@ function free() {
 window.study = {
   play,
   seek,
+  step,
   free,
   setScore,
   scores: scoreFile.scores,
