@@ -1,0 +1,114 @@
+{
+  "project": "Mycelium",
+  "team": [
+    "Elias",
+    "Peter",
+    "Johannes"
+  ],
+  "one_liner": "Moves homes out of hazard zones and links them on safe streets.",
+  "event": "TUM.ai SF Hackathon",
+  "music": "",
+  "music_start": "auto",
+  "beats": [
+    {
+      "id": "hook",
+      "kind": "clip",
+      "src": "clips/hook.mp4",
+      "dur": 4,
+      "frame": "full",
+      "kicker": "Mycelium",
+      "caption": "A street network that grows around *hazards*",
+      "sketch": "Valencia at night from above. Threads of the grown network spread from the neighbourhoods along the streets; the hazard zones stay empty."
+    },
+    {
+      "id": "name",
+      "kind": "title",
+      "dur": 3,
+      "text": "*Mycelium*",
+      "sub": "Plans cities around their hazard zones"
+    },
+    {
+      "id": "valencia",
+      "kind": "clip",
+      "src": "clips/valencia.mp4",
+      "dur": 4,
+      "frame": "full",
+      "kicker": "Valencia, Spain",
+      "caption": "*860,025* residents",
+      "sketch": "Flight from the sea over Valencia in evening light toward the old riverbed."
+    },
+    {
+      "id": "flood2024",
+      "kind": "title",
+      "dur": 4,
+      "eyebrow": "29 October 2024",
+      "text": "Floods kill *222 people* in the region",
+      "sub": "Government of Spain, 29 November 2024"
+    },
+    {
+      "id": "worstcase",
+      "kind": "clip",
+      "src": "clips/worstcase.mp4",
+      "dur": 6,
+      "frame": "full",
+      "kicker": "PangeAI worst case: 1-in-500 river flood",
+      "caption": "*83,230* residents live in the flood zone",
+      "sketch": "The toolkit's river flood rises in the old bed; affected houses turn blue; the camera pulls back."
+    },
+    {
+      "id": "moves",
+      "kind": "clip",
+      "src": "clips/moves.mp4",
+      "dur": 7,
+      "frame": "full",
+      "kicker": "Make room",
+      "caption": "*169,936* residents move to safe land",
+      "sketch": "Two moves one after the other: circle at the origin shrinks, line with markers, circle at the target grows; cleared land turns into park."
+    },
+    {
+      "id": "crossings",
+      "kind": "clip",
+      "src": "clips/crossings.mp4",
+      "dur": 4,
+      "frame": "full",
+      "kicker": "Network",
+      "caption": "*18* crossings hardened above flood level",
+      "sketch": "Flood on; the network stays connected; hardened crossings glow above the water."
+    },
+    {
+      "id": "night",
+      "kind": "clip",
+      "src": "clips/night.mp4",
+      "dur": 6,
+      "frame": "full",
+      "kicker": "At night",
+      "caption": "*6* substations rebuilt outside hazard zones",
+      "sketch": "Night, today: flood rises, lights in flooded houses go out, 6 substations in zones go dark. Cut to the plan: same flood, replacement substations on safe land, the city stays lit."
+    },
+    {
+      "id": "valencia_result",
+      "kind": "clip",
+      "src": "clips/valencia_result.mp4",
+      "dur": 4,
+      "frame": "full",
+      "kicker": "Valencia, all worst cases",
+      "caption": "About *111,000* people out of hazard zones",
+      "sketch": "All worst cases on the plan at once; every counter shows 0."
+    },
+    {
+      "id": "karachi",
+      "kind": "clip",
+      "src": "clips/karachi.mp4",
+      "dur": 6,
+      "frame": "full",
+      "kicker": "Same rule, Karachi",
+      "caption": "*7.0 million* people out of hazard zones",
+      "sketch": "Karachi in the twin: zones and moves in the 3D window, then the camera rises to the whole city."
+    },
+    {
+      "id": "team",
+      "kind": "team",
+      "dur": 4
+    }
+  ]
+}
