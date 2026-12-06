@@ -271,6 +271,8 @@ def plan_city(hazards: Path, cover: Path) -> dict:
 
     in_zone_lower = sum(max((num(pop[i]) * num(ba[A[h]][i]) for h in counted), default=0.0)
                         for i in range(n_cells) if inside[i])
+    after_lower = sum(max((after[i] * num(ba[A[h]][i]) for h in counted), default=0.0)
+                      for i in range(n_cells) if inside[i])
     in_zone_upper = sum(min(1.0, sum(num(ba[A[h]][i]) for h in counted)) * num(pop[i])
                         for i in range(n_cells) if inside[i])
     return {
@@ -293,6 +295,8 @@ def plan_city(hazards: Path, cover: Path) -> dict:
             "longest_move_m": max_dist,
             "density_cap_per_ha": cap,
             "flows": len(flows),
+            "residents_in_zones_after_plan_lower": after_lower,
+            "residents_out_of_zones_lower": in_zone_lower - after_lower,
             "residents_in_zone_today_grid": today_zone,
             "residents_in_zone_after_plan_grid": after_zone,
         },
@@ -390,6 +394,16 @@ def numbers_fragments(project: str, name: str, calls: dict, check: dict, files: 
                   "source": script("stats.residents_in_zones_lower", "Largest zone share per cell times residents, summed."),
                   "used_in": ["twin", "film"]})
     alloc = f"Make Room allocation on {block} of the {grid}."
+    plan += [
+        {"id": f"{project}.plan.any_zone.residents_lower", "unit": "residents",
+         "text": (f"Residents of {name} in at least one counted zone after the Make Room rule, lower bound: per cell "
+                  f"the largest zone share times the residents after the moves, summed over the {grid}."),
+         "source": script("stats.residents_in_zones_after_plan_lower", alloc), "used_in": ["twin", "film"]},
+        {"id": f"{project}.plan.out_of_zones.residents_lower", "unit": "residents",
+         "text": (f"Residents of {name} the Make Room rule takes out of the counted zones: residents in at least one "
+                  f"zone today minus after the moves, both as lower bounds on the {grid}."),
+         "source": script("stats.residents_out_of_zones_lower", alloc), "used_in": ["twin", "film"]},
+    ]
     plan += [
         {"id": f"{project}.plan.moves.residents", "unit": "residents",
          "text": f"Residents of {name} who move off cells in a counted zone under the Make Room rule, counted on the {grid}.",
