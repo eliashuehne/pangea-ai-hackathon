@@ -4,6 +4,7 @@ import type {
   JobList,
   LayerList,
   NumberList,
+  PlaceSuggestionList,
   ProjectCreate,
   ProjectDetail,
   ProjectList,
@@ -71,4 +72,5 @@ export const api = {
   listLayers: (id: string) => request<LayerList>(`/projects/${enc(id)}/layers`),
   listNumbers: (id: string) => request<NumberList>(`/projects/${enc(id)}/numbers`),
   listReceipts: (id: string) => request<ReceiptList>(`/projects/${enc(id)}/receipts`),
+  suggestPlaces: (q: string) => request<PlaceSuggestionList>(`/places/suggest?q=${enc(q)}`),
 };

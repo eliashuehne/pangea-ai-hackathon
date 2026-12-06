@@ -161,3 +161,18 @@ export interface Inventory {
 export interface JobList {
   jobs: Job[];
 }
+
+// Mirrors backend/twin_api/places.py. Example: contracts/examples/place-suggestions.json.
+export interface PlaceSuggestion {
+  name: string;
+  country: string;
+  country_code: string;
+  region: string | null;
+  population: number;
+  lat: number;
+  lon: number;
+}
+
+export interface PlaceSuggestionList {
+  suggestions: PlaceSuggestion[];
+}
