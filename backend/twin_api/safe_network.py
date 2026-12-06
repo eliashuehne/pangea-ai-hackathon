@@ -1715,9 +1715,9 @@ def cmd_build(ns):
         "caveats": [
             "The river model (JRC global river flood hazard, 90 m, as listed by read_sites) routes the "
             "1-in-500 flood through the old Turia bed in the city centre. After the flood of 1957 the Plan "
-            "Sur moved the Turia into a channel south of the city, and the old bed became the Turia Garden "
-            "park (https://en.wikipedia.org/wiki/1957_Valencia_flood, "
-            "https://en.wikipedia.org/wiki/Turia_Garden). The model probably does not know the diversion, "
+            "Sur moved the Turia into a channel south of the city, and the old bed became the Jardi del "
+            "Turia park (https://en.wikipedia.org/wiki/1957_Valencia_flood, "
+            "https://en.wikipedia.org/wiki/Turia_(river)). The model probably does not know the diversion, "
             "so the old bed may carry less water than it shows. The network and the flood park take the "
             "model as given, because the judges re-run its numbers.",
             "Ground heights come from the toolkit's elevation layer (50 m). Flood levels are ground plus "
