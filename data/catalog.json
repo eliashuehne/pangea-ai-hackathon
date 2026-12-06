@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 220,
+  "lines": 221,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 32,
-   "read_sites": 84,
+   "read_sites": 85,
    "save_shapes": 21,
    "find_scenes": 8
   },
   "status": {
-   "finished": 186,
+   "finished": 187,
    "error": 6,
    "call_again": 28
   },
@@ -1083,8 +1083,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2541664,
-   "sha256": "2d7a5190d7695bb27c7f3d81bc3cae13d7dc3c2c92e8fe101bc9ee08cc2cfdcc",
+   "bytes": 2555957,
+   "sha256": "c45e1e648542f40789e9c8ec5c14d506e7a2d3acfd88a9eea2e1ffa4cdcc0e03",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1094,7 +1094,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 220
+    "lines": 221
    }
   },
   {
@@ -1701,8 +1701,8 @@
   },
   {
    "path": "data/numbers.d/shelters.json",
-   "bytes": 1132568,
-   "sha256": "f00f1becb09a42c0d013bf7808f84abe55115f95703cc8f4d7b77cc989b407ba",
+   "bytes": 1194472,
+   "sha256": "639e25e36fcd7209a0aaf40a7001265e92e6513de1bc3a4c0806e714562cbb36",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1761,8 +1761,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 2054131,
-   "sha256": "d17a1dbbd919175e3ac6e6319b80c5c43b6f9937be224130e3460a8bb39ff47a",
+   "bytes": 2152997,
+   "sha256": "b85f297b92e01cff364f4d3278a0b01de0f5d9a640bba348294a1da3e83342bd",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3655,8 +3655,8 @@
   },
   {
    "path": "systems/cool_refuges.geojson",
-   "bytes": 235881,
-   "sha256": "671fafdce945983e597a2dee01c91cc7e09df4f172d2b0ce545cd1dc9869bb6a",
+   "bytes": 236219,
+   "sha256": "24d0b96ad20fe675f6e501a2dc622f923c1ed5476f956c0493c8aafeb8fcb2e1",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -4117,8 +4117,8 @@
   },
   {
    "path": "systems/shelter_receipts.json",
-   "bytes": 127971,
-   "sha256": "9adc12446e802bf197653563bc00df7b6ae2cf8200759f1330c8db88bae172ed",
+   "bytes": 146879,
+   "sha256": "77becf776d1f8179f96196e7e47845fb29391058206264270b7f240e6848517a",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4133,8 +4133,8 @@
   },
   {
    "path": "systems/shelter_receipts_pending.json",
-   "bytes": 34508,
-   "sha256": "cec8d64b9bbd1622d0da8be5fca1e1d132394fd28b53641af6f2cba67c10ff74",
+   "bytes": 5110,
+   "sha256": "8f05d5ab9992779668d0ba82f3b1ebb90a7785e205d4a6f3439d69a66ef51246",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4178,8 +4178,8 @@
   },
   {
    "path": "systems/shelters.geojson",
-   "bytes": 686413,
-   "sha256": "504febee2ea0c663242f9e1a44c8eb17cde77643eac1f14ab5014417c59ef79b",
+   "bytes": 787599,
+   "sha256": "e4533d63340d1ec883e2102d774cefe8715c0a5e6b3598fccb89ff8e2cc02122",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -4206,6 +4206,7 @@
      "id",
      "kind",
      "liquefaction_data",
+     "name",
      "need_covered_by_building",
      "need_covered_nearby",
      "numbers",
@@ -4221,6 +4222,7 @@
      "walk_limit_m",
      "walk_max_m",
      "walk_mean_m",
+     "why",
      "zone_share_grid",
      "zone_share_receipt"
     ]
@@ -4237,8 +4239,8 @@
   },
   {
    "path": "systems/shelters_config.json",
-   "bytes": 3059,
-   "sha256": "8e7c56e6878bb0ce00bfaa6e1b44e9d15d252bc152d2142129af74b626b2c44b",
+   "bytes": 3238,
+   "sha256": "b91e7bbb48dc58159e41d17b7ac481e8402731d45924c0ab4b5013f182bec253",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4271,14 +4273,15 @@
      "park_snap_max_m",
      "sensitivity_limits_m",
      "data_version",
-     "network_note"
+     "network_note",
+     "regional_check_districts"
     ]
    }
   },
   {
    "path": "systems/shelters_meta.json",
-   "bytes": 76821,
-   "sha256": "7ff54626b331a6094dc4811fa2c26fe88453b5c1474976b4a365e810ac64fbf3",
+   "bytes": 77637,
+   "sha256": "0e892c0ac49450339521d2a8bb0dfc750d448f821c25a81ebd5073edc00a48c9",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -4304,8 +4307,8 @@
   },
   {
    "path": "systems/sites.geojson",
-   "bytes": 2579873,
-   "sha256": "0afe6e5a34e94b2b6e9fb54df3c523dce1ae3611c425c5cbe9d32a4cb1256f1c",
+   "bytes": 2674649,
+   "sha256": "921504966b68629b3000d421b9638d8abe7f102ed44f791e94a0665a5170960e",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
