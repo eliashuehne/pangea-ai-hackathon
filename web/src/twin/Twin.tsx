@@ -986,7 +986,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
       {SurfaceMount && showUi ? (
         <SurfaceMount
           project={project}
-          cityName={data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)}` : project}
+          cityName={name}
           view={view}
           changeView={changeView}
           groundMode={groundMode}
