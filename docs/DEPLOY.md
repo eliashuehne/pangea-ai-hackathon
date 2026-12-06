@@ -1,6 +1,6 @@
 # Hosted deploy on the oc server
 
-Every push to `main` runs the checks on GitHub-hosted runners and then deploys to the oc server (Oracle ARM VM, 2 cores, 11 GiB RAM). The backend tests run in two shards (`backend tests (1/2)` and `backend tests (2/2)`), next to the web build, the lint job and, on pull requests, a buildx build of both Dockerfiles. A single `checks` job gates the deploy. Pull requests stop there.
+Every push to `main` runs the checks on GitHub-hosted runners and then deploys to the oc server (Oracle ARM VM, 2 cores, 11 GiB RAM). The backend tests run in two shards (`backend tests (1/2)` and `backend tests (2/2)`), next to the web build and the lint job. A single `checks` job gates the deploy. Pull requests and pushes to other branches start no CI; run the checks from the README locally before you push.
 
 Two jobs run on a self-hosted runner on the oc server. The runner runs as the system user `deploy`, which is in the `docker` group and has no sudo.
 
@@ -46,7 +46,7 @@ A data migration is a module `d<NNNN>_<what>.py` with a docstring (its first lin
 
 The current data migrations create the Valencia project, replay its import from `data/calllog.jsonl` into revision 1 (skipped while `TWIN_SEED=0`) and copy `data/city/valencia` into PostGIS.
 
-The backend test jobs run against a fresh PostGIS service, so every PR runs all migrations from an empty database.
+The backend test jobs run against a fresh PostGIS service, so every push to `main` runs all migrations from an empty database before it deploys.
 
 ### Backups
 
