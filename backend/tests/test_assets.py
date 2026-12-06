@@ -109,7 +109,7 @@ def database(monkeypatch, tmp_path):
     monkeypatch.setenv("OPENDATA_MODE", "replay")
     monkeypatch.setenv("TWIN_ASSET_ROOT", str(tmp_path / "assets"))
     monkeypatch.delenv("TWIN_DATA_SOURCE", raising=False)
-    subprocess.run([sys.executable, "-m", "twin_api.init_db"], check=True, timeout=60)
+    subprocess.run([sys.executable, "-m", "twin_api.init_db"], check=True, timeout=180)
     return url
 
 

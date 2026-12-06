@@ -70,7 +70,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from ..grid import COMPARED, num, read_grid
+from ..grid import COMPARED, Grid, num
 
 from ..paths import REPO_ROOT as ROOT
 CITY = "valencia"
@@ -177,43 +177,6 @@ def interior_point(ring, cx, cy):
 
 # ---------------------------------------------------------------- grids
 
-class Grid:
-    def __init__(self, path):
-        names, bands, meta = read_grid(str(path))
-        self.col = {n: i for i, n in enumerate(names)}
-        self.bands = bands
-        self.w, self.h = meta["width"], meta["height"]
-        self.px, self.west, self.north = meta["pixel_deg"], meta["west"], meta["north"]
-
-    def band(self, name):
-        return self.bands[self.col[name]]
-
-    def index(self, lon, lat):
-        c = math.floor((lon - self.west) / self.px)
-        r = math.floor((self.north - lat) / self.px)
-        if 0 <= c < self.w and 0 <= r < self.h:
-            return r * self.w + c
-        return None
-
-    def centre(self, i):
-        r, c = divmod(i, self.w)
-        return self.west + (c + 0.5) * self.px, self.north - (r + 0.5) * self.px
-
-    def cells(self, x0, y0, x1, y1, clamp=False):
-        """Cells overlapping a lon/lat box. None if the box leaves the grid
-        (unless clamp)."""
-        c0 = math.floor((x0 - self.west) / self.px)
-        c1 = math.floor((x1 - self.west) / self.px)
-        r0 = math.floor((self.north - y1) / self.px)
-        r1 = math.floor((self.north - y0) / self.px)
-        if clamp:
-            c0, r0 = max(c0, 0), max(r0, 0)
-            c1, r1 = min(c1, self.w - 1), min(r1, self.h - 1)
-        elif c0 < 0 or r0 < 0 or c1 >= self.w or r1 >= self.h:
-            return None
-        return [r * self.w + c for r in range(r0, r1 + 1) for c in range(c0, c1 + 1)]
-
-
 class Ground:
     """Safe ground from the 100 m and 50 m grids."""
 
@@ -222,7 +185,7 @@ class Ground:
         n = g100.w * g100.h
         pop = g100.band("population")
         self.inside = [not math.isnan(v) for v in pop]
-        self.counted = [h for h in COMPARED if h in g100.col]
+        self.counted = [h for h in COMPARED if h in g100.bands]
         zb = [g100.band(h) for h in self.counted]
         self.zone100 = [max(num(b[i]) for b in zb) for i in range(n)]
         self.safe100 = [self.inside[i] and self.zone100[i] == 0 for i in range(n)]
@@ -248,10 +211,10 @@ class Ground:
         self.safe50 = [self.inside50[j] and num(fc[j]) == 0 and num(fr[j]) == 0 for j in range(m)]
 
     def point(self, lon, lat):
-        i = self.g100.index(lon, lat)
+        i = self.g100.cell_of(lon, lat)
         if i is None or not self.safe100[i]:
             return False
-        j = self.g50.index(lon, lat)
+        j = self.g50.cell_of(lon, lat)
         return j is not None and self.safe50[j]
 
     def walk_point(self, lon, lat):
@@ -260,10 +223,10 @@ class Ground:
         100 m grid (the rule of the network model)."""
         if self.street_rule == "both_grids":
             return self.point(lon, lat)
-        i = self.g100.index(lon, lat)
+        i = self.g100.cell_of(lon, lat)
         if i is None or not self.safe100_dry[i]:
             return False
-        j = self.g50.index(lon, lat)
+        j = self.g50.cell_of(lon, lat)
         return j is not None and self.safe50[j]
 
     def box(self, x0, y0, x1, y1):
@@ -436,7 +399,7 @@ class Snapper:
         k = max(1, math.ceil(d / self.step))
         g100, safe = self.ground.g100, self.ground.safe100
         for t in range(k + 1):
-            i = g100.index(a[0] + (b[0] - a[0]) * t / k, a[1] + (b[1] - a[1]) * t / k)
+            i = g100.cell_of(a[0] + (b[0] - a[0]) * t / k, a[1] + (b[1] - a[1]) * t / k)
             if i is None or not safe[i]:
                 return False
         return True
@@ -585,7 +548,7 @@ def building_candidates(buildings, ground, g100, metric, cfg):
             st["not_eligible"] += 1
             continue
         px, py = interior_point(ring, cx, cy)
-        i = g100.index(px, py)
+        i = g100.cell_of(px, py)
         if i is None or not ground.inside[i] or ground.edge[i] or not ground.point(px, py):
             st["city_edge"] += 1
             continue
@@ -797,7 +760,7 @@ def main() -> int:
                 for cell in home_idx.get((kx + dx, ky + dy), ()):
                     cxy = g100.centre(cell)
                     d = metric.d((lon, lat), cxy)
-                    if d <= cfg["snap_max_m"] and (cell == g100.index(lon, lat) or snap.line_safe((lon, lat), cxy, d)):
+                    if d <= cfg["snap_max_m"] and (cell == g100.cell_of(lon, lat) or snap.line_safe((lon, lat), cxy, d)):
                         out.append((cell, d))
         return out
 
@@ -887,7 +850,7 @@ def main() -> int:
     rsites = receipts.get("sites", {})
     receipt_calls = sorted({v["call_id"] for v in receipts.get("groups", {}).values()})
     named_idx = NodeIndex(g, metric, list(g.name_of))
-    liq_classes = [b for b in g100.col if b.startswith("liquefaction:") and b != "liquefaction:in_zone"]
+    liq_classes = [b for b in g100.bands if b.startswith("liquefaction:") and b != "liquefaction:in_zone"]
 
     # floor area of the buildings on safe ground near each site (a shelter can
     # spread over its neighbours when one building is too small)
@@ -918,11 +881,11 @@ def main() -> int:
         x0, y0, x1, y1 = site["bbox"]
         mxd, myd = site["margin_m"] / metric.kx, site["margin_m"] / metric.ky
         zshare = ground.box_shares(x0 - mxd, y0 - myd, x1 + mxd, y1 + myd)
-        j = g50.index(site["lon"], site["lat"])
+        j = g50.cell_of(site["lon"], site["lat"])
         elev = None if j is None or math.isnan(ground.elev[j]) else round(ground.elev[j], 1)
         rec = rsites.get(f"{rnd(site['lon']):.7f},{rnd(site['lat']):.7f}")
         near_fa, near_n = nearby_floor_area(site["lon"], site["lat"])
-        ci = g100.index(site["lon"], site["lat"])
+        ci = g100.cell_of(site["lon"], site["lat"])
         liq_data = ci is not None and sum(num(g100.band(b)[ci]) for b in liq_classes) > 0
         if site["tier"] == 3:
             what = "a new shelter inside a home block"
@@ -1045,7 +1008,7 @@ def main() -> int:
     walk_nodes = defaultdict(list)
     for n in range(len(g.lon)):
         if g.adj_all[n]:
-            c = g100.index(g.lon[n], g.lat[n])
+            c = g100.cell_of(g.lon[n], g.lat[n])
             if c is not None:
                 walk_nodes[c].append(n)
     all_idx = NodeIndex(g, metric, [n for n in range(len(g.lon)) if g.adj_all[n]], cell_m=100.0)
@@ -1140,7 +1103,7 @@ def main() -> int:
                     for t in range(k + 1):
                         x = a_[0] + (b_[0] - a_[0]) * t / k
                         y = a_[1] + (b_[1] - a_[1]) * t / k
-                        i = g100.index(x, y)
+                        i = g100.cell_of(x, y)
                         if i is None or not ground.inside[i]:
                             outside += 1
                         elif not ground.walk_point(x, y):

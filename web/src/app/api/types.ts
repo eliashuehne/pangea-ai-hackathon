@@ -12,12 +12,31 @@ export type ProjectStatus =
 
 export type JobState = "queued" | "running" | "succeeded" | "failed";
 
+// Example: contracts/examples/project-list.json. The fixture source leaves the summary fields null.
 export interface ProjectSummary {
   id: string;
   name: string;
   boundary_ref: string | null;
   status: ProjectStatus;
   revision: number | null;
+  country?: string | null;
+  residents?: number | null;
+  hazards_passing?: number | null;
+  hazards_minimum?: number | null;
+  check_call_id?: string | null;
+  message?: string | null;
+  updated_at?: string | null;
+  job?: JobProgress | null;
+  thumbnail?: string | null; // href of the 3D preview of the current revision
+}
+
+export interface JobProgress {
+  kind: "locate" | "import" | string;
+  state: JobState;
+  step: string | null;
+  steps_done: number;
+  steps_total: number;
+  message: string | null;
 }
 
 export interface ProjectList {
@@ -207,4 +226,53 @@ export interface PlaceSuggestion {
 
 export interface PlaceSuggestionList {
   suggestions: PlaceSuggestion[];
+}
+
+// Mirrors backend/twin_api/admin/api.py. Examples: contracts/examples/admin-*.json.
+export type StorageGroup = "jobs" | "revisions" | "map" | "numbers" | "receipts" | "city" | "files" | "history" | "other";
+
+export interface ProjectStorage {
+  id: string;
+  name: string;
+  status: ProjectStatus;
+  current_revision: number | null;
+  created_at: string;
+  updated_at: string;
+  revisions: number;
+  commits: number;
+  row_bytes: number;
+  files: number;
+  file_bytes: number;
+  shared_file_bytes: number;
+  total_bytes: number;
+  tables: { table: string; group: StorageGroup; rows: number; bytes: number }[];
+  last_job: { kind: string; state: string; step: string | null; message: string | null; updated_at: string } | null;
+}
+
+export interface AdminOverview {
+  login: string | null;
+  projects: ProjectStorage[];
+  database: { bytes: number; tables: { name: string; bytes: number; rows_estimate: number | null }[] };
+  store: {
+    files: number;
+    bytes: number;
+    unused_files: number;
+    unused_bytes: number;
+    disk: { total: number; used: number; free: number } | null;
+  };
+  queue: { available: boolean; jobs: Record<string, number>; workers_alive: number | null };
+  last_pangeai_call: string | null;
+}
+
+export interface AdminDeleteResult {
+  project_id: string;
+  removed_files: number;
+  freed_bytes: number;
+  kept_files: number;
+}
+
+export interface AdminCleanupResult {
+  removed_files: number;
+  freed_bytes: number;
+  kept_files: number;
 }

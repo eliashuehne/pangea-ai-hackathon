@@ -55,6 +55,9 @@ services:
   worker:
     <<: *backend
     command: ["python", "-m", "twin_api.worker"]
+    # A deploy recreates the worker. On SIGTERM Procrastinate takes no new job and lets the
+    # running one finish; an import takes about 4 minutes, so the stop waits up to 15.
+    stop_grace_period: 15m
     environment:
       DATABASE_URL: postgresql://twin:twin@db:5432/twin
       TWIN_DATA_SOURCE: ${TWIN_DATA_SOURCE:-postgis}
@@ -83,6 +86,7 @@ services:
       target: dev
     environment:
       API_TARGET: http://api:8000
+      VITE_CESIUM_ION_TOKEN: ${VITE_CESIUM_ION_TOKEN:-}
     ports:
       - "127.0.0.1:${WEB_PORT:-5173}:5173"
     depends_on:

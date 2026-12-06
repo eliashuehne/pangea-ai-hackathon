@@ -63,8 +63,8 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+from .calllog import LOG, calls_by_id
 from .paths import REPO_ROOT as ROOT
-LOG = ROOT / "data" / "calllog.jsonl"
 FRAGMENTS = ROOT / "data" / "numbers.d"
 REGISTER = ROOT / "data" / "numbers.json"
 README = ROOT / "README.md"
@@ -73,7 +73,7 @@ TWIN = ROOT / "web" / "src"
 SCHEMA = 1
 BOUNDARY_REF = "e39384d8b7900f24"
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z0-9][a-z0-9_]*){3,5}$")
-CITIES = ("valencia", "san_francisco")
+CITIES = ("valencia", "san_francisco", "sao_paulo", "karachi")
 KINDS = ("toolkit", "script", "calc", "external")
 REQUIRED = ("id", "unit", "text", "source")
 HAZARDS = [
@@ -95,19 +95,7 @@ class Problem(Exception):
 # ---------------------------------------------------------------- inputs
 
 def load_log() -> dict:
-    calls = {}
-    if not LOG.exists():
-        return calls
-    with open(LOG, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line:
-                continue
-            entry = json.loads(line)
-            cid = entry.get("call_id")
-            if cid and cid not in calls:
-                calls[cid] = entry
-    return calls
+    return calls_by_id(LOG, missing_ok=True)
 
 
 def load_fragments() -> tuple[list, list]:
@@ -115,7 +103,8 @@ def load_fragments() -> tuple[list, list]:
     entries, errors = [], []
     if not FRAGMENTS.is_dir():
         return entries, [f"missing folder {rel(FRAGMENTS)}"]
-    for path in sorted(FRAGMENTS.glob("*.json")):
+    # One file per area; a city of its own may keep its areas in a subfolder (numbers.d/sao_paulo/plan.json).
+    for path in sorted(FRAGMENTS.rglob("*.json")):
         area = path.stem
         try:
             data = json.loads(path.read_text(encoding="utf-8"))

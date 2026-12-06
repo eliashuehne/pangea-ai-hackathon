@@ -73,6 +73,13 @@ jobs:
       - run: shellcheck .github/deploy/oc.sh
       - name: Validate compose files
         run: POSTGRES_PASSWORD=ci docker compose -f compose.yaml -f compose.prod.yaml config -q
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.26"
+      # Python errors that break at run time: syntax errors, undefined names,
+      # misused comparisons. Layout and docs checks run with the backend tests.
+      - name: Ruff (Python errors)
+        run: uvx ruff@0.17.6 check backend scripts --select E9,F63,F7,F82
 
   # Single gate for the deploy job: a failed or cancelled check fails this job.
   checks:
@@ -106,6 +113,8 @@ jobs:
       - name: Build release images
         env:
           SHA: ${{ github.sha }}
+          # Baked into the web bundle; overrides the server .env (docker compose prefers the shell).
+          VITE_CESIUM_ION_TOKEN: ${{ secrets.VITE_CESIUM_ION_TOKEN }}
         run: .github/deploy/oc.sh build
 
   # Only main deploys; a manual run on another branch stops after the checks.

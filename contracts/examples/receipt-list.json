@@ -10,7 +10,11 @@
       },
       "data_version": "2026-12-02b",
       "summary": "Valencia, Comarca de València, Valencia, Valencian Community, Spain: 140 km2",
-      "ts_utc": "2026-12-05T22:54:21.614Z"
+      "ts_utc": "2026-12-05T22:54:21.614Z",
+      "source": "pangeai",
+      "license": null,
+      "attribution": null,
+      "sha256": null
     },
     {
       "call_id": "9924905561477caa",
@@ -20,7 +24,11 @@
       },
       "data_version": "2026-12-02b",
       "summary": "860,025 residents (meets the 100,000 lock); 4 of 6 hazards reach the threshold",
-      "ts_utc": "2026-12-05T22:55:25.457Z"
+      "ts_utc": "2026-12-05T22:55:25.457Z",
+      "source": "pangeai",
+      "license": null,
+      "attribution": null,
+      "sha256": null
     },
     {
       "call_id": "6b9539797ece4388",
@@ -44,7 +52,27 @@
       },
       "data_version": "2026-12-02b",
       "summary": "31 bands, 179 x 322 cells of 100 m over 140 km2",
-      "ts_utc": "2026-12-05T23:04:14.741Z"
+      "ts_utc": "2026-12-05T23:04:14.741Z",
+      "source": "pangeai",
+      "license": null,
+      "attribution": null,
+      "sha256": null
+    },
+    {
+      "call_id": "src_211070db12c5369c",
+      "tool": "overpass",
+      "args": {
+        "method": "POST",
+        "url": "https://overpass-api.de/api/interpreter",
+        "body": "data=[out:json][timeout:180];node[natural=tree](39.2784,-0.4326,39.5666,-0.2725);out;"
+      },
+      "data_version": null,
+      "summary": "OpenStreetMap trees in the bbox",
+      "ts_utc": "2026-12-06T07:23:10Z",
+      "source": "osm-overpass",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "sha256": "0f3a7c1e5b9d2468ace013579bdf2468ace013579bdf2468ace013579bdf2468"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { toast } from "sonner";
 import { api } from "./client";
 import type { CityQuery, ProjectCreate, ProjectDetail, ProjectStatus } from "./types";
@@ -12,6 +13,7 @@ export const keys = {
   jobs: (id: string) => ["projects", id, "jobs"] as const,
   receipts: (id: string) => ["projects", id, "receipts"] as const,
   places: (q: string) => ["places", q] as const,
+  admin: ["admin", "overview"] as const,
 };
 
 // City suggestions for the new project search. Skips queries shorter than 2 characters.
@@ -32,8 +34,13 @@ export function isBusy(status: ProjectStatus | undefined): boolean {
   return status !== undefined && BUSY.includes(status);
 }
 
+// Polls every 3 s while any project is being located or imported, so the gallery shows progress.
 export function useProjects() {
-  return useQuery({ queryKey: keys.projects, queryFn: api.listProjects });
+  return useQuery({
+    queryKey: keys.projects,
+    queryFn: api.listProjects,
+    refetchInterval: (query) => (query.state.data?.projects.some((p) => isBusy(p.status)) ? 3000 : false),
+  });
 }
 
 // Polls every 2 s while the worker locates the city or imports data.
@@ -55,6 +62,22 @@ export function useNumbers(id: string, enabled: boolean) {
 
 export function useReceipts(id: string, enabled: boolean) {
   return useQuery({ queryKey: keys.receipts(id), queryFn: () => api.listReceipts(id), enabled });
+}
+
+// A status or revision change means the worker wrote new receipts, layers or
+// numbers. Runs wherever project data is shown: the setup page and the
+// viewer's project data panel.
+export function useProjectInvalidation(id: string, status: ProjectStatus | undefined, revision: number | null | undefined) {
+  const client = useQueryClient();
+  useEffect(() => {
+    if (!status) return;
+    void client.invalidateQueries({ queryKey: keys.receipts(id) });
+    void client.invalidateQueries({ queryKey: keys.layers(id) });
+    void client.invalidateQueries({ queryKey: keys.numbers(id) });
+    void client.invalidateQueries({ queryKey: keys.inventory(id) });
+    void client.invalidateQueries({ queryKey: keys.jobs(id) });
+    void client.invalidateQueries({ queryKey: keys.projects, exact: true });
+  }, [client, id, status, revision]);
 }
 
 function onError(title: string) {
@@ -92,6 +115,51 @@ export function useStartImport(id: string) {
   return useMutation({
     mutationFn: () => api.startImport(id),
     onSuccess: store,
+    onError: onError("Could not start the import"),
+  });
+}
+
+// Settings page. Polls every 5 s while a project locates or imports, so status and sizes stay current.
+export function useAdminOverview() {
+  return useQuery({
+    queryKey: keys.admin,
+    queryFn: api.adminOverview,
+    refetchInterval: (query) => (query.state.data?.projects.some((p) => isBusy(p.status)) ? 5000 : false),
+  });
+}
+
+export function useAdminDeleteProject() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.adminDeleteProject(id),
+    onSuccess: (result) => {
+      client.removeQueries({ queryKey: keys.project(result.project_id) });
+      void client.invalidateQueries({ queryKey: keys.projects, exact: true });
+      void client.invalidateQueries({ queryKey: keys.admin });
+    },
+    onError: onError("Could not delete the project"),
+  });
+}
+
+export function useAdminCleanup() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: api.adminCleanup,
+    onSuccess: () => void client.invalidateQueries({ queryKey: keys.admin }),
+    onError: onError("Could not clean up files"),
+  });
+}
+
+// Re-run the import of any project from the settings list.
+export function useAdminStartImport() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.startImport(id),
+    onSuccess: (project) => {
+      client.setQueryData(keys.project(project.id), project);
+      void client.invalidateQueries({ queryKey: keys.admin });
+      void client.invalidateQueries({ queryKey: keys.projects, exact: true });
+    },
     onError: onError("Could not start the import"),
   });
 }

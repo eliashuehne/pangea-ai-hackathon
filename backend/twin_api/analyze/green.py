@@ -51,7 +51,7 @@ def run(ctx: Context) -> Out:
         index = PolygonIndex(big, ctx.frame, 300.0)
         within, total = share_within(cells, lambda x, y: index.distance(x, y, WALK_M))
         share = within / total if total else 0.0
-        how = (f"straight line from each populated 100 m cell centre to the nearest osm.parks polygon of at "
+        how = (f"straight line from each populated {hz.cell_m} m cell centre to the nearest osm.parks polygon of at "
                f"least {MIN_HA} ha, at most {WALK_M:.0f} m (WHO 2017 green space proxy, straight-line)")
         nums.add("park_300m.residents", round(within), "residents",
                  f"{fmt(within)} residents of {name} live within 300 m in a straight line of a park of at "

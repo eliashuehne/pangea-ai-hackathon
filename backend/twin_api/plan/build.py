@@ -111,6 +111,55 @@ def largest_remainder(values: dict, total: int, limit: dict | None = None) -> di
     return floors
 
 
+def serve_order(sources, need: dict, receive, width: int, kx: float, ky: float,
+                nearest_fn=None) -> tuple:
+    """The plan's serving order: sources by the distance to their nearest receiving
+    cell, farthest first; ties go to the larger source (larger need). ``nearest_fn(s)``,
+    when given, must return the same (squared distance, cell) as the minimum over
+    ``receive``. Returns the order and the nearest receiving cell per source."""
+    def d2(a, b):
+        (ay, ax), (by, bx_) = divmod(a, width), divmod(b, width)
+        return ((ax - bx_) * kx) ** 2 + ((ay - by) * ky) ** 2
+
+    if nearest_fn is None:
+        nearest = {s: min((d2(s, r), r) for r in receive) for s in sources}
+    else:
+        nearest = {s: nearest_fn(s) for s in sources}
+    return sorted(sources, key=lambda s: (nearest[s][0], need[s]), reverse=True), nearest
+
+
+def fill_nearest(order, need: dict, receive, room: dict, width: int, kx: float, ky: float,
+                 candidates=None) -> list:
+    """The plan's allocation rule: each source, in the given order, fills the nearest
+    receiving cells that still have room (ties by cell index). ``room`` is changed in
+    place. ``candidates(s)``, when given, must yield (squared distance, cell) pairs of the
+    receiving cells with room in the same order as the full sort; it lets a caller with
+    few sources skip sorting every receiving cell. Returns legs (source, cell, residents,
+    metres) and the residents left over per source when the room runs out."""
+    rxy = {r: divmod(r, width) for r in receive}
+    legs, left = [], {}
+    for s in order:
+        need_s = need[s]
+        sy, sx = divmod(s, width)
+        if candidates is None:
+            cand = sorted((((rxy[r][1] - sx) * kx) ** 2 + ((rxy[r][0] - sy) * ky) ** 2, r)
+                          for r in receive if room[r] > 0)
+        else:
+            cand = candidates(s)
+        for dd, r in cand:
+            if need_s <= 1e-9:
+                break
+            if room[r] <= 0:
+                continue
+            take = min(need_s, room[r])
+            room[r] -= take
+            need_s -= take
+            legs.append((s, r, take, math.sqrt(dd)))
+        if need_s > 1e-6:
+            left[s] = need_s
+    return legs, left
+
+
 def rectangles(cells: set, width: int):
     """Row runs merged vertically into rectangles: (x0, y0, x1, y1), inclusive."""
     rows = defaultdict(list)
@@ -251,34 +300,25 @@ def main(argv) -> int:
         (ay, ax), (by, bx_) = divmod(a, width), divmod(b, width)
         return ((ax - bx_) * kx) ** 2 + ((ay - by) * ky) ** 2
 
-    nearest = {s: min((d2(s, r), r) for r in receive) for s in sources}
-    order = sorted(sources, key=lambda s: (nearest[s][0], num(pop[s])), reverse=True)
+    need = {s: num(pop[s]) for s in sources}
+    order, nearest = serve_order(sources, need, receive, width, kx, ky)
 
     moved_in = defaultdict(float)
     flows = defaultdict(float)  # (source block, target block) -> residents
     leg = defaultdict(float)  # source -> longest move in metres
     dist_sum = moved_total = max_dist = 0.0
-    for s in order:
-        need = num(pop[s])
+    legs, left = fill_nearest(order, need, receive, room, width, kx, ky)
+    if left:
+        raise SystemExit(f"capacity exhausted with {sum(left.values()):.0f} residents left")
+    for s, r, take, d in legs:
         sy, sx = divmod(s, width)
-        cand = sorted((((rxy[r][1] - sx) * kx) ** 2 + ((rxy[r][0] - sy) * ky) ** 2, r)
-                      for r in receive if room[r] > 0)
-        for dd, r in cand:
-            if need <= 1e-9:
-                break
-            take = min(need, room[r])
-            room[r] -= take
-            need -= take
-            moved_in[r] += take
-            d = math.sqrt(dd)
-            dist_sum += take * d
-            moved_total += take
-            max_dist = max(max_dist, d)
-            leg[s] = max(leg[s], d)
-            ry, rx = rxy[r]
-            flows[((sx // BLOCK, sy // BLOCK), (rx // BLOCK, ry // BLOCK))] += take
-        if need > 1e-6:
-            raise SystemExit(f"capacity exhausted with {need:.0f} residents left")
+        moved_in[r] += take
+        dist_sum += take * d
+        moved_total += take
+        max_dist = max(max_dist, d)
+        leg[s] = max(leg[s], d)
+        ry, rx = rxy[r]
+        flows[((sx // BLOCK, sy // BLOCK), (rx // BLOCK, ry // BLOCK))] += take
 
     # Density check: the cap limits move-ins only. No receiving cell may end
     # above it, and cells above it today keep their residents but take nobody.

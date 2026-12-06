@@ -7,7 +7,8 @@ failure is reported on the job and the revision is published without that stage'
 output. Only the PangeAI exports marked required in recipe.py can fail an import.
 
 Order: open data -> city build (twin_api.city.build) -> ortho image from the
-find_scenes scene (workflow.imagery) -> analysis (twin_api.analyze). The output is
+find_scenes scene (workflow.imagery), unless an open-data adapter (PNOA orthophotos
+for Spain, twin_api.opendata.pnoa) already gave the ``ortho`` part -> analysis (twin_api.analyze). The output is
 an ``Extras`` that run.import_city hands to store.publish_revision.
 """
 
@@ -31,8 +32,8 @@ from . import imagery
 log = logging.getLogger(__name__)
 
 
-# Progress calls at most: three open-data adapters, city, LiDAR, image, agreement, analysis.
-STAGES = 8
+# Progress calls at most: five open-data adapters, city, LiDAR, image, agreement, analysis.
+STAGES = 10
 
 
 @dataclass
@@ -55,6 +56,32 @@ def pangeai_available(results: dict[str, ToolResult]) -> set[str]:
     listed = results.get("list_layers")
     layers = ((listed.payload or {}).get("layers") or []) if listed else []
     return {layer["name"] for layer in layers if layer.get("available") and layer.get("name")}
+
+
+def built_focus(results: dict[str, ToolResult], cell_deg: float = 0.01) -> tuple[float, float] | None:
+    """Centre of the ~1 km cell with the most building footprints in the PangeAI export,
+    or None without one. Used to centre detail such as the 25 cm orthophotos."""
+    result = results.get("features.buildings")
+    files = [f for f in (result.files if result else []) if f.suffix in (".geojson", ".json")]
+    if not files:
+        return None
+    try:
+        features = json.loads(files[0].read_text(encoding="utf-8")).get("features") or []
+    except (OSError, ValueError):
+        return None
+    counts: dict[tuple[int, int], int] = {}
+    for feature in features:
+        coords = (feature.get("geometry") or {}).get("coordinates")
+        while isinstance(coords, list) and coords and isinstance(coords[0], list):
+            coords = coords[0]
+        if not (isinstance(coords, list) and len(coords) >= 2):
+            continue
+        key = (int(coords[0] // cell_deg), int(coords[1] // cell_deg))
+        counts[key] = counts.get(key, 0) + 1
+    if not counts:
+        return None
+    (cx, cy), _ = max(counts.items(), key=lambda kv: kv[1])
+    return round((cx + 0.5) * cell_deg, 5), round((cy + 0.5) * cell_deg, 5)
 
 
 def _json_bytes(part: dict[str, Any]) -> bytes:
@@ -102,7 +129,7 @@ def _open_data(project, boundary, bbox, results, progress, extras: Extras, workd
         extras.skipped.append(f"Open data: {exc}")
         return {}
     ctx = Context(project_id=project["id"], name=project["name"], bbox=bbox, boundary=boundary,
-                  fetcher=fetcher, workdir=workdir / "opendata")
+                  fetcher=fetcher, workdir=workdir / "opendata", focus=built_focus(results))
     open_layers: dict[str, city_build.Source] = {}
     for adapter in adapters:
         progress(f"Open data: {adapter.title}")
@@ -115,6 +142,7 @@ def _open_data(project, boundary, bbox, results, progress, extras: Extras, workd
         extras.receipts += out.receipts
         extras.skipped += [f"{adapter.title}: {s}" for s in out.skipped]
         extras.numbers += out.numbers
+        extras.city_parts.update(out.city_parts)
         for layer in out.layers:
             extras.feature_layers.append((layer.key, layer.title, layer.receipt_ids, layer.path))
             open_layers[layer.key] = city_build.Source(layer.path, list(layer.receipt_ids))
@@ -123,6 +151,9 @@ def _open_data(project, boundary, bbox, results, progress, extras: Extras, workd
                 "key": asset.key, "kind": asset.kind, "title": asset.title, "path": asset.path,
                 "media_type": asset.media_type, "receipt_ids": list(asset.receipt_ids), "meta": asset.meta,
             })
+            if asset.kind == "geojson":
+                # GeoJSON assets (catastro.parts) also feed the city build and the analysis.
+                open_layers[asset.key] = city_build.Source(asset.path, list(asset.receipt_ids))
     return open_layers
 
 
@@ -141,7 +172,9 @@ def _city(project, bbox, results, check_numbers, open_layers, progress, extras: 
         return
     _manual_lidar(project["id"], parts, progress, extras, workdir, storage)
     scene = results.get("find_scenes")
-    if scene is not None and (scene.payload or {}).get("scene"):
+    if "ortho" in extras.city_parts:
+        pass  # PNOA orthophotos (open data) are finer than the 10 m Sentinel-2 image.
+    elif scene is not None and (scene.payload or {}).get("scene"):
         progress("3D city: Sentinel-2 aerial image")
         try:
             fetcher = fetcher or open_fetcher()
@@ -154,7 +187,8 @@ def _city(project, bbox, results, check_numbers, open_layers, progress, extras: 
         except Exception as exc:  # noqa: BLE001
             log.exception("ortho of %s failed", project["id"])
             extras.skipped.append(f"Aerial image: {type(exc).__name__}: {exc}")
-    extras.city_parts.update({name: _json_bytes(part) for name, part in parts.items()})
+    extras.city_parts.update({name: _json_bytes(part) for name, part in parts.items()
+                              if name not in extras.city_parts})
 
 
 def _manual_lidar(project_id: str, parts: dict[str, Any], progress: Callable[[str], None],
@@ -227,7 +261,8 @@ def _analysis(project, bbox, results, feature_layers, open_layers, check_numbers
             continue
         tifs = [f for f in result.files if f.suffix.lower() in (".tif", ".tiff")]
         if tifs and result.call_id:
-            grids[key] = Input(tifs[0], [result.call_id], result.data_version)
+            grids[key] = Input(tifs[0], [result.call_id], result.data_version,
+                               (result.payload or {}).get("cell_m"))
     features = {key: Input(path, list(receipts)) for key, _title, receipts, path in feature_layers}
     features.update({key: Input(src.path, list(src.receipt_ids)) for key, src in open_layers.items()})
     try:
