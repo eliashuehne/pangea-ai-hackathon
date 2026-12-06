@@ -189,6 +189,7 @@ export default {
     this.boundary = boundaryFrom(rec, ctx.city.boundary_ref);
     this.zones = zones;
     this.ground = land ? groundImage(land) : null;
+    const tGround = performance.now();
 
     // --- buildings: height, zone flags, colour, split into safe and zoned
     const counted = COUNTED.filter((n) => zones.has(n)).map((n) => ({ name: n, band: zones.band(n) }));
@@ -255,28 +256,41 @@ export default {
       }
     }
     // roof outlines as flat [lon, lat, z] paths
+    // (one shared buffer per group; each path is a view into it)
     const outlines = (list) => {
+      let total = 0;
+      for (const b of list) for (const ring of b.polygon) total += ring.length * 3;
+      const buf = new Float64Array(total);
       const out = [];
+      let o = 0;
       for (const b of list) {
         const z = b.h + OUTLINE_LIFT_M;
         for (const ring of b.polygon) {
-          const flat = new Float64Array(ring.length * 3);
+          const start = o;
           for (let i = 0; i < ring.length; i++) {
-            flat[i * 3] = ring[i][0];
-            flat[i * 3 + 1] = ring[i][1];
-            flat[i * 3 + 2] = z;
+            buf[o++] = ring[i][0];
+            buf[o++] = ring[i][1];
+            buf[o++] = z;
           }
-          out.push({ path: flat, color: b.edge });
+          out.push({ path: buf.subarray(start, o), color: b.edge });
         }
       }
       return out;
     };
     this.safe = safe;
     this.zoned = zoned;
+    const tBuildings = performance.now();
     this.safeOutline = outlines(safe);
     this.zonedOutline = outlines(zoned);
+    const tOutlines = performance.now();
     this.byHazard = byHazard;
-    this.counts = { buildings: n, safe: safe.length, zoned: zoned.length, heightSources };
+    this.counts = {
+      buildings: n,
+      safe: safe.length,
+      zoned: zoned.length,
+      inHazard: Object.fromEntries(HAZARDS.map((h, i) => [h.id, byHazard[i].length])),
+      heightSources
+    };
 
     // --- streets, water, rail
     const lines = (fc) => (fc && fc.features ? fc.features.filter((f) => f.geometry && f.geometry.type === 'LineString') : []);
@@ -291,8 +305,19 @@ export default {
     this.railways = lines(railways).map((f) => ({ path: f.geometry.coordinates, tunnel: !!f.properties.is_tunnel || f.properties.class === 'subway' }));
 
     ctx.shared.city = { counts: this.counts, zoned: this.zoned, safe: this.safe };
-    this.timing = { fetch_ms: Math.round(tFetched - t0), prepare_ms: Math.round(performance.now() - tFetched) };
-    console.info('[twin] city loaded', this.timing, this.counts);
+    // Timing for the load report: fetch and parse, prepare, and the time from page start to the second
+    // frame after load (by then deck.gl has built the geometry).
+    this.timing = {
+      fetch_ms: Math.round(tFetched - t0),
+      prepare_ms: Math.round(performance.now() - tFetched),
+      prepare_parts_ms: { ground: Math.round(tGround - tFetched), buildings: Math.round(tBuildings - tGround), outlines: Math.round(tOutlines - tBuildings), lines: Math.round(performance.now() - tOutlines) }
+    };
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        this.timing.drawn_ms_since_page_start = Math.round(performance.now());
+        console.info('[twin] city drawn', JSON.stringify(this.timing), JSON.stringify(this.counts));
+      })
+    );
   },
 
   layers(state, ctx) {
@@ -407,10 +432,13 @@ export default {
     );
 
     // buildings in a counted zone: sink with the plan, take the hazard colour with a worst case
-    if (zonedVisible) {
+    // The layers stay in the list and only switch `visible`, so their geometry is built once at load
+    // and the first playback of a worst case does not stall.
+    {
       out.push(
         new deck.SolidPolygonLayer({
           id: 'city-buildings-zoned',
+          visible: zonedVisible,
           data: this.zoned,
           getPolygon: (b) => b.polygon,
           extruded: true,
@@ -425,6 +453,7 @@ export default {
       out.push(
         new deck.PathLayer({
           id: 'city-outline-zoned',
+          visible: zonedVisible,
           data: this.zonedOutline,
           positionFormat: 'XYZ',
           getPath: (d) => d.path,
@@ -438,10 +467,11 @@ export default {
       );
       HAZARDS.forEach((hz, i) => {
         const p = clamp01(state.progress[hz.id]);
-        if (!(p > 0) || !this.byHazard[i].length) return;
+        if (!this.byHazard[i].length) return;
         out.push(
           new deck.SolidPolygonLayer({
             id: `city-tint-${hz.id}`,
+            visible: zonedVisible && p > 0,
             data: this.byHazard[i],
             getPolygon: (b) => b.polygon,
             extruded: true,
