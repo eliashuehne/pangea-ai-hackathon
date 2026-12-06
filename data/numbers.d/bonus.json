@@ -4,21 +4,15 @@
   {
    "id": "valencia.bonus.finds.count",
    "unit": "count",
-   "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites and checked against aerial photos.",
+   "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites.",
    "source": {
-    "kind": "script",
-    "script": "scripts/bonus/select_finds.py",
-    "command": "see scripts/bonus/README.md",
-    "inputs": [
-     "data/bonus/valencia/finds.geojson"
-    ],
+    "kind": "toolkit",
+    "tool": "read_sites",
     "call_ids": [
-     "b9b210ba610e0c56",
-     "2893bcc999c38f6f"
+     "8945a6a5447bd2d2",
+     "296bc42619e17c4b"
     ],
-    "step": "Count the features of finds.geojson; each carries the read_sites call that confirms its evidence point.",
-    "output": "data/bonus/valencia/finds.geojson",
-    "path": "features|len"
+    "path": "payload.sites|len"
    },
    "used_in": [
     "readme",
@@ -57,6 +51,21 @@
    ]
   },
   {
+   "id": "valencia.bonus.f04.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F04.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F04].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
    "id": "valencia.bonus.f05.flood_river_depth_m",
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F05.",
@@ -65,6 +74,21 @@
     "tool": "read_sites",
     "call_id": "b9b210ba610e0c56",
     "path": "payload.sites[id=F05].values.flood_river.value",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f06.flood_river_depth_m",
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F06.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F06].values.flood_river.value",
     "round": 1
    },
    "used_in": [
@@ -132,6 +156,21 @@
    ]
   },
   {
+   "id": "valencia.bonus.f04.wildfire_zone_share",
+   "unit": "share",
+   "text": "Share of the evidence point of find F04 in the wildfire zone (1 means inside).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F04].exposure.wildfire.zone_share",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
    "id": "valencia.bonus.f09.wildfire_zone_share",
    "unit": "share",
    "text": "Share of the evidence point of find F09 in the wildfire zone (1 means inside).",
@@ -152,10 +191,10 @@
    "text": "Held-out precision of the satellite model for buildings at a confidence of at least 0.9.",
    "source": {
     "kind": "script",
-    "script": "scripts/bonus/train_model.py",
-    "command": "see scripts/bonus/README.md, section Run it for a city",
+    "script": "scripts/bonus/replay_precision.py",
+    "command": "python scripts/bonus/replay_precision.py --city valencia",
     "inputs": [
-     "data/bonus/valencia/metrics.json"
+     "data/bonus/valencia/precision_counts.json"
     ],
     "call_ids": [
      "ddcfed174bfed339",
@@ -166,9 +205,9 @@
      "f918acca8b8e9845",
      "3196f065595ece15"
     ],
-    "step": "Two-stage gradient-boosted classifier on the Sentinel-2 true-colour scene, labels from Overture, WorldCover and GHSL; 5-fold spatial cross-validation on 640 m blocks; precision over held-out pixels predicted with a confidence of at least 0.9.",
-    "output": "data/bonus/valencia/metrics.json",
-    "path": "stage1.classes.building[\"precision_at_0.9\"]",
+    "step": "Sum correct and total predictions across the five held-out 640 m block folds at confidence at least 0.9, then divide and convert to percent. The two-stage trainer writes the fold counts.",
+    "output": "data/bonus/valencia/precision_replay.json",
+    "path": "building",
     "scale": 100,
     "round": 1
    },
@@ -182,10 +221,10 @@
    "text": "Held-out precision of the satellite model for park vegetation (trees or grass) at a confidence of at least 0.9.",
    "source": {
     "kind": "script",
-    "script": "scripts/bonus/train_model.py",
-    "command": "see scripts/bonus/README.md, section Run it for a city",
+    "script": "scripts/bonus/replay_precision.py",
+    "command": "python scripts/bonus/replay_precision.py --city valencia",
     "inputs": [
-     "data/bonus/valencia/metrics.json"
+     "data/bonus/valencia/precision_counts.json"
     ],
     "call_ids": [
      "ddcfed174bfed339",
@@ -196,9 +235,9 @@
      "f918acca8b8e9845",
      "3196f065595ece15"
     ],
-    "step": "Two-stage gradient-boosted classifier on the Sentinel-2 true-colour scene, labels from Overture, WorldCover and GHSL; 5-fold spatial cross-validation on 640 m blocks; precision over held-out pixels predicted with a confidence of at least 0.9.",
-    "output": "data/bonus/valencia/metrics.json",
-    "path": "stage1_trees_or_grass[\"precision_at_0.9\"]",
+    "step": "Sum correct and total predictions across the five held-out 640 m block folds at confidence at least 0.9, then divide and convert to percent. The two-stage trainer writes the fold counts.",
+    "output": "data/bonus/valencia/precision_replay.json",
+    "path": "park_vegetation",
     "scale": 100,
     "round": 1
    },
@@ -212,10 +251,10 @@
    "text": "Held-out precision of the satellite model for liveable areas at a confidence of at least 0.9.",
    "source": {
     "kind": "script",
-    "script": "scripts/bonus/train_model.py",
-    "command": "see scripts/bonus/README.md, section Run it for a city",
+    "script": "scripts/bonus/replay_precision.py",
+    "command": "python scripts/bonus/replay_precision.py --city valencia",
     "inputs": [
-     "data/bonus/valencia/metrics.json"
+     "data/bonus/valencia/precision_counts.json"
     ],
     "call_ids": [
      "ddcfed174bfed339",
@@ -226,9 +265,9 @@
      "f918acca8b8e9845",
      "3196f065595ece15"
     ],
-    "step": "Two-stage gradient-boosted classifier on the Sentinel-2 true-colour scene, labels from Overture, WorldCover and GHSL; 5-fold spatial cross-validation on 640 m blocks; precision over held-out pixels predicted with a confidence of at least 0.9.",
-    "output": "data/bonus/valencia/metrics.json",
-    "path": "stage2_liveable.classes.liveable[\"precision_at_0.9\"]",
+    "step": "Sum correct and total predictions across the five held-out 640 m block folds at confidence at least 0.9, then divide and convert to percent. The two-stage trainer writes the fold counts.",
+    "output": "data/bonus/valencia/precision_replay.json",
+    "path": "liveable",
     "scale": 100,
     "round": 1
    },

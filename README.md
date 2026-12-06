@@ -2,9 +2,11 @@
 
 Submission of team Elias Hühne, Peter Rohlfs and Johannes Schwab to PangeAI's challenge "Utopia vs the Earth" at the TUM.ai Summit hackathon in San Francisco, December 2026. Brief: https://show.pangeai.com/hackathon-brief/_v6-d8eb67d3/
 
-The city is Valencia, Spain: boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary (`check_city`, call `9924905561477caa`). The plan moves every resident out of the counted hazard zones into safe parts of the same city that are already built on. The population of the city stays the same. The cleared land becomes green land, and a street network on today's streets avoids the zones.
+The city is Valencia, Spain: boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary (`check_city`, call `9924905561477caa`). The plan moves every resident out of the counted hazard zones into safe parts of the same city that are already built on. The population of the city stays the same. The cleared land becomes green land. The street network uses safe road segments and identifies crossings that need to be hardened.
 
-Status of this draft: the city today, the boundary, the call log, the number register, the housing plan with its receipts, the city systems and the green balance are in place. The street network, the twin and the film are still open and marked as open below. How to run the web app, API and database is described in the last section.
+[Open the Valencia twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Compare exposure today and with the plan](#today-and-with-the-plan) · [Check the satellite finds](scripts/bonus/VERIFY.md)
+
+The [fixture-mode instructions](#run-valencia-from-fixtures) also run the twin from the files in this repo without a toolkit login.
 
 ## Contents
 
@@ -16,11 +18,11 @@ Status of this draft: the city today, the boundary, the call log, the number reg
 | Call log | Every toolkit call with arguments, call id, data version and full answer | `data/calllog.jsonl` | `python3 -I scripts/calllog.py sync --transcript <session.jsonl>`, or the hook in `.claude/settings.json` |
 | Number register | Every number of this README, the twin and the film, with its receipt | `data/numbers.json`, sources in `data/numbers.d/`, schema in `data/numbers.d/README.md` | `uv run python -m twin_api.register build`, then `uv run python -m twin_api.register check` |
 | Housing plan | Housing districts with their `read_sites` receipts, freed land, moves, rules and a per-cell table | `plan/` | `uv run python -m twin_api.plan.build`; check with `uv run python -m twin_api.plan.verify --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9` |
-| Street network | Network on today's streets that avoids the zones | open | open |
+| Street network | Safe road segments, candidate crossings, and a simulation of how the network changes under the worst cases | [Network model and results](network/growth/README.md) | see the network model's reproduction commands |
 | Systems | Power for the cooling demand, transit, shade and shelters, each with the numbers that place its sites and the state of their `read_sites` receipts | `systems/` (contract in `systems/README.md`), modules in `backend/twin_api/systems/`; served as layer `systems.sites` | `uv run python -m twin_api.systems.<energy, transit, shade, shelters, cool_refuges>`, then `uv run python -m twin_api.systems.sites` |
 | Green balance | Green land, greenness and carbon in biomass today and with the plan | `plan/green_balance.json`, module `backend/twin_api/plan/green_balance.py`, section Systems | `uv run python -m twin_api.plan.green_balance` |
 | Bonus model | Satellite model that finds buildings, building sites, parks and liveable areas in the zones | `scripts/bonus/README.md`, `data/bonus/valencia/` | see `scripts/bonus/README.md` |
-| Twin | 3D twin of Valencia in the browser with all worst cases | `web/` (open: the 3D layers are being ported into the web app) | `docker compose up --build -d --wait`, then http://localhost:5173 |
+| Twin | Valencia in the browser with hazard switches, Today and Plan views, and a flythrough | [Hosted Valencia twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin), source in `web/` | [Run from the checked-in fixtures](#run-valencia-from-fixtures) |
 | Platform | Web app, API and database of the multi-city twin | `web/`, `backend/`, `compose.yaml`, `ARCHITECTURE.md` | see the last section |
 | Film | One minute, recorded in the twin | open | open |
 
@@ -84,9 +86,9 @@ Each command prints the logged toolkit call, its arguments and the value at the 
 
 All plan numbers are in the register under `valencia.plan.`; `twin_api.plan.numbers` writes them from `plan/verification.json` and `plan/plan_meta.json`.
 
-## Street network (open)
+## Street network
 
-The name of the project comes from a 2010 experiment: researchers placed oat flakes for the slime mould *Physarum polycephalum* at the positions of Tokyo and the towns around it, and the mould grew a network similar to the Tokyo rail system (Tero et al., [Science, 2010](https://doi.org/10.1126/science.1177894); summary in [Wikipedia, Physarum polycephalum](https://en.wikipedia.org/wiki/Physarum_polycephalum)). The network model applies a rule of this kind to Valencia's streets, with the residents as food sources and the hazard zones as blocked ground. The model and its numbers (crossings over the old riverbed, parts after the plan, districts cut off) are being built. Today's split is described above.
+The network model adapts the method that Tero et al. used to reproduce the Tokyo rail network. Valencia's housing districts supply the trips, and the model penalizes crossings of counted hazard zones. The repository records both the grown network and a simulation that closes exposed roads and lets the network regrow. [Model, source receipts and reproduction commands](network/growth/README.md)
 
 ## Systems
 
@@ -94,14 +96,14 @@ The brief scores the systems in two categories. Under Smart, each system names t
 
 Every number in this section is a register entry. Its id follows the number in parentheses, written without the prefix that each part names; `uv run python -m twin_api.register show <id>` prints the entry with its receipt.
 
-**Receipts for the sites.** A site counts as verified when a `read_sites` call on its geometry returns a zone share of 0 for every counted hazard. The site then holds the call id in `receipt` and `verified: true`. The calls for the sites without a receipt are prepared and not yet run; until then these sites carry `verified: false`, and the twin marks them as not verified.
+**Receipts for the sites.** The toolkit checks each proposed site against the boundary and hazard rules. A site with a passing check carries its call id and `verified: true`. Transit crossing checks compare the toolkit's samples with the grid-derived estimates, since the crossings are designed to pass through exposed ground.
 
-| System | Sites with a `read_sites` receipt | Sites without a receipt yet |
+| System | Sites that passed | Other sites |
 |---|---|---|
-| Power | 53 new sites (`valencia.energy.sites.verified_count`): the rooftop solar blocks, the replacement substations and both wind check cells | the ground solar sites. Today's power lines are recorded as they are and get no receipt |
-| Transit | none | all demand points and crossing candidates |
-| Shade | every heat spot, tree row and wetland | none |
-| Shelters | 354 of the 354 shelters (`valencia.shelters.receipts.zone_free_count`, `valencia.shelters.sites.count`) | none |
+| Power | 60 new sites (`valencia.energy.sites.verified_count`), including the retained ground solar, rooftop solar, replacement substations and wind check sites | Today's power lines use the export and the grid analysis |
+| Transit | 638 demand points and 132 crossing candidates (`valencia.transit.demand_points.verified_count`, `valencia.transit.crossings.verified_count`) | The [transit verification ledger](systems/receipts.json) records both the checks that passed and the discrepancies |
+| Shade | Every heat spot, tree row and wetland | None |
+| Shelters | 354 of the 354 shelters (`valencia.shelters.receipts.zone_free_count`, `valencia.shelters.sites.count`) | The cooling refuges have their own checks |
 
 ### Power for the cooling demand
 
@@ -109,7 +111,7 @@ Every number in this section is a register entry. Its id follows the number in p
 
 **Demand.** The cooling peak is sized for 46.8 °C, the highest temperature on record at Valencia airport (AEMET; `peak.design_temperature_c`). Valencia's hottest projected cell has 1,816 cooling degree days a year in 2041 to 2060 (SSP5-8.5, 90th percentile of the climate models; `cooling.degree_days`, `read_sites` call `e53002a64899f76c`). Cooling the 86.63 km² of floor area after the plan takes 1,489.7 GWh of electricity a year (`floor_area.cooled_km2`, `cooling.electricity_gwh`). With all other uses at Valencia's 2020 use per resident, the demand is 4,125.1 GWh a year (`demand.total_gwh`); today's cooling is in both parts, so the total errs high. The grid is sized for a peak of 1,851.1 MW, of which 1,414.8 MW is cooling (`peak.total_mw`, `peak.cooling_mw`). A battery of 1,414.8 MW and 5,659 MWh carries the cooling peak for 4 hours after sunset, when rooftop solar gives nothing (`storage.power_mw`, `storage.energy_mwh`, `storage.hours`).
 
-**Where the clean energy goes.** Solar follows the toolkit layer `solar_pvout` (Global Solar Atlas); Valencia's sunniest cell yields 4.538 kWh per kWp a day (`solar.pvout_max_kwh_per_kwp_day`). Rooftop solar goes on the 33,087 buildings that stand outside the freed land and outside every counted zone of the brief (`rooftop.buildings_count`): 747.6 MWp that make 1,234.4 GWh a year, each building at the solar yield of its own cell (`rooftop.capacity_mwp`, `rooftop.yield_gwh`). Ground solar goes on bare land and paved yards outside every counted zone of the brief where nobody lives: 5.34 MWp that make 8.82 GWh a year (`ground.capacity_mwp`, `ground.yield_gwh`). Wind follows the layer `wind_power_100m` (Global Wind Atlas); Valencia's windiest cell has 243.1 W/m² (`wind.power_max_w_m2`). The windiest safe cell, `WC-01`, is green land, where one turbine would make 8.07 GWh a year (`wind_cell_01.turbine_gwh`). The windiest safe cell that is not green, `WC-02`, lies too close to homes of the plan, where one turbine would make 6.48 GWh a year (`wind_cell_02.turbine_gwh`). The plan therefore builds 0 turbines (`wind.turbines_count`). Sun inside the city supplies 1,243.3 GWh a year, 30.1 % of the demand, and the grid brings the rest (`local.supply_gwh`, `local.cover_pct`). Spain's peninsular grid drew 56.8 % of its electricity from renewable sources in 2024 (Red Eléctrica; `spain_grid.renewable_pct`).
+**Where the clean energy goes.** Solar follows the toolkit layer `solar_pvout` (Global Solar Atlas); Valencia's sunniest cell yields 4.538 kWh per kWp a day (`solar.pvout_max_kwh_per_kwp_day`). Rooftop solar goes on the 33,087 buildings that stand outside the freed land and outside every counted zone (`rooftop.buildings_count`): 747.6 MWp that make 1,234.4 GWh a year, each building at the solar yield of its own cell (`rooftop.capacity_mwp`, `rooftop.yield_gwh`). Ground solar goes on bare land and paved yards outside every counted zone where nobody lives: 2.51 MWp that make 4.14 GWh a year (`ground.capacity_mwp`, `ground.yield_gwh`). The calculation excludes every candidate that `read_sites` returned as outside Valencia (call `41d804a037997991`). Wind follows the layer `wind_power_100m` (Global Wind Atlas); Valencia's windiest cell has 243.1 W/m² (`wind.power_max_w_m2`). The windiest safe cell, `WC-01`, is green land, where one turbine would make 8.07 GWh a year (`wind_cell_01.turbine_gwh`). The windiest safe cell that is not green, `WC-02`, lies too close to homes of the plan, where one turbine would make 6.48 GWh a year (`wind_cell_02.turbine_gwh`). The plan therefore builds 0 turbines (`wind.turbines_count`). Sun inside the city supplies 1,238.6 GWh a year, 30.0 % of the modeled annual demand (`local.supply_gwh`, `local.cover_pct`). The balancing supply comes from the external grid. At the design peak, after the battery discharges or with no stored charge, it must be able to supply the full coincident load (`peak.total_mw`). The toolkit gives network locations and voltage, so the plan treats that import capacity as a design requirement. Spain's peninsular grid drew 56.8 % of its electricity from renewable sources in 2024 (Red Eléctrica; `spain_grid.renewable_pct`).
 
 **Substations and lines.** The toolkit lists 18 substations in Valencia (`substations.count`). 6 of them stand in a counted zone of the brief at their point (`substations.in_zone_count`); each gets a replacement site on a cell outside every counted zone of the brief, a feature of kind `substation_new` that names the old substation in `replaces`. The toolkit lists 117 power lines (`power_lines.count`). 80 of them run partly through a counted zone of the brief (`power_lines.in_zone_count`), over 38.76 km in all (`power_lines.in_zone_km`); each of these lines carries an action in its feature, such as flood-proof towers in the flood zone or a fire break in the wildfire zone.
 
@@ -125,7 +127,7 @@ Files: `systems/energy.geojson`, `systems/energy_meta.json`; module `backend/twi
 
 **Reach.** The share of residents who live near a metro or tram line in today's railway data is 0.5881 today and 0.6161 with the plan (`metro_and_tram_400m.today_share`, `metro_and_tram_400m.plan_share`; the radius is part of the id). With standard-gauge railway lines included it is 0.6919 today and 0.7244 with the plan (`metro_tram_rail_400m.today_share`, `metro_tram_rail_400m.plan_share`). The distance is measured to the line, because the toolkit has no station layer.
 
-**Limits.** No transit site has a `read_sites` receipt yet. The plan declares residents per district only, so the module spreads them evenly within each district. `systems/transit.md` describes the method, the crossing table and further limits.
+**Limits.** Every transit demand point and crossing candidate has a `read_sites` receipt. Checks that disagree with the modeled boundary or exposure stay flagged in the ledger. Pont de les Flors passed its crossing check (call `02c8a4b624e0b557`). The plan declares residents per district only, so the module spreads them evenly within each district. `systems/transit.md` describes the method, the crossing table and further limits.
 
 Files: `systems/demand_points.geojson`, `systems/crossings.geojson`, `systems/transit_coverage.json`, `systems/transit.md`; module `backend/twin_api/systems/transit.py`; register fragment `data/numbers.d/transit.json`. Rebuild: `uv run python -m twin_api.systems.transit` (from `backend/`).
 
@@ -186,11 +188,15 @@ Files: `plan/green_balance.json`; module `backend/twin_api/plan/green_balance.py
 
 ## Bonus model
 
-`scripts/bonus/README.md` describes the model, its validation and its finds: a classifier that reads only a Sentinel-2 scene of Valencia and reports buildings, building sites, parks and liveable areas inside the counted zones of the brief. It reports 15 finds, each with an evidence card in `data/bonus/valencia/finds/` and a `read_sites` receipt that places its evidence point in the claimed zone and inside the boundary (calls `b9b210ba610e0c56` and `2893bcc999c38f6f`; count `valencia.bonus.finds.count`). On blocks the model never saw in training, its confident predictions have a precision of 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas (`data/bonus/valencia/metrics.json`; the confidence threshold and the validation are described in `scripts/bonus/README.md`).
+`scripts/bonus/README.md` describes the model, its validation and its finds: a classifier that reads only a Sentinel-2 scene of Valencia and reports buildings, building sites, parks and liveable areas inside the counted zones. The [bonus verification sheet](scripts/bonus/VERIFY.md) lists every submitted find with its evidence card, aerial photo, and the `read_sites` receipt for its hazard zone and boundary check. On blocks the model never saw in training, its confident predictions have a precision of 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas (`data/bonus/valencia/metrics.json`; the confidence threshold and the validation are described in `scripts/bonus/README.md`).
 
-## Twin (open)
+## Twin
 
-The twin is a 3D view of Valencia in the web app (`web/`). It shows the city today, plays the worst cases, switches between today and the plan, and shows each number with its receipt. It gets every layer, number and receipt from the API, which reads them through one data source (see Run it below). Open: the 3D layers are being ported into the web app; the hosted address is not decided yet.
+Open [Valencia](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) and select **Flight** for the flythrough. Use the hazard buttons to inspect each worst case. Switch from **Today** to **Plan** and click a number in the comparison to open its receipt. For the final judging view, open **Layers and data** and turn on **All worst cases**. **Assumptions and data limits** explains the toolkit's treatment of heat and ground hazards.
+
+If the hosted link is inaccessible, [run Valencia from fixtures](#run-valencia-from-fixtures).
+
+Replay a sample from the register with `uv run python -m twin_api.jury --sample 5 --seed 20261206 --strict` from `backend/`. The command reads logged toolkit results and reruns the recorded local calculations.
 
 ## Film (open)
 
@@ -224,7 +230,7 @@ The ID schema, the four source kinds and the field-path syntax are described wit
 - **Soil carbon.** The layer `soil_carbon` is not available yet; check_city returns no value for soil carbon. Green land and carbon in biomass are available.
 - **Building heights.** The toolkit notes that building heights in its footprint data are sparse outside the US. The building height grid with 100 m cells (GHSL 2018, mean per cell) is the other source of heights.
 - **Liquefaction and landslide.** Both maps have cells of 1 km. By the rule in `list_layers`, a liquefaction zone needs high or very high susceptibility and at least 0.1 g in the toolkit's earthquake layer (`quake_pga`). Inside Valencia that layer reaches at most 0.085 g, so by this rule the city has no liquefaction zone. The liquefaction map has no value on cells where 21,453 residents live today (`twin_api.limits`), and check_city reports liquefaction as not modelled for 2.61 % of the residents. check_city counts these residents as outside the zone; because the shaking stays below 0.1 g everywhere, they would be outside it with data as well. With the plan, `read_sites` has no liquefaction data under all or part of 12 housing districts with 31,608 declared residents. For the districts in the port area it returns no liquefaction zone share at all (`plan/verification.json`). By the rule in `list_layers` (`e4ed8844b6adfe00`) these districts lie outside the zone as well, because the shaking inside Valencia stays below 0.1 g.
-- **Streets at the edge of the city.** The street export of the toolkit holds only streets inside the boundary. Some housing districts, in the city's exclaves, in the north-west corner and in the south-west, are reached today only over streets of neighbouring towns. The street network model counts these districts separately, so a statement that no district is cut off refers to the districts that the network inside the boundary reaches today. The numbers follow with the network model.
+- **Streets at the edge of the city.** The street export of the toolkit holds only streets inside the boundary. Some housing districts, in the city's exclaves, in the north-west corner and in the south-west, are reached today only over streets of neighbouring towns. The street network model counts these districts separately, so a statement that no district is cut off refers to the districts that the network inside the boundary reaches today. The [network model](network/growth/README.md) documents how it treats these links.
 - **Data version.** All toolkit answers in this repo carry data version 2026-12-02b. The brief names 2026-11-30c. If the toolkit changes its data version before judging, all numbers are pulled again; `twin_api.register check` warns when entries use different versions.
 
 ## Repository layout
@@ -267,6 +273,14 @@ To stop the stack and keep local data, run `docker compose down`. Inspect startu
 
 The scaffold seeds Valencia without a PangeAI login. Shared examples live in [contracts/examples/](contracts/examples/). The raw assets and receipts used by future import jobs are listed in [the fixture manifest](contracts/examples/valencia-fixture.json).
 
+### Run Valencia from fixtures
+
+```sh
+TWIN_DATA_SOURCE=fixture docker compose up --build -d --wait
+```
+
+Open [the local Valencia twin](http://localhost:5173/projects/valencia/twin). The fixture includes the checked-in plan, systems and network data.
+
 ### Data source
 
 The web app only talks to FastAPI. Behind the API, one data-source interface ([backend/twin_api/sources.py](backend/twin_api/sources.py)) answers every request. `TWIN_DATA_SOURCE` picks the implementation:
@@ -274,7 +288,7 @@ The web app only talks to FastAPI. Behind the API, one data-source interface ([b
 - `fixture` reads the checked-in files listed in [data/fixtures.json](data/fixtures.json). It needs no database. Add a layer by adding its file and an entry with its receipt ids.
 - `postgis` reads the database that imports and jobs write to. Compose uses it by default.
 
-Run the stack on fixtures with `TWIN_DATA_SOURCE=fixture docker compose up --build -d --wait`, or the API alone with `TWIN_DATA_SOURCE=fixture uv run --project backend uvicorn twin_api.main:app --app-dir backend`. Layers are listed at `/api/v1/projects/valencia/layers` and served as GeoJSON at `/api/v1/projects/valencia/layers/<key>`. The number register is served at `/api/v1/projects/valencia/numbers`; the viewer shows numbers only from there.
+Run the API alone on fixtures with `TWIN_DATA_SOURCE=fixture uv run --project backend uvicorn twin_api.main:app --app-dir backend`. Layers are listed at `/api/v1/projects/valencia/layers` and served as GeoJSON at `/api/v1/projects/valencia/layers/<key>`. The number register is served at `/api/v1/projects/valencia/numbers`; the viewer shows numbers only from there.
 
 ### Check changes
 

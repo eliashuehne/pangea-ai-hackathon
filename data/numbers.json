@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 2560,
- "verified": 2560,
+ "count": 2565,
+ "verified": 2565,
  "rejected_count": 0,
  "numbers": [
   {
@@ -833,6 +833,45 @@
    ]
   },
   {
+   "id": "valencia.bonus.f04.flood_river_depth_m",
+   "value": 0.9,
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F04.",
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F04].values.flood_river.value",
+    "round": 1
+   },
+   "raw": 0.9480000138282776,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f04.wildfire_zone_share",
+   "value": 1,
+   "unit": "share",
+   "text": "Share of the evidence point of find F04 in the wildfire zone (1 means inside).",
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F04].exposure.wildfire.zone_share",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
    "id": "valencia.bonus.f05.flood_river_depth_m",
    "value": 7.1,
    "unit": "m",
@@ -848,6 +887,26 @@
     "round": 1
    },
    "raw": 7.053999900817871,
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.bonus.f06.flood_river_depth_m",
+   "value": 1.6,
+   "unit": "m",
+   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F06.",
+   "verified": true,
+   "call_id": "b9b210ba610e0c56",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "b9b210ba610e0c56",
+    "path": "payload.sites[id=F06].values.flood_river.value",
+    "round": 1
+   },
+   "raw": 1.6399999856948853,
    "used_in": [
     "twin"
    ]
@@ -935,24 +994,18 @@
    "id": "valencia.bonus.finds.count",
    "value": 15,
    "unit": "count",
-   "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites and checked against aerial photos.",
+   "text": "Finds of the satellite model inside a counted zone, each confirmed in its zone and inside the boundary by read_sites.",
    "verified": true,
-   "call_id": "b9b210ba610e0c56",
+   "call_id": "8945a6a5447bd2d2",
    "data_version": "2026-12-02b",
    "source": {
-    "kind": "script",
-    "script": "scripts/bonus/select_finds.py",
-    "command": "see scripts/bonus/README.md",
-    "inputs": [
-     "data/bonus/valencia/finds.geojson"
-    ],
+    "kind": "toolkit",
+    "tool": "read_sites",
     "call_ids": [
-     "b9b210ba610e0c56",
-     "2893bcc999c38f6f"
+     "8945a6a5447bd2d2",
+     "296bc42619e17c4b"
     ],
-    "step": "Count the features of finds.geojson; each carries the read_sites call that confirms its evidence point.",
-    "output": "data/bonus/valencia/finds.geojson",
-    "path": "features|len"
+    "path": "payload.sites|len"
    },
    "used_in": [
     "readme",
@@ -970,10 +1023,10 @@
    "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
-    "script": "scripts/bonus/train_model.py",
-    "command": "see scripts/bonus/README.md, section Run it for a city",
+    "script": "scripts/bonus/replay_precision.py",
+    "command": "python scripts/bonus/replay_precision.py --city valencia",
     "inputs": [
-     "data/bonus/valencia/metrics.json"
+     "data/bonus/valencia/precision_counts.json"
     ],
     "call_ids": [
      "ddcfed174bfed339",
@@ -984,9 +1037,9 @@
      "f918acca8b8e9845",
      "3196f065595ece15"
     ],
-    "step": "Two-stage gradient-boosted classifier on the Sentinel-2 true-colour scene, labels from Overture, WorldCover and GHSL; 5-fold spatial cross-validation on 640 m blocks; precision over held-out pixels predicted with a confidence of at least 0.9.",
-    "output": "data/bonus/valencia/metrics.json",
-    "path": "stage1.classes.building[\"precision_at_0.9\"]",
+    "step": "Sum correct and total predictions across the five held-out 640 m block folds at confidence at least 0.9, then divide and convert to percent. The two-stage trainer writes the fold counts.",
+    "output": "data/bonus/valencia/precision_replay.json",
+    "path": "building",
     "scale": 100,
     "round": 1
    },
@@ -1005,10 +1058,10 @@
    "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
-    "script": "scripts/bonus/train_model.py",
-    "command": "see scripts/bonus/README.md, section Run it for a city",
+    "script": "scripts/bonus/replay_precision.py",
+    "command": "python scripts/bonus/replay_precision.py --city valencia",
     "inputs": [
-     "data/bonus/valencia/metrics.json"
+     "data/bonus/valencia/precision_counts.json"
     ],
     "call_ids": [
      "ddcfed174bfed339",
@@ -1019,9 +1072,9 @@
      "f918acca8b8e9845",
      "3196f065595ece15"
     ],
-    "step": "Two-stage gradient-boosted classifier on the Sentinel-2 true-colour scene, labels from Overture, WorldCover and GHSL; 5-fold spatial cross-validation on 640 m blocks; precision over held-out pixels predicted with a confidence of at least 0.9.",
-    "output": "data/bonus/valencia/metrics.json",
-    "path": "stage2_liveable.classes.liveable[\"precision_at_0.9\"]",
+    "step": "Sum correct and total predictions across the five held-out 640 m block folds at confidence at least 0.9, then divide and convert to percent. The two-stage trainer writes the fold counts.",
+    "output": "data/bonus/valencia/precision_replay.json",
+    "path": "liveable",
     "scale": 100,
     "round": 1
    },
@@ -1040,10 +1093,10 @@
    "data_version": "2026-12-02b",
    "source": {
     "kind": "script",
-    "script": "scripts/bonus/train_model.py",
-    "command": "see scripts/bonus/README.md, section Run it for a city",
+    "script": "scripts/bonus/replay_precision.py",
+    "command": "python scripts/bonus/replay_precision.py --city valencia",
     "inputs": [
-     "data/bonus/valencia/metrics.json"
+     "data/bonus/valencia/precision_counts.json"
     ],
     "call_ids": [
      "ddcfed174bfed339",
@@ -1054,13 +1107,13 @@
      "f918acca8b8e9845",
      "3196f065595ece15"
     ],
-    "step": "Two-stage gradient-boosted classifier on the Sentinel-2 true-colour scene, labels from Overture, WorldCover and GHSL; 5-fold spatial cross-validation on 640 m blocks; precision over held-out pixels predicted with a confidence of at least 0.9.",
-    "output": "data/bonus/valencia/metrics.json",
-    "path": "stage1_trees_or_grass[\"precision_at_0.9\"]",
+    "step": "Sum correct and total predictions across the five held-out 640 m block folds at confidence at least 0.9, then divide and convert to percent. The two-stage trainer writes the fold counts.",
+    "output": "data/bonus/valencia/precision_replay.json",
+    "path": "park_vegetation",
     "scale": 100,
     "round": 1
    },
-   "raw": 0.9120976184244962,
+   "raw": 0.9121096625390542,
    "used_in": [
     "readme"
    ]
@@ -2344,7 +2397,7 @@
   },
   {
    "id": "valencia.energy.ground.capacity_mwp",
-   "value": 5.34,
+   "value": 2.51,
    "unit": "MWp",
    "text": "Installed ground solar power on bare land and paved yards outside every counted zone.",
    "verified": true,
@@ -2356,13 +2409,17 @@
     "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/calllog.jsonl"
     ],
     "call_ids": [
      "6b9539797ece4388",
-     "28b471bd4bc88dc6"
+     "28b471bd4bc88dc6",
+     "251604715d625edc",
+     "41d804a037997991",
+     "9da36825031fc4ba"
     ],
-    "step": "open (bare or paved) area of eligible cells x 0.0865 kWp per m2",
+    "step": "eligible bare or paved area x 0.0865 kWp per m2, excluding sites rejected by read_sites",
     "output": "systems/energy_meta.json",
     "path": "register.ground_capacity_mwp"
    }
@@ -2384,7 +2441,7 @@
   },
   {
    "id": "valencia.energy.ground.yield_gwh",
-   "value": 8.82,
+   "value": 4.14,
    "unit": "GWh per year",
    "text": "Yearly ground solar yield.",
    "verified": true,
@@ -2395,13 +2452,17 @@
     "script": "backend/twin_api/systems/energy.py",
     "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/calllog.jsonl"
     ],
     "call_ids": [
      "6b9539797ece4388",
-     "28b471bd4bc88dc6"
+     "28b471bd4bc88dc6",
+     "251604715d625edc",
+     "41d804a037997991",
+     "9da36825031fc4ba"
     ],
-    "step": "kWp x solar_pvout x 365.25 per site",
+    "step": "kWp x solar_pvout x 365.25 per eligible site after read_sites exclusions",
     "output": "systems/energy_meta.json",
     "path": "register.ground_yield_gwh"
    }
@@ -2563,7 +2624,7 @@
   },
   {
    "id": "valencia.energy.local.cover_pct",
-   "value": 30.1,
+   "value": 30.0,
    "unit": "%",
    "text": "Share of the yearly demand that sun and wind inside the city cover; the grid brings the rest.",
    "verified": true,
@@ -2578,6 +2639,7 @@
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/calllog.jsonl",
      "plan/districts.geojson",
      "plan/freed_land.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -2586,9 +2648,12 @@
     ],
     "call_ids": [
      "1c93ea29099c3ea4",
+     "9c59901d217b616d",
      "6b9539797ece4388",
      "28b471bd4bc88dc6",
-     "9c59901d217b616d",
+     "251604715d625edc",
+     "41d804a037997991",
+     "9da36825031fc4ba",
      "e53002a64899f76c",
      "e54371a0c1e50938",
      "9924905561477caa"
@@ -2600,7 +2665,7 @@
   },
   {
    "id": "valencia.energy.local.supply_gwh",
-   "value": 1243.3,
+   "value": 1238.6,
    "unit": "GWh per year",
    "text": "Yearly electricity from sun and wind inside the city.",
    "verified": true,
@@ -2615,14 +2680,18 @@
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/calllog.jsonl",
      "plan/districts.geojson",
      "plan/freed_land.geojson"
     ],
     "call_ids": [
      "1c93ea29099c3ea4",
+     "9c59901d217b616d",
      "6b9539797ece4388",
      "28b471bd4bc88dc6",
-     "9c59901d217b616d"
+     "251604715d625edc",
+     "41d804a037997991",
+     "9da36825031fc4ba"
     ],
     "step": "rooftop solar + ground solar + wind",
     "output": "systems/energy_meta.json",
@@ -2909,7 +2978,7 @@
   },
   {
    "id": "valencia.energy.sites.verified_count",
-   "value": 53,
+   "value": 60,
    "unit": "sites",
    "text": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
    "verified": true,
@@ -2924,12 +2993,15 @@
     ],
     "call_ids": [
      "02831327866b1b18",
+     "251604715d625edc",
+     "41d804a037997991",
      "50389e0d4a570d75",
+     "84580b952ca33597",
      "909dc0ec972b04b0",
      "9d80b260c590744b",
+     "9da36825031fc4ba",
      "b43efd2c8e287fa2",
      "c0191159b5f68aff",
-     "f7fefcea294fcfca",
      "6b9539797ece4388",
      "28b471bd4bc88dc6"
     ],
@@ -3318,12 +3390,12 @@
    "unit": "W/m2 at 100 m",
    "text": "Wind power density at 100 m on the windiest cell outside every counted zone that is not green; it falls short of the class 3 threshold, so the plan builds no wind turbine.",
    "verified": true,
-   "call_id": "f7fefcea294fcfca",
+   "call_id": "84580b952ca33597",
    "data_version": "2026-12-02b",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
-    "call_id": "f7fefcea294fcfca",
+    "call_id": "84580b952ca33597",
     "path": "payload.sites[id=WC-02].values.wind_power_100m.value",
     "round": 1
    },
@@ -8839,7 +8911,7 @@
   },
   {
    "id": "valencia.impact.baseline.energy_solar_yield_gwh.plan",
-   "value": 1243.2,
+   "value": 1238.5,
    "unit": "GWh",
    "text": "Yearly yield of rooftop and ground solar in plan v0e, the impact model's baseline.",
    "verified": true,
@@ -13946,7 +14018,7 @@
   },
   {
    "id": "valencia.impact.flood_park_fp_ob_better.suitability.score_min",
-   "value": -8.2716,
+   "value": -8.2769,
    "unit": "points",
    "text": "Lowest score on the suitability surface (score_min is the 5th percentile), in the scenario: better places for flood park FP-OB, all group weights 1.",
    "verified": true,
@@ -16800,7 +16872,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank1.score",
-   "value": 1.6818,
+   "value": 1.6816,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 1 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "verified": true,
@@ -17627,7 +17699,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank2.score",
-   "value": 1.4873,
+   "value": 1.4871,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 2 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "verified": true,
@@ -18455,7 +18527,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank3.score",
-   "value": 1.4206,
+   "value": 1.4204,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 3 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "verified": true,
@@ -19357,7 +19429,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank4.score",
-   "value": 1.3133,
+   "value": 1.313,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 4 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "verified": true,
@@ -20184,7 +20256,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.rank5.score",
-   "value": 1.3036,
+   "value": 1.3034,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 5 in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "verified": true,
@@ -20259,7 +20331,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.suitability.score_max",
-   "value": 0.774,
+   "value": 0.7738,
    "unit": "points",
    "text": "Highest score on the suitability surface (score_min is the 5th percentile), in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "verified": true,
@@ -20334,7 +20406,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha.suitability.score_min",
-   "value": -0.2887,
+   "value": -0.289,
    "unit": "points",
    "text": "Lowest score on the suitability surface (score_min is the 5th percentile), in the scenario: best places for a new park of 5 ha, all group weights 1.",
    "verified": true,
@@ -21237,7 +21309,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha_best.energy_solar_yield_gwh.scenario",
-   "value": 1241.6,
+   "value": 1236.9,
    "unit": "GWh",
    "text": "Yearly yield of rooftop and ground solar in the scenario: a new park of 5 ha on the optimizer's best place.",
    "verified": true,
@@ -23115,7 +23187,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha_best.score.energy",
-   "value": -0.0523,
+   "value": -0.0526,
    "unit": "points",
    "text": "Score of the group energy against plan v0e in the scenario: a new park of 5 ha on the optimizer's best place.",
    "verified": true,
@@ -23565,7 +23637,7 @@
   },
   {
    "id": "valencia.impact.park_new_5ha_best.score.total",
-   "value": 1.6819,
+   "value": 1.6816,
    "unit": "points",
    "text": "Weighted score of the scenario against plan v0e, one point per 1 % of the city: a new park of 5 ha on the optimizer's best place.",
    "verified": true,
@@ -24845,7 +24917,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank1.score",
-   "value": 1.5643,
+   "value": 1.5641,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 1 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "verified": true,
@@ -25748,7 +25820,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank2.score",
-   "value": 0.4894,
+   "value": 0.4892,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 2 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "verified": true,
@@ -26576,7 +26648,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank3.score",
-   "value": 0.4239,
+   "value": 0.4237,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 3 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "verified": true,
@@ -27328,7 +27400,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank4.score",
-   "value": 0.2538,
+   "value": 0.2535,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 4 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "verified": true,
@@ -28155,7 +28227,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.rank5.score",
-   "value": 0.2473,
+   "value": 0.2469,
    "unit": "points",
    "text": "Weighted score against plan v0e of the optimizer's candidate of rank 5 in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "verified": true,
@@ -28381,7 +28453,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.suitability.score_max",
-   "value": 0.5615,
+   "value": 0.5612,
    "unit": "points",
    "text": "Highest score on the suitability surface (score_min is the 5th percentile), in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "verified": true,
@@ -28456,7 +28528,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_better.suitability.score_min",
-   "value": -0.2818,
+   "value": -0.282,
    "unit": "points",
    "text": "Lowest score on the suitability surface (score_min is the 5th percentile), in the scenario: better places for retention wetland SH-W-07-10, all group weights 1.",
    "verified": true,
@@ -29359,7 +29431,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.energy_solar_yield_gwh.scenario",
-   "value": 1242.3,
+   "value": 1237.6,
    "unit": "GWh",
    "text": "Yearly yield of rooftop and ground solar in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "verified": true,
@@ -31162,7 +31234,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.score.energy",
-   "value": -0.0178,
+   "value": -0.018,
    "unit": "points",
    "text": "Score of the group energy against plan v0e in the scenario: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "verified": true,
@@ -31612,7 +31684,7 @@
   },
   {
    "id": "valencia.impact.wetland_sh_w_07_10_moved.score.total",
-   "value": 1.5643,
+   "value": 1.5641,
    "unit": "points",
    "text": "Weighted score of the scenario against plan v0e, one point per 1 % of the city: retention wetland SH-W-07-10 moved to the optimizer's best place for it.",
    "verified": true,
@@ -86450,6 +86522,135 @@
    "formula": "min(catchment north, catchment south), straight-line distance"
   },
   {
+   "id": "valencia.transit.crossings.verified_count",
+   "value": 132,
+   "unit": "count",
+   "text": "Transit crossings whose toolkit receipt passes the verification checks.",
+   "verified": true,
+   "call_id": "02c8a4b624e0b557",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/districts.geojson",
+     "systems/receipts.json"
+    ],
+    "call_ids": [
+     "02c8a4b624e0b557",
+     "076bacfbe28a9697",
+     "10a741e71f8662c3",
+     "1af4c61f753ff8a4",
+     "1c6814701a456263",
+     "23fab00c43725d65",
+     "29f4b4c3d673c726",
+     "312e0c873da7eb0e",
+     "3bad408c4b45a5a1",
+     "452eaf3d835c1fcb",
+     "4802b5eaa58a08ad",
+     "51e5cc92302ec510",
+     "53aa298217a2f546",
+     "55113f5461be6111",
+     "56e996b12b8da019",
+     "5d8ba73d3a9c341a",
+     "64fedc02829c5a77",
+     "66681486ff37041a",
+     "694fd99ec64ea5d7",
+     "6b9539797ece4388",
+     "6c1fab78d2a6c479",
+     "73b3823d5a3eb0e2",
+     "7b45658c375a5722",
+     "7dc423424dcc2e71",
+     "7dfa39daf8803c0d",
+     "8338c15ea01b4114",
+     "8b63de128e69010e",
+     "93cec72fcf800707",
+     "93e17c9fe375b93e",
+     "9c59901d217b616d",
+     "a28e363f3ed84244",
+     "a523a00da3135fc5",
+     "a5672e562f1a335d",
+     "a9a68a92155a9010",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "c06135c98dab4b24",
+     "c0c4a91020323497",
+     "c8f984e128384bae",
+     "d0a06d9aedddf50d",
+     "d23ebd0f4a7d8225",
+     "dad8335305bae027",
+     "e05f4bf3db566a0b",
+     "e0e54bb388df9759",
+     "e807138981278bf0",
+     "e90012e32e18b466",
+     "eabb5329309da104"
+    ],
+    "step": "count sites with a passing read_sites receipt for the current geometry",
+    "output": "systems/transit_coverage.json",
+    "path": "summary.crossings_verified_count"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "02c8a4b624e0b557",
+    "076bacfbe28a9697",
+    "10a741e71f8662c3",
+    "1af4c61f753ff8a4",
+    "1c6814701a456263",
+    "23fab00c43725d65",
+    "29f4b4c3d673c726",
+    "312e0c873da7eb0e",
+    "3bad408c4b45a5a1",
+    "452eaf3d835c1fcb",
+    "4802b5eaa58a08ad",
+    "51e5cc92302ec510",
+    "53aa298217a2f546",
+    "55113f5461be6111",
+    "56e996b12b8da019",
+    "5d8ba73d3a9c341a",
+    "64fedc02829c5a77",
+    "66681486ff37041a",
+    "694fd99ec64ea5d7",
+    "6b9539797ece4388",
+    "6c1fab78d2a6c479",
+    "73b3823d5a3eb0e2",
+    "7b45658c375a5722",
+    "7dc423424dcc2e71",
+    "7dfa39daf8803c0d",
+    "8338c15ea01b4114",
+    "8b63de128e69010e",
+    "93cec72fcf800707",
+    "93e17c9fe375b93e",
+    "9c59901d217b616d",
+    "a28e363f3ed84244",
+    "a523a00da3135fc5",
+    "a5672e562f1a335d",
+    "a9a68a92155a9010",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "c06135c98dab4b24",
+    "c0c4a91020323497",
+    "c8f984e128384bae",
+    "d0a06d9aedddf50d",
+    "d23ebd0f4a7d8225",
+    "dad8335305bae027",
+    "e05f4bf3db566a0b",
+    "e0e54bb388df9759",
+    "e807138981278bf0",
+    "e90012e32e18b466",
+    "eabb5329309da104"
+   ],
+   "formula": "count sites with a passing read_sites receipt for the current geometry"
+  },
+  {
    "id": "valencia.transit.crossings_north_south_rail.count",
    "value": 4,
    "unit": "count",
@@ -86683,6 +86884,77 @@
     "f890881da240e2da"
    ],
    "formula": "bins of 4 x 5 cells of the 100 m grid, split by road part, holding plan residents"
+  },
+  {
+   "id": "valencia.transit.demand_points.verified_count",
+   "value": 638,
+   "unit": "count",
+   "text": "Transit demand points whose toolkit receipt passes the verification checks.",
+   "verified": true,
+   "call_id": "01e1c1e4b1bf46e1",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "cd backend && uv run python -m twin_api.systems.transit",
+    "inputs": [
+     "data/calllog.jsonl",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/districts.geojson",
+     "systems/receipts.json"
+    ],
+    "call_ids": [
+     "01e1c1e4b1bf46e1",
+     "25450cee15d191c8",
+     "28c07521a4d13abf",
+     "4e7d1f99e9bbe73e",
+     "54afb7d414845063",
+     "5c4b4d8ea9934abe",
+     "6b9539797ece4388",
+     "98fa02da006ed480",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965",
+     "bc21e657b9eaff93",
+     "c3a446ea498da206",
+     "c70ba07f39f5a0e2",
+     "c75b993bdacb345d",
+     "cba039ba30561dab",
+     "f8e71b7b2dfb5bfd",
+     "fa551dbd45350241"
+    ],
+    "step": "count sites with a passing read_sites receipt for the current geometry",
+    "output": "systems/transit_coverage.json",
+    "path": "summary.demand_points_verified_count"
+   },
+   "note": "Plan valencia_housing_v0, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "01e1c1e4b1bf46e1",
+    "25450cee15d191c8",
+    "28c07521a4d13abf",
+    "4e7d1f99e9bbe73e",
+    "54afb7d414845063",
+    "5c4b4d8ea9934abe",
+    "6b9539797ece4388",
+    "98fa02da006ed480",
+    "9c59901d217b616d",
+    "b0896891eb575025",
+    "b208de52e1b9ee72",
+    "b7d392255c5ea965",
+    "bc21e657b9eaff93",
+    "c3a446ea498da206",
+    "c70ba07f39f5a0e2",
+    "c75b993bdacb345d",
+    "cba039ba30561dab",
+    "f8e71b7b2dfb5bfd",
+    "fa551dbd45350241"
+   ],
+   "formula": "count sites with a passing read_sites receipt for the current geometry"
   },
   {
    "id": "valencia.transit.events_hardening.bus_crossings",
