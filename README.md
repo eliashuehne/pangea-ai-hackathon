@@ -14,7 +14,7 @@ Status of this draft: the city today, the boundary, the call log, the number reg
 | Data | Toolkit exports, named after their call id; results derived from them. Start with `data/README.md`; `data/catalog.json` lists every data file with its source and checksum | `data/` | `python3 -I scripts/catalog.py` for the catalog; the toolkit calls in the call log and the scripts below for the data |
 | City boundary | Outline of boundary ref `e39384d8b7900f24` | `data/boundary.geojson` | `uv run python -m twin_api.boundary` |
 | Call log | Every toolkit call with arguments, call id, data version and full answer | `data/calllog.jsonl` | `python3 -I scripts/calllog.py sync --transcript <session.jsonl>`, or the hook in `.claude/settings.json` |
-| Number register | Every number of this README, the twin and the film, with its receipt | `data/numbers.json`, sources in `data/numbers.d/` | `uv run python -m twin_api.register build`, then `uv run python -m twin_api.register check` |
+| Number register | Every number of this README, the twin and the film, with its receipt | `data/numbers.json`, sources in `data/numbers.d/`, schema in `data/numbers.d/README.md` | `uv run python -m twin_api.register build`, then `uv run python -m twin_api.register check` |
 | Housing plan | Housing districts with their `read_sites` receipts, freed land, moves, rules and a per-cell table | `plan/` | `uv run python -m twin_api.plan.build`; check with `uv run python -m twin_api.plan.verify --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9` |
 | Street network | Network on today's streets that avoids the zones | open | open |
 | Systems | Power for the cooling demand, transit, shade and shelters | `systems/` (contract in `systems/README.md`), modules in `backend/twin_api/systems/`; served as layer `systems.sites` | `uv run python -m twin_api.systems.<energy, shade, shelters, transit>`, then `uv run python -m twin_api.systems.sites` |
@@ -98,7 +98,7 @@ The one-minute film is recorded in the twin and follows here as a link or as a z
 - a calculation from other entries, for example a share;
 - an external source with its URL.
 
-`uv run python -m twin_api.register build` reads the sources in `data/numbers.d/` and fills in each value from its receipt, rounded as the entry states. `uv run python -m twin_api.register check` confirms that every call id is in the call log, that each value equals the logged answer at its field path, that every id is unique, and that every number in this README is in the register. `uv run python -m twin_api.register show <id>` prints one entry with its logged call, for example `uv run python -m twin_api.register show valencia.today.flood_river.residents_in_zone`.
+The ID schema, the four source kinds and the field-path syntax are described with examples in [`data/numbers.d/README.md`](data/numbers.d/README.md). `uv run python -m twin_api.register build` reads the sources in `data/numbers.d/` and fills in each value from its receipt, rounded as the entry states. `uv run python -m twin_api.register check` confirms that every call id is in the call log, that each value equals the logged answer at its field path, that every id is unique, and that every number in this README is in the register. `uv run python -m twin_api.register show <id>` prints one entry with its logged call, for example `uv run python -m twin_api.register show valencia.today.flood_river.residents_in_zone`.
 
 ## Limits of the data
 
