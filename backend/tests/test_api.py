@@ -19,6 +19,7 @@ def client():
 @pytest.fixture
 def client_without_database(monkeypatch, request):
     monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("TWIN_DATA_SOURCE", "postgis")
     return request.getfixturevalue("client")
 
 
@@ -37,6 +38,7 @@ def test_migrations_and_projects(monkeypatch, request):
     if not database_url:
         pytest.skip("set TEST_DATABASE_URL to a disposable PostGIS database")
     monkeypatch.setenv("DATABASE_URL", database_url)
+    monkeypatch.delenv("TWIN_DATA_SOURCE", raising=False)
 
     command = [sys.executable, "-m", "twin_api.init_db"]
     with subprocess.Popen(command) as first, subprocess.Popen(command) as second:
