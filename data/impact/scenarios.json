@@ -10,7 +10,7 @@
     {
       "name": "plan_unchanged",
       "kind": "evaluate",
-      "title": "plan v0e without any change",
+      "title": "the housing plan in plan/ without any change",
       "used_in": ["film", "twin"],
       "request": {"actions": []}
     },
