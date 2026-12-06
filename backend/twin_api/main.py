@@ -15,6 +15,7 @@ from .impact.api import router as impact_router
 from .places import router as places_router
 from .planner.api import router as planner_router
 from .projects_api import router as projects_router
+from .utopia.api import router as utopia_router
 from .sources import (
     DataSource,
     LayerInfo,
@@ -67,6 +68,7 @@ app.include_router(projects_router)
 app.include_router(assets_router)
 app.include_router(history_router)
 app.include_router(impact_router)
+app.include_router(utopia_router)
 app.include_router(health_router)
 app.include_router(planner_router)
 

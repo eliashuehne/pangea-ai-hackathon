@@ -1,0 +1,732 @@
+{
+  "project_id": "brussels",
+  "revision": 1,
+  "livability": {
+    "today": 70.8,
+    "utopia": 77.3,
+    "parts": [
+      {
+        "key": "park_300m",
+        "label": "Residents within 300 m of a park of at least 0.5 ha",
+        "today": 74.6,
+        "utopia": 87.7,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      },
+      {
+        "key": "green_cover",
+        "label": "Green land cover as a share of the city area",
+        "today": 35.7,
+        "utopia": 55.2,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      },
+      {
+        "key": "school_1200m",
+        "label": "Residents within 1,200 m of a school",
+        "today": 98.2,
+        "utopia": 98.8,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      },
+      {
+        "key": "hospital_1200m",
+        "label": "Residents within 1,200 m of a hospital",
+        "today": 46.0,
+        "utopia": 45.2,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      },
+      {
+        "key": "transit_500m",
+        "label": "Residents within 500 m of a transit stop",
+        "today": 99.4,
+        "utopia": 99.5,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      }
+    ]
+  },
+  "resilience": {
+    "today": 89.4,
+    "utopia": 100.0,
+    "parts": [
+      {
+        "key": "outside_flood_river",
+        "label": "Residents outside the river flood zone",
+        "today": 86.0,
+        "utopia": 100.0,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      },
+      {
+        "key": "outside_liquefaction",
+        "label": "Residents outside the liquefaction zone",
+        "today": 100.0,
+        "utopia": 100.0,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      },
+      {
+        "key": "outside_landslide",
+        "label": "Residents outside the landslide zone",
+        "today": 100.0,
+        "utopia": 100.0,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      },
+      {
+        "key": "outside_wildfire",
+        "label": "Residents outside the wildfire zone",
+        "today": 89.6,
+        "utopia": 100.0,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      },
+      {
+        "key": "built_outside_zones",
+        "label": "Built surface outside every counted zone",
+        "today": 71.4,
+        "utopia": 99.9,
+        "receipt_ids": [
+          "4779ae804cc36e19",
+          "b8925e4811767979",
+          "fe7230ae80f92e2b"
+        ]
+      }
+    ]
+  },
+  "outputs": {
+    "residents_today": 195497,
+    "residents_utopia": 195497,
+    "residents_moved": 47711,
+    "pocket_parks": 8,
+    "pocket_park_residents_moved": 45,
+    "pocket_park_area_ha": 5.1,
+    "freed_parks": 1633,
+    "freed_park_area_ha": 1032.0,
+    "residents_gaining_park": 3196,
+    "grid_resolution_m": 100
+  },
+  "scenes": [
+    {
+      "id": "utopia-park",
+      "title": "A park where none was in reach",
+      "caption": "A park on built land without residents gives 777 residents a park within 300 m.",
+      "bbox": [
+        4.411058,
+        50.883245,
+        4.423873,
+        50.891385
+      ],
+      "features": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    4.417016,
+                    50.886866
+                  ],
+                  [
+                    4.417915,
+                    50.886866
+                  ],
+                  [
+                    4.417915,
+                    50.887764
+                  ],
+                  [
+                    4.417016,
+                    50.887764
+                  ],
+                  [
+                    4.417016,
+                    50.886866
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "action": "park_candidate",
+              "label": "Pocket park",
+              "residents_with_modeled_walk": 777,
+              "walk_limit_m": 300,
+              "grid_resolution_m": 100,
+              "receipt_ids": [
+                "4779ae804cc36e19",
+                "b8925e4811767979",
+                "fe7230ae80f92e2b"
+              ]
+            }
+          }
+        ]
+      },
+      "on": [],
+      "mode": "plan",
+      "receipt_ids": [
+        "4779ae804cc36e19",
+        "b8925e4811767979",
+        "fe7230ae80f92e2b"
+      ]
+    },
+    {
+      "id": "utopia-move",
+      "title": "Out of the zone, into a safe district",
+      "caption": "96 residents leave the wildfire zone for a block 2.1 km away. The block they leave becomes a park.",
+      "bbox": [
+        4.35447,
+        50.824855,
+        4.375357,
+        50.850961
+      ],
+      "features": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    4.360422,
+                    50.828475
+                  ],
+                  [
+                    4.361321,
+                    50.828475
+                  ],
+                  [
+                    4.361321,
+                    50.829374
+                  ],
+                  [
+                    4.360422,
+                    50.829374
+                  ],
+                  [
+                    4.360422,
+                    50.828475
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "action": "move_from",
+              "label": "Departure block",
+              "residents": 96,
+              "receipt_ids": [
+                "4779ae804cc36e19",
+                "b8925e4811767979",
+                "fe7230ae80f92e2b"
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    4.368507,
+                    50.846442
+                  ],
+                  [
+                    4.369406,
+                    50.846442
+                  ],
+                  [
+                    4.369406,
+                    50.84734
+                  ],
+                  [
+                    4.368507,
+                    50.84734
+                  ],
+                  [
+                    4.368507,
+                    50.846442
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "action": "receive",
+              "label": "Receiving block",
+              "residents": 96,
+              "receipt_ids": [
+                "4779ae804cc36e19",
+                "b8925e4811767979",
+                "fe7230ae80f92e2b"
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  4.360872,
+                  50.828925
+                ],
+                [
+                  4.368956,
+                  50.846891
+                ]
+              ]
+            },
+            "properties": {
+              "action": "relocation",
+              "label": "Move",
+              "residents": 96,
+              "distance_m": 2066,
+              "receipt_ids": [
+                "4779ae804cc36e19",
+                "b8925e4811767979",
+                "fe7230ae80f92e2b"
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    4.360422,
+                    50.828475
+                  ],
+                  [
+                    4.361321,
+                    50.828475
+                  ],
+                  [
+                    4.361321,
+                    50.829374
+                  ],
+                  [
+                    4.360422,
+                    50.829374
+                  ],
+                  [
+                    4.360422,
+                    50.828475
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "action": "park_freed",
+              "label": "Park on freed land",
+              "receipt_ids": [
+                "4779ae804cc36e19",
+                "b8925e4811767979",
+                "fe7230ae80f92e2b"
+              ]
+            }
+          }
+        ]
+      },
+      "on": [],
+      "mode": "plan",
+      "receipt_ids": [
+        "4779ae804cc36e19",
+        "b8925e4811767979",
+        "fe7230ae80f92e2b"
+      ]
+    },
+    {
+      "id": "utopia-parks",
+      "title": "Every new park from above",
+      "caption": "8 pocket parks and 1633 parks on freed land. 88 % of residents have a park within 300 m, against 75 % today.",
+      "bbox": [
+        4.313768,
+        50.796345,
+        4.437066,
+        50.913905
+      ],
+      "features": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "MultiPolygon",
+              "coordinates": [
+                [
+                  [
+                    [
+                      4.413423,
+                      50.894052
+                    ],
+                    [
+                      4.414321,
+                      50.894052
+                    ],
+                    [
+                      4.414321,
+                      50.894951
+                    ],
+                    [
+                      4.413423,
+                      50.894951
+                    ],
+                    [
+                      4.413423,
+                      50.894052
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      4.410728,
+                      50.891357
+                    ],
+                    [
+                      4.411626,
+                      50.891357
+                    ],
+                    [
+                      4.411626,
+                      50.892256
+                    ],
+                    [
+                      4.410728,
+                      50.892256
+                    ],
+                    [
+                      4.410728,
+                      50.891357
+                    ]
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "action": "park_candidate",
+              "label": "Pocket parks",
+              "parks": 7,
+              "receipt_ids": [
+                "4779ae804cc36e19",
+                "b8925e4811767979",
+                "fe7230ae80f92e2b"
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "MultiPolygon",
+              "coordinates": [
+                [
+                  [
+                    [
+                      4.396355,
+                      50.903934
+                    ],
+                    [
+                      4.399948,
+                      50.903934
+                    ],
+                    [
+                      4.399948,
+                      50.904832
+                    ],
+                    [
+                      4.396355,
+                      50.904832
+                    ],
+                    [
+                      4.396355,
+                      50.903934
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      4.345151,
+                      50.897646
+                    ],
+                    [
+                      4.347846,
+                      50.897646
+                    ],
+                    [
+                      4.347846,
+                      50.898544
+                    ],
+                    [
+                      4.345151,
+                      50.898544
+                    ],
+                    [
+                      4.345151,
+                      50.897646
+                    ]
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "action": "park_freed",
+              "label": "Parks on freed land",
+              "parks": 1632,
+              "receipt_ids": [
+                "4779ae804cc36e19",
+                "b8925e4811767979",
+                "fe7230ae80f92e2b"
+              ]
+            }
+          }
+        ]
+      },
+      "on": [],
+      "mode": "plan",
+      "receipt_ids": [
+        "4779ae804cc36e19",
+        "b8925e4811767979",
+        "fe7230ae80f92e2b"
+      ]
+    },
+    {
+      "id": "utopia-today",
+      "title": "Today",
+      "bbox": [
+        4.313768,
+        50.796345,
+        4.437066,
+        50.913905
+      ],
+      "features": {
+        "type": "FeatureCollection",
+        "features": []
+      },
+      "on": [],
+      "mode": "today",
+      "caption": "Today: livability 71 and resilience 89 of 100.",
+      "receipt_ids": [
+        "4779ae804cc36e19",
+        "b8925e4811767979",
+        "fe7230ae80f92e2b"
+      ]
+    },
+    {
+      "id": "utopia-after",
+      "title": "With the utopia draft",
+      "bbox": [
+        4.313768,
+        50.796345,
+        4.437066,
+        50.913905
+      ],
+      "features": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "MultiPolygon",
+              "coordinates": [
+                [
+                  [
+                    [
+                      4.413423,
+                      50.894052
+                    ],
+                    [
+                      4.414321,
+                      50.894052
+                    ],
+                    [
+                      4.414321,
+                      50.894951
+                    ],
+                    [
+                      4.413423,
+                      50.894951
+                    ],
+                    [
+                      4.413423,
+                      50.894052
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      4.410728,
+                      50.891357
+                    ],
+                    [
+                      4.411626,
+                      50.891357
+                    ],
+                    [
+                      4.411626,
+                      50.892256
+                    ],
+                    [
+                      4.410728,
+                      50.892256
+                    ],
+                    [
+                      4.410728,
+                      50.891357
+                    ]
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "action": "park_candidate",
+              "label": "Pocket parks",
+              "parks": 7,
+              "receipt_ids": [
+                "4779ae804cc36e19",
+                "b8925e4811767979",
+                "fe7230ae80f92e2b"
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "geometry": {
+              "type": "MultiPolygon",
+              "coordinates": [
+                [
+                  [
+                    [
+                      4.396355,
+                      50.903934
+                    ],
+                    [
+                      4.399948,
+                      50.903934
+                    ],
+                    [
+                      4.399948,
+                      50.904832
+                    ],
+                    [
+                      4.396355,
+                      50.904832
+                    ],
+                    [
+                      4.396355,
+                      50.903934
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      4.345151,
+                      50.897646
+                    ],
+                    [
+                      4.347846,
+                      50.897646
+                    ],
+                    [
+                      4.347846,
+                      50.898544
+                    ],
+                    [
+                      4.345151,
+                      50.898544
+                    ],
+                    [
+                      4.345151,
+                      50.897646
+                    ]
+                  ]
+                ]
+              ]
+            },
+            "properties": {
+              "action": "park_freed",
+              "label": "Parks on freed land",
+              "parks": 1632,
+              "receipt_ids": [
+                "4779ae804cc36e19",
+                "b8925e4811767979",
+                "fe7230ae80f92e2b"
+              ]
+            }
+          }
+        ]
+      },
+      "on": [],
+      "mode": "plan",
+      "caption": "With the utopia draft: livability 77 and resilience 100 of 100.",
+      "receipt_ids": [
+        "4779ae804cc36e19",
+        "b8925e4811767979",
+        "fe7230ae80f92e2b"
+      ]
+    }
+  ],
+  "flight": {
+    "utopia-parks": {
+      "duration_s": 10.0
+    },
+    "utopia-today": {
+      "duration_s": 5.0,
+      "in": "dissolve",
+      "in_s": 1.2
+    },
+    "utopia-after": {
+      "duration_s": 12.0,
+      "in": "wipe",
+      "in_s": 4.0,
+      "reveal_s": 0.0
+    }
+  },
+  "receipt_ids": [
+    "4779ae804cc36e19",
+    "b8925e4811767979",
+    "fe7230ae80f92e2b"
+  ],
+  "limitations": [
+    "The coastal flood grid has no value in this city; it counts as no zone.",
+    "Distances are straight lines from cell centres; walking routes are longer.",
+    "The draft checks no ownership, soil, cost, jobs or construction of the parks and moves."
+  ]
+}

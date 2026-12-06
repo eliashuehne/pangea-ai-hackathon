@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useProject } from "@/app/api/hooks";
 import { activeRun, useSaveCityReadiness, useSaveCityRun, useStartSaveCityRun } from "@/app/api/saveCity";
+import { useUtopia, utopiaReady, utopiaRun } from "@/app/api/utopia";
 import { projectTwinPath } from "@/app/routes/project/saveCityPresentation";
 import { twin } from "../core/store";
 import type { SurfaceMountProps } from "../core/surface";
@@ -48,6 +49,10 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
   const navigation = useRef({ at: 0, left: false });
   const boundary = detail.data?.place?.bbox;
   const baseline = pinned && /^\d+$/.test(pinned) ? Number(pinned) : revision;
+  // The utopia draft (GET /utopia): asked for by ?utopia=1 or by the menu, played by the same player.
+  const [utopiaAsked, setUtopiaAsked] = useState(() => params.get("utopia") === "1");
+  const utopia = useUtopia(project, utopiaAsked && revision != null && !recording);
+  const openedUtopia = useRef<string | null>(null);
 
   useEffect(() => {
     const mark = () => { navigation.current.at = performance.now(); };
@@ -89,6 +94,24 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
     openChanges(run, boundary, grids);
   }, [baseline, boundary, grids, plannerOn, run, scenes.length]);
 
+  useEffect(() => {
+    const data = utopia.data;
+    if (!utopiaAsked || !utopiaReady(data) || !grids || revision == null || recording || !data.scenes.length) return;
+    const identity = `${project}:${revision}`;
+    if (openedUtopia.current === identity) return;
+    const open = () => {
+      openedUtopia.current = identity;
+      openChanges(utopiaRun(data, revision), boundary, grids, undefined, data.flight);
+    };
+    if (document.body.dataset.ready === "1") return open();
+    const wait = window.setInterval(() => {
+      if (document.body.dataset.ready !== "1") return;
+      window.clearInterval(wait);
+      open();
+    }, 250);
+    return () => window.clearInterval(wait);
+  }, [boundary, grids, project, recording, revision, utopia.data, utopiaAsked]);
+
   const play = (scene?: string) => {
     if (!run || !grids || !scenes.length) return;
     if (run.baseline_revision !== baseline) {
@@ -118,7 +141,11 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
   const total = run?.steps.length ?? 0;
   const stepCount = runStep && total > 1 ? `Step ${Math.min(finished + 1, total)} of ${total}: ` : "";
   const mutationError = start.error?.message;
-  const text = mutationError
+  const utopiaText = utopiaAsked && !openedUtopia.current
+    ? (utopia.error ? `The utopia draft failed: ${utopia.error.message}`
+      : utopia.isFetching || (utopia.data && !utopiaReady(utopia.data)) ? "Drawing the utopia draft of the city" : null)
+    : null;
+  const text = mutationError ?? utopiaText
     ?? (start.isPending ? "Starting Save the city"
       : running ? (runStep ? stepCount + (PROGRESS[runStep.key] ?? runStep.label) : run?.status === "queued" ? "Waiting for the worker to start the run" : "Checking city data")
       : run?.status === "failed" ? run.error ?? "The proposal run failed."
@@ -133,6 +160,15 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
     retry: run?.status === "failed" || !!mutationError,
     text,
     canPlay: !recording && !!grids && scenes.length > 0,
+    canUtopia: !recording && !!grids && revision != null,
+    utopia: () => {
+      openedUtopia.current = null;
+      if (!utopiaAsked) setUtopiaAsked(true);
+      else if (utopiaReady(utopia.data) && grids && revision != null) {
+        openedUtopia.current = `${project}:${revision}`;
+        openChanges(utopiaRun(utopia.data, revision), boundary, grids, undefined, utopia.data.flight);
+      }
+    },
     active: !!changes,
     warnings: run?.manifest?.warnings ?? [],
     scenes: scenes.filter((scene) => scene.mode !== "today").map(({ id, title }) => ({ id, title })),
