@@ -902,6 +902,11 @@
       "rule": "Built area in cells that touch each counted zone at most the built area check_city counts in the zone today."
     },
     {
+      "key": "exposure_not_above_plan",
+      "label": "Not more exposed than plan v0e",
+      "rule": "Residents and built area in cells that touch each counted zone at most as in plan v0e, the housing plan in plan/."
+    },
+    {
       "key": "density_cap",
       "label": "Density cap",
       "rule": "No receiving cell above 313.5 residents per ha."
