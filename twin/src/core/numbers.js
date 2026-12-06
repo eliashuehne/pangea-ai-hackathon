@@ -25,7 +25,14 @@ export async function createNumbers(io) {
     size: map.size,
     /** {id, value, unit, text, source, data_version, verified, call_id} or null */
     get: (id) => map.get(String(id)) || null,
-    has: (id) => map.has(String(id))
+    has: (id) => map.has(String(id)),
+    /** The entry only if it is verified and has a value, else null. Use this before putting a number into a text. */
+    verified: (id) => {
+      const n = map.get(String(id));
+      return n && n.value != null && receiptOf(n) ? n : null;
+    },
+    /** The receipt (call id) of a verified entry, else null. */
+    receipt: (id) => receiptOf(map.get(String(id)))
   };
 }
 
