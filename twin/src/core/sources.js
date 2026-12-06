@@ -25,6 +25,11 @@ export const SOURCES = {
   // 100 m grid: building_height_100m (m, mean per cell, GHSL).
   gridHeight: { path: 'data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif', call_id: 'e54371a0c1e50938', tool: 'export_grid' },
 
+  // City boundary: the preview outline from the find_place answer, written by scripts/boundary.py.
+  // The toolkit gives no finer outline. The file arrives with the branch register-readme; until then
+  // read the same geometry from the call log (see the skeleton in layers/city.js).
+  boundary: { path: 'data/boundary.geojson', call_id: '6d3ee25abd3381f0', tool: 'find_place' },
+
   // Overture features. buildings: height_m (sparse), num_floors (about 59 %). roads: class, name.
   buildings: { path: 'data/raw/1c93ea29099c3ea4_export-features-buildings.geojson', call_id: '1c93ea29099c3ea4', tool: 'export_features' },
   roads: { path: 'data/raw/b0896891eb575025_export-features-roads.geojson', call_id: 'b0896891eb575025', tool: 'export_features' },
@@ -44,7 +49,9 @@ export const SOURCES = {
   moves: { path: 'plan/moves.json' },
   planMeta: { path: 'plan/plan_meta.json' },
 
-  // Registry of every number shown anywhere: [{id, value, unit, call_id}]
+  // Registry of every number shown anywhere, built by scripts/numbers.py from data/numbers.d/.
+  // Entry: {id, value, unit, text, source, data_version, verified, call_id}. Ids look like
+  // valencia.today.flood_river.residents_in_zone and valencia.plan.flood_river.residents_in_zone.
   numbers: { path: 'data/numbers.json' },
   calllog: { path: 'data/calllog.jsonl' }
 };

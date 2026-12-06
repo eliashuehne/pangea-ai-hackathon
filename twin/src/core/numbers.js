@@ -1,5 +1,5 @@
-// The number registry: data/numbers.json with entries {id, value, unit, text, source, data_version}
-// (an older draft used call_id instead of source; both are read).
+// The number registry: data/numbers.json, built by scripts/numbers.py from data/numbers.d/.
+// Entry: {id, value, unit, text, source, data_version, verified, call_id}.
 // The twin shows no number that is typed into code. A number comes from the
 // registry by id, or from a property of a data file (for example a plan district),
 // and is shown together with its receipt. A missing id shows "receipt missing".
@@ -23,40 +23,46 @@ export async function createNumbers(io) {
     /** true when data/numbers.json exists */
     available: raw != null,
     size: map.size,
-    /** {id, value, unit, text, source, data_version, ...} or null */
+    /** {id, value, unit, text, source, data_version, verified, call_id} or null */
     get: (id) => map.get(String(id)) || null,
     has: (id) => map.has(String(id))
   };
 }
 
 /**
- * The toolkit call id behind a registry entry, or null. Reads `call_id`, or the first 16-digit hex id
- * found in `source` (a string, an object with call_id, or a list of those).
+ * The receipt of a registry entry: the top-level call_id that scripts/numbers.py sets once the
+ * entry is verified against data/calllog.jsonl. Null while the entry is unverified.
+ * Entries from the first draft without a `verified` field fall back to call_id or a 16-digit
+ * hex id found in `source`.
  */
 export function receiptOf(n) {
   if (!n) return null;
+  if ('verified' in n) return n.verified && n.call_id ? String(n.call_id) : null;
   if (n.call_id) return String(n.call_id);
   const s = n.source;
-  if (!s) return null;
   if (typeof s === 'string') {
     const m = s.match(/\b[0-9a-f]{16}\b/);
     return m ? m[0] : null;
   }
-  if (Array.isArray(s)) {
-    for (const x of s) {
-      const r = receiptOf({ source: x });
-      if (r) return r;
-    }
-    return null;
-  }
-  if (typeof s === 'object') return s.call_id ? String(s.call_id) : null;
+  if (s && typeof s === 'object' && s.call_id) return String(s.call_id);
   return null;
 }
 
-/** A short text for a registry entry's source when it is not a single toolkit call. */
+/** True when the registry has the entry but it is not verified yet, or has no value yet. */
+export function isUnverified(n) {
+  return !!n && (n.verified === false || n.value == null);
+}
+
+/** One line on where a registry entry comes from when it is not a single toolkit call. */
 export function sourceText(n) {
-  if (!n || n.source == null) return '';
-  return typeof n.source === 'string' ? n.source : JSON.stringify(n.source);
+  const s = n && n.source;
+  if (s == null) return '';
+  if (typeof s === 'string') return s;
+  if (s.kind === 'external') return [s.title, s.url].filter(Boolean).join(' · ');
+  if (s.kind === 'script') return [s.script, s.step].filter(Boolean).join(': ');
+  if (s.kind === 'calc') return s.expr || 'calculation';
+  if (s.kind === 'toolkit') return [s.tool, s.call_id].filter(Boolean).join(' ');
+  return JSON.stringify(s);
 }
 
 const INT = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
