@@ -88,7 +88,7 @@ export function topic(S) {
     const hasPlan = hasNumber(S, ids.plan);
     return {
       ...head,
-      lead: plan && hasPlan ? `In the plan, ${num(S, ids.plan, 'is-plan')} residents live in the ${esc(zoneOf(c))}. Today ${num(S, ids.today)} do.` : `${num(S, ids.today)} residents live in the ${esc(zoneOf(c))} today.`,
+      lead: plan && hasPlan ? `${num(S, ids.plan, 'is-plan')} residents live in the ${esc(zoneOf(c))} in the plan. Today ${num(S, ids.today)} do.` : `${num(S, ids.today)} residents live in the ${esc(zoneOf(c))} today.`,
       cmp: hasPlan ? todayPlan(S, ids, plan, c.color, 'residents in the zone with the plan') : ''
     };
   }
@@ -156,8 +156,10 @@ export function html(S, t) {
     : t.kicker
       ? `<div class="o2-head"><span class="o2-dot"></span><b>${esc(t.kicker)}</b>${t.sub ? `<span>${esc(t.sub)}</span>` : ''}</div>`
       : '';
+  // A statement that opens with its number shows the number large on a line of its own, the sentence under it.
+  const hero = !t.object && typeof t.lead === 'string' && /^<(button|span) class="o2-num/.test(t.lead);
   return `${head}
-    ${t.lead ? `<p class="o2-lead"${t.status ? ' role="status"' : ''}>${t.lead}</p>` : ''}
+    ${t.lead ? `<p class="o2-lead${hero ? ' is-hero' : ''}"${t.status ? ' role="status"' : ''}>${t.lead}</p>` : ''}
     ${t.playChanges ? '<button class="o2-fold" data-act="play-changes">Play changes</button>' : ''}
     ${t.changeEvidence ? '<button class="o2-fold" data-act="change-evidence">Scene evidence</button>' : ''}
     ${t.share != null ? `<div class="o2-share" title="Share of the residents who live in a hazard zone today"><i style="width:${t.share.toFixed(2)}%"></i></div>` : ''}

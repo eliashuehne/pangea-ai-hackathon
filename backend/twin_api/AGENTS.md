@@ -19,6 +19,7 @@ The root [AGENTS.md](../../AGENTS.md) and [docs/decisions.md](../../docs/decisio
 | Register and jury | `register.py`, `register_entries.py`, `jury.py` | Build and check `data/numbers.json`; re-run the commands behind each number. |
 | City health | `health/` | City Health engine (locks and pillars), auto-utopia proposal generator and derivation cache behind `/api/v1/projects/{id}/evaluations` and `proposals/auto`. |
 | Unified city planner | `planner/` | Proposal resolution for `plan.*` layers, 126-dataset map, shared proposal evaluation (`derivations` cache), min-cost flow quick planner, and LLM strategy smart planner under `/api/v1/projects/{id}/planner`. |
+| Utopia flight | `utopia/` | The most livable version of any city from its stored revision (moves out of the counted zones through the Save the city allocator, parks on freed land and pocket parks), a livability and a resilience score today and after, and the scenes of its flight, behind `/api/v1/projects/{id}/utopia`. The twin plays it with the Save the city player (`?utopia=1`). |
 
 ## Reuse these, do not copy them
 
