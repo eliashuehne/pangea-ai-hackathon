@@ -12,7 +12,13 @@
     "receipt_ids": [
       "6b9539797ece4388",
       "28b471bd4bc88dc6"
-    ]
+    ],
+    "west": -0.4329879669456034,
+    "north": 39.56719500432845,
+    "px_deg": 0.0008983152841195216,
+    "width": 179,
+    "height": 322,
+    "cell_ha": 0.7673
   },
   "object_types": [
     {
@@ -21,7 +27,8 @@
       "size_unit": "ha",
       "default_size": 5,
       "min_size": 1,
-      "allowed_in_zone": true
+      "allowed_in_zone": true,
+      "ha_per_unit": 1.0
     },
     {
       "key": "housing",
@@ -29,7 +36,8 @@
       "size_unit": "residents",
       "default_size": 5000,
       "min_size": 100,
-      "allowed_in_zone": false
+      "allowed_in_zone": false,
+      "ha_per_unit": 0.00319
     },
     {
       "key": "shelter",
@@ -37,7 +45,8 @@
       "size_unit": "places",
       "default_size": 2000,
       "min_size": 100,
-      "allowed_in_zone": false
+      "allowed_in_zone": false,
+      "ha_per_unit": 0.767314
     },
     {
       "key": "solar_field",
@@ -45,7 +54,8 @@
       "size_unit": "MWp",
       "default_size": 10,
       "min_size": 1,
-      "allowed_in_zone": false
+      "allowed_in_zone": false,
+      "ha_per_unit": 1.156069
     },
     {
       "key": "wetland",
@@ -53,7 +63,8 @@
       "size_unit": "ha",
       "default_size": 10,
       "min_size": 1,
-      "allowed_in_zone": true
+      "allowed_in_zone": true,
+      "ha_per_unit": 1.0
     }
   ],
   "action_kinds": [
@@ -134,7 +145,7 @@
     {
       "key": "zone_residents.flood_river",
       "group": "safety",
-      "label": "Residents in the 1-in-500-year river flood zone",
+      "label": "Residents in cells that touch the 1-in-500-year river flood zone",
       "unit": "residents",
       "better": "lower",
       "phase": 1,
@@ -143,15 +154,20 @@
         "max": 0
       },
       "receipt_ids": [
-        "6b9539797ece4388"
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "scale": null,
+      "definition": "Today: residents in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.residents_in_zone). Plan and scenario: all residents of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
     },
     {
       "key": "zone_built_m2.flood_river",
       "group": "safety",
-      "label": "Built area in the 1-in-500-year river flood zone",
+      "label": "Built area in cells that touch the 1-in-500-year river flood zone",
       "unit": "m2",
       "better": "lower",
       "phase": 1,
@@ -160,10 +176,15 @@
         "max": 2892620
       },
       "receipt_ids": [
-        "6b9539797ece4388"
+        "6b9539797ece4388",
+        "e4ed8844b6adfe00",
+        "9924905561477caa"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "scale": null,
+      "definition": "Today: built area (GHSL 2025 footprint) in the 1-in-500-year river flood zone as check_city counts it, the zone share of each cell (call 9924905561477caa, register id valencia.today.flood_river.built_m2_in_zone). Plan and scenario: all built area (GHSL 2025 footprint) of every 100 m cell that touches the zone, a stricter rule that counts more than check_city; the plan has 0 by both rules.",
+      "scored": false
     },
     {
       "key": "residents.total",
@@ -181,7 +202,9 @@
         "9924905561477caa"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "scale": null,
+      "scored": false
     },
     {
       "key": "relocation.residents",
@@ -195,7 +218,9 @@
         "6b9539797ece4388"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "scale": 8600.25,
+      "scored": true
     },
     {
       "key": "green.area_ha",
@@ -212,7 +237,15 @@
         "28b471bd4bc88dc6"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "calibration": {
+        "module": "twin_api.plan.green_balance",
+        "module_value": 7859.9,
+        "model_value": 7839.5,
+        "note": "today from read_sites on the city boundary, the change from the 100 m land cover grid with edge cells weighted to the official city area, as plan.green_balance does"
+      },
+      "scale": 78.599,
+      "scored": true
     },
     {
       "key": "green_access.share",
@@ -230,10 +263,12 @@
       "available": true,
       "calibration": {
         "module": "twin_api.plan.green_access",
-        "module_value": 0.0,
-        "model_value": 0.0,
-        "note": "100 m approximation against the module's 20 m rule on the unchanged plan"
-      }
+        "module_value": 0.7125,
+        "model_value": 0.6195,
+        "note": "100 m cells with public green share of at least 0.5 against the module's 20 m cells; green outside the city is not in the 100 m grid; straight line between cell centres"
+      },
+      "scale": 0.01,
+      "scored": true
     },
     {
       "key": "heat.residents_in_heat_cells",
@@ -248,7 +283,15 @@
         "28b471bd4bc88dc6"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "calibration": {
+        "module": "twin_api.systems.shade",
+        "module_value": 314398,
+        "model_value": 318784,
+        "note": "rule of systems/shade_config.json on the plan's residents per cell (plan/cells.csv); the module spreads each district's residents over its cells; today is the model's value"
+      },
+      "scale": 8600.25,
+      "scored": true
     },
     {
       "key": "energy.cooling_peak_mw",
@@ -264,7 +307,15 @@
         "e53002a64899f76c"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "calibration": {
+        "module": "twin_api.systems.energy",
+        "module_value": 1414.8,
+        "model_value": 1414.8,
+        "note": "H x (46.8 C - 18 C) / EER with kept and new floor area (systems/config.json); today is the same rule on today's floor area"
+      },
+      "scale": 14.148,
+      "scored": true
     },
     {
       "key": "transit.share_400m",
@@ -279,7 +330,15 @@
         "b7d392255c5ea965"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "calibration": {
+        "module": "twin_api.systems.transit",
+        "module_value": 0.6161,
+        "model_value": 0.6241,
+        "note": "four 50 m samples per cell against the metro and tram lines, as the module does for today; the module spreads each district's residents evenly over the district for the plan"
+      },
+      "scale": 0.01,
+      "scored": true
     },
     {
       "key": "shelter.share_500m",
@@ -293,7 +352,15 @@
         "6b9539797ece4388"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "calibration": {
+        "module": "twin_api.systems.shelters",
+        "module_value": 1.0,
+        "model_value": 1.0,
+        "note": "straight line from the cell centre to the nearest site on cells outside every counted zone, an upper bound of the module's walk on safe streets"
+      },
+      "scale": 0.01,
+      "scored": true
     },
     {
       "key": "services.school_share",
@@ -310,7 +377,9 @@
         "school_walk_radius_m"
       ],
       "available": false,
-      "unavailable_reason": "data/impact/services.geojson is not built yet"
+      "unavailable_reason": "data/impact/services.geojson is not built yet",
+      "scale": null,
+      "scored": true
     },
     {
       "key": "build.new_floor_m2",
@@ -325,7 +394,15 @@
         "e54371a0c1e50938"
       ],
       "assumption_keys": [],
-      "available": true
+      "available": true,
+      "calibration": {
+        "module": "twin_api.systems.energy",
+        "module_value": 17780000,
+        "model_value": 17779369,
+        "note": "every resident who moves gets today's floor area of all uses per resident (systems.energy)"
+      },
+      "scale": 866300.0,
+      "scored": true
     }
   ],
   "locks": [
@@ -342,7 +419,7 @@
     {
       "key": "built_not_more_exposed",
       "label": "Built area not more exposed",
-      "rule": "Built area in each counted zone at most today's."
+      "rule": "Built area in cells that touch each counted zone at most the built area check_city counts in the zone today."
     },
     {
       "key": "density_cap",
