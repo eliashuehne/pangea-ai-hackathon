@@ -196,8 +196,9 @@ function useCityData(project: string) {
 /** Loads the project's aerial photos from the API as textures, coarsest first. */
 function usePhotos(project: string, meta?: CityMeta, ortho?: CityOrtho, wanted = false): Photo[] {
   const [photos, setPhotos] = useState<Photo[]>([]);
+  const loadedRef = useRef<Photo[]>([]);
   useEffect(() => {
-    if (!meta || !ortho || !wanted || photos.length) return;
+    if (!meta || !ortho || !wanted || loadedRef.current.length) return;
     let live = true;
     const loader = new THREE.TextureLoader();
     Promise.all(
@@ -211,11 +212,29 @@ function usePhotos(project: string, meta?: CityMeta, ortho?: CityOrtho, wanted =
         const [x1, zS] = lonLatToWorld(meta, e, s);
         return { texture, extent: [x0, zN, x1, zS] as Photo["extent"] };
       }),
-    ).then((list) => live && setPhotos(list), () => undefined);
+    ).then(
+      (list) => {
+        if (!live) {
+          for (const p of list) p.texture.dispose();
+          return;
+        }
+        loadedRef.current = list;
+        setPhotos(list);
+      },
+      () => undefined,
+    );
     return () => {
       live = false;
     };
-  }, [project, meta, ortho, wanted, photos.length]);
+  }, [project, meta, ortho, wanted]);
+
+  useEffect(() => {
+    return () => {
+      for (const p of loadedRef.current) p.texture.dispose();
+      loadedRef.current = [];
+    };
+  }, [project]);
+
   return photos;
 }
 
@@ -601,7 +620,10 @@ export function Twin({ project, name }: { project: string; name: string }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-  const [groundMode, setGroundMode] = useState<"map" | "photo">(query.get("ground") === "photo" ? "photo" : "map");
+  const groundParam = query.get("ground");
+  const [groundMode, setGroundMode] = useState<"map" | "photo">(
+    groundParam === "map" ? "map" : groundParam === "photo" || !MODEL ? "photo" : "map",
+  );
   // Base world: one provider behind one interface (web/src/twin/world). Overlays read ground heights
   // from it. Photoreal tiles carry real terrain, so overlays need the elevation grid there; without
   // it the proposal and the worst cases fall back to the generated city.
@@ -870,8 +892,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
         <section className="grid gap-3">
           {data.ortho ? (
             <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="opt-photo">Aerial photo ground</Label>
-              <Switch id="opt-photo" aria-label="Aerial photo ground" checked={groundMode === "photo"} onCheckedChange={(c) => setGroundMode(c ? "photo" : "map")} />
+              <Label htmlFor="opt-photo">Aerial photo (ground &amp; roofs)</Label>
+              <Switch id="opt-photo" aria-label="Aerial photo (ground and roofs)" checked={groundMode === "photo"} onCheckedChange={(c) => setGroundMode(c ? "photo" : "map")} />
             </div>
           ) : null}
           <div className="flex items-center justify-between gap-2">

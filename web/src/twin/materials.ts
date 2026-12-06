@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { MODEL } from "./look";
+import type { Photo } from "./scene/Ground";
 
 // Uniforms shared by every patched material: time for waves, night for lit windows.
 const NO_MASK = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -57,9 +58,31 @@ export function createBuildingDepthMaterial(): THREE.MeshDepthMaterial {
 /**
  * PBR building material with procedural facades: floors of 3.2 m, windows every
  * 3.4 m, shopfronts on the ground floor, a darker plinth, and windows that light
- * up at night. Wall coordinates come from the `extra` attribute (u, v, height, seed).
+ * up at night. When aerial `photos` are supplied, flat roofs project the real
+ * orthophoto imagery while walls retain procedural facades.
  */
-export function createBuildingMaterial(): THREE.MeshStandardMaterial {
+export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandardMaterial {
+  const used = photos.slice(0, 8);
+  const photoUniforms: Record<string, THREE.IUniform> = {};
+  used.forEach((p, i) => {
+    photoUniforms[`uPhoto${i}`] = { value: p.texture };
+    photoUniforms[`uPhotoExt${i}`] = { value: new THREE.Vector4(...p.extent) };
+  });
+  const photoDecls = used.map((_, i) => `uniform sampler2D uPhoto${i}; uniform vec4 uPhotoExt${i};`).join("\n");
+  const photoLayers = used
+    .map(
+      (_, i) => `{
+        vec2 puv = vec2((vWorldXZ.x - uPhotoExt${i}.x) / (uPhotoExt${i}.z - uPhotoExt${i}.x),
+                        (uPhotoExt${i}.w - vWorldXZ.y) / (uPhotoExt${i}.w - uPhotoExt${i}.y));
+        if (puv.x > 0.0 && puv.x < 1.0 && puv.y > 0.0 && puv.y < 1.0) {
+          float edge = min(min(puv.x, 1.0 - puv.x), min(puv.y, 1.0 - puv.y));
+          float w = smoothstep(0.0, 0.03, edge);
+          roofCol = mix(roofCol, texture2D(uPhoto${i}, puv).rgb, w);
+        }
+      }`,
+    )
+    .join("\n");
+
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.0 });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uNight = shared.uNight;
@@ -67,6 +90,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
     shader.uniforms.uReceive = shared.uReceive;
     shader.uniforms.uHazard = shared.uHazard;
     shader.uniforms.uHazardColor = shared.uHazardColor;
+    Object.assign(shader.uniforms, photoUniforms);
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
@@ -77,13 +101,15 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         varying vec4 vExtra;
         varying float vRoof;
         varying vec3 vZone;
-        varying float vReceive;`,
+        varying float vReceive;
+        varying vec2 vWorldXZ;`,
       )
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
         vExtra = extra;
         vRoof = step(0.5, normal.y);
+        vWorldXZ = transformed.xz;
         ${CITY_SINK}
         vZone = zoneFlags;
         vReceive = inCity * step(0.5, texture2D(uReceive, cityUv).r);`,
@@ -96,10 +122,12 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         uniform float uPlan;
         uniform vec3 uHazard;
         uniform vec3 uHazardColor[3];
+        ${photoDecls}
         varying vec4 vExtra;
         varying float vRoof;
         varying vec3 vZone;
         varying float vReceive;
+        varying vec2 vWorldXZ;
         float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`,
       )
       .replace(
@@ -139,6 +167,11 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         diffuseColor.rgb = mix(diffuseColor.rgb, ${MODEL ? "vec3(0.84, 0.78, 0.68)" : "vec3(0.42, 0.36, 0.3)"}, shutter * 0.9);
         float isGlass = glass * (1.0 - shutter);
         float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;
+        ${used.length > 0 ? `if (vRoof > 0.5) {
+          vec3 roofCol = diffuseColor.rgb;
+          ${photoLayers}
+          diffuseColor.rgb = roofCol;
+        }` : ""}
         // City layer. A building on land that a worst case reaches takes that hazard's colour while the hazard
         // plays (strongest share 0.82, as in the deck.gl twin). A building in a district that takes in
         // residents gets lighter with the plan.
@@ -166,7 +199,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z);`,
       );
   };
-  material.customProgramCacheKey = () => (MODEL ? "building-v2-model" : "building-v2");
+  material.customProgramCacheKey = () => `${MODEL ? "building-v2-model" : "building-v2"}-p${used.length}`;
   return material;
 }
 

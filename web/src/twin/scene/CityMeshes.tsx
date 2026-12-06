@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import type { MeshArrays } from "../geometry.worker";
 import { createBuildingDepthMaterial, createBuildingMaterial, createRoadGlowMaterial, createRoadMaterial } from "../materials";
+import type { Photo } from "./Ground";
 
 function toGeometry(m: MeshArrays): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
@@ -15,8 +16,16 @@ function toGeometry(m: MeshArrays): THREE.BufferGeometry {
   return g;
 }
 
-export function Buildings({ tiles, shadows = true }: { tiles: MeshArrays[]; shadows?: boolean }) {
-  const material = useMemo(createBuildingMaterial, []);
+export function Buildings({
+  tiles,
+  photos = [],
+  shadows = true,
+}: {
+  tiles: MeshArrays[];
+  photos?: Photo[];
+  shadows?: boolean;
+}) {
+  const material = useMemo(() => createBuildingMaterial(photos), [photos]);
   // The shadow pass has its own material; it lowers the same buildings, so a removed building casts no shadow.
   const depthMaterial = useMemo(createBuildingDepthMaterial, []);
   const geometries = useMemo(() => tiles.map(toGeometry), [tiles]);
