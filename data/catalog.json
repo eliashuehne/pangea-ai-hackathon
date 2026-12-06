@@ -1281,8 +1281,8 @@
    "sha256": "86bbaccf37316ccc10ce43f251fac2f72d7b72296172c60e4faf61474104f29b",
    "format": "md",
    "in_git": true,
-   "category": "data",
-   "description": null
+   "category": "doc",
+   "description": "Schema of the number register: ID form, areas and owners, fields, source kinds."
   },
   {
    "path": "data/numbers.d/bonus.json",
@@ -1399,8 +1399,8 @@
   },
   {
    "path": "data/numbers.d/plan.json",
-   "bytes": 44157,
-   "sha256": "905caadcea5753e1e1b27e33d3a581be670210b83f54a5420fd431e4cbf88fff",
+   "bytes": 45377,
+   "sha256": "4235bd481582bd9f76ef78d3f4c3cb6a51e7eb7d8d19911b1659ad79b653556d",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3845,9 +3845,7 @@
    "e53002a64899f76c"
   ],
   "raw_files_without_calllog_entry": [],
-  "files_without_description": [
-   "data/numbers.d/README.md"
-  ],
+  "files_without_description": [],
   "logged_downloads_missing_in_repo": [],
   "files_not_in_git": []
  }
