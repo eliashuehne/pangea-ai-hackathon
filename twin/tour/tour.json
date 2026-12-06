@@ -148,7 +148,7 @@
       "move_s": 5,
       "view": { "longitude": -0.364, "latitude": 39.483, "zoom": 13.4, "pitch": 58, "bearing": -122 },
       "end": { "zoom": 13.55, "bearing": -136 },
-      "set": { "on": { "river": false } }
+      "set": { "on": { "river": false, "systems": true } }
     },
     {
       "id": "energy",

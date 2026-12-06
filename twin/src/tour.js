@@ -10,10 +10,10 @@
 //   as the scripted flight.
 //
 // Time
-//   The flight follows the page clock (performance.now), the same clock the core's frame loop and
-//   deck.gl use, so a recorder that slows the page clock records it at the right speed. It does
-//   not use the dt of ctx.onFrame, because the core caps that at a quarter of a second: below four
-//   frames per second the flight would run long. It counts no frames.
+//   The flight has one time source: the dt that ctx.onFrame passes, which the core takes from the
+//   requestAnimationFrame timestamp. A recorder that slows the page clock therefore records the
+//   flight at the right speed. The module starts no timer and counts no frames. The core caps dt
+//   at a quarter of a second, so below four frames per second the flight runs longer than scripted.
 
 // ---------------------------------------------------------------- display and timing assumptions
 const DEFAULT_MOVE_S = 4; // blend onto a scene's path when the scene gives no move_s
@@ -96,19 +96,18 @@ export default {
     let sceneT = 0; // seconds into the current scene
     let fired = 0; // how many steps of the current scene have run
     let anchor = null; // { cam, vel, t0, blend_s }: where the blend onto the scene's path starts
-    let lastNow = 0;
     let lastSet = null; // the camera this module set last (bearing not wrapped)
     let velocity = zeroVelocity();
     let userMoved = false;
     let openedCard = false;
     let endAnnounced = false;
-    let startTimer = 0;
+    let pending = null; // { left, begin }: the wait on the start frame before a take begins, counted in dt
     let cued = false; // true after cue(): the start frame is shown, the scene has not begun
     const captionsOn = ctx.params.get('caption') !== '0'; // ?caption=0 records clean plates without text
     const log = [];
 
     function emit(type, extra = {}) {
-      const detail = { type, scene: index >= 0 ? scenes[index].id : null, at_ms: performance.now(), ...extra };
+      const detail = { type, scene: index >= 0 ? scenes[index].id : null, at_ms: performance.now(), ...extra }; // a stamp for the log only
       log.push(detail);
       if (log.length > LOG_LIMIT) log.shift();
       try {
@@ -303,14 +302,13 @@ export default {
 
     function run() {
       phase = 'run';
-      lastNow = performance.now();
       ctx.requestRender();
       drawState();
     }
 
     function go(i, { jump = true } = {}) {
       if (!scenes.length) return;
-      clearTimeout(startTimer);
+      pending = null;
       single = false;
       enter(Math.max(0, Math.min(scenes.length - 1, i)), { jump });
       run();
@@ -318,7 +316,7 @@ export default {
 
     /** Cut to the first frame of scene i: the end of the scene before it. Does not start the clock. */
     function cue(i) {
-      clearTimeout(startTimer);
+      pending = null;
       closeCard();
       const prev = scenes[i - 1];
       ctx.set(prev ? stateFor(i - 1, true) : stateFor(i, false), { instant: true });
@@ -351,13 +349,13 @@ export default {
         run();
         emit('start', { only });
       };
-      if (lead_s > 0) startTimer = setTimeout(begin, lead_s * 1000);
+      if (lead_s > 0) pending = { left: lead_s, begin };
       else begin();
     }
 
     /** Open scene i in its end state. */
     function showEnd(i) {
-      clearTimeout(startTimer);
+      pending = null;
       closeCard();
       const s = scenes[i];
       index = i;
@@ -402,7 +400,7 @@ export default {
     }
 
     function toggle() {
-      clearTimeout(startTimer);
+      pending = null;
       if (!scenes.length) return;
       if (phase === 'run' && holding()) {
         // The scene is over and waits: Space continues the flight, or starts it again after the last scene.
@@ -447,11 +445,18 @@ export default {
     }
 
     // ---------------------------------------------------------------- frame
-    ctx.onFrame(() => {
+    ctx.onFrame((frameDt) => {
+      const dt = Math.max(0, Number(frameDt) || 0);
+      if (pending) {
+        pending.left -= dt;
+        if (pending.left <= 0) {
+          const { begin } = pending;
+          pending = null;
+          begin();
+        }
+        return true;
+      }
       if (phase !== 'run' || index < 0) return false;
-      const now = performance.now();
-      const dt = Math.max(0, (now - lastNow) / 1000);
-      lastNow = now;
       sceneT += dt;
       for (let guard = scenes.length; guard >= 0; guard--) {
         const s = scenes[index];
