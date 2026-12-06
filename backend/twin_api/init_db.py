@@ -8,7 +8,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.pool import NullPool
 
 from .db import create_database_engine, projects, require_database_url
-from .main import Project
+from .sources import Project
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PROJECT_FIXTURE = BACKEND_DIR.parent / "contracts/examples/project.json"
