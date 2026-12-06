@@ -32,14 +32,20 @@ function barHTML(S, st) {
   const layersOn = controls.filter((c) => !isWorst(c) && st.on[c.id]).length;
   const grounds = optionsHTML('ground', S.host.grounds ? S.host.grounds() : [], st.ground);
   const times = optionsHTML('time', S.host.times ? S.host.times() : [], st.time, { names: false });
+  const algos = st.mode === 'plan' && S.host.setPlanAlgo ? `
+    <div class="o2-algos" role="group" aria-label="Plan style">
+      <button type="button" data-algo="default" aria-pressed="${(st.planAlgo ?? 'default') === 'default'}" title="Fast balanced city plan">Default</button>
+      <button type="button" data-algo="smart" aria-pressed="${st.planAlgo === 'smart'}" title="Adaptive multi-strategy resilience plan">${ICON.sparkle}<span>Smart</span>${st.planBusy ? '<span class="o2-algo-dot" aria-hidden="true"></span>' : ''}</button>
+    </div>` : '';
   return `<div class="o2-chips">${controls.filter(isWorst).map(chip).join('')}</div>
     <span class="o2-sep"></span>
     <div class="o2-seg" id="mode" role="group" aria-label="Today or plan">
       <button id="mode-today" data-mode="today" aria-pressed="${st.mode === 'today'}" aria-label="Show the city today" title="Today${hasKey(S, 'p') ? ' (P)' : ''}">Today</button>
       <button id="mode-plan" data-mode="plan" aria-pressed="${st.mode === 'plan'}" aria-label="Show the plan" title="Plan${hasKey(S, 'p') ? ' (P)' : ''}">Plan</button>
-    </div>
+    </div>${algos}
     ${grounds || times ? `<span class="o2-sep"></span>${grounds}${times}` : ''}
     ${st.flight ? `<button class="o2-chip primary" id="o2-flight" data-act="flight" title="${st.flight.generated ? 'Play changes' : 'Start the flight'}${hasKey(S, 'space') ? ' (Space)' : ''}">${ICON.play}<span>${st.flight.generated ? (st.flight.paused ? 'Resume' : 'Play changes') : 'Flight'}</span></button>` : ''}
+    <button class="o2-chip icon" id="o2-chat" data-tool="chat" style="--c:var(--o2-ink-3)" aria-label="Ask about this city" title="Ask about this city">${ICON.chat}</button>
     <button class="o2-chip icon${S.view.menu ? ' on' : ''}" id="o2-more" data-act="menu" style="--c:var(--o2-ink-3)" aria-expanded="${S.view.menu}" aria-label="Layers and data" title="Layers and data">${ICON.more}${layersOn ? `<span class="o2-count">${layersOn}</span>` : ''}</button>`;
 }
 
@@ -151,7 +157,7 @@ export function click(S, e) {
     if (host.open) e.preventDefault(), host.open(link.getAttribute('href'));
     return render(S), true;
   }
-  const tool = e.target.closest('.o2-menu button[data-tool]');
+  const tool = e.target.closest('button[data-tool]');
   if (tool) {
     S.view.menu = false;
     render(S);
@@ -162,6 +168,8 @@ export function click(S, e) {
   if (scene) return host.goToScene && host.goToScene(Number(scene.dataset.scene)), true;
   const mode = e.target.closest('button[data-mode]');
   if (mode) return host.setMode(mode.dataset.mode), true;
+  const algo = e.target.closest('button[data-algo]');
+  if (algo) return host.setPlanAlgo && host.setPlanAlgo(algo.dataset.algo), true;
   const ground = e.target.closest('button[data-ground]');
   if (ground) return host.setGround && host.setGround(ground.dataset.ground), true;
   const time = e.target.closest('button[data-time]');

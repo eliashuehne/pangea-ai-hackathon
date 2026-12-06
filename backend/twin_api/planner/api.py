@@ -8,9 +8,12 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from ..admin.access import require_admin
 from ..sources import PostGISSource
+from .chat import run_city_chat
 from .datasets import dataset_readiness
 from .evaluate import evaluate_proposal, list_proposals
 from .models import (
+    ChatRequest,
+    ChatResponse,
     EvaluateProposalRequest,
     PlannerRun,
     PlannerRunRequest,
@@ -84,3 +87,11 @@ def get_run(project_id: str, run_id: str, request: Request) -> PlannerRun:
     if found is None:
         raise HTTPException(status_code=404, detail="Unknown planner run")
     return found
+
+
+@router.post("/chat")
+def city_chat(project_id: str, body: ChatRequest, request: Request) -> ChatResponse:
+    try:
+        return run_city_chat(request.app.state.source, project_id, body.messages)
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Unknown project") from None

@@ -2,7 +2,7 @@
 
 [Back to README](../README.md) · [Documentation Hub](README.md) · [Architecture](../ARCHITECTURE.md)
 
-Every push to `main` runs the checks on GitHub-hosted runners and then deploys to the oc server (Oracle ARM VM, 2 cores, 11 GiB RAM). Currently CI runs a minimal fast backend smoke check (`backend smoke tests`: API liveness/readiness and repo layout guardrails, with the full and PostGIS test shards paused to keep CI builds around a minute), next to the web build and the lint job. A single `checks` job gates the deploy. Pull requests and pushes to other branches start no CI; run the checks from the README locally before you push.
+Every push to `main` builds and deploys directly on the oc server (Oracle ARM VM, 2 cores, 11 GiB RAM). CI tests, lint gates, and pre-deploy database backups are currently paused for fast deploys; run the checks from the README locally before you push.
 
 Two jobs run on a self-hosted runner on the oc server. The runner runs as the system user `deploy`, which is in the `docker` group and has no sudo.
 
