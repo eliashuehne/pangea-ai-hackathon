@@ -58,22 +58,32 @@ def create_job(connection: Connection, project_id: str, kind: str) -> str:
     return job_id
 
 
-def claim_preparation(engine: Engine, project_id: str, job_id: str) -> bool:
-    """Ignore duplicate deliveries after a preparation attempt has started."""
+def _claim_job(engine: Engine, project_id: str, job_id: str, *, kind: str, status: str) -> bool:
     with engine.begin() as connection:
         project = connection.scalar(
             select(projects.c.status).where(projects.c.id == project_id).with_for_update()
         )
-        if project != "locating":
+        if project != status:
             return False
         result = connection.execute(
             update(project_jobs).where(
                 project_jobs.c.id == job_id,
                 project_jobs.c.project_id == project_id,
+                project_jobs.c.kind == kind,
                 project_jobs.c.state == "queued",
             ).values(state="running", updated_at=func.now())
         )
         return result.rowcount == 1
+
+
+def claim_preparation(engine: Engine, project_id: str, job_id: str) -> bool:
+    """Ignore duplicate deliveries after a preparation attempt has started."""
+    return _claim_job(engine, project_id, job_id, kind="locate", status="locating")
+
+
+def claim_import(engine: Engine, project_id: str, job_id: str) -> bool:
+    """Start the pending import once, preserving completed and failed attempts."""
+    return _claim_job(engine, project_id, job_id, kind="import", status="importing")
 
 
 def continue_to_import(
@@ -275,6 +285,8 @@ def publish_revision(
     assets: list[dict[str, Any]] | None = None,
     city_parts: dict[str, bytes] | None = None,
     comparisons: list[dict[str, Any]] | None = None,
+    import_progress: dict[str, Any] | None = None,
+    import_message: str | None = None,
 ) -> int:
     """Write a new revision with all its rows, then point the project at it.
 
@@ -334,6 +346,17 @@ def publish_revision(
                      ", ".join(f"{v} {k}" for k, v in counts.items() if v) or "nothing")
         # The same transaction records the revision as a commit on the baseline branch.
         record_revision(connection, project_id, number)
+        if import_progress is not None:
+            completed = connection.execute(update(project_jobs).where(
+                project_jobs.c.id == job_id, project_jobs.c.project_id == project_id,
+                project_jobs.c.kind == "import", project_jobs.c.state == "running",
+            ).values(
+                state="succeeded", step=None, revision=number, message=import_message,
+                steps_done=import_progress["completed"], steps_total=import_progress["total"],
+                import_progress=import_progress, updated_at=func.now(),
+            ))
+            if completed.rowcount != 1:
+                raise ValueError("The import job is no longer active")
         connection.execute(update(projects).where(projects.c.id == project_id).values(
             current_revision=number, status="ready", message=None, updated_at=func.now(),
         ))

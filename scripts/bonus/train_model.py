@@ -196,6 +196,24 @@ def main() -> None:
     }
     METRICS.write_text(json.dumps(metrics, indent=1))
 
+    # Keep sufficient counts to replay the published high-confidence precision.
+    # Only labelled pixels predicted out of fold enter these tallies.
+    validation = {}
+    fold_ids = folds.ravel()
+    for name, labels, confidence, truth in (
+        ("building", y1, p1[0], y1 == 0),
+        ("park_vegetation", y1, veg, np.isin(y1, [2, 3])),
+        ("liveable", y2, p2[1], y2 == 1),
+    ):
+        selected = (labels >= 0) & (confidence >= 0.9)
+        predicted = np.bincount(fold_ids[selected], minlength=FOLDS)
+        correct = np.bincount(fold_ids[selected & truth], minlength=FOLDS)
+        validation[name] = [
+            {"fold": fold, "predicted": int(predicted[fold]), "correct": int(correct[fold])}
+            for fold in range(FOLDS)
+        ]
+    (city.out / "precision_counts.json").write_text(json.dumps(validation, indent=2) + "\n")
+
     # Compact map for the twin: band 1 stage-1 class (0-7, 255 outside),
     # band 2 its confidence x 100, band 3 liveable probability x 100.
     cls = p1.argmax(axis=0).reshape(h, w).astype(np.uint8)

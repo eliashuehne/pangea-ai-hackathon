@@ -1,0 +1,253 @@
+{
+  "project_id": "valencia",
+  "revision": 1,
+  "boundary_ref": "e39384d8b7900f24",
+  "frame": {
+    "kind": "local_equirectangular",
+    "axes": "x east, y north, metres",
+    "origin": {
+      "lon": -0.35254,
+      "lat": 39.42253,
+      "m_per_deg_lon": 85992.91,
+      "m_per_deg_lat": 110574.0
+    }
+  },
+  "inventory": {
+    "project_id": "valencia",
+    "source": "postgis",
+    "revision": 1,
+    "revision_created_at": "2026-12-06T10:19:46.594747Z",
+    "data_version": "2026-12-02b",
+    "topics": [
+      {
+        "key": "hazards",
+        "title": "Hazards (worst cases)",
+        "items": [
+          {
+            "key": "flood_river",
+            "dataset_ids": ["river-flood-depth"],
+            "title": "River flood, 1-in-500 years",
+            "status": "available",
+            "summary": "83,230 residents in the zone today; meets the hazard threshold",
+            "details": [
+              "flood_river: 358 x 642 cells of 50 m in grid.flood",
+              "flood_river: 179 x 322 cells of 100 m in grid.hazards",
+              "14 register numbers"
+            ],
+            "sources": [
+              {
+                "kind": "pangeai",
+                "label": "PangeAI export_grid",
+                "call_ids": [
+                  "6b9539797ece4388",
+                  "b208de52e1b9ee72"
+                ],
+                "license": null,
+                "attribution": null
+              },
+              {
+                "kind": "pangeai",
+                "label": "PangeAI check_city",
+                "call_ids": [
+                  "9924905561477caa"
+                ],
+                "license": null,
+                "attribution": null
+              },
+              {
+                "kind": "derived",
+                "label": "Register numbers (script)",
+                "call_ids": [
+                  "6492e73fa9c8ccda",
+                  "e4ed8844b6adfe00"
+                ],
+                "license": null,
+                "attribution": null
+              },
+              {
+                "kind": "derived",
+                "label": "Register numbers (toolkit)",
+                "call_ids": [
+                  "6a8df832842981c4",
+                  "bf503fc01fe10a36",
+                  "dca5dee6abeb0b7d",
+                  "e4ed8844b6adfe00"
+                ],
+                "license": null,
+                "attribution": null
+              },
+              {
+                "kind": "derived",
+                "label": "Register numbers (derived)",
+                "call_ids": [
+                  "6b9539797ece4388"
+                ],
+                "license": null,
+                "attribution": null
+              },
+              {
+                "kind": "derived",
+                "label": "Register numbers (tool)",
+                "call_ids": [
+                  "9924905561477caa"
+                ],
+                "license": null,
+                "attribution": null
+              }
+            ],
+            "layer_keys": [],
+            "asset_keys": [
+              "grid.flood",
+              "grid.hazards"
+            ],
+            "bytes": 495010,
+            "comparisons": []
+          }
+        ]
+      },
+      {
+        "key": "energy",
+        "title": "Energy and services",
+        "items": [
+          {
+            "key": "power_lines",
+            "dataset_ids": ["power-lines"],
+            "title": "Power lines",
+            "status": "available",
+            "details": ["117 features in osm.power_lines"],
+            "sources": [
+              {
+                "kind": "osm",
+                "label": "OpenStreetMap / Overture via PangeAI export_features",
+                "call_ids": ["9da4aea3e52ec445"]
+              }
+            ],
+            "layer_keys": ["osm.power_lines"],
+            "asset_keys": []
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "key": "transmission",
+      "label": "Optimize transmission lines",
+      "status": "limited",
+      "reason": "Flood exposure can be measured for mapped lines. A reroute requires confirmed endpoints and viable corridors. Reliability needs electrical capacity and load records. River flood results use the 50 m grid. The stored grids include cells with no modeled data.",
+      "receipt_ids": [
+        "9da4aea3e52ec445",
+        "b208de52e1b9ee72"
+      ],
+      "missing_inputs": [],
+      "dataset_ids": ["power-lines", "river-flood-depth"],
+      "dependencies": [],
+      "outputs": [
+        "line_exposure"
+      ]
+    }
+  ],
+  "layers": {
+    "osm.power_lines": {
+      "key": "osm.power_lines",
+      "title": "Power lines",
+      "receipt_ids": [
+        "9da4aea3e52ec445"
+      ],
+      "available": true,
+      "feature_count": 117,
+      "usable_features": 117,
+      "geometry_types": [
+        "LineString"
+      ],
+      "extent": [
+        -0.5088844,
+        39.3143852,
+        -0.267715,
+        39.6716166
+      ],
+      "field_counts": {
+        "name": 0,
+        "operator": 16,
+        "voltage": 0,
+        "voltage_kv_max": 35,
+        "max_voltage_kv": 0,
+        "capacity": 0,
+        "load": 0,
+        "from_substation": 0,
+        "to_substation": 0
+      },
+      "walking_features": null,
+      "driving_features": null
+    }
+  },
+  "assets": {
+    "grid.flood": {
+      "key": "grid.flood",
+      "kind": "grid",
+      "title": "Flood depth and elevation grid (50 m)",
+      "media_type": "image/tiff",
+      "bytes": 264276,
+      "sha256": "990d42cd720440e4ce5d2cb44ae503e2c4af07338d09f83c797972cd6abd8994",
+      "receipt_ids": [
+        "b208de52e1b9ee72"
+      ],
+      "meta": {
+        "width": 358,
+        "height": 642,
+        "cell_m": 50.0,
+        "crs": "EPSG:4326",
+        "extent": {
+          "west": -0.4329879669456034,
+          "south": 39.27838664048402,
+          "east": -0.272189531088209,
+          "north": 39.56674584668639
+        },
+        "nodata": "nan",
+        "bands": [
+          {
+            "layer": "flood_coast",
+            "unit": "share",
+            "aggregation": "zone_share"
+          },
+          {
+            "layer": "flood_river",
+            "unit": "m",
+            "aggregation": "mean"
+          },
+          {
+            "layer": "flood_river:in_zone",
+            "unit": "share",
+            "aggregation": "zone_share"
+          },
+          {
+            "layer": "elevation",
+            "unit": "m",
+            "aggregation": "mean"
+          }
+        ]
+      },
+      "band_stats": {
+        "flood_coast": {
+          "status": "measured",
+          "valid_cells": 74430,
+          "no_data_cells": 155406,
+          "zero_cells": 43178
+        },
+        "flood_river": {
+          "status": "measured",
+          "valid_cells": 74406,
+          "no_data_cells": 155430,
+          "zero_cells": 38641
+        },
+        "flood_river:in_zone": {
+          "status": "measured",
+          "valid_cells": 74430,
+          "no_data_cells": 155406,
+          "zero_cells": 49936
+        }
+      }
+    }
+  },
+  "can_start": true
+}

@@ -26,6 +26,7 @@ FUNNEL = {"Tailscale-Funnel-Request": "?1"}
 
 @pytest.mark.parametrize("name,model", [
     ("admin-overview.json", "AdminOverview"),
+    ("server-status.json", "ServerStatus"),
     ("admin-delete.json", "DeleteResult"),
     ("admin-cleanup.json", "CleanupResult"),
 ])
@@ -44,6 +45,8 @@ def test_funnel_traffic_is_refused_before_anything_runs(monkeypatch):
             assert response.status_code == 403, (method, path)
         # Without the Funnel marker the request reaches the route, which needs PostGIS.
         assert client.get("/api/v1/admin/overview").status_code == 409
+        assert client.get("/api/v1/admin/status").status_code == 409
+        assert client.get("/api/v1/admin/status", headers=FUNNEL).status_code == 403
         assert client.get("/api/v1/projects", headers=FUNNEL).status_code == 200
 
 
@@ -113,10 +116,15 @@ def test_overview_delete_and_cleanup(database, tmp_path):
     orphan = _file(tmp_path, storage, b"no row names this file")
 
     with TestClient(app) as client:
-        overview = client.get("/api/v1/admin/overview", headers={"Tailscale-User-Login": "elias@example.org"})
+        headers = {"Tailscale-User-Login": "elias@example.org"}
+        status = client.get("/api/v1/admin/status", headers=headers)
+        assert status.status_code == 200
+        overview = client.get("/api/v1/admin/overview", headers=headers)
         assert overview.status_code == 200
         body = overview.json()
         assert body["login"] == "elias@example.org"
+        assert status.json()["disk"]["total"] == body["store"]["disk"]["total"]
+        assert status.json()["queue"]["available"] == body["queue"]["available"]
         mine = next(p for p in body["projects"] if p["id"] == first)
         assert mine["revisions"] == 1 and mine["current_revision"] == 1
         assert mine["files"] == 4

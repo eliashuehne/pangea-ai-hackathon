@@ -11,6 +11,7 @@
    "items": [
     {
      "key": "flood_river",
+     "dataset_ids": ["river-flood-depth"],
      "title": "River flood, 1-in-500 years",
      "status": "available",
      "summary": "83,230 residents in the zone today; meets the hazard threshold",
@@ -52,6 +53,7 @@
     },
     {
      "key": "flood_coast",
+     "dataset_ids": ["coastal-flood-depth"],
      "title": "Coastal flood, worst case",
      "status": "available",
      "summary": "13,808 residents in the zone today; meets the hazard threshold",
@@ -93,6 +95,7 @@
     },
     {
      "key": "wildfire",
+     "dataset_ids": ["wildfire-zones"],
      "title": "Wildfire (wildland-urban interface)",
      "status": "available",
      "summary": "33,610 residents in the zone today; meets the hazard threshold",
@@ -131,6 +134,7 @@
     },
     {
      "key": "quake_pga",
+     "dataset_ids": ["seismic-shaking"],
      "title": "Earthquake shaking",
      "status": "available",
      "summary": "0 residents in the zone today; below the hazard threshold",
@@ -169,6 +173,7 @@
     },
     {
      "key": "liquefaction",
+     "dataset_ids": ["liquefaction"],
      "title": "Liquefaction",
      "status": "available",
      "summary": "0 residents in the zone today; below the hazard threshold",
@@ -207,6 +212,7 @@
     },
     {
      "key": "landslide",
+     "dataset_ids": ["landslides"],
      "title": "Landslide",
      "status": "available",
      "summary": "0 residents in the zone today; below the hazard threshold",
@@ -245,6 +251,7 @@
     },
     {
      "key": "hot_days",
+     "dataset_ids": ["heat-projections"],
      "title": "Heat (hot days)",
      "status": "available",
      "summary": "860,025 residents in the zone today; meets the hazard threshold",
@@ -292,6 +299,7 @@
    "items": [
     {
      "key": "population",
+     "dataset_ids": ["population"],
      "title": "Population per 100 m cell",
      "status": "available",
      "summary": null,
@@ -323,6 +331,7 @@
     },
     {
      "key": "built_surface",
+     "dataset_ids": ["built-surface"],
      "title": "Built surface",
      "status": "available",
      "summary": null,
@@ -346,6 +355,7 @@
     },
     {
      "key": "housing_plan",
+     "dataset_ids": [],
      "title": "Housing plan districts",
      "status": "missing",
      "summary": null,
@@ -363,6 +373,7 @@
    "items": [
     {
      "key": "elevation",
+     "dataset_ids": ["elevation", "slope"],
      "title": "Elevation and slope",
      "status": "available",
      "summary": null,
@@ -459,6 +470,22 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "key": "dataset:water-mains",
+   "title": "Drinking water and drainage",
+   "items": [
+    {
+     "key": "storm-drains",
+     "dataset_ids": ["storm-drains"],
+     "title": "Storm drains",
+     "status": "missing",
+     "details": [],
+     "sources": [],
+     "layer_keys": [],
+     "asset_keys": []
     }
    ]
   }

@@ -154,7 +154,8 @@ def _lock_branch(connection: Connection, project_id: str, name: str) -> dict[str
 # --- patch commits -------------------------------------------------------------------
 
 def commit_patch(connection: Connection, project_id: str, branch: str, base: bytes,
-                 changes: list[FeatureChange], author: Author, message: str) -> tuple[bytes, list[str]]:
+                 changes: list[FeatureChange], author: Author, message: str, *,
+                 receipt_ids: Iterable[str] = (), job_id: str | None = None) -> tuple[bytes, list[str]]:
     """Apply feature changes to the state at ``base`` and commit them on ``branch``.
 
     ``base`` must be the branch head (StaleBase otherwise). Each modify and delete names the
@@ -184,7 +185,8 @@ def commit_patch(connection: Connection, project_id: str, branch: str, base: byt
         added_ids += added
         root_entries[name] = ("tree", new_hash)
     new_root = put_trees(connection, project_id, [("root", {}, root_entries)])[0]
-    commit = write_commit(connection, project_id, tree=new_root, parents=[base], author=author, message=message)
+    commit = write_commit(connection, project_id, tree=new_root, parents=[base], author=author,
+                          message=message, receipt_ids=receipt_ids, job_id=job_id)
     move_branch(connection, project_id, branch, base, commit, author)
     return commit, added_ids
 

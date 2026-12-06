@@ -78,6 +78,8 @@ F04 looks like a building site that started after the flood inside the 1-in-500 
 
 Overall stage-1 accuracy is 0.75 over eight classes. Stage 2 (liveable or not, 288,693 labelled built pixels): accuracy 0.967, liveable precision 0.986 and 0.991 at a confidence of at least 0.9. All numbers: `data/bonus/valencia/metrics.json`.
 
+Run `python3 scripts/bonus/replay_precision.py --city valencia` from the repository root to recalculate the three submitted precision figures from the held-out counts in `data/bonus/valencia/precision_counts.json`. The counts come from `train_model.py`. Rebuilding the labels and retraining the model regenerate them.
+
 ## Input: satellite images only
 
 - The model's scene: the least cloudy Sentinel-2 scene of the last six months at the city centre, from `find_scenes` (true colour, 10 m, 8-bit RGB). `clip_scene.py` reads only the window over the city from the cloud-optimised GeoTIFF and writes it without resampling, in the scene's own UTM pixels.

@@ -8,4 +8,4 @@ Jede Windprüfung hat einen Beleg.
 
 ## 2. Weitere Standorte ohne Beleg
 
-ground_pv: 12. Die Argumente schreibt `cd backend && python3 -m twin_api.systems.energy --requests <Datei>` (höchstens 50 Standorte je Aufruf).
+Keine.

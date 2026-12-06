@@ -6,7 +6,6 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { shared } from "../core/expose";
 import { LEAD_S, type TourEngine } from "./engine";
-import { tourOf } from "./tours";
 
 // ?scene=<id>          the scene in its end state
 // ?scene=<id>&play=1   plays this one scene, starting from the end of the scene before it
@@ -32,8 +31,7 @@ function wantedStart(tour: TourEngine) {
 
 const INTERACTIVE = 'input, textarea, select, button, a, [contenteditable="true"], [role="switch"], [role="radio"], [role="menuitem"]';
 
-export function Tour({ project }: { project: string }) {
-  const tour = tourOf(project);
+export function Tour({ tour, fromUrl = true }: { tour: TourEngine; fromUrl?: boolean }) {
   const gl = useThree((s) => s.gl);
   const copy = useRef<HTMLCanvasElement | null>(null);
   const arm = useRef(false);
@@ -43,7 +41,7 @@ export function Tour({ project }: { project: string }) {
     if (!tour) return;
     shared.tour = tour.api;
     // A scene opened in its end state is set at once, so the first picture is already that scene.
-    const wanted = wantedStart(tour);
+    const wanted = fromUrl ? wantedStart(tour) : null;
     if (wanted && !wanted.play) {
       begun.current = true;
       tour.showEnd(wanted.index);
@@ -73,14 +71,18 @@ export function Tour({ project }: { project: string }) {
     canvas.setAttribute("aria-hidden", "true");
     Object.assign(canvas.style, { position: "absolute", inset: "0", width: "100%", height: "100%", pointerEvents: "none", visibility: "hidden", transformOrigin: "50% 50%" });
     gl.domElement.parentElement?.appendChild(canvas);
+    const signal = () => window.dispatchEvent(new Event("twin:tour"));
+    const unsubscribe = fromUrl ? undefined : tour.subscribe(signal);
+    signal();
     copy.current = canvas;
     return () => {
       window.removeEventListener("keydown", onKey);
+      unsubscribe?.();
       canvas.remove();
       copy.current = null;
       if (shared.tour === tour.api) delete shared.tour;
     };
-  }, [tour, gl]);
+  }, [tour, gl, fromUrl]);
 
   // Before the clock of the store and the camera rig (priority 0), so a scene's switches and its camera
   // take effect in the frame they are set.
@@ -89,7 +91,7 @@ export function Tour({ project }: { project: string }) {
     // ?autoplay=1 and ?scene=<id>&play=1 begin once the scene is built: the same signal recorders wait for.
     if (!begun.current && document.body.dataset.ready === "1") {
       begun.current = true;
-      const wanted = wantedStart(tour);
+      const wanted = fromUrl ? wantedStart(tour) : null;
       if (wanted) tour.start(wanted.index, { only: wanted.only, lead_s: wanted.lead_s, own: wanted.own, from_s: wanted.from_s });
     }
     const out = tour.frame(dt);

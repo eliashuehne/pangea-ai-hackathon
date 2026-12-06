@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import json
 import logging
+import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
@@ -91,15 +93,17 @@ def _json_bytes(part: dict[str, Any]) -> bytes:
 def run_stages(*, project: dict[str, Any], boundary: dict[str, Any] | None,
                results: dict[str, ToolResult], feature_layers: list[tuple[str, str, list[str], Path]],
                check_numbers: list[dict[str, Any]], progress: Callable[[str], None], workdir: Path,
-               fetcher: Fetcher | None = None, storage: LocalStorage | None = None) -> Extras:
+               fetcher: Fetcher | None = None, storage: LocalStorage | None = None,
+               acquired: tuple[Extras, dict[str, city_build.Source]] | None = None) -> Extras:
     """Run the stages after the PangeAI exports. Never raises for a failed stage.
 
     Layer files stay in ``workdir``, so the caller keeps it until the revision is published.
     """
-    extras = Extras()
     storage = storage or default_storage()
     bbox = (project["place"] or {})["bbox"]
-    open_layers = _open_data(project, boundary, bbox, results, progress, extras, workdir, fetcher)
+    extras, open_layers = acquired if acquired is not None else download_open_data(
+        project=project, boundary=boundary, results=results, progress=progress, workdir=workdir, fetcher=fetcher,
+    )
     _city(project, bbox, results, check_numbers, open_layers, progress, extras, workdir, fetcher, storage)
     _agreement(results, extras, progress)
     _analysis(project, bbox, results, feature_layers, open_layers, check_numbers, progress, extras, workdir)
@@ -116,10 +120,60 @@ def _store_asset(asset: dict[str, Any], storage: LocalStorage) -> dict[str, Any]
 
 # --- open data ---------------------------------------------------------------------
 
+# Open-data adapters run side by side (each mostly waits on its own server); a failed
+# adapter is tried again after ADAPTER_RETRY_S, ADAPTER_ATTEMPTS times in all.
+ADAPTER_WORKERS = 4
+ADAPTER_ATTEMPTS = 2
+ADAPTER_RETRY_S = 5.0
+
+
+def needs_exports(adapter: Any) -> bool:
+    """Adapters that read the PangeAI exports (PNOA centres its detail on the buildings)
+    wait for them; the others start together with the exports."""
+    return bool(getattr(adapter, "needs_exports", False))
+
+
+def download_open_data(*, project, boundary, results, progress, workdir, fetcher=None,
+                       which: Callable[[Any], bool] | None = None):
+    """Fetch supported supplemental sources before assembling the revision.
+    ``which`` picks a subset of the registry's adapters (all by default)."""
+    extras = Extras()
+    bbox = (project["place"] or {})["bbox"]
+    layers = _open_data(project, boundary, bbox, results, progress, extras, workdir, fetcher, which)
+    return extras, layers
+
+
+def merge_open_data(first: tuple[Extras, dict], second: tuple[Extras, dict]) -> tuple[Extras, dict]:
+    """One result of two download_open_data calls, first's entries first."""
+    a, b = first[0], second[0]
+    merged = Extras(
+        feature_layers=a.feature_layers + b.feature_layers, numbers=a.numbers + b.numbers,
+        assets=a.assets + b.assets, city_parts={**a.city_parts, **b.city_parts},
+        receipts=a.receipts + b.receipts, skipped=a.skipped + b.skipped,
+        comparisons=a.comparisons + b.comparisons,
+    )
+    return merged, {**first[1], **second[1]}
+
+
+def _run_adapter(adapter, ctx: Context, progress):
+    progress(f"Open data: {adapter.title}")
+    for attempt in range(1, ADAPTER_ATTEMPTS + 1):
+        try:
+            return adapter.run(ctx), None
+        except Exception as exc:  # noqa: BLE001 - one source never fails the import
+            log.warning("adapter %s failed (attempt %d): %s", adapter.key, attempt, exc)
+            if attempt == ADAPTER_ATTEMPTS:
+                return None, exc
+            time.sleep(ADAPTER_RETRY_S)
+    return None, None
+
+
 def _open_data(project, boundary, bbox, results, progress, extras: Extras, workdir: Path,
-               fetcher: Fetcher | None) -> dict[str, city_build.Source]:
+               fetcher: Fetcher | None, which: Callable[[Any], bool] | None = None
+               ) -> dict[str, city_build.Source]:
     available = pangeai_available(results)
-    adapters, notes = registry.select(registry.ADAPTERS, available)
+    candidates = [a for a in registry.ADAPTERS if which is None or which(a)]
+    adapters, notes = registry.select(candidates, available)
     extras.skipped += [f"Open data not needed, {n}" for n in notes]
     if not adapters:
         return {}
@@ -131,12 +185,11 @@ def _open_data(project, boundary, bbox, results, progress, extras: Extras, workd
     ctx = Context(project_id=project["id"], name=project["name"], bbox=bbox, boundary=boundary,
                   fetcher=fetcher, workdir=workdir / "opendata", focus=built_focus(results))
     open_layers: dict[str, city_build.Source] = {}
-    for adapter in adapters:
-        progress(f"Open data: {adapter.title}")
-        try:
-            out = adapter.run(ctx)
-        except Exception as exc:  # noqa: BLE001 - one source never fails the import
-            log.exception("adapter %s failed", adapter.key)
+    with ThreadPoolExecutor(max_workers=ADAPTER_WORKERS) as pool:
+        runs = [pool.submit(_run_adapter, adapter, ctx, progress) for adapter in adapters]
+        outcomes = [run.result() for run in runs]  # registry order, whatever finishes first
+    for adapter, (out, exc) in zip(adapters, outcomes):
+        if out is None:
             extras.skipped.append(f"{adapter.title}: {type(exc).__name__}: {exc}")
             continue
         extras.receipts += out.receipts

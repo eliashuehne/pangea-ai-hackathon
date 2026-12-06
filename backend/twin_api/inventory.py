@@ -9,7 +9,8 @@ whether the current revision has it, how much there is, and where it came from
 The evidence for an item is whatever the data source serves for the project: vector
 layers, grid bands of the stored GeoTIFFs, 3D city parts, register numbers, the
 check_city answer and the receipts of the PangeAI calls. A new kind of data shows up
-by adding a catalogue entry below. Models: below. Example:
+through the shared city dataset registry. Models and the legacy inventory
+groupings are below. Example:
 contracts/examples/project-inventory.json.
 """
 
@@ -23,8 +24,9 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from .agreement.models import Comparison
+from .city_datasets import DATASETS, DISCOVERY_CATEGORIES, dataset_id_for_storage
 from .db import projects, receipts, revision_city_parts, revision_layers, revisions
-from .sources import DataSource, GridMeta, PostGISSource
+from .sources import AssetInfo, DataSource, GridMeta, LayerInfo, PostGISSource
 
 
 class Source(BaseModel):
@@ -46,6 +48,7 @@ class InventoryItem(BaseModel):
     asset_keys: list[str] = []  # grid files (/assets/{key})
     bytes: int | None = None
     comparisons: list[Comparison] = []  # source agreement results for this item
+    dataset_ids: list[str] = []  # canonical source dataset identities
 
 
 class InventoryTopic(BaseModel):
@@ -80,8 +83,20 @@ class Entry:
     hazard: str | None = None  # check_city hazard layer
     numbers: tuple[str, ...] = ()  # register number id fragments
     assets: tuple[str, ...] = ()  # revision asset keys (images, JSON), not grid bands
-    tool: str | None = None  # PangeAI tool with receipts (find_scenes)
+    search_tool: str | None = None  # search receipts are provenance for the stored item
     note: str | None = None  # shown when missing
+    dataset_id: str | None = None  # registry-generated entries may have no adapter yet
+
+    @property
+    def dataset_ids(self) -> list[str]:
+        if self.dataset_id:
+            return [self.dataset_id]
+        city = (*self.city, self.city_prefix.rstrip("/")) if self.city_prefix else self.city
+        return list(dict.fromkeys(
+            dataset_id for kind, keys in (("band", self.bands), ("layer", self.layers),
+                                           ("asset", self.assets), ("city", city))
+            for key in keys if (dataset_id := dataset_id_for_storage(kind, key))
+        ))
 
 
 TOPICS = [
@@ -113,7 +128,7 @@ CATALOGUE = [
           numbers=(".analysis.heat_priority.",)),
     Entry("hazards", "climate", "Climate (Open-Meteo)", assets=("climate.openmeteo",), numbers=(".climate.",)),
     Entry("hazards", "air", "Air quality (Open-Meteo)", assets=("air.openmeteo",), numbers=(".air.",)),
-    Entry("people", "population", "Population per 100 m cell", bands=("population",),
+    Entry("people", "population", "Population per cell", bands=("population",),
           numbers=(".population.residents",)),
     Entry("people", "built_surface", "Built surface", bands=("built_surface",)),
     Entry("people", "housing_plan", "Housing plan districts", layers=("plan.districts", "plan.freed_land", "plan.phases"),
@@ -146,8 +161,8 @@ CATALOGUE = [
     Entry("imagery", "elevation", "Elevation and slope", bands=("elevation", "slope")),
     Entry("imagery", "aerial", "Aerial photos", city_prefix="ortho/", city_exclude=("ortho/sentinel2.png",),
           note="Not stored yet; the 3D twin's city seed adds them."),
-    Entry("imagery", "satellite", "Sentinel-2 satellite image", city=("ortho/sentinel2.png",), tool="find_scenes",
-          note="No PangeAI find_scenes call for this project yet."),
+    Entry("imagery", "satellite", "Sentinel-2 satellite image", city=("ortho/sentinel2.png",), search_tool="find_scenes",
+          note="No Sentinel-2 image is stored for this revision."),
     Entry("plan", "utopia", "Proposal features", layers=("features.utopia",)),
     Entry("city3d", "meta", "Frame and extent", city=("meta",)),
     Entry("city3d", "city_buildings", "Buildings with heights", city=("buildings",)),
@@ -205,7 +220,9 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
     def add_source(kind: str, label: str, ids) -> None:
         sources.setdefault((kind, label), set()).update(i for i in ids if i)
 
-    for key in entry.layers:
+    dataset_ids = entry.dataset_ids
+    public_layers = tuple(DATASETS[dataset_id].public_layer for dataset_id in dataset_ids)
+    for key in (*entry.layers, *public_layers):
         layer = ev.layers.get(key)
         if layer:
             found += 1
@@ -213,14 +230,14 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
             if layer.get("count") is not None:
                 details.append(f"{_fmt(layer['count'])} features in {key}")
             ids = [i for i in layer["receipts"] if i]
-            open_ids = [i for i in ids if i.startswith("src_")]
+            open_ids = ids if key.startswith("public.") else [i for i in ids if i.startswith("src_")]
             if open_ids:
                 for label, group in _providers(open_ids, ev).items():
                     add_source("open_data", label, group)
             if key.startswith("osm.") and len(open_ids) < len(ids):
                 add_source("osm", "OpenStreetMap / Overture via PangeAI export_features",
                            [i for i in ids if i not in open_ids])
-            elif not key.startswith("osm."):
+            elif not key.startswith(("osm.", "public.")):
                 add_source("derived", "Analysis", [i for i in ids if i not in open_ids])
     for band in entry.bands:
         assets = ev.bands.get(band)
@@ -260,10 +277,9 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
             size += sum(parts.values())
             details.append(f"{len(parts)} parts, {_size(sum(parts.values()))}")
             add_source("imagery", "Aerial photos", [])
-    if entry.tool and ev.receipts.get(entry.tool):
-        found += 1
-        details.append(f"{len(ev.receipts[entry.tool])} {entry.tool} calls")
-        add_source("pangeai", f"PangeAI {entry.tool}", ev.receipts[entry.tool])
+    if entry.search_tool and (ids := ev.receipts.get(entry.search_tool)):
+        details.append(f"{len(ids)} {entry.search_tool} calls")
+        add_source("pangeai", f"PangeAI {entry.search_tool}", ids)
 
     summary = None
     if entry.hazard and entry.hazard in ev.hazards:
@@ -290,8 +306,7 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
             add_source(kind if kind in SOURCE_KINDS else "derived", f"Register numbers ({kind})", ids[:20])
         found += 1
 
-    # Any evidence makes an item available; partial marks a hazard the toolkit does
-    # not model here although other data exists.
+    # Partial marks a hazard the toolkit does not model here although other data exists.
     hazard = ev.hazards.get(entry.hazard) if entry.hazard else None
     if found == 0:
         status = "missing"
@@ -304,7 +319,7 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
     return InventoryItem(
         key=entry.key, title=entry.title, status=status, summary=summary, details=details,
         sources=[_source(k, label, ids, ev) for (k, label), ids in sources.items()],
-        layer_keys=layer_keys, asset_keys=asset_keys, bytes=size or None,
+        layer_keys=layer_keys, asset_keys=asset_keys, bytes=size or None, dataset_ids=dataset_ids,
     )
 
 
@@ -316,15 +331,19 @@ def _source(kind: str, label: str, ids: set[str], ev: Evidence) -> Source:
                   license="; ".join(sorted(licenses)) or None, attribution="; ".join(sorted(credits)) or None)
 
 
-def build(source: DataSource, project_id: str) -> Inventory | None:
-    layers = source.list_layers(project_id)
+def build(source: DataSource, project_id: str, *, layers: list[LayerInfo] | None = None,
+          assets: list[AssetInfo] | None = None) -> Inventory | None:
+    if layers is None:
+        layers = source.list_layers(project_id)
     if layers is None:
         return None
     ev = Evidence()
     for layer in layers:
         if layer.available:
             ev.layers[layer.key] = {"title": layer.title, "receipts": layer.receipt_ids, "count": None}
-    for asset in source.list_assets(project_id) or []:
+    if assets is None:
+        assets = source.list_assets(project_id) or []
+    for asset in assets:
         if asset.kind == "thumbnail":  # the gallery preview is not data
             continue
         record = {"key": asset.key, "bytes": asset.bytes, "receipts": asset.receipt_ids, "detail": asset.kind}
@@ -350,10 +369,13 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
     if isinstance(source, PostGISSource):
         with source.engine.connect() as connection:
             project = connection.execute(select(projects).where(projects.c.id == project_id)).mappings().one()
-            revision = project["current_revision"]
+            pinned = source._project_row(connection, project_id)
+            revision = pinned.current_revision
             check = project["check"] or {}
-            ev.check_call = check.get("call_id")
-            ev.hazards = {h["layer"]: h for h in check.get("hazards") or []}
+            if revision == project["current_revision"]:
+                ev.check_call = check.get("call_id")
+                ev.hazards = {h["layer"]: h for h in check.get("hazards") or []}
+            rev = None
             if revision is not None:
                 rev = connection.execute(select(revisions).where(
                     revisions.c.project_id == project_id, revisions.c.revision == revision)).mappings().one()
@@ -370,10 +392,16 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
                            revision_city_parts.c.revision == revision)
                 ).all())
             extra = [c for c in ("source", "license", "attribution") if c in receipts.c]
-            for row in connection.execute(
-                select(receipts.c.tool, receipts.c.call_id, *(receipts.c[c] for c in extra))
-                .where(receipts.c.project_id == project_id)
-            ).mappings():
+            receipt_query = select(receipts.c.tool, receipts.c.call_id, *(receipts.c[c] for c in extra)).where(
+                receipts.c.project_id == project_id,
+            )
+            if rev is not None and revision != project["current_revision"]:
+                recorded = set(rev["receipt_ids"])
+                for entry in (*ev.layers.values(), *ev.assets.values()):
+                    recorded.update(entry["receipts"])
+                recorded.update(n.call_id for n in ev.numbers if n.call_id)
+                receipt_query = receipt_query.where(receipts.c.call_id.in_(recorded))
+            for row in connection.execute(receipt_query).mappings():
                 ev.receipts.setdefault(row["tool"], []).append(row["call_id"])
                 if extra:
                     ev.providers[row["call_id"]] = {c: row[c] for c in extra}
@@ -383,6 +411,17 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
         InventoryTopic(key=key, title=title, items=[_item(e, ev) for e in CATALOGUE if e.topic == key])
         for key, title in TOPICS
     ]
+    represented = {dataset_id for topic in topics for item in topic.items for dataset_id in item.dataset_ids}
+    for category, datasets in DISCOVERY_CATEGORIES.items():
+        key = f"dataset:{datasets[0].id}"
+        items = [
+            _item(Entry(key, dataset.id, dataset.title, layers=dataset.storage_keys("layer"),
+                        bands=dataset.storage_keys("band"), assets=dataset.storage_keys("asset"),
+                        city=dataset.storage_keys("city"), dataset_id=dataset.id), ev)
+            for dataset in datasets if dataset.id not in represented
+        ]
+        if items:
+            topics.append(InventoryTopic(key=key, title=category, items=items))
     for topic in topics:
         for item in topic.items:
             item.comparisons = [c for c in comparisons if c.item == item.key]

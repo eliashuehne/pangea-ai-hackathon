@@ -22,6 +22,7 @@ import {
   getOrtho,
   getTrees,
   orthoUrl,
+  twinDataPath,
   type CityOrtho,
   type CityMeta,
   type CityTrees,
@@ -109,6 +110,33 @@ if (typeof window !== "undefined") {
   startFromUrl(window.location.search);
 }
 
+/**
+ * ?cue=zones-plan, for the film's closing city overviews: once the city is ready, every counted zone
+ * lights up after CUE_ZONES_S and the plan follows after CUE_PLAN_S, on the store's clock (a recorder
+ * that sets the page clock moves it too).
+ */
+const CUE_ZONES_S = 1.0;
+const CUE_PLAN_S = 3.5;
+function FilmCue({ active }: { active: boolean }) {
+  const t0 = useRef<number | null>(null);
+  const stage = useRef(0);
+  useFrame(() => {
+    if (!active) return;
+    const t = twin.get().t;
+    if (t0.current === null) t0.current = t;
+    const dt = t - t0.current;
+    if (stage.current === 0 && dt >= CUE_ZONES_S) {
+      twin.allWorstCases(true);
+      stage.current = 1;
+    }
+    if (stage.current === 1 && dt >= CUE_PLAN_S) {
+      twin.set({ mode: "plan" });
+      stage.current = 2;
+    }
+  });
+  return null;
+}
+
 /** Moves the clock of the store once per frame. Everything that plays reads the store, not a clock of its own. */
 function TwinClock() {
   useFrame((_, dt) => {
@@ -123,6 +151,8 @@ interface Place {
   lat: number;
   dist: number;
   height: number;
+  /** Look north: the camera sits due south of the target (the film's overviews from above). */
+  north?: boolean;
 }
 
 // Named viewpoints per project; any project gets "Whole city" from its extent.
@@ -139,6 +169,13 @@ PLACES_BY_PROJECT.karachi = [
   { name: "Street level", lon: 67.0354, lat: 24.8362, dist: 45, height: 9 },
   { name: "Lyari River", lon: 66.9797, lat: 24.8604, dist: 1100, height: 480 },
   { name: "Harbour coast", lon: 67.0336, lat: 24.8263, dist: 1200, height: 520 },
+];
+// New York and San Francisco: whole-city windows for the film's closing overview, seen from above.
+PLACES_BY_PROJECT.new_york = [
+  { name: "From above", lon: -73.978, lat: 40.765, dist: 6500, height: 7000, north: true },
+];
+PLACES_BY_PROJECT.san_francisco = [
+  { name: "From above", lon: -122.448, lat: 37.774, dist: 5000, height: 6200, north: true },
 ];
 PLACES_BY_PROJECT.valencia = [
   { name: "Old town", lon: -0.3763, lat: 39.4699, dist: 520, height: 300 },
@@ -183,7 +220,7 @@ function useCityMeshes(project: string) {
       };
       worker.postMessage(req);
     };
-    const base = `/api/v1/projects/${project}/city`;
+    const base = `${twinDataPath(project)}/city`;
     run({ kind: "buildings", url: `${base}/buildings`, tileSize: 1200, look: LOOK_ID });
     run({ kind: "roads", url: `${base}/roads`, look: LOOK_ID });
     return () => workers.forEach((w) => w.terminate());
@@ -644,7 +681,9 @@ function FollowRig({ meta, target, report }: { meta: CityMeta; target: React.Ref
 function placeGoal(meta: CityMeta, p: Place, id: number) {
   const [x, z] = lonLatToWorld(meta, p.lon, p.lat);
   const target = new THREE.Vector3(x, 0, z);
-  const pos = new THREE.Vector3(x - p.dist * 0.55, p.height, z + p.dist * 0.85);
+  const pos = p.north
+    ? new THREE.Vector3(x, p.height, z + p.dist)
+    : new THREE.Vector3(x - p.dist * 0.55, p.height, z + p.dist * 0.85);
   return { pos, target, id };
 }
 
@@ -879,6 +918,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
             <ToneMappingSync nativeFilmic={!modelLook && !hasComposer} />
             <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} model={modelLook} />
             <TwinClock />
+            <FilmCue active={ready && query.get("cue") === "zones-plan"} />
             {data.meta ? (
               follow ? (
                 <FollowRig meta={data.meta} target={target} report={query.get("clock") === "1"} />
@@ -941,6 +981,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                     count={trafficCounts.cars}
                     assetDetail={view.assetDetail}
                     castShadow={view.shadows === "high" || view.shadows === "ultra"}
+                    time={time}
                   />
                   <Agents
                     kind="people"
@@ -984,7 +1025,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
       {SurfaceMount && showUi ? (
         <SurfaceMount
           project={project}
-          cityName={data.meta ? `${data.meta.project[0].toUpperCase()}${data.meta.project.slice(1)}` : project}
+          cityName={name}
           view={view}
           changeView={changeView}
           groundMode={groundMode}

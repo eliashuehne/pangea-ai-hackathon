@@ -1,8 +1,9 @@
+import type { PropsWithChildren } from "react";
 import { Building2, Settings } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router";
 import { GIT_SHORT_SHA } from "@/lib/buildInfo";
 
-export function Layout() {
+export function Layout({ children }: PropsWithChildren) {
   return (
     <div className="flex min-h-svh flex-col">
       <header className="pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-4 sm:top-4">
@@ -17,12 +18,10 @@ export function Layout() {
             </span>
             savethecity
           </Link>
-          <span className="bg-border hidden h-4 w-px sm:block" aria-hidden />
-          <span className="text-muted-foreground hidden text-sm sm:inline">City projects with PangeAI receipts</span>
           <NavLink
             to="/settings"
-            aria-label="Settings"
-            title="Settings: storage and projects"
+            aria-label="Project administration"
+            title="Project administration"
             className="text-muted-foreground hover:text-foreground ml-auto aria-[current=page]:text-foreground focus-visible:ring-ring/50 -mr-2 flex size-8 items-center justify-center rounded-full outline-none focus-visible:ring-[3px]"
           >
             <Settings className="size-4" aria-hidden />
@@ -30,7 +29,7 @@ export function Layout() {
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-24 pb-10">
-        <Outlet />
+        {children ?? <Outlet />}
       </main>
     </div>
   );

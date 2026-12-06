@@ -343,6 +343,7 @@ class PostGISSource:
                         select(project_jobs.c.project_id, project_jobs.c.kind, project_jobs.c.state,
                                project_jobs.c.step, project_jobs.c.steps_done, project_jobs.c.steps_total,
                                project_jobs.c.message, project_jobs.c.updated_at)
+                        .where(project_jobs.c.kind != "save_city")
                         .ext(distinct_on(project_jobs.c.project_id))
                         .order_by(project_jobs.c.project_id, project_jobs.c.created_at.desc())
                     ).mappings()
@@ -409,17 +410,27 @@ class PostGISSource:
                     revision_layers.c.revision == project.current_revision,
                     revision_layers.c.key == key,
                 ))
-                if exists is None:
-                    return None
-                body = connection.scalar(text(
-                    "SELECT json_build_object('type', 'FeatureCollection', 'features', "
-                    "coalesce(json_agg(json_build_object('type', 'Feature', "
-                    "'geometry', ST_AsGeoJSON(geom, 7)::json, 'properties', properties) ORDER BY seq), '[]'::json)) "
-                    "FROM features WHERE project_id = :p AND revision = :r AND layer = :k"
-                ), {"p": project_id, "r": project.current_revision, "k": key})
-                return body
+                if exists is not None:
+                    return connection.scalar(text(
+                        "SELECT json_build_object('type', 'FeatureCollection', 'features', "
+                        "coalesce(json_agg(json_build_object('type', 'Feature', "
+                        "'geometry', ST_AsGeoJSON(geom, 7)::json, 'properties', properties) ORDER BY seq), '[]'::json)) "
+                        "FROM features WHERE project_id = :p AND revision = :r AND layer = :k"
+                    ), {"p": project_id, "r": project.current_revision, "k": key})
+                # Frame sequences are JSON layers without individual feature rows.
+                storage_key = connection.scalar(select(revision_assets.c.storage_key).where(
+                    revision_assets.c.project_id == project_id,
+                    revision_assets.c.revision == project.current_revision,
+                    revision_assets.c.key == key,
+                    revision_assets.c.kind == "json",
+                ))
+            if storage_key is None:
+                return None
+            return json.loads(default_storage().path(storage_key).read_text(encoding="utf-8"))
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
+        except (OSError, ValueError):
+            raise SourceUnavailable("stored JSON layer unavailable") from None
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
         try:

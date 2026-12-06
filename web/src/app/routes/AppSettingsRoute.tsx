@@ -1,90 +1,16 @@
-import { AlertCircle, Cpu, Database, HardDrive, Loader2, Lock, Package, RefreshCw, Sparkles } from "lucide-react";
+import { Loader2, Lock, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
+  Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
-import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "../api/client";
-import { useAdminCleanup, useAdminOverview } from "../api/hooks";
+import { useAdminCleanup, useAdminOverview, useProjects, useServerStatus } from "../api/hooks";
 import type { AdminOverview } from "../api/types";
-import { formatBytes, formatInt, formatTime } from "../lib/format";
+import { formatBytes, formatInt } from "../lib/format";
 import { ProjectStorageTable } from "./settings/ProjectStorageTable";
-
-function Stat({
-  icon: Icon,
-  title,
-  value,
-  children,
-}: {
-  icon: typeof Database;
-  title: string;
-  value: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <Card className="gap-2 py-4">
-      <CardHeader className="px-4">
-        <CardDescription className="flex items-center gap-2 text-xs">
-          <Icon className="size-3.5" aria-hidden /> {title}
-        </CardDescription>
-        <CardTitle className="font-mono text-xl tabular-nums">{value}</CardTitle>
-      </CardHeader>
-      {children ? <CardContent className="text-muted-foreground grid gap-1.5 px-4 text-xs">{children}</CardContent> : null}
-    </Card>
-  );
-}
-
-function ServerCards({ data }: { data: AdminOverview }) {
-  const { database, store, queue } = data;
-  const disk = store.disk;
-  const queued = queue.jobs.todo ?? 0;
-  const running = queue.jobs.doing ?? 0;
-  const failed = queue.jobs.failed ?? 0;
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <Stat icon={Database} title="Database" value={formatBytes(database.bytes)}>
-        Largest table: {database.tables[0] ? `${database.tables[0].name}, ${formatBytes(database.tables[0].bytes)}` : "none"}
-      </Stat>
-      <Stat icon={Package} title="File store" value={formatBytes(store.bytes)}>
-        <span>{formatInt(store.files)} files</span>
-        <span className={store.unused_files ? "text-warning" : undefined}>
-          {formatInt(store.unused_files)} unused, {formatBytes(store.unused_bytes)}
-        </span>
-      </Stat>
-      <Stat icon={HardDrive} title="Server disk" value={disk ? `${formatBytes(disk.free)} free` : "n/a"}>
-        {disk ? (
-          <>
-            <Progress value={(disk.used / disk.total) * 100} aria-label="Disk used" />
-            <span>
-              {formatBytes(disk.used)} of {formatBytes(disk.total)} used
-            </span>
-          </>
-        ) : null}
-      </Stat>
-      <Stat
-        icon={Cpu}
-        title="Worker"
-        value={queue.workers_alive == null ? "n/a" : queue.workers_alive > 0 ? "Running" : "No heartbeat"}
-      >
-        <span>
-          {formatInt(running)} running, {formatInt(queued)} queued, {formatInt(failed)} failed jobs
-        </span>
-        <span>Last PangeAI call: {data.last_pangeai_call ? formatTime(data.last_pangeai_call) : "none"}</span>
-      </Stat>
-    </div>
-  );
-}
 
 function CleanupButton({ data }: { data: AdminOverview }) {
   const [open, setOpen] = useState(false);
@@ -130,83 +56,103 @@ function CleanupButton({ data }: { data: AdminOverview }) {
   );
 }
 
+function LoadError({ label, retry }: { label: string; retry: () => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-sm">
+      <span role="status">Could not load {label}.</span>
+      <Button size="sm" variant="outline" onClick={retry}>Retry</Button>
+    </div>
+  );
+}
+
 export function AppSettingsRoute() {
-  const overview = useAdminOverview();
-  const data = overview.data;
-  const total = data?.projects.reduce((sum, p) => sum + p.total_bytes, 0) ?? 0;
+  const projects = useProjects();
+  const server = useServerStatus();
+  const [showStorage, setShowStorage] = useState(false);
+  const restricted = server.error instanceof ApiError && server.error.status === 403;
+  const overview = useAdminOverview(showStorage && Boolean(server.data) && !restricted);
+  const status = server.data;
+  const storage = overview.data;
+  const jobs = status?.queue.jobs;
 
   return (
-    <section className="grid gap-6" aria-labelledby="settings-heading">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 id="settings-heading" className="text-2xl font-semibold tracking-tight">
-            Settings
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Storage per project, project deletion and the state of the server.
-            {data?.login ? ` Signed in on the tailnet as ${data.login}.` : null}
-          </p>
-        </div>
-        <Button variant="ghost" size="sm" disabled={overview.isFetching} onClick={() => void overview.refetch()}>
-          <RefreshCw className={overview.isFetching ? "animate-spin" : undefined} /> Refresh
-        </Button>
-      </div>
-
-      {overview.isPending ? (
-        <div className="grid gap-4" role="status" aria-label="Loading settings">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[0, 1, 2, 3].map((index) => (
-              <Skeleton key={index} className="h-28 rounded-xl" />
-            ))}
-          </div>
-          <Skeleton className="h-64 rounded-xl" />
-        </div>
-      ) : overview.isError ? (
-        overview.error instanceof ApiError && overview.error.status === 403 ? (
-          <Alert>
-            <Lock />
-            <AlertTitle>Settings are open to the team only</AlertTitle>
-            <AlertDescription>
-              This address is the public link. Open the app on the team address in the tailnet to see storage and delete
-              projects.
-            </AlertDescription>
-          </Alert>
-        ) : (
-          <Alert variant="destructive">
-            <AlertCircle />
-            <AlertTitle>Could not load settings</AlertTitle>
-            <AlertDescription>
-              <p>{overview.error.message}</p>
-              <Button variant="outline" size="sm" onClick={() => void overview.refetch()}>
-                Retry
-              </Button>
-            </AlertDescription>
-          </Alert>
-        )
-      ) : data ? (
-        <>
-          <ServerCards data={data} />
-          <Card className="gap-4">
-            <CardHeader className="flex flex-wrap items-start justify-between gap-3">
-              <div className="grid gap-1">
-                <CardTitle>Projects</CardTitle>
-                <CardDescription>
-                  {formatInt(data.projects.length)} projects use {formatBytes(total)}: database rows plus stored files.
-                  Open a row for the size of each table.
-                </CardDescription>
-              </div>
-              <CleanupButton data={data} />
-            </CardHeader>
-            <CardContent>
-              {data.projects.length ? (
-                <ProjectStorageTable projects={data.projects} />
-              ) : (
-                <p className="text-muted-foreground text-sm">No projects.</p>
-              )}
-            </CardContent>
-          </Card>
-        </>
+    <section className="mx-auto grid max-w-4xl gap-8" aria-labelledby="settings-heading">
+      <h1 id="settings-heading" className="text-2xl font-semibold tracking-tight">Project administration</h1>
+      {restricted ? (
+        <Alert>
+          <Lock />
+          <AlertTitle>Open the app through the team’s Tailscale connection to manage projects.</AlertTitle>
+        </Alert>
       ) : null}
+
+      <section className="grid gap-3" aria-labelledby="admin-projects">
+        <h2 id="admin-projects" className="text-base font-semibold">Projects</h2>
+        {projects.data?.projects.length ? (
+          <div className="rounded-lg border">
+            <ProjectStorageTable projects={projects.data.projects} storage={storage?.projects}
+              canManage={Boolean(status) && !restricted} />
+          </div>
+        ) : projects.isPending ? <p role="status" className="text-sm">Loading projects…</p>
+          : projects.isError ? <LoadError label="projects" retry={() => void projects.refetch()} />
+          : <p className="text-muted-foreground text-sm">No projects.</p>}
+      </section>
+
+      {!restricted && (
+        <>
+          <section className="grid gap-3 border-t pt-5" aria-labelledby="admin-server">
+            <h2 id="admin-server" className="text-base font-semibold">Server status</h2>
+            {server.isPending ? <p role="status" className="text-sm">Loading server status…</p>
+              : server.isError ? <LoadError label="server status" retry={() => void server.refetch()} />
+              : status && (
+                <p className="text-muted-foreground flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  <span>{status.queue.workers_alive == null ? "Worker status unavailable"
+                    : status.queue.workers_alive > 0 ? "Worker running" : "No worker heartbeat"}</span>
+                  {status.queue.available && <span>{formatInt(jobs?.doing ?? 0)} running · {formatInt(jobs?.todo ?? 0)} queued · {formatInt(jobs?.failed ?? 0)} failed</span>}
+                  <span>{status.disk ? `${formatBytes(status.disk.free)} disk space free` : "Disk space unavailable"}</span>
+                </p>
+              )}
+          </section>
+
+          <section className="grid gap-3 border-t pt-5" aria-labelledby="admin-maintenance">
+            <h2 id="admin-maintenance" className="text-base font-semibold">Maintenance</h2>
+            {status && (
+              <details onToggle={(event) => setShowStorage(event.currentTarget.open)}>
+                <summary className="w-fit cursor-pointer text-sm font-medium">Storage details</summary>
+                <div className="mt-3 grid gap-3">
+                  {overview.isFetching ? <p role="status" className="text-sm">Measuring project storage and unused files. This can take about 30 seconds.</p> : null}
+                  {overview.isError && <LoadError label="storage details" retry={() => void overview.refetch()} />}
+                  {storage && (
+                    <>
+                      <p className="text-muted-foreground text-sm">
+                        {formatBytes(storage.database.bytes)} database · {formatBytes(storage.store.bytes)} file store
+                      </p>
+                      <details>
+                        <summary className="w-fit cursor-pointer text-sm">Largest database tables</summary>
+                        <ul className="mt-2 grid max-w-sm gap-1 text-sm">
+                          {storage.database.tables.map((table) => (
+                            <li key={table.name} className="flex justify-between gap-4">
+                              <span className="break-all">{table.name}</span>
+                              <span className="shrink-0 tabular-nums">{formatBytes(table.bytes)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <CleanupButton data={storage} />
+                        <span className="text-muted-foreground text-sm">
+                          {formatBytes(storage.store.unused_bytes)} in unused files
+                        </span>
+                        <Button variant="ghost" size="sm" disabled={overview.isFetching}
+                          onClick={() => void overview.refetch()}>Refresh storage</Button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </details>
+            )}
+          </section>
+        </>
+      )}
     </section>
   );
 }

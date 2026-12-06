@@ -8,7 +8,8 @@ from __future__ import annotations
 
 from functools import cache
 
-from procrastinate import App, JobContext, PsycopgConnector
+from procrastinate import App, JobContext, PsycopgConnector, SyncPsycopgConnector
+from sqlalchemy.engine import Connection
 
 from .db import create_database_engine, require_database_url
 
@@ -17,7 +18,7 @@ LOCATE = "project:locate"
 PREPARE = "project:prepare"
 IMPORT = "project:import"
 HOUSEKEEPING = "project:housekeeping"
-
+SAVE_CITY = "project:save-city"
 
 
 @cache
@@ -59,12 +60,27 @@ async def housekeeping(timestamp: int) -> None:
     fail_stale_jobs(_engine())
 
 
+def save_city(context: JobContext, project_id: str, job_id: str) -> None:
+    from .save_city.workflow import run
+
+    assert context.job.id is not None
+    run(_engine(), project_id, job_id, context.job.id)
+
+
+def defer_save_city(connection: Connection, project_id: str, job_id: str) -> int:
+    """Enqueue using the same transaction that records the run."""
+    queue = App(connector=SyncPsycopgConnector())
+    deferrer = queue.configure_task(SAVE_CITY, queue=QUEUE, connection=connection.connection.driver_connection)
+    return deferrer.defer(project_id=project_id, job_id=job_id)
+
+
 def make_app() -> App:
     url = require_database_url().set(drivername="postgresql")
     app = App(connector=PsycopgConnector(conninfo=url.render_as_string(hide_password=False)))
     app.task(name=LOCATE, queue=QUEUE)(locate)
     app.task(name=PREPARE, queue=QUEUE, pass_context=True)(prepare)
     app.task(name=IMPORT, queue=QUEUE)(import_city)
+    app.task(name=SAVE_CITY, queue=QUEUE, pass_context=True)(save_city)
     app.periodic(cron="*/5 * * * *")(
         app.task(name=HOUSEKEEPING, queue=QUEUE, queueing_lock="housekeeping")(housekeeping)
     )
