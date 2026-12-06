@@ -1,5 +1,7 @@
 # How the city redesign app works
 
+[Back to README](../README.md) · [Documentation Hub](README.md) · [Architecture](../ARCHITECTURE.md)
+
 We start with a real city, propose changes, and show what those changes would mean for the people and buildings in harm's way. The first city is Valencia.
 
 ## 1. From real city to proposed city
@@ -53,4 +55,4 @@ flowchart LR
 
 The team agrees on the shape of a saved proposal, a map layer, and a comparison result first. Then each person can work on their piece with the same Valencia example. The first time the pieces come together, the team should be able to change one proposal and explain one result from the map all the way back to its source.
 
-[Technical architecture](../ARCHITECTURE.md) · [Implementation plan](superpowers/plans/2026-12-05-multi-city-digital-twin.md)
+[Technical architecture](../ARCHITECTURE.md) · [API Reference](API.md) · [City Impact Model](impact-model.md) · [Implementation plan](superpowers/plans/2026-12-05-multi-city-digital-twin.md)

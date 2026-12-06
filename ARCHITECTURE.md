@@ -1,8 +1,8 @@
 # Multi-city digital twin platform
 
-[Decisions](docs/decisions.md) · [Plain-language diagrams](docs/HOW_IT_WORKS.md) · [Implementation plan](docs/superpowers/plans/2026-12-05-multi-city-digital-twin.md)
+[README](README.md) · [Docs Hub](docs/README.md) · [API Reference](docs/API.md) · [Decisions](docs/decisions.md) · [Plain-language diagrams](docs/HOW_IT_WORKS.md) · [Implementation plan](docs/superpowers/plans/2026-12-05-multi-city-digital-twin.md)
 
-One web app for creating city projects, managing layers, drawing proposals, comparing exposure, and flying through the results. **Valencia is the first complete project.** Each project has a city boundary, a versioned baseline, and one or more proposals. The hackathon entry uses the same viewer for the live tour and the film. [Hackathon brief](https://show.pangeai.com/hackathon-brief/_v6-d8eb67d3/)
+One web app for creating city projects, managing layers, drawing proposals, comparing exposure, and flying through the results. **Valencia is the first complete project**, with additional cities such as **Karachi**, **New York**, and **San Francisco** ingested through the same platform. Each project has a city boundary, a versioned baseline, and one or more proposals. The hackathon entry uses the same viewer for the live tour and the film. [Hackathon brief](https://show.pangeai.com/hackathon-brief/_v6-d8eb67d3/)
 
 ## Stack
 
@@ -117,7 +117,7 @@ The browser talks to the API only. The API owns project state and permissions. T
 Data reaches the browser on two paths, both through the API:
 
 1. **Import pipeline (any city).** The worker runs the recipe in `backend/twin_api/workflow/recipe.py`: PangeAI exports first, open data for the gaps, then the 3D city and the `analyze/` modules. It stores files through `storage.py` and publishes one revision in PostGIS. The PostGIS data source serves it.
-2. **Valencia submission modules.** The command-line modules in `plan/`, `systems/`, `features/` and the network modules of `backend/twin_api/` read `data/raw/` and the call log and write files in the repo and fragments in `data/numbers.d/`. The fixture data source serves these files; data migration `d0004` copies them into PostGIS for the deployed app.
+2. **Valencia submission modules.** The command-line modules in `plan/`, `systems/`, `features/` and the network modules of `backend/twin_api/` read `data/raw/` and the call log and write files in the repo and fragments in `data/numbers.d/`. The fixture data source serves these files; data migration `d0004` copies them into PostGIS for the deployed app, and `d0005` records revisions in the git-style PostGIS history (`docs/design/revision-history.md`). See [docs/API.md](docs/API.md) for the full endpoint surface.
 
 Analysis that should work for every city goes into path 1.
 
