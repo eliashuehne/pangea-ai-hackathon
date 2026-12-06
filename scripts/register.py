@@ -45,6 +45,8 @@ Path syntax, into the logged toolkit response or into the script's output
   networks["without_paths_bridge_at_0.5"].largest_part_residents
   payload.sites[0].values.flood_river.value
   payload.sites|len    payload.sites|sum:exposure.flood_river.residents_in_zone
+  payload.sites|sumprod:residents*exposure.flood_river.zone_share
+      (declared residents times zone share, summed over the sites)
   A toolkit path that starts with args. reads the logged call arguments.
 
 Standard library only. Run: python3 -I scripts/register.py <command>
@@ -242,8 +244,16 @@ def resolve(obj, path: str):
             raise Problem(f"path {path!r}: |len needs a list")
         return len(cur)
     op, _, sub = agg.partition(":")
-    if op not in ("sum", "max", "min") or not isinstance(cur, list):
+    if op not in ("sum", "max", "min", "sumprod") or not isinstance(cur, list):
         raise Problem(f"path {path!r}: unknown aggregate {agg!r}")
+    if op == "sumprod":
+        left, star, right = sub.partition("*")
+        if not star:
+            raise Problem(f"path {path!r}: |sumprod needs <path>*<path>")
+        pairs = [(resolve(item, left), resolve(item, right)) for item in cur]
+        if any(not (is_number(a) and is_number(b)) for a, b in pairs):
+            raise Problem(f"path {path!r}: |sumprod found a value that is not a number")
+        return sum(a * b for a, b in pairs)
     vals = [resolve(item, sub) if sub else item for item in cur]
     if any(not is_number(v) for v in vals):
         raise Problem(f"path {path!r}: |{op} found a value that is not a number")
