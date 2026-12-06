@@ -31,6 +31,14 @@
   "sensitivity_m": [
    500
   ],
+  "sensitivity_footprint_m2": [
+   500,
+   2000
+  ],
+  "sensitivity_min_gain": [
+   50,
+   200
+  ],
   "snap_m": 150,
   "snap_m_why": "A cell centre or building joins the street network within this straight line, the snap_max_m of twin_api.systems.shelters.",
   "walk_exclude_classes": [
@@ -101,6 +109,62 @@
    "with_proposals": 293252
   }
  },
+ "sensitivity_proposals": [
+  {
+   "min_footprint_m2": 500,
+   "min_gain": 50,
+   "proposals": 156,
+   "residents_within": 291009
+  },
+  {
+   "min_footprint_m2": 500,
+   "min_gain": 100,
+   "proposals": 155,
+   "residents_within": 290913
+  },
+  {
+   "min_footprint_m2": 500,
+   "min_gain": 200,
+   "proposals": 146,
+   "residents_within": 289457
+  },
+  {
+   "min_footprint_m2": 1000,
+   "min_gain": 50,
+   "proposals": 172,
+   "residents_within": 284072
+  },
+  {
+   "min_footprint_m2": 1000,
+   "min_gain": 100,
+   "proposals": 171,
+   "residents_within": 283976
+  },
+  {
+   "min_footprint_m2": 1000,
+   "min_gain": 200,
+   "proposals": 155,
+   "residents_within": 281363
+  },
+  {
+   "min_footprint_m2": 2000,
+   "min_gain": 50,
+   "proposals": 145,
+   "residents_within": 245764
+  },
+  {
+   "min_footprint_m2": 2000,
+   "min_gain": 100,
+   "proposals": 144,
+   "residents_within": 245668
+  },
+  {
+   "min_footprint_m2": 2000,
+   "min_gain": 200,
+   "proposals": 133,
+   "residents_within": 243771
+  }
+ ],
  "heat_spots": {
   "SH-H-00-07": {
    "title": "Heat spot 00-07 (Carrer del Campament)",

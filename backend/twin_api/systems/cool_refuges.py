@@ -78,6 +78,8 @@ SETTINGS = {
     "refuge_m_why": "Walk from a heat cell centre to a cool refuge, set in the task. It is stricter than "
                     "Barcelona's target of a refuge less than 10 minutes on foot from home.",
     "sensitivity_m": [500],
+    "sensitivity_footprint_m2": [500, 2000],
+    "sensitivity_min_gain": [50, 200],
     "snap_m": 150,
     "snap_m_why": "A cell centre or building joins the street network within this straight line, the "
                   "snap_max_m of twin_api.systems.shelters.",
@@ -172,7 +174,7 @@ def spot_residents(cell_spot, res, spot_props):
     return out
 
 
-def candidate_buildings(buildings, ground, g100, metric, exclude_ids, near_cells, reach_m):
+def candidate_buildings(buildings, ground, g100, metric, exclude_ids, near_cells, reach_m, min_fp):
     """Large existing buildings on safe ground, within reach_m in a straight
     line of a cell in near_cells (cell -> centre)."""
     keys = defaultdict(list)
@@ -188,7 +190,7 @@ def candidate_buildings(buildings, ground, g100, metric, exclude_ids, near_cells
         if not polys:
             continue
         (area, cx, cy), ring = max(((ring_area_centroid(p[0], metric), p[0]) for p in polys), key=lambda r: r[0][0])
-        if area < SETTINGS["min_footprint_m2"]:
+        if area < min_fp:
             continue
         kx, ky = math.floor(cx * metric.kx / cs), math.floor(cy * metric.ky / cs)
         if not any(metric.d((cx, cy), p) <= reach_m + 200
@@ -277,15 +279,16 @@ def main(argv=None) -> int:
     gap0 = [c for c in heat if c not in within0]
     used = {f["properties"].get("building_id") for f in shelters}
     buildings = load_json(inp["buildings"])["features"]
-    cands = candidate_buildings(buildings, ground, g100, metric, used,
-                                {c: g100.centre(c) for c in gap0}, refuge_m)
+    min_fp_all = min([SETTINGS["min_footprint_m2"]] + SETTINGS["sensitivity_footprint_m2"])
+    cands_all = candidate_buildings(buildings, ground, g100, metric, used,
+                                    {c: g100.centre(c) for c in gap0}, refuge_m, min_fp_all)
     del buildings
     node_cells = defaultdict(list)
     for c in gap0:
         for n, d in cell_join[c]:
             node_cells[n].append((c, d))
-    cover = []
-    for cd in cands:
+    cover_all = []
+    for cd in cands_all:
         best = {}
         start = [(n, d) for n, d in join(cd["lon"], cd["lat"])]
         if start:
@@ -293,9 +296,26 @@ def main(argv=None) -> int:
                 for c, dc in node_cells.get(n, ()):
                     if d + dc <= refuge_m and d + dc < best.get(c, INF):
                         best[c] = d + dc
-        cover.append(best)
-    chosen = greedy_cover(cover, {c: heat_res[c] for c in gap0}, SETTINGS["min_gain"],
-                          order_key=lambda k: -cands[k]["footprint_m2"])
+        cover_all.append(best)
+    gap_w = {c: heat_res[c] for c in gap0}
+    r0_ = sum(heat_res[c] for c in within0)
+
+    def select(min_fp, min_gain):
+        keep = [k for k, cd in enumerate(cands_all) if cd["footprint_m2"] >= min_fp]
+        ch = greedy_cover([cover_all[k] for k in keep], gap_w, min_gain,
+                          order_key=lambda j: -cands_all[keep[j]]["footprint_m2"])
+        return [keep[j] for j in ch]
+
+    sens_select = []
+    for fp in sorted(set([SETTINGS["min_footprint_m2"]] + SETTINGS["sensitivity_footprint_m2"])):
+        for mg in sorted(set([SETTINGS["min_gain"]] + SETTINGS["sensitivity_min_gain"])):
+            ch = select(fp, mg)
+            got = set().union(*[cover_all[k] for k in ch]) if ch else set()
+            sens_select.append({"min_footprint_m2": fp, "min_gain": mg, "proposals": len(ch),
+                                "residents_within": r0_ + sum(gap_w[c] for c in got)})
+    cands = [cd for cd in cands_all if cd["footprint_m2"] >= SETTINGS["min_footprint_m2"]]
+    chosen_all = select(SETTINGS["min_footprint_m2"], SETTINGS["min_gain"])
+    chosen = [cands.index(cands_all[k]) for k in chosen_all]
     log(f"proposals: {len(cands)} large safe buildings near the gaps, {len(chosen)} chosen")
     prop = [cands[k] for k in chosen]
 
@@ -393,6 +413,7 @@ def main(argv=None) -> int:
                       "statement": "more than 500 spaces in 2026, more than 75 % indoor public buildings; "
                                    "99.2 % of residents have a refuge less than 10 minutes on foot from home"},
             "graph": gstats, "summary": summary, "sensitivity_residents_within_m": sens,
+            "sensitivity_proposals": sens_select,
             "heat_spots": per_spot, "largest_gaps": [{"spot": s, **per_spot[s]} for s in gaps0[:10]]}
 
     fc = {"type": "FeatureCollection", "name": "valencia_cool_refuges", "system": "shelters",
