@@ -7,7 +7,8 @@ import { getLayer, type FeatureCollection } from "../../api";
 import type { LayerContext, LayerDef } from "../types";
 import { PlanLayer } from "./PlanLayer";
 
-function Scene({ project, meta, numbers, buildings }: LayerContext) {
+// On the photoreal tiles RealCity (Twin.tsx) drapes the plan over real terrain, so this layer draws only on the generated city.
+function Scene({ project, meta, numbers, buildings, generated }: LayerContext) {
   const [plan, setPlan] = useState<{ districts?: FeatureCollection; freed?: FeatureCollection }>({});
   useEffect(() => {
     const ctl = new AbortController();
@@ -16,6 +17,7 @@ function Scene({ project, meta, numbers, buildings }: LayerContext) {
     getLayer(project, "plan.freed_land", ctl.signal).then((freed) => setPlan((p) => ({ ...p, freed })), () => undefined);
     return () => ctl.abort();
   }, [project]);
+  if (!generated) return null;
   return <PlanLayer meta={meta} districts={plan.districts} freed={plan.freed} buildings={buildings} register={numbers} />;
 }
 
