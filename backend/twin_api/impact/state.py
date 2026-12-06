@@ -20,7 +20,10 @@ own loader where one exists:
 The state is read once per project and kept in memory (``get_state``); a scenario
 never changes it, it only overrides cells (``twin_api.impact.actions``).
 
-Serving: the state is read from the repo's checked-in files (fixture source). A
+Serving: the state is read from the checked-in files of the fixture data source, under
+the root ``twin_api.sources.create_data_source`` gives it: ``TWIN_FIXTURE_ROOT`` when set
+(/app/repo in the container, where REPO_ROOT is /app and holds no data), else the repo.
+Every file, the call log included, is read under that root (``CityState.root``). A
 PostGIS version needs the plan cells as a table; that is a follow-up.
 """
 from __future__ import annotations
@@ -29,15 +32,15 @@ import csv
 import json
 import math
 import threading
+from pathlib import Path
 
-from ..paths import REPO_ROOT
 from ..plan.build import CAP_PERCENTILE, GREEN, POPULATION_2025  # noqa: F401 (CAP_PERCENTILE documents the cap)
 from ..plan.green_access import GREEN_MIN_SHARE, MAX_DIST_M, MIN_HA, PUBLIC_GREEN
 from ..plan.green_balance import RECEIVE_BUILTUP_MIN, RECEIVE_GREEN_MAX
-from ..systems.common import Grid, call_response, load_config
-from ..systems.energy import demand_constants, floor_area
+from ..systems.common import Grid, call_response, inside_fractions, load_config
+from ..systems.energy import demand_constants, floor_area, ground_solar_cells, plan_cells
+from .phase2 import data_root  # the fixture source's root: TWIN_FIXTURE_ROOT, else the repo
 
-ROOT = REPO_ROOT
 HAZARDS = ["flood_river", "flood_coast", "liquefaction", "landslide", "wildfire"]
 HAZARD_LABEL = {
     "flood_river": "1-in-500-year river flood zone",
@@ -69,10 +72,6 @@ C_TILES = ["f918acca8b8e9845", "3196f065595ece15"]
 C_LIST_LAYERS = "e4ed8844b6adfe00"
 
 
-def _json(rel: str):
-    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
-
-
 def polygons(geom: dict) -> list:
     if geom["type"] == "Polygon":
         return [geom["coordinates"]]
@@ -99,9 +98,11 @@ def _in_rings(x: float, y: float, rings: list) -> bool:
 class CityState:
     """The plan's cells in memory. Lists are indexed by grid index i = y * w + x."""
 
-    def __init__(self, project_id: str):
+    def __init__(self, project_id: str, root: Path | str | None = None):
         self.project_id = project_id
-        cfg = load_config()
+        self.root = Path(root) if root is not None else data_root()
+        self.calllog = self.root / "data" / "calllog.jsonl"
+        cfg = load_config(self.root)  # input paths absolute under self.root
         self.cfg = cfg
         grid = Grid(cfg)
         self.grid = grid
@@ -127,7 +128,7 @@ class CityState:
         pop_today = [0.0] * n
         res_plan = [0.0] * n
         moved_in = [0.0] * n
-        with open(ROOT / "plan/cells.csv", newline="", encoding="utf-8") as fh:
+        with open(self.root / "plan/cells.csv", newline="", encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
                 i = int(r["y"]) * w + int(r["x"])
                 self.inside[i] = 1
@@ -174,17 +175,17 @@ class CityState:
             1 if (self.inside[i] and not self.edge[i] and not self.any_zone[i] and built_today[i] > 0
                   and self.builtup[i] >= RECEIVE_BUILTUP_MIN and green_today[i] < RECEIVE_GREEN_MAX)
             else 0 for i in range(n))
-        plan_meta = _json("plan/plan_meta.json")
+        plan_meta = self._json("plan/plan_meta.json")
         self.plan_meta = plan_meta
         self.cap = plan_meta["density_cap_per_ha"]
         # storeys of the plan's receiving cells today (plan.capacity): footprint of new homes on empty land
-        self.receiving_storeys = max(1.0, _json("plan/capacity.json")["storeys_today"]["median"])
+        self.receiving_storeys = max(1.0, self._json("plan/capacity.json")["storeys_today"]["median"])
         self.population = POPULATION_2025
 
         # ---- green in the plan (plan.green_balance rule and constants)
-        uses_doc = _json("plan/freed_land_uses.json")
+        uses_doc = self._json("plan/freed_land_uses.json")
         self.uses_doc = uses_doc
-        gb = _json("plan/green_balance.json")
+        gb = self._json("plan/green_balance.json")
         self.green_balance = gb
         self.edge_factor = gb["balance"]["edge_factor"]
         self.analog_density = {k: v["biomass_mgc_per_green_ha_median"]
@@ -244,12 +245,9 @@ class CityState:
         self.storey_m = fa["storey_m"]
         self.solar_kwp_per_m2_land = cfg["supply"]["ground"]["kwp_per_m2_land"]  # systems.energy ground solar
         # ---- solar (systems.energy): where a ground field may stand, and rooftop yield per m2 of roof
-        from ..systems.common import inside_fractions
-        from ..systems.energy import ROOT as ENERGY_ROOT
-        from ..systems.energy import ground_solar_cells, plan_cells
-        frac = inside_fractions(grid, cfg)
-        freed_e = set().union(set(), *plan_cells(grid, ENERGY_ROOT / cfg["inputs"]["plan_freed_land"]).values())
-        housing_e = set().union(set(), *plan_cells(grid, ENERGY_ROOT / cfg["inputs"]["plan_districts"]).values())
+        frac = inside_fractions(grid, cfg, calllog=self.calllog)
+        freed_e = set().union(set(), *plan_cells(grid, Path(cfg["inputs"]["plan_freed_land"])).values())
+        housing_e = set().union(set(), *plan_cells(grid, Path(cfg["inputs"]["plan_districts"])).values())
         # planner fields: the ground solar rule without its resident step (residents stay under the panels)
         ok, _, self.pvout_min = ground_solar_cells(cfg, grid, frac, freed_e, housing_e, inhabited=True)
         self.solar_ok = bytearray(1 if i in ok else 0 for i in range(n))
@@ -259,7 +257,7 @@ class CityState:
         roof_k = rt["usable_share_of_footprint"] * rt["kwp_per_m2"] * self.pv_days / 1000.0
         self.roof_mwh_per_m2 = [0.0 if self.any_zone[i] else roof_k * self.pvout[i] for i in range(n)]
         self.floor_per_res = sum(fa["floor"]) / cfg["inputs"]["check_city"]["population"]
-        city = call_response(C_CITY_READ)
+        city = call_response(C_CITY_READ, self.calllog)
         k = demand_constants(cfg, city)
         self.energy_k = k  # h_kept, h_new, dt, eer
         floor_kept_plan = [floor_today[i] * (0.0 if self.freed[i] else 1.0) for i in range(n)]
@@ -283,7 +281,7 @@ class CityState:
                      "crop": crop_plan, "tree": list(tree_today), "biomass": biomass_plan, "use": use_plan}
 
         # ---- heat cells: thresholds of systems/shade_config.json, surely-inside rule of shade.py
-        shade_cfg = _json("systems/shade_config.json")
+        shade_cfg = self._json("systems/shade_config.json")
         hp = shade_cfg["heat_proxy"]
         self.heat_rule = {"min_residents_per_ha": hp["min_residents_per_ha"],
                           "min_built_share": hp["min_built_share"],
@@ -309,7 +307,7 @@ class CityState:
 
         # ---- metro and tram within 400 m (systems.transit rule: four 50 m samples per cell)
         from ..systems import transit as tr
-        rails = _json(f"data/raw/{C_RAIL}_export-features-railways.geojson")["features"]
+        rails = self._json(f"data/raw/{C_RAIL}_export-features-railways.geojson")["features"]
         classes = tr.BASELINE_GROUPS["metro_and_tram"]
         lines = [pl for f in rails if f["properties"].get("class") in classes
                  for pl in tr.lines_of(f["geometry"])]
@@ -325,10 +323,10 @@ class CityState:
             self.transit_w[i] = hits / 4
 
         # ---- shelters: sites and the walk limit
-        sh_cfg = _json("systems/shelters_config.json")
+        sh_cfg = self._json("systems/shelters_config.json")
         self.walk_limit_m = float(sh_cfg["walk_limit_m"])
         self.m2_per_person = float(sh_cfg["m2_per_person"])
-        sites = _json("systems/shelters.geojson")["features"]
+        sites = self._json("systems/shelters.geojson")["features"]
         self.shelter_sites = {}
         for f in sites:
             lon, lat = f["geometry"]["coordinates"][:2]
@@ -337,7 +335,7 @@ class CityState:
                                            "capacity": p.get("capacity_people") or 0,
                                            "cell": self.cell_of(lon, lat),
                                            "receipt": p.get("receipt")}
-        self.shelter_meta = _json("systems/shelters_meta.json")
+        self.shelter_meta = self._json("systems/shelters_meta.json")
         self.shelter_cov_plan = self.shelter_coverage(self.shelter_sites.values())
 
         # ---- green access: offsets within 300 m (plan.green_access rule, on 100 m cells)
@@ -356,6 +354,9 @@ class CityState:
         self.lock = threading.Lock()
 
     # ------------------------------------------------------------------ helpers
+
+    def _json(self, rel: str):
+        return json.loads((self.root / rel).read_text(encoding="utf-8"))
 
     def _derive_use(self, i, res, built, green, crop, freed_use):
         if freed_use is not None:
@@ -459,10 +460,10 @@ class CityState:
 
     def _module_values(self) -> dict:
         gb = self.green_balance["balance"]
-        ga = _json("plan/green_access.json")
-        shade = _json("systems/shade_meta.json")["totals"]
-        energy = _json("systems/energy_meta.json")["demand"]
-        transit = {n["id"]: n for n in _json("data/numbers.d/transit.json")["numbers"]}
+        ga = self._json("plan/green_access.json")
+        shade = self._json("systems/shade_meta.json")["totals"]
+        energy = self._json("systems/energy_meta.json")["demand"]
+        transit = {n["id"]: n for n in self._json("data/numbers.d/transit.json")["numbers"]}
         tkey = "valencia.transit.metro_and_tram_400m."
         kpi = self.shelter_meta["kpi"]
         return {
@@ -473,8 +474,8 @@ class CityState:
                 "today": ga["today"]["residents_within_300m"] / ga["today"]["residents_total"],
                 "plan": ga["plan"]["residents_within_300m"] / ga["plan"]["residents_total"]},
             "heat": {"plan": shade["residents_in_heat_cells"]},
-            "solar": {"plan": _json("systems/energy_meta.json")["register"]["rooftop_yield_gwh"]
-                      + _json("systems/energy_meta.json")["register"]["ground_yield_gwh"]},
+            "solar": {"plan": self._json("systems/energy_meta.json")["register"]["rooftop_yield_gwh"]
+                      + self._json("systems/energy_meta.json")["register"]["ground_yield_gwh"]},
             "energy": {"plan": energy["peak_cooling_mw"],
                        "floor_new_m2": energy["floor_area_new_km2"] * 1e6,
                        "floor_today_m2": energy["floor_area_today_km2"] * 1e6},
@@ -486,13 +487,13 @@ class CityState:
 
     def _load_objects(self) -> dict:
         objs = {}
-        for f in _json("features/flood_park.geojson")["features"]:
+        for f in self._json("features/flood_park.geojson")["features"]:
             p = f["properties"]
             objs[f"flood_park:{p['id']}"] = {
                 "type": "park", "label": p.get("title", p["id"]).split(":")[0],
                 "size": round(p["area_m2"] / 1e4, 1), "size_unit": "ha",
                 "source": "features/flood_park.geojson", "geometry": f["geometry"]}
-        for f in _json("plan/districts.geojson")["features"]:
+        for f in self._json("plan/districts.geojson")["features"]:
             p = f["properties"]
             objs[f"district:{p['id']}"] = {
                 "type": "housing", "label": f"Housing district {p['id']}",
@@ -505,7 +506,7 @@ class CityState:
                 "type": "shelter", "label": f"Shelter {sid}", "size": s["capacity"],
                 "size_unit": "places", "source": "systems/shelters.geojson",
                 "geometry": self.cell_polygon(s["cell"]), "site": sid}
-        for f in _json("systems/energy.geojson")["features"]:
+        for f in self._json("systems/energy.geojson")["features"]:
             p = f["properties"]
             if p.get("kind") == "ground_pv":
                 objs[f"solar:{p['id']}"] = {
@@ -513,7 +514,7 @@ class CityState:
                     "size": round(p["kwp"] / 1000, 2), "size_unit": "MWp",
                     "source": "systems/energy.geojson", "geometry": f["geometry"],
                     "mwh": p["mwh_per_year"]}
-        for f in _json("systems/shade.geojson")["features"]:
+        for f in self._json("systems/shade.geojson")["features"]:
             p = f["properties"]
             if p.get("kind") == "wetland":
                 objs[f"wetland:{p['id']}"] = {
