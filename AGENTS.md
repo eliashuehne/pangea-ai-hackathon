@@ -7,6 +7,13 @@ These rules apply to every coding agent that works in this repo for Elias, Johan
 - Run `python3 scripts/workboard.py`. It lists open PRs with person, branch, folders and last activity, pushed branches without a PR, folders touched by two PRs, and the next sync. Claude Code gets the workboard at session start and the changes at most every 20 minutes through the hooks in `.claude/settings.json`. Codex and other agents run it themselves at session start, before creating files and at least every 30 minutes.
 - If the workboard shows that someone already works on your task or folder, do not build a second version. Tell your person and wait for their decision.
 
+## Claim work before editing
+
+1. **Scan.** Check the [shared GitHub board](https://github.com/users/eliashuehne/projects/1/views/2), open issues, and open PRs for overlapping work. Use the existing workboard report to check branches and files. If Projects access is unavailable, check issues and PRs directly and record the claim on the issue.
+2. **Claim.** Use one issue per task. Assign it to your GitHub account and move the card to **In Progress** when the board is available. Post your agent or session ID, branch name, and expected files in the issue so sessions sharing a GitHub account can tell their claims apart.
+3. **Recheck.** Confirm your claim before editing. If claims overlap, the first active posted claim keeps the task. Pick a different issue or agree on a file split with the other session before editing shared files.
+4. **Hand off.** Link the PR with `Closes #123` using the actual issue number. Move the card to **PR Open** when the PR is ready and **Done** after merge. If you stop early, post a handoff and release the claim.
+
 ## One task: one worktree, one branch, one draft PR
 
 - Every writing session works in its own worktree on a branch of the same name: `git worktree add .claude/worktrees/<name> -b <name> origin/main`. Never write in the main checkout or in another session's worktree. `.claude/worktrees/` must be git-ignored: if `git check-ignore -q .claude/worktrees/x` fails, add the line `.claude/worktrees/` to `.git/info/exclude`.

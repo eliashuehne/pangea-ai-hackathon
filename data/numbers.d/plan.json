@@ -188,8 +188,8 @@
    "text": "Declared residents that the plan places in the liquefaction zone: read_sites models liquefaction under 118 of 128 districts with zone share 0, and the other 10 count as outside because quake_pga, which the zone needs at 0.1 g or more, is modelled there with zone share 0.",
    "source": {
     "kind": "script",
-    "script": "scripts/verify_plan.py",
-    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
     "inputs": [
      "plan/districts.geojson",
      "data/calllog.jsonl"
@@ -228,8 +228,8 @@
    "text": "Declared built area that the plan keeps for homes in the liquefaction zone, with the same rule for districts where read_sites has no liquefaction data.",
    "source": {
     "kind": "script",
-    "script": "scripts/verify_plan.py",
-    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
     "inputs": [
      "plan/districts.geojson",
      "data/calllog.jsonl"
@@ -325,11 +325,51 @@
    "id": "valencia.plan.any_zone.residents",
    "value": 0,
    "unit": "residents",
-   "text": "Declared residents in at least one counted zone with the plan, as an upper bound (declared residents times the sum of the zone shares, capped at 1), which is exact when it is 0.",
+   "text": "Declared residents in at least one counted zone with the plan: per district, declared residents times the largest zone share of the five counted hazards, summed.",
    "source": {
     "kind": "script",
-    "script": "scripts/verify_plan.py",
-    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) times zone share per district, summed; where read_sites reports liquefaction as not modelled, the district counts as outside the zone because quake_pga is modelled there with zone share 0 (plan/plan_meta.json, liquefaction_gap_rule).",
+    "output": "plan/verification.json",
+    "path": "any_zone.residents_in_zone_lower",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.any_zone.residents_upper",
+   "value": 0,
+   "unit": "residents",
+   "text": "Upper bound for the declared residents in at least one counted zone with the plan: per district, declared residents times the sum of the zone shares (at most 1), summed.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
     "inputs": [
      "plan/districts.geojson",
      "data/calllog.jsonl"
@@ -355,11 +395,7 @@
     "output": "plan/verification.json",
     "path": "any_zone.residents_in_zone_upper",
     "round": 0
-   },
-   "used_in": [
-    "readme",
-    "twin"
-   ]
+   }
   },
   {
    "id": "valencia.plan.population.residents",
@@ -424,8 +460,8 @@
    "text": "Housing districts of the plan: blocks of 10 by 10 grid cells (about 1 km) that hold homes.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -454,8 +490,8 @@
    "text": "Housing districts that read_sites flags as reaching outside the Valencia boundary.",
    "source": {
     "kind": "script",
-    "script": "scripts/verify_plan.py",
-    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
     "inputs": [
      "plan/districts.geojson",
      "data/calllog.jsonl"
@@ -529,8 +565,8 @@
    "text": "Residents who move in the plan.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -559,8 +595,8 @@
    "text": "Residents who move because their cell touches at least one counted zone.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -585,8 +621,8 @@
    "text": "Residents who move from safe cells that lie partly outside the city boundary.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -611,8 +647,8 @@
    "text": "Mean move distance between 100 m cell centres, weighted by residents.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -641,8 +677,8 @@
    "text": "Longest move, from El Perellonet in the south to the nearest safe built-up cell with room, which is also its nearest eligible cell.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -671,8 +707,8 @@
    "text": "Residents of zone cells whose nearest safe built-up cell inside the boundary is 10 to 15 km away.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -697,8 +733,8 @@
    "text": "Residents of zone cells whose nearest safe built-up cell inside the boundary is more than 15 km away.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -723,8 +759,8 @@
    "text": "Distance from El Perellonet to the nearest safe cell with any building, a farm building on green land (built-up share 0) that the plan does not build on.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -749,8 +785,8 @@
    "text": "Density cap for move-ins: the 90th percentile of residents per hectare over Valencia's populated interior cells today.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -779,8 +815,8 @@
    "text": "Highest density of any cell that receives residents in the plan.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -805,8 +841,8 @@
    "text": "Density of the densest safe cell today; it keeps its residents and takes nobody new.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -825,14 +861,43 @@
    }
   },
   {
+   "id": "valencia.plan.density.max_district_per_ha",
+   "value": 510.7,
+   "unit": "residents/ha",
+   "text": "Density of the densest district of the plan, on the area of its grid cells; it is above the cap because it contains cells that are that dense today.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "Everyone in a cell that touches a counted zone or lies partly outside the city boundary moves to the nearest safe built cell with room under the density cap; sources are served farthest first.",
+    "output": "plan/plan_meta.json",
+    "path": "max_district_density_per_ha",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
    "id": "valencia.plan.cells_above_cap_today.count",
    "value": 924,
    "unit": "count",
    "text": "Safe cells already denser than the cap today; their residents stay and they take nobody new.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -857,8 +922,8 @@
    "text": "Districts denser than the cap; each contains cells that are that dense today.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -883,8 +948,8 @@
    "text": "Safe built-up cells that receive residents.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -909,8 +974,8 @@
    "text": "Safe interior cells that are built (GHSL above 0), built-up (WorldCover share at least 0.5) and not green.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -930,13 +995,13 @@
   },
   {
    "id": "valencia.plan.freed_land.area_km2",
-   "value": 40.3,
+   "value": 40.35,
    "unit": "km2",
    "text": "Land freed from homes and buildings: every 100 m cell that touches a counted zone and had residents or buildings.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -951,11 +1016,41 @@
     "step": "Everyone in a cell that touches a counted zone or lies partly outside the city boundary moves to the nearest safe built cell with room under the density cap; sources are served farthest first.",
     "output": "plan/plan_meta.json",
     "path": "freed_area_m2",
-    "round": 1,
+    "round": 2,
     "scale": 1e-06
    },
    "used_in": [
     "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.freed_land.built_km2_before",
+   "value": 6.43,
+   "unit": "km2",
+   "text": "Built footprint (GHSL 2025) on the freed land today, in square kilometres.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "Everyone in a cell that touches a counted zone or lies partly outside the city boundary moves to the nearest safe built cell with room under the density cap; sources are served farthest first.",
+    "output": "plan/plan_meta.json",
+    "path": "freed_built_m2_before",
+    "round": 2,
+    "scale": 1e-06
+   },
+   "used_in": [
     "twin"
    ]
   },
@@ -966,8 +1061,8 @@
    "text": "Built footprint (GHSL 2025) on the freed land today.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -992,8 +1087,8 @@
    "text": "100 m cells of freed land.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -1018,8 +1113,8 @@
    "text": "Housing cells with a side set back 10 m because it faces a cell not surely inside the boundary.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
@@ -1044,8 +1139,8 @@
    "text": "Housing districts where read_sites has no liquefaction data under all or part of the polygon.",
    "source": {
     "kind": "script",
-    "script": "scripts/verify_plan.py",
-    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
     "inputs": [
      "plan/districts.geojson",
      "data/calllog.jsonl"
@@ -1080,8 +1175,8 @@
    "text": "Declared residents in the districts where read_sites has no liquefaction data under all or part of the polygon.",
    "source": {
     "kind": "script",
-    "script": "scripts/verify_plan.py",
-    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
     "inputs": [
      "plan/districts.geojson",
      "data/calllog.jsonl"
@@ -1116,8 +1211,8 @@
    "text": "Highest 475-year peak ground acceleration inside Valencia, below the 0.1 g that the liquefaction zone needs.",
    "source": {
     "kind": "script",
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",

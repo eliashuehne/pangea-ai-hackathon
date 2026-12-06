@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Write the city boundary as data/boundary.geojson from the call log.
 
 The toolkit keeps the full boundary on its side and refers to it by a
@@ -18,7 +17,7 @@ matches the toolkit's own boundary:
   outline and the residents in them.
 
 Usage:
-  python3 -I scripts/boundary.py [--call-id 6d3ee25abd3381f0]
+  uv run python -m twin_api.boundary (from backend/) [--call-id 6d3ee25abd3381f0]
       [--ref e39384d8b7900f24] [--grid <grid_100m.tif>] [--out data/boundary.geojson]
 
 Standard library only.
@@ -31,8 +30,7 @@ import math
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+from .paths import REPO_ROOT as ROOT
 
 LOG = ROOT / "data" / "calllog.jsonl"
 DEFAULT_CALL = "6d3ee25abd3381f0"
@@ -92,7 +90,7 @@ def inside(x: float, y: float, geom: dict) -> bool:
 
 
 def grid_match(geom: dict, grid_path: str) -> dict:
-    from grid_stats import read_grid  # noqa: E402  (same folder)
+    from .grid import read_grid
 
     names, bands, meta = read_grid(str(ROOT / grid_path))
     pop = bands[names.index("population")]

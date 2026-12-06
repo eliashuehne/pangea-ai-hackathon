@@ -1,7 +1,6 @@
-#!/usr/bin/env python3
 """Write data/numbers.d/plan.json, the plan's fragment of the number register.
 
-Every entry follows ID schema version 1 (scripts/register.py on the branch
+Every entry follows ID schema version 1 (backend/twin_api/register.py on the branch
 register-readme): id <city>.<area>.<subject>.<measure>, unit, one English
 sentence as text, and a source that build can check against the call log or
 against a script output. value is the expected value; build fills
@@ -9,14 +8,14 @@ data_version, verified and call_id itself.
 
 Inputs: plan/plan_meta.json (build_plan.py) and plan/verification.json
 (verify_plan.py --write). Run after both:
-    python3 -I scripts/plan_numbers.py
+    uv run python -m twin_api.plan.numbers (from backend/)
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from ..paths import REPO_ROOT as ROOT
 META = json.loads((ROOT / "plan/plan_meta.json").read_text())
 VER = json.loads((ROOT / "plan/verification.json").read_text())
 OUT = ROOT / "data/numbers.d/plan.json"
@@ -40,8 +39,8 @@ def reads(path, rnd=0):
 
 
 def build(path, step, rnd=0, scale=None):
-    src = {"kind": "script", "script": "scripts/build_plan.py",
-           "command": "python3 -I scripts/build_plan.py", "inputs": GRIDS,
+    src = {"kind": "script", "script": "backend/twin_api/plan/build.py",
+           "command": "uv run python -m twin_api.plan.build (from backend/)", "inputs": GRIDS,
            "call_ids": ["6b9539797ece4388", "28b471bd4bc88dc6", "f890881da240e2da",
                         "9924905561477caa"],
            "step": step, "output": "plan/plan_meta.json", "path": path, "round": rnd}
@@ -51,8 +50,8 @@ def build(path, step, rnd=0, scale=None):
 
 
 def verify(path, step, rnd=0):
-    return {"kind": "script", "script": "scripts/verify_plan.py",
-            "command": "python3 -I scripts/verify_plan.py --ref " + VER["shapes_ref"]
+    return {"kind": "script", "script": "backend/twin_api/plan/verify.py",
+            "command": "uv run python -m twin_api.plan.verify (from backend/) --ref " + VER["shapes_ref"]
                        + " --saves " + ",".join(SAVES) + " --write",
             "inputs": ["plan/districts.geojson", "data/calllog.jsonl"],
             "call_ids": READS + SAVES, "step": step,
@@ -114,10 +113,14 @@ for h, label in LABEL.items():
         hz["built_m2_in_zone"], ["readme", "twin"])
 
 add("valencia.plan.any_zone.residents", "residents",
-    "Declared residents in at least one counted zone with the plan, as an upper bound "
-    "(declared residents times the sum of the zone shares, capped at 1), which is exact when it is 0.",
-    verify("any_zone.residents_in_zone_upper", GAP_STEP), VER["any_zone"]["residents_in_zone_upper"],
+    "Declared residents in at least one counted zone with the plan: per district, declared "
+    "residents times the largest zone share of the five counted hazards, summed.",
+    verify("any_zone.residents_in_zone_lower", GAP_STEP), VER["any_zone"]["residents_in_zone_lower"],
     ["readme", "twin"])
+add("valencia.plan.any_zone.residents_upper", "residents",
+    "Upper bound for the declared residents in at least one counted zone with the plan: per "
+    "district, declared residents times the sum of the zone shares (at most 1), summed.",
+    verify("any_zone.residents_in_zone_upper", GAP_STEP), VER["any_zone"]["residents_in_zone_upper"])
 add("valencia.plan.population.residents", "residents",
     "Declared residents of all housing polygons of the plan, as read_sites echoes them.",
     reads("payload.sites|sum:residents"), VER["declared_residents"], ["readme", "twin"])
@@ -182,6 +185,11 @@ add("valencia.plan.density.max_cell_today_per_ha", "residents/ha",
     "Density of the densest safe cell today; it keeps its residents and takes nobody new.",
     build("density_check.max_cell_density_today_per_ha", MOVE_STEP, rnd=1),
     META["density_check"]["max_cell_density_today_per_ha"])
+add("valencia.plan.density.max_district_per_ha", "residents/ha",
+    "Density of the densest district of the plan, on the area of its grid cells; it is above the "
+    "cap because it contains cells that are that dense today.",
+    build("max_district_density_per_ha", MOVE_STEP, rnd=1), META["max_district_density_per_ha"],
+    ["twin"])
 add("valencia.plan.cells_above_cap_today.count", "count",
     "Safe cells already denser than the cap today; their residents stay and they take nobody new.",
     build("density_check.cells_above_cap_today_kept_without_move_ins", MOVE_STEP),
@@ -198,8 +206,12 @@ add("valencia.plan.eligible_cells.count", "count",
 add("valencia.plan.freed_land.area_km2", "km2",
     "Land freed from homes and buildings: every 100 m cell that touches a counted zone and had "
     "residents or buildings.",
-    build("freed_area_m2", MOVE_STEP, rnd=1, scale=0.000001),
-    round(META["freed_area_m2"] / 1e6, 1), ["readme", "twin"])
+    build("freed_area_m2", MOVE_STEP, rnd=2, scale=0.000001),
+    round(META["freed_area_m2"] / 1e6, 2), ["readme", "twin"])
+add("valencia.plan.freed_land.built_km2_before", "km2",
+    "Built footprint (GHSL 2025) on the freed land today, in square kilometres.",
+    build("freed_built_m2_before", MOVE_STEP, rnd=2, scale=0.000001),
+    round(META["freed_built_m2_before"] / 1e6, 2), ["twin"])
 add("valencia.plan.freed_land.built_m2", "m2",
     "Built footprint (GHSL 2025) on the freed land today.",
     build("freed_built_m2_before", MOVE_STEP), META["freed_built_m2_before"])

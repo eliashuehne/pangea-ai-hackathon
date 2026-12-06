@@ -4,22 +4,22 @@ Submission of team Elias Hühne, Peter Rohlfs and Johannes Schwab to PangeAI's c
 
 The city is Valencia, Spain: boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary (`check_city`, call `9924905561477caa`). The plan moves every resident out of the counted hazard zones into safe parts of the same city that are already built on. The population of the city stays the same. The cleared land becomes green land, and a street network on today's streets avoids the zones.
 
-Status of this draft: the city today, the boundary, the call log, the number register and the housing plan with its receipts are in place. The street network, the systems, the twin and the film are still open and marked as open below. The platform scaffold (web app, API and database) is described in the last section.
+Status of this draft: the city today, the boundary, the call log, the number register and the housing plan with its receipts are in place. The street network, the systems, the twin and the film are still open and marked as open below. How to run the web app, API and database is described in the last section.
 
 ## Contents
 
 | Part | What it is | Where | How it is made again |
 |---|---|---|---|
-| Code | Data and register scripts (Python standard library; the bonus model needs scikit-learn); platform code in `backend/` and `web/` | `scripts/`, `backend/`, `web/` | see each part below |
+| Code | FastAPI backend with the analysis modules (Python with uv; analysis in the standard library) and the web app (React, TypeScript, Vite). `scripts/` keeps the call-log hook, repo tools and the bonus model (needs scikit-learn) | `backend/twin_api/`, `web/`, `scripts/` | see each part below; module commands run from `backend/` |
 | Data | Toolkit exports, named after their call id; results derived from them. Start with `data/README.md`; `data/catalog.json` lists every data file with its source and checksum | `data/` | `python3 -I scripts/catalog.py` for the catalog; the toolkit calls in the call log and the scripts below for the data |
-| City boundary | Outline of boundary ref `e39384d8b7900f24` | `data/boundary.geojson` | `python3 -I scripts/boundary.py` |
+| City boundary | Outline of boundary ref `e39384d8b7900f24` | `data/boundary.geojson` | `uv run python -m twin_api.boundary` |
 | Call log | Every toolkit call with arguments, call id, data version and full answer | `data/calllog.jsonl` | `python3 -I scripts/calllog.py sync --transcript <session.jsonl>`, or the hook in `.claude/settings.json` |
-| Number register | Every number of this README, the twin and the film, with its receipt | `data/numbers.json`, sources in `data/numbers.d/` | `python3 -I scripts/register.py build`, then `python3 -I scripts/register.py check` |
-| Housing plan | Housing districts with their `read_sites` receipts, freed land, moves, rules and a per-cell table | `plan/` | `python3 -I scripts/build_plan.py`; check with `python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9` |
+| Number register | Every number of this README, the twin and the film, with its receipt | `data/numbers.json`, sources in `data/numbers.d/` | `uv run python -m twin_api.register build`, then `uv run python -m twin_api.register check` |
+| Housing plan | Housing districts with their `read_sites` receipts, freed land, moves, rules and a per-cell table | `plan/` | `uv run python -m twin_api.plan.build`; check with `uv run python -m twin_api.plan.verify --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9` |
 | Street network | Network on today's streets that avoids the zones | open | open |
-| Systems | Power for the cooling demand, transit, shade and shelters | `systems/` (contract in `systems/README.md`), modules in `backend/twin_api/systems/` | open |
+| Systems | Power for the cooling demand, transit, shade and shelters | `systems/` (contract in `systems/README.md`), modules in `backend/twin_api/systems/`; served as layer `systems.sites` | `uv run python -m twin_api.systems.<energy, shade, shelters, transit>`, then `uv run python -m twin_api.systems.sites` |
 | Bonus model | Satellite model that finds buildings, building sites, parks and liveable areas in the zones | `scripts/bonus/README.md`, `data/bonus/valencia/` | see `scripts/bonus/README.md` |
-| Twin | 3D twin of Valencia in the browser with all worst cases | open: one viewer for the submission, either the platform in `web/` or the static twin `twin/` | platform: `docker compose up --build -d --wait`, then http://localhost:5173 ; static twin: `python3 twin/serve.py`, then http://localhost:8000/twin/ |
+| Twin | 3D twin of Valencia in the browser with all worst cases | `web/` (open: the 3D layers are being ported into the web app) | `docker compose up --build -d --wait`, then http://localhost:5173 |
 | Platform | Web app, API and database of the multi-city twin | `web/`, `backend/`, `compose.yaml`, `ARCHITECTURE.md` | see the last section |
 | Film | One minute, recorded in the twin | open | open |
 
@@ -37,15 +37,15 @@ The table gives the residents and the built area in each counted zone. The today
 | Landslide | 0 | 0 | 0 | 0 |
 <!-- numbers:table:end -->
 
-The table is written by `python3 -I scripts/register.py readme` from the register.
+The table is written by `uv run python -m twin_api.register readme` from the register.
 
-Between 110,419 and 111,526 residents live in at least one counted zone today, about 111,000 (`scripts/grid_stats.py` on the 100 m grid of call `6b9539797ece4388`; the two bounds differ because zones overlap within a cell). The city has 18,329,360 m² of built surface on the same grid.
+Between 110,419 and 111,526 residents live in at least one counted zone today, about 111,000 (`twin_api.grid` on the 100 m grid of call `6b9539797ece4388`; the two bounds differ because zones overlap within a cell). The city has 18,329,360 m² of built surface on the same grid.
 
 ## The city today
 
 - The old bed of the Turia lies in the river flood zone. Beside the Ciutat de les Arts i les Ciències the 1-in-500-year flood stands 3.01 m deep (`read_sites`, call `ef05635ff47b6ea2`).
-- If every street segment that passes through a 100 m cell lying mostly inside a counted zone is closed, today's street network splits along the old riverbed. The larger part, north of the riverbed, holds 355,624 of the 696,433 residents on safe cells (51 %); the second part, south of it, holds 312,692 (45 %). Segments that cross a zone over a short distance with both ends outside it are kept as bridges, and footpaths are left out (`scripts/network_check.py`).
-- Built cells outside every counted zone hold 145 residents per hectare today. If all residents of the city lived on them, it would be 179 per hectare (`scripts/network_check.py`).
+- If every street segment that passes through a 100 m cell lying mostly inside a counted zone is closed, today's street network splits along the old riverbed. The larger part, north of the riverbed, holds 355,624 of the 696,433 residents on safe cells (51 %); the second part, south of it, holds 312,692 (45 %). Segments that cross a zone over a short distance with both ends outside it are kept as bridges, and footpaths are left out (`twin_api.network`).
+- Built cells outside every counted zone hold 145 residents per hectare today. If all residents of the city lived on them, it would be 179 per hectare (`twin_api.network`).
 - In the flood of October 2024 the control room of Valencia's metro at València Sud was destroyed ([Valencia Plaza, November 2024](https://valenciaplaza.com/valenciaplaza/fgv-trabaja-en-replicar-un-puesto-de-mando-mientras-reconstruye-el-arrasado-por-la-dana)). The regional government is spending 34 million euros on rebuilding the València Sud site with its control room, workshops and offices ([Valencia Plaza, March 2025](https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-generalitat-destina-34-millones-de-euros-a-reconstruir-el-puesto-de-mando-y-talleres-de-valencia-sud)).
 - Today the city has 6,283 ha of green land, and its biomass holds 29,228 t of carbon (`check_city`, call `9924905561477caa`).
 
@@ -57,9 +57,9 @@ Between 110,419 and 111,526 residents live in at least one counted zone today, a
 - 169,936 residents move: 163,279 because their cell touches a counted zone and 6,657 because their cell lies partly outside the city boundary. The mean move is 1,798 m; the longest is 16,479 m, from El Perellonet in the south of the city.
 - For 5,484 residents the nearest safe built-up cell inside the boundary is ten to fifteen kilometres away, and for 2,581 it is more than fifteen kilometres away. These residents live in the south of the city; there is no safe built-up land closer to them inside the boundary.
 - The density cap for move-ins is 313.5 residents per hectare, the 90th percentile of Valencia's populated interior cells today. No receiving cell goes above it. 924 safe cells are denser than the cap already today; they keep their residents and take nobody new.
-- The freed land covers 40.3 km² and holds 6,428,291 m² of built footprint today.
+- The freed land covers 40.35 km² and holds 6,428,291 m² of built footprint today.
 
-All plan numbers are in the register under `valencia.plan.`; `scripts/plan_numbers.py` writes them from `plan/verification.json` and `plan/plan_meta.json`.
+All plan numbers are in the register under `valencia.plan.`; `twin_api.plan.numbers` writes them from `plan/verification.json` and `plan/plan_meta.json`.
 
 ## Street network (open)
 
@@ -67,7 +67,7 @@ The name of the project comes from a 2010 experiment: researchers placed oat fla
 
 ## Systems (open)
 
-Modules in `backend/twin_api/systems/` write one GeoJSON per system to `systems/` (power for the cooling demand, transit, shade, shelters); `systems/README.md` describes the files and their contract. Their numbers go to the register under `valencia.energy.`, `valencia.shade.`, `valencia.shelters.` and `valencia.green.`. The main numbers of each system follow here once its fragment passes `python3 -I scripts/register.py check`.
+Modules in `backend/twin_api/systems/` write one GeoJSON per system to `systems/` (power for the cooling demand, transit, shade, shelters); `systems/README.md` describes the files and their contract. Their numbers go to the register under `valencia.energy.`, `valencia.shade.`, `valencia.shelters.` and `valencia.green.`. The main numbers of each system follow here once its fragment passes `uv run python -m twin_api.register check`.
 
 ## Bonus model
 
@@ -75,7 +75,7 @@ Modules in `backend/twin_api/systems/` write one GeoJSON per system to `systems/
 
 ## Twin (open)
 
-The submission uses one viewer; which one is open. The platform in `web/` runs with `docker compose up --build -d --wait` at http://localhost:5173 (last section). The static twin `twin/` runs with `python3 twin/serve.py` at http://localhost:8000/twin/ ; it shows the city today, plays the worst cases, switches between today and the plan, and shows each number with its receipt from `data/numbers.json`. The hosted address is not decided yet.
+The twin is a 3D view of Valencia in the web app (`web/`). It shows the city today, plays the worst cases, switches between today and the plan, and shows each number with its receipt. It gets every layer, number and receipt from the API, which reads them through one data source (see Run it below). Open: the 3D layers are being ported into the web app; the hosted address is not decided yet.
 
 ## Film (open)
 
@@ -83,7 +83,7 @@ The one-minute film is recorded in the twin and follows here as a link or as a z
 
 ## City boundary
 
-`data/boundary.geojson` holds the outline that `find_place` returns for boundary ref `e39384d8b7900f24` (call `6d3ee25abd3381f0`). The toolkit offers no other geometry of the boundary: `find_place` returns a simplified preview outline and `export_features` has no boundary kind. Every toolkit call in this repo passes the boundary ref, so the toolkit computes with the boundary it stores for that ref; the file shows the outline the toolkit returns for it. The outline covers 142.6 km², against 139.5 km² for the stored boundary, and 99.2 % of the residents on the toolkit's 100 m grid live in cells whose centre lies inside it (`scripts/boundary.py`).
+`data/boundary.geojson` holds the outline that `find_place` returns for boundary ref `e39384d8b7900f24` (call `6d3ee25abd3381f0`). The toolkit offers no other geometry of the boundary: `find_place` returns a simplified preview outline and `export_features` has no boundary kind. Every toolkit call in this repo passes the boundary ref, so the toolkit computes with the boundary it stores for that ref; the file shows the outline the toolkit returns for it. The outline covers 142.6 km², against 139.5 km² for the stored boundary, and 99.2 % of the residents on the toolkit's 100 m grid live in cells whose centre lies inside it (`twin_api.boundary`).
 
 ## Call log
 
@@ -98,7 +98,7 @@ The one-minute film is recorded in the twin and follows here as a link or as a z
 - a calculation from other entries, for example a share;
 - an external source with its URL.
 
-`python3 -I scripts/register.py build` reads the sources in `data/numbers.d/` and fills in each value from its receipt, rounded as the entry states. `python3 -I scripts/register.py check` confirms that every call id is in the call log, that each value equals the logged answer at its field path, that every id is unique, and that every number in this README is in the register. `python3 -I scripts/register.py show <id>` prints one entry with its logged call, for example `python3 -I scripts/register.py show valencia.today.flood_river.residents_in_zone`.
+`uv run python -m twin_api.register build` reads the sources in `data/numbers.d/` and fills in each value from its receipt, rounded as the entry states. `uv run python -m twin_api.register check` confirms that every call id is in the call log, that each value equals the logged answer at its field path, that every id is unique, and that every number in this README is in the register. `uv run python -m twin_api.register show <id>` prints one entry with its logged call, for example `uv run python -m twin_api.register show valencia.today.flood_river.residents_in_zone`.
 
 ## Limits of the data
 
@@ -108,9 +108,9 @@ The one-minute film is recorded in the twin and follows here as a link or as a z
 - **Coastal flood without defences.** The coastal zone uses a flood level of 1.52 m: the sea-level rise by 2100 (1.09 m, SSP5-8.5, 83rd percentile) plus the 1-in-1000-year storm tide (0.43 m). The layer notes say that defences are not modelled. Its elevation model has 30 m cells.
 - **Soil carbon.** The layer `soil_carbon` is not available yet; check_city returns no value for soil carbon. Green land and carbon in biomass are available.
 - **Building heights.** The toolkit notes that building heights in its footprint data are sparse outside the US. The building height grid with 100 m cells (GHSL 2018, mean per cell) is the other source of heights.
-- **Liquefaction and landslide.** Both maps have cells of 1 km. By the rule in `list_layers`, a liquefaction zone needs high or very high susceptibility and at least 0.1 g in the toolkit's earthquake layer (`quake_pga`). Inside Valencia that layer reaches at most 0.085 g, so by this rule the city has no liquefaction zone. The liquefaction map has no value on cells where 21,453 residents live today (`scripts/limits_stats.py`), and check_city reports liquefaction as not modelled for 2.61 % of the residents. check_city counts these residents as outside the zone; because the shaking stays below 0.1 g everywhere, they would be outside it with data as well. With the plan, `read_sites` has no liquefaction data under all or part of 12 housing districts with 31,608 declared residents; the same reasoning applies to them.
+- **Liquefaction and landslide.** Both maps have cells of 1 km. By the rule in `list_layers`, a liquefaction zone needs high or very high susceptibility and at least 0.1 g in the toolkit's earthquake layer (`quake_pga`). Inside Valencia that layer reaches at most 0.085 g, so by this rule the city has no liquefaction zone. The liquefaction map has no value on cells where 21,453 residents live today (`twin_api.limits`), and check_city reports liquefaction as not modelled for 2.61 % of the residents. check_city counts these residents as outside the zone; because the shaking stays below 0.1 g everywhere, they would be outside it with data as well. With the plan, `read_sites` has no liquefaction data under all or part of 12 housing districts with 31,608 declared residents; the same reasoning applies to them.
 - **Streets at the edge of the city.** The street export of the toolkit holds only streets inside the boundary. Some housing districts, in the city's exclaves, in the north-west corner and in the south-west, are reached today only over streets of neighbouring towns. The street network model counts these districts separately, so a statement that no district is cut off refers to the districts that the network inside the boundary reaches today. The numbers follow with the network model.
-- **Data version.** All toolkit answers in this repo carry data version 2026-12-02b. The brief names 2026-11-30c. If the toolkit changes its data version before judging, all numbers are pulled again; `scripts/register.py check` warns when entries use different versions.
+- **Data version.** All toolkit answers in this repo carry data version 2026-12-02b. The brief names 2026-11-30c. If the toolkit changes its data version before judging, all numbers are pulled again; `twin_api.register check` warns when entries use different versions.
 
 ## Repository layout
 
@@ -125,7 +125,7 @@ data/
   screening/           city screening table
 plan/                  housing plan
 systems/               city systems (power, transit, shade, shelters)
-scripts/               call-log hook, register, data tools
+scripts/               call-log hook, repo tools, bonus model
 backend/               API, worker and analysis modules (platform)
 web/                   web app (platform)
 contracts/             API payload examples (platform)
@@ -134,15 +134,11 @@ docs/                  architecture notes and plans
 
 <!-- numbers:ignore:begin -->
 
-## Platform architecture (Elias)
+## Run it
 
-The text below is the README of the platform scaffold by Elias Hühne, unchanged.
+The analysis modules run from `backend/` with `uv run python -m twin_api.<module>`.
 
-# Multi-city digital twin
-
-Local scaffold for the Valencia project. The web workspace reads the seeded project from FastAPI. The backend runs migrations and starts a separate PostgreSQL-backed worker.
-
-## Start locally
+### Start locally
 
 With Docker and Docker Compose running:
 
@@ -150,22 +146,22 @@ With Docker and Docker Compose running:
 docker compose up --build -d --wait
 ```
 
-Open [localhost:5173](http://localhost:5173). The web server proxies the backend at [/api/v1/projects](http://localhost:5173/api/v1/projects). Only the local web port is published. Override it with `WEB_PORT` in an optional local `.env` file. The development database image uses x86 emulation on Apple Silicon.
+Open the web app on [localhost](http://localhost:5173). The web server proxies the backend at [/api/v1/projects](http://localhost:5173/api/v1/projects). Only the local web port is published. Override it with `WEB_PORT` in an optional local `.env` file. The development database image uses x86 emulation on Apple Silicon.
 
 To stop the stack and keep local data, run `docker compose down`. Inspect startup with `docker compose ps -a` or `docker compose logs migrate api worker`.
 
 The scaffold seeds Valencia without a PangeAI login. Shared examples live in [contracts/examples/](contracts/examples/). The raw assets and receipts used by future import jobs are listed in [the fixture manifest](contracts/examples/valencia-fixture.json).
 
-## Data source
+### Data source
 
 The web app only talks to FastAPI. Behind the API, one data-source interface ([backend/twin_api/sources.py](backend/twin_api/sources.py)) answers every request. `TWIN_DATA_SOURCE` picks the implementation:
 
 - `fixture` reads the checked-in files listed in [data/fixtures.json](data/fixtures.json). It needs no database. Add a layer by adding its file and an entry with its receipt ids.
 - `postgis` reads the database that imports and jobs write to. Compose uses it by default.
 
-Run the stack on fixtures with `TWIN_DATA_SOURCE=fixture docker compose up --build -d --wait`, or the API alone with `TWIN_DATA_SOURCE=fixture uv run --project backend uvicorn twin_api.main:app --app-dir backend`. Layers are listed at `/api/v1/projects/valencia/layers` and served as GeoJSON at `/api/v1/projects/valencia/layers/<key>`.
+Run the stack on fixtures with `TWIN_DATA_SOURCE=fixture docker compose up --build -d --wait`, or the API alone with `TWIN_DATA_SOURCE=fixture uv run --project backend uvicorn twin_api.main:app --app-dir backend`. Layers are listed at `/api/v1/projects/valencia/layers` and served as GeoJSON at `/api/v1/projects/valencia/layers/<key>`. The number register is served at `/api/v1/projects/valencia/numbers`; the viewer shows numbers only from there.
 
-## Check changes
+### Check changes
 
 ```sh
 uv run --project backend --locked pytest backend/tests

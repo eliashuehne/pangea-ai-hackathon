@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Housing plan v0 for Valencia: every resident housed outside the counted zones.
 
 Inputs (all in data/raw, from the call log): the 100 m grid with population,
@@ -38,7 +37,7 @@ Rules:
 - built_m2 is today's GHSL built surface (footprint) of the district's cells:
   new homes go up, not out.
 
-Usage: python3 -I scripts/build_plan.py [--sample N]
+Usage: uv run python -m twin_api.plan.build (from backend/) [--sample N]
 Outputs: plan/districts.geojson, plan/freed_land.geojson, plan/moves.json,
 plan/plan_meta.json, plan/cells.csv (with --sample N only the first N districts are written).
 """
@@ -51,10 +50,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grid_stats import COMPARED, num, read_grid  # noqa: E402
+from ..grid import COMPARED, num, read_grid
 
-ROOT = Path(__file__).resolve().parent.parent
+from ..paths import REPO_ROOT as ROOT
 PLAN = ROOT / "plan"
 GRID_A = ROOT / "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
 GRID_B = ROOT / "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"

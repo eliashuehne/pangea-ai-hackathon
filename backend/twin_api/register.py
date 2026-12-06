@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Number register: every number in the README, the twin and the film has an
 id, a value and a receipt.
 
@@ -49,7 +48,7 @@ Path syntax, into the logged toolkit response or into the script's output
       (declared residents times zone share, summed over the sites)
   A toolkit path that starts with args. reads the logged call arguments.
 
-Standard library only. Run: python3 -I scripts/register.py <command>
+Standard library only. Run: uv run python -m twin_api.register (from backend/) <command>
 """
 from __future__ import annotations
 
@@ -63,12 +62,12 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from .paths import REPO_ROOT as ROOT
 LOG = ROOT / "data" / "calllog.jsonl"
 FRAGMENTS = ROOT / "data" / "numbers.d"
 REGISTER = ROOT / "data" / "numbers.json"
 README = ROOT / "README.md"
-TWIN = ROOT / "twin"
+TWIN = ROOT / "web" / "src"
 
 SCHEMA = 1
 BOUNDARY_REF = "e39384d8b7900f24"
@@ -518,8 +517,8 @@ def build_register(calls: dict) -> tuple[dict, list]:
     register = {
         "schema": SCHEMA,
         "about": ("Every number shown in the README, the twin and the film. Built by "
-                  "python3 -I scripts/register.py build from data/numbers.d/; checked by "
-                  "python3 -I scripts/register.py check against data/calllog.jsonl."),
+                  "uv run python -m twin_api.register (from backend/) build from data/numbers.d/; checked by "
+                  "uv run python -m twin_api.register (from backend/) check against data/calllog.jsonl."),
         "boundary_ref": BOUNDARY_REF,
         "data_versions": versions,
         "count": len(done),
@@ -622,7 +621,7 @@ def matches(value, decimals: int, entry_value) -> bool:
     return same(round_half_up(entry_value, decimals), value)
 
 
-SKIP_PARTS = {".git", "node_modules", "vendor", "raw", "numbers.d", ".claude", ".venv"}
+SKIP_PARTS = {".git", "node_modules", "vendor", "raw", "numbers.d", ".claude", ".venv", "dist"}
 
 
 def twin_ids() -> dict:
@@ -634,7 +633,10 @@ def twin_ids() -> dict:
     """
     found: dict = {}
     rx = re.compile(r"""['"`]((?:%s)\.[a-z0-9_]+(?:\.[a-z0-9_]+){2,4})['"`]""" % "|".join(CITIES))
-    paths = sorted(TWIN.rglob("*.js")) if TWIN.is_dir() else []
+    paths = []
+    if TWIN.is_dir():
+        for pattern in ("*.js", "*.ts", "*.tsx"):
+            paths += sorted(TWIN.rglob(pattern))
     for pattern in ("*.json", "*.geojson"):
         paths += sorted(ROOT.rglob(pattern))
     for path in paths:
@@ -659,11 +661,11 @@ def cmd_check(ns) -> int:
 
     # the register file matches the fragments and the call log
     if not REGISTER.exists():
-        errors.append(f"{rel(REGISTER)} is missing: run python3 -I scripts/register.py build")
+        errors.append(f"{rel(REGISTER)} is missing: run uv run python -m twin_api.register (from backend/) build")
     else:
         current = REGISTER.read_text(encoding="utf-8")
         if current != dump(register):
-            errors.append(f"{rel(REGISTER)} is out of date: run python3 -I scripts/register.py build")
+            errors.append(f"{rel(REGISTER)} is out of date: run uv run python -m twin_api.register (from backend/) build")
 
     for e in entries:
         problems = e.get("problems", [])
@@ -698,7 +700,7 @@ def cmd_check(ns) -> int:
             block = text.split(TABLE_BEGIN, 1)[1].split(TABLE_END, 1)[0].strip()
             if block != table_markdown(register).strip():
                 errors.append("README.md: the today-versus-plan table is out of date: "
-                              "run python3 -I scripts/register.py readme")
+                              "run uv run python -m twin_api.register (from backend/) readme")
     else:
         warnings.append("README.md is missing")
 

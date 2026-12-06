@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/ and plan/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 138,
+  "lines": 162,
   "tools": {
    "list_layers": 1,
    "find_place": 26,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 28,
-   "read_sites": 23,
+   "read_sites": 47,
    "save_shapes": 11,
    "find_scenes": 2
   },
   "status": {
-   "finished": 108,
+   "finished": 132,
    "error": 5,
    "call_again": 25
   },
@@ -397,8 +397,8 @@
  "files": [
   {
    "path": "data/README.md",
-   "bytes": 3071,
-   "sha256": "9f72599a2beb795c808726492b24f233fc7125056890d550015033180d10d195",
+   "bytes": 3085,
+   "sha256": "c493f85a7c01d812b3a594cf8e847cb84510c55410499e958989c4652f107fcc",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -726,9 +726,43 @@
    }
   },
   {
+   "path": "data/boundary.geojson",
+   "bytes": 8886,
+   "sha256": "ef7d01f8c749cb5d4d109e80bddcdf9a843bcc1c186826cba54523d1d88e0bd3",
+   "format": "geojson",
+   "in_git": true,
+   "category": "other",
+   "description": null,
+   "content": {
+    "features": 1,
+    "geometry_types": [
+     "MultiPolygon"
+    ],
+    "property_keys": [
+     "admin_level",
+     "area_km2_outline",
+     "area_km2_toolkit",
+     "bbox_toolkit",
+     "boundary_ref",
+     "boundary_source",
+     "call_id",
+     "country",
+     "data_version",
+     "display_name",
+     "geometry",
+     "grid_check",
+     "name",
+     "note",
+     "outline_parts",
+     "outline_vertices",
+     "tool"
+    ]
+   }
+  },
+  {
    "path": "data/calllog.jsonl",
-   "bytes": 1256273,
-   "sha256": "db66e01d26f2bb834a7b79e901106ad9214f5ea5292e1d2154959c97d03e886b",
+   "bytes": 1717199,
+   "sha256": "367bdfa0b4dd89efe659dc95662a2c3af3c6ea4cf9177ae635957cc7a850dbf5",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -738,7 +772,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 138
+    "lines": 162
    }
   },
   {
@@ -823,6 +857,27 @@
    }
   },
   {
+   "path": "data/derived/valencia_limits.json",
+   "bytes": 351,
+   "sha256": "1d08f22e5fce469264a568ec04232fa86e671cc3d0e840fe7227d055979a7652",
+   "format": "json",
+   "in_git": true,
+   "category": "other",
+   "description": null,
+   "content": {
+    "keys": [
+     "grid",
+     "grid_call_id",
+     "list_layers_call_id",
+     "liquefaction_no_data_residents_today",
+     "liquefaction_no_data_cells_today",
+     "quake_pga_min_g",
+     "quake_pga_max_g",
+     "liquefaction_zone_min_pga_g"
+    ]
+   }
+  },
+  {
    "path": "data/derived/valencia_network_check.json",
    "bytes": 5806,
    "sha256": "132207d7664e52077d963944ebf64c389e53b80b03036aa15e971beaee603557",
@@ -875,6 +930,20 @@
    }
   },
   {
+   "path": "data/fixtures.json",
+   "bytes": 1336,
+   "sha256": "2d11a44208a82946d715ed57ce62d20ffd3d2541425b058a25c4ceab3703cc92",
+   "format": "json",
+   "in_git": true,
+   "category": "other",
+   "description": null,
+   "content": {
+    "keys": [
+     "projects"
+    ]
+   }
+  },
+  {
    "path": "data/layers.json",
    "bytes": 24731,
    "sha256": "f358539a137ba4276ec0baf98faedd548108155055a71a2a6a4d50d905254fa3",
@@ -898,21 +967,205 @@
    }
   },
   {
+   "path": "data/numbers.d/bonus.json",
+   "bytes": 7786,
+   "sha256": "82bee085d749f55e808f8d4c5b4134462024deb7781dcfd8f30afb395e7c1a80",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/city.json",
+   "bytes": 3332,
+   "sha256": "a80cc62b8369fa2116b0961a9532dcae597234ec5d4fa9224e69defc893f3724",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/context.json",
+   "bytes": 855,
+   "sha256": "a956175ea1f68ba27f1cdd216322baacff8a15e430dc3e13787991ff107a26bf",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/energy.json",
+   "bytes": 14922,
+   "sha256": "90beedaaf7be820271a23bb4f43766d5078c65714bc249b2f4626ec542df8f5e",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/green.json",
+   "bytes": 43291,
+   "sha256": "52c020db1f7c1a50255a948facc43083f23e7c0f0ca2f5f064c0fcd3c8971c71",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "items": 36,
+    "item_keys": [
+     "id",
+     "value",
+     "unit",
+     "text",
+     "source",
+     "data_version",
+     "call_ids",
+     "formula",
+     "note"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/limits.json",
+   "bytes": 7886,
+   "sha256": "d20f3599f513223e41c9af1ea14fb71e261c4a1996fd9308cb7ac1b207ef17f6",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/plan.json",
-   "bytes": 38102,
-   "sha256": "1e42c5dceb5e513a71f3e91d7c2731521d61dab691041bdcc95f7ccf1bbbd146",
+   "bytes": 42496,
+   "sha256": "aac66b27d228afb6270d9b71f0e0843c40af98ec6b56b491c8b71c20342a29be",
    "format": "json",
    "in_git": true,
    "category": "register",
    "description": "Plan fragment of the number register (ID schema 1); register.py build merges it.",
    "produced_by": {
-    "script": "scripts/plan_numbers.py",
-    "command": "python3 -I scripts/plan_numbers.py"
+    "script": "backend/twin_api/plan/numbers.py",
+    "command": "uv run python -m twin_api.plan.numbers (from backend/)"
    },
    "content": {
     "keys": [
      "area",
      "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/shade.json",
+   "bytes": 348580,
+   "sha256": "a904c10cd4f257ef6e91f7786a2222bf9d573ebfb352726adf5fbf87192428c5",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/shelters.json",
+   "bytes": 1128670,
+   "sha256": "bd31e66c69d3db403bb36ac4c4a7f72c7cb033d0710b870241752434a22f6a60",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/today.json",
+   "bytes": 15504,
+   "sha256": "8690d072aeb8d50973f9b2cc304284fc60c998ab09197839ef3c4d1c5d0f3090",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/transit.json",
+   "bytes": 34149,
+   "sha256": "7f09a97cfe13dd19192b5b4610dedec78ddb64d34ac8ddf17ea2f8bc45b596bb",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.json",
+   "bytes": 1768114,
+   "sha256": "2f39e77f020443bdd7e916b3fce8615f8b5daa6a37baf47f2ed46939b76d78f6",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Number register built from data/numbers.d by register.py build: id, value, unit, text, source, data_version, verified, call_id.",
+   "produced_by": {
+    "script": "backend/twin_api/register.py",
+    "command": "uv run python -m twin_api.register (from backend/) build"
+   },
+   "content": {
+    "keys": [
+     "schema",
+     "about",
+     "boundary_ref",
+     "data_versions",
+     "count",
+     "verified",
+     "rejected_count",
+     "numbers",
+     "rejected"
     ]
    }
   },
@@ -2264,8 +2517,8 @@
    "category": "plan",
    "description": "One row per 100 m grid cell inside the boundary: position, residents and built area today, zone flags, land cover, role in the plan, residents with the plan, district.",
    "produced_by": {
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py"
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)"
    },
    "content": {
     "columns": [
@@ -2302,8 +2555,8 @@
    "category": "plan",
    "description": "Housing plan: 128 districts (MultiPolygon of 100 m cells), declared residents and built_m2, each with its read_sites receipt, verified flag, read_sites area and data gaps.",
    "produced_by": {
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py, then python3 -I scripts/verify_plan.py --ref <ref> --saves <ids> --write"
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/), then uv run python -m twin_api.plan.verify (from backend/) --ref <ref> --saves <ids> --write"
    },
    "content": {
     "features": 128,
@@ -2339,8 +2592,8 @@
    "category": "plan",
    "description": "Land freed by the plan: zone cells that had residents or buildings, by block and hazard, with residents and built area before.",
    "produced_by": {
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py"
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)"
    },
    "content": {
     "features": 322,
@@ -2361,6 +2614,74 @@
    }
   },
   {
+   "path": "plan/freed_land_uses.json",
+   "bytes": 12768,
+   "sha256": "dfc89c3abf9f85b41d50a25f30e69fd9d26c58691cc426993828dfba9c149d5e",
+   "format": "json",
+   "in_git": true,
+   "category": "other",
+   "description": null,
+   "content": {
+    "keys": [
+     "name",
+     "what",
+     "key_rule",
+     "fallback_priority",
+     "fallback_reason",
+     "green_accounting",
+     "uses",
+     "biomass_analogs",
+     "analog_rules_common"
+    ]
+   }
+  },
+  {
+   "path": "plan/green_balance.json",
+   "bytes": 12520,
+   "sha256": "f282ca6e94334a0cb2ffff4bb3d6869011f993b73cce6353255b2905502a5fce",
+   "format": "json",
+   "in_git": true,
+   "category": "other",
+   "description": null,
+   "content": {
+    "keys": [
+     "name",
+     "plan_version",
+     "plan_version_in_geojson",
+     "script",
+     "call_ids",
+     "units",
+     "green_classes",
+     "balance",
+     "balance_edge_cells_scaled",
+     "per_hazard_key",
+     "biomass_analogs",
+     "receiving_cells",
+     "hazard_proof_checks",
+     "greenness_cross_check",
+     "data_notes"
+    ]
+   }
+  },
+  {
+   "path": "plan/limits.json",
+   "bytes": 1856,
+   "sha256": "f62352737d6d6817eb3ef411361fb218827b092db436085c814b0a1e7a1226d6",
+   "format": "json",
+   "in_git": true,
+   "category": "other",
+   "description": null,
+   "content": {
+    "keys": [
+     "plan_version",
+     "written_by",
+     "inputs",
+     "liquefaction_no_value",
+     "long_moves"
+    ]
+   }
+  },
+  {
    "path": "plan/moves.json",
    "bytes": 38696,
    "sha256": "0beaef1fb4e5ee212406a82baa5b5eec590fd9d731b67501b62df8ecc2c903f9",
@@ -2369,8 +2690,8 @@
    "category": "plan",
    "description": "Residents moved between 1 km blocks (from_block, to_block, residents).",
    "produced_by": {
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py"
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)"
    },
    "content": {
     "items": 527,
@@ -2390,8 +2711,8 @@
    "category": "plan",
    "description": "Plan rules in plain sentences, sources, density check, long-move check, liquefaction gap rule and the plan's totals.",
    "produced_by": {
-    "script": "scripts/build_plan.py",
-    "command": "python3 -I scripts/build_plan.py"
+    "script": "backend/twin_api/plan/build.py",
+    "command": "uv run python -m twin_api.plan.build (from backend/)"
    },
    "content": {
     "keys": [
@@ -2434,8 +2755,8 @@
    "category": "plan",
    "description": "Totals from the read_sites receipts: residents and built area per hazard zone, boundary check, data gaps, quake_pga check, the save_shapes and read_sites call_ids.",
    "produced_by": {
-    "script": "scripts/verify_plan.py",
-    "command": "python3 -I scripts/verify_plan.py --ref <ref> --saves <ids> --write"
+    "script": "backend/twin_api/plan/verify.py",
+    "command": "uv run python -m twin_api.plan.verify (from backend/) --ref <ref> --saves <ids> --write"
    },
    "content": {
     "keys": [
@@ -2462,7 +2783,14 @@
  ],
  "checks": {
   "raw_files_without_calllog_entry": [],
-  "files_without_description": [],
+  "files_without_description": [
+   "data/boundary.geojson",
+   "data/derived/valencia_limits.json",
+   "data/fixtures.json",
+   "plan/freed_land_uses.json",
+   "plan/green_balance.json",
+   "plan/limits.json"
+  ],
   "logged_downloads_missing_in_repo": [],
   "files_not_in_git": []
  }
