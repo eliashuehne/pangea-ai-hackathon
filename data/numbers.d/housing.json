@@ -1,0 +1,1706 @@
+{
+ "area": "housing",
+ "numbers": [
+  {
+   "id": "valencia.plan.population.residents",
+   "value": 860025,
+   "unit": "residents",
+   "text": "Residents over all housing districts of plan v1, equal to check_city's 860,025.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "population_declared",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "9924905561477caa"
+   ],
+   "formula": "sum of districts.geojson residents; block totals rounded by largest remainder",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.districts.count",
+   "value": 146,
+   "unit": "districts",
+   "text": "Housing districts (blocks of 10 x 10 cells of 100 m) in plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "districts",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "count",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.housing.area_km2",
+   "value": 46.09,
+   "unit": "km2",
+   "text": "Area of all housing districts of plan v1, counted in 10 m sub-cells.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "district_area_m2",
+    "round": 2,
+    "scale": 1e-06
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum of kept sub-cell areas",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.housing.built_m2",
+   "value": 12072100,
+   "unit": "m2",
+   "text": "GHSL built surface today on the kept part of all housing districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "district_built_m2",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum over housing cells of built surface x share kept",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.residents",
+   "value": 151257,
+   "unit": "residents",
+   "text": "Residents who move in plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "residents_moved",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum over 100 m cells of population x (1 - share kept)",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves_from_zone_cells.residents",
+   "value": 142263,
+   "unit": "residents",
+   "text": "Residents who move from 100 m cells with a counted zone share above 0.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "residents_moved_from_zone_cells_100m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum over those cells of population x (1 - share kept)",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves_from_safe_cells.residents",
+   "value": 8994,
+   "unit": "residents",
+   "text": "Residents who move from 100 m cells without a zone share, because of the margin or the city edge.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "residents_moved_from_safe_cells_100m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum over those cells of population x (1 - share kept)",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.cut_cells.residents_staying",
+   "value": 53891,
+   "unit": "residents",
+   "text": "Residents who keep their homes on the safe part of a cut 100 m cell.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "residents_staying_in_cut_cells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum over cut cells of population x share kept",
+   "note": "share kept = OSM footprint on kept sub-cells / footprint on the cell, at most today's cell density or the cap on the kept area",
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.cut_cells.count",
+   "value": 1362,
+   "unit": "cells",
+   "text": "Populated 100 m cells cut at a zone edge or at the city edge.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "cells_cut",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "count",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.mean_distance_m",
+   "value": 1808,
+   "unit": "m",
+   "text": "Mean move, weighted by residents in plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "move_distance_mean_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves_v0.mean_distance_m",
+   "value": 1768,
+   "unit": "m",
+   "text": "Mean move, weighted by residents in plan v0 (whole 100 m cells, edge cells move), recomputed by the same build.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "v0_baseline.move_distance_mean_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.median_distance_m",
+   "value": 850,
+   "unit": "m",
+   "text": "Median move, weighted by residents in plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "move_distance_median_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves_v0.median_distance_m",
+   "value": 810,
+   "unit": "m",
+   "text": "Median move, weighted by residents in plan v0 (whole 100 m cells, edge cells move), recomputed by the same build.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "v0_baseline.move_distance_median_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.p95_distance_m",
+   "value": 12914,
+   "unit": "m",
+   "text": "95th percentile of moves, weighted by residents in plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "move_distance_p95_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves_v0.p95_distance_m",
+   "value": 10444,
+   "unit": "m",
+   "text": "95th percentile of moves, weighted by residents in plan v0 (whole 100 m cells, edge cells move), recomputed by the same build.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "v0_baseline.move_distance_p95_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.max_distance_m",
+   "value": 16479,
+   "unit": "m",
+   "text": "Longest move in plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "move_distance_max_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves_v0.max_distance_m",
+   "value": 20271,
+   "unit": "m",
+   "text": "Longest move in plan v0 (whole 100 m cells, edge cells move), recomputed by the same build.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "v0_baseline.move_distance_max_m",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.over_5km_residents",
+   "value": 10484,
+   "unit": "residents",
+   "text": "Residents moving more than 5 km in plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "residents_moved_over_5km",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves_v0.over_5km_residents",
+   "value": 11461,
+   "unit": "residents",
+   "text": "Residents moving more than 5 km in plan v0 (whole 100 m cells, edge cells move), recomputed by the same build.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "v0_baseline.residents_moved_over_5km",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "9924905561477caa"
+   ],
+   "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves_v0.residents",
+   "value": 170323,
+   "unit": "residents",
+   "text": "Residents who move in plan v0, recomputed by the same build.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "v0_baseline.residents_moved",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "9924905561477caa"
+   ],
+   "formula": "v0 rules: everyone in a 100 m cell with a zone share or on the city edge moves",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.density.cap_per_ha",
+   "value": 313.9,
+   "unit": "residents/ha",
+   "text": "Density cap for move-ins: the 90th percentile of residents per hectare over Valencia's populated interior 100 m cells today.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "density_cap_per_ha",
+    "round": 1
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388"
+   ],
+   "formula": "P90 of residents per ha over 10139 populated interior cells",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.density.max_receiving_cell_per_ha",
+   "value": 313.9,
+   "unit": "residents/ha",
+   "text": "Densest receiving cell after the moves, on its kept area.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "self_check.max_receiving_cell_density_per_ha",
+    "round": 1
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "max over receiving cells of residents / kept area",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.density.max_district_per_ha",
+   "value": 469.2,
+   "unit": "residents/ha",
+   "text": "Densest housing district of plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "max_district_density_per_ha",
+    "round": 1
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "max over districts of residents / kept area",
+   "note": "above the cap because cells denser than the cap today keep their residents",
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.density.max_cell_today_per_ha",
+   "value": 960.1,
+   "unit": "residents/ha",
+   "text": "Densest populated 100 m cell in Valencia today.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "max_cell_density_today_per_ha",
+    "round": 1
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388"
+   ],
+   "formula": "max of population / cell area",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.cells_above_cap_today.count",
+   "value": 1014,
+   "unit": "cells",
+   "text": "100 m cells denser than the cap today; they keep their residents and take nobody new.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "cells_above_cap_today",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388"
+   ],
+   "formula": "count",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.cells_above_cap_today.residents",
+   "value": 300637,
+   "unit": "residents",
+   "text": "Residents today in 100 m cells denser than the cap.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "residents_in_cells_above_cap_today",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388"
+   ],
+   "formula": "sum",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.receiving_cells.count",
+   "value": 1747,
+   "unit": "cells",
+   "text": "Receiving cells that take residents in plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "receiving_cells_used",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "count",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.eligible_cells.count",
+   "value": 4113,
+   "unit": "cells",
+   "text": "Safe, built, non-green cells that may receive residents in plan v1.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "receiving_cells_eligible",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "count",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.freed_land.area_km2",
+   "value": 37.39,
+   "unit": "km2",
+   "text": "Freed land: zone and margin parts of cells that held residents or buildings.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "freed_area_m2",
+    "round": 2,
+    "scale": 1e-06
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum of cleared sub-cell areas",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.freed_land.built_m2",
+   "value": 5989024,
+   "unit": "m2",
+   "text": "GHSL built surface today on the freed land; the plan sets it to 0.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "freed_built_m2_before",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum over cells of built surface x (1 - share kept)",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.margin.distance_m",
+   "value": 20,
+   "unit": "m",
+   "text": "Clearance between every housing district and the river, coast and wildfire zone masks.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "self_check.margin.flood_river:in_zone.margin_subcells",
+    "round": 0,
+    "scale": 10
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "margin in 10 m sub-cells x 10",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.south.residents_moved",
+   "value": 15041,
+   "unit": "residents",
+   "text": "Residents who move from the south of the municipality, south of 39.42346 N (Albufera villages).",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "south.residents_moved",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum of moved residents over cells in block rows 16 and below",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.south.eligible_cells",
+   "value": 0,
+   "unit": "cells",
+   "text": "Receiving cells south of 39.42346 N.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "south.receiving_cells_eligible",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "count",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.south.residents_on_safe_parts",
+   "value": 15,
+   "unit": "residents",
+   "text": "Residents today on cells south of 39.42346 N that have any safe part.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "south.residents_on_cells_with_a_safe_part",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "sum",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.calibration.subcells_in_test_polygon",
+   "value": 3250,
+   "unit": "sub-cells",
+   "text": "10 m sub-cells whose centres fall inside the logged read_sites test rectangle.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "cbfeb3748c7412d0",
+     "80c57338d4b30dcc"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "self_check.read_sites_calibration.subcells_in_polygon",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "cbfeb3748c7412d0",
+    "80c57338d4b30dcc"
+   ],
+   "formula": "count on the 10 m lattice",
+   "note": "read_sites zone_share x this count is the whole number 1931",
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.calibration.read_sites_zone_subcells",
+   "value": 1931,
+   "unit": "sub-cells",
+   "text": "Zone sub-cells in the test rectangle by read_sites: its zone_share times the sub-cell count.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "cbfeb3748c7412d0",
+     "80c57338d4b30dcc"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/plan_meta.json",
+    "path": "self_check.read_sites_calibration.read_sites_zone_subcells",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "cbfeb3748c7412d0",
+    "80c57338d4b30dcc"
+   ],
+   "formula": "zone_share x sub-cells in polygon",
+   "note": "the 50 m counts allow 1928 to 1938",
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.variant_margin_flood_subcells_1.residents_moved",
+   "value": 140380,
+   "unit": "residents",
+   "text": "Residents who move with a river and coast margin of 10 m.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py --margin-flood-subcells 1",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/margin_variants.json",
+    "path": "margin_flood_subcells_1.residents_moved",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "same build, other margin",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.variant_margin_flood_subcells_5.residents_moved",
+   "value": 181897,
+   "unit": "residents",
+   "text": "Residents who move with a river and coast margin of 50 m.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py --margin-flood-subcells 5",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "b208de52e1b9ee72",
+     "f918acca8b8e9845",
+     "3196f065595ece15",
+     "1c93ea29099c3ea4",
+     "9924905561477caa"
+    ],
+    "step": "100 m cells are cut into 10 x 10 sub-cells; sub-cells within the margin of a zone mask (50 m river and coast grid, 20 m wildfire grid) or outside the 50 m boundary mask are cleared; residents of a cut cell stay in proportion to the OSM building footprint on the kept part; the others move to the nearest safe built cell with room under the density cap, farthest sources first.",
+    "output": "plan/margin_variants.json",
+    "path": "margin_flood_subcells_5.residents_moved",
+    "round": 0
+   },
+   "data_version": "2026-12-02b",
+   "call_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b208de52e1b9ee72",
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "1c93ea29099c3ea4",
+    "9924905561477caa"
+   ],
+   "formula": "same build, other margin",
+   "note": null,
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  }
+ ]
+}

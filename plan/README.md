@@ -6,7 +6,7 @@ Plan v1 houses all 860,025 residents of Valencia outside the five counted zones:
 python3 -I scripts/build_plan.py
 ```
 
-It needs Python 3 only (standard library) and takes about 30 seconds. Every figure below is printed to `plan/plan_meta.json` and listed with its call ids in `data/numbers/housing.json`.
+It needs Python 3 only (standard library) and takes about 30 seconds. Every figure below is printed to `plan/plan_meta.json` and listed with its call ids in `data/numbers.d/housing.json`.
 
 | File | Content |
 |---|---|
@@ -43,7 +43,7 @@ Three findings make this lattice the right working grid:
 
 **Mask check and safety net.** For every grid cell with a share above 0 the script counts the marked sub-cells against the share. A cell with fewer marked sub-cells than its share is blocked whole: 347 river, 672 coast and 134 wildfire cells, almost all at the city boundary. Each mask then holds at least the zone count of every cell in all three grids (`zone_mask` in `plan_meta.json`).
 
-**Margin: 20 m.** Every housing sub-cell keeps a clearance of 2 sub-cells (20 m) from the river, coast and wildfire masks, and 100 m from the liquefaction and landslide masks. For wildfire this is one cell of the finest grid (20 m). For river and coast it is two cells of the lattice read_sites counts on, measured from a mask that is already a superset. The briefing asked for one cell of the finest grid, i.e. 50 m for river and coast. The calibration above shows that read_sites itself counts at 10 m, so 50 m would move about 30,000 more residents without making any zone share safer. Both variants are one command away and listed in `data/numbers/housing_variants.json`:
+**Margin: 20 m.** Every housing sub-cell keeps a clearance of 2 sub-cells (20 m) from the river, coast and wildfire masks, and 100 m from the liquefaction and landslide masks. For wildfire this is one cell of the finest grid (20 m). For river and coast it is two cells of the lattice read_sites counts on, measured from a mask that is already a superset. The briefing asked for one cell of the finest grid, i.e. 50 m for river and coast. The calibration above shows that read_sites itself counts at 10 m, so 50 m would move about 30,000 more residents without making any zone share safer. Both variants are one command away and listed in `plan/margin_variants.json`:
 
 | Margin river and coast | Command | Residents who move | Self-check |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Three findings make this lattice the right working grid:
 
 **Residents of a cut cell.** A cut cell keeps its residents in proportion to the OSM building footprint on its kept sub-cells. The footprint is sampled on a 2 x 2 point lattice per sub-cell, from `buildings` `1c93ea29099c3ea4`. A cell with no mapped building keeps the share of its kept sub-cells instead. No cut cell may become denser than it is today or than the cap, whichever is higher. That rule capped 110 cells. GHSL population is modelled per 100 m cell and is not known inside it, so the footprint split is an assumption, stated here and in the script.
 
-**Receiving cells.** Residents of blocked parts move to receiving cells. A receiving cell is safe and already built: GHSL built surface above 0, WorldCover built-up share at least 0.5 and green share below 0.5. Never onto green land. Whole cells use the 100 m land cover. Cut cells that keep at least half their sub-cells also qualify, and they use the 20 m land cover of the kept part. There are 4,113 eligible cells (420 of them cut), and 1,747 receive residents.
+**Receiving cells.** Residents of blocked parts move to receiving cells. A receiving cell is safe and already built: GHSL built surface above 0, WorldCover built-up share at least 0.5 and green share below 0.5, so no receiving cell is green land. Whole cells use the 100 m land cover. Cut cells that keep at least half their sub-cells also qualify, and they use the 20 m land cover of the kept part. There are 4,113 eligible cells (420 of them cut), and 1,747 receive residents.
 
 **Allocation.** Greedy shortest move with a new order. The source whose nearest receiving cell is farthest away chooses first. v0 served the largest source first, which left the Albufera villages with whatever room was left, up to 20 km away. The build computes both orders and keeps the one with the lower 95th percentile:
 
@@ -64,7 +64,7 @@ Three findings make this lattice the right working grid:
 | largest first (v0 order) | 1,792 m | 761 m | 13,310 m | 20,061 m | 11,133 |
 | **farthest first (plan v1)** | 1,808 m | 850 m | 12,914 m | 16,479 m | 10,484 |
 
-**Districts.** Housing cells are grouped in blocks of 10 x 10 cells. Each district is a MultiPolygon of sub-cell rectangles, each inset by 0.1 m so no two rectangles touch. Block totals are rounded with the largest-remainder method so they add up to check_city's 860,025. `built_m2` is today's GHSL built surface of the kept part: new homes go up, not out.
+**Districts.** Housing cells are grouped in blocks of 10 x 10 cells. Each district is a MultiPolygon of sub-cell rectangles, each inset by 0.1 m so no two rectangles touch. Block totals are rounded with the largest-remainder method so they add up to check_city's 860,025. `built_m2` is today's GHSL built surface of the kept part. The plan adds residents to receiving cells without adding built footprint.
 
 ## v0 against v1
 

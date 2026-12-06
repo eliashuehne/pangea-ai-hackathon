@@ -1,0 +1,40 @@
+{
+ "margin_flood_subcells_1": {
+  "cells_cut": 1337,
+  "command": "python3 -I scripts/build_plan.py --margin-flood-subcells 1",
+  "margin_subcells": {
+   "flood_coast": 1,
+   "flood_river:in_zone": 1,
+   "landslide:in_zone": 10,
+   "liquefaction:in_zone": 10,
+   "wildfire:in_zone": 2
+  },
+  "move_distance_max_m": 19726,
+  "move_distance_mean_m": 1729,
+  "move_distance_median_m": 695,
+  "move_distance_p95_m": 13409,
+  "residents_moved": 140380,
+  "residents_moved_over_5km": 10451,
+  "residents_staying_in_cut_cells": 47711,
+  "zone_check_passed": true
+ },
+ "margin_flood_subcells_5": {
+  "cells_cut": 1007,
+  "command": "python3 -I scripts/build_plan.py --margin-flood-subcells 5",
+  "margin_subcells": {
+   "flood_coast": 5,
+   "flood_river:in_zone": 5,
+   "landslide:in_zone": 10,
+   "liquefaction:in_zone": 10,
+   "wildfire:in_zone": 2
+  },
+  "move_distance_max_m": 16479,
+  "move_distance_mean_m": 1955,
+  "move_distance_median_m": 1066,
+  "move_distance_p95_m": 8926,
+  "residents_moved": 181897,
+  "residents_moved_over_5km": 11235,
+  "residents_staying_in_cut_cells": 29177,
+  "zone_check_passed": true
+ }
+}

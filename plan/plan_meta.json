@@ -116,6 +116,8 @@
  "receiving_cells_eligible": 4113,
  "receiving_cells_eligible_cut": 420,
  "districts": 146,
+ "district_area_m2": 46089675,
+ "district_built_m2": 12072100,
  "district_rectangles_total": 1189,
  "district_vertices_total": 5945,
  "district_vertices_max": 140,
