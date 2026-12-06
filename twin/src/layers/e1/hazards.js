@@ -138,7 +138,7 @@ export async function prepare(mod, ctx) {
     freed,
     // colours as fixed arrays, so a prop keeps its identity from frame to frame
     c: {
-      river: tone('river'),
+      river: tone(CODE.river.edge || 'river'),
       depthLine: tone(CODE.river.depthLine.color, CODE.river.depthLine.alpha),
       coastFill: tone('coast', CODE.coast.fill),
       coastLine: tone(CODE.coast.line),
