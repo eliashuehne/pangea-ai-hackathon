@@ -22,7 +22,7 @@
   "why": "Heat in the toolkit (hot_days, cooling_degree_days) comes in cells of about 28 km, so it is the same for all of Valencia. The stand-in marks the 100 m cells where heat lands on many people: dense living after the plan, dense building and almost no tree canopy.",
   "why_source": "Schwaab et al. 2021, Nature Communications 12, 6763 (https://doi.org/10.1038/s41467-021-26768-w): across European cities, the land surface in urban tree areas is on average 0 to 4 K cooler than continuous urban fabric in southern European regions and 8 to 12 K cooler in central Europe. Valencia is in the southern group, so the cooling per tree is at the lower end.",
   "residents_rule": "plan_rule",
-  "residents_rule_why": "How a district's declared residents are spread over its cells. plan_rule follows scripts/build_plan.py: today's residents (GHSL) stay, newcomers fill each cell's free room up to the plan's density cap (plan_meta.json), in proportion to that room. If a district does not fit that rule, its residents are spread by GHSL built surface.",
+  "residents_rule_why": "How a district's declared residents are spread over its cells. plan_rule follows backend/twin_api/plan/build.py: today's residents (GHSL) stay, newcomers fill each cell's free room up to the plan's density cap (plan_meta.json), in proportion to that room. If a district does not fit that rule, its residents are spread by GHSL built surface.",
   "min_residents_per_ha": 200,
   "min_residents_per_ha_why": "Residents after the housing plan per hectare of cell. 200 is the median of the cells the plan houses people in (201 per ha), so a heat cell is denser than half of the plan's homes.",
   "min_built_share": 0.35,

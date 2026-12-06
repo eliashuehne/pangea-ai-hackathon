@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Write data/numbers.d/plan.json, the plan's fragment of the number register.
 
 Every entry follows ID schema version 1 (scripts/register.py on the branch
@@ -9,14 +8,14 @@ data_version, verified and call_id itself.
 
 Inputs: plan/plan_meta.json (build_plan.py) and plan/verification.json
 (verify_plan.py --write). Run after both:
-    python3 -I scripts/plan_numbers.py
+    uv run python -m twin_api.plan.numbers (from backend/)
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from ..paths import REPO_ROOT as ROOT
 META = json.loads((ROOT / "plan/plan_meta.json").read_text())
 VER = json.loads((ROOT / "plan/verification.json").read_text())
 OUT = ROOT / "data/numbers.d/plan.json"
@@ -40,8 +39,8 @@ def reads(path, rnd=0):
 
 
 def build(path, step, rnd=0, scale=None):
-    src = {"kind": "script", "script": "scripts/build_plan.py",
-           "command": "python3 -I scripts/build_plan.py", "inputs": GRIDS,
+    src = {"kind": "script", "script": "backend/twin_api/plan/build.py",
+           "command": "uv run python -m twin_api.plan.build (from backend/)", "inputs": GRIDS,
            "call_ids": ["6b9539797ece4388", "28b471bd4bc88dc6", "f890881da240e2da",
                         "9924905561477caa"],
            "step": step, "output": "plan/plan_meta.json", "path": path, "round": rnd}
@@ -51,8 +50,8 @@ def build(path, step, rnd=0, scale=None):
 
 
 def verify(path, step, rnd=0):
-    return {"kind": "script", "script": "scripts/verify_plan.py",
-            "command": "python3 -I scripts/verify_plan.py --ref " + VER["shapes_ref"]
+    return {"kind": "script", "script": "backend/twin_api/plan/verify.py",
+            "command": "uv run python -m twin_api.plan.verify (from backend/) --ref " + VER["shapes_ref"]
                        + " --saves " + ",".join(SAVES) + " --write",
             "inputs": ["plan/districts.geojson", "data/calllog.jsonl"],
             "call_ids": READS + SAVES, "step": step,

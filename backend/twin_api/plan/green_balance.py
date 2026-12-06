@@ -12,7 +12,7 @@ Inputs (all files in the repo; the call_id is the file prefix):
 
 Rules:
 - Green = WorldCover tree cover, shrubland, grassland, cropland, wetland,
-  mangroves, moss and lichen (the list in scripts/build_plan.py).
+  mangroves, moss and lichen (the list in backend/twin_api/plan/build.py).
   Green area of a cell = green share x cell area. Cell area as in build_plan.py.
 - Today: sum over all cells inside the city.
 - Plan, freed land: each freed polygon covers a fraction of a cell. On that

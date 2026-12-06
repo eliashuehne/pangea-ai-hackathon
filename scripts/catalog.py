@@ -59,7 +59,7 @@ KNOWN = [
      {"script": "scripts/network_check.py", "command": "python3 -I scripts/network_check.py"}),
     ("data/numbers.d/plan.json", "register",
      "Plan fragment of the number register (ID schema 1); register.py build merges it.",
-     {"script": "scripts/plan_numbers.py", "command": "python3 -I scripts/plan_numbers.py"}),
+     {"script": "backend/twin_api/plan/numbers.py", "command": "uv run python -m twin_api.plan.numbers (from backend/)"}),
     ("data/numbers.d/*.json", "register",
      "Fragment of the number register (ID schema 1); register.py build merges the fragments.", None),
     ("data/numbers.json", "register",
@@ -69,28 +69,28 @@ KNOWN = [
     ("plan/districts.geojson", "plan",
      "Housing plan: 128 districts (MultiPolygon of 100 m cells), declared residents and built_m2, "
      "each with its read_sites receipt, verified flag, read_sites area and data gaps.",
-     {"script": "scripts/build_plan.py", "command": "python3 -I scripts/build_plan.py, then "
-      "python3 -I scripts/verify_plan.py --ref <ref> --saves <ids> --write"}),
+     {"script": "backend/twin_api/plan/build.py", "command": "uv run python -m twin_api.plan.build (from backend/), then "
+      "uv run python -m twin_api.plan.verify (from backend/) --ref <ref> --saves <ids> --write"}),
     ("plan/freed_land.geojson", "plan",
      "Land freed by the plan: zone cells that had residents or buildings, by block and hazard, "
      "with residents and built area before.",
-     {"script": "scripts/build_plan.py", "command": "python3 -I scripts/build_plan.py"}),
+     {"script": "backend/twin_api/plan/build.py", "command": "uv run python -m twin_api.plan.build (from backend/)"}),
     ("plan/moves.json", "plan",
      "Residents moved between 1 km blocks (from_block, to_block, residents).",
-     {"script": "scripts/build_plan.py", "command": "python3 -I scripts/build_plan.py"}),
+     {"script": "backend/twin_api/plan/build.py", "command": "uv run python -m twin_api.plan.build (from backend/)"}),
     ("plan/plan_meta.json", "plan",
      "Plan rules in plain sentences, sources, density check, long-move check, liquefaction gap "
      "rule and the plan's totals.",
-     {"script": "scripts/build_plan.py", "command": "python3 -I scripts/build_plan.py"}),
+     {"script": "backend/twin_api/plan/build.py", "command": "uv run python -m twin_api.plan.build (from backend/)"}),
     ("plan/verification.json", "plan",
      "Totals from the read_sites receipts: residents and built area per hazard zone, boundary "
      "check, data gaps, quake_pga check, the save_shapes and read_sites call_ids.",
-     {"script": "scripts/verify_plan.py", "command": "python3 -I scripts/verify_plan.py --ref "
+     {"script": "backend/twin_api/plan/verify.py", "command": "uv run python -m twin_api.plan.verify (from backend/) --ref "
       "<ref> --saves <ids> --write"}),
     ("plan/cells.csv", "plan",
      "One row per 100 m grid cell inside the boundary: position, residents and built area "
      "today, zone flags, land cover, role in the plan, residents with the plan, district.",
-     {"script": "scripts/build_plan.py", "command": "python3 -I scripts/build_plan.py"}),
+     {"script": "backend/twin_api/plan/build.py", "command": "uv run python -m twin_api.plan.build (from backend/)"}),
     ("data/fixtures.json", "backend",
      "Fixture data source of the backend (twin_api): projects with the layers and files the "
      "API serves in fixture mode.", None),
@@ -98,6 +98,15 @@ KNOWN = [
     ("systems/*_meta.json", "systems", "Metadata of a city systems layer: sources, method and totals.", None),
     ("systems/*config.json", "systems", "Configuration of a city systems layer.", None),
     ("systems/*.md", "doc", "Notes on a city systems layer.", None),
+    ("plan/limits.json", "plan",
+     "Two limits of the data for the housing plan: grid cells without a liquefaction value and "
+     "the residents with long moves, with definitions and inputs.",
+     {"script": "backend/twin_api/plan/check.py",
+      "command": "uv run python -m twin_api.plan.check --write-limits (from backend/)"}),
+    ("systems/transit_coverage.json", "systems",
+     "Transit coverage today and with the plan: residents within the walking radius of stations, "
+     "network and proposals.", {"script": "backend/twin_api/systems/transit.py", "command": None}),
+    ("systems/*.json", "systems", "City systems data as JSON; see systems/README.md.", None),
     ("systems/*.geojson", "systems",
      "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.", None),
     ("data/bonus/*", "bonus",

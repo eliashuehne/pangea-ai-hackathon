@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check the housing plan against the PangeAI receipts in data/calllog.jsonl.
 
 1. shapes: the features sent with the save_shapes calls that built the plan
@@ -11,7 +10,7 @@
 With --write, receipts go into plan/districts.geojson: receipt (the
 read_sites call_id), verified, area_m2_read_sites and density on that area.
 
-Usage: python3 -I scripts/verify_plan.py --ref <shapes ref> --saves <id,id,id> [--write]
+Usage: uv run python -m twin_api.plan.verify (from backend/) --ref <shapes ref> --saves <id,id,id> [--write]
 """
 from __future__ import annotations
 
@@ -19,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from ..paths import REPO_ROOT as ROOT
 LOG = ROOT / "data/calllog.jsonl"
 DISTRICTS = ROOT / "plan/districts.geojson"
 COUNTED = ("flood_river", "flood_coast", "liquefaction", "landslide", "wildfire")
