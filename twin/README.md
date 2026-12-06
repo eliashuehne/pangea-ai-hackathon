@@ -2,7 +2,7 @@
 
 A 3D twin of Valencia that runs in the browser. It shows the city today, plays the worst cases, switches between today and the plan, and opens the numbers and the receipt of whatever you click.
 
-No account, no API key, no build step, no map tiles from third parties. Everything it shows is read at run time from the files in this repo.
+It needs no account, no API key, no build step and no map tiles from third parties. Everything it shows is read at run time from the files in this repo.
 
 ## Open it
 
@@ -29,6 +29,14 @@ Then open http://localhost:8000/twin/ . Any static host works too (for example G
 
 URL parameters: `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution.
 
+## Recording with demoreel
+
+demoreel records frame by frame: it slows the page clock (`performance.now`, `Date.now`, the `requestAnimationFrame` timestamp, timers and CSS animations) tenfold and takes one screenshot per 1/60 s of page time. The twin runs on that clock, so the playback of the worst cases, the flight and deck.gl camera transitions record at the right speed.
+
+- Wait for `body[data-ready="1"]`. The page sets it once every module and the tour have loaded.
+- Use `?ui=0` to hide the panels, `?scene=<id>` or `?autoplay=1` for the flight.
+- Stable selectors for clicks: `#mode-today`, `#mode-plan`, `#ctl-river`, `#ctl-coast`, `#ctl-fire`, `#ctl-heat`, `#all`, `#card-close`. The keys in the table above work as well.
+
 ## Where every layer comes from
 
 `src/core/sources.js` lists every file the twin reads, with the toolkit call that produced it. The call id is in the file name and in `data/calllog.jsonl`. Clicking a receipt chip in the twin shows that logged call: tool, arguments, data version and time.
@@ -37,19 +45,19 @@ URL parameters: `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?vie
 |---|---|---|
 | Buildings | `data/raw/1c93ea29099c3ea4_export-features-buildings.geojson` | `1c93ea29099c3ea4` |
 | Roads | `data/raw/b0896891eb575025_export-features-roads.geojson` | `b0896891eb575025` |
-| City boundary | preview geometry in the `find_place` answer in `data/calllog.jsonl` | `6d3ee25abd3381f0` |
+| City boundary | `data/boundary.geojson`, the preview outline from the `find_place` answer (the toolkit gives no finer outline) | `6d3ee25abd3381f0` |
 | People, built surface, all zones, river depth 1-in-500 (100 m) | `data/raw/6b9539797ece4388_…tif` | `6b9539797ece4388` |
 | Coast zone, river depth 1-in-500, elevation (50 m) | `data/raw/b208de52e1b9ee72_…tif` | `b208de52e1b9ee72` |
 | River depth 1-in-100 and 1-in-10 (100 m) | `data/raw/9c59901d217b616d_…tif` | `9c59901d217b616d` |
 | Land cover, elevation, greenness (100 m) | `data/raw/28b471bd4bc88dc6_…tif` | `28b471bd4bc88dc6` |
 | Building height per cell (100 m) | `data/raw/e54371a0c1e50938_…tif` | `e54371a0c1e50938` |
 | Plan | `plan/districts.geojson`, `plan/freed_land.geojson`, `plan/moves.json` | per district: `receipt` |
-| Numbers | `data/numbers.json` | per number: `call_id` |
+| Numbers | `data/numbers.json` | per number: `source` |
 
 ## Rules for numbers
 
 1. No number is typed into code, captions or scenes. A number on screen comes from `data/numbers.json` by its id, or from a data file read at run time.
-2. Every number is shown with its receipt. A number without one shows "receipt missing" or "no receipt yet" on screen.
+2. Every number is shown with its receipt. A registry entry counts as verified only when `scripts/numbers.py` has checked it against the call log and set its `call_id`. Until then the twin shows "not verified yet" or "no receipt" in its place.
 3. Display assumptions are constants at the top of a module and are named in the legend: storey height, default building height, vertical exaggeration of water.
 4. The toolkit gives no water depth for the coastal flood and models no defences. The twin shows the coastal zone as an area and says so.
 5. Scenario names from the brief ("1 in 500 years", "sea level of 2100") are labels.
@@ -113,7 +121,8 @@ What `ctx` offers:
 | `ctx.json(path)`, `ctx.text(path)`, `ctx.optionalJson(path, fallback)` | cached loading; paths are relative to the repo root |
 | `ctx.grid(path)` | a GeoTIFF as a grid: `band(name)`, `index(lon, lat)`, `center(i)`, `rect(i)`, `cells(name)`, `width`, `height`, `names`, `metres` (see `src/core/io.js`) |
 | `ctx.calllog.get(call_id)` | the logged toolkit call |
-| `ctx.numbers.get(id)` | `{id, value, unit, call_id}` from `data/numbers.json`, or null |
+| `ctx.numbers.get(id)` | `{id, value, unit, text, source, data_version, verified, call_id}` from `data/numbers.json`, or null. Ids follow `<city>.<area>.<subject>.<measure>`, for example `valencia.today.flood_river.residents_in_zone`. |
+| `ctx.numbers.verified(id)`, `ctx.numbers.receipt(id)` | the entry only if it is verified and has a value; its call id. Use `verified` before a number goes into a caption or a legend. |
 | `ctx.set(patch, {instant})`, `ctx.toggle(id)`, `ctx.allWorstCases(on)` | change the state |
 | `ctx.view.get()`, `ctx.view.set(view)`, `ctx.view.flyTo(view, {duration_s, linear})` | camera |
 | `ctx.keys.on(key, fn, description)` | register a key |
@@ -160,7 +169,8 @@ In the browser console the same object is `twin`, for example `twin.set({on: {ri
 - `layers()` runs on every frame while something animates. Prepare data once in `load()`, keep the `data` arrays identical between frames, and animate with layer props such as `opacity`, `elevationScale` or `visible`. If an accessor must depend on the state, give it an `updateTriggers` value that changes in a few steps, never every frame. 44,000 buildings must not be rebuilt per frame.
 - Set `pickable` only on layers whose click returns a card.
 - No DOM access outside a slot from `ctx.ui.slot(name)`.
-- Text on screen is English.
+- Text on screen is English. Every sentence states what is the case: who, what, how much, from which source. No slogans, no punchlines, no personification, no sentence fragments for effect. Short labels on switches and cards are fine.
+- Animate from the `dt` that `ctx.onFrame` passes, from `state.t` or with deck.gl transitions. These follow the page clock that demoreel slows for recording. Do not time animations with a clock of your own.
 
 ## Known gaps
 

@@ -312,6 +312,9 @@ function render() {
 
 let last = performance.now();
 function frame(now) {
+  // The clock is the requestAnimationFrame timestamp. demoreel records frame by frame by slowing
+  // that clock and performance.now tenfold, so everything that follows dt, state.t or a deck.gl
+  // transition records at the right speed. Do not add a second time source.
   const dt = Math.min(0.25, (now - last) / 1000);
   last = now;
   state.t += dt;
@@ -407,5 +410,11 @@ async function loadTour() {
 }
 
 ui.sync();
-modules.forEach(loadModule);
-loadTour();
+// <body data-ready="1"> is set when every module and the tour have loaded or failed and two
+// frames have been drawn. Recorders and tests can wait for it.
+Promise.allSettled([...modules.map(loadModule), loadTour()]).then(() => {
+  dirty = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.body.dataset.ready = '1';
+  }));
+});
