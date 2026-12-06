@@ -207,6 +207,7 @@ def run_smart_planner(
     run_id: str,
     *,
     readiness: dict[str, Any],
+    select_if_unset: bool = True,
     on_progress: ProgressCallback | None = None,
     client: httpx.Client | None = None,
 ) -> tuple[list[str], str]:
@@ -237,7 +238,7 @@ def run_smart_planner(
             revision,
             branch=branch,
             spec=spec,
-            select_if_unset=(i == 1),
+            select_if_unset=select_if_unset and i == 1,
         )
         refs_out.append(branch_name)
         solved.append((spec, branch_name, sc))
