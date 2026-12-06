@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import re
+from ast import literal_eval
 from typing import Any, Callable, Sequence
 
 import httpx
@@ -358,6 +359,35 @@ def _deterministic_answer(question: str, tools: list[Any], tools_used: list[str]
     return "\n\n".join(parts) if parts else f"I checked {name}, but no stored metrics matched that question yet."
 
 
+def _flood_map_suggestions(question: str) -> tuple[HazardOverlay, ...]:
+    words = set(re.findall(r"\w+", question.casefold()))
+    if not words.intersection({"flood", "floods", "flooding", "flooded"}):
+        return ()
+    if not words.intersection({
+        "where", "areas", "neighborhoods", "neighbourhoods", "show", "highlight", "map", "visualize",
+    }):
+        return ()
+    river = "river" in words
+    coast = bool(words.intersection({"coast", "coastal"}))
+    if river != coast:
+        return ("river",) if river else ("coast",)
+    return ("river", "coast")
+
+
+def _printed_overlay_actions(text: str) -> list[ShowHazardAction] | None:
+    """Recover an allowlisted suggestion if the provider printed the tool call as its answer."""
+    command = re.fullmatch(
+        r"(?:```(?:python)?\s*)?offer_hazard_overlays\(\s*layers\s*=\s*(\[[^\n]*\])\s*\)(?:\s*```)?",
+        text,
+    )
+    if command is None:
+        return None
+    try:
+        return [ShowHazardAction(layer=layer) for layer in literal_eval(command[1])]
+    except (SyntaxError, ValueError):
+        return []
+
+
 def run_city_chat(
     source: DataSource,
     project_id: str,
@@ -374,6 +404,7 @@ def run_city_chat(
     tools = _build_city_tools(source, project_id, receipts_seen, tools_used)
     trimmed = messages[-MAX_HISTORY:]
     last_user = next((m.content for m in reversed(trimmed) if m.role == "user"), trimmed[-1].content)
+    suggestions = _flood_map_suggestions(last_user)
 
     engine = source.engine if isinstance(source, PostGISSource) else None
     picked = _pick_provider(engine)
@@ -436,6 +467,12 @@ def run_city_chat(
             final_msg = result["messages"][-1]
             text = str(getattr(final_msg, "content", "") or "").strip()
             if isinstance(final_msg, AIMessage) and not final_msg.tool_calls and text:
+                printed_actions = _printed_overlay_actions(text)
+                if printed_actions is not None:
+                    map_actions.update((action.layer, action) for action in printed_actions)
+                    text = "Use the available map buttons to show the mapped hazard zones."
+                for layer in suggestions:
+                    map_actions.setdefault(layer, ShowHazardAction(layer=layer))
                 return ChatResponse(
                     reply=text,
                     tools_used=tools_used,
@@ -452,4 +489,5 @@ def run_city_chat(
         tools_used=tools_used,
         receipt_ids=sorted(receipts_seen),
         mode="deterministic",
+        map_actions=[ShowHazardAction(layer=layer) for layer in suggestions],
     )
