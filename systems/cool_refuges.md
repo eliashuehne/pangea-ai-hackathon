@@ -12,7 +12,7 @@ Barcelona runs a network of climate refuges (refugis climàtics). In summer 2026
 
 ## Method
 
-1. **Heat cells.** The 100 m cells whose centre lies in a `heat_spot` polygon of `systems/shade.geojson`. Each heat spot's `residents_after` is spread over its cells in proportion to the residents per cell of `twin_api.systems.shelters.spread_residents`, in whole people, so the heat cells add up to the shade system's figure.
+1. **Heat cells.** The 100 m cells whose centre lies in a `heat_spot` polygon of `systems/shade.geojson`. Each heat spot's `residents_after` is spread over its cells in proportion to the residents per cell of `twin_api.systems.shelters.spread_residents`, in whole people. These heat island cells are not the shade system's own count: its density rule (dense living, dense building, almost no tree canopy) gives 1,229 hot cells with 314,398 residents (`valencia.shade.total.heat_cells`, `valencia.shade.total.residents_in_heat_cells`), while the cells inside the 50 heat island polygons number 1,182 with 302,768 residents (`valencia.cool_refuges.heat_island_cells.count`, `valencia.cool_refuges.heat_island_cells.residents`).
 2. **Walk.** Every street of the roads export except motorways and trunk roads. Heat does not close streets, so the counted zones do not cut this walk. A cell centre or a building joins the street network at its nearest node within 150 m in a straight line.
 3. **Cool refuges from the shelters.** Every `existing_building` of `systems/shelters.geojson` whose walk to the nearest heat cell centre is at most 300 m. New shelters that are not built yet are left out.
 4. **Reach.** For every heat cell, the walk to its nearest cool refuge. A cell counts as served when that walk is at most 300 m.
@@ -20,12 +20,12 @@ Barcelona runs a network of climate refuges (refugis climàtics). In summer 2026
 
 All settings and the reason for each are in `systems/cool_refuges_meta.json` under `settings`. The figures are in the same file under `summary` and in the register under `valencia.cool_refuges.*`.
 
-## Results on plan v0
+## Results on plan v0e
 
 - The 50 heat spots hold 1,182 heat cells with 302,768 residents.
 - 127 of the 330 existing shelter buildings lie within 300 m on foot of a heat cell. They serve 138,105 heat-cell residents within 300 m, 45.6 %. Within 500 m the shelters serve 285,797 heat-cell residents.
 - The largest gaps before the proposals are in the heat spots of the city centre and its west: 06-10 (Carrer de Sant Vicent Màrtir, 20,852 residents, 9,919 within 300 m of a shelter), 06-11 (Carrer de Ciril Amorós, 16,117 and 6,836), 06-08 (Carrer de Pere Patrici Mey, 14,763 and 5,702) and 05-10 (Avinguda de l'Oest, 13,434 and 5,654).
-- 171 further buildings, together 494,262 m2 of footprint, bring the share to 93.8 % (283,976 residents). 18,792 heat-cell residents stay beyond 300 m. The largest remaining gaps are heat spots 13-15 (2,581 residents beyond 300 m), 11-10 (Carrer del Progrés, 1,944), 12-14 (1,924), 11-14 (1,805) and 11-13 (1,701); four of them lie in the south-east, where plan v0 houses newcomers. There no existing building of at least 1,000 m2 on safe ground brings 100 or more of their residents within 300 m, so a cool refuge there has to be part of the new housing.
+- 171 further buildings, together 494,262 m2 of footprint, bring the share to 93.8 % (283,976 residents). 18,792 heat-cell residents stay beyond 300 m. The largest remaining gaps are heat spots 13-15 (2,581 residents beyond 300 m), 11-10 (Carrer del Progrés, 1,944), 12-14 (1,924), 11-14 (1,805) and 11-13 (1,701); four of them lie in the south-east, where plan v0e houses newcomers. There no existing building of at least 1,000 m2 on safe ground brings 100 or more of their residents within 300 m, so a cool refuge there has to be part of the new housing.
 - The footprint threshold decides most of the result (`sensitivity_proposals` in the meta file). With buildings of at least 500 m2, 155 proposals reach 96.1 % of the heat-cell residents within 300 m; with at least 2,000 m2, 144 proposals reach 81.1 %. Lowering the minimum gain from 100 to 50 residents adds one proposal; raising it to 200 removes 16 and lowers the share to 92.9 %.
 
 ## Files

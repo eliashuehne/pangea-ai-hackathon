@@ -395,7 +395,7 @@ def main(argv=None) -> int:
     r1 = sum(heat_res[c] for c in within1)
     summary = {
         "heat_spots": {"count": len(spots)},
-        "heat_cells": {"count": len(heat), "residents": total},
+        "heat_island_cells": {"count": len(heat), "residents": total},
         "shelters": {"existing_count": len(existing)},
         "refuges_from_shelters": {"count": len(refuges), "residents_within": r0, "share_pct": 100 * r0 / total},
         "proposals": {"candidates": len(cands), "count": len(prop),
@@ -445,9 +445,9 @@ def register_fragment(summary, per_spot, plan):
                      "note": f"Plan {plan['name']}, sha256 {plan['sha256'][:16]}."})
 
     m = SETTINGS["refuge_m"]
-    add("heat_cells", "count", "count", "Heat cells with residents inside the heat spots of the shade system.",
+    add("heat_island_cells", "count", "count", "Cells with residents inside the 50 heat island polygons (heat_spot) of the shade system; this is not the shade system's own count of hot cells, which its density rule puts at 1,229 cells (valencia.shade.total.heat_cells).",
         "100 m cells whose centre lies in a heat_spot polygon of systems/shade.geojson and that hold residents")
-    add("heat_cells", "residents", "residents", "Residents after the plan in the heat cells.",
+    add("heat_island_cells", "residents", "residents", "Residents after the plan in the cells inside the heat island polygons; the shade system's density rule counts 314,398 residents in its hot cells (valencia.shade.total.residents_in_heat_cells).",
         "residents_after of each heat spot in systems/shade.geojson, spread over its cells by twin_api.systems.shelters.spread_residents, summed over heat cells")
     add("refuges_from_shelters", "count", "count",
         f"Existing shelter buildings within {m} m on foot of a heat cell centre, usable as cool refuges.",

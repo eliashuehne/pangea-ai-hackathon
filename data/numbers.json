@@ -655,10 +655,10 @@
    ]
   },
   {
-   "id": "valencia.cool_refuges.heat_cells.count",
+   "id": "valencia.cool_refuges.heat_island_cells.count",
    "value": 1182,
    "unit": "count",
-   "text": "Heat cells with residents inside the heat spots of the shade system.",
+   "text": "Cells with residents inside the 50 heat island polygons (heat_spot) of the shade system; this is not the shade system's own count of hot cells, which its density rule puts at 1,229 cells (valencia.shade.total.heat_cells).",
    "verified": true,
    "call_id": "1c93ea29099c3ea4",
    "data_version": "2026-12-02b",
@@ -684,7 +684,7 @@
     ],
     "step": "100 m cells whose centre lies in a heat_spot polygon of systems/shade.geojson and that hold residents",
     "output": "systems/cool_refuges_meta.json",
-    "path": "summary.heat_cells.count",
+    "path": "summary.heat_island_cells.count",
     "round": 0
    },
    "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
@@ -698,10 +698,10 @@
    "formula": "100 m cells whose centre lies in a heat_spot polygon of systems/shade.geojson and that hold residents"
   },
   {
-   "id": "valencia.cool_refuges.heat_cells.residents",
+   "id": "valencia.cool_refuges.heat_island_cells.residents",
    "value": 302768,
    "unit": "residents",
-   "text": "Residents after the plan in the heat cells.",
+   "text": "Residents after the plan in the cells inside the heat island polygons; the shade system's density rule counts 314,398 residents in its hot cells (valencia.shade.total.residents_in_heat_cells).",
    "verified": true,
    "call_id": "1c93ea29099c3ea4",
    "data_version": "2026-12-02b",
@@ -727,7 +727,7 @@
     ],
     "step": "residents_after of each heat spot in systems/shade.geojson, spread over its cells by twin_api.systems.shelters.spread_residents, summed over heat cells",
     "output": "systems/cool_refuges_meta.json",
-    "path": "summary.heat_cells.residents",
+    "path": "summary.heat_island_cells.residents",
     "round": 0
    },
    "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
