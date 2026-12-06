@@ -144,7 +144,9 @@ jobs:
   # Only pushes to main deploy; pull requests stop after the checks.
   deploy:
     needs: [checks, build-oc]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # checks needs images, which is skipped on push; without !cancelled() that skip
+    # propagates and GitHub skips this job too.
+    if: ${{ !cancelled() && needs.checks.result == 'success' && needs.build-oc.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: [self-hosted, oc]
     timeout-minutes: 20
     environment:
