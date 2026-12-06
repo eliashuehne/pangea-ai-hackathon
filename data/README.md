@@ -27,6 +27,15 @@ Every file under `data/` and `plan/` is listed in [`catalog.json`](catalog.json)
 
 GeoTIFFs from `export_grid` are lon/lat (EPSG:4326), float32, `NaN` outside the boundary. `backend/twin_api/grid.py` reads them without numpy: `names, bands, meta = read_grid(path)` gives the band names, one flat row-major list per band, and `width`, `height`, `pixel_deg`, `west`, `north`. Bands named `<layer>:in_zone` give each cell's share inside the zone; population times that share, summed, reproduces `check_city`. Cells on the boundary hold only their inside part, measured on a 10 x 10 sub-grid.
 
+## Point and grid readings can differ at zone edges
+
+`read_sites` on a point reads a hazard layer at that point (the coastal flood model at the 30 m grain of GLO-30). `export_grid`, `check_city` and `read_sites` on polygons use the share of each grid cell inside the zone. At the edge of a zone the two can disagree. At 39.4607 N, 0.3211 W the 100 m grid and the 50 m grid (`b208de52e1b9ee72`) both give coastal share 0, while the point reading `909dc0ec972b04b0` puts the point in the coastal zone; on the 50 m grid the nearest cells with a coastal share lie about 100 m north. For the plan's scoring the polygon reading counts, because it is the measure of `check_city`. In plan v0e no housing cell contains a 50 m cell with coastal share above 0, and 123 of 5,762 housing cells (27,042 residents with the plan, 19 districts) border a 100 m cell with coastal share above 0.
+
+## Before using a raw export
+
+- `data/raw/` holds exports for several cities side by side. Check the city in `catalog.json` before use: the 50 m flood export `b208de52e1b9ee72` is Valencia, `4dd14d3758fdf6d6` is Venice.
+- The call log hook does not run in every session. If a toolkit call is missing from `data/calllog.jsonl`, run `python3 -I scripts/calllog.py sync --transcript <session transcript .jsonl>` before committing.
+
 ## The plan in one table
 
 `plan/cells.csv` has one row per 100 m cell inside the boundary: position, residents and built area today, a 0/1 flag per counted zone, built-up and green share, the cell's role in the plan (`stay`, `stay_receive`, `receive`, `move_zone`, `move_edge`, `zone`, `edge`, `eligible_unused`, `other`), residents moved in, residents with the plan and the district id. The rules behind the roles are in `plan/plan_meta.json` under `rules`.
