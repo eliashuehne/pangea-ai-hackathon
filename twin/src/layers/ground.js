@@ -76,7 +76,8 @@ function pieces(name, image, bounds) {
 // East of SEA_LON such pixels are made transparent, so the wider satellite image below shows the sea.
 const SEA_LON = -0.335;
 const NO_PHOTO_WHITE = 250; // every channel at or above this: no photo (saved images)
-const NO_PHOTO_BLACK = 40; // every channel at or below this: no photo (tiles show a dark flat colour there)
+const NO_PHOTO_BLACK = 70; // every channel at or below this and nearly grey: no photo (tiles show a dark flat colour there)
+const NO_PHOTO_SPREAD = 40; // largest difference between channels of such a pixel; real sea is clearly more blue and green than red
 
 /** The image as a canvas, with "no photo" pixels east of SEA_LON made transparent. */
 function withoutEmptySea(img, bounds) {
@@ -111,7 +112,9 @@ function tileWithoutEmptySea(image, east) {
   const d = data.data;
   let n = 0;
   for (let i = 0; i < d.length; i += 4) {
-    if (d[i] <= NO_PHOTO_BLACK && d[i + 1] <= NO_PHOTO_BLACK && d[i + 2] <= NO_PHOTO_BLACK) {
+    const hi = Math.max(d[i], d[i + 1], d[i + 2]);
+    const lo = Math.min(d[i], d[i + 1], d[i + 2]);
+    if (hi <= NO_PHOTO_BLACK && hi - lo <= NO_PHOTO_SPREAD && d[i + 1] - d[i] < 18) {
       d[i + 3] = 0;
       n++;
     }
@@ -147,7 +150,7 @@ function washed(img, wash, water, fromEastEdge = false) {
       const r = d[k * 4];
       const gr = d[k * 4 + 1];
       const b = d[k * 4 + 2];
-      return 0.3 * r + 0.59 * gr + 0.11 * b < 100 && b >= r - 6 && gr >= r - 8;
+      return 0.3 * r + 0.59 * gr + 0.11 * b < 140 && b >= r - 6 && gr >= r - 8;
     };
     const stack = [];
     for (let y = 0; y < H; y++) {
