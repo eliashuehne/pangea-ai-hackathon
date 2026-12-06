@@ -33,12 +33,13 @@ from .locks import check
 from .score import total_fast
 from .state import C_GRID, C_LAND, CityState
 
-SURFACE_BUDGET_S = 4.0
+SURFACE_BUDGET_S = 3.0  # planned time of the surface scan
+SURFACE_HARD_S = 4.5    # the scan stops here whatever the plan (time since the call started)
 GROW_CANDIDATES = 6
 SWAP_CANDIDATES = 4
 SWAP_PASSES = 2
 GROW_MAX = 16  # larger footprints keep their compact shape (greedy growth would cost n * 6 evaluations)
-TIME_LIMIT_S = 8.0
+TIME_LIMIT_S = 7.0  # budget of the whole call; the response stays under 10 s on a loaded machine
 CLIP_PCT = 0.05  # the surface maps scores below this percentile to 1
 ALLOWED_IN_ZONE = {"park": True, "wetland": True, "housing": False, "shelter": False, "solar_field": False}
 
@@ -101,9 +102,13 @@ class Search:
         excluded = set(s.rasterize(req["exclude"])) if req.get("exclude") else set()
         excluded |= set(self.origin or [])
         zone_ok = ALLOWED_IN_ZONE[self.otype]
+        solar = self.otype == "solar_field"
         self.allowed = bytearray(
             1 if (s.inside[i] and not s.edge[i] and s.plan["use"][i] != "water" and i not in excluded
-                  and (zone_ok or not s.any_zone[i])) else 0
+                  and (zone_ok or not s.any_zone[i])
+                  # solar fields: land systems/energy.py allows, nobody living there, no field yet
+                  and (not solar or (s.solar_ok[i] and s.plan["res"][i] < 1.0 and s.plan["use"][i] != "solar")))
+            else 0
             for i in range(s.n))
         self.offsets = sorted_offsets(s, self.n)
         self.evaluations = 0
@@ -170,7 +175,10 @@ def optimize(state: CityState, req: dict) -> dict:
     anchors = [i for i in s.cells if se.allowed[i]]
     notes = []
     if not anchors:
-        raise ActionError("no cell of the city may take this object")
+        return _empty(s, se, t0, "No cell of the city may take this object" + (
+            ": systems/energy.py allows ground solar on cells with bare land or paved yards, outside every counted "
+            "zone, with at most 1 resident, and the plan's fields already stand on all of them."
+            if se.otype == "solar_field" else "."))
 
     # ---- 2. suitability surface (lattice stride from a timed sample)
     probe = anchors[:: max(1, len(anchors) // 40)][:40]
@@ -185,10 +193,14 @@ def optimize(state: CityState, req: dict) -> dict:
     per_eval = (time.perf_counter() - t1) / max(1, len(probe))
     stride = max(1, math.ceil(math.sqrt(per_eval * len(anchors) / SURFACE_BUDGET_S)))
     value = {}
-    for a in anchors:
-        y, x = divmod(a, s.w)
-        if y % stride or x % stride:
-            continue
+    # the lattice of twice the stride first, so a scan cut short by the budget still covers the city
+    lattice = [a for a in anchors if not (divmod(a, s.w)[0] % stride or divmod(a, s.w)[1] % stride)]
+    lattice.sort(key=lambda a: (divmod(a, s.w)[0] // stride % 2 + divmod(a, s.w)[1] // stride % 2 > 0, a))
+    surface_cut = False
+    for k_a, a in enumerate(lattice):
+        if k_a % 25 == 0 and time.perf_counter() - t0 > SURFACE_HARD_S:
+            surface_cut = True
+            break
         fp = se.compact(a)
         if fp is None:
             continue
@@ -196,13 +208,17 @@ def optimize(state: CityState, req: dict) -> dict:
         if v > -math.inf:
             value[a] = v
     if not value:
-        raise ActionError("no anchor has room for the object's footprint")
+        return _empty(s, se, t0, f"No allowed place has room for the object's {se.n} cells.")
     surface = {}
+    s2 = 2 * stride
     for a in anchors:
         y, x = divmod(a, s.w)
         rep = (y - y % stride) * s.w + (x - x % stride)
+        rep2 = (y - y % s2) * s.w + (x - x % s2)
         if rep in value:
             surface[a] = value[rep]
+        elif surface_cut and rep2 in value:
+            surface[a] = value[rep2]
     ordered = sorted(value.values())
     lo, hi = ordered[int(CLIP_PCT * (len(ordered) - 1))], ordered[-1]
     data = bytearray(s.n)
@@ -216,29 +232,31 @@ def optimize(state: CityState, req: dict) -> dict:
     for a in sorted(value, key=lambda a: -value[a]):
         if all(s.dist_m(a, b) >= sep for b in seeds):
             seeds.append(a)
-        if len(seeds) >= top_k + 5:
+        if len(seeds) >= top_k + 3:
             break
     grown = []
     greedy = se.n <= GROW_MAX
-    out_of_time = False
-    for seed in seeds:
-        if time.perf_counter() - t0 > TIME_LIMIT_S:
-            out_of_time = True
-            break
-        if not greedy:
-            fp = se.compact(seed)
-            if fp:
-                grown.append(fp)
+    n_grown = 0
+    budget_hit = False
+    per_seed = per_eval * (se.n * GROW_CANDIDATES + SWAP_PASSES * se.n * SWAP_CANDIDATES + 2)
+    for k_seed, seed in enumerate(seeds):
+        compact = se.compact(seed)
+        # grow only while the time left covers the growth of this seed and the full checks of all
+        reserve = 2 * per_eval * len(seeds) + 0.3
+        left = TIME_LIMIT_S - (time.perf_counter() - t0) - reserve
+        if not greedy or left < per_seed:
+            if compact:
+                grown.append(compact)
             continue
+        n_grown += 1
         fp = [seed]
-        while len(fp) < se.n:
+        while len(fp) < se.n and time.perf_counter() - t0 < TIME_LIMIT_S - reserve:
             front = sorted(se.frontier(fp), key=lambda j: -surface.get(j, lo))[:GROW_CANDIDATES]
             if not front:
                 break
             best = max(front, key=lambda j: se.score(fp + [j]))
             fp.append(best)
         cur = se.score(fp) if len(fp) == se.n else -math.inf
-        compact = se.compact(seed)
         if compact and value.get(seed, -math.inf) > cur:
             fp, cur = compact, value[seed]  # the compact footprint beats the grown one
         if cur == -math.inf:
@@ -247,6 +265,9 @@ def optimize(state: CityState, req: dict) -> dict:
         for _ in range(SWAP_PASSES):
             improved = False
             for k in range(len(fp)):
+                if time.perf_counter() - t0 > TIME_LIMIT_S - reserve:
+                    budget_hit = True
+                    break
                 rest = fp[:k] + fp[k + 1:]
                 front = sorted(se.frontier(rest) - set(fp), key=lambda j: -surface.get(j, lo))[:SWAP_CANDIDATES]
                 for j in front:
@@ -258,6 +279,7 @@ def optimize(state: CityState, req: dict) -> dict:
             if not improved:
                 break
         grown.append(fp)
+    out_of_time = greedy and n_grown < len(seeds)
 
     # ---- 5. full evaluation, locks, separation, top k
     scored = []
@@ -298,8 +320,14 @@ def optimize(state: CityState, req: dict) -> dict:
     if not greedy:
         notes.append(f"The footprint has {se.n} cells, more than {GROW_MAX}: candidates keep the compact shape "
                      "around the best anchors, without greedy growth and swap search.")
+    if surface_cut:
+        notes.append(f"The surface scan stopped at {SURFACE_HARD_S:.0f} s after {len(value)} anchors; cells "
+                     "without a scored lattice cell take the value of the coarser lattice.")
+    if budget_hit:
+        notes.append(f"The swap search stopped at the {TIME_LIMIT_S:.0f} s budget of the call.")
     if out_of_time:
-        notes.append(f"The search stopped after {TIME_LIMIT_S:.0f} s with {len(grown)} grown footprints.")
+        notes.append(f"Greedy growth and swap search ran for {n_grown} of {len(seeds)} seeds within the "
+                     f"{TIME_LIMIT_S:.0f} s budget; the other seeds keep their compact footprint.")
     if hi - lo < 1e-9:
         notes.append("Every allowed place gives the same score: no place changes a weighted parameter.")
     receipts = sorted({c for r in scored[0][2] if r["available"] for c in r["spec"]["receipt_ids"]}) if scored else [C_GRID, C_LAND]
@@ -322,6 +350,23 @@ def optimize(state: CityState, req: dict) -> dict:
                    "anchors_evaluated": len(value), "elapsed_ms": round((time.perf_counter() - t0) * 1000)},
         "receipt_ids": receipts,
         "notes": notes,
+    }
+
+
+def _empty(s: CityState, se: Search, t0: float, note: str) -> dict:
+    return {
+        "project_id": s.project_id, "object_type": se.otype, "size": se.size, "weights": se.weights,
+        "suitability": {
+            "key": "impact_suitability", "width": s.w, "height": s.h, "extent": frame_extent(s),
+            "unit": "score", "encoding": {"scale": round(1 / 255, 6), "score_min": 0.0, "score_max": 0.0},
+            "receipt_ids": [C_GRID, C_LAND], "note": "0 everywhere: " + note,
+            "data": base64.b64encode(bytes(s.n)).decode("ascii"),
+        },
+        "candidates": [],
+        "method": {"name": "suitability scan, greedy footprint growth, swap search", "anchors_evaluated": 0,
+                   "elapsed_ms": round((time.perf_counter() - t0) * 1000)},
+        "receipt_ids": [C_GRID, C_LAND],
+        "notes": [note],
     }
 
 

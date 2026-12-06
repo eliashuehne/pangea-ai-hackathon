@@ -85,7 +85,14 @@ def test_model_and_objects_validate(state):
     assert {"green.area_ha", "green_access.share", "transit.share_400m", "energy.cooling_peak_mw",
             "heat.residents_in_heat_cells"} <= set(calibrated)
     phase2 = [k for k in doc.kpis if k.phase == 2]
-    assert phase2 and all(not k.available and k.unavailable_reason for k in phase2)
+    computed = {"heat.residents_near_park_cooling", "services.school_share", "services.health_share",
+                "build.embodied_co2_t"}
+    assert {k.key for k in phase2 if k.available} == computed
+    assert all(k.unavailable_reason for k in phase2 if not k.available)
+    fire = next(k for k in phase2 if k.key == "services.fire_share")
+    assert not fire.available and "fire_response_radius_m" in fire.unavailable_reason
+    assert {a.key for a in doc.assumptions} >= {"school_walk_radius_m", "health_walk_radius_m",
+                                                 "park_cooling_distance_m", "embodied_co2_kg_per_m2_new_residential"}
     objs = M.ImpactObjects.model_validate(objects_doc(state))
     types = {o.type for o in objs.objects}
     assert {"park", "housing", "shelter", "solar_field", "wetland"} <= types
@@ -145,11 +152,13 @@ def test_score_of_the_fp_s1_move(state):
     to = {"type": g["type"], "coordinates": _shift(g["coordinates"], 0.012)}
     out = evaluate(state, {"actions": [{"id": "a", "kind": "move", "object_type": "park",
                                         "object_id": "flood_park:FP-S1", "to": to}]})
-    expected = {"population": -16.16, "construction": -13.90, "green": 1.22, "heat": 1.00,
-                "energy": 3.01, "mobility": -4.83, "emergency": 0.0}
+    # phase 1 alone gave heat +1.00, energy +3.01, total -29.7 (orchestrator check, 5 December);
+    # park cooling (+8.29), solar yield (-12.29), school (-5.62) and primary care (-2.25) join their groups
+    expected = {"population": -16.16, "construction": -13.90, "green": 1.23, "heat": 4.64,
+                "energy": -4.64, "mobility": -4.83, "emergency": 0.0, "services": -3.93}
     for grp, v in expected.items():
         assert out["score"]["by_group"][grp] == pytest.approx(v, abs=0.1), grp
-    assert out["score"]["total"] == pytest.approx(-29.7, abs=0.1)
+    assert out["score"]["total"] == pytest.approx(-37.6, abs=0.1)
     doc = {k["key"]: k for k in model_doc(state)["kpis"]}
     for key in ("relocation.mean_m", "residents.total", "density.cells_over_cap"):
         assert doc[key]["scored"] is False and doc[key]["scale"] is None
@@ -302,6 +311,9 @@ def random_actions(state, rng):
         elif kind == "remove_shelter":
             sid = rng.choice(list(state.shelter_sites))
             acts.append({"id": f"a{k}", "kind": "remove", "object_type": "shelter", "object_id": f"shelter:{sid}"})
+        elif kind == "solar_field":  # fields stand only on the land systems/energy.py allows: remove one
+            gid = rng.choice([o for o in state.objects if o.startswith("solar:")])
+            acts.append({"id": f"a{k}", "kind": "remove", "object_type": "solar_field", "object_id": gid})
         else:
             acts.append({"id": f"a{k}", "kind": "place", "object_type": kind, "to": poly, "size": 1000})
     return acts

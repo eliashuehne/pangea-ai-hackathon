@@ -318,6 +318,32 @@
       "scored": true
     },
     {
+      "key": "energy.solar_yield_gwh",
+      "group": "energy",
+      "label": "Yearly yield of rooftop and ground solar",
+      "unit": "GWh",
+      "better": "higher",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "28b471bd4bc88dc6",
+        "1c93ea29099c3ea4"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": {
+        "module": "twin_api.systems.energy",
+        "module_value": 1243.2,
+        "model_value": 1163.8,
+        "note": "the module counts OSM building footprints, the model the GHSL built surface of each cell"
+      },
+      "scale": 12.4322,
+      "definition": "Yield per kWp: solar_pvout of each 100 m cell (Global Solar Atlas through the toolkit, call 28b471bd4bc88dc6) times 365.25 days, so the yield per kWp varies by cell. Rooftops by the rule of systems/energy.py (29.4 % of the roof usable, 0.2 kWp per m2) on the built surface of each cell outside the counted zones; the scenario adds the model's change to the module's plan value. Ground fields: the plan's fields with their module yield; a placed field yields its size in kWp times the mean solar_pvout of its cells. Fields stand only where systems/energy.py allows ground solar.",
+      "scored": true
+    },
+    {
       "key": "transit.share_400m",
       "group": "mobility",
       "label": "Share of residents within 400 m of a metro or tram line",
@@ -365,7 +391,7 @@
     {
       "key": "services.school_share",
       "group": "services",
-      "label": "Share of residents within the walk radius of a school",
+      "label": "Share of residents within 300 m of a school (all 214 schools, overstates primary school access)",
       "unit": "share",
       "better": "higher",
       "phase": 2,
@@ -376,9 +402,11 @@
       "assumption_keys": [
         "school_walk_radius_m"
       ],
-      "available": false,
-      "unavailable_reason": "data/impact/services.geojson is not built yet",
-      "scale": null,
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": 0.01,
+      "definition": "All 214 OpenStreetMap points with amenity=school inside the city (data/impact/services.geojson, (c) OpenStreetMap contributors). They include secondary schools and vocational centres, so the share overstates access to a primary school. Radius 300 m for primary schools (Spanish urban sustainability indicator CHS.07.41), straight line from the cell centre.",
       "scored": true
     },
     {
@@ -402,6 +430,28 @@
         "note": "every resident who moves gets today's floor area of all uses per resident (systems.energy)"
       },
       "scale": 866300.0,
+      "scored": true
+    },
+    {
+      "key": "heat.residents_near_park_cooling",
+      "group": "heat",
+      "label": "Residents within 350 m of a green space of 10 ha or more",
+      "unit": "residents",
+      "better": "higher",
+      "phase": 2,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [
+        "park_cooling_distance_m",
+        "park_cooling_min_area_ha"
+      ],
+      "available": true,
+      "unavailable_reason": null,
+      "calibration": null,
+      "scale": 8600.25,
+      "definition": "Parks of more than 10 ha cool by 1 to 2 degrees C up to 350 m from their edge (Aram et al. 2019). Green spaces as in green access (public green share of the cell at least 0.5, cells joined by 8-connectivity), straight-line distance from the cell centre. Smaller parks also cool, so the count understates their effect.",
       "scored": true
     }
   ],
@@ -434,13 +484,22 @@
   ],
   "assumptions": [
     {
-      "key": "school_walk_radius_m",
-      "value": 0,
+      "key": "park_cooling_distance_m",
+      "value": 350,
       "unit": "m",
-      "sentence": "Walk radius to a primary school.",
-      "source": "to be sourced in data/impact/assumptions.json",
-      "url": null,
-      "accessed": null
+      "sentence": "Distance from the park boundary over which parks larger than 10 ha lower the temperature by 1 to 2 °C, as the review concludes from the field and satellite studies it covers.",
+      "source": "Aram F, Higueras García E, Solgi E, Mansournia S (2019), Urban green space cooling effect in cities, Heliyon 5(4):e01339, section 3 (conclusion of the review)",
+      "url": "https://doi.org/10.1016/j.heliyon.2019.e01339",
+      "accessed": "2026-12-06"
+    },
+    {
+      "key": "school_walk_radius_m",
+      "value": 300,
+      "unit": "m",
+      "sentence": "Proximity radius within which a home should have a primary school, from the Spanish urban sustainability indicator on proximity to facilities; it is an indicator threshold, not binding law, and the source does not say whether it is a street or straight-line distance.",
+      "source": "Agencia de Ecología Urbana de Barcelona for the Ministerio de Fomento (2012), Guía metodológica para los sistemas de auditoría, certificación o acreditación de la calidad y sostenibilidad en el medio urbano, ISBN 978-84-498-0914-9, indicator CHS.07.41 Proximidad a equipamientos, table on p. 438 (row Primaria, < 300 m)",
+      "url": "https://static.construible.es/media/2016/12/20120731-guia-metodologica-sistemas-auditoria-certificacion-sostenibilidad-medio-urbano.pdf",
+      "accessed": "2026-12-06"
     }
   ]
 }
