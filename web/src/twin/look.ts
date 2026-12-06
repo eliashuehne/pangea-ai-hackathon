@@ -33,7 +33,6 @@ export const MODEL_COVER: Record<string, number> = {
 
 export const MODEL_BUILDINGS = {
   walls: [0xf4ecdc, 0xf1e7d4, 0xf6efe2],
-  towers: [0xf2f5f8, 0xeef1f4],
   roofLow: [0xd9825f, 0xcf7654, 0xe08e69],
   roofMid: [0xe9e2d3, 0xdcd6c8],
   roofHigh: [0xf2f5f8],

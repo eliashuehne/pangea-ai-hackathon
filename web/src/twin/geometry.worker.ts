@@ -116,7 +116,6 @@ const EQUIP_TOP = srgbToLinear(0x9ca3aa);
 // Model look: one wall tone, roof colour by building height.
 const M = {
   walls: MODEL_BUILDINGS.walls.map(srgbToLinear),
-  towers: MODEL_BUILDINGS.towers.map(srgbToLinear),
   roofLow: MODEL_BUILDINGS.roofLow.map(srgbToLinear),
   roofMid: MODEL_BUILDINGS.roofMid.map(srgbToLinear),
   roofHigh: MODEL_BUILDINGS.roofHigh.map(srgbToLinear),
@@ -222,7 +221,8 @@ function buildBuildings(data: CityBuildings, tileSize: number, model = false) {
     const seed = rand(b + 1);
     const centre = [cx, cn];
     const tall = h > 28;
-    const palette = model ? (tall ? M.towers : M.walls) : tall ? TOWERS : WALLS;
+    // Model look: one wall tone for every height, as in the design study; the height shows in the roof colour.
+    const palette = model ? M.walls : tall ? TOWERS : WALLS;
     const base = palette[Math.floor(rand(b * 7 + 3) * palette.length)];
     const shade = model ? 0.97 + rand(b * 13 + 5) * 0.05 : 0.9 + rand(b * 13 + 5) * 0.16;
     const wall = [base[0] * shade, base[1] * shade, base[2] * shade];
