@@ -271,6 +271,8 @@ def plan_city(hazards: Path, cover: Path) -> dict:
 
     in_zone_lower = sum(max((num(pop[i]) * num(ba[A[h]][i]) for h in counted), default=0.0)
                         for i in range(n_cells) if inside[i])
+    after_lower = sum(max((after[i] * num(ba[A[h]][i]) for h in counted), default=0.0)
+                      for i in range(n_cells) if inside[i])
     in_zone_upper = sum(min(1.0, sum(num(ba[A[h]][i]) for h in counted)) * num(pop[i])
                         for i in range(n_cells) if inside[i])
     return {
@@ -293,6 +295,10 @@ def plan_city(hazards: Path, cover: Path) -> dict:
             "longest_move_m": max_dist,
             "density_cap_per_ha": cap,
             "flows": len(flows),
+            "residents_in_zones_after_plan_lower": after_lower,
+            # Whole-cell measure: everyone on a cell with any share in a zone, before and after.
+            "residents_on_zone_cells_after": sum(after[s_] for s_ in sources),
+            "residents_out_of_zones_lower": in_zone_lower - after_lower,
             "residents_in_zone_today_grid": today_zone,
             "residents_in_zone_after_plan_grid": after_zone,
         },
@@ -314,6 +320,20 @@ def window_of(result: dict, km: float) -> dict:
     return {"km": km, "cells": [x, y, wx, wy], "bbox": bbox, "residents_moving_out": round(total)}
 
 
+def window_at(result: dict, bbox: list[float]) -> dict:
+    """The cells of the plan grid inside bbox [west, south, east, north] (a fixed 3D window)."""
+    g = result["grid"]
+    px, west, north = g["pixel_deg"], g["west"], g["north"]
+    x0 = max(0, int(math.floor((bbox[0] - west) / px)))
+    y0 = max(0, int(math.floor((north - bbox[3]) / px)))
+    x1 = min(g["width"], int(math.ceil((bbox[2] - west) / px)))
+    y1 = min(g["height"], int(math.ceil((north - bbox[1]) / px)))
+    total = sum(v for s, v in result["moved_out"].items()
+                if x0 <= s % g["width"] < x1 and y0 <= s // g["width"] < y1)
+    return {"km": None, "cells": [x0, y0, x1 - x0, y1 - y0], "bbox": [round(v, 6) for v in bbox],
+            "residents_moving_out": round(total)}
+
+
 def features(result: dict, cells: dict[int, float], kind: str, window: list[int] | None) -> dict:
     g = result["grid"]
     width, px, west, north = g["width"], g["pixel_deg"], g["west"], g["north"]
@@ -322,12 +342,21 @@ def features(result: dict, cells: dict[int, float], kind: str, window: list[int]
         x0, y0, wx, wy = window
         cells = {i: v for i, v in cells.items()
                  if x0 <= i % width < x0 + wx and y0 <= i // width < y0 + wy}
-    groups: dict[tuple[int, int], set[int]] = defaultdict(set)
+    # Freed land is split by the hazards of its cells, as in Valencia's plan (F-<block>-<hazard>): the twin colours
+    # the buildings of a piece only while one of its own hazards plays (layers/city).
+    bands = result.get("zone_bands", {})
+
+    def hazards_of(i: int) -> tuple[str, ...]:
+        if kind != "freed":
+            return ()
+        return tuple(sorted(name for name, band in bands.items() if num(band[i]) > 0))
+
+    groups: dict[tuple[int, int, tuple[str, ...]], set[int]] = defaultdict(set)
     for i in cells:
         y, x = divmod(i, width)
-        groups[(x // DISTRICT, y // DISTRICT)].add(i)
+        groups[(x // DISTRICT, y // DISTRICT, hazards_of(i))].add(i)
     out = []
-    for (bx, by), group in sorted(groups.items()):
+    for (bx, by, hz), group in sorted(groups.items()):
         polys = []
         for x0_, y0_, x1_, y1_ in rectangles(group, width):
             w, e = west + x0_ * px, west + x1_ * px
@@ -336,7 +365,9 @@ def features(result: dict, cells: dict[int, float], kind: str, window: list[int]
                            [round(e, 6), round(s, 6)], [round(w, 6), round(s, 6)],
                            [round(w, 6), round(n, 6)]]])
         residents = sum(cells[i] for i in group)
-        props = {"id": f"{kind}_{bx}_{by}", "cells": len(group)}
+        props = {"id": f"{kind}_{bx}_{by}" + (f"_{'+'.join(hz)}" if hz else ""), "cells": len(group)}
+        if kind == "freed":
+            props["hazards"] = list(hz)
         if kind == "district":
             props["residents_moved_in"] = round(residents)
             props["residents_after"] = round(sum(num(pop[i]) for i in group) + residents)
@@ -390,6 +421,25 @@ def numbers_fragments(project: str, name: str, calls: dict, check: dict, files: 
                   "source": script("stats.residents_in_zones_lower", "Largest zone share per cell times residents, summed."),
                   "used_in": ["twin", "film"]})
     alloc = f"Make Room allocation on {block} of the {grid}."
+    today.append({"id": f"{project}.today.zone_cells.residents", "unit": "residents",
+                  "text": (f"Residents of {name} on cells of the {grid} with any share in a counted zone today, counted "
+                           "whole: the people the rule moves when it clears a cell."),
+                  "source": script("stats.residents_on_zone_cells", "Residents of every cell with a zone share above 0, summed."),
+                  "used_in": ["twin", "film"]})
+    plan.append({"id": f"{project}.plan.zone_cells.residents", "unit": "residents",
+                 "text": (f"Residents of {name} still on cells with any share in a counted zone after the Make Room rule, "
+                          "counted whole: the residents the rule finds no room for, on the cells with the smallest zone shares."),
+                 "source": script("stats.residents_on_zone_cells_after", alloc), "used_in": ["twin", "film"]})
+    plan += [
+        {"id": f"{project}.plan.any_zone.residents_lower", "unit": "residents",
+         "text": (f"Residents of {name} in at least one counted zone after the Make Room rule, lower bound: per cell "
+                  f"the largest zone share times the residents after the moves, summed over the {grid}."),
+         "source": script("stats.residents_in_zones_after_plan_lower", alloc), "used_in": ["twin", "film"]},
+        {"id": f"{project}.plan.out_of_zones.residents_lower", "unit": "residents",
+         "text": (f"Residents of {name} the Make Room rule takes out of the counted zones: residents in at least one "
+                  f"zone today minus after the moves, both as lower bounds on the {grid}."),
+         "source": script("stats.residents_out_of_zones_lower", alloc), "used_in": ["twin", "film"]},
+    ]
     plan += [
         {"id": f"{project}.plan.moves.residents", "unit": "residents",
          "text": f"Residents of {name} who move off cells in a counted zone under the Make Room rule, counted on the {grid}.",
@@ -423,6 +473,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cover", required=True, help="call id of the 100 m cover grid")
     ap.add_argument("--check", required=True, help="call id of check_city on the same boundary")
     ap.add_argument("--focus-km", type=float, default=None)
+    ap.add_argument("--bbox", type=float, nargs=4, default=None, metavar=("W", "S", "E", "N"),
+                    help="cut the layers to this window (the 3D window of twin_api.city.build) instead of --focus-km")
     args = ap.parse_args(argv)
     name = args.name or args.project.replace("_", " ").title()
     result = plan_city(raw_path(args.hazards), raw_path(args.cover))
@@ -434,6 +486,8 @@ def main(argv: list[str] | None = None) -> int:
     if check is None or "payload" not in check:
         raise SystemExit(f"check_city {args.check} not found with a payload in data/calllog.jsonl")
     window = window_of(result, args.focus_km) if args.focus_km else None
+    if args.bbox:
+        window = window_at(result, args.bbox)
     out = REPO_ROOT / "plan" / args.project
     out.mkdir(parents=True, exist_ok=True)
     cells = window["cells"] if window else None

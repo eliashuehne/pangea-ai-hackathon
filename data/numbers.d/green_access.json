@@ -81,9 +81,9 @@
   },
   {
    "id": "valencia.green_access.plan.residents_within_300m",
-   "value": 612728,
+   "value": 610986,
    "unit": "residents",
-   "text": "Residents of Valencia who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of Valencia who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -112,9 +112,9 @@
   },
   {
    "id": "valencia.green_access.plan.share_within_300m_pct",
-   "value": 71.2,
+   "value": 71.0,
    "unit": "%",
-   "text": "Share of Valencia's residents who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Share of Valencia's residents who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -143,9 +143,9 @@
   },
   {
    "id": "valencia.green_access.plan.residents_beyond_300m",
-   "value": 247297,
+   "value": 249039,
    "unit": "residents",
-   "text": "Residents of Valencia who live farther than 300 m in a straight line from any green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of Valencia who live farther than 300 m in a straight line from any green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -174,9 +174,9 @@
   },
   {
    "id": "valencia.green_access.change.residents_within_300m",
-   "value": 62081,
+   "value": 60339,
    "unit": "residents",
-   "text": "Change in the number of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0e.",
+   "text": "Change in the number of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -205,9 +205,9 @@
   },
   {
    "id": "valencia.green_access.change.share_within_300m_pp",
-   "value": 7.2,
+   "value": 7.0,
    "unit": "percentage points",
-   "text": "Change in the share of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0e.",
+   "text": "Change in the share of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -236,9 +236,9 @@
   },
   {
    "id": "valencia.green_access.change.from_residents_moving",
-   "value": -40674,
+   "value": -24030,
    "unit": "residents",
-   "text": "Part of the change in residents within 300 m of a green space that comes from residents moving in housing plan valencia_housing_v0 v0e, with today's green spaces.",
+   "text": "Part of the change in residents within 300 m of a green space that comes from residents moving in housing plan valencia_housing_v0 v0f, with today's green spaces.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -267,9 +267,9 @@
   },
   {
    "id": "valencia.green_access.change.from_new_green",
-   "value": 102755,
+   "value": 84369,
    "unit": "residents",
-   "text": "Part of the change in residents within 300 m of a green space that comes from the freed land turned green in housing plan valencia_housing_v0 v0e.",
+   "text": "Part of the change in residents within 300 m of a green space that comes from the freed land turned green in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -324,7 +324,7 @@
    "id": "valencia.green_access.plan.green_spaces_count",
    "value": 630,
    "unit": "count",
-   "text": "Green spaces of at least 1 ha in the same tiles in housing plan valencia_housing_v0 v0e.",
+   "text": "Green spaces of at least 1 ha in the same tiles in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -379,9 +379,9 @@
   },
   {
    "id": "valencia.green_access.sensitivity_half_ha.plan_share_pct",
-   "value": 80.8,
+   "value": 80.5,
    "unit": "%",
-   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 0.5 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 0.5 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -462,9 +462,9 @@
   },
   {
    "id": "valencia.green_access.sensitivity_no_opening.plan_share_pct",
-   "value": 85.0,
+   "value": 84.7,
    "unit": "%",
-   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e, with tree-lined streets and narrow strips counted as green space.",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0f, with tree-lined streets and narrow strips counted as green space.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -493,9 +493,9 @@
   },
   {
    "id": "valencia.green_access.sensitivity_cropland.plan_share_pct",
-   "value": 72.4,
+   "value": 72.2,
    "unit": "%",
-   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e, with cropland counted as green.",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0f, with cropland counted as green.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -524,9 +524,9 @@
   },
   {
    "id": "valencia.green_access.g_01.residents_beyond_300m",
-   "value": 21965,
+   "value": 23794,
    "unit": "residents",
-   "text": "Residents of plan district D-06-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-06-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -556,9 +556,9 @@
   },
   {
    "id": "valencia.green_access.g_02.residents_beyond_300m",
-   "value": 17901,
+   "value": 18691,
    "unit": "residents",
-   "text": "Residents of plan district D-05-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-05-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -588,9 +588,9 @@
   },
   {
    "id": "valencia.green_access.g_03.residents_beyond_300m",
-   "value": 17766,
+   "value": 17840,
    "unit": "residents",
-   "text": "Residents of plan district D-06-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-06-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -620,9 +620,9 @@
   },
   {
    "id": "valencia.green_access.g_04.residents_beyond_300m",
-   "value": 13082,
+   "value": 13081,
    "unit": "residents",
-   "text": "Residents of plan district D-03-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-03-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -654,7 +654,7 @@
    "id": "valencia.green_access.g_05.residents_beyond_300m",
    "value": 12960,
    "unit": "residents",
-   "text": "Residents of plan district D-04-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-04-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -686,7 +686,7 @@
    "id": "valencia.green_access.g_06.residents_beyond_300m",
    "value": 12171,
    "unit": "residents",
-   "text": "Residents of plan district D-10-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-10-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -718,7 +718,7 @@
    "id": "valencia.green_access.g_07.residents_beyond_300m",
    "value": 11917,
    "unit": "residents",
-   "text": "Residents of plan district D-06-10 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-06-10 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -750,7 +750,7 @@
    "id": "valencia.green_access.g_08.residents_beyond_300m",
    "value": 10340,
    "unit": "residents",
-   "text": "Residents of plan district D-09-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-09-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -780,9 +780,9 @@
   },
   {
    "id": "valencia.green_access.g_09.residents_beyond_300m",
-   "value": 9902,
+   "value": 9953,
    "unit": "residents",
-   "text": "Residents of plan district D-05-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-05-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",
@@ -814,7 +814,7 @@
    "id": "valencia.green_access.g_10.residents_beyond_300m",
    "value": 9132,
    "unit": "residents",
-   "text": "Residents of plan district D-07-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-07-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "source": {
     "kind": "script",
     "script": "backend/twin_api/plan/green_access.py",

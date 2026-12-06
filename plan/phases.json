@@ -33,8 +33,8 @@
   "worst_cell_difference_residents": 0.0005,
   "density_cap_per_ha": 313.5,
   "residents_moved": 169936,
-  "move_distance_mean_m": 1798,
-  "move_distance_max_m": 16479
+  "move_distance_mean_m": 2359,
+  "move_distance_max_m": 19420
  },
  "wet_rp10_or_rp100_outside_river_zone": 20,
  "flood_park_scope_cells": {
@@ -57,10 +57,10 @@
    "cleared_built_m2": 2981688,
    "edge_cells": 0,
    "edge_residents": 0,
-   "move_distance_mean_m": 1556,
-   "move_distance_max_m": 16096,
-   "residents_over_10km": 2724,
-   "receiving_cells": 1173
+   "move_distance_mean_m": 2133,
+   "move_distance_max_m": 19085,
+   "residents_over_10km": 3238,
+   "receiving_cells": 1127
   },
   {
    "phase": 2,
@@ -73,10 +73,10 @@
    "cleared_built_m2": 728410,
    "edge_cells": 0,
    "edge_residents": 0,
-   "move_distance_mean_m": 1337,
-   "move_distance_max_m": 16259,
-   "residents_over_10km": 657,
-   "receiving_cells": 418
+   "move_distance_mean_m": 1863,
+   "move_distance_max_m": 19241,
+   "residents_over_10km": 701,
+   "receiving_cells": 430
   },
   {
    "phase": 3,
@@ -89,10 +89,10 @@
    "cleared_built_m2": 2718195,
    "edge_cells": 508,
    "edge_residents": 6657,
-   "move_distance_mean_m": 2299,
-   "move_distance_max_m": 16479,
-   "residents_over_10km": 4779,
-   "receiving_cells": 787
+   "move_distance_mean_m": 2854,
+   "move_distance_max_m": 19420,
+   "residents_over_10km": 5427,
+   "receiving_cells": 900
   }
  ]
 }

@@ -12,12 +12,31 @@ export type ProjectStatus =
 
 export type JobState = "queued" | "running" | "succeeded" | "failed";
 
+// Example: contracts/examples/project-list.json. The fixture source leaves the summary fields null.
 export interface ProjectSummary {
   id: string;
   name: string;
   boundary_ref: string | null;
   status: ProjectStatus;
   revision: number | null;
+  country?: string | null;
+  residents?: number | null;
+  hazards_passing?: number | null;
+  hazards_minimum?: number | null;
+  check_call_id?: string | null;
+  message?: string | null;
+  updated_at?: string | null;
+  job?: JobProgress | null;
+  thumbnail?: string | null; // href of the 3D preview of the current revision
+}
+
+export interface JobProgress {
+  kind: "locate" | "import" | string;
+  state: JobState;
+  step: string | null;
+  steps_done: number;
+  steps_total: number;
+  message: string | null;
 }
 
 export interface ProjectList {
@@ -36,6 +55,29 @@ export interface ProjectCreate {
   auto_import?: boolean;
 }
 
+export interface ImportDataset {
+  id: string;
+  category: string;
+  title: string;
+  status: "planned" | "candidate" | "unavailable" | "downloading" | "downloaded" | "imported" | "skipped";
+  source: string | null;
+  url: string | null;
+  receipt_ids: string[];
+}
+
+export interface ImportProgress {
+  phase: "discovery" | "download" | "ingest" | "complete";
+  total: number;
+  completed: number;
+  datasets: ImportDataset[];
+  catalogues: { title: string; url: string }[];
+  preview_lines?: Record<string, number[][][]>;
+}
+
+export type CityBoundary =
+  | { type: "Polygon"; coordinates: number[][][] }
+  | { type: "MultiPolygon"; coordinates: number[][][][] };
+
 export interface Job {
   id: string;
   project_id: string;
@@ -44,6 +86,7 @@ export interface Job {
   step: string | null;
   steps_done: number;
   steps_total: number;
+  import_progress?: ImportProgress | null;
   message: string | null;
   revision: number | null;
   created_at: string;
@@ -94,6 +137,7 @@ export interface ProjectDetail {
   check: CityCheck | null;
   message: string | null;
   latest_job: Job | null;
+  boundary_preview?: CityBoundary | null;
 }
 
 export interface Receipt {
@@ -168,26 +212,59 @@ export interface Comparison {
   receipt_ids: string[];
 }
 
+export interface InventorySource {
+  kind: string;
+  label: string;
+  license: string | null;
+  attribution: string | null;
+  call_ids: string[];
+}
+
+export interface InventoryItem {
+  key: string;
+  title: string;
+  status: string;
+  summary: string | null;
+  details: string[];
+  sources: InventorySource[];
+  layer_keys: string[];
+  asset_keys: string[];
+  bytes: number | null;
+  comparisons?: Comparison[];
+  dataset_ids?: string[];
+}
+
 export interface Inventory {
+  source?: string;
   revision: number | null;
   data_version: string | null;
-  topics: {
-    key: string;
-    title: string;
-    items: {
-      key: string;
-      title: string;
-      status: string;
-      summary: string | null;
-      sources: {
-        label: string;
-        license: string | null;
-        attribution: string | null;
-        call_ids: string[];
-      }[];
-      comparisons?: Comparison[];
-    }[];
-  }[];
+  topics: { key: string; title: string; items: InventoryItem[] }[];
+  /** The checklist categories of twin_api.city_datasets, for the coverage tiles. */
+  categories?: { title: string; dataset_ids: string[]; dataset_titles: string[] }[];
+}
+
+export interface ProjectAsset {
+  key: string;
+  kind: string;
+  title: string;
+  media_type: string;
+  bytes: number;
+  sha256: string;
+  receipt_ids: string[];
+  meta: {
+    cell_m?: number | null;
+    width?: number;
+    height?: number;
+    crs?: string;
+    nodata?: string | number | null;
+    extent?: { west: number; south: number; east: number; north: number };
+    bands?: { layer: string; unit: string | null; aggregation: string | null }[];
+  };
+  href: string;
+}
+
+export interface AssetList {
+  assets: ProjectAsset[];
 }
 
 export interface JobList {
@@ -207,4 +284,58 @@ export interface PlaceSuggestion {
 
 export interface PlaceSuggestionList {
   suggestions: PlaceSuggestion[];
+}
+
+// Mirrors backend/twin_api/admin/api.py. Examples: contracts/examples/admin-*.json.
+export type StorageGroup = "jobs" | "revisions" | "map" | "numbers" | "receipts" | "city" | "files" | "history" | "other";
+
+export interface ProjectStorage {
+  id: string;
+  name: string;
+  status: ProjectStatus;
+  current_revision: number | null;
+  created_at: string;
+  updated_at: string;
+  revisions: number;
+  commits: number;
+  row_bytes: number;
+  files: number;
+  file_bytes: number;
+  shared_file_bytes: number;
+  total_bytes: number;
+  tables: { table: string; group: StorageGroup; rows: number; bytes: number }[];
+  last_job: { kind: string; state: string; step: string | null; message: string | null; updated_at: string } | null;
+}
+
+export interface ServerStatus {
+  disk: AdminOverview["store"]["disk"];
+  queue: AdminOverview["queue"];
+}
+
+export interface AdminOverview {
+  login: string | null;
+  projects: ProjectStorage[];
+  database: { bytes: number; tables: { name: string; bytes: number; rows_estimate: number | null }[] };
+  store: {
+    files: number;
+    bytes: number;
+    unused_files: number;
+    unused_bytes: number;
+    disk: { total: number; used: number; free: number } | null;
+  };
+  queue: { available: boolean; jobs: Record<string, number>; workers_alive: number | null };
+  last_pangeai_call: string | null;
+}
+
+export interface AdminDeleteResult {
+  project_id: string;
+  removed_files: number;
+  freed_bytes: number;
+  kept_files: number;
+}
+
+export interface AdminCleanupResult {
+  removed_files: number;
+  freed_bytes: number;
+  kept_files: number;
 }

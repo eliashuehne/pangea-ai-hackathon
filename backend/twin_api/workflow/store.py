@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 import unicodedata
 import uuid
@@ -13,6 +14,7 @@ from sqlalchemy import func, insert, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.engine import Connection, Engine
 
+from ..city.grid_parts import compatible_grid_parts, fill_missing_grids
 from ..db import (
     project_jobs,
     projects,
@@ -26,6 +28,8 @@ from ..db import (
 )
 from ..history.commits import record_revision
 from ..pangeai.toolkit import ToolResult
+
+log = logging.getLogger(__name__)
 
 FEATURE_BATCH = 2000
 
@@ -54,22 +58,32 @@ def create_job(connection: Connection, project_id: str, kind: str) -> str:
     return job_id
 
 
-def claim_preparation(engine: Engine, project_id: str, job_id: str) -> bool:
-    """Ignore duplicate deliveries after a preparation attempt has started."""
+def _claim_job(engine: Engine, project_id: str, job_id: str, *, kind: str, status: str) -> bool:
     with engine.begin() as connection:
         project = connection.scalar(
             select(projects.c.status).where(projects.c.id == project_id).with_for_update()
         )
-        if project != "locating":
+        if project != status:
             return False
         result = connection.execute(
             update(project_jobs).where(
                 project_jobs.c.id == job_id,
                 project_jobs.c.project_id == project_id,
+                project_jobs.c.kind == kind,
                 project_jobs.c.state == "queued",
             ).values(state="running", updated_at=func.now())
         )
         return result.rowcount == 1
+
+
+def claim_preparation(engine: Engine, project_id: str, job_id: str) -> bool:
+    """Ignore duplicate deliveries after a preparation attempt has started."""
+    return _claim_job(engine, project_id, job_id, kind="locate", status="locating")
+
+
+def claim_import(engine: Engine, project_id: str, job_id: str) -> bool:
+    """Start the pending import once, preserving completed and failed attempts."""
+    return _claim_job(engine, project_id, job_id, kind="import", status="importing")
 
 
 def continue_to_import(
@@ -178,6 +192,87 @@ def insert_feature_layer(connection: Connection, project_id: str, revision: int,
     return len(rows)
 
 
+def _carry_city_grids(connection: Connection, project_id: str, previous: int, current: int) -> None:
+    """When both revisions supplied grid documents, retain compatible missing grids."""
+    parts = revision_city_parts.c
+    rows = {
+        (revision, part): body
+        for revision, part, body in connection.execute(
+            select(parts.revision, parts.part, parts.body).where(
+                parts.project_id == project_id,
+                parts.revision.in_((previous, current)),
+                parts.part.in_(("meta", "grids")),
+            )
+        )
+    }
+    if len(rows) != 4:
+        return
+    meta, grids = (json.loads(rows[current, part]) for part in ("meta", "grids"))
+    old_meta, old_grids = (json.loads(rows[previous, part]) for part in ("meta", "grids"))
+    if not compatible_grid_parts(meta, grids, old_meta, old_grids):
+        return
+    documents = {"meta": meta, "grids": grids}
+    for part in fill_missing_grids(meta, grids, old_grids):
+        connection.execute(update(revision_city_parts).where(
+            parts.project_id == project_id, parts.revision == current, parts.part == part,
+        ).values(body=json.dumps(documents[part], separators=(",", ":")).encode()))
+
+
+def carry_forward(connection: Connection, project_id: str, from_revision: int,
+                  to_revision: int) -> dict[str, int]:
+    """Copy into ``to_revision`` every row of ``from_revision`` the new revision lacks.
+
+    Layers, numbers, assets and city parts carry over keyed by their identity; rows the
+    new revision wrote itself always win. Asset rows share the stored file (the storage
+    key is the file's SHA-256), so nothing is copied on disk. revision_comparisons do not
+    carry: a comparison belongs to the inputs of its own import. Compatible grids
+    also carry forward by key when both revisions supply grid documents. Returns row counts.
+    """
+    params = {"p": project_id, "old": from_revision, "new": to_revision}
+    counts: dict[str, int] = {}
+    # A layer the import produced itself wins whole: its old features do not follow it.
+    carried_layers = [r[0] for r in connection.execute(text(
+        "SELECT key FROM revision_layers WHERE project_id = :p AND revision = :old AND NOT EXISTS "
+        "(SELECT 1 FROM revision_layers t WHERE t.project_id = :p AND t.revision = :new "
+        "AND t.key = revision_layers.key)"
+    ), params)]
+    counts["layers"] = connection.execute(text(
+        "INSERT INTO revision_layers (project_id, revision, key, title, receipt_ids, feature_count) "
+        "SELECT project_id, :new, key, title, receipt_ids, feature_count FROM revision_layers "
+        "WHERE project_id = :p AND revision = :old AND key = ANY(:keys)"
+    ), {**params, "keys": carried_layers}).rowcount
+    counts["features"] = connection.execute(text(
+        "INSERT INTO features (project_id, revision, layer, seq, geom, properties) "
+        "SELECT project_id, :new, layer, seq, geom, properties FROM features "
+        "WHERE project_id = :p AND revision = :old AND layer = ANY(:keys)"
+    ), {**params, "keys": carried_layers}).rowcount
+    counts["numbers"] = connection.execute(text(
+        "INSERT INTO revision_numbers (project_id, revision, id, entry) "
+        "SELECT project_id, :new, id, entry FROM revision_numbers "
+        "WHERE project_id = :p AND revision = :old AND NOT EXISTS "
+        "(SELECT 1 FROM revision_numbers t WHERE t.project_id = :p AND t.revision = :new "
+        "AND t.id = revision_numbers.id)"
+    ), params).rowcount
+    counts["assets"] = connection.execute(text(
+        "INSERT INTO revision_assets (project_id, revision, key, kind, title, storage_key, "
+        "media_type, bytes, sha256, receipt_ids, meta) "
+        "SELECT project_id, :new, key, kind, title, storage_key, media_type, bytes, sha256, "
+        "receipt_ids, meta FROM revision_assets "
+        "WHERE project_id = :p AND revision = :old AND NOT EXISTS "
+        "(SELECT 1 FROM revision_assets t WHERE t.project_id = :p AND t.revision = :new "
+        "AND t.key = revision_assets.key)"
+    ), params).rowcount
+    _carry_city_grids(connection, project_id, from_revision, to_revision)
+    counts["city_parts"] = connection.execute(text(
+        "INSERT INTO revision_city_parts (project_id, revision, part, body) "
+        "SELECT project_id, :new, part, body FROM revision_city_parts "
+        "WHERE project_id = :p AND revision = :old AND NOT EXISTS "
+        "(SELECT 1 FROM revision_city_parts t WHERE t.project_id = :p AND t.revision = :new "
+        "AND t.part = revision_city_parts.part)"
+    ), params).rowcount
+    return counts
+
+
 def publish_revision(
     engine: Engine,
     project_id: str,
@@ -190,6 +285,8 @@ def publish_revision(
     assets: list[dict[str, Any]] | None = None,
     city_parts: dict[str, bytes] | None = None,
     comparisons: list[dict[str, Any]] | None = None,
+    import_progress: dict[str, Any] | None = None,
+    import_message: str | None = None,
 ) -> int:
     """Write a new revision with all its rows, then point the project at it.
 
@@ -198,6 +295,8 @@ def publish_revision(
     revision_assets rows without project and revision (twin_api.workflow.assets.collect).
     """
     with engine.begin() as connection:
+        previous = connection.scalar(
+            select(projects.c.current_revision).where(projects.c.id == project_id))
         number = connection.scalar(
             select(func.coalesce(func.max(revisions.c.revision), 0) + 1)
             .where(revisions.c.project_id == project_id)
@@ -241,8 +340,23 @@ def publish_revision(
                 {"project_id": project_id, "revision": number, "part": part, "body": body}
                 for part, body in city_parts.items()
             ])
+        if previous:
+            counts = carry_forward(connection, project_id, previous, number)
+            log.info("kept from revision %d: %s", previous,
+                     ", ".join(f"{v} {k}" for k, v in counts.items() if v) or "nothing")
         # The same transaction records the revision as a commit on the baseline branch.
         record_revision(connection, project_id, number)
+        if import_progress is not None:
+            completed = connection.execute(update(project_jobs).where(
+                project_jobs.c.id == job_id, project_jobs.c.project_id == project_id,
+                project_jobs.c.kind == "import", project_jobs.c.state == "running",
+            ).values(
+                state="succeeded", step=None, revision=number, message=import_message,
+                steps_done=import_progress["completed"], steps_total=import_progress["total"],
+                import_progress=import_progress, updated_at=func.now(),
+            ))
+            if completed.rowcount != 1:
+                raise ValueError("The import job is no longer active")
         connection.execute(update(projects).where(projects.c.id == project_id).values(
             current_revision=number, status="ready", message=None, updated_at=func.now(),
         ))

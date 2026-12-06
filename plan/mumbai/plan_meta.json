@@ -1,0 +1,77 @@
+{
+ "project": "mumbai",
+ "name": "Mumbai",
+ "rule": "Make Room (plan/build.py), see twin_api.plan.city",
+ "inputs": {
+  "hazards": "94f57155f32d660f",
+  "cover": "dbaf216a445990ac",
+  "check": "d68545157903354e"
+ },
+ "grid": {
+  "width": 116,
+  "height": 211,
+  "pixel_deg": 0.0017966305682390433,
+  "west": 72.7743177970907,
+  "north": 19.270659474931975,
+  "m_per_cell": [
+   189.01,
+   198.66
+  ]
+ },
+ "stats": {
+  "population": 15107785.0,
+  "residents_in_zones_lower": 13795610.9,
+  "residents_in_zones_upper": 13833669.4,
+  "residents_on_zone_cells": 14341089.8,
+  "source_cells": 8968,
+  "receiving_cells": 274,
+  "room_up_to_cap": 323781.7,
+  "moved": 323781.7,
+  "not_housed": 14017308.1,
+  "mean_move_m": 19284.0,
+  "longest_move_m": 38320.9,
+  "density_cap_per_ha": 965.3,
+  "flows": 96,
+  "residents_in_zones_after_plan_lower": 13471829.2,
+  "residents_on_zone_cells_after": 14017308.1,
+  "residents_out_of_zones_lower": 323781.7,
+  "residents_in_zone_today_grid": {
+   "flood_river": 1949131.5792305488,
+   "flood_coast": 442699.4256655455,
+   "liquefaction": 9706746.304476356,
+   "landslide": 1138140.9817923084,
+   "wildfire": 6093598.138667741
+  },
+  "residents_in_zone_after_plan_grid": {
+   "flood_river": 1932682.237470758,
+   "flood_coast": 425419.33350669243,
+   "liquefaction": 9438001.270508457,
+   "landslide": 1108109.4369866052,
+   "wildfire": 5981882.638501182
+  }
+ },
+ "focus": {
+  "km": null,
+  "cells": [
+   8,
+   111,
+   79,
+   100
+  ],
+  "bbox": [
+   72.79,
+   18.89,
+   72.93,
+   19.07
+  ],
+  "residents_moving_out": 99541
+ },
+ "layers": {
+  "districts": 14,
+  "freed_land": 10
+ },
+ "limits": [
+  "Allocation on blocks of 5 x 5 cells; Valencia's plan allocates 100 m cells.",
+  "No partial-cell handling at the boundary and no read_sites receipts; counts are on the export grid."
+ ]
+}

@@ -32,7 +32,7 @@ import {
   type CellFrame,
 } from "./geometry";
 import { applyCandidate, commitMove, placeObject, sceneObjects, setPlanner, usePlanner, type SceneObject } from "./store";
-import { formatScore, typeStyle, USE_COLOR } from "./style";
+import { formatScore, PLAN, RAMP_STOPS, typeStyle, USE_COLOR } from "./style";
 
 const EMPTY: ImpactObject[] = [];
 const UP = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -446,7 +446,13 @@ function Suitability({ grid, visible }: { grid: Grid; visible: boolean }) {
       transparent: true,
       depthWrite: false,
       toneMapped: false,
-      uniforms: { uMask: { value: tex }, uExtent: { value: new THREE.Vector4(x0, z0, x1, z1) }, uFade: { value: 0 } },
+      uniforms: {
+        uMask: { value: tex },
+        uExtent: { value: new THREE.Vector4(x0, z0, x1, z1) },
+        uFade: { value: 0 },
+        uLow: { value: new THREE.Color(RAMP_STOPS[0]) },
+        uHigh: { value: new THREE.Color(RAMP_STOPS[1]) },
+      },
       vertexShader: `
         varying vec3 vWorld;
         void main() {
@@ -456,12 +462,10 @@ function Suitability({ grid, visible }: { grid: Grid; visible: boolean }) {
         }`,
       fragmentShader: `
         uniform sampler2D uMask; uniform vec4 uExtent; uniform float uFade;
+        uniform vec3 uLow; uniform vec3 uHigh;
         varying vec3 vWorld;
         vec3 ramp(float t) {
-          vec3 c0 = vec3(0.16, 0.05, 0.36), c1 = vec3(0.62, 0.12, 0.52), c2 = vec3(0.96, 0.42, 0.20), c3 = vec3(1.0, 0.92, 0.42);
-          if (t < 0.33) return mix(c0, c1, t / 0.33);
-          if (t < 0.66) return mix(c1, c2, (t - 0.33) / 0.33);
-          return mix(c2, c3, (t - 0.66) / 0.34);
+          return mix(uLow, uHigh, t);
         }
         void main() {
           vec2 uv = vec2((vWorld.x - uExtent.x) / (uExtent.z - uExtent.x), (vWorld.z - uExtent.y) / (uExtent.w - uExtent.y));
@@ -500,7 +504,7 @@ function CandidateOutline({ meta, c, onApply }: { meta: CityMeta; c: Candidate; 
       label: new THREE.Vector3(x, 30, z),
     };
   }, [meta, c.geometry]);
-  const color = c.rank === 1 ? "#fde047" : "#f8fafc";
+  const color = c.rank === 1 ? PLAN.hue.plan : PLAN.plan.ghost.color;
   return (
     <group>
       <mesh
@@ -536,7 +540,7 @@ function CandidateOutline({ meta, c, onApply }: { meta: CityMeta; c: Candidate; 
           }}
           onPointerEnter={() => setPlanner({ hoverCandidate: c.rank })}
           onPointerLeave={() => setPlanner({ hoverCandidate: null })}
-          className="rounded-md border border-yellow-200/40 bg-black/75 px-1.5 py-0.5 font-mono text-[11px] whitespace-nowrap text-yellow-100 shadow-lg hover:bg-black/90"
+          className="rounded-md border border-white/25 bg-black/75 px-1.5 py-0.5 font-mono text-[11px] whitespace-nowrap text-white shadow-lg hover:bg-black/90"
         >
           #{c.rank} {formatScore(c.score)}
         </button>

@@ -63,7 +63,7 @@ UPDATE projects p
    AND p.status IN ('locating', 'importing')
    AND NOT EXISTS (
        SELECT 1 FROM project_jobs o
-        WHERE o.project_id = p.id AND o.id <> :job_id AND o.state IN ('queued', 'running')
+        WHERE o.project_id = p.id AND o.id <> :job_id AND o.kind IN ('locate', 'import') AND o.state IN ('queued', 'running')
    )
 """)
 
@@ -94,8 +94,9 @@ def fail_stale_jobs(engine: Engine) -> list[StaleJob]:
         for row in rows:
             message = f"The {row['kind']} job stopped: {_reason(row['queue_job_id'], row['queue_status'])}. Start it again."
             connection.execute(_FAIL_JOB, {"id": row["id"], "message": message})
-            connection.execute(_RESET_PROJECT, {"project_id": row["project_id"], "job_id": row["id"],
-                                                "message": message})
+            if row["kind"] in {"locate", "import"}:
+                connection.execute(_RESET_PROJECT, {"project_id": row["project_id"], "job_id": row["id"],
+                                                    "message": message})
             changed.append(StaleJob(row["id"], row["project_id"], row["kind"], message))
     for job in changed:
         log.warning("project %s: %s", job.project_id, job.message)

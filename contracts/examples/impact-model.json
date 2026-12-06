@@ -549,8 +549,8 @@
       "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.plan.green_access",
-        "module_value": 0.7125,
-        "model_value": 0.6195,
+        "module_value": 0.7104,
+        "model_value": 0.6136,
         "note": "100 m cells with public green share of at least 0.5 against the module's 20 m cells; green outside the city is not in the 100 m grid; straight line between cell centres"
       },
       "scale": 0.01,
@@ -575,7 +575,7 @@
       "calibration": {
         "module": "twin_api.systems.shade",
         "module_value": 314398,
-        "model_value": 318784,
+        "model_value": 311029,
         "note": "rule of systems/shade_config.json on the plan's residents per cell (plan/cells.csv); the module spreads each district's residents over its cells; today is the model's value"
       },
       "scale": 8600.25,
@@ -626,11 +626,11 @@
       "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.systems.energy",
-        "module_value": 1243.2,
-        "model_value": 1163.8,
+        "module_value": 1238.5,
+        "model_value": 1159.1,
         "note": "the module counts OSM building footprints, the model the GHSL built surface of each cell"
       },
-      "scale": 12.4322,
+      "scale": 12.385400000000002,
       "definition": "Yield per kWp: solar_pvout of each 100 m cell (Global Solar Atlas through the toolkit, call 28b471bd4bc88dc6) times 365.25 days, so the yield per kWp varies by cell. Rooftops by the rule of systems/energy.py (29.4 % of the roof usable, 0.2 kWp per m2) on the built surface of each cell outside the counted zones; the scenario adds the model's change to the module's plan value. Ground fields: the plan's fields with their module yield; a placed field yields its size in kWp times the mean solar_pvout of its cells. Fields stand where the ground solar rule of systems/energy.py allows them. Planner fields may also stand on bare land and paved yards in inhabited cells; the plan's energy system uses only cells with at most 1 resident.",
       "scored": true
     },
@@ -651,8 +651,8 @@
       "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.systems.transit",
-        "module_value": 0.6161,
-        "model_value": 0.6241,
+        "module_value": 0.633,
+        "model_value": 0.6439,
         "note": "four 50 m samples per cell against the metro and tram lines, as the module does for today; the module spreads each district's residents evenly over the district for the plan"
       },
       "scale": 0.01,
@@ -709,7 +709,7 @@
       "calibration": {
         "module": "twin_api.systems.energy",
         "module_value": 17780000,
-        "model_value": 17779369,
+        "model_value": 17779368,
         "note": "every resident who moves gets today's floor area of all uses per resident (systems.energy)"
       },
       "scale": 866300.0,
@@ -877,7 +877,7 @@
       "calibration": {
         "module": "twin_api.systems.energy",
         "module_value": 5956300,
-        "model_value": 5956089,
+        "model_value": 5956088,
         "note": "the floor area to build of systems.energy times the embodied carbon per m2"
       },
       "scale": null,
@@ -903,8 +903,8 @@
     },
     {
       "key": "exposure_not_above_plan",
-      "label": "Not more exposed than plan v0e",
-      "rule": "Residents and built area in cells that touch each counted zone at most as in plan v0e, the housing plan in plan/."
+      "label": "Not more exposed than plan v0f",
+      "rule": "Residents and built area in cells that touch each counted zone at most as in plan v0f, the housing plan in plan/."
     },
     {
       "key": "density_cap",

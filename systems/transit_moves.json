@@ -1,27 +1,28 @@
 {
  "summary": {
   "moves_metro_tram_400m_before_share": 0.3592,
-  "moves_metro_tram_400m_after_share": 0.5413,
-  "moves_city_metro_tram_400m_share": 0.6242,
+  "moves_metro_tram_400m_after_share": 0.6412,
+  "moves_city_metro_tram_400m_share": 0.644,
   "moves_rail_any_400m_before_share": 0.5435,
-  "moves_rail_any_400m_after_share": 0.7439,
-  "moves_city_rail_any_400m_share": 0.7316,
+  "moves_rail_any_400m_after_share": 0.7814,
+  "moves_city_rail_any_400m_share": 0.739,
   "moves_residents": 169936,
   "moves_metro_tram_median_distance_before": 570,
-  "moves_metro_tram_median_distance_after": 360
+  "moves_metro_tram_median_distance_after": 270
  },
  "plan": {
   "file": "plan/districts.geojson",
   "cells": "plan/cells.csv",
   "version": "valencia_housing_v0",
-  "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
-  "cells_sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719",
+  "sha256": "10f71753d129802b3fc5dd69a085da1413c07fbc841fd8879ce0087e93f475b7",
+  "cells_sha256": "83c55679e553dc59de808746274dc7cc36af25888c264f2c6784616f058d8894",
   "sources": {
    "grid_people_hazards": "6b9539797ece4388",
    "grid_land_cover": "28b471bd4bc88dc6",
    "grid_bbox_for_inside_share": "f890881da240e2da",
    "check_city": "9924905561477caa",
-   "boundary_find_place": "6d3ee25abd3381f0"
+   "boundary_find_place": "6d3ee25abd3381f0",
+   "waterways_turia_channel": "9800863458d2fb85"
   }
  },
  "generated_by": "backend/twin_api/systems/transit_events.py",
@@ -29,7 +30,7 @@
  "boundary_ref": "e39384d8b7900f24",
  "radius_m": 400.0,
  "method": "plan/cells.csv; four samples per 100 m cell; distance to today's railway lines (data/raw/b7d392255c5ea965_export-features-railways.geojson, call b7d392255c5ea965)",
- "city_share_district_method": 0.6161,
+ "city_share_district_method": 0.633,
  "groups": {
   "metro_tram": {
    "classes": [
@@ -44,15 +45,15 @@
    },
    "after": {
     "residents": 169936,
-    "residents_within": 91984,
-    "share": 0.5413,
-    "median_distance_m": 360
+    "residents_within": 108968,
+    "share": 0.6412,
+    "median_distance_m": 270
    },
    "city_plan_cells": {
     "residents": 860025,
-    "residents_within": 536871,
-    "share": 0.6242,
-    "median_distance_m": 290
+    "residents_within": 553855,
+    "share": 0.644,
+    "median_distance_m": 270
    },
    "stayers": {
     "residents": 690089,
@@ -101,14 +102,14 @@
    },
    "after": {
     "residents": 169936,
-    "residents_within": 126412,
-    "share": 0.7439,
-    "median_distance_m": 220
+    "residents_within": 132792,
+    "share": 0.7814,
+    "median_distance_m": 190
    },
    "city_plan_cells": {
     "residents": 860025,
-    "residents_within": 629195,
-    "share": 0.7316,
+    "residents_within": 635574,
+    "share": 0.739,
     "median_distance_m": 230
    },
    "stayers": {

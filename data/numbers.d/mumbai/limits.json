@@ -1,0 +1,20 @@
+{
+ "area": "limits",
+ "numbers": [
+  {
+   "id": "mumbai.limits.flood_coast.level_m",
+   "unit": "m",
+   "text": "Coastal flood level for Mumbai: sea level of 2100 (SSP5-8.5) plus the 1-in-1000-year storm tide, as check_city reports it; the twin draws water where the flood_coast zone share is above 0.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d68545157903354e",
+    "path": "payload.coastal.level_m",
+    "round": 3
+   },
+   "used_in": [
+    "twin"
+   ]
+  }
+ ]
+}

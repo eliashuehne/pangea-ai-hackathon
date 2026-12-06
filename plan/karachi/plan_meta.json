@@ -32,6 +32,9 @@
   "longest_move_m": 55868.4,
   "density_cap_per_ha": 621.7,
   "flows": 2104,
+  "residents_in_zones_after_plan_lower": 2429.4,
+  "residents_on_zone_cells_after": 75637.5,
+  "residents_out_of_zones_lower": 7031329.3,
   "residents_in_zone_today_grid": {
    "flood_river": 1733014.3849768252,
    "flood_coast": 370472.2536421094,
@@ -65,7 +68,7 @@
  },
  "layers": {
   "districts": 15,
-  "freed_land": 24
+  "freed_land": 75
  },
  "limits": [
   "Allocation on blocks of 5 x 5 cells; Valencia's plan allocates 100 m cells.",
