@@ -158,7 +158,7 @@ MUMBAI = {
     "bbox": [72.79, 18.89, 72.93, 19.07],
     "buildings": None,
     "more_buildings": [],
-    "roads": None,
+    "roads": "235886c846ed6b4c",
     "waterways": "01fec086f2cb8d6f",
     "flood_grid": "2e2fd42e12e3a2f7",
     "height_grid": "bc085b2ef75e4be6",
