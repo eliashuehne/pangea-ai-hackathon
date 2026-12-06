@@ -18,9 +18,11 @@ confidence and size (see
 RULES): buildings must be compact blocks or large buildings (0.4 to 2 ha;
 bigger patches are neighbourhoods and count as liveable areas), parks at
 least 0.8 ha. Finds stay at least 400 m apart, finds of one class 800 m.
-Quotas for the ten jury finds: three each for buildings, parks and liveable
-areas, one building site; a class without enough sure candidates hands its
-place to the next best find of any class.
+The first ten places follow quotas (three each for buildings, parks and
+liveable areas, one building site; a class without enough sure candidates
+hands its place on); ten more follow by rank. All twenty count the same:
+PangeAI draws ten finds at random from everything the model reports in the
+zones (Discord, 2026-12-05), so every listed find has to hold.
 
 Visual check: scripts/bonus/cities/<city>.vetting.json lists candidates a
 person looked at and rejected, each with the reason (for example a red sports
@@ -142,8 +144,8 @@ def prepare(ns) -> None:
 
     for i, c in enumerate(picked, 1):
         c["id"] = f"F{i:02d}"
-    for i, c in enumerate(reserve, 1):
-        c["id"] = f"R{i:02d}"
+    for i, c in enumerate(reserve, len(picked) + 1):
+        c["id"] = f"F{i:02d}"
     sel = picked + reserve
     (CACHE / "selection.json").write_text(json.dumps(sel, indent=1))
     sites = [{"id": c["id"], "geometry": {"type": "Point", "coordinates": c["point"]},
@@ -156,16 +158,24 @@ def prepare(ns) -> None:
               f"pt {c['point'][1]:.5f},{c['point'][0]:.5f}")
 
 
-def toolkit_answers(call_ids: list[str]) -> dict[str, dict]:
-    sites = {}
+def toolkit_answers(call_ids: list[str]) -> list[tuple[list[float], dict]]:
+    """(evidence point, site answer) of every point site in the given read_sites calls.
+
+    Matching is by the point sent with the call, not by the site label, so a
+    find keeps its receipt when the finds are numbered anew.
+    """
+    out = []
     with open(LOG, encoding="utf-8") as fh:
         for line in fh:
             e = json.loads(line)
             if e.get("call_id") in call_ids and e.get("tool") == "read_sites":
-                for s in e["response"]["payload"]["sites"]:
-                    s["_call_id"] = e["call_id"]
-                    sites[str(s["id"])] = s
-    return sites
+                pts = {str(x["id"]): x["geometry"]["coordinates"] for x in (e["args"].get("sites") or [])
+                       if x["geometry"]["type"] == "Point"}
+                for site in e["response"]["payload"]["sites"]:
+                    if str(site["id"]) in pts:
+                        site["_call_id"] = e["call_id"]
+                        out.append((pts[str(site["id"])], site))
+    return out
 
 
 def attach(ns) -> None:
@@ -173,7 +183,7 @@ def attach(ns) -> None:
     answers = toolkit_answers(ns.call_ids)
     feats, rows = [], []
     for c in sel:
-        a = answers.get(c["id"])
+        a = next((site for pt, site in reversed(answers) if dist_m(pt, c["point"]) <= 1), None)
         if not a:
             print(f"{c['id']}: no read_sites answer, dropped")
             continue
@@ -188,7 +198,7 @@ def attach(ns) -> None:
             print(f"{c['id']}: toolkit does not confirm {c['zones']} at the point, dropped")
             continue
         props = {
-            "id": c["id"], "cls": c["cls"], "jury": c["id"].startswith("F"),
+            "id": c["id"], "cls": c["cls"], "counted": True,
             "lat": c["point"][1], "lon": c["point"][0],
             "confidence_mean": c["confidence_mean"], "confidence_min": c["confidence_min"],
             "area_m2": c["area_m2"], "label_support": c["label_support"],
@@ -217,7 +227,7 @@ def shapes(_ns) -> None:
     """Write the jury finds' outlines as save_shapes features (<= 2,000 vertices)."""
     from shapely.geometry import mapping, shape
     finds = json.loads(OUT_GEOJSON.read_text())["features"]
-    jury = [f for f in finds if f["properties"]["jury"]]
+    jury = [f for f in finds if f["properties"].get("counted", True)]
     tol = 0.00002
     while True:
         feats = []
