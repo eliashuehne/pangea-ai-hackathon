@@ -58,8 +58,16 @@
  "cells_cut": 1362,
  "residents_staying_in_cut_cells": 53891,
  "cut_cells_capped_at_today_density_or_cap": 110,
- "receiving_cells_eligible_block_rows_16_plus": 0,
- "residents_moved_from_block_rows_16_plus": 15041,
+ "south": {
+  "south_of_lat": 39.42346,
+  "cells": 7827,
+  "cells_with_a_safe_part": 196,
+  "residents_on_cells_with_a_safe_part": 15,
+  "built_m2_on_safe_parts": 1327,
+  "cells_with_a_safe_part_green_share_at_least_0_5": 191,
+  "receiving_cells_eligible": 0,
+  "residents_moved": 15041
+ },
  "zone_mask": {
   "flood_river:in_zone": {
    "native_pixel_subcells": 3,
@@ -100,6 +108,10 @@
    "margin_subcells": 10
   }
  },
+ "boundary_mask_50m": {
+  "valid_cells_50m": 74430,
+  "area_km2": 142.8
+ },
  "receiving_cells_used": 1747,
  "receiving_cells_eligible": 4113,
  "receiving_cells_eligible_cut": 420,
@@ -118,7 +130,7 @@
  "max_staying_cell_density_per_ha": 960.1,
  "self_check": {
   "zone_check_passed": true,
-  "zone_check_rule": "(1) every district rectangle, read back by its lon/lat bounds, overlaps no cell with a zone share above 0 on the finest grid of each hazard (decisive: 50 m river and coast, 20 m wildfire, 100 m liquefaction and landslide); the 100 m river, coast and wildfire bands are listed for information only: a cut cell overlaps a 100 m cell whose zone share is above 0 while its own sub-cells lie outside the zone. (2) no rectangle comes closer than the margin to the 10 m zone mask",
+  "zone_check_rule": "(1) every district rectangle, read back by its lon/lat bounds, overlaps no cell with a zone share above 0 on the finest grid of each hazard (decisive: 50 m river and coast, 20 m wildfire, 100 m liquefaction and landslide); the 100 m river, coast and wildfire bands are listed for information only: a cut cell overlaps a 100 m cell whose zone share is above 0 while its own sub-cells lie outside the zone. (2) no rectangle comes closer than the margin to the 10 m zone mask. (3) in every housing cell the 100 m zone count plus the kept sub-cells fits into 100 sub-cells",
   "per_band": {
    "flood_river:in_zone@100m": {
     "rectangles_on_cells_with_zone_share": 386,
@@ -179,6 +191,13 @@
     "rectangles_closer_than_margin": 0
    }
   },
+  "housing_cells_where_zone_count_plus_kept_exceeds_100": {
+   "flood_river:in_zone": 0,
+   "flood_coast": 0,
+   "liquefaction:in_zone": 0,
+   "landslide:in_zone": 0,
+   "wildfire:in_zone": 0
+  },
   "read_sites_calibration": {
    "available": true,
    "save_shapes": "cbfeb3748c7412d0",
@@ -193,6 +212,42 @@
    ],
    "zone_subcells_in_superset_mask": 2129,
    "match": true
+  },
+  "lattice_evidence": {
+   "whole_counts_flood_river:in_zone@50m": [
+    24399,
+    24494
+   ],
+   "whole_counts_flood_coast@50m": [
+    30980,
+    31252
+   ],
+   "whole_counts_flood_river:in_zone@100m": [
+    7009,
+    7140
+   ],
+   "whole_counts_flood_coast@100m": [
+    8219,
+    8524
+   ],
+   "whole_counts_wildfire:in_zone@100m": [
+    4005,
+    4177
+   ],
+   "whole_counts_wildfire:in_zone@20m_south": [
+    279483,
+    279483
+   ],
+   "edge_rows_flood_river:in_zone": {
+    "cases": 983,
+    "on_30m_rows": 983,
+    "on_90m_rows": 901
+   },
+   "edge_rows_flood_coast": {
+    "cases": 140,
+    "on_30m_rows": 140,
+    "on_90m_rows": 37
+   }
   },
   "population_ok": true,
   "max_receiving_cell_density_per_ha": 313.9,

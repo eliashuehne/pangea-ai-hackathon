@@ -1,0 +1,506 @@
+[
+ {
+  "id": "housing.population_declared",
+  "value": 860025,
+  "unit": "residents",
+  "what": "Residents over all districts of plan v1",
+  "call_ids": [
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum of districts.geojson residents; block totals rounded by largest remainder to check_city's 860,025.26",
+  "note": null
+ },
+ {
+  "id": "housing.residents_in_zone_today_lower",
+  "value": 110419,
+  "unit": "residents",
+  "what": "Residents in at least one counted zone today (lower bound)",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum over 100 m cells of population x max(zone shares); data/derived/valencia_exposure_100m.json",
+  "note": "scripts/grid_stats.py"
+ },
+ {
+  "id": "housing.residents_in_zone_today_upper",
+  "value": 111526,
+  "unit": "residents",
+  "what": "Residents in at least one counted zone today (upper bound)",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum over 100 m cells of population x min(1, sum of zone shares)",
+  "note": "scripts/grid_stats.py"
+ },
+ {
+  "id": "housing.residents_moved",
+  "value": 151257,
+  "unit": "residents",
+  "what": "Residents who move in plan v1",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum over 100 m cells of population x (1 - share kept); share kept = OSM footprint on kept 10 m sub-cells / footprint on the cell, capped at today's cell density or the cap",
+  "note": null
+ },
+ {
+  "id": "housing.residents_moved_v0",
+  "value": 170323,
+  "unit": "residents",
+  "what": "Residents who move in plan v0 (whole 100 m cells, edge cells move)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "v0 rules recomputed in the same build",
+  "note": null
+ },
+ {
+  "id": "housing.residents_staying_in_cut_cells",
+  "value": 53891,
+  "unit": "residents",
+  "what": "Residents who keep their homes on the safe part of a cut 100 m cell",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum over cut cells of population x share kept",
+  "note": null
+ },
+ {
+  "id": "housing.cells_cut",
+  "value": 1362,
+  "unit": "cells",
+  "what": "Populated 100 m cells cut at a zone edge or the city edge",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "count",
+  "note": null
+ },
+ {
+  "id": "housing.move_distance_mean_m",
+  "value": 1808,
+  "unit": "m",
+  "what": "Mean move, resident-weighted (plan v1)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.move_distance_mean_m_v0",
+  "value": 1768,
+  "unit": "m",
+  "what": "Mean move, resident-weighted (plan v0)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.move_distance_median_m",
+  "value": 850,
+  "unit": "m",
+  "what": "Median move, resident-weighted (plan v1)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.move_distance_median_m_v0",
+  "value": 810,
+  "unit": "m",
+  "what": "Median move, resident-weighted (plan v0)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.move_distance_p95_m",
+  "value": 12914,
+  "unit": "m",
+  "what": "95th percentile move, resident-weighted (plan v1)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.move_distance_p95_m_v0",
+  "value": 10444,
+  "unit": "m",
+  "what": "95th percentile move, resident-weighted (plan v0)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.move_distance_max_m",
+  "value": 16479,
+  "unit": "m",
+  "what": "Longest move (plan v1)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.move_distance_max_m_v0",
+  "value": 20271,
+  "unit": "m",
+  "what": "Longest move (plan v0)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.residents_moved_over_5km",
+  "value": 10484,
+  "unit": "residents",
+  "what": "Residents moving more than 5 km (plan v1)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.residents_moved_over_5km_v0",
+  "value": 11461,
+  "unit": "residents",
+  "what": "Residents moving more than 5 km (plan v0)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "28b471bd4bc88dc6"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "straight line between 100 m cell centres, equirectangular at the grid's mid latitude",
+  "note": null
+ },
+ {
+  "id": "housing.density_cap_per_ha",
+  "value": 313.9,
+  "unit": "residents per ha",
+  "what": "Density cap for receiving cells",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "P90 of residents per ha over 10139 populated interior cells",
+  "note": "unchanged from v0"
+ },
+ {
+  "id": "housing.max_receiving_cell_density_per_ha",
+  "value": 313.9,
+  "unit": "residents per ha",
+  "what": "Densest receiving cell after the moves (on its kept area)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "max over receiving cells of residents / kept area",
+  "note": null
+ },
+ {
+  "id": "housing.max_district_density_per_ha",
+  "value": 469.2,
+  "unit": "residents per ha",
+  "what": "Densest district (block of 10 x 10 cells)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "max over districts of residents / kept area",
+  "note": "above the cap because dense cells keep their residents"
+ },
+ {
+  "id": "housing.cells_above_cap_today",
+  "value": 1014,
+  "unit": "cells",
+  "what": "100 m cells denser than the cap today",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "count of cells with population / area above the cap",
+  "note": null
+ },
+ {
+  "id": "housing.residents_in_cells_above_cap_today",
+  "value": 300637,
+  "unit": "residents",
+  "what": "Residents of cells denser than the cap today",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum of population over those cells",
+  "note": null
+ },
+ {
+  "id": "housing.max_cell_density_today_per_ha",
+  "value": 960.1,
+  "unit": "residents per ha",
+  "what": "Densest 100 m cell today",
+  "call_ids": [
+   "6b9539797ece4388"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "max of population / cell area",
+  "note": null
+ },
+ {
+  "id": "housing.districts",
+  "value": 146,
+  "unit": "districts",
+  "what": "Districts in plan v1",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "count",
+  "note": null
+ },
+ {
+  "id": "housing.district_vertices_total",
+  "value": 5945,
+  "unit": "vertices",
+  "what": "Vertices over all district polygons",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "5 per rectangle",
+  "note": null
+ },
+ {
+  "id": "housing.freed_area_m2",
+  "value": 37394313,
+  "unit": "m2",
+  "what": "Freed land: zone and margin parts of cells that held residents or buildings",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum of 10 m sub-cell areas",
+  "note": null
+ },
+ {
+  "id": "housing.freed_built_m2_before",
+  "value": 5989024,
+  "unit": "m2",
+  "what": "Built surface on the freed land today (0 in the plan)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum over cells of GHSL built surface x (1 - share kept)",
+  "note": null
+ },
+ {
+  "id": "housing.margin_m",
+  "value": 20,
+  "unit": "m",
+  "what": "Clearance between every district and the river, coast and wildfire zone masks",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "margin in 10 m sub-cells x 10",
+  "note": null
+ },
+ {
+  "id": "housing.south_residents_moved",
+  "value": 15041,
+  "unit": "residents",
+  "what": "Residents who move from south of 39.42346 N (Albufera villages)",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum of moved residents over cells in block rows 16 and below",
+  "note": null
+ },
+ {
+  "id": "housing.south_receiving_cells_eligible",
+  "value": 0,
+  "unit": "cells",
+  "what": "Receiving cells south of the same latitude",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "count",
+  "note": null
+ },
+ {
+  "id": "housing.south_residents_on_safe_parts",
+  "value": 15,
+  "unit": "residents",
+  "what": "Residents today on cells there that have any safe part",
+  "call_ids": [
+   "6b9539797ece4388",
+   "b208de52e1b9ee72",
+   "f918acca8b8e9845",
+   "3196f065595ece15",
+   "28b471bd4bc88dc6",
+   "1c93ea29099c3ea4",
+   "9924905561477caa"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum",
+  "note": null
+ },
+ {
+  "id": "housing.calibration_subcells_in_test_polygon",
+  "value": 3250,
+  "unit": "10 m sub-cells",
+  "what": "Sub-cells whose centres fall inside the logged read_sites test rectangle",
+  "call_ids": [
+   "cbfeb3748c7412d0",
+   "80c57338d4b30dcc"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "count on the 10 m lattice",
+  "note": "read_sites zone_share x this count is the whole number 1931"
+ },
+ {
+  "id": "housing.calibration_zone_subcells_interval",
+  "value": [
+   1928,
+   1938
+  ],
+  "unit": "10 m sub-cells",
+  "what": "Zone sub-cells the 50 m counts allow inside the test rectangle",
+  "call_ids": [
+   "cbfeb3748c7412d0",
+   "80c57338d4b30dcc",
+   "b208de52e1b9ee72"
+  ],
+  "script": "python3 -I scripts/build_plan.py",
+  "formula": "sum over overlapped 50 m cells of [max(0, z - (25 - o)), min(z, o)]",
+  "note": "read_sites reports 1931"
+ }
+]

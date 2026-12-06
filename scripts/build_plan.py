@@ -49,6 +49,9 @@ Rules (v1; the v0 rules are kept where not named here):
   fails the build if one touches a counted zone or its one-cell margin.
 
 Usage: python3 -I scripts/build_plan.py [--sample N]
+       python3 -I scripts/build_plan.py --margin-flood-subcells N [--write]
+       (variant margin for river and coast in 10 m sub-cells; recorded in
+       data/numbers/housing_variants.json, plan files written only with --write)
 Outputs: plan/districts.geojson, plan/freed_land.geojson, plan/moves.json,
 plan/plan_meta.json, data/numbers/housing.json.
 """
@@ -256,6 +259,40 @@ def count_in(lat, arr, y0, x0, y1, x1):
     return sum(arr[yy * SX + x0: yy * SX + x1 + 1].count(1) for yy in range(y0, y1 + 1))
 
 
+def lattice_evidence(lat, f50, m50, n50, ba, A, ma, f20s, m20s, gy0):
+    """Evidence for the 10 m lattice, recomputed on every build.
+
+    (1) zone shares are whole counts of 10 m sub-cells; (2) in horizontal flood strips
+    (a partial 50 m cell with share 0 above and 1 below) the zone edge falls on a
+    global sub-cell row divisible by 3 (30 m) and, for the river, mostly by 9 (90 m)."""
+    out = {}
+    for name, band, per in (("flood_river:in_zone@50m", f50["flood_river:in_zone"], 25),
+                            ("flood_coast@50m", f50["flood_coast"], 25),
+                            ("flood_river:in_zone@100m", ba[A["flood_river:in_zone"]], 100),
+                            ("flood_coast@100m", ba[A["flood_coast"]], 100),
+                            ("wildfire:in_zone@100m", ba[A["wildfire:in_zone"]], 100),
+                            ("wildfire:in_zone@20m_south", f20s["wildfire:in_zone"], 4)):
+        vals = [v for v in band if v == v and v > 0]
+        whole = sum(1 for v in vals if abs(v * per - round(v * per)) < 1e-3)
+        out[f"whole_counts_{name}"] = [whole, len(vals)]
+    k, oy, ox = n50
+    w, h = m50["width"], m50["height"]
+    for hz in ("flood_river:in_zone", "flood_coast"):
+        arr = f50[hz]
+        mod3 = mod9 = cases = 0
+        for r in range(1, h - 1):
+            for c in range(w):
+                v, up, dn = arr[r * w + c], arr[(r - 1) * w + c], arr[(r + 1) * w + c]
+                if v == v and 0 < v < 1 and up == 0 and dn == 1 and abs(v * k - round(v * k)) < 1e-3:
+                    first = oy + k * r + k - round(v * k)   # first zone sub-cell row
+                    g = first + gy0
+                    cases += 1
+                    mod3 += g % 3 == 0
+                    mod9 += g % 9 == 0
+        out[f"edge_rows_{hz}"] = {"cases": cases, "on_30m_rows": mod3, "on_90m_rows": mod9}
+    return out
+
+
 def calibrate(lat, zmask, band50, meta50, nest50):
     """Re-count a logged read_sites receipt on the 10 m lattice.
 
@@ -388,12 +425,119 @@ def move_stats(flows):
     }
 
 
+def write_numbers(meta: dict) -> None:
+    """Register of the plan's figures: data/numbers/housing.json (rule: no figure without source)."""
+    script = "python3 -I scripts/build_plan.py"
+    grids = [SOURCES[k] for k in ("grid_people_hazards", "grid_flood_50m", "grid_wildfire_20m_north",
+                                  "grid_wildfire_20m_south")]
+    v0 = meta["v0_baseline"]
+    sc = meta["self_check"]
+    cal = sc["read_sites_calibration"]
+    alloc = grids + [SOURCES["grid_land_cover"], SOURCES["buildings"], SOURCES["check_city"]]
+
+    def n(id_, value, unit, what, call_ids, formula, note=None):
+        return {"id": id_, "value": value, "unit": unit, "what": what, "call_ids": call_ids,
+                "script": script, "formula": formula, "note": note}
+
+    out = [
+        n("housing.population_declared", meta["population_declared"], "residents",
+          "Residents over all districts of plan v1", [SOURCES["check_city"]],
+          "sum of districts.geojson residents; block totals rounded by largest remainder to "
+          "check_city's 860,025.26", None),
+        n("housing.residents_in_zone_today_lower", meta["residents_in_zone_today_lower"], "residents",
+          "Residents in at least one counted zone today (lower bound)", [SOURCES["grid_people_hazards"]],
+          "sum over 100 m cells of population x max(zone shares); data/derived/valencia_exposure_100m.json",
+          "scripts/grid_stats.py"),
+        n("housing.residents_in_zone_today_upper", meta["residents_in_zone_today_upper"], "residents",
+          "Residents in at least one counted zone today (upper bound)", [SOURCES["grid_people_hazards"]],
+          "sum over 100 m cells of population x min(1, sum of zone shares)", "scripts/grid_stats.py"),
+        n("housing.residents_moved", meta["residents_moved"], "residents",
+          "Residents who move in plan v1", alloc,
+          "sum over 100 m cells of population x (1 - share kept); share kept = OSM footprint on "
+          "kept 10 m sub-cells / footprint on the cell, capped at today's cell density or the cap", None),
+        n("housing.residents_moved_v0", v0["residents_moved"], "residents",
+          "Residents who move in plan v0 (whole 100 m cells, edge cells move)",
+          [SOURCES["grid_people_hazards"], SOURCES["grid_land_cover"]],
+          "v0 rules recomputed in the same build", None),
+        n("housing.residents_staying_in_cut_cells", meta["residents_staying_in_cut_cells"], "residents",
+          "Residents who keep their homes on the safe part of a cut 100 m cell", alloc,
+          "sum over cut cells of population x share kept", None),
+        n("housing.cells_cut", meta["cells_cut"], "cells",
+          "Populated 100 m cells cut at a zone edge or the city edge", grids, "count", None),
+    ]
+    for key, unit, what in (("move_distance_mean_m", "m", "Mean move, resident-weighted"),
+                            ("move_distance_median_m", "m", "Median move, resident-weighted"),
+                            ("move_distance_p95_m", "m", "95th percentile move, resident-weighted"),
+                            ("move_distance_max_m", "m", "Longest move"),
+                            ("residents_moved_over_5km", "residents", "Residents moving more than 5 km")):
+        f = "straight line between 100 m cell centres, equirectangular at the grid's mid latitude"
+        out.append(n(f"housing.{key}", meta[key], unit, what + " (plan v1)", alloc, f, None))
+        out.append(n(f"housing.{key}_v0", v0[key], unit, what + " (plan v0)",
+                     [SOURCES["grid_people_hazards"], SOURCES["grid_land_cover"]], f, None))
+    out += [
+        n("housing.density_cap_per_ha", meta["density_cap_per_ha"], "residents per ha",
+          "Density cap for receiving cells", [SOURCES["grid_people_hazards"]],
+          meta["density_cap_rule"], "unchanged from v0"),
+        n("housing.max_receiving_cell_density_per_ha", sc["max_receiving_cell_density_per_ha"],
+          "residents per ha", "Densest receiving cell after the moves (on its kept area)", alloc,
+          "max over receiving cells of residents / kept area", None),
+        n("housing.max_district_density_per_ha", meta["max_district_density_per_ha"],
+          "residents per ha", "Densest district (block of 10 x 10 cells)", alloc,
+          "max over districts of residents / kept area", "above the cap because dense cells keep their residents"),
+        n("housing.cells_above_cap_today", meta["cells_above_cap_today"], "cells",
+          "100 m cells denser than the cap today", [SOURCES["grid_people_hazards"]],
+          "count of cells with population / area above the cap", None),
+        n("housing.residents_in_cells_above_cap_today", meta["residents_in_cells_above_cap_today"],
+          "residents", "Residents of cells denser than the cap today", [SOURCES["grid_people_hazards"]],
+          "sum of population over those cells", None),
+        n("housing.max_cell_density_today_per_ha", meta["max_cell_density_today_per_ha"],
+          "residents per ha", "Densest 100 m cell today", [SOURCES["grid_people_hazards"]],
+          "max of population / cell area", None),
+        n("housing.districts", meta["districts"], "districts", "Districts in plan v1", alloc, "count", None),
+        n("housing.district_vertices_total", meta["district_vertices_total"], "vertices",
+          "Vertices over all district polygons", alloc, "5 per rectangle", None),
+        n("housing.freed_area_m2", meta["freed_area_m2"], "m2",
+          "Freed land: zone and margin parts of cells that held residents or buildings", grids,
+          "sum of 10 m sub-cell areas", None),
+        n("housing.freed_built_m2_before", meta["freed_built_m2_before"], "m2",
+          "Built surface on the freed land today (0 in the plan)", grids,
+          "sum over cells of GHSL built surface x (1 - share kept)", None),
+        n("housing.margin_m", 10 * meta["self_check"]["margin"]["flood_river:in_zone"]["margin_subcells"],
+          "m", "Clearance between every district and the river, coast and wildfire zone masks", grids,
+          "margin in 10 m sub-cells x 10", None),
+        n("housing.south_residents_moved", meta["south"]["residents_moved"], "residents",
+          f"Residents who move from south of {meta['south']['south_of_lat']} N (Albufera villages)",
+          alloc, "sum of moved residents over cells in block rows 16 and below", None),
+        n("housing.south_receiving_cells_eligible", meta["south"]["receiving_cells_eligible"], "cells",
+          "Receiving cells south of the same latitude", alloc, "count", None),
+        n("housing.south_residents_on_safe_parts", meta["south"]["residents_on_cells_with_a_safe_part"],
+          "residents", "Residents today on cells there that have any safe part", alloc, "sum", None),
+    ]
+    if cal.get("available"):
+        out += [
+            n("housing.calibration_subcells_in_test_polygon", cal["subcells_in_polygon"], "10 m sub-cells",
+              "Sub-cells whose centres fall inside the logged read_sites test rectangle",
+              [cal["save_shapes"], cal["read_sites"]], "count on the 10 m lattice",
+              "read_sites zone_share x this count is the whole number "
+              f"{round(cal['read_sites_zone_subcells'])}"),
+            n("housing.calibration_zone_subcells_interval", cal["zone_subcells_allowed_by_50m_counts"],
+              "10 m sub-cells", "Zone sub-cells the 50 m counts allow inside the test rectangle",
+              [cal["save_shapes"], cal["read_sites"], SOURCES["grid_flood_50m"]],
+              "sum over overlapped 50 m cells of [max(0, z - (25 - o)), min(z, o)]",
+              f"read_sites reports {round(cal['read_sites_zone_subcells'])}"),
+        ]
+    dst = ROOT / "data/numbers/housing.json"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+
+
 def main(argv) -> int:
     sample = int(argv[argv.index("--sample") + 1]) if "--sample" in argv else None
     if "--margin-flood-subcells" in argv:  # variant (e.g. 5 = one 50 m cell); outputs not written
         m_ = int(argv[argv.index("--margin-flood-subcells") + 1])
         MARGIN_SUB["flood_river:in_zone"] = MARGIN_SUB["flood_coast"] = m_
-        sample = sample or -1
+        if "--write" not in argv:
+            sample = sample or -1
     na, ba, ma = read_grid(str(GRID_A))
     nb, bb, mb = read_grid(str(GRID_B))
     assert all(ma[k] == mb[k] for k in ("width", "height", "pixel_deg", "west", "north"))
@@ -526,6 +670,7 @@ def main(argv) -> int:
                 x = row.find(1, e) if e < SX else -1
         paint(lat, dmask[h], rows, MARGIN_SUB[h])
     calibration = calibrate(lat, zmask, f50["flood_river:in_zone"], m50, n50)
+    evidence = lattice_evidence(lat, f50, m50, n50, ba, A, ma, f20s, m20s, gy0)
 
     acc = 0
     for bit_i, h in enumerate(counted):
@@ -561,6 +706,12 @@ def main(argv) -> int:
             if a < b:
                 inb[a:b] = b"\x01" * (b - a)
 
+    def area50_km2(i):
+        la = m50["north"] - (i // w50 + 0.5) * m50["pixel_deg"]
+        return (m50["pixel_deg"] * 111320 * math.cos(math.radians(la))) * (m50["pixel_deg"] * 110574) / 1e6
+
+    boundary_mask = {"valid_cells_50m": sum(valid50),
+                     "area_km2": round(sum(area50_km2(i) for i, ok in enumerate(valid50) if ok), 1)}
     foot = footprint_samples(lat, BUILDINGS)
 
     # 20 m land cover over kept sub-cells (for cut receiving cells)
@@ -628,6 +779,16 @@ def main(argv) -> int:
     sources = [i for i in range(n_cells) if inside[i] and num(pop[i]) * (1 - share[i]) > 1e-9]
     need = {i: num(pop[i]) * (1 - share[i]) for i in sources}
 
+    south = [i for i in range(n_cells) if inside[i] and i // W >= 16 * BLOCK]
+    south_kept = [i for i in south if n_kept[i] > 0]
+    south_stats = {
+        "south_of_lat": round(north - 16 * BLOCK * px, 5),
+        "cells": len(south),
+        "cells_with_a_safe_part": len(south_kept),
+        "residents_on_cells_with_a_safe_part": round(sum(num(pop[i]) for i in south_kept)),
+        "built_m2_on_safe_parts": round(sum(num(built[i]) * share[i] for i in south_kept)),
+        "cells_with_a_safe_part_green_share_at_least_0_5": sum(1 for i in south_kept if green[i] >= 0.5),
+    }
     receive, room0, rec_lc = [], {}, {}
     for i in range(n_cells):
         if not inside[i] or num(built[i]) <= 0 or n_kept[i] < MIN_KEPT_TO_RECEIVE:
@@ -757,8 +918,16 @@ def main(argv) -> int:
             if count_in(lat, zmask[hz], y0 - m_, x0 - m_, y1 + m_, x1 + m_):
                 bad += 1
         margin_check[hz] = {"margin_subcells": m_, "rectangles_closer_than_margin": bad}
+    # raster-only count check, independent of the zone mask: in every housing cell the
+    # zone sub-cells (share x 100) and the kept sub-cells must fit into the 100 sub-cells
+    count_room = {}
+    for hz in counted:
+        band = ba[A[hz]]
+        count_room[hz] = sum(1 for i in housing
+                             if round(num(band[i]) * 100) + n_kept[i] > SUB * SUB)
     zone_ok = (all(v["rectangles_on_cells_with_zone_share"] == 0 for v in check.values() if v["decisive"])
-               and all(v["rectangles_closer_than_margin"] == 0 for v in margin_check.values()))
+               and all(v["rectangles_closer_than_margin"] == 0 for v in margin_check.values())
+               and all(v == 0 for v in count_room.values()))
 
     # density checks on receiving cells
     rec_after = [(cell_res[i] / (kept_area_m2(i) / 1e4), i) for i in moved_in if moved_in[i] > 0]
@@ -775,10 +944,13 @@ def main(argv) -> int:
                             "landslide); the 100 m river, coast and wildfire bands are listed for "
                             "information only: a cut cell overlaps a 100 m cell whose zone share is "
                             "above 0 while its own sub-cells lie outside the zone. (2) no rectangle "
-                            "comes closer than the margin to the 10 m zone mask"),
+                            "comes closer than the margin to the 10 m zone mask. (3) in every housing cell the "
+                            "100 m zone count plus the kept sub-cells fits into 100 sub-cells"),
         "per_band": check,
         "margin": margin_check,
+        "housing_cells_where_zone_count_plus_kept_exceeds_100": count_room,
         "read_sites_calibration": calibration,
+        "lattice_evidence": evidence,
         "population_ok": population_declared == POPULATION_2025,
         "max_receiving_cell_density_per_ha": round(max_rec_density, 1),
         "receiving_cells_within_cap": max_rec_density <= cap + 1e-6,
@@ -788,9 +960,17 @@ def main(argv) -> int:
     meta_props = {"plan": "valencia_housing_v1", "sources": SOURCES,
                   "geometry": "MultiPolygon of sub-cell rectangles (1/10 of a 100 m cell), inset 0.1 m"}
     if sample == -1:
-        print(json.dumps({"margin_subcells": MARGIN_SUB, **stats, "orders": {o: runs[o][2] for o in runs},
-                          "cells_cut": sum(1 for i in kept if num(pop[i]) > 0),
-                          "zone_check_passed": zone_ok, "calibration": calibration}, indent=1))
+        variant = {"command": "python3 -I " + " ".join(["scripts/build_plan.py"] + argv[1:]),
+                   "margin_subcells": MARGIN_SUB, **stats,
+                   "cells_cut": sum(1 for i in kept if num(pop[i]) > 0),
+                   "residents_staying_in_cut_cells": round(sum(stay_res[i] for i in kept)),
+                   "zone_check_passed": zone_ok}
+        vpath = ROOT / "data/numbers/housing_variants.json"
+        known = json.loads(vpath.read_text()) if vpath.exists() else []
+        known = [v for v in known if v["command"] != variant["command"]] + [variant]
+        vpath.parent.mkdir(parents=True, exist_ok=True)
+        vpath.write_text(json.dumps(known, indent=1) + "\n")
+        print(json.dumps(variant, indent=1))
         return 0
     if sample:
         out = {"type": "FeatureCollection", "name": "valencia_housing_v1_districts_sample",
@@ -874,9 +1054,11 @@ def main(argv) -> int:
         "cells_cut": len(cut_cells),
         "residents_staying_in_cut_cells": round(sum(stay_res[i] for i in cut_cells)),
         "cut_cells_capped_at_today_density_or_cap": capped_cut,
-        "receiving_cells_eligible_block_rows_16_plus": sum(1 for i in receive if i // W >= 16 * BLOCK),
-        "residents_moved_from_block_rows_16_plus": round(sum(need[i] for i in sources if i // W >= 16 * BLOCK)),
+        "south": {**south_stats,
+                  "receiving_cells_eligible": sum(1 for i in receive if i // W >= 16 * BLOCK),
+                  "residents_moved": round(sum(need[i] for i in sources if i // W >= 16 * BLOCK))},
         "zone_mask": zone_info,
+        "boundary_mask_50m": boundary_mask,
         "receiving_cells_used": sum(1 for v in moved_in.values() if v > 0),
         "receiving_cells_eligible": len(receive),
         "receiving_cells_eligible_cut": sum(1 for i in receive if i in kept),
@@ -897,6 +1079,7 @@ def main(argv) -> int:
         "self_check": self_check,
     }
     (PLAN / "plan_meta.json").write_text(json.dumps(meta, indent=1))
+    write_numbers(meta)
     print(json.dumps(meta, indent=1))
     if not (zone_ok and self_check["population_ok"] and self_check["receiving_cells_within_cap"]):
         print("SELF-CHECK FAILED", file=sys.stderr)
