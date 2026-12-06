@@ -49,11 +49,13 @@ import math
 import sys
 from collections import defaultdict
 
-from ..grid import num
+from ..calllog import call_ids
+from ..grid import Grid, num
+from ..network import metres
 from ..paths import REPO_ROOT as ROOT
 from .transit import (
-    BASELINE_GROUPS, BRIDGE_WORDS, CALL, FILES, OUT as TRANSIT_OUT, RADIUS_M, Grid, LineIndex,
-    lines_of, merge_fragment, metres, sha256,
+    BASELINE_GROUPS, BRIDGE_WORDS, CALL, FILES, OUT as TRANSIT_OUT, RADIUS_M, LineIndex,
+    lines_of, merge_fragment, sha256,
 )
 
 SCRIPT = "backend/twin_api/systems/transit_events.py"
@@ -186,14 +188,6 @@ class CellAccess:
                 "median_distance_m": None if med is None else int(round(med / 10.0) * 10)}
 
 
-def logged_call_ids():
-    ids = set()
-    for line in open(ROOT / "data/calllog.jsonl", encoding="utf-8"):
-        if line.strip():
-            ids.add(json.loads(line).get("call_id"))
-    return ids
-
-
 # ---------------------------------------------------------------- 1. crossings by event
 
 def crossing_events(crossings_fc, coverage):
@@ -232,10 +226,10 @@ def crossing_events(crossings_fc, coverage):
             else:
                 k = "grade"
             kinds.append(k)
-            c50 = g50.cell(lon, lat)
+            c50 = g50.cell_trunc(lon, lat)
             row = {"zone": num(z50[c50]) > 0, "d50": num(d50[c50])}
             for e, (g, band) in ev_band.items():
-                row[e] = num(band[g.cell(lon, lat)])
+                row[e] = num(band[g.cell_trunc(lon, lat)])
             rows.append(row)
         kinds = grow_deck(kinds, [r["d50"] for r in rows])
         step = p["length_m"] / len(pts) if pts else 0.0
@@ -498,7 +492,7 @@ def main(argv=None) -> int:
     coverage = json.load(open(ROOT / TRANSIT_OUT["coverage"], encoding="utf-8"))
     plan_path = ROOT / "plan/districts.geojson"
     plan = json.load(open(plan_path, encoding="utf-8"))
-    logged = logged_call_ids()
+    logged = call_ids()
     plan_info = {"file": "plan/districts.geojson", "cells": "plan/cells.csv",
                  "version": (plan.get("plan") or {}).get("plan") or plan.get("name"),
                  "sha256": sha256(plan_path), "cells_sha256": sha256(ROOT / "plan/cells.csv"),

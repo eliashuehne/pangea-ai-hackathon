@@ -15,6 +15,7 @@ import math
 import re
 from pathlib import Path
 
+from .calllog import calls_by_id
 from .paths import REPO_ROOT
 
 CALL_ID = re.compile(r"^[0-9a-f]{16}$")
@@ -36,15 +37,8 @@ def new_id(old: str, city: str, area: str) -> str:
 
 
 def call_tools(calllog: Path = REPO_ROOT / "data/calllog.jsonl") -> dict[str, str]:
-    tools = {}
-    for line in calllog.read_text(encoding="utf-8").splitlines():
-        try:
-            rec = json.loads(line)
-        except ValueError:
-            continue
-        if rec.get("call_id"):
-            tools[rec["call_id"]] = rec.get("tool", "")
-    return tools
+    calls = calls_by_id(calllog, keep="last", skip_invalid=True)
+    return {cid: rec.get("tool", "") for cid, rec in calls.items()}
 
 
 def _same(a, b) -> bool:

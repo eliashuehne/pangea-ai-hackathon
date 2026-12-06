@@ -63,8 +63,8 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+from .calllog import LOG, calls_by_id
 from .paths import REPO_ROOT as ROOT
-LOG = ROOT / "data" / "calllog.jsonl"
 FRAGMENTS = ROOT / "data" / "numbers.d"
 REGISTER = ROOT / "data" / "numbers.json"
 README = ROOT / "README.md"
@@ -95,19 +95,7 @@ class Problem(Exception):
 # ---------------------------------------------------------------- inputs
 
 def load_log() -> dict:
-    calls = {}
-    if not LOG.exists():
-        return calls
-    with open(LOG, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line:
-                continue
-            entry = json.loads(line)
-            cid = entry.get("call_id")
-            if cid and cid not in calls:
-                calls[cid] = entry
-    return calls
+    return calls_by_id(LOG, missing_ok=True)
 
 
 def load_fragments() -> tuple[list, list]:
