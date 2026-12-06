@@ -28,7 +28,7 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
       <div id="slot-tour" class="slot"></div>
       <div id="legend"></div>
       <div id="status"></div>
-      <footer>Every number opens its receipt. <button id="help-btn" class="link">Keys <kbd>?</kbd></button></footer>
+      <footer>Click a project to see its numbers and the toolkit call behind each one. <button id="help-btn" class="link">Keys <kbd>?</kbd></button></footer>
     </aside>
     <aside id="card" hidden></aside>
     <div id="caption" hidden></div>

@@ -15,6 +15,9 @@ const LIMITS = { maxPitch: 85, minZoom: 8.5, maxZoom: 19.5 };
 const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
 
 const params = new URLSearchParams(location.search);
+// ?fps=30 advances the twin's clock by exactly 1/30 s per drawn frame, whatever the real time.
+// Use it for frame-by-frame recording, so that a slow recorder still gets a smooth film.
+const FIXED_FPS = Math.max(0, Number(params.get('fps')) || 0);
 
 // ---------------------------------------------------------------- state
 // mode      'today' | 'plan'
@@ -312,7 +315,7 @@ function render() {
 
 let last = performance.now();
 function frame(now) {
-  const dt = Math.min(0.25, (now - last) / 1000);
+  const dt = FIXED_FPS > 0 ? 1 / FIXED_FPS : Math.min(0.25, (now - last) / 1000);
   last = now;
   state.t += dt;
   let active = stepProgress(dt);
@@ -358,7 +361,7 @@ keys.on('c', () => {
 }, 'Copy the camera as JSON (for tour scenes)');
 
 // ---------------------------------------------------------------- URL parameters
-// ?ui=0  ?mode=plan  ?on=river,coast  ?view=lon,lat,zoom,pitch,bearing  ?dpr=1
+// ?ui=0  ?mode=plan  ?on=river,coast  ?view=lon,lat,zoom,pitch,bearing  ?dpr=1  ?fps=30
 if (params.get('ui') === '0') ui.setHidden(true);
 if (params.get('mode') === 'plan') state.mode = 'plan', (state.plan = 1);
 if (params.get('on')) for (const id of params.get('on').split(',')) state.on[id.trim()] = true;
@@ -407,5 +410,11 @@ async function loadTour() {
 }
 
 ui.sync();
-modules.forEach(loadModule);
-loadTour();
+// <body data-ready="1"> is set when every module and the tour have loaded or failed and two
+// frames have been drawn. Recorders and tests can wait for it.
+Promise.allSettled([...modules.map(loadModule), loadTour()]).then(() => {
+  dirty = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.body.dataset.ready = '1';
+  }));
+});

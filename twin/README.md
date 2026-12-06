@@ -2,7 +2,7 @@
 
 A 3D twin of Valencia that runs in the browser. It shows the city today, plays the worst cases, switches between today and the plan, and opens the numbers and the receipt of whatever you click.
 
-No account, no API key, no build step, no map tiles from third parties. Everything it shows is read at run time from the files in this repo.
+It needs no account, no API key, no build step and no map tiles from third parties. Everything it shows is read at run time from the files in this repo.
 
 ## Open it
 
@@ -27,7 +27,7 @@ Then open http://localhost:8000/twin/ . Any static host works too (for example G
 | `?` | List of keys |
 | `Esc` | Close the card |
 
-URL parameters: `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution.
+URL parameters: `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution, `?fps=30` advances the clock by exactly 1/30 s per drawn frame for frame-by-frame recording. The page sets `<body data-ready="1">` once everything has loaded.
 
 ## Where every layer comes from
 
@@ -160,7 +160,8 @@ In the browser console the same object is `twin`, for example `twin.set({on: {ri
 - `layers()` runs on every frame while something animates. Prepare data once in `load()`, keep the `data` arrays identical between frames, and animate with layer props such as `opacity`, `elevationScale` or `visible`. If an accessor must depend on the state, give it an `updateTriggers` value that changes in a few steps, never every frame. 44,000 buildings must not be rebuilt per frame.
 - Set `pickable` only on layers whose click returns a card.
 - No DOM access outside a slot from `ctx.ui.slot(name)`.
-- Text on screen is English.
+- Text on screen is English. Every sentence states what is the case: who, what, how much, from which source. No slogans, no punchlines, no personification, no sentence fragments for effect. Short labels on switches and cards are fine.
+- Animate from the `dt` that `ctx.onFrame` passes or from `state.t`, not from `performance.now()`, so that `?fps=30` recording stays in step.
 
 ## Known gaps
 
