@@ -24,7 +24,7 @@ So wird geprüft: PangeAIs Agent Geoffrey liest das Repo mit. Die Jury rechnet f
 4. **Befund dazu:** Kappt man die Straßen in den Zonen, zerfällt Valencia entlang des alten Flussbetts in zwei Hälften: 355.624 Einwohner (51 %) im Norden und 312.692 (45 %) im Süden. Das Netz braucht deshalb wenige gehärtete Querungen über die Flusszone. Sie sind das Kernstück der Idee.
 5. **Stufen:** Zuerst kürzeste sichere Wege. Das Wachstumsmodell kommt nur, wenn um 02:00 Zeit bleibt.
 6. **Anlass in der Stadt:** Die Flut vom 29.10.2024 zerstörte den einzigen Leitstand der Metro. Die Südstrecke fuhr erst rund acht Monate später wieder. Der Standort des Leitstands liegt in keiner Zone des Toolkits, weil es die kleinen Flussläufe dieser Flut nicht modelliert. Diese Grenze nennen wir offen.
-7. **Einstieg in den Pitch:** San Francisco. Nach einer ersten Schätzung liegt der Veranstaltungsort in der Verflüssigungszone. Vor der Nutzung brauchen wir dafür einen Beleg aus dem Toolkit.
+7. **Einstieg in den Pitch:** San Francisco. Der Veranstaltungsort, 144 Townsend St, liegt laut Toolkit in der Verflüssigungszone (Beleg `dca5dee6abeb0b7d`).
 8. **Bonusmodell:** Es ist für Valencia fertig, mit zehn belegten Funden.
 
 ## 3. Regeln, die Punkte kosten
@@ -69,4 +69,3 @@ Wenn wir hinten liegen, fällt zuerst das Wachstumsmodell weg. Nie gestrichen we
 
 - Frist und Einreichungsweg bei der Orga.
 - Fragen an PangeAI: wie aus dem Vergleich Punkte werden, ob Schutzbauten zählen, ob ein Konto für das Team reicht, ob Geoffrey ein privates Repo lesen kann.
-- Der Beleg für die Lage des Veranstaltungsorts.

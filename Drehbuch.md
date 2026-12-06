@@ -12,13 +12,13 @@ Valencia mit „The Living City“. Stand: Samstag, 05.12.2026, 17:40 Ortszeit. 
 - Altes Flussbett 3,01 m tief an der Ciutat de les Arts i les Ciències (`read_sites` `ef05635ff47b6ea2`, `9d918270b8249ce8`).
 - Netz: 18 gehärtete Querungen über Gefahrenzonen, davon 6 über das alte Flussbett, 3 über den Turia-Kanal, 2 in der flachen Flusszone, 6 an der Küste am Hafen und 1 in der Waldbrandzone bei Pinedo. Alle 18 sind mit `read_sites` belegt, zum Beispiel X4 Pont del Regne de València mit 6,42 m Wassertiefe (`2026-12-05-netzmodell.md`).
 - Nach dem Plan verbindet das Netz 99,50 % aller Einwohner. 16 Bezirke mit 4.335 Einwohnern sind schon heute nicht an das Straßennetz der Stadt angebunden; nur für die heute angebundenen Bezirke gilt, dass keiner abgeschnitten wird.
+- Veranstaltungsort 144 Townsend St, San Francisco: Verflüssigungsklasse „high“, Anteil in der Verflüssigungszone 1; Erdbeben 0,41 g auf Fels bei 475 Jahren Wiederkehr; Flusstiefe 0 m, keine Küstenzone (`read_sites` `dca5dee6abeb0b7d`, Register `data/numbers.d/venue.json`, Branch `plan-v0e`).
 - Leitstand der Metro: Valencia Plaza vom 18.11.2024 und 13.03.2025. Das ist eine Quelle, kein Toolkit-Beleg, und gehört mit Link ins README.
 - Grenze der Daten: València Sud, der Standort des 2024 zerstörten Leitstands, liegt in keiner Zone des Toolkits. Die Flusstiefe ist dort 0 bei 100 und bei 500 Jahren Wiederkehr, alle Zonenanteile sind 0, das Gelände liegt auf 22 m (`read_sites` `155a288d6e32dd58`). Das Toolkit modelliert Flussfluten nur für Einzugsgebiete ab 500 km2, die kleinen Flussläufe der Flut von 2024 also nicht. Twin und Film zeigen den Leitstand deshalb nicht in einer Gefahrenzone, und die Texte trennen die Flut von 2024 vom Worst Case des Toolkits.
 
 ## Was noch fehlt
 
 - [N] und [D]: die Zahl der Umzüge und die mittlere Umzugsweite. Plan v0e nennt 169.936 und 1.798 m; die endgültigen Werte kommen aus `data/numbers.json`.
-- Der Beleg für die Lage des Veranstaltungsorts, 144 Townsend St.
 
 ## Film: 60 Sekunden in der Struktur von demoreel
 
@@ -51,7 +51,7 @@ Eine Person fliegt, eine spricht. Jede Szene liegt auf einer Taste.
 
 | Zeit | Taste | Bild | Sprechsatz |
 |---|---|---|---|
-| 0:00 bis 0:20 | 1 | San Francisco, Markierung am Veranstaltungsort, Zone eingeblendet | We are at 144 Townsend Street in San Francisco. In PangeAI's data this address lies [in the liquefaction zone]. Our project is about Valencia, where a flood in October 2024 shut down the whole metro. |
+| 0:00 bis 0:20 | 1 | San Francisco, Markierung am Veranstaltungsort, Zone eingeblendet | We are at 144 Townsend Street in San Francisco. In PangeAI's data this building stands on ground with high liquefaction susceptibility and lies in the liquefaction zone. The 475-year earthquake reaches 0.41 g on rock here. Our project is about Valencia, where a flood in October 2024 shut down the whole metro. |
 | 0:20 bis 0:50 | 2 | Flug nach Valencia. Flussflut an, Zähler je Gefahr, die Stadt zerfällt. | Valencia has 860,025 residents. In the worst cases, 83,230 of them live in the river flood zone, 13,808 in the coastal flood zone and 33,610 in the wildfire zone. The old riverbed floods 3 metres deep. If the streets inside these zones are closed, the city splits into a northern part with 51 percent of the residents on safe land and a southern part with 45 percent. The flood of 2024 is not in this data: it came down small ravines, and the toolkit models river floods only for catchments of 500 square kilometres or more. At the site of the destroyed control room the toolkit shows no hazard. |
 | 0:50 bis 1:25 | 3 | Der Plan: Zonen leeren sich und werden grün, Viertel verdichten sich. Klick auf ein Viertel. | In our plan nobody lives in a hazard zone and nobody leaves Valencia. [N] residents move to safe land that is already built on, [D] metres on average. People who move fill a cell only up to 313.5 residents per hectare. A tenth of Valencia's populated cells is denser than that today. Cells that are already denser keep their residents and take nobody new. The cleared land becomes parkland. Each district shows a zone share of zero and the receipt for it. |
 | 1:25 bis 2:10 | 4 | Das Netz wächst. Querungen leuchten, Schutzräume an den Knoten. | The street network is designed with a rule from biology. In 2010, researchers fed a slime mould at points arranged like the cities around Tokyo, and it grew a network similar to Tokyo's rail system. We ran the same growth rule on Valencia's streets, with residents as the food and the hazard zones as blocked ground. The resulting network crosses the old riverbed on 6 bridges, which we raise above the flood level. In total it uses 18 raised crossings over hazard zones. Tram lines, tree rows, power cables and the routes to the shelters follow this network. |
@@ -60,6 +60,5 @@ Eine Person fliegt, eine spricht. Jede Szene liegt auf einer Taste.
 
 ## Ausweichfassungen
 
-- **Der Veranstaltungsort liegt nicht in einer Zone:** Szene 1 entfällt. Der Flug beginnt in Valencia mit dem Satz: In October 2024 a flood destroyed the control room of Valencia's metro, and no line could run.
 - **Das Wachstumsmodell wird nicht gebaut** (Entscheidung um 02:00): Dann hat keine Wachstumsregel das Netz erzeugt, und die Sätze über den Schleimpilz entfallen in Film und Flug. Der Hook des Films wird die Metro. Clip 2 heißt dann: The network connects every district by the shortest routes outside the hazard zones.
 - **Ein Zähler steht nicht auf null:** Dann nennt ihr die echte Zahl und den Grund.
