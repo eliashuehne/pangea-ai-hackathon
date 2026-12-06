@@ -4,29 +4,38 @@ From the housing plan (Peter). All toolkit calls run on Johannes' account, so th
 
 ## 1. read_sites check of every district (needed before 21:00)
 
+Peter chose plan v1 (PR #23) over plan v0e (PR #11) for this check on 5 December, 18:20 PT.
+
 **What it proves.** Every district has a zone share of 0 in all five counted zones. That is the Hazard-proof receipt.
 
-**File.** `plan/districts.geojson`, built by `python3 -I scripts/build_plan.py`, plan `valencia_housing_v1`.
+**File.** `plan/districts.geojson` on branch `claude/housing-plan-v1-113445`, built by `python3 -I scripts/build_plan.py` (plan `valencia_housing_v1`). It holds 146 features, each a MultiPolygon of axis-aligned rectangles, with 5,945 vertices in all and at most 140 in one feature.
 
-- 146 features. Each is a MultiPolygon of axis-aligned rectangles.
-- 5,945 vertices in all, at most 140 in one feature. The file is about 0.5 MB.
-- Each feature carries `id`, `residents` and `built_m2` (read_sites reads these two for exposure), plus `receipt: null` and `verified: false`.
+**Calls.** These follow the procedure that verified plan v0e. `scripts/plan_batches.py` and `scripts/verify_plan.py` come from PR #11, by Johannes, unchanged.
 
-**Calls.**
+1. `python3 -I scripts/plan_batches.py` lists 4 batches of at most 50 features and 2,000 vertices:
 
-1. `save_shapes` with the features, in the batches `scripts/plan_batches.py` makes. Keep `id`, `residents` and `built_m2` in the properties. Our only logged save_shapes (`cbfeb3748c7412d0`) saved 3 features, so we do not know the per-call limit. If a batch is refused, halve it.
-2. `read_sites` with `sites_ref` from step 1 and `boundary_ref` `e39384d8b7900f24`. Use layers `["flood_river", "flood_coast", "liquefaction", "landslide", "wildfire"]`.
-   - The `exposure` block lists every hazard whatever the layers (read_sites `80c57338d4b30dcc` asked for three layers and returned all seven hazards). The five layers add the values per zone.
-   - With 5 layers read_sites returned 8 sites per page (`ef05635ff47b6ea2`: "read 8 of 16 sites at 5 layers"). Expect about 19 pages for 146 districts. Repeat with `offset` until the summary no longer asks for more.
+   | Batch | Features | Vertices | Ids |
+   |---|---|---|---|
+   | 1 | 50 | 1,985 | D-00-00 to D-06-08 |
+   | 2 | 50 | 1,585 | D-07-08 to D-08-12 |
+   | 3 | 38 | 1,995 | D-09-12 to D-05-15 |
+   | 4 | 8 | 380 | D-06-15 to D-14-27 |
 
-**Pass rule per district.**
+2. `save_shapes` with `features` = the output of `python3 -I scripts/plan_batches.py 1`. Then send batches 2, 3 and 4 the same way, each with `append_to` = the `ref` of the previous call. The ref of the fourth call holds all 146 features. v0e used the same chain: `a0b06b473997ecca`, then `9b19979eb334a073`, then `59b60275c55592e9`.
+3. `read_sites` with `sites_ref` = that ref, `boundary_ref` `e39384d8b7900f24` and `layers` `["population"]`, with `offset` 0, 11, 22 and so on up to 143.
+   - That is 14 calls: v0e got 11 sites per page with one layer (`6a8df832842981c4`: "read 11 of 128 sites at 1 layers").
+   - The `exposure` block lists every hazard whatever the layers (`80c57338d4b30dcc`).
+4. Sync the call log, then run `python3 -I scripts/verify_plan.py --ref <ref> --saves <call id 1>,<call id 2>,<call id 3>,<call id 4>`. Without problems, run it again with `--write`. That writes `receipt` (the read_sites call id), `verified: true`, `area_m2_read_sites` and `data_gaps` into `plan/districts.geojson`.
+5. Send Peter the ref and the four save_shapes call ids, or push the call log and the written `plan/districts.geojson` to the branch. Do not run `build_plan.py` after `--write`: it rewrites the file with `receipt: null`. The geometry it builds is identical, so `verify_plan.py --write` would restore the receipts.
 
-- `exposure.<hazard>.zone_share == 0` and `residents_in_zone == 0` for flood_river, flood_coast, liquefaction, landslide and wildfire.
-- `approx == false`.
+**Pass rule per district** (as `verify_plan.py` checks it):
+
 - `outside_boundary == false`.
-- `area_m2` within about 1 % of the feature's `area_m2` property. The 0.1 m inset per rectangle makes read_sites' area slightly smaller.
+- `zone_share == 0` and `residents_in_zone == 0` for every counted hazard that read_sites models under the polygon.
+- A hazard that read_sites does not model there is listed as a data gap, not as 0. v0e had such gaps for liquefaction near the port; PR #14 explains why no liquefaction zone can occur there.
+- read_sites echoes the declared `residents` and `built_m2`.
 
-**Write back.** Put the read_sites call id into `receipt` and set `verified: true`. A district that fails keeps `verified: false`; please send me its id and the zone_share.
+**Write back.** `verify_plan.py --write` does this. A district that fails keeps `verified: false`. Please send Peter its id and the zone_share.
 
 **Why it should pass.** read_sites counts 10 m pixels on the same lattice the plan is built on. The logged test rectangle covers exactly 3,250 sub-cells, and read_sites' share 0.5941538… is 1,931 / 3,250. The 50 m grid allows 1,928 to 1,938 zone sub-cells in that rectangle. Every district keeps 20 m from a superset of each zone (`plan/README.md`, `self_check` in `plan/plan_meta.json`).
 
