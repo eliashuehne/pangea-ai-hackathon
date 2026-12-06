@@ -157,13 +157,8 @@ export function twinHost(input: HostInput): SurfaceHost {
       const o = input.ortho();
       return o && ground() === "aerial" ? [`Aerial photo: ${o.attribution}`] : [];
     },
-    links() {
-      const project = encodeURIComponent(input.props().project);
-      return [
-        { label: "Data overview", href: `/projects/${project}/data` },
-        { label: "All projects", href: "/" },
-      ];
-    },
+    // The data overview of the project stays in the header of the scene; the way back to the list is here.
+    links: () => [{ label: "All projects", href: "/" }],
     open: (href) => input.open(href),
   };
 }

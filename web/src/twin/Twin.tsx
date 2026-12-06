@@ -793,8 +793,10 @@ export function Twin({ project, name }: { project: string; name: string }) {
         />
       ) : null}
 
-      <header className={`pointer-events-none absolute inset-x-4 top-4 z-20 flex flex-wrap items-center gap-2 sm:gap-3 ${showPanels ? "" : "hidden"}`}>
-        <Card className="pointer-events-auto mr-auto min-w-0 flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md">
+      {/* With the surface mounted, the title and the scenario switch give way to its statement and its bar. The
+          planner switch and the viewer settings stay, at the right. */}
+      <header className={`pointer-events-none absolute inset-x-4 top-4 z-20 flex flex-wrap items-center gap-2 sm:gap-3 ${showUi ? "" : "hidden"} ${showPanels ? "" : "justify-end"}`}>
+        <Card className={cn("pointer-events-auto mr-auto min-w-0 flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
           <Button asChild variant="ghost" size="icon-sm" aria-label="All projects">
             <Link to="/">
               <ArrowLeft />
@@ -811,7 +813,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
             </p>
           </div>
         </Card>
-        <ToggleGroup type="single" value={scenario} onValueChange={(v) => v && setScenario(v as "today" | "proposal")} aria-label="Scenario" className="pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md">
+        <ToggleGroup type="single" value={scenario} onValueChange={(v) => v && setScenario(v as "today" | "proposal")} aria-label="Scenario" className={cn("pointer-events-auto border-border/70 bg-background/75 rounded-lg border shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
           <ToggleGroupItem value="today">Today</ToggleGroupItem>
           <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
         </ToggleGroup>
@@ -901,8 +903,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
         {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
       </footer>
 
-      <div className={`pointer-events-none absolute right-4 bottom-10 z-10 flex flex-col items-end gap-2 ${showPanels ? "" : "hidden"}`}>
-        {loading.length || error ? (
+      <div className={`pointer-events-none absolute right-4 bottom-10 z-10 flex flex-col items-end gap-2 ${showUi ? "" : "hidden"}`}>
+        {(loading.length || error) && showPanels ? (
           <Card role="status" className="pointer-events-auto flex-row items-center gap-2 border-border/70 bg-background/85 px-4 py-2.5 text-sm shadow-lg backdrop-blur-md">
             {error ? (
               <p role="alert" className="text-destructive">Could not load the city: {error}</p>

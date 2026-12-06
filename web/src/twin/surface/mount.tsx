@@ -12,6 +12,7 @@ import { twin, type Card } from "../core/store";
 import type { SurfaceMountProps } from "../core/surface";
 import { view as mapView } from "../core/view";
 import { MODEL, MODEL_PLAN } from "../look";
+import { usePlanner } from "../planner/store";
 import { twinHost } from "./host";
 import { createSurface, type Surface } from "./index.js";
 import { keys } from "./keys";
@@ -123,6 +124,12 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       surface.current = null;
     };
   }, [props.project]);
+
+  // The planner brings its own toolbar and panel. While it is on, the bar and the statement step away.
+  const plannerOn = usePlanner((s) => s.on);
+  useEffect(() => {
+    root.current?.classList.toggle("is-away", plannerOn);
+  }, [plannerOn]);
 
   // After every render the props of the scene or the loaded extras may have changed.
   useEffect(() => {
