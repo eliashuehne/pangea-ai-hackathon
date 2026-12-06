@@ -1,0 +1,445 @@
+{
+ "area": "today",
+ "numbers": [
+  {
+   "id": "valencia.today.flood_river.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents in the river flood zone of the 1-in-500-year flood (depth above 0 m, not permanent water) today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=flood_river].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.today.flood_river.built_m2_in_zone",
+   "unit": "m2",
+   "text": "Built-up surface (GHSL 2025 footprint) in the river flood zone of the 1-in-500-year flood (depth above 0 m, not permanent water) today, as check_city counts it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=flood_river].built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.today.flood_coast.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents in the coastal flood zone of the 1-in-1000-year storm tide on the sea level of 2100 (SSP5-8.5, defences not modelled) today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=flood_coast].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.today.flood_coast.built_m2_in_zone",
+   "unit": "m2",
+   "text": "Built-up surface (GHSL 2025 footprint) in the coastal flood zone of the 1-in-1000-year storm tide on the sea level of 2100 (SSP5-8.5, defences not modelled) today, as check_city counts it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=flood_coast].built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.today.wildfire.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents in the wildfire zone (wildland-urban interface classes of 2020 or burnt 2017 to 2024) today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=wildfire].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.today.wildfire.built_m2_in_zone",
+   "unit": "m2",
+   "text": "Built-up surface (GHSL 2025 footprint) in the wildfire zone (wildland-urban interface classes of 2020 or burnt 2017 to 2024) today, as check_city counts it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=wildfire].built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.today.liquefaction.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents in the liquefaction zone (susceptibility high or very high where 475-year shaking reaches 0.1 g) today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=liquefaction].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.today.liquefaction.built_m2_in_zone",
+   "unit": "m2",
+   "text": "Built-up surface (GHSL 2025 footprint) in the liquefaction zone (susceptibility high or very high where 475-year shaking reaches 0.1 g) today, as check_city counts it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=liquefaction].built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.today.landslide.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents in the landslide zone (susceptibility moderate or above) today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=landslide].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.today.landslide.built_m2_in_zone",
+   "unit": "m2",
+   "text": "Built-up surface (GHSL 2025 footprint) in the landslide zone (susceptibility moderate or above) today, as check_city counts it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.hazards[layer=landslide].built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.today.any_zone.residents_lower",
+   "unit": "residents",
+   "text": "Lower bound of the residents in at least one counted zone today.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/grid_stats.py",
+    "command": "python3 -I scripts/grid_stats.py data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif --json data/derived/valencia_exposure_100m.json",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "For each 100 m cell, population times the largest share of the cell in any counted zone (flood_river, flood_coast, liquefaction, landslide, wildfire), summed over the boundary.",
+    "output": "data/derived/valencia_exposure_100m.json",
+    "path": "residents_in_any_zone_lower",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.today.any_zone.residents_upper",
+   "unit": "residents",
+   "text": "Upper bound of the residents in at least one counted zone today.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/grid_stats.py",
+    "command": "python3 -I scripts/grid_stats.py data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif --json data/derived/valencia_exposure_100m.json",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "For each 100 m cell, population times the sum of its counted zone shares, capped at 1, summed over the boundary.",
+    "output": "data/derived/valencia_exposure_100m.json",
+    "path": "residents_in_any_zone_upper",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.today.any_zone.residents_about",
+   "unit": "residents",
+   "text": "About this many residents live in at least one counted zone today: the midpoint of the lower and upper bound, rounded to thousands.",
+   "source": {
+    "kind": "calc",
+    "expr": "(lower + upper) / 2",
+    "round": -3,
+    "inputs": {
+     "lower": "valencia.today.any_zone.residents_lower",
+     "upper": "valencia.today.any_zone.residents_upper"
+    }
+   },
+   "display": "about 111,000",
+   "used_in": [
+    "readme",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.today.network_split.safe_residents",
+   "unit": "residents",
+   "text": "Residents on cells outside every counted zone today, the base of the street network check.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/network_check.py",
+    "command": "python3 -I scripts/network_check.py data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif data/raw/b0896891eb575025_export-features-roads.geojson --json data/derived/valencia_network_check.json",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "b0896891eb575025"
+    ],
+    "step": "Cut every street segment that runs through a cell whose largest counted zone share is at least 0.5; leave out footpaths, steps, cycleways and tracks; keep a segment as a bridge when both ends lie outside the zone and at most 250 m run inside; assign the residents of each cell outside every zone to the street part that touches it.",
+    "output": "data/derived/valencia_network_check.json",
+    "path": "networks[\"without_paths_bridge_at_0.5\"].safe_residents",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.today.network_split.north_residents",
+   "unit": "residents",
+   "text": "Residents on safe cells in the largest connected part of today's street network once the streets in the zones are cut; its centre lies north of the old Turia bed.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/network_check.py",
+    "command": "python3 -I scripts/network_check.py data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif data/raw/b0896891eb575025_export-features-roads.geojson --json data/derived/valencia_network_check.json",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "b0896891eb575025"
+    ],
+    "step": "Cut every street segment that runs through a cell whose largest counted zone share is at least 0.5; leave out footpaths, steps, cycleways and tracks; keep a segment as a bridge when both ends lie outside the zone and at most 250 m run inside; assign the residents of each cell outside every zone to the street part that touches it. Take the largest part; its centre is in largest_parts_centres[0].",
+    "output": "data/derived/valencia_network_check.json",
+    "path": "networks[\"without_paths_bridge_at_0.5\"].largest_part_residents",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.today.network_split.south_residents",
+   "unit": "residents",
+   "text": "Residents on safe cells in the second-largest connected part of today's street network once the streets in the zones are cut; its centre lies south of the old Turia bed.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/network_check.py",
+    "command": "python3 -I scripts/network_check.py data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif data/raw/b0896891eb575025_export-features-roads.geojson --json data/derived/valencia_network_check.json",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "b0896891eb575025"
+    ],
+    "step": "Cut every street segment that runs through a cell whose largest counted zone share is at least 0.5; leave out footpaths, steps, cycleways and tracks; keep a segment as a bridge when both ends lie outside the zone and at most 250 m run inside; assign the residents of each cell outside every zone to the street part that touches it. Take the second-largest part; its centre is in largest_parts_centres[1].",
+    "output": "data/derived/valencia_network_check.json",
+    "path": "networks[\"without_paths_bridge_at_0.5\"].second_part_residents",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.today.network_split.north_pct",
+   "unit": "%",
+   "text": "Share of the residents on safe cells who are in the northern part of the split street network.",
+   "source": {
+    "kind": "calc",
+    "expr": "100 * part / safe",
+    "round": 0,
+    "inputs": {
+     "part": "valencia.today.network_split.north_residents",
+     "safe": "valencia.today.network_split.safe_residents"
+    }
+   },
+   "used_in": [
+    "readme",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.today.network_split.south_pct",
+   "unit": "%",
+   "text": "Share of the residents on safe cells who are in the southern part of the split street network.",
+   "source": {
+    "kind": "calc",
+    "expr": "100 * part / safe",
+    "round": 0,
+    "inputs": {
+     "part": "valencia.today.network_split.south_residents",
+     "safe": "valencia.today.network_split.safe_residents"
+    }
+   },
+   "used_in": [
+    "readme",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.today.ciutat_arts.flood_river_depth_m",
+   "unit": "m",
+   "text": "Flood depth of the 1-in-500-year river flood at a point in the old Turia bed beside the Ciutat de les Arts i les Ciencies (lon -0.3503, lat 39.4548).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "ef05635ff47b6ea2",
+    "path": "payload.sites[id=old_turia_ciutat_arts].values.flood_river.value",
+    "round": 2
+   },
+   "used_in": [
+    "readme",
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "valencia.today.land.green_ha",
+   "unit": "ha",
+   "text": "Green land inside the city boundary today, as check_city reports it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.land_today.green_ha",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.today.land.biomass_carbon_t",
+   "unit": "t",
+   "text": "Carbon in biomass inside the city boundary today, as check_city reports it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "9924905561477caa",
+    "path": "payload.land_today.biomass_carbon_t",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.today.safe_land.density_per_ha",
+   "unit": "residents per ha",
+   "text": "Residents per hectare on built cells outside every counted zone today.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/network_check.py",
+    "command": "python3 -I scripts/network_check.py data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif data/raw/b0896891eb575025_export-features-roads.geojson --json data/derived/valencia_network_check.json",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "b0896891eb575025"
+    ],
+    "step": "Residents on built cells outside every counted zone divided by the area of those cells.",
+    "output": "data/derived/valencia_network_check.json",
+    "path": "capacity.density_now_per_ha",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.today.safe_land.density_needed_per_ha",
+   "unit": "residents per ha",
+   "text": "Residents per hectare the built cells outside every counted zone would hold if all residents of the city lived on them.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/network_check.py",
+    "command": "python3 -I scripts/network_check.py data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif data/raw/b0896891eb575025_export-features-roads.geojson --json data/derived/valencia_network_check.json",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "b0896891eb575025"
+    ],
+    "step": "All residents of the city divided by the area of the built cells outside every counted zone.",
+    "output": "data/derived/valencia_network_check.json",
+    "path": "capacity.density_needed_per_ha",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  }
+ ]
+}

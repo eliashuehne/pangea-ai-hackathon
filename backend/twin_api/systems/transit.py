@@ -915,7 +915,7 @@ def main(argv) -> int:
 # ---------------------------------------------------------------- registry and doc
 
 def build_numbers(cov, crossings, points, plan_info, radius):
-    """Registry fragment for data/numbers.d/transit.json (format of scripts/register.py)
+    """Registry fragment for data/numbers.d/transit.json (format of backend/twin_api/register.py)
     and the summary block it points into (transit_coverage.json, key summary)."""
     net = cov["network"]
     pc = net["plan_residents_by_component_points"]
