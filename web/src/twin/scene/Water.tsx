@@ -2,6 +2,7 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Grid } from "../api";
+import { MODEL, MODEL_SEA } from "../look";
 import { createWaterMaterial } from "../materials";
 import { byteTexture, worldExtent } from "./textures";
 
@@ -10,7 +11,7 @@ export function Sea({ water }: { water: Grid }) {
   const material = useMemo(
     () =>
       createWaterMaterial({
-        color: "#1d4d5c",
+        color: MODEL ? MODEL_SEA : "#1d4d5c",
         mask: byteTexture(water),
         extent: worldExtent(water),
         threshold: 0.5,
