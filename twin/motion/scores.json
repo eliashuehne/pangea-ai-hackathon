@@ -690,7 +690,8 @@
      "in_s": 0.4,
      "out_s": 0.3
     }
-   ]
+   ],
+   "palette": "e1"
   },
   "U2": {
    "title": "Blocks",
@@ -821,6 +822,124 @@
      "out_s": 0.3
     }
    ]
+  },
+  "U1F": {
+   "title": "Circles and dots, short cut for the film",
+   "duration_s": 8.5,
+   "camera": {
+    "mode": "spline",
+    "start_speed": 1,
+    "end_speed": 1,
+    "keys": [
+     {
+      "t": 0,
+      "longitude": -0.3575,
+      "latitude": 39.4612,
+      "zoom": 13.5,
+      "pitch": 44,
+      "bearing": -18
+     },
+     {
+      "t": 8.5,
+      "longitude": -0.3575,
+      "latitude": 39.4612,
+      "zoom": 13.56,
+      "pitch": 44,
+      "bearing": -16
+     }
+    ]
+   },
+   "wave": {
+    "type": "none"
+   },
+   "flows": {
+    "centre": [
+     -0.357,
+     39.4635
+    ],
+    "radius_m": 2000,
+    "count": 2,
+    "min_m": 450,
+    "max_m": 3200,
+    "featured_share": 0.9,
+    "marks": "dots",
+    "residents_per_mark": 400,
+    "sweep_bearing": -17
+   },
+   "tracks": {
+    "water": [
+     {
+      "t": 0,
+      "v": 1
+     }
+    ],
+    "affected": [
+     {
+      "t": 0.3,
+      "v": 0
+     },
+     {
+      "t": 1.5,
+      "v": 1,
+      "ease": "inOut"
+     }
+    ],
+    "water_alpha": [
+     {
+      "t": 0.3,
+      "v": 1
+     },
+     {
+      "t": 1.5,
+      "v": 0.45,
+      "ease": "inOut"
+     },
+     {
+      "t": 6.6,
+      "v": 0.45
+     },
+     {
+      "t": 7.8,
+      "v": 0,
+      "ease": "inOut"
+     }
+    ],
+    "moves": [
+     {
+      "t": 1.7,
+      "v": 0
+     },
+     {
+      "t": 6.9,
+      "v": 1,
+      "ease": "linear"
+     }
+    ],
+    "green": [
+     {
+      "t": 6.6,
+      "v": 0
+     },
+     {
+      "t": 8.0,
+      "v": 1,
+      "ease": "out"
+     }
+    ]
+   },
+   "captions": [
+    {
+     "from": 1.9,
+     "to": 9,
+     "scene": "plan",
+     "step": 0,
+     "follow": "moves",
+     "count": "continuous",
+     "in_s": 0.4,
+     "out_s": 0.3
+    }
+   ],
+   "palette": "e1"
   }
  }
 }

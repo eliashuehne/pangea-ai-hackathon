@@ -2,7 +2,7 @@
 
 A study of the design session "camera and animation" (directions B1 to B3). It is not part of the twin. It shows the same sequence three times, each in another motion language: the approach to the old bed of the Turia, the river flood rising, and the change to the plan.
 
-Two more scores, U1 and U2, came from Johannes' feedback on the first round (the moves were hard to read, too fast, too much at once). They show the change to the plan one step at a time over 25 seconds: the flood, the buildings in the flood zone, four moves one after another, the park. U1 moves dots along a line, U2 flies blocks over the city.
+Two more scores, U1 and U2, came from Johannes' feedback on the first round (the moves were hard to read, too fast, too much at once). They show the change to the plan one step at a time over 25 seconds: the flood, the buildings in the flood zone, four moves one after another, the park. U1 moves dots along a line, U2 flies blocks over the city. Johannes chose U1. It uses the colour code of the chosen layer design E1 (`"palette": "e1"`: river blue for the origin, plan green for the destination). `U1F` is a cut of 8.5 seconds for the film: the flood stands, the buildings are marked, two moves, the park.
 
 The world is a light stand-in (light ground, light buildings, light sky) so that the motion can be judged apart from the colours. The data are the Valencia files of the repo: buildings, roads, land cover, the river flood depth of the 1-in-500-year scenario, the plan and the network.
 
@@ -16,7 +16,7 @@ Then open http://localhost:8824/twin/motion/ .
 
 | URL | What it does |
 |---|---|
-| `?dir=B1`, `?dir=B2`, `?dir=B3`, `?dir=U1`, `?dir=U2` | Which score. |
+| `?dir=B1`, `?dir=B2`, `?dir=B3`, `?dir=U1`, `?dir=U2`, `?dir=U1F` | Which score. |
 | `&t=<seconds>` | A still of that moment. |
 | `&autoplay=1`, `&loop=1` | Play once, or again and again. |
 | `&hud=1` | Score time and frames per second. |

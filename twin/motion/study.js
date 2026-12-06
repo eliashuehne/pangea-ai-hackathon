@@ -68,6 +68,21 @@ const LOOK = {
   network: [236, 138, 18],
   networkTip: [255, 196, 70]
 };
+const BASE_LOOK = { ...LOOK };
+// Colour code of the layer design E1 ("area and edge", chosen by Johannes on 5 December): river #1f66c9,
+// plan #009e73, freed land #bde6db, river flood in three steps by depth. A score takes it with "palette": "e1".
+const PALETTES = {
+  e1: {
+    affected: [31, 102, 201],
+    from: [31, 102, 201],
+    to: [0, 158, 115],
+    receiving: [113, 200, 174],
+    park: [189, 230, 219],
+    moves: [28, 37, 48],
+    waterSteps: [[196, 219, 245], [146, 187, 235], [92, 147, 220]] // under 1 m, 1 to 3 m, over 3 m
+  }
+};
+let paletteKey = '';
 const COVER = {
   'tree cover': [166, 204, 148],
   shrubland: [192, 214, 170],
@@ -532,6 +547,9 @@ function setScore(id) {
   if (!scoreFile.scores[id]) id = Object.keys(scoreFile.scores)[0];
   scoreId = id;
   score = scoreFile.scores[id];
+  for (const k of Object.keys(LOOK)) delete LOOK[k];
+  Object.assign(LOOK, BASE_LOOK, PALETTES[score.palette] || {});
+  paletteKey = score.palette || '';
   const order = orderFn(score.wave);
   for (const list of [D.bLeaving, D.freed, D.moves]) for (const d of list) d.order = order(d.pos);
   const style = score.moves_style || {};
@@ -752,10 +770,10 @@ function layersAt(S) {
     D.ground && new L.BitmapLayer({ id: 'ground', image: D.ground.image, bounds: D.ground.bounds }),
     new L.PathLayer({ id: 'roads', data: D.roads, getPath: (d) => d.path, getWidth: (d) => d.w, widthUnits: 'meters', widthMinPixels: 0.4, getColor: LOOK.road, capRounded: true, jointRounded: true }),
     new L.SolidPolygonLayer({
-      id: 'freed', data: D.freed, getPolygon: (d) => d.polygon, getFillColor: (d) => d.color, material: false,
+      id: 'freed', data: D.freed, getPolygon: (d) => d.polygon, getFillColor: (d) => LOOK.park || d.color, material: false,
       visible: S.green > 0,
       opacity: wave ? 0.92 : 0.92 * S.green,
-      getFilterValue: (d) => d.order, updateTriggers: { getFilterValue: orderKey },
+      getFilterValue: (d) => d.order, updateTriggers: { getFilterValue: orderKey, getFillColor: paletteKey },
       filterRange: wave ? [-1, front] : open, filterSoftRange: wave ? [-1, front - soft] : open,
       extensions: [filterExt]
     }),
@@ -766,7 +784,7 @@ function layersAt(S) {
     new L.SolidPolygonLayer({
       id: 'water', data: D.water, getPolygon: (d) => d.ring, extruded: true, material: false,
       getElevation: (d) => d.d, elevationScale: DEPTH_SCALE * (WATER_FLOOR + (1 - WATER_FLOOR) * S.water),
-      getFillColor: (d) => d.color,
+      getFillColor: (d) => (LOOK.waterSteps ? LOOK.waterSteps[d.d < 1 ? 0 : d.d < 3 ? 1 : 2] : d.color), updateTriggers: { getFillColor: paletteKey },
       visible: S.water > 0, opacity: 0.86 * S.water_alpha,
       getFilterValue: (d) => d.rank, filterRange: [-1, waterFront], filterSoftRange: [-1, waterFront - WATER_SOFT],
       extensions: [filterExt],

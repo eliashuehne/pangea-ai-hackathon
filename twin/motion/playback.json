@@ -15245,6 +15245,1456 @@
      }
     }
    ]
+  },
+  "U1F": {
+   "title": "Circles and dots, short cut for the film",
+   "duration_s": 8.5,
+   "mode": "spline",
+   "wave": {
+    "type": "none"
+   },
+   "moves_style": null,
+   "flows": {
+    "centre": [
+     -0.357,
+     39.4635
+    ],
+    "radius_m": 2000,
+    "count": 2,
+    "min_m": 450,
+    "max_m": 3200,
+    "featured_share": 0.9,
+    "marks": "dots",
+    "residents_per_mark": 400,
+    "sweep_bearing": -17
+   },
+   "interpolation": "Hermite spline through the keys; the tangent at a key is the slope between its neighbours; start_speed and end_speed scale the tangent at the first and the last key",
+   "start_speed": 1,
+   "end_speed": 1,
+   "sections": [
+    {
+     "from_s": 0,
+     "to_s": 8.5,
+     "duration_s": 8.5,
+     "curve": "spline",
+     "start": {
+      "position": [
+       -0.343428,
+       39.427541,
+       4052.3
+      ],
+      "target": [
+       -0.3575,
+       39.4612,
+       0.0
+      ],
+      "position_m": [
+       2670.2,
+       -4473.7,
+       4052.3
+      ],
+      "target_m": [
+       1460.9,
+       -751.9,
+       0.0
+      ],
+      "distance_m": 5633.4
+     },
+     "end": {
+      "position": [
+       -0.34546,
+       39.428566,
+       3887.3
+      ],
+      "target": [
+       -0.3575,
+       39.4612,
+       0.0
+      ],
+      "position_m": [
+       2495.6,
+       -4360.4,
+       3887.3
+      ],
+      "target_m": [
+       1460.9,
+       -751.9,
+       0.0
+      ],
+      "distance_m": 5403.9
+     }
+    }
+   ],
+   "samples": [
+    {
+     "t": 0.0,
+     "position": [
+      -0.343428,
+      39.427541,
+      4052.3
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2670.2,
+      -4473.7,
+      4052.3
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5633.4,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 1.0,
+      "affected": 0.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": null
+    },
+    {
+     "t": 0.25,
+     "position": [
+      -0.34349,
+      39.427571,
+      4047.4
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2664.9,
+      -4470.4,
+      4047.4
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5626.5,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 1.0,
+      "affected": 0.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": null
+    },
+    {
+     "t": 0.5,
+     "position": [
+      -0.343551,
+      39.427601,
+      4042.4
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2659.6,
+      -4467.0,
+      4042.4
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5619.6,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.972,
+      "affected": 0.0509,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": null
+    },
+    {
+     "t": 0.75,
+     "position": [
+      -0.343613,
+      39.427631,
+      4037.5
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2654.3,
+      -4463.7,
+      4037.5
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5612.8,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.8441,
+      "affected": 0.2835,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": null
+    },
+    {
+     "t": 1.0,
+     "position": [
+      -0.343674,
+      39.427661,
+      4032.6
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2649.1,
+      -4460.4,
+      4032.6
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5605.9,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.6435,
+      "affected": 0.6482,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": null
+    },
+    {
+     "t": 1.25,
+     "position": [
+      -0.343735,
+      39.427691,
+      4027.6
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2643.8,
+      -4457.1,
+      4027.6
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5599.1,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.4949,
+      "affected": 0.9184,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": null
+    },
+    {
+     "t": 1.5,
+     "position": [
+      -0.343796,
+      39.427721,
+      4022.7
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2638.6,
+      -4453.8,
+      4022.7
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5592.2,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": null
+    },
+    {
+     "t": 1.75,
+     "position": [
+      -0.343857,
+      39.427751,
+      4017.8
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2633.3,
+      -4450.5,
+      4017.8
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5585.4,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.0096,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": null
+    },
+    {
+     "t": 2.0,
+     "position": [
+      -0.343918,
+      39.427781,
+      4012.9
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2628.1,
+      -4447.1,
+      4012.9
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5578.5,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.0577,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.0577,
+      "step": 0
+     }
+    },
+    {
+     "t": 2.25,
+     "position": [
+      -0.343979,
+      39.427811,
+      4008.0
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2622.9,
+      -4443.8,
+      4008.0
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5571.7,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.1058,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.1058,
+      "step": 0
+     }
+    },
+    {
+     "t": 2.5,
+     "position": [
+      -0.344039,
+      39.427841,
+      4003.1
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2617.7,
+      -4440.5,
+      4003.1
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5564.9,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.1538,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.1538,
+      "step": 0
+     }
+    },
+    {
+     "t": 2.75,
+     "position": [
+      -0.3441,
+      39.427872,
+      3998.2
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2612.5,
+      -4437.2,
+      3998.2
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5558.1,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.2019,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.2019,
+      "step": 0
+     }
+    },
+    {
+     "t": 3.0,
+     "position": [
+      -0.34416,
+      39.427902,
+      3993.3
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2607.3,
+      -4433.8,
+      3993.3
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5551.3,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.25,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.25,
+      "step": 0
+     }
+    },
+    {
+     "t": 3.25,
+     "position": [
+      -0.34422,
+      39.427932,
+      3988.4
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2602.1,
+      -4430.5,
+      3988.4
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5544.5,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.2981,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.2981,
+      "step": 0
+     }
+    },
+    {
+     "t": 3.5,
+     "position": [
+      -0.344281,
+      39.427962,
+      3983.5
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2597.0,
+      -4427.2,
+      3983.5
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5537.8,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.3462,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.3462,
+      "step": 0
+     }
+    },
+    {
+     "t": 3.75,
+     "position": [
+      -0.344341,
+      39.427992,
+      3978.7
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2591.8,
+      -4423.9,
+      3978.7
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5531.0,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.3942,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.3942,
+      "step": 0
+     }
+    },
+    {
+     "t": 4.0,
+     "position": [
+      -0.344401,
+      39.428022,
+      3973.8
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2586.7,
+      -4420.5,
+      3973.8
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5524.2,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.4423,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.4423,
+      "step": 0
+     }
+    },
+    {
+     "t": 4.25,
+     "position": [
+      -0.34446,
+      39.428052,
+      3968.9
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2581.5,
+      -4417.2,
+      3968.9
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5517.5,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.4904,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.4904,
+      "step": 0
+     }
+    },
+    {
+     "t": 4.5,
+     "position": [
+      -0.34452,
+      39.428082,
+      3964.1
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2576.4,
+      -4413.9,
+      3964.1
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5510.7,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.5385,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.5385,
+      "step": 0
+     }
+    },
+    {
+     "t": 4.75,
+     "position": [
+      -0.34458,
+      39.428113,
+      3959.2
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2571.3,
+      -4410.5,
+      3959.2
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5504.0,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.5865,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.5865,
+      "step": 0
+     }
+    },
+    {
+     "t": 5.0,
+     "position": [
+      -0.344639,
+      39.428143,
+      3954.4
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2566.2,
+      -4407.2,
+      3954.4
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5497.3,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.6346,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.6346,
+      "step": 0
+     }
+    },
+    {
+     "t": 5.25,
+     "position": [
+      -0.344698,
+      39.428173,
+      3949.6
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2561.1,
+      -4403.8,
+      3949.6
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5490.5,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.6827,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.6827,
+      "step": 0
+     }
+    },
+    {
+     "t": 5.5,
+     "position": [
+      -0.344758,
+      39.428203,
+      3944.7
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2556.0,
+      -4400.5,
+      3944.7
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5483.8,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.7308,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.7308,
+      "step": 0
+     }
+    },
+    {
+     "t": 5.75,
+     "position": [
+      -0.344817,
+      39.428233,
+      3939.9
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2550.9,
+      -4397.2,
+      3939.9
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5477.1,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.7788,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.7788,
+      "step": 0
+     }
+    },
+    {
+     "t": 6.0,
+     "position": [
+      -0.344876,
+      39.428263,
+      3935.1
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2545.8,
+      -4393.8,
+      3935.1
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5470.4,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.8269,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.8269,
+      "step": 0
+     }
+    },
+    {
+     "t": 6.25,
+     "position": [
+      -0.344935,
+      39.428294,
+      3930.3
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2540.8,
+      -4390.5,
+      3930.3
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5463.7,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.875,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.875,
+      "step": 0
+     }
+    },
+    {
+     "t": 6.5,
+     "position": [
+      -0.344993,
+      39.428324,
+      3925.5
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2535.7,
+      -4387.1,
+      3925.5
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5457.1,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.45,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.0,
+      "moves": 0.9231,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.9231,
+      "step": 0
+     }
+    },
+    {
+     "t": 6.75,
+     "position": [
+      -0.345052,
+      39.428354,
+      3920.7
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2530.7,
+      -4383.8,
+      3920.7
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5450.4,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.4374,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.2887,
+      "moves": 0.9712,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 0.9712,
+      "step": 0
+     }
+    },
+    {
+     "t": 7.0,
+     "position": [
+      -0.345111,
+      39.428384,
+      3915.9
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2525.6,
+      -4380.5,
+      3915.9
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5443.7,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.3503,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.6516,
+      "moves": 1.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 1.0,
+      "step": 0
+     }
+    },
+    {
+     "t": 7.25,
+     "position": [
+      -0.345169,
+      39.428415,
+      3911.1
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2520.6,
+      -4377.1,
+      3911.1
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5437.1,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.1911,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.8475,
+      "moves": 1.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 1.0,
+      "step": 0
+     }
+    },
+    {
+     "t": 7.5,
+     "position": [
+      -0.345227,
+      39.428445,
+      3906.3
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2515.6,
+      -4373.8,
+      3906.3
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5430.4,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.0541,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.9448,
+      "moves": 1.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 1.0,
+      "step": 0
+     }
+    },
+    {
+     "t": 7.75,
+     "position": [
+      -0.345286,
+      39.428475,
+      3901.5
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2510.6,
+      -4370.4,
+      3901.5
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5423.8,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.0013,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 0.9883,
+      "moves": 1.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 1.0,
+      "step": 0
+     }
+    },
+    {
+     "t": 8.0,
+     "position": [
+      -0.345344,
+      39.428505,
+      3896.8
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2505.6,
+      -4367.1,
+      3896.8
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5417.2,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.0,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 1.0,
+      "moves": 1.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 1.0,
+      "step": 0
+     }
+    },
+    {
+     "t": 8.25,
+     "position": [
+      -0.345402,
+      39.428536,
+      3892.0
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2500.6,
+      -4363.7,
+      3892.0
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5410.5,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.0,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 1.0,
+      "moves": 1.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 1.0,
+      "step": 0
+     }
+    },
+    {
+     "t": 8.5,
+     "position": [
+      -0.34546,
+      39.428566,
+      3887.3
+     ],
+     "target": [
+      -0.3575,
+      39.4612,
+      0.0
+     ],
+     "position_m": [
+      2495.6,
+      -4360.4,
+      3887.3
+     ],
+     "target_m": [
+      1460.9,
+      -751.9,
+      0.0
+     ],
+     "distance_m": 5403.9,
+     "layers": {
+      "water": 1.0,
+      "water_alpha": 0.0,
+      "affected": 1.0,
+      "vacate": 0.0,
+      "green": 1.0,
+      "moves": 1.0,
+      "moves_lines": 0.0,
+      "receive": 0.0,
+      "network": 0.0
+     },
+     "caption": {
+      "scene": "plan",
+      "number_share": 1.0,
+      "step": 0
+     }
+    }
+   ]
   }
  }
 }
