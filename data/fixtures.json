@@ -44,6 +44,17 @@
             "e39384d8b7900f24"
           ]
         },
+        "systems.crossings_events": {
+          "title": "River crossings by flood event",
+          "path": "systems/crossings_events.json",
+          "receipt_ids": [
+            "6b9539797ece4388",
+            "9c59901d217b616d",
+            "b0896891eb575025",
+            "b208de52e1b9ee72",
+            "b7d392255c5ea965"
+          ]
+        },
         "features.utopia": {
           "title": "Utopia features beyond the minimum",
           "path": "features/utopia.geojson",
