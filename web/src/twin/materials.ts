@@ -2,10 +2,57 @@ import * as THREE from "three";
 import { MODEL } from "./look";
 
 // Uniforms shared by every patched material: time for waves, night for lit windows.
+const NO_MASK = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+NO_MASK.needsUpdate = true;
+
 export const shared = {
   uTime: { value: 0 },
   uNight: { value: 0 },
+  // The city layer (layers/city/) sets the following. Without it they are neutral and nothing changes.
+  // uCityRect: the rectangle the masks cover, in metres east and north of the city origin (west, south, east, north).
+  // uZone: red, green, blue = land the plan frees because of river flood, coastal flood, wildfire.
+  // uReceive: red = districts that take in residents in the plan.
+  // uPlan: the plan share from 0 to 1. uHazard: the playback of river flood, coastal flood and wildfire.
+  uCityRect: { value: new THREE.Vector4(0, 0, 1, 1) },
+  uZone: { value: NO_MASK as THREE.Texture },
+  uReceive: { value: NO_MASK as THREE.Texture },
+  uPlan: { value: 0 },
+  uHazard: { value: new THREE.Vector3(0, 0, 0) },
+  uHazardColor: { value: [new THREE.Color("#1f66c9"), new THREE.Color("#56b4e9"), new THREE.Color("#d24a1e")] },
 };
+
+const CITY_PARS = `attribute vec2 anchor;
+uniform sampler2D uZone;
+uniform vec4 uCityRect;
+uniform float uPlan;`;
+
+// A building on freed land sinks into the ground as the plan share goes from 0 to 1 (ease t²(3-2t), as in
+// the deck.gl twin), and ends three metres below the ground so that its roof does not flicker in the ground plane.
+const CITY_SINK = `vec2 cityUv = vec2((anchor.x - uCityRect.x) / (uCityRect.z - uCityRect.x), (uCityRect.w - anchor.y) / (uCityRect.w - uCityRect.y));
+float inCity = step(0.0, cityUv.x) * step(cityUv.x, 1.0) * step(0.0, cityUv.y) * step(cityUv.y, 1.0);
+vec3 zoneFlags = inCity * step(0.5, texture2D(uZone, cityUv).rgb);
+float freed = max(zoneFlags.r, max(zoneFlags.g, zoneFlags.b));
+float sink = freed * uPlan * uPlan * (3.0 - 2.0 * uPlan);
+transformed.y = transformed.y * (1.0 - sink) - sink * 3.0;`;
+
+function cityUniforms(shader: { uniforms: Record<string, THREE.IUniform> }) {
+  shader.uniforms.uZone = shared.uZone;
+  shader.uniforms.uCityRect = shared.uCityRect;
+  shader.uniforms.uPlan = shared.uPlan;
+}
+
+/** Depth material for the shadow pass of the buildings: lowers the same buildings as the visible material. */
+export function createBuildingDepthMaterial(): THREE.MeshDepthMaterial {
+  const material = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  material.onBeforeCompile = (shader) => {
+    cityUniforms(shader);
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", `#include <common>\n${CITY_PARS}`)
+      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${CITY_SINK}`);
+  };
+  material.customProgramCacheKey = () => "building-depth-city";
+  return material;
+}
 
 /**
  * PBR building material with procedural facades: floors of 3.2 m, windows every
@@ -16,27 +63,43 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.0 });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uNight = shared.uNight;
+    cityUniforms(shader);
+    shader.uniforms.uReceive = shared.uReceive;
+    shader.uniforms.uHazard = shared.uHazard;
+    shader.uniforms.uHazardColor = shared.uHazardColor;
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
         `#include <common>
         attribute vec4 extra;
+        ${CITY_PARS}
+        uniform sampler2D uReceive;
         varying vec4 vExtra;
-        varying float vRoof;`,
+        varying float vRoof;
+        varying vec3 vZone;
+        varying float vReceive;`,
       )
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
         vExtra = extra;
-        vRoof = step(0.5, normal.y);`,
+        vRoof = step(0.5, normal.y);
+        ${CITY_SINK}
+        vZone = zoneFlags;
+        vReceive = inCity * step(0.5, texture2D(uReceive, cityUv).r);`,
       );
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
         `#include <common>
         uniform float uNight;
+        uniform float uPlan;
+        uniform vec3 uHazard;
+        uniform vec3 uHazardColor[3];
         varying vec4 vExtra;
         varying float vRoof;
+        varying vec3 vZone;
+        varying float vReceive;
         float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`,
       )
       .replace(
@@ -75,7 +138,15 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         diffuseColor.rgb = mix(diffuseColor.rgb, ${MODEL ? "vec3(0.5, 0.58, 0.68)" : "vec3(0.1, 0.12, 0.14)"}, farGlass);
         diffuseColor.rgb = mix(diffuseColor.rgb, ${MODEL ? "vec3(0.84, 0.78, 0.68)" : "vec3(0.42, 0.36, 0.3)"}, shutter * 0.9);
         float isGlass = glass * (1.0 - shutter);
-        float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;`,
+        float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;
+        // City layer. A building on land that a worst case reaches takes that hazard's colour while the hazard
+        // plays (strongest share 0.82, as in the deck.gl twin). A building in a district that takes in
+        // residents gets lighter with the plan.
+        vec3 hz = vZone * uHazard * uHazard * (3.0 - 2.0 * uHazard);
+        float hzSum = hz.r + hz.g + hz.b;
+        vec3 hzColor = (hz.r * uHazardColor[0] + hz.g * uHazardColor[1] + hz.b * uHazardColor[2]) / max(hzSum, 0.0001);
+        diffuseColor.rgb = mix(diffuseColor.rgb, hzColor, 0.82 * max(hz.r, max(hz.g, hz.b)));
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), 0.3 * vReceive * uPlan * uPlan * (3.0 - 2.0 * uPlan));`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -95,7 +166,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z);`,
       );
   };
-  material.customProgramCacheKey = () => (MODEL ? "building-v1-model" : "building-v1");
+  material.customProgramCacheKey = () => (MODEL ? "building-v2-model" : "building-v2");
   return material;
 }
 
