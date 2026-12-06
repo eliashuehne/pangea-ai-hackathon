@@ -245,3 +245,9 @@ kbd {
 .hk { display: flex; gap: 12px; align-items: center; padding: 4px 0; }
 .hk kbd { min-width: 34px; }
 .help-box p { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+
+/* Design study (branch design-ui, not for merge): stand-in backgrounds for the surface study. */
+html[data-theme="light"] body, html[data-theme="photo"] body { background: #dfe7ef; }
+html[data-theme="light"] #map { background: linear-gradient(180deg, #c9dcef 0%, #e6edf3 38%, #eef1f2 100%); }
+/* behind the orthophoto: the colour of the open sea in the PNOA mosaic, for the area the WMS has no photo of */
+html[data-theme="photo"] #map { background: linear-gradient(180deg, #2a4753 0%, #1c3743 45%, #172f3a 100%); }

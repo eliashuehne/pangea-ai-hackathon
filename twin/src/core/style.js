@@ -34,6 +34,34 @@ export const PALETTE = {
   bad: '#ff5d5d'
 };
 
+// Design study (branch design-ui, not for merge). ?theme=light and ?theme=photo give two stand-in
+// backgrounds for the surface study: a light map ground and the PNOA orthophoto. The world itself is
+// designed by the session "Welt"; these values are placeholders.
+export const THEME = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('theme') : null;
+if (THEME === 'light' || THEME === 'photo') {
+  Object.assign(PALETTE, {
+    bg: '#dfe7ef',
+    ground: '#eef0ec',
+    boundary: '#8f9cab',
+    building: '#fbfaf7',
+    buildingLit: '#ffffff',
+    road: '#d5d9de',
+    roadMajor: '#c6ccd4',
+    rail: '#b9b0cb',
+    waterBody: '#a9d1ef',
+    green: '#c4e2b6',
+    river: '#2f7fe0',
+    riverDeep: '#1553b5',
+    coast: '#17b3a6',
+    fire: '#f0703a',
+    heat: '#e8557f',
+    plan: '#2fae6a',
+    freed: '#58c486',
+    text: '#1d2733',
+    muted: '#aab4c0'
+  });
+}
+
 /** '#rrggbb' -> [r, g, b, a] for deck.gl. */
 export function rgb(hex, alpha = 255) {
   const h = hex.replace('#', '');
@@ -60,6 +88,13 @@ export const MATERIAL = { ambient: 0.35, diffuse: 0.6, shininess: 24, specularCo
 
 /** Night-ish lighting: cool ambient, warm key light, blue fill. */
 export function makeLighting(deck) {
+  if (THEME === 'light' || THEME === 'photo') {
+    // Daylight for the study backgrounds: white ambient, warm sun from the south-west, soft sky fill.
+    const a = new deck.AmbientLight({ color: [255, 255, 255], intensity: 2.05 });
+    const sun = new deck.DirectionalLight({ color: [255, 246, 232], intensity: 1.25, direction: [-3, -5, -8] });
+    const sky = new deck.DirectionalLight({ color: [214, 228, 255], intensity: 0.5, direction: [6, 4, -3] });
+    return new deck.LightingEffect({ a, sun, sky });
+  }
   const ambient = new deck.AmbientLight({ color: [200, 215, 255], intensity: 1.5 });
   const key = new deck.DirectionalLight({ color: [255, 236, 210], intensity: 1.8, direction: [-3, -5, -8] });
   const fill = new deck.DirectionalLight({ color: [120, 160, 255], intensity: 0.7, direction: [6, 4, -3] });
