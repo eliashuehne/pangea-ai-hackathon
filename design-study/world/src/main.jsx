@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { MapControls } from '@react-three/drei';
 import { EffectComposer, N8AO, TiltShift2, HueSaturation, SMAA } from '@react-three/postprocessing';
-import { LOOKS, SCENES } from './looks.js';
+import { LOOKS, SCENES, SOURCES } from './looks.js';
 import { loadData, loadOrtho, viewToCamera, cameraToView, createWorld, SHARP_PHOTOS } from './world.js';
 
 // Shown at the foot of the page while aerial imagery is visible. Wording from the licence conditions
@@ -34,7 +34,7 @@ const T_START = performance.now();
 
 function Scene({ data, sat, flood }) {
   const scene = useThree((s) => s.scene);
-  const world = useMemo(() => createWorld(data, LOOK), [data]);
+  const world = useMemo(() => createWorld(data, LOOK, Q.get('tiles') === '0' ? {} : SOURCES), [data]);
   const fog = useMemo(() => new THREE.Fog(LOOK.fog.color, 1e5, 1e6), []);
   const tilt = useRef();
   const tilt2 = useRef();
@@ -100,7 +100,10 @@ function Scene({ data, sat, flood }) {
     cam.updateProjectionMatrix();
     fog.near = LOOK.fog.near * d;
     fog.far = LOOK.fog.far * d;
-    world.update(cam, ctr.target, d);
+    world.update(cam, ctr.target, d, state.size.height, Math.min(delta, 0.1));
+    // For recorders: "loading" while aerial tiles of the current view are on their way.
+    const tilesState = world.tiles && world.tiles.pending > 0 ? 'loading' : 'ready';
+    if (document.body.dataset.tiles !== tilesState) document.body.dataset.tiles = tilesState;
     // Ambient occlusion follows the camera distance (looks.js, post.ao).
     const ao = aoPass.current;
     if (ao && ao.configuration && !AO_FIXED) {
