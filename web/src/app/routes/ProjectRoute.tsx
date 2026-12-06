@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, ArrowLeft, Download, Loader2, Search } from "lucide-react";
+import { AlertCircle, ArrowLeft, Download, Loader2, Search, SlidersHorizontal } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -81,9 +81,14 @@ export function ProjectRoute({ setup = false }: { setup?: boolean }) {
   return (
     <div className="grid gap-6">
       {setup || !hasViewer ? <BackLink /> : (
-        <Button asChild variant="ghost" size="sm" className="justify-self-start">
-          <Link to={`/projects/${encodeURIComponent(id)}`}><ArrowLeft /> Back to viewer</Link>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button asChild variant="ghost" size="sm">
+            <Link to={`/projects/${encodeURIComponent(id)}`}><ArrowLeft /> Back to viewer</Link>
+          </Button>
+          <Button asChild variant="ghost" size="sm">
+            <Link to={`/projects/${encodeURIComponent(id)}/settings`}><SlidersHorizontal /> Rendering settings</Link>
+          </Button>
+        </div>
       )}
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">{setup ? data.name : `${data.name} data overview`}</h1>

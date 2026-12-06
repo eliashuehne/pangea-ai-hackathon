@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import type { MeshArrays } from "../geometry.worker";
 import { createBuildingMaterial, createRoadGlowMaterial, createRoadMaterial } from "../materials";
@@ -14,26 +14,42 @@ function toGeometry(m: MeshArrays): THREE.BufferGeometry {
   return g;
 }
 
-export function Buildings({ tiles }: { tiles: MeshArrays[] }) {
+export function Buildings({ tiles, shadows = true }: { tiles: MeshArrays[]; shadows?: boolean }) {
   const material = useMemo(createBuildingMaterial, []);
   const geometries = useMemo(() => tiles.map(toGeometry), [tiles]);
+
+  useEffect(() => () => material.dispose(), [material]);
+  useEffect(() => () => geometries.forEach((g) => g.dispose()), [geometries]);
+
   return (
     <group>
       {geometries.map((g, i) => (
-        <mesh key={i} geometry={g} material={material} castShadow receiveShadow />
+        <mesh key={i} geometry={g} material={material} castShadow={shadows} receiveShadow={shadows} />
       ))}
     </group>
   );
 }
 
 /** Road ribbons: asphalt with markings, or (glowOnly) just the night street lamps over an aerial photo. */
-export function Roads({ meshes, glowOnly = false }: { meshes: MeshArrays[]; glowOnly?: boolean }) {
+export function Roads({
+  meshes,
+  glowOnly = false,
+  shadows = true,
+}: {
+  meshes: MeshArrays[];
+  glowOnly?: boolean;
+  shadows?: boolean;
+}) {
   const material = useMemo(() => (glowOnly ? createRoadGlowMaterial() : createRoadMaterial()), [glowOnly]);
   const geometries = useMemo(() => meshes.map(toGeometry), [meshes]);
+
+  useEffect(() => () => material.dispose(), [material]);
+  useEffect(() => () => geometries.forEach((g) => g.dispose()), [geometries]);
+
   return (
     <group>
       {geometries.map((g, i) => (
-        <mesh key={i} geometry={g} material={material} receiveShadow renderOrder={1} />
+        <mesh key={i} geometry={g} material={material} receiveShadow={shadows && !glowOnly} renderOrder={1} />
       ))}
     </group>
   );
