@@ -183,7 +183,7 @@ In the browser console the same object is `twin`, for example `twin.set({on: {ri
 
 ## World looks (design study)
 
-`?world=w1` (map by day), `?world=w2` (aerial photo) or `?world=w3` (model city) replaces the night look with a daylight world: palette, land-cover colours, sunlight with shadows between buildings, sky and haze. Without the parameter nothing changes. `S` or `?sat=1` switches every world to the aerial photo; `?tiles=0` uses only the photos saved in `twin/assets/ortho/` (no network).
+`?world=w1` (map by day), `?world=w2` (aerial photo) or `?world=w3` (model city) replaces the night look with a daylight world: palette, land-cover colours, sunlight with shadows between buildings, sky and haze. Without the parameter nothing changes. `S` or `?sat=1` switches every world to the aerial photo; `?tiles=0` uses only the photos saved in `twin/assets/ortho/` (no network). The worlds run without the shadow pass of deck.gl, because line layers are not drawn under it; `?shadow=1` switches it on for comparisons.
 
 - `src/core/world.js` holds the three worlds as data. `src/core/style.js` applies the palette before the layer modules load.
 - `src/layers/ground.js` draws the ground: the 20 m land cover painted in the colours of the world, or the aerial photo.
