@@ -1,0 +1,5 @@
+{ "project": "karachi", "seconds": 6,
+  "path": "/projects/karachi/twin?look=model&time=day&on=river,coast,liquefaction&place=4&ui=0",
+  "view": {"time": "day"},
+  "frame": "if (!window.__v) window.__v = window.twin.view.get(); const v = window.__v, k = Math.min(1, t / 6), e = k * k * (3 - 2 * k); window.twin.view.set({ ...v, zoom: v.zoom + 0.3 + 0.25 * e, bearing: v.bearing + 4 * e });"
+}
