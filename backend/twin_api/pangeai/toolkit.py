@@ -143,8 +143,8 @@ class ReplayToolkit:
                 tool=tool, args=args, status="error", call_id=None, data_version=None,
                 summary=None, payload=None, retry_after_s=None,
                 message=(
-                    "No logged PangeAI call with these arguments in data/calllog.jsonl, and the "
-                    "worker has no live PangeAI login (run: python -m twin_api.pangeai login)."
+                    "Replay mode: data/calllog.jsonl has no finished call with these arguments. "
+                    "A live import (worker with a PangeAI login) fetches it."
                 ),
             )
         return result_from_entry(entry, self.root)

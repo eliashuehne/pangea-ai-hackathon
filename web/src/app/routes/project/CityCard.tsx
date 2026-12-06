@@ -9,7 +9,7 @@ export function CityCard({ place, receipts }: { place: Place; receipts: Map<stri
     <Card className="gap-4">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <MapPin className="size-4 text-sky-400" aria-hidden /> City
+          <MapPin className="size-4 text-info" aria-hidden /> City
         </CardTitle>
         <CardDescription>{place.display_name}</CardDescription>
       </CardHeader>

@@ -65,7 +65,7 @@ export function ProjectsRoute() {
                 to={`/projects/${encodeURIComponent(project.id)}`}
                 className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Card className="hover:border-foreground/20 h-full gap-3 transition-colors">
+                <Card className="hover:border-primary/40 h-full gap-3 transition-[border-color,box-shadow] hover:shadow-md">
                   <CardHeader>
                     <CardTitle className="text-base">{project.name}</CardTitle>
                     <CardDescription className="font-mono text-xs">{project.id}</CardDescription>

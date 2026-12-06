@@ -897,6 +897,33 @@
    "data_version": "2026-12-02b"
   },
   {
+   "id": "valencia.energy.wind.threshold_w_m2",
+   "value": 300,
+   "unit": "W/m2 at 50 m",
+   "text": "Lowest wind power density of wind power class 3 ('Fair') at 50 m; classes 1 and 2 are 'Poor' and 'Marginal' (NREL wind resource atlas).",
+   "source": {
+    "kind": "external",
+    "url": "https://support.ul-renewables.com/windographer/def-wind-power-class.htm",
+    "title": "NREL Wind Energy Resource Atlas of the United States, wind power classes, as tabled by UL Windographer",
+    "step": "wind power class 3 ('Fair') starts at 300 W/m2 at 50 m; class 1 (0-200 W/m2) is 'Poor' and class 2 (200-300 W/m2) 'Marginal'"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.wind_cell_02.power_w_m2",
+   "value": 178.1,
+   "unit": "W/m2 at 100 m",
+   "text": "Wind power density at 100 m on the windiest cell outside every counted zone that is not green; it falls short of the class 3 threshold, so the plan builds no wind turbine.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "f7fefcea294fcfca",
+    "path": "payload.sites[id=WC-02].values.wind_power_100m.value",
+    "round": 1
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
    "id": "valencia.energy.local.supply_gwh",
    "value": 1243.3,
    "unit": "GWh per year",
@@ -1074,7 +1101,7 @@
   },
   {
    "id": "valencia.energy.sites.verified_count",
-   "value": 52,
+   "value": 53,
    "unit": "sites",
    "text": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
    "source": {
@@ -1091,6 +1118,7 @@
      "9d80b260c590744b",
      "b43efd2c8e287fa2",
      "c0191159b5f68aff",
+     "f7fefcea294fcfca",
      "6b9539797ece4388",
      "28b471bd4bc88dc6"
     ],
