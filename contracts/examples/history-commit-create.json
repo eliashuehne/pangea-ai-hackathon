@@ -1,0 +1,66 @@
+{
+  "branch": "proposals/turia-flood-park",
+  "base": "bc362493c656888e56ec219aee02b5da00da755ced7e6475bd9bf8e958329e4a",
+  "message": "Raise the ground floor of one block, add a shelter",
+  "author": {
+    "kind": "human",
+    "name": "eliashuehne"
+  },
+  "changes": [
+    {
+      "op": "modify",
+      "layer": "osm.buildings",
+      "feature_id": "0001aa47-d174-42a0-9a93-f3559f9c8f7c",
+      "base_version": "8aa58a860637aac29f888b9aab1b0d722897a0fa7451dc74cd59c1341142bf25",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.3763,
+              39.4699
+            ],
+            [
+              -0.3761,
+              39.4699
+            ],
+            [
+              -0.3761,
+              39.4701
+            ],
+            [
+              -0.3763,
+              39.4701
+            ],
+            [
+              -0.3763,
+              39.4699
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "0001aa47-d174-42a0-9a93-f3559f9c8f7c",
+        "height_m": 21.5,
+        "num_floors": 6,
+        "height_source": "osm"
+      }
+    },
+    {
+      "op": "add",
+      "layer": "plan.shelters",
+      "layer_title": "Shelters",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3749,
+          39.4711
+        ]
+      },
+      "properties": {
+        "capacity": 400,
+        "name": "Shelter Turia 1"
+      }
+    }
+  ]
+}

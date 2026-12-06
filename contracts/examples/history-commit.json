@@ -1,0 +1,20 @@
+{
+  "hash": "9d9d260ab88758cb4fd3d208a39d7cb136e684c3501b5650e12e22ff4b53b1ce",
+  "tree": "1477a7a7e990fdf1739be544afe3a7a4382055e547f06c2315119bbf572acd13",
+  "parents": [
+    "bc362493c656888e56ec219aee02b5da00da755ced7e6475bd9bf8e958329e4a"
+  ],
+  "author": {
+    "kind": "human",
+    "name": "eliashuehne"
+  },
+  "manual": true,
+  "message": "Raise the ground floor of one block, add a shelter",
+  "created_at": "2026-12-06T06:53:54.069254Z",
+  "change_count": 3,
+  "receipt_ids": [],
+  "revision": null,
+  "refs": [
+    "proposals/turia-flood-park"
+  ]
+}

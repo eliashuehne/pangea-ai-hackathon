@@ -39,8 +39,18 @@ class FeatureVersion:
     hash: bytes
 
 
+GEOMETRY_TYPES = {"Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon",
+                  "GeometryCollection"}
+
+
 def make_version(feature_id: str, geometry: dict[str, Any], properties: dict[str, Any] | None) -> FeatureVersion:
-    rounded = hashing.round_geometry(geometry)
+    """A new feature version from a GeoJSON geometry; ValueError when it is not one."""
+    if not isinstance(geometry, dict) or geometry.get("type") not in GEOMETRY_TYPES:
+        raise ValueError("geometry must be a GeoJSON geometry object")
+    try:
+        rounded = hashing.round_geometry(geometry)
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"geometry has no valid coordinates ({exc})") from None
     props = properties or {}
     return FeatureVersion(feature_id, rounded, props, hashing.feature_hash(feature_id, rounded, props))
 
