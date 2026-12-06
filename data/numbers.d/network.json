@@ -1,0 +1,1379 @@
+[
+ {
+  "id": "network.crossings_old_riverbed",
+  "value": 6,
+  "unit": "crossings",
+  "text": "The safe street network crosses the old Turia riverbed on 6 raised crossings.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "count of chosen crossings of kind old_riverbed"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossings",
+  "value": 19,
+  "unit": "crossings",
+  "text": "The safe street network needs 19 hardened crossings through counted hazard zones in all.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "count of chosen crossings through counted zones"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossings_min",
+  "value": 16,
+  "unit": "crossings",
+  "text": "16 crossings are the fewest that join every part of the safe street network holding districts.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "Kruskal over candidate links, links without zones first"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.districts",
+  "value": 128,
+  "unit": "districts",
+  "text": "The housing plan has 128 districts.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "count of district features"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.districts_cut_off",
+  "value": 0,
+  "unit": "districts",
+  "text": "0 districts that today's streets link inside the city boundary are cut off by the hazard zones once the network has its crossings.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "districts linked to the main street network today whose anchor is not in the network's main part"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.districts_off_network_today",
+  "value": 16,
+  "unit": "districts",
+  "text": "16 districts are not linked to the main street network inside the city boundary today either; they hang on roads of neighbouring towns.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "districts whose anchor lies outside the main part of the whole road graph of the export"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.residents_connected_share",
+  "value": 1.0,
+  "unit": "share",
+  "text": "The network reaches 100.00% of the plan's residents in districts that today's streets link inside the city boundary.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "residents of connected districts divided by residents of districts linked today"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.residents_connected_share_all",
+  "value": 0.995,
+  "unit": "share",
+  "text": "The network reaches districts with 99.50% of all the plan's residents.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "residents of connected districts divided by all residents"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.length_km",
+  "value": 322.5,
+  "unit": "km",
+  "text": "The network runs on 322 km of today's streets.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "sum of edge lengths"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.trip_detour_share",
+  "value": 0.1076,
+  "unit": "share",
+  "text": "Avoiding the zones makes the resident-weighted mean trip between districts 10.8% longer than on today's streets.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "mean network distance over mean distance on all roads, weighted by product of residents"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X1.length_m",
+  "value": 1110.0,
+  "unit": "m",
+  "text": "Crossing X1 is 1110 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X1.zone_length_m",
+  "value": 570.6,
+  "unit": "m",
+  "text": "571 m of crossing X1 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X1.depth_max_m",
+  "value": 5.33,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 5.33 m deep at crossing X1.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X1.flood_level_m",
+  "value": 30.2,
+  "unit": "m",
+  "text": "Crossing X1 is raised above a flood level of 30.2 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X2.length_m",
+  "value": 485.9,
+  "unit": "m",
+  "text": "Crossing X2 is 486 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X2.zone_length_m",
+  "value": 455.0,
+  "unit": "m",
+  "text": "455 m of crossing X2 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X2.depth_max_m",
+  "value": 2.96,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 2.96 m deep at crossing X2.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X2.flood_level_m",
+  "value": 22.0,
+  "unit": "m",
+  "text": "Crossing X2 is raised above a flood level of 22.0 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X3.length_m",
+  "value": 422.5,
+  "unit": "m",
+  "text": "Crossing X3 is 422 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X3.zone_length_m",
+  "value": 369.0,
+  "unit": "m",
+  "text": "369 m of crossing X3 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X3.depth_max_m",
+  "value": 3.87,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 3.87 m deep at crossing X3.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X3.flood_level_m",
+  "value": 13.2,
+  "unit": "m",
+  "text": "Crossing X3 is raised above a flood level of 13.2 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X4.length_m",
+  "value": 310.3,
+  "unit": "m",
+  "text": "Crossing X4 is 310 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X4.zone_length_m",
+  "value": 268.3,
+  "unit": "m",
+  "text": "268 m of crossing X4 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X4.depth_max_m",
+  "value": 6.42,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 6.42 m deep at crossing X4.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X4.flood_level_m",
+  "value": 12.9,
+  "unit": "m",
+  "text": "Crossing X4 is raised above a flood level of 12.9 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X5.length_m",
+  "value": 271.8,
+  "unit": "m",
+  "text": "Crossing X5 is 272 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X5.zone_length_m",
+  "value": 174.0,
+  "unit": "m",
+  "text": "174 m of crossing X5 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X5.depth_max_m",
+  "value": 2.16,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 2.16 m deep at crossing X5.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X5.flood_level_m",
+  "value": 7.8,
+  "unit": "m",
+  "text": "Crossing X5 is raised above a flood level of 7.8 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X6.length_m",
+  "value": 935.1,
+  "unit": "m",
+  "text": "Crossing X6 is 935 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X6.zone_length_m",
+  "value": 758.1,
+  "unit": "m",
+  "text": "758 m of crossing X6 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X6.depth_max_m",
+  "value": 1.63,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 1.63 m deep at crossing X6.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X6.flood_level_m",
+  "value": 4.4,
+  "unit": "m",
+  "text": "Crossing X6 is raised above a flood level of 4.4 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X7.length_m",
+  "value": 738.8,
+  "unit": "m",
+  "text": "Crossing X7 is 739 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X7.zone_length_m",
+  "value": 421.0,
+  "unit": "m",
+  "text": "421 m of crossing X7 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X7.depth_max_m",
+  "value": 1.69,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 1.69 m deep at crossing X7.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X7.flood_level_m",
+  "value": 21.4,
+  "unit": "m",
+  "text": "Crossing X7 is raised above a flood level of 21.4 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X8.length_m",
+  "value": 305.9,
+  "unit": "m",
+  "text": "Crossing X8 is 306 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X8.zone_length_m",
+  "value": 266.5,
+  "unit": "m",
+  "text": "266 m of crossing X8 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X8.depth_max_m",
+  "value": 5.09,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 5.09 m deep at crossing X8.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X8.flood_level_m",
+  "value": 17.0,
+  "unit": "m",
+  "text": "Crossing X8 is raised above a flood level of 17.0 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X9.length_m",
+  "value": 367.9,
+  "unit": "m",
+  "text": "Crossing X9 is 368 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X9.zone_length_m",
+  "value": 302.8,
+  "unit": "m",
+  "text": "303 m of crossing X9 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X9.depth_max_m",
+  "value": 3.92,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 3.92 m deep at crossing X9.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X9.flood_level_m",
+  "value": 13.5,
+  "unit": "m",
+  "text": "Crossing X9 is raised above a flood level of 13.5 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X10.length_m",
+  "value": 1028.8,
+  "unit": "m",
+  "text": "Crossing X10 is 1029 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X10.zone_length_m",
+  "value": 929.5,
+  "unit": "m",
+  "text": "930 m of crossing X10 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X10.depth_max_m",
+  "value": 2.67,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 2.67 m deep at crossing X10.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X10.flood_level_m",
+  "value": 7.2,
+  "unit": "m",
+  "text": "Crossing X10 is raised above a flood level of 7.2 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X11.length_m",
+  "value": 165.6,
+  "unit": "m",
+  "text": "Crossing X11 is 166 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X11.zone_length_m",
+  "value": 112.0,
+  "unit": "m",
+  "text": "112 m of crossing X11 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X11.depth_max_m",
+  "value": 0.16,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 0.16 m deep at crossing X11.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X11.flood_level_m",
+  "value": 27.4,
+  "unit": "m",
+  "text": "Crossing X11 is raised above a flood level of 27.4 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X12.length_m",
+  "value": 167.6,
+  "unit": "m",
+  "text": "Crossing X12 is 168 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X12.zone_length_m",
+  "value": 167.0,
+  "unit": "m",
+  "text": "167 m of crossing X12 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X12.depth_max_m",
+  "value": 0.62,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 0.62 m deep at crossing X12.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X12.flood_level_m",
+  "value": 7.0,
+  "unit": "m",
+  "text": "Crossing X12 is raised above a flood level of 7.0 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X13.length_m",
+  "value": 2184.4,
+  "unit": "m",
+  "text": "Crossing X13 is 2184 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X13.zone_length_m",
+  "value": 2087.4,
+  "unit": "m",
+  "text": "2087 m of crossing X13 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X13.depth_max_m",
+  "value": 2.64,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 2.64 m deep at crossing X13.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X13.flood_level_m",
+  "value": 2.8,
+  "unit": "m",
+  "text": "Crossing X13 is raised above a flood level of 2.8 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X14.length_m",
+  "value": 1405.0,
+  "unit": "m",
+  "text": "Crossing X14 is 1405 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X14.zone_length_m",
+  "value": 1138.4,
+  "unit": "m",
+  "text": "1138 m of crossing X14 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X14.depth_max_m",
+  "value": 2.22,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 2.22 m deep at crossing X14.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X14.flood_level_m",
+  "value": 3.6,
+  "unit": "m",
+  "text": "Crossing X14 is raised above a flood level of 3.6 m above sea level.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "elevation plus river depth in the deepest 50 m cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X15.length_m",
+  "value": 1272.4,
+  "unit": "m",
+  "text": "Crossing X15 is 1272 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X15.zone_length_m",
+  "value": 1028.9,
+  "unit": "m",
+  "text": "1029 m of crossing X15 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X15.depth_max_m",
+  "value": 0.0,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X15.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X16.length_m",
+  "value": 1605.5,
+  "unit": "m",
+  "text": "Crossing X16 is 1606 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X16.zone_length_m",
+  "value": 1280.2,
+  "unit": "m",
+  "text": "1280 m of crossing X16 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X16.depth_max_m",
+  "value": 0.0,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X16.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X17.length_m",
+  "value": 1486.7,
+  "unit": "m",
+  "text": "Crossing X17 is 1487 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X17.zone_length_m",
+  "value": 1012.3,
+  "unit": "m",
+  "text": "1012 m of crossing X17 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X17.depth_max_m",
+  "value": 0.0,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X17.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X18.length_m",
+  "value": 767.6,
+  "unit": "m",
+  "text": "Crossing X18 is 768 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X18.zone_length_m",
+  "value": 399.4,
+  "unit": "m",
+  "text": "399 m of crossing X18 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X18.depth_max_m",
+  "value": 0.0,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X18.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X19.length_m",
+  "value": 2063.2,
+  "unit": "m",
+  "text": "Crossing X19 is 2063 m long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length of the link path"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X19.zone_length_m",
+  "value": 1861.8,
+  "unit": "m",
+  "text": "1862 m of crossing X19 lie in counted hazard zones.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "length inside cells with a counted zone share above 0"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X19.depth_max_m",
+  "value": 0.0,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X19.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "plan/districts.geojson"
+   ],
+   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+  },
+  "data_version": "2026-12-02b"
+ }
+]
