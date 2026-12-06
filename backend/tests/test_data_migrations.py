@@ -88,3 +88,60 @@ def test_runner_records_success_retries_skip_and_stops_on_failure(engine, monkey
         run_pending(engine)
     assert "d9003_boom" not in data_migrations.applied(engine)
     assert "d9004_after" not in data_migrations.applied(engine)
+
+
+def _counts(engine, sql, project="valencia", revision=1):
+    with engine.connect() as connection:
+        return connection.execute(text(sql), {"p": project, "r": revision}).all()
+
+
+def test_d0004_copies_missing_layers_and_numbers_once(engine):
+    """d0004 ran inside init_db; remove two layers and some numbers and rerun it."""
+    import json
+
+    from twin_api.paths import REPO_ROOT
+
+    fixture = json.loads((REPO_ROOT / "data/fixtures.json").read_text())["projects"][0]
+    districts = json.loads((REPO_ROOT / "plan/districts.geojson").read_text())
+    frames_path = REPO_ROOT / fixture["layers"]["network.growth_frames"]["path"]
+
+    with engine.begin() as connection:
+        connection.execute(text(
+            "DELETE FROM revision_layers WHERE project_id='valencia' AND key IN "
+            "('plan.districts','network.growth_frames','network.growth_tubes')"))
+        removed = connection.execute(text(
+            "DELETE FROM revision_numbers WHERE project_id='valencia' AND id LIKE 'valencia.plan.%'"))
+    assert removed.rowcount > 0
+
+    from twin_api.data_migrations import d0004_copy_valencia_fixture_layers as d0004
+
+    d0004.upgrade(engine)
+    layers = dict(_counts(
+        engine, "SELECT key, feature_count FROM revision_layers WHERE project_id=:p"))
+    assert layers["plan.districts"] == len(districts["features"])
+    assert layers["network.growth_tubes"] == 10248
+    # growth_frames is a living-city-growth/1 document, not GeoJSON: a json asset.
+    assert "network.growth_frames" not in layers
+    assets = dict(_counts(
+        engine, "SELECT key, kind FROM revision_assets WHERE project_id=:p"))
+    assert assets["network.growth_frames"] == "json"
+    numbers = {r[0] for r in _counts(
+        engine, "SELECT id FROM revision_numbers WHERE project_id=:p")}
+    register = json.loads((REPO_ROOT / "data/numbers.json").read_text())["numbers"]
+    assert {n["id"] for n in register} <= numbers
+
+    before = _counts(engine, "SELECT 'l', count(*) FROM revision_layers WHERE project_id=:p "
+                             "UNION ALL SELECT 'a', count(*) FROM revision_assets WHERE project_id=:p "
+                             "UNION ALL SELECT 'n', count(*) FROM revision_numbers WHERE project_id=:p")
+    d0004.upgrade(engine)
+    assert _counts(engine, "SELECT 'l', count(*) FROM revision_layers WHERE project_id=:p "
+                           "UNION ALL SELECT 'a', count(*) FROM revision_assets WHERE project_id=:p "
+                           "UNION ALL SELECT 'n', count(*) FROM revision_numbers WHERE project_id=:p") == before
+
+
+def test_d0004_skips_without_a_revision(engine, monkeypatch):
+    from twin_api.data_migrations import d0004_copy_valencia_fixture_layers as d0004
+
+    monkeypatch.setattr(d0004, "PROJECT_ID", "nowhere")
+    with pytest.raises(Skip):
+        d0004.upgrade(engine)

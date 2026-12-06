@@ -1,0 +1,76 @@
+// The look of the scene as data. "photoreal" is the look of the scene as built in PR #46.
+// "model" is the look "W3 model city" of the design study (design-study/world/src/looks.js on the
+// branch design-world): pastel ground, cream walls, terracotta roofs on low buildings, light streets,
+// a strong sky light and no film tone curve. ?look=model selects it; without it nothing changes.
+//
+// The time of day stays a setting of its own. For golden hour and night the model look keeps the sun
+// position and sun colour of PRESETS in scene/Atmosphere.tsx and only raises the sky light, so that a
+// building in the shade stays readable.
+
+export type LookId = "photoreal" | "model";
+export type Time = "day" | "golden" | "night";
+
+export function lookFromUrl(search: string): LookId {
+  return new URLSearchParams(search).get("look") === "model" ? "model" : "photoreal";
+}
+
+export const LOOK_ID: LookId = typeof window !== "undefined" ? lookFromUrl(window.location.search) : "photoreal";
+export const MODEL = LOOK_ID === "model";
+
+/** Ground colours per land cover class, index order of the cover grid (0 = no data). */
+export const MODEL_COVER = [0xece6d8, 0x6fbf5a, 0xa9cf7e, 0x9bd67a, 0xc3dc86, 0xece6d8, 0xf0dfb0, 0x56b6ea, 0x8fd0c0];
+
+export const MODEL_BUILDINGS = {
+  walls: [0xf4ecdc, 0xf1e7d4, 0xf6efe2],
+  towers: [0xf2f5f8, 0xeef1f4],
+  roofLow: [0xd9825f, 0xcf7654, 0xe08e69],
+  roofMid: [0xe9e2d3, 0xdcd6c8],
+  roofHigh: [0xf2f5f8],
+  lowMax: 10,
+  midMax: 30,
+};
+
+export const MODEL_ROADS = { minor: 0xfbfaf6, major: 0xfff3c4, path: 0xf3ecdd, water: 0x56b6ea, majorClasses: ["motorway", "trunk", "primary", "secondary"] };
+
+export const MODEL_TREES = ["#5faf4c", "#6dbb58", "#55a34a", "#7cc566"];
+
+export const MODEL_SEA = "#56b6ea";
+
+/** Plan colours of the layer study E1: districts and their outline in the plan green, freed land in its light tone. */
+export const MODEL_PLAN = { district: "#009e73", outline: "#009e73", freed: "#7cc8a4" };
+
+/** Hazard colours of the layer study E1, chosen on 5 December: river, coast, wildfire. */
+export const MODEL_HAZARD = {
+  flood_river: "#1f66c9",
+  flood_coast: "#56b4e9",
+  wildfire: "#d24a1e",
+  // Not part of E1: the second cities need them (landslide in São Paulo, liquefaction in Karachi). Proposed tones, open for the design session.
+  landslide: "#9a5b2c",
+  liquefaction: "#7a6bb3",
+};
+
+export interface ModelAtmosphere {
+  sun: string;
+  sunIntensity: number;
+  elevation?: number; // overrides the preset when set
+  azimuth?: number;
+  hemiSky: string;
+  hemiGround: string;
+  hemi: number;
+  env: number;
+  fog: string;
+  zenith: string;
+  horizon: string;
+}
+
+export const MODEL_ATMOSPHERE: Record<Time, ModelAtmosphere> = {
+  // Day: sun position, sun colour and sky light colours of the model look (looks.js, light). The
+  // intensities are lower than in the study, because this scene converts colours to linear light and
+  // adds image light from the sky; with the study's values a roof in the sun would clip to white.
+  day: { sun: "#ffe4bd", sunIntensity: 1.9, elevation: 35, azimuth: 225, hemiSky: "#cfe2ff", hemiGround: "#f0e6d2", hemi: 1.45, env: 0.06, fog: "#f3ede2", zenith: "#a9cdf0", horizon: "#f3ede2" },
+  // Golden hour and night: sun position and sun colour of PRESETS, sky light raised for the model look.
+  // The sun colour of the preset (#ffad5c) is mixed half toward white: with the full orange the model city
+  // turned one orange tone and the hazard colours for heat and wildfire were hard to tell from it.
+  golden: { sun: "#ffd0a0", sunIntensity: 2.1, hemiSky: "#f2e8e0", hemiGround: "#e9dccb", hemi: 1.3, env: 0.08, fog: "#efdfcd", zenith: "#9db8d8", horizon: "#f2dfc8" },
+  night: { sun: "#8fa6ff", sunIntensity: 0.5, hemiSky: "#5068a8", hemiGround: "#1a2238", hemi: 0.75, env: 0.03, fog: "#0c1322", zenith: "#060a14", horizon: "#16203a" },
+};
