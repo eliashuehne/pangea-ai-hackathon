@@ -16,6 +16,7 @@ The module uses only the Python standard library, so `python3 -m twin_api.regist
 
 - One file per area: `data/numbers.d/<area>.json`. The file name is the area.
 - Format: `{"area": "<area>", "numbers": [ ... ]}`. A bare list of entries works too.
+- A city other than Valencia that appears only in the pitch or the film gets one fragment named after the city, for example `data/numbers.d/karachi.json` with ids `karachi.<area>.<subject>.<measure>`. Its numbers need toolkit receipts in `data/calllog.jsonl` like all others.
 - A fragment holds only ids of its own area. Write it from the script that computes the numbers, so a new run updates it.
 - Areas so far: `city`, `today`, `limits`, `bonus`, `context` (register and README), `plan` (housing plan), `venue` (the event venue in San Francisco, for the pitch), `network`, `energy`, `green`, `shade`, `shelters`, `transit`, `impact` (scenarios of the city impact model, written by `python3 -m twin_api.impact.cli run` from `backend/`; see `data/impact/README.md`). A new area is a new file.
 
@@ -24,7 +25,7 @@ The module uses only the Python standard library, so `python3 -m twin_api.regist
 Format: `<city>.<area>.<subject>.<measure>`.
 
 - Lower-case letters, digits and `_`; 4 to 6 segments separated by dots.
-- City: `valencia`; `san_francisco` only for numbers about the event venue, in the area `venue` (for example `san_francisco.venue.liquefaction.zone_share`).
+- City: `valencia`; `karachi` for the second city in the film; `san_francisco` only for numbers about the event venue, in the area `venue` (for example `san_francisco.venue.liquefaction.zone_share`).
 - Hazard subjects use the toolkit layer names: `flood_river`, `flood_coast`, `wildfire`, `liquefaction`, `landslide`, `hot_days`. `any_zone` means at least one counted zone.
 - Put the unit at the end of the measure where it is not obvious: `_m`, `_m2`, `_km2`, `_ha`, `_pct`, `_per_ha`, `_mw`, `_gwh`.
 - Numbers of one feature use the feature id in lower case as subject: `valencia.network.crossing_x1.depth_max_m`, `valencia.shade.sh_h_06_10.residents_after`. The feature id in the GeoJSON can stay as it is (`X1`, `SH-H-06-10`).
