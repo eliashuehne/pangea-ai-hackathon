@@ -13,6 +13,9 @@
    "plan/cells.csv"
   ]
  },
+ "rules": {
+  "channel_band_m": 700
+ },
  "river_zone": {
   "old_bed": {
    "residents_in_zone": 56149,

@@ -43,13 +43,14 @@ GRID_RP = ROOT / "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-
 OUT = ROOT / "data/datacheck/valencia.json"
 FRAGMENT = ROOT / "data/numbers.d/datacheck.json"
 CALLS = ["6b9539797ece4388", "9c59901d217b616d", WATERWAYS_CALL]
+CHANNEL_BAND_M = 700
 REGIONS = ("old_bed", "port", "beach", "channel", "south", "north")
 
 
 def zone_region(lon: float, lat: float, line) -> str:
     if lat < 39.43:
         return "south"
-    if distance_to_line_m(lon, lat, line) < 700:
+    if distance_to_line_m(lon, lat, line) < CHANNEL_BAND_M:
         return "channel"
     if lon > -0.333 and lat >= 39.458:
         return "beach"
@@ -173,6 +174,7 @@ def compute() -> dict:
                    "files": [str(p.relative_to(ROOT)) for p in (GRID_A, GRID_RP)]
                    + [f"data/raw/{WATERWAYS_CALL}_export-features-waterways.geojson",
                       "plan/cells.csv"]},
+        "rules": {"channel_band_m": CHANNEL_BAND_M},
         "river_zone": river_zone,
         "moves": {
             "residents_moving": round(leave_all),
@@ -260,6 +262,39 @@ def fragment() -> dict:
         "source": {"kind": "toolkit", "tool": "read_sites", "call_id": "fdf69a52b75964bb",
                    "path": "payload.sites[id=X-road-c1c1d8df].values.flood_river_rp10.max",
                    "round": 2},
+        "used_in": ["readme"]})
+    nums.append({"id": "valencia.datacheck.channel_band.distance_m", "value": CHANNEL_BAND_M,
+                 "unit": "m",
+                 "text": "Distance from today's Turia channel within which river-zone cells count as "
+                         "the channel region rather than the old bed in this check.",
+                 "source": dict(src, path="rules.channel_band_m", round=0,
+                                step="Rule of the check, set in zone_region."),
+                 "used_in": ["readme"]})
+    for sub, value, title in (
+            ("poyo_cedex.catchment_km2", 422.3,
+             "Hispanopedia (Spanish Wikipedia mirror), Rambla del Poyo, infobox citing CEDEX"),
+            ("poyo_text.catchment_km2", 479,
+             "Hispanopedia (Spanish Wikipedia mirror), Rambla del Poyo, lead text without source")):
+        nums.append({
+            "id": f"valencia.datacheck.{sub}", "value": value, "unit": "km2",
+            "text": "Catchment area of the Rambla del Poyo, which drains into the Albufera south "
+                    "of today's Turia channel.",
+            "source": {"kind": "external", "url": "https://es.hispanopedia.com/wiki/Rambla_del_Poyo",
+                       "title": title},
+            "used_in": ["readme"]})
+    nums.append({
+        "id": "valencia.datacheck.v0f_room_at_cap.residents", "unit": "residents",
+        "text": "Room under the density cap of 313.5 residents per hectare on the receiving cells "
+                "of plan v0f, more than the residents who move.",
+        "source": {"kind": "script", "script": "backend/twin_api/plan/build.py",
+                   "command": "python -m twin_api.plan.build (from backend/)",
+                   "inputs": ["data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+                              "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+                              f"data/raw/{WATERWAYS_CALL}_export-features-waterways.geojson"],
+                   "call_ids": ["6b9539797ece4388", "28b471bd4bc88dc6", WATERWAYS_CALL],
+                   "step": "Sum over receiving cells of max(0, cap x area - residents today).",
+                   "output": "plan/plan_meta.json", "path": "density_cap_derivation.room_at_p90",
+                   "round": 0},
         "used_in": ["readme"]})
     return {"area": "datacheck", "numbers": nums}
 

@@ -630,6 +630,91 @@
    "used_in": [
     "readme"
    ]
+  },
+  {
+   "id": "valencia.datacheck.channel_band.distance_m",
+   "value": 700,
+   "unit": "m",
+   "text": "Distance from today's Turia channel within which river-zone cells count as the channel region rather than the old bed in this check.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "rules.channel_band_m",
+    "round": 0,
+    "step": "Rule of the check, set in zone_region."
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.poyo_cedex.catchment_km2",
+   "value": 422.3,
+   "unit": "km2",
+   "text": "Catchment area of the Rambla del Poyo, which drains into the Albufera south of today's Turia channel.",
+   "source": {
+    "kind": "external",
+    "url": "https://es.hispanopedia.com/wiki/Rambla_del_Poyo",
+    "title": "Hispanopedia (Spanish Wikipedia mirror), Rambla del Poyo, infobox citing CEDEX"
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.poyo_text.catchment_km2",
+   "value": 479,
+   "unit": "km2",
+   "text": "Catchment area of the Rambla del Poyo, which drains into the Albufera south of today's Turia channel.",
+   "source": {
+    "kind": "external",
+    "url": "https://es.hispanopedia.com/wiki/Rambla_del_Poyo",
+    "title": "Hispanopedia (Spanish Wikipedia mirror), Rambla del Poyo, lead text without source"
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0f_room_at_cap.residents",
+   "unit": "residents",
+   "text": "Room under the density cap of 313.5 residents per hectare on the receiving cells of plan v0f, more than the residents who move.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/build.py",
+    "command": "python -m twin_api.plan.build (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9800863458d2fb85"
+    ],
+    "step": "Sum over receiving cells of max(0, cap x area - residents today).",
+    "output": "plan/plan_meta.json",
+    "path": "density_cap_derivation.room_at_p90",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
   }
  ]
 }
