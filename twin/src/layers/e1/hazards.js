@@ -83,6 +83,8 @@ export async function prepare(mod, ctx) {
     const mask = blur(m, W, H);
     const depth = blur(d, W, H);
     river.push({
+      mask,
+      depth,
       art: paintSteps(g50, SCALE_50, mask, depth, steps, CODE.river.breaks_m),
       edge: chain(contour(mask, g50)),
       depthLines: CODE.river.breaks_m.flatMap((b) => chain(contour(depth, g50, b)))
@@ -117,17 +119,17 @@ export async function prepare(mod, ctx) {
     }
     return segs;
   };
-  const coast = { edge: ranked(contour(cmask, g50)), hatch: SPACINGS_M.map((sp) => ranked(hatch(g50, cmask, sp))) };
+  const coast = { mask: cmask, rank: rankGrid, edge: ranked(contour(cmask, g50)), hatch: SPACINGS_M.map((sp) => ranked(hatch(g50, cmask, sp))) };
 
   // wildfire: outline and stipple on the 100 m grid
   const fm = new Float32Array(g100.width * g100.height);
   for (const c of mod.fire) fm[c.i] = 1;
   const fmask = blur(fm, g100.width, g100.height);
-  const fire = { edge: chain(contour(fmask, g100)), dots: SPACINGS_M.map((sp) => lattice(g100, fmask, sp)) };
+  const fire = { mask: fmask, edge: chain(contour(fmask, g100)), dots: SPACINGS_M.map((sp) => lattice(g100, fmask, sp)) };
 
   // the plan: freed land as one flat area with an edge. It is drawn here, below the worst cases.
   const fmFreed = await freedMask(g100, ctx);
-  const freed = fmFreed ? { art: paintFlat(g100, SCALE_100, fmFreed, rgb(CODE.plan.freed)), edge: chain(contour(fmFreed, g100)) } : null;
+  const freed = fmFreed ? { mask: fmFreed, art: paintFlat(g100, SCALE_100, fmFreed, rgb(CODE.plan.freed)), edge: chain(contour(fmFreed, g100)) } : null;
 
   mod.e1 = {
     river,
@@ -153,6 +155,8 @@ export async function prepare(mod, ctx) {
   };
   // hatch and stipple change their set with the zoom: draw again when the user moves the camera
   if (ctx && ctx.onInteraction) ctx.onInteraction(() => ctx.requestRender());
+  // ?e1export=1 writes the same geometry as files for other renderers (see twin/e1/README.md)
+  if (ctx && ctx.params && ctx.params.get('e1export')) import('./export.js').then((m) => m.run(mod, ctx)).catch((e) => console.error('[twin] e1 export', e));
 }
 
 export function layers(mod, state, ctx) {
