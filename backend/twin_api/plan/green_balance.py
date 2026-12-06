@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Green balance of the housing plan: green area, biomass and greenness today vs plan.
 
 Inputs (all files in the repo; the call_id is the file prefix):
@@ -34,7 +33,7 @@ Rules:
 - Edge cells (as in build_plan.py) count with their full area; a sensitivity
   scales them so the city adds up to the official area.
 
-Usage: python3 -I scripts/green_balance.py
+Usage: uv run python -m twin_api.plan.green_balance (from backend/)
 Outputs: plan/green_balance.json, data/numbers.d/green.json
 """
 from __future__ import annotations
@@ -47,12 +46,11 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grid_stats import COMPARED, num, read_grid  # noqa: E402
+from ..grid import COMPARED, num, read_grid
 
-ROOT = Path(__file__).resolve().parent.parent
+from ..paths import REPO_ROOT as ROOT
 PLAN = ROOT / "plan"
-SCRIPT = "scripts/green_balance.py"
+SCRIPT = "backend/twin_api/plan/green_balance.py"
 GRID_A = ROOT / "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
 GRID_B = ROOT / "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
 PROTECTED = ROOT / "data/raw/856950611c608c50_export-features-protected-areas.geojson"
@@ -503,7 +501,7 @@ def main() -> int:
 def read_units(path):
     """Band units from the GDAL metadata of a GeoTIFF (tag 42112)."""
     import re
-    from grid_stats import read_tags
+    from ..grid import read_tags
     _, t = read_tags(Path(path).read_bytes())
     md = t.get(42112, "")
     units = dict(re.findall(r'<Item name="unit" sample="(\d+)">([^<]*)</Item>', md))
@@ -700,7 +698,7 @@ def register(o):
             "value": v,
             "unit": u,
             "text": text,
-            "source": {"kind": "script", "script": SCRIPT, "command": f"python3 -I {SCRIPT}",
+            "source": {"kind": "script", "script": SCRIPT, "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
                        "inputs": [files[c] for c in cids] + plan_files, "step": formula,
                        "output": "plan/green_balance.json", "path": path},
             "data_version": DATA_VERSION,

@@ -1,6 +1,6 @@
 # Toolkit-Anfragen: Grün-Bilanz
 
-Von der Sitzung Grün-Bilanz (Peter), für Johannes' Konto. Skript: `scripts/green_balance.py`, Ergebnisse: `plan/green_balance.json`, `data/numbers/green.json`.
+Von der Sitzung Grün-Bilanz (Peter), für Johannes' Konto. Modul: `twin_api.plan.green_balance`, Ergebnisse: `plan/green_balance.json`, `data/numbers/green.json`.
 
 ## 1. Einheit der Biomasse klären (wichtig)
 

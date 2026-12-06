@@ -4,7 +4,7 @@
  "plan_version_in_geojson": [
   "valencia_housing_v0"
  ],
- "script": "scripts/green_balance.py",
+ "script": "backend/twin_api/plan/green_balance.py",
  "call_ids": {
   "grid_people_hazards": "6b9539797ece4388",
   "grid_land_cover": "28b471bd4bc88dc6",

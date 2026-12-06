@@ -6,8 +6,8 @@
   "text": "Valencia has 6,680.7 ha of green land today, from the WorldCover 2021 class shares in the 100 m grid 28b471bd4bc88dc6.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -35,8 +35,8 @@
   "text": "In housing plan valencia_housing_v0, Valencia has 8,356.9 ha of green land, because built-up land on the freed areas turns green.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -64,8 +64,8 @@
   "text": "Housing plan valencia_housing_v0 changes Valencia's green land by +1,676.2 ha against today.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -93,8 +93,8 @@
   "text": "Housing plan valencia_housing_v0 changes Valencia's green land by +25.09 % against today.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -122,8 +122,8 @@
   "text": "Green land covers 45.3 % of the area of Valencia's 100 m grid cells today.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -151,8 +151,8 @@
   "text": "Green land covers 56.67 % of the area of Valencia's 100 m grid cells in housing plan valencia_housing_v0.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -180,8 +180,8 @@
   "text": "If every district cell that takes or could take new residents lost all of its green, housing plan valencia_housing_v0 would change Valencia's green land by +1,391.7 ha.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -209,8 +209,8 @@
   "text": "1,676.2 ha of the freed land turn green in housing plan valencia_housing_v0: today's built-up land, and bare land away from the coast.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -238,8 +238,8 @@
   "text": "1,582.9 ha of the freed land are built-up today (WorldCover 2021).",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -267,8 +267,8 @@
   "text": "1,887.9 ha of the freed land are green already today (WorldCover 2021).",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -296,8 +296,8 @@
   "text": "255.5 ha of the freed land are water today (WorldCover 2021) and stay water.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -325,8 +325,8 @@
   "text": "215.0 ha of bare land on coastal freed areas stay beach and open dune.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -354,8 +354,8 @@
   "text": "The freed land of housing plan valencia_housing_v0 covers 4,034.5 ha inside Valencia.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
     "plan/plan_meta.json",
@@ -381,8 +381,8 @@
   "text": "Valencia's above-ground living biomass holds 29,228 Mg of carbon, from the 2010 biomass layer in grid 28b471bd4bc88dc6.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "plan/plan_meta.json",
@@ -408,8 +408,8 @@
   "text": "In housing plan valencia_housing_v0, Valencia's above-ground biomass holds 31,521 Mg of carbon, with new green valued at the measured median of today's cells of the same use.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -439,8 +439,8 @@
   "text": "Housing plan valencia_housing_v0 changes Valencia's above-ground biomass carbon by +2,293 Mg against today.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -470,8 +470,8 @@
   "text": "Housing plan valencia_housing_v0 changes Valencia's above-ground biomass carbon by +7.84 % against today.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -501,8 +501,8 @@
   "text": "If every district cell that takes or could take new residents lost all of its biomass, Valencia would hold 29,882 Mg of above-ground biomass carbon in housing plan valencia_housing_v0.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -532,8 +532,8 @@
   "text": "Valencia's area-weighted mean greenness (MODIS NDVI, 2024 median) is 0.223 today.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "plan/plan_meta.json",
@@ -559,8 +559,8 @@
   "text": "Valencia's area-weighted mean greenness would be 0.2389 in housing plan valencia_housing_v0, with each freed area at least at the median NDVI of today's cells of the same use.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -590,8 +590,8 @@
   "text": "Across 19,081 cells of Valencia, the WorldCover green share and the MODIS NDVI correlate with r = 0.685.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "plan/plan_meta.json",
@@ -617,8 +617,8 @@
   "text": "With edge cells scaled so that the grid matches Valencia's official 13,953.4 ha, the city has 6,262.5 ha of green land today.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -648,8 +648,8 @@
   "text": "With edge cells scaled to the official city area, housing plan valencia_housing_v0 changes Valencia's green land by +1,577.0 ha.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -679,8 +679,8 @@
   "text": "With edge cells scaled to the official city area, housing plan valencia_housing_v0 changes Valencia's above-ground biomass carbon by +2,013 Mg.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -712,8 +712,8 @@
   "text": "The 3,947 district cells that take or could take new residents have a mean green share of 0.094 today.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -741,8 +741,8 @@
   "text": "The highest green share among those district cells is 0.499, under the limit of 0.5 in the receiving rule of build_plan.py.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -770,8 +770,8 @@
   "text": "0 of the 27 district cells without residents today break the receiving rule of build_plan.py.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -799,8 +799,8 @@
   "text": "Housing plan valencia_housing_v0 houses 0 residents on the freed land.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
     "plan/plan_meta.json",
@@ -826,8 +826,8 @@
   "text": "Housing plan valencia_housing_v0 keeps 0 m2 of built surface on the freed land.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
     "plan/plan_meta.json",
@@ -853,8 +853,8 @@
   "text": "0 m2 of GHSL built surface lie in counted-zone cells of the 100 m grid that housing plan valencia_housing_v0 does not free.",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
     "plan/plan_meta.json",
@@ -880,8 +880,8 @@
   "text": "Today's floodable city park cells in Valencia hold a median of 0.824 Mg of carbon per hectare of green (174 cells with a biomass value).",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -911,8 +911,8 @@
   "text": "Today's Albufera dune and marsh cells in Valencia hold a median of 2.979 Mg of carbon per hectare of green (1,111 cells with a biomass value).",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -942,8 +942,8 @@
   "text": "Today's Albufera rice paddy cells in Valencia hold a median of 1.639 Mg of carbon per hectare of green (520 cells with a biomass value).",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -973,8 +973,8 @@
   "text": "Today's huerta field cells in Valencia hold a median of 1.096 Mg of carbon per hectare of green (1,075 cells with a biomass value).",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -1004,8 +1004,8 @@
   "text": "Today's city park cells in Valencia hold a median of 0.785 Mg of carbon per hectare of green (362 cells with a biomass value).",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -1033,8 +1033,8 @@
   "text": "Today's tree stand cells in Valencia hold a median of 11.438 Mg of carbon per hectare of green (972 cells with a biomass value).",
   "source": {
    "kind": "script",
-   "script": "scripts/green_balance.py",
-   "command": "python3 -I scripts/green_balance.py",
+   "script": "backend/twin_api/plan/green_balance.py",
+   "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
    "inputs": [
     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
