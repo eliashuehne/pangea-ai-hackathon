@@ -1,0 +1,10 @@
+{
+ "grid": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+ "grid_call_id": "6b9539797ece4388",
+ "list_layers_call_id": "e4ed8844b6adfe00",
+ "liquefaction_no_data_residents_today": 21453,
+ "liquefaction_no_data_cells_today": 1362,
+ "quake_pga_min_g": 0.0571,
+ "quake_pga_max_g": 0.0853,
+ "liquefaction_zone_min_pga_g": 0.1
+}

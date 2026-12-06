@@ -184,6 +184,75 @@
    "used_in": [
     "readme"
    ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.residents_without_data_today",
+   "unit": "residents",
+   "text": "Residents today on 100 m cells inside the boundary where the liquefaction map has no value.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/limits_stats.py",
+    "command": "python3 -I scripts/limits_stats.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum the population band over cells with population where every liquefaction class band and the in_zone band are empty.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "liquefaction_no_data_residents_today",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.quake_pga.max_g",
+   "unit": "g",
+   "text": "Highest peak ground acceleration of the toolkit's earthquake layer (quake_pga) on cells with population inside the boundary.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/limits_stats.py",
+    "command": "python3 -I scripts/limits_stats.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Maximum of the quake_pga band over cells with population.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "quake_pga_max_g",
+    "round": 3
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.zone_min_pga_g",
+   "unit": "g",
+   "text": "Peak ground acceleration from which list_layers counts a liquefaction zone.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/limits_stats.py",
+    "command": "python3 -I scripts/limits_stats.py",
+    "inputs": [
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e4ed8844b6adfe00"
+    ],
+    "step": "Read the quake_pga threshold from the in_zone_rule of the liquefaction layer in the list_layers answer.",
+    "output": "data/derived/valencia_limits.json",
+    "path": "liquefaction_zone_min_pga_g",
+    "round": 1
+   },
+   "used_in": [
+    "readme"
+   ]
   }
  ]
 }

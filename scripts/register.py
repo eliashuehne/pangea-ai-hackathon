@@ -680,13 +680,18 @@ def cmd_check(ns) -> int:
                             f"most numbers use {main_version}")
 
     # README: every number in prose has a register entry with that value
-    values = [e["value"] for e in entries if is_number(e.get("value"))]
+    values = [e["value"] for e in entries if is_number(e.get("value")) and e["verified"]]
+    unverified = [e["value"] for e in entries if is_number(e.get("value")) and not e["verified"]]
     if README.exists():
         text = README.read_text(encoding="utf-8")
-        missing = [(tok, line) for tok, val, dec, line in readme_numbers(text)
-                   if not any(matches(val, dec, v) for v in values)]
-        for tok, line in missing:
-            errors.append(f"README.md line {line}: {tok} is not a value in the register")
+        for tok, val, dec, line in readme_numbers(text):
+            if any(matches(val, dec, v) for v in values):
+                continue
+            if any(matches(val, dec, v) for v in unverified):
+                (errors if ns.strict else warnings).append(
+                    f"README.md line {line}: {tok} matches only entries that are not verified")
+            else:
+                errors.append(f"README.md line {line}: {tok} is not a value in the register")
         if TABLE_BEGIN in text:
             block = text.split(TABLE_BEGIN, 1)[1].split(TABLE_END, 1)[0].strip()
             if block != table_markdown(register).strip():
