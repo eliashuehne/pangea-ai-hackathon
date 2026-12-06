@@ -28889,24 +28889,24 @@
      [
       [
        [
-        -0.3602234,
-        39.5303651
+        -0.4105291,
+        39.4611948
        ],
        [
-        -0.3593271,
-        39.5303651
+        -0.4096328,
+        39.4611948
        ],
        [
-        -0.3593271,
-        39.5312614
+        -0.4096328,
+        39.4620911
        ],
        [
-        -0.3602234,
-        39.5312614
+        -0.4105291,
+        39.4620911
        ],
        [
-        -0.3602234,
-        39.5303651
+        -0.4105291,
+        39.4611948
        ]
       ]
      ]
@@ -28914,58 +28914,6 @@
    },
    "properties": {
     "id": "GS-12",
-    "kind": "ground_solar",
-    "cells": 1,
-    "bare_m2": 0,
-    "paved_m2": 3292,
-    "panel_area_m2": 3292,
-    "kwp": 284.8,
-    "mwh_per_year": 470.6,
-    "pvout_kwh_per_kwp_day": 4.525,
-    "pvout_city_percentile": 86.2,
-    "ghi_kwh_per_m2_day": 4.734,
-    "green_share": 0.48,
-    "residents_today": 0.2,
-    "zone_share_max": 0,
-    "text": "Ground solar on 3,292 m2 of paved yards under solar canopies, 0.28 MWp, 0.47 GWh a year; solar yield 4.525 kWh per kWp a day (at or above 86 % of the city's cells); outside every counted hazard zone, nobody lives there.",
-    "receipt": null,
-    "verified": false
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "GS-13",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -0.4105291,
-        39.4611948
-       ],
-       [
-        -0.4096328,
-        39.4611948
-       ],
-       [
-        -0.4096328,
-        39.4620911
-       ],
-       [
-        -0.4105291,
-        39.4620911
-       ],
-       [
-        -0.4105291,
-        39.4611948
-       ]
-      ]
-     ]
-    ]
-   },
-   "properties": {
-    "id": "GS-13",
     "kind": "ground_solar",
     "cells": 1,
     "bare_m2": 2699,
@@ -29034,8 +28982,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -0.359775,
-     39.530813
+     -0.374148,
+     39.504762
     ]
    },
    "properties": {
@@ -29043,33 +28991,20 @@
     "kind": "wind_check",
     "built": false,
     "label": "windiest safe cell that is not green",
-    "wind_power_w_m2": 207.0,
-    "wind_speed_ms": 4.848,
-    "weibull_k": 1.418,
-    "weibull_c_ms": 5.329,
-    "aep_mwh": 6809.1,
-    "capacity_factor": 0.2307,
+    "wind_power_w_m2": 178.1,
+    "wind_speed_ms": 4.761,
+    "weibull_k": 1.509,
+    "weibull_c_ms": 5.277,
+    "aep_mwh": 6478.3,
+    "capacity_factor": 0.2194,
     "share_of_demand_pct": null,
-    "green_share": 0.48,
-    "distance_to_plan_homes_m": 126,
-    "reason_not_built": "plan homes 126 m away, inside the 300 m clearance",
+    "green_share": 0.46,
+    "distance_to_plan_homes_m": 154,
+    "reason_not_built": "plan homes 154 m away, inside the 300 m clearance",
     "zone_share_max": 0,
-    "text": "Wind check, not built: the windiest safe cell that is not green has 207 W/m2 and 4.85 m/s at 100 m. One 3.4 MW turbine would make about 6.8 GWh a year. Not used: plan homes 126 m away, inside the 300 m clearance.",
-    "receipt": "02831327866b1b18",
-    "verified": true,
-    "receipt_zone_shares": {
-     "flood_river": 0,
-     "flood_coast": 0,
-     "liquefaction": 0,
-     "landslide": 0,
-     "wildfire": 0
-    },
-    "receipt_values": {
-     "land_cover": {
-      "built-up": 1
-     },
-     "wind_power_100m": 206.9720001220703
-    }
+    "text": "Wind check, not built: the windiest safe cell that is not green has 178 W/m2 and 4.76 m/s at 100 m. One 3.4 MW turbine would make about 6.5 GWh a year. Not used: plan homes 154 m away, inside the 300 m clearance.",
+    "receipt": null,
+    "verified": false
    }
   },
   {
