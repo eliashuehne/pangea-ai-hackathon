@@ -1,6 +1,6 @@
 // The project gallery's preview image. Draws nothing and has no switch.
 //
-// The first time a project's twin opens on its current revision without a preview, this layer waits until the
+// The first time a project's twin opens on its current revision without a city-center preview, this layer waits until the
 // scene is ready (<body data-ready="1">, set by Twin.tsx) and a few seconds more, copies one drawn frame of the
 // canvas right after it is rendered, crops it to 16:10 and sends it to PUT /api/v1/projects/{id}/thumbnail.
 // The API keeps it as the asset "thumbnail" of that revision; the gallery on / shows it. A link with query
@@ -20,12 +20,13 @@ interface ProjectSummary {
   thumbnail?: string | null;
 }
 
-async function needsPreview(project: string): Promise<boolean> {
-  const response = await fetch("/api/v1/projects", { headers: { Accept: "application/json" } });
-  if (!response.ok) return false;
+async function revisionNeedingPreview(project: string, signal: AbortSignal): Promise<number | null> {
+  const response = await fetch("/api/v1/projects", { signal, headers: { Accept: "application/json" } });
+  if (!response.ok) return null;
   const body = (await response.json()) as { projects: ProjectSummary[] };
   const found = body.projects.find((p) => p.id === project);
-  return !!found && found.revision != null && !found.thumbnail;
+  if (!found || found.revision == null || found.thumbnail?.includes("&view=city-center")) return null;
+  return found.revision;
 }
 
 function whenReady(signal: AbortSignal): Promise<void> {
@@ -66,20 +67,24 @@ function encode(canvas: HTMLCanvasElement): Promise<Blob | null> {
   );
 }
 
-function PreviewCapture({ project }: LayerContext) {
+function PreviewCapture({ project, target, previewPose, revision: renderedRevision }: LayerContext) {
   const gl = useThree((s) => s.gl);
+  const get = useThree((s) => s.get);
   useEffect(() => {
-    if (window.location.search) return;
+    if (window.location.search || !previewPose) return;
     const abort = new AbortController();
     (async () => {
-      if (!(await needsPreview(project))) return;
+      const revision = await revisionNeedingPreview(project, abort.signal);
+      if (revision === null || revision !== renderedRevision) return;
       await whenReady(abort.signal);
       await new Promise((r) => setTimeout(r, SETTLE_MS));
-      if (abort.signal.aborted) return;
+      if (abort.signal.aborted || get().camera.position.distanceTo(previewPose.pos) > 1 ||
+          target.current.distanceTo(previewPose.target) > 1) return;
       const image = await encode(await grabFrame(gl.domElement));
       if (!image || abort.signal.aborted) return;
-      await fetch(`/api/v1/projects/${encodeURIComponent(project)}/thumbnail`, {
+      await fetch(`/api/v1/projects/${encodeURIComponent(project)}/thumbnail?view=city-center&revision=${revision}`, {
         method: "PUT",
+        signal: abort.signal,
         headers: { "Content-Type": image.type },
         body: image,
       });
@@ -87,7 +92,7 @@ function PreviewCapture({ project }: LayerContext) {
       // A missing preview only leaves the placeholder in the gallery.
     });
     return () => abort.abort();
-  }, [project, gl]);
+  }, [project, gl, get, target, previewPose, renderedRevision]);
   return null;
 }
 

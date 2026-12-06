@@ -299,3 +299,26 @@ def test_valencia_network_backfill_serves_both_playbacks(engine):
     assert all(len(frame["r"]) == tube_count for frame in frame_data["frames"])
     assert crossings.json()["features"]
     assert final.json()["features"]
+
+
+def test_d0011_removes_other_cities_numbers_from_valencia(engine):
+    """d0004 copies the whole shared register; d0011 then keeps only Valencia's own entries."""
+    import json
+
+    from twin_api.data_migrations import d0011_scope_register_numbers_to_their_city as d0011
+
+    sql = "SELECT id FROM revision_numbers WHERE project_id=:p AND (id LIKE 'karachi.%' OR id LIKE 'san_francisco.%')"
+    d0011.upgrade(engine)  # an earlier test may have rerun d0004
+    assert _counts(engine, sql) == []
+    own = _counts(engine, "SELECT count(*) FROM revision_numbers WHERE project_id=:p AND id LIKE 'valencia.%'")
+    assert own[0][0] > 2000
+    with engine.begin() as connection:
+        connection.execute(text(
+            "INSERT INTO revision_numbers (project_id, revision, id, entry) VALUES (:p, :r, :i, CAST(:e AS jsonb))"),
+            {"p": "valencia", "r": 1, "i": "karachi.city.population.residents",
+             "e": json.dumps({"id": "karachi.city.population.residents"})})
+    assert len(_counts(engine, sql)) == 1
+    d0011.upgrade(engine)
+    assert _counts(engine, sql) == []
+    assert _counts(engine, "SELECT count(*) FROM revision_numbers WHERE project_id=:p AND id LIKE 'valencia.%'") == own
+    d0011.upgrade(engine)  # nothing left to do

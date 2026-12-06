@@ -61,6 +61,14 @@ class InventoryTopic(BaseModel):
         return sum(1 for i in self.items if i.status == "available")
 
 
+class DatasetCategory(BaseModel):
+    """One category of the shared import checklist (twin_api.city_datasets)."""
+
+    title: str
+    dataset_ids: list[str]
+    dataset_titles: list[str]
+
+
 class Inventory(BaseModel):
     project_id: str
     source: str
@@ -68,6 +76,13 @@ class Inventory(BaseModel):
     revision_created_at: datetime | None
     data_version: str | None
     topics: list[InventoryTopic]
+    categories: list[DatasetCategory] = []  # the 12 checklist categories, for coverage tiles
+
+
+CATEGORIES = [
+    DatasetCategory(title=title, dataset_ids=[d.id for d in datasets], dataset_titles=[d.title for d in datasets])
+    for title, datasets in DISCOVERY_CATEGORIES.items()
+]
 
 
 @dataclass(frozen=True)
@@ -433,4 +448,5 @@ def build(source: DataSource, project_id: str, *, layers: list[LayerInfo] | None
         sources=[Source(kind="derived", label="Register (data/numbers.json or check_city)")],
     ))
     return Inventory(project_id=project_id, source=source.name, revision=revision,
-                     revision_created_at=created, data_version=data_version, topics=topics)
+                     revision_created_at=created, data_version=data_version, topics=topics,
+                     categories=CATEGORIES)

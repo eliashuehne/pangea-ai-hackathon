@@ -9,11 +9,16 @@ on:
 permissions:
   contents: read
 
+# Cancel superseded checks and image builds at job scope so a release already
+# applying database migrations or switching containers can finish.
 jobs:
   backend:
     name: backend tests (${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: check-deploy-backend-${{ github.ref }}-${{ matrix.shard }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
@@ -51,6 +56,9 @@ jobs:
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: check-deploy-web-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -64,6 +72,9 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    concurrency:
+      group: check-deploy-lint-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
       - name: Install actionlint
@@ -104,10 +115,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, oc]
     timeout-minutes: 30
-    # Queued pushes wait; the deploy job skips any superseded commit anyway.
     concurrency:
       group: build-oc
-      cancel-in-progress: false
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
       - name: Build release images

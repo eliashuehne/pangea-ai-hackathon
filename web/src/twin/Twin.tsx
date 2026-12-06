@@ -1,5 +1,5 @@
 import { MapControls } from "@react-three/drei";
-import { ArrowLeft, ChevronDown, ChevronUp, Compass, Database, Loader2, MapPin, Move, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Compass, Database, HeartPulse, Loader2, MapPin, Move, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
 import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -52,10 +52,12 @@ import { realCityOptions, TerrainFlood, TerrainRelief, TilesDrape, TilesReady, u
 import { tilesFrame } from "./scene/terrain";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
+import { Network } from "./scene/Network";
 import { useSurroundings } from "./scene/surroundings";
 import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
+import { HealthPanel } from "./health/HealthPanel";
 import { ViewerSettings } from "./ViewerSettings";
 import {
   applyQueryOverrides,
@@ -740,7 +742,12 @@ function formatValue(n: NumberEntry) {
 }
 
 /** The 3D twin of one project. Loads every layer, number and receipt from the API. */
-export function Twin({ project, name }: { project: string; name: string }) {
+export function Twin({ project, name, center, revision }: {
+  project: string;
+  name: string;
+  center?: { lon: number; lat: number };
+  revision: number | null;
+}) {
   const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
   // Start state from the URL, so that a recorder or a link can open one view:
@@ -849,22 +856,27 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
   // For the surface: which grids this project has. A switch that names a grid shows only where the project has it.
   const gridKeys = useMemo(() => (data.grids ? Object.keys(data.grids) : undefined), [data.grids]);
-  const layerContext = useMemo<LayerContext | null>(
-    () =>
-      data.meta
-        ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
-        : null,
-    [project, data.meta, data.grids, numbers, time, generated, meshes.buildings],
-  );
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
     () => new Map((data.numbers ?? []).map((n) => [n.id.startsWith(`${project}.`) ? n.id.slice(project.length + 1) : n.id, n])),
     [data.numbers, project],
   );
   const places = useMemo(() => (data.meta ? placesFor(data.meta) : []), [data.meta]);
-  const start = useMemo(
-    () => (data.meta ? placeGoal(data.meta, places[Math.min(places.length - 1, Math.max(0, Number(query.get("place")) || 0))], 0) : null),
-    [data.meta, places, query],
+  const start = useMemo(() => {
+    if (!data.meta) return null;
+    const place = query.get("place");
+    const index = Math.min(places.length - 1, Math.max(0, Math.trunc(Number(place) || 0)));
+    const initial = place === null && center
+      ? { name: "City center", lon: center.lon, lat: center.lat, dist: 700, height: 400 }
+      : places[index];
+    return placeGoal(data.meta, initial, 0);
+  }, [center, data.meta, places, query]);
+  const layerContext = useMemo<LayerContext | null>(
+    () =>
+      data.meta
+        ? { project, meta: data.meta, grids: data.grids, numbers, target, revision, previewPose: start, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
+        : null,
+    [project, data.meta, data.grids, numbers, revision, start, time, generated, meshes.buildings],
   );
   const error = dataError ?? meshError;
 
@@ -895,7 +907,10 @@ export function Twin({ project, name }: { project: string; name: string }) {
       } else id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      delete document.body.dataset.ready;
+    };
   }, [ready]);
 
   return (
@@ -994,6 +1009,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   />
                 </>
               ) : null}
+              {data.meta ? <Network project={project} meta={data.meta} /> : null}
               {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
             {hasComposer ? (
@@ -1070,9 +1086,15 @@ export function Twin({ project, name }: { project: string; name: string }) {
               <Database /> <span className="hidden sm:inline">Data overview</span>
             </Link>
           </Button>
+          <Button asChild variant="ghost" size="sm">
+            <Link to={{ search: "?panel=health" }}>
+              <HeartPulse /> <span className="hidden sm:inline">City health</span>
+            </Link>
+          </Button>
         </Card>
       </header>
       <ProjectDataPanel project={project} />
+      <HealthPanel project={project} />
 
       <Card className={cn("absolute top-20 left-4 z-10 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
         <section className="grid gap-2">
