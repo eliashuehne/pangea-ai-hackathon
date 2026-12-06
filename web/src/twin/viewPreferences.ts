@@ -221,6 +221,11 @@ export function applyQueryOverrides(prefs: ViewPreferences, search: string): Vie
   if (t === "day" || t === "golden" || t === "night") {
     next = { ...next, time: t };
   }
+  // ?world=photoreal|generated; photoreal needs the Cesium ion token, as in readViewPreferences.
+  const w = query.get("world");
+  if (w === "generated" || (w === "photoreal" && import.meta.env?.VITE_CESIUM_ION_TOKEN)) {
+    next = { ...next, model: w };
+  }
   const tilt = query.get("tilt");
   if (tilt === "0" || tilt === "1") {
     next = updateGraphicsSetting(next, { tiltShift: tilt === "1" });
