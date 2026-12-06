@@ -70,6 +70,15 @@ Everything on screen is a pure function of the score time `t`. While a score pla
 | `captions` | Text from `twin/tour/tour.json`: `scene` is the scene id, `step` an index into its `steps`. The texts are not changed. `count` says how the first number of the caption appears: `"continuous"` follows the track named in `follow`, `"steps"` follows it in that many steps, `"none"` shows the final number at once. Numbers come from `data/numbers.json`. |
 | `curves` | Name to cubic-bezier control points `[x1, y1, x2, y2]`, as in CSS. |
 
+## Playback data for other renderers
+
+`playback.json` holds each score in a form that needs none of the study's code. Write it with `python3 twin/motion/playback_export.py`.
+
+- Four times per second: the camera `position` and the look-at `target` as `[longitude, latitude, height in metres]`, the same two in metres from an origin (`position_m`, `target_m`: x east, y north, z up), the value of every track under `layers`, and the caption that is shown (`scene`, `step`, and `number_share` for the first number).
+- `sections`: the shots, or the stretches between the keys of a spline, each with `from_s`, `to_s`, `duration_s`, its curve and the camera at its start and end.
+- `fov_vertical_deg` is 36.87, which is a focal length of 36 mm on full frame. A deck.gl map view has this one perspective. A renderer with a free camera can change it per shot.
+- The conversion was checked against deck.gl: the ray through the middle of the picture meets the target, and the angles to the ground points under the edges of the picture differ by less than 0.2 degrees from the field of view.
+
 ## Files
 
 ```
@@ -78,7 +87,7 @@ twin/motion/
   study.css     the stand-in look
   study.js      data, layers, player
   scores.json   the three scores
-  camera.json   the same camera as position, target and field of view (written by camera_export.py)
+  playback.json the scores as plain playback data (written by playback_export.py)
   record.mjs    takes a score frame by frame with a set time
 ```
 
