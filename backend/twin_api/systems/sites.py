@@ -1,13 +1,12 @@
-#!/usr/bin/env python3
 """Merge the city-system sites into systems/sites.geojson for the twin (package 7).
 
 Each system script writes its own GeoJSON FeatureCollection to systems/:
 
-  energy.geojson         system "energy"    scripts/systems/energy.py
-  demand_points.geojson  system "transit"   scripts/systems/transit.py
-  crossings.geojson      system "transit"   scripts/systems/transit.py
-  shade.geojson          system "shade"     scripts/systems/shade.py
-  shelters.geojson       system "shelters"  scripts/systems/shelters.py
+  energy.geojson         system "energy"    twin_api.systems.energy
+  demand_points.geojson  system "transit"   twin_api.systems.transit
+  crossings.geojson      system "transit"   twin_api.systems.transit
+  shade.geojson          system "shade"     twin_api.systems.shade
+  shelters.geojson       system "shelters"  twin_api.systems.shelters
 
 This script checks every feature against the contract in systems/README.md
 (id, system, kind, geometry, WGS84 coordinates), rejects duplicate ids and a
@@ -15,7 +14,7 @@ system that does not match its file, and writes all features into one file.
 A missing input file is skipped and reported in the output's "inputs" member,
 so the twin can show which systems are still missing.
 
-Usage: python3 -I scripts/systems/build_sites.py [--check]
+Usage (from backend/): uv run python -m twin_api.systems.sites [--check]
   --check  validate only, do not write systems/sites.geojson
 Output: systems/sites.geojson. Exit code 1 if any feature breaks the contract.
 """
@@ -25,7 +24,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+from ..paths import REPO_ROOT as ROOT
 SYSTEMS_DIR = ROOT / "systems"
 OUTPUT = SYSTEMS_DIR / "sites.geojson"
 
