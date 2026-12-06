@@ -24,7 +24,6 @@ import json
 import math
 import time
 
-from ..paths import REPO_ROOT
 from ..plan.build import rectangles
 from . import kpis as K
 from .actions import ActionError, build_scenario
@@ -75,7 +74,7 @@ def multipolygon(state: CityState, cells: list[int]) -> dict:
 def frame_extent(state: CityState) -> list[float]:
     """Extent of the 100 m grid in the local frame of the city parts (data/city/<project>/meta.json)."""
     from ..city.build import Frame, grid_extent
-    meta = json.loads((REPO_ROOT / "data/city" / state.project_id / "meta.json").read_text(encoding="utf-8"))
+    meta = json.loads((state.root / "data/city" / state.project_id / "meta.json").read_text(encoding="utf-8"))
     o = meta["frame"]["origin"]
     return grid_extent(Frame(o["lon"], o["lat"]),
                        {"west": state.west, "north": state.north, "pixel_deg": state.px,

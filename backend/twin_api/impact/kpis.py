@@ -18,8 +18,6 @@ import json
 import math
 from functools import lru_cache
 
-from ..paths import REPO_ROOT
-
 from . import phase2 as P2
 from .state import (C_BUILDINGS, C_CHECK, C_CITY_READ, C_GRID, C_GRID50, C_HEIGHT, C_LAND,
                     C_LIST_LAYERS, C_PLACE, C_RAIL, C_ROADS, C_TILES, HAZARD_LABEL, HAZARDS,
@@ -54,8 +52,8 @@ UNSCORED = {"relocation.mean_m", "residents.total", "density.cells_over_cap", "b
 
 @lru_cache(maxsize=1)
 def register() -> dict:
-    """The numbers register (data/numbers.json) by id."""
-    reg = json.loads((REPO_ROOT / "data/numbers.json").read_text(encoding="utf-8"))
+    """The numbers register (data/numbers.json under the fixture source's root) by id."""
+    reg = json.loads((P2.data_root() / "data/numbers.json").read_text(encoding="utf-8"))
     entries = reg.get("numbers", reg)
     if isinstance(entries, dict):
         entries = list(entries.values())
