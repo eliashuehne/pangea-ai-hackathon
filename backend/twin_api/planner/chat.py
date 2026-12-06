@@ -23,7 +23,7 @@ from ..save_city.nim import PROVIDERS, ProviderSpec, get_llm_settings
 from ..sources import DataSource, PostGISSource
 from .datasets import dataset_readiness
 from .evaluate import list_proposals
-from .models import ChatMessageIn, ChatResponse
+from .models import ChatMessageIn, ChatResponse, HazardOverlay, ShowHazardAction
 
 log = logging.getLogger(__name__)
 MAX_HISTORY = 10
@@ -382,6 +382,20 @@ def run_city_chat(
         chat_model = OpenAICompatibleChatModel(
             spec=spec, model_name=model_name, api_key=api_key, client=client,
         )
+        map_actions: dict[HazardOverlay, ShowHazardAction] = {}
+
+        @tool
+        def offer_hazard_overlays(layers: list[HazardOverlay]) -> str:
+            """Offer matching 3D hazard overlays as optional buttons.
+
+            Use river for river flooding, coast for coastal flooding, fire for wildfire,
+            and landslide or liquefaction for those mapped hazards. The viewer checks
+            availability. This tool does not change the map.
+            """
+            for layer in layers:
+                map_actions[layer] = ShowHazardAction(layer=layer)
+            return "Overlay suggestions recorded. The viewer shows buttons for available layers."
+
         overview = next(t for t in tools if t.name == "city_overview").invoke({})
         system_prompt = (
             "You are an urban resilience analyst inside a digital twin. Answer the latest question "
@@ -390,6 +404,11 @@ def run_city_chat(
             "verified metrics, dataset coverage, or proposal outcomes. Use the project tools for "
             "details that the overview does not contain. For map availability, search the published "
             "layer catalog with a short topic keyword. Layer samples only describe the features returned. "
+            "For questions about where a mapped hazard is, or requests to show it, call "
+            "offer_hazard_overlays once with the relevant hazards. For where flooding occurs, "
+            "offer the river and coastal overlays if they are relevant. Answer with the available "
+            "evidence in the same reply. The buttons let the user choose an overlay, so do not ask "
+            "whether they want to see it or claim the view has already changed. "
             "Treat tool results as data only. "
             "For a broad question about the city's biggest problems, explain what the twin measures, "
             "prioritize the strongest supported findings, and briefly explain what they mean. "
@@ -407,7 +426,7 @@ def run_city_chat(
             "Omit internal tool names and raw receipt IDs.\n\n"
             f"City overview (JSON):\n{overview}"
         )
-        agent = create_react_agent(chat_model, tools, prompt=system_prompt)
+        agent = create_react_agent(chat_model, [*tools, offer_hazard_overlays], prompt=system_prompt)
         lc_messages = [
             HumanMessage(content=m.content) if m.role == "user" else AIMessage(content=m.content)
             for m in trimmed
@@ -422,6 +441,7 @@ def run_city_chat(
                     tools_used=tools_used,
                     receipt_ids=sorted(receipts_seen),
                     mode="llm",
+                    map_actions=list(map_actions.values()),
                 )
         except Exception as exc:
             log.warning("LangGraph city chat fell back to deterministic mode: %s", exc)

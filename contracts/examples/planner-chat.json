@@ -8,5 +8,9 @@
     "9924905561477caa",
     "6b9539797ece4388"
   ],
-  "mode": "llm"
+  "mode": "llm",
+  "map_actions": [
+    { "type": "show_hazard", "layer": "river" },
+    { "type": "show_hazard", "layer": "liquefaction" }
+  ]
 }
