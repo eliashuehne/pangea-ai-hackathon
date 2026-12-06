@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import type { CityMeta } from "../api";
 import { lonLatToWorld } from "../frame";
+import type { TimeOfDay } from "./Atmosphere";
 
 // Google Photorealistic 3D Tiles, streamed through Cesium ion (asset 2275207) with the token in
 // web/.env (VITE_CESIUM_ION_TOKEN). The tiles are streamed per session and never stored: the Map Tiles
@@ -27,7 +28,10 @@ const draco = new DRACOLoader().setDecoderPath("https://www.gstatic.com/draco/ve
  * Photorealistic city mesh. It is re-oriented at the centre of the city extent (so the curvature of
  * the globe stays smallest where the camera flies) and moved to that point in the twin's frame.
  */
-export function GoogleTiles({ meta, visible, onCredits }: { meta: CityMeta; visible: boolean; onCredits: (c: Credit[]) => void }) {
+export function GoogleTiles({ meta, visible, time = "day", onCredits }: { meta: CityMeta; visible: boolean; time?: TimeOfDay; onCredits: (c: Credit[]) => void }) {
+  useEffect(() => {
+    TILE_GRADE.value.copy(GRADES[time]);
+  }, [time]);
   const anchor = useMemo(() => {
     const o = meta.frame.origin;
     const [x0, y0, x1, y1] = meta.extent;
@@ -55,9 +59,49 @@ export function GoogleTiles({ meta, visible, onCredits }: { meta: CityMeta; visi
         <TilesPlugin plugin={TilesFadePlugin} />
         <TilesPlugin plugin={ReorientationPlugin} args={[orient]} />
         <CreditsReporter onCredits={onCredits} />
+        <TimeGrade />
       </TilesRenderer>
     </group>
   );
+}
+
+// The tiles are unlit with daylight baked in, so the time of day is a colour grade in their shader.
+const GRADES: Record<TimeOfDay, THREE.Vector3> = {
+  day: new THREE.Vector3(1, 1, 1),
+  golden: new THREE.Vector3(1.06, 0.84, 0.64),
+  night: new THREE.Vector3(0.07, 0.09, 0.15),
+};
+const TILE_GRADE = { value: new THREE.Vector3(1, 1, 1) };
+
+function gradeMaterial(material: THREE.Material) {
+  if (material.userData.graded) return;
+  material.userData.graded = true;
+  const previous = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous?.call(material, shader, renderer);
+    shader.uniforms.uTileGrade = TILE_GRADE;
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform vec3 uTileGrade;")
+      .replace("#include <dithering_fragment>", "#include <dithering_fragment>\ngl_FragColor.rgb *= uTileGrade;");
+  };
+  material.needsUpdate = true;
+}
+
+/** Applies the time-of-day grade to every tile model as it loads. */
+function TimeGrade() {
+  const tiles = useContext(TilesRendererContext);
+  useEffect(() => {
+    if (!tiles) return;
+    const onLoad = ({ scene }: { scene: THREE.Object3D }) =>
+      scene.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach(gradeMaterial);
+      });
+    tiles.addEventListener("load-model", onLoad as never);
+    return () => tiles.removeEventListener("load-model", onLoad as never);
+  }, [tiles]);
+  return null;
 }
 
 /** Reports the data credits of the tiles in view; the twin shows them next to the canvas. */

@@ -47,6 +47,24 @@
         ]
       },
       "href": "/api/v1/projects/valencia/assets/grid.hazards?v=2605571e7b4f1bd1b7d95827722a3597485677a0fe91835921d30f5aa1133c71"
+    },
+    {
+      "key": "climate.openmeteo",
+      "kind": "json",
+      "title": "ERA5 daily temperatures (Open-Meteo)",
+      "media_type": "application/json",
+      "bytes": 1024,
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "receipt_ids": [
+        "0123456789abcdef"
+      ],
+      "meta": {
+        "latitude": 39.47,
+        "longitude": -0.3525,
+        "first": "2025-01-01",
+        "last": "2025-12-31"
+      },
+      "href": "/api/v1/projects/valencia/assets/climate.openmeteo?v=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
     }
   ]
 }
