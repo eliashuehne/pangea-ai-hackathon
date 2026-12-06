@@ -1,29 +1,209 @@
 {
  "plan": "valencia_housing_v0",
+ "version": "v0e",
  "sources": {
   "grid_people_hazards": "6b9539797ece4388",
   "grid_land_cover": "28b471bd4bc88dc6",
+  "grid_bbox_for_inside_share": "f890881da240e2da",
   "check_city": "9924905561477caa",
   "boundary_find_place": "6d3ee25abd3381f0",
   "boundary_ref": "e39384d8b7900f24"
  },
- "geometry": "MultiPolygon of 100 m grid cells, inset 0.1 m",
- "density_cap_per_ha": 313.9,
- "density_cap_rule": "P90 of residents per ha over 10139 populated interior cells",
+ "geometry": "MultiPolygon of 100 m grid cells, inset 0.1 m; sides facing the city boundary set back 10 m",
+ "rules": [
+  "A cell is safe when it lies outside all five counted zones: river flood, coastal flood, liquefaction, landslide and wildfire (list_layers e4ed8844b6adfe00).",
+  "Everyone in a cell that touches a counted zone or lies partly outside the city boundary moves. Everyone in a safe interior cell stays.",
+  "People move only onto safe interior cells that are already built (GHSL built surface above 0, WorldCover built-up share at least 0.5) and not green (green share below 0.5). No new land is built on.",
+  "The density cap of 313.5 residents per hectare is the density of the densest tenth of Valencia's populated cells today (90th percentile over 10165 cells). It limits move-ins only: a receiving cell is filled up to the cap and no further.",
+  "924 safe cells are already denser than the cap today (up to 960.1 per hectare). Their residents stay and they take nobody new. A district above the cap is above it only because it contains such cells.",
+  "Source cells are served by how far their nearest receiving cell is, farthest first, and each fills the nearest receiving cells that still have room.",
+  "Housing polygons are the district's 100 m grid cells. A cell side that faces a cell not surely inside the city boundary is set back 10 m, so that no polygon reaches outside the boundary that read_sites tests against."
+ ],
+ "density_check": {
+  "cap_per_ha": 313.5,
+  "receiving_cells_above_cap_after_moves": 0,
+  "max_receiving_cell_density_after_moves_per_ha": 313.5,
+  "cells_above_cap_today_kept_without_move_ins": 924,
+  "max_cell_density_today_per_ha": 960.1,
+  "districts_above_cap": 20,
+  "districts_above_cap_without_cells_above_cap_today": 0,
+  "districts_above_allowed_after_rounding": 0
+ },
+ "long_moves": {
+  "residents_by_distance_to_nearest_receiving_cell_m": {
+   "0-1000": 142935,
+   "1000-2000": 15057,
+   "2000-5000": 2460,
+   "5000-10000": 1420,
+   "10000-15000": 5484,
+   "15000+": 2581
+  },
+  "longest_moves": [
+   {
+    "source_lonlat": [
+     -0.27533,
+     39.27928
+    ],
+    "residents": 4,
+    "zones": [
+     "flood_coast",
+     "wildfire"
+    ],
+    "move_m": 16334,
+    "nearest_receiving_cell_m": 16334,
+    "nearest_receiving_cell_lonlat": [
+     -0.31396,
+     39.42391
+    ]
+   },
+   {
+    "source_lonlat": [
+     -0.27623,
+     39.27928
+    ],
+    "residents": 17,
+    "zones": [
+     "flood_coast",
+     "wildfire"
+    ],
+    "move_m": 16318,
+    "nearest_receiving_cell_m": 16318,
+    "nearest_receiving_cell_lonlat": [
+     -0.31396,
+     39.42391
+    ]
+   },
+   {
+    "source_lonlat": [
+     -0.27713,
+     39.27928
+    ],
+    "residents": 17,
+    "zones": [
+     "flood_coast",
+     "wildfire"
+    ],
+    "move_m": 16303,
+    "nearest_receiving_cell_m": 16303,
+    "nearest_receiving_cell_lonlat": [
+     -0.31396,
+     39.42391
+    ]
+   },
+   {
+    "source_lonlat": [
+     -0.27803,
+     39.27928
+    ],
+    "residents": 14,
+    "zones": [
+     "flood_coast",
+     "wildfire"
+    ],
+    "move_m": 16288,
+    "nearest_receiving_cell_m": 16288,
+    "nearest_receiving_cell_lonlat": [
+     -0.31396,
+     39.42391
+    ]
+   },
+   {
+    "source_lonlat": [
+     -0.27893,
+     39.27928
+    ],
+    "residents": 5,
+    "zones": [
+     "flood_coast",
+     "wildfire"
+    ],
+    "move_m": 16273,
+    "nearest_receiving_cell_m": 16273,
+    "nearest_receiving_cell_lonlat": [
+     -0.31396,
+     39.42391
+    ]
+   }
+  ],
+  "safe_built_cells_nearer_than_nearest_receiving_cell": [
+   {
+    "lonlat": [
+     -0.30857,
+     39.33408
+    ],
+    "distance_m": 6890,
+    "built_m2": 30,
+    "builtup_share": 0.0,
+    "green_share": 1.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.30857,
+     39.33498
+    ],
+    "distance_m": 6979,
+    "built_m2": 92,
+    "builtup_share": 0.0,
+    "green_share": 1.0,
+    "residents": 1
+   },
+   {
+    "lonlat": [
+     -0.31306,
+     39.34037
+    ],
+    "distance_m": 7685,
+    "built_m2": 28,
+    "builtup_share": 0.0,
+    "green_share": 1.0,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.31306,
+     39.34127
+    ],
+    "distance_m": 7774,
+    "built_m2": 2,
+    "builtup_share": 0.0,
+    "green_share": 0.92,
+    "residents": 0
+   },
+   {
+    "lonlat": [
+     -0.32744,
+     39.36642
+    ],
+    "distance_m": 10815,
+    "built_m2": 1,
+    "builtup_share": 0.0,
+    "green_share": 1.0,
+    "residents": 0
+   }
+  ],
+  "safe_built_cells_nearer_for": [
+   -0.27264,
+   39.27839
+  ]
+ },
+ "density_cap_per_ha": 313.5,
+ "density_cap_rule": "P90 of residents per ha over 10165 populated interior cells",
  "population_declared": 860025,
  "population_grid": 860025.26,
- "residents_moved": 170323,
+ "residents_moved": 169936,
  "residents_moved_from_zone_cells": 163279,
- "residents_moved_from_safe_edge_cells": 7044,
- "move_distance_mean_m": 1768,
- "move_distance_max_m": 20271,
- "receiving_cells_used": 1825,
- "receiving_cells_eligible": 3958,
+ "residents_moved_from_safe_edge_cells": 6657,
+ "move_distance_mean_m": 1798,
+ "move_distance_max_m": 16479,
+ "receiving_cells_used": 1858,
+ "receiving_cells_eligible": 3966,
  "districts": 128,
- "district_vertices_total": 3075,
+ "district_vertices_total": 3095,
+ "cells_set_back_from_boundary": 974,
  "freed_features": 322,
  "freed_cells": 5258,
  "freed_area_m2": 40345328,
  "freed_built_m2_before": 6428291,
- "max_district_density_per_ha": 510.8
+ "max_district_density_per_ha": 510.7
 }
