@@ -1,5 +1,7 @@
 import type {
   CityQuery,
+  Inventory,
+  JobList,
   LayerList,
   NumberList,
   ProjectCreate,
@@ -58,12 +60,14 @@ export const api = {
   createProject: (body: ProjectCreate) =>
     request<ProjectDetail>("/projects", { method: "POST", body: JSON.stringify(body) }),
   locate: (id: string, body: CityQuery) =>
-    request<ProjectDetail>(`/projects/${enc(id)}/locate`, {
+    request<ProjectDetail>(`/projects/${enc(id)}/locate?auto_import=true`, {
       method: "POST",
       body: JSON.stringify(body),
     }),
   startImport: (id: string) =>
     request<ProjectDetail>(`/projects/${enc(id)}/imports`, { method: "POST" }),
+  getInventory: (id: string) => request<Inventory>(`/projects/${enc(id)}/inventory`),
+  listJobs: (id: string) => request<JobList>(`/projects/${enc(id)}/jobs`),
   listLayers: (id: string) => request<LayerList>(`/projects/${enc(id)}/layers`),
   listNumbers: (id: string) => request<NumberList>(`/projects/${enc(id)}/numbers`),
   listReceipts: (id: string) => request<ReceiptList>(`/projects/${enc(id)}/receipts`),

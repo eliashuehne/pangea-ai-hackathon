@@ -11,11 +11,13 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+from functools import partial
 from pathlib import Path
 
 from sqlalchemy.engine import Engine
 
 from ..paths import REPO_ROOT
+from ..opendata.fetch import Fetcher
 from ..pangeai.toolkit import ReplayToolkit
 from . import store
 from .run import import_city, locate
@@ -30,8 +32,12 @@ def seed_from_call_log(engine: Engine, project_id: str) -> int | None:
     project = store.get_project(engine, project_id)
     if project is None or project["current_revision"] is not None:
         return None
-    toolkit = ReplayToolkit(Path(os.environ.get("TWIN_FIXTURE_ROOT") or REPO_ROOT))
-    for kind, job, ready_status in (("locate", locate, "located"), ("import", import_city, "ready")):
+    root = Path(os.environ.get("TWIN_FIXTURE_ROOT") or REPO_ROOT)
+    toolkit = ReplayToolkit(root)
+    # Open data replays too: seeding never goes to the network (Overpass, Open-Meteo, imagery).
+    fetcher = Fetcher(root, mode="replay", replay_root=root)
+    jobs = (("locate", locate, "located"), ("import", partial(import_city, fetcher=fetcher), "ready"))
+    for kind, job, ready_status in jobs:
         with engine.begin() as connection:
             job_id = store.create_job(connection, project_id, kind)
         if kind == "import":

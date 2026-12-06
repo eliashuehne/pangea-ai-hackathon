@@ -8,6 +8,8 @@ export const keys = {
   project: (id: string) => ["projects", id] as const,
   layers: (id: string) => ["projects", id, "layers"] as const,
   numbers: (id: string) => ["projects", id, "numbers"] as const,
+  inventory: (id: string) => ["projects", id, "inventory"] as const,
+  jobs: (id: string) => ["projects", id, "jobs"] as const,
   receipts: (id: string) => ["projects", id, "receipts"] as const,
 };
 

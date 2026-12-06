@@ -27,10 +27,11 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <ProjectsRoute /> },
       { path: "/new", element: <NewProjectRoute /> },
-      { path: "/projects/:id", element: <ProjectRoute /> },
+      { path: "/projects/:id/data", element: <ProjectRoute /> },
       { path: "*", element: <NotFoundRoute /> },
     ],
   },
+  { path: "/projects/:id", element: <TwinRoute /> },
   { path: "/projects/:id/twin", element: <TwinRoute /> },
 ]);
 

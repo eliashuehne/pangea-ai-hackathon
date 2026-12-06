@@ -18,6 +18,7 @@ from ..db import (
     projects,
     receipts,
     revision_assets,
+    revision_city_parts,
     revision_layers,
     revision_numbers,
     revisions,
@@ -51,6 +52,51 @@ def create_job(connection: Connection, project_id: str, kind: str) -> str:
     return job_id
 
 
+def claim_preparation(engine: Engine, project_id: str, job_id: str) -> bool:
+    """Ignore duplicate deliveries after a preparation attempt has started."""
+    with engine.begin() as connection:
+        project = connection.scalar(
+            select(projects.c.status).where(projects.c.id == project_id).with_for_update()
+        )
+        if project != "locating":
+            return False
+        result = connection.execute(
+            update(project_jobs).where(
+                project_jobs.c.id == job_id,
+                project_jobs.c.project_id == project_id,
+                project_jobs.c.state == "queued",
+            ).values(state="running", updated_at=func.now())
+        )
+        return result.rowcount == 1
+
+
+def continue_to_import(
+    engine: Engine, project_id: str, locate_job: str, queue_job_id: int, check: dict[str, Any],
+) -> str | None:
+    """Publish the check and hand off to the import without an intermediate user action."""
+    with engine.begin() as connection:
+        status = connection.scalar(
+            select(projects.c.status).where(projects.c.id == project_id).with_for_update()
+        )
+        if status != "locating":
+            return None
+
+        completed = connection.execute(
+            update(project_jobs).where(project_jobs.c.id == locate_job, project_jobs.c.state == "running")
+            .values(state="succeeded", step=None, steps_done=2, updated_at=func.now())
+        )
+        if completed.rowcount != 1:
+            return None
+
+        import_job = create_job(connection, project_id, "import")
+        # Track both stages against the same queue job for stale-worker recovery.
+        connection.execute(update(project_jobs).where(project_jobs.c.id == import_job)
+                           .values(queue_job_id=queue_job_id))
+        connection.execute(update(projects).where(projects.c.id == project_id)
+                           .values(status="importing", check=check, message=None, updated_at=func.now()))
+        return import_job
+
+
 def update_job(engine: Engine, job_id: str, **values: Any) -> None:
     with engine.begin() as connection:
         connection.execute(update(project_jobs).where(project_jobs.c.id == job_id)
@@ -69,6 +115,14 @@ def set_boundary(engine: Engine, project_id: str, geometry: dict[str, Any]) -> N
             text("UPDATE projects SET boundary = ST_SetSRID(ST_GeomFromGeoJSON(:g), 4326) WHERE id = :id"),
             {"g": json.dumps(geometry), "id": project_id},
         )
+
+
+def get_boundary(engine: Engine, project_id: str) -> dict[str, Any] | None:
+    """The project's boundary as a GeoJSON geometry, or None."""
+    with engine.connect() as connection:
+        value = connection.scalar(text("SELECT ST_AsGeoJSON(boundary) FROM projects WHERE id = :id"),
+                                  {"id": project_id})
+    return json.loads(value) if value else None
 
 
 def get_project(engine: Engine, project_id: str) -> dict[str, Any] | None:
@@ -111,6 +165,7 @@ def publish_revision(
     feature_layers: list[tuple[str, str, list[str], Path]],
     numbers: list[dict[str, Any]],
     assets: list[dict[str, Any]] | None = None,
+    city_parts: dict[str, bytes] | None = None,
 ) -> int:
     """Write a new revision with all its rows, then point the project at it.
 
@@ -166,7 +221,25 @@ def publish_revision(
             connection.execute(insert(revision_assets), [
                 {**asset, "project_id": project_id, "revision": number} for asset in assets
             ])
+        if city_parts:
+            connection.execute(insert(revision_city_parts), [
+                {"project_id": project_id, "revision": number, "part": part, "body": body}
+                for part, body in city_parts.items()
+            ])
         connection.execute(update(projects).where(projects.c.id == project_id).values(
             current_revision=number, status="ready", message=None, updated_at=func.now(),
         ))
     return number
+
+
+def save_source_receipt(engine: Engine, project_id: str, job_id: str, receipt: Any) -> None:
+    """Store an open-data receipt (twin_api.opendata.SourceReceipt) next to the PangeAI ones."""
+    with engine.begin() as connection:
+        connection.execute(
+            pg_insert(receipts)
+            .values(call_id=receipt.call_id, project_id=project_id, job_id=job_id, tool=receipt.tool,
+                    args=receipt.args, data_version=None, summary=receipt.summary,
+                    files=receipt.files, ts_utc=receipt.ts_utc, source=receipt.source,
+                    license=receipt.license, attribution=receipt.attribution, sha256=receipt.sha256)
+            .on_conflict_do_nothing(index_elements=[receipts.c.project_id, receipts.c.call_id])
+        )
