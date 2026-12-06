@@ -740,6 +740,7 @@ export default {
       out.push(
         `${sw(PALETTE.river)}<b>River flood · stage ${n} of ${STAGES.length - 1}: ${st.label}</b><br>` +
           `The water stands at its modelled depth, ${DEPTH_SCALE === 1 ? 'at true scale' : `drawn ${DEPTH_SCALE} times as high`}. ` +
+          `In the toolkit's river model the Turia runs through its old bed in the city, which is the park Jardí del Túria today. ` +
           `The surface runs through the depth of each 50 m cell at the centre of the cell and is interpolated between the centres. ` +
           `Light blue is shallow water, the darkest blue is water of ${f(this.deepM)} m or deeper. ` +
           `${f(this.riverStats.wet[n])} cells of 50 m are wet at this stage. ` +
