@@ -36,3 +36,25 @@ export const ADMIN_LEVELS: { value: number; label: string }[] = [
   { value: 9, label: "9: city district" },
   { value: 10, label: "10: neighbourhood" },
 ];
+
+const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+const STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
+  ["year", 365 * 86400],
+  ["month", 30 * 86400],
+  ["week", 7 * 86400],
+  ["day", 86400],
+  ["hour", 3600],
+  ["minute", 60],
+];
+
+// "5 minutes ago", "yesterday"; "just now" under a minute.
+export function formatAgo(iso: string | null | undefined, now = Date.now()): string {
+  if (!iso) return "";
+  const time = new Date(iso).getTime();
+  if (Number.isNaN(time)) return "";
+  const seconds = (time - now) / 1000;
+  for (const [unit, size] of STEPS) {
+    if (Math.abs(seconds) >= size) return relative.format(Math.round(seconds / size), unit);
+  }
+  return "just now";
+}

@@ -52,7 +52,9 @@ def test_fixture_source_is_ready_without_a_database(fixture_client):
 def test_fixture_source_lists_projects(fixture_client):
     assert fixture_client.get("/api/v1/projects").json() == {
         "projects": [{"id": "valencia", "name": "Valencia", "boundary_ref": "b",
-                      "status": "ready", "revision": None}]
+                      "status": "ready", "revision": None, "country": None, "residents": None,
+                      "hazards_passing": None, "hazards_minimum": None, "check_call_id": None,
+                      "message": None, "updated_at": None, "job": None, "thumbnail": None}]
     }
 
 

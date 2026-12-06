@@ -1,6 +1,6 @@
 import { Building2 } from "lucide-react";
 import { Link, Outlet } from "react-router";
-import { GIT_SHA, GIT_SHORT_SHA } from "@/lib/buildInfo";
+import { GIT_SHORT_SHA } from "@/lib/buildInfo";
 
 export function Layout() {
   return (
@@ -9,6 +9,7 @@ export function Layout() {
         <div className="material pointer-events-auto flex h-12 w-full max-w-5xl items-center gap-3 rounded-full pr-4 pl-2">
           <Link
             to="/"
+            title={`savethecity, build ${GIT_SHORT_SHA}`}
             className="focus-visible:ring-ring/50 flex items-center gap-2.5 rounded-full py-1 pr-2 pl-1 font-medium tracking-tight whitespace-nowrap outline-none focus-visible:ring-[3px]"
           >
             <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-full">
@@ -18,12 +19,6 @@ export function Layout() {
           </Link>
           <span className="bg-border hidden h-4 w-px sm:block" aria-hidden />
           <span className="text-muted-foreground hidden text-sm sm:inline">City projects with PangeAI receipts</span>
-          <span
-            className="text-muted-foreground/70 ml-auto font-mono text-xs"
-            title={`Deployed commit ${GIT_SHA}`}
-          >
-            {GIT_SHORT_SHA}
-          </span>
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-24 pb-10">
