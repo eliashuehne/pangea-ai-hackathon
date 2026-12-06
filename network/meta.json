@@ -715,6 +715,17 @@
   "order_max": 2305,
   "dist_max_m": 10654.2
  },
+ "coverage": {
+  "radius_m": 400.0,
+  "rule": "residents of a district spread evenly over its 100 m cells; a cell counts when its centre lies within the radius of a line; districts the network does not reach count as not covered",
+  "residents_total": 860025,
+  "within_radius_of_network": 848179,
+  "share_network": 0.9862,
+  "trunk_rule": "edges carrying 1% or more of the resident-weighted trips",
+  "trunk_km": 122.9,
+  "within_radius_of_trunk": 800873,
+  "share_trunk": 0.9312
+ },
  "trips": {
   "pairs": 5995,
   "mean_today_m": 4335.2,
@@ -2009,7 +2020,7 @@
   "Ground heights come from the toolkit's elevation layer (50 m). Flood levels are ground plus depth and are as good as both layers.",
   "Roads come from Overture without bridge or tunnel flags. A road piece over a zone counts as in the zone."
  ],
- "seconds": 30.6,
+ "seconds": 23.7,
  "receipts": {
   "crossings_verified": 18,
   "crossings": 18,

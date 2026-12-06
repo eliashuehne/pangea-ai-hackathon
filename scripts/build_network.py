@@ -762,6 +762,57 @@ def geom_key(coords):
     return hashlib.sha1(json.dumps([[r6(x), r6(y)] for x, y in coords]).encode()).hexdigest()[:12]
 
 
+# ---------------------------------------------------------------- coverage
+
+WALK_M = 400.0     # walking distance to a line (SMA-2)
+TRUNK_FLOW = 0.01  # trunk lines: edges carrying 1 % or more of the weighted trips
+
+
+def coverage(districts, g100: Grid, lines, radius=WALK_M):
+    """Residents whose 100 m cell centre lies within radius of a line.
+    Residents are spread evenly over the cells of their district (assumption:
+    the plan file gives totals per district only)."""
+    kx = M_PER_DEG_LON_EQ * math.cos(math.radians(39.47))
+    ky = M_PER_DEG_LAT
+    bucket = radius
+    index = defaultdict(list)
+    for coords in lines:
+        for (x1, y1), (x2, y2) in zip(coords, coords[1:]):
+            ax, ay, bx, by = x1 * kx, y1 * ky, x2 * kx, y2 * ky
+            for i in range(int(min(ax, bx) // bucket), int(max(ax, bx) // bucket) + 1):
+                for j in range(int(min(ay, by) // bucket), int(max(ay, by) // bucket) + 1):
+                    index[(i, j)].append((ax, ay, bx, by))
+    covered = total = 0.0
+    for d in districts:
+        cells = d["cells"]
+        if not cells:
+            total += d["residents"]
+            continue
+        per = d["residents"] / len(cells)
+        for c in cells:
+            lon, lat = g100.center(c)
+            px, py = lon * kx, lat * ky
+            bi, bj = int(px // bucket), int(py // bucket)
+            near = False
+            for i in (bi - 1, bi, bi + 1):
+                for j in (bj - 1, bj, bj + 1):
+                    for ax, ay, bx, by in index.get((i, j), ()):
+                        dx, dy = bx - ax, by - ay
+                        L2 = dx * dx + dy * dy
+                        t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
+                        if math.hypot(ax + t * dx - px, ay + t * dy - py) <= radius:
+                            near = True
+                            break
+                    if near:
+                        break
+                if near:
+                    break
+            total += per
+            if near:
+                covered += per
+    return covered, total
+
+
 # ---------------------------------------------------------------- crossings
 
 KIND_ORDER = ["old_riverbed", "river_channel", "river_shallow", "river_plain", "coast", "wildfire", "other"]
@@ -1075,6 +1126,12 @@ def cmd_build(ns):
                               "geometry": {"type": "LineString", "coordinates": f["coords"]}})
     net_len = sum(f["length_m"] for f in feats)
     log(f"network: {len(feats)} edges, {net_len / 1000:.1f} km")
+    cov_all, cov_tot = coverage(districts, g100, [f["coords"] for f in feats])
+    trunk = [f for f in feats if f["flow"] >= TRUNK_FLOW]
+    cov_trunk, _ = coverage(districts, g100, [f["coords"] for f in trunk])
+    trunk_km = sum(f["length_m"] for f in trunk) / 1000
+    log(f"coverage: {cov_all / cov_tot:.1%} within {WALK_M:.0f} m of the network, "
+        f"{cov_trunk / cov_tot:.1%} of the trunk ({trunk_km:.0f} km)")
 
     # crossings with receipts where they match the geometry
     receipts = load_receipts(out / "receipts.json").get("sites", {})
@@ -1187,7 +1244,16 @@ def cmd_build(ns):
     kinds = Counter(c["kind"] for c in crossings)
     k_old = kinds.get("old_riverbed", 0)
     k_min = sum(1 for c in crossings if c.get("required"))
-    inputs = [CALLS["roads"], CALLS["grid_100m"], CALLS["grid_50m"], rel(dpath)]
+    # derived numbers list the call ids of all inputs: the exports and the plan's own sources
+    plan_calls = []
+    try:
+        pm = json.load(open(dpath.parent / "plan_meta.json", encoding="utf-8"))
+        plan_calls = sorted({v for v in (pm.get("sources") or {}).values()
+                             if isinstance(v, str) and len(v) == 16 and all(ch in "0123456789abcdef" for ch in v)})
+    except (OSError, ValueError):
+        pass
+    inputs = list(dict.fromkeys([CALLS["roads"], CALLS["grid_100m"], CALLS["grid_50m"], CALLS["waterways"]]
+                                + plan_calls + [rel(dpath)]))
     meta = {
         "name": "The Living City, stage 1: shortest safe paths between the housing districts",
         "generated_by": "python3 -I scripts/build_network.py --districts " + rel(dpath),
@@ -1291,6 +1357,18 @@ def cmd_build(ns):
             "order_max": len(feats) - 1,
             "dist_max_m": round(max(f["dist_m"] for f in feats), 1) if feats else 0,
         },
+        "coverage": {
+            "radius_m": WALK_M,
+            "rule": "residents of a district spread evenly over its 100 m cells; a cell counts when its centre "
+                    "lies within the radius of a line; districts the network does not reach count as not covered",
+            "residents_total": round(cov_tot),
+            "within_radius_of_network": round(cov_all),
+            "share_network": round(cov_all / cov_tot, 4) if cov_tot else None,
+            "trunk_rule": f"edges carrying {TRUNK_FLOW:.0%} or more of the resident-weighted trips",
+            "trunk_km": round(trunk_km, 1),
+            "within_radius_of_trunk": round(cov_trunk),
+            "share_trunk": round(cov_trunk / cov_tot, 4) if cov_tot else None,
+        },
         "trips": {
             "pairs": len(both),
             "mean_today_m": round(mean_today, 1),
@@ -1344,6 +1422,18 @@ def cmd_build(ns):
         entry("network.residents_connected_share_all", round(res_conn / res_all, 4), "share",
               f"The network reaches districts with {res_conn / res_all:.2%} of all the plan's residents.",
               "residents of connected districts divided by all residents", inputs=inputs),
+        entry("network.residents_within_400m_share", round(cov_all / cov_tot, 4) if cov_tot else None, "share",
+              f"{cov_all / cov_tot:.1%} of the plan's residents live within {WALK_M:.0f} m of a network line.",
+              "residents of districts spread evenly over their 100 m cells; cells whose centre lies within "
+              f"{WALK_M:.0f} m of a network edge, divided by all residents", inputs=inputs),
+        entry("network.residents_within_400m_trunk_share", round(cov_trunk / cov_tot, 4) if cov_tot else None,
+              "share",
+              f"{cov_trunk / cov_tot:.1%} of the plan's residents live within {WALK_M:.0f} m of a trunk line "
+              f"of the network ({trunk_km:.0f} km of edges that carry {TRUNK_FLOW:.0%} or more of the weighted trips).",
+              "as network.residents_within_400m_share, with trunk edges only", inputs=inputs),
+        entry("network.trunk_km", round(trunk_km, 1), "km",
+              f"The trunk of the network, the edges that carry {TRUNK_FLOW:.0%} or more of the weighted trips, "
+              f"is {trunk_km:.0f} km long.", "sum of lengths of edges with flow >= 0.01", inputs=inputs),
         entry("network.length_km", round(net_len / 1000, 1), "km",
               f"The network runs on {net_len / 1000:.0f} km of today's streets.",
               "sum of edge lengths", inputs=inputs),

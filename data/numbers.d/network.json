@@ -10,6 +10,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "count of chosen crossings of kind old_riverbed"
@@ -27,6 +32,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "count of chosen crossings through counted zones"
@@ -44,6 +54,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "Kruskal over candidate links, links without zones first"
@@ -61,6 +76,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "count of district features"
@@ -78,6 +98,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "districts linked to the main street network today whose anchor is not in the network's main part"
@@ -95,6 +120,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "districts whose anchor lies outside the main part of the whole road graph of the export"
@@ -112,6 +142,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "residents of connected districts divided by residents of districts linked today"
@@ -129,9 +164,80 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "residents of connected districts divided by all residents"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.residents_within_400m_share",
+  "value": 0.9862,
+  "unit": "share",
+  "text": "98.6% of the plan's residents live within 400 m of a network line.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
+    "plan/districts.geojson"
+   ],
+   "step": "residents of districts spread evenly over their 100 m cells; cells whose centre lies within 400 m of a network edge, divided by all residents"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.residents_within_400m_trunk_share",
+  "value": 0.9312,
+  "unit": "share",
+  "text": "93.1% of the plan's residents live within 400 m of a trunk line of the network (123 km of edges that carry 1% or more of the weighted trips).",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
+    "plan/districts.geojson"
+   ],
+   "step": "as network.residents_within_400m_share, with trunk edges only"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.trunk_km",
+  "value": 122.9,
+  "unit": "km",
+  "text": "The trunk of the network, the edges that carry 1% or more of the weighted trips, is 123 km long.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "b0896891eb575025",
+    "6b9539797ece4388",
+    "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
+    "plan/districts.geojson"
+   ],
+   "step": "sum of lengths of edges with flow >= 0.01"
   },
   "data_version": "2026-12-02b"
  },
@@ -146,6 +252,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "sum of edge lengths"
@@ -163,6 +274,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "mean network distance over mean distance on all roads, weighted by product of residents"
@@ -180,6 +296,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -197,6 +318,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -261,6 +387,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -278,6 +409,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -342,6 +478,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -359,6 +500,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -423,6 +569,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -440,6 +591,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -504,6 +660,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -521,6 +682,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -585,6 +751,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -602,6 +773,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -677,6 +853,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -694,6 +875,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -758,6 +944,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -775,6 +966,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -839,6 +1035,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -856,6 +1057,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -920,6 +1126,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -937,6 +1148,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -1001,6 +1217,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -1018,6 +1239,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -1082,6 +1308,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -1099,6 +1330,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -1138,6 +1374,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -1155,6 +1396,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -1194,6 +1440,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -1211,6 +1462,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -1239,6 +1495,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -1256,6 +1517,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -1284,6 +1550,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -1301,6 +1572,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -1329,6 +1605,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -1346,6 +1627,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
@@ -1374,6 +1660,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length of the link path"
@@ -1391,6 +1682,11 @@
     "b0896891eb575025",
     "6b9539797ece4388",
     "b208de52e1b9ee72",
+    "9800863458d2fb85",
+    "28b471bd4bc88dc6",
+    "6d3ee25abd3381f0",
+    "9924905561477caa",
+    "e39384d8b7900f24",
     "plan/districts.geojson"
    ],
    "step": "length inside cells with a counted zone share above 0"
