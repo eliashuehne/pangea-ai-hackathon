@@ -168,6 +168,22 @@ add("valencia.plan.moves_nearest_over_15km.residents", "residents",
     "Residents of zone cells whose nearest safe built-up cell inside the boundary is more than 15 km away.",
     build('long_moves.residents_by_distance_to_nearest_receiving_cell_m["15000+"]', MOVE_STEP),
     bands["15000+"])
+LIMITS = json.loads((ROOT / "plan/limits.json").read_text())
+CHECK = {"kind": "script", "script": "backend/twin_api/plan/check.py",
+         "command": "uv run python -m twin_api.plan.check --write-limits (from backend/)",
+         "inputs": ["plan/moves.json", "plan/plan_meta.json"],
+         "call_ids": ["6b9539797ece4388", "28b471bd4bc88dc6", "f890881da240e2da"],
+         "output": "plan/limits.json", "round": 0}
+add("valencia.plan.moves_10km_or_more.residents", "residents",
+    "Residents in the flows of plan/moves.json whose source and target blocks lie 10 km or more apart.",
+    dict(CHECK, path="long_moves.residents_moving_10km_or_more",
+         step="Sum of the residents of the block-to-block flows with a centre distance of 10 km or more."),
+    LIMITS["long_moves"]["residents_moving_10km_or_more"], ["readme", "twin"])
+add("valencia.plan.moves_nearest_10km_or_more.residents", "residents",
+    "Residents of source cells whose nearest receiving cell lies 10 km or more away.",
+    dict(CHECK, path="long_moves.residents_with_nearest_receiving_cell_10km_or_more",
+         step="Sum of the residents of the source cells whose nearest eligible cell is 10 km or more away."),
+    LIMITS["long_moves"]["residents_with_nearest_receiving_cell_10km_or_more"], ["readme", "twin"])
 add("valencia.plan.el_perellonet.nearest_green_building_m", "m",
     "Distance from El Perellonet to the nearest safe cell with any building, a farm building on "
     "green land (built-up share 0) that the plan does not build on.",

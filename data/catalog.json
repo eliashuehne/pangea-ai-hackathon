@@ -4,20 +4,20 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 162,
+  "lines": 164,
   "tools": {
    "list_layers": 1,
-   "find_place": 26,
+   "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 28,
-   "read_sites": 47,
+   "read_sites": 48,
    "save_shapes": 11,
    "find_scenes": 2
   },
   "status": {
-   "finished": 132,
-   "error": 5,
+   "finished": 133,
+   "error": 6,
    "call_again": 25
   },
   "data_versions": [
@@ -397,8 +397,8 @@
  "files": [
   {
    "path": "data/README.md",
-   "bytes": 3076,
-   "sha256": "8e6bcda940fe2a00be423e6f28fa024e6f15f3671d5f5973019d240ad618325c",
+   "bytes": 4382,
+   "sha256": "506eae56070badc8d36b6b2002167b765c64ed8446636d793a15ea7618263074",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -727,8 +727,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 1717199,
-   "sha256": "367bdfa0b4dd89efe659dc95662a2c3af3c6ea4cf9177ae635957cc7a850dbf5",
+   "bytes": 1727519,
+   "sha256": "10794dfe971bcff3d6ad1c12d8e51b78a5572280295ad7fcbe3bc267c3f53cc6",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -738,7 +738,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 162
+    "lines": 164
    }
   },
   {
@@ -790,6 +790,26 @@
      "road_classes",
      "networks",
      "capacity"
+    ]
+   }
+  },
+  {
+   "path": "data/derived/san_francisco_venue.json",
+   "bytes": 2102,
+   "sha256": "c608e2969ac0450dd404b517f0cdc45d6c6851509c294f6068254d01eb4956cd",
+   "format": "json",
+   "in_git": true,
+   "category": "derived",
+   "description": "Hackathon venue at 144 Townsend Street, San Francisco: location of OpenStreetMap way 129176910 and the read_sites values at that point (dca5dee6abeb0b7d): liquefaction class high, quake_pga 0.41 g.",
+   "description_by_owner": "Hackathon venue, 144 Townsend Street, San Francisco",
+   "content": {
+    "keys": [
+     "name",
+     "location",
+     "read_sites",
+     "values",
+     "units",
+     "notes"
     ]
    }
   },
@@ -956,8 +976,8 @@
   },
   {
    "path": "data/numbers.d/plan.json",
-   "bytes": 42496,
-   "sha256": "aac66b27d228afb6270d9b71f0e0843c40af98ec6b56b491c8b71c20342a29be",
+   "bytes": 44157,
+   "sha256": "905caadcea5753e1e1b27e33d3a581be670210b83f54a5420fd431e4cbf88fff",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1012,6 +1032,21 @@
    "path": "data/numbers.d/transit.json",
    "bytes": 33414,
    "sha256": "f57be4864a76cdff33c55c8c66436f6a67da8a9089fe1da224e589c6a98d8b52",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
+   "path": "data/numbers.d/venue.json",
+   "bytes": 3676,
+   "sha256": "db8c215e14d7ea6209772a051db85559a765592586042a513e9fc31e91df63bb",
    "format": "json",
    "in_git": true,
    "category": "register",

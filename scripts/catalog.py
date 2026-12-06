@@ -51,6 +51,10 @@ KNOWN = [
     ("data/screening/screening.csv", "derived",
      "City screening: check_city exposure per counted hazard for the candidate cities.",
      {"script": "scripts/screening_table.py", "command": "python3 -I scripts/screening_table.py"}),
+    ("data/derived/san_francisco_venue.json", "derived",
+     "Hackathon venue at 144 Townsend Street, San Francisco: location of OpenStreetMap way 129176910 "
+     "and the read_sites values at that point (dca5dee6abeb0b7d): liquefaction class high, quake_pga 0.41 g.",
+     None),
     ("data/derived/*_exposure_100m.json", "derived",
      "Residents and built area in each counted zone from the 100 m grid export, with bounds.",
      {"script": "scripts/grid_stats.py", "command": "python3 -I scripts/grid_stats.py"}),
