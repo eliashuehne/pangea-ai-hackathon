@@ -400,10 +400,10 @@ class PostGISSource:
             raise SourceUnavailable("database unavailable") from None
 
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
-        # Follow-up with the city parts: aerial photos as revision assets in PostGIS.
-        if not any(p.id == project_id for p in self.list_projects()):
+        # Aerial photos are stored as city parts named "ortho/<file>" (twin_api.city.seed).
+        if not re.fullmatch(r"[a-z0-9_-]+\.jpg", name):
             return None
-        return None
+        return self.get_city(project_id, f"ortho/{name}")
 
     def close(self) -> None:
         self.engine.dispose()
