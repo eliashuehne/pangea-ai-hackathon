@@ -1,6 +1,6 @@
 # Toolkit requests: transit
 
-From the transit work (`scripts/systems/transit.py`, `systems/transit.md`). All calls go through Johannes' account; please put the receipt files in `data/raw/` and the calls in `data/calllog.jsonl` as usual.
+From the transit work (`backend/twin_api/systems/transit.py`, `systems/transit.md`). All calls go through Johannes' account; please put the receipt files in `data/raw/` and the calls in `data/calllog.jsonl` as usual.
 
 ## 1. Verify the north-south crossings (needed)
 
@@ -22,4 +22,4 @@ The ids are hashes of the geometry and stay the same when the plan changes. They
 
 ## 3. Later: the network model's lines
 
-When Elias' lines are in the repo, no toolkit call is needed for reach (`python3 -I scripts/systems/transit.py --lines <file>`). If the new lines include new crossings of the river zone, those crossings need the same `read_sites` check as in 1.
+When Elias' lines are in the repo, no toolkit call is needed for reach (`(cd backend && uv run python -m twin_api.systems.transit) --lines <file>`). If the new lines include new crossings of the river zone, those crossings need the same `read_sites` check as in 1.

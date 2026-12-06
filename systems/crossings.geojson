@@ -16,7 +16,7 @@
    "boundary_ref": "e39384d8b7900f24"
   }
  },
- "generated_by": "scripts/systems/transit.py",
+ "generated_by": "backend/twin_api/systems/transit.py",
  "data_version": "2026-12-02b",
  "boundary_ref": "e39384d8b7900f24",
  "method": "shortest way (max 3 km) over cut road segments or along railways between two populated road parts; length in zone = river and coast from the 50 m grid, other zones from the 100 m grid, any share above 0; depth = deepest river flood cell on the way (RP500 50 m, RP500, RP100 and RP10 100 m, on river-zone samples); catchment = plan residents of each part whose nearest crossing end on their side (same mode and pair) is this one; linked = the smaller of the two catchments; rank = linked residents per metre in zone",

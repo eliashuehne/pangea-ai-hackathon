@@ -42,7 +42,7 @@
    "boundary_ref": "e39384d8b7900f24"
   }
  },
- "generated_by": "scripts/systems/transit.py",
+ "generated_by": "backend/twin_api/systems/transit.py",
  "data_version": "2026-12-02b",
  "boundary_ref": "e39384d8b7900f24",
  "radius_m": 400.0,

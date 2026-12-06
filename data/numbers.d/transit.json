@@ -8,8 +8,8 @@
    "text": "Residents in the housing districts of the plan that the transit script read.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "plan/districts.geojson"
     ],
@@ -40,8 +40,8 @@
    "text": "Demand points that the transit script hands to the network model, one per bin of about 400 m and road part.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/b0896891eb575025_export-features-roads.geojson",
      "plan/districts.geojson"
@@ -75,8 +75,8 @@
    "text": "Residents on safe cells today in the north half of the road network once segments in counted zones are cut.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -86,7 +86,7 @@
      "6b9539797ece4388",
      "b0896891eb575025"
     ],
-    "step": "without_paths_bridge_at_0.5 rebuilt from scripts/network_check.py",
+    "step": "without_paths_bridge_at_0.5 rebuilt from twin_api.network",
     "output": "systems/transit_coverage.json",
     "path": "summary.today_north_residents"
    },
@@ -95,7 +95,7 @@
     "6b9539797ece4388",
     "b0896891eb575025"
    ],
-   "formula": "without_paths_bridge_at_0.5 rebuilt from scripts/network_check.py",
+   "formula": "without_paths_bridge_at_0.5 rebuilt from twin_api.network",
    "note": "Equals largest_part_residents of without_paths_bridge_at_0.5 in data/derived/valencia_network_check.json. Plan valencia_housing_v0, sha256 834655efca21320c."
   },
   {
@@ -105,8 +105,8 @@
    "text": "Residents on safe cells today in the south half of the road network once segments in counted zones are cut.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -116,7 +116,7 @@
      "6b9539797ece4388",
      "b0896891eb575025"
     ],
-    "step": "without_paths_bridge_at_0.5 rebuilt from scripts/network_check.py",
+    "step": "without_paths_bridge_at_0.5 rebuilt from twin_api.network",
     "output": "systems/transit_coverage.json",
     "path": "summary.today_south_residents"
    },
@@ -125,7 +125,7 @@
     "6b9539797ece4388",
     "b0896891eb575025"
    ],
-   "formula": "without_paths_bridge_at_0.5 rebuilt from scripts/network_check.py",
+   "formula": "without_paths_bridge_at_0.5 rebuilt from twin_api.network",
    "note": "Equals second_part_residents of without_paths_bridge_at_0.5 in data/derived/valencia_network_check.json. Plan valencia_housing_v0, sha256 834655efca21320c."
   },
   {
@@ -135,8 +135,8 @@
    "text": "Residents on safe cells today who are in neither half of the cut road network.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -165,8 +165,8 @@
    "text": "Share of the residents on safe cells today who are in neither half of the cut road network.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -195,8 +195,8 @@
    "text": "Residents on safe cells today in neither half when footways, paths, steps, cycleways, pedestrian ways and tracks stay in the network.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -225,8 +225,8 @@
    "text": "Residents on safe cells today with no kept road segment in their 100 m cell or a neighbouring cell.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -236,7 +236,7 @@
      "6b9539797ece4388",
      "b0896891eb575025"
     ],
-    "step": "rule of scripts/network_check.py: kept road in the cell or one of its 8 neighbours",
+    "step": "rule of twin_api.network: kept road in the cell or one of its 8 neighbours",
     "output": "systems/transit_coverage.json",
     "path": "summary.today_without_road_residents"
    },
@@ -245,7 +245,7 @@
     "6b9539797ece4388",
     "b0896891eb575025"
    ],
-   "formula": "rule of scripts/network_check.py: kept road in the cell or one of its 8 neighbours",
+   "formula": "rule of twin_api.network: kept road in the cell or one of its 8 neighbours",
    "note": "Plan valencia_housing_v0, sha256 834655efca21320c."
   },
   {
@@ -255,8 +255,8 @@
    "text": "Residents of the plan in the north half of the cut road network, summed over the demand points.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -292,8 +292,8 @@
    "text": "Residents of the plan in the south half of the cut road network, summed over the demand points.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -329,8 +329,8 @@
    "text": "Residents of the plan in neither half of the cut road network.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -366,8 +366,8 @@
    "text": "Residents of the plan with no kept road segment in their 100 m cell or a neighbouring cell.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/derived/valencia_network_check.json",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -403,8 +403,8 @@
    "text": "Road crossing candidates between two populated parts of the cut road network.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
@@ -448,8 +448,8 @@
    "text": "Railway crossing candidates between two populated parts of the cut road network.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
@@ -493,8 +493,8 @@
    "text": "Road crossing candidates that join the north and south halves over the river zone.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
@@ -538,8 +538,8 @@
    "text": "Railway crossing candidates that join the north and south halves over the river zone.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
@@ -583,8 +583,8 @@
    "text": "Length in a counted zone of the top-ranked north-south road crossing, Pont de les Flors (X-road-a301db3c).",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
@@ -621,8 +621,8 @@
    "text": "Deepest 1-in-500-year river flood depth on the 50 m cells that Pont de les Flors (X-road-a301db3c) crosses.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif"
     ],
@@ -647,8 +647,8 @@
    "text": "Smaller of the two plan-resident catchments of Pont de les Flors (X-road-a301db3c), counting per side the residents whose nearest north-south road crossing end it is.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
@@ -692,8 +692,8 @@
    "text": "Smallest maximum 1-in-500-year river flood depth among the north-south road crossing candidates.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
@@ -730,8 +730,8 @@
    "text": "Residents of the plan in one connected road network once any one north-south crossing is hardened.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
@@ -775,8 +775,8 @@
    "text": "Share of the plan residents in one connected road network once any one north-south crossing is hardened.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
@@ -820,8 +820,8 @@
    "text": "Share of residents of the plan who live within 400 m of a metro or tram line in today's railway data.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/b7d392255c5ea965_export-features-railways.geojson",
      "plan/districts.geojson"
@@ -855,8 +855,8 @@
    "text": "Share of residents today who live within 400 m of a metro or tram line in today's railway data.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/b7d392255c5ea965_export-features-railways.geojson"
@@ -884,8 +884,8 @@
    "text": "Share of residents of the plan who live within 400 m of a metro, tram or standard-gauge railway line in today's railway data.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/b7d392255c5ea965_export-features-railways.geojson",
      "plan/districts.geojson"
@@ -919,8 +919,8 @@
    "text": "Share of residents today who live within 400 m of a metro, tram or standard-gauge railway line in today's railway data.",
    "source": {
     "kind": "script",
-    "script": "scripts/systems/transit.py",
-    "command": "python3 -I scripts/systems/transit.py",
+    "script": "backend/twin_api/systems/transit.py",
+    "command": "python3 -I backend/twin_api/systems/transit.py",
     "inputs": [
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/b7d392255c5ea965_export-features-railways.geojson"

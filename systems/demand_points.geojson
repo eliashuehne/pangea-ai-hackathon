@@ -16,11 +16,11 @@
    "boundary_ref": "e39384d8b7900f24"
   }
  },
- "generated_by": "scripts/systems/transit.py",
+ "generated_by": "backend/twin_api/systems/transit.py",
  "data_version": "2026-12-02b",
  "boundary_ref": "e39384d8b7900f24",
  "residents_total": 860025,
- "method": "plan districts sampled every 50 m (centres of 50 m sub-cells of the 100 m grid), district residents spread evenly over its samples, pooled in bins of 4 x 5 grid cells and split by road part (without_paths_bridge_at_0.5 of scripts/network_check.py); point = centroid of the residents of one bin in one part",
+ "method": "plan districts sampled every 50 m (centres of 50 m sub-cells of the 100 m grid), district residents spread evenly over its samples, pooled in bins of 4 x 5 grid cells and split by road part (without_paths_bridge_at_0.5 of twin_api.network); point = centroid of the residents of one bin in one part",
  "call_ids": [
   "28b471bd4bc88dc6",
   "6b9539797ece4388",
