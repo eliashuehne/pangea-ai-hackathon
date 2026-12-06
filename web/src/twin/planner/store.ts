@@ -81,8 +81,24 @@ function nextId(actions: Action[]): string {
   return `a${n + 1}`;
 }
 
+const clearedOptimization = { optimize: null, optimizeFor: null, hoverCandidate: null };
+
+function scenarioActions(current: PlannerState, actions: Action[]): Partial<PlannerState> {
+  const removed = (key: string | null) => key !== null && (
+    actions.some((a) => a.kind === "remove" && a.object_id === key)
+    || (current.actions.some((a) => a.kind === "place" && a.id === key)
+      && !actions.some((a) => a.kind === "place" && a.id === key))
+  );
+
+  return {
+    actions,
+    selected: removed(current.selected) ? null : current.selected,
+    ...(removed(current.optimizeFor) ? clearedOptimization : {}),
+  };
+}
+
 function commit(actions: Action[], extra: Partial<PlannerState> = {}) {
-  setPlanner((s) => ({ past: [...s.past, s.actions].slice(-50), actions, ...extra }));
+  setPlanner((s) => ({ ...scenarioActions(s, actions), past: [...s.past, s.actions].slice(-50), ...extra }));
 }
 
 /** An object as it stands in the scenario. */
@@ -202,11 +218,13 @@ export function dropAction(id: string) {
 }
 
 export function undo() {
-  setPlanner((s) => (s.past.length ? { actions: s.past[s.past.length - 1], past: s.past.slice(0, -1), live: null } : {}));
+  const actions = state.past.at(-1);
+  if (!actions) return;
+  setPlanner({ ...scenarioActions(state, actions), past: state.past.slice(0, -1), live: null });
 }
 
 export function resetToPlan() {
-  if (state.actions.length) commit([], { selected: null, live: null });
+  if (state.actions.length) commit([], { ...clearedOptimization, selected: null, live: null });
 }
 
 /** Applies an optimizer candidate: re-places the object it was asked for, or places a new one. */
