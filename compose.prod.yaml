@@ -20,23 +20,23 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the server env file}
 
   migrate:
-    image: pangea-digital-twin-backend:prod
+    image: pangea-digital-twin-backend:${TWIN_IMAGE_TAG:-prod}
     environment: *prod-backend-env
 
   api:
     <<: *secrets
-    image: pangea-digital-twin-backend:prod
+    image: pangea-digital-twin-backend:${TWIN_IMAGE_TAG:-prod}
     restart: unless-stopped
     environment: *prod-backend-env
 
   worker:
     <<: *secrets
-    image: pangea-digital-twin-backend:prod
+    image: pangea-digital-twin-backend:${TWIN_IMAGE_TAG:-prod}
     restart: unless-stopped
     environment: *prod-backend-env
 
   web:
-    image: pangea-digital-twin-web:prod
+    image: pangea-digital-twin-web:${TWIN_IMAGE_TAG:-prod}
     build:
       context: ./web
       target: prod

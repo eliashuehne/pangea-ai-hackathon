@@ -28,7 +28,7 @@ The model adds no new hazard math. It reads the plan's 100 m cell table and the 
 | `park` | ha | yes | use `park` (or `floodable_park` in the river zone), green share 1, residents 0, built area 0. A park of at least 1 ha counts for the 300 m green access rule. |
 | `housing` | residents | no | use `residential`, residents up to the density cap of 313.5 per ha, built area and floor area at the plan's floor area per resident |
 | `shelter` | places | no | marks a facility cell; capacity at 3.5 m² per person (`shelters_config.json`) |
-| `solar_field` | MWp | no (as the energy system) | an overlay on the cells that `ground_solar_cells()` in `systems/energy.py` allows; moves nobody; yield from `solar_pvout` as in `systems/energy.py` |
+| `solar_field` | MWp | no (as the energy system) | an overlay on the cells that `ground_solar_cells(..., inhabited=True)` in `systems/energy.py` allows: the energy system's ground solar rule without its step "at most 1 resident per cell" (Peter, 2026-12-05), so Planner fields may also stand on bare land and paved yards in inhabited cells; moves nobody; yield from `solar_pvout` as in `systems/energy.py` |
 | `wetland` | ha | yes | use `wetland`, green share 1, biomass analog for Albufera marsh |
 
 Actions, each with a GeoJSON polygon in longitude and latitude, rasterized to cells whose centre lies in the polygon:

@@ -1,0 +1,116 @@
+"""City suggestions endpoint: field mapping, the population filter, caching and failures.
+
+The Open-Meteo geocoding call is replaced; no network and no database are needed.
+"""
+
+from pathlib import Path
+
+import httpx2
+import pytest
+from fastapi.testclient import TestClient
+
+from twin_api import places
+
+EXAMPLES = Path(__file__).resolve().parents[2] / "contracts/examples"
+
+
+def test_contract_example_matches_the_model():
+    places.PlaceSuggestionList.model_validate_json(
+        (EXAMPLES / "place-suggestions.json").read_text(encoding="utf-8")
+    )
+
+
+@pytest.fixture(autouse=True)
+def clear_cache():
+    places._cache.clear()
+    yield
+    places._cache.clear()
+
+
+@pytest.fixture
+def client():
+    from twin_api.main import app
+
+    with TestClient(app) as test_client:
+        yield test_client
+
+
+def stub(monkeypatch, results=None, error=None):
+    calls = []
+
+    async def fake(q):
+        calls.append(q)
+        if error is not None:
+            raise error
+        return results or []
+
+    monkeypatch.setattr(places, "fetch_geocoding", fake)
+    return calls
+
+
+RESULTS = [
+    {"name": "Lisbon", "country": "Portugal", "country_code": "PT", "admin1": "Lisbon",
+     "population": 545245, "latitude": 38.72, "longitude": -9.15},
+    {"name": "Lisbon Falls", "country": "United States", "country_code": "US", "admin1": "Maine",
+     "population": 4100, "latitude": 44.0, "longitude": -70.06},
+    {"name": "Lisbon", "country": "United States", "country_code": "US",
+     "latitude": 41.6, "longitude": -72.0},
+    {"name": "Lisbon", "country_code": "US", "admin1": "North Dakota",
+     "population": 215000, "latitude": 46.4, "longitude": -97.7},
+]
+
+
+def test_maps_fields_and_filters_small_and_missing_population(client, monkeypatch):
+    calls = stub(monkeypatch, RESULTS)
+    response = client.get("/api/v1/places/suggest", params={"q": "lisb"})
+    assert response.status_code == 200
+    assert calls == ["lisb"]
+    suggestions = response.json()["suggestions"]
+    assert [s["name"] for s in suggestions] == ["Lisbon"]
+    lisbon = suggestions[0]
+    assert lisbon == {"name": "Lisbon", "country": "Portugal", "country_code": "PT",
+                      "region": "Lisbon", "population": 545245, "lat": 38.72, "lon": -9.15}
+
+
+def test_short_query_returns_empty_without_calling_upstream(client, monkeypatch):
+    calls = stub(monkeypatch, RESULTS)
+    assert client.get("/api/v1/places/suggest", params={"q": " l "}).json() == {"suggestions": []}
+    assert client.get("/api/v1/places/suggest", params={"q": ""}).json() == {"suggestions": []}
+    assert calls == []
+
+
+def test_query_longer_than_100_characters_is_rejected(client, monkeypatch):
+    calls = stub(monkeypatch, RESULTS)
+    assert client.get("/api/v1/places/suggest", params={"q": "x" * 101}).status_code == 422
+    assert calls == []
+
+
+def test_upstream_failure_is_a_503(client, monkeypatch):
+    stub(monkeypatch, error=httpx2.ConnectError("unreachable"))
+    response = client.get("/api/v1/places/suggest", params={"q": "lisbon"})
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Place search unavailable"}
+
+
+def test_keeps_at_most_eight_suggestions(client, monkeypatch):
+    results = [{"name": f"Town {i}", "country": "Spain", "country_code": "ES",
+                "population": 200000, "latitude": 40.0, "longitude": -3.0} for i in range(12)]
+    stub(monkeypatch, results)
+    suggestions = client.get("/api/v1/places/suggest", params={"q": "town"}).json()["suggestions"]
+    assert len(suggestions) == 8
+    assert [s["name"] for s in suggestions] == [f"Town {i}" for i in range(8)]
+
+
+def test_repeated_query_is_cached(client, monkeypatch):
+    calls = stub(monkeypatch, RESULTS)
+    client.get("/api/v1/places/suggest", params={"q": "Lisb"})
+    again = client.get("/api/v1/places/suggest", params={"q": "LISB"})
+    assert again.json()["suggestions"][0]["name"] == "Lisbon"
+    assert calls == ["Lisb"]
+
+
+def test_region_can_be_missing(client, monkeypatch):
+    stub(monkeypatch, [{"name": "Bigcity", "country": "Spain", "country_code": "ES",
+                        "population": 150000, "latitude": 40.0, "longitude": -3.0}])
+    suggestion = client.get("/api/v1/places/suggest", params={"q": "big"}).json()["suggestions"][0]
+    assert suggestion["region"] is None

@@ -31,8 +31,8 @@ from . import imagery
 log = logging.getLogger(__name__)
 
 
-# Progress calls at most: three open-data adapters, city, LiDAR, image, analysis.
-STAGES = 7
+# Progress calls at most: three open-data adapters, city, LiDAR, image, agreement, analysis.
+STAGES = 8
 
 
 @dataclass
@@ -43,6 +43,7 @@ class Extras:
     city_parts: dict[str, bytes] = field(default_factory=dict)
     receipts: list[SourceReceipt] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
+    comparisons: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def receipt_ids(self) -> list[str]:
@@ -73,6 +74,7 @@ def run_stages(*, project: dict[str, Any], boundary: dict[str, Any] | None,
     bbox = (project["place"] or {})["bbox"]
     open_layers = _open_data(project, boundary, bbox, results, progress, extras, workdir, fetcher)
     _city(project, bbox, results, check_numbers, open_layers, progress, extras, workdir, fetcher, storage)
+    _agreement(results, extras, progress)
     _analysis(project, bbox, results, feature_layers, open_layers, check_numbers, progress, extras, workdir)
     extras.assets = [_store_asset(a, storage) for a in extras.assets]
     return extras
@@ -181,6 +183,37 @@ def _manual_lidar(project_id: str, parts: dict[str, Any], progress: Callable[[st
     }
     extras.assets.extend(assets)
     extras.receipts.extend(receipts)
+
+
+# --- source agreement --------------------------------------------------------------
+
+def _agreement(results, extras: Extras, progress: Callable[[str], None]) -> None:
+    """Compare sources of the same quantity (twin_api.agreement); optional like every stage."""
+    progress("Source agreement")
+    grids_part = extras.city_parts.get("grids")
+    meta_part = extras.city_parts.get("meta")
+    if not grids_part or not meta_part:
+        return
+    try:
+        city_grids = json.loads(grids_part)["grids"]
+        frame_origin = json.loads(meta_part)["frame"]["origin"]
+        pangeai_grids = {}
+        for key, result in results.items():
+            if not key.startswith("grid.") or not result.call_id:
+                continue
+            tifs = [f for f in result.files if f.suffix.lower() in (".tif", ".tiff")]
+            if tifs:
+                pangeai_grids[key] = (tifs[0], [result.call_id])
+        from ..agreement.stage import compare_revision
+
+        comparisons, notes = compare_revision(
+            pangeai_grids=pangeai_grids, city_grids=city_grids, frame_origin=frame_origin)
+    except Exception as exc:  # noqa: BLE001 - a failed stage never fails the import
+        log.exception("source agreement failed")
+        extras.skipped.append(f"Agreement: {type(exc).__name__}: {exc}")
+        return
+    extras.comparisons += [c.model_dump(mode="json") for c in comparisons]
+    extras.skipped += notes
 
 
 # --- analysis ----------------------------------------------------------------------
