@@ -66,7 +66,7 @@ def check_feature(feature, file_name, system, seen_ids):
             seen_ids[fid] = file_name
     else:
         errors.append(f"{where}: feature without a string id")
-    if props.get("system") != system:
+    if props.get("system") not in (None, system):
         errors.append(f"{where}: system is {props.get('system')!r}, expected {system!r}")
     if not isinstance(props.get("kind"), str) or not props.get("kind"):
         errors.append(f"{where}: missing kind")
@@ -107,6 +107,8 @@ def main(argv):
             errors.extend(check_feature(feature, file_name, system, seen_ids))
             props = dict(feature.get("properties") or {})
             props.setdefault("id", feature.get("id"))
+            if props.get("system") is None:
+                props["system"] = system  # taken from the file it came from
             props.setdefault("verified", False)
             props["source_file"] = f"systems/{file_name}"
             features.append({"type": "Feature", "geometry": feature.get("geometry"), "properties": props})
