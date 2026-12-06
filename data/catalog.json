@@ -3349,8 +3349,8 @@
   },
   {
    "path": "systems/shade.geojson",
-   "bytes": 965508,
-   "sha256": "0fab925e9b2e77a6557f60c9214994077205d391d8df17145e6080e1f0667be6",
+   "bytes": 965420,
+   "sha256": "fa8ae2dfbbd0d5031a2f4b40ca180bb49ce1ddf4a0767a199bfa901c48de964c",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -3674,8 +3674,8 @@
   },
   {
    "path": "systems/sites.geojson",
-   "bytes": 2040043,
-   "sha256": "cd5f768da70abb71f292f335dcaa9a968311800cd228f4ce974ef2cccf7857e3",
+   "bytes": 2039967,
+   "sha256": "6c3affabd2fe76a257e4b1a0935be315bd67f76d97d1de524cd97c7ec5d7c722",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
