@@ -78,7 +78,16 @@ const useOf = (text) => USES.find((u) => u.match.test(text)) || USE_DEFAULT;
 const DISTRICT_LOW = mix(C('ground'), C('plan'), 0.45); // wash of the least dense district
 const DISTRICT_HIGH = C('plan'); // wash of the densest district
 const DISTRICT_LIGHT = mix(C('plan'), C('text'), 0.5); // outlines and columns
-const FLOW_COLOR = mix(C('plan'), C('text'), 0.6);
+const FLOW_COLOR = mix(C('plan'), C('text'), 0.6); // a move that leaves no counted zone (cells on the city edge)
+// A move takes the colour of the zone it leaves. Keys are the values of `hazards` in freed_land.geojson.
+const FLOW_TINT = 0.4; // share of white light mixed into the zone colour
+const ZONES = [
+  { match: /river/i, label: 'river flood zone', color: mix(C('river'), C('text'), FLOW_TINT) },
+  { match: /coast/i, label: 'coastal flood zone', color: mix(C('coast'), C('text'), FLOW_TINT) },
+  { match: /fire/i, label: 'wildfire zone', color: mix(C('fire'), C('text'), FLOW_TINT) },
+  { match: /./, label: 'other counted zone', color: mix(C('quake'), C('text'), FLOW_TINT) }
+];
+const zoneOf = (hazard) => ZONES.find((z) => z.match.test(hazard));
 const PLANT_MATERIAL = { ambient: 0.42, diffuse: 0.7, shininess: 6, specularColor: [30, 45, 30] };
 const css = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
 
@@ -143,11 +152,11 @@ function centroidOf(polys) {
   return [X / A, Y / A];
 }
 
-/** Centres of the pieces of a feature with their areas: [{at: [lon, lat], w}]. */
-function placesOf(polys) {
+/** Centres of the pieces of a feature with their areas: [{at: [lon, lat], w, tag}]. */
+function placesOf(polys, tag) {
   return polys.map((poly) => {
     const s = ringStats(poly[0]);
-    return { at: [s.cx, s.cy], w: Math.abs(s.area) };
+    return { at: [s.cx, s.cy], w: Math.abs(s.area), tag };
   });
 }
 
@@ -158,9 +167,9 @@ function pickPlace(places, r) {
   let acc = 0;
   for (const p of places) {
     acc += p.w;
-    if (r * total <= acc) return p.at;
+    if (r * total <= acc) return p;
   }
-  return places[places.length - 1].at;
+  return places[places.length - 1];
 }
 
 function inRing(x, y, ring) {
@@ -355,7 +364,7 @@ export default {
 
       const centre = centroidOf(polys);
       const key = centre && blockKey(centre[0], centre[1]);
-      if (key) this.freedAt.set(key, (this.freedAt.get(key) || []).concat(placesOf(polys)));
+      if (key) this.freedAt.set(key, (this.freedAt.get(key) || []).concat(placesOf(polys, p.hazards || [])));
     }
 
     // Planting: sites on one lattice across the city, so neighbouring pieces join without seams.
@@ -401,6 +410,7 @@ export default {
   prepareMoves(raw, blockCentre) {
     const list = Array.isArray(raw) ? raw : (raw && raw.moves) || [];
     this.flows = [];
+    this.zonesSeen = new Set();
     let maxResidents = 0;
     let maxLength = 0;
     const rows = [];
@@ -409,13 +419,18 @@ export default {
       if (residents <= 0) continue;
       // One place per move, so the arcs of a block do not all share one point.
       const n = rows.length;
-      const from = pickPlace(this.freedAt.get(m.from_block), hash(n, 11, 12)) || blockCentre(m.from_block);
-      const to = pickPlace(this.districtAt.get(m.to_block), hash(n, 13, 14)) || blockCentre(m.to_block);
+      const origin = pickPlace(this.freedAt.get(m.from_block), hash(n, 11, 12));
+      const target = pickPlace(this.districtAt.get(m.to_block), hash(n, 13, 14));
+      const from = origin ? origin.at : blockCentre(m.from_block);
+      const to = target ? target.at : blockCentre(m.to_block);
       if (!from || !to) continue;
+      const hazards = (origin && origin.tag) || [];
+      const zone = hazards.length ? zoneOf(String(hazards[Math.floor(hash(n, 15, 16) * hazards.length) % hazards.length])) : null;
+      if (zone) this.zonesSeen.add(zone);
       const length = Math.hypot((to[0] - from[0]) * this.mPerLon, (to[1] - from[1]) * this.mPerLat);
       maxResidents = Math.max(maxResidents, residents);
       maxLength = Math.max(maxLength, length);
-      rows.push({ move: m, from, to, residents, length });
+      rows.push({ move: m, from, to, residents, length, tone: zone ? zone.color : FLOW_COLOR });
     }
     rows.forEach((r, index) => {
       const peak = Math.max(FLOW_ARC_MIN_M, r.length * FLOW_ARC_HEIGHT);
@@ -433,7 +448,7 @@ export default {
       this.flows.push({
         move: r.move, path, timestamps, length: r.length,
         width: lerp(FLOW_WIDTH_MIN_M, FLOW_WIDTH_MAX_M, share),
-        color: [FLOW_COLOR[0], FLOW_COLOR[1], FLOW_COLOR[2], Math.round(lerp(120, 255, share))]
+        color: [r.tone[0], r.tone[1], r.tone[2], Math.round(lerp(130, 255, share))]
       });
     });
     this.flowsDrawn = this.flows.length;
@@ -748,8 +763,10 @@ export default {
     }
     if (this.flowsDrawn) {
       out.push(
-        `${sw(FLOW_COLOR)}<b>Moves</b> ${esc(fmt(this.flowsDrawn))} flows from ${esc(SOURCES.moves.path)}, ` +
-          'from the freed land of one block to the district of another. Width follows residents; the place inside the block and the arc are a drawing.'
+        `<b>Moves</b> ${esc(fmt(this.flowsDrawn))} flows from ${esc(SOURCES.moves.path)}, ` +
+          'from the freed land of one block to the district of another. Width follows residents. Colour: a counted zone on the freed land the move leaves.<br>' +
+          ZONES.filter((z) => this.zonesSeen.has(z)).map((z) => `${sw(z.color)}${esc(z.label)}`).join(' ') +
+          ` ${sw(FLOW_COLOR)}city edge<br>The place inside the block and the arc are a drawing.`
       );
     }
     return out.join('</div><div class="legend-block">');
