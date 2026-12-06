@@ -3,7 +3,8 @@
 //
 // What state.plan (0 to 1) plays, in this order:
 //   1. the land in the counted zones turns green and its planting grows,
-//   2. the moves of plan/moves.json travel as arcs from the freed land to the districts,
+//   2. the moves of plan/moves.json travel as arcs from the freed land to the districts
+//      (the largest ones clearly, the others faintly; they fade when the plan is complete),
 //   3. the districts light up and a column per district rises with the residents moving in.
 // With state.plan at 0 this module draws nothing.
 //
@@ -55,8 +56,11 @@ const INTAKE_HALO_RADIUS_M = 78;
 const INTAKE_BASE_RADIUS_M = 115; // glowing disc on the ground under each column
 const FLOW_ARC_HEIGHT = 0.22; // peak height of a move arc as a share of its length
 const FLOW_ARC_MIN_M = 60; // lowest peak, so short moves still read as arcs
-const FLOW_WIDTH_MIN_M = 6; // line width of the smallest move
+const FLOW_MAJOR_SHARE = 0.5; // the largest moves that together carry this share of all moving residents are drawn clearly
+const FLOW_WIDTH_MIN_M = 10; // line width of the smallest clearly drawn move
 const FLOW_WIDTH_MAX_M = 46; // line width of the largest move (width follows the square root of residents)
+const FLOW_MINOR_WIDTH_M = 4; // line width of every other move
+const FLOW_DOT_RADIUS = 2.4; // the dot where a clearly drawn move arrives, as a multiple of its line width
 const FLOW_SEGMENTS = 22;
 const FLOW_TRAIL = 0.22; // length of the travelling light, as a share of the move phase
 const PLANT_SPACING_M = 34; // planting sites lie on a lattice of this spacing
@@ -68,29 +72,36 @@ const T_PLANTS = [0.22, 1.0];
 const T_FLOWS = [0.1, 0.9];
 const T_DISTRICTS = [0.3, 0.8];
 const T_COLUMNS = [0.42, 1.0];
-const FLOW_LINE_OPACITY = 0.2; // the still arcs while the moves travel
-const FLOW_REST_OPACITY = 0.5; // share of that which stays visible in the finished plan
-const FLOW_REST_WIDTH = 0.12; // in the finished plan the arcs thin out to hairlines
+const FLOW_LINE_OPACITY = 0.42; // the still arcs of the largest moves while they travel
+const FLOW_MINOR_OPACITY = 0.045; // the still arcs of every other move
+const FLOW_REST_OPACITY = 0.1; // share of the largest arcs that stays visible in the finished plan; the others vanish
+const FLOW_REST_WIDTH = 0.1; // in the finished plan the arcs thin out to hairlines
+// When the living network is switched on, the plan steps back so the network is the brightest layer.
+const NETWORK_CONTROL = 'network';
+const DIM_UNDER_NETWORK = 0.45; // share of brightness that outlines, columns and planting give up
+// opacities in the finished plan
+const FREED_OPACITY = 0.62;
+const PLANT_OPACITY = 0.7;
 
 // ---- looks per use of freed land. A use is matched by words in new_use, so new wordings still land somewhere.
 const C = (name, a) => rgb(PALETTE[name], a);
-const LAND = mix(C('green'), C('freed'), 0.38); // base tone of freed land
-const LEAF = mix(C('freed'), C('green'), 0.25); // base tone of planting
+const LAND = mix(C('ground'), C('green'), 0.82); // base tone of freed land: dark, so buildings, streets and the network stay readable
+const LEAF = mix(C('green'), C('freed'), 0.42); // base tone of planting
 // density: share of lattice sites planted. jitter: 0 = rows, 1 = scattered. height and radius in metres.
 const USES = [
   {
     key: 'river park', match: /river|flood/i, label: 'Floodable river park',
-    ground: mix(LAND, C('river'), 0.16), plant: mix(LEAF, C('river'), 0.12),
+    ground: mix(LAND, C('river'), 0.14), plant: mix(LEAF, C('river'), 0.14),
     density: 0.32, jitter: 0.95, height: [9, 22], radius: 8
   },
   {
     key: 'shoreline', match: /shore|tidal|dune|coast/i, label: 'Tidal shoreline and dune park',
-    ground: mix(LAND, C('coast'), 0.2), plant: mix(LEAF, C('coast'), 0.22),
+    ground: mix(LAND, C('coast'), 0.14), plant: mix(LEAF, C('coast'), 0.2),
     density: 0.2, jitter: 0.95, height: [2, 5], radius: 6
   },
   {
     key: 'orchard', match: /orchard|fire/i, label: 'Irrigated fire break with orchards',
-    ground: mix(LAND, C('network'), 0.1), plant: mix(LEAF, C('network'), 0.3),
+    ground: mix(LAND, C('fire'), 0.07), plant: mix(LEAF, C('warn'), 0.16),
     density: 1, jitter: 0, height: [4, 6], radius: 5.5
   },
   {
@@ -108,7 +119,7 @@ const useOf = (text) => USES.find((u) => u.match.test(text)) || USE_DEFAULT;
 
 const DISTRICT_LOW = mix(C('ground'), C('plan'), 0.45); // wash of the least dense district
 const DISTRICT_HIGH = C('plan'); // wash of the densest district
-const DISTRICT_LIGHT = mix(C('plan'), C('text'), 0.5); // outlines and columns
+const DISTRICT_LIGHT = mix(C('plan'), C('text'), 0.3); // outlines and columns
 const FLOW_COLOR = mix(C('plan'), C('text'), 0.6); // a move from a block that has no freed land in freed_land.geojson
 // A move takes the colour of the zone it leaves. Keys are the values of `hazards` in freed_land.geojson.
 const FLOW_TINT = 0.4; // share of white light mixed into the zone colour
@@ -506,7 +517,8 @@ export default {
   // ---------------------------------------------------------------- moves
   prepareMoves(raw, blockCentre) {
     const list = Array.isArray(raw) ? raw : (raw && raw.moves) || [];
-    this.flows = [];
+    this.flows = []; // the largest moves, drawn clearly
+    this.flowsMinor = []; // every other move, drawn faintly
     this.zonesSeen = new Set();
     let maxResidents = 0;
     let maxLength = 0;
@@ -529,6 +541,16 @@ export default {
       maxLength = Math.max(maxLength, length);
       rows.push({ move: m, from, to, residents, length, tone: zone ? zone.color : FLOW_COLOR });
     }
+    // The largest moves that together carry FLOW_MAJOR_SHARE of all moving residents are drawn clearly.
+    const total = rows.reduce((sum, r) => sum + r.residents, 0);
+    let carried = 0;
+    for (const r of [...rows].sort((x, y) => y.residents - x.residents)) {
+      r.major = carried < total * FLOW_MAJOR_SHARE;
+      if (r.major) carried += r.residents;
+    }
+    this.flowResidents = total;
+    this.flowMajorResidents = carried;
+
     rows.forEach((r, index) => {
       const peak = Math.max(FLOW_ARC_MIN_M, r.length * FLOW_ARC_HEIGHT);
       const path = [];
@@ -542,13 +564,15 @@ export default {
         timestamps.push(start + travel * smooth(t));
       }
       const share = maxResidents > 0 ? Math.sqrt(r.residents / maxResidents) : 0;
-      this.flows.push({
-        move: r.move, path, timestamps, length: r.length,
-        width: lerp(FLOW_WIDTH_MIN_M, FLOW_WIDTH_MAX_M, share),
-        color: [r.tone[0], r.tone[1], r.tone[2], Math.round(lerp(130, 255, share))]
+      (r.major ? this.flows : this.flowsMinor).push({
+        move: r.move, path, timestamps, length: r.length, major: r.major,
+        end: [r.to[0], r.to[1]],
+        arrival: start + travel,
+        width: r.major ? lerp(FLOW_WIDTH_MIN_M, FLOW_WIDTH_MAX_M, share) : FLOW_MINOR_WIDTH_M,
+        color: [r.tone[0], r.tone[1], r.tone[2], 255]
       });
     });
-    this.flowsDrawn = this.flows.length;
+    this.flowsDrawn = this.flows.length + this.flowsMinor.length;
     this.flowsListed = list.length;
   },
 
@@ -570,7 +594,12 @@ export default {
     const columns = ramp(p, T_COLUMNS);
     const flowTime = clamp01((p - T_FLOWS[0]) / (T_FLOWS[1] - T_FLOWS[0])) * (1 + FLOW_TRAIL);
     const flowRest = ramp(p, [T_FLOWS[1] - 0.15, 1]);
-    const flowLines = ramp(p, [T_FLOWS[0], T_FLOWS[0] + 0.2]) * lerp(1, FLOW_REST_OPACITY, flowRest);
+    const flowIn = ramp(p, [T_FLOWS[0], T_FLOWS[0] + 0.2]);
+    const flowLines = flowIn * lerp(1, FLOW_REST_OPACITY, flowRest); // the largest moves
+    const flowMinor = flowIn * (1 - flowRest); // every other move
+    const flowDots = ramp(p, [0.35, 0.7]) * (1 - flowRest); // where the largest moves arrive
+    // with the living network on, the plan gives up brightness
+    const quiet = 1 - DIM_UNDER_NETWORK * clamp01((state.progress && state.progress[NETWORK_CONTROL]) || 0);
 
     return [
       freed > 0 && this.freedTiles.length &&
@@ -579,7 +608,7 @@ export default {
           data: this.freedTiles,
           getPolygon: (d) => d.polygon,
           getFillColor: (d) => d.ground,
-          opacity: 0.92 * freed,
+          opacity: FREED_OPACITY * freed,
           pickable: true
         }),
       districts > 0 && this.districtTiles.length &&
@@ -607,7 +636,7 @@ export default {
                 coverage: 0.3 + 0.7 * plants, // the crown widens with the plan
                 elevationScale: plants,
                 extruded: true,
-                opacity: Math.min(1, plants * 3),
+                opacity: PLANT_OPACITY * quiet * Math.min(1, plants * 3),
                 material: PLANT_MATERIAL
               })
           )
@@ -622,7 +651,19 @@ export default {
           widthUnits: 'meters',
           widthMinPixels: 1.2,
           jointRounded: true,
-          opacity: 0.9 * districts
+          opacity: 0.75 * quiet * districts
+        }),
+      flowMinor > 0 && this.flowsMinor.length &&
+        new deck.PathLayer({
+          id: 'plan-flow-minor',
+          data: this.flowsMinor,
+          getPath: (d) => d.path,
+          getColor: (d) => d.color,
+          getWidth: (d) => d.width,
+          widthUnits: 'meters',
+          widthMinPixels: 0.6,
+          opacity: FLOW_MINOR_OPACITY * flowMinor,
+          pickable: p < T_FLOWS[1]
         }),
       flowLines > 0 && this.flows.length &&
         new deck.PathLayer({
@@ -636,8 +677,19 @@ export default {
           widthMinPixels: 0.8,
           jointRounded: true,
           capRounded: true,
-          opacity: FLOW_LINE_OPACITY * flowLines,
+          opacity: FLOW_LINE_OPACITY * flowLines * (flowRest > 0 ? lerp(1, quiet, flowRest) : 1),
           pickable: p < T_FLOWS[1] // in the finished plan a click goes to the district under the arc
+        }),
+      flowDots > 0 && this.flows.length &&
+        new deck.ScatterplotLayer({
+          id: 'plan-flow-arrivals',
+          data: this.flows,
+          getPosition: (d) => d.end,
+          getRadius: (d) => d.width * FLOW_DOT_RADIUS,
+          radiusMinPixels: 2,
+          getFillColor: (d) => d.color,
+          opacity: 0.8 * flowDots,
+          parameters: { depthCompare: 'always', depthWriteEnabled: false }
         }),
       flowTime > 0 && flowTime < 1 + FLOW_TRAIL && this.flows.length &&
         new deck.TripsLayer({
@@ -648,7 +700,7 @@ export default {
           getColor: (d) => d.color,
           getWidth: (d) => d.width * 1.5,
           widthUnits: 'meters',
-          widthMinPixels: 2.2,
+          widthMinPixels: 2.5,
           jointRounded: true,
           capRounded: true,
           fadeTrail: true,
@@ -681,7 +733,7 @@ export default {
           getLineColor: DISTRICT_LIGHT,
           getLineWidth: 5,
           lineWidthMinPixels: 1,
-          opacity: 0.18 * columns,
+          opacity: 0.1 * quiet * columns,
           parameters: { depthCompare: 'always', depthWriteEnabled: false }
         }),
       columns > 0 && this.districtColumns.length &&
@@ -695,7 +747,7 @@ export default {
           getFillColor: C('plan'),
           elevationScale: columns,
           extruded: true,
-          opacity: 0.1 * columns,
+          opacity: 0.07 * quiet * columns,
           material: false
         }),
       columns > 0 && this.districtColumns.length &&
@@ -709,7 +761,7 @@ export default {
           getFillColor: DISTRICT_LIGHT,
           elevationScale: columns,
           extruded: true,
-          opacity: 0.95 * Math.min(1, columns * 2),
+          opacity: 0.8 * quiet * Math.min(1, columns * 2),
           material: false,
           pickable: true
         })
@@ -729,7 +781,7 @@ export default {
     } else if (id === 'plan-freed' && d.feature) {
       card = this.freedCard(d.feature);
       paths = this.outline(d.feature);
-    } else if (id === 'plan-flow-lines' && d.move) {
+    } else if ((id === 'plan-flow-lines' || id === 'plan-flow-minor') && d.move) {
       card = this.moveCard(d);
       paths = [d.path];
     }
@@ -887,12 +939,15 @@ export default {
     if (this.flowsDrawn) {
       const zones = ZONES.filter((z) => this.zonesSeen.has(z));
       out.push(
-        `<b>Moves</b> The twin draws ${esc(fmt(this.flowsDrawn))} flows from ${src(SOURCES.moves.path)}. ` +
-          'Each flow runs from the freed land of one block to the district of another block, and its width follows the number of residents. ' +
+        `<b>Moves</b> ${src(SOURCES.moves.path)} lists ${esc(fmt(this.flowsDrawn))} flows with ${esc(fmt(this.flowResidents))} residents. ` +
+          `The twin draws clearly the largest flows that together carry at least ${esc(fmt(FLOW_MAJOR_SHARE * 100))} % of these residents (display rule). ` +
+          `These are ${esc(fmt(this.flows.length))} flows with ${esc(fmt(this.flowMajorResidents))} residents. ` +
+          `The other ${esc(fmt(this.flowsMinor.length))} flows are drawn as faint lines. ` +
+          'Each flow runs from the freed land of one block to the district of another block. Line width and the dot at the arrival follow the number of residents. ' +
           `The colour shows a counted zone on the freed land that the flow leaves (hazards in ${src(SOURCES.freedLand.path)}).<br>` +
           zones.map((z) => `${sw(z.color)}${esc(z.label)}`).join(' ') +
           ` ${sw(FLOW_COLOR)}block without freed land<br>` +
-          'The file names only blocks, so the twin chooses the place inside each block and the shape of the arc.'
+          'The file names only blocks, so the twin chooses the place inside each block and the shape of the arc. The arcs fade when the plan is complete.'
       );
     }
     return out.join('</div><div class="legend-block">');
