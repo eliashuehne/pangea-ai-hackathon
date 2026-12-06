@@ -28,6 +28,7 @@ const PER_SYSTEM_FILES = {
 };
 const POINT_RADIUS_M = 45; // display size of a point site
 const LINE_WIDTH_M = 10; // display width of a line site
+const AREA_ALPHA = 60; // fill of an area site, out of 255: faint, so that many sites do not cover the city
 const SKIP = new Set(['id', 'system', 'kind', 'name', 'title', 'spot', 'why', 'text', 'receipt', 'verified', 'call_ids', 'numbers', 'note']);
 // unit suffixes of measure names, longest first
 const UNITS = [['_per_ha', 'per ha'], ['_km2', 'km²'], ['_m2', 'm²'], ['_gwh', 'GWh'], ['_mwh', 'MWh'], ['_kwh', 'kWh'], ['_mw', 'MW'], ['_kw', 'kW'], ['_km', 'km'], ['_ha', 'ha'], ['_pct', '%'], ['_people', 'people'], ['_m', 'm']];
@@ -105,7 +106,7 @@ export default {
         id: 'systems-areas',
         data: this.sites.areas,
         getPolygon: (d) => d.polygon,
-        getFillColor: (d) => colour(d, 90),
+        getFillColor: (d) => colour(d, AREA_ALPHA),
         opacity: q,
         pickable: true
       }),
@@ -130,9 +131,11 @@ export default {
         getLineColor: [255, 255, 255, 220],
         getRadius: POINT_RADIUS_M,
         radiusUnits: 'meters',
-        radiusMinPixels: 4,
+        radiusMinPixels: 2.5,
         stroked: true,
-        lineWidthMinPixels: 1,
+        getLineWidth: 4,
+        lineWidthUnits: 'meters',
+        lineWidthMinPixels: 0.5,
         opacity: q,
         pickable: true
       })
