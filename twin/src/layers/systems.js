@@ -20,15 +20,17 @@ import { PALETTE, rgb, mix, smooth, clamp01 } from '../core/style.js';
 const TREE_SPACING_M = 12; // one drawn tree per 12 m of a tree row
 const TREE_HEIGHT_M = 10; // drawn height of a planted tree
 const TREE_RADIUS_M = 3.2;
+const TREE_MIN_ZOOM = 15; // trees are drawn from this zoom on; further out only the row line, so rows do not merge into a carpet
 const ROOF_LIFT_M = 0.6; // solar plate above the roof it sits on
 const SHELTER_ROOF_LIFT_M = 1.2; // lit shelter roof, above a solar plate on the same roof
 const COLUMN = {
   // drawn column per point site. With a measure, the height grows with the square root of the site's
-  // share of the largest site of its kind; the scale is a display choice.
-  new_shelter: { height_m: 90, radius_m: 14, measure: 'capacity_people', base: true },
-  existing_building: { height_m: 70, radius_m: 8, measure: 'capacity_people', base: false }, // stands on the building's own roof
-  substation_new: { height_m: 140, radius_m: 20, measure: null, base: true }
+  // share of the largest site of its kind, up to height_m; the scale is a display choice.
+  new_shelter: { height_m: 55, radius_m: 9, measure: 'capacity_people', base: true, alpha: 200 },
+  existing_building: { height_m: 30, radius_m: 4, measure: 'capacity_people', base: false, alpha: 160 }, // stands on the building's own roof
+  substation_new: { height_m: 140, radius_m: 20, measure: null, base: true, alpha: 235 }
 };
+const TRANSIT_QUIET = 0.45; // transit sites are mixed this far toward grey, so they do not outshine the plan; a hovered or selected site has full colour
 const CANOPY_HEIGHT_M = 3; // ground solar: panel rows on canopies over paved yards
 const CANOPY_ROW_M = 6; // distance between two drawn panel rows
 const CANOPY_ROW_WIDTH_M = 3;
@@ -40,7 +42,7 @@ const DOT_SIZE_MEASURE = { demand_point: 'residents' }; // dot area grows with t
 const DOT_SIZE_REF = 500; // a dot of this many residents has the radius in DOT_RADIUS_M
 const LINE_WIDTH_M = { tree_row: 3 };
 const LINE_DEFAULT_M = 8;
-const CROSSING_WIDTH_M = { first: 18, last: 3 }; // crossing width from the first to the last rank
+const CROSSING_WIDTH_M = { first: 9, last: 2 }; // crossing width from the first to the last rank
 // solar plate on a roof: dim where the block's panels cover little of its cooling demand, bright from 100 %.
 // Used only when the sites carry this measure; otherwise every plate has one colour.
 const ROOF_MEASURE = 'pv_share_of_cooling_pct';
@@ -118,11 +120,11 @@ const LABELS = {
   kwp: ['Peak power', 'kWp'],
   mwh_per_year: ['Energy', 'MWh per year'],
   aep_mwh: ['Energy of one turbine', 'MWh per year'],
-  pvout_kwh_per_kwp_day: ['Solar yield', 'kWh per kWp a day'],
-  pvout_min: ['Solar yield, lowest cell', 'kWh per kWp a day'],
-  pvout_max: ['Solar yield, highest cell', 'kWh per kWp a day'],
-  pvout_city_percentile: ['Solar yield, percentile among the city cells', ''],
+  pvout_kwh_per_kwp_day: ['PV output', 'kWh per kWp a day'],
+  pvout_city_percentile: ['PV output, percentile among the city cells', ''],
   ghi_kwh_per_m2_day: ['Solar radiation', 'kWh per m² a day'],
+  zone_share_max: ['Largest share of the site in a counted zone', ''],
+  green_share: ['Green share of the land', ''],
   max_depth_rp500_m: ['Deepest river flood on the line, 1 in 500 years', 'm'],
   max_depth_rp500_100m_m: ['Deepest river flood on the line, 1 in 500 years, 100 m grid', 'm'],
   max_depth_rp100_m: ['Deepest river flood on the line, 1 in 100 years', 'm'],
@@ -131,6 +133,9 @@ const LABELS = {
   receipt_not_modelled: ['Zones the toolkit does not model here', ''],
   hazards: ['Hazard zones', '']
 };
+// lowest and highest value of a measure shown as one row after the measure itself, and only when they differ
+const RANGES = [{ mean: 'pvout_kwh_per_kwp_day', min: 'pvout_min', max: 'pvout_max', label: 'PV output, lowest to highest cell', unit: 'kWh per kWp a day' }];
+const RANGE_KEYS = new Set(RANGES.flatMap((r) => [r.min, r.max]));
 // unit suffixes of measure names, longest first
 const UNITS = [['_per_ha', 'per ha'], ['_m_s', 'm/s'], ['_ms', 'm/s'], ['_w_m2', 'W/m²'], ['_mwh_a', 'MWh per year'], ['_km2', 'km²'], ['_m2', 'm²'], ['_m3', 'm³'], ['_gwh', 'GWh'], ['_mwh', 'MWh'], ['_kwh', 'kWh'], ['_kwp', 'kWp'], ['_mw', 'MW'], ['_kw', 'kW'], ['_kv', 'kV'], ['_km', 'km'], ['_ha', 'ha'], ['_pct', '%'], ['_people', 'people'], ['_m', 'm']];
 
@@ -228,6 +233,22 @@ function lift(polygon, z) {
   return polygon.map((ring) => ring.map((c) => [c[0], c[1], z]));
 }
 
+const css = (c) => `rgba(${c[0]},${c[1]},${c[2]},${((c[3] ?? 255) / 255).toFixed(2)})`;
+
+/** A small HTML key in the legend that looks like the drawn shape. */
+function icon(look, color) {
+  const c = css(color);
+  const box = 'display:inline-block;margin-right:5px;vertical-align:-1px;';
+  if (look === 'dot') return `<span style="${box}width:9px;height:9px;border-radius:50%;background:${c}"></span>`;
+  if (look === 'line') return `<span style="${box}width:14px;height:3px;border-radius:2px;background:${c};vertical-align:2px"></span>`;
+  if (look === 'column') return `<span style="${box}width:4px;height:12px;border-radius:2px 2px 0 0;background:${c};vertical-align:-2px"></span>`;
+  if (look === 'mast') return `<span style="${box}width:2px;height:13px;background:${c};opacity:.7;vertical-align:-2px"></span>`;
+  if (look === 'lit') return `<span style="${box}width:10px;height:12px;background:linear-gradient(${c},${c}) 50% 0/3px 7px no-repeat,linear-gradient(${c},${c}) 0 100%/10px 5px no-repeat;vertical-align:-2px"></span>`;
+  if (look === 'trees') return `<span style="${box}width:14px;height:6px;background:radial-gradient(circle,${c} 1.6px,transparent 2px) 0 50%/5px 6px repeat-x;vertical-align:1px"></span>`;
+  if (look === 'canopy') return `<span style="${box}width:10px;height:10px;background:repeating-linear-gradient(0deg,${c} 0 2px,transparent 2px 4px)"></span>`;
+  return `<span style="${box}width:10px;height:10px;border-radius:2px;background:${c}"></span>`;
+}
+
 function emptyGroups() {
   return { roof: [], roofEdge: [], area: [], heat: [], water: [], line: [], faint: [], canopy: [], mast: [], trees: [], dot: [], column: [], lit: [], arc: [], plant: [] };
 }
@@ -300,7 +321,7 @@ export default {
     }
     // the toolkit calls behind the sites, for the input rows of a card (the call log loads asynchronously)
     this.calls = {};
-    const callIds = [...new Set(features.flatMap((f) => (Array.isArray(f.properties.call_ids) ? f.properties.call_ids : [])))];
+    const callIds = [...new Set(features.flatMap((f) => [...(Array.isArray(f.properties.call_ids) ? f.properties.call_ids : []), ...(f.properties.receipt ? [f.properties.receipt] : [])]))];
     await Promise.all(callIds.map(async (c) => {
       try {
         const call = await ctx.calllog.get(c);
@@ -351,11 +372,20 @@ export default {
     this.slot.hidden = true;
     this.selected = null;
     this.selectedRing = null;
+    this.selectedHi = null;
     this.selectedCard = null;
+    this.treesNear = (ctx.view.get().zoom ?? 0) >= TREE_MIN_ZOOM;
     ctx.onFrame((dt, state) => {
+      // trees show from TREE_MIN_ZOOM on: redraw once when the camera crosses it
+      const near = (ctx.view.get().zoom ?? 0) >= TREE_MIN_ZOOM;
+      if (near !== this.treesNear) {
+        this.treesNear = near;
+        ctx.set({});
+      }
       if (this.selectedCard && state.selection !== this.selectedCard) {
         this.selected = null;
         this.selectedRing = null;
+        this.selectedHi = null;
         this.selectedCard = null;
         this.slot.hidden = true;
         this.slot.replaceChildren();
@@ -437,7 +467,7 @@ export default {
     this.count[system] = (this.count[system] || 0) + 1;
     const kinds = (this.kinds[system] = this.kinds[system] || {});
     kinds[p.kind] = (kinds[p.kind] || 0) + 1;
-    const base = rgb(SYSTEMS[system].color);
+    const base = system === 'transit' ? mix(rgb(SYSTEMS[system].color), rgb(PALETTE.muted), TRANSIT_QUIET) : rgb(SYSTEMS[system].color);
     const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
     const paths = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
     const points = g.type === 'Point' ? [g.coordinates] : g.type === 'MultiPoint' ? g.coordinates : [];
@@ -448,7 +478,7 @@ export default {
       const spec = COLUMN[p.kind];
       const v = spec.measure ? Number(p[spec.measure]) : NaN;
       const share = this.sizeMax[p.kind] && v > 0 ? Math.sqrt(v / this.sizeMax[p.kind]) : 0.5;
-      return { p, position: [c[0], c[1], z], height: spec.height_m * (0.35 + 0.65 * share), radius: spec.radius_m, base: spec.base && z === 0, color: [...base.slice(0, 3), 235] };
+      return { p, position: [c[0], c[1], z], height: spec.height_m * (0.35 + 0.65 * share), radius: spec.radius_m, base: spec.base && z === 0, color: [...base.slice(0, 3), spec.alpha] };
     };
 
     // the shelter's own building: its roof lights up and a column stands on it; without the building, a column on the ground
@@ -456,7 +486,7 @@ export default {
       for (const c of at) {
         const b = this.roofs ? this.roofs.at(c[0], c[1]) : null;
         if (b) {
-          groups.lit.push({ p, position: [c[0], c[1]], polygon: lift(b.polygon, b.h + SHELTER_ROOF_LIFT_M), color: [...base.slice(0, 3), 240] });
+          groups.lit.push({ p, position: [c[0], c[1]], polygon: lift(b.polygon, b.h + SHELTER_ROOF_LIFT_M), color: [...base.slice(0, 3), 210] });
           groups.column.push(column(c, b.h + SHELTER_ROOF_LIFT_M));
         } else groups.column.push({ ...column(c), base: true });
       }
@@ -489,7 +519,7 @@ export default {
           // today's substations are muted; those in a hazard zone get an amber ring
           const zoned = p.in_zone === true;
           groups.dot.push({ p, position: [c[0], c[1]], radius: r, color: mix(base, rgb(PALETTE.muted), 0.55).slice(0, 3).concat(zoned ? 120 : 170), line: zoned ? rgb(PALETTE.warn, 240) : [255, 255, 255, 120], lineWidth: zoned ? 6 : 1 });
-        } else groups.dot.push({ p, position: [c[0], c[1]], radius: r, color: [...base.slice(0, 3), 210], line: [255, 255, 255, 120], lineWidth: 1 });
+        } else groups.dot.push({ p, position: [c[0], c[1]], radius: r, color: [...base.slice(0, 3), 170], line: [255, 255, 255, 90], lineWidth: 1 });
       }
       return;
     }
@@ -511,7 +541,7 @@ export default {
         const n = this.rankMax[p.kind] || 0;
         const t = n > 1 && Number(p.rank) > 0 ? 1 - (Number(p.rank) - 1) / (n - 1) : 0.5;
         width = CROSSING_WIDTH_M.last + (CROSSING_WIDTH_M.first - CROSSING_WIDTH_M.last) * t * t;
-        alpha = Math.round(70 + 185 * t);
+        alpha = Math.round(60 + 140 * t);
       }
       for (const path of paths) groups.line.push({ p, path, width, color: [...base.slice(0, 3), alpha] });
       return;
@@ -568,12 +598,15 @@ export default {
       if (g.roof.length) out.push(new deck.SolidPolygonLayer({ id: id('roof'), data: g.roof, getPolygon: (d) => d.polygon, getFillColor: (d) => d.color, opacity: q, pickable: true }));
       if (g.roofEdge.length) out.push(new deck.PathLayer({ id: id('roof-edge'), data: g.roofEdge, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: 3, widthUnits: 'meters', widthMinPixels: 1, opacity: q * 0.6 }));
       if (g.lit.length) out.push(new deck.SolidPolygonLayer({ id: id('lit'), data: g.lit, getPolygon: (d) => d.polygon, getFillColor: (d) => d.color, opacity: q, pickable: true }));
-      if (g.faint.length) out.push(new deck.PathLayer({ id: id('faint'), data: g.faint, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 1, capRounded: true, jointRounded: true, opacity: q, pickable: true }));
-      if (g.line.length) out.push(new deck.PathLayer({ id: id('line'), data: g.line, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 1, capRounded: true, jointRounded: true, opacity: q, pickable: true }));
+      // a hovered transit site takes its full colour (deck.gl autoHighlight)
+      const hover = s === 'transit' ? { autoHighlight: true, highlightColor: rgb(SYSTEMS[s].color, 255) } : {};
+      // tree rows: the line carries the row at city zoom, the trees take over from TREE_MIN_ZOOM
+      if (g.faint.length) out.push(new deck.PathLayer({ id: id('faint'), data: g.faint, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 1, capRounded: true, jointRounded: true, opacity: q * (g.plant.length && this.treesNear ? 0.6 : 1), pickable: true }));
+      if (g.line.length) out.push(new deck.PathLayer({ id: id('line'), data: g.line, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 1, capRounded: true, jointRounded: true, opacity: q, pickable: true, ...hover }));
       if (g.plant.length) {
-        out.push(new deck.ColumnLayer({ id: id('trees'), data: g.plant, getPosition: (d) => d.position, diskResolution: 6, radius: TREE_RADIUS_M, extruded: true, getElevation: TREE_HEIGHT_M, elevationScale: grow, getFillColor: rgb(PALETTE.shade, 235), material: { ambient: 0.55, diffuse: 0.5, shininess: 8 }, opacity: Math.min(1, q * 1.5), pickable: true }));
+        out.push(new deck.ColumnLayer({ id: id('trees'), data: g.plant, getPosition: (d) => d.position, diskResolution: 6, radius: TREE_RADIUS_M, extruded: true, getElevation: TREE_HEIGHT_M, elevationScale: grow, getFillColor: rgb(PALETTE.shade, 235), material: { ambient: 0.55, diffuse: 0.5, shininess: 8 }, opacity: Math.min(1, q * 1.5), visible: this.treesNear, pickable: true }));
       }
-      if (g.dot.length) out.push(new deck.ScatterplotLayer({ id: id('dot'), data: g.dot, getPosition: (d) => d.position, getRadius: (d) => d.radius, radiusUnits: 'meters', radiusMinPixels: 2, getFillColor: (d) => d.color, stroked: true, getLineColor: (d) => d.line, getLineWidth: (d) => d.lineWidth, lineWidthUnits: 'meters', lineWidthMinPixels: 0.5, opacity: q, pickable: true }));
+      if (g.dot.length) out.push(new deck.ScatterplotLayer({ id: id('dot'), data: g.dot, getPosition: (d) => d.position, getRadius: (d) => d.radius, radiusUnits: 'meters', radiusMinPixels: 2, getFillColor: (d) => d.color, stroked: true, getLineColor: (d) => d.line, getLineWidth: (d) => d.lineWidth, lineWidthUnits: 'meters', lineWidthMinPixels: 0.5, opacity: q, pickable: true, ...hover }));
       if (g.mast.length) {
         out.push(new deck.ScatterplotLayer({ id: id('mast-ring'), data: g.mast, getPosition: (d) => d.position, getRadius: WIND_RING_M, radiusUnits: 'meters', filled: true, getFillColor: (d) => [...d.color.slice(0, 3), 30], stroked: true, getLineColor: (d) => d.color, lineWidthUnits: 'meters', getLineWidth: 3, lineWidthMinPixels: 1, opacity: q }));
         out.push(new deck.ColumnLayer({ id: id('mast'), data: g.mast, getPosition: (d) => d.position, diskResolution: 8, radius: WIND_MAST_RADIUS_M, extruded: true, getElevation: WIND_MAST_M, elevationScale: grow, getFillColor: (d) => d.color, material: { ambient: 0.7, diffuse: 0.45, shininess: 40 }, opacity: q, pickable: true }));
@@ -583,6 +616,12 @@ export default {
         if (base.length) out.push(new deck.ScatterplotLayer({ id: id(`column-base-${r}`), data: base, getPosition: (d) => d.position, getRadius: r * 3.2, radiusUnits: 'meters', filled: true, getFillColor: (d) => [...d.color.slice(0, 3), 45], stroked: true, getLineColor: (d) => d.color, lineWidthUnits: 'meters', getLineWidth: 2, lineWidthMinPixels: 1, opacity: q }));
         out.push(new deck.ColumnLayer({ id: id(`column-${r}`), data, getPosition: (d) => d.position, diskResolution: 12, radius: r, extruded: true, getElevation: (d) => d.height, elevationScale: grow, getFillColor: (d) => d.color, material: { ambient: 0.7, diffuse: 0.45, shininess: 40 }, opacity: q, pickable: true }));
       }
+    }
+
+    // the selected line or disc in its system's full colour
+    if (this.selectedHi) {
+      if (this.selectedHi[0].path) out.push(new deck.PathLayer({ id: 'systems-selected-path', data: this.selectedHi, getPath: (d) => d.path, getColor: (d) => d.color, getWidth: (d) => d.width, widthUnits: 'meters', widthMinPixels: 3, capRounded: true, jointRounded: true }));
+      else out.push(new deck.ScatterplotLayer({ id: 'systems-selected-dot', data: this.selectedHi, getPosition: (d) => d.position, getRadius: (d) => d.radius, radiusUnits: 'meters', radiusMinPixels: 4, getFillColor: (d) => d.color, stroked: true, getLineColor: [255, 255, 255, 230], lineWidthMinPixels: 1.5 }));
     }
 
     // ring around a selected shelter: its walk limit as a straight-line circle
@@ -612,6 +651,10 @@ export default {
     this.selected = isFind ? null : d;
     const limit = !isFind && d.p.system === 'shelters' ? Number(d.p.walk_limit_m) : NaN;
     this.selectedRing = limit > 0 && d.position ? [{ position: [d.position[0], d.position[1], CATCHMENT_LIFT_M], radius: limit }] : null;
+    const full = !isFind && SYSTEMS[d.p.system] ? rgb(SYSTEMS[d.p.system].color, 255) : null;
+    if (full && d.path && (lid.endsWith('-line') || lid.endsWith('-faint'))) this.selectedHi = [{ path: d.path, width: d.width * 1.5, color: full }];
+    else if (full && lid.endsWith('-dot')) this.selectedHi = [{ position: d.position, radius: d.radius, color: full }];
+    else this.selectedHi = null;
     this.selectedCard = card;
     if (isFind) this.showEvidence(d.p);
     else {
@@ -625,14 +668,17 @@ export default {
   siteCard(d, ctx) {
     const p = d.p;
     const system = SYSTEMS[p.system] || { label: words(p.system) };
+    // the site's own figures share one receipt: it is shown once in the first row, not on every figure.
+    // A registry number keeps its own chip when its call id differs from that receipt.
     const receipt = p.verified && p.receipt ? p.receipt : null;
-    const status = p.verified ? undefined : 'not verified yet';
     const ids = {};
     if (Array.isArray(p.numbers)) for (const id of p.numbers) ids[String(id).split('.').pop()] = id;
     else if (p.numbers && typeof p.numbers === 'object') Object.assign(ids, p.numbers);
-    const rows = [];
+    const rows = [receipt
+      ? { label: 'Receipt of the site figures', value: (this.calls[receipt] && this.calls[receipt].tool) || 'toolkit call', receipt }
+      : { label: 'Receipt of the site figures', value: 'none yet', status: 'not verified yet' }];
     for (const [key, value] of Object.entries(p)) {
-      if (SKIP.has(key) || key.startsWith('__') || value == null) continue;
+      if (SKIP.has(key) || RANGE_KEYS.has(key) || key.startsWith('__') || value == null) continue;
       const m = measure(key);
       // a list of names or zones reads as text; other objects (receipt details, zone shares) stay out of the card
       if (Array.isArray(value)) {
@@ -640,11 +686,18 @@ export default {
         continue;
       }
       if (typeof value === 'object') continue;
-      // the registry entry wins when it exists; until then the site's own value is shown as unverified
-      if (ids[key] && ctx.numbers.has(ids[key])) rows.push({ label: m.label, number: ids[key], unit: m.unit || undefined });
-      else if (typeof value === 'number') rows.push({ label: m.label, value, unit: m.unit, receipt, status });
+      // the registry entry wins when it exists; otherwise the site's own value, covered by the first row
+      const n = ids[key] && ctx.numbers.has(ids[key]) ? ctx.numbers.get(ids[key]) : null;
+      if (n && receipt && ctx.numbers.receipt(ids[key]) === receipt && n.value != null) rows.push({ label: m.label, value: n.value, unit: m.unit || n.unit });
+      else if (n) rows.push({ label: m.label, number: ids[key], unit: m.unit || undefined });
       else if (typeof value === 'boolean') rows.push({ label: m.label, value: value ? 'yes' : 'no' });
-      else rows.push({ label: m.label, value: String(value) });
+      else rows.push({ label: m.label, value: typeof value === 'number' ? value : String(value), unit: typeof value === 'number' ? m.unit : undefined });
+      for (const r of RANGES) {
+        if (key !== r.mean) continue;
+        const lo = Number(p[r.min]);
+        const hi = Number(p[r.max]);
+        if (Number.isFinite(lo) && Number.isFinite(hi) && lo !== hi) rows.push({ label: r.label, value: `${lo} to ${hi}`, unit: r.unit });
+      }
     }
     const inputs = Array.isArray(p.call_ids) ? p.call_ids : [];
     for (const c of inputs) {
@@ -710,6 +763,25 @@ export default {
     img.addEventListener('load', () => this.slot.scrollIntoView({ block: 'nearest' }), { once: true });
   },
 
+  /** Legend key of a kind, in the colour the map draws it. */
+  key(kind, s) {
+    const base = rgb(SYSTEMS[s].color);
+    const quiet = mix(base, rgb(PALETTE.muted), TRANSIT_QUIET);
+    switch (KIND[kind]) {
+      case 'roof': return icon('square', this.roofScale ? roofColor(100) : ROOF_PLAIN);
+      case 'canopy': return icon('canopy', rgb(PALETTE.energy));
+      case 'mast': return icon('mast', base);
+      case 'column': return icon('column', base);
+      case 'lit': return icon('lit', base);
+      case 'dot': return icon('dot', kind === 'substation_today' ? mix(base, rgb(PALETTE.muted), 0.55) : s === 'transit' ? quiet : base);
+      case 'crossing': return icon('line', s === 'transit' ? quiet : base);
+      case 'trees': return icon('trees', rgb(PALETTE.shade));
+      case 'heat': return icon('square', rgb(PALETTE.heat, 150));
+      case 'water': return icon('square', mix(rgb(PALETTE.coast), rgb(PALETTE.shade), 0.35));
+      default: return icon('square', base);
+    }
+  },
+
   legend(state) {
     const blocks = [];
     const anyOn = SYSTEM_IDS.some((s) => state.on[SYSTEMS[s].control]);
@@ -722,7 +794,7 @@ export default {
         if (this.files.length) blocks.push(`<b>${sys.label}</b> No ${sys.label.toLowerCase()} file in ${this.base}/ yet.`);
         continue;
       }
-      const parts = Object.entries(kinds).map(([k, n]) => `${n} ${kindLabel(k, n)}`);
+      const parts = Object.entries(kinds).map(([k, n]) => `<span style="white-space:nowrap;margin-right:8px">${this.key(k, s)}${n} ${kindLabel(k, n)}</span>`);
       const rules = [];
       if (s === 'energy') {
         if (kinds.rooftop_pv) rules.push(this.roofScale ? "Solar plates sit on the roofs of the city buildings in each rooftop solar block. A roof is brighter the larger the share of the block's cooling demand its panels cover, full orange from 100 %." : 'Solar plates sit on the roofs of the city buildings in each rooftop solar block.');
@@ -734,9 +806,10 @@ export default {
       if (s === 'transit') {
         if (kinds.demand_point) rules.push('A demand point is larger the more plan residents it pools.');
         if (kinds.crossing && this.rankMax.crossing) rules.push('A river crossing is wider and brighter the higher its rank by residents linked per metre in the zone.');
+        rules.push('Transit is drawn muted so the plan stays readable; the site under the pointer and the selected site are drawn in full colour.');
       }
       if (s === 'shade') {
-        if (kinds.tree_row) rules.push(`One tree is drawn per ${TREE_SPACING_M} m of tree row, ${TREE_HEIGHT_M} m high.`);
+        if (kinds.tree_row) rules.push(`One tree is drawn per ${TREE_SPACING_M} m of tree row, ${TREE_HEIGHT_M} m high, from zoom level ${TREE_MIN_ZOOM} on; further out only the row line is drawn.`);
         if (kinds.heat_spot) rules.push('Heat spots are pink today and turn green in the plan.');
       }
       if (s === 'shelters') {
@@ -744,9 +817,9 @@ export default {
         if (this.sized.existing_building || this.sized.new_shelter) rules.push('Column height grows with the capacity of the shelter.');
         rules.push('A click on a shelter draws its walk limit as a straight-line circle at roof level; the walk distances in its card follow the street network.');
       }
-      blocks.push(`<span class="sw" style="background:${sys.color}"></span><b>${sys.label}</b> ${parts.join(', ')}. ${rules.join(' ')}${rules.length ? ' ' : ''}A click on a site opens its figures and receipts.`);
+      blocks.push(`<span class="sw" style="background:${sys.color}"></span><b>${sys.label}</b><br>${parts.join(' ')}${rules.length ? `<br>${rules.join(' ')}` : ''}`);
     }
-    if (anyOn && this.files.length) blocks.push(`Sites read from ${this.files.join(', ')}.`);
+    if (anyOn && this.files.length) blocks.push(`A click on a site opens its figures and receipts. Sites read from ${this.files.join(', ')}.`);
     if (state.on.finds) {
       if (!this.findCount) blocks.push(`<b>Satellite finds</b> ${this.findFile} is not in this checkout.`);
       else {
