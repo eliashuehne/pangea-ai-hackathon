@@ -45,9 +45,10 @@ height), e54371a0c1e50938 (building height), b0896891eb575025 (roads),
 move; the plan version read is printed and written to the outputs).
 
 Usage: python3 -I scripts/systems/shade.py
-Outputs: systems/shade.geojson (with a "summary" member that the register
-paths read), data/numbers.d/shade.json and the "shade" block of
-systems/shade_shelters.md
+Outputs: systems/compare/shade.geojson (with a "summary" member that the
+register paths read) and the "shade" block of systems/shade_shelters.md.
+This is a comparison version for the shade system in main (PR #7), so its
+numbers are not written to data/numbers.d/.
 """
 from __future__ import annotations
 
@@ -70,8 +71,7 @@ GRID_H = RAW / "e54371a0c1e50938_export-grid-building-height-100m.tif"
 ROADS = RAW / "b0896891eb575025_export-features-roads.geojson"
 WATERWAYS = RAW / "9800863458d2fb85_export-features-waterways.geojson"
 PLAN_FILE = ROOT / "plan/districts.geojson"
-OUT_GEOJSON = ROOT / "systems/shade.geojson"
-OUT_NUMBERS = ROOT / "data/numbers.d/shade.json"
+OUT_GEOJSON = ROOT / "systems/compare/shade.geojson"
 SCRIPT = "scripts/systems/shade.py"
 DATA_VERSION = "2026-12-02b"
 URL_TREES = ("https://www.oaklandca.gov/files/assets/city/v/1/transportation/documents/"
@@ -182,7 +182,10 @@ def round_half_up(x, nd: int):
 
 
 class Register:
-    """Entries for data/numbers.d/<area>.json in the format of scripts/register.py.
+    """Number entries in the format of scripts/register.py (data/numbers.d/).
+
+    The comparison version only lists them in systems/shade_shelters.md;
+    write() is kept for the case that this version replaces main.
 
     A script entry keeps its raw value in `summary` (written into the output
     GeoJSON); its source path points there, so `register.py build` re-reads
@@ -225,7 +228,8 @@ def write_md_block(tag: str, reg: "Register", pv: dict) -> None:
     """Replace the block between <!-- {tag}:start --> and <!-- {tag}:end -->
     in systems/shade_shelters.md with a table of the register entries."""
     lines = [f"<!-- {tag}:start -->",
-             f"Written by `{reg.script}` into `data/numbers.d/{reg.area}.json`. "
+             f"Written by `{reg.script}`; comparison version, not registered in "
+             f"`data/numbers.d/`. "
              f"Plan read: `{pv['file']}` ({pv['name']}, {pv['districts']} districts, "
              f"{pv['residents']} residents, sha256 `{pv['sha256'][:12]}`).", "",
              "| id | value | unit | what |", "|---|---|---|---|"]
@@ -471,7 +475,7 @@ def main() -> int:
 
     pop_after = sum(res.values())
     # totals over the hot cells are taken from the rounded feature values, so
-    # they can be recomputed exactly from systems/shade.geojson
+    # they can be recomputed exactly from systems/compare/shade.geojson
     hp = [f["properties"] for f in feats if f["properties"]["kind"] == "hot_cell"]
     hot_res = sum(p["residents"] for p in hp)
     hot_area = sum(p["area_m2"] for p in hp)
@@ -500,7 +504,7 @@ def main() -> int:
           "the heat proxy is an assumption, because hot_days exists only in cells of about 27.8 km; the share of one tenth is a choice")
     R.add("hot_cells.residents", hot_res, "residents",
           "Residents after the move who live in the hot cells.", base,
-          "sum of residents over the hot_cell features of systems/shade.geojson")
+          "sum of residents over the hot_cell features of systems/compare/shade.geojson")
     R.add("hot_cells.residents_share", hot_res / pop_after, "%",
           "Share of all residents after the move who live in the hot cells.", base,
           f"hot-cell residents / all plan residents = {hot_res:.1f} / {pop_after:.1f}", scale=100, nd=2)
@@ -570,7 +574,6 @@ def main() -> int:
                   "spacing_m": round(SPACING_M, 3), "crown_diameter_m": round(CROWN_M, 3),
                   "source_trees": SOURCE_TREES},
         "features": feats}, ensure_ascii=False))
-    R.write(OUT_NUMBERS)
     write_md_block("shade", R, pv)
 
     summary = {n["id"]: n["value"] for n in R.entries}

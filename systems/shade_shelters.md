@@ -2,6 +2,8 @@
 
 Two of the four Smart systems for Valencia. The brief asks for "Shade, trees and water where the heat lands" and "Shelters and routes out on safe ground, close to the people who need them".
 
+This is a comparison version. Main already holds the shade system from PR #7 (`backend/twin_api/systems/shade.py`, `systems/shade.geojson`) and the shelters system from PR #16 (`backend/twin_api/systems/shelters.py`, `systems/shelters.geojson`). This version was built independently of both and writes to `systems/compare/`. Its numbers appear only in the tables below and in the `summary` member of each GeoJSON, not in `data/numbers.d/`, so the register holds no duplicate ids. Peter decides whether parts of it replace main.
+
 Both scripts read the housing plan `plan/districts.geojson` (residents after the move) and print which plan version they read (file name, plan name, sha256). When the plan changes, run them again; the number tables below are rewritten by the scripts themselves.
 
 ```sh
@@ -13,12 +15,10 @@ Standard library only. Inputs are the files in `data/raw/` named by their call i
 
 | Output | What |
 |---|---|
-| [shade.geojson](shade.geojson) | `hot_cell` polygons (100 m cells), `tree_row` lines, `water_point` points (none at present) |
-| [shelters.geojson](shelters.geojson) | `shelter` building polygons, `gap_cell` polygons (lived-in cells beyond 500 m), `route_out` lines per zone type, `exit_point` points |
-| [../data/numbers.d/shade.json](../data/numbers.d/shade.json) | register fragment for the shade numbers, ids `valencia.shade.*`, in the format of `scripts/register.py` |
-| [../data/numbers.d/shelters.json](../data/numbers.d/shelters.json) | register fragment for the shelter and route numbers, ids `valencia.shelters.*` |
+| [compare/shade.geojson](compare/shade.geojson) | `hot_cell` polygons (100 m cells), `tree_row` lines, `water_point` points (none at present) |
+| [compare/shelters.geojson](compare/shelters.geojson) | `shelter` building polygons, `gap_cell` polygons (lived-in cells beyond 500 m), `route_out` lines per zone type, `exit_point` points |
 
-Every feature carries `system` (`shade` or `shelters`), `kind`, `call_ids` and `verified: false`. `verified` turns `true` only once a `read_sites` receipt from the toolkit is in the repo (requested in [../requests/shade_shelters.md](../requests/shade_shelters.md)). Each GeoJSON also holds a `summary` member with the unrounded values; the `source.path` of each register entry points into it, so the register build re-reads every value from the output file.
+Every feature carries `system` (`shade` or `shelters`), `kind`, `call_ids` and `verified: false`. `verified` turns `true` only once a `read_sites` receipt from the toolkit is in the repo (requested in [../requests/shade_shelters.md](../requests/shade_shelters.md)). Each GeoJSON also holds a `summary` member with the unrounded values. The scripts build each number as an entry in the format of `scripts/register.py` whose `source.path` points into that member; if this version replaces main, the entries go to `data/numbers.d/` and the register build re-reads every value from the output file.
 
 ## Shade
 
@@ -40,7 +40,7 @@ that is, built volume per m² of ground, reduced where trees (WorldCover tree co
 **Limits.** Existing street trees are not in the data: WorldCover at 10 m catches single street trees only in part, so the tree count is an upper bound for new planting, and some rows run along avenues that already have trees. Road width, kerbs, utilities and driveways are not checked.
 
 <!-- shade:start -->
-Written by `scripts/systems/shade.py` into `data/numbers.d/shade.json`. Plan read: `plan/districts.geojson` (valencia_housing_v0_districts, 128 districts, 860025 residents, sha256 `834655efca21`).
+Written by `scripts/systems/shade.py`; comparison version, not registered in `data/numbers.d/`. Plan read: `plan/districts.geojson` (valencia_housing_v0_districts, 128 districts, 860025 residents, sha256 `834655efca21`).
 
 | id | value | unit | what |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Written by `scripts/systems/shade.py` into `data/numbers.d/shade.json`. Plan rea
 **Routes out.** From every 100 m cell of each counted zone type that holds a road node, the shortest way along any road (motorway and trunk included, since an evacuation may drive) to the nearest node of the safe walking network; from there the safe network leads on to a shelter. A zone cell is represented by its node nearest the cell centre. `route_out` holds the union of these ways per zone type; `exit_point` marks where at least 20 zone nodes arrive on safe ground (a display threshold). Liquefaction and landslide have no zone cells in Valencia. The roads export is clipped to the city boundary. Every network part of at least 1 km without a way out reaches the edge of the boundary (`shelters.no_way_out_parts_1km`), so its way out probably runs through neighbouring municipalities; these zone cells, mostly in the far south and north, show as "without way out".
 
 <!-- shelters:start -->
-Written by `scripts/systems/shelters.py` into `data/numbers.d/shelters.json`. Plan read: `plan/districts.geojson` (valencia_housing_v0_districts, 128 districts, 860025 residents, sha256 `834655efca21`).
+Written by `scripts/systems/shelters.py`; comparison version, not registered in `data/numbers.d/`. Plan read: `plan/districts.geojson` (valencia_housing_v0_districts, 128 districts, 860025 residents, sha256 `834655efca21`).
 
 | id | value | unit | what |
 |---|---|---|---|

@@ -47,9 +47,10 @@ Rules:
   are drawn where at least 20 zone nodes arrive (a display threshold).
 
 Usage: python3 -I scripts/systems/shelters.py
-Outputs: systems/shelters.geojson (with a "summary" member that the
-register paths read), data/numbers.d/shelters.json and the "shelters" block
-of systems/shade_shelters.md
+Outputs: systems/compare/shelters.geojson (with a "summary" member that the
+register paths read) and the "shelters" block of systems/shade_shelters.md.
+This is a comparison version for the shelters system in main (PR #16), so
+its numbers are not written to data/numbers.d/.
 """
 from __future__ import annotations
 
@@ -73,8 +74,7 @@ GRID_A = RAW / "6b9539797ece4388_export-grid-population-built-surface-flo.tif"
 GRID_50 = RAW / "b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif"
 ROADS = RAW / "b0896891eb575025_export-features-roads.geojson"
 BUILDINGS = RAW / "1c93ea29099c3ea4_export-features-buildings.geojson"
-OUT_GEOJSON = ROOT / "systems/shelters.geojson"
-OUT_NUMBERS = ROOT / "data/numbers.d/shelters.json"
+OUT_GEOJSON = ROOT / "systems/compare/shelters.geojson"
 SCRIPT = "scripts/systems/shelters.py"
 CALL = {"grid_a": "6b9539797ece4388", "grid_50": "b208de52e1b9ee72",
         "roads": "b0896891eb575025", "buildings": "1c93ea29099c3ea4"}
@@ -654,7 +654,7 @@ def main() -> int:
           "sum(walk x residents) / sum(residents) over lived-in cells that reach a shelter")
     R.add("gap.residents", gap_res, "residents",
           "Residents whose nearest shelter is more than 500 m away on safe streets or not reachable on them.", base,
-          f"sum of residents over the {len(gap_cells)} gap_cell features of systems/shelters.geojson",
+          f"sum of residents over the {len(gap_cells)} gap_cell features of systems/compare/shelters.geojson",
           f"{len(no_network)} of these cells have no route on safe streets to any shelter")
     R.add("gap.residents_no_safe_route", no_route_res, "residents",
           "Residents with no route on safe streets to any shelter.", base,
@@ -724,7 +724,6 @@ def main() -> int:
                   "m2_per_person": M2_PER_PERSON, "source_space": SOURCE_SPACE,
                   "walk_network": "roads without motorway and trunk, edges only through safe points (flood at 50 m, other zones at 100 m)"},
         "features": feats}, ensure_ascii=False))
-    R.write(OUT_NUMBERS)
     write_md_block("shelters", R, pv)
 
     summary = {n["id"]: n["value"] for n in R.entries}
