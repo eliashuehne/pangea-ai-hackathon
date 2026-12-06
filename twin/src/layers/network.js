@@ -12,7 +12,8 @@
 //
 // ?network=<folder> reads the files from another folder (for test data).
 
-import { PALETTE, rgb } from '../core/style.js';
+import { PALETTE, rgb, E1 } from '../core/style.js';
+import * as e1 from './e1/restyle.js'; // the look E1, used when E1 is on
 
 const LIFT_M = 6; // display assumption: a crossing is drawn this far above the 1-in-500 water depth
 const WIDTH_MIN_M = 4; // line width at flow 0
@@ -156,7 +157,7 @@ export default {
         updateTriggers: { getPath: shown.length }
       }));
     }
-    return layers;
+    return E1 ? e1.network(layers) : layers;
   },
 
   onClick(info) {

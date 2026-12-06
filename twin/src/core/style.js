@@ -117,6 +117,29 @@ if (THEME === 'light' || THEME === 'photo') {
 // A world look (?world=w1 | w2 | w3) replaces the base colours before any layer module reads them.
 if (WORLD) Object.assign(PALETTE, WORLD.palette);
 
+// E1 "Area and edge" is the layer language chosen on 5 December 2026 (design study twin/study/layers,
+// forms in layers/e1/). It is on in the day look and in every world look, and it owns the hues of the
+// worst cases, the plan, the network and the city systems, whatever ground lies below. The six hues
+// were checked for colour vision deficiency on a light surface. The systems add no hue of their own:
+// power is a neutral slate, what the plan plants or builds is the plan green, transit is the network.
+export const E1 = LOOK === 'day' || !!WORLD;
+if (E1) {
+  Object.assign(PALETTE, {
+    river: '#1f66c9',
+    riverDeep: '#143f8c',
+    coast: '#56b4e9',
+    fire: '#d24a1e',
+    heat: '#eaa41a',
+    plan: '#009e73',
+    freed: '#7cc8a4',
+    network: '#7d3c98',
+    energy: '#3e4e68',
+    transit: '#7d3c98',
+    shade: '#009e73',
+    shelters: '#009e73'
+  });
+}
+
 /** '#rrggbb' -> [r, g, b, a] for deck.gl. */
 export function rgb(hex, alpha = 255) {
   const h = hex.replace('#', '');
