@@ -40,7 +40,7 @@ function Shown({ tour, numbers, raised }: { tour: TourEngine; numbers: Numbers; 
   const shown = resolveCaption(scene, c.step == null ? null : scene.steps[c.step], { numbers, controls: twin.controls() });
   if (!shown) return null;
   return (
-    <div className={`pointer-events-none absolute right-0 flex justify-center px-6 ${raised ? "bottom-32 left-0 md:left-84" : "bottom-8 left-0"}`}>
+    <div className={`pointer-events-none absolute right-0 z-10 flex justify-center px-6 ${raised ? "bottom-32 left-0 md:left-84" : "bottom-8 left-0"}`}>
       <div id="tour-caption" data-scene={scene.id} data-variant={shown.variant} className="border-border/70 bg-background/95 max-w-3xl rounded-xl border px-5 py-3 shadow-lg">
         <p className="text-lg leading-snug text-balance">
           <Parts parts={shown.parts} />

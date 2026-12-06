@@ -50,7 +50,7 @@ function Bar({ tour }: { tour: TourEngine }) {
   const playing = state.phase === "run" && !state.holding;
 
   return (
-    <div className="pointer-events-none absolute right-0 bottom-14 left-0 flex justify-center px-4 md:left-84">
+    <div className="pointer-events-none absolute right-0 bottom-14 left-0 z-10 flex justify-center px-4 md:right-96 md:left-84">
       <div className="border-border/70 bg-background/92 pointer-events-auto flex w-[min(42rem,100%)] items-center gap-1 rounded-xl border px-2 py-1.5 shadow-lg">
         <Button id="tour-play" variant="ghost" size="icon-sm" aria-label="Play or pause the flight" onClick={press(tour.toggle)}>
           {playing ? <Pause /> : <Play />}
