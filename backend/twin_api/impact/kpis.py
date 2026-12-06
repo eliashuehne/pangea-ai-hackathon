@@ -16,12 +16,11 @@ from __future__ import annotations
 
 import json
 import math
-import os
 from functools import lru_cache
-from pathlib import Path
 
 from ..paths import REPO_ROOT
 
+from . import phase2 as P2
 from .state import (C_BUILDINGS, C_CHECK, C_CITY_READ, C_GRID, C_GRID50, C_HEIGHT, C_LAND,
                     C_LIST_LAYERS, C_PLACE, C_RAIL, C_ROADS, C_TILES, HAZARD_LABEL, HAZARDS,
                     CityState, components)
@@ -50,7 +49,7 @@ def _spec(key, group, label, unit, better, phase, receipts, decimals, lock=None,
 
 # Parameters that are shown but not scored: the mean move distance (relocation.residents
 # already scores the move) and the locks with a fixed value.
-UNSCORED = {"relocation.mean_m", "residents.total", "density.cells_over_cap"}
+UNSCORED = {"relocation.mean_m", "residents.total", "density.cells_over_cap", "build.embodied_co2_t"}
 
 
 @lru_cache(maxsize=1)
@@ -145,6 +144,16 @@ def specs(state: CityState) -> list[dict]:
               [C_GRID, C_HEIGHT, C_BUILDINGS], 1, anchor="energy", module="twin_api.systems.energy",
               note="H x (46.8 C - 18 C) / EER with kept and new floor area (systems/config.json); today is "
                    "the same rule on today's floor area"),
+        _spec("energy.solar_yield_gwh", "energy", "Yearly yield of rooftop and ground solar", "GWh", "higher", 1,
+              [C_GRID, C_LAND, C_BUILDINGS], 1, anchor="solar", module="twin_api.systems.energy",
+              note="the module counts OSM building footprints, the model the GHSL built surface of each cell",
+              definition=("Yield per kWp: solar_pvout of each 100 m cell (Global Solar Atlas through the toolkit, "
+                          "call 28b471bd4bc88dc6) times 365.25 days, so the yield per kWp varies by cell. "
+                          "Rooftops by the rule of systems/energy.py (29.4 % of the roof usable, 0.2 kWp per m2) "
+                          "on the built surface of each cell outside the counted zones; the scenario adds the "
+                          "model's change to the module's plan value. Ground fields: the plan's fields with their "
+                          "module yield; a placed field yields its size in kWp times the mean solar_pvout of its "
+                          "cells. Fields stand only where systems/energy.py allows ground solar.")),
         _spec("transit.share_400m", "mobility", "Share of residents within 400 m of a metro or tram line",
               "share", "higher", 1, [C_GRID, C_RAIL], 4, anchor="transit", module="twin_api.systems.transit",
               note="four 50 m samples per cell against the metro and tram lines, as the module does for today; "
@@ -165,55 +174,88 @@ def specs(state: CityState) -> list[dict]:
     return out
 
 
-ASSUMPTIONS_FILE = "data/impact/assumptions.json"
-SERVICES_FILE = "data/impact/services.geojson"
 PHASE2 = [
-    ("heat.residents_near_park_cooling", "heat", "Residents within the cooling distance of a park",
-     "residents", "higher", ["park_cooling_distance_m"]),
-    ("energy.rooftop_pv_gwh", "energy", "Yearly rooftop solar yield", "GWh", "higher", []),
-    ("transit.north_south", "mobility", "Residents north and south of the river cut", "residents", "none", []),
-    ("shelter.capacity_gap", "emergency", "Residents in catchments without covered space", "residents",
-     "lower", []),
-    ("park_exit.longest_m", "emergency", "Longest walk out of a park in the river zone", "m", "lower", []),
-    ("services.school_share", "services", "Share of residents within the walk radius of a school", "share",
-     "higher", ["school_walk_radius_m"]),
-    ("services.health_share", "services", "Share of residents within the walk radius of a health centre",
-     "share", "higher", ["health_walk_radius_m"]),
-    ("services.fire_share", "services", "Share of residents within the response radius of a fire station",
-     "share", "higher", ["fire_response_radius_m"]),
-    ("build.embodied_co2_t", "construction", "Embodied carbon of the floor area to build", "t", "lower",
-     ["embodied_co2_kg_per_m2"]),
+    ("heat.residents_near_park_cooling", "heat", "residents", "higher",
+     ["park_cooling_distance_m", "park_cooling_min_area_ha"]),
+    ("transit.north_south", "mobility", "residents", "none", []),
+    ("shelter.capacity_gap", "emergency", "residents", "lower", []),
+    ("park_exit.longest_m", "emergency", "m", "lower", []),
+    ("services.school_share", "services", "share", "higher", ["school_walk_radius_m"]),
+    ("services.health_share", "services", "share", "higher", ["health_walk_radius_m"]),
+    ("services.fire_share", "services", "share", "higher", ["fire_response_radius_m"]),
+    ("build.embodied_co2_t", "construction", "t", "lower", [P2.CO2_KEY]),
 ]
 
 
+def _p2_label(key: str) -> tuple[str, str | None]:
+    """Label and definition of a phase 2 parameter, with the values of data/impact/assumptions.json."""
+    a = P2.assumption
+    if key == "heat.residents_near_park_cooling":
+        d, ha = a("park_cooling_distance_m"), a("park_cooling_min_area_ha")
+        if d is None or ha is None:
+            return "Residents within the cooling distance of a large park", None
+        return (f"Residents within {d:g} m of a green space of {ha:g} ha or more",
+                f"Parks of more than {ha:g} ha cool by 1 to 2 degrees C up to {d:g} m from their edge (Aram et al. "
+                "2019). Green spaces as in green access (public green share of the cell at least 0.5, cells joined "
+                "by 8-connectivity), straight-line distance from the cell centre. Smaller parks also cool, so the "
+                "count understates their effect.")
+    if key == "services.school_share":
+        r = a("school_walk_radius_m")
+        n = len(P2.points("school")) if P2.services() is not None else 0
+        if r is None:
+            return "Share of residents within the walk radius of a school", None
+        return (f"Share of residents within {r:g} m of a school (all {n} schools, overstates primary school access)",
+                f"All {n} OpenStreetMap points with amenity=school inside the city (data/impact/services.geojson, "
+                "(c) OpenStreetMap contributors). They include secondary schools and vocational centres, so the "
+                f"share overstates access to a primary school. Radius {r:g} m for primary schools (Spanish urban "
+                "sustainability indicator CHS.07.41), straight line from the cell centre.")
+    if key == "services.health_share":
+        r = a("health_walk_radius_m")
+        n = len(P2.points("primary_care")) if P2.services() is not None else 0
+        if r is None:
+            return "Share of residents within the walk radius of a health centre", None
+        return (f"Share of residents within {r:g} m of a public primary care centre ({n} centres)",
+                f"The {n} OpenStreetMap health points named Centre de Salut, Centro de Salud or Consultori "
+                "(data/impact/services.geojson, (c) OpenStreetMap contributors); hospitals and private clinics "
+                f"are left out. Radius {r:g} m for a centro de salud (indicator CHS.07.41), straight line from "
+                "the cell centre.")
+    if key == "services.fire_share":
+        return "Share of residents within the response radius of a fire station", None
+    if key == "build.embodied_co2_t":
+        v = a(P2.CO2_KEY)
+        return ("Embodied carbon of the floor area to build",
+                None if v is None else
+                f"Floor area to build times {v:g} kg CO2e per m2 of gross floor area for new residential buildings "
+                "(Roeck et al. 2020). Not scored: it follows the floor area to build, which is scored.")
+    return {
+        "transit.north_south": "Residents north and south of the river cut",
+        "shelter.capacity_gap": "Residents in catchments without covered space",
+        "park_exit.longest_m": "Longest walk out of a park in the river zone",
+    }[key], None
+
+
 def phase2_specs(state: CityState) -> list[dict]:
-    root = Path(os.environ.get("TWIN_FIXTURE_ROOT") or state_root())
-    have_services = (root / SERVICES_FILE).is_file()
-    have_assumptions = (root / ASSUMPTIONS_FILE).is_file()
+    p2 = P2.load(state)
     out = []
-    for key, group, label, unit, better, assumptions in PHASE2:
+    for key, group, unit, better, assumptions in PHASE2:
+        label, definition = _p2_label(key)
+        anchor = module = note = None
+        if key == "build.embodied_co2_t":
+            anchor, module = "build_co2", "twin_api.systems.energy"
+            note = "the floor area to build of systems.energy times the embodied carbon per m2"
         s = _spec(key, group, label, unit, better, 2, [C_GRID], 4 if unit == "share" else 0,
-                  assumptions=assumptions)
-        if key.startswith("services.") and not have_services:
-            s["unavailable_reason"] = f"{SERVICES_FILE} is not built yet"
-        elif assumptions and not have_assumptions:
-            s["unavailable_reason"] = f"{ASSUMPTIONS_FILE} is not built yet"
-        else:
-            s["unavailable_reason"] = "phase 2 parameter, not computed by the impact engine yet"
+                  assumptions=assumptions, anchor=anchor, module=module, note=note, definition=definition)
+        if not p2["available"].get(key):
+            s["unavailable_reason"] = p2["reason"].get(key, "phase 2 parameter, not computed by the impact engine yet")
         out.append(s)
     return out
-
-
-def state_root():
-    from ..paths import REPO_ROOT
-    return REPO_ROOT
 
 
 # ---------------------------------------------------------------- per-cell terms
 
 SUM_KEYS = ([f"zone_residents.{h}" for h in HAZARDS] + [f"zone_built_m2.{h}" for h in HAZARDS]
             + ["residents.total", "green.area_ha", "green.biomass_t", "heat.residents_in_heat_cells",
-               "energy.cooling_peak_mw", "transit.num", "build.new_floor_m2"])
+               "energy.cooling_peak_mw", "transit.num", "build.new_floor_m2", "energy.roof_mwh"])
 
 
 def make_terms(state: CityState):
@@ -223,7 +265,7 @@ def make_terms(state: CityState):
     k = state.energy_k
     peak_kept = k["h_kept"] * k["dt"] / k["eer"] / 1e6
     peak_new = k["h_new"] * k["dt"] / k["eer"] / 1e6
-    gw, area, tw = state.green_weight, state.area_ha, state.transit_w
+    gw, area, tw, roof = state.green_weight, state.area_ha, state.transit_w, state.roof_mwh_per_m2
     surely, any_zone = state.surely_inside, state.any_zone
 
     def terms(get, i):
@@ -235,7 +277,7 @@ def make_terms(state: CityState):
         return ([res * z[i] for z in zones] + [built * z[i] for z in zones]
                 + [res, get("green", i) * gw[i], get("biomass", i), heat,
                    get("floor_kept", i) * peak_kept + get("floor_new", i) * peak_new,
-                   res * tw[i], get("floor_new", i)])
+                   res * tw[i], get("floor_new", i), built * roof[i]])
     return terms
 
 
@@ -262,11 +304,14 @@ def sum_terms(state, get, cells) -> list[float]:
 # ---------------------------------------------------------------- coverage (green access, shelters)
 
 class GreenAccess:
-    """Green spaces of at least 1 ha on 100 m cells and residents within 300 m of them."""
+    """Green spaces of at least ``min_ha`` (1 ha) on 100 m cells and the cells within the
+    radius of ``offsets`` (300 m) of them. Park cooling uses the same count with 350 m and 10 ha."""
 
-    def __init__(self, state: CityState, get):
+    def __init__(self, state: CityState, get, offsets=None, min_ha=None):
         s = state
         self.s = s
+        self.offsets = offsets if offsets is not None else s.green_offsets
+        self.min_ha = min_ha if min_ha is not None else s.green_min_ha
         self.green = bytearray(1 if (s.inside[i] and get("public", i) >= s.green_min_share) else 0
                                for i in range(s.n))
         self.comp = [-1] * s.n
@@ -277,12 +322,12 @@ class GreenAccess:
                 self.comp[i] = cid
             self.comps.append(comp)
         self.comp_area = [sum(s.area_ha[i] for i in c) for c in self.comps]
-        self.counted = [a >= s.green_min_ha for a in self.comp_area]
+        self.counted = [a >= self.min_ha for a in self.comp_area]
         self.cov = [0] * s.n
         for cid, comp in enumerate(self.comps):
             if self.counted[cid]:
                 for i in comp:
-                    for j in s.neighbours(i, s.green_offsets):
+                    for j in s.neighbours(i, self.offsets):
                         self.cov[j] += 1
 
     def delta_cov(self, flips_on: set, flips_off: set) -> dict:
@@ -311,14 +356,14 @@ class GreenAccess:
         new_green = (region - flips_off) | flips_on
         new_counted = set()
         for comp in components(new_green, w, h):
-            if sum(s.area_ha[i] for i in comp) >= s.green_min_ha:
+            if sum(s.area_ha[i] for i in comp) >= self.min_ha:
                 new_counted.update(comp)
         d = {}
         for i in old_counted - new_counted:
-            for j in s.neighbours(i, s.green_offsets):
+            for j in s.neighbours(i, self.offsets):
                 d[j] = d.get(j, 0) - 1
         for i in new_counted - old_counted:
-            for j in s.neighbours(i, s.green_offsets):
+            for j in s.neighbours(i, self.offsets):
                 d[j] = d.get(j, 0) + 1
         return {j: v for j, v in d.items() if v}
 
@@ -363,13 +408,13 @@ class GreenAccess:
             members.setdefault(r, []).append(node)
         d = {}
         for r, nodes in members.items():
-            if area[r] < s.green_min_ha:
+            if area[r] < self.min_ha:
                 continue
             for kind, v in nodes:
                 if kind == "c" and self.counted[v]:
                     continue
                 for i in (self.comps[v] if kind == "c" else (v,)):
-                    for j in s.neighbours(i, s.green_offsets):
+                    for j in s.neighbours(i, self.offsets):
                         d[j] = d.get(j, 0) + 1
         return d
 
@@ -405,6 +450,18 @@ def prepare(state: CityState) -> None:
     cov = state.shelter_cov_plan
     state._shelter_num_plan = sum(state.plan["res"][i] for i in state.cells
                                   if cov[i] > 0 and not state.any_zone[i])
+    p2 = P2.load(state)
+    state._p2_num = {}
+    if "cool_offsets" in p2:
+        state._cool_plan = GreenAccess(state, pg, p2["cool_offsets"], p2["cool_min_ha"])
+        cool_today = GreenAccess(state, tg, p2["cool_offsets"], p2["cool_min_ha"])
+        state._p2_num["cool"] = (sum(state.today["res"][i] for i in state.cells if cool_today.cov[i] > 0),
+                                 sum(state.plan["res"][i] for i in state.cells if state._cool_plan.cov[i] > 0))
+    for name, cov_key in (("school", "school_cov"), ("health", "health_cov")):
+        if cov_key in p2:
+            c = p2[cov_key]
+            state._p2_num[name] = (sum(state.today["res"][i] for i in state.cells if c[i]),
+                                   sum(state.plan["res"][i] for i in state.cells if c[i]))
     state._prepared = True
 
 
@@ -421,7 +478,9 @@ def model_values(state: CityState, scn) -> dict:
         for j in range(len(d)):
             d[j] += a[j] - b[j]
     scn_sums = [p + x for p, x in zip(s._plan_sums, d)]
-    return _assemble(s, scn, scn_sums, green_num=_green_num(s, scn), shelter_num=_shelter_num(s, scn))
+    out = _assemble(s, scn, scn_sums, green_num=_green_num(s, scn), shelter_num=_shelter_num(s, scn))
+    out.update(_phase2(s, scn, out, full=False))
+    return out
 
 
 def model_values_full(state: CityState, scn) -> dict:
@@ -433,7 +492,54 @@ def model_values_full(state: CityState, scn) -> dict:
     green_num = sum(scn.get("res", i) for i in s.cells if ga.cov[i] > 0)
     cov = s.shelter_coverage(list(scn.sites()))
     shelter_num = sum(scn.get("res", i) for i in s.cells if cov[i] > 0 and not s.any_zone[i])
-    return _assemble(s, scn, scn_sums, green_num=green_num, shelter_num=shelter_num)
+    out = _assemble(s, scn, scn_sums, green_num=green_num, shelter_num=shelter_num)
+    out.update(_phase2(s, scn, out, full=True))
+    return out
+
+
+def _phase2(s, scn, out: dict, full: bool) -> dict:
+    """Phase 2 values whose inputs exist (phase2.load)."""
+    p2 = s._p2
+    T, P, S = out["residents.total"]
+    res = {}
+    if "cool" in s._p2_num:
+        t, p = s._p2_num["cool"]
+        if full:
+            ga = GreenAccess(s, scn.get, p2["cool_offsets"], p2["cool_min_ha"])
+            num = sum(scn.get("res", i) for i in s.cells if ga.cov[i] > 0)
+        else:
+            num = _cover_num(s, scn, s._cool_plan, p)
+        res["heat.residents_near_park_cooling"] = (t, p, num)
+    for name, key, cov_key in (("school", "services.school_share", "school_cov"),
+                               ("health", "services.health_share", "health_cov")):
+        if name not in s._p2_num:
+            continue
+        t, p = s._p2_num[name]
+        c = p2[cov_key]
+        if full:
+            num = sum(scn.get("res", i) for i in s.cells if c[i])
+        else:
+            num = p + sum(scn.get("res", i) - s.plan["res"][i] for i in scn.changed if c[i])
+        res[key] = (t / T, p / P, num / S if S else 0.0)
+    if "co2_t_per_m2" in p2:
+        f = p2["co2_t_per_m2"]
+        _, fp, fs = out["build.new_floor_m2"]
+        res["build.embodied_co2_t"] = (0.0, fp * f, fs * f)
+    return res
+
+
+def _cover_num(s, scn, ga: GreenAccess, plan_num: float) -> float:
+    """Residents covered by a green space count after the scenario, by delta from the plan."""
+    on, off = _flips(s, scn)
+    dcov = ga.delta_cov(on, off)
+    cov = ga.cov
+    num = plan_num
+    plan_res = s.plan["res"]
+    for i in set(dcov) | scn.changed:
+        before = plan_res[i] if cov[i] > 0 else 0.0
+        after = scn.get("res", i) if cov[i] + dcov.get(i, 0) > 0 else 0.0
+        num += after - before
+    return num
 
 
 def _flips(s, scn):
@@ -502,7 +608,21 @@ def _assemble(s, scn, scn_sums, green_num, shelter_num) -> dict:
     out["shelter.share_500m"] = (None, s._shelter_num_plan / P["residents.total"],
                                  shelter_num / S["residents.total"] if S["residents.total"] else 0.0)
     out["build.new_floor_m2"] = (0.0, P["build.new_floor_m2"], S["build.new_floor_m2"])
+    g_plan, g_scn = ground_mwh(s, scn)
+    out["energy.solar_yield_gwh"] = (None, (P["energy.roof_mwh"] + g_plan) / 1000.0,
+                                     (S["energy.roof_mwh"] + g_scn) / 1000.0)
     return out
+
+
+def ground_mwh(s: CityState, scn) -> tuple[float, float]:
+    """Yearly yield of the ground solar fields in the plan and in the scenario, MWh."""
+    plan = sum(o["mwh"] for o in s.objects.values() if o["type"] == "solar_field")
+    scen = plan - sum(s.objects[oid]["mwh"] for oid in scn.pv_removed)
+    for f in scn.pv_added:
+        if f["cells"]:
+            pv = sum(s.pvout[i] for i in f["cells"]) / len(f["cells"])
+            scen += f["kwp"] * pv * s.pv_days / 1000.0
+    return plan, scen
 
 
 def cells_over_cap(s: CityState, scn) -> int:
@@ -531,11 +651,13 @@ def report(state: CityState, scn, model: dict | None = None) -> list[dict]:
         "transit": (m["transit"]["today"], m["transit"]["plan"]),
         "shelter": (None, m["shelter"]["plan"]),
         "build": (0.0, m["energy"]["floor_new_m2"]),
+        "solar": (None, m["solar"]["plan"]),
+        "build_co2": (0.0, m["energy"]["floor_new_m2"] * state._p2.get("co2_t_per_m2", 0.0)),
     }
     out = []
     for sp in state._specs:
         key = sp["key"]
-        if sp["phase"] == 2 or key not in model:
+        if sp.get("unavailable_reason") or key not in model:
             out.append({"key": key, "spec": sp, "available": False,
                         "reason": sp.get("unavailable_reason", "not computed"),
                         "today": None, "plan": None, "scenario": None, "calibration": None})

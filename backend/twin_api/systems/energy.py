@@ -393,10 +393,13 @@ def open_land(grid: Grid, i: int) -> tuple:
     return bare, paved
 
 
-def ground_solar(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
-    g = cfg["supply"]["ground"]
-    rules = g["rules"]
-    days = cfg["supply"]["pvout"]["days_per_year"]
+def ground_solar_cells(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
+    """Cells where ground solar may stand: inside the city, outside every counted zone, freed
+    land and plan housing, at least min_open_share bare land or paved yards, green share at most
+    max_green_share, at most max_residents_per_cell residents, solar yield at or above the
+    min_pvout_percentile of the city. Returns (cells, cells only below the yield threshold, threshold).
+    The impact engine (twin_api.impact) uses the same rule for the solar fields a player places."""
+    rules = cfg["supply"]["ground"]["rules"]
     pv_all = [grid.v("solar_pvout", i) for i in range(grid.n) if grid.valid[i]]
     pv_min = percentile(pv_all, rules["min_pvout_percentile"])
     cands, below_pv = set(), 0
@@ -414,6 +417,14 @@ def ground_solar(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) ->
             below_pv += 1
             continue
         cands.add(i)
+    return cands, below_pv, pv_min
+
+
+def ground_solar(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
+    g = cfg["supply"]["ground"]
+    days = cfg["supply"]["pvout"]["days_per_year"]
+    cands, below_pv, pv_min = ground_solar_cells(cfg, grid, frac, freed, housing)
+    pv_all = [grid.v("solar_pvout", i) for i in range(grid.n) if grid.valid[i]]
     sites = []
     for comp in components(grid, cands):
         bare = sum(open_land(grid, i)[0] for i in comp)

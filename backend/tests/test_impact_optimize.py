@@ -39,7 +39,7 @@ def test_delta_equals_full_for_optimizer_footprints(state):
     near_green = [i for i in state.cells if se.allowed[i] and state.plan["green"][i] < 0.5
                   and any(state.plan["green"][j] >= 0.5 for j in state.neighbours(i, RING))]
     built = [i for i in state.cells if se.allowed[i] and state.plan["res"][i] > 50]
-    for otype, pool in (("park", near_green), ("park", built), ("wetland", near_green), ("solar_field", built)):
+    for otype, pool in (("park", near_green), ("park", built), ("wetland", near_green), ("housing", built)):
         for _ in range(4):
             cells = se.compact(rng.choice(pool))
             scn = build_scenario(state, [{"id": "t", "kind": "place", "object_type": otype,
@@ -135,3 +135,24 @@ def test_api_optimize(client):
     assert out.candidates and out.method.elapsed_ms < 10000
     bad = dict(body, move_object_id="park:none")
     assert client.post("/api/v1/projects/valencia/impact/optimize", json=bad).status_code == 422
+
+
+def test_solar_fields_stand_only_on_land_energy_allows(state):
+    """systems/energy.py allows ground solar on 13 cells today and the plan's fields stand on all of
+    them, so a new field has no place; removing a field loses its yield and moves nobody."""
+    assert sum(state.solar_ok) == 13
+    out = optimize(state, {"object_type": "solar_field", "size": 10, "top_k": 3, "min_separation_m": 500})
+    M.Optimization.model_validate(out)
+    assert out["candidates"] == [] and "systems/energy.py" in out["notes"][0]
+    gid = next(o for o in state.objects if o.startswith("solar:"))
+    ev = evaluate(state, {"actions": [{"id": "r", "kind": "remove", "object_id": gid}]})
+    row = next(k for k in ev["kpis"] if k["key"] == "energy.solar_yield_gwh")
+    assert row["delta"] == pytest.approx(-state.objects[gid]["mwh"] / 1000, abs=0.06)
+    assert ev["relocations"]["residents"] == 0
+
+
+def test_every_optimize_call_is_under_10_s(state):
+    for req in ({"object_type": "wetland", "size": 8}, {"object_type": "shelter", "size": 500},
+                {"object_type": "housing", "size": 25338, "move_object_id": "district:D-06-10"}):
+        out = optimize(state, dict(req, top_k=3, min_separation_m=500))
+        assert out["method"]["elapsed_ms"] < 10000, req

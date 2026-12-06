@@ -6,6 +6,7 @@ import time
 from . import kpis as K
 from .actions import build_scenario
 from .locks import check, kpi_lock_ok, lock_info
+from . import phase2 as P2
 from .score import scale, score
 from .state import C_GRID, C_LAND, USES, CityState
 
@@ -53,7 +54,7 @@ def model_doc(state: CityState) -> dict:
                    for g, label, w in K.GROUPS],
         "kpis": kpis,
         "locks": lock_info(state),
-        "assumptions": [],
+        "assumptions": P2.assumption_docs(),
     }
 
 
