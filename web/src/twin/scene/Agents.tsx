@@ -370,8 +370,8 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
   }, [gl]);
 
   const efficient = assetDetail === "efficient";
-  const nearCap = kind === "cars" ? (efficient ? 20 : 40) : efficient ? 40 : 80;
-  const nearRadius = kind === "cars" ? 90 : 60;
+  const nearCap = kind === "cars" ? (efficient ? 12 : 24) : efficient ? 40 : 80;
+  const nearRadius = kind === "cars" ? 70 : 60;
   const midRadius = kind === "cars" ? 700 : 250;
   // Mid tier can hold most of the active agents when the camera sits between
   // the two radii; weight the allocation so total memory stays bounded.
