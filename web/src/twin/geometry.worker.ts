@@ -302,7 +302,7 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       self.postMessage(msg, transfers(tiles));
     } else {
       const data = (await response.json()) as CityRoads;
-      const meshes = buildRoads(data, 2000, req.look === "model");
+      const meshes = buildRoads(data, 1200, req.look === "model");
       const drivable = polylines(data.roads, (c) => data.classes[c].drivable);
       const walkable = polylines(data.roads, (c) => data.classes[c].walkable);
       const msg: WorkerResponse = { kind: "roads", meshes, drivable, walkable, classes: data.classes };

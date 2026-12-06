@@ -242,6 +242,7 @@ export function createWaterMaterial(opts: {
   threshold: number;
   opacity: number;
   waveScale: number;
+  transparent?: boolean;
   /** Metres per mask byte; when set, opacity grows with water depth (deeper reads darker). */
   depthStep?: number;
   /** When set, vertices rise by their aDepth attribute times uniforms.uRise (0 to 1). */
@@ -251,7 +252,7 @@ export function createWaterMaterial(opts: {
     color: opts.color,
     roughness: 0.04,
     metalness: 0.1,
-    transparent: true,
+    transparent: opts.transparent ?? true,
     opacity: opts.opacity,
     depthWrite: true,
   });

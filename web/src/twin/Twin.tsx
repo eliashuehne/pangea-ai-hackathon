@@ -50,10 +50,19 @@ import { PhotorealWorld } from "./world/PhotorealWorld";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
+import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
 import { ViewerSettings } from "./ViewerSettings";
-import { readViewPreferences, saveViewPreferences, type ViewPreferences } from "./viewPreferences";
+import {
+  applyQueryOverrides,
+  readViewPreferences,
+  saveViewPreferences,
+  TRAFFIC_COUNTS,
+  type AntialiasingMode,
+  type AssetDetail,
+  type ViewPreferences,
+} from "./viewPreferences";
 
 type HazardKey = "flood_river" | "flood_coast" | "wildfire";
 
@@ -256,7 +265,8 @@ function CameraRig({ goal, target, start, meta }: { goal: { pos: THREE.Vector3; 
       const e = f.t < 0.5 ? 4 * f.t ** 3 : 1 - (-2 * f.t + 2) ** 3 / 2;
       // Arc upward mid-flight so long hops read as a flyover.
       const lift = Math.sin(Math.PI * e) * Math.min(f.from.target.distanceTo(f.to.target) * 0.25, 2500);
-      camera.position.lerpVectors(f.from.pos, f.to.pos, e).add(new THREE.Vector3(0, lift, 0));
+      camera.position.lerpVectors(f.from.pos, f.to.pos, e);
+      camera.position.y += lift;
       c.target.lerpVectors(f.from.target, f.to.target, e);
       if (f.t >= 1) flight.current = null;
     }
@@ -289,29 +299,81 @@ function CameraRig({ goal, target, start, meta }: { goal: { pos: THREE.Vector3; 
   );
 }
 
+/** Keep WebGLRenderer's native tone mapping synced when post-processing is turned off. */
+function ToneMappingSync({ nativeFilmic }: { nativeFilmic: boolean }) {
+  const { gl } = useThree();
+  useEffect(() => {
+    gl.toneMapping = nativeFilmic ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+  }, [gl, nativeFilmic]);
+  return null;
+}
+
 /**
  * Post-processing of the model look: bluish contact shade, no film tone curve, no vignette, and frame
  * edges that blur more the flatter the camera looks (values of design-study/world/src/looks.js, post).
  */
-function ModelEffects({ time, tilt }: { time: TimeOfDay; tilt: boolean }) {
+function ModelEffects({
+  time,
+  tilt,
+  ambientOcclusion,
+  bloom,
+  antialiasing,
+  assetDetail,
+}: {
+  time: TimeOfDay;
+  tilt: boolean;
+  ambientOcclusion: boolean;
+  bloom: boolean;
+  antialiasing: AntialiasingMode;
+  assetDetail: AssetDetail;
+}) {
   const across = useRef<React.ComponentRef<typeof TiltShift2>>(null);
   const down = useRef<React.ComponentRef<typeof TiltShift2>>(null);
   useFrame((state) => {
+    if (!tilt) return;
     const controls = state.controls as unknown as { getPolarAngle?: () => number } | null;
     if (!controls?.getPolarAngle) return;
     const pitch = (controls.getPolarAngle() * 180) / Math.PI;
-    const blur = tilt ? 0.025 + 0.085 * THREE.MathUtils.smoothstep(pitch, 45, 72) : 0;
+    const blur = 0.025 + 0.085 * THREE.MathUtils.smoothstep(pitch, 45, 72);
     if (across.current) across.current.blur = blur;
     if (down.current) down.current.blur = blur;
   });
+  const samples = assetDetail === "high" ? 12 : 6;
+  const activeBloom = bloom && time === "night";
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={1.5} color="#566283" quality="medium" />
-      <Bloom mipmapBlur intensity={time === "night" ? 0.8 : 0} luminanceThreshold={time === "night" ? 0.55 : 2} luminanceSmoothing={0.2} />
-      <TiltShift2 ref={across} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={12} direction={[1, 0]} />
-      <TiltShift2 ref={down} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={12} direction={[0, 1]} />
+      {ambientOcclusion ? <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={1.5} color="#566283" quality="medium" /> : <></>}
+      {activeBloom ? <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.55} luminanceSmoothing={0.2} /> : <></>}
+      {tilt ? <TiltShift2 ref={across} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={samples} direction={[1, 0]} /> : <></>}
+      {tilt ? <TiltShift2 ref={down} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={samples} direction={[0, 1]} /> : <></>}
       <HueSaturation saturation={0.14} />
-      <SMAA />
+      {antialiasing === "smaa" ? <SMAA /> : <></>}
+    </EffectComposer>
+  );
+}
+
+function PhotorealEffects({
+  time,
+  ambientOcclusion,
+  bloom,
+  antialiasing,
+}: {
+  time: TimeOfDay;
+  ambientOcclusion: boolean;
+  bloom: boolean;
+  antialiasing: AntialiasingMode;
+}) {
+  return (
+    <EffectComposer multisampling={0} enableNormalPass={false}>
+      {ambientOcclusion ? <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" /> : <></>}
+      {bloom ? (
+        <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
+      ) : (
+        <></>
+      )}
+      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+      {antialiasing === "smaa" ? <SMAA /> : <></>}
+      <Vignette eskil={false} offset={0.25} darkness={0.45} />
     </EffectComposer>
   );
 }
@@ -412,11 +474,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   useEffect(() => {
     document.body.dataset.mode = mode;
   }, [mode]);
-  const [view, setView] = useState<ViewPreferences>(() => {
-    const saved = readViewPreferences(project);
-    const t = query.get("time");
-    return t === "day" || t === "golden" || t === "night" ? { ...saved, time: t } : saved;
-  });
+  const [view, setView] = useState<ViewPreferences>(() => applyQueryOverrides(readViewPreferences(project), window.location.search));
   const { time } = view;
   const follow = query.get("follow") === "1";
   // In follow mode the parent page can also set the time of day: {type: "twin-time", time}.
@@ -485,6 +543,10 @@ export function Twin({ project, name }: { project: string; name: string }) {
 
   // <body data-ready="1"> once every part is built and a few frames are drawn. Recorders wait for it.
   const ready = !loading.length && !error && !!start;
+  const trafficCounts = TRAFFIC_COUNTS[view.trafficDensity];
+  const activeTilt = MODEL && view.tiltShift;
+  const hasComposer = view.ambientOcclusion || view.bloom || view.antialiasing === "smaa" || activeTilt;
+  const envResolution = view.assetDetail === "high" ? 256 : 128;
   useEffect(() => {
     if (!ready) return;
     let n = 0;
@@ -504,17 +566,20 @@ export function Twin({ project, name }: { project: string; name: string }) {
       {start ? (
         <Canvas
           shadows={{ type: THREE.PCFShadowMap }}
-          flat
-          dpr={[1, 2]}
+          flat={MODEL || hasComposer}
+          dpr={[Math.min(1, view.resolutionScale), view.resolutionScale]}
           gl={{ antialias: false, powerPreference: "high-performance", logarithmicDepthBuffer: false }}
           camera={{ position: start.pos.toArray(), fov: 42, near: 2, far: 120000 }}
-          onCreated={({ camera }) => {
+          onCreated={({ camera, gl }) => {
             camera.lookAt(start.target);
             target.current.copy(start.target);
+            gl.shadowMap.enabled = view.shadows !== "off";
+            gl.toneMapping = !MODEL && !hasComposer ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
           }}
         >
           <Suspense fallback={null}>
-            <Atmosphere time={time} target={target} />
+            <ToneMappingSync nativeFilmic={!MODEL && !hasComposer} />
+            <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} />
             <TwinClock />
             {data.meta ? (
               follow ? (
@@ -534,6 +599,9 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   photoGround={photoGround}
                   time={time}
                   target={target}
+                  shadows={view.shadows}
+                  treeDetail={view.treeDetail}
+                  assetDetail={view.assetDetail}
                 />
               ) : data.meta ? (
                 <PhotorealWorld meta={data.meta} time={time} onCredits={setCredits} />
@@ -541,25 +609,50 @@ export function Twin({ project, name }: { project: string; name: string }) {
               {/* Overlays: the same on every base world. */}
               {/* LAYERS: every folder in web/src/twin/layers/ draws here, in its order (core/README.md). */}
               {layerContext ? LAYERS.map((l) => (l.Scene ? <l.Scene key={l.id} {...layerContext} /> : null)) : null}
-              {meshes.roads && traffic && (generated || elevation) ? (
+              {meshes.roads && traffic && view.trafficDensity !== "off" && (generated || elevation) ? (
                 <>
-                  <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
-                  <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
+                  <Agents
+                    kind="cars"
+                    roads={meshes.roads.drivable}
+                    classes={meshes.roads.classes}
+                    target={target}
+                    count={trafficCounts.cars}
+                    assetDetail={view.assetDetail}
+                    castShadow={view.shadows === "high" || view.shadows === "ultra"}
+                  />
+                  <Agents
+                    kind="people"
+                    roads={meshes.roads.walkable}
+                    classes={meshes.roads.classes}
+                    target={target}
+                    count={trafficCounts.people}
+                    assetDetail={view.assetDetail}
+                    castShadow={view.shadows === "ultra"}
+                  />
                 </>
               ) : null}
               {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+              {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
-            {MODEL ? (
-              <ModelEffects time={time} tilt={query.get("tilt") !== "0"} />
-            ) : (
-              <EffectComposer multisampling={0} enableNormalPass={false}>
-                <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
-                <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
-                <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-                <SMAA />
-                <Vignette eskil={false} offset={0.25} darkness={0.45} />
-              </EffectComposer>
-            )}
+            {hasComposer ? (
+              MODEL ? (
+                <ModelEffects
+                  time={time}
+                  tilt={activeTilt}
+                  ambientOcclusion={view.ambientOcclusion}
+                  bloom={view.bloom}
+                  antialiasing={view.antialiasing}
+                  assetDetail={view.assetDetail}
+                />
+              ) : (
+                <PhotorealEffects
+                  time={time}
+                  ambientOcclusion={view.ambientOcclusion}
+                  bloom={view.bloom}
+                  antialiasing={view.antialiasing}
+                />
+              )
+            ) : null}
           </Suspense>
         </Canvas>
       ) : null}
@@ -583,18 +676,18 @@ export function Twin({ project, name }: { project: string; name: string }) {
         />
       ) : null}
 
-      <header className={`pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center gap-3 ${showPanels ? "" : "hidden"}`}>
-        <Card className="pointer-events-auto mr-auto flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md">
+      <header className={`pointer-events-none absolute inset-x-4 top-4 z-20 flex flex-wrap items-center gap-2 sm:gap-3 ${showPanels ? "" : "hidden"}`}>
+        <Card className="pointer-events-auto mr-auto min-w-0 flex-row items-center gap-3 border-border/70 bg-background/75 px-3 py-2 shadow-lg backdrop-blur-md">
           <Button asChild variant="ghost" size="icon-sm" aria-label="All projects">
             <Link to="/">
               <ArrowLeft />
             </Link>
           </Button>
-          <div>
-            <h1 className="text-base leading-tight font-semibold">
+          <div className="min-w-0">
+            <h1 className="truncate text-base leading-tight font-semibold">
               {name}
             </h1>
-            <p className="text-muted-foreground text-xs">
+            <p className="text-muted-foreground truncate text-xs">
               {data.meta
                 ? `${data.meta.parts.buildings.count.toLocaleString("en-US")} buildings, ${data.meta.parts.roads.count.toLocaleString("en-US")} road lines, ${data.meta.parts.trees.count.toLocaleString("en-US")} trees`
                 : "Loading the city"}
@@ -605,18 +698,19 @@ export function Twin({ project, name }: { project: string; name: string }) {
           <ToggleGroupItem value="today">Today</ToggleGroupItem>
           <ToggleGroupItem value="proposal">Proposal</ToggleGroupItem>
         </ToggleGroup>
+        <PlannerToggle />
         <Card className="pointer-events-auto flex-row items-center gap-1 border-border/70 bg-background/85 p-1 shadow-lg backdrop-blur-md">
-          <ViewerSettings value={view} onChange={changeView} />
+          <ViewerSettings project={project} value={view} onChange={changeView} />
           <Button asChild variant="ghost" size="sm">
             <Link to={{ search: "?panel=data" }}>
-              <Database /> Data overview
+              <Database /> <span className="hidden sm:inline">Data overview</span>
             </Link>
           </Button>
         </Card>
       </header>
       <ProjectDataPanel project={project} />
 
-      <Card className={cn("absolute top-20 left-4 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
+      <Card className={cn("absolute top-20 left-4 z-10 max-h-[calc(100%-9rem)] w-80 max-md:top-auto max-md:bottom-14 max-md:max-h-[36%] max-md:w-[min(20rem,calc(100%-2rem))] gap-4 overflow-y-auto border-border/70 bg-background/75 px-4 py-4 shadow-lg backdrop-blur-md", !showPanels && "hidden")}>
         <section className="grid gap-2">
           <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">Worst cases</h2>
           {HAZARDS.map((h) => (
@@ -679,6 +773,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
         </section>
       </Card>
 
+      <PlannerPanels project={project} meta={data.meta} />
       {!generated ? <GoogleCredits credits={credits} /> : null}
 
       <footer className={`pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)] ${showPanels ? "" : "hidden"}`}>
