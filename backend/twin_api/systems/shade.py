@@ -1080,6 +1080,9 @@ def main(argv=None) -> int:
     (out_sys / "shade_sites.geojson").write_text(json.dumps(
         {"type": "FeatureCollection", "name": "valencia_shade_sites", "features": sites},
         indent=1, ensure_ascii=False))
+    # An entry without a value (no canopy pixel in a heat spot, say) is not
+    # registered, so the features must not point to it either.
+    no_value = {e["id"] for e in numbers if e["value"] is None}
     numbers = [e for e in numbers if e["value"] is not None]
     numbers, ids, extra = to_register(
         numbers, city="valencia", area="shade", script=SCRIPT,
@@ -1087,7 +1090,8 @@ def main(argv=None) -> int:
         outputs=["systems/shade.geojson", "systems/shade_meta.json"],
         fallback=("systems/shade_meta.json", "register_values"))
     for f in features:
-        f["properties"]["numbers"] = [ids.get(n, n) for n in f["properties"].get("numbers", [])]
+        f["properties"]["numbers"] = [ids.get(n, n) for n in f["properties"].get("numbers", [])
+                                      if n not in no_value]
     (out_sys / "shade.geojson").write_text(json.dumps(fc, indent=1, ensure_ascii=False))
     if extra:
         meta["register_values"] = extra
