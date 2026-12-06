@@ -37,7 +37,11 @@ export const PALETTE = {
 // Design study (branch design-ui, not for merge). ?theme=light and ?theme=photo give two stand-in
 // backgrounds for the surface study: a light map ground and the PNOA orthophoto. The world itself is
 // designed by the session "Welt"; these values are placeholders.
-export const THEME = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('theme') : null;
+// ?skin=o2 selects the surface "one bar" (surface.js). It is made for a light world, so it takes the
+// light ground unless ?theme= says otherwise.
+const QUERY = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+export const SKIN = QUERY.get('skin');
+export const THEME = QUERY.get('theme') || (SKIN === 'o2' ? 'light' : null);
 if (THEME === 'light' || THEME === 'photo') {
   Object.assign(PALETTE, {
     bg: '#dfe7ef',

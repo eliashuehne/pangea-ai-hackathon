@@ -33,6 +33,18 @@ Then open http://localhost:8000/twin/ . Any static host works too (for example G
 
 URL parameters: `?network=<folder>`, `?growth=<folder>`, `?systems=<folder>`, `?finds=<file>` and `?numbers=<file>` read the network files, the grown network, the systems files, the finds or the number registry from another place (for test data), `?ui=0` hides the panels, `?mode=plan`, `?on=river,coast`, `?view=lon,lat,zoom,pitch,bearing`, `?scene=<id>` opens one flight scene in its end state, `?autoplay=1` starts the flight, `?dpr=1` renders at lower resolution.
 
+## The surface "one bar"
+
+`?skin=o2` replaces the panel by the surface that Johannes chose on 5 December (design study O2): one bar at the bottom with the worst cases, today and plan, the aerial photo and the flight, and one statement at the top that changes with the selection. It takes the light ground unless `?theme=` says otherwise. Without the parameter the panel stays as it is.
+
+- A click on a number opens its receipt. A missing registry id shows "receipt missing".
+- The button with three dots opens the other layers. "About the data" (key `I`) holds the legends of the modules and the list of keys.
+- Key `A` or `?aerial=1` puts the PNOA orthophoto of the IGN under the city (CC BY 4.0, "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es", read from the WMS at run time). The ground of this branch is a stand-in until the world study is decided.
+- While the flight runs, the bar shows pause, the scenes and the time. `?cap=film` shows the caption without a box.
+- `?ui=0`, the key `H` and the selectors below work as before. `#all` sits in the menu behind `#more`; the key `0` does the same.
+
+Files: `src/core/surface.js`, `src/core/surface.css`. `src/core/ui.js` and the panel rules of `style.css` are unchanged.
+
 ## Recording with demoreel
 
 demoreel records frame by frame: it slows the page clock (`performance.now`, `Date.now`, the `requestAnimationFrame` timestamp, timers and CSS animations) tenfold and takes one screenshot per 1/60 s of page time. The twin runs on that clock, so the playback of the worst cases, the flight and deck.gl camera transitions record at the right speed.

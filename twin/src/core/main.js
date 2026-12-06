@@ -2,12 +2,13 @@
 // Boot, state, frame loop and picking. Layer modules and the tour plug in through `ctx`.
 // The contract is documented in twin/README.md.
 
-import { PALETTE, rgb, mix, clamp01, smooth, easeInOut, MATERIAL, makeLighting, THEME } from './style.js';
+import { PALETTE, rgb, mix, clamp01, smooth, easeInOut, MATERIAL, makeLighting, THEME, SKIN } from './style.js';
 import { SOURCES, CITY } from './sources.js';
 import { createIO } from './io.js';
 import { createNumbers, formatValue } from './numbers.js';
 import { createKeys } from './keys.js';
 import { createUI } from './ui.js';
+import { createSurface } from './surface.js';
 
 const MODULE_IDS = ['city', 'hazards', 'plan', 'network', 'systems', 'growth']; // load list and draw order
 const HOME = { longitude: -0.3745, latitude: 39.468, zoom: 12.3, pitch: 52, bearing: -16 };
@@ -22,7 +23,8 @@ const params = new URLSearchParams(location.search);
 // on        control id -> boolean (which worst cases are switched on)
 // progress  control id -> 0..1, follows `on` over the control's duration_s (the playback)
 // t         seconds since load, for shimmer and flicker
-const state = { mode: 'today', plan: 0, on: {}, progress: {}, t: 0, selection: null };
+// aerial    true while the orthophoto lies under the city (key A, ?aerial=1, ?theme=photo)
+const state = { mode: 'today', plan: 0, on: {}, progress: {}, t: 0, selection: null, aerial: false };
 const manual = {}; // id -> true while a caller scrubs progress by hand
 const config = { plan_s: 5 };
 const controls = []; // all module controls, in registration order
@@ -248,7 +250,8 @@ const ctx = {
   ui: null // set below
 };
 
-ui = createUI({
+// ?skin=o2: the surface "one bar" (surface.js). Without the parameter the panel of ui.js stays.
+ui = (SKIN === 'o2' ? createSurface : createUI)({
   state,
   controls,
   modules,
@@ -262,7 +265,8 @@ ui = createUI({
       return null;
     }
   }),
-  actions: { set, toggle, allWorstCases, select }
+  actions: { set, toggle, allWorstCases, select, aerial: setAerial },
+  shared: ctx.shared
 });
 ctx.ui = { legendChanged: () => ui.sync(), slot: ui.slot, caption: ui.caption, toast: ui.toast, status: ui.status, setHidden: ui.setHidden };
 
@@ -298,6 +302,15 @@ window.twin = ctx; // for the console and for tests
 // ?theme=photo puts the PNOA orthophoto of the IGN under the city (CC BY 4.0, "Obra derivada de
 // PNOA 2024 CC-BY 4.0 scne.es") and hides the drawn ground. The tiles come from the WMS at run time.
 if (THEME) document.documentElement.dataset.theme = THEME;
+state.aerial = THEME === 'photo' || params.get('aerial') === '1';
+document.documentElement.dataset.aerial = state.aerial ? '1' : '0';
+/** Switch the orthophoto under the city on (true), off (false) or toggle it (undefined). */
+function setAerial(on) {
+  state.aerial = on ?? !state.aerial;
+  document.documentElement.dataset.aerial = state.aerial ? '1' : '0';
+  dirty = true;
+  if (ui) ui.sync();
+}
 const PHOTO_HIDE = new Set((params.get('hide') || 'city-ground,city-landcover').split(','));
 let photo = null;
 function photoLayer() {
@@ -362,7 +375,7 @@ function render() {
       fail(m, e);
     }
   }
-  if (THEME === 'photo') layers = [photoLayer(), ...layers.filter((l) => !PHOTO_HIDE.has(l.id))];
+  if (state.aerial) layers = [photoLayer(), ...layers.filter((l) => !PHOTO_HIDE.has(l.id))];
   deckgl.setProps({ layers });
   ui.tick();
 }
