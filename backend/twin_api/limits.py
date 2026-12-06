@@ -10,7 +10,9 @@ log, and writes data/derived/valencia_limits.json:
 - the lowest and highest quake_pga (475-year peak ground acceleration, g)
   on cells with population inside the boundary;
 - the shaking from which list_layers counts a liquefaction zone, read from
-  its in_zone_rule text ("... and quake_pga >= 0.1").
+  its in_zone_rule text ("... and quake_pga >= 0.1");
+- the smallest river catchment the river flood layer models, read from its
+  rule_source text ("Catchments under 500 km2 are not modelled").
 
 Usage: uv run python -m twin_api.limits (from backend/) [--grid <grid_100m.tif>] [--out <json>]
 Standard library only.
@@ -30,6 +32,23 @@ from .grid import read_grid
 LOG = ROOT / "data" / "calllog.jsonl"
 GRID = "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
 LIST_LAYERS = "e4ed8844b6adfe00"
+
+
+def list_layers() -> list:
+    with open(LOG, encoding="utf-8") as fh:
+        for line in fh:
+            entry = json.loads(line)
+            if entry.get("call_id") == LIST_LAYERS:
+                return entry["response"]["payload"]["layers"]
+    raise SystemExit(f"call {LIST_LAYERS} not in {LOG}")
+
+
+def river_min_catchment_km2() -> float:
+    layer = next(l for l in list_layers() if l["name"] == "flood_river")
+    m = re.search(r"[Cc]atchments under\s*([0-9.]+)\s*km2", layer.get("rule_source") or "")
+    if not m:
+        raise SystemExit("no catchment threshold in the rule_source of flood_river")
+    return float(m.group(1))
 
 
 def liquefaction_rule_pga() -> float:
@@ -77,6 +96,7 @@ def main() -> int:
         "quake_pga_min_g": round(min(pga_vals), 4),
         "quake_pga_max_g": round(max(pga_vals), 4),
         "liquefaction_zone_min_pga_g": liquefaction_rule_pga(),
+        "flood_river_min_catchment_km2": river_min_catchment_km2(),
     }
     (ROOT / ns.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))

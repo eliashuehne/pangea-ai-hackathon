@@ -775,6 +775,350 @@
     "output": "network/growth/meta.json",
     "path": "measures.mst.length_km"
    }
+  },
+  {
+   "id": "valencia.growth.strike_before.length_km",
+   "value": 130.5,
+   "unit": "km",
+   "text": "Length of the network grown on all of Valencia's roads with the hazard zones open, before the worst case strikes.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Tubes with a mean D over the last tenth of phase 1 of at least 1e-4 of the largest, summed. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "measures.before.length_km"
+   }
+  },
+  {
+   "id": "valencia.growth.strike_before.zone_road_km",
+   "value": 26.08,
+   "unit": "km",
+   "text": "Road inside counted zones that the network uses before the worst case strikes.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Sum over the kept tubes of their length inside counted zones. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "measures.before.zone_km"
+   }
+  },
+  {
+   "id": "valencia.growth.strike_before.crossings.count",
+   "value": 47,
+   "unit": "count",
+   "text": "Places where the network passes through a counted zone before the worst case strikes.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Connected runs of kept tubes through a zone, split where a kept safe tube or a district joins. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "measures.before.crossings"
+   }
+  },
+  {
+   "id": "valencia.growth.strike_before.crossings_river.count",
+   "value": 35,
+   "unit": "count",
+   "text": "Places where the network passes through the river flood zone before the worst case strikes.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Crossings of kind old_riverbed, river_channel, river_shallow or river_plain (kind_of of stage 1). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "comparison.river_before"
+   }
+  },
+  {
+   "id": "valencia.growth.strike_after.length_km",
+   "value": 118.49,
+   "unit": "km",
+   "text": "Length of the network after the worst case struck and the network grew on.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Tubes with a mean D over the last tenth of the run of at least 1e-4 of the largest, summed. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "measures.after.length_km"
+   }
+  },
+  {
+   "id": "valencia.growth.strike_after.crossings.count",
+   "value": 26,
+   "unit": "count",
+   "text": "Places where the reorganised network passes through a counted zone after the worst case struck.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "As before the strike, on the network at the end of the run. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "measures.after.crossings"
+   }
+  },
+  {
+   "id": "valencia.growth.strike_after.crossings_old_riverbed.count",
+   "value": 6,
+   "unit": "count",
+   "text": "Crossings of the old Turia riverbed in the reorganised network after the worst case struck.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Crossings of kind old_riverbed (kind_of of stage 1). Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "comparison.old_riverbed_after"
+   }
+  },
+  {
+   "id": "valencia.growth.strike_after.crossings_river.count",
+   "value": 16,
+   "unit": "count",
+   "text": "Places where the reorganised network passes through the river flood zone after the worst case struck.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Crossings of kind old_riverbed, river_channel, river_shallow or river_plain. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "comparison.river_after"
+   }
+  },
+  {
+   "id": "valencia.growth.strike_after.residents_connected_pct",
+   "value": 99.51,
+   "unit": "%",
+   "text": "Share of Valencia's residents in plan v0e whose district hangs on the reorganised network.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Residents of districts in the main part of the network after the strike over 860,025, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "measures.after.residents_connected_share_of_city",
+    "scale": 100,
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.growth.strike_after.on_grown_pct",
+   "value": 84.4,
+   "unit": "%",
+   "text": "Share of the reorganised network's length that lies on the network grown on safe roads from the start.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/network_growth.py",
+    "command": "python3 -I scripts/grow_network.py strike",
+    "inputs": [
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/districts.geojson"
+    ],
+    "call_ids": [
+     "b0896891eb575025",
+     "6b9539797ece4388",
+     "b208de52e1b9ee72",
+     "9800863458d2fb85",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa",
+     "6d3ee25abd3381f0",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Length of the tubes on network/growth/final.geojson over the length of the reorganised network, times 100. Districts: housing plan file with sha256 9ea6dc900f54.",
+    "output": "network/growth/strike/meta.json",
+    "path": "measures.after.on_grown_share",
+    "scale": 100,
+    "round": 1
+   }
   }
  ]
 }
