@@ -12,12 +12,15 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { CityMeta, Grid } from "../api";
 import { smooth, twin, type Card, type CardRow } from "../core/store";
+import { e1Set } from "../e1/code";
+import { shared } from "../materials";
 import { useWorld } from "../world/context";
 import { worldExtent } from "./textures";
 
 // ---- display assumptions (colours, widths and class limits of E1, twin/e1/manifest.json)
 const DEPTH_SCALE = 1; // vertical exaggeration of the water depth; 1 = true scale
 const DEPTH_CLASS_M: [number, number] = [1, 3]; // limits of the three depth classes
+const NIGHT_RIVER = e1Set("night").river; // the river flood on a dark ground: at night the unlit surface would read as snow
 const RIVER = { shallow: "#c4dbf5", mid: "#92bbeb", deep: "#5c93dc", edge: "#1f66c9", line: "#ffffff", opacity: 0.85 };
 const COAST = { tint: "#56b4e9", edge: "#268bcc", opacity: 0.2 };
 const FIRE = { tint: "#d24a1e", edge: "#d24a1e", opacity: 0.17 };
@@ -372,6 +375,13 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
         uLine: { value: new THREE.Color(RIVER.line) },
         uOpacity: { value: RIVER.opacity },
         uFade: { value: 1 },
+        uNight: shared.uNight,
+        // The set for a dark ground (e1/code.ts), taken over as the scene's night rises.
+        uShallowN: { value: new THREE.Color(NIGHT_RIVER.steps[0]) },
+        uMidN: { value: new THREE.Color(NIGHT_RIVER.steps[1]) },
+        uDeepN: { value: new THREE.Color(NIGHT_RIVER.steps[2]) },
+        uEdgeN: { value: new THREE.Color(NIGHT_RIVER.edge) },
+        uOpacityN: { value: NIGHT_RIVER.fill },
       },
       vertexShader: `
         attribute float aDepth0; attribute float aDepth1; attribute float aDepth2;
@@ -386,17 +396,18 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
         }`,
       fragmentShader: `
         uniform float uMin; uniform vec2 uClass; uniform vec3 uShallow; uniform vec3 uMid; uniform vec3 uDeep; uniform vec3 uEdge; uniform vec3 uLine;
-        uniform float uOpacity; uniform float uFade;
+        uniform float uOpacity; uniform float uFade; uniform float uNight;
+        uniform vec3 uShallowN; uniform vec3 uMidN; uniform vec3 uDeepN; uniform vec3 uEdgeN; uniform float uOpacityN;
         varying float vDepth;
         void main() {
           if (vDepth < uMin) discard;
           float w = max(fwidth(vDepth), 1e-5);
-          vec3 colour = vDepth < uClass.x ? uShallow : vDepth < uClass.y ? uMid : uDeep;
+          vec3 colour = vDepth < uClass.x ? mix(uShallow, uShallowN, uNight) : vDepth < uClass.y ? mix(uMid, uMidN, uNight) : mix(uDeep, uDeepN, uNight);
           float line = 1.0 - smoothstep(0.6, 1.4, min(abs(vDepth - uClass.x), abs(vDepth - uClass.y)) / w);
           colour = mix(colour, uLine, line * 0.9);
           float edge = 1.0 - smoothstep(1.2, 2.4, (vDepth - uMin) / w);
-          colour = mix(colour, uEdge, edge);
-          gl_FragColor = vec4(colour, mix(uOpacity, 1.0, edge) * uFade);
+          colour = mix(colour, mix(uEdge, uEdgeN, uNight), edge);
+          gl_FragColor = vec4(colour, mix(mix(uOpacity, uOpacityN, uNight), 1.0, edge) * uFade);
           #include <colorspace_fragment>
         }`,
     });
@@ -405,16 +416,39 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
 
   useFrame(() => {
     const p = twin.get().progress.river ?? 0;
-    const n = stages.length;
-    // Playback position to level: stage k begins at k / n, rises over RISE_SHARE of its time and then rests.
-    const seg = Math.min(p * n, n - 1e-6);
-    const k = Math.floor(seg);
-    const level = p >= 1 ? n : k + smooth(Math.min(1, (seg - k) / RISE_SHARE));
-    material.uniforms.uLevel.value = level;
+    material.uniforms.uLevel.value = riverLevel(p, stages.length);
     if (mesh.current) mesh.current.visible = p > 0;
   });
 
   return <mesh ref={mesh} geometry={geometry} material={material} visible={false} renderOrder={4} />;
+}
+
+/**
+ * Playback position of the river flood to the level of its surface (0 to the number of stages): stage k
+ * begins at k / n, rises over RISE_SHARE of its time and then rests. The night layer reads the same level.
+ */
+export function riverLevel(progress: number, n: number): number {
+  if (n <= 0 || progress <= 0) return 0;
+  const seg = Math.min(progress * n, n - 1e-6);
+  const k = Math.floor(seg);
+  return progress >= 1 ? n : k + smooth(Math.min(1, (seg - k) / RISE_SHARE));
+}
+
+/** The playback position at which riverLevel reaches `level` (0 to n): its inverse, for a recording that sets the level. */
+export function progressForLevel(level: number, n: number): number {
+  if (n <= 0 || level <= 0) return 0;
+  if (level >= n) return 1;
+  const k = Math.floor(level);
+  const f = level - k;
+  // smooth(x) = f, solved for x in [0, 1] by bisection
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const mid = (lo + hi) / 2;
+    if (smooth(mid) < f) lo = mid;
+    else hi = mid;
+  }
+  return (k + RISE_SHARE * ((lo + hi) / 2)) / n;
 }
 
 /** The stage of the river flood that a playback position shows (1-based), for a caption or a card. */

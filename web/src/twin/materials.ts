@@ -22,7 +22,32 @@ export const shared = {
   uPlan: { value: 0 },
   uHazard: { value: new THREE.Vector3(0, 0, 0) },
   uHazardColor: { value: [new THREE.Color("#1f66c9"), new THREE.Color("#56b4e9"), new THREE.Color("#d24a1e")] },
+  // The night layer (layers/night/) sets the following. Without it every window keeps its light.
+  // uFlood: red, green, blue = water depth of the river flood stages 1 to 3 (one byte per cell, uFloodDepth.x
+  // metres per step) over the rectangle uFloodRect (metres east and north: west, south, east, north).
+  // uFloodDepth.y: the level of the river flood as the flood layer draws it (0 to 3, scene/Hazards.tsx riverLevel).
+  // uFloodDepth.z: the depth from which the flood layer draws water. A building whose centre stands in water at
+  // least that deep switches its window lights off. This is a picture of the flood, not a model of the grid.
+  uFlood: { value: NO_MASK as THREE.Texture },
+  uFloodRect: { value: new THREE.Vector4(0, 0, 1, 1) },
+  uFloodDepth: { value: new THREE.Vector3(0, 0, 1e9) },
 };
+
+const FLOOD_PARS = `uniform sampler2D uFlood;
+uniform vec4 uFloodRect;
+uniform vec3 uFloodDepth;
+varying float vLightsOut;`;
+
+// The water depth at the building's centre at the level the flood layer shows, the same interpolation between
+// the stages as the flood surface in scene/Hazards.tsx.
+const FLOOD_LIGHTS = `{
+  vec2 fUv = vec2((anchor.x - uFloodRect.x) / (uFloodRect.z - uFloodRect.x), (uFloodRect.w - anchor.y) / (uFloodRect.w - uFloodRect.y));
+  float inFlood = step(0.0, fUv.x) * step(fUv.x, 1.0) * step(0.0, fUv.y) * step(fUv.y, 1.0);
+  vec3 dStage = texture2D(uFlood, fUv).rgb * 255.0 * uFloodDepth.x * inFlood;
+  float lv = uFloodDepth.y;
+  float dNow = lv <= 1.0 ? dStage.r * lv : lv <= 2.0 ? mix(dStage.r, dStage.g, lv - 1.0) : mix(dStage.g, dStage.b, lv - 2.0);
+  vLightsOut = step(uFloodDepth.z, dNow);
+}`;
 
 const CITY_PARS = `attribute vec2 anchor;
 uniform sampler2D uZone;
@@ -107,6 +132,9 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
     shader.uniforms.uReceive = shared.uReceive;
     shader.uniforms.uHazard = shared.uHazard;
     shader.uniforms.uHazardColor = shared.uHazardColor;
+    shader.uniforms.uFlood = shared.uFlood;
+    shader.uniforms.uFloodRect = shared.uFloodRect;
+    shader.uniforms.uFloodDepth = shared.uFloodDepth;
     Object.assign(shader.uniforms, photoUniforms);
     shader.vertexShader = shader.vertexShader
       .replace(
@@ -115,6 +143,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         attribute vec4 extra;
         ${CITY_PARS}
         uniform sampler2D uReceive;
+        ${FLOOD_PARS}
         varying vec4 vExtra;
         varying float vRoof;
         varying vec3 vZone;
@@ -134,7 +163,8 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         vWorldPos = wp.xyz;
         vEyeDir = wp.xyz - cameraPosition;
         vZone = zoneFlags;
-        vReceive = inCity * step(0.5, texture2D(uReceive, cityUv).r);`,
+        vReceive = inCity * step(0.5, texture2D(uReceive, cityUv).r);
+        ${FLOOD_LIGHTS}`,
       );
 
     if (MODEL) {
@@ -150,6 +180,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           varying float vRoof;
           varying vec3 vZone;
           varying float vReceive;
+          varying float vLightsOut;
           float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`,
         )
         .replace(
@@ -183,7 +214,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.58, 0.66, 0.76), farGlass);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.84, 0.78, 0.68), shutter * 0.9);
           float isGlass = glass * (1.0 - shutter);
-          float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.6;
+          float lit = (step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.6) * (1.0 - vLightsOut);
           vec3 hz = vZone * uHazard * uHazard * (3.0 - 2.0 * uHazard);
           float hzSum = hz.r + hz.g + hz.b;
           vec3 hzColor = (hz.r * uHazardColor[0] + hz.g * uHazardColor[1] + hz.b * uHazardColor[2]) / max(hzSum, 0.0001);
@@ -205,9 +236,9 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           `#include <emissivemap_fragment>
           vec3 warm = mix(vec3(1.0, 0.72, 0.38), vec3(1.0, 0.88, 0.7), h21(winId + 4.7));
           totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
-          totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z);`,
+          totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z) * (1.0 - vLightsOut);`,
         );
-      material.customProgramCacheKey = () => "building-v3-model";
+      material.customProgramCacheKey = () => "building-v4-model-night";
       return material;
     }
 
@@ -225,6 +256,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         varying float vRoof;
         varying vec3 vZone;
         varying float vReceive;
+        varying float vLightsOut;
         varying vec3 vWorldPos;
         varying vec3 vWorldN;
         varying vec3 vEyeDir;
@@ -366,7 +398,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         }
 
         float isGlass = glass * (1.0 - shutter);
-        float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;
+        float lit = (step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35) * (1.0 - vLightsOut);
         ${used.length > 0 ? `if (vRoof > 0.5 && isEquip < 0.5) {
           vec3 roofCol = diffuseColor.rgb;
           ${photoLayers}
@@ -410,10 +442,10 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         `#include <emissivemap_fragment>
         vec3 warm = mix(vec3(1.0, 0.72, 0.38), vec3(1.0, 0.88, 0.7), h21(winId + 4.7));
         totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
-        totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, bh);`,
+        totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, bh) * (1.0 - vLightsOut);`,
       );
   };
-  material.customProgramCacheKey = () => `${MODEL ? "building-v2-model" : "building-v3-pbr"}-p${used.length}`;
+  material.customProgramCacheKey = () => `${MODEL ? "building-v3-model-night" : "building-v3-pbr"}-p${used.length}`;
   return material;
 }
 
