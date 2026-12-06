@@ -1,0 +1,688 @@
+{
+ "area": "plan_capacity",
+ "numbers": [
+  {
+   "id": "valencia.plan_capacity.homes.floor_area_per_resident_m2",
+   "value": 39.89,
+   "unit": "m2 per resident",
+   "text": "Useful floor area of home per resident in Valencia (city indicator 02102360, 2020).",
+   "source": {
+    "kind": "external",
+    "url": "https://www.valencia.es/estadistica/IndSoc/F02102360.pdf",
+    "title": "Ajuntament de Valencia, indicator 02102360, useful floor area of main dwellings per resident"
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses.floor_area_per_resident_m2",
+   "unit": "m2 per resident",
+   "text": "Floor area of all uses in Valencia today per resident: GHSL built surface times storeys over all residents.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum of energy.floor_area over the 100 m grid / sum of population",
+    "output": "plan/capacity.json",
+    "path": "all_uses_floor_area_per_resident_m2",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.receiving.cells_count",
+   "unit": "count",
+   "text": "Receiving cells of plan v0e that take residents who move.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "cells.csv rows with role receive or stay_receive and moved_in > 0",
+    "output": "plan/capacity.json",
+    "path": "receiving_cells",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.added_storeys_median",
+   "unit": "storeys",
+   "text": "Median of the storeys added per receiving cell of plan v0e (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; homes of 39.89 m2 per newcomer, new storeys on today's footprint",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_newcomers.added_storeys.median",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.added_storeys_p90",
+   "unit": "storeys",
+   "text": "90th percentile of the storeys added per receiving cell of plan v0e (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; homes of 39.89 m2 per newcomer, new storeys on today's footprint",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_newcomers.added_storeys.p90",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.added_storeys_max",
+   "unit": "storeys",
+   "text": "Largest number of storeys added on one receiving cell of plan v0e (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; homes of 39.89 m2 per newcomer, new storeys on today's footprint",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_newcomers.added_storeys.max",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.cells_over_2_storeys_count",
+   "unit": "count",
+   "text": "Receiving cells of plan v0e that need more than two added storeys (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; homes of 39.89 m2 per newcomer, new storeys on today's footprint",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_newcomers.cells_over_2_added_storeys",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses_newcomers.added_storeys_median",
+   "unit": "storeys",
+   "text": "Median of the storeys added per receiving cell of plan v0e (floor area of all uses at today's city-wide ratio per newcomer).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; floor area of all uses at today's city-wide ratio per newcomer",
+    "output": "plan/capacity.json",
+    "path": "variants.all_uses_newcomers.added_storeys.median",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses_newcomers.added_storeys_p90",
+   "unit": "storeys",
+   "text": "90th percentile of the storeys added per receiving cell of plan v0e (floor area of all uses at today's city-wide ratio per newcomer).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; floor area of all uses at today's city-wide ratio per newcomer",
+    "output": "plan/capacity.json",
+    "path": "variants.all_uses_newcomers.added_storeys.p90",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses_newcomers.added_storeys_max",
+   "unit": "storeys",
+   "text": "Largest number of storeys added on one receiving cell of plan v0e (floor area of all uses at today's city-wide ratio per newcomer).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; floor area of all uses at today's city-wide ratio per newcomer",
+    "output": "plan/capacity.json",
+    "path": "variants.all_uses_newcomers.added_storeys.max",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.all_uses_newcomers.cells_over_2_storeys_count",
+   "unit": "count",
+   "text": "Receiving cells of plan v0e that need more than two added storeys (floor area of all uses at today's city-wide ratio per newcomer).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; floor area of all uses at today's city-wide ratio per newcomer",
+    "output": "plan/capacity.json",
+    "path": "variants.all_uses_newcomers.cells_over_2_added_storeys",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_all.added_storeys_median",
+   "unit": "storeys",
+   "text": "Median of the storeys added per receiving cell of plan v0e (all residents after the move at 39.89 m2 against all of today's floor area).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; all residents after the move at 39.89 m2 against all of today's floor area",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_all_residents.added_storeys.median",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_all.added_storeys_p90",
+   "unit": "storeys",
+   "text": "90th percentile of the storeys added per receiving cell of plan v0e (all residents after the move at 39.89 m2 against all of today's floor area).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; all residents after the move at 39.89 m2 against all of today's floor area",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_all_residents.added_storeys.p90",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_all.added_storeys_max",
+   "unit": "storeys",
+   "text": "Largest number of storeys added on one receiving cell of plan v0e (all residents after the move at 39.89 m2 against all of today's floor area).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; all residents after the move at 39.89 m2 against all of today's floor area",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_all_residents.added_storeys.max",
+    "round": 1
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_all.cells_over_2_storeys_count",
+   "unit": "count",
+   "text": "Receiving cells of plan v0e that need more than two added storeys (all residents after the move at 39.89 m2 against all of today's floor area).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = new floor area / GHSL built surface of the cell; all residents after the move at 39.89 m2 against all of today's floor area",
+    "output": "plan/capacity.json",
+    "path": "variants.homes_all_residents.cells_over_2_added_storeys",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.floor_area_ratio_homes",
+   "unit": "ratio",
+   "text": "Home floor area per land area of a cell filled to the density cap, at 39.89 m2 per resident.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.floor_area_ratio_at_cap_homes",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.floor_area_ratio_all_uses",
+   "unit": "ratio",
+   "text": "Floor area of all uses per land area of a cell filled to the density cap, at today's ratio per resident.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.floor_area_ratio_at_cap_all_uses",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.lived_in_floor_area_ratio_p90",
+   "unit": "ratio",
+   "text": "90th percentile of today's floor area per land area over the lived-in cells that stay.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.floor_area_ratio_today.p90",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.lived_in_floor_area_ratio_max",
+   "unit": "ratio",
+   "text": "Largest floor area per land area today among the lived-in cells that stay.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.floor_area_ratio_today.max",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.cap.lived_in_above_cap_ratio_count",
+   "unit": "count",
+   "text": "Lived-in cells that stay and already have more floor area per land area than a cell at the cap needs.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "floor area from energy.floor_area; land area of the 100 m cell",
+    "output": "plan/capacity.json",
+    "path": "cap_check.lived_in_cells_today_above_cap_all_uses_ratio",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.limit_2_storeys.homes_movers_fit",
+   "unit": "residents",
+   "text": "Movers that the eligible receiving cells of plan v0e could take with at most 2 added storeys per cell and the density cap (homes of 39.89 m2 per resident).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum over eligible cells of min(room under the cap, storeys x built surface / floor area per resident)",
+    "output": "plan/capacity.json",
+    "path": "movers_fit_with_storey_limit.2.homes.movers_fit_all_eligible_cells",
+    "round": -2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.limit_2_storeys.all_uses_movers_fit",
+   "unit": "residents",
+   "text": "Movers that the eligible receiving cells of plan v0e could take with at most 2 added storeys per cell and the density cap (floor area of all uses at today's ratio per resident).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum over eligible cells of min(room under the cap, storeys x built surface / floor area per resident)",
+    "output": "plan/capacity.json",
+    "path": "movers_fit_with_storey_limit.2.all_uses.movers_fit_all_eligible_cells",
+    "round": -2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.limit_3_storeys.all_uses_movers_fit",
+   "unit": "residents",
+   "text": "Movers that the eligible receiving cells of plan v0e could take with at most 3 added storeys per cell and the density cap (floor area of all uses at today's ratio per resident).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum over eligible cells of min(room under the cap, storeys x built surface / floor area per resident)",
+    "output": "plan/capacity.json",
+    "path": "movers_fit_with_storey_limit.3.all_uses.movers_fit_all_eligible_cells",
+    "round": -2
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.cells_over_10_storeys_count",
+   "unit": "count",
+   "text": "Receiving cells of plan v0e whose newcomers need more than ten added storeys of homes on today's footprint.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "added storeys = newcomers x 39.89 m2 / GHSL built surface",
+    "output": "plan/capacity.json",
+    "path": "receiving_cells_over_10_added_storeys_homes",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_capacity.homes_newcomers.residents_over_10_storeys",
+   "unit": "residents",
+   "text": "Residents that plan v0e moves into receiving cells that would need more than ten added storeys of homes.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/capacity.py",
+    "command": "cd backend && uv run python -m twin_api.plan.capacity",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/e54371a0c1e50938_export-grid-building-height-100m.tif",
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "e54371a0c1e50938"
+    ],
+    "step": "sum of moved_in over those cells",
+    "output": "plan/capacity.json",
+    "path": "residents_moved_into_cells_over_10_homes",
+    "round": -1
+   }
+  }
+ ]
+}
