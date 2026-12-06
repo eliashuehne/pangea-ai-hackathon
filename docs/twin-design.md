@@ -62,6 +62,7 @@ One hue per subject, on every ground: in the model look, in the photoreal look a
 - Areas are flat and calm with a clear edge. No glow, no pulsing, no blinking, no gradient fill.
 - No tint over whole districts and no dots for residents. A building inside a zone takes the hue of the zone; the city layer does this. Where zones overlap, the order is river, coast, wildfire, landslide, liquefaction (the last two were added by the layers session for the second city).
 - At golden hour the hues stay as by day; the heat outline and the edge and stipple of the wildfire zone get a dark casing so they stay readable on the warm city. At night the layers take the set for a dark ground.
+- The city systems add no hue of their own. Power is a neutral slate, `#3e4e68` on a light ground and `#aab6c8` on a dark ground: a substation is a plain post without a light of its own, a glow or a label. What the plan plants or builds takes the plan hue. Transit takes the network hue.
 - A legend is one line per layer and lives in the sheet "About the data", not on the start screen.
 
 ## 4. Motion
