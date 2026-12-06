@@ -24,7 +24,7 @@ It then
 All thresholds and their reasons are in systems/shade_config.json.
 Residents after the plan per cell: each district's declared residents
 (plan/districts.geojson) are spread over its cells by the plan's own rule
-(scripts/build_plan.py): today's residents stay, newcomers fill the free
+(backend/twin_api/plan/build.py): today's residents stay, newcomers fill the free
 room of each cell up to the density cap in plan/plan_meta.json, in
 proportion to that room. Districts that do not fit the rule are spread by
 GHSL built surface. The meta file says which rule each district used.
@@ -78,7 +78,7 @@ class Grid:
         self.bands.update({name: bb[i] for i, name in enumerate(nb)})
         pop = self.bands["population"]
         self.inside = [not math.isnan(v) for v in pop]
-        self.area = [0.0] * self.n  # m2, same formula as scripts/build_plan.py
+        self.area = [0.0] * self.n  # m2, same formula as backend/twin_api/plan/build.py
         for y in range(self.h):
             lat = self.north - (y + 0.5) * self.px
             a = (self.px * 111320 * math.cos(math.radians(lat))) * (self.px * 110574)
