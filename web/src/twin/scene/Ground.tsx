@@ -1,7 +1,9 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import type { Grid } from "../api";
-import { MODEL } from "../look";
+import { MODEL, MODEL_GROUND_GLOW, MODEL_SURROUND } from "../look";
+import { shared } from "../materials";
+import { NO_SURROUND, type Surround } from "./surroundings";
 import { coverTexture, worldExtent } from "./textures";
 
 const WORLD = 90_000;
@@ -64,17 +66,24 @@ export function usePackedPhotos(photos: Photo[], maxSamplers = 8): Photo[] {
  * Ground plane. Map mode colours it by the 20 m land cover grid with smooth organic
  * FBM detail; photo mode lays aerial photos over it, coarsest first, with subtle
  * close-range micro-detail and roughness variation.
+ *
+ * Model look, map mode: outside the land cover grid, and in cells without a class, the ground shows
+ * the surroundings (scene/surroundings.ts): the region as a faint map with the open sea in the water
+ * colour, or the pale base tone where the project has no wide photos. The painted ground runs out
+ * into them over MODEL_SURROUND.edge of the grid's width.
  */
 export function Ground({
   cover,
   photos,
   mode,
   shadows = true,
+  surround = NO_SURROUND,
 }: {
   cover: Grid;
   photos: Photo[];
   mode: "map" | "photo";
   shadows?: boolean;
+  surround?: Surround[];
 }) {
   const packed = usePackedPhotos(mode === "photo" ? photos : []);
   const { material, coverTex } = useMemo(() => {
@@ -82,7 +91,29 @@ export function Ground({
     const m = new THREE.MeshStandardMaterial({ roughness: 0.94, metalness: 0 });
     const extent = new THREE.Vector4(...worldExtent(cover));
     const used = mode === "photo" ? packed : [];
-    const uniforms: Record<string, THREE.IUniform> = { uCover: { value: tex }, uExtent: { value: extent } };
+    const model = MODEL && mode === "map";
+    const around = model ? surround : [];
+    const uniforms: Record<string, THREE.IUniform> = {
+      uCover: { value: tex },
+      uExtent: { value: extent },
+      uBase: { value: new THREE.Color(MODEL_SURROUND.base) },
+      uGlow: { value: MODEL ? MODEL_GROUND_GLOW : 0 },
+      uNight: shared.uNight,
+    };
+    around.forEach((s, i) => {
+      uniforms[`uAround${i}`] = { value: s.texture };
+      uniforms[`uAroundExt${i}`] = { value: new THREE.Vector4(...s.extent) };
+    });
+    const aroundDecls = around.map((_, i) => `uniform sampler2D uAround${i}; uniform vec4 uAroundExt${i};`).join("\n");
+    const aroundLayers = around
+      .map(
+        (_, i) => `{
+          vec2 auv = vec2((vWorld.x - uAroundExt${i}.x) / (uAroundExt${i}.z - uAroundExt${i}.x), (vWorld.z - uAroundExt${i}.y) / (uAroundExt${i}.w - uAroundExt${i}.y));
+          float aedge = min(min(auv.x, 1.0 - auv.x), min(auv.y, 1.0 - auv.y));
+          around = mix(around, texture2D(uAround${i}, auv).rgb, smoothstep(0.0, 0.03, aedge));
+        }`,
+      )
+      .join("\n");
     used.forEach((p, i) => {
       uniforms[`uPhoto${i}`] = { value: p.texture };
       uniforms[`uPhotoExt${i}`] = { value: new THREE.Vector4(...p.extent) };
@@ -114,7 +145,11 @@ export function Ground({
           `#include <common>
           uniform sampler2D uCover;
           uniform vec4 uExtent;
+          uniform vec3 uBase;
+          uniform float uGlow;
+          uniform float uNight;
           ${decls}
+          ${aroundDecls}
           varying vec3 vWorld;
           float gh(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
           float gn(vec2 p) { return gh(floor(p)); }
@@ -131,13 +166,24 @@ export function Ground({
         .replace(
           "#include <map_fragment>",
           `vec2 cuv = vec2((vWorld.x - uExtent.x) / (uExtent.z - uExtent.x), (vWorld.z - uExtent.y) / (uExtent.w - uExtent.y));
-          vec3 ground = texture2D(uCover, cuv).rgb;
+          vec4 coverTexel = texture2D(uCover, cuv);
+          vec3 ground = coverTexel.rgb;
           float macroVar = gfbm(vWorld.xz * 0.035);
           float microVar = gfbm(vWorld.xz * 0.45);
           ${
             MODEL
               ? `ground *= 0.98 + 0.02 * gn(vWorld.xz / 4.0) + 0.02 * gn(vWorld.xz / 31.0);`
               : `ground *= 0.84 + 0.22 * macroVar + 0.12 * microVar;`
+          }
+          ${
+            model
+              ? `{
+            vec3 around = uBase;
+            ${aroundLayers}
+            float inGrid = smoothstep(0.0, ${MODEL_SURROUND.edge.toFixed(3)}, min(min(cuv.x, 1.0 - cuv.x), min(cuv.y, 1.0 - cuv.y))) * coverTexel.a;
+            ground = mix(around, ground, inGrid);
+          }`
+              : ""
           }
           ${layers}
           ${
@@ -152,11 +198,16 @@ export function Ground({
           "#include <roughnessmap_fragment>",
           `#include <roughnessmap_fragment>
           ${MODEL ? "" : "roughnessFactor = mix(0.84, 0.97, microVar);"}`,
+        )
+        .replace(
+          "#include <emissivemap_fragment>",
+          `#include <emissivemap_fragment>
+          totalEmissiveRadiance += diffuseColor.rgb * uGlow * (1.0 - uNight);`,
         );
     };
-    m.customProgramCacheKey = () => `ground-v2-${mode}-${used.length}-${MODEL ? "model" : "photoreal"}`;
+    m.customProgramCacheKey = () => `ground-v3-${mode}-${used.length}-${around.length}-${MODEL ? "model" : "photoreal"}`;
     return { material: m, coverTex: tex };
-  }, [cover, packed, mode]);
+  }, [cover, packed, mode, surround]);
 
   useEffect(() => {
     return () => {

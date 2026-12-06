@@ -47,6 +47,7 @@ import { GeneratedWorld } from "./world/GeneratedWorld";
 import { PhotorealWorld } from "./world/PhotorealWorld";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
+import { useSurroundings } from "./scene/surroundings";
 import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
@@ -727,6 +728,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
   const photoGround = !!data.grids?.cover && groundMode === "photo" && photos.length > 0;
+  const surround = useSurroundings(project, data.meta, data.grids?.water); // model look: the region outside the land cover grid
 
   function changeView(next: ViewPreferences) {
     setView(next);
@@ -755,6 +757,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
     ["roads", meshes.roads],
     ["ground and hazard grids", data.grids],
     ["trees", data.trees],
+    ["surroundings", !surround.pending], // model look: wide photos still being prepared
   ].filter(([, v]) => !v).map(([k]) => k as string);
 
   const receipts = data.meta ? [...new Set(Object.values(data.meta.parts).flatMap((p) => p.receipt_ids))] : [];
@@ -823,6 +826,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   trees={data.trees}
                   photos={photos}
                   photoGround={photoGround}
+                  surround={surround.list}
                   time={time}
                   target={target}
                   shadows={view.shadows}
@@ -1006,7 +1010,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
         {receipts.map((r) => (
           <Badge key={r} variant="outline" className="border-white/15 bg-black/40 font-mono text-[10px] text-white/90">{r}</Badge>
         ))}
-        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
+        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : surround.attribution ? <span>· Surroundings: {surround.attribution}</span> : null}
       </footer>
 
       <div className={`pointer-events-none absolute right-4 bottom-10 z-10 flex flex-col items-end gap-2 ${showPanels ? "" : "hidden"}`}>

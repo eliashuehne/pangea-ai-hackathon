@@ -2,15 +2,21 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { Grid } from "../api";
-import { MODEL, MODEL_SEA } from "../look";
+import { MODEL, MODEL_GROUND_GLOW, MODEL_SEA } from "../look";
 import { createWaterMaterial } from "../materials";
 import { useWorld } from "../world/context";
-import { byteTexture, worldExtent } from "./textures";
+import { NO_SURROUND, type Surround } from "./surroundings";
+import { bridgeEmptyLines, byteTexture, worldExtent } from "./textures";
 
-/** Sea, port and lagoon: an opaque surface (early-Z friendly) where water cover exceeds half. */
-export function Sea({ water, shadows = true }: { water: Grid; shadows?: boolean }) {
+/**
+ * Sea, port and lagoon: an opaque surface (early-Z friendly) where water cover exceeds half. In the
+ * model look the surface continues beyond the land cover grid where the surroundings mark open sea
+ * (scene/surroundings.ts); without surroundings it continues from the cells at the grid's edge.
+ */
+export function Sea({ water, shadows = true, surround = NO_SURROUND }: { water: Grid; shadows?: boolean; surround?: Surround[] }) {
   const { mask, material } = useMemo(() => {
-    const tex = byteTexture(water);
+    // A line without values between two tiles of the grid is water where both of its neighbours are.
+    const tex = byteTexture(water, bridgeEmptyLines(water, Math.min));
     const m = createWaterMaterial({
       color: MODEL ? MODEL_SEA : "#1d4d5c",
       mask: tex,
@@ -19,6 +25,8 @@ export function Sea({ water, shadows = true }: { water: Grid; shadows?: boolean 
       opacity: 1,
       transparent: false,
       waveScale: 1,
+      outer: MODEL ? surround : undefined,
+      glow: MODEL ? MODEL_GROUND_GLOW : 0,
     });
     if (MODEL) {
       // The sea lies 12 cm above the ground. From far away the depth buffer cannot tell the two apart and
@@ -28,7 +36,7 @@ export function Sea({ water, shadows = true }: { water: Grid; shadows?: boolean 
       m.polygonOffsetUnits = -8;
     }
     return { mask: tex, material: m };
-  }, [water]);
+  }, [water, surround]);
 
   useEffect(() => {
     return () => {
