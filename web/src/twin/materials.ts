@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { MODEL } from "./look";
 
 // Uniforms shared by every patched material: time for waves, night for lit windows.
 export const shared = {
@@ -64,15 +65,15 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         float contact = mix(0.62, 1.0, smoothstep(0.0, 5.0, vExtra.y + vRoof * 10.0));
         vec2 winId = floor(cell) + vec2(floor(vExtra.w * 97.0 + 0.5), 0.0);
         float rnd = h21(winId);
-        vec3 glassCol = mix(vec3(0.05, 0.07, 0.09), vec3(0.16, 0.2, 0.24), rnd);
-        diffuseColor.rgb *= contact;
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.55, plinth);
+        vec3 glassCol = ${MODEL ? "mix(vec3(0.36, 0.46, 0.58), vec3(0.5, 0.6, 0.72), rnd)" : "mix(vec3(0.05, 0.07, 0.09), vec3(0.16, 0.2, 0.24), rnd)"};
+        diffuseColor.rgb *= ${MODEL ? "mix(1.0, contact, 0.35)" : "contact"};
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * ${MODEL ? "0.86" : "0.55"}, plinth);
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.7, slab);
         // Shutters (persianas): some windows half closed.
         float shutter = step(0.55, rnd) * step(1.0 - (rnd - 0.55) * 1.6, f.y) * win * aa;
         diffuseColor.rgb = mix(diffuseColor.rgb, glassCol, glass * (1.0 - shutter));
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.1, 0.12, 0.14), farGlass);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.36, 0.3), shutter * 0.9);
+        diffuseColor.rgb = mix(diffuseColor.rgb, ${MODEL ? "vec3(0.5, 0.58, 0.68)" : "vec3(0.1, 0.12, 0.14)"}, farGlass);
+        diffuseColor.rgb = mix(diffuseColor.rgb, ${MODEL ? "vec3(0.84, 0.78, 0.68)" : "vec3(0.42, 0.36, 0.3)"}, shutter * 0.9);
         float isGlass = glass * (1.0 - shutter);
         float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;`,
       )
@@ -94,7 +95,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z);`,
       );
   };
-  material.customProgramCacheKey = () => "building-v1";
+  material.customProgramCacheKey = () => (MODEL ? "building-v1-model" : "building-v1");
   return material;
 }
 
