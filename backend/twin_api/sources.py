@@ -24,12 +24,14 @@ from sqlalchemy import and_, select, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
+from .agreement.models import Comparison
 from .db import (
     create_database_engine,
     database_url,
     projects,
     revision_assets,
     revision_city_parts,
+    revision_comparisons,
     revision_layers,
     revision_numbers,
 )
@@ -128,6 +130,11 @@ class DataSource(Protocol):
         """The project's number register, or None if the project does not exist."""
         ...
 
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        """Source-agreement comparisons of the current revision, or None if the
+        project does not exist. Empty when the revision has none."""
+        ...
+
     def get_city(self, project_id: str, part: str) -> bytes | None:
         """One city part of the 3D twin (see ``twin_api.city.models``) as a JSON document,
         or None if the project or part is unknown or not built yet."""
@@ -214,6 +221,17 @@ class FixtureSource:
             return []
         register = json.loads(path.read_text(encoding="utf-8"))
         return [NumberEntry.model_validate(n) for n in register["numbers"]]
+
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        entry = self._projects.get(project_id)
+        if entry is None:
+            return None
+        relative = entry.get("comparisons")
+        path = self._path(relative) if relative else None
+        if path is None or not path.is_file():
+            return []
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return [Comparison.model_validate(c) for c in data["comparisons"]]
 
     def get_city(self, project_id: str, part: str) -> bytes | None:
         entry = self._projects.get(project_id)
@@ -352,6 +370,22 @@ class PostGISSource:
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
 
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        try:
+            with self.engine.connect() as connection:
+                project = self._project_row(connection, project_id)
+                if project is None:
+                    return None
+                rows = connection.scalars(
+                    select(revision_comparisons.c.entry)
+                    .where(revision_comparisons.c.project_id == project_id,
+                           revision_comparisons.c.revision == project.current_revision)
+                    .order_by(revision_comparisons.c.key)
+                )
+                return [Comparison.model_validate(entry) for entry in rows]
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+
     def _asset_rows(self, connection, project_id: str, key: str | None = None):
         query = (
             select(revision_assets)
@@ -449,6 +483,9 @@ class UnconfiguredSource:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def get_city(self, project_id: str, part: str) -> bytes | None:
