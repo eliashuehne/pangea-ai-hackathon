@@ -11,11 +11,11 @@ import math
 import sys
 from pathlib import Path
 
-from ..grid import read_grid
+from ..calllog import LOG as CALLLOG, iter_calls
+from ..grid import Grid as BaseGrid
 
 from ..paths import REPO_ROOT as ROOT
 CONFIG = ROOT / "systems" / "config.json"
-CALLLOG = ROOT / "data" / "calllog.jsonl"
 INSET = 1e-6  # degrees, about 0.1 m, as in backend/twin_api/plan/build.py
 WGS84_A = 6378137.0
 WGS84_E2 = 0.00669437999014
@@ -42,19 +42,8 @@ def isnan(v) -> bool:
 
 # ---------------------------------------------------------------- call log
 
-def calllog_entries():
-    with open(CALLLOG, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if line:
-                try:
-                    yield json.loads(line)
-                except ValueError:
-                    continue
-
-
 def call_response(call_id: str) -> dict:
-    for e in calllog_entries():
+    for e in iter_calls(CALLLOG, skip_invalid=True):
         if e.get("call_id") == call_id and e.get("status") == "finished":
             return e["response"]
     raise SystemExit(f"call {call_id} not found in {CALLLOG}")
@@ -75,7 +64,7 @@ def get_path(obj, path: str):
 def read_sites_receipts() -> dict:
     """Map site id -> list of (call_id, geometry, site response) from read_sites calls with inline sites."""
     out: dict = {}
-    for e in calllog_entries():
+    for e in iter_calls(CALLLOG, skip_invalid=True):
         if e.get("tool") != "read_sites" or e.get("status") != "finished":
             continue
         args = e.get("args") or {}
@@ -106,26 +95,12 @@ def geom_key(geom) -> str:
 
 # ---------------------------------------------------------------- grids
 
-class Grid:
+class Grid(BaseGrid):
     """All toolkit grids on the shared 100 m layout, bands addressed by name."""
 
     def __init__(self, cfg: dict):
-        self.bands = {}
-        self.meta = None
-        for key in ("grid_people_hazards", "grid_land_energy", "grid_ghi_wind_speed"):
-            path = ROOT / cfg["inputs"][key]["path"]
-            names, bands, meta = read_grid(str(path))
-            if self.meta is None:
-                self.meta = meta
-            else:
-                for k in ("width", "height", "pixel_deg", "west", "north"):
-                    assert abs(meta[k] - self.meta[k]) < 1e-12, f"grid layout differs: {path}"
-            for n, b in zip(names, bands):
-                self.bands.setdefault(n, b)
-        m = self.meta
-        self.w, self.h, self.px = m["width"], m["height"], m["pixel_deg"]
-        self.west, self.north = m["west"], m["north"]
-        self.n = self.w * self.h
+        keys = ("grid_people_hazards", "grid_land_energy", "grid_ghi_wind_speed")
+        super().__init__(*(ROOT / cfg["inputs"][k]["path"] for k in keys), first_wins=True)
         pop = self.bands["population"]
         self.valid = [not isnan(pop[i]) for i in range(self.n)]
         self.zones = cfg["zones"]
@@ -140,20 +115,15 @@ class Grid:
     def idx(self, r: int, c: int) -> int:
         return r * self.w + c
 
-    def cell_of(self, lon: float, lat: float):
-        c = int(math.floor((lon - self.west) / self.px))
-        r = int(math.floor((self.north - lat) / self.px))
-        if 0 <= r < self.h and 0 <= c < self.w:
-            return self.idx(r, c)
-        return None
-
     def bounds(self, i: int):
         r, c = self.rc(i)
         w = self.west + c * self.px
         n = self.north - r * self.px
         return w, n - self.px, w + self.px, n  # west, south, east, north
 
-    def center(self, i: int):
+    def centre(self, i: int):
+        # midpoint of bounds(): can differ from the base centre() in the last
+        # bit, and the energy outputs are built on this one
         w, s, e, n = self.bounds(i)
         return (w + e) / 2, (s + n) / 2
 
@@ -262,7 +232,7 @@ def plan_cells(grid: Grid, path: Path) -> dict:
             for r in range(r0, r1 + 1):
                 for c in range(c0, c1 + 1):
                     if 0 <= r < grid.h and 0 <= c < grid.w:
-                        cx, cy = grid.center(grid.idx(r, c))
+                        cx, cy = grid.centre(grid.idx(r, c))
                         if point_in_ring(cx, cy, ring):
                             cells.add(grid.idx(r, c))
         out[f["properties"].get("id") or f.get("id")] = cells

@@ -320,8 +320,8 @@ def rooftop(cfg: dict, grid: Grid, freed: set, rejected: set = frozenset()) -> t
         fid = f"RS-{br:02d}-{bc:02d}"
         ranked = sorted(b["cell_kwp"], key=lambda i: -b["cell_kwp"][i])[:5]
         main = ranked[0]
-        mx, my = grid.center(main)
-        cands = [{"type": "Point", "coordinates": [round(grid.center(i)[0], 6), round(grid.center(i)[1], 6)]} for i in ranked]
+        mx, my = grid.centre(main)
+        cands = [{"type": "Point", "coordinates": [round(grid.centre(i)[0], 6), round(grid.centre(i)[1], 6)]} for i in ranked]
         feats.append({
             "type": "Feature",
             "id": fid,
@@ -517,7 +517,7 @@ def wind(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
             continue
         if grid.v("population", i) > rules["max_residents_per_cell"]:
             continue
-        lon, lat = grid.center(i)
+        lon, lat = grid.centre(i)
         r0, c0 = grid.rc(i)
         near, near_housing = 0.0, False
         rad = int(clear / 70) + 1
@@ -529,7 +529,7 @@ def wind(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
                 j = grid.idx(r, c)
                 if not grid.valid[j]:
                     continue
-                x, y = grid.center(j)
+                x, y = grid.centre(j)
                 if distance_m(lon, lat, x, y) > clear:
                     continue
                 if j in housing:
@@ -543,8 +543,8 @@ def wind(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
     spacing = rules["min_spacing_rotors"] * w["rotor_m"]
     chosen = []
     for p, i, near in cands:
-        lon, lat = grid.center(i)
-        if all(distance_m(lon, lat, *grid.center(j)) >= spacing for _, j, _ in chosen):
+        lon, lat = grid.centre(i)
+        if all(distance_m(lon, lat, *grid.centre(j)) >= spacing for _, j, _ in chosen):
             chosen.append((p, i, near))
         if len(chosen) >= rules["max_turbines"]:
             break
@@ -553,7 +553,7 @@ def wind(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
     for k, (p, i, near) in enumerate(chosen, 1):
         v = grid.v("wind_speed_100m", i)
         a = turbine_aep(cfg, v, p)
-        lon, lat = grid.center(i)
+        lon, lat = grid.centre(i)
         rank = 100 * sum(1 for x in pw_all if x <= p) / len(pw_all)
         fid = f"WT-{k:02d}"
         feats.append({
@@ -587,8 +587,8 @@ def wind(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
         for k, (label, i) in enumerate(pick, 1):
             p, v = grid.v("wind_power_100m", i), grid.v("wind_speed_100m", i)
             a = turbine_aep(cfg, v, p)
-            lon, lat = grid.center(i)
-            d_home = min((distance_m(lon, lat, *grid.center(j)) for j in housing), default=None)
+            lon, lat = grid.centre(i)
+            d_home = min((distance_m(lon, lat, *grid.centre(j)) for j in housing), default=None)
             green = grid.green_share(i)
             reason = (f"{100 * green:.0f} % green land" if green > rules["max_green_share"]
                       else f"plan homes {d_home:.0f} m away, inside the {clear} m clearance")
@@ -648,7 +648,7 @@ def substations(cfg: dict, grid: Grid, frac: list, freed: set, housing: set, rec
         }
         props["text"] = (f"Existing substation {sid} ({props['voltage'] or 'voltage unknown'} V): "
                          + (f"inside the {', '.join(hazards)} zone, replaced on safe ground." if hazards else "outside every counted hazard zone, kept."))
-        d_home = min((distance_m(lon, lat, *grid.center(j)) for j in housing), default=None)
+        d_home = min((distance_m(lon, lat, *grid.centre(j)) for j in housing), default=None)
         props["nearest_plan_homes_m"] = round(d_home) if d_home is not None else None
         retire = bool(hazards) and d_home is not None and d_home > rules["retire_if_no_homes_within_m"]
         props["action"] = "keep" if not hazards else ("retire" if retire else "relocate")
@@ -665,14 +665,14 @@ def substations(cfg: dict, grid: Grid, frac: list, freed: set, housing: set, rec
                 continue
             if grid.green_share(j) > rules["max_green_share"]:
                 continue
-            x, y = grid.center(j)
+            x, y = grid.centre(j)
             dist = distance_m(lon, lat, x, y)
             if best is None or dist < best[0]:
                 best = (dist, j)
         if best is None:
             continue
         dist, j = best
-        x, y = grid.center(j)
+        x, y = grid.centre(j)
         rid = f"SR-{k:02d}"
         repl.append({
             "type": "Feature", "id": rid,
