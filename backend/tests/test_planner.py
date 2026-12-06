@@ -229,3 +229,72 @@ def test_proposal_layers_and_selected_proposal_in_postgis(monkeypatch):
             connection.execute(text("DELETE FROM projects WHERE id = :p"), {"p": project_id})
         engine.dispose()
         _engine.cache_clear()
+
+
+def test_city_chat_discovers_layers_in_the_published_project_revision(monkeypatch):
+    if not (url := os.environ.get("TEST_DATABASE_URL")):
+        pytest.skip("set TEST_DATABASE_URL to a disposable PostGIS database")
+
+    from fastapi.testclient import TestClient
+
+    from twin_api.db import create_database_engine, require_database_url, revision_layers
+    from twin_api.main import app
+
+    monkeypatch.setenv("DATABASE_URL", url)
+    monkeypatch.setenv("TWIN_DATA_SOURCE", "postgis")
+    monkeypatch.setenv("SAVE_CITY_LLM_PROVIDER", "nvidia")
+    monkeypatch.setenv("NVIDIA_API_KEY", "mock-key")
+    monkeypatch.delenv("NOUS_API_KEY", raising=False)
+    engine = create_database_engine(require_database_url())
+    project_id = f"chat-test-{uuid.uuid4().hex[:8]}"
+    other_id = f"{project_id}-other"
+
+    config = Config(REPO_ROOT / "backend/alembic.ini")
+    with engine.connect() as connection:
+        config.attributes["connection"] = connection
+        command.upgrade(config, "heads")
+        connection.commit()
+
+    with engine.begin() as connection:
+        connection.execute(insert(projects), [
+            {"id": project_id, "name": "Chat Test", "current_revision": 2},
+            {"id": other_id, "name": "Other Project", "current_revision": 1},
+        ])
+        connection.execute(insert(revisions), [
+            {"project_id": project_id, "revision": 1},
+            {"project_id": project_id, "revision": 2},
+            {"project_id": other_id, "revision": 1},
+        ])
+        connection.execute(insert(revision_layers), [
+            {"project_id": project_id, "revision": 1, "key": "flood.old", "title": "Older flood map", "receipt_ids": ["old"]},
+            {"project_id": project_id, "revision": 2, "key": "flood.current", "title": "Published flood map", "receipt_ids": ["current"]},
+            {"project_id": other_id, "revision": 1, "key": "flood.other", "title": "Other flood map", "receipt_ids": ["other"]},
+        ])
+
+    def respond(endpoint, **kwargs):
+        messages = kwargs["json"]["messages"]
+        if messages[-1]["role"] == "user":
+            message = {"tool_calls": [{
+                "id": "find_layers",
+                "function": {"name": "inspect_layer", "arguments": '{"query": "flood"}'},
+            }]}
+        else:
+            layers = json.loads(messages[-1]["content"])["layers"]
+            message = {"content": ", ".join(layer["title"] for layer in layers)}
+        return httpx.Response(200, request=httpx.Request("POST", endpoint), json={"choices": [{"message": message}]})
+
+    monkeypatch.setattr(httpx, "post", respond)
+    try:
+        with TestClient(app) as client:
+            response = client.post(f"/api/v1/projects/{project_id}/planner/chat", json={
+                "messages": [{"role": "user", "content": "Which flood maps are available?"}],
+            })
+        assert response.status_code == 200, response.text
+        answer = response.json()
+        assert answer["mode"] == "llm"
+        assert answer["reply"] == "Published flood map"
+        assert answer["receipt_ids"] == ["current"]
+    finally:
+        with engine.begin() as connection:
+            connection.execute(projects.delete().where(projects.c.id.in_((project_id, other_id))))
+        engine.dispose()
