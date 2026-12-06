@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 292,
+  "lines": 342,
   "tools": {
    "list_layers": 1,
    "find_place": 28,
    "check_city": 26,
    "export_grid": 40,
    "export_features": 42,
-   "read_sites": 115,
-   "save_shapes": 32,
+   "read_sites": 158,
+   "save_shapes": 39,
    "find_scenes": 8
   },
   "status": {
-   "finished": 241,
+   "finished": 291,
    "error": 6,
    "call_again": 45
   },
@@ -582,6 +582,76 @@
     "FREED-02"
    ],
    "append_to": "3780f584c2950061"
+  },
+  "8a570619a63c9436": {
+   "save_shapes_call": "f89edfbd889547d2",
+   "feature_count": 50,
+   "first_ids": [
+    "F-00-00-wildfire",
+    "F-12-00-wildfire",
+    "F-13-00-wildfire"
+   ],
+   "append_to": null
+  },
+  "8a8a6a3a71cca62c": {
+   "save_shapes_call": "b85bdd0179d3f655",
+   "feature_count": 100,
+   "first_ids": [
+    "F-02-11-flood_river",
+    "F-07-11-flood_river",
+    "F-08-11-flood_river"
+   ],
+   "append_to": "8a570619a63c9436"
+  },
+  "db697fd2b35479f1": {
+   "save_shapes_call": "388296a720e4d345",
+   "feature_count": 150,
+   "first_ids": [
+    "F-03-14-flood_river",
+    "F-04-14-flood_river",
+    "F-05-14-flood_river"
+   ],
+   "append_to": "8a8a6a3a71cca62c"
+  },
+  "17a8252c4ccb49f0": {
+   "save_shapes_call": "8ac7932d9d109b23",
+   "feature_count": 200,
+   "first_ids": [
+    "F-11-15-flood_coast",
+    "F-11-15-flood_coast+wildfire",
+    "F-11-15-wildfire"
+   ],
+   "append_to": "db697fd2b35479f1"
+  },
+  "85954f4ef0cc67b1": {
+   "save_shapes_call": "5025ed2fd9c223d8",
+   "feature_count": 250,
+   "first_ids": [
+    "F-12-20-flood_coast",
+    "F-12-20-flood_coast+wildfire",
+    "F-12-20-flood_river+flood_coast+wildfire"
+   ],
+   "append_to": "17a8252c4ccb49f0"
+  },
+  "da91004983a8b65b": {
+   "save_shapes_call": "2a53319a7763487b",
+   "feature_count": 300,
+   "first_ids": [
+    "F-12-25-wildfire",
+    "F-13-25-flood_coast",
+    "F-14-25-flood_coast"
+   ],
+   "append_to": "85954f4ef0cc67b1"
+  },
+  "7ada014b35ff4683": {
+   "save_shapes_call": "759296d3954f484c",
+   "feature_count": 322,
+   "first_ids": [
+    "F-16-29-flood_coast+wildfire",
+    "F-16-29-wildfire",
+    "F-15-30-flood_river+flood_coast+wildfire"
+   ],
+   "append_to": "da91004983a8b65b"
   }
  },
  "refs": {
@@ -1188,8 +1258,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 3451162,
-   "sha256": "fe8fb9ebfe17f86e1b3cbf0fcb8e95cabc9f611559aee89c46fd2ee3c9338d84",
+   "bytes": 4578530,
+   "sha256": "ac54254225b0e02f4729ef587110314d8fbc97f63142f9a867c7b84799c87e9c",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1199,7 +1269,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 292
+    "lines": 342
    }
   },
   {
@@ -2176,6 +2246,21 @@
    }
   },
   {
+   "path": "data/numbers.d/plan_freed.json",
+   "bytes": 14633,
+   "sha256": "35bd74a015ee3d84f4741c1fb6d58a0150419c1e751e78936dcff3fa65ed7f13",
+   "format": "json",
+   "in_git": false,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/plan_long_moves.json",
    "bytes": 12331,
    "sha256": "35b5467b25d907c67590d6776cf1aa41d66bb35467b3f54256dbb197a3e3033b",
@@ -2282,8 +2367,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 3251131,
-   "sha256": "cab8af34528ff15b3fdbfcac65700734b9fd3967244a0f86615f2ee16ccfb50d",
+   "bytes": 3266541,
+   "sha256": "fc97b7aac3bc3378d0aa44b205761a4fa2541961b2b85f626e4fa1afcec685b2",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3330,7 +3415,7 @@
    "bytes": 1520264,
    "sha256": "dd0d6f21fed711ea1afe33ca0db1b58ad9a1ee994f4d4631d50a367c52664bbb",
    "format": "geojson",
-   "in_git": false,
+   "in_git": true,
    "category": "raw_export",
    "description": "export_features: buildings for bounding box [-0.345, 39.415, -0.29, 39.4625]",
    "provenance": {
@@ -4422,7 +4507,7 @@
    "bytes": 92990,
    "sha256": "a64bb0ef35f24b6e77377f0f073636949ef16082b7ec97c9206ac8614277117e",
    "format": "geojson",
-   "in_git": false,
+   "in_git": true,
    "category": "plan",
    "description": null,
    "content": {
@@ -4438,8 +4523,8 @@
   },
   {
    "path": "plan/freed_land.geojson",
-   "bytes": 577605,
-   "sha256": "926dec4810482a405ffe9c79d12663efb2ec98e09f01011bf9e7913d167185d8",
+   "bytes": 738058,
+   "sha256": "aa0efed62803aa383d4989db62ef04ac4f51514877fa8212e5970d99d45fe731",
    "format": "geojson",
    "in_git": true,
    "category": "plan",
@@ -4461,8 +4546,11 @@
      "hazards",
      "id",
      "new_use",
+     "read_sites",
+     "receipt",
      "residents",
-     "residents_before"
+     "residents_before",
+     "verified"
     ]
    }
   },
@@ -4486,6 +4574,33 @@
      "uses",
      "biomass_analogs",
      "analog_rules_common"
+    ]
+   }
+  },
+  {
+   "path": "plan/freed_land_verification.json",
+   "bytes": 1610,
+   "sha256": "6e536aec48504a6dee13059a35ba4928f04b56174b1c855261d08c9d124d13d4",
+   "format": "json",
+   "in_git": false,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "keys": [
+     "shapes_ref",
+     "save_shapes_calls",
+     "read_sites_calls",
+     "data_version",
+     "features",
+     "features_read",
+     "features_outside_boundary",
+     "declared_residents",
+     "area_m2_read_sites",
+     "biomass_mgc",
+     "greenness_ndvi_mean_area_weighted",
+     "green_share_area_weighted",
+     "builtup_share_area_weighted",
+     "note"
     ]
    }
   },
@@ -5730,6 +5845,7 @@
    "data/numbers.d/karachi/today.json",
    "plan/capacity.json",
    "plan/districts_saved.geojson",
+   "plan/freed_land_verification.json",
    "plan/green_access_gaps.geojson",
    "plan/karachi/districts.geojson",
    "plan/karachi/freed_land.geojson",
@@ -5739,8 +5855,8 @@
   ],
   "logged_downloads_missing_in_repo": [],
   "files_not_in_git": [
-   "data/raw/874da00d7ff2cea7_export-features-buildings.geojson",
-   "plan/districts_saved.geojson"
+   "data/numbers.d/plan_freed.json",
+   "plan/freed_land_verification.json"
   ]
  }
 }
