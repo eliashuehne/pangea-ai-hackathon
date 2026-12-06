@@ -29,6 +29,9 @@ and merge it into a local checkout:
 
 The last step skips the calls the checkout already has. Commit data/calllog.jsonl and
 the new files in data/raw/ afterwards.
+
+Open-data receipts (twin_api.opendata) are merged the same way: data/sourcelog.jsonl,
+keyed by call_id ("src_..."), with the response bodies in data/sources/.
 """
 
 from __future__ import annotations
@@ -47,6 +50,10 @@ from .paths import REPO_ROOT
 LOG = Path("data/calllog.jsonl")
 LOCK = Path("data/.calllog.lock")
 RAW = Path("data/raw")
+# Open-data receipts (twin_api.opendata.fetch), keyed by call_id instead of tool_use_id.
+SOURCE_LOG = Path("data/sourcelog.jsonl")
+SOURCE_LOCK = Path("data/.sourcelog.lock")
+SOURCE_FILES = Path("data/sources")
 
 
 @dataclass
@@ -81,33 +88,43 @@ def _referenced_files(entry: dict) -> list[str]:
     return paths
 
 
-def _safe_relative(path: str) -> Path | None:
+def _safe_relative(path: str, files_dir: Path = RAW) -> Path | None:
     relative = Path(path)
-    if relative.is_absolute() or ".." in relative.parts or relative.parts[:2] != RAW.parts:
+    if relative.is_absolute() or ".." in relative.parts or relative.parts[:2] != files_dir.parts:
         return None
     return relative
 
 
 def export(source: Path, target: Path) -> ExportResult:
-    """Merge source's call log and raw files into target. See the module docstring."""
+    """Merge source's call log and raw files into target, then its open-data receipts
+    (data/sourcelog.jsonl and data/sources/) when it has any. See the module docstring."""
     source, target = Path(source).resolve(), Path(target).resolve()
-    if not (source / LOG).is_file():
+    if not (source / LOG).is_file() and not (source / SOURCE_LOG).is_file():
         raise FileNotFoundError(f"no call log at {source / LOG}")
-    (target / RAW).mkdir(parents=True, exist_ok=True)
     result = ExportResult()
-    incoming = _read_lines(source / LOG)
-    with open(target / LOCK, "a") as lock:
+    if (source / LOG).is_file():
+        _merge(source, target, LOG, LOCK, RAW, "tool_use_id", result)
+    if (source / SOURCE_LOG).is_file():
+        _merge(source, target, SOURCE_LOG, SOURCE_LOCK, SOURCE_FILES, "call_id", result)
+    return result
+
+
+def _merge(source: Path, target: Path, log_path: Path, lock_path: Path, files_dir: Path,
+           id_key: str, result: ExportResult) -> None:
+    (target / files_dir).mkdir(parents=True, exist_ok=True)
+    incoming = _read_lines(source / log_path)
+    with open(target / lock_path, "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        known = {entry.get("tool_use_id") for entry, _ in _read_lines(target / LOG)}
+        known = {entry.get(id_key) for entry, _ in _read_lines(target / log_path)}
         new = []
         for entry, line in incoming:
-            key = entry.get("tool_use_id")
+            key = entry.get(id_key)
             if key and key not in known:
                 known.add(key)
                 new.append((entry, line))
         new.sort(key=lambda item: str(item[0].get("ts_utc") or ""))
         if new:
-            log = target / LOG
+            log = target / log_path
             prefix = ""
             if log.exists() and log.stat().st_size:
                 with open(log, "rb") as fh:
@@ -115,11 +132,11 @@ def export(source: Path, target: Path) -> ExportResult:
                     prefix = "" if fh.read(1) == b"\n" else "\n"
             with open(log, "a", encoding="utf-8") as fh:
                 fh.write(prefix + "".join(line + "\n" for _, line in new))
-            result.appended = [entry["tool_use_id"] for entry, _ in new]
+            result.appended += [entry[id_key] for entry, _ in new]
 
         for entry, _ in incoming:
             for path in _referenced_files(entry):
-                relative = _safe_relative(path)
+                relative = _safe_relative(path, files_dir)
                 if relative is None or (target / relative).exists():
                     continue
                 if not (source / relative).is_file():
@@ -128,7 +145,6 @@ def export(source: Path, target: Path) -> ExportResult:
                 (target / relative).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source / relative, target / relative)
                 result.copied.append(str(relative))
-    return result
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -18,6 +18,7 @@ from ..db import (
     projects,
     receipts,
     revision_assets,
+    revision_city_parts,
     revision_layers,
     revision_numbers,
     revisions,
@@ -71,6 +72,14 @@ def set_boundary(engine: Engine, project_id: str, geometry: dict[str, Any]) -> N
         )
 
 
+def get_boundary(engine: Engine, project_id: str) -> dict[str, Any] | None:
+    """The project's boundary as a GeoJSON geometry, or None."""
+    with engine.connect() as connection:
+        value = connection.scalar(text("SELECT ST_AsGeoJSON(boundary) FROM projects WHERE id = :id"),
+                                  {"id": project_id})
+    return json.loads(value) if value else None
+
+
 def get_project(engine: Engine, project_id: str) -> dict[str, Any] | None:
     with engine.connect() as connection:
         row = connection.execute(select(projects).where(projects.c.id == project_id)).mappings().first()
@@ -111,6 +120,7 @@ def publish_revision(
     feature_layers: list[tuple[str, str, list[str], Path]],
     numbers: list[dict[str, Any]],
     assets: list[dict[str, Any]] | None = None,
+    city_parts: dict[str, bytes] | None = None,
 ) -> int:
     """Write a new revision with all its rows, then point the project at it.
 
@@ -166,7 +176,25 @@ def publish_revision(
             connection.execute(insert(revision_assets), [
                 {**asset, "project_id": project_id, "revision": number} for asset in assets
             ])
+        if city_parts:
+            connection.execute(insert(revision_city_parts), [
+                {"project_id": project_id, "revision": number, "part": part, "body": body}
+                for part, body in city_parts.items()
+            ])
         connection.execute(update(projects).where(projects.c.id == project_id).values(
             current_revision=number, status="ready", message=None, updated_at=func.now(),
         ))
     return number
+
+
+def save_source_receipt(engine: Engine, project_id: str, job_id: str, receipt: Any) -> None:
+    """Store an open-data receipt (twin_api.opendata.SourceReceipt) next to the PangeAI ones."""
+    with engine.begin() as connection:
+        connection.execute(
+            pg_insert(receipts)
+            .values(call_id=receipt.call_id, project_id=project_id, job_id=job_id, tool=receipt.tool,
+                    args=receipt.args, data_version=None, summary=receipt.summary,
+                    files=receipt.files, ts_utc=receipt.ts_utc, source=receipt.source,
+                    license=receipt.license, attribution=receipt.attribution, sha256=receipt.sha256)
+            .on_conflict_do_nothing(index_elements=[receipts.c.project_id, receipts.c.call_id])
+        )
