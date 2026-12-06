@@ -1,6 +1,7 @@
 // Draws the moves the flight is telling (model.ts): the circle at each origin, the line with its arrowhead,
 // the marks that travel along it and the circle at each destination. Everything is flat, a few metres above
-// the ground, and drawn without a depth test: a drawing on the city.
+// the ground, and drawn without a depth test: a drawing on the city. The roofs around each destination turn
+// green as the marks arrive (roofs.ts).
 //
 // The clock is the playback value of the switch "moves". When the switch goes off the drawing fades as it
 // stands; it does not run backwards.
@@ -11,8 +12,10 @@ import * as THREE from "three";
 import type { CityMeta } from "../../api";
 import { twin } from "../../core/store";
 import { e1Set, GOLDEN_CASING, type TimeOfDay } from "../../e1/code";
-import { lonLatToWorld } from "../../frame";
+import { lonLatToLocal, lonLatToWorld } from "../../frame";
+import type { MeshArrays } from "../../geometry.worker";
 import { createMoves, type MoveFlow } from "./model";
+import { tintRoofs } from "./roofs";
 
 const SEGMENTS = 48; // of a circle
 const PATH_STEPS = 40; // of a line
@@ -79,7 +82,17 @@ function makeDiscs(count: number, material: THREE.Material, order: number, place
   return { mesh, set, done };
 }
 
-export function MovesScene({ meta, flows, time }: { meta: CityMeta; flows: MoveFlow[]; time: TimeOfDay }) {
+interface Props {
+  meta: CityMeta;
+  flows: MoveFlow[];
+  time: TimeOfDay;
+  /** The building tiles of the generated city, for the roofs that turn green. */
+  buildings?: MeshArrays[];
+  /** True for a point on land the plan frees: its buildings leave and take no residents in. */
+  freed?: (east: number, north: number) => boolean;
+}
+
+export function MovesScene({ meta, flows, time, buildings, freed }: Props) {
   const parts = useMemo(() => {
     const o = meta.frame.origin;
     const moves = createMoves(flows, o.m_per_deg_lon, o.m_per_deg_lat);
@@ -149,8 +162,11 @@ export function MovesScene({ meta, flows, time }: { meta: CityMeta; flows: MoveF
     const marks = discs(markCount, 1, 46, LIFT_M + 1);
     for (const d of [outline, origin, originRim, landing, landingRim, rims, marks]) group.add(d.mesh);
     group.visible = false;
-    return { moves, group, C, materials, outline, origin, originRim, landing, landingRim, lines, rims, marks };
-  }, [meta, flows, time]);
+    const roof = e1Set(time).plan.roof;
+    const roofs = buildings?.length ? tintRoofs(buildings, moves, (lon, lat) => lonLatToLocal(meta, lon, lat), new THREE.Color(roof[0]), new THREE.Color(roof[1]), freed) : null;
+    if (roofs) group.add(roofs.mesh);
+    return { moves, group, C, materials, outline, origin, originRim, landing, landingRim, lines, rims, marks, roofs };
+  }, [meta, flows, time, buildings, freed]);
 
   useEffect(
     () => () => {
@@ -158,6 +174,7 @@ export function MovesScene({ meta, flows, time }: { meta: CityMeta; flows: MoveF
         if (obj instanceof THREE.Mesh) obj.geometry.dispose();
       });
       for (const m of parts.materials) m.dispose();
+      parts.roofs?.dispose();
     },
     [parts],
   );
@@ -177,6 +194,7 @@ export function MovesScene({ meta, flows, time }: { meta: CityMeta; flows: MoveF
     parts.group.visible = P > 0 && fade > 0;
     if (!parts.group.visible) return;
     for (const m of parts.materials) m.opacity = m.userData.opacity * fade;
+    parts.roofs?.update(P, fade);
     let k = 0;
     parts.moves.stateAt(P).forEach((s, i) => {
       const f = parts.moves.flows[i];
