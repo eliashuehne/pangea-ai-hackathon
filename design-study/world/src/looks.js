@@ -84,6 +84,24 @@ export const LOOKS = {
   }
 };
 
+// Sources that do not belong to one look.
+export const SOURCES = {
+  // Aerial photo tiles: PNOA (and Sentinel-2 at small scales), IGN Spain, WMTS, licence CC BY 4.0 scne.es.
+  // No account and no key. Tiles are only requested on the aerial ground in close views (?tiles=0 switches them off).
+  photoTiles: {
+    url: 'https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}',
+    minZoom: 15, // below this level the saved photos are as sharp as the screen
+    maxZoom: 19,
+    radiusFactor: 1.4, // tiles cover a square of this many camera distances around the point the camera looks at
+    maxRadius_m: 2600,
+    maxTiles: 81,
+    maxLoading: 8,
+    cache: 260,
+    fade_s: 0.25,
+    renderOrder: -25 // above the saved photos, below the painted ground
+  }
+};
+
 export const SCENES = {
   today: { view: { longitude: -0.372, latitude: 39.462, zoom: 11.7, pitch: 48, bearing: -20 }, flood: 'none' },
   riverbed: { view: { longitude: -0.355, latitude: 39.461, zoom: 13.8, pitch: 64, bearing: -40 }, flood: 'river' },

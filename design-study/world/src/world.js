@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createPhotoTiles } from './tiles.js';
 
 // ---------- data ----------
 export async function loadData(needSat) {
@@ -368,7 +369,7 @@ function groundPlane(extent, material, order, y = 0) {
 const groundMat = (opts) => new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, transparent: true, depthWrite: false, ...opts });
 
 // ---------- world ----------
-export function createWorld(data, L) {
+export function createWorld(data, L, sources = {}) {
   const t0 = performance.now();
   const group = new THREE.Group();
   const frame = data.meta.frame.origin;
@@ -526,6 +527,10 @@ export function createWorld(data, L) {
   const hemi = new THREE.HemisphereLight(S.hemi.sky, S.hemi.ground, S.hemi.intensity);
   group.add(hemi);
 
+  // Aerial photo tiles for close views on the aerial ground (optional, needs a network).
+  const tiles = sources.photoTiles ? createPhotoTiles({ origin: frame, source: sources.photoTiles, seaLon: L.ground.seaLon }) : null;
+  if (tiles) group.add(tiles.group);
+
   let lastKey = '';
   const world = {
     group, buildMs, totalMs: performance.now() - t0, sat: false,
@@ -548,7 +553,9 @@ export function createWorld(data, L) {
     setFlood(mode) {
       for (const k in floods) floods[k].visible = k === mode;
     },
-    update(camera, target, d) {
+    tiles,
+    update(camera, target, d, viewportHeight = 1080, dt = 0.016) {
+      if (tiles) tiles.update({ target, distance: d, fovDeg: camera.fov, viewportHeight, on: world.sat, dt });
       sky.position.copy(camera.position);
       sky.scale.setScalar(camera.far * 0.5);
       const side = Math.min(S.shadow.max, Math.max(S.shadow.min, S.shadow.sideFactor * d));

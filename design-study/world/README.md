@@ -28,6 +28,10 @@ In the console, in the terms of the deck.gl twin:
 
 Mouse: drag pans, right drag (or ctrl drag) turns and tilts, the wheel zooms toward the cursor.
 
+## Aerial photo tiles
+
+On the aerial ground the saved photos (`public/ortho/`) are the ground that works without a network. In close views `src/tiles.js` adds tiles of the same service (IGN Spain, WMTS, PNOA, CC BY 4.0 scne.es, no account and no key) in a square around the point the camera looks at; the settings are in `SOURCES.photoTiles` in `src/looks.js`. A tile that fails to load is skipped. `?tiles=0` switches the tiles off. `body[data-tiles]` is `loading` while tiles of the current view are on their way and `ready` otherwise, so a recorder can wait for them.
+
 ## Sea and surroundings
 
 The wide satellite images show the sea only near the coast; farther out they hold no data (white, flat grey). `src/world.js` therefore marks as open sea every pixel that is water or "no data" and connected to the east edge of the image. On the painted ground the open sea takes the water colour of the look and the land is faded; on the aerial ground the open sea takes one dark sea colour. This is a display rule on the photo's colours, not a data layer.
@@ -35,7 +39,8 @@ The wide satellite images show the sea only near the coast; farther out they hol
 ## Files
 
 - `src/looks.js`: every look parameter as data (ground colours, building colours, light, sky, fog, post-processing).
-- `src/world.js`: data loading, merged building geometry, roads, trees, ground, flood, light with shadows, post-processing.
+- `src/world.js`: data loading, merged building geometry, roads, trees, ground, flood, light with shadows.
+- `src/tiles.js`: aerial photo tiles for close views (a building block without React).
 - `src/main.jsx`: page, camera, URL parameters.
 
 ## Sources
