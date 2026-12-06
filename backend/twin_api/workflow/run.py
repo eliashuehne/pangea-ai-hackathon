@@ -59,10 +59,7 @@ def _merge_parts(args: dict[str, Any], parts: list[ToolResult]) -> ToolResult:
         if not files:
             continue
         anchor = anchor or files[0]
-        try:
-            features += json.loads(files[0].read_text(encoding="utf-8")).get("features") or []
-        except (OSError, ValueError):
-            continue
+        features += json.loads(files[0].read_text(encoding="utf-8")).get("features") or []
     files = []
     if anchor is not None:
         merged = anchor.with_name(f"{parts[0].call_id}-merged.geojson")
