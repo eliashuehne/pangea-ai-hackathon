@@ -10,7 +10,7 @@
 ![React & Three.js](https://img.shields.io/badge/React_19-Three.js_R3F-111827?logo=react&logoColor=61DAFB)
 ![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS_17-4169E1?logo=postgresql&logoColor=white)
 
-[Watch the submission film](pangeai-video/out/mycelium.mp4?raw=true) · [Explore the city gallery](https://oracle-arm-vm.tailf637f4.ts.net/) · [Live Valencia twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Play the jury flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin?autoplay=1&jury=1) · [Local quickstart](#quickstart) · [Exposure by hazard](#today-and-with-the-plan) · [Verify five numbers](#five-numbers-to-check) · [Satellite finds](scripts/bonus/VERIFY.md)
+[Watch the submission film](pangeai-video/out/mycelium.mp4) · [Explore the city gallery](https://oracle-arm-vm.tailf637f4.ts.net/) · [Live Valencia twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Play the jury flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin?autoplay=1&jury=1) · [Local quickstart](#quickstart) · [Exposure by hazard](#today-and-with-the-plan) · [Verify five numbers](#five-numbers-to-check) · [Satellite finds](scripts/bonus/VERIFY.md)
 
 </div>
 
@@ -247,7 +247,7 @@ flowchart LR
 
 ## Submission film
 
-The one-minute film shows the Valencia case study in the running twin. We recorded it with PangeAI Demoreel. [Watch the submission film](pangeai-video/out/mycelium.mp4?raw=true) · [Recording workflow](scripts/record/README.md)
+The one-minute film shows the Valencia case study in the running twin. We recorded it with PangeAI Demoreel. [Watch the submission film](pangeai-video/out/mycelium.mp4) · [Recording workflow](scripts/record/README.md)
 
 ## Verification, receipts, and limits
 
