@@ -1,81 +1,576 @@
 // Package 4: the flight and the presenter mode.
-// This is the walking skeleton: scenes from twin/tour/tour.json, played with the keyboard.
-// Contract: twin/README.md.
+// Scenes come from twin/tour/tour.json. Format, keys and recording URLs: twin/tour/README.md.
+// Contract with the core: twin/README.md.
 //
-// Scene: { id, title, caption, duration_s, move_s, linear, view: {longitude, latitude, zoom, pitch, bearing},
-//          set: { mode, on: {river, coast, fire, heat} } }
-// URL: ?scene=<id> opens one scene in its end state, ?autoplay=1 starts the flight.
+// How the camera moves
+//   Every scene has a path: the camera drifts at constant speed from `view` to `end` over the
+//   scene's duration. When a scene starts, the camera does not jump to that path. It blends
+//   from where it is (and from how fast it was moving) onto the path over `move_s` seconds.
+//   So speed never drops to zero between scenes, and a jump with the arrow keys is as smooth
+//   as the scripted flight.
+//
+// Time
+//   The flight runs on the wall clock (performance.now), not on the frame count. At two frames
+//   per second it still takes exactly the scripted time.
+
+// ---------------------------------------------------------------- display and timing assumptions
+const DEFAULT_MOVE_S = 4; // blend onto a scene's path when the scene gives no move_s
+const JUMP_MOVE_MIN_S = 2.5; // shortest blend when a key or a click jumps to a scene
+const REJOIN_S = 2.5; // blend back onto the path after the user moved the camera by hand
+const RESUME_S = 1.2; // soft start after a pause without a camera change
+const MOMENTUM_S = 1.5; // how long the previous camera motion carries into a blend
+const COAST_S = 4; // after a scene's end, pan and zoom fade out over this time; the orbit goes on
+const LEAD_S = 1; // default wait on the start frame before ?autoplay=1 or ?play=1 begins (?lead=<s>)
+const MAX_VELOCITY_GAP_S = 1.5; // frames further apart than this give no camera velocity
+const LOG_LIMIT = 200;
+
+const VIEW_KEYS = ['longitude', 'latitude', 'zoom', 'pitch', 'bearing'];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10); // smootherstep: speed and acceleration are zero at both ends
+const lerp = (a, b, t) => a + (b - a) * t;
+const wrap180 = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
+const clock = (s) => {
+  const v = Math.max(0, Math.round(s));
+  return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`;
+};
+const zeroVelocity = () => ({ longitude: 0, latitude: 0, zoom: 0, pitch: 0, bearing: 0 });
+
+const STYLE = `
+  #slot-tour .tour-state { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--muted); }
+  #slot-tour .tour-state b { color: var(--text); font-weight: 600; }
+  #slot-tour .tour-title { margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.25; }
+  #slot-tour .tour-chapter { font-size: 11px; color: var(--muted); }
+  #slot-tour .tour-time { margin-top: 6px; display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #slot-tour .tour-time b { color: var(--text); font-weight: 600; }
+  #slot-tour .tour-bar { margin-top: 6px; display: flex; gap: 2px; height: 14px; align-items: center; }
+  #slot-tour .tour-seg { position: relative; height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--muted) 28%, transparent); cursor: pointer; padding: 0; border: 0; min-width: 2px; }
+  #slot-tour .tour-seg.gap { margin-left: 4px; }
+  #slot-tour .tour-seg:hover { height: 8px; }
+  #slot-tour .tour-seg i { position: absolute; inset: 0; background: var(--network); transform-origin: left center; transform: scaleX(0); }
+  #slot-tour .tour-seg.done i { transform: scaleX(1); opacity: 0.55; }
+  #slot-tour .tour-keys { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.9; }
+`;
 
 export default {
   async init(ctx) {
     const data = await ctx.optionalJson('twin/tour/tour.json', { scenes: [] });
-    const scenes = (data && data.scenes) || [];
-    const slot = ctx.ui.slot('tour');
-    let index = -1;
-    let playing = false;
-    let elapsed = 0;
+    const chapters = new Map(((data && data.chapters) || []).map((c) => [c.id, c]));
+    const problems = [];
 
-    function draw() {
-      const s = scenes[index];
-      slot.innerHTML = `
-        <h2>Flight</h2>
-        <div class="legend-block"><b>${playing ? 'Playing' : 'Paused'}</b> ${s ? `· ${index + 1} / ${scenes.length} · ${esc(s.title || s.id)}` : `· ${scenes.length} scenes`}<br>
-        <kbd>Space</kbd> play / pause &nbsp; <kbd>←</kbd> <kbd>→</kbd> scene &nbsp; <kbd>R</kbd> restart</div>`;
+    // ---------------------------------------------------------------- scenes
+    const scenes = ((data && data.scenes) || []).filter((s, i) => {
+      const ok = s && s.id && s.view && VIEW_KEYS.every((k) => Number.isFinite(s.view[k])) && s.duration_s > 0;
+      if (!ok) problems.push(`scene ${i + 1} needs id, duration_s and a full view`);
+      return ok;
+    });
+    let offset = 0;
+    for (const s of scenes) {
+      s._end = { ...s.view };
+      for (const k of VIEW_KEYS) if (s.end && Number.isFinite(s.end[k])) s._end[k] = s.end[k];
+      s._move = Math.min(s.duration_s, Math.max(0, s.move_s ?? DEFAULT_MOVE_S));
+      s._steps = [...(s.steps || [])].sort((a, b) => (a.at_s || 0) - (b.at_s || 0));
+      s._offset = offset;
+      offset += s.duration_s;
     }
-
-    function go(i, { instant = false } = {}) {
-      if (!scenes.length) return;
-      index = Math.max(0, Math.min(scenes.length - 1, i));
-      const s = scenes[index];
-      elapsed = 0;
-      if (s.set) ctx.set(s.set, { instant });
-      if (s.view) {
-        if (instant) ctx.view.set(s.view);
-        else ctx.view.flyTo(s.view, { duration_s: s.move_s ?? 4, linear: !!s.linear });
+    const total = offset;
+    if (data && Number.isFinite(data.target_s) && scenes.length && Math.abs(total - data.target_s) > 0.01) {
+      problems.push(`the scenes add up to ${clock(total)}, the target is ${clock(data.target_s)}`);
+    }
+    for (const s of scenes) {
+      for (const text of [s.caption, s.sub, ...s._steps.flatMap((p) => [p.caption, p.sub])]) {
+        if (text && /\d/.test(String(text).replace(/\{\{[^}]*\}\}/g, ''))) problems.push(`scene "${s.id}" has a typed number in its text`);
       }
-      ctx.ui.caption(s.caption ? esc(s.caption) : null);
-      draw();
     }
 
-    ctx.onFrame((dt) => {
-      if (!playing || index < 0) return false;
-      elapsed += dt;
-      if (elapsed >= (scenes[index].duration_s ?? 8)) {
-        if (index < scenes.length - 1) go(index + 1);
-        else {
-          playing = false;
-          draw();
+    // ---------------------------------------------------------------- state of the flight
+    let phase = 'idle'; // 'idle' no scene yet | 'run' the clock runs | 'paused'
+    let auto = false; // true: the next scene starts by itself. false: a scene holds at its end until a key
+    let single = false; // true while ?scene=<id>&play=1 plays one scene
+    let index = -1;
+    let sceneT = 0; // seconds into the current scene
+    let fired = 0; // how many steps of the current scene have run
+    let anchor = null; // { cam, vel, t0, blend_s }: where the blend onto the scene's path starts
+    let lastNow = 0;
+    let lastSet = null; // the camera this module set last (bearing not wrapped)
+    let velocity = zeroVelocity();
+    let userMoved = false;
+    let openedCard = false;
+    let endAnnounced = false;
+    let startTimer = 0;
+    let cued = false; // true after cue(): the start frame is shown, the scene has not begun
+    const captionsOn = ctx.params.get('caption') !== '0'; // ?caption=0 records clean plates without text
+    const log = [];
+
+    function emit(type, extra = {}) {
+      const detail = { type, scene: index >= 0 ? scenes[index].id : null, at_ms: performance.now(), ...extra };
+      log.push(detail);
+      if (log.length > LOG_LIMIT) log.shift();
+      try {
+        window.dispatchEvent(new CustomEvent('twin:tour', { detail }));
+      } catch (e) {
+        /* no listeners needed */
+      }
+    }
+
+    // ---------------------------------------------------------------- what a scene switches on
+    const worstIds = () => ctx.controls.filter((c) => (c.group ?? 'worst') === 'worst').map((c) => c.id);
+
+    function applyPatch(st, patch, worst) {
+      if (!patch) return;
+      if (patch.mode) st.mode = patch.mode;
+      if (patch.all != null) for (const id of worst) st.on[id] = !!patch.all;
+      if (patch.on) for (const [id, v] of Object.entries(patch.on)) st.on[id] = !!v;
+    }
+
+    /** State after every scene before `i`, plus the start of scene `i` (or its end, with its steps). */
+    function stateFor(i, withSteps) {
+      const worst = worstIds();
+      const st = { mode: 'today', on: Object.fromEntries(worst.map((id) => [id, false])) };
+      for (let k = 0; k <= i; k++) {
+        applyPatch(st, scenes[k].set, worst);
+        if (k < i || withSteps) for (const p of scenes[k]._steps) applyPatch(st, p.set, worst);
+      }
+      return st;
+    }
+
+    function stepState(patch) {
+      const worst = worstIds();
+      const st = { mode: undefined, on: {} };
+      applyPatch(st, patch, worst);
+      const out = { on: st.on };
+      if (st.mode) out.mode = st.mode;
+      return out;
+    }
+
+    // ---------------------------------------------------------------- captions
+    function token(key, receipts) {
+      if (key.startsWith('control:')) {
+        const [id, field = 'note'] = key.slice(8).split('.');
+        const c = ctx.controls.find((x) => x.id === id);
+        return c && c[field] ? esc(c[field]) : '<span class="badge missing">label missing</span>';
+      }
+      const n = ctx.numbers.get(key);
+      if (!n) return `<span class="badge missing" title="${esc(key)} is not in data/numbers.json">receipt missing</span>`;
+      receipts.add(n.call_id ? `receipt ${n.call_id}` : 'no receipt yet');
+      return `<b>${esc(ctx.formatValue(n.value))}</b>`;
+    }
+
+    function showCaption(text, sub) {
+      if (!text || !captionsOn) return ctx.ui.caption(null);
+      const receipts = new Set();
+      const fill = (t) => esc(t).replace(/\{\{\s*([^}]+?)\s*\}\}/g, (m, key) => token(key, receipts));
+      const main = fill(text);
+      const small = [sub ? fill(sub) : '', ...receipts].filter(Boolean).join(' · ');
+      ctx.ui.caption(main + (small ? `<small>${small}</small>` : ''));
+    }
+
+    function lastCaption(s) {
+      const withText = s._steps.filter((p) => p.caption !== undefined);
+      const p = withText[withText.length - 1];
+      return p ? [p.caption, p.sub] : [s.caption, s.sub];
+    }
+
+    // ---------------------------------------------------------------- clicking for the audience
+    async function pickAt(where) {
+      try {
+        const d = ctx.deckgl;
+        const vp = d.getViewports()[0];
+        let x = vp.width / 2;
+        let y = vp.height / 2;
+        if (where && Number.isFinite(where.longitude)) [x, y] = vp.project([where.longitude, where.latitude]);
+        const picks = d.pickMultipleObjects({ x, y, radius: 3, depth: 6 });
+        for (const p of picks) {
+          if (!p.layer) continue;
+          const def = await ctx.ready(String(p.layer.id).split('-')[0]).catch(() => null);
+          if (!def || !def.onClick) continue;
+          const card = def.onClick(p, ctx);
+          if (card) {
+            openedCard = true;
+            return ctx.select(card);
+          }
+        }
+      } catch (e) {
+        console.warn('[twin] tour pick', e);
+      }
+    }
+
+    function closeCard() {
+      if (openedCard) ctx.select(null);
+      openedCard = false;
+    }
+
+    function runStep(p) {
+      if (p.set) ctx.set(stepState(p.set));
+      if (p.caption !== undefined) showCaption(p.caption, p.sub);
+      if (p.pick) pickAt(p.pick);
+      if (p.select === null) closeCard();
+    }
+
+    function fireSteps(t) {
+      const s = scenes[index];
+      while (fired < s._steps.length && (s._steps[fired].at_s || 0) <= t) runStep(s._steps[fired++]);
+    }
+
+    // ---------------------------------------------------------------- camera
+    /** The scene's own path: constant drift from view to end, then a fading coast and a continuing orbit. */
+    function pathAt(s, t) {
+      const out = {};
+      const D = s.duration_s;
+      if (t <= D) {
+        for (const k of VIEW_KEYS) out[k] = lerp(s.view[k], s._end[k], t / D);
+        return out;
+      }
+      const x = t - D;
+      const coast = COAST_S * (1 - Math.exp(-x / COAST_S));
+      for (const k of VIEW_KEYS) out[k] = s._end[k] + ((s._end[k] - s.view[k]) / D) * (k === 'bearing' ? x : coast);
+      return out;
+    }
+
+    const endVelocity = (s) => Object.fromEntries(VIEW_KEYS.map((k) => [k, (s._end[k] - s.view[k]) / s.duration_s]));
+
+    function setAnchor(cam, vel, blend_s) {
+      const target = pathAt(scenes[index], sceneT);
+      const from = { ...cam };
+      from.bearing = target.bearing + wrap180(from.bearing - target.bearing); // turn the short way
+      anchor = { cam: from, vel: vel || zeroVelocity(), t0: sceneT, blend_s };
+    }
+
+    function cameraAt(t) {
+      const target = pathAt(scenes[index], t);
+      const a = anchor;
+      const x = a ? t - a.t0 : Infinity;
+      if (!a || x >= a.blend_s) return target;
+      const e = ease(clamp01(x / a.blend_s));
+      const carried = MOMENTUM_S * (1 - Math.exp(-x / MOMENTUM_S));
+      const from = {};
+      for (const k of VIEW_KEYS) from[k] = a.cam[k] + a.vel[k] * carried;
+      // Pan faster while zoomed out, so the ground moves evenly across the screen.
+      const dz = target.zoom - from.zoom;
+      const w = Math.abs(dz) < 0.02 ? e : (1 - Math.pow(2, -dz * e)) / (1 - Math.pow(2, -dz));
+      return {
+        longitude: lerp(from.longitude, target.longitude, w),
+        latitude: lerp(from.latitude, target.latitude, w),
+        zoom: lerp(from.zoom, target.zoom, e),
+        pitch: lerp(from.pitch, target.pitch, e),
+        bearing: lerp(from.bearing, target.bearing, e)
+      };
+    }
+
+    function putCamera(cam, dt) {
+      if (lastSet && dt > 0 && dt < MAX_VELOCITY_GAP_S) {
+        for (const k of VIEW_KEYS) velocity[k] = (cam[k] - lastSet[k]) / dt;
+      } else if (dt !== 0) velocity = zeroVelocity();
+      lastSet = cam;
+      ctx.view.set({ ...cam, bearing: wrap180(cam.bearing) });
+    }
+
+    // ---------------------------------------------------------------- moving between scenes
+    const holding = () => index >= 0 && sceneT >= scenes[index].duration_s;
+
+    /** Start scene i from wherever the camera is. */
+    function enter(i, { carry = 0, jump = false, cam = null, vel = null } = {}) {
+      closeCard();
+      index = i;
+      const s = scenes[i];
+      sceneT = carry;
+      fired = 0;
+      endAnnounced = false;
+      ctx.set(stateFor(i, false));
+      showCaption(s.caption, s.sub);
+      setAnchor(cam || ctx.view.get(), vel || velocity, jump ? Math.min(s.duration_s, Math.max(s._move, JUMP_MOVE_MIN_S)) : s._move);
+      lastSet = null;
+      cued = false;
+      userMoved = false;
+      emit('scene', { index: i });
+      drawScene();
+    }
+
+    function run() {
+      phase = 'run';
+      lastNow = performance.now();
+      ctx.requestRender();
+      drawState();
+    }
+
+    function go(i, { jump = true } = {}) {
+      if (!scenes.length) return;
+      clearTimeout(startTimer);
+      single = false;
+      enter(Math.max(0, Math.min(scenes.length - 1, i)), { jump });
+      run();
+    }
+
+    /** Cut to the first frame of scene i: the end of the scene before it. Does not start the clock. */
+    function cue(i) {
+      clearTimeout(startTimer);
+      closeCard();
+      const prev = scenes[i - 1];
+      ctx.set(prev ? stateFor(i - 1, true) : stateFor(i, false), { instant: true });
+      const cam = prev ? { ...prev._end } : { ...scenes[i].view };
+      velocity = prev ? endVelocity(prev) : zeroVelocity();
+      lastSet = null;
+      putCamera(cam, 0);
+      index = i;
+      sceneT = 0;
+      fired = 0;
+      endAnnounced = false;
+      anchor = null;
+      cued = true;
+      phase = 'paused';
+      if (prev) showCaption(...lastCaption(prev));
+      else showCaption(null);
+      drawScene();
+      drawState();
+      return { cam, vel: velocity };
+    }
+
+    /** Play from scene i exactly as the full flight would reach it. */
+    function start(i, { only = false, lead_s = 0 } = {}) {
+      if (!scenes.length) return;
+      const from = cue(i);
+      const begin = () => {
+        single = only;
+        auto = !only;
+        enter(i, { cam: from.cam, vel: from.vel });
+        run();
+        emit('start', { only });
+      };
+      if (lead_s > 0) startTimer = setTimeout(begin, lead_s * 1000);
+      else begin();
+    }
+
+    /** Open scene i in its end state. */
+    function showEnd(i) {
+      clearTimeout(startTimer);
+      closeCard();
+      const s = scenes[i];
+      index = i;
+      sceneT = s.duration_s;
+      fired = s._steps.length;
+      endAnnounced = true;
+      anchor = null;
+      cued = false;
+      single = false;
+      phase = 'paused';
+      ctx.set(stateFor(i, true), { instant: true });
+      velocity = zeroVelocity();
+      lastSet = null;
+      putCamera({ ...s._end }, 0);
+      showCaption(...lastCaption(s));
+      drawScene();
+      drawState();
+    }
+
+    function pause(byHand = false) {
+      if (phase !== 'run') return;
+      phase = 'paused';
+      velocity = zeroVelocity();
+      if (byHand) ctx.ui.toast('Flight paused. Space continues.');
+      emit('pause', { byHand });
+      drawState();
+    }
+
+    function resume() {
+      if (index < 0) return start(0);
+      auto = true;
+      single = false;
+      if (cued) {
+        enter(index, { cam: lastSet || ctx.view.get(), vel: velocity });
+        run();
+        return emit('start', { only: false });
+      }
+      lastSet = null;
+      setAnchor(ctx.view.get(), zeroVelocity(), userMoved ? REJOIN_S : RESUME_S);
+      userMoved = false;
+      run();
+      emit('resume');
+    }
+
+    function toggle() {
+      clearTimeout(startTimer);
+      if (!scenes.length) return;
+      if (phase === 'run' && holding()) {
+        // The scene is over and waits: Space continues the flight, or starts it again after the last scene.
+        auto = true;
+        single = false;
+        if (index >= scenes.length - 1) start(0);
+        else enter(index + 1), run();
+        return;
+      }
+      if (phase === 'run') pause();
+      else resume();
+    }
+
+    const next = () => (index < scenes.length - 1 ? go(index + 1) : null);
+    const prev = () => go(Math.max(0, index - 1));
+
+    function restart() {
+      if (!scenes.length) return;
+      auto = false;
+      single = false;
+      cue(0);
+      showCaption(scenes[0].caption, scenes[0].sub);
+      emit('restart');
+    }
+
+    function chapterStep(dir) {
+      if (index < 0) return go(0);
+      const cur = scenes[index].chapter;
+      if (dir > 0) {
+        const i = scenes.findIndex((s, k) => k > index && s.chapter !== cur);
+        if (i >= 0) go(i);
+      } else {
+        let i = index;
+        while (i > 0 && scenes[i - 1].chapter === cur) i--; // first scene of this chapter
+        if (i === index && i > 0) {
+          const before = scenes[i - 1].chapter;
+          i--;
+          while (i > 0 && scenes[i - 1].chapter === before) i--;
+        }
+        go(i);
+      }
+    }
+
+    // ---------------------------------------------------------------- frame
+    ctx.onFrame(() => {
+      if (phase !== 'run' || index < 0) return false;
+      const now = performance.now();
+      const dt = Math.max(0, (now - lastNow) / 1000);
+      lastNow = now;
+      sceneT += dt;
+      for (let guard = scenes.length; guard >= 0; guard--) {
+        const s = scenes[index];
+        if (sceneT < s.duration_s) break;
+        if (auto && !single && index < scenes.length - 1) {
+          fireSteps(Infinity);
+          enter(index + 1, { carry: sceneT - s.duration_s });
+        } else {
+          if (!endAnnounced) {
+            endAnnounced = true;
+            fireSteps(Infinity);
+            emit(index >= scenes.length - 1 && !single ? 'end' : 'hold');
+            drawState();
+          }
+          break;
         }
       }
-      return false;
+      fireSteps(sceneT);
+      putCamera(cameraAt(sceneT), dt);
+      drawTime();
+      return true;
     });
 
-    ctx.keys.on('space', () => {
-      playing = !playing;
-      if (playing && (index < 0 || index === scenes.length - 1)) go(0);
-      draw();
-    }, 'Flight: play / pause');
-    ctx.keys.on('right', () => go(index + 1), 'Flight: next scene');
-    ctx.keys.on('left', () => go(index - 1), 'Flight: previous scene');
-    ctx.keys.on('r', () => {
-      playing = false;
-      go(0);
-    }, 'Flight: back to the first scene');
+    ctx.onInteraction(() => {
+      userMoved = true;
+      if (phase === 'run') pause(true);
+    });
 
-    draw();
+    // ---------------------------------------------------------------- panel
+    const slot = ctx.ui.slot('tour');
+    slot.innerHTML = `
+      <style>${STYLE}</style>
+      <h2>Flight</h2>
+      <div class="tour-state"><b data-t="state"></b><span data-t="count"></span></div>
+      <div class="tour-title" data-t="title"></div>
+      <div class="tour-chapter" data-t="chapter"></div>
+      <div class="tour-time"><span data-t="left"></span><span data-t="total"></span></div>
+      <div class="tour-bar">${scenes
+        .map((s, i) => `<button class="tour-seg${i > 0 && s.chapter !== scenes[i - 1].chapter ? ' gap' : ''}" data-i="${i}" style="flex:${s.duration_s} 1 0" title="${esc(s.title || s.id)}"><i></i></button>`)
+        .join('')}</div>
+      <div class="tour-keys"><kbd>Space</kbd> play / pause &nbsp; <kbd>←</kbd> <kbd>→</kbd> scene &nbsp; <kbd>R</kbd> restart</div>`;
+    const el = Object.fromEntries([...slot.querySelectorAll('[data-t]')].map((n) => [n.dataset.t, n]));
+    const segs = [...slot.querySelectorAll('.tour-seg')];
+    const fills = segs.map((n) => n.firstElementChild);
+    slot.querySelector('.tour-bar').addEventListener('click', (e) => {
+      const b = e.target.closest('.tour-seg');
+      if (b) go(Number(b.dataset.i));
+    });
+    let shownSecond = -1;
 
-    const wanted = ctx.params.get('scene');
-    if (wanted) {
-      await ctx.allReady();
-      const i = scenes.findIndex((s) => s.id === wanted);
-      if (i >= 0) go(i, { instant: true });
+    function drawState() {
+      let label = 'Paused';
+      if (phase === 'idle') label = 'Ready';
+      else if (phase === 'run' && holding()) label = index >= scenes.length - 1 && !single ? 'Finished' : 'Holding';
+      else if (phase === 'run') label = 'Playing';
+      el.state.textContent = label;
+      el.count.textContent = index >= 0 ? `· scene ${index + 1} of ${scenes.length}` : `· ${scenes.length} scenes`;
     }
-    if (ctx.params.get('autoplay') === '1') {
+
+    function drawScene() {
+      const s = scenes[index];
+      el.title.textContent = s ? s.title || s.id : 'Space starts the flight';
+      const ch = s && chapters.get(s.chapter);
+      el.chapter.textContent = ch ? ch.title : '';
+      segs.forEach((n, i) => n.classList.toggle('done', i < index));
+      fills.forEach((n, i) => {
+        if (i !== index) n.style.transform = '';
+      });
+      shownSecond = -1;
+      drawState();
+      drawTime();
+    }
+
+    function drawTime() {
+      const s = scenes[index];
+      if (!s) {
+        el.left.textContent = '';
+        el.total.innerHTML = `<b>${clock(0)}</b> / ${clock(total)}`;
+        return;
+      }
+      const t = Math.min(sceneT, s.duration_s);
+      fills[index].style.transform = `scaleX(${t / s.duration_s})`;
+      const second = Math.floor(s._offset + t);
+      if (second === shownSecond) return;
+      shownSecond = second;
+      el.left.textContent = `${clock(Math.ceil(s.duration_s - t))} left in scene`;
+      el.total.innerHTML = `<b>${clock(second)}</b> / ${clock(total)}`;
+    }
+
+    drawScene();
+    if (problems.length) ctx.ui.status('tour', `flight: ${problems.join('; ')}`, true);
+
+    // ---------------------------------------------------------------- keys
+    ctx.keys.on('space', toggle, 'Flight: play / pause');
+    ctx.keys.on('right', next, 'Flight: next scene');
+    ctx.keys.on('left', prev, 'Flight: previous scene');
+    ctx.keys.on('r', restart, 'Flight: back to the first scene');
+    ctx.keys.on('pagedown', () => chapterStep(1), 'Flight: next chapter');
+    ctx.keys.on('pageup', () => chapterStep(-1), 'Flight: previous chapter');
+
+    // ---------------------------------------------------------------- for the console, the film tool and tests
+    const find = (id) => (typeof id === 'number' ? id : scenes.findIndex((s) => s.id === id));
+    ctx.shared.tour = {
+      scenes,
+      total_s: total,
+      log,
+      play: () => (phase === 'run' && !holding() ? null : toggle()),
+      pause: () => pause(),
+      toggle,
+      next,
+      prev,
+      restart,
+      go: (id) => (find(id) >= 0 ? go(find(id)) : null),
+      start: (id = 0, opts) => (find(id) >= 0 ? start(find(id), opts) : null),
+      showEnd: (id) => (find(id) >= 0 ? showEnd(find(id)) : null),
+      state: () => ({ phase, auto, single, holding: holding(), index, scene: index >= 0 ? scenes[index].id : null, scene_t: sceneT, total_t: index >= 0 ? scenes[index]._offset + Math.min(sceneT, scenes[index].duration_s) : 0 })
+    };
+
+    // ---------------------------------------------------------------- URL
+    // ?scene=<id>          the scene in its end state
+    // ?scene=<id>&play=1   plays this one scene, starting from the end of the scene before it
+    // ?autoplay=1          the whole flight
+    // ?lead=<seconds>      wait on the start frame before playing (default LEAD_S)
+    const wanted = ctx.params.get('scene');
+    const autoplay = ctx.params.get('autoplay') === '1';
+    if (wanted || autoplay) {
       await ctx.allReady();
-      playing = true;
-      go(0);
+      const lead = ctx.params.has('lead') ? Math.max(0, Number(ctx.params.get('lead')) || 0) : LEAD_S;
+      const i = wanted ? find(wanted) : 0;
+      if (wanted && i < 0) ctx.ui.status('tour', `flight: no scene "${wanted}"`, true);
+      else if (wanted && ctx.params.get('play') !== '1') showEnd(i);
+      else start(i, { only: !!wanted, lead_s: lead });
     }
   }
 };

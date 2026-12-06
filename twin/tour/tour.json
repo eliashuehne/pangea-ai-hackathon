@@ -1,50 +1,181 @@
 {
-  "note": "Skeleton scenes. Package 4 replaces them with the three-minute flight. The last scene must have every worst case on.",
+  "note": "The three-minute flight. Format and recording URLs: twin/tour/README.md. Texts hold no typed number: {{id}} is filled from data/numbers.json, {{control:<id>.note}} from the worst-case switch. The last scene has every worst case on.",
+  "target_s": 180,
+  "chapters": [
+    { "id": "today", "title": "Valencia today and its worst cases" },
+    { "id": "plan", "title": "The plan" },
+    { "id": "network", "title": "The living network" },
+    { "id": "systems", "title": "City systems and finds" },
+    { "id": "finale", "title": "Every worst case on the planned city" }
+  ],
   "scenes": [
     {
       "id": "today",
+      "chapter": "today",
       "title": "Valencia today",
-      "caption": "Valencia today.",
-      "duration_s": 8,
-      "move_s": 4,
-      "view": { "longitude": -0.3745, "latitude": 39.468, "zoom": 12.3, "pitch": 52, "bearing": -16 },
-      "set": { "mode": "today", "on": { "river": false, "coast": false, "fire": false, "heat": false } }
+      "caption": "Valencia today: {{valencia.today.residents}} residents.",
+      "duration_s": 7,
+      "move_s": 0,
+      "view": { "longitude": -0.372, "latitude": 39.462, "zoom": 11.7, "pitch": 48, "bearing": -24 },
+      "end": { "zoom": 11.95, "bearing": -18 },
+      "set": { "mode": "today", "all": false }
     },
     {
-      "id": "river",
-      "title": "River flood",
-      "caption": "The river flood that comes once in 500 years.",
-      "duration_s": 14,
+      "id": "riverbed",
+      "chapter": "today",
+      "title": "The old riverbed of the Turia",
+      "caption": "The old riverbed of the Turia floods {{valencia.today.flood_river.riverbed_depth_m}} metres deep.",
+      "sub": "River flood, {{control:river.note}}",
+      "duration_s": 9,
       "move_s": 5,
-      "view": { "longitude": -0.392, "latitude": 39.476, "zoom": 13.4, "pitch": 60, "bearing": 24 },
+      "view": { "longitude": -0.384, "latitude": 39.4775, "zoom": 13.7, "pitch": 64, "bearing": 78 },
+      "end": { "longitude": -0.372, "latitude": 39.4765, "bearing": 96 },
       "set": { "on": { "river": true } }
     },
     {
-      "id": "coast",
-      "title": "Coastal flood",
-      "caption": "The storm tide on the sea level of 2100.",
+      "id": "river",
+      "chapter": "today",
+      "title": "River flood",
+      "caption": "{{valencia.today.flood_river.residents_in_zone}} residents live in the river flood zone.",
+      "sub": "River flood, {{control:river.note}}",
       "duration_s": 10,
       "move_s": 5,
-      "view": { "longitude": -0.335, "latitude": 39.455, "zoom": 12.9, "pitch": 56, "bearing": -62 },
+      "view": { "longitude": -0.372, "latitude": 39.452, "zoom": 12.3, "pitch": 54, "bearing": 150 },
+      "end": { "zoom": 12.15, "bearing": 162 }
+    },
+    {
+      "id": "coast",
+      "chapter": "today",
+      "title": "Harbour and coast",
+      "caption": "{{valencia.today.flood_coast.residents_in_zone}} residents live in the coastal flood zone.",
+      "sub": "Coastal flood, {{control:coast.note}}. The toolkit gives a zone and no water depth.",
+      "duration_s": 8,
+      "move_s": 4.5,
+      "view": { "longitude": -0.328, "latitude": 39.458, "zoom": 12.9, "pitch": 58, "bearing": -98 },
+      "end": { "latitude": 39.452, "bearing": -90 },
       "set": { "on": { "coast": true } }
     },
     {
-      "id": "plan",
-      "title": "The plan",
-      "caption": "The plan: everyone stays in Valencia, nobody lives in a zone.",
-      "duration_s": 10,
+      "id": "fire",
+      "chapter": "today",
+      "title": "Albufera and the wildfire edges",
+      "caption": "{{valencia.today.wildfire.residents_in_zone}} residents live in the wildfire zone.",
+      "sub": "Wildfire zone: {{control:fire.note}}",
+      "duration_s": 7,
+      "move_s": 4.5,
+      "view": { "longitude": -0.325, "latitude": 39.385, "zoom": 12.1, "pitch": 56, "bearing": 176 },
+      "end": { "latitude": 39.375, "zoom": 12.2 },
+      "set": { "on": { "fire": true } }
+    },
+    {
+      "id": "split",
+      "chapter": "today",
+      "title": "Heat, and a city in parts",
+      "caption": "Extreme heat: the data show it for the whole city.",
+      "sub": "{{control:heat.note}}",
+      "duration_s": 9,
       "move_s": 5,
-      "view": { "longitude": -0.3745, "latitude": 39.468, "zoom": 12.1, "pitch": 48, "bearing": 10 },
-      "set": { "mode": "plan" }
+      "view": { "longitude": -0.371, "latitude": 39.46, "zoom": 11.6, "pitch": 44, "bearing": 20 },
+      "end": { "zoom": 11.7, "bearing": 12 },
+      "set": { "on": { "heat": true } },
+      "steps": [
+        { "at_s": 4.5, "caption": "With the streets in the hazard zones closed, Valencia splits into {{valencia.today.network.parts}} parts." }
+      ]
+    },
+    {
+      "id": "plan",
+      "chapter": "plan",
+      "title": "The plan",
+      "caption": "The plan: nobody lives in a hazard zone and nobody leaves Valencia.",
+      "duration_s": 20,
+      "move_s": 6,
+      "view": { "longitude": -0.376, "latitude": 39.462, "zoom": 12.1, "pitch": 50, "bearing": -30 },
+      "end": { "zoom": 12.35, "bearing": -8 },
+      "set": { "mode": "plan", "all": false },
+      "steps": [
+        {
+          "at_s": 10,
+          "caption": "{{valencia.plan.residents_moved}} residents move to safe land that is already built on, {{valencia.plan.mean_move_m}} metres on average.",
+          "sub": "The cleared land becomes parkland."
+        }
+      ]
+    },
+    {
+      "id": "district",
+      "chapter": "plan",
+      "title": "One district, its numbers and its receipt",
+      "caption": "Each district shows its numbers and the receipt for them.",
+      "duration_s": 15,
+      "move_s": 5,
+      "view": { "longitude": -0.39, "latitude": 39.487, "zoom": 14.1, "pitch": 55, "bearing": -40 },
+      "end": { "bearing": -22 },
+      "steps": [
+        { "at_s": 6, "pick": true }
+      ]
+    },
+    {
+      "id": "network",
+      "chapter": "network",
+      "title": "The living network",
+      "caption": "The street network is grown with a rule from biology: residents are the food, hazard zones are blocked ground.",
+      "duration_s": 16,
+      "move_s": 6,
+      "view": { "longitude": -0.376, "latitude": 39.472, "zoom": 12.5, "pitch": 46, "bearing": 28 },
+      "end": { "zoom": 12.7, "bearing": 44 }
+    },
+    {
+      "id": "crossings",
+      "chapter": "network",
+      "title": "Crossings over the old riverbed",
+      "caption": "The network crosses the old riverbed on {{valencia.plan.network.riverbed_crossings}} bridges raised above the flood level.",
+      "duration_s": 15,
+      "move_s": 5,
+      "view": { "longitude": -0.366, "latitude": 39.474, "zoom": 14.2, "pitch": 66, "bearing": -150 },
+      "end": { "longitude": -0.358, "latitude": 39.468, "bearing": -136 },
+      "set": { "on": { "river": true } }
+    },
+    {
+      "id": "lines",
+      "chapter": "network",
+      "title": "What follows the network",
+      "caption": "Tram lines, tree rows, power cables and the routes to the shelters follow this network.",
+      "duration_s": 14,
+      "move_s": 5,
+      "view": { "longitude": -0.364, "latitude": 39.483, "zoom": 13.4, "pitch": 58, "bearing": -64 },
+      "end": { "zoom": 13.55, "bearing": -50 },
+      "set": { "on": { "river": false } }
+    },
+    {
+      "id": "energy",
+      "chapter": "systems",
+      "title": "Solar and wind sites",
+      "caption": "Solar and wind sites are on the cells with the highest yield outside the zones.",
+      "duration_s": 13,
+      "move_s": 5,
+      "view": { "longitude": -0.372, "latitude": 39.5, "zoom": 12.2, "pitch": 52, "bearing": 168 },
+      "end": { "zoom": 12.35, "bearing": 178 }
+    },
+    {
+      "id": "finds",
+      "chapter": "systems",
+      "title": "Finds of the satellite model",
+      "caption": "Our own model detects buildings and parks inside the zones from satellite images.",
+      "duration_s": 12,
+      "move_s": 5,
+      "view": { "longitude": -0.345, "latitude": 39.448, "zoom": 13.3, "pitch": 56, "bearing": 110 },
+      "end": { "bearing": 124 }
     },
     {
       "id": "all",
-      "title": "Every worst case",
-      "caption": "Every worst case at once.",
-      "duration_s": 12,
-      "move_s": 6,
-      "view": { "longitude": -0.37, "latitude": 39.455, "zoom": 11.7, "pitch": 55, "bearing": -30 },
-      "set": { "on": { "river": true, "coast": true, "fire": true, "heat": true } }
+      "chapter": "finale",
+      "title": "Every worst case at once",
+      "caption": "All worst cases switched on: {{valencia.plan.residents_in_zone}} residents in a hazard zone, {{valencia.plan.districts_cut_off}} districts cut off.",
+      "sub": "Every number on screen links to its receipt.",
+      "duration_s": 25,
+      "move_s": 7,
+      "view": { "longitude": -0.368, "latitude": 39.455, "zoom": 11.75, "pitch": 52, "bearing": -36 },
+      "end": { "zoom": 11.9, "bearing": -12 },
+      "set": { "mode": "plan", "all": true }
     }
   ]
 }
