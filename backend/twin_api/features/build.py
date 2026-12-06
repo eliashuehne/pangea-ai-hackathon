@@ -153,6 +153,16 @@ class Cells:
     def inside(self, c) -> bool:
         return c["inside_share"] in ("", "1", "1.0")
 
+    def interior(self, c) -> bool:
+        """Inside the city with all eight neighbour cells inside too: one cell of distance from the boundary."""
+        x, y = int(c["x"]), int(c["y"])
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                n = self.by_xy.get((x + dx, y + dy))
+                if n is None or not self.inside(n):
+                    return False
+        return True
+
     def area_m2(self, c) -> float:
         return float(c["area_ha"]) * 1e4
 
@@ -202,15 +212,17 @@ def trace(cells: Cells, members: set) -> list:
             if not outs:
                 del edges[cur]
             prev, cur = cur, nxt
-        simple = []
-        n = len(ring)
-        for k in range(n):
-            a, b, c = ring[k - 1], ring[k], ring[(k + 1) % n]
-            if (b[0] - a[0], b[1] - a[1]) != (c[0] - b[0], c[1] - b[1]) and \
-               not ((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) == 0
-                    and (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]) > 0):
-                simple.append(b)
-        rings.append(simple)
+        # a hole ring touches itself where two hole cells meet at a corner: split it there
+        for loop in split_loops(ring):
+            simple = []
+            n = len(loop)
+            for k in range(n):
+                a, b, c = loop[k - 1], loop[k], loop[(k + 1) % n]
+                cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+                if cross != 0:
+                    simple.append(b)
+            if len(simple) >= 4:
+                rings.append(simple)
 
     def signed(ring):  # in index space j points down: positive here means clockwise on the map
         s = 0
@@ -238,6 +250,26 @@ def trace(cells: Cells, members: set) -> list:
             pts.append(pts[0])
             coords.append(pts)
         out.append(coords)
+    return out
+
+
+def split_loops(ring: list) -> list[list]:
+    """Split a closed vertex loop that visits a vertex twice into simple loops."""
+    out, stack = [], [ring]
+    while stack:
+        r = stack.pop()
+        seen, dup = {}, None
+        for i, v in enumerate(r):
+            if v in seen:
+                dup = (seen[v], i)
+                break
+            seen[v] = i
+        if dup is None:
+            out.append(r)
+            continue
+        i, j = dup
+        stack.append(r[i:j])
+        stack.append(r[:i] + r[j:])
     return out
 
 
@@ -412,7 +444,7 @@ def flood_park(inp: Inputs) -> tuple[list, dict]:
     for c in cells.rows:
         if c["freed"] != "1" or cells.key(c) != cfg["hazard_key"]:
             continue
-        if not cells.inside(c):
+        if not cells.interior(c):
             skipped_edge += 1
             continue
         d10, d100, d500 = (inp.depth("flood_river_rp10", c), inp.depth("flood_river_rp100", c),
@@ -450,7 +482,8 @@ def flood_park(inp: Inputs) -> tuple[list, dict]:
         props = {
             "id": sid, "feature": "flood_park", "system": "feature", "kind": f"park_stage_{s}",
             "title": titles[s], "text": texts[s],
-            "why_here": ("Land the housing plan frees in the river zone, with the hazard key flood_river. "
+            "why_here": ("Land the housing plan frees in the river zone, with the hazard key flood_river, "
+                         "at least one cell away from the city boundary. "
                          f"The stage follows the toolkit's river flood depth: stage {s} cells are "
                          + {1: "under water already in the 1-in-10-year flood.",
                             2: "dry in the 1-in-10-year flood and under water in the 1-in-100-year flood.",
@@ -509,6 +542,12 @@ def bridges(inp: Inputs) -> tuple[list, dict]:
             rec = None
         if level is None:
             continue
+        coast_rec = inp.receipts.get(f"{sid}-COAST", point) if "flood_coast" in (p.get("hazards") or []) else None
+        tide, sea = value(coast_rec, "storm_tide_rp1000"), value(coast_rec, "sea_level_2100")
+        coast_level = round(tide + sea, 3) if tide is not None and sea is not None else None
+        governing = "coast" if coast_level is not None and coast_level > level else "river"
+        if governing == "coast":
+            level, level_src = coast_level, "read_sites at the anchor: storm_tide_rp1000 plus sea_level_2100"
         soffit = round(level + fb, 2)
         num = p["id"].lower()
         props = {
@@ -526,6 +565,8 @@ def bridges(inp: Inputs) -> tuple[list, dict]:
             "water_level_rp500_m": round(level, 2), "freeboard_m": fb,
             "soffit_level_m": soffit, "clearance_above_ground_m": round(soffit - ground, 2) if ground is not None else None,
             "level_source": level_src,
+            "coastal_level_m": coast_level, "governing_flood": governing,
+            "coast_receipt": coast_rec["call_id"] if coast_rec else None,
             "trips_share": p.get("trips_share"),
             "numbers": [f"valencia.features.bridge_{num}.water_level_m", f"valencia.features.bridge_{num}.soffit_level_m"],
             "call_ids": sorted({c for c in [p.get("receipt"), p.get("receipt_anchor")] if c}),
@@ -707,7 +748,9 @@ def metro(inp: Inputs) -> tuple[list, dict]:
                                                  "line_m": round(best["line_m"]), "sub_m": round(best["sub_m"]),
                                                  "substation": best["sub"]["name"]} if best else None,
                "substations": [{"name": s["name"], "lonlat": s["lonlat"], "zone_m": round(s["zone_m"])} for s in subs],
-               "tunnel_portals_near_river_zone": len(portals), "tunnel_gates": len(merged)}
+               "tunnel_portals_near_river_zone": len(portals), "tunnel_gates": len(merged),
+               "tunnel_gates_in_river_zone": sum(1 for f in feats if f["properties"]["kind"] == "tunnel_flood_gate"
+                                                 and f["properties"].get("receipt_zone_share_flood_river") == 1)}
     return feats, summary
 
 
@@ -732,12 +775,25 @@ def early_warning(inp: Inputs, bridge_feats: list, park_feats: list, park_cells:
                 if not hits:
                     continue
                 hit = min(hits, key=lambda h: (h[0] - a[0]) ** 2 + (h[1] - a[1]) ** 2)
-                # set the gauge 30 m inside the city along the waterway
-                dx, dy = (b[0] - hit[0]) * KX, (b[1] - hit[1]) * KY
-                ll = math.hypot(dx, dy) or 1.0
-                step = min(30.0, ll / 2)
-                pt = (hit[0] + (b[0] - hit[0]) * step / ll, hit[1] + (b[1] - hit[1]) * step / ll)
-                gauges.append({"lonlat": (r6(pt[0]), r6(pt[1])), "name": pr.get("name")})
+                # walk downstream from the entry to the first point on a cell wholly inside the city
+                k0 = line.index(b)
+                path = [hit] + [tuple(v[:2]) for v in line[k0:]]
+                pt = None
+                for p0, p1 in zip(path, path[1:]):
+                    ll = math.hypot((p1[0] - p0[0]) * KX, (p1[1] - p0[1]) * KY)
+                    for t in [i * 10.0 / ll for i in range(int(ll // 10) + 1)] if ll > 0 else [0.0]:
+                        q = (p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t)
+                        c = cells.at(*q)
+                        along = math.hypot((q[0] - hit[0]) * KX, (q[1] - hit[1]) * KY)
+                        if c is not None and cells.inside(c) and along >= cfg["gauge_min_from_entry_m"]:
+                            pt = q
+                            break
+                    if pt:
+                        break
+                if pt is None:
+                    continue
+                gauges.append({"lonlat": (r6(pt[0]), r6(pt[1])), "name": pr.get("name"),
+                               "from_entry_m": round(math.hypot((pt[0] - hit[0]) * KX, (pt[1] - hit[1]) * KY))})
     merged = []
     for gpt in gauges:
         p = xy(*gpt["lonlat"])
@@ -753,8 +809,9 @@ def early_warning(inp: Inputs, bridge_feats: list, park_feats: list, park_cells:
             "id": sid, "feature": "early_warning", "system": "feature", "kind": "river_gauge",
             "title": "River gauge" + (f" on the {gpt['name']}" if gpt["name"] else ""),
             "text": "Measures the water level where the river enters the city and sends the warning to the sirens, the tunnel gates and the metro control centres.",
-            "why_here": ("Point where a mapped river (" + (gpt["name"] or "unnamed") + ") crosses the city boundary into the city, "
-                         "30 m inside, from the toolkit's waterways export."),
+            "why_here": ("Where a mapped river (" + (gpt["name"] or "unnamed") + ") of the toolkit's waterways export enters the city: "
+                         f"the first point along it at least {cfg['gauge_min_from_entry_m']} m from the boundary crossing on a cell wholly inside the city "
+                         f"({gpt['from_entry_m']} m)."),
             "waterway": gpt["name"],
             "receipt_distance_to_waterways_m": round(1000 * value(rec, "distance_to:waterways", "km")) if rec and value(rec, "distance_to:waterways", "km") is not None else None,
             "receipt_depth_rp500_m": value(rec, "flood_river"),
@@ -783,10 +840,14 @@ def early_warning(inp: Inputs, bridge_feats: list, park_feats: list, park_cells:
     # sirens in every larger part of the flood park
     allpark = set().union(*park_cells.values()) if park_cells else set()
     comps = [c for c in components(allpark) if len(c) >= cfg["park_siren_min_cells"]]
+    inzone = inp.g500["flood_river:in_zone"]
     for i, comp in enumerate(comps, 1):
         cx = sum(x for x, _ in comp) / len(comp)
         cy = sum(y for _, y in comp) / len(comp)
-        x, y = min(comp, key=lambda t: ((t[0] - cx) ** 2 + (t[1] - cy) ** 2, t))
+        share = {t: (0.0 if math.isnan(inzone[t[1] * cells.width + t[0]]) else inzone[t[1] * cells.width + t[0]]) for t in comp}
+        best_share = max(share.values())
+        x, y = min((t for t in comp if share[t] >= min(1.0, best_share)),
+                   key=lambda t: ((t[0] - cx) ** 2 + (t[1] - cy) ** 2, t))
         c = cells.by_xy[(x, y)]
         sid = f"EW-P{i:02d}"
         point = {"type": "Point", "coordinates": [r6(float(c["lon"])), r6(float(c["lat"]))]}
@@ -796,7 +857,8 @@ def early_warning(inp: Inputs, bridge_feats: list, park_feats: list, park_cells:
             "id": sid, "feature": "early_warning", "system": "feature", "kind": "siren_park",
             "title": "Siren in the flood park",
             "text": "Sounds when a river gauge sends a warning, so that park visitors leave the river zone in time.",
-            "why_here": f"Cell nearest the centre of a connected part of the flood park with {len(comp)} cells ({round(area / 1e4)} ha).",
+            "why_here": (f"Cell nearest the centre of a connected part of the flood park with {len(comp)} cells ({round(area / 1e4)} ha), "
+                         "among the cells that lie wholly in the river zone."),
             "park_part_cells": len(comp), "park_part_area_m2": round(area),
             "receipt_depth_rp500_m": value(rec, "flood_river"), "receipt_depth_rp10_m": value(rec, "flood_river_rp10"),
             "numbers": ["valencia.features.early_warning.sirens_count"],
@@ -833,14 +895,14 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
             add({"id": f"valencia.features.flood_park_stage{s}.area_km2", "unit": "km2",
                  "text": f"Area of stage {s} of the flood park, as read_sites measures the polygon.",
                  "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["receipt"],
-                            "path": f"payload.sites[id={p['id']}].area_m2", "scale": 0.000001, "round": 2}})
+                            "path": f"payload.sites[id={p['id']}].area_m2", "scale": 0.000001, "round": 3}})
             add({"id": f"valencia.features.flood_park_stage{s}.mean_depth_rp500_m", "unit": "m",
                  "text": f"Mean 1-in-500-year river flood depth over stage {s} of the flood park, from read_sites.",
                  "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["receipt"],
-                            "path": f"payload.sites[id={p['id']}].values.flood_river.mean", "round": 2}})
+                            "path": f"payload.sites[id={p['id']}].values.flood_river.mean", "round": 3}})
             add({"id": f"valencia.features.flood_park_stage{s}.water_rp500_m3", "unit": "m3",
                  "text": f"Water that stage {s} of the flood park holds in the 1-in-500-year flood: mean depth times area, both from read_sites.",
-                 "source": {"kind": "calc", "expr": "a * b * 1000000",
+                 "source": {"kind": "calc", "expr": "a * b * 1000000", "round": -3,
                             "inputs": {"a": f"valencia.features.flood_park_stage{s}.mean_depth_rp500_m",
                                        "b": f"valencia.features.flood_park_stage{s}.area_km2"}}})
         else:
@@ -854,15 +916,17 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
                  "source": script("Sum over the stage's cells of the 1-in-500-year depth (export_grid band flood_river, cell mean, "
                                   "depths over 10 m left out) times the cell area.",
                                   f"flood_park.stages.{s}.water_rp500_m3", [g500["call_id"]], grid_inputs) | {"round": -3}})
-    if all(f["properties"]["verified"] for f in park) and park:
+    park_calls = {f["properties"]["receipt"] for f in park}
+    if park and all(f["properties"]["verified"] for f in park) and len(park_calls) == 1:
+        cid = park_calls.pop()
         add({"id": "valencia.features.flood_park.area_km2", "unit": "km2",
-             "text": "Area of the flood park on the river-zone land that the housing plan frees.",
-             "source": {"kind": "calc", "expr": "a + b + c",
-                        "inputs": {k: f"valencia.features.flood_park_stage{s}.area_km2" for k, s in zip("abc", "123")}}})
+             "text": "Area of the flood park on the river-zone land that the housing plan frees: the three stages as read_sites measures them.",
+             "source": {"kind": "toolkit", "tool": "read_sites", "call_id": cid,
+                        "path": "payload.sites|sum:area_m2", "scale": 0.000001, "round": 2}})
         add({"id": "valencia.features.flood_park.water_rp500_m3", "unit": "m3",
-             "text": "Water that the whole flood park holds in the 1-in-500-year flood.",
-             "source": {"kind": "calc", "expr": "a + b + c",
-                        "inputs": {k: f"valencia.features.flood_park_stage{s}.water_rp500_m3" for k, s in zip("abc", "123")}}})
+             "text": "Water that the whole flood park holds in the 1-in-500-year flood: area times mean depth of each stage from read_sites, summed.",
+             "source": {"kind": "toolkit", "tool": "read_sites", "call_id": cid,
+                        "path": "payload.sites|sumprod:area_m2*values.flood_river.mean", "round": -3}})
     # bridges
     fbs = inp.cfg["bridges"]["freeboard_source"]
     if bridges_f:
@@ -870,11 +934,13 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
              "text": "Freeboard between the design flood level and the bridge soffit, after Devon County Council's bridges guidance.",
              "source": {"kind": "external", "url": fbs["url"], "title": fbs["title"], "call_id": None,
                         "step": "600 mm as quoted; the features apply it to the 1-in-500-year water level."}})
+        inside_repo = not Path(rel(inp.crossings_path)).is_absolute()
         add({"id": "valencia.features.bridges.count", "unit": "count", "value": len(bridges_f),
              "text": "River crossings of the network model that become bridges above the 1-in-500-year flood level.",
-             "source": script("Crossings of kind old_riverbed, river_channel or river_shallow in network/crossings.geojson.",
-                              "bridges.count", [c for f in bridges_f for c in f["properties"]["call_ids"]],
-                              [rel(inp.crossings_path)])})
+             "source": script("Crossings of kind old_riverbed, river_channel or river_shallow in network/crossings.geojson "
+                              "(network model, branch netzmodell), each confirmed by a read_sites check at its deepest point.",
+                              "bridges.count", [f["properties"]["receipt"] for f in bridges_f if f["properties"]["receipt"]],
+                              [rel(inp.crossings_path)] if inside_repo else [])})
     for f in bridges_f:
         p = f["properties"]
         num = p["crossing"].lower()
@@ -891,9 +957,24 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
              "text": f"1-in-500-year water level at crossing {p['crossing']}: ground plus flood depth.",
              "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": f"valencia.features.bridge_{num}.ground_m",
                                                                     "b": f"valencia.features.bridge_{num}.depth_rp500_m"}}})
+        level_id = f"valencia.features.bridge_{num}.water_level_m"
+        if p.get("coast_receipt"):
+            cbase = f"payload.sites[id={p['id']}-COAST].values"
+            add({"id": f"valencia.features.bridge_{num}.storm_tide_m", "unit": "m",
+                 "text": f"1-in-1000-year storm tide at the nearest station to crossing {p['crossing']}, from read_sites.",
+                 "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["coast_receipt"], "path": f"{cbase}.storm_tide_rp1000.value"}})
+            add({"id": f"valencia.features.bridge_{num}.sea_level_rise_m", "unit": "m",
+                 "text": f"Sea-level rise by 2100 (SSP5-8.5, 83rd percentile) at crossing {p['crossing']}, from read_sites.",
+                 "source": {"kind": "toolkit", "tool": "read_sites", "call_id": p["coast_receipt"], "path": f"{cbase}.sea_level_2100.value"}})
+            add({"id": f"valencia.features.bridge_{num}.coast_level_m", "unit": "m",
+                 "text": f"Coastal flood level at crossing {p['crossing']}: storm tide plus sea-level rise, before the inland fall of 0.5 m per km.",
+                 "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": f"valencia.features.bridge_{num}.storm_tide_m",
+                                                                        "b": f"valencia.features.bridge_{num}.sea_level_rise_m"}}})
+            if p.get("governing_flood") == "coast":
+                level_id = f"valencia.features.bridge_{num}.coast_level_m"
         add({"id": f"valencia.features.bridge_{num}.soffit_level_m", "unit": "m",
-             "text": f"Soffit of the bridge at crossing {p['crossing']}: 1-in-500-year water level plus the freeboard.",
-             "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": f"valencia.features.bridge_{num}.water_level_m",
+             "text": f"Soffit of the bridge at crossing {p['crossing']}: the higher of the 1-in-500-year river level and the coastal level, plus the freeboard.",
+             "source": {"kind": "calc", "expr": "a + b", "inputs": {"a": level_id,
                                                                     "b": "valencia.features.bridges.freeboard_m"}}})
     # metro
     for f in metro_f:
@@ -931,6 +1012,12 @@ def numbers(inp: Inputs, park, bridges_f, metro_f, ew_f, summary) -> list:
              "source": script("Tunnel portals are line ends where a tunnel and an open segment of the railways export meet; "
                               "portals within 300 m of a river-zone cell, merged within 50 m.", "metro.tunnel_gates",
                               [inp.cfg["railways"]["call_id"], g500["call_id"]], [inp.cfg["railways"]["path"], rel(inp.plan_dir / "cells.csv")])})
+    if gates and all(f["properties"]["verified"] for f in gates):
+        add({"id": "valencia.features.tunnel_gates.in_river_zone_count", "unit": "count",
+             "value": summary["metro"]["tunnel_gates_in_river_zone"],
+             "text": "Tunnel flood gates whose read_sites check puts them inside the river zone (zone share 1).",
+             "source": script("Count of tunnel gates whose read_sites receipt reports exposure.flood_river.zone_share = 1.",
+                              "metro.tunnel_gates_in_river_zone", [f["properties"]["receipt"] for f in gates], [])})
     g = [f for f in ew_f if f["properties"]["kind"] == "river_gauge"]
     sirens = [f for f in ew_f if f["properties"]["kind"].startswith("siren")]
     if g:
@@ -981,11 +1068,13 @@ def main(argv=None) -> int:
     cfg = load_json(CONFIG)
     plan_dir = Path(args.plan_dir) if args.plan_dir else REPO_ROOT / cfg["plan_dir"]
     crossings = Path(args.crossings) if args.crossings else REPO_ROOT / cfg["crossings"]
+    if not args.crossings and not crossings.exists() and cfg.get("crossings_snapshot"):
+        crossings = REPO_ROOT / cfg["crossings_snapshot"]["path"]
     inp = Inputs(cfg, plan_dir.resolve(), crossings.resolve())
 
     park, park_sum = flood_park(inp)
     park_all = {(int(c["x"]), int(c["y"])) for c in inp.cells.rows
-                if c["freed"] == "1" and inp.cells.key(c) == cfg["flood_park"]["hazard_key"] and inp.cells.inside(c)}
+                if c["freed"] == "1" and inp.cells.key(c) == cfg["flood_park"]["hazard_key"] and inp.cells.interior(c)}
     br, br_sum = bridges(inp)
     me, me_sum = metro(inp)
     ew, ew_sum = early_warning(inp, br, park, {0: park_all})
