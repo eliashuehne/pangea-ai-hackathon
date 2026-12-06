@@ -1274,8 +1274,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 2263,
-   "sha256": "2b5cb063ea2dd8d3a01dad00ba0ee4cfec32916c8c8d8200fb432528a39eff95",
+   "bytes": 2614,
+   "sha256": "0a095ce807b5d3cc0e52e8ef30462c3829ddfcafa6bbc32e762cb39261bba439",
    "format": "json",
    "in_git": true,
    "category": "backend",
@@ -1496,6 +1496,21 @@
    }
   },
   {
+   "path": "data/numbers.d/plan_long_moves.json",
+   "bytes": 12331,
+   "sha256": "35b5467b25d907c67590d6776cf1aa41d66bb35467b3f54256dbb197a3e3033b",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/plan_phases.json",
    "bytes": 12816,
    "sha256": "4f17c9a2790fa6c3621a1f855df60bcd4d546ea52c440cdbd088ba776197c0f7",
@@ -1557,8 +1572,8 @@
   },
   {
    "path": "data/numbers.d/transit.json",
-   "bytes": 34383,
-   "sha256": "1750afadfc90b3ca2855f850a69ab71832f8b1a34c827534809013a38cfb5f95",
+   "bytes": 115229,
+   "sha256": "96a4cc491020612a11c5c9630a06e033ca4bc8d504ca0fe1ca90c34c5f36d29b",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1587,8 +1602,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1955598,
-   "sha256": "9ec1819f9678a935d887840ac0c16e068199d61dc59aa1504354647b68987ada",
+   "bytes": 2052492,
+   "sha256": "2a1a2796ae27e27a05bfdb811dd0318075b1df924ab859c2599b3c2778a7742b",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3224,6 +3239,42 @@
    }
   },
   {
+   "path": "plan/long_moves.json",
+   "bytes": 362385,
+   "sha256": "95059766f4bf78a745647af90506bbd8bbb652b8394fbd603e845571c7cf481b",
+   "format": "json",
+   "in_git": true,
+   "category": "plan",
+   "description": null,
+   "content": {
+    "keys": [
+     "about",
+     "command",
+     "inputs",
+     "rules",
+     "zone_mask",
+     "long_move_threshold_m",
+     "cells",
+     "residents",
+     "residents_could_stay_v1_cut",
+     "cells_with_a_kept_part",
+     "kept_subcells",
+     "v1_receiving_cells_citywide",
+     "cells_with_allowed_land_citywide",
+     "residents_with_nearer_v1_receiving_cell",
+     "residents_with_nearer_allowed_land",
+     "nearer_allowed_land",
+     "nearer_safe_land",
+     "residents_by_nearest_safe_land_m",
+     "residents_by_nearest_v0e_receiving_m",
+     "residents_by_nearest_v1_receiving_m",
+     "residents_by_nearest_allowed_land_m",
+     "groups",
+     "rows"
+    ]
+   }
+  },
+  {
    "path": "plan/moves.json",
    "bytes": 38696,
    "sha256": "0beaef1fb4e5ee212406a82baa5b5eec590fd9d731b67501b62df8ecc2c903f9",
@@ -3529,6 +3580,43 @@
      "tunnel_in_zone_m",
      "verified",
      "zone_mid_lonlat"
+    ]
+   }
+  },
+  {
+   "path": "systems/crossings_events.json",
+   "bytes": 62260,
+   "sha256": "5b95767d9db794579bef4f54df29153863318b3223e13619f5a489df943d4411",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "valencia_transit_crossings_by_flood_event",
+   "description_by_owner": "valencia_transit_crossings_by_flood_event",
+   "provenance": {
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "b0896891eb575025",
+     "b208de52e1b9ee72",
+     "b7d392255c5ea965"
+    ]
+   },
+   "content": {
+    "keys": [
+     "type",
+     "name",
+     "summary",
+     "plan",
+     "generated_by",
+     "data_version",
+     "boundary_ref",
+     "method",
+     "thresholds",
+     "events",
+     "halves",
+     "hardening",
+     "call_ids",
+     "features"
     ]
    }
   },
@@ -4099,8 +4187,8 @@
   },
   {
    "path": "systems/transit.md",
-   "bytes": 19626,
-   "sha256": "1a0c539e86e78896d1ab8bd648232b0ec619ec93df0a28e90b3482d1a6d26d5c",
+   "bytes": 29788,
+   "sha256": "2e18940f00224225781caad53556553f66e57b9fde69356cfe4fcce8ee224c39",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -4135,6 +4223,28 @@
      "network"
     ]
    }
+  },
+  {
+   "path": "systems/transit_moves.json",
+   "bytes": 3686,
+   "sha256": "610a6b072e4987cd55d9e6ae4d0f827ac50ec6c3bdf5696ebd2e9a83705b8264",
+   "format": "json",
+   "in_git": true,
+   "category": "systems",
+   "description": "City systems data as JSON; see systems/README.md.",
+   "content": {
+    "keys": [
+     "summary",
+     "plan",
+     "generated_by",
+     "data_version",
+     "boundary_ref",
+     "radius_m",
+     "method",
+     "city_share_district_method",
+     "groups"
+    ]
+   }
   }
  ],
  "checks": {
@@ -4156,6 +4266,7 @@
    "data/numbers.d/README.md",
    "plan/capacity.json",
    "plan/green_access_gaps.geojson",
+   "plan/long_moves.json",
    "plan/phases.geojson",
    "plan/phases.json"
   ],
