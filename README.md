@@ -10,7 +10,7 @@
 ![React & Three.js](https://img.shields.io/badge/React_19-Three.js_R3F-111827?logo=react&logoColor=61DAFB)
 ![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS_17-4169E1?logo=postgresql&logoColor=white)
 
-[Live Valencia Twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Quickstart](#quickstart) · [Exposure Comparison](#today-and-with-the-plan) · [Five Numbers to Check](#five-numbers-to-check) · [City Systems](#city-systems) · [Docs](docs/README.md)
+[Watch Utopia by PangeAI](pangeai-video/out/utopia.mp4) · [Live Valencia Twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Quickstart](#quickstart) · [Exposure Comparison](#today-and-with-the-plan) · [Five Numbers to Check](#five-numbers-to-check) · [City Systems](#city-systems) · [Docs](docs/README.md)
 
 </div>
 
@@ -23,7 +23,7 @@ The primary city is **Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,02
 > [!NOTE]
 > **Every figure in this README, the 3D twin, and the film is auditable.** All reported metrics resolve to verified entries in [`data/numbers.json`](data/numbers.json), backed by PangeAI toolkit receipts in [`data/calllog.jsonl`](data/calllog.jsonl) and reproducible scripts checked by `twin_api.register check` and `twin_api.jury`.
 >
-> **Open item:** Only the one-minute Demoreel film and `read_sites` receipts for the 171 proposed cool-refuge buildings remain open (power and transit receipts are recorded in [`systems/receipts.json`](systems/receipts.json)). Check the [bonus verification sheet](scripts/bonus/VERIFY.md) or [run Valencia from fixtures](#run-valencia-from-fixtures) if the hosted twin is unreachable.
+> **Open item:** The `read_sites` receipts for the 171 proposed cool-refuge buildings remain open (power and transit receipts are recorded in [`systems/receipts.json`](systems/receipts.json)). Check the [bonus verification sheet](scripts/bonus/VERIFY.md) or [run Valencia from fixtures](#run-valencia-from-fixtures) if the hosted twin is unreachable.
 
 ## Headline Outcomes
 
@@ -236,9 +236,11 @@ flowchart LR
 - **Counted & audited finds:** 15 finds (8 parks, 5 liveable areas, 2 buildings) in [`data/bonus/valencia/finds.geojson`](data/bonus/valencia/finds.geojson), each confirmed inside its claimed zone and boundary by `read_sites` (calls `b9b210ba610e0c56` and `2893bcc999c38f6f`) and inspected on 25 cm PNOA aerial photos ([`scripts/bonus/VERIFY.md`](scripts/bonus/VERIFY.md); 5 unconfirmed candidates were removed).
 - **Post-flood change detection:** Comparing eight cloud-free Sentinel-2 scenes from September 2024 (before the October 2024 flood) to November 2026 flags unmapped post-flood structures inside hazard zones (`F04`, `N01` in `data/bonus/valencia/new_finds.geojson`).
 
-## Film (open)
+## Utopia by PangeAI
 
-The one-minute film is recorded from the running 3D twin via [`scripts/record/steprec.mjs`](scripts/record/README.md) (deterministic 60 fps clock-stepping capture) and PangeAI Demoreel, and follows here as a link or zipped MP4.
+[Watch the one-minute film](pangeai-video/out/utopia.mp4) or [download the Utopia logo](pangeai-video/utopia-logo.png). Utopia uses a mycelium-inspired street network to connect neighborhoods. The Valencia twin simulates river and coastal floods, maps wildfire exposure, and lets planners explore where to build homes and where residents could relocate. The closing maps show Venice, San Francisco, and New York.
+
+The footage was captured from the digital twin with the [film recorder](scripts/record/README.md) and edited with PangeAI Demoreel. The opening storm sound was synthesized for the film. The city search introduces “You Were Right” by Off Beat, licensed through PangeAI’s [Demoreel music library](https://github.com/PangeAI-Inc/demoreel#license).
 
 ## Verification, receipts, and limits
 
