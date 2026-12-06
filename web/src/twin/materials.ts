@@ -146,7 +146,6 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         varying float vRoof;
         varying vec3 vZone;
         varying float vReceive;
-        varying float vLightsOut;
         varying vec3 vWorldPos;
         varying vec3 vWorldN;
         varying vec3 vEyeDir;`,
