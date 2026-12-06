@@ -1,5 +1,6 @@
 import type { FeatureCollection } from "@/twin/api";
 import type { SaveCityReadiness, SaveCityRun } from "./saveCity";
+import type { Utopia, UtopiaPending } from "./utopia";
 import type {
   AdminCleanupResult,
   AdminDeleteResult,
@@ -86,6 +87,7 @@ export const api = {
     request<SaveCityRun | null>(`/projects/${enc(id)}/save-city/runs/${runId ? enc(runId) : "latest"}`),
   startSaveCityRun: (id: string) =>
     request<SaveCityRun>(`/projects/${enc(id)}/save-city/runs`, { method: "POST" }),
+  getUtopia: (id: string, signal?: AbortSignal) => request<Utopia | UtopiaPending>(`/projects/${enc(id)}/utopia`, { signal }),
   listJobs: (id: string) => request<JobList>(`/projects/${enc(id)}/jobs`),
   listLayers: (id: string) => request<LayerList>(`/projects/${enc(id)}/layers`),
   listNumbers: (id: string) => request<NumberList>(`/projects/${enc(id)}/numbers`),

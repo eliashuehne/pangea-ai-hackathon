@@ -11,28 +11,33 @@
   "music_start": "auto",
   "beats": [
     {
+      "id": "footage",
+      "kind": "clip",
+      "src": "clips/footage.mp4",
+      "frame": "full",
+      "caption": "Valencia, *2024*",
+      "sketch": "Real footage of the October 2024 flood."
+    },
+    {
+      "id": "creating",
+      "kind": "clip",
+      "src": "clips/creating.mp4",
+      "frame": "full",
+      "sketch": "Creating Valencia in the app."
+    },
+    {
       "id": "valencia",
       "kind": "clip",
-      "src": "clips/valencia_trim.mp4",
+      "src": "clips/valencia_v7.mp4",
       "frame": "full",
-      "sketch": "Valencia in one continuous take (score ed9f58a).",
-      "cut": "clips/valencia_full.mp4 (cut_long_shot.py, rec/valencia_full_v6.takes.json) from 1.0 s"
+      "sketch": "Valencia, calm continuous take (score 99b8294)."
     },
     {
       "id": "cities",
       "kind": "clip",
-      "src": "clips/cities.mp4",
+      "src": "clips/cities2.mp4",
       "frame": "full",
-      "sketch": "Cities from above in quick order: zones light up, then the plan turns the cleared land green.",
-      "cut": "clips/cities_list.txt: Venice 0.3 to 3.5 s at 1.33x, San Francisco and New York 0.8 to 4.8 s at 1.67x (takes in _agent/entwuerfe/film/staedte of the film session, recorded with rec/batch.py)"
-    },
-    {
-      "id": "karachi",
-      "kind": "clip",
-      "src": "clips/karachi_cap.mp4",
-      "frame": "full",
-      "sketch": "Karachi with today's zones, slow zoom. No text.",
-      "cut": "city-karachi-nah take 0.3 to 3.5 s"
+      "sketch": "Venice, San Francisco, New York from above."
     }
   ]
 }

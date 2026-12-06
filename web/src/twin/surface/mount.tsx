@@ -21,8 +21,11 @@ import { twinHost } from "./host";
 import { createSurface, type Surface } from "./index.js";
 import { keys } from "./keys";
 import { withLead } from "./leads.js";
+import { CityChatPanel } from "./CityChatPanel";
 import { ProposalPanel } from "./ProposalPanel";
+import { SmartPlannerPopover } from "./SmartPlannerPopover";
 import { connect, ui } from "./ui";
+import { usePlanMode } from "./usePlanMode";
 import { useSaveCity } from "./useSaveCity";
 import "./surface.css";
 
@@ -51,11 +54,16 @@ export default function SurfaceMount(props: SurfaceMountProps) {
   const plannerOn = usePlanner((s) => s.on);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [proposalsOpen, setProposalsOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const saveCity = useSaveCity(props, plannerOn);
+  const recording = ["shot", "scene", "tour", "autoplay", "film"].some((k) =>
+    new URLSearchParams(window.location.search).has(k),
+  );
+  const planMode = usePlanMode(props.project, recording);
 
   // What the host reads. It always sees the latest render, so it never holds stale state.
-  const latest = useRef({ props, ortho, meta, plannerOn, navigate, saveCity });
-  latest.current = { props, ortho, meta, plannerOn, navigate, saveCity };
+  const latest = useRef({ props, ortho, meta, plannerOn, navigate, saveCity, planMode });
+  latest.current = { props, ortho, meta, plannerOn, navigate, saveCity, planMode };
 
   // Mount once per project.
   useEffect(() => {
@@ -78,6 +86,7 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       ],
       openTool(id) {
         if (id === "proposals") setProposalsOpen(true);
+        else if (id === "chat") setChatOpen(true);
         else if (id === "planner") setPlanner({ on: !latest.current.plannerOn });
         else if (id === "settings") setSettingsOpen(true);
         else if (id === "data") latest.current.navigate(`/projects/${encodeURIComponent(props.project)}/data`);
@@ -85,6 +94,9 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       },
       plannerOn: () => latest.current.plannerOn,
       closePlanner: () => setPlanner({ on: false }),
+      planAlgo: () => latest.current.planMode.algo,
+      planBusy: () => latest.current.planMode.busy,
+      setPlanAlgo: (algo) => latest.current.planMode.setAlgo(algo),
     });
     const s = createSurface(node, host);
     surface.current = s;
@@ -162,10 +174,33 @@ export default function SurfaceMount(props: SurfaceMountProps) {
   return (
     <>
       <div ref={root} />
+      <SmartPlannerPopover
+        open={planMode.popoverOpen}
+        minimized={planMode.minimized}
+        run={planMode.latestRun}
+        proposals={planMode.proposals}
+        activeRef={planMode.activeRef}
+        onSelectProposal={planMode.chooseProposal}
+        onMinimize={planMode.setMinimized}
+        onClose={() => planMode.setPopoverOpen(false)}
+        onRetry={planMode.retry}
+        onOpenCompare={() => {
+          planMode.setPopoverOpen(false);
+          setProposalsOpen(true);
+        }}
+      />
       <SidePanel open={settingsOpen} onOpenChange={setSettingsOpen} title="Viewer settings" titleId="surface-viewer-settings-title">
         <ViewOptions value={props.view} onChange={props.changeView} layout="compact" />
       </SidePanel>
       <ProposalPanel project={props.project} open={proposalsOpen} onOpenChange={setProposalsOpen} />
+      <CityChatPanel
+        key={props.project}
+        project={props.project}
+        cityName={props.cityName || props.project}
+        grids={props.grids}
+        open={chatOpen}
+        onOpenChange={setChatOpen}
+      />
     </>
   );
 }

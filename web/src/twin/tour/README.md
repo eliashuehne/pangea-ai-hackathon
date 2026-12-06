@@ -49,6 +49,8 @@ A take begins once `<body data-ready="1">` is set, the signal recorders wait for
 
 The page fires the window event `twin:tour` with `detail.type` `start`, `scene`, `step`, `hold` (a single scene ended), `end` (the list ended), `pause`, `resume`, `restart`. The same list is in `twin.shared.tour.log`. `twin.shared.tour` has `scenes`, `total_s`, `start(id, { only, lead_s, own })`, `go(id)`, `showEnd(id)`, `play()`, `pause()`, `toggle()`, `next()`, `prev()`, `restart()` and `state()` (`{ phase, index, scene, scene_t, total_t, holding, auto, single }`), with the names of the deck.gl twin. For a recorder that waits for the take: `twin.shared.tour.log.some((e) => e.type === "start")`.
 
+A list can set `rate`: it plays every scene, camera and layer playback that many times as fast as its seconds say, and the bar's clock shows real seconds. Valencia's flight (`tour.json`) plays at 1.25, so its 181 scene seconds take about 145 seconds. The film (`film.json`) has no rate and keeps its timings.
+
 ## A scene
 
 | Field | Meaning |
@@ -66,7 +68,7 @@ The page fires the window event `twin:tour` with `detail.type` `start`, `scene`,
 
 | Field | Meaning |
 |---|---|
-| `in` | `"dissolve"`: the scene starts on its own path and the last picture of the scene before fades out over it during `in_s` seconds. `"cut"`: the scene starts on its own path. `"move"`: the camera blends from where it is, with the speed it had, onto the path over the scene's `move_s`. |
+| `in` | `"dissolve"`: the scene starts on its own path and the last picture of the scene before fades out over it during `in_s` seconds. `"wipe"`: the same, but the last picture leaves from left to right behind a thin white line, for a before and after of one view (the utopia flight ends on one). `"cut"`: the scene starts on its own path. `"move"`: the camera blends from where it is, with the speed it had, onto the path over the scene's `move_s`. |
 | `view`, `end` | Camera values that replace those of the list for this scene (only the keys given). |
 | `replay` | Switches whose playback starts again from zero when the scene starts, if the scene has them on. |
 | `keys` | A path through several views in place of the drift: `[{ "t": 3.2, "zoom": 14 }, ...]`. Each key lists what changes against the view before; the camera passes every key at its time on a smooth curve. `start_speed` and `end_speed` scale the speed at the two ends: 1 keeps moving (a cut on the move), 0 starts from rest or comes to rest. |
@@ -86,11 +88,11 @@ For a dissolve `Tour.tsx` copies the canvas after the frame is drawn into a seco
 
 | Seconds | Light | What shows |
 |---|---|---|
-| 0 to 8.6 | night | The whole city. The grown network glows and grows: the front spreads over five seconds from a slow start, the tubes thin out over three seconds, then the network stands. The camera stands from 7.4 to 9 seconds. The network shows only here. |
-| 8.6 to 13 | golden hour | Down to the Ciutat de les Arts i les Ciències and along the Turia garden, no layer |
-| 13 to 23 | day | Up over the whole city: the river flood rises over one and a half seconds, then the coastal flood at the port, then the wildfire zone in the south; the buildings each one reaches take its colour |
-| 23 to 36 | day | One move out of each zone, one after the other (wildfire zone, river flood, coastal flood): the circle at the origin in the colour of the zone, the line with its dots, the circle at the destination, the roofs there turning green; after each move the buildings on freed land sink by a third and the freed land shows. The camera glides from move to move. |
-| 36 to 41 | day | The worst cases fade, the camera rises over the city: the zones are green freed land, the city stands |
+| 0 to 8.6 | night | The whole city, the camera stands. The grown network glows and grows: the front spreads over five seconds from a slow start, the tubes thin out over three seconds, then the network stands. The network shows only here. |
+| 9 to 23 | golden hour, then day | One slow move south over the whole city. From 13 s the worst cases rise one after the other: the river flood over one and a half seconds, then the coastal flood at the port, then the wildfire zone in the south; the buildings each reaches take its colour |
+| 23 to 29 | day | At the same height, two short moves one after the other: out of the wildfire zone, then out of the coastal zone. Only the hazard of the move's origin shows. |
+| 29 to 36 | day | The camera goes down to the move out of the river flood and stays there: the circle at the origin, the line with its dots, the circle at the destination, the roofs there turning green; the buildings on freed land sink and the freed land turns green |
+| 36 to 41 | day | The worst cases fade, the camera rises over the city: the zones are green freed land |
 
 The three moves are the largest of `plan/moves.json` whose origin block has freed land of that hazard alone; origin is the centre of that freed land, destination the centre of the receiving district. A move can take its own stretch of the clock (`clock`), so the moves are told one by one with pauses for the camera.
 

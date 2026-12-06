@@ -53,8 +53,11 @@ function baselineExposure(S, fig) {
   const upper = value(S, fig.zoneUpper);
   if (lower > upper) return null;
   const exact = lower === upper;
-  const count = exact ? num(S, fig.zoneLower) : `${num(S, fig.zoneLower)}–${num(S, fig.zoneUpper)}`;
-  return { exact, lead: `${count} live in modeled hazard zones.` };
+  const clause = exact
+    ? `${num(S, fig.zoneLower)} live in modeled hazard zones.`
+    : `between ${num(S, fig.zoneLower)} and ${num(S, fig.zoneUpper)} residents live in modeled hazard zones.`;
+  // clause follows "Today,"; lead starts a sentence.
+  return { exact, clause, lead: exact ? clause : `B${clause.slice(1)}` };
 }
 
 /** The topic of the current selection: city, one worst case, several worst cases, or the plan. */
@@ -88,7 +91,7 @@ export function topic(S) {
     const hasPlan = hasNumber(S, ids.plan);
     return {
       ...head,
-      lead: plan && hasPlan ? `In the plan, ${num(S, ids.plan, 'is-plan')} residents live in the ${esc(zoneOf(c))}. Today ${num(S, ids.today)} do.` : `${num(S, ids.today)} residents live in the ${esc(zoneOf(c))} today.`,
+      lead: plan && hasPlan ? `${num(S, ids.plan, 'is-plan')} residents live in the ${esc(zoneOf(c))} in the plan. Today ${num(S, ids.today)} do.` : `${num(S, ids.today)} residents live in the ${esc(zoneOf(c))} today.`,
       cmp: hasPlan ? todayPlan(S, ids, plan, c.color, 'residents in the zone with the plan') : ''
     };
   }
@@ -111,7 +114,7 @@ export function topic(S) {
     if (!all || !baseline) return { color: 'var(--o2-ink-3)', kicker: 'Worst cases', sub: '', lead: `${esc(names.slice(0, -1).join(', '))} and ${esc(names[names.length - 1])} are on.`, lines };
     return {
       color: 'var(--o2-ink-3)', kicker: 'All counted zones', sub: '',
-      lead: [plan && planLead, `Today, ${baseline.lead}`].filter(Boolean).join(' '),
+      lead: [plan && planLead, `Today, ${baseline.clause}`].filter(Boolean).join(' '),
       cmp: comparison,
       lines
     };
@@ -122,7 +125,7 @@ export function topic(S) {
       : [];
     return {
       color: 'var(--o2-plan)', kicker: 'Plan', sub: '',
-      lead: [planLead, baseline && `Today, ${baseline.lead}`].filter(Boolean).join(' '),
+      lead: [planLead, baseline && `Today, ${baseline.clause}`].filter(Boolean).join(' '),
       cmp: comparison,
       lines: moves
     };
@@ -156,8 +159,10 @@ export function html(S, t) {
     : t.kicker
       ? `<div class="o2-head"><span class="o2-dot"></span><b>${esc(t.kicker)}</b>${t.sub ? `<span>${esc(t.sub)}</span>` : ''}</div>`
       : '';
+  // A statement that opens with its number shows the number large on a line of its own, the sentence under it.
+  const hero = !t.object && typeof t.lead === 'string' && /^<(button|span) class="o2-num/.test(t.lead);
   return `${head}
-    ${t.lead ? `<p class="o2-lead"${t.status ? ' role="status"' : ''}>${t.lead}</p>` : ''}
+    ${t.lead ? `<p class="o2-lead${hero ? ' is-hero' : ''}"${t.status ? ' role="status"' : ''}>${t.lead}</p>` : ''}
     ${t.playChanges ? '<button class="o2-fold" data-act="play-changes">Play changes</button>' : ''}
     ${t.changeEvidence ? '<button class="o2-fold" data-act="change-evidence">Scene evidence</button>' : ''}
     ${t.share != null ? `<div class="o2-share" title="Share of the residents who live in a hazard zone today"><i style="width:${t.share.toFixed(2)}%"></i></div>` : ''}

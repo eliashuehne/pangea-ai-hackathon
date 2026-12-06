@@ -123,3 +123,28 @@ class PlannerRun(BaseModel):
     created_at: datetime | None = None
     updated_at: datetime | None = None
     raw: dict[str, Any] | None = None
+
+
+class ChatMessageIn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=2000)
+
+
+class ChatRequest(BaseModel):
+    messages: list[ChatMessageIn] = Field(min_length=1, max_length=20)
+
+
+HazardOverlay = Literal["river", "coast", "fire", "landslide", "liquefaction"]
+
+
+class ShowHazardAction(BaseModel):
+    type: Literal["show_hazard"] = "show_hazard"
+    layer: HazardOverlay
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    tools_used: list[str] = Field(default_factory=list)
+    receipt_ids: list[str] = Field(default_factory=list)
+    mode: Literal["llm", "deterministic"] = "deterministic"
+    map_actions: list[ShowHazardAction] = Field(default_factory=list)

@@ -2,12 +2,12 @@
 
 [Back to README](../README.md) · [Documentation Hub](README.md) · [Architecture](../ARCHITECTURE.md)
 
-Every push to `main` runs the checks on GitHub-hosted runners and then deploys to the oc server (Oracle ARM VM, 2 cores, 11 GiB RAM). Currently CI runs a minimal fast backend smoke check (`backend smoke tests`: API liveness/readiness and repo layout guardrails, with the full and PostGIS test shards paused to keep CI builds around a minute), next to the web build and the lint job. A single `checks` job gates the deploy. Pull requests and pushes to other branches start no CI; run the checks from the README locally before you push.
+Every push to `main` builds and deploys directly on the oc server (Oracle ARM VM, 2 cores, 11 GiB RAM). CI tests, lint gates, and pre-deploy database backups are currently paused for fast deploys; run the checks from the README locally before you push.
 
 Two jobs run on a self-hosted runner on the oc server. The runner runs as the system user `deploy`, which is in the `docker` group and has no sudo.
 
 - `build-oc` builds the images on the server while the checks run on GitHub. They are tagged `pangea-digital-twin-backend:<tag>` and `pangea-digital-twin-web:<tag>` with `<tag>` the first 12 characters of the commit SHA (`TWIN_IMAGE_TAG` in `compose.prod.yaml`).
-- `deploy` runs `.github/deploy/oc.sh release`, which puts the checkout and the images live.
+- `deploy` runs `.github/deploy/oc.sh migrate` against the running database, then runs `.github/deploy/oc.sh release` to put the new checkout and images live.
 
 The release layout on the server:
 
@@ -84,12 +84,12 @@ The runner refuses every job whose ref is not `refs/heads/main` through the job-
 
 ## Database migrations
 
-The database on the server keeps its data across deploys, so every change to it is a migration that runs once per database. The one-shot `migrate` service (`python -m twin_api.init_db`) runs on every start, holding a Postgres advisory lock:
+The database on the server keeps its data across deploys, so every change to it is a migration that runs once per database. The one-shot `migrate` service (`python -m twin_api.init_db`) holds a Postgres advisory lock. Production runs it before replacing containers, so each migration must be compatible with the previous release:
 
 1. Alembic schema revisions in `backend/alembic/versions/` (`upgrade heads`).
 2. Data migrations in `backend/twin_api/data_migrations/`, in id order. Each one that finishes is recorded in the `data_migrations` table and never runs again.
 
-A data migration is a module `d<NNNN>_<what>.py` with a docstring (its first line is the description) and `upgrade(engine)`. It must be idempotent, because it is recorded only after it returns. It raises when it cannot finish: `migrate` then exits non-zero, `compose --wait` reports the failure, the API and worker keep their previous containers and the release step fails, which triggers the rollback. Raising `Skip` leaves it pending without failing, for example when a setting turns it off. Never edit a migration after it is merged; add a new one. To refresh data that an earlier migration copied (for example changed files in `data/city/`), write a new migration that replaces it.
+A data migration is a module `d<NNNN>_<what>.py` with a docstring (its first line is the description) and `upgrade(engine)`. It must be idempotent, because it is recorded only after it returns. It raises when it cannot finish. If the production migration fails, the workflow stops before replacing live containers. PostgreSQL lock waits time out after two seconds, with up to six total migration attempts. Raising `Skip` leaves it pending without failing, for example when a setting turns it off. Never edit a migration after it is merged; add a new one. To refresh data that an earlier migration copied (for example changed files in `data/city/`), write a new migration that replaces it.
 
 The current data migrations (`d0001` to `d0011`) create the Valencia project, replay its import from `data/calllog.jsonl` into revision 1 (skipped while `TWIN_SEED=0`), copy `data/city/valencia` and fixture layers into PostGIS, record revisions in the PostGIS history, and backfill grids, network strike frames, system evidence, and city-scoped register numbers.
 

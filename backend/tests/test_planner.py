@@ -28,6 +28,7 @@ def test_planner_contract_examples_match_models():
     models.Scorecard.model_validate_json((EXAMPLES / "planner-scorecard.json").read_text(encoding="utf-8"))
     models.ProposalListResponse.model_validate_json((EXAMPLES / "planner-proposals.json").read_text(encoding="utf-8"))
     models.PlannerRun.model_validate_json((EXAMPLES / "planner-run.json").read_text(encoding="utf-8"))
+    models.ChatResponse.model_validate_json((EXAMPLES / "planner-chat.json").read_text(encoding="utf-8"))
 
 
 def test_min_cost_flow_places_all_residents_and_respects_capacity():
@@ -92,6 +93,83 @@ def test_smart_planner_strategies_and_explanation_with_mock_nim(monkeypatch):
     assert len(default_strategies()) >= 3
     fallback_text = explain_tradeoffs([(default_strategies()[0], "proposals/smart-1", sc)])
     assert "88.4" in fallback_text
+
+
+def test_city_chat_langgraph_and_deterministic_fallback(monkeypatch):
+    from fastapi.testclient import TestClient
+    from twin_api.main import app
+    from twin_api.planner.chat import run_city_chat
+    from twin_api.sources import FixtureSource
+
+    monkeypatch.setenv("TWIN_DATA_SOURCE", "fixture")
+    monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
+    monkeypatch.delenv("NOUS_API_KEY", raising=False)
+    source = FixtureSource(REPO_ROOT)
+    projects_list = source.list_projects()
+    pid = projects_list[0].id
+
+    res = run_city_chat(source, pid, [models.ChatMessageIn(role="user", content="What are the biggest problems in this city?")])
+    assert res.mode == "deterministic"
+    assert res.reply
+    assert "city_overview" in res.tools_used
+    assert "Verified figures:" not in res.reply
+
+    # Also test the LangGraph create_react_agent tool-calling loop with a mocked LLM endpoint.
+    monkeypatch.setenv("NVIDIA_API_KEY", "mock-key")
+    llm_turns = []
+
+    def respond_chat(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        llm_turns.append(body)
+        if len(llm_turns) == 1:
+            return httpx.Response(200, json={"choices": [{"message": {
+                "content": "",
+                "tool_calls": [{
+                    "id": "call_1",
+                    "type": "function",
+                    "function": {"name": "city_overview", "arguments": "{}"},
+                }, {
+                    "id": "show_areas",
+                    "type": "function",
+                    "function": {
+                        "name": "offer_hazard_overlays",
+                        "arguments": '{"layers": ["river", "coast", "river"]}',
+                    },
+                }],
+            }}]})
+        return httpx.Response(200, json={"choices": [{"message": {
+            "content": "The river and coastal flood zones are mapped.",
+        }}]})
+
+    with httpx.Client(transport=httpx.MockTransport(respond_chat)) as client:
+        llm_res = run_city_chat(
+            source, pid,
+            [models.ChatMessageIn(role="user", content="What are the biggest problems in this city?")],
+            client=client,
+        )
+        assert llm_res.mode == "llm"
+        assert "city_overview" in llm_res.tools_used
+        assert llm_res.reply == "The river and coastal flood zones are mapped."
+        assert llm_res.model_dump()["map_actions"] == [
+            {"type": "show_hazard", "layer": "river"},
+            {"type": "show_hazard", "layer": "coast"},
+        ]
+        system_context = next(
+            message["content"] for message in llm_turns[0]["messages"] if message["role"] == "system"
+        )
+        assert projects_list[0].name in system_context
+        assert '"residents"' in system_context
+
+    monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
+
+    with TestClient(app) as client:
+        resp = client.post(f"/api/v1/projects/{pid}/planner/chat", json={
+            "messages": [{"role": "user", "content": "What are the biggest flood problems?"}],
+        })
+        assert resp.status_code == 200, resp.text
+        data = resp.json()
+        assert data["reply"]
+        assert "city_overview" in data["tools_used"]
 
 
 def test_all_14_evaluators_registered():
@@ -162,3 +240,72 @@ def test_proposal_layers_and_selected_proposal_in_postgis(monkeypatch):
             connection.execute(text("DELETE FROM projects WHERE id = :p"), {"p": project_id})
         engine.dispose()
         _engine.cache_clear()
+
+
+def test_city_chat_discovers_layers_in_the_published_project_revision(monkeypatch):
+    if not (url := os.environ.get("TEST_DATABASE_URL")):
+        pytest.skip("set TEST_DATABASE_URL to a disposable PostGIS database")
+
+    from fastapi.testclient import TestClient
+
+    from twin_api.db import create_database_engine, require_database_url, revision_layers
+    from twin_api.main import app
+
+    monkeypatch.setenv("DATABASE_URL", url)
+    monkeypatch.setenv("TWIN_DATA_SOURCE", "postgis")
+    monkeypatch.setenv("SAVE_CITY_LLM_PROVIDER", "nvidia")
+    monkeypatch.setenv("NVIDIA_API_KEY", "mock-key")
+    monkeypatch.delenv("NOUS_API_KEY", raising=False)
+    engine = create_database_engine(require_database_url())
+    project_id = f"chat-test-{uuid.uuid4().hex[:8]}"
+    other_id = f"{project_id}-other"
+
+    config = Config(REPO_ROOT / "backend/alembic.ini")
+    with engine.connect() as connection:
+        config.attributes["connection"] = connection
+        command.upgrade(config, "heads")
+        connection.commit()
+
+    with engine.begin() as connection:
+        connection.execute(insert(projects), [
+            {"id": project_id, "name": "Chat Test", "current_revision": 2},
+            {"id": other_id, "name": "Other Project", "current_revision": 1},
+        ])
+        connection.execute(insert(revisions), [
+            {"project_id": project_id, "revision": 1},
+            {"project_id": project_id, "revision": 2},
+            {"project_id": other_id, "revision": 1},
+        ])
+        connection.execute(insert(revision_layers), [
+            {"project_id": project_id, "revision": 1, "key": "flood.old", "title": "Older flood map", "receipt_ids": ["old"]},
+            {"project_id": project_id, "revision": 2, "key": "flood.current", "title": "Published flood map", "receipt_ids": ["current"]},
+            {"project_id": other_id, "revision": 1, "key": "flood.other", "title": "Other flood map", "receipt_ids": ["other"]},
+        ])
+
+    def respond(endpoint, **kwargs):
+        messages = kwargs["json"]["messages"]
+        if messages[-1]["role"] == "user":
+            message = {"tool_calls": [{
+                "id": "find_layers",
+                "function": {"name": "inspect_layer", "arguments": '{"query": "flood"}'},
+            }]}
+        else:
+            layers = json.loads(messages[-1]["content"])["layers"]
+            message = {"content": ", ".join(layer["title"] for layer in layers)}
+        return httpx.Response(200, request=httpx.Request("POST", endpoint), json={"choices": [{"message": message}]})
+
+    monkeypatch.setattr(httpx, "post", respond)
+    try:
+        with TestClient(app) as client:
+            response = client.post(f"/api/v1/projects/{project_id}/planner/chat", json={
+                "messages": [{"role": "user", "content": "Which flood maps are available?"}],
+            })
+        assert response.status_code == 200, response.text
+        answer = response.json()
+        assert answer["mode"] == "llm"
+        assert answer["reply"] == "Published flood map"
+        assert answer["receipt_ids"] == ["current"]
+    finally:
+        with engine.begin() as connection:
+            connection.execute(projects.delete().where(projects.c.id.in_((project_id, other_id))))
+        engine.dispose()

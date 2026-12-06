@@ -28,6 +28,7 @@ export interface ProjectSummary {
   updated_at?: string | null;
   job?: JobProgress | null;
   thumbnail?: string | null; // href of the 3D preview of the current revision
+  thumbnail_build?: string | null; // deployed build the preview was captured on
 }
 
 export interface JobProgress {

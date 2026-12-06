@@ -45,12 +45,12 @@ const SELECT_CLASS =
   "border-input bg-background text-foreground focus-visible:ring-ring h-9 w-full rounded-md border px-3 text-sm focus-visible:ring-2";
 
 const KIND_LABELS: Record<ProposalKind, string> = {
-  quick: "Quick",
+  quick: "Default",
   smart: "Smart",
-  v0e: "v0e",
+  v0e: "Baseline v0e",
   save_city: "Save the city",
   auto: "Auto",
-  manual: "Manual",
+  manual: "Custom",
 };
 
 const fmtInt = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -346,9 +346,9 @@ export function ProposalPanel({
         <section className="grid gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold">Generate city proposals</h3>
+              <h3 className="text-sm font-semibold">Generate city plans</h3>
               <p className="text-muted-foreground text-xs">
-                Run the deterministic quick planner or the multi-strategy smart planner.
+                Compute a fast balanced plan or explore multiple adaptive strategies with Smart mode.
               </p>
             </div>
           </div>
@@ -365,7 +365,7 @@ export function ProposalPanel({
               ) : (
                 <Zap />
               )}
-              Run Quick Planner
+              Generate Default Plan
             </Button>
             <Button
               size="sm"
@@ -377,7 +377,7 @@ export function ProposalPanel({
               ) : (
                 <Sparkles />
               )}
-              Run Smart Planner
+              Generate Smart Plans
             </Button>
           </div>
 
@@ -414,8 +414,8 @@ export function ProposalPanel({
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold">
                     {latestRun.mode === "smart"
-                      ? "Smart planner trade-off explanation"
-                      : "Planner summary"}
+                      ? "Smart strategy comparison"
+                      : "Plan summary"}
                   </span>
                   {latestRun.proposals.length > 0 ? (
                     <Badge variant="outline" className="text-[10px]">

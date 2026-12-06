@@ -33,6 +33,8 @@ export interface SurfaceFlight {
 
 export interface SurfaceState {
   mode: "today" | "plan";
+  planAlgo?: "default" | "smart";
+  planBusy?: boolean;
   on: Record<string, boolean>;
   progress?: Record<string, number>;
   ground?: string | null;
@@ -63,6 +65,7 @@ export interface SurfaceHost {
   state(): SurfaceState;
   controls(): SurfaceControl[];
   setMode(mode: "today" | "plan"): void;
+  setPlanAlgo?(algo: "default" | "smart"): void;
   toggle(id: string): void;
   setAll(on?: boolean): void;
   numbers: { get(id: string): RegistryNumber | null };
@@ -88,11 +91,15 @@ export interface SurfaceHost {
     retry: boolean;
     text: string | null;
     canPlay: boolean;
+    /** The utopia draft of the city can be played (GET /utopia). */
+    canUtopia?: boolean;
     active: boolean;
     scenes: { id: string; title: string }[];
     warnings: string[];
     start(): void;
     play(scene?: string): void;
+    /** Plays the utopia draft: new parks, moves out of the zones, the city from above, then today and after. */
+    utopia?(): void;
     close(): void;
     hasEvidence(): boolean;
     evidence(): void;

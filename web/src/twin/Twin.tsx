@@ -29,7 +29,7 @@ import {
   type Grid,
   type NumberEntry,
 } from "./api";
-import { exposeTwin, startFromUrl } from "./core/expose";
+import { exposeTwin, shared, startFromUrl } from "./core/expose";
 import { createNumbers } from "./core/numbers";
 import { SurfaceMount } from "./core/surface";
 import { twin, useTwin } from "./core/store";
@@ -142,7 +142,9 @@ function FilmCue({ active }: { active: boolean }) {
 /** Moves the clock of the store once per frame. Everything that plays reads the store, not a clock of its own. */
 function TwinClock() {
   useFrame((_, dt) => {
-    twin.step(dt);
+    // While the flight runs, its layers play at the flight's rate (tour/engine.ts `rate`).
+    const flight = (shared as { tour?: { rate?: number; state: () => { phase: string } } }).tour;
+    twin.step(dt, flight?.rate && flight.state().phase === "run" ? flight.rate : 1);
   });
   return null;
 }
@@ -958,9 +960,9 @@ export function Twin({ project, name, center, revision }: {
   const layerContext = useMemo<LayerContext | null>(
     () =>
       data.meta
-        ? { project, meta: data.meta, grids: data.grids, numbers, target, revision, previewPose: start, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
+        ? { project, meta: data.meta, grids: data.grids, numbers, target, revision, previewPose: center && !query.has("place") ? start : null, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
         : null,
-    [project, data.meta, data.grids, numbers, revision, start, time, generated, meshes.buildings],
+    [project, data.meta, data.grids, numbers, revision, start, center, query, time, generated, meshes.buildings],
   );
   const error = dataError ?? meshError;
 
