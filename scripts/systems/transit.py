@@ -7,9 +7,10 @@ Valencia, plan read from plan/districts.geojson (any plan in that format).
    lattice (the centres of the 50 m sub-cells of the 100 m grid). The plan
    declares residents per district only, so a district's residents are spread
    evenly over its samples. Samples are pooled into bins of 4 x 5 cells of the
-   100 m grid (about 400 m north-south by 390 m east-west); each bin becomes a
-   point at its residents' centroid. Residents are rounded with the
-   largest-remainder method so the points add up to the plan total.
+   100 m grid (about 400 m north-south by 390 m east-west) and split by road
+   part (step 2), so each point belongs to exactly one part; a point sits at
+   its residents' centroid. Residents are rounded with the largest-remainder
+   method so the points add up to the plan total.
 2. Road components. The street network without the segments that run through
    a counted zone, rebuilt as scripts/network_check.py builds its variant
    without_paths_bridge_at_0.5: footways, paths, steps, cycleways, pedestrian
@@ -20,20 +21,22 @@ Valencia, plan read from plan/districts.geojson (any plan in that format).
    a neighbouring cell). The script reproduces that variant's two largest
    parts for today's residents (data/derived/valencia_network_check.json)
    and stops if it cannot.
-3. Crossings. From every node where a populated part meets the cut network,
-   the shortest way (at most 3 km) over cut road segments, or along the
-   railways, to a different populated part. Duplicates (shared in-zone edge,
-   see below) keep the way with less length in the zones. Each crossing
-   gets its length inside the counted zones (river and coast from the 50 m
-   grid, the other zones from the 100 m grid, any share above 0), the deepest
-   river flood depth on it (1-in-500 years from the 50 m grid; for a like-for-
-   like comparison 1-in-500, 1-in-100 and 1-in-10 years from the 100 m grid),
-   the residents of the two parts it joins and its catchment on each side:
-   the plan residents of that part (50 m samples) for whom its end on their
-   side is the nearest end among crossings of the same mode and pair. A crossing links the smaller of its two
-   catchments; crossings are ranked by linked residents per metre inside the
-   zones. Duplicates: shared in-zone edge, in-zone midpoints closer than
-   120 m, the same bridge name, or at least 30 % shared 50 m zone cells.
+3. Crossings. From every node where a populated part meets the rest of the
+   network, the shortest way (at most 3 km) over cut road segments, or along
+   the railways, to the nearest node of each other populated part. Ways
+   between the same two parts are duplicates when they share an in-zone
+   edge, their in-zone midpoints are less than 120 m apart, they carry the
+   same bridge name, or they share at least 30 % of their 50 m zone cells;
+   the way with less length in the zones stays. Each crossing gets its
+   length inside the counted zones (river and coast from the 50 m grid, the
+   other zones from the 100 m grid, any share above 0), the deepest river
+   flood depth on it (1-in-500 years from the 50 m grid; for a like-for-like
+   comparison 1-in-500, 1-in-100 and 1-in-10 years from the 100 m grid), the
+   residents of the two parts it joins and its catchment on each side: the
+   plan residents of that part (50 m samples) for whom its end on their side
+   is the nearest end among crossings of the same mode and pair. A crossing
+   links the smaller of its two catchments; crossings are ranked by linked
+   residents per metre inside the zones.
 4. Reach. Share of residents within 400 m (and 800 m as a sensitivity) of a
    line: today's railways by type, and any line file passed with --lines.
    Distance is to the line, not to stations (the toolkit has no station
