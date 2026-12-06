@@ -32,6 +32,23 @@ TWIN_TOP_COMPONENTS = {
     "Twin.tsx", "ProjectDataPanel.tsx", "SidePanel.tsx", "ViewOptions.tsx", "ViewerSettings.tsx",
 }
 
+# Copies of palette hues in other files of the twin: file -> {key in that file: key of `hue`}.
+# A copy must equal the hue of the light set. New code reads web/src/twin/e1/code.ts instead
+# of adding a copy; do not add files here to make a new copy pass.
+COPIES = {
+    "web/src/twin/look.ts": {
+        "flood_river": "river", "flood_coast": "coast", "wildfire": "fire",
+        "landslide": "landslide", "liquefaction": "liquefaction", "district": "plan", "outline": "plan",
+    },
+    "web/src/twin/scene/e1.ts": {"river": "river", "coast": "coast", "fire": "fire", "plan": "plan"},
+    # "CONST.key" reads the key inside `const CONST = { ... }`.
+    "web/src/twin/scene/Hazards.tsx": {"RIVER.edge": "river", "COAST.tint": "coast", "FIRE.tint": "fire", "HEAT.tint": "heat"},
+}
+# Copies that differ from the palette on 2026-12-05: the tones the second city proposed before
+# the layers session set landslide and liquefaction. A fixed entry may stay until the list is
+# cleaned up (so the order of merges cannot break main); never add one.
+KNOWN_DRIFT = {("web/src/twin/look.ts", "landslide"), ("web/src/twin/look.ts", "liquefaction")}
+
 # Rule files that must keep their pointer to the design rules.
 POINTERS = {"AGENTS.md": "docs/twin-design.md", "web/AGENTS.md": "docs/twin-design.md",
             "docs/decisions.md": "twin-design.md"}
@@ -88,6 +105,27 @@ def test_e1_hues_match_the_design_rules():
         f"hues differ between docs/twin-design.md and web/src/twin/e1/code.ts: {wrong}; "
         f"hues in the code without a row in the rules: {extra}. A colour of the twin changes only "
         "with Johannes' decision: change the rules and the code in the same PR and name the decision"
+    )
+
+
+def test_copies_of_the_palette_do_not_drift():
+    light = _code_hues("LIGHT")
+    drift = set()
+    for doc, keys in COPIES.items():
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        pairs = dict(PAIR.findall(text))
+        for key, hue in keys.items():
+            found = pairs.get(key)
+            if "." in key:  # a key inside one named constant
+                const, inner = key.split(".")
+                block = re.search(rf"const {const}\b[^=]*=\s*\{{([^}}]*)\}}", text)
+                found = dict(PAIR.findall(block.group(1))).get(inner) if block else None
+            if found and found.lower() != light[hue]:
+                drift.add((doc, key))
+    new_drift = sorted(drift - KNOWN_DRIFT)
+    assert not new_drift, (
+        f"copies of palette hues that differ from web/src/twin/e1/code.ts: {new_drift}. "
+        "One subject has one hue (docs/twin-design.md, section 3): read the hue from e1/code.ts"
     )
 
 
