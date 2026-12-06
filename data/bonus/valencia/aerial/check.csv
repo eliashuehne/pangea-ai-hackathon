@@ -1,0 +1,21 @@
+id,class,verdict,reason
+F01,park,stimmt,Baumbestand im Turia-Garten im alten Flussbett; der Umriss folgt dem Baumrand und lässt den Fußballplatz im Süden aus.
+F02,building,stimmt,Großer Wohnblock mit Ziegeldächern und Innenhöfen an einer Kreuzung; der Umriss deckt sich mit dem Gebäude.
+F03,liveable_area,stimmt,"Dichter Dorfkern aus Reihenhäusern mit Ziegeldächern südlich des neuen Turia-Betts, umgeben von Feldern; der Umriss liegt auf den Häusern und lässt Höfe und Straßen als Lücken aus."
+F04,building_site,zweifelhaft,"Das Luftbild vom Mai 2024 zeigt an der Stelle eine unbebaute Brache mit Gestrüpp auf einem erschlossenen, leeren Grundstück der Hafen-Logistikzone, und auch das Satellitenbild von Google Maps zeigt dort nur die Brache; die neue Struktur von 2026 ist auf keinem hochaufgelösten Bild prüfbar."
+F05,park,stimmt,Dichter Baumbestand mit Wegen im Turia-Garten im alten Flussbett.
+F06,building,zweifelhaft,"Der Umriss enthält eine lange Halle mit rotem Dach und ein kleineres Gebäude, aber der Belegpunkt liegt auf dem gepflasterten Platz östlich der Halle; etwa 20 m weiter westlich läge er auf dem Dach."
+F07,liveable_area,stimmt,Mehrgeschossige Wohnhäuser mit Dachterrassen an der Südseite eines Wohnblocks.
+F08,park,stimmt,Stadtpark mit dichtem Baumbestand und geschwungenen Wegen zwischen Wohnanlagen.
+F09,building,stimmt,"Sieben lange, gleich gebaute Hallen mit Wellblechdach am Sportboothafen füllen den Umriss; der Belegpunkt liegt auf der Kante eines Dachs."
+F10,liveable_area,stimmt,Dichtes Viertel aus kleinen Reihenhäusern mit Ziegeldächern und engen Gassen nahe dem Hafen.
+R01,building_site,zweifelhaft,Im Mai 2024 war die Fläche schon ein Lkw- und Autoparkplatz auf Schotter oder Asphalt im Gewerbegebiet; die dunkle Fläche von 2026 hat genau dessen Umriss und kann auch neuer Asphalt statt eines Baus sein.
+R02,building_site,zweifelhaft,"Im Mai 2024 offene, befestigte Fläche neben einem Parkplatz und einem Kreisverkehr in der Bahn- und Hafenzone; die Verdunklung von 2026 ist auf diesem Luftbild nicht prüfbar und kann auch neuer Asphalt sein."
+R03,liveable_area,stimmt,"Alter, dichter Ortskern mit Reihenhäusern und Ziegeldächern; nur der Südrand des Umrisses streift ein größeres Gebäude mit grauem Dach."
+R04,liveable_area,stimmt,"Dorfkern mit Reihenhäusern entlang der Hauptstraße, der Südteil desselben Dorfs wie F03."
+R05,park,stimmt,Baumbestand mit Wegen und einem kleinen Platz im Turia-Garten neben dem Palau de la Música.
+R06,park,stimmt,"Bäume, Rasen und Wege an der Südostecke des Parc de Capçalera am Westende des Turia-Gartens."
+R07,park,stimmt,Bepflanzter Uferpark mit Bäumen und Wegen am Nordufer des Kanals beim Oceanogràfic; das südliche Viertel des Umrisses liegt allerdings auf dem Wasser.
+R08,park,stimmt,Baumbestand in den Jardins del Real (Vivers).
+R09,park,stimmt,Bepflanzter Garten mit Bäumen und Wegen im Turia-Garten neben dem Museu de les Ciències.
+R10,park,falsch,"Unbebaute Brache mit trockenem Gestrüpp auf einem erschlossenen, leeren Grundstück der Hafen-Logistikzone, ohne Wege oder Bepflanzung; Modell und WorldCover lesen das Gestrüpp als Grünfläche."
