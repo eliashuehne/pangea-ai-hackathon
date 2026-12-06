@@ -1281,8 +1281,10 @@ def main() -> int:
 
 
 def register_fragment(cfg, kpi, shelters, inputs):
-    files = [v["path"] for v in inputs.values()]
-    calls = sorted({v["call_id"] for v in inputs.values() if v.get("call_id")})
+    # the regional roads only feed the regional entries below
+    core = {k: v for k, v in inputs.items() if k != "roads_regional"}
+    files = [v["path"] for v in core.values()]
+    calls = sorted({v["call_id"] for v in core.values() if v.get("call_id")})
     base = {"kind": "script", "script": "backend/twin_api/systems/shelters.py",
             "command": "uv run python -m twin_api.systems.shelters (from backend/)", "inputs": files, "call_ids": calls}
 
