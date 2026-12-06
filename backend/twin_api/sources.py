@@ -27,12 +27,14 @@ from .db import (
     create_database_engine,
     database_url,
     projects,
+    revision_assets,
     revision_city_parts,
     revision_layers,
     revision_numbers,
 )
 
 from .paths import REPO_ROOT
+from .storage import default_storage, sha256_file
 
 
 class Project(BaseModel):
@@ -66,6 +68,42 @@ class NumberEntry(BaseModel):
     source: dict[str, Any]
 
 
+class GridBand(BaseModel):
+    layer: str
+    unit: str | None = None
+    aggregation: str | None = None
+
+
+class Extent(BaseModel):
+    west: float
+    south: float
+    east: float
+    north: float
+
+
+class GridMeta(BaseModel):
+    width: int
+    height: int
+    cell_m: float | None
+    crs: str = "EPSG:4326"
+    extent: Extent
+    nodata: str | float | None = None
+    bands: list[GridBand]
+
+
+class AssetInfo(BaseModel):
+    """A file of the current revision, such as an export_grid GeoTIFF."""
+
+    key: str
+    kind: str  # grid
+    title: str
+    media_type: str
+    bytes: int
+    sha256: str
+    receipt_ids: list[str]
+    meta: GridMeta
+
+
 class SourceUnavailable(Exception):
     """The configured source cannot answer right now (for example, the database is down)."""
 
@@ -87,6 +125,14 @@ class DataSource(Protocol):
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
         """The project's number register, or None if the project does not exist."""
+        ...
+
+    def list_assets(self, project_id: str) -> list[AssetInfo] | None:
+        """Files of the project's current revision, or None if the project does not exist."""
+        ...
+
+    def asset_path(self, project_id: str, key: str) -> tuple[AssetInfo, Path] | None:
+        """An asset of the current revision and the local path of its bytes, or None."""
         ...
 
     def close(self) -> None: ...
@@ -153,6 +199,28 @@ class FixtureSource:
             return []
         register = json.loads(path.read_text(encoding="utf-8"))
         return [NumberEntry.model_validate(n) for n in register["numbers"]]
+
+    def _asset(self, key: str, asset: dict[str, Any]) -> tuple[AssetInfo, Path] | None:
+        path = self._path(asset["path"])
+        if not path.is_file():
+            return None
+        sha, size = sha256_file(path)
+        info = AssetInfo(key=key, kind=asset.get("kind", "grid"), title=asset["title"],
+                         media_type=asset.get("media_type", "image/tiff"), bytes=size, sha256=sha,
+                         receipt_ids=asset.get("receipt_ids", []), meta=asset["meta"])
+        return info, path
+
+    def list_assets(self, project_id: str) -> list[AssetInfo] | None:
+        entry = self._projects.get(project_id)
+        if entry is None:
+            return None
+        found = (self._asset(k, a) for k, a in sorted((entry.get("assets") or {}).items()))
+        return [f[0] for f in found if f]
+
+    def asset_path(self, project_id: str, key: str) -> tuple[AssetInfo, Path] | None:
+        entry = self._projects.get(project_id)
+        asset = (entry.get("assets") or {}).get(key) if entry else None
+        return self._asset(key, asset) if asset else None
 
     def close(self) -> None:
         pass
@@ -250,6 +318,46 @@ class PostGISSource:
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
 
+    def _asset_rows(self, connection, project_id: str, key: str | None = None):
+        query = (
+            select(revision_assets)
+            .select_from(revision_assets.join(projects, and_(
+                projects.c.id == revision_assets.c.project_id,
+                projects.c.current_revision == revision_assets.c.revision,
+            )))
+            .where(revision_assets.c.project_id == project_id)
+            .order_by(revision_assets.c.key)
+        )
+        if key is not None:
+            query = query.where(revision_assets.c.key == key)
+        return connection.execute(query).mappings()
+
+    @staticmethod
+    def _asset_info(row) -> AssetInfo:
+        return AssetInfo(key=row["key"], kind=row["kind"], title=row["title"], media_type=row["media_type"],
+                         bytes=row["bytes"], sha256=row["sha256"], receipt_ids=list(row["receipt_ids"]),
+                         meta=row["meta"])
+
+    def list_assets(self, project_id: str) -> list[AssetInfo] | None:
+        try:
+            with self.engine.connect() as connection:
+                if self._project_row(connection, project_id) is None:
+                    return None
+                return [self._asset_info(r) for r in self._asset_rows(connection, project_id)]
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+
+    def asset_path(self, project_id: str, key: str) -> tuple[AssetInfo, Path] | None:
+        try:
+            with self.engine.connect() as connection:
+                row = self._asset_rows(connection, project_id, key).first()
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+        if row is None:
+            return None
+        path = default_storage().path(row["storage_key"])
+        return (self._asset_info(row), path) if path.is_file() else None
+
     def get_city(self, project_id: str, part: str) -> bytes | None:
         try:
             with self.engine.connect() as connection:
@@ -287,6 +395,12 @@ class UnconfiguredSource:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def list_assets(self, project_id: str) -> list[AssetInfo] | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def asset_path(self, project_id: str, key: str) -> tuple[AssetInfo, Path] | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def close(self) -> None:
