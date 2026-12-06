@@ -1,0 +1,60 @@
+{
+ "note": "Legend texts of the twin modules, dumped from the running twin (branch twin at ba0fab7). Regenerate, do not edit.",
+ "blocks": [
+  {
+   "title": "Buildings",
+   "text": "The footprints come from Overture (export_features 1c93ea29099c3ea4). A building is drawn at its recorded height_m. If height_m is missing, the height is its storeys × 3 m. If storeys are missing too, the height is the mean building height of its 100 m cell from GHSL (export_grid e54371a0c1e50938). All other buildings are drawn at 9 m. The 3 m per storey and the 9 m are display assumptions.\nGround The ground shows the land cover shares and the water occurrence of each 100 m cell (export_grid 28b471bd4bc88dc6). Streets are drawn by road class (export_features b0896891eb575025). Rail lines come from export_features b7d392255c5ea965.\nCity boundary The line is the simplified outline that find_place returns for Valencia (find_place 6d3ee25abd3381f0). The toolkit computes its numbers on its own full boundary, so 100 m cells can reach past the line. The outline covers 142.6 km², and the toolkit reports 139.5 km² for the full boundary.",
+   "variant": "start"
+  },
+  {
+   "title": "No zone cell in Valencia",
+   "text": "The in_zone bands hold liquefaction in 0 of 17,857 cells, landslide in 0 of 19,105 cells, earthquake shaking in 0 of 19,160 cells. Source: export_grid, receipt 6b9539797ece4388. The registry counts 0 residents in the liquefaction zone (receipt 9924905561477caa). The registry counts 0 residents in the landslide zone (receipt 9924905561477caa).",
+   "variant": "start"
+  },
+  {
+   "title": "River flood · stage 3 of 3: 1 in 500 years",
+   "text": "The water stands at its modelled depth, at true scale. The surface runs through the depth of each 50 m cell at the centre of the cell and is interpolated between the centres. Light blue is shallow water, the darkest blue is water of 2.99 m or deeper. 24,461 cells of 50 m are wet at this stage. The depths for 1 in 10 and 1 in 100 years exist only at 100 m, so the twin draws them inside the 50 m footprint of the 1-in-500 flood. Source: export_grid, receipt b208de52e1b9ee72 and receipt 9c59901d217b616d.",
+   "variant": "?on=river"
+  },
+  {
+   "title": "Standing water",
+   "text": "11,304 cells have a depth in the raster but no share in the flood zone. The twin reads them as permanent water, draws them flat and does not count them as flood. 33 cells of the zone carry no depth and are not drawn.",
+   "variant": "?on=river"
+  },
+  {
+   "title": "Coastal flood zone",
+   "text": "The zone is the flood of 1 in 1000 years on the sea level of 2100. The toolkit gives a zone and no water depth, and its caveat reads: “defences not modelled; GLO-30 is a surface model on EGM2008, not mean sea level”. The zone appears in order of distance from the sea edge. That order is a drawing order and not a modelled flood. The line marks the inland limit of the zone. Source: export_grid, receipt b208de52e1b9ee72.",
+   "variant": "?on=coast"
+  },
+  {
+   "title": "Wildfire zone",
+   "text": "4,177 cells of 100 m have a share in the zone. The size of a dot follows that share. The flicker is decoration: the data holds a zone and no fire. Source: export_grid, receipt 6b9539797ece4388.",
+   "variant": "?on=fire"
+  },
+  {
+   "title": "Extreme heat, whole city",
+   "text": "Band hot_days gives 47.2 to 50.2 days per year across the city. Its cells are 27.8 km across, so the twin tints the whole city evenly. Source: export_grid, receipt 6b9539797ece4388.",
+   "variant": "?on=heat"
+  },
+  {
+   "title": "The plan",
+   "text": "valencia_housing_v0 v0e\nread_sites has confirmed 128 of 128 districts in plan/districts.geojson so far.\nResidents housed\n860,025\nResidents in a counted zone with the plan\n0\nResidents who move\n169,936\nMean move\n1,798 m\nLongest move\n16,479 m\nLand freed\n40.3 km²\nBuilt footprint freed\n6.43 km²\nDensity cap\n313.5 residents per ha\nDensest district\n510.7 residents per ha\nHousing districts\n128\nA filled dot marks a figure that data/numbers.json lists as verified with a receipt. An open dot marks a figure that the plan declares in plan/plan_meta.json and that is not verified yet. The button \"Plan figures and receipts\" opens every figure with its receipt.\nThe plan defines the density cap as: P90 of residents per ha over 10165 populated interior cells.",
+   "variant": "?mode=plan"
+  },
+  {
+   "title": "Freed land",
+   "text": "is drawn by the land cover that plan/freed_land_uses.json sets for its new use. The planting illustrates that cover and does not count trees. A click shows the use, its reason and its sources.\nCropland (orchards and fields)\nGrassland\nShrubland\nWetland\nTree cover",
+   "variant": "?mode=plan"
+  },
+  {
+   "title": "Housing districts",
+   "text": "are coloured by residents per ha in the plan (density_per_ha in plan/districts.geojson), from 0 to 510.7.\nColumns show the residents moving into each district (residents_moved_in in the same file). The twin draws the tallest column 800 m high. The height is a display scale and does not show a building height.",
+   "variant": "?mode=plan"
+  },
+  {
+   "title": "Moves",
+   "text": "plan/moves.json lists 527 flows with 169,935 residents. The twin draws clearly the largest flows that together carry at least 50 % of these residents (display rule). These are 51 flows with 85,133 residents. The other 476 flows are drawn as faint lines. Each flow runs from the freed land of one block to the district of another block. Line width and the dot at the arrival follow the number of residents. The colour shows a counted zone on the freed land that the flow leaves (hazards in plan/freed_land.geojson).\nriver flood zone coastal flood zone wildfire zone block without freed land\nThe file names only blocks, so the twin chooses the place inside each block and the shape of the arc. The arcs fade when the plan is complete.",
+   "variant": "?mode=plan"
+  }
+ ]
+}

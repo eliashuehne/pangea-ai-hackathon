@@ -1,0 +1,56 @@
+{
+ "world": "w3",
+ "made_from": [
+  "data/raw/f918acca8b8e9845_export-grid-land-cover-wildfire.tif",
+  "data/raw/3196f065595ece15_export-grid-land-cover-wildfire.tif"
+ ],
+ "call_ids": [
+  "f918acca8b8e9845",
+  "3196f065595ece15"
+ ],
+ "note": "Saved result of twin/src/layers/ground.js for this world: the painted ground and the tree-cover share of the 20 m land cover. Written by twin/tools/bake_ground.cjs. The twin ignores these files when the colours of the world, the fade or the scale differ.",
+ "cover_colors": "{\"tree cover\":\"#6fbf5a\",\"shrubland\":\"#a9cf7e\",\"grassland\":\"#9bd67a\",\"cropland\":\"#c3dc86\",\"herbaceous wetland\":\"#8fd0c0\",\"wetland\":\"#8fd0c0\",\"mangroves\":\"#8fd0c0\",\"moss and lichen\":\"#c9dba0\",\"bare / sparse vegetation\":\"#f0dfb0\",\"bare or sparse vegetation\":\"#f0dfb0\",\"built-up\":\"#ece6d8\",\"permanent water bodies\":\"#56b6ea\",\"water\":\"#56b6ea\",\"bare\":\"#f0dfb0\",\"snow and ice\":\"#ffffff\"}",
+ "feather": 0.045,
+ "scale": 3,
+ "share_steps": 200,
+ "cover": [
+  {
+   "file": "cover-0.webp",
+   "bounds": [
+    -0.4331676300024583,
+    39.422566243585216,
+    -0.27218953108824007,
+    39.56737466738528
+   ]
+  },
+  {
+   "file": "cover-1.webp",
+   "bounds": [
+    -0.4331676300024583,
+    39.27793748284197,
+    -0.27218953108824007,
+    39.422745906642035
+   ]
+  }
+ ],
+ "tree_cover": [
+  {
+   "file": "tree-cover-0.png",
+   "width": 896,
+   "height": 806,
+   "west": -0.4331676300024583,
+   "north": 39.56737466738528,
+   "dx": 0.0001796630568239043,
+   "dy": 0.0001796630568239043
+  },
+  {
+   "file": "tree-cover-1.png",
+   "width": 896,
+   "height": 806,
+   "west": -0.4331676300024583,
+   "north": 39.422745906642035,
+   "dx": 0.0001796630568239043,
+   "dy": 0.0001796630568239043
+  }
+ ]
+}

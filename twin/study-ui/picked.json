@@ -1,0 +1,64 @@
+{
+ "kicker": "Plan · housing district · checked with read_sites",
+ "title": "D-04-08",
+ "rows": [
+  {
+   "label": "Check with read_sites",
+   "value": "confirmed by read_sites"
+  },
+  {
+   "label": "Residents in the plan",
+   "value": 25000,
+   "unit": "residents",
+   "receipt": "480d3d3a5d83dcb1"
+  },
+  {
+   "label": "Built footprint, unchanged",
+   "value": 292492,
+   "unit": "m²",
+   "receipt": "480d3d3a5d83dcb1"
+  },
+  {
+   "label": "Area read by read_sites",
+   "value": 770393,
+   "unit": "m²",
+   "receipt": "480d3d3a5d83dcb1"
+  },
+  {
+   "label": "Density on that area",
+   "value": 324.5,
+   "unit": "residents per ha",
+   "receipt": "480d3d3a5d83dcb1"
+  },
+  {
+   "label": "Residents here today",
+   "value": 20922,
+   "unit": "residents",
+   "receipt": null,
+   "status": "computed by the plan"
+  },
+  {
+   "label": "Residents moving in",
+   "value": 4078,
+   "unit": "residents",
+   "receipt": null,
+   "status": "computed by the plan"
+  },
+  {
+   "label": "Area of the grid cells",
+   "value": 766562,
+   "unit": "m²",
+   "receipt": null,
+   "status": "computed by the plan"
+  },
+  {
+   "label": "Density on the grid cells",
+   "value": 326.1,
+   "unit": "residents per ha",
+   "receipt": null,
+   "status": "computed by the plan"
+  }
+ ],
+ "note": "The plan places this district outside every counted hazard zone, on land that is built today (rules in scripts/build_plan.py). read_sites has read this district back: it lies inside the city boundary and has no residents and no built surface in a counted zone that read_sites models here (scripts/verify_plan.py). Rows with a call id show values from that read_sites call. Rows marked \"computed by the plan\" come from scripts/build_plan.py and the 100 m grid.",
+ "source": "plan/districts.geojson"
+}
