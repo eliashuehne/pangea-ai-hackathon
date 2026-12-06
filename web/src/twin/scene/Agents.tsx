@@ -6,7 +6,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import type { RoadClass } from "../api";
 import type { Polylines } from "../geometry.worker";
 import type { AssetDetail } from "../viewPreferences";
-import { beginFx, createAgentFx, endFx, nightFactor, pushFlare, pushGround } from "./agentFx";
+import { beginFx, createAgentFx, endFx, nightFactor, pushLamp, pushGround } from "./agentFx";
 import { useWorld } from "../world/context";
 import { loadAgentAssets, type AgentAssets } from "./agentModels";
 
@@ -984,7 +984,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
 
     beginFx(fx);
     const lr2 = LIGHT_RADIUS * LIGHT_RADIUS;
-    const shadowA = 0.65 - 0.25 * night;
+    const shadowA = 0.36 - 0.06 * night;
     const pushAgentFx = (i: number, mi: number, d2: number) => {
       const px = agents.px[i];
       const pz = agents.pz[i];
@@ -1000,27 +1000,27 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
       const cx = (L.frontX + L.rearX) / 2;
       pushGround(fx.shadows, px + hx * cx, y, pz + hz * cx, hx, hz, L.length * 1.3, L.width * 1.6, shadowA, 0.15, 0, 0);
       if (d2 > lr2) return;
-      const brake = agents.brake[i] > 0 ? 1 : 0;
-      // Flares keep a minimum size on screen, so lamps still read from a few hundred metres.
-      const grow = Math.max(1, Math.sqrt(d2) * 0.012);
-      const tail = night * 0.7 + brake * (0.8 + night * 0.6);
-      const head = night;
+      const fade = 1 - THREE.MathUtils.smoothstep(d2, 80 * 80, lr2);
+      const brake = Math.min(1, agents.brake[i] / 0.18);
+      const head = night * fade;
+      const tail = Math.max(night * 0.48, brake * 0.75) * fade;
       const lx = (ox: number, oz: number) => px + hx * ox - hz * oz;
       const lz = (ox: number, oz: number) => pz + hz * ox + hx * oz;
       const ly = agents.py[i];
       if (head > 0.01) {
-        const [fx0, fy, fz] = L.front;
-        for (const sgn of [-1, 1]) pushFlare(fx.flares, lx(fx0, fz * sgn), ly + fy, lz(fx0, fz * sgn), 0.55 * grow, 1.0, 0.92, 0.78, head * 1.6);
+        const [frontX, frontY, frontZ] = L.front;
+        pushLamp(fx.lamps, lx(frontX, frontZ), ly + frontY, lz(frontX, frontZ), 0.26, 1, 0.92, 0.78, head);
+        pushLamp(fx.lamps, lx(frontX, -frontZ), ly + frontY, lz(frontX, -frontZ), 0.26, 1, 0.92, 0.78, head);
         if (night > 0.5) {
-          const reach = 18;
+          const reach = 9;
           const bx = L.frontX + reach / 2;
-          pushGround(fx.beams, lx(bx, 0), y + 0.01, lz(bx, 0), hx, hz, reach, L.width * 2.4, 1.0, 0.86, 0.62, 0.3 * night);
+          pushGround(fx.beams, lx(bx, 0), y + 0.01, lz(bx, 0), hx, hz, reach, L.width * 1.4, 1, 0.9, 0.72, 0.12 * head);
         }
       }
       if (tail > 0.01) {
-        const [rx, ry, rz] = L.rear;
-        for (const sgn of [-1, 1]) pushFlare(fx.flares, lx(rx, rz * sgn), ly + ry, lz(rx, rz * sgn), (0.35 + brake * 0.15) * grow, 1.0, 0.06, 0.03, tail * 1.4);
-        if (night > 0.5) pushGround(fx.beams, lx(L.rearX - 1.5, 0), y + 0.01, lz(L.rearX - 1.5, 0), -hx, -hz, 3.5, L.width * 1.4, 1.0, 0.05, 0.02, 0.35 * tail);
+        const [rearX, rearY, rearZ] = L.rear;
+        pushLamp(fx.lamps, lx(rearX, rearZ), ly + rearY, lz(rearX, rearZ), 0.22, 0.83, 0.12, 0.08, tail);
+        pushLamp(fx.lamps, lx(rearX, -rearZ), ly + rearY, lz(rearX, -rearZ), 0.22, 0.83, 0.12, 0.08, tail);
       }
     };
 
@@ -1218,7 +1218,7 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
           if (!p.light) continue;
           const mat = p.material as THREE.MeshStandardMaterial;
           const base = p.baseEmissive ?? 1;
-          mat.emissiveIntensity = p.light === "front" ? base * (0.2 + night * 4) : base * (0.4 + night * 2.5);
+          mat.emissiveIntensity = p.light === "front" ? base * (0.2 + night * 1.2) : base * (0.25 + night * 0.65);
         }
       }
     }
@@ -1236,8 +1236,8 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
   );
 }
 
-/** Cars closer to the camera than this get lamp flares and light pools. */
-const LIGHT_RADIUS = 450;
+/** Lamp details fade out before the camera reaches this distance in metres. */
+const LIGHT_RADIUS = 120;
 
 const AXES = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0) };
 const ONE = new THREE.Vector3(1, 1, 1);

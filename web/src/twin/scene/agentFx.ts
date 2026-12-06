@@ -3,8 +3,8 @@ import * as THREE from "three";
 /**
  * Cheap per-agent effects drawn as one instanced draw call each:
  * - contact shadows: a soft dark footprint under every car and person near the camera,
- * - lamp flares: camera-facing glow sprites at head and tail lamps (night, brakes),
- * - light pools: headlight beams and red tail glow painted on the road.
+ * - lamp markers: small camera-facing lenses for head and tail lamps,
+ * - light pools: soft, short headlight beams on the road.
  * Each buffer is filled per frame by Agents through the push* helpers.
  */
 
@@ -85,7 +85,7 @@ void main() {
 `;
 
 /** Camera-facing sprite: aCenter, aColor (rgb, intensity), aSize.x radius in metres. */
-const FLARE_VERT = /* glsl */ `
+const LAMP_VERT = /* glsl */ `
 attribute vec3 aCenter;
 attribute vec4 aColor;
 attribute vec2 aSize;
@@ -96,28 +96,26 @@ void main() {
   vColor = aColor;
   vec4 mv = viewMatrix * vec4(aCenter, 1.0);
   // Pull the sprite towards the camera so it is not swallowed by the lamp housing.
-  mv.xyz += normalize(-mv.xyz) * 0.35;
+  mv.xyz += normalize(-mv.xyz) * 0.06;
   mv.xy += position.xy * aSize.x;
   gl_Position = projectionMatrix * mv;
 }
 `;
 
-const FLARE_FRAG = /* glsl */ `
+const LAMP_FRAG = /* glsl */ `
 varying vec2 vUv;
 varying vec4 vColor;
 void main() {
   vec2 p = vUv * 2.0 - 1.0;
-  float d = dot(p, p);
-  float core = exp(-d * 18.0);
-  float halo = exp(-d * 3.5) * 0.35;
-  gl_FragColor = vec4(vColor.rgb * vColor.a * (core * 2.5 + halo), 1.0);
+  float lens = 1.0 - smoothstep(0.55, 1.0, dot(p, p));
+  gl_FragColor = vec4(vColor.rgb, vColor.a * lens);
 }
 `;
 
 export interface AgentFx {
   shadows: FxBuffer;
   beams: FxBuffer;
-  flares: FxBuffer;
+  lamps: FxBuffer;
   group: THREE.Group;
   dispose(): void;
 }
@@ -139,7 +137,7 @@ export function createAgentFx(shadowCap: number, lightCap: number): AgentFx {
     1,
   );
   const beams = fxMesh(
-    instancedQuad(lightCap * 2, { aCenter: 3, aAxis: 2, aSize: 2, aColor: 4 }),
+    instancedQuad(lightCap, { aCenter: 3, aAxis: 2, aSize: 2, aColor: 4 }),
     new THREE.ShaderMaterial({
       vertexShader: GROUND_VERT,
       fragmentShader: BEAM_FRAG,
@@ -151,31 +149,30 @@ export function createAgentFx(shadowCap: number, lightCap: number): AgentFx {
       polygonOffsetFactor: -3,
       polygonOffsetUnits: -3,
     }),
-    lightCap * 2,
+    lightCap,
     2,
   );
-  const flares = fxMesh(
+  const lamps = fxMesh(
     instancedQuad(lightCap * 4, { aCenter: 3, aSize: 2, aColor: 4 }),
     new THREE.ShaderMaterial({
-      vertexShader: FLARE_VERT,
-      fragmentShader: FLARE_FRAG,
+      vertexShader: LAMP_VERT,
+      fragmentShader: LAMP_FRAG,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
     }),
     lightCap * 4,
     3,
   );
-  for (const b of [shadows, beams, flares]) b.mesh.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e9);
+  for (const b of [shadows, beams, lamps]) b.mesh.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e9);
   const group = new THREE.Group();
-  group.add(shadows.mesh, beams.mesh, flares.mesh);
+  group.add(shadows.mesh, beams.mesh, lamps.mesh);
   return {
     shadows,
     beams,
-    flares,
+    lamps,
     group,
     dispose() {
-      for (const b of [shadows, beams, flares]) {
+      for (const b of [shadows, beams, lamps]) {
         b.mesh.geometry.dispose();
         b.mesh.material.dispose();
       }
@@ -186,14 +183,15 @@ export function createAgentFx(shadowCap: number, lightCap: number): AgentFx {
 export function beginFx(fx: AgentFx) {
   fx.shadows.n = 0;
   fx.beams.n = 0;
-  fx.flares.n = 0;
+  fx.lamps.n = 0;
 }
 
 export function endFx(fx: AgentFx) {
-  for (const b of [fx.shadows, fx.beams, fx.flares]) {
+  for (const b of [fx.shadows, fx.beams, fx.lamps]) {
     const g = b.mesh.geometry;
     g.instanceCount = b.n;
     b.mesh.visible = b.n > 0;
+    if (!b.n) continue;
     for (const name of ["aCenter", "aAxis", "aSize", "aColor"]) {
       const a = g.getAttribute(name) as THREE.InstancedBufferAttribute | undefined;
       if (!a) continue;
@@ -228,7 +226,7 @@ export function pushGround(
   col[i * 4] = r; col[i * 4 + 1] = g; col[i * 4 + 2] = bl; col[i * 4 + 3] = a;
 }
 
-export function pushFlare(b: FxBuffer, x: number, y: number, z: number, radius: number, r: number, g: number, bl: number, a: number) {
+export function pushLamp(b: FxBuffer, x: number, y: number, z: number, radius: number, r: number, g: number, bl: number, a: number) {
   if (b.n >= b.cap) return;
   const i = b.n++;
   const c = attr(b, "aCenter");
