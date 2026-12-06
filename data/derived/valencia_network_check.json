@@ -1,0 +1,285 @@
+{
+ "grid": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+ "roads": "data/raw/b0896891eb575025_export-features-roads.geojson",
+ "segments": 34221,
+ "road_classes": {
+  "footway": 13439,
+  "residential": 7337,
+  "service": 2909,
+  "primary": 1766,
+  "tertiary": 1624,
+  "pedestrian": 1331,
+  "track": 1147,
+  "secondary": 1121,
+  "cycleway": 905,
+  "unclassified": 753,
+  "unknown": 619,
+  "path": 431,
+  "steps": 359,
+  "trunk": 211,
+  "living_street": 190,
+  "motorway": 79
+ },
+ "networks": {
+  "all_ways_cut_at_0": {
+   "segments_kept": 23017,
+   "safe_residents": 696433,
+   "largest_part_residents": 354729,
+   "largest_part_share": 0.509,
+   "second_part_residents": 300614,
+   "parts_with_1000_plus_residents": 6,
+   "residents_without_road": 1841,
+   "largest_parts_centres": [
+    {
+     "residents": 354729,
+     "lon": -0.3659,
+     "lat": 39.4822
+    },
+    {
+     "residents": 300614,
+     "lon": -0.3842,
+     "lat": 39.4624
+    },
+    {
+     "residents": 9809,
+     "lon": -0.3975,
+     "lat": 39.435
+    },
+    {
+     "residents": 2175,
+     "lon": -0.3674,
+     "lat": 39.4432
+    }
+   ]
+  },
+  "all_ways_bridge_at_0": {
+   "segments_kept": 23138,
+   "safe_residents": 696433,
+   "largest_part_residents": 355727,
+   "largest_part_share": 0.511,
+   "second_part_residents": 301968,
+   "parts_with_1000_plus_residents": 6,
+   "residents_without_road": 1583,
+   "largest_parts_centres": [
+    {
+     "residents": 355727,
+     "lon": -0.3659,
+     "lat": 39.4822
+    },
+    {
+     "residents": 301968,
+     "lon": -0.3842,
+     "lat": 39.4623
+    },
+    {
+     "residents": 9819,
+     "lon": -0.3974,
+     "lat": 39.435
+    },
+    {
+     "residents": 2252,
+     "lon": -0.3672,
+     "lat": 39.4432
+    }
+   ]
+  },
+  "all_ways_cut_at_0.5": {
+   "segments_kept": 25107,
+   "safe_residents": 696433,
+   "largest_part_residents": 356492,
+   "largest_part_share": 0.512,
+   "second_part_residents": 305977,
+   "parts_with_1000_plus_residents": 7,
+   "residents_without_road": 599,
+   "largest_parts_centres": [
+    {
+     "residents": 356492,
+     "lon": -0.366,
+     "lat": 39.4822
+    },
+    {
+     "residents": 305977,
+     "lon": -0.384,
+     "lat": 39.4624
+    },
+    {
+     "residents": 9935,
+     "lon": -0.3972,
+     "lat": 39.4349
+    },
+    {
+     "residents": 2688,
+     "lon": -0.3673,
+     "lat": 39.4436
+    }
+   ]
+  },
+  "all_ways_bridge_at_0.5": {
+   "segments_kept": 25328,
+   "safe_residents": 696433,
+   "largest_part_residents": 358135,
+   "largest_part_share": 0.514,
+   "second_part_residents": 319342,
+   "parts_with_1000_plus_residents": 6,
+   "residents_without_road": 504,
+   "largest_parts_centres": [
+    {
+     "residents": 358135,
+     "lon": -0.366,
+     "lat": 39.4821
+    },
+    {
+     "residents": 319342,
+     "lon": -0.3843,
+     "lat": 39.4613
+    },
+    {
+     "residents": 1823,
+     "lon": -0.4033,
+     "lat": 39.4784
+    },
+    {
+     "residents": 1681,
+     "lon": -0.3338,
+     "lat": 39.4505
+    }
+   ]
+  },
+  "without_paths_cut_at_0": {
+   "segments_kept": 10842,
+   "safe_residents": 696433,
+   "largest_part_residents": 353992,
+   "largest_part_share": 0.508,
+   "second_part_residents": 299501,
+   "parts_with_1000_plus_residents": 8,
+   "residents_without_road": 4177,
+   "largest_parts_centres": [
+    {
+     "residents": 353992,
+     "lon": -0.366,
+     "lat": 39.4821
+    },
+    {
+     "residents": 299501,
+     "lon": -0.3844,
+     "lat": 39.4623
+    },
+    {
+     "residents": 7852,
+     "lon": -0.3943,
+     "lat": 39.4337
+    },
+    {
+     "residents": 2306,
+     "lon": -0.3674,
+     "lat": 39.4433
+    }
+   ]
+  },
+  "without_paths_bridge_at_0": {
+   "segments_kept": 10892,
+   "safe_residents": 696433,
+   "largest_part_residents": 354493,
+   "largest_part_share": 0.509,
+   "second_part_residents": 299852,
+   "parts_with_1000_plus_residents": 8,
+   "residents_without_road": 4032,
+   "largest_parts_centres": [
+    {
+     "residents": 354493,
+     "lon": -0.366,
+     "lat": 39.4821
+    },
+    {
+     "residents": 299852,
+     "lon": -0.3845,
+     "lat": 39.4623
+    },
+    {
+     "residents": 7883,
+     "lon": -0.3942,
+     "lat": 39.4337
+    },
+    {
+     "residents": 2360,
+     "lon": -0.3672,
+     "lat": 39.4433
+    }
+   ]
+  },
+  "without_paths_cut_at_0.5": {
+   "segments_kept": 11912,
+   "safe_residents": 696433,
+   "largest_part_residents": 354935,
+   "largest_part_share": 0.51,
+   "second_part_residents": 304483,
+   "parts_with_1000_plus_residents": 8,
+   "residents_without_road": 2171,
+   "largest_parts_centres": [
+    {
+     "residents": 354935,
+     "lon": -0.366,
+     "lat": 39.482
+    },
+    {
+     "residents": 304483,
+     "lon": -0.3841,
+     "lat": 39.4623
+    },
+    {
+     "residents": 8006,
+     "lon": -0.394,
+     "lat": 39.4336
+    },
+    {
+     "residents": 2688,
+     "lon": -0.3673,
+     "lat": 39.4436
+    }
+   ]
+  },
+  "without_paths_bridge_at_0.5": {
+   "segments_kept": 12015,
+   "safe_residents": 696433,
+   "largest_part_residents": 355624,
+   "largest_part_share": 0.511,
+   "second_part_residents": 312692,
+   "parts_with_1000_plus_residents": 8,
+   "residents_without_road": 2016,
+   "largest_parts_centres": [
+    {
+     "residents": 355624,
+     "lon": -0.3661,
+     "lat": 39.4821
+    },
+    {
+     "residents": 312692,
+     "lon": -0.3844,
+     "lat": 39.4616
+    },
+    {
+     "residents": 2911,
+     "lon": -0.3667,
+     "lat": 39.4438
+    },
+    {
+     "residents": 1823,
+     "lon": -0.4033,
+     "lat": 39.4784
+    }
+   ]
+  }
+ },
+ "capacity": {
+  "residents_total": 860025,
+  "safe_land_cells": 7127,
+  "safe_land_ha": 5464,
+  "safe_built_cells": 6265,
+  "safe_built_ha": 4803,
+  "residents_on_safe_built_cells_now": 696433,
+  "density_now_per_ha": 145.0,
+  "density_needed_per_ha": 179.0,
+  "growth_factor": 1.23,
+  "built_footprint_safe_m2": 11843032
+ }
+}

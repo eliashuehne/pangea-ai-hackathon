@@ -1,0 +1,691 @@
+{
+ "area": "energy",
+ "numbers": [
+  {
+   "id": "valencia.energy.cooling.degree_days",
+   "value": 1816,
+   "unit": "degree days per year (base 18 C)",
+   "text": "Cooling degree days a year in Valencia's hottest projected cell, 2041-2060 (SSP5-8.5, 90th percentile of the climate models, base 18 C); the energy system is sized on it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "e53002a64899f76c",
+    "path": "payload.sites[0].values.cooling_degree_days.max",
+    "round": 0
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.hot_days.max_days",
+   "value": 50,
+   "unit": "days per year above 35 C",
+   "text": "Days a year above 35 C in Valencia in 2041-2060 at most; the cooling peak is sized for a 35 C day.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "e53002a64899f76c",
+    "path": "payload.sites[0].values.hot_days.max",
+    "round": 0
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.solar.pvout_max_kwh_per_kwp_day",
+   "value": 4.538,
+   "unit": "kWh per kWp per day",
+   "text": "Solar yield of Valencia's sunniest cell per installed kWp and day (Global Solar Atlas).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "e53002a64899f76c",
+    "path": "payload.sites[0].values.solar_pvout.max",
+    "round": 3
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.wind.power_max_w_m2",
+   "value": 243.1,
+   "unit": "W/m2",
+   "text": "Wind power density at 100 m in Valencia's windiest cell (Global Wind Atlas).",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "e53002a64899f76c",
+    "path": "payload.sites[0].values.wind_power_100m.max",
+    "round": 1
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.formula.hours_per_degree_day",
+   "value": 24,
+   "unit": "h per degree day",
+   "text": "Hours per degree day in the degree-day method: yearly cooling heat equals UA times cooling degree days times this factor.",
+   "source": {
+    "kind": "external",
+    "url": "https://daniel-soto.gitbook.io/em/building-applications/heating-cooling-degree-days",
+    "title": "Heating and Cooling Degree Days (degree-day method, E = UA x sum of dT x dt)",
+    "step": "24 h per day turns degree days into degree hours"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.homes.floor_area_per_resident_m2",
+   "value": 39.89,
+   "unit": "m2 per resident",
+   "text": "Useful floor area of home per resident in Valencia (city indicator 02102360, 2020).",
+   "source": {
+    "kind": "external",
+    "url": "https://www.valencia.es/estadistica/IndSoc/F02102360.pdf",
+    "title": "Ajuntament de Valencia, indicator 02102360, useful floor area of main dwellings per resident"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.envelope.u_w_per_m2k",
+   "value": 0.9,
+   "unit": "W per m2 and K",
+   "text": "Heat transfer through a home's envelope per m2 and kelvin, at the Spanish code limit for renovations in climate zone B.",
+   "source": {
+    "kind": "external",
+    "url": "https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf",
+    "title": "CTE DB-HE (2022), Table 3.1.1.b-HE1, Klim, zone B, renovation, V/A >= 4"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.ac.seer",
+   "value": 4.6,
+   "unit": "ratio",
+   "text": "Seasonal efficiency of air conditioners, the EU minimum for units under 6 kW.",
+   "source": {
+    "kind": "external",
+    "url": "https://eur-lex.europa.eu/eli/reg/2012/206/oj",
+    "title": "Commission Regulation (EU) No 206/2012, Annex I, Table 6"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.ac.eer",
+   "value": 3.2,
+   "unit": "ratio",
+   "text": "Efficiency of air conditioners at the hottest hour, the class A threshold of the EU label.",
+   "source": {
+    "kind": "external",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32002L0031",
+    "title": "Commission Directive 2002/31/EC, Annex IV, Table 1.1"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.city_2020.electricity_gwh",
+   "value": 2444.31,
+   "unit": "GWh per year",
+   "text": "Electricity Valencia used in 2020 (city statistical yearbook).",
+   "source": {
+    "kind": "external",
+    "url": "https://www.valencia.es/estadistica/Recull/Recull2022_Castellano.pdf",
+    "title": "Ajuntament de Valencia, Recull 2022, Abastecimientos basicos 2020"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.city_2021.residents",
+   "value": 797665,
+   "unit": "residents",
+   "text": "Registered residents of Valencia on 1 January 2021 (city statistical yearbook).",
+   "source": {
+    "kind": "external",
+    "url": "https://www.valencia.es/estadistica/Recull/Recull2022_Castellano.pdf",
+    "title": "Ajuntament de Valencia, Recull 2022, Poblacion a 1/1/2021"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.spain_grid.peak_mw",
+   "value": 38272,
+   "unit": "MW",
+   "text": "Highest load of Spain's peninsular grid in 2024 (Red Electrica).",
+   "source": {
+    "kind": "external",
+    "url": "https://ree.es/sites/default/files/2024-12/1912_NP%20Cierre%202024.pdf",
+    "title": "Red Electrica, year-end press release 2024"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.spain_grid.demand_gwh",
+   "value": 231808,
+   "unit": "GWh per year",
+   "text": "Electricity delivered by Spain's peninsular grid in 2024 (Red Electrica).",
+   "source": {
+    "kind": "external",
+    "url": "https://ree.es/sites/default/files/2025-01/03012025_NP_Demanda_DIC_Nacional.pdf",
+    "title": "Red Electrica, demand press release January 2025"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.spain_grid.peak_to_average",
+   "value": 1.4503,
+   "unit": "ratio",
+   "text": "Ratio of the Spanish grid's peak to its average load in 2024.",
+   "source": {
+    "kind": "calc",
+    "expr": "a / (b * 1000 / 8784)",
+    "inputs": {
+     "a": "valencia.energy.spain_grid.peak_mw",
+     "b": "valencia.energy.spain_grid.demand_gwh"
+    }
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.spain_grid.renewable_pct",
+   "value": 56.8,
+   "unit": "%",
+   "text": "Share of renewable power in Spain's electricity in 2024 (Red Electrica).",
+   "source": {
+    "kind": "external",
+    "url": "https://ree.es/sites/default/files/2025-03/1803_ISE_Nacional_1.pdf",
+    "title": "Red Electrica, press release on the Informe del sistema electrico espanol 2024"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.rooftop.usable_share",
+   "value": 0.294,
+   "unit": "share of footprint",
+   "text": "Share of a building's footprint that carries rooftop panels: suitable roofs times the area left after spacing and walkways.",
+   "source": {
+    "kind": "external",
+    "url": "https://doi.org/10.1016/j.rser.2019.109309",
+    "title": "Bodis et al. 2019, Renewable and Sustainable Energy Reviews 114, 109309, section 2.1",
+    "step": "0.49 x 0.60"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.rooftop.kwp_per_m2",
+   "value": 0.2,
+   "unit": "kWp per m2",
+   "text": "Installed solar power per m2 of panel area.",
+   "source": {
+    "kind": "external",
+    "url": "https://www.ise.fraunhofer.de/en/publications/studies/photovoltaics-report",
+    "title": "Fraunhofer ISE, Photovoltaics Report"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.ground.kwp_per_m2",
+   "value": 0.0865,
+   "unit": "kWp per m2 of land",
+   "text": "Installed solar power per m2 of land in a fixed-tilt ground plant (2019 median).",
+   "source": {
+    "kind": "external",
+    "url": "https://emp.lbl.gov/publications/land-requirements-utility-scale-pv",
+    "title": "Bolinger and Bolinger 2022, Land Requirements for Utility-Scale PV",
+    "step": "0.35 MWdc per acre / 4,046.86 m2"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.homes.floor_area_km2",
+   "value": 34.31,
+   "unit": "km2",
+   "text": "Floor area of all homes to cool: residents times floor area per resident.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "9924905561477caa"
+    ],
+    "step": "residents (check_city 9924905561477caa) x floor area per resident",
+    "output": "systems/energy_meta.json",
+    "path": "register.floor_area_km2"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.cooling.heat_gwh",
+   "value": 1346.0,
+   "unit": "GWh per year",
+   "text": "Heat that air conditioning removes from all homes in the hottest projected year.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e53002a64899f76c"
+    ],
+    "step": "floor area x 0.90 W/m2K x 1,816.37 degree days x 24 h",
+    "output": "systems/energy_meta.json",
+    "path": "register.cooling_heat_gwh"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.cooling.electricity_gwh",
+   "value": 292.6,
+   "unit": "GWh per year",
+   "text": "Electricity for cooling all homes in the hottest projected year.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e53002a64899f76c"
+    ],
+    "step": "cooling heat / SEER 4.6",
+    "output": "systems/energy_meta.json",
+    "path": "register.cooling_electricity_gwh"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.other.electricity_gwh",
+   "value": 2635.4,
+   "unit": "GWh per year",
+   "text": "Electricity for everything except the new cooling demand, at Valencia's 2020 use per resident.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "9924905561477caa"
+    ],
+    "step": "2,444.31 GWh / 797,665 residents x 860,025 residents",
+    "output": "systems/energy_meta.json",
+    "path": "register.other_electricity_gwh"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.demand.total_gwh",
+   "value": 2928.0,
+   "unit": "GWh per year",
+   "text": "Valencia's yearly electricity demand in the hottest projected case: cooling plus all other uses.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "9924905561477caa"
+    ],
+    "step": "cooling electricity + other electricity",
+    "output": "systems/energy_meta.json",
+    "path": "register.demand_total_gwh"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.peak.cooling_mw",
+   "value": 164.0,
+   "unit": "MW",
+   "text": "Electric load of cooling on a 35 C day.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e53002a64899f76c"
+    ],
+    "step": "floor area x 0.90 W/m2K x (35 C - 18 C) / EER 3.2",
+    "output": "systems/energy_meta.json",
+    "path": "register.peak_cooling_mw"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.peak.total_mw",
+   "value": 600.3,
+   "unit": "MW",
+   "text": "Peak load the grid is sized for: other load at the Spanish peak-to-average ratio plus the cooling peak.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/config.json",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "e53002a64899f76c",
+     "9924905561477caa"
+    ],
+    "step": "other electricity / 8,760 h x peak-to-average ratio + cooling peak",
+    "output": "systems/energy_meta.json",
+    "path": "register.peak_total_mw"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.rooftop.buildings_count",
+   "value": 33087,
+   "unit": "buildings",
+   "text": "Buildings that get rooftop solar: outside the freed land and outside every counted hazard zone.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "plan/freed_land.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "buildings whose centre lies in a cell outside every counted zone and outside freed land",
+    "output": "systems/energy_meta.json",
+    "path": "register.rooftop_buildings_count"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.rooftop.capacity_mwp",
+   "value": 747.6,
+   "unit": "MWp",
+   "text": "Installed rooftop solar power on those buildings.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "footprint area x usable share x kWp per m2",
+    "output": "systems/energy_meta.json",
+    "path": "register.rooftop_capacity_mwp"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.rooftop.yield_gwh",
+   "value": 1234.4,
+   "unit": "GWh per year",
+   "text": "Yearly rooftop solar yield at the solar yield of each building's cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "sum over buildings of kWp x solar_pvout x 365.25",
+    "output": "systems/energy_meta.json",
+    "path": "register.rooftop_yield_gwh"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.ground.capacity_mwp",
+   "value": 5.34,
+   "unit": "MWp",
+   "text": "Installed ground solar power on bare land and paved yards outside every counted zone.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "open (bare or paved) area of eligible cells x 0.0865 kWp per m2",
+    "output": "systems/energy_meta.json",
+    "path": "register.ground_capacity_mwp"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.ground.yield_gwh",
+   "value": 8.82,
+   "unit": "GWh per year",
+   "text": "Yearly ground solar yield.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "kWp x solar_pvout x 365.25 per site",
+    "output": "systems/energy_meta.json",
+    "path": "register.ground_yield_gwh"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.wind.turbines_count",
+   "value": 0,
+   "unit": "turbines",
+   "text": "Wind turbines that fit on safe land that is not green and away from homes.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "cells outside every zone, not green, nobody living there, no plan homes and at most 50 residents within 300 m",
+    "output": "systems/energy_meta.json",
+    "path": "register.wind_turbines_count"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.wind_cell_01.turbine_gwh",
+   "value": 8.07,
+   "unit": "GWh per year",
+   "text": "Yearly yield one 3.4 MW turbine would have on Valencia's windiest safe cell, which is green land and therefore not used.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
+    "step": "Weibull k from wind_power_100m and wind_speed_100m (air 1.225 kg/m3), IEA 3.4 MW 130 m power curve, 8,760 h",
+    "output": "systems/energy_meta.json",
+    "path": "register.wind_cell_01_gwh"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.wind_cell_02.turbine_gwh",
+   "value": 6.48,
+   "unit": "GWh per year",
+   "text": "Yearly yield one 3.4 MW turbine would have on the windiest safe cell that is not green, which lies too close to plan homes and is therefore not used.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "9c59901d217b616d"
+    ],
+    "step": "Weibull k from wind_power_100m and wind_speed_100m (air 1.225 kg/m3), IEA 3.4 MW 130 m power curve, 8,760 h",
+    "output": "systems/energy_meta.json",
+    "path": "register.wind_cell_02_gwh"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.local.supply_gwh",
+   "value": 1243.3,
+   "unit": "GWh per year",
+   "text": "Yearly electricity from sun and wind inside the city.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/energy.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "rooftop + ground solar + wind",
+    "output": "systems/energy_meta.json",
+    "path": "register.local_supply_gwh"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.local.cover_pct",
+   "value": 42.5,
+   "unit": "%",
+   "text": "Share of the yearly demand that sun and wind inside the city cover; the grid brings the rest.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "systems/energy.geojson"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "e53002a64899f76c"
+    ],
+    "step": "local supply / yearly demand x 100",
+    "output": "systems/energy_meta.json",
+    "path": "register.local_cover_pct"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.substations.count",
+   "value": 18,
+   "unit": "substations",
+   "text": "Substations the toolkit lists in Valencia.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/ba6184d9d4c60671_export-features-substations.geojson"
+    ],
+    "call_ids": [
+     "ba6184d9d4c60671"
+    ],
+    "step": "features in the substations export",
+    "output": "systems/energy_meta.json",
+    "path": "register.substations_count"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.substations.in_zone_count",
+   "value": 6,
+   "unit": "substations",
+   "text": "Substations that stand in a counted hazard zone at their point; each gets a replacement site on safe ground.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/raw/ba6184d9d4c60671_export-features-substations.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "ba6184d9d4c60671",
+     "486ec21dd092dbf9",
+     "9b82c437606a9f12"
+    ],
+    "step": "read_sites zone_share above 0 at each substation point",
+    "output": "systems/energy_meta.json",
+    "path": "register.substations_in_zone_count"
+   },
+   "data_version": "2026-12-02b"
+  },
+  {
+   "id": "valencia.energy.sites.verified_count",
+   "value": 52,
+   "unit": "sites",
+   "text": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/energy.py",
+    "command": "cd backend && python3 -m twin_api.systems.energy",
+    "inputs": [
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6"
+    ],
+    "step": "match each site's geometry to a read_sites call and check zone_share",
+    "output": "systems/energy_meta.json",
+    "path": "register.sites_verified_count"
+   },
+   "data_version": "2026-12-02b"
+  }
+ ]
+}
