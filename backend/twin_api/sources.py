@@ -149,7 +149,7 @@ class DataSource(Protocol):
         """Layers of a project, or None if the project does not exist."""
         ...
 
-    def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
+    def get_layer(self, project_id: str, key: str, *, proposal: str | None = None) -> dict[str, Any] | None:
         """A layer as a GeoJSON FeatureCollection, or None if it is unknown or not built yet."""
         ...
 
@@ -228,7 +228,7 @@ class FixtureSource:
             for key, layer in sorted(entry["layers"].items())
         ]
 
-    def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
+    def get_layer(self, project_id: str, key: str, *, proposal: str | None = None) -> dict[str, Any] | None:
         entry = self._projects.get(project_id)
         layer = entry["layers"].get(key) if entry else None
         if layer is None:
@@ -344,7 +344,7 @@ class PostGISSource:
                         select(project_jobs.c.project_id, project_jobs.c.kind, project_jobs.c.state,
                                project_jobs.c.step, project_jobs.c.steps_done, project_jobs.c.steps_total,
                                project_jobs.c.message, project_jobs.c.updated_at)
-                        .where(project_jobs.c.kind != "save_city")
+                        .where(project_jobs.c.kind.notin_(("save_city", "planner")))
                         .ext(distinct_on(project_jobs.c.project_id))
                         .order_by(project_jobs.c.project_id, project_jobs.c.created_at.desc())
                     ).mappings()
@@ -402,11 +402,19 @@ class PostGISSource:
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
 
-    def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
+    def get_layer(self, project_id: str, key: str, *, proposal: str | None = None) -> dict[str, Any] | None:
+        from .planner.proposals import get_plan_layer
+
         try:
             with self.engine.connect() as connection:
                 project = self._project_row(connection, project_id)
-                if project is None or project.current_revision is None:
+                if project is None:
+                    return None
+                if key.startswith("plan."):
+                    found = get_plan_layer(connection, project_id, key, proposal=proposal)
+                    if found is not None or proposal is not None:
+                        return found
+                if project.current_revision is None:
                     return None
                 exists = connection.scalar(select(revision_layers.c.key).where(
                     revision_layers.c.project_id == project_id,

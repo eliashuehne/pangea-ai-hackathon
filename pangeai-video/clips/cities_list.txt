@@ -1,0 +1,3 @@
+file 'seg_venice.mp4'
+file 'seg_san_francisco.mp4'
+file 'seg_new_york.mp4'

@@ -178,6 +178,8 @@ def make_graph(source: RevisionSource, project_id: str, revision: int,
 def run(engine: Engine, project_id: str, job_id: str, queue_id: int) -> None:
     attempt = claim_attempt(engine, project_id, job_id, queue_id)
     if not attempt:
+        log.warning("Save the city attempt ignored: project=%s job=%s queue_id=%s did not claim queued row",
+                    project_id, job_id, queue_id)
         return
     try:
         source = RevisionSource(engine, project_id, attempt.revision)

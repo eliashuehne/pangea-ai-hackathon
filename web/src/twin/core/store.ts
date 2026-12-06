@@ -57,6 +57,8 @@ export interface TwinState {
   /** Seconds since load, on the clock of the frame loop. */
   t: number;
   selection: Card | null;
+  /** Selected proposal ref/commit for plan.* layers, null to use the project default. */
+  proposal: string | null;
 }
 
 export interface TwinPatch {
@@ -86,7 +88,7 @@ export const FADE_S = 1.5;
 const clamp01 = (v: number) => Math.max(0, Math.min(1, Number(v) || 0));
 
 export function createTwinStore() {
-  let state: TwinState = { mode: "today", plan: 0, on: {}, progress: {}, t: 0, selection: null };
+  let state: TwinState = { mode: "today", plan: 0, on: {}, progress: {}, t: 0, selection: null, proposal: null };
   const controls: Control[] = [];
   const manual: Record<string, boolean> = {};
   let manualPlan = false;
@@ -161,6 +163,11 @@ export function createTwinStore() {
     },
     select(card: Card | null) {
       state.selection = card;
+      emit();
+    },
+    setProposal(proposal: string | null) {
+      if (state.proposal === proposal) return;
+      state.proposal = proposal;
       emit();
     },
     /**

@@ -123,5 +123,8 @@ export async function getNumbers(project: string, signal?: AbortSignal): Promise
   return numbers;
 }
 
-export const getLayer = (project: string, key: string, signal?: AbortSignal) =>
-  getJson<FeatureCollection>(`${base(project)}/layers/${encodeURIComponent(key)}`, signal);
+export const getLayer = (project: string, key: string, signal?: AbortSignal, proposal?: string | null) => {
+  const override = proposal ?? (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("proposal"));
+  const query = override && key.startsWith("plan.") ? `?proposal=${encodeURIComponent(override)}` : "";
+  return getJson<FeatureCollection>(`${base(project)}/layers/${encodeURIComponent(key)}${query}`, signal);
+};

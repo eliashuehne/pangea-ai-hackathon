@@ -1,0 +1,164 @@
+"""Tests for the unified city planner: flow solver, dataset map, smart strategies, contracts."""
+
+from __future__ import annotations
+
+import json
+import os
+import uuid
+from pathlib import Path
+
+import httpx
+import pytest
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import insert, text
+
+from twin_api.city_datasets import DATASETS
+from twin_api.db import projects, revisions
+from twin_api.history.commits import record_revision
+from twin_api.paths import REPO_ROOT
+from twin_api.planner import models
+from twin_api.planner.flow import solve_min_cost_flow
+from twin_api.planner.smart import default_strategies, explain_tradeoffs, generate_strategy_specs
+
+EXAMPLES = REPO_ROOT / "contracts/examples"
+
+
+def test_planner_contract_examples_match_models():
+    models.Scorecard.model_validate_json((EXAMPLES / "planner-scorecard.json").read_text(encoding="utf-8"))
+    models.ProposalListResponse.model_validate_json((EXAMPLES / "planner-proposals.json").read_text(encoding="utf-8"))
+    models.PlannerRun.model_validate_json((EXAMPLES / "planner-run.json").read_text(encoding="utf-8"))
+
+
+def test_min_cost_flow_places_all_residents_and_respects_capacity():
+    demand = {0: 60.0, 1: 40.0}
+    room = {10: 50.0, 11: 30.0, 12: 50.0}
+    result = solve_min_cost_flow(demand, room, width=10, kx=100.0, ky=100.0)
+    assert not result.unplaced
+    moved = sum(amt for _, _, amt, _ in result.moves)
+    assert round(moved) == 100
+    by_target: dict[int, float] = {}
+    for _, target, amt, _ in result.moves:
+        by_target[target] = by_target.get(target, 0.0) + amt
+    for t, cap in room.items():
+        assert by_target.get(t, 0.0) <= cap + 1e-6
+
+
+def test_min_cost_flow_coarsens_large_grids():
+    demand = {r * 100 + c: 10.0 for r in range(30) for c in range(30)}
+    room = {r * 100 + c: 15.0 for r in range(50, 80) for c in range(30)}
+    result = solve_min_cost_flow(demand, room, width=100, kx=100.0, ky=100.0, max_nodes=400)
+    assert result.coarsen_factor >= 2
+    assert not result.unplaced
+    assert round(sum(amt for _, _, amt, _ in result.moves)) == 9000
+
+
+def test_dataset_map_covers_all_city_datasets():
+    from twin_api.planner.datasets import DATASET_MAP
+
+    assert set(DATASET_MAP) == set(DATASETS)
+    for ds_id, mapping in DATASET_MAP.items():
+        assert mapping.dataset_id == ds_id
+        assert mapping.objectives
+        assert mapping.role in {"primary", "constraint", "fallback", "context"}
+
+
+def test_smart_planner_strategies_and_explanation_with_mock_nim(monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "mock-key")
+    calls = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        calls.append(json.loads(request.content))
+        if len(calls) == 1:
+            return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps({
+                "strategies": [
+                    {"id": "retreat", "name": "Managed retreat", "favoured_freed_use": "flood_storage"},
+                    {"id": "transit", "name": "Transit infill", "prefer_transit_corridors": True},
+                    {"id": "shade", "name": "Heat & shade", "favoured_freed_use": "park", "max_plantings": 25},
+                ]
+            })}}]})
+        return httpx.Response(200, json={"choices": [{"message": {"content": (
+            "Managed retreat removes hazard exposure while transit infill reduces average move distance."
+        )}}]})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        specs = generate_strategy_specs({"project_id": "demo", "revision": 1}, client=client)
+        assert [s.id for s in specs] == ["retreat", "transit", "shade"]
+        sc = models.Scorecard.model_validate_json((EXAMPLES / "planner-scorecard.json").read_text())
+        text_summary = explain_tradeoffs([(specs[0], "proposals/smart-1", sc)], client=client)
+        assert "Managed retreat" in text_summary
+
+    monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
+    assert len(default_strategies()) >= 3
+    fallback_text = explain_tradeoffs([(default_strategies()[0], "proposals/smart-1", sc)])
+    assert "88.4" in fallback_text
+
+
+def test_all_14_evaluators_registered():
+    from twin_api.save_city.evaluate import EVALUATORS
+    from twin_api.save_city.readiness import STEPS
+
+    step_keys = {s.key for s in STEPS}
+    assert step_keys <= set(EVALUATORS)
+
+
+def test_proposal_layers_and_selected_proposal_in_postgis(monkeypatch):
+    if not (url := os.environ.get("TEST_DATABASE_URL")):
+        pytest.skip("set TEST_DATABASE_URL to a disposable PostGIS database")
+    monkeypatch.setenv("DATABASE_URL", url)
+    monkeypatch.setenv("TWIN_DATA_SOURCE", "postgis")
+
+    from fastapi.testclient import TestClient
+    from twin_api.history.commits import Author, commit_state
+    from twin_api.jobs import _engine
+    from twin_api.main import app
+
+    _engine.cache_clear()
+    engine = _engine()
+    project_id = f"planner-test-{uuid.uuid4().hex[:8]}"
+    config = Config(REPO_ROOT / "backend/alembic.ini")
+    with engine.connect() as connection:
+        config.attributes["connection"] = connection
+        command.upgrade(config, "heads")
+        connection.commit()
+
+    with engine.begin() as connection:
+        connection.execute(insert(projects).values(id=project_id, name="Planner Test", current_revision=1))
+        connection.execute(insert(revisions).values(project_id=project_id, revision=1))
+        base = record_revision(connection, project_id, 1)
+        commit_state(
+            connection, project_id, "proposals/v0e", base,
+            layers={
+                "plan.districts": [{
+                    "geometry": {"type": "Polygon", "coordinates": [[[0, 0], [0.01, 0], [0.01, 0.01], [0, 0.01], [0, 0]]]},
+                    "properties": {"id": "d1", "residents_moved_in": 100},
+                }],
+                "plan.freed_land": [{
+                    "geometry": {"type": "Polygon", "coordinates": [[[0.02, 0], [0.03, 0], [0.03, 0.01], [0.02, 0.01], [0.02, 0]]]},
+                    "properties": {"id": "f1", "new_use": "floodable river park"},
+                }],
+            },
+            blobs={},
+            author=Author("agent", "test"),
+            message="Test proposal",
+            receipt_ids=["r1"],
+        )
+
+    try:
+        with TestClient(app) as client:
+            plist = client.get(f"/api/v1/projects/{project_id}/planner/proposals")
+            assert plist.status_code == 200, plist.text
+            assert plist.json()["proposals"][0]["ref"] == "proposals/v0e"
+
+            layer = client.get(f"/api/v1/projects/{project_id}/layers/plan.districts")
+            assert layer.status_code == 200
+            assert layer.json()["features"][0]["properties"]["residents_moved_in"] == 100
+
+            patch = client.patch(f"/api/v1/projects/{project_id}", json={"selected_proposal": "proposals/v0e"})
+            assert patch.status_code == 200
+            assert patch.json()["selected_proposal"] == "proposals/v0e"
+    finally:
+        with engine.begin() as connection:
+            connection.execute(text("DELETE FROM projects WHERE id = :p"), {"p": project_id})
+        engine.dispose()
+        _engine.cache_clear()
