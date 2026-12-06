@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { FeatureCollection } from "@/twin/api";
 import { api, ApiError } from "./client";
 import type { Inventory, LayerInfo, ProjectAsset } from "./types";
@@ -75,8 +75,7 @@ const runKey = (id: string, runId?: string | null) => ["projects", id, "save-cit
 export function useSaveCityReadiness(id: string, revision: number | null | undefined) {
   return useQuery({
     queryKey: readinessKey(id, revision),
-    queryFn: () => api.getSaveCityReadiness(id),
-    enabled: revision != null,
+    queryFn: revision == null ? skipToken : ({ signal }) => api.getSaveCityReadiness(id, revision, signal),
   });
 }
 

@@ -125,12 +125,13 @@ export function createSurface(root, host) {
     PIECES.bar.frame(S, st);
   }
 
-  root.addEventListener('click', (e) => {
+  const click = (e) => {
     const b = e.target.closest('button');
     if (b) b.blur(); // keep the keyboard on the page, so Space does not press the button again
     if (e.target.closest('.o2-tool [data-act="close-tool"]')) return void (host.closeTool && host.closeTool());
     for (const piece of Object.values(PIECES)) if (piece.click && piece.click(S, e)) return;
-  });
+  };
+  root.addEventListener('click', click);
   // a click outside the menu closes it
   const closeMenu = (e) => {
     if (!S.view.menu || e.target.closest('.o2-menu, #o2-more')) return;
@@ -191,6 +192,7 @@ export function createSurface(root, host) {
     },
     /** Take the surface out of the page again (a React component unmounts). */
     destroy() {
+      root.removeEventListener('click', click);
       document.removeEventListener('pointerdown', closeMenu);
       window.removeEventListener('resize', onResize);
       if (typeof unsubscribe === 'function') unsubscribe();

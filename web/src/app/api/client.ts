@@ -77,8 +77,8 @@ export const api = {
   listAssets: (id: string) => request<AssetList>(`/projects/${enc(id)}/assets`),
   getStateLayer: (id: string, key: string, commit: string, signal?: AbortSignal) =>
     request<FeatureCollection>(`/projects/${enc(id)}/state/layers/${enc(key)}?ref=${enc(commit)}`, { signal }),
-  getSaveCityReadiness: (id: string) =>
-    request<SaveCityReadiness>(`/projects/${enc(id)}/save-city/readiness`),
+  getSaveCityReadiness: (id: string, revision: number, signal?: AbortSignal) =>
+    request<SaveCityReadiness>(`/projects/${enc(id)}/save-city/readiness?revision=${revision}`, { signal }),
   getSaveCityRun: (id: string, runId?: string | null) =>
     request<SaveCityRun | null>(`/projects/${enc(id)}/save-city/runs/${runId ? enc(runId) : "latest"}`),
   startSaveCityRun: (id: string) =>
