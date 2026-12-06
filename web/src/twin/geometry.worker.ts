@@ -3,6 +3,7 @@
 // road ribbons. It fetches the API parts itself so the large JSON never crosses
 // the thread boundary; only typed arrays come back (transferred, not copied).
 import earcut from "earcut";
+import { MODEL_BUILDINGS, MODEL_ROADS, type LookId } from "./look";
 import type { CityBuildings, CityRoads } from "./api";
 
 export interface MeshArrays {
@@ -26,8 +27,8 @@ export interface Polylines {
 }
 
 export type WorkerRequest =
-  | { kind: "buildings"; url: string; tileSize: number }
-  | { kind: "roads"; url: string };
+  | { kind: "buildings"; url: string; tileSize: number; look?: LookId }
+  | { kind: "roads"; url: string; look?: LookId };
 
 export type WorkerResponse =
   | { kind: "buildings"; tiles: MeshArrays[]; count: number }
@@ -88,13 +89,21 @@ function srgbToLinear(hex: number): number[] {
 const WALLS = [0xe9dcc3, 0xe3cfae, 0xd9c09a, 0xefe6d6, 0xd8b38c, 0xc9a27e, 0xf2ede4, 0xdcd3c4, 0xc7b8a3, 0xe8d2b8, 0xb8a48c, 0xf0dcc0].map(srgbToLinear);
 const TOWERS = [0xd7dde2, 0xc4ccd3, 0xe5e7e8, 0xb9c2c9].map(srgbToLinear);
 const ROOFS = [0xb7b0a6, 0xa59d92, 0xc4bdb2, 0xd2cabd, 0x9a948b, 0xbfb6a6, 0x8f8a83, 0xa86450, 0xb8735a].map(srgbToLinear);
+// Model look: one wall tone, roof colour by building height.
+const M = {
+  walls: MODEL_BUILDINGS.walls.map(srgbToLinear),
+  towers: MODEL_BUILDINGS.towers.map(srgbToLinear),
+  roofLow: MODEL_BUILDINGS.roofLow.map(srgbToLinear),
+  roofMid: MODEL_BUILDINGS.roofMid.map(srgbToLinear),
+  roofHigh: MODEL_BUILDINGS.roofHigh.map(srgbToLinear),
+};
 
 function rand(seed: number) {
   const s = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
   return s - Math.floor(s);
 }
 
-function buildBuildings(data: CityBuildings, tileSize: number) {
+function buildBuildings(data: CityBuildings, tileSize: number, model = false) {
   const tiles = new Map<string, Builder>();
   data.buildings.forEach((row, b) => {
     const h = row[0];
@@ -131,11 +140,12 @@ function buildBuildings(data: CityBuildings, tileSize: number) {
     }
     const seed = rand(b + 1);
     const tall = h > 30;
-    const palette = tall ? TOWERS : WALLS;
+    const palette = model ? (tall ? M.towers : M.walls) : tall ? TOWERS : WALLS;
     const base = palette[Math.floor(rand(b * 7 + 3) * palette.length)];
-    const shade = 0.92 + rand(b * 13 + 5) * 0.12;
+    const shade = model ? 0.97 + rand(b * 13 + 5) * 0.05 : 0.92 + rand(b * 13 + 5) * 0.12;
     const wall = [base[0] * shade, base[1] * shade, base[2] * shade];
-    const roof = ROOFS[Math.floor(rand(b * 5 + 1) * ROOFS.length)];
+    const roofs = model ? (h < MODEL_BUILDINGS.lowMax ? M.roofLow : h < MODEL_BUILDINGS.midMax ? M.roofMid : M.roofHigh) : ROOFS;
+    const roof = roofs[Math.floor(rand(b * 5 + 1) * roofs.length)];
 
     // Walls: one quad per edge, u runs along the facade in metres.
     let u = 0;
@@ -231,7 +241,7 @@ function ribbon(t: Builder, pts: number[][], width: number, lift: number, color:
   }
 }
 
-function buildRoads(data: CityRoads, tileSize: number) {
+function buildRoads(data: CityRoads, tileSize: number, model = false) {
   const tiles = new Map<string, Builder>();
   for (const row of data.roads) {
     const cls = data.classes[row[0]];
@@ -244,11 +254,15 @@ function buildRoads(data: CityRoads, tileSize: number) {
       t = new Builder();
       tiles.set(key, t);
     }
-    const color = srgbToLinear(ROAD_COLORS[cls.name] ?? 0x555555);
+    const color = srgbToLinear(
+      model
+        ? MODEL_ROADS.majorClasses.includes(cls.name) ? MODEL_ROADS.major : cls.drivable ? MODEL_ROADS.minor : MODEL_ROADS.path
+        : (ROAD_COLORS[cls.name] ?? 0x555555),
+    );
     const marking = cls.drivable && cls.width_m >= 9 ? 1 : 0;
     ribbon(t, pts, cls.width_m, ROAD_LIFT[cls.name] ?? 0.1, color, marking);
   }
-  const water = srgbToLinear(0x3d6b78);
+  const water = srgbToLinear(model ? MODEL_ROADS.water : 0x3d6b78);
   for (const line of data.waterways) {
     const pts: number[][] = [];
     for (let i = 0; i < line.length; i += 2) pts.push([line[i], -line[i + 1]]);
@@ -275,12 +289,12 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     if (!response.ok) throw new Error(`${req.url} returned HTTP ${response.status}`);
     if (req.kind === "buildings") {
       const data = (await response.json()) as CityBuildings;
-      const tiles = buildBuildings(data, req.tileSize);
+      const tiles = buildBuildings(data, req.tileSize, req.look === "model");
       const msg: WorkerResponse = { kind: "buildings", tiles, count: data.count };
       self.postMessage(msg, transfers(tiles));
     } else {
       const data = (await response.json()) as CityRoads;
-      const meshes = buildRoads(data, 2000);
+      const meshes = buildRoads(data, 2000, req.look === "model");
       const drivable = polylines(data.roads, (c) => data.classes[c].drivable);
       const walkable = polylines(data.roads, (c) => data.classes[c].walkable);
       const msg: WorkerResponse = { kind: "roads", meshes, drivable, walkable, classes: data.classes };
