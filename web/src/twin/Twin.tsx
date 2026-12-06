@@ -941,6 +941,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                     count={trafficCounts.cars}
                     assetDetail={view.assetDetail}
                     castShadow={view.shadows === "high" || view.shadows === "ultra"}
+                    time={time}
                   />
                   <Agents
                     kind="people"

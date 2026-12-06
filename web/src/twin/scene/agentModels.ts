@@ -21,6 +21,8 @@ export interface CarModel {
   hasPaint: boolean;
   /** Force every instance of this model to white (Valencia taxis). */
   forceWhite: boolean;
+  /** Lamp and footprint layout in model space (+X forward), for lights and contact shadows. */
+  lamps: CarLamps;
   near: CarLod;
   /** lod2 with wheels kept separate, used for the near tier at "efficient". */
   nearEff: CarLod;
@@ -32,6 +34,22 @@ export interface CarPart {
   material: THREE.Material;
   /** True when the material is the clearcoat car paint. */
   paint: boolean;
+  /** Head or tail lamp material: its emissive intensity follows the time of day. */
+  light?: "front" | "rear";
+  /** Authored emissive intensity of a lamp material. */
+  baseEmissive?: number;
+}
+
+/** Car layout in model space: +X forward, +Z to the car's left. */
+export interface CarLamps {
+  length: number;
+  width: number;
+  /** Rear end of the body (negative x). */
+  rearX: number;
+  frontX: number;
+  /** Head lamps: x, y and half the spacing between left and right. */
+  front: [number, number, number];
+  rear: [number, number, number];
 }
 
 export interface WheelPart {
@@ -96,6 +114,49 @@ const PERSON_SPECS: { slug: string; weight: number }[] = [
   { slug: "cyclist", weight: 15 },
   { slug: "road-worker", weight: 10 },
 ];
+
+const FRONT_LAMP = /^(light_front|projector)/i;
+const REAR_LAMP = /^(light_rear|lamp_red|lens_red)/i;
+
+function lampRole(material: THREE.Material): "front" | "rear" | undefined {
+  const name = material.name ?? "";
+  if (FRONT_LAMP.test(name)) return "front";
+  if (REAR_LAMP.test(name)) return "rear";
+  return undefined;
+}
+
+/** Footprint of the whole car and the centres of its head and tail lamps. */
+function carLamps(lod: CarLod): CarLamps {
+  const all = new THREE.Box3();
+  const box = new THREE.Box3();
+  const lamp = { front: new THREE.Box3(), rear: new THREE.Box3() };
+  for (const p of lod.parts) {
+    p.geometry.computeBoundingBox();
+    box.copy(p.geometry.boundingBox!);
+    all.union(box);
+    if (p.light) lamp[p.light].union(box);
+  }
+  for (const w of lod.wheels) {
+    all.expandByPoint(w.position);
+  }
+  const len = all.max.x - all.min.x;
+  const wid = all.max.z - all.min.z;
+  const h = all.max.y - all.min.y;
+  const pick = (b: THREE.Box3, end: number, sign: 1 | -1): [number, number, number] => {
+    // A lamp box that spans the car's width gives the spacing; otherwise use 70 % of the width.
+    if (b.isEmpty()) return [end - sign * 0.1, all.min.y + h * 0.45, wid * 0.36];
+    const half = Math.max(Math.abs(b.min.z), Math.abs(b.max.z));
+    return [sign > 0 ? b.max.x : b.min.x, (b.min.y + b.max.y) / 2, Math.max(0.25, half - 0.12)];
+  };
+  return {
+    length: len,
+    width: wid,
+    rearX: all.min.x,
+    frontX: all.max.x,
+    front: pick(lamp.front, all.max.x, 1),
+    rear: pick(lamp.rear, all.min.x, -1),
+  };
+}
 
 const WHEEL_RE = /^wheel_(FL|FR|RL|RR)$/i;
 const CLIP_FPS = 30;
@@ -234,7 +295,7 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean, mode: "mate
 
   const paintGeos: THREE.BufferGeometry[] = [];
   const trimGeos: THREE.BufferGeometry[] = [];
-  const matGroups = new Map<string, { material: THREE.Material; paint: boolean; geos: THREE.BufferGeometry[] }>();
+  const matGroups = new Map<string, { material: THREE.Material; paint: boolean; light?: "front" | "rear"; geos: THREE.BufferGeometry[] }>();
   let paintMaterial: THREE.Material | null = null;
   // Per wheel node: merged node-local geometry, so the pivot transform spins it.
   const wheelGeos = new Map<THREE.Object3D, THREE.BufferGeometry[]>();
@@ -273,7 +334,7 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean, mode: "mate
       if (!group) {
         const material = cloneMaterial(mat);
         if (isPaint(mat)) (material as THREE.MeshStandardMaterial).color?.set(0xffffff);
-        group = { material, paint: isPaint(mat), geos: [] };
+        group = { material, paint: isPaint(mat), light: lampRole(mat), geos: [] };
         matGroups.set(mat.uuid, group);
       }
       group.geos.push(geo);
@@ -305,7 +366,8 @@ function extractCarLod(gltf: GLTF, includeWheelsSeparately: boolean, mode: "mate
       const allUv = group.geos.every((g) => g.getAttribute("uv"));
       if (!allUv) for (const g of group.geos) g.deleteAttribute("uv");
       const merged = group.geos.length > 1 ? mergeGeometries(group.geos, false)! : group.geos[0];
-      parts.push({ geometry: merged, material: group.material, paint: group.paint });
+      const baseEmissive = (group.material as THREE.MeshStandardMaterial).emissiveIntensity ?? 1;
+      parts.push({ geometry: merged, material: group.material, paint: group.paint, light: group.light, baseEmissive });
     }
   }
   if (trimGeos.length) {
@@ -468,6 +530,7 @@ export async function loadAgentAssets(renderer: THREE.WebGLRenderer): Promise<Ag
       weight: spec.weight,
       minWidth: spec.minWidth ?? 0,
       hasPaint: near.parts.some((p) => p.paint),
+      lamps: carLamps(near),
       forceWhite: spec.forceWhite ?? false,
       near,
       nearEff,
