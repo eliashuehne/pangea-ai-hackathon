@@ -38,7 +38,7 @@
   "district_anchor": "safe road node nearest to the centroid of the district's 100 m cells, inside the district, on a road part of 100 or more nodes when there is one",
   "weights": "every pair of districts weighs the product of their residents (gravity weighting)",
   "crossings": "fewest crossings that join every road part holding districts (Kruskal; links without zones cost nothing), then extra crossings no longer than 1500 m while each cuts the weighted mean trip by 1% or more (at most 10)",
-  "crossing_kind": "river crossings with the deepest point within 500 m of the Riu Turia channel are 'river_channel'; others 1 m deep or more are 'old_riverbed'; shallower ones 'river_shallow'",
+  "crossing_kind": "river crossings with the deepest point within 500 m of the Riu Turia channel are 'river_channel'; others with more than 1000 m in zones are 'river_plain' (a raised road, not a bridge); the rest 1 m deep or more are 'old_riverbed', shallower ones 'river_shallow'; coast and wildfire crossings by the zone with the longest stretch",
   "flood_level": "ground height plus river depth (1 in 500 years) in the 50 m cell where the crossing is deepest",
   "growth": "edges are ordered by network distance from the seed, the district anchor nearest to the resident-weighted centre of all connected districts",
   "link_search": {
@@ -2009,7 +2009,7 @@
   "Ground heights come from the toolkit's elevation layer (50 m). Flood levels are ground plus depth and are as good as both layers.",
   "Roads come from Overture without bridge or tunnel flags. A road piece over a zone counts as in the zone."
  ],
- "seconds": 22.0,
+ "seconds": 30.6,
  "receipts": {
   "crossings_verified": 18,
   "crossings": 18,

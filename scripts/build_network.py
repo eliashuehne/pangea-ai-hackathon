@@ -745,6 +745,14 @@ def sha256(path):
     return h.hexdigest()
 
 
+def rel(path):
+    """Path relative to the repo when it lies inside, else as given."""
+    try:
+        return str(Path(path).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def r6(x):
     return round(x, 6)
 
@@ -756,8 +764,9 @@ def geom_key(coords):
 
 # ---------------------------------------------------------------- crossings
 
-KIND_ORDER = ["old_riverbed", "river_channel", "river_shallow", "coast", "wildfire", "other"]
-DEEP_M = 1.0   # river crossings at least this deep and away from the channel: the old riverbed
+KIND_ORDER = ["old_riverbed", "river_channel", "river_shallow", "river_plain", "coast", "wildfire", "other"]
+DEEP_M = 1.0          # river crossings at least this deep and away from the channel: the old riverbed
+BRIDGE_ZONE_M = 1000.0  # a river crossing with more zone than this is a raised road, not a bridge
 
 
 def zone_run_anchor(g: Graph, zones: Zones, nodes, hazard, step=10.0):
@@ -838,6 +847,8 @@ def kind_of(link, detail, chan):
     if top == "flood_river":
         if chan and dist_to_line(detail["anchor"][0], detail["anchor"][1], chan) <= CHANNEL_M:
             return "river_channel"
+        if link["zone_len"] > BRIDGE_ZONE_M:
+            return "river_plain"
         return "old_riverbed" if detail["depth_max_m"] >= DEEP_M else "river_shallow"
     return {"flood_coast": "coast", "wildfire": "wildfire"}.get(top, "other")
 
@@ -1091,7 +1102,7 @@ def cmd_build(ns):
         ok_deep = rdeep is not None
         c["rec_line"] = rec if ok else None
         c["rec_deep"] = rdeep if ok_deep else None
-        river = c["kind"] in ("old_riverbed", "river_channel", "river_shallow")
+        river = c["kind"] in ("old_riverbed", "river_channel", "river_shallow", "river_plain")
         if ok and "max" in (rec["values"].get("flood_river") or {}):
             det["depth_max_m"] = round(rec["values"]["flood_river"]["max"], 2)
             det["depth_source"] = "read_sites"
@@ -1176,17 +1187,17 @@ def cmd_build(ns):
     kinds = Counter(c["kind"] for c in crossings)
     k_old = kinds.get("old_riverbed", 0)
     k_min = sum(1 for c in crossings if c.get("required"))
-    inputs = [CALLS["roads"], CALLS["grid_100m"], CALLS["grid_50m"], str(dpath.relative_to(ROOT))]
+    inputs = [CALLS["roads"], CALLS["grid_100m"], CALLS["grid_50m"], rel(dpath)]
     meta = {
         "name": "The Living City, stage 1: shortest safe paths between the housing districts",
-        "generated_by": "python3 -I scripts/build_network.py --districts " + str(dpath.relative_to(ROOT)),
+        "generated_by": "python3 -I scripts/build_network.py --districts " + rel(dpath),
         "data_version": DATA_VERSION,
         "inputs": {
             "roads": {"file": str(ROADS.relative_to(ROOT)), "call_id": CALLS["roads"]},
             "grid_100m": {"file": str(GRID100.relative_to(ROOT)), "call_id": CALLS["grid_100m"]},
             "grid_50m": {"file": str(GRID50.relative_to(ROOT)), "call_id": CALLS["grid_50m"]},
             "waterways": {"file": str(WATERWAYS.relative_to(ROOT)), "call_id": CALLS["waterways"]},
-            "districts": {"file": str(dpath.relative_to(ROOT)), "sha256": sha256(dpath),
+            "districts": {"file": rel(dpath), "sha256": sha256(dpath),
                           "name": ddata.get("name"), "features": n_d},
             "boundary": {"ref": BOUNDARY_REF, "call_id": CALLS["boundary"]},
         },
@@ -1206,8 +1217,10 @@ def cmd_build(ns):
                          f"{BRIDGE_MAX_M:.0f} m while each cuts the weighted mean trip by {GAIN_MIN:.0%} or more "
                          f"(at most {K_EXTRA_MAX})",
             "crossing_kind": f"river crossings with the deepest point within {CHANNEL_M:.0f} m of the Riu Turia "
-                             f"channel are 'river_channel'; others {DEEP_M:g} m deep or more are 'old_riverbed'; "
-                             "shallower ones 'river_shallow'",
+                             f"channel are 'river_channel'; others with more than {BRIDGE_ZONE_M:.0f} m in zones "
+                             f"are 'river_plain' (a raised road, not a bridge); the rest {DEEP_M:g} m deep or more "
+                             "are 'old_riverbed', shallower ones 'river_shallow'; coast and wildfire crossings "
+                             "by the zone with the longest stretch",
             "flood_level": "ground height plus river depth (1 in 500 years) in the 50 m cell where the "
                            "crossing is deepest",
             "growth": "edges are ordered by network distance from the seed, the district anchor nearest "
@@ -1344,7 +1357,7 @@ def cmd_build(ns):
         p = f["properties"]
         cid = p["id"]
         rl, rd = c["rec_line"], c["rec_deep"]
-        river = c["kind"] in ("old_riverbed", "river_channel", "river_shallow")
+        river = c["kind"] in ("old_riverbed", "river_channel", "river_shallow", "river_plain")
         frag.append(entry(f"network.crossing.{cid}.length_m", p["length_m"], "m",
                           f"Crossing {cid} is {p['length_m']:.0f} m long.", "length of the link path", inputs=inputs))
         frag.append(entry(f"network.crossing.{cid}.zone_length_m", p["zone_length_m"], "m",
