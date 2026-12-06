@@ -87,7 +87,7 @@ def _lines(features):
 
 
 def _polygon(grid, i):
-    w, s, e, n = grid.bounds(i)
+    w, s, e, n = grid.bounds(int(i))
     return {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}
 
 

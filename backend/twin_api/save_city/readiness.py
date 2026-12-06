@@ -365,9 +365,9 @@ STEPS = (
          ("line_exposure",), "Flood exposure can be measured for mapped lines. A reroute requires confirmed endpoints "
          "and viable corridors. Reliability needs electrical capacity and load records."),
     Step("parks", "Optimize parks",
-         (BOUNDARY, PARKS, POPULATION_H, *(_band(name, LAND_SHARE[name], "grid.cover") for name in PARK_COVER)),
+         (BOUNDARY, PARKS, WALKING, POPULATION_H, *(_band(name, LAND_SHARE[name], "grid.cover") for name in PARK_COVER)),
          ("park_candidates",),
-         "Candidates on freed land are compared by straight-line proximity. Walking access requires a routing model.",
+         "Candidates on freed land are compared on mapped walking routes. Cell-to-road access links are modeled.",
          ("housing",)),
     Step("buildings", "Adapt buildings and land use",
          (_vector("buildings", "Building footprints"), _band("building_height_100m", "Building heights"), FLOOD,
@@ -389,7 +389,8 @@ STEPS = (
     Step("habitat", "Restore habitat and carbon",
          (PROTECTED, LAND_COVER, _band("greenness", "Greenness"), _band("biomass", "Biomass")), dependencies=("housing",)),
     Step("stress_test", "Stress-test the whole plan", (FLOOD_H, POPULATION_H), ("flood_replay",),
-         "Replay covers the modeled river flood. A plan comparison requires accepted changes."),
+         "Replay shows supported worst cases and distinguishes measured exposure from unknown coverage.",
+         ("housing", "roads", "transmission", "parks")),
 )
 
 
