@@ -79,5 +79,61 @@
         "reason": "a light surface in an industrial block turned dark; a new roof or panels on an existing building is as likely as a new building"
       }
     ]
+  },
+  "aerial_check": {
+    "checked_by": "side session 'Bonus: Luftbild-Prüfkarten für die Funde' (PNOA orthophotos, flight May 2024, 25 cm), data/bonus/valencia/aerial/check.csv",
+    "rule": "only finds the aerial photo confirms are counted; PangeAI draws ten at random from all counted finds",
+    "dropped": [
+      {
+        "id": "F04",
+        "cls": "building_site",
+        "point": [
+          -0.337848,
+          39.434689
+        ],
+        "verdict": "zweifelhaft",
+        "reason": "aerial photo (May 2024) predates the building and no newer high-resolution image exists; shown as a new-in-the-zone example, not counted"
+      },
+      {
+        "id": "F06",
+        "cls": "building",
+        "point": [
+          -0.332,
+          39.45089
+        ],
+        "verdict": "zweifelhaft",
+        "reason": "the hall is real, but the evidence point lies on the paved square next to it"
+      },
+      {
+        "id": "R01",
+        "cls": "building_site",
+        "point": [
+          -0.347867,
+          39.435301
+        ],
+        "verdict": "zweifelhaft",
+        "reason": "the dark surface of 2026 has exactly the outline of the 2024 car park and may be new asphalt"
+      },
+      {
+        "id": "R02",
+        "cls": "building_site",
+        "point": [
+          -0.357698,
+          39.436819
+        ],
+        "verdict": "zweifelhaft",
+        "reason": "the darkening of 2026 cannot be checked on the aerial photo and may be new asphalt"
+      },
+      {
+        "id": "R10",
+        "cls": "park",
+        "point": [
+          -0.336568,
+          39.4395
+        ],
+        "verdict": "falsch",
+        "reason": "scrubland on an empty plot, not a park (aerial check: wrong)"
+      }
+    ]
   }
 }

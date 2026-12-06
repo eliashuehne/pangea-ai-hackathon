@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/ and plan/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 199,
+  "lines": 200,
   "tools": {
    "list_layers": 1,
    "find_place": 26,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 28,
-   "read_sites": 72,
+   "read_sites": 73,
    "save_shapes": 17,
    "find_scenes": 8
   },
   "status": {
-   "finished": 169,
+   "finished": 170,
    "error": 5,
    "call_again": 25
   },
@@ -457,8 +457,8 @@
  "files": [
   {
    "path": "data/README.md",
-   "bytes": 3085,
-   "sha256": "c493f85a7c01d812b3a594cf8e847cb84510c55410499e958989c4652f107fcc",
+   "bytes": 3174,
+   "sha256": "bbb2d468c497e6dea0432f0bbf21de4cccd556f1f2c6928c517a64e16c4e2750",
    "format": "md",
    "in_git": true,
    "category": "doc",
@@ -501,27 +501,9 @@
    "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
   },
   {
-   "path": "data/bonus/valencia/aerial/F04_aerial.jpg",
-   "bytes": 371353,
-   "sha256": "81d2c6500215490ec9cc1755603fa7a8f779a095fa12202096afb73888aaf0f2",
-   "format": "jpg",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
    "path": "data/bonus/valencia/aerial/F05_aerial.jpg",
    "bytes": 401330,
    "sha256": "9520053c994765e130e5511390935ff923e1cfcd2fd016453250c1baa81cde42",
-   "format": "jpg",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
-   "path": "data/bonus/valencia/aerial/F06_aerial.jpg",
-   "bytes": 386613,
-   "sha256": "1fcfea2d78eed881ac63f834cf23f0e5e6a2e4310bc2715463fc8a8d1231e734",
    "format": "jpg",
    "in_git": true,
    "category": "bonus",
@@ -558,24 +540,6 @@
    "path": "data/bonus/valencia/aerial/F10_aerial.jpg",
    "bytes": 380871,
    "sha256": "1c689279a901efb124b4f50dd1d21fc522a71009e50ad887468330778a7e2b31",
-   "format": "jpg",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
-   "path": "data/bonus/valencia/aerial/R01_aerial.jpg",
-   "bytes": 386619,
-   "sha256": "84770c970d8e8b33fb6486c1638ab2e1f975110e4c653cfb3f4c1ef98f8ed289",
-   "format": "jpg",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
-   "path": "data/bonus/valencia/aerial/R02_aerial.jpg",
-   "bytes": 318448,
-   "sha256": "0b6481b8b8f00eb31547e9015e9e07926b118c8420be18724aba99074d6e4c9a",
    "format": "jpg",
    "in_git": true,
    "category": "bonus",
@@ -645,18 +609,9 @@
    "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
   },
   {
-   "path": "data/bonus/valencia/aerial/R10_aerial.jpg",
-   "bytes": 354763,
-   "sha256": "b7692aebb0b34e2a2c184c0659d7d48455f01ddd515ea04fbbb5d762406a2abd",
-   "format": "jpg",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
    "path": "data/bonus/valencia/aerial/check.csv",
-   "bytes": 3199,
-   "sha256": "9951171eeb2410ffbad7ed017c73432dea6cf3bca03f344b5d891e2fe85d5f87",
+   "bytes": 3388,
+   "sha256": "3fa1caf8dbfdd725a6056001c0e8ea41ecbd02f03b0b7986d9fafadc8dff5555",
    "format": "csv",
    "in_git": true,
    "category": "bonus",
@@ -666,10 +621,56 @@
      "id",
      "class",
      "verdict",
-     "reason"
+     "reason",
+     "decision"
     ],
     "rows": 20
    }
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/F04_aerial.jpg",
+   "bytes": 371353,
+   "sha256": "81d2c6500215490ec9cc1755603fa7a8f779a095fa12202096afb73888aaf0f2",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/F06_aerial.jpg",
+   "bytes": 386613,
+   "sha256": "1fcfea2d78eed881ac63f834cf23f0e5e6a2e4310bc2715463fc8a8d1231e734",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/R01_aerial.jpg",
+   "bytes": 386619,
+   "sha256": "84770c970d8e8b33fb6486c1638ab2e1f975110e4c653cfb3f4c1ef98f8ed289",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/R02_aerial.jpg",
+   "bytes": 318448,
+   "sha256": "0b6481b8b8f00eb31547e9015e9e07926b118c8420be18724aba99074d6e4c9a",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
+  },
+  {
+   "path": "data/bonus/valencia/aerial/not_counted/R10_aerial.jpg",
+   "bytes": 354763,
+   "sha256": "b7692aebb0b34e2a2c184c0659d7d48455f01ddd515ea04fbbb5d762406a2abd",
+   "format": "jpg",
+   "in_git": true,
+   "category": "bonus",
+   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
   },
   {
    "path": "data/bonus/valencia/aerial/sources.json",
@@ -694,8 +695,8 @@
   },
   {
    "path": "data/bonus/valencia/finds.csv",
-   "bytes": 4092,
-   "sha256": "afeee4da73561c0b4df23fee60459b3ee3849bf4dd8bc053cc10f114569535ca",
+   "bytes": 3068,
+   "sha256": "d9ccec58a0c40a176aa3619a707c973ed0825f6f13143e599fde84ce1286e6c1",
    "format": "csv",
    "in_git": true,
    "category": "bonus",
@@ -704,7 +705,7 @@
     "columns": [
      "id",
      "cls",
-     "jury",
+     "counted",
      "lat",
      "lon",
      "confidence_mean",
@@ -720,19 +721,19 @@
      "outside_boundary",
      "read_sites_call_id"
     ],
-    "rows": 20
+    "rows": 15
    }
   },
   {
    "path": "data/bonus/valencia/finds.geojson",
-   "bytes": 160759,
-   "sha256": "a0f99794dca54cea0112da158aede611b426e44e286520ed2c3ab23257f5115b",
+   "bytes": 143681,
+   "sha256": "e0bae00c27c0eee4f42735425e676c64e52d4aa85deef37c486e15e2db2c94dd",
    "format": "geojson",
    "in_git": true,
    "category": "bonus",
    "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.",
    "content": {
-    "features": 20,
+    "features": 15,
     "geometry_types": [
      "MultiPolygon",
      "Polygon"
@@ -744,8 +745,8 @@
      "coast_depth_m_at_point",
      "confidence_mean",
      "confidence_min",
+     "counted",
      "id",
-     "jury",
      "label_support",
      "lat",
      "lon",
@@ -787,27 +788,9 @@
    "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
   },
   {
-   "path": "data/bonus/valencia/finds/F04_building_site.png",
-   "bytes": 446732,
-   "sha256": "c81a97f321c9f3aaed9f6ea734d7e8afc4a866e0dbcae05a6ac205e2248e1e8c",
-   "format": "png",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
    "path": "data/bonus/valencia/finds/F05_park.png",
    "bytes": 488488,
    "sha256": "f66993c9fd785ed524d000445912e086522849c15390653b06819f2b15d0ca93",
-   "format": "png",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
-   "path": "data/bonus/valencia/finds/F06_building.png",
-   "bytes": 498080,
-   "sha256": "24d81cb88dc4a81895d14a13c5bc11caee6553e2888f735b1c6c60e4b92937da",
    "format": "png",
    "in_git": true,
    "category": "bonus",
@@ -844,24 +827,6 @@
    "path": "data/bonus/valencia/finds/F10_liveable_area.png",
    "bytes": 515197,
    "sha256": "c17773fca015aa6c17de681763f5e93f46d1d7d675222ab20e63fb28834fd6a5",
-   "format": "png",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
-   "path": "data/bonus/valencia/finds/R01_building_site.png",
-   "bytes": 528572,
-   "sha256": "38ccab8beea1cb0c0f3527beb7a65f167cb9b3012f567d5771d45657b278ba6d",
-   "format": "png",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
-   "path": "data/bonus/valencia/finds/R02_building_site.png",
-   "bytes": 451399,
-   "sha256": "aa2111cc43c45ee22effc87e435d8f0480773825d51540bc1c543a50611ec670",
    "format": "png",
    "in_git": true,
    "category": "bonus",
@@ -931,18 +896,9 @@
    "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
   },
   {
-   "path": "data/bonus/valencia/finds/R10_park.png",
-   "bytes": 405476,
-   "sha256": "63b6f69ce7532ff05c75b81cc3d883f23fde1112531585dc01937cda8b7a5c2f",
-   "format": "png",
-   "in_git": true,
-   "category": "bonus",
-   "description": "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/."
-  },
-  {
    "path": "data/bonus/valencia/finds/overview.jpg",
-   "bytes": 1323215,
-   "sha256": "124378575ea12518db139186e811fbc6d3eddf9ae5c932d7bcf0ebc05a0c4518",
+   "bytes": 1995641,
+   "sha256": "d853a8985ba9f08266cb5ffb2441ff9deec76bb25ceaac38d601bf95c8969520",
    "format": "jpg",
    "in_git": true,
    "category": "bonus",
@@ -988,8 +944,8 @@
   },
   {
    "path": "data/bonus/valencia/new_finds.geojson",
-   "bytes": 8436,
-   "sha256": "1cd252ee7cb2e59c8ab2370b0f1087a9bdcf7e512346169d428255c5b2dbf6a9",
+   "bytes": 8603,
+   "sha256": "4532e8201d20780ddbd380b9994bee5bd13c16d3aaa84233c4074b7ae1e639d3",
    "format": "geojson",
    "in_git": true,
    "category": "bonus",
@@ -1006,6 +962,7 @@
      "change_curve",
      "cls",
      "confidence_mean",
+     "counted",
      "first_changed",
      "id",
      "last_unchanged",
@@ -1092,8 +1049,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2296697,
-   "sha256": "4430eda60ce93a19073341226040d96f6b37c90ce61201c022b7c1fca9ad29a5",
+   "bytes": 2313352,
+   "sha256": "cf5657026e348b8180d73fa85f764b9e7b11c3cbf122bf4bb910ef212f8eb19a",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -1103,7 +1060,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 199
+    "lines": 200
    }
   },
   {
@@ -1189,8 +1146,8 @@
   },
   {
    "path": "data/derived/valencia_limits.json",
-   "bytes": 351,
-   "sha256": "1d08f22e5fce469264a568ec04232fa86e671cc3d0e840fe7227d055979a7652",
+   "bytes": 392,
+   "sha256": "f0e8a79b3282973e5baea24da7421204a6ef467c6c27fa7f8e3a5622c843ab3e",
    "format": "json",
    "in_git": true,
    "category": "other",
@@ -1204,7 +1161,8 @@
      "liquefaction_no_data_cells_today",
      "quake_pga_min_g",
      "quake_pga_max_g",
-     "liquefaction_zone_min_pga_g"
+     "liquefaction_zone_min_pga_g",
+     "flood_river_min_catchment_km2"
     ]
    }
   },
@@ -1262,8 +1220,8 @@
   },
   {
    "path": "data/fixtures.json",
-   "bytes": 1336,
-   "sha256": "2d11a44208a82946d715ed57ce62d20ffd3d2541425b058a25c4ceab3703cc92",
+   "bytes": 1546,
+   "sha256": "65ff813db6c2eb39e1520b7b077afcaeb8451be3e5471a3d5c3fbb9ed379a350",
    "format": "json",
    "in_git": true,
    "category": "other",
@@ -1296,6 +1254,15 @@
      "retry_after_s"
     ]
    }
+  },
+  {
+   "path": "data/numbers.d/README.md",
+   "bytes": 6965,
+   "sha256": "86bbaccf37316ccc10ce43f251fac2f72d7b72296172c60e4faf61474104f29b",
+   "format": "md",
+   "in_git": true,
+   "category": "other",
+   "description": null
   },
   {
    "path": "data/numbers.d/bonus.json",
@@ -1358,6 +1325,21 @@
    }
   },
   {
+   "path": "data/numbers.d/features.json",
+   "bytes": 10010,
+   "sha256": "b22e96f9a34328855609b4d5c4922f78e932f2e9178ced40c6efff7680d45b41",
+   "format": "json",
+   "in_git": true,
+   "category": "register",
+   "description": "Fragment of the number register (ID schema 1); register.py build merges the fragments.",
+   "content": {
+    "keys": [
+     "area",
+     "numbers"
+    ]
+   }
+  },
+  {
    "path": "data/numbers.d/green.json",
    "bytes": 47661,
    "sha256": "f960f79fa1abb0661b873b55e862230a8ca2dbf29abc70c551802167c33196be",
@@ -1382,8 +1364,8 @@
   },
   {
    "path": "data/numbers.d/limits.json",
-   "bytes": 7886,
-   "sha256": "d20f3599f513223e41c9af1ea14fb71e261c4a1996fd9308cb7ac1b207ef17f6",
+   "bytes": 8600,
+   "sha256": "83e35a87d67749dca309825421670f04f3b2ad3fde7683a500b55a5db16524a8",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1416,8 +1398,8 @@
   },
   {
    "path": "data/numbers.d/shade.json",
-   "bytes": 336012,
-   "sha256": "d7ac74ef0b7bd6bb098eebc03962c966d31dbf2d97f8f1bc6c862b73c35b5da8",
+   "bytes": 337805,
+   "sha256": "9db203053d767a83c342814315fe38b9cfd82bcaceaefc2ec8bcfce049bc4271",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1476,8 +1458,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1776071,
-   "sha256": "9980bac28f5aa55a2ab6eba7fd7b9e5bdcd6e62a5bb267609a423bc11d755cb6",
+   "bytes": 1790268,
+   "sha256": "151cc60e0db152302c56736c71504730044eef872984511bcda6517c0af8a980",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3119,6 +3101,7 @@
    "data/boundary.geojson",
    "data/derived/valencia_limits.json",
    "data/fixtures.json",
+   "data/numbers.d/README.md",
    "plan/freed_land_uses.json",
    "plan/green_balance.json",
    "plan/limits.json"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write scripts/bonus/VERIFY.md: one row per jury find with what it takes to
+"""Write scripts/bonus/VERIFY.md: one row per counted find with what it takes to
 check the find by eye and to repeat the toolkit's zone check.
 
 Each row has the evidence point, the evidence card (Sentinel-2 before, after
@@ -61,7 +61,7 @@ def main() -> None:
     ns = config.city_arg(argparse.ArgumentParser()).parse_args()
     city = config.load(ns.city)
     finds = [f["properties"] for f in json.loads((city.out / "finds.geojson").read_text())["features"]]
-    jury = [p for p in finds if p.get("jury", True)]
+    jury = [p for p in finds if p.get("counted", p.get("jury", True))]
     sources = json.loads((city.out / "aerial" / "sources.json").read_text())
     photos = {e["id"]: e for e in sources["finds"]}
     rows, versions, months = [], set(), set()
@@ -92,7 +92,7 @@ def main() -> None:
     attribution = sorted({photos[p["id"]]["attribution"] for p in jury})
     text = f"""# Check the bonus finds by eye: {city.name.capitalize()}
 
-Every jury find of the bonus model in one row: where it is, its evidence card, an aerial photo of the same place, a map link, and the toolkit call that confirms its hazard zone. The model itself reads only the 10 m Sentinel-2 image (`README.md` in this folder); the aerial photos, at 25 cm, are for checking its finds and are not a model input.
+Every counted find of the bonus model in one row (PangeAI draws ten of them at random): where it is, its evidence card, an aerial photo of the same place, a map link, and the toolkit call that confirms its hazard zone. The model itself reads only the 10 m Sentinel-2 image (`README.md` in this folder); the aerial photos, at 25 cm, are for checking its finds and are not a model input.
 
 Written by `write_verify.py` from `data/bonus/{city.name}/finds.geojson`, `data/bonus/{city.name}/aerial/sources.json` and the call log `data/calllog.jsonl`.
 
