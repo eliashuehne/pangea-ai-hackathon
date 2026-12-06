@@ -22,10 +22,11 @@ for (const [path, module] of Object.entries(found)) {
   LISTS.get(project)?.set(file, module.default);
 }
 
-/** The list the address asks for: ?shot=<n> the film, ?tour=<list> any other, else the flight. */
+/** The list the address asks for: ?tour=<list> any list, else ?shot=<n> the film, else the flight. */
 export function wantedList(search: string): string {
   const q = new URLSearchParams(search);
-  return q.has("shot") ? "film" : (q.get("tour") ?? "tour");
+  // ?tour=<list>&shot=<id> plays one scene of another list from its own first frame (recorded takes).
+  return q.get("tour") ?? (q.has("shot") ? "film" : "tour");
 }
 
 /** The projects that have a flight, and the lists of each. */

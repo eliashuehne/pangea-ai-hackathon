@@ -107,6 +107,17 @@ def put_blob_ref(connection: Connection, project_id: str, sha256_hex: str, media
     return digest
 
 
+def put_blob(connection: Connection, project_id: str, body: bytes, media_type: str) -> bytes:
+    """Store bytes inline in a blob (small documents such as proposal.state JSON)."""
+    import hashlib
+
+    digest = hashlib.sha256(body).digest()
+    connection.execute(pg_insert(blobs).values(
+        project_id=project_id, hash=digest, media_type=media_type, bytes=len(body), body=body,
+    ).on_conflict_do_nothing())
+    return digest
+
+
 def put_trees(connection: Connection, project_id: str, items: list[tuple[str, dict[str, Any], Entries]]) -> list[bytes]:
     """Write trees given as (kind, meta, entries); returns their hashes in order."""
     hashed = [(hashing.tree_hash(kind, meta, entries), kind, meta, entries) for kind, meta, entries in items]

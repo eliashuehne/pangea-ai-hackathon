@@ -47,77 +47,81 @@
       },
       "film": {
         "keys": [
-          { "t": 6.0, "longitude": -0.348, "latitude": 39.4683, "zoom": 12.35, "pitch": 20, "bearing": 1.0, "speed": 0 },
-          { "t": 7.6, "longitude": -0.348, "latitude": 39.4683, "zoom": 12.35, "pitch": 20, "bearing": 1.0, "speed": 0 },
-          { "t": 11.6, "longitude": -0.3505, "latitude": 39.4565, "zoom": 13.45, "pitch": 48, "bearing": -36 },
-          { "t": 14.3, "longitude": -0.3575, "latitude": 39.4618, "zoom": 13.55, "pitch": 48, "bearing": -58 },
-          { "t": 16.6, "longitude": -0.364, "latitude": 39.457, "zoom": 13.35, "pitch": 44, "bearing": -92, "speed": 0.4 },
-          { "t": 21.6, "longitude": -0.362, "latitude": 39.452, "zoom": 14.6, "pitch": 58, "bearing": -30, "speed": 0.3 },
-          { "t": 23.0, "longitude": -0.3621, "latitude": 39.4523, "zoom": 14.6, "pitch": 58, "bearing": -28 },
-          { "t": 27.0, "longitude": -0.3635, "latitude": 39.4575, "zoom": 14.55, "pitch": 56, "bearing": -18 },
-          { "t": 31.0, "longitude": -0.3637, "latitude": 39.4612, "zoom": 14.55, "pitch": 55, "bearing": -17 },
-          { "t": 36.0, "longitude": -0.3638, "latitude": 39.4615, "zoom": 14.51, "pitch": 55, "bearing": -13 },
-          { "t": 41.0, "longitude": -0.364, "latitude": 39.462, "zoom": 14.43, "pitch": 55, "bearing": -10, "speed": 0.8 },
-          { "t": 45.0, "longitude": -0.3645, "latitude": 39.4735, "zoom": 12.75, "pitch": 31, "bearing": 0, "speed": 0 }
+          { "t": 7.4, "longitude": -0.348, "latitude": 39.4684, "zoom": 12.36, "pitch": 20, "bearing": 1.0, "speed": 0 },
+          { "t": 9.0, "longitude": -0.348, "latitude": 39.4684, "zoom": 12.36, "pitch": 20, "bearing": 1.0, "speed": 0 },
+          { "t": 11.2, "longitude": -0.3505, "latitude": 39.457, "zoom": 13.1, "pitch": 46, "bearing": -34 },
+          { "t": 12.8, "longitude": -0.356, "latitude": 39.4605, "zoom": 13.15, "pitch": 46, "bearing": -46 },
+          { "t": 15.2, "longitude": -0.364, "latitude": 39.456, "zoom": 12.3, "pitch": 32, "bearing": -20 },
+          { "t": 18.6, "longitude": -0.342, "latitude": 39.45, "zoom": 12.55, "pitch": 34, "bearing": -2 },
+          { "t": 22.2, "longitude": -0.356, "latitude": 39.418, "zoom": 12.45, "pitch": 36, "bearing": 0, "speed": 0.5 },
+          { "t": 25.6, "longitude": -0.372, "latitude": 39.435, "zoom": 13.05, "pitch": 46, "bearing": -8, "speed": 0.45 },
+          { "t": 29.6, "longitude": -0.359, "latitude": 39.456, "zoom": 13.05, "pitch": 46, "bearing": -6, "speed": 0.45 },
+          { "t": 33.6, "longitude": -0.335, "latitude": 39.466, "zoom": 13.05, "pitch": 46, "bearing": -4, "speed": 0.45 },
+          { "t": 41.0, "longitude": -0.352, "latitude": 39.46, "zoom": 12.4, "pitch": 26, "bearing": 0, "speed": 0 }
         ],
         "start_speed": 0,
         "end_speed": 0,
         "tracks": {
           "growth": [
             [0.0, 0.0],
-            [0.35, 0.0],
-            [0.6, 0.039],
-            [0.85, 0.0773],
-            [1.1, 0.115],
-            [1.35, 0.1525],
-            [1.6, 0.19],
-            [1.85, 0.2276],
-            [2.1, 0.2655],
-            [2.35, 0.3039],
-            [2.6, 0.3429],
-            [2.85, 0.3829],
-            [3.1, 0.424],
-            [3.35, 0.4666],
-            [3.681, 0.4824],
-            [4.013, 0.524],
-            [4.344, 0.5835],
-            [4.675, 0.655],
-            [5.006, 0.7345],
-            [5.338, 0.8195],
-            [5.669, 0.9084],
-            [6.0, 1.0],
-            [6.99, 1.0],
-            [7.0, 0.0]
+            [0.3, 0.0],
+            [0.613, 0.0294],
+            [0.925, 0.0582],
+            [1.238, 0.0867],
+            [1.55, 0.115],
+            [1.863, 0.1432],
+            [2.175, 0.1713],
+            [2.487, 0.1994],
+            [2.8, 0.2276],
+            [3.112, 0.256],
+            [3.425, 0.2846],
+            [3.737, 0.3135],
+            [4.05, 0.3429],
+            [4.362, 0.3728],
+            [4.675, 0.4033],
+            [4.987, 0.4345],
+            [5.3, 0.4666],
+            [5.633, 0.4792],
+            [5.967, 0.5129],
+            [6.3, 0.562],
+            [6.633, 0.622],
+            [6.967, 0.6895],
+            [7.3, 0.7623],
+            [7.633, 0.839],
+            [7.967, 0.9185],
+            [8.3, 1.0],
+            [8.59, 1.0],
+            [8.6, 0.0]
           ],
           "river": [
-            [18.4, 0],
-            [20.4, 1],
-            [29.4, 1],
-            [30.8, 0],
-            [32.0, 0],
-            [34.0, 1]
+            [14.4, 0],
+            [15.9, 1],
+            [36.4, 1],
+            [38.0, 0]
+          ],
+          "coast": [
+            [17.2, 0],
+            [18.6, 1],
+            [36.4, 1],
+            [38.0, 0]
+          ],
+          "fire": [
+            [20.2, 0],
+            [21.4, 1],
+            [36.4, 1],
+            [38.0, 0]
           ],
           "moves": [
             [23.2, 0],
-            [28.4, 1]
+            [36.0, 1]
           ],
           "plan": [
-            [28.2, 0],
-            [30.6, 1]
-          ],
-          "substations": [
-            [36.4, 0],
-            [37.9, 1],
-            [40.6, 1],
-            [41.2, 0]
-          ],
-          "fire": [
-            [41.3, 0],
-            [43.0, 1]
-          ],
-          "heat": [
-            [41.3, 0],
-            [42.8, 1]
+            [26.6, 0],
+            [27.8, 0.34],
+            [30.6, 0.34],
+            [31.8, 0.67],
+            [34.6, 0.67],
+            [35.8, 1]
           ]
         }
       }
@@ -199,8 +203,8 @@
     },
     {
       "id": "film",
-      "title": "One camera through the city: the grown network at night, the evening ride, the river flood at the old riverbed, the moves of its residents, the same flood again, night, all worst cases",
-      "duration_s": 45.0,
+      "title": "One camera through the city: the grown network at night, the evening ride, the three worst cases one after the other, one move out of each zone, the city with its zones green",
+      "duration_s": 41.0,
       "view": {
         "longitude": -0.348,
         "latitude": 39.468,
@@ -216,27 +220,37 @@
         }
       },
       "steps": [
-        { "at_s": 7.0, "set": { "on": { "growth": false } } },
-        { "at_s": 16.6, "set": { "on": { "river": true } } },
+        { "at_s": 8.6, "set": { "on": { "growth": false } } },
+        { "at_s": 14.2, "set": { "on": { "river": true } } },
+        { "at_s": 17.0, "set": { "on": { "coast": true } } },
+        { "at_s": 20.0, "set": { "on": { "fire": true } } },
         { "at_s": 23.0, "set": { "mode": "plan", "on": { "moves": true } } },
-        { "at_s": 31.0, "set": { "on": { "moves": false } } },
-        { "at_s": 36.2, "set": { "on": { "substations": true } } },
-        { "at_s": 41.2, "set": { "on": { "substations": false, "fire": true, "heat": true } } }
+        { "at_s": 36.3, "set": { "on": { "river": false, "coast": false, "fire": false, "moves": false } } }
       ],
       "moves": [
         {
-          "from": [-0.357116, 39.453329],
-          "to": [-0.366588, 39.456964],
-          "radius_m": 125,
-          "marks": 9,
-          "hazard": "river"
+          "from": [-0.364559, 39.427687],
+          "to": [-0.384162, 39.436991],
+          "radius_m": 100,
+          "marks": 6,
+          "hazard": "fire",
+          "clock": [0.04, 0.33]
         },
         {
-          "from": [-0.357941, 39.463439],
-          "to": [-0.366233, 39.463393],
-          "radius_m": 98,
-          "marks": 5,
-          "hazard": "river"
+          "from": [-0.355607, 39.454596],
+          "to": [-0.365764, 39.455056],
+          "radius_m": 125,
+          "marks": 9,
+          "hazard": "river",
+          "clock": [0.36, 0.65]
+        },
+        {
+          "from": [-0.328963, 39.460745],
+          "to": [-0.330855, 39.473021],
+          "radius_m": 75,
+          "marks": 3,
+          "hazard": "coast",
+          "clock": [0.68, 0.97]
         }
       ]
     }

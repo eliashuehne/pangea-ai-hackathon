@@ -43,3 +43,39 @@ Measured on 5 December 2026 (Apple M3 Pro, headless Chrome):
 - 0.48 s per picture at 1920 x 1080 from a built app, for the deck.gl twin with the R3F twin in a frame under it.
 
 Plan 30 to 60 s of recording per second of film, and record from a built app (`npm --prefix web run build`, then `npm --prefix web run preview`) on a machine that does nothing else.
+
+## A night of takes: `takes.mjs`
+
+`takes.mjs` records a list of takes one after the other with the clock of `steprec.mjs`, for a night of recording from which the film picks its shots. Every take becomes `<id>.mp4` (1920 x 1080, 60 frames per second, H.264), a poster `<id>.jpg` and a strip of six frames `<id>_strip.jpg`, and `review.mjs` writes `review.html` after every take: film, strip, what the take shows, where it starts and ends, and a tick per take to note the picks.
+
+```
+node scripts/record/takes.mjs scripts/record/night-takes.json <out dir> [--only id,id] [--base http://127.0.0.1:4411]
+```
+
+Takes that already have an MP4 in the out dir are skipped, so a run can be started again after a stop. A take that fails is tried once more with a new browser and then left out. Record from a built app (`npm --prefix web run build`, then `vite preview` with `API_TARGET` pointing at the API).
+
+Every take gets the view settings of `view-settings.json` (no cars and no people, full shadows, contact shade, trees in full detail) through the browser storage of the twin, plus the take's own `view_settings` (the flood takes switch the edge blur off).
+
+A take is one of two kinds:
+
+| Kind | What plays it | Fields |
+|---|---|---|
+| `score` (default) | `score.js` in the page, on the page clock | `camera`: keys `{ t, view: [lon, lat, zoom, pitch, bearing] }`; every segment eases in and out, so two equal keys hold the camera still and a move starts and ends at rest. `start`: switches set at once before the first picture. `tracks`: playback values per switch id or `plan`, `[[t, value], ...]`, eased between the points. `steps`: `{ t, set }`. `sun`: `[[t, elevation, azimuth], ...]` |
+| `tour` | the flight of the twin: `?tour=<list>&shot=<scene>&lead=<s>` | `list`, `scene`, `lead_s` (seconds still at the start) |
+
+The zoom of a score is the zoom for a frame 1920 wide; a flight list counts its zooms for its `reference_width_px`. The fields `in` and `out` name the framing a take starts and ends on: takes that end and start on the same framing cut together.
+
+Two small hooks in the twin serve the takes:
+
+- `window.twin.shared.sun = { elevation, azimuth }` moves the sun for as long as it is set (`web/src/twin/scene/Atmosphere.tsx`); the colours stay those of the time of day. A take moves it with `sun` for a time lapse.
+- `?tour=<list>&shot=<scene>` plays one scene of any flight list from its own first frame (`web/src/twin/tour/tours.ts`); `?shot` alone still plays the list `film`. The scenes for takes are in `web/src/twin/tour/projects/valencia/takes.json`.
+
+`scout.mjs` takes stills of many views from one page load, to choose framings before a night of recording:
+
+```
+node scripts/record/scout.mjs "<url>" views.json <out dir>
+```
+
+`views.json` lists `{ "id", "view": [lon, lat, zoom, pitch, bearing], "sun": [elevation, azimuth], "set": { ...switches } }`.
+
+Cost measured on 6 December 2026 (Apple M3 Pro, built app, one recorder): 300 to 380 ms per picture at 1920 x 1080 and at 960 x 540 alike, so the four drawn frames per picture and the screenshot set the pace, not the size. A second of film takes about 20 seconds.

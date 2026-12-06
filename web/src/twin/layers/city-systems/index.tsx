@@ -9,7 +9,7 @@ import { e1Set, type TimeOfDay } from "../../e1/code";
 import { lonLatToWorld } from "../../frame";
 import type { Geom } from "../../planner/api";
 import { flatFill } from "../../planner/geometry";
-import { legends } from "../../surface/legends";
+import { legend, legends } from "../../surface/legends";
 import type { Picker } from "../../tour/engine";
 import { useWorld } from "../../world/context";
 import type { LayerContext, LayerDef } from "../types";
@@ -229,8 +229,8 @@ function Scene({ project, meta, numbers, time }: LayerContext) {
     };
     pickers.systems = pick;
     const removeLegend = legends.set("checked-systems", () => CATEGORIES.some(systemOn)
-      ? "<p><b>Checked city systems</b> · The plan draws solar sites with Substations, shade and shelters with Extreme heat, and checked crossing candidates with Network after the worst case. Select a shelter to see example walks.</p>"
-      : "");
+      ? legend("Checked city systems", ["The plan draws solar sites with Substations, shade and shelters with Extreme heat, and checked crossing candidates with Network after the worst case. Select a shelter to see example walks."])
+      : "", ["checked-systems"], "plan");
     return () => {
       if (pickers.systems === pick) delete pickers.systems;
       removeLegend();

@@ -1,0 +1,21 @@
+{
+ "area": "city",
+ "numbers": [
+  {
+   "id": "new_york.city.population.residents",
+   "unit": "residents",
+   "text": "Residents of New York in 2025 inside the boundary, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "d13f33687cb14339",
+    "path": "payload.population_2025",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  }
+ ]
+}

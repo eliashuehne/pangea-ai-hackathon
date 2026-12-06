@@ -1,0 +1,6 @@
+{ "project": "valencia", "seconds": 6,
+  "path": "/projects/valencia?look=model&time=day&ui=0&view=-0.362,39.452,14.6,58,330",
+  "view": {"time": "day"},
+  "setup": "window.twin.set({ on: { river: true }, progress: { river: 0 } })",
+  "frame": "const u = Math.max(0, Math.min(1, (t - 0.5) / 2)); window.twin.set({ progress: { river: window.twin.shared.nightFlood(u) } }); const k = Math.min(1, t / 6), e = k * k * (3 - 2 * k); window.twin.view.set({ longitude: -0.362, latitude: 39.452, zoom: 14.6 - 0.35 * e, pitch: 58, bearing: 330 + 6 * e });"
+}

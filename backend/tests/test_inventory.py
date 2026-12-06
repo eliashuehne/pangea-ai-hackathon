@@ -144,3 +144,11 @@ def test_fixture_inventory_has_no_comparisons(monkeypatch):
         body = client.get("/api/v1/projects/valencia/inventory").json()
     items = [i for t in body["topics"] for i in t["items"]]
     assert items and all(i["comparisons"] == [] for i in items)
+
+
+def test_inventory_lists_the_checklist_categories():
+    from twin_api.city_datasets import DISCOVERY_CATEGORIES
+    from twin_api.inventory import CATEGORIES
+
+    assert [c.title for c in CATEGORIES] == list(DISCOVERY_CATEGORIES)
+    assert all(len(c.dataset_ids) == len(c.dataset_titles) for c in CATEGORIES)

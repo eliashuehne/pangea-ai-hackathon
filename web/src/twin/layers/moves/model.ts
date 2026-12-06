@@ -18,6 +18,8 @@ export interface MoveFlow {
   marks: number;
   /** The worst case the origin lies in: its hue colours the origin. Default "river". */
   hazard?: "river" | "coast" | "fire";
+  /** The stretch of the clock this move takes, [start, end] from 0 to 1. Default: the moves share the clock evenly. */
+  clock?: [number, number];
 }
 
 const ORIGINS = 0.1; // share of the clock in which the circles at the origins appear
@@ -63,24 +65,26 @@ export function createMoves(list: MoveFlow[], mPerLon: number, mPerLat: number) 
   const n = Math.max(1, list.length);
   const stretch = (END - ORIGINS) / n;
   const flows: Flow[] = list.map((f, i) => {
-    const t0 = ORIGINS + i * stretch;
+    const own = f.clock && f.clock[1] > f.clock[0] ? f.clock : null;
+    const t0 = own ? own[0] : ORIGINS + i * stretch;
+    const span = own ? own[1] - own[0] : stretch;
     let ctrl = f.ctrl;
     if (!ctrl) {
       const dx = (f.to[0] - f.from[0]) * mPerLon;
       const dy = (f.to[1] - f.from[1]) * mPerLat;
       ctrl = [(f.from[0] + f.to[0]) / 2 + (dy * BEND) / mPerLon, (f.from[1] + f.to[1]) / 2 - (dx * BEND) / mPerLat];
     }
-    const leaveFrom = t0 + LEAVE_FROM * stretch;
-    const leaveTo = t0 + LEAVE_TO * stretch;
+    const leaveFrom = t0 + LEAVE_FROM * span;
+    const leaveTo = t0 + LEAVE_TO * span;
     const count = Math.max(1, Math.round(f.marks));
     return {
       ...f,
       ctrl,
-      lineFrom: t0 + LINE_FROM * stretch,
-      lineTo: t0 + LINE_TO * stretch,
+      lineFrom: t0 + LINE_FROM * span,
+      lineTo: t0 + LINE_TO * span,
       leaveFrom,
       leaveTo,
-      travel: TRAVEL * stretch,
+      travel: TRAVEL * span,
       leaves: Array.from({ length: count }, (_, k) => (count === 1 ? leaveFrom : leaveFrom + ((leaveTo - leaveFrom) * k) / (count - 1))),
     };
   });

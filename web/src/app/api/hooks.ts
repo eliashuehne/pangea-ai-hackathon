@@ -43,7 +43,17 @@ export function useProjects() {
   });
 }
 
-// Polls every 2 s while the worker locates the city or imports data.
+export function useCityCenterCandidates(city: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ["city-center", city],
+    queryFn: () => api.suggestPlaces(city, true),
+    enabled: enabled && city.trim().length >= 2,
+    staleTime: Infinity,
+    retry: false,
+  });
+}
+
+// Polls every 2 s while the worker locates or imports a city.
 export function useProject(id: string) {
   return useQuery({
     queryKey: keys.project(id),
