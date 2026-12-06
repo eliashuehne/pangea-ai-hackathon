@@ -87,6 +87,11 @@
   --info: oklch(0.76 0.12 235);
 }
 
+/* Placeholder for a city with no imported geometry: diagonal hairlines in border colour. */
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, var(--color-border) 0 1px, transparent 1px 9px);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

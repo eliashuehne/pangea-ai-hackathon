@@ -1,4 +1,6 @@
 import type {
+  CityMeta,
+  CityOrtho,
   CityQuery,
   Inventory,
   JobList,
@@ -55,6 +57,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 const enc = encodeURIComponent;
 
+// An aerial photo of the project's `ortho` city part.
+export function cityPhotoUrl(projectId: string, file: string): string {
+  return `/api/v1/projects/${enc(projectId)}/city/ortho/${enc(file)}`;
+}
+
 export const api = {
   listProjects: () => request<ProjectList>("/projects"),
   getProject: (id: string) => request<ProjectDetail>(`/projects/${enc(id)}`),
@@ -72,5 +79,7 @@ export const api = {
   listLayers: (id: string) => request<LayerList>(`/projects/${enc(id)}/layers`),
   listNumbers: (id: string) => request<NumberList>(`/projects/${enc(id)}/numbers`),
   listReceipts: (id: string) => request<ReceiptList>(`/projects/${enc(id)}/receipts`),
+  getCityMeta: (id: string) => request<CityMeta>(`/projects/${enc(id)}/city/meta`),
+  getCityOrtho: (id: string) => request<CityOrtho>(`/projects/${enc(id)}/city/ortho`),
   suggestPlaces: (q: string) => request<PlaceSuggestionList>(`/places/suggest?q=${enc(q)}`),
 };

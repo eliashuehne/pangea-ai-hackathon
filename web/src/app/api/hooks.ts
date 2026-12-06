@@ -13,6 +13,8 @@ export const keys = {
   jobs: (id: string) => ["projects", id, "jobs"] as const,
   receipts: (id: string) => ["projects", id, "receipts"] as const,
   places: (q: string) => ["places", q] as const,
+  cityMeta: (id: string) => ["projects", id, "city", "meta"] as const,
+  cityPhoto: (id: string) => ["projects", id, "city", "ortho"] as const,
 };
 
 // City suggestions for the new project search. Skips queries shorter than 2 characters.
@@ -43,6 +45,28 @@ export function useProject(id: string) {
     queryKey: keys.project(id),
     queryFn: () => api.getProject(id),
     refetchInterval: (query) => (isBusy(query.state.data?.status) ? 2000 : false),
+  });
+}
+
+// Buildings, roads, trees and grids of the current revision. Used by the project list
+// and the landing page for counts; the data changes only with a new revision.
+export function useCityMeta(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: keys.cityMeta(id),
+    queryFn: () => api.getCityMeta(id),
+    enabled,
+    staleTime: 5 * 60 * 1000,
+  });
+}
+
+// The coarsest aerial photo of the city, for the plate on the project cards and the hero.
+export function useCityPhoto(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: keys.cityPhoto(id),
+    queryFn: () => api.getCityOrtho(id),
+    enabled,
+    staleTime: 5 * 60 * 1000,
+    select: (data) => data.images[0] ?? null,
   });
 }
 

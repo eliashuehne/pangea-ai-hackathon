@@ -194,6 +194,37 @@ export interface JobList {
   jobs: Job[];
 }
 
+// Mirrors backend/twin_api/city/models.py. Examples: contracts/examples/city-meta.json, city-ortho.json.
+export interface CityPartInfo {
+  count: number;
+  receipt_ids: string[];
+}
+
+export interface CityMeta {
+  schema: number;
+  project: string;
+  boundary_ref: string | null;
+  extent?: number[];
+  parts: Record<string, CityPartInfo>;
+}
+
+export interface CityPhoto {
+  file: string;
+  bounds_lonlat: number[];
+  width: number;
+  height: number;
+  m_per_px: number;
+}
+
+// The aerial photos of a project, coarsest first.
+export interface CityOrtho {
+  schema: number;
+  source?: string | null;
+  licence?: string | null;
+  attribution?: string | null;
+  images: CityPhoto[];
+}
+
 // Mirrors backend/twin_api/places.py. Example: contracts/examples/place-suggestions.json.
 export interface PlaceSuggestion {
   name: string;
