@@ -1,7 +1,9 @@
-// The look of the scene as data. "photoreal" is the look of the scene as built in PR #46.
-// "model" is the look "W3 model city" of the design study (design-study/world/src/looks.js on the
-// branch design-world): pastel ground, cream walls, terracotta roofs on low buildings, light streets,
-// a strong sky light and no film tone curve. ?look=model selects it; without it nothing changes.
+// The look of the scene as data. "model" is the look "W3 model city" that Johannes chose in the design
+// study on 5 December (design-study/world/src/looks.js on the branch twin-design): pastel ground, cream
+// walls, terracotta roofs on low buildings, light streets, a strong sky light and no film tone curve. It
+// is the look of the generated city unless the URL says otherwise. "photoreal" is the look of the scene
+// as built in PR #46 and reworked in PR #190; ?look=photoreal selects it. The Google 3D tiles keep their
+// own light and post-processing in both looks (Twin.tsx, modelLook).
 //
 // The time of day stays a setting of its own. For golden hour and night the model look keeps the sun
 // position and sun colour of PRESETS in scene/Atmosphere.tsx and only raises the sky light, so that a
@@ -11,10 +13,10 @@ export type LookId = "photoreal" | "model";
 export type Time = "day" | "golden" | "night";
 
 export function lookFromUrl(search: string): LookId {
-  return new URLSearchParams(search).get("look") === "model" ? "model" : "photoreal";
+  return new URLSearchParams(search).get("look") === "photoreal" ? "photoreal" : "model";
 }
 
-export const LOOK_ID: LookId = typeof window !== "undefined" ? lookFromUrl(window.location.search) : "photoreal";
+export const LOOK_ID: LookId = typeof window !== "undefined" ? lookFromUrl(window.location.search) : "model";
 export const MODEL = LOOK_ID === "model";
 
 /** Ground colours per land cover class, by the class names of the cover grid. A class without an entry takes `none`. */
