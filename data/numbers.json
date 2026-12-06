@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1881,
- "verified": 1881,
+ "count": 1890,
+ "verified": 1890,
  "rejected_count": 0,
  "numbers": [
   {
@@ -653,6 +653,395 @@
    "used_in": [
     "readme"
    ]
+  },
+  {
+   "id": "valencia.cool_refuges.heat_cells.count",
+   "value": 1182,
+   "unit": "count",
+   "text": "Heat cells with residents inside the heat spots of the shade system.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/cool_refuges.py",
+    "command": "uv run python -m twin_api.systems.cool_refuges (from backend/)",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "plan/districts.geojson",
+     "systems/shade.geojson",
+     "systems/shelters.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "100 m cells whose centre lies in a heat_spot polygon of systems/shade.geojson and that hold residents",
+    "output": "systems/cool_refuges_meta.json",
+    "path": "summary.heat_cells.count",
+    "round": 0
+   },
+   "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "b0896891eb575025",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "100 m cells whose centre lies in a heat_spot polygon of systems/shade.geojson and that hold residents"
+  },
+  {
+   "id": "valencia.cool_refuges.heat_cells.residents",
+   "value": 302768,
+   "unit": "residents",
+   "text": "Residents after the plan in the heat cells.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/cool_refuges.py",
+    "command": "uv run python -m twin_api.systems.cool_refuges (from backend/)",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "plan/districts.geojson",
+     "systems/shade.geojson",
+     "systems/shelters.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "residents_after of each heat spot in systems/shade.geojson, spread over its cells by twin_api.systems.shelters.spread_residents, summed over heat cells",
+    "output": "systems/cool_refuges_meta.json",
+    "path": "summary.heat_cells.residents",
+    "round": 0
+   },
+   "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "b0896891eb575025",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "residents_after of each heat spot in systems/shade.geojson, spread over its cells by twin_api.systems.shelters.spread_residents, summed over heat cells"
+  },
+  {
+   "id": "valencia.cool_refuges.proposals.count",
+   "value": 171,
+   "unit": "count",
+   "text": "Large existing buildings outside every counted zone proposed as further cool refuges.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/cool_refuges.py",
+    "command": "uv run python -m twin_api.systems.cool_refuges (from backend/)",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "plan/districts.geojson",
+     "systems/shade.geojson",
+     "systems/shelters.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "greedy cover of the heat-cell residents beyond 300 m with buildings of at least 1000 m2 footprint on safe ground with 25 m margin, each adding at least 100 residents",
+    "output": "systems/cool_refuges_meta.json",
+    "path": "summary.proposals.count",
+    "round": 0
+   },
+   "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "b0896891eb575025",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "greedy cover of the heat-cell residents beyond 300 m with buildings of at least 1000 m2 footprint on safe ground with 25 m margin, each adding at least 100 residents"
+  },
+  {
+   "id": "valencia.cool_refuges.refuges_from_shelters.count",
+   "value": 127,
+   "unit": "count",
+   "text": "Existing shelter buildings within 300 m on foot of a heat cell centre, usable as cool refuges.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/cool_refuges.py",
+    "command": "uv run python -m twin_api.systems.cool_refuges (from backend/)",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "plan/districts.geojson",
+     "systems/shade.geojson",
+     "systems/shelters.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "shelters of kind existing_building whose walk on streets (no motorway or trunk) to the nearest heat cell centre is at most 300 m",
+    "output": "systems/cool_refuges_meta.json",
+    "path": "summary.refuges_from_shelters.count",
+    "round": 0
+   },
+   "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "b0896891eb575025",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "shelters of kind existing_building whose walk on streets (no motorway or trunk) to the nearest heat cell centre is at most 300 m"
+  },
+  {
+   "id": "valencia.cool_refuges.refuges_from_shelters.residents_within",
+   "value": 138105,
+   "unit": "residents",
+   "text": "Residents of heat cells with a cool refuge from the shelters within 300 m on foot.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/cool_refuges.py",
+    "command": "uv run python -m twin_api.systems.cool_refuges (from backend/)",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "plan/districts.geojson",
+     "systems/shade.geojson",
+     "systems/shelters.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "sum of residents over heat cells whose walk to the nearest cool refuge is at most 300 m",
+    "output": "systems/cool_refuges_meta.json",
+    "path": "summary.refuges_from_shelters.residents_within",
+    "round": 0
+   },
+   "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "b0896891eb575025",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "sum of residents over heat cells whose walk to the nearest cool refuge is at most 300 m"
+  },
+  {
+   "id": "valencia.cool_refuges.refuges_from_shelters.share_pct",
+   "value": 45.6,
+   "unit": "%",
+   "text": "Share of heat-cell residents with a cool refuge from the shelters within 300 m on foot.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/cool_refuges.py",
+    "command": "uv run python -m twin_api.systems.cool_refuges (from backend/)",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "plan/districts.geojson",
+     "systems/shade.geojson",
+     "systems/shelters.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "residents_within / heat-cell residents x 100",
+    "output": "systems/cool_refuges_meta.json",
+    "path": "summary.refuges_from_shelters.share_pct",
+    "round": 1
+   },
+   "raw": 45.614133594039004,
+   "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "b0896891eb575025",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "residents_within / heat-cell residents x 100"
+  },
+  {
+   "id": "valencia.cool_refuges.with_proposals.residents_beyond",
+   "value": 18792,
+   "unit": "residents",
+   "text": "Residents of heat cells still beyond 300 m on foot from a cool refuge once the proposed buildings open.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/cool_refuges.py",
+    "command": "uv run python -m twin_api.systems.cool_refuges (from backend/)",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "plan/districts.geojson",
+     "systems/shade.geojson",
+     "systems/shelters.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "heat-cell residents - residents_within",
+    "output": "systems/cool_refuges_meta.json",
+    "path": "summary.with_proposals.residents_beyond",
+    "round": 0
+   },
+   "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "b0896891eb575025",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "heat-cell residents - residents_within"
+  },
+  {
+   "id": "valencia.cool_refuges.with_proposals.residents_within",
+   "value": 283976,
+   "unit": "residents",
+   "text": "Residents of heat cells with a cool refuge within 300 m on foot once the proposed buildings open.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/cool_refuges.py",
+    "command": "uv run python -m twin_api.systems.cool_refuges (from backend/)",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "plan/districts.geojson",
+     "systems/shade.geojson",
+     "systems/shelters.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "sum of residents over heat cells whose walk to the nearest shelter or proposed refuge is at most 300 m",
+    "output": "systems/cool_refuges_meta.json",
+    "path": "summary.with_proposals.residents_within",
+    "round": 0
+   },
+   "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "b0896891eb575025",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "sum of residents over heat cells whose walk to the nearest shelter or proposed refuge is at most 300 m"
+  },
+  {
+   "id": "valencia.cool_refuges.with_proposals.share_pct",
+   "value": 93.8,
+   "unit": "%",
+   "text": "Share of heat-cell residents with a cool refuge within 300 m on foot once the proposed buildings open.",
+   "verified": true,
+   "call_id": "1c93ea29099c3ea4",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/systems/cool_refuges.py",
+    "command": "uv run python -m twin_api.systems.cool_refuges (from backend/)",
+    "inputs": [
+     "data/raw/1c93ea29099c3ea4_export-features-buildings.geojson",
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/b0896891eb575025_export-features-roads.geojson",
+     "data/raw/b208de52e1b9ee72_export-grid-flood-coast-flood-river-elev.tif",
+     "plan/districts.geojson",
+     "systems/shade.geojson",
+     "systems/shelters.geojson"
+    ],
+    "call_ids": [
+     "1c93ea29099c3ea4",
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "b0896891eb575025",
+     "b208de52e1b9ee72"
+    ],
+    "step": "residents_within / heat-cell residents x 100",
+    "output": "systems/cool_refuges_meta.json",
+    "path": "summary.with_proposals.share_pct",
+    "round": 1
+   },
+   "raw": 93.79326745230672,
+   "note": "Plan valencia_housing_v0_districts, sha256 9ea6dc900f54f7b6.",
+   "call_ids": [
+    "1c93ea29099c3ea4",
+    "28b471bd4bc88dc6",
+    "6b9539797ece4388",
+    "b0896891eb575025",
+    "b208de52e1b9ee72"
+   ],
+   "formula": "residents_within / heat-cell residents x 100"
   },
   {
    "id": "valencia.energy.ac.eer",

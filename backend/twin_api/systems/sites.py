@@ -7,6 +7,7 @@ Each system script writes its own GeoJSON FeatureCollection to systems/:
   crossings.geojson      system "transit"   twin_api.systems.transit
   shade.geojson          system "shade"     twin_api.systems.shade
   shelters.geojson       system "shelters"  twin_api.systems.shelters
+  cool_refuges.geojson   system "shelters"  twin_api.systems.cool_refuges
 
 This script checks every feature against the contract in systems/README.md
 (id, system, kind, geometry, WGS84 coordinates), rejects duplicate ids and a
@@ -35,6 +36,7 @@ INPUTS = [
     ("crossings.geojson", "transit"),
     ("shade.geojson", "shade"),
     ("shelters.geojson", "shelters"),
+    ("cool_refuges.geojson", "shelters"),
 ]
 
 GEOMETRY_TYPES = {
