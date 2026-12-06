@@ -145,8 +145,10 @@ export function useSaveCity(props: SurfaceMountProps, plannerOn: boolean) {
     ? (utopia.error ? `The utopia draft failed: ${utopia.error.message}`
       : utopia.isFetching || (utopia.data && !utopiaReady(utopia.data)) ? "Drawing the utopia draft of the city" : null)
     : null;
+  const viewingRun = !!run && (run.id === start.data?.id || run.id === runId || !!fromUrl);
   const text = mutationError ?? utopiaText
     ?? (start.isPending ? "Starting Save the city"
+      : !viewingRun ? null
       : running ? (runStep ? stepCount + (PROGRESS[runStep.key] ?? runStep.label) : run?.status === "queued" ? "Waiting for the worker to start the run" : "Checking city data")
       : run?.status === "failed" ? run.error ?? "The proposal run failed."
       : scenes.length && !changes ? "Your city proposal is ready."

@@ -40,6 +40,7 @@ from pathlib import Path
 
 from .calllog import iter_calls
 from .grid import Grid, num
+from .register import round_half_up
 from .paths import REPO_ROOT as ROOT
 
 ROADS = ROOT / "data/raw/b0896891eb575025_export-features-roads.geojson"
@@ -1083,12 +1084,12 @@ def register_fragment(meta, crossings, cross_features, park_feature, park_rec, s
            "Resident-weighted mean trip between district anchors on the safe network with its crossings.",
            "shortest paths between all pairs of anchors, weighted by the product of residents", M,
            "trips.mean_network_m")
-    script(nid("trips", "detour_pct"), round(100 * t["detour_share"], 1), "%",
+    script(nid("trips", "detour_pct"), round_half_up(100 * t["detour_share"], 1), "%",
            "Extra length of the resident-weighted mean trip on the safe network compared with all of today's "
            "roads.", "mean network trip divided by mean trip today, minus one", M, "trips.detour_share",
            scale=100, rnd=1)
     cov = m["coverage"]
-    script(nid("near_network_residents", "share_pct"), round(100 * cov["share_network"], 1), "%",
+    script(nid("near_network_residents", "share_pct"), round_half_up(100 * cov["share_network"], 1), "%",
            "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance "
            "of an edge of the safe street network (network/edges.geojson), residents spread evenly over their district's cells.",
            "residents spread evenly over the 100 m cells of their district; cells whose centre lies within "
@@ -1096,7 +1097,7 @@ def register_fragment(meta, crossings, cross_features, park_feature, park_rec, s
     script(nid("trunk", "length_km"), cov["trunk_km"], "km",
            "Length of the trunk of the safe network, the edges that carry 1 % or more of the "
            "resident-weighted trips.", "sum of lengths of edges with flow of 0.01 or more", M, "coverage.trunk_km")
-    script(nid("near_trunk_residents", "share_pct"), round(100 * cov["share_trunk"], 1), "%",
+    script(nid("near_trunk_residents", "share_pct"), round_half_up(100 * cov["share_trunk"], 1), "%",
            "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance "
            "of a trunk edge of the safe street network (edges with flow of 0.01 or more).",
            "as near_network_residents, with trunk edges only", M, "coverage.share_trunk", scale=100, rnd=1)

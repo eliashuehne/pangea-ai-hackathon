@@ -3,7 +3,7 @@
  "command": "python3 -I backend/twin_api/features/build.py",
  "plan": {
   "dir": "plan",
-  "version": "v0e",
+  "version": "v0f",
   "plan": "valencia_housing_v0"
  },
  "data_version": "2026-12-02b",
@@ -11,11 +11,11 @@
  "inputs": {
   "plan_cells": {
    "path": "plan/cells.csv",
-   "sha256": "b30d28e4f667c697771d82646bd7ce8bc3815306b882ac8530a00f422b2e2719"
+   "sha256": "83c55679e553dc59de808746274dc7cc36af25888c264f2c6784616f058d8894"
   },
   "crossings": {
    "path": "network/crossings.geojson",
-   "sha256": "ea4ac43590fc0553fdf6101aeacd929b9fff874f9aa7927ef4d2dee64c4e6b77"
+   "sha256": "884341711225748eaf4a1a1ebb4bf0fb100dd8974db0706142982a6a2bad08b2"
   },
   "grid_rp500_100m": {
    "path": "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",

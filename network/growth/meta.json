@@ -1,6 +1,6 @@
 {
  "name": "valencia_living_city_growth",
- "generated_by": "python3 -I scripts/grow_network.py build ",
+ "generated_by": "uv run python -m twin_api.network_growth build ",
  "data_version": "2026-12-02b",
  "paper": {
   "source": "Tero et al. 2010, Rules for biologically inspired adaptive network design, Science 327:439-442, doi:10.1126/science.1177894",
@@ -84,27 +84,28 @@
   "districts": {
    "file": "plan/districts.geojson",
    "git": null,
-   "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+   "sha256": "10f71753d129802b3fc5dd69a085da1413c07fbc841fd8879ce0087e93f475b7",
    "call_ids": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "f890881da240e2da",
     "9924905561477caa",
     "6d3ee25abd3381f0",
-    "a0b06b473997ecca",
-    "9b19979eb334a073",
-    "59b60275c55592e9"
+    "9800863458d2fb85",
+    "ea8614806adf4c12",
+    "5200f1631c041a38",
+    "84855dc07cd99dcc"
    ]
   },
   "stage1": {
    "dir": "network",
    "districts": {
     "file": "plan/districts.geojson",
-    "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
+    "sha256": "10f71753d129802b3fc5dd69a085da1413c07fbc841fd8879ce0087e93f475b7",
     "name": "valencia_housing_v0_districts",
-    "features": 128
+    "features": 127
    },
-   "length_km": 323.0,
+   "length_km": 321.8,
    "crossings": {
     "old_riverbed": 6,
     "river_channel": 3,
@@ -113,15 +114,15 @@
     "coast": 5,
     "wildfire": 1
    },
-   "trip_mean_today_m": 4310.6
+   "trip_mean_today_m": 4016.7
   }
  },
  "graph": {
   "nodes": 6439,
   "tubes": 10248,
   "candidate_links": 169,
-  "food_nodes": 111,
-  "residents_on_food_nodes": 855825,
+  "food_nodes": 110,
+  "residents_on_food_nodes": 856154,
   "districts_without_node": [
    "D-00-00",
    "D-12-00",
@@ -161,23 +162,23 @@
  },
  "measures": {
   "grown": {
-   "tubes": 1448,
-   "length_km": 128.16,
-   "zone_km": 15.24,
-   "length_main_km": 128.16,
+   "tubes": 1473,
+   "length_km": 128.0,
+   "zone_km": 14.55,
+   "length_main_km": 128.0,
    "parts": 1,
-   "residents_connected": 855825,
+   "residents_connected": 856154,
    "residents_connected_share_of_model": 1.0,
-   "residents_connected_share_of_city": 0.995116,
-   "fault_tolerance_links": 0.7189,
-   "fault_tolerance_length": 0.6296,
-   "fault_tolerance_residents": 0.997639,
-   "cutting_tubes": 407,
-   "crossings": 15,
+   "residents_connected_share_of_city": 0.995499,
+   "fault_tolerance_links": 0.7298,
+   "fault_tolerance_length": 0.6364,
+   "fault_tolerance_residents": 0.998152,
+   "cutting_tubes": 398,
+   "crossings": 16,
    "regional_links": 2,
    "crossings_by_kind": {
     "coast": 3,
-    "old_riverbed": 5,
+    "old_riverbed": 6,
     "river_channel": 3,
     "river_shallow": 2,
     "wildfire": 2
@@ -282,6 +283,34 @@
     },
     {
      "tubes": [
+      7967,
+      7970,
+      8195
+     ],
+     "candidate": "C028",
+     "kind": "old_riverbed",
+     "name": "Avinguda de l'Enginyer Manuel Soto",
+     "zone_m": 202.3,
+     "outside_m": 0.0,
+     "length_m": 277.9,
+     "hazards": {
+      "flood_coast": 142.0,
+      "flood_river": 141.2
+     },
+     "depth_max_m": 1.63,
+     "anchor": [
+      -0.331851,
+      39.457712
+     ],
+     "id": "G5",
+     "stage1": [
+      "X6",
+      "X12",
+      "X13"
+     ]
+    },
+    {
+     "tubes": [
       7542,
       7543
      ],
@@ -299,7 +328,7 @@
       -0.331851,
       39.457712
      ],
-     "id": "G5",
+     "id": "G6",
      "stage1": [
       "X6"
      ]
@@ -323,7 +352,7 @@
       -0.409433,
       39.452512
      ],
-     "id": "G6",
+     "id": "G7",
      "stage1": [
       "X7"
      ]
@@ -346,7 +375,7 @@
       -0.389893,
       39.43745
      ],
-     "id": "G7",
+     "id": "G8",
      "stage1": [
       "X8"
      ]
@@ -373,7 +402,7 @@
       -0.366571,
       39.43907
      ],
-     "id": "G8",
+     "id": "G9",
      "stage1": [
       "X9"
      ]
@@ -396,7 +425,7 @@
       -0.402908,
       39.494918
      ],
-     "id": "G9",
+     "id": "G10",
      "stage1": [
       "X10"
      ]
@@ -420,7 +449,7 @@
       -0.36741,
       39.446823
      ],
-     "id": "G10",
+     "id": "G11",
      "stage1": [
       "X11"
      ]
@@ -433,7 +462,6 @@
       3583,
       3584,
       3833,
-      3834,
       4818,
       4819,
       5327,
@@ -450,43 +478,33 @@
       7287,
       7288,
       7289,
-      7967,
-      7970,
-      7971,
-      8195,
       8575,
       9042,
       9576,
-      9600,
-      9601,
-      9603,
       9623,
       9624,
-      9840,
-      9841,
       9898,
+      10155,
       10156,
       10227
      ],
      "candidate": "C168",
      "kind": "coast",
      "name": null,
-     "zone_m": 8784.4,
+     "zone_m": 7890.3,
      "outside_m": 0.0,
-     "length_m": 10185.7,
+     "length_m": 9239.2,
      "hazards": {
-      "flood_coast": 7404.2,
-      "flood_river": 4138.0
+      "flood_coast": 6581.0,
+      "flood_river": 3197.9
      },
      "depth_max_m": 0.0,
      "anchor": [
       -0.306332,
       39.450288
      ],
-     "id": "G11",
+     "id": "G12",
      "stage1": [
-      "X6",
-      "X12",
       "X13",
       "X14",
       "X15",
@@ -512,7 +530,7 @@
       -0.302554,
       39.442632
      ],
-     "id": "G12",
+     "id": "G13",
      "stage1": [
       "X17"
      ]
@@ -535,7 +553,7 @@
       -0.302554,
       39.442632
      ],
-     "id": "G13",
+     "id": "G14",
      "stage1": [
       "X16",
       "X17"
@@ -560,7 +578,7 @@
       -0.32921,
       39.432397
      ],
-     "id": "G14",
+     "id": "G15",
      "stage1": []
     },
     {
@@ -583,7 +601,7 @@
       -0.328996,
       39.432327
      ],
-     "id": "G15",
+     "id": "G16",
      "stage1": [
       "X18"
      ]
@@ -604,7 +622,7 @@
       -0.405233,
       39.49892
      ],
-     "id": "G16",
+     "id": "G17",
      "stage1": []
     },
     {
@@ -623,33 +641,33 @@
       -0.398935,
       39.533696
      ],
-     "id": "G17",
+     "id": "G18",
      "stage1": []
     }
    ],
-   "trip_mean_m_weighted": 5693.0,
-   "trip_mean_m": 8284.3,
-   "pairs": 6105,
-   "on_stage1_km": 113.08,
-   "on_stage1_share": 0.8824,
-   "cost_tl_mst": 1.239,
-   "transport_md_mst": 0.535,
-   "transport_md_mst_weighted": 0.499,
-   "benefit_cost_alpha": 0.58
+   "trip_mean_m_weighted": 5324.8,
+   "trip_mean_m": 8220.2,
+   "pairs": 5995,
+   "on_stage1_km": 113.29,
+   "on_stage1_share": 0.885,
+   "cost_tl_mst": 1.245,
+   "transport_md_mst": 0.53,
+   "transport_md_mst_weighted": 0.474,
+   "benefit_cost_alpha": 0.586
   },
   "mst": {
-   "tubes": 1157,
-   "length_km": 103.44,
+   "tubes": 1153,
+   "length_km": 102.8,
    "zone_km": 13.18,
-   "length_main_km": 103.44,
+   "length_main_km": 102.8,
    "parts": 1,
-   "residents_connected": 855825,
+   "residents_connected": 856154,
    "residents_connected_share_of_model": 1.0,
-   "residents_connected_share_of_city": 0.995116,
+   "residents_connected_share_of_city": 0.995499,
    "fault_tolerance_links": 0.0,
    "fault_tolerance_length": 0.0,
-   "fault_tolerance_residents": 0.896962,
-   "cutting_tubes": 1157,
+   "fault_tolerance_residents": 0.895272,
+   "cutting_tubes": 1153,
    "crossings": 15,
    "regional_links": 1,
    "crossings_by_kind": {
@@ -659,9 +677,9 @@
     "river_shallow": 1,
     "wildfire": 1
    },
-   "trip_mean_m_weighted": 11415.6,
-   "trip_mean_m": 15493.0,
-   "pairs": 6105,
+   "trip_mean_m_weighted": 11222.3,
+   "trip_mean_m": 15506.9,
+   "pairs": 5995,
    "cost_tl_mst": 1.0,
    "transport_md_mst": 1.0,
    "transport_md_mst_weighted": 1.0,
@@ -669,16 +687,16 @@
   },
   "domain": {
    "tubes": 10248,
-   "length_km": 854.86,
+   "length_km": 854.4,
    "zone_km": 98.02,
-   "length_main_km": 854.86,
+   "length_main_km": 854.4,
    "parts": 1,
-   "residents_connected": 855825,
+   "residents_connected": 856154,
    "residents_connected_share_of_model": 1.0,
-   "residents_connected_share_of_city": 0.995116,
+   "residents_connected_share_of_city": 0.995499,
    "fault_tolerance_links": 0.9948,
-   "fault_tolerance_length": 0.9832,
-   "fault_tolerance_residents": 0.999972,
+   "fault_tolerance_length": 0.9837,
+   "fault_tolerance_residents": 0.999975,
    "cutting_tubes": 53,
    "crossings": 19,
    "regional_links": 3,
@@ -689,27 +707,27 @@
     "river_plain": 1,
     "river_shallow": 2
    },
-   "trip_mean_m_weighted": 4484.3,
-   "trip_mean_m": 6885.7,
-   "pairs": 6105,
-   "cost_tl_mst": 8.264,
-   "transport_md_mst": 0.444,
-   "transport_md_mst_weighted": 0.393,
+   "trip_mean_m_weighted": 4179.2,
+   "trip_mean_m": 6836.4,
+   "pairs": 5995,
+   "cost_tl_mst": 8.311,
+   "transport_md_mst": 0.441,
+   "transport_md_mst_weighted": 0.372,
    "benefit_cost_alpha": 0.12
   },
   "stage1": {
-   "tubes": 4177,
-   "length_km": 323.05,
+   "tubes": 4167,
+   "length_km": 321.84,
    "zone_km": 12.86,
-   "length_main_km": 323.05,
+   "length_main_km": 321.84,
    "parts": 1,
-   "residents_connected": 855825,
+   "residents_connected": 856154,
    "residents_connected_share_of_model": 1.0,
-   "residents_connected_share_of_city": 0.995116,
-   "fault_tolerance_links": 0.9392,
-   "fault_tolerance_length": 0.8796,
-   "fault_tolerance_residents": 0.999464,
-   "cutting_tubes": 254,
+   "residents_connected_share_of_city": 0.995499,
+   "fault_tolerance_links": 0.9388,
+   "fault_tolerance_length": 0.8803,
+   "fault_tolerance_residents": 0.999694,
+   "cutting_tubes": 255,
    "crossings": 18,
    "regional_links": 2,
    "crossings_by_kind": {
@@ -720,9 +738,9 @@
     "coast": 5,
     "wildfire": 1
    },
-   "trip_mean_m_weighted": 4793.7,
-   "trip_mean_m": 7485.0,
-   "pairs": 6105,
+   "trip_mean_m_weighted": 4426.8,
+   "trip_mean_m": 7432.0,
+   "pairs": 5995,
    "tubes_partly_on_stage1": 0,
    "crossings_tube_groups": 18,
    "crossings_by_kind_tube_groups": {
@@ -732,10 +750,10 @@
     "river_shallow": 2,
     "wildfire": 1
    },
-   "cost_tl_mst": 3.123,
-   "transport_md_mst": 0.483,
-   "transport_md_mst_weighted": 0.42,
-   "benefit_cost_alpha": 0.301
+   "cost_tl_mst": 3.131,
+   "transport_md_mst": 0.479,
+   "transport_md_mst_weighted": 0.394,
+   "benefit_cost_alpha": 0.3
   }
  },
  "candidates": [
@@ -3875,357 +3893,357 @@
   }
  ],
  "run": {
-  "seconds": 148.1,
+  "seconds": 141.4,
   "stats": [
    {
     "step": 0,
     "active": 10248,
     "alive_1e-3": 10248,
-    "fill": 39266,
-    "s": 0.5
+    "fill": 38862,
+    "s": 1.1
    },
    {
     "step": 10,
     "active": 10248,
     "alive_1e-3": 10248,
-    "fill": 39266,
-    "s": 5.4
+    "fill": 38862,
+    "s": 8.1
    },
    {
     "step": 20,
     "active": 10248,
     "alive_1e-3": 10248,
-    "fill": 39266,
-    "s": 10.6
+    "fill": 38862,
+    "s": 19.0
    },
    {
     "step": 30,
     "active": 10248,
-    "alive_1e-3": 5632,
-    "fill": 39266,
-    "s": 16.0
+    "alive_1e-3": 5559,
+    "fill": 38862,
+    "s": 34.5
    },
    {
     "step": 40,
     "active": 10248,
-    "alive_1e-3": 3883,
-    "fill": 39266,
-    "s": 23.2
+    "alive_1e-3": 3829,
+    "fill": 38862,
+    "s": 46.1
    },
    {
     "step": 50,
     "active": 10248,
-    "alive_1e-3": 2953,
-    "fill": 39266,
-    "s": 29.1
+    "alive_1e-3": 2975,
+    "fill": 38862,
+    "s": 52.1
    },
    {
     "step": 60,
     "active": 10248,
-    "alive_1e-3": 2425,
-    "fill": 39266,
-    "s": 34.2
+    "alive_1e-3": 2424,
+    "fill": 38862,
+    "s": 58.8
    },
    {
     "step": 70,
     "active": 10248,
-    "alive_1e-3": 2093,
-    "fill": 39266,
-    "s": 38.7
+    "alive_1e-3": 2123,
+    "fill": 38862,
+    "s": 65.3
    },
    {
     "step": 80,
     "active": 10248,
-    "alive_1e-3": 1847,
-    "fill": 39266,
-    "s": 43.4
+    "alive_1e-3": 1872,
+    "fill": 38862,
+    "s": 70.2
    },
    {
     "step": 90,
     "active": 10248,
-    "alive_1e-3": 1754,
-    "fill": 39266,
-    "s": 48.1
+    "alive_1e-3": 1749,
+    "fill": 38862,
+    "s": 79.8
    },
    {
     "step": 100,
     "active": 10248,
-    "alive_1e-3": 1638,
-    "fill": 39266,
-    "s": 52.8
+    "alive_1e-3": 1661,
+    "fill": 38862,
+    "s": 87.3
    },
    {
     "step": 110,
     "active": 10248,
-    "alive_1e-3": 1552,
-    "fill": 39266,
-    "s": 58.2
+    "alive_1e-3": 1596,
+    "fill": 38862,
+    "s": 96.0
    },
    {
     "step": 120,
     "active": 10248,
-    "alive_1e-3": 1566,
-    "fill": 39266,
-    "s": 63.6
+    "alive_1e-3": 1570,
+    "fill": 38862,
+    "s": 101.2
    },
    {
     "step": 130,
     "active": 10248,
-    "alive_1e-3": 1543,
-    "fill": 39266,
-    "s": 68.6
+    "alive_1e-3": 1548,
+    "fill": 38862,
+    "s": 105.5
    },
    {
     "step": 140,
     "active": 10248,
-    "alive_1e-3": 1522,
-    "fill": 39266,
-    "s": 73.8
+    "alive_1e-3": 1513,
+    "fill": 38862,
+    "s": 111.9
    },
    {
     "step": 150,
     "active": 10248,
-    "alive_1e-3": 1500,
-    "fill": 39266,
-    "s": 81.6
+    "alive_1e-3": 1502,
+    "fill": 38862,
+    "s": 117.7
    },
    {
     "step": 160,
-    "active": 7944,
-    "alive_1e-3": 1484,
-    "fill": 28446,
-    "s": 101.9
+    "active": 7945,
+    "alive_1e-3": 1480,
+    "fill": 27700,
+    "s": 123.2
    },
    {
     "step": 170,
-    "active": 5546,
-    "alive_1e-3": 1447,
-    "fill": 12942,
-    "s": 107.3
+    "active": 5543,
+    "alive_1e-3": 1521,
+    "fill": 13122,
+    "s": 125.6
    },
    {
     "step": 180,
-    "active": 3803,
-    "alive_1e-3": 1444,
-    "fill": 7199,
-    "s": 110.5
+    "active": 3898,
+    "alive_1e-3": 1469,
+    "fill": 7449,
+    "s": 127.1
    },
    {
     "step": 190,
-    "active": 3006,
-    "alive_1e-3": 1441,
-    "fill": 5533,
-    "s": 112.5
+    "active": 3036,
+    "alive_1e-3": 1472,
+    "fill": 5629,
+    "s": 128.0
    },
    {
     "step": 200,
-    "active": 2446,
-    "alive_1e-3": 1437,
-    "fill": 4470,
-    "s": 114.4
+    "active": 2417,
+    "alive_1e-3": 1471,
+    "fill": 4415,
+    "s": 129.1
    },
    {
     "step": 210,
-    "active": 2178,
-    "alive_1e-3": 1434,
-    "fill": 3920,
-    "s": 116.7
+    "active": 2177,
+    "alive_1e-3": 1457,
+    "fill": 3933,
+    "s": 129.7
    },
    {
     "step": 220,
-    "active": 1958,
-    "alive_1e-3": 1441,
-    "fill": 3572,
-    "s": 118.5
+    "active": 1960,
+    "alive_1e-3": 1442,
+    "fill": 3577,
+    "s": 130.3
    },
    {
     "step": 230,
-    "active": 1958,
-    "alive_1e-3": 1433,
-    "fill": 3572,
-    "s": 119.5
+    "active": 1960,
+    "alive_1e-3": 1473,
+    "fill": 3577,
+    "s": 130.8
    },
    {
     "step": 240,
-    "active": 1762,
-    "alive_1e-3": 1450,
-    "fill": 3141,
-    "s": 120.1
+    "active": 1960,
+    "alive_1e-3": 1444,
+    "fill": 3577,
+    "s": 131.3
    },
    {
     "step": 250,
-    "active": 1762,
-    "alive_1e-3": 1407,
-    "fill": 3141,
-    "s": 120.6
+    "active": 1763,
+    "alive_1e-3": 1424,
+    "fill": 3178,
+    "s": 131.8
    },
    {
     "step": 260,
-    "active": 1762,
-    "alive_1e-3": 1395,
-    "fill": 3141,
-    "s": 121.5
+    "active": 1763,
+    "alive_1e-3": 1418,
+    "fill": 3178,
+    "s": 132.3
    },
    {
     "step": 270,
-    "active": 1762,
-    "alive_1e-3": 1412,
-    "fill": 3141,
-    "s": 122.4
+    "active": 1763,
+    "alive_1e-3": 1411,
+    "fill": 3178,
+    "s": 132.8
    },
    {
     "step": 280,
-    "active": 1585,
-    "alive_1e-3": 1427,
-    "fill": 2794,
-    "s": 124.2
+    "active": 1763,
+    "alive_1e-3": 1438,
+    "fill": 3178,
+    "s": 133.2
    },
    {
     "step": 290,
-    "active": 1585,
-    "alive_1e-3": 1412,
-    "fill": 2794,
-    "s": 124.7
+    "active": 1763,
+    "alive_1e-3": 1428,
+    "fill": 3178,
+    "s": 133.6
    },
    {
     "step": 300,
-    "active": 1585,
-    "alive_1e-3": 1433,
-    "fill": 2794,
-    "s": 125.3
+    "active": 1586,
+    "alive_1e-3": 1434,
+    "fill": 2785,
+    "s": 134.0
    },
    {
     "step": 310,
-    "active": 1585,
-    "alive_1e-3": 1410,
-    "fill": 2794,
-    "s": 126.3
+    "active": 1586,
+    "alive_1e-3": 1433,
+    "fill": 2785,
+    "s": 134.4
    },
    {
     "step": 320,
-    "active": 1585,
-    "alive_1e-3": 1406,
-    "fill": 2794,
-    "s": 126.9
+    "active": 1586,
+    "alive_1e-3": 1441,
+    "fill": 2785,
+    "s": 134.8
    },
    {
     "step": 330,
-    "active": 1585,
-    "alive_1e-3": 1405,
-    "fill": 2794,
-    "s": 128.6
+    "active": 1586,
+    "alive_1e-3": 1410,
+    "fill": 2785,
+    "s": 135.2
    },
    {
     "step": 340,
-    "active": 1585,
-    "alive_1e-3": 1405,
-    "fill": 2794,
-    "s": 129.2
+    "active": 1586,
+    "alive_1e-3": 1396,
+    "fill": 2785,
+    "s": 135.5
    },
    {
     "step": 350,
-    "active": 1585,
-    "alive_1e-3": 1394,
-    "fill": 2794,
-    "s": 130.4
+    "active": 1586,
+    "alive_1e-3": 1399,
+    "fill": 2785,
+    "s": 135.9
    },
    {
     "step": 360,
-    "active": 1585,
-    "alive_1e-3": 1388,
-    "fill": 2794,
-    "s": 131.4
+    "active": 1586,
+    "alive_1e-3": 1425,
+    "fill": 2785,
+    "s": 136.3
    },
    {
     "step": 370,
-    "active": 1585,
-    "alive_1e-3": 1386,
-    "fill": 2794,
-    "s": 132.4
+    "active": 1586,
+    "alive_1e-3": 1449,
+    "fill": 2785,
+    "s": 136.7
    },
    {
     "step": 380,
-    "active": 1585,
-    "alive_1e-3": 1439,
-    "fill": 2794,
-    "s": 133.4
+    "active": 1586,
+    "alive_1e-3": 1431,
+    "fill": 2785,
+    "s": 137.0
    },
    {
     "step": 390,
-    "active": 1585,
-    "alive_1e-3": 1379,
-    "fill": 2794,
-    "s": 134.5
-   },
-   {
-    "step": 400,
-    "active": 1585,
-    "alive_1e-3": 1369,
-    "fill": 2794,
-    "s": 135.1
-   },
-   {
-    "step": 410,
-    "active": 1585,
-    "alive_1e-3": 1388,
-    "fill": 2794,
-    "s": 136.1
-   },
-   {
-    "step": 420,
-    "active": 1585,
-    "alive_1e-3": 1374,
-    "fill": 2794,
+    "active": 1586,
+    "alive_1e-3": 1423,
+    "fill": 2785,
     "s": 137.4
    },
    {
+    "step": 400,
+    "active": 1586,
+    "alive_1e-3": 1409,
+    "fill": 2785,
+    "s": 137.8
+   },
+   {
+    "step": 410,
+    "active": 1586,
+    "alive_1e-3": 1405,
+    "fill": 2785,
+    "s": 138.1
+   },
+   {
+    "step": 420,
+    "active": 1586,
+    "alive_1e-3": 1416,
+    "fill": 2785,
+    "s": 138.5
+   },
+   {
     "step": 430,
-    "active": 1585,
-    "alive_1e-3": 1373,
-    "fill": 2794,
-    "s": 139.4
+    "active": 1586,
+    "alive_1e-3": 1442,
+    "fill": 2785,
+    "s": 138.9
    },
    {
     "step": 440,
-    "active": 1585,
-    "alive_1e-3": 1393,
-    "fill": 2794,
-    "s": 143.7
+    "active": 1586,
+    "alive_1e-3": 1442,
+    "fill": 2785,
+    "s": 139.2
    },
    {
     "step": 450,
-    "active": 1585,
-    "alive_1e-3": 1372,
-    "fill": 2794,
-    "s": 144.8
+    "active": 1586,
+    "alive_1e-3": 1408,
+    "fill": 2785,
+    "s": 139.6
    },
    {
     "step": 460,
-    "active": 1585,
-    "alive_1e-3": 1362,
-    "fill": 2794,
-    "s": 145.4
+    "active": 1586,
+    "alive_1e-3": 1422,
+    "fill": 2785,
+    "s": 140.0
    },
    {
     "step": 470,
-    "active": 1585,
-    "alive_1e-3": 1383,
-    "fill": 2794,
-    "s": 146.1
+    "active": 1586,
+    "alive_1e-3": 1420,
+    "fill": 2785,
+    "s": 140.3
    },
    {
     "step": 480,
-    "active": 1585,
-    "alive_1e-3": 1374,
-    "fill": 2794,
-    "s": 146.7
+    "active": 1586,
+    "alive_1e-3": 1413,
+    "fill": 2785,
+    "s": 140.7
    },
    {
     "step": 490,
-    "active": 1585,
-    "alive_1e-3": 1346,
-    "fill": 2794,
-    "s": 147.4
+    "active": 1586,
+    "alive_1e-3": 1383,
+    "fill": 2785,
+    "s": 141.1
    }
   ],
   "model_frames": 58,
