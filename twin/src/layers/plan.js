@@ -17,6 +17,32 @@ import { SOURCES } from '../core/sources.js';
 const BLOCK_CELLS = 10; // a block of moves.json is 10 x 10 cells of the 100 m grid
 const USE_SEPARATOR = ' / '; // new_use joins one use per hazard
 
+// ---- key figures of the plan
+// id: the entry in data/numbers.json (announced ids, built from data/numbers.d/plan.json).
+// key: the same figure as the plan declares it in plan/plan_meta.json; scale converts it to `unit`.
+// A figure is shown from the registry only when the registry marks it verified with a receipt.
+// Otherwise the value of plan_meta.json is shown and labelled as declared by the plan.
+const NUMBER_PREFIX = 'valencia.plan.';
+const FIGURES = [
+  { id: 'population.residents', key: 'population_declared', label: 'Residents housed', unit: 'residents' },
+  { id: 'any_zone.residents', label: 'Residents in a counted zone today', unit: 'residents' },
+  { id: 'moves.residents', key: 'residents_moved', label: 'Residents who move', unit: 'residents' },
+  { id: 'moves.mean_distance_m', key: 'move_distance_mean_m', label: 'Mean move', unit: 'm' },
+  { id: 'moves.max_distance_m', key: 'move_distance_max_m', label: 'Longest move', unit: 'm' },
+  { id: 'freed_land.area_km2', key: 'freed_area_m2', scale: 1e-6, label: 'Land freed', unit: 'km²' },
+  { key: 'freed_built_m2_before', scale: 1e-6, label: 'Built footprint freed', unit: 'km²' },
+  { id: 'density.cap_per_ha', key: 'density_cap_per_ha', label: 'Density cap', unit: 'residents per ha' },
+  { key: 'max_district_density_per_ha', label: 'Densest district', unit: 'residents per ha' },
+  { id: 'districts.count', key: 'districts', label: 'Housing districts', unit: 'districts' }
+];
+// Per counted zone, card only: valencia.plan.<zone>.residents_in_zone and .built_m2_in_zone
+const ZONE_FIGURES = [
+  { zone: 'flood_river', label: 'river flood zone' },
+  { zone: 'flood_coast', label: 'coastal flood zone' },
+  { zone: 'wildfire', label: 'wildfire zone' }
+];
+const PLAN_VALUE = 'plan value, not verified yet';
+
 // ---- display assumptions (drawings, not data)
 const INTAKE_COLUMN_MAX_M = 800; // height of the column of the district with the most residents moving in
 const INTAKE_COLUMN_RADIUS_M = 34;
@@ -295,6 +321,59 @@ export default {
     this.prepareFreed(freed, blockKey);
     this.prepareMoves(moves, blockCentre);
     this.legendShown = false;
+
+    // A button in the panel opens the key figures as a card, where each receipt can be opened.
+    this.ctx = ctx;
+    const slot = ctx.ui.slot('plan');
+    slot.hidden = true;
+    const button = document.createElement('button');
+    button.className = 'wide';
+    button.id = 'plan-figures';
+    button.textContent = 'Plan figures and receipts';
+    button.setAttribute('aria-label', 'Open the key figures of the plan with their receipts');
+    button.addEventListener('click', () => {
+      this.selected = null;
+      ctx.select(this.figuresCard(ctx));
+    });
+    slot.replaceChildren(button);
+    this.slot = slot;
+  },
+
+  /**
+   * One key figure: from the registry when it is verified there, else as the plan declares it.
+   * Returns {state: 'verified' | 'plan', value, unit, receipt, id} or null when neither has it.
+   */
+  figure(fig, ctx) {
+    const id = fig.id ? NUMBER_PREFIX + fig.id : null;
+    const n = id ? ctx.numbers.verified(id) : null;
+    if (n) return { state: 'verified', value: n.value, unit: n.unit || fig.unit, receipt: ctx.numbers.receipt(id), id };
+    const v = fig.key && this.meta ? this.meta[fig.key] : null;
+    if (Number.isFinite(v)) return { state: 'plan', value: v * (fig.scale || 1), unit: fig.unit, receipt: null, id };
+    return null;
+  },
+
+  figuresCard(ctx) {
+    const rows = [];
+    for (const fig of FIGURES) {
+      const f = this.figure(fig, ctx);
+      if (f && f.state === 'verified') rows.push({ label: fig.label, number: f.id });
+      else if (f) rows.push({ label: fig.label, value: f.value, unit: f.unit, receipt: null, status: PLAN_VALUE });
+      else if (fig.id) rows.push({ label: fig.label, number: NUMBER_PREFIX + fig.id });
+    }
+    for (const z of ZONE_FIGURES) {
+      rows.push({ label: `Residents in the ${z.label} today`, number: `${NUMBER_PREFIX}${z.zone}.residents_in_zone` });
+      rows.push({ label: `Built footprint in the ${z.label} today`, number: `${NUMBER_PREFIX}${z.zone}.built_m2_in_zone` });
+    }
+    return {
+      kicker: this.meta && this.meta.plan ? `Plan · key figures · ${this.meta.plan}` : 'Plan · key figures',
+      title: 'Key figures of the plan',
+      rows,
+      note:
+        `A row with a call id is verified in ${SOURCES.numbers.path}, and the call id opens the logged toolkit call. ` +
+        `A row marked "${PLAN_VALUE}" is declared by the plan in ${SOURCES.planMeta.path}. ` +
+        `A row marked "receipt missing" has no entry in ${SOURCES.numbers.path} yet.`,
+      source: `${SOURCES.numbers.path}, ${SOURCES.planMeta.path}`
+    };
   },
 
   // ---------------------------------------------------------------- districts
@@ -461,6 +540,7 @@ export default {
     const shown = p > 0 || state.mode === 'plan';
     if (shown !== this.legendShown) {
       this.legendShown = shown;
+      if (this.slot) this.slot.hidden = !shown;
       ctx.ui.legendChanged();
     }
     if (p <= 0) return [];
@@ -725,27 +805,34 @@ export default {
     const meta = this.meta || {};
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const sw = (c) => `<span class="sw" style="background:${css(c)}"></span>`;
-    const figure = (key, label, unit, scale = 1) =>
-      Number.isFinite(meta[key])
-        ? `<div style="display:flex;justify-content:space-between;gap:10px"><span>${label}</span><span><b>${esc(fmt(meta[key] * scale))}</b>${unit ? ' ' + unit : ''}</span></div>`
-        : '';
-    const figures = [
-      figure('population_declared', 'Residents housed', ''),
-      figure('residents_moved', 'Residents who move', ''),
-      figure('move_distance_mean_m', 'Mean move', 'm'),
-      figure('freed_area_m2', 'Land freed', 'km²', 1e-6),
-      figure('freed_built_m2_before', 'Built footprint freed', 'km²', 1e-6),
-      figure('density_cap_per_ha', 'Density cap', 'per ha'),
-      figure('max_district_density_per_ha', 'Densest district', 'per ha')
-    ].join('');
+    const dot = (filled) =>
+      `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;box-sizing:border-box;` +
+      (filled ? `background:${PALETTE.plan}` : `border:1px solid ${PALETTE.warn}`) + '"></span>';
+    let verifiedCount = 0;
+    let declaredCount = 0;
+    const figures = FIGURES.map((fig) => {
+      const f = this.figure(fig, ctx);
+      if (!f) return '';
+      if (f.state === 'verified') verifiedCount++;
+      else declaredCount++;
+      const title = f.state === 'verified' ? `Verified in ${SOURCES.numbers.path}, receipt ${f.receipt}.` : `Declared by the plan in ${SOURCES.planMeta.path}, not verified yet.`;
+      return (
+        `<div style="display:flex;justify-content:space-between;gap:10px" title="${esc(title)}">` +
+        `<span>${dot(f.state === 'verified')}${esc(fig.label)}</span>` +
+        `<span style="text-align:right"><b>${esc(fmt(f.value))}</b> ${esc(f.unit === 'residents' || f.unit === 'districts' ? '' : f.unit)}</span></div>`
+      );
+    }).join('');
+    const figureKey =
+      (verifiedCount ? `${dot(true)}A filled dot marks a figure that ${esc(SOURCES.numbers.path)} lists as verified with a receipt. ` : '') +
+      (declaredCount ? `${dot(false)}An open dot marks a figure that the plan declares in ${esc(SOURCES.planMeta.path)} and that is not verified yet. ` : '') +
+      'The button "Plan figures and receipts" opens every figure with its receipt.';
 
     const src = (path) => esc(path);
     const out = [];
     out.push(
       `<b>The plan</b>${meta.plan ? ` ${esc(meta.plan)}` : ''}<br>` +
-        `The plan declares the figures below in ${src(SOURCES.planMeta.path)}. ` +
-        `read_sites has confirmed <b>${esc(fmt(this.districtsVerified))}</b> of <b>${esc(fmt(this.districtCount))}</b> districts so far.` +
-        (figures ? `<div style="margin-top:6px">${figures}</div>` : '') +
+        `read_sites has confirmed <b>${esc(fmt(this.districtsVerified))}</b> of <b>${esc(fmt(this.districtCount))}</b> districts in ${src(SOURCES.districts.path)} so far.` +
+        (figures ? `<div style="margin-top:6px">${figures}</div><div style="margin-top:6px">${figureKey}</div>` : '') +
         (meta.density_cap_rule ? `<div style="margin-top:4px">The plan defines the density cap as: ${esc(meta.density_cap_rule)}.</div>` : '')
     );
     if (this.missing.length) {
