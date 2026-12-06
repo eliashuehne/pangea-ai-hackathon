@@ -2,7 +2,7 @@
 // Modules do not touch the DOM, except inside a slot they asked for with ctx.ui.slot(name).
 
 import { PALETTE } from './style.js';
-import { formatValue, receiptOf, sourceText } from './numbers.js';
+import { formatValue, receiptOf, isUnverified, sourceText } from './numbers.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const keyLabel = (k) => ({ space: 'Space', left: '←', right: '→', up: '↑', down: '↓', escape: 'Esc' }[k] || String(k).toUpperCase());
@@ -69,7 +69,10 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
     if (!id) return '';
     const n = numbers.get(id);
     if (!n) return `<span class="num missing" title="${esc(id)} is not in data/numbers.json">no receipt</span>`;
-    return `<span class="num" title="${esc(n.text || n.unit || '')} · receipt ${esc(receiptOf(n) || sourceText(n) || 'missing')}">${esc(formatValue(n.value))}</span>`;
+    const receipt = receiptOf(n);
+    // A counter shows a value only when the registry entry is verified and carries its receipt.
+    if (!receipt || n.value == null) return `<span class="num missing" title="${esc(id)} is in the registry but not verified yet">no receipt</span>`;
+    return `<span class="num" title="${esc(n.text || n.unit || '')} Receipt ${esc(receipt)}.">${esc(formatValue(n.value))}</span>`;
   }
 
   function sync() {
@@ -125,27 +128,33 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
   function rowHTML(row) {
     let { value, unit, receipt } = row;
     let missing = false;
+    let unverified = false;
     let origin = '';
+    let hint = '';
     if (row.number) {
       const n = numbers.get(row.number);
       if (n) {
         value = n.value;
         unit = unit ?? n.unit;
         receipt = receiptOf(n);
-        if (!receipt) origin = sourceText(n);
+        unverified = isUnverified(n);
+        hint = n.text || '';
+        if (!receipt && !unverified) origin = sourceText(n);
       } else missing = true;
     }
-    const val = missing
-      ? `<span class="badge missing" title="${esc(row.number)} is not in data/numbers.json">receipt missing</span>`
-      : `<b>${esc(formatValue(value))}</b>${unit ? ` <span class="unit">${esc(unit)}</span>` : ''}`;
+    let val;
+    if (missing) val = `<span class="badge missing" title="${esc(row.number)} is not in data/numbers.json">receipt missing</span>`;
+    else if (row.number && value == null) val = '<span class="badge pending">not verified yet</span>';
+    else val = `<b>${esc(formatValue(value))}</b>${unit ? ` <span class="unit">${esc(unit)}</span>` : ''}`;
     let proof = '';
-    if (!missing) {
+    if (!missing && !(row.number && value == null)) {
       if (receipt) proof = `<button class="receipt" data-call="${esc(receipt)}" title="Show the logged toolkit call">${esc(receipt)}</button>`;
+      else if (unverified) proof = '<span class="badge pending">not verified yet</span>';
       else if (origin) proof = `<span class="source-note">source: ${esc(origin)}</span>`;
       else if (row.status) proof = `<span class="badge pending">${esc(row.status)}</span>`;
       else if (receipt === null) proof = '<span class="badge pending">no receipt yet</span>';
     }
-    return `<div class="row"><span class="label">${esc(row.label)}</span><span class="val">${val}</span><span class="proof">${proof}</span></div>`;
+    return `<div class="row"${hint ? ` title="${esc(hint)}"` : ''}><span class="label">${esc(row.label)}</span><span class="val">${val}</span><span class="proof">${proof}</span></div>`;
   }
 
   /**
