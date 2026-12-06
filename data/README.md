@@ -12,7 +12,7 @@ Every file under `data/` and `plan/` is listed in [`catalog.json`](catalog.json)
 | `data/derived/` | Values computed from the raw exports (exposure per zone, network check) | `twin_api.grid`, `twin_api.network` |
 | `data/screening/` | City screening with `check_city` | `scripts/screening_table.py` |
 | `data/bonus/` | Bonus model: satellite finds in the hazard zones | `scripts/bonus/` |
-| `data/numbers.d/` | Fragments of the number register, one per area | each owning session |
+| `data/numbers.d/` | Fragments of the number register, one per area; ID schema, source kinds and field paths in [`numbers.d/README.md`](numbers.d/README.md) | each owning session |
 | `data/numbers.json` | The register: every number of the README, twin and film with value, unit, source and receipt | `backend/twin_api/register.py build` |
 | `plan/` | Housing plan for Valencia: districts with receipts, freed land, moves, rules, per-cell table | `backend/twin_api/plan/build.py`, `backend/twin_api/plan/verify.py` |
 

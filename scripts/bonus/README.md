@@ -2,33 +2,65 @@
 
 The brief asks for "a model that spots what already stands in a hazard zone from satellite images alone: buildings, building sites, parks, liveable areas". This folder trains such a model on a Sentinel-2 scene of the city and reports only finds it is very sure of, each inside a counted worst-case zone of the PangeAI toolkit and each with a toolkit receipt. The team's city is Valencia; the code runs for any city with a file in `cities/`.
 
-In short: a two-stage gradient-boosted classifier reads only the Sentinel-2 true-colour image of Valencia from 8 September 2026 and labels every 10 m pixel; its training labels come from Overture footprints, WorldCover 2021 and GHSL residents. Five-fold spatial cross-validation on 640 m blocks means every find was predicted by a model that never saw the labels of its own block. At a confidence of at least 0.9 the held-out precision is 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas. Building sites come from change against a second scene of 28 June 2025. Ten finds inside the counted zones, each confirmed in its zone and inside the city boundary by `read_sites`, are in `data/bonus/valencia/finds/` with before, after and zone views.
+In short: a two-stage gradient-boosted classifier reads only the Sentinel-2 true-colour image of Valencia from 8 September 2026 and labels every 10 m pixel; its training labels come from Overture footprints, WorldCover 2021 and GHSL residents. Five-fold spatial cross-validation on 640 m blocks means every find was predicted by a model that never saw the labels of its own block. At a confidence of at least 0.9 the held-out precision is 94.7 % for buildings, 91.2 % for park vegetation and 99.1 % for liveable areas. The model reports 15 finds inside the counted zones. Each is confirmed in its zone and inside the city boundary by `read_sites`, and each was checked by eye on a 25 cm aerial photo; five earlier finds that the photo did not confirm were removed.
 
-## Result for Valencia: ten finds for the jury
+## What counts as a find
 
-All ten on one sheet: [`data/bonus/valencia/finds/overview.jpg`](../../data/bonus/valencia/finds/overview.jpg). Every evidence point lies inside the claimed zone and inside the boundary according to `read_sites` (call `b9b210ba610e0c56`, layers `flood_river`, `wildfire`, `population`, boundary ref `e39384d8b7900f24`). Confidence is the model's mean probability over the patch; for the building site it is p(building) + p(paved) on the changed ground.
+PangeAI draws ten finds at random from everything the model reports inside the zones and gives one point per correct find (Discord, #challenge-pangea-ai, 5 December 2026). The model's finds are exactly the 15 entries of [`data/bonus/valencia/finds.geojson`](../../data/bonus/valencia/finds.geojson) (also `finds.csv`), each with outline, evidence point, class, confidence and receipt. The per-pixel class map `prediction_10m.tif` is an intermediate product for the twin, not a list of finds; over all pixels and eight classes it is right three times in four. The time-series examples in `new_finds.geojson` are not counted either.
 
-| Find | Class | Point (lat, lon) | Confidence | Area | Zone at the point (toolkit) | Card |
-|---|---|---|---|---|---|---|
-| F01 | Park | 39.47553, -0.36793 | 0.99 | 5.28 ha | river flood 1-in-500, 6.5 m deep | [card](../../data/bonus/valencia/finds/F01_park.png) |
-| F02 | Building | 39.47797, -0.39838 | 0.98 | 0.46 ha | river flood, 0.9 m | [card](../../data/bonus/valencia/finds/F02_building.png) |
-| F03 | Liveable area | 39.42976, -0.36514 | 1.00 | 17.74 ha | wildfire, WUI interface | [card](../../data/bonus/valencia/finds/F03_liveable_area.png) |
-| F04 | Building site | 39.43469, -0.33785 | 0.81 | 0.78 ha | river flood, 0.9 m; wildfire, WUI interface | [card](../../data/bonus/valencia/finds/F04_building_site.png) |
-| F05 | Park | 39.47860, -0.38923 | 0.98 | 2.54 ha | river flood, 7.1 m | [card](../../data/bonus/valencia/finds/F05_park.png) |
-| F06 | Building | 39.45089, -0.33200 | 0.95 | 0.42 ha | river flood, 1.6 m | [card](../../data/bonus/valencia/finds/F06_building.png) |
-| F07 | Liveable area | 39.48515, -0.36537 | 1.00 | 1.20 ha | river flood, 0.6 m | [card](../../data/bonus/valencia/finds/F07_liveable_area.png) |
-| F08 | Park | 39.49212, -0.40442 | 0.98 | 3.32 ha | river flood, 4.8 m | [card](../../data/bonus/valencia/finds/F08_park.png) |
-| F09 | Building | 39.42921, -0.33410 | 0.95 | 0.56 ha | wildfire, WUI interface | [card](../../data/bonus/valencia/finds/F09_building.png) |
-| F10 | Liveable area | 39.44671, -0.33343 | 1.00 | 2.79 ha | river flood, 1.1 m | [card](../../data/bonus/valencia/finds/F10_liveable_area.png) |
+## The 15 finds
 
-F04 is a new structure on a plot that was bare ground in June 2025; the card shows both dates. Ten reserves (R01 to R10: two building sites, two liveable areas, six parks) are confirmed the same way (`read_sites` call `2893bcc999c38f6f`) and have cards too. Outlines, points and receipts for all twenty: `data/bonus/valencia/finds.geojson` and `finds.csv`.
+All on one sheet: [`data/bonus/valencia/finds/overview.jpg`](../../data/bonus/valencia/finds/overview.jpg). Every evidence point lies inside the claimed zone and inside the boundary according to `read_sites` (calls `b9b210ba610e0c56` and `2893bcc999c38f6f`, layers `flood_river`, `wildfire`, `population`, boundary ref `e39384d8b7900f24`). Confidence is the model's mean probability over the patch. The ids are kept from the first selection (F for the ten picked by class quotas, R for ten more picked by rank), so cards, aerial photos and receipts match; all 15 count the same. [`VERIFY.md`](VERIFY.md) has, per find, a map link, the original aerial photo at the IGN service and the exact `read_sites` call to repeat.
 
-### How the ten were chosen
+| Find | Class | Point (lat, lon) | Confidence | Area | Zone at the point (toolkit) | read_sites | Card | Aerial photo |
+|---|---|---|---|---|---|---|---|---|
+| F01 | Park | 39.47553, -0.36793 | 0.99 | 5.28 ha | river flood 1-in-500, 6.5 m deep | b9b210ba610e0c56 | [card](../../data/bonus/valencia/finds/F01_park.png) | [photo](../../data/bonus/valencia/aerial/F01_aerial.jpg) |
+| F02 | Building | 39.47797, -0.39838 | 0.98 | 0.46 ha | river flood 1-in-500, 0.9 m deep | b9b210ba610e0c56 | [card](../../data/bonus/valencia/finds/F02_building.png) | [photo](../../data/bonus/valencia/aerial/F02_aerial.jpg) |
+| F03 | Liveable area | 39.42976, -0.36514 | 1.00 | 17.74 ha | wildfire, WUI interface | b9b210ba610e0c56 | [card](../../data/bonus/valencia/finds/F03_liveable_area.png) | [photo](../../data/bonus/valencia/aerial/F03_aerial.jpg) |
+| F05 | Park | 39.47860, -0.38923 | 0.98 | 2.54 ha | river flood 1-in-500, 7.0 m deep | b9b210ba610e0c56 | [card](../../data/bonus/valencia/finds/F05_park.png) | [photo](../../data/bonus/valencia/aerial/F05_aerial.jpg) |
+| F07 | Liveable area | 39.48515, -0.36537 | 1.00 | 1.20 ha | river flood 1-in-500, 0.6 m deep | b9b210ba610e0c56 | [card](../../data/bonus/valencia/finds/F07_liveable_area.png) | [photo](../../data/bonus/valencia/aerial/F07_aerial.jpg) |
+| F08 | Park | 39.49212, -0.40442 | 0.98 | 3.32 ha | river flood 1-in-500, 4.8 m deep | b9b210ba610e0c56 | [card](../../data/bonus/valencia/finds/F08_park.png) | [photo](../../data/bonus/valencia/aerial/F08_aerial.jpg) |
+| F09 | Building | 39.42921, -0.33410 | 0.95 | 0.56 ha | wildfire, WUI interface | b9b210ba610e0c56 | [card](../../data/bonus/valencia/finds/F09_building.png) | [photo](../../data/bonus/valencia/aerial/F09_aerial.jpg) |
+| F10 | Liveable area | 39.44671, -0.33343 | 1.00 | 2.79 ha | river flood 1-in-500, 1.1 m deep | b9b210ba610e0c56 | [card](../../data/bonus/valencia/finds/F10_liveable_area.png) | [photo](../../data/bonus/valencia/aerial/F10_aerial.jpg) |
+| R03 | Liveable area | 39.48214, -0.39766 | 1.00 | 1.18 ha | river flood 1-in-500, 1.1 m deep | 2893bcc999c38f6f | [card](../../data/bonus/valencia/finds/R03_liveable_area.png) | [photo](../../data/bonus/valencia/aerial/R03_aerial.jpg) |
+| R04 | Liveable area | 39.42340, -0.36379 | 1.00 | 2.10 ha | wildfire, WUI interface | 2893bcc999c38f6f | [card](../../data/bonus/valencia/finds/R04_liveable_area.png) | [photo](../../data/bonus/valencia/aerial/R04_aerial.jpg) |
+| R05 | Park | 39.46750, -0.36196 | 0.97 | 3.08 ha | river flood 1-in-500, 2.8 m deep | 2893bcc999c38f6f | [card](../../data/bonus/valencia/finds/R05_park.png) | [photo](../../data/bonus/valencia/aerial/R05_aerial.jpg) |
+| R06 | Park | 39.47376, -0.40678 | 0.97 | 1.10 ha | river flood 1-in-500, 5.0 m deep | 2893bcc999c38f6f | [card](../../data/bonus/valencia/finds/R06_park.png) | [photo](../../data/bonus/valencia/aerial/R06_aerial.jpg) |
+| R07 | Park | 39.45427, -0.34599 | 0.97 | 2.63 ha | river flood 1-in-500, 1.8 m deep | 2893bcc999c38f6f | [card](../../data/bonus/valencia/finds/R07_park.png) | [photo](../../data/bonus/valencia/aerial/R07_aerial.jpg) |
+| R08 | Park | 39.47975, -0.36813 | 0.97 | 0.88 ha | river flood 1-in-500, 2.3 m deep | 2893bcc999c38f6f | [card](../../data/bonus/valencia/finds/R08_park.png) | [photo](../../data/bonus/valencia/aerial/R08_aerial.jpg) |
+| R09 | Park | 39.45677, -0.35006 | 0.96 | 1.53 ha | river flood 1-in-500, 1.2 m deep | 2893bcc999c38f6f | [card](../../data/bonus/valencia/finds/R09_park.png) | [photo](../../data/bonus/valencia/aerial/R09_aerial.jpg) |
+
+By class: 8 parks, 5 liveable areas, 2 buildings.
+
+### How the finds were chosen
 
 - The out-of-fold maps give 81 patches inside a counted zone: 41 parks, 25 buildings, 8 liveable areas, 7 building sites.
-- 33 pass the rules below (confidence, size, evidence point at least 20 m inside, map labels agree on at least half the patch).
-- 4 were rejected at the visual check, with the reason in `cities/valencia.vetting.json`: a football pitch with artificial turf and a green strip by a road (both taken for parks), a dark farm field (park), and greenhouse roofs among fields (building site).
-- 10 jury finds and 10 reserves were spread over the four classes and the city; all 20 were confirmed by `read_sites`.
+- 33 pass the rules below (confidence, size, evidence point at least 20 m inside, map labels agree on at least half the patch). 4 were rejected at a first visual check on the Sentinel-2 scenes, with the reason in `cities/valencia.vetting.json`: a football pitch with artificial turf and a green strip by a road (both taken for parks), a dark farm field (park), and greenhouse roofs among fields (building site).
+- 20 were spread over the four classes and the city; `read_sites` confirmed all 20 in their zones.
+- A separate session then checked all 20 on PNOA orthophotos (IGN, flight May 2024, 25 cm, CC BY 4.0; [`data/bonus/valencia/aerial/check.csv`](../../data/bonus/valencia/aerial/check.csv)). The photo confirms 15. The other five are not counted:
+
+| Former find | Class | Aerial check | Why it is not counted |
+|---|---|---|---|
+| F04 | Building site | zweifelhaft | aerial photo (May 2024) predates the building and no newer high-resolution image exists; shown as a new-in-the-zone example, not counted |
+| F06 | Building | zweifelhaft | the hall is real, but the evidence point lies on the paved square next to it |
+| R01 | Building site | zweifelhaft | the dark surface of 2026 has exactly the outline of the 2024 car park and may be new asphalt |
+| R02 | Building site | zweifelhaft | the darkening of 2026 cannot be checked on the aerial photo and may be new asphalt |
+| R10 | Park | falsch | scrubland on an empty plot, not a park (aerial check: wrong) |
+
+### New in the zone: built after the 2024 flood, missing from the maps
+
+Eight cloud-free Sentinel-2 scenes from 26 September 2024, a month before the flood of 29 October 2024, to 27 November 2026 (`find_scenes` calls `52c0d823aecf814b`, `d1c5af926908f58a`, `dd9efb29af26b212`, `91475765981a8965`, `ddd7eaba90ba57d2`, `5e86f3794a32f8b5`, `ddcfed174bfed339`, `608c12326dea4868`). `new_in_zone.py` looks for patches inside a counted zone that the model calls built today, whose colour changed strongly against September 2024 on the model's scene and on the latest scene, whose change came as a step (stable before, stable at the end, unlike container yards and fields), and that Overture (release 2026-11-18.0, which includes OpenStreetMap) does not have on at least 90 % of their area.
+
+Five candidates passed; a time-lapse of each was checked by eye (`cities/valencia.vetting.json`, section `new_in_zone`).
+
+| Find | What the eight scenes show | Zone at the point (toolkit) | Not in Overture | Time-lapse |
+|---|---|---|---|---|
+| F04 (not counted) | plot levelled between 2025-01-24 and 2025-04-24; dark structures on it from 2025-11-25; the hall covers the patch on 2026-09-08 | river flood 1-in-500, 0.9 m; wildfire | 100 % of the patch | [card](../../data/bonus/valencia/new/F04_timelapse.png) |
+| N01 | two round dark tanks until 2025-06-28; a flat white structure in their place from 2025-11-25 | wildfire, WUI interface (`read_sites` `950169264f06292e`) | 93 % | [card](../../data/bonus/valencia/new/N01_timelapse.png) |
+
+Rejected at the visual check: cleared ground beside the F04 site, a junction in the port that was paved over, and a roof that turned dark (new roof or panels as likely as a new building). Outlines and receipts: `data/bonus/valencia/new_finds.geojson`.
+
+F04 looks like a building site that started after the flood inside the 1-in-500 river zone and that no map shows yet. It is not counted, because the newest aerial photo (May 2024) predates the building, so no high-resolution image can confirm it; N01 is not counted for the same reason.
 
 ### Model quality (Valencia, held-out blocks, 1,273,847 labelled pixels)
 
@@ -90,17 +122,19 @@ Bare ground alone is not reported as a building site: in a first run nearly all 
 
 Zones: a building, park or building site counts as in a zone when at least 90 % of its pixels lie in one counted zone on the toolkit grids, the five hazards of the today-versus-plan comparison: river flood 1-in-500 years, coastal flood 2100, liquefaction, landslide and wildfire. Heat and quake shaking are not counted and not used.
 
-`select_finds.py prepare` also asks for an evidence point at least 20 m inside the patch and for at least half of the patch's pixels to be supported by the independent map labels (building sites excepted, since no map labels them). It spreads the ten jury finds over the four classes and keeps them at least 400 m apart, 800 m within one class. A person then looks at every selected find in both scenes; rejects go with their reason into `cities/<city>.vetting.json` and are listed in the selection output, so nothing is dropped silently. `select_finds.py attach` reads the toolkit's `read_sites` answer for each evidence point and drops any find whose point the toolkit does not put in the claimed zone. `make_evidence.py` draws one card per find.
+`select_finds.py prepare` also asks for an evidence point at least 20 m inside the patch and for at least half of the patch's pixels to be supported by the independent map labels (building sites excepted, since no map labels them). It picks ten finds by class quotas and ten more by rank, at least 400 m apart, 800 m within one class. A person then looks at every selected find in both scenes; rejects go with their reason into `cities/<city>.vetting.json` and are listed in the selection output, so nothing is dropped silently. `select_finds.py attach` reads the toolkit's `read_sites` answer for each evidence point, drops any find whose point the toolkit does not put in the claimed zone, and drops every find the aerial check did not confirm (section `aerial_check` of the vetting file). `make_evidence.py` draws one card per counted find; `aerial_crops.py` and `write_verify.py` add the aerial photos and `VERIFY.md`.
 
 ## Files
 
 Per city in `data/bonus/<city>/`:
 
-- `finds.geojson`, `finds.csv`: the finds with outline, evidence point, class, confidence, zone and receipt.
-- `finds/*.png`: one evidence card per find (before, after, zone), `finds/overview.jpg` with the ten jury finds.
+- `finds.geojson`, `finds.csv`: the counted finds with outline, evidence point, class, confidence, zone and receipt.
+- `finds/*.png`: one evidence card per counted find (before, after, zone), `finds/overview.jpg` with all of them.
+- `aerial/*.jpg`, `aerial/check.csv`, `aerial/sources.json`: the aerial photos of the counted finds and the check of all 20 (photos of the five removed finds in `aerial/not_counted/`).
 - `metrics.json`: cross-validated precision and recall per class.
 - `prediction_10m.tif`: the out-of-fold map (band 1 class, band 2 confidence x 100, band 3 liveable probability x 100) in the scene's UTM zone, for the twin.
 - `s2_<date>_tci.tif`: the two image clips.
+- `new_finds.geojson`, `new/*_timelapse.png`: structures new in the zones since September 2024, with eight-scene time-lapses.
 
 ## Run it for a city
 
@@ -125,6 +159,15 @@ export BONUS_CITY=<city>
 # read_sites on data/bonus/<city>/cache/sites_points.json, logged in data/calllog.jsonl
 .venv/bin/python scripts/bonus/select_finds.py attach <read_sites call ids>
 .venv/bin/python scripts/bonus/make_evidence.py
+# aerial check: photos, then a person judges each find in aerial/check.csv and records drops in the vetting file
+.venv/bin/python scripts/bonus/aerial_crops.py
+.venv/bin/python scripts/bonus/write_verify.py
+# new in the zone: time series in series_calls, then check by eye and record in the vetting file
+.venv/bin/python scripts/bonus/clip_scene.py --series
+.venv/bin/python scripts/bonus/new_in_zone.py
+.venv/bin/python scripts/bonus/make_timelapse.py --candidates
+.venv/bin/python scripts/bonus/select_new.py
+.venv/bin/python scripts/bonus/make_timelapse.py
 ```
 
 No GPU is needed.

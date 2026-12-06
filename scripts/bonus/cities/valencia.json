@@ -3,7 +3,20 @@
   "grid100_call": "6b9539797ece4388",
   "grid50_call": "b208de52e1b9ee72",
   "buildings_call": "1c93ea29099c3ea4",
-  "landcover20_calls": ["f918acca8b8e9845", "3196f065595ece15"],
+  "landcover20_calls": [
+    "f918acca8b8e9845",
+    "3196f065595ece15"
+  ],
   "scene_call": "ddcfed174bfed339",
-  "before_call": "91475765981a8965"
+  "before_call": "91475765981a8965",
+  "series_calls": [
+    "52c0d823aecf814b",
+    "d1c5af926908f58a",
+    "dd9efb29af26b212",
+    "91475765981a8965",
+    "ddd7eaba90ba57d2",
+    "5e86f3794a32f8b5",
+    "ddcfed174bfed339",
+    "608c12326dea4868"
+  ]
 }
