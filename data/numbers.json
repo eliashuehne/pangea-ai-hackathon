@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1748,
- "verified": 1748,
+ "count": 1749,
+ "verified": 1749,
  "rejected_count": 0,
  "numbers": [
   {
@@ -2291,6 +2291,37 @@
    "used_in": [
     "readme"
    ]
+  },
+  {
+   "id": "valencia.limits.liquefaction.residents_without_data_plan",
+   "value": 28726,
+   "unit": "residents",
+   "text": "Residents that the housing plan places on 100 m cells inside the boundary where the liquefaction map has no value, summed per cell before the rounding to districts.",
+   "verified": true,
+   "call_id": "6b9539797ece4388",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/check.py",
+    "command": "uv run python -m twin_api.plan.check (from backend/) --write-limits",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "plan/districts.geojson",
+     "plan/moves.json",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Spread each district's residents over its cells by the plan rule (residents of today stay, newcomers fill free room up to the density cap) and sum them over the cells where the band liquefaction:in_zone has no value.",
+    "output": "plan/limits.json",
+    "path": "liquefaction_no_value.residents_after_plan",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ],
+   "note": "plan/limits.json comes with branch housing-plan (PR #18); until it is merged this entry is not verified."
   },
   {
    "id": "valencia.limits.liquefaction.residents_without_data_today",
