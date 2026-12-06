@@ -47,7 +47,7 @@ import { Flood, HazardOverlay } from "./scene/Water";
 import { ViewerSettings } from "./ViewerSettings";
 import { readViewPreferences, saveViewPreferences, type ViewPreferences } from "./viewPreferences";
 
-type HazardKey = "flood_river" | "flood_coast" | "wildfire" | "landslide";
+type HazardKey = "flood_river" | "flood_coast" | "wildfire" | "landslide" | "liquefaction";
 
 const HAZARDS: { key: HazardKey; label: string; detail: string; numbers: string[] }[] = [
   {
@@ -74,6 +74,12 @@ const HAZARDS: { key: HazardKey; label: string; detail: string; numbers: string[
     detail: "Susceptibility moderate or higher, share of each 100 m cell",
     numbers: ["today.landslide.residents_in_zone", "plan.landslide.residents_in_zone"],
   },
+  {
+    key: "liquefaction",
+    label: "Liquefaction zone",
+    detail: "Ground that can liquefy in the 475-year earthquake, share of each 100 m cell",
+    numbers: ["today.liquefaction.residents_in_zone", "plan.liquefaction.residents_in_zone"],
+  },
 ];
 
 interface Place {
@@ -91,6 +97,13 @@ PLACES_BY_PROJECT.sao_paulo = [
   { name: "Brasilândia hills", lon: -46.6823, lat: -23.4546, dist: 900, height: 420 },
   { name: "Street level", lon: -46.6823, lat: -23.4546, dist: 45, height: 9 },
   { name: "Tietê floodplain", lon: -46.6769, lat: -23.5112, dist: 1100, height: 480 },
+];
+// Karachi: the 8 km window of the old city, Lyari and the harbour with the most residents in zones.
+PLACES_BY_PROJECT.karachi = [
+  { name: "Saddar", lon: 67.0354, lat: 24.8362, dist: 900, height: 420 },
+  { name: "Street level", lon: 67.0354, lat: 24.8362, dist: 45, height: 9 },
+  { name: "Lyari River", lon: 66.9797, lat: 24.8604, dist: 1100, height: 480 },
+  { name: "Harbour coast", lon: 67.0336, lat: 24.8263, dist: 1200, height: 520 },
 ];
 PLACES_BY_PROJECT.valencia = [
   { name: "Old town", lon: -0.3763, lat: 39.4699, dist: 520, height: 300 },
@@ -281,7 +294,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
   const [scenario, setScenario] = useState<"today" | "proposal">("today");
-  const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: false, flood_coast: false, wildfire: false, landslide: false });
+  const [hazards, setHazards] = useState<Record<HazardKey, boolean>>({ flood_river: false, flood_coast: false, wildfire: false, landslide: false, liquefaction: false });
   const [view, setView] = useState(() => readViewPreferences(project));
   const { time } = view;
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
@@ -371,6 +384,9 @@ export function Twin({ project, name }: { project: string; name: string }) {
               ) : null}
               {data.grids?.landslide ? (
                 <HazardOverlay grid={data.grids.landslide} visible={hazards.landslide} color="#9a5b2c" />
+              ) : null}
+              {data.grids?.liquefaction ? (
+                <HazardOverlay grid={data.grids.liquefaction} visible={hazards.liquefaction} color="#7a6bb3" />
               ) : null}
               {meshes.roads && traffic && (generated || elevation) ? (
                 <>

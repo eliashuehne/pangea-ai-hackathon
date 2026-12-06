@@ -24,7 +24,7 @@ the exports in ``data/raw/``.
 Coordinates use a local equirectangular frame around ``origin``: x metres east,
 y metres north. Standard library only.
 
-Usage (from backend/): uv run python -m twin_api.city.build [--project valencia|sao_paulo]
+Usage (from backend/): uv run python -m twin_api.city.build [--project valencia|sao_paulo|karachi]
 """
 
 from __future__ import annotations
@@ -62,7 +62,8 @@ VALENCIA = {
 # 880c3362c486d1fe) is 1,524 km2, so the 3D city covers the 9 x 9 km window with the most
 # residents in zones (python -m twin_api.plan.city --focus-km 9). All exports below are for
 # that window (bbox). It holds more than 150,000 buildings, so the buildings come in the
-# four child areas the toolkit named.
+# four child areas the toolkit named. São Paulo was the stand-in while the search for the
+# second city ran; it was built and checked locally, its exports are not in the repo.
 SAO_PAULO = {
     "project": "sao_paulo",
     "boundary_ref": "38020ee22ff2a72c",
@@ -79,7 +80,27 @@ SAO_PAULO = {
     "coast_level_number": None,  # check_city ac461b71c3457873: coast not modelled for 88.8 % of residents, 0 in the zone
 }
 
-CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO}
+# Karachi, the city where the Make Room rule takes the most residents out of the zones
+# (about 7.0 million, search of 05.12.2026): boundary 87004ad874975264 (find_place
+# c9f61ebf940d9799, Karachi Division, 5,840 km2). The 3D city covers the 8 x 8 km window
+# with the most residents in zones (python -m twin_api.plan.city --focus-km 8 on the 200 m grids).
+KARACHI = {
+    "project": "karachi",
+    "boundary_ref": "87004ad874975264",
+    "bbox": [66.974794, 24.813265, 67.053846, 24.88513],
+    "buildings": "1edee48758f97041",
+    "more_buildings": [],
+    "roads": "e03a3d6292e238fb",
+    "waterways": "33e6dd9966561f80",
+    "flood_grid": "b74ee8958702bde1",
+    "height_grid": "64446591891e3d94",
+    "cover_grid": "36ada82e2dac74e9",
+    "wildfire_grids": ["1464442bddaac3f3"],
+    "zone_grid": "8be366c43fa55da4",
+    "coast_level_number": "karachi.limits.flood_coast.level_m",
+}
+
+CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO, "karachi": KARACHI}
 
 ROAD_CLASSES = [
     "motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",
@@ -592,12 +613,15 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
     slide_part: list[dict] = []
     if inputs.zone_grid is not None:
         zones, zmeta = read_bands(inputs.zone_grid)
-        band = zones.get("landslide:in_zone")
-        if band is not None and any(not math.isnan(v) and v > 0 for v in band):
-            slide_part.append(
-                grid("landslide", zmeta, [q_share(v) for v in band], "share", {"scale": 1 / 255},
-                     receipts(inputs.zone_grid),
-                     "landslide:in_zone share of each 100 m cell (susceptibility moderate or higher)."))
+        notes = {
+            "landslide": "landslide:in_zone share of each 100 m cell (susceptibility moderate or higher).",
+            "liquefaction": "liquefaction:in_zone share of each 100 m cell (class high and quake_pga at least 0.1 g).",
+        }
+        for key, note in notes.items():
+            band = zones.get(f"{key}:in_zone")
+            if band is not None and any(not math.isnan(v) and v > 0 for v in band):
+                slide_part.append(grid(key, zmeta, [q_share(v) for v in band], "share", {"scale": 1 / 255},
+                                       receipts(inputs.zone_grid), note))
 
     return {
         "schema": SCHEMA,

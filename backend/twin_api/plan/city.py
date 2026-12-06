@@ -347,9 +347,16 @@ def features(result: dict, cells: dict[int, float], kind: str, window: list[int]
     return {"type": "FeatureCollection", "features": out}
 
 
-def numbers_fragments(project: str, name: str, calls: dict, check: dict, files: list[str]) -> dict[str, dict]:
+WORDS = {"flood_river": "river flood", "flood_coast": "coastal flood", "liquefaction": "liquefaction",
+         "landslide": "landslide", "wildfire": "wildfire"}
+
+
+def numbers_fragments(project: str, name: str, calls: dict, check: dict, files: list[str],
+                      cell_m: int = 100) -> dict[str, dict]:
     """Register fragments for numbers.d/<project>/: {"today": ..., "plan": ..., "city": ...}."""
     out = f"plan/{project}/plan_meta.json"
+    grid = f"{cell_m} m grid"
+    block = f"{5 * cell_m} m blocks"
     command = (f"uv run python -m twin_api.plan.city --project {project} --hazards {calls['hazards']} "
                f"--cover {calls['cover']} --check {calls['check']} (from backend/)")
 
@@ -366,35 +373,35 @@ def numbers_fragments(project: str, name: str, calls: dict, check: dict, files: 
         layer = h["layer"]
         if layer not in ("flood_river", "flood_coast", "liquefaction", "landslide", "wildfire"):
             continue
-        words = layer.replace("_", " ")
+        words = WORDS[layer]
         today.append({"id": f"{project}.today.{layer}.residents_in_zone", "unit": "residents",
                       "text": f"Residents of {name} in the {words} zone today, as check_city counts them.",
                       "source": checked(f"payload.hazards[layer={layer}].residents_in_zone"),
                       "used_in": ["twin", "film"]})
         plan.append({"id": f"{project}.plan.{layer}.residents_in_zone", "unit": "residents",
                      "text": (f"Residents of {name} in the {words} zone after the Make Room rule, counted on the "
-                              "100 m grid: residents per cell after the moves times the cell's zone share."),
+                              f"{grid}: residents per cell after the moves times the cell's zone share."),
                      "source": script(f"stats.residents_in_zone_after_plan_grid.{layer}",
-                                      "Residents per cell after the moves, times the zone band of the 100 m grid, summed."),
+                                      f"Residents per cell after the moves, times the zone band of the {grid}, summed."),
                      "used_in": ["twin", "film"]})
     today.append({"id": f"{project}.today.any_zone.residents_lower", "unit": "residents",
                   "text": (f"Residents of {name} in at least one counted zone today, lower bound: per cell the "
-                           "largest zone share times the residents, summed over the 100 m grid."),
+                           f"largest zone share times the residents, summed over the {grid}."),
                   "source": script("stats.residents_in_zones_lower", "Largest zone share per cell times residents, summed."),
                   "used_in": ["twin", "film"]})
-    alloc = "Make Room allocation on 500 m blocks of the 100 m grid."
+    alloc = f"Make Room allocation on {block} of the {grid}."
     plan += [
         {"id": f"{project}.plan.moves.residents", "unit": "residents",
-         "text": f"Residents of {name} who move off cells in a counted zone under the Make Room rule, counted on the 100 m grid.",
+         "text": f"Residents of {name} who move off cells in a counted zone under the Make Room rule, counted on the {grid}.",
          "source": script("stats.moved", alloc), "used_in": ["twin", "film"]},
         {"id": f"{project}.plan.unhoused.residents", "unit": "residents",
          "text": f"Residents of {name} on zone cells for whom the rule finds no room on safe built land below the density cap.",
          "source": script("stats.not_housed", alloc), "used_in": ["twin"]},
         {"id": f"{project}.plan.moves.mean_distance_m", "unit": "m",
-         "text": "Mean straight-line distance of a move, between the centres of 500 m blocks, weighted by residents.",
+         "text": f"Mean straight-line distance of a move, between the centres of {block}, weighted by residents.",
          "source": script("stats.mean_move_m", alloc), "used_in": ["twin"]},
         {"id": f"{project}.plan.moves.max_distance_m", "unit": "m",
-         "text": "Longest straight-line distance of a move, between the centres of 500 m blocks.",
+         "text": f"Longest straight-line distance of a move, between the centres of {block}.",
          "source": script("stats.longest_move_m", alloc), "used_in": ["twin"]},
         {"id": f"{project}.plan.density_cap.residents_per_ha", "unit": "residents per ha",
          "text": f"Density cap of the rule: the 90th percentile of residents per hectare over today's populated cells of {name}.",
@@ -441,15 +448,16 @@ def main(argv: list[str] | None = None) -> int:
         "inputs": calls, "grid": result["grid"], "stats": stats, "focus": window,
         "layers": {"districts": len(districts["features"]), "freed_land": len(freed["features"])},
         "limits": [
-            "Allocation on 500 m blocks; Valencia's plan allocates 100 m cells.",
-            "No partial-cell handling at the boundary and no read_sites receipts; counts are on the 100 m grid.",
+            f"Allocation on blocks of {BLOCK} x {BLOCK} cells; Valencia's plan allocates 100 m cells.",
+            "No partial-cell handling at the boundary and no read_sites receipts; counts are on the export grid.",
         ],
     }
     (out / "plan_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     files = [str(raw_path(c).relative_to(REPO_ROOT)) for c in (args.hazards, args.cover)]
     frag_dir = REPO_ROOT / "data/numbers.d" / args.project
     frag_dir.mkdir(parents=True, exist_ok=True)
-    for area, frag in numbers_fragments(args.project, name, calls, check, files).items():
+    cell_m = int(round(result["grid"]["m_per_cell"][1] / 10.0) * 10)
+    for area, frag in numbers_fragments(args.project, name, calls, check, files, cell_m).items():
         (frag_dir / f"{area}.json").write_text(json.dumps(frag, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"stats": stats, "focus": window, "layers": meta["layers"]}, indent=1))
     return 0

@@ -1,0 +1,74 @@
+{
+ "project": "karachi",
+ "name": "Karachi",
+ "rule": "Make Room (plan/build.py), see twin_api.plan.city",
+ "inputs": {
+  "hazards": "6492e73fa9c8ccda",
+  "cover": "500ea0b495c2caee",
+  "check": "bf503fc01fe10a36"
+ },
+ "grid": {
+  "width": 723,
+  "height": 696,
+  "pixel_deg": 0.0017966305682390433,
+  "west": 66.28488818461128,
+  "north": 25.677444081272398,
+  "m_per_cell": [
+   181.19,
+   198.66
+  ]
+ },
+ "stats": {
+  "population": 21463249.2,
+  "residents_in_zones_lower": 7033758.7,
+  "residents_in_zones_upper": 7073116.5,
+  "residents_on_zone_cells": 8137916.5,
+  "source_cells": 14416,
+  "receiving_cells": 8499,
+  "room_up_to_cap": 8062279.1,
+  "moved": 8062279.1,
+  "not_housed": 75637.5,
+  "mean_move_m": 12286.9,
+  "longest_move_m": 55868.4,
+  "density_cap_per_ha": 621.7,
+  "flows": 2104,
+  "residents_in_zone_today_grid": {
+   "flood_river": 1733014.3849768252,
+   "flood_coast": 370472.2536421094,
+   "liquefaction": 5733982.517755872,
+   "landslide": 405326.74672819366,
+   "wildfire": 371765.3539385076
+  },
+  "residents_in_zone_after_plan_grid": {
+   "flood_river": 1313.047181813066,
+   "flood_coast": 197.23556908739863,
+   "liquefaction": 719.3939359910145,
+   "landslide": 75.18115525894036,
+   "wildfire": 130.92137929302433
+  }
+ },
+ "focus": {
+  "km": 8.0,
+  "cells": [
+   384,
+   441,
+   44,
+   40
+  ],
+  "bbox": [
+   66.974794,
+   24.813265,
+   67.053846,
+   24.88513
+  ],
+  "residents_moving_out": 2474103
+ },
+ "layers": {
+  "districts": 15,
+  "freed_land": 24
+ },
+ "limits": [
+  "Allocation on blocks of 5 x 5 cells; Valencia's plan allocates 100 m cells.",
+  "No partial-cell handling at the boundary and no read_sites receipts; counts are on the export grid."
+ ]
+}
