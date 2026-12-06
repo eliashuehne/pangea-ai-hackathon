@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import type { Grid } from "../api";
 import { MODEL } from "../look";
@@ -17,8 +17,18 @@ export interface Photo {
  * the aerial photos over it, coarsest first, each finer photo fading in at its
  * edges. Everything is sampled by world position.
  */
-export function Ground({ cover, photos, mode }: { cover: Grid; photos: Photo[]; mode: "map" | "photo" }) {
-  const material = useMemo(() => {
+export function Ground({
+  cover,
+  photos,
+  mode,
+  shadows = true,
+}: {
+  cover: Grid;
+  photos: Photo[];
+  mode: "map" | "photo";
+  shadows?: boolean;
+}) {
+  const { material, coverTex } = useMemo(() => {
     const tex = coverTexture(cover);
     const m = new THREE.MeshStandardMaterial({ roughness: 0.97, metalness: 0 });
     const extent = new THREE.Vector4(...worldExtent(cover));
@@ -29,15 +39,18 @@ export function Ground({ cover, photos, mode }: { cover: Grid; photos: Photo[]; 
       uniforms[`uPhotoExt${i}`] = { value: new THREE.Vector4(...p.extent) };
     });
     // Sampler arrays cannot be indexed in a loop in GLSL ES 3.0, so unroll per photo.
+    // Guard each fetch by bounds so pixels outside an orthophoto skip the texture lookup.
     const decls = used.map((_, i) => `uniform sampler2D uPhoto${i}; uniform vec4 uPhotoExt${i};`).join("\n");
     const layers = used
       .map(
         (_, i) => `{
           vec2 puv = vec2((vWorld.x - uPhotoExt${i}.x) / (uPhotoExt${i}.z - uPhotoExt${i}.x),
                           (uPhotoExt${i}.w - vWorld.z) / (uPhotoExt${i}.w - uPhotoExt${i}.y));
-          float edge = min(min(puv.x, 1.0 - puv.x), min(puv.y, 1.0 - puv.y));
-          float w = smoothstep(0.0, 0.03, edge);
-          ground = mix(ground, texture2D(uPhoto${i}, puv).rgb, w);
+          if (puv.x > 0.0 && puv.x < 1.0 && puv.y > 0.0 && puv.y < 1.0) {
+            float edge = min(min(puv.x, 1.0 - puv.x), min(puv.y, 1.0 - puv.y));
+            float w = smoothstep(0.0, 0.03, edge);
+            ground = mix(ground, texture2D(uPhoto${i}, puv).rgb, w);
+          }
         }`,
       )
       .join("\n");
@@ -67,10 +80,18 @@ export function Ground({ cover, photos, mode }: { cover: Grid; photos: Photo[]; 
         );
     };
     m.customProgramCacheKey = () => `ground-${mode}-${used.length}-${MODEL ? "model" : "photoreal"}`;
-    return m;
+    return { material: m, coverTex: tex };
   }, [cover, photos, mode]);
+
+  useEffect(() => {
+    return () => {
+      material.dispose();
+      coverTex.dispose();
+    };
+  }, [material, coverTex]);
+
   return (
-    <mesh rotation-x={-Math.PI / 2} receiveShadow material={material}>
+    <mesh rotation-x={-Math.PI / 2} receiveShadow={shadows} material={material}>
       <planeGeometry args={[WORLD, WORLD]} />
     </mesh>
   );
