@@ -3,7 +3,7 @@ import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { Grid } from "../api";
 import { MODEL, MODEL_GROUND_GLOW, MODEL_SURROUND } from "../look";
-import { shared } from "../materials";
+import { GROUND_SHADING, shared } from "../materials";
 import { NO_SURROUND, type Surround } from "./surroundings";
 import { coverTexture, hazeWidth, worldExtent } from "./textures";
 
@@ -60,8 +60,7 @@ export function Ground({
   const { material, coverTex } = useMemo(() => {
     const tex = coverTexture(cover);
     const m = new THREE.MeshStandardMaterial({
-      roughness: 0.94,
-      metalness: 0,
+      ...GROUND_SHADING,
       // Push the ground slightly away so the sea (+12 cm) and road/overlay ribbons never Z-fight with it from afar.
       polygonOffset: true,
       polygonOffsetFactor: 8,
