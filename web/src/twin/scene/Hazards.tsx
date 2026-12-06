@@ -326,16 +326,22 @@ function River({ stages, water }: { stages: FloodStage[]; water?: Grid }) {
 
   useFrame(() => {
     const p = twin.get().progress.river ?? 0;
-    const n = stages.length;
-    // Playback position to level: stage k begins at k / n, rises over RISE_SHARE of its time and then rests.
-    const seg = Math.min(p * n, n - 1e-6);
-    const k = Math.floor(seg);
-    const level = p >= 1 ? n : k + smooth(Math.min(1, (seg - k) / RISE_SHARE));
-    material.uniforms.uLevel.value = level;
+    material.uniforms.uLevel.value = riverLevel(p, stages.length);
     if (mesh.current) mesh.current.visible = p > 0;
   });
 
   return <mesh ref={mesh} geometry={geometry} material={material} visible={false} renderOrder={4} />;
+}
+
+/**
+ * Playback position of the river flood to the level of its surface (0 to the number of stages): stage k
+ * begins at k / n, rises over RISE_SHARE of its time and then rests. The night layer reads the same level.
+ */
+export function riverLevel(progress: number, n: number): number {
+  if (n <= 0 || progress <= 0) return 0;
+  const seg = Math.min(progress * n, n - 1e-6);
+  const k = Math.floor(seg);
+  return progress >= 1 ? n : k + smooth(Math.min(1, (seg - k) / RISE_SHARE));
 }
 
 /** The stage of the river flood that a playback position shows (1-based), for a caption or a card. */
