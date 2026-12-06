@@ -22,9 +22,13 @@
      "flood_river": 570.6
     },
     "depth_max_m": 5.33,
-    "ground_m": 24.9,
-    "flood_level_m": 30.2,
-    "flood_level_max_m": 32.1,
+    "depth_source": "read_sites",
+    "ground_m": 26,
+    "flood_level_m": 31.3,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.40707964601769914
+    },
     "anchor": [
      -0.404687,
      39.479576
@@ -34,8 +38,9 @@
      "P14",
      "P1"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "55801570df085ec6",
+    "receipt_anchor": "55801570df085ec6",
+    "verified": true,
     "geom": "1501841ebf48",
     "numbers": {
      "length_m": "network.crossing.X1.length_m",
@@ -353,9 +358,13 @@
      "flood_river": 455.0
     },
     "depth_max_m": 2.96,
-    "ground_m": 19.0,
-    "flood_level_m": 22.0,
-    "flood_level_max_m": 23.0,
+    "depth_source": "read_sites",
+    "ground_m": 17,
+    "flood_level_m": 20.0,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.82
+    },
     "anchor": [
      -0.38403,
      39.482002
@@ -365,8 +374,9 @@
      "P2",
      "P1"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "55801570df085ec6",
+    "receipt_anchor": "55801570df085ec6",
+    "verified": true,
     "geom": "fbb3a59aaab5",
     "numbers": {
      "length_m": "network.crossing.X2.length_m",
@@ -500,9 +510,13 @@
      "flood_river": 369.0
     },
     "depth_max_m": 3.87,
-    "ground_m": 9.4,
-    "flood_level_m": 13.2,
-    "flood_level_max_m": 23.8,
+    "depth_source": "read_sites",
+    "ground_m": 9,
+    "flood_level_m": 12.9,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.75
+    },
     "anchor": [
      -0.3651,
      39.473528
@@ -512,8 +526,9 @@
      "P2",
      "P1"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "55801570df085ec6",
+    "receipt_anchor": "55801570df085ec6",
+    "verified": true,
     "geom": "7cae5ed041f5",
     "numbers": {
      "length_m": "network.crossing.X3.length_m",
@@ -631,9 +646,13 @@
      "flood_river": 268.3
     },
     "depth_max_m": 6.42,
-    "ground_m": 6.5,
-    "flood_level_m": 12.9,
-    "flood_level_max_m": 12.9,
+    "depth_source": "read_sites",
+    "ground_m": 4,
+    "flood_level_m": 10.4,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.7575757575757576
+    },
     "anchor": [
      -0.358701,
      39.46168
@@ -643,8 +662,9 @@
      "P1",
      "P2"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "55801570df085ec6",
+    "receipt_anchor": "55801570df085ec6",
+    "verified": true,
     "geom": "1f0f8dc32ced",
     "numbers": {
      "length_m": "network.crossing.X4.length_m",
@@ -753,10 +773,14 @@
     "zone_m": {
      "flood_river": 174.0
     },
-    "depth_max_m": 2.16,
-    "ground_m": 5.6,
-    "flood_level_m": 7.8,
-    "flood_level_max_m": 7.8,
+    "depth_max_m": 2.34,
+    "depth_source": "read_sites",
+    "ground_m": 6,
+    "flood_level_m": 8.3,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.5517241379310345
+    },
     "anchor": [
      -0.358428,
      39.450664
@@ -766,8 +790,9 @@
      "P15",
      "P2"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "55801570df085ec6",
+    "receipt_anchor": "55801570df085ec6",
+    "verified": true,
     "geom": "d3447d2566ff",
     "numbers": {
      "length_m": "network.crossing.X5.length_m",
@@ -871,9 +896,14 @@
      "flood_river": 697.0
     },
     "depth_max_m": 1.63,
-    "ground_m": 2.8,
-    "flood_level_m": 4.4,
-    "flood_level_max_m": 4.4,
+    "depth_source": "read_sites",
+    "ground_m": 4,
+    "flood_level_m": 5.6,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.631578947368421,
+     "flood_coast": 0.08421052631578947
+    },
     "anchor": [
      -0.331851,
      39.457712
@@ -883,8 +913,9 @@
      "P11",
      "P1"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "55801570df085ec6",
+    "receipt_anchor": "15a0be95e91a020d",
+    "verified": true,
     "geom": "ca565f690c4d",
     "numbers": {
      "length_m": "network.crossing.X6.length_m",
@@ -1117,10 +1148,14 @@
     "zone_m": {
      "flood_river": 421.0
     },
-    "depth_max_m": 1.69,
-    "ground_m": 19.7,
-    "flood_level_m": 21.4,
-    "flood_level_max_m": 24.8,
+    "depth_max_m": 1.82,
+    "depth_source": "read_sites",
+    "ground_m": 20,
+    "flood_level_m": 21.6,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.4473684210526316
+    },
     "anchor": [
      -0.409433,
      39.452512
@@ -1130,8 +1165,9 @@
      "P20",
      "P2"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "15a0be95e91a020d",
+    "receipt_anchor": "15a0be95e91a020d",
+    "verified": true,
     "geom": "dbea7f16b5ee",
     "numbers": {
      "length_m": "network.crossing.X7.length_m",
@@ -1189,9 +1225,13 @@
      "flood_river": 266.5
     },
     "depth_max_m": 5.09,
-    "ground_m": 11.9,
-    "flood_level_m": 17.0,
-    "flood_level_max_m": 21.4,
+    "depth_source": "read_sites",
+    "ground_m": 13,
+    "flood_level_m": 18.1,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.3125
+    },
     "anchor": [
      -0.39627,
      39.438904
@@ -1201,8 +1241,9 @@
      "P2",
      "P3"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "15a0be95e91a020d",
+    "receipt_anchor": "15a0be95e91a020d",
+    "verified": true,
     "geom": "f8c546660a0d",
     "numbers": {
      "length_m": "network.crossing.X8.length_m",
@@ -1256,9 +1297,13 @@
      "flood_river": 302.8
     },
     "depth_max_m": 3.92,
-    "ground_m": 9.6,
-    "flood_level_m": 13.5,
-    "flood_level_max_m": 15.0,
+    "depth_source": "read_sites",
+    "ground_m": 11,
+    "flood_level_m": 14.9,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.5263157894736842
+    },
     "anchor": [
      -0.389893,
      39.43745
@@ -1268,8 +1313,9 @@
      "P3",
      "P2"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "15a0be95e91a020d",
+    "receipt_anchor": "15a0be95e91a020d",
+    "verified": true,
     "geom": "690f9dd9dcd0",
     "numbers": {
      "length_m": "network.crossing.X9.length_m",
@@ -1315,9 +1361,13 @@
      "flood_river": 929.5
     },
     "depth_max_m": 2.67,
-    "ground_m": 4.5,
-    "flood_level_m": 7.2,
-    "flood_level_max_m": 10.0,
+    "depth_source": "read_sites",
+    "ground_m": 5,
+    "flood_level_m": 7.7,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.7904761904761904
+    },
     "anchor": [
      -0.366571,
      39.43907
@@ -1327,8 +1377,9 @@
      "P24",
      "P2"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "15a0be95e91a020d",
+    "receipt_anchor": "15a0be95e91a020d",
+    "verified": true,
     "geom": "d0a3b239b5b4",
     "numbers": {
      "length_m": "network.crossing.X10.length_m",
@@ -1553,10 +1604,14 @@
     "zone_m": {
      "flood_river": 112.0
     },
-    "depth_max_m": 0.16,
-    "ground_m": 27.3,
-    "flood_level_m": 27.4,
-    "flood_level_max_m": 27.4,
+    "depth_max_m": 0.2,
+    "depth_source": "read_sites",
+    "ground_m": 27,
+    "flood_level_m": 27.2,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.5
+    },
     "anchor": [
      -0.402908,
      39.494918
@@ -1566,8 +1621,9 @@
      "P1",
      "P22"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "15a0be95e91a020d",
+    "receipt_anchor": "15a0be95e91a020d",
+    "verified": true,
     "geom": "4e046df38078",
     "numbers": {
      "length_m": "network.crossing.X11.length_m",
@@ -1684,10 +1740,14 @@
     "zone_m": {
      "flood_river": 167.0
     },
-    "depth_max_m": 0.62,
-    "ground_m": 6.4,
-    "flood_level_m": 7.0,
-    "flood_level_max_m": 8.0,
+    "depth_max_m": 0.37,
+    "depth_source": "read_sites",
+    "ground_m": 6,
+    "flood_level_m": 6.4,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.5555555555555556
+    },
     "anchor": [
      -0.36741,
      39.446823
@@ -1697,8 +1757,9 @@
      "P6",
      "P2"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "1c01dd2d9484541e",
+    "receipt_anchor": "1c01dd2d9484541e",
+    "verified": true,
     "geom": "e40df06642c0",
     "numbers": {
      "length_m": "network.crossing.X12.length_m",
@@ -1798,26 +1859,31 @@
      "flood_river": 1518.3
     },
     "depth_max_m": 2.64,
-    "ground_m": 0.2,
-    "flood_level_m": 2.8,
-    "flood_level_max_m": 4.5,
+    "depth_source": "read_sites",
+    "ground_m": 0,
+    "flood_level_m": null,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.6153846153846154,
+     "flood_coast": 0.6153846153846154
+    },
     "anchor": [
-     -0.330192,
-     39.453043
+     -0.326917,
+     39.447426
     ],
     "trips_share": 0.0526,
     "connects": [
      "P11",
      "P5"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "1c01dd2d9484541e",
+    "receipt_anchor": "118aa5b915fc502f",
+    "verified": true,
     "geom": "f413ff37bfe7",
     "numbers": {
      "length_m": "network.crossing.X13.length_m",
      "zone_length_m": "network.crossing.X13.zone_length_m",
-     "depth_max_m": "network.crossing.X13.depth_max_m",
-     "flood_level_m": "network.crossing.X13.flood_level_m"
+     "zone_share_flood_coast": "network.crossing.X13.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -2282,27 +2348,32 @@
      "flood_coast": 953.2,
      "flood_river": 706.6
     },
-    "depth_max_m": 2.22,
-    "ground_m": 1.4,
-    "flood_level_m": 3.6,
-    "flood_level_max_m": 4.2,
+    "depth_max_m": 2.33,
+    "depth_source": "read_sites",
+    "ground_m": 1,
+    "flood_level_m": null,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_river": 0.33098591549295775,
+     "flood_coast": 0.4154929577464789
+    },
     "anchor": [
-     -0.323348,
-     39.460079
+     -0.325281,
+     39.458231
     ],
     "trips_share": 0.0591,
     "connects": [
      "P11",
      "P16"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "1c01dd2d9484541e",
+    "receipt_anchor": "118aa5b915fc502f",
+    "verified": true,
     "geom": "394f1136f52b",
     "numbers": {
      "length_m": "network.crossing.X14.length_m",
      "zone_length_m": "network.crossing.X14.zone_length_m",
-     "depth_max_m": "network.crossing.X14.depth_max_m",
-     "flood_level_m": "network.crossing.X14.flood_level_m"
+     "zone_share_flood_coast": "network.crossing.X14.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -2585,27 +2656,31 @@
     "zone_m": {
      "flood_coast": 1028.9
     },
-    "depth_max_m": 0.0,
-    "ground_m": 1.9,
+    "depth_max_m": 0,
+    "depth_source": "read_sites",
+    "ground_m": 2,
     "flood_level_m": null,
-    "flood_level_max_m": null,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_coast": 0.46511627906976744
+    },
     "anchor": [
-     -0.320307,
-     39.460631
+     -0.31495,
+     39.456135
     ],
     "trips_share": 0.02,
     "connects": [
      "P16",
      "P13"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "1c01dd2d9484541e",
+    "receipt_anchor": "118aa5b915fc502f",
+    "verified": true,
     "geom": "641fed338d3d",
     "numbers": {
      "length_m": "network.crossing.X15.length_m",
      "zone_length_m": "network.crossing.X15.zone_length_m",
-     "depth_max_m": "network.crossing.X15.depth_max_m",
-     "flood_level_m": "network.crossing.X15.flood_level_m"
+     "zone_share_flood_coast": "network.crossing.X15.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -2884,27 +2959,31 @@
     "zone_m": {
      "flood_coast": 1280.2
     },
-    "depth_max_m": 0.0,
-    "ground_m": 1.4,
+    "depth_max_m": 0,
+    "depth_source": "read_sites",
+    "ground_m": 1,
     "flood_level_m": null,
-    "flood_level_max_m": null,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_coast": 0.5185185185185185
+    },
     "anchor": [
-     -0.307815,
-     39.448962
+     -0.309415,
+     39.450779
     ],
     "trips_share": 0.016,
     "connects": [
      "P17",
      "P13"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "1c01dd2d9484541e",
+    "receipt_anchor": "118aa5b915fc502f",
+    "verified": true,
     "geom": "cd9fd7da0256",
     "numbers": {
      "length_m": "network.crossing.X16.length_m",
      "zone_length_m": "network.crossing.X16.zone_length_m",
-     "depth_max_m": "network.crossing.X16.depth_max_m",
-     "flood_level_m": "network.crossing.X16.flood_level_m"
+     "zone_share_flood_coast": "network.crossing.X16.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -3275,27 +3354,31 @@
     "zone_m": {
      "flood_coast": 1012.3
     },
-    "depth_max_m": 0.0,
-    "ground_m": 2.0,
+    "depth_max_m": 0,
+    "depth_source": "read_sites",
+    "ground_m": 0,
     "flood_level_m": null,
-    "flood_level_max_m": null,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_coast": 0.304635761589404
+    },
     "anchor": [
-     -0.303812,
-     39.443853
+     -0.303618,
+     39.449426
     ],
     "trips_share": 0.0143,
     "connects": [
      "P9",
      "P17"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "1c01dd2d9484541e",
+    "receipt_anchor": "118aa5b915fc502f",
+    "verified": true,
     "geom": "d8cb3a60576c",
     "numbers": {
      "length_m": "network.crossing.X17.length_m",
      "zone_length_m": "network.crossing.X17.zone_length_m",
-     "depth_max_m": "network.crossing.X17.depth_max_m",
-     "flood_level_m": "network.crossing.X17.flood_level_m"
+     "zone_share_flood_coast": "network.crossing.X17.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -3550,27 +3633,31 @@
     "zone_m": {
      "flood_coast": 399.4
     },
-    "depth_max_m": 0.0,
-    "ground_m": 2.0,
+    "depth_max_m": 0,
+    "depth_source": "read_sites",
+    "ground_m": 4,
     "flood_level_m": null,
-    "flood_level_max_m": null,
+    "level_source": "read_sites",
+    "zone_share": {
+     "flood_coast": 0.0379746835443038
+    },
     "anchor": [
-     -0.302735,
-     39.438308
+     -0.302554,
+     39.442632
     ],
     "trips_share": 0.0075,
     "connects": [
      "P10",
      "P9"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "f46495f71bb30c4c",
+    "receipt_anchor": "118aa5b915fc502f",
+    "verified": true,
     "geom": "052a9ba7b089",
     "numbers": {
      "length_m": "network.crossing.X18.length_m",
      "zone_length_m": "network.crossing.X18.zone_length_m",
-     "depth_max_m": "network.crossing.X18.depth_max_m",
-     "flood_level_m": "network.crossing.X18.flood_level_m"
+     "zone_share_flood_coast": "network.crossing.X18.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -3669,27 +3756,31 @@
     "zone_m": {
      "wildfire": 1861.8
     },
-    "depth_max_m": 0.0,
-    "ground_m": 2.9,
+    "depth_max_m": 0,
+    "depth_source": "read_sites",
+    "ground_m": 3,
     "flood_level_m": null,
-    "flood_level_max_m": null,
+    "level_source": "read_sites",
+    "zone_share": {
+     "wildfire": 0.8076923076923077
+    },
     "anchor": [
-     -0.316061,
-     39.428115
+     -0.328996,
+     39.432327
     ],
     "trips_share": 0.012,
     "connects": [
      "P7",
      "P5"
     ],
-    "receipt": null,
-    "verified": false,
+    "receipt": "f46495f71bb30c4c",
+    "receipt_anchor": "118aa5b915fc502f",
+    "verified": true,
     "geom": "50b860ec50d5",
     "numbers": {
      "length_m": "network.crossing.X19.length_m",
      "zone_length_m": "network.crossing.X19.zone_length_m",
-     "depth_max_m": "network.crossing.X19.depth_max_m",
-     "flood_level_m": "network.crossing.X19.flood_level_m"
+     "zone_share_wildfire": "network.crossing.X19.zone_share.wildfire"
     }
    },
    "geometry": {

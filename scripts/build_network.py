@@ -760,6 +760,38 @@ KIND_ORDER = ["old_riverbed", "river_channel", "river_shallow", "coast", "wildfi
 DEEP_M = 1.0   # river crossings at least this deep and away from the channel: the old riverbed
 
 
+def zone_run_anchor(g: Graph, zones: Zones, nodes, hazard, step=10.0):
+    """Middle of the longest stretch of a node path inside one zone."""
+    if hazard in zones.z50:
+        grid, band = zones.g50, zones.z50[hazard]
+    elif hazard in zones.z100:
+        grid, band = zones.g100, zones.z100[hazard]
+    else:
+        return None
+    pts = []
+    for a, b in zip(nodes, nodes[1:]):
+        L = seg_metres(g.lon[a], g.lat[a], g.lon[b], g.lat[b])
+        n = max(1, math.ceil(L / step))
+        for k in range(n):
+            t = (k + 0.5) / n
+            lon = g.lon[a] + (g.lon[b] - g.lon[a]) * t
+            lat = g.lat[a] + (g.lat[b] - g.lat[a]) * t
+            i = grid.index(lon, lat)
+            pts.append((lon, lat, i is not None and num(band[i]) > 0))
+    best, cur = (0, 0), None
+    for k, (_, _, inz) in enumerate(pts):
+        if inz:
+            cur = k if cur is None else cur
+            if k - cur + 1 > best[1] - best[0]:
+                best = (cur, k + 1)
+        else:
+            cur = None
+    if best[1] <= best[0]:
+        return None
+    lon, lat, _ = pts[(best[0] + best[1] - 1) // 2]
+    return [r6(lon), r6(lat)]
+
+
 def crossing_detail(g: Graph, zones: Zones, link):
     """Depth, ground height and flood level along a crossing (50 m grid)."""
     nodes = link["nodes"]
@@ -780,6 +812,16 @@ def crossing_detail(g: Graph, zones: Zones, link):
                 "flood_level_max_m": None, "anchor": [r6(lon), r6(lat)]}
     d, i, lon, lat = best
     ground = num(zones.elev50[i])
+    z = link["zone"]
+    top = max(z, key=z.get) if z else None
+    if top and top != "flood_river":
+        # not a river crossing: anchor in the middle of its longest stretch inside the zone
+        run = zone_run_anchor(g, zones, nodes, top)
+        if run:
+            lon, lat = run
+            i = zones.g50.index(lon, lat)
+            d = num(zones.depth50[i]) if i is not None else 0.0
+            ground = num(zones.elev50[i]) if i is not None else ground
     return {"depth_max_m": round(d, 2),
             "ground_m": round(ground, 1),
             "flood_level_m": round(ground + d, 1) if d > 0 else None,
@@ -1011,8 +1053,36 @@ def cmd_build(ns):
         key = geom_key(coords)
         rec = receipts.get(f"{c['id']}:line")
         ok = rec is not None and rec.get("geom") == key
+        rdeep = receipts.get(f"{c['id']}:deep")
+        ok_deep = rdeep is not None and rdeep.get("geom") == geom_key([det["anchor"]])
+        c["rec_line"] = rec if ok else None
+        c["rec_deep"] = rdeep if ok_deep else None
+        river = c["kind"] in ("old_riverbed", "river_channel", "river_shallow")
+        if ok and "max" in (rec["values"].get("flood_river") or {}):
+            det["depth_max_m"] = round(rec["values"]["flood_river"]["max"], 2)
+            det["depth_source"] = "read_sites"
+        else:
+            det["depth_source"] = "grid_50m"
+        if ok_deep:
+            ev = (rdeep["values"].get("elevation") or {}).get("value")
+            dv = (rdeep["values"].get("flood_river") or {}).get("value")
+            if ev is not None:
+                det["ground_m"] = round(ev, 1)
+            det["depth_anchor_m"] = round(dv, 2) if dv is not None else None
+            det["flood_level_m"] = round(ev + dv, 1) if (river and ev is not None and dv) else None
+            det["level_source"] = "read_sites"
+        else:
+            det["depth_anchor_m"] = None
+            det["level_source"] = "grid_50m"
+            if not river:
+                det["flood_level_m"] = None
         nums = {f: f"network.crossing.{c['id']}.{f}" for f in
                 ("length_m", "zone_length_m", "depth_max_m", "flood_level_m")}
+        if not river:
+            nums.pop("flood_level_m")
+            nums.pop("depth_max_m")
+            top = max(c["zone"], key=c["zone"].get)
+            nums[f"zone_share_{top}"] = f"network.crossing.{c['id']}.zone_share.{top}"
         props = {
             "id": c["id"], "name": link_name(g, c["edges"]), "kind": c["kind"],
             "required": bool(c.get("required")), "rank": chosen.index(c) + 1,
@@ -1020,13 +1090,16 @@ def cmd_build(ns):
             "length_m": round(c["length"], 1), "zone_length_m": round(c["zone_len"], 1),
             "hazards": sorted(h for h, v in c["zone"].items() if v > 0),
             "zone_m": {h: round(v, 1) for h, v in sorted(c["zone"].items())},
-            "depth_max_m": det["depth_max_m"], "ground_m": det["ground_m"],
-            "flood_level_m": det["flood_level_m"], "flood_level_max_m": det["flood_level_max_m"],
+            "depth_max_m": det["depth_max_m"], "depth_source": det["depth_source"],
+            "ground_m": det["ground_m"], "flood_level_m": det["flood_level_m"],
+            "level_source": det["level_source"],
+            "zone_share": ({h: v for h, v in rec["zone_share"].items() if v} if ok else None),
             "anchor": det["anchor"],
             "trips_share": round(max(flow.get(e, 0.0) for e in c["edges"]) / wsum, 4),
             "connects": [part_label[c["A"]], part_label[c["B"]]],
             "receipt": rec.get("call_id") if ok else None,
-            "verified": bool(ok and rec.get("verified")),
+            "receipt_anchor": rdeep.get("call_id") if ok_deep else None,
+            "verified": bool(ok and rec.get("verified") and ok_deep),
             "geom": key, "numbers": nums,
         }
         cross_features.append({"type": "Feature", "id": c["id"], "properties": props,
@@ -1227,22 +1300,67 @@ def cmd_build(ns):
               "mean network distance over mean distance on all roads, weighted by product of residents",
               inputs=inputs),
     ]
-    for f in cross_features:
+    for c, f in zip(crossings, cross_features):
         p = f["properties"]
         cid = p["id"]
+        rl, rd = c["rec_line"], c["rec_deep"]
+        river = c["kind"] in ("old_riverbed", "river_channel", "river_shallow")
         frag.append(entry(f"network.crossing.{cid}.length_m", p["length_m"], "m",
                           f"Crossing {cid} is {p['length_m']:.0f} m long.", "length of the link path", inputs=inputs))
         frag.append(entry(f"network.crossing.{cid}.zone_length_m", p["zone_length_m"], "m",
                           f"{p['zone_length_m']:.0f} m of crossing {cid} lie in counted hazard zones.",
                           "length inside cells with a counted zone share above 0", inputs=inputs))
-        frag.append(entry(f"network.crossing.{cid}.depth_max_m", p["depth_max_m"], "m",
-                          f"The 1-in-500 river flood stands up to {p['depth_max_m']:.2f} m deep at crossing {cid}.",
-                          "largest river depth band value (50 m grid) in the cells the crossing passes",
-                          inputs=inputs))
-        if p["flood_level_m"] is not None:
-            frag.append(entry(f"network.crossing.{cid}.flood_level_m", p["flood_level_m"], "m",
-                              f"Crossing {cid} is raised above a flood level of {p['flood_level_m']:.1f} m above sea level.",
-                              "elevation plus river depth in the deepest 50 m cell", inputs=inputs))
+        if river:
+            if rl and p["depth_source"] == "read_sites":
+                frag.append(entry(f"network.crossing.{cid}.depth_max_m", p["depth_max_m"], "m",
+                                  f"The 1-in-500 river flood stands up to {p['depth_max_m']:.2f} m deep along crossing {cid}.",
+                                  call_id=rl["call_id"], path=f"{rl['path']}.values.flood_river.max"))
+            else:
+                frag.append(entry(f"network.crossing.{cid}.depth_max_m", p["depth_max_m"], "m",
+                                  f"The 1-in-500 river flood stands up to {p['depth_max_m']:.2f} m deep along crossing {cid}.",
+                                  "largest river depth band value (50 m grid) in the cells the crossing passes",
+                                  inputs=inputs))
+            if p["flood_level_m"] is not None and rd:
+                frag.append(entry(f"network.crossing.{cid}.flood_level_m", p["flood_level_m"], "m",
+                                  f"Crossing {cid} is raised above a flood level of {p['flood_level_m']:.1f} m "
+                                  "above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
+                                  f"elevation.value + flood_river.value at site {cid}:deep",
+                                  inputs=[rd["call_id"]]))
+            if rd and p["ground_m"] is not None:
+                frag.append(entry(f"network.crossing.{cid}.ground_m", p["ground_m"], "m",
+                                  f"The ground at the deepest point of crossing {cid} lies {p['ground_m']:.0f} m above sea level.",
+                                  call_id=rd["call_id"], path=f"{rd['path']}.values.elevation.value"))
+        if rl:
+            for h, v in sorted(rl["zone_share"].items()):
+                if v:
+                    frag.append(entry(f"network.crossing.{cid}.zone_share.{h}", round(v, 4), "share",
+                                      f"{v:.0%} of the points along crossing {cid} lie in the {h.replace('_', ' ')} zone.",
+                                      call_id=rl["call_id"], path=f"{rl['path']}.exposure.{h}.zone_share"))
+
+    # the sample of edges read with read_sites (only receipts that still match an edge)
+    egeom = {f["id"]: geom_key(f["geometry"]["coordinates"]) for f in edge_features}
+    sample = {k: v for k, v in receipts.items()
+              if k.startswith("E") and egeom.get(k.split(":")[0]) == v.get("geom")}
+    sample_calls = sorted({v["call_id"] for v in sample.values()})
+    in_zone = sorted(k.split(":")[0] for k, v in sample.items() if v.get("zones"))
+    frag.append(entry("network.sample_edges", len(sample), "edges",
+                      f"{len(sample)} network edges were read with read_sites as a sample.",
+                      "count of read_sites receipts whose line still matches a network edge",
+                      inputs=sample_calls or inputs))
+    frag.append(entry("network.sample_edges_in_zone", len(in_zone), "edges",
+                      f"{len(in_zone)} of the {len(sample)} sampled network edges touch a counted hazard zone.",
+                      "count of sampled edges with zone_share above 0 for flood_river, flood_coast, "
+                      "liquefaction, landslide or wildfire", inputs=sample_calls or inputs))
+    meta["receipts"] = {
+        "crossings_verified": sum(1 for f in cross_features if f["properties"]["verified"]),
+        "crossings": len(cross_features),
+        "sample_edges": len(sample), "sample_edges_in_zone": in_zone,
+        "calls": sample_calls,
+        "regional_links": {k.split(":")[0]: {"call_id": v["call_id"], "zones": v["zones"],
+                                              "outside_boundary": v.get("outside_boundary")}
+                           for k, v in receipts.items() if k.startswith("R")},
+        "file": "network/receipts.json",
+    }
 
     write_json(out / "edges.geojson", {"type": "FeatureCollection", "name": "valencia_living_city_network",
                                        "source": "network/meta.json", "features": edge_features})
@@ -1259,6 +1377,142 @@ def cmd_build(ns):
     return 0
 
 
+# ---------------------------------------------------------------- receipts
+
+SAMPLE_TOP = 15      # edges with the most flow
+SAMPLE_SPREAD = 15   # edges spread over the growth order
+RECEIPT_LAYERS = ["flood_river", "elevation"]
+SHAPES_MAX = 50
+VERTICES_MAX = 2000
+
+
+def cmd_sites(ns):
+    """Write network/receipt_sites.json: the sites to save with save_shapes
+    and read with read_sites (every crossing as a line and at its deepest
+    point, the regional links, and a sample of safe edges)."""
+    out = ROOT / ns.out
+    cross = json.load(open(out / "crossings.geojson", encoding="utf-8"))["features"]
+    edges = json.load(open(out / "edges.geojson", encoding="utf-8"))["features"]
+    meta = json.load(open(out / "meta.json", encoding="utf-8"))
+    feats = []
+    for f in cross:
+        p = f["properties"]
+        coords = f["geometry"]["coordinates"]
+        feats.append({"id": f"{p['id']}:line", "type": "Feature",
+                      "geometry": {"type": "LineString", "coordinates": coords},
+                      "properties": {"kind": p["kind"], "geom": geom_key(coords)}})
+        feats.append({"id": f"{p['id']}:deep", "type": "Feature",
+                      "geometry": {"type": "Point", "coordinates": p["anchor"]},
+                      "properties": {"kind": p["kind"], "geom": geom_key([p["anchor"]])}})
+    for f in edges:
+        if f["properties"].get("regional"):
+            pass
+    reg_done = set()
+    for f in edges:
+        r = f["properties"].get("regional")
+        if r and r not in reg_done:
+            reg_done.add(r)
+            coords = f["geometry"]["coordinates"]
+            feats.append({"id": f"{r}:{f['properties']['id']}:line", "type": "Feature",
+                          "geometry": {"type": "LineString", "coordinates": coords},
+                          "properties": {"kind": "regional", "geom": geom_key(coords)}})
+    safe = [f for f in edges if not f["properties"]["crossing"] and not f["properties"].get("regional")]
+    top = sorted(safe, key=lambda f: -f["properties"]["flow"])[:SAMPLE_TOP]
+    step = max(1, len(safe) // SAMPLE_SPREAD)
+    spread = [f for f in safe[step // 2::step] if f not in top][:SAMPLE_SPREAD]
+    for f in top + spread:
+        coords = f["geometry"]["coordinates"]
+        feats.append({"id": f"{f['properties']['id']}:line", "type": "Feature",
+                      "geometry": {"type": "LineString", "coordinates": coords},
+                      "properties": {"kind": "edge", "geom": geom_key(coords)}})
+    have = load_receipts(out / "receipts.json").get("sites", {})
+    if not getattr(ns, "all", False):
+        feats = [f for f in feats if (have.get(f["id"]) or {}).get("geom") != f["properties"]["geom"]]
+    batches, cur, verts = [], [], 0
+    for f in feats:
+        nv = len(f["geometry"]["coordinates"]) if f["geometry"]["type"] == "LineString" else 1
+        if cur and (len(cur) >= SHAPES_MAX or verts + nv > VERTICES_MAX):
+            batches.append(cur)
+            cur, verts = [], 0
+        cur.append(f)
+        verts += nv
+    if cur:
+        batches.append(cur)
+    doc = {"note": "save each batch with save_shapes (append_to the first ref), then read_sites with "
+                   "sites_ref, layers and boundary_ref, paging with offset",
+           "layers": RECEIPT_LAYERS, "boundary_ref": BOUNDARY_REF,
+           "districts_sha256": meta["inputs"]["districts"]["sha256"],
+           "count": len(feats), "batches": batches}
+    write_json(out / "receipt_sites.json", doc, indent=1)
+    print(json.dumps({"sites": len(feats), "batches": [len(b) for b in batches],
+                      "vertices": [sum(len(f["geometry"]["coordinates"]) if f["geometry"]["type"] == "LineString"
+                                       else 1 for f in b) for b in batches]}))
+    return 0
+
+
+def cmd_receipts(ns):
+    """Collect read_sites answers from data/calllog.jsonl into
+    network/receipts.json, keyed by site id, with the geometry key the site
+    was saved with."""
+    out = ROOT / ns.out
+    want = set(ns.call_ids)
+    old = load_receipts(out / "receipts.json")
+    found = dict(old.get("sites", {}))
+    shapes = dict(old.get("shapes", {}))
+    refs = {}
+
+    def key_of(geom):
+        if geom["type"] == "Point":
+            return geom_key([geom["coordinates"]])
+        if geom["type"] == "LineString":
+            return geom_key(geom["coordinates"])
+        return None
+
+    for line in open(ROOT / "data/calllog.jsonl", encoding="utf-8"):
+        row = json.loads(line)
+        cid = row.get("call_id")
+        resp = row.get("response") or {}
+        args = row.get("args") or {}
+        if row.get("tool") == "save_shapes" and resp.get("ok"):
+            ref = (resp.get("payload") or {}).get("ref")
+            feats = (refs.get(args.get("append_to")) or []) + list(args.get("features") or [])
+            refs[ref] = feats
+            if cid in want:
+                shapes[cid] = {"ref": ref, "features": len(feats)}
+            continue
+        if cid not in want or row.get("tool") != "read_sites":
+            continue
+        sent = refs.get(args.get("sites_ref")) if args.get("sites_ref") else args.get("sites")
+        geom = {str(f.get("id")): key_of(f["geometry"]) for f in (sent or [])}
+        payload = resp.get("payload") or {}
+        for k, site in enumerate(payload.get("sites") or []):
+            sid = str(site.get("id"))
+            exp = site.get("exposure") or {}
+            vals = site.get("values") or {}
+            zones_hit = sorted(h for h in HAZARDS if (exp.get(h) or {}).get("zone_share"))
+            rec = {"call_id": cid, "path": f"payload.sites[{k}]", "geom": geom.get(sid),
+                   "zones": zones_hit, "outside_boundary": site.get("outside_boundary"),
+                   "values": {n: {kk: v for kk, v in (vals.get(n) or {}).items()
+                                  if kk in ("value", "min", "mean", "max", "p90") and v is not None}
+                              for n in vals},
+                   "zone_share": {h: (exp.get(h) or {}).get("zone_share") for h in HAZARDS}}
+            kind = sid.split(":")[0]
+            if kind.startswith("E") or kind.startswith("R"):
+                rec["verified"] = not zones_hit
+            else:
+                rec["verified"] = rec["geom"] is not None
+            found[sid] = rec
+    doc = {"note": "read_sites receipts for network/crossings.geojson and a sample of network/edges.geojson; "
+                   "written by scripts/build_network.py receipts <call_id> ...",
+           "shapes": shapes, "sites": found}
+    write_json(out / "receipts.json", doc, indent=1)
+    edges = [v for k, v in found.items() if k.startswith("E")]
+    print(json.dumps({"sites": len(found), "edges_read": len(edges),
+                      "edges_in_a_zone": [k for k, v in found.items() if k.startswith("E") and not v["verified"]],
+                      "crossings_read": sorted(k for k in found if k.startswith("X"))}))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("mode", nargs="?", default="build", choices=["build", "receipts", "sites"])
@@ -1266,10 +1520,13 @@ def main() -> int:
     ap.add_argument("--districts", default="plan/districts.geojson")
     ap.add_argument("--out", default="network")
     ap.add_argument("--fragment", default="data/numbers.d/network.json")
+    ap.add_argument("--all", action="store_true", help="sites: all sites, not only those without a receipt")
     ns = ap.parse_args()
     if ns.mode == "build":
         return cmd_build(ns)
-    raise SystemExit(f"mode {ns.mode} not written yet")
+    if ns.mode == "sites":
+        return cmd_sites(ns)
+    return cmd_receipts(ns)
 
 
 if __name__ == "__main__":

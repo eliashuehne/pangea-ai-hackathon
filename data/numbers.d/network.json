@@ -207,33 +207,46 @@
   "id": "network.crossing.X1.depth_max_m",
   "value": 5.33,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 5.33 m deep at crossing X1.",
+  "text": "The 1-in-500 river flood stands up to 5.33 m deep along crossing X1.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[0].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X1.flood_level_m",
-  "value": 30.2,
+  "value": 31.3,
   "unit": "m",
-  "text": "Crossing X1 is raised above a flood level of 30.2 m above sea level.",
+  "text": "Crossing X1 is raised above a flood level of 31.3 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "55801570df085ec6"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X1:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X1.ground_m",
+  "value": 26,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X1 lies 26 m above sea level.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[1].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X1.zone_share.flood_river",
+  "value": 0.4071,
+  "unit": "share",
+  "text": "41% of the points along crossing X1 lie in the flood river zone.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[0].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -275,33 +288,46 @@
   "id": "network.crossing.X2.depth_max_m",
   "value": 2.96,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 2.96 m deep at crossing X2.",
+  "text": "The 1-in-500 river flood stands up to 2.96 m deep along crossing X2.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[2].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X2.flood_level_m",
-  "value": 22.0,
+  "value": 20.0,
   "unit": "m",
-  "text": "Crossing X2 is raised above a flood level of 22.0 m above sea level.",
+  "text": "Crossing X2 is raised above a flood level of 20.0 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "55801570df085ec6"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X2:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X2.ground_m",
+  "value": 17,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X2 lies 17 m above sea level.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[3].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X2.zone_share.flood_river",
+  "value": 0.82,
+  "unit": "share",
+  "text": "82% of the points along crossing X2 lie in the flood river zone.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[2].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -343,33 +369,46 @@
   "id": "network.crossing.X3.depth_max_m",
   "value": 3.87,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 3.87 m deep at crossing X3.",
+  "text": "The 1-in-500 river flood stands up to 3.87 m deep along crossing X3.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[4].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X3.flood_level_m",
-  "value": 13.2,
+  "value": 12.9,
   "unit": "m",
-  "text": "Crossing X3 is raised above a flood level of 13.2 m above sea level.",
+  "text": "Crossing X3 is raised above a flood level of 12.9 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "55801570df085ec6"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X3:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X3.ground_m",
+  "value": 9,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X3 lies 9 m above sea level.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[5].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X3.zone_share.flood_river",
+  "value": 0.75,
+  "unit": "share",
+  "text": "75% of the points along crossing X3 lie in the flood river zone.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[4].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -411,33 +450,46 @@
   "id": "network.crossing.X4.depth_max_m",
   "value": 6.42,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 6.42 m deep at crossing X4.",
+  "text": "The 1-in-500 river flood stands up to 6.42 m deep along crossing X4.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[6].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X4.flood_level_m",
-  "value": 12.9,
+  "value": 10.4,
   "unit": "m",
-  "text": "Crossing X4 is raised above a flood level of 12.9 m above sea level.",
+  "text": "Crossing X4 is raised above a flood level of 10.4 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "55801570df085ec6"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X4:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X4.ground_m",
+  "value": 4,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X4 lies 4 m above sea level.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[7].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X4.zone_share.flood_river",
+  "value": 0.7576,
+  "unit": "share",
+  "text": "76% of the points along crossing X4 lie in the flood river zone.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[6].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -477,35 +529,48 @@
  },
  {
   "id": "network.crossing.X5.depth_max_m",
-  "value": 2.16,
+  "value": 2.34,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 2.16 m deep at crossing X5.",
+  "text": "The 1-in-500 river flood stands up to 2.34 m deep along crossing X5.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[8].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X5.flood_level_m",
-  "value": 7.8,
+  "value": 8.3,
   "unit": "m",
-  "text": "Crossing X5 is raised above a flood level of 7.8 m above sea level.",
+  "text": "Crossing X5 is raised above a flood level of 8.3 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "55801570df085ec6"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X5:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X5.ground_m",
+  "value": 6,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X5 lies 6 m above sea level.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[9].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X5.zone_share.flood_river",
+  "value": 0.5517,
+  "unit": "share",
+  "text": "55% of the points along crossing X5 lie in the flood river zone.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[8].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -547,33 +612,57 @@
   "id": "network.crossing.X6.depth_max_m",
   "value": 1.63,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 1.63 m deep at crossing X6.",
+  "text": "The 1-in-500 river flood stands up to 1.63 m deep along crossing X6.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[10].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X6.flood_level_m",
-  "value": 4.4,
+  "value": 5.6,
   "unit": "m",
-  "text": "Crossing X6 is raised above a flood level of 4.4 m above sea level.",
+  "text": "Crossing X6 is raised above a flood level of 5.6 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "15a0be95e91a020d"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X6:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X6.ground_m",
+  "value": 4,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X6 lies 4 m above sea level.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[0].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X6.zone_share.flood_coast",
+  "value": 0.0842,
+  "unit": "share",
+  "text": "8% of the points along crossing X6 lie in the flood coast zone.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[10].exposure.flood_coast.zone_share"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X6.zone_share.flood_river",
+  "value": 0.6316,
+  "unit": "share",
+  "text": "63% of the points along crossing X6 lie in the flood river zone.",
+  "source": {
+   "call_id": "55801570df085ec6",
+   "path": "payload.sites[10].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -613,35 +702,48 @@
  },
  {
   "id": "network.crossing.X7.depth_max_m",
-  "value": 1.69,
+  "value": 1.82,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 1.69 m deep at crossing X7.",
+  "text": "The 1-in-500 river flood stands up to 1.82 m deep along crossing X7.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[1].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X7.flood_level_m",
-  "value": 21.4,
+  "value": 21.6,
   "unit": "m",
-  "text": "Crossing X7 is raised above a flood level of 21.4 m above sea level.",
+  "text": "Crossing X7 is raised above a flood level of 21.6 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "15a0be95e91a020d"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X7:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X7.ground_m",
+  "value": 20,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X7 lies 20 m above sea level.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[2].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X7.zone_share.flood_river",
+  "value": 0.4474,
+  "unit": "share",
+  "text": "45% of the points along crossing X7 lie in the flood river zone.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[1].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -683,33 +785,46 @@
   "id": "network.crossing.X8.depth_max_m",
   "value": 5.09,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 5.09 m deep at crossing X8.",
+  "text": "The 1-in-500 river flood stands up to 5.09 m deep along crossing X8.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[3].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X8.flood_level_m",
-  "value": 17.0,
+  "value": 18.1,
   "unit": "m",
-  "text": "Crossing X8 is raised above a flood level of 17.0 m above sea level.",
+  "text": "Crossing X8 is raised above a flood level of 18.1 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "15a0be95e91a020d"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X8:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X8.ground_m",
+  "value": 13,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X8 lies 13 m above sea level.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[4].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X8.zone_share.flood_river",
+  "value": 0.3125,
+  "unit": "share",
+  "text": "31% of the points along crossing X8 lie in the flood river zone.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[3].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -751,33 +866,46 @@
   "id": "network.crossing.X9.depth_max_m",
   "value": 3.92,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 3.92 m deep at crossing X9.",
+  "text": "The 1-in-500 river flood stands up to 3.92 m deep along crossing X9.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[5].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X9.flood_level_m",
-  "value": 13.5,
+  "value": 14.9,
   "unit": "m",
-  "text": "Crossing X9 is raised above a flood level of 13.5 m above sea level.",
+  "text": "Crossing X9 is raised above a flood level of 14.9 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "15a0be95e91a020d"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X9:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X9.ground_m",
+  "value": 11,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X9 lies 11 m above sea level.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[6].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X9.zone_share.flood_river",
+  "value": 0.5263,
+  "unit": "share",
+  "text": "53% of the points along crossing X9 lie in the flood river zone.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[5].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -819,33 +947,46 @@
   "id": "network.crossing.X10.depth_max_m",
   "value": 2.67,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 2.67 m deep at crossing X10.",
+  "text": "The 1-in-500 river flood stands up to 2.67 m deep along crossing X10.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[7].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X10.flood_level_m",
-  "value": 7.2,
+  "value": 7.7,
   "unit": "m",
-  "text": "Crossing X10 is raised above a flood level of 7.2 m above sea level.",
+  "text": "Crossing X10 is raised above a flood level of 7.7 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "15a0be95e91a020d"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X10:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X10.ground_m",
+  "value": 5,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X10 lies 5 m above sea level.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[8].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X10.zone_share.flood_river",
+  "value": 0.7905,
+  "unit": "share",
+  "text": "79% of the points along crossing X10 lie in the flood river zone.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[7].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -885,35 +1026,48 @@
  },
  {
   "id": "network.crossing.X11.depth_max_m",
-  "value": 0.16,
+  "value": 0.2,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 0.16 m deep at crossing X11.",
+  "text": "The 1-in-500 river flood stands up to 0.20 m deep along crossing X11.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[9].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X11.flood_level_m",
-  "value": 27.4,
+  "value": 27.2,
   "unit": "m",
-  "text": "Crossing X11 is raised above a flood level of 27.4 m above sea level.",
+  "text": "Crossing X11 is raised above a flood level of 27.2 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "15a0be95e91a020d"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X11:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X11.ground_m",
+  "value": 27,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X11 lies 27 m above sea level.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[10].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X11.zone_share.flood_river",
+  "value": 0.5,
+  "unit": "share",
+  "text": "50% of the points along crossing X11 lie in the flood river zone.",
+  "source": {
+   "call_id": "15a0be95e91a020d",
+   "path": "payload.sites[9].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -953,35 +1107,48 @@
  },
  {
   "id": "network.crossing.X12.depth_max_m",
-  "value": 0.62,
+  "value": 0.37,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 0.62 m deep at crossing X12.",
+  "text": "The 1-in-500 river flood stands up to 0.37 m deep along crossing X12.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[0].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X12.flood_level_m",
-  "value": 7.0,
+  "value": 6.4,
   "unit": "m",
-  "text": "Crossing X12 is raised above a flood level of 7.0 m above sea level.",
+  "text": "Crossing X12 is raised above a flood level of 6.4 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "1c01dd2d9484541e"
    ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "step": "elevation.value + flood_river.value at site X12:deep"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X12.ground_m",
+  "value": 6,
+  "unit": "m",
+  "text": "The ground at the deepest point of crossing X12 lies 6 m above sea level.",
+  "source": {
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[1].values.elevation.value"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.crossing.X12.zone_share.flood_river",
+  "value": 0.5556,
+  "unit": "share",
+  "text": "56% of the points along crossing X12 lie in the flood river zone.",
+  "source": {
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[0].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -1020,36 +1187,24 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X13.depth_max_m",
-  "value": 2.64,
-  "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 2.64 m deep at crossing X13.",
+  "id": "network.crossing.X13.zone_share.flood_coast",
+  "value": 0.6154,
+  "unit": "share",
+  "text": "62% of the points along crossing X13 lie in the flood coast zone.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[2].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X13.flood_level_m",
-  "value": 2.8,
-  "unit": "m",
-  "text": "Crossing X13 is raised above a flood level of 2.8 m above sea level.",
+  "id": "network.crossing.X13.zone_share.flood_river",
+  "value": 0.6154,
+  "unit": "share",
+  "text": "62% of the points along crossing X13 lie in the flood river zone.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[2].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -1088,36 +1243,24 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X14.depth_max_m",
-  "value": 2.22,
-  "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 2.22 m deep at crossing X14.",
+  "id": "network.crossing.X14.zone_share.flood_coast",
+  "value": 0.4155,
+  "unit": "share",
+  "text": "42% of the points along crossing X14 lie in the flood coast zone.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[4].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X14.flood_level_m",
-  "value": 3.6,
-  "unit": "m",
-  "text": "Crossing X14 is raised above a flood level of 3.6 m above sea level.",
+  "id": "network.crossing.X14.zone_share.flood_river",
+  "value": 0.331,
+  "unit": "share",
+  "text": "33% of the points along crossing X14 lie in the flood river zone.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "elevation plus river depth in the deepest 50 m cell"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[4].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -1156,19 +1299,13 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X15.depth_max_m",
-  "value": 0.0,
-  "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X15.",
+  "id": "network.crossing.X15.zone_share.flood_coast",
+  "value": 0.4651,
+  "unit": "share",
+  "text": "47% of the points along crossing X15 lie in the flood coast zone.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[6].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -1207,19 +1344,13 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X16.depth_max_m",
-  "value": 0.0,
-  "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X16.",
+  "id": "network.crossing.X16.zone_share.flood_coast",
+  "value": 0.5185,
+  "unit": "share",
+  "text": "52% of the points along crossing X16 lie in the flood coast zone.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[8].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -1258,19 +1389,13 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X17.depth_max_m",
-  "value": 0.0,
-  "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X17.",
+  "id": "network.crossing.X17.zone_share.flood_coast",
+  "value": 0.3046,
+  "unit": "share",
+  "text": "30% of the points along crossing X17 lie in the flood coast zone.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[10].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -1309,19 +1434,13 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X18.depth_max_m",
-  "value": 0.0,
-  "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X18.",
+  "id": "network.crossing.X18.zone_share.flood_coast",
+  "value": 0.038,
+  "unit": "share",
+  "text": "4% of the points along crossing X18 lie in the flood coast zone.",
   "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "call_id": "f46495f71bb30c4c",
+   "path": "payload.sites[1].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
@@ -1360,19 +1479,47 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X19.depth_max_m",
-  "value": 0.0,
-  "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 0.00 m deep at crossing X19.",
+  "id": "network.crossing.X19.zone_share.wildfire",
+  "value": 0.8077,
+  "unit": "share",
+  "text": "81% of the points along crossing X19 lie in the wildfire zone.",
+  "source": {
+   "call_id": "f46495f71bb30c4c",
+   "path": "payload.sites[3].exposure.wildfire.zone_share"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.sample_edges",
+  "value": 30,
+  "unit": "edges",
+  "text": "30 network edges were read with read_sites as a sample.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
+    "3df3f633169a44db",
+    "520cc40df9745300",
+    "a3d738d1165b5b7a",
+    "f46495f71bb30c4c"
    ],
-   "step": "largest river depth band value (50 m grid) in the cells the crossing passes"
+   "step": "count of read_sites receipts whose line still matches a network edge"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "network.sample_edges_in_zone",
+  "value": 0,
+  "unit": "edges",
+  "text": "0 of the 30 sampled network edges touch a counted hazard zone.",
+  "source": {
+   "script": "scripts/build_network.py",
+   "inputs": [
+    "3df3f633169a44db",
+    "520cc40df9745300",
+    "a3d738d1165b5b7a",
+    "f46495f71bb30c4c"
+   ],
+   "step": "count of sampled edges with zone_share above 0 for flood_river, flood_coast, liquefaction, landslide or wildfire"
   },
   "data_version": "2026-12-02b"
  }

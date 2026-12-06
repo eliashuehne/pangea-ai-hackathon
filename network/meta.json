@@ -272,7 +272,7 @@
     "required": true,
     "length_m": 271.8,
     "zone_length_m": 174.0,
-    "depth_max_m": 2.16,
+    "depth_max_m": 2.34,
     "anchor": [
      -0.358428,
      39.450664
@@ -296,7 +296,7 @@
     "required": true,
     "length_m": 738.8,
     "zone_length_m": 421.0,
-    "depth_max_m": 1.69,
+    "depth_max_m": 1.82,
     "anchor": [
      -0.409433,
      39.452512
@@ -344,7 +344,7 @@
     "required": true,
     "length_m": 165.6,
     "zone_length_m": 112.0,
-    "depth_max_m": 0.16,
+    "depth_max_m": 0.2,
     "anchor": [
      -0.402908,
      39.494918
@@ -356,7 +356,7 @@
     "required": true,
     "length_m": 167.6,
     "zone_length_m": 167.0,
-    "depth_max_m": 0.62,
+    "depth_max_m": 0.37,
     "anchor": [
      -0.36741,
      39.446823
@@ -370,8 +370,8 @@
     "zone_length_m": 2087.4,
     "depth_max_m": 2.64,
     "anchor": [
-     -0.330192,
-     39.453043
+     -0.326917,
+     39.447426
     ]
    },
    {
@@ -380,10 +380,10 @@
     "required": true,
     "length_m": 1405.0,
     "zone_length_m": 1138.4,
-    "depth_max_m": 2.22,
+    "depth_max_m": 2.33,
     "anchor": [
-     -0.323348,
-     39.460079
+     -0.325281,
+     39.458231
     ]
    },
    {
@@ -392,10 +392,10 @@
     "required": true,
     "length_m": 1272.4,
     "zone_length_m": 1028.9,
-    "depth_max_m": 0.0,
+    "depth_max_m": 0,
     "anchor": [
-     -0.320307,
-     39.460631
+     -0.31495,
+     39.456135
     ]
    },
    {
@@ -404,10 +404,10 @@
     "required": true,
     "length_m": 1605.5,
     "zone_length_m": 1280.2,
-    "depth_max_m": 0.0,
+    "depth_max_m": 0,
     "anchor": [
-     -0.307815,
-     39.448962
+     -0.309415,
+     39.450779
     ]
    },
    {
@@ -416,10 +416,10 @@
     "required": true,
     "length_m": 1486.7,
     "zone_length_m": 1012.3,
-    "depth_max_m": 0.0,
+    "depth_max_m": 0,
     "anchor": [
-     -0.303812,
-     39.443853
+     -0.303618,
+     39.449426
     ]
    },
    {
@@ -428,10 +428,10 @@
     "required": true,
     "length_m": 767.6,
     "zone_length_m": 399.4,
-    "depth_max_m": 0.0,
+    "depth_max_m": 0,
     "anchor": [
-     -0.302735,
-     39.438308
+     -0.302554,
+     39.442632
     ]
    },
    {
@@ -440,10 +440,10 @@
     "required": true,
     "length_m": 2063.2,
     "zone_length_m": 1861.8,
-    "depth_max_m": 0.0,
+    "depth_max_m": 0,
     "anchor": [
-     -0.316061,
-     39.428115
+     -0.328996,
+     39.432327
     ]
    }
   ],
@@ -2009,5 +2009,30 @@
   "Ground heights come from the toolkit's elevation layer (50 m). Flood levels are ground plus depth and are as good as both layers.",
   "Roads come from Overture without bridge or tunnel flags. A road piece over a zone counts as in the zone."
  ],
- "seconds": 24.3
+ "seconds": 20.7,
+ "receipts": {
+  "crossings_verified": 19,
+  "crossings": 19,
+  "sample_edges": 30,
+  "sample_edges_in_zone": [],
+  "calls": [
+   "3df3f633169a44db",
+   "520cc40df9745300",
+   "a3d738d1165b5b7a",
+   "f46495f71bb30c4c"
+  ],
+  "regional_links": {
+   "R1": {
+    "call_id": "f46495f71bb30c4c",
+    "zones": [],
+    "outside_boundary": true
+   },
+   "R2": {
+    "call_id": "f46495f71bb30c4c",
+    "zones": [],
+    "outside_boundary": true
+   }
+  },
+  "file": "network/receipts.json"
+ }
 }
