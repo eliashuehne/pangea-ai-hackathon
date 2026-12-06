@@ -16,11 +16,13 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
 
 from pydantic import BaseModel
 from sqlalchemy import and_, select, text
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -28,6 +30,7 @@ from .agreement.models import Comparison
 from .db import (
     create_database_engine,
     database_url,
+    project_jobs,
     projects,
     revision_assets,
     revision_city_parts,
@@ -35,7 +38,6 @@ from .db import (
     revision_layers,
     revision_numbers,
 )
-
 from .paths import REPO_ROOT
 from .storage import default_storage, sha256_file
 
@@ -49,6 +51,30 @@ class Project(BaseModel):
     status: str = "ready"
     # The published revision the viewer reads; null before the first import.
     revision: int | None = None
+    # Summary for the project gallery. The fixture source leaves these null.
+    country: str | None = None
+    residents: float | None = None  # check_city residents, receipt check_call_id
+    hazards_passing: int | None = None
+    hazards_minimum: int | None = None
+    check_call_id: str | None = None
+    message: str | None = None  # why locating or importing failed
+    updated_at: datetime | None = None
+    job: JobProgress | None = None  # the latest job, for progress while it runs
+    thumbnail: str | None = None  # href of the 3D preview of the current revision
+
+
+class JobProgress(BaseModel):
+    kind: str
+    state: str
+    step: str | None = None
+    steps_done: int = 0
+    steps_total: int = 0
+    message: str | None = None
+
+
+Project.model_rebuild()
+
+THUMBNAIL_KEY = "thumbnail"
 
 
 class LayerInfo(BaseModel):
@@ -307,12 +333,53 @@ class PostGISSource:
             with self.engine.connect() as connection:
                 rows = connection.execute(
                     select(projects.c.id, projects.c.name, projects.c.boundary_ref, projects.c.status,
-                           projects.c.current_revision.label("revision"))
+                           projects.c.current_revision, projects.c.place, projects.c.check,
+                           projects.c.message, projects.c.updated_at)
                     .order_by(projects.c.created_at, projects.c.id)
-                ).mappings()
-                return [Project.model_validate(row) for row in rows]
+                ).mappings().all()
+                jobs = {
+                    row["project_id"]: row
+                    for row in connection.execute(
+                        select(project_jobs.c.project_id, project_jobs.c.kind, project_jobs.c.state,
+                               project_jobs.c.step, project_jobs.c.steps_done, project_jobs.c.steps_total,
+                               project_jobs.c.message, project_jobs.c.updated_at)
+                        .ext(distinct_on(project_jobs.c.project_id))
+                        .order_by(project_jobs.c.project_id, project_jobs.c.created_at.desc())
+                    ).mappings()
+                }
+                thumbs = {
+                    row["project_id"]: row["sha256"]
+                    for row in connection.execute(
+                        select(revision_assets.c.project_id, revision_assets.c.sha256)
+                        .select_from(revision_assets.join(projects, and_(
+                            projects.c.id == revision_assets.c.project_id,
+                            projects.c.current_revision == revision_assets.c.revision,
+                        )))
+                        .where(revision_assets.c.key == THUMBNAIL_KEY)
+                    ).mappings()
+                }
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
+        return [self._summary(row, jobs.get(row["id"]), thumbs.get(row["id"])) for row in rows]
+
+    @staticmethod
+    def _summary(row, job, thumb_sha: str | None) -> Project:
+        place = row["place"] or {}
+        check = row["check"] or {}
+        updated = row["updated_at"]
+        if job is not None and job["updated_at"] and (updated is None or job["updated_at"] > updated):
+            updated = job["updated_at"]
+        return Project(
+            id=row["id"], name=row["name"], boundary_ref=row["boundary_ref"], status=row["status"],
+            revision=row["current_revision"], country=place.get("country"),
+            residents=check.get("residents"), hazards_passing=check.get("hazards_passing"),
+            hazards_minimum=check.get("hazards_minimum"), check_call_id=check.get("call_id"),
+            message=row["message"], updated_at=updated,
+            job=JobProgress.model_validate({k: v for k, v in job.items() if k not in ("project_id", "updated_at")})
+            if job is not None else None,
+            thumbnail=(f"/api/v1/projects/{row['id']}/assets/{THUMBNAIL_KEY}?v={thumb_sha}"
+                       if thumb_sha else None),
+        )
 
     def list_layers(self, project_id: str) -> list[LayerInfo] | None:
         try:

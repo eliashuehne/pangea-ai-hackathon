@@ -7,7 +7,7 @@ from . import kpis as K
 from .actions import build_scenario
 from .locks import check, kpi_lock_ok, lock_info
 from . import phase2 as P2
-from .score import scale, score
+from .score import group_weights, scale, score
 from .state import C_GRID, C_LAND, USES, CityState
 
 OBJECT_TYPES = [
@@ -98,6 +98,7 @@ def kpi_rows(state: CityState, scn) -> list[dict]:
 def evaluate(state: CityState, req: dict) -> dict:
     t0 = time.perf_counter()
     K.prepare(state)
+    group_weights(req.get("weights"))  # a weight that is no finite number is an ActionError
     scn = build_scenario(state, req.get("actions") or [])
     rows = K.report(state, scn)
     by_key = {r["key"]: r for r in rows}

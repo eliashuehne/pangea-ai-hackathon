@@ -8,6 +8,7 @@ import { NotFoundRoute } from "./routes/NotFoundRoute";
 import { NewProjectRoute } from "./routes/NewProjectRoute";
 import { ProjectsRoute } from "./routes/ProjectsRoute";
 import { SettingsRoute } from "./routes/SettingsRoute";
+import { AppSettingsRoute } from "./routes/AppSettingsRoute";
 import { TwinRoute } from "./routes/TwinRoute";
 
 const queryClient = new QueryClient({
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <ProjectsRoute /> },
       { path: "/new", element: <NewProjectRoute /> },
+      { path: "/settings", element: <AppSettingsRoute /> },
       { path: "/projects/:id/settings", element: <SettingsRoute /> },
       { path: "*", element: <NotFoundRoute /> },
     ],

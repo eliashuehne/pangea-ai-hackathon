@@ -66,8 +66,8 @@ LAYER_KEY = "es.catastro.buildings"
 LAYER_TITLE = "Buildings (Catastro)"
 PARTS_KEY = "catastro.parts"
 STOREY_HEIGHT_M = 3.0  # assumed height of one floor above ground for height_m
-MIN_COVER = 0.2
-MAX_MUNICIPALITIES = 6
+MIN_COVER = 0.2  # share of the project bbox a municipality must cover ...
+MIN_INSIDE = 0.5  # ... or share of the municipality's own bbox that lies inside the project bbox
 
 Box = tuple[float, float, float, float]  # west, south, east, north
 
@@ -223,17 +223,21 @@ class Municipality:
 
 
 def pick_municipalities(entries: list[FeedEntry], bbox: Box) -> list[Municipality]:
-    """Municipalities whose bbox covers at least MIN_COVER of the project bbox, largest first."""
+    """Municipalities that cover at least MIN_COVER of the project bbox or lie mostly inside it.
+
+    No fixed count: a metropolitan area made of many small municipalities gets all of them,
+    a city that is one large municipality gets one.
+    """
     found = []
     for entry in entries:
         href = zip_link(entry)
         if not href or entry.bbox is None:
             continue
         cover = overlap_share(entry.bbox, bbox)
-        if cover >= MIN_COVER:
+        if cover >= MIN_COVER or overlap_share(bbox, entry.bbox) >= MIN_INSIDE:
             found.append(Municipality(ine_code(entry, href), entry.title, href, cover))
     found.sort(key=lambda m: (-m.cover, m.ine))
-    return found[:MAX_MUNICIPALITIES]
+    return found
 
 
 # ---------------------------------------------------------------- GML
@@ -558,7 +562,7 @@ class CatastroAdapter:
             if picked and stop_at_first:
                 break
         found.sort(key=lambda m: (-m.cover, m.ine))
-        return found[:MAX_MUNICIPALITIES]
+        return found
 
     def run(self, ctx: Context) -> AdapterResult:
         result = AdapterResult()

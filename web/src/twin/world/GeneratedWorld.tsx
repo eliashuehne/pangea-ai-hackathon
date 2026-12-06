@@ -41,7 +41,7 @@ export function GeneratedWorld({
   assetDetail = "efficient",
 }: GeneratedWorldProps) {
   const shadowsOn = shadows !== "off";
-  const packedPhotos = usePackedPhotos(photoGround ? photos : []);
+  const packedPhotos = usePackedPhotos(photoGround ? photos : [], 6);
   return (
     <>
       {grids?.cover ? <Ground cover={grids.cover} photos={packedPhotos} mode={photoGround ? "photo" : "map"} shadows={shadowsOn} surround={surround} /> : null}
