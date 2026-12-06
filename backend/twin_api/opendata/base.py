@@ -51,6 +51,8 @@ class AdapterResult:
     numbers: list[dict[str, Any]] = field(default_factory=list)  # NumberEntry dicts
     receipts: list[SourceReceipt] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)  # reasons, shown on the job
+    # City parts for the revision, e.g. {"ortho": ortho.json bytes, "ortho/far.jpg": JPEG bytes}.
+    city_parts: dict[str, bytes] = field(default_factory=dict)
 
 
 class Adapter(Protocol):
