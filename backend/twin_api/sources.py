@@ -25,7 +25,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from .db import create_database_engine, database_url, projects
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+from .paths import REPO_ROOT
 
 
 class Project(BaseModel):
