@@ -361,6 +361,13 @@ export function Twin({ project, name }: { project: string; name: string }) {
     return { kind: "photoreal", terrain: true, surfaceY: (px, pz) => elevation(px, pz) - curvatureDrop(px - x, pz - z) };
   }, [showTiles, elevation, data.meta]);
   const [tilesReady, setTilesReady] = useState(false);
+  // After a switch to Photoreal the tiles take seconds to stream in, and until then nothing covers
+  // the empty scene. The generated city stays drawn until the tiles in view report idle once.
+  const [tilesShown, setTilesShown] = useState(false);
+  useEffect(() => {
+    if (showTiles && tilesReady) setTilesShown(true);
+  }, [showTiles, tilesReady]);
+  const drawGenerated = generated || (showTiles && !tilesShown);
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
@@ -425,7 +432,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
             <Atmosphere time={time} target={target} />
             <CameraRig goal={goal} target={target} start={start.target} />
             <WorldContext.Provider value={world}>
-              {generated ? (
+              {drawGenerated ? (
                 <GeneratedWorld
                   grids={data.grids}
                   buildings={meshes.buildings?.tiles}
@@ -452,7 +459,9 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   onReady={setTilesReady}
                 />
               ) : data.meta && tilesMounted ? (
-                <PhotorealWorld meta={data.meta} time={time} visible={showTiles} onCredits={setCredits} />
+                <PhotorealWorld meta={data.meta} time={time} visible={showTiles} onCredits={setCredits}>
+                  <TilesReady onReady={setTilesReady} />
+                </PhotorealWorld>
               ) : null}
               {/* Overlays on the generated city; on the real city they are part of RealCity. */}
               {data.grids?.flood_river ? (
