@@ -1,6 +1,6 @@
 {
  "name": "valencia_living_city_growth",
- "generated_by": "python3 -I scripts/grow_network.py build --districts plan/districts_v0e.geojson --districts-git origin/plan-v0e d0b857f plan/districts.geojson --stage1 network/growth/stage1_v0e --I0 2 --gamma 1.8 --steps 500 --light 10",
+ "generated_by": "python3 -I scripts/grow_network.py build ",
  "data_version": "2026-12-02b",
  "paper": {
   "source": "Tero et al. 2010, Rules for biologically inspired adaptive network design, Science 327:439-442, doi:10.1126/science.1177894",
@@ -82,8 +82,8 @@
    "call_id": "9800863458d2fb85"
   },
   "districts": {
-   "file": "plan/districts_v0e.geojson",
-   "git": "origin/plan-v0e d0b857f plan/districts.geojson",
+   "file": "plan/districts.geojson",
+   "git": null,
    "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
    "call_ids": [
     "6b9539797ece4388",
@@ -97,18 +97,19 @@
    ]
   },
   "stage1": {
-   "dir": "network/growth/stage1_v0e",
+   "dir": "network",
    "districts": {
-    "file": "plan/districts_v0e.geojson",
+    "file": "plan/districts.geojson",
     "sha256": "9ea6dc900f54f7b63983dd425b858e3f6c688d4004a2db58e2e49223ca994f7c",
     "name": "valencia_housing_v0_districts",
     "features": 128
    },
    "length_km": 323.0,
    "crossings": {
-    "old_riverbed": 7,
+    "old_riverbed": 6,
     "river_channel": 3,
     "river_shallow": 2,
+    "river_plain": 1,
     "coast": 5,
     "wildfire": 1
    },
@@ -171,11 +172,11 @@
    "fault_tolerance_length": 0.6296,
    "fault_tolerance_residents": 0.997639,
    "cutting_tubes": 407,
-   "crossings": 17,
+   "crossings": 15,
+   "regional_links": 2,
    "crossings_by_kind": {
     "coast": 3,
     "old_riverbed": 5,
-    "outside": 2,
     "river_channel": 3,
     "river_shallow": 2,
     "wildfire": 2
@@ -323,7 +324,7 @@
      ],
      "id": "G6",
      "stage1": [
-      "X8"
+      "X7"
      ]
     },
     {
@@ -346,7 +347,7 @@
      ],
      "id": "G7",
      "stage1": [
-      "X9"
+      "X8"
      ]
     },
     {
@@ -373,7 +374,7 @@
      ],
      "id": "G8",
      "stage1": [
-      "X10"
+      "X9"
      ]
     },
     {
@@ -396,7 +397,7 @@
      ],
      "id": "G9",
      "stage1": [
-      "X11"
+      "X10"
      ]
     },
     {
@@ -420,7 +421,7 @@
      ],
      "id": "G10",
      "stage1": [
-      "X12"
+      "X11"
      ]
     },
     {
@@ -484,7 +485,7 @@
      "id": "G11",
      "stage1": [
       "X6",
-      "X7",
+      "X12",
       "X13",
       "X14",
       "X15",
@@ -648,11 +649,11 @@
    "fault_tolerance_length": 0.0,
    "fault_tolerance_residents": 0.896962,
    "cutting_tubes": 1157,
-   "crossings": 16,
+   "crossings": 15,
+   "regional_links": 1,
    "crossings_by_kind": {
     "coast": 4,
     "old_riverbed": 6,
-    "outside": 1,
     "river_channel": 3,
     "river_shallow": 1,
     "wildfire": 1
@@ -678,12 +679,13 @@
    "fault_tolerance_length": 0.9832,
    "fault_tolerance_residents": 0.999972,
    "cutting_tubes": 53,
-   "crossings": 22,
+   "crossings": 19,
+   "regional_links": 3,
    "crossings_by_kind": {
     "coast": 3,
-    "old_riverbed": 11,
-    "outside": 3,
+    "old_riverbed": 10,
     "river_channel": 3,
+    "river_plain": 1,
     "river_shallow": 2
    },
    "trip_mean_m_weighted": 4484.3,
@@ -707,19 +709,28 @@
    "fault_tolerance_length": 0.8796,
    "fault_tolerance_residents": 0.999464,
    "cutting_tubes": 254,
-   "crossings": 20,
+   "crossings": 18,
+   "regional_links": 2,
    "crossings_by_kind": {
-    "coast": 5,
-    "old_riverbed": 7,
-    "outside": 2,
+    "old_riverbed": 6,
     "river_channel": 3,
     "river_shallow": 2,
+    "river_plain": 1,
+    "coast": 5,
     "wildfire": 1
    },
    "trip_mean_m_weighted": 4793.7,
    "trip_mean_m": 7485.0,
    "pairs": 6105,
    "tubes_partly_on_stage1": 0,
+   "crossings_tube_groups": 18,
+   "crossings_by_kind_tube_groups": {
+    "coast": 5,
+    "old_riverbed": 7,
+    "river_channel": 3,
+    "river_shallow": 2,
+    "wildfire": 1
+   },
    "cost_tl_mst": 3.123,
    "transport_md_mst": 0.483,
    "transport_md_mst_weighted": 0.42,
@@ -1407,7 +1418,7 @@
   },
   {
    "id": "C039",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda d'Antonio Ferrandis (Actor)",
    "length_m": 1428.3,
    "zone_m": 1283.8,
@@ -1425,7 +1436,7 @@
   },
   {
    "id": "C040",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de Pio Baroja",
    "length_m": 1439.8,
    "zone_m": 1314.3,
@@ -1461,7 +1472,7 @@
   },
   {
    "id": "C042",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 1516.8,
    "zone_m": 1275.7,
@@ -1497,7 +1508,7 @@
   },
   {
    "id": "C044",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer de la Reina Violant",
    "length_m": 1527.9,
    "zone_m": 1470.5,
@@ -1515,7 +1526,7 @@
   },
   {
    "id": "C045",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer del Pare Barranco",
    "length_m": 1597.8,
    "zone_m": 1243.5,
@@ -1642,7 +1653,7 @@
   },
   {
    "id": "C052",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer del Pare Barranco",
    "length_m": 2010.8,
    "zone_m": 1481.8,
@@ -1715,7 +1726,7 @@
   },
   {
    "id": "C056",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Pont de les Drassanes",
    "length_m": 2200.6,
    "zone_m": 2152.7,
@@ -1734,7 +1745,7 @@
   },
   {
    "id": "C057",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 2277.6,
    "zone_m": 1989.4,
@@ -1752,7 +1763,7 @@
   },
   {
    "id": "C058",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carretera dels Rocs",
    "length_m": 2291.3,
    "zone_m": 2145.9,
@@ -1770,7 +1781,7 @@
   },
   {
    "id": "C059",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer d'Eduardo Primo Yúfera",
    "length_m": 2309.6,
    "zone_m": 2244.7,
@@ -1808,7 +1819,7 @@
   },
   {
    "id": "C061",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de l'Enginyer Manuel Soto",
    "length_m": 2334.2,
    "zone_m": 1839.5,
@@ -1863,7 +1874,7 @@
   },
   {
    "id": "C064",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de Tirso de Molina",
    "length_m": 2434.5,
    "zone_m": 1767.4,
@@ -1881,7 +1892,7 @@
   },
   {
    "id": "C065",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer d'Eduardo Primo Yúfera",
    "length_m": 2484.8,
    "zone_m": 2464.5,
@@ -1900,7 +1911,7 @@
   },
   {
    "id": "C066",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 2626.8,
    "zone_m": 2399.3,
@@ -1937,7 +1948,7 @@
   },
   {
    "id": "C068",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de l'Enginyer Manuel Soto",
    "length_m": 2670.4,
    "zone_m": 2508.1,
@@ -1956,7 +1967,7 @@
   },
   {
    "id": "C069",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carretera dels Rocs",
    "length_m": 2673.5,
    "zone_m": 2521.4,
@@ -1974,7 +1985,7 @@
   },
   {
    "id": "C070",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de l'Enginyer Manuel Soto",
    "length_m": 2686.5,
    "zone_m": 2573.4,
@@ -1993,7 +2004,7 @@
   },
   {
    "id": "C071",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 2703.8,
    "zone_m": 2360.6,
@@ -2011,7 +2022,7 @@
   },
   {
    "id": "C072",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de Menéndez Pidal",
    "length_m": 2751.0,
    "zone_m": 2138.3,
@@ -2047,7 +2058,7 @@
   },
   {
    "id": "C074",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer d'Eduardo Primo Yúfera",
    "length_m": 2821.0,
    "zone_m": 2690.1,
@@ -2066,7 +2077,7 @@
   },
   {
    "id": "C075",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Ronda Nord",
    "length_m": 2843.9,
    "zone_m": 1270.4,
@@ -2084,7 +2095,7 @@
   },
   {
    "id": "C076",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de l'Albereda",
    "length_m": 2862.3,
    "zone_m": 2523.9,
@@ -2178,7 +2189,7 @@
   },
   {
    "id": "C081",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 2938.3,
    "zone_m": 2669.8,
@@ -2251,7 +2262,7 @@
   },
   {
    "id": "C085",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 3141.1,
    "zone_m": 1270.4,
@@ -2269,7 +2280,7 @@
   },
   {
    "id": "C086",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer d'Eduardo Primo Yúfera",
    "length_m": 3146.1,
    "zone_m": 3119.9,
@@ -2324,7 +2335,7 @@
   },
   {
    "id": "C089",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de l'Albereda",
    "length_m": 3239.4,
    "zone_m": 3031.8,
@@ -2419,7 +2430,7 @@
   },
   {
    "id": "C094",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de l'Enginyer Manuel Soto",
    "length_m": 3544.3,
    "zone_m": 2626.1,
@@ -2438,7 +2449,7 @@
   },
   {
    "id": "C095",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer d'Eduardo Primo Yúfera",
    "length_m": 3589.7,
    "zone_m": 3456.9,
@@ -2476,7 +2487,7 @@
   },
   {
    "id": "C097",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 3615.3,
    "zone_m": 3199.3,
@@ -2494,7 +2505,7 @@
   },
   {
    "id": "C098",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de Menéndez Pidal",
    "length_m": 3651.6,
    "zone_m": 3053.1,
@@ -2512,7 +2523,7 @@
   },
   {
    "id": "C099",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de Menéndez Pidal",
    "length_m": 3735.8,
    "zone_m": 3115.1,
@@ -2530,7 +2541,7 @@
   },
   {
    "id": "C100",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Ronda Nord",
    "length_m": 3741.4,
    "zone_m": 1333.0,
@@ -2624,7 +2635,7 @@
   },
   {
    "id": "C105",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 3854.9,
    "zone_m": 3608.8,
@@ -2642,7 +2653,7 @@
   },
   {
    "id": "C106",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 3923.2,
    "zone_m": 3649.3,
@@ -2660,7 +2671,7 @@
   },
   {
    "id": "C107",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 3931.8,
    "zone_m": 3570.2,
@@ -2678,7 +2689,7 @@
   },
   {
    "id": "C108",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de l'Enginyer Manuel Soto",
    "length_m": 4044.4,
    "zone_m": 3625.4,
@@ -2697,7 +2708,7 @@
   },
   {
    "id": "C109",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de l'Enginyer Manuel Soto",
    "length_m": 4060.6,
    "zone_m": 3690.7,
@@ -2716,7 +2727,7 @@
   },
   {
    "id": "C110",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de la Calma",
    "length_m": 4234.2,
    "zone_m": 3617.7,
@@ -2754,7 +2765,7 @@
   },
   {
    "id": "C112",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de l'Albereda",
    "length_m": 4290.8,
    "zone_m": 3994.8,
@@ -2773,7 +2784,7 @@
   },
   {
    "id": "C113",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer d'Eduardo Primo Yúfera",
    "length_m": 4327.5,
    "zone_m": 4123.1,
@@ -2792,7 +2803,7 @@
   },
   {
    "id": "C114",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 4328.1,
    "zone_m": 2355.4,
@@ -2828,7 +2839,7 @@
   },
   {
    "id": "C116",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de l'Albereda",
    "length_m": 4395.5,
    "zone_m": 4260.7,
@@ -2847,7 +2858,7 @@
   },
   {
    "id": "C117",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de l'Albereda",
    "length_m": 4434.6,
    "zone_m": 4101.5,
@@ -2905,7 +2916,7 @@
   },
   {
    "id": "C120",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de Menéndez Pidal",
    "length_m": 4470.6,
    "zone_m": 3877.7,
@@ -2962,7 +2973,7 @@
   },
   {
    "id": "C123",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de l'Albereda",
    "length_m": 4728.3,
    "zone_m": 4449.2,
@@ -3039,7 +3050,7 @@
   },
   {
    "id": "C127",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 4832.4,
    "zone_m": 4485.0,
@@ -3057,7 +3068,7 @@
   },
   {
    "id": "C128",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 4839.7,
    "zone_m": 4585.6,
@@ -3075,7 +3086,7 @@
   },
   {
    "id": "C129",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de Menéndez Pidal",
    "length_m": 4850.8,
    "zone_m": 4210.3,
@@ -3093,7 +3104,7 @@
   },
   {
    "id": "C130",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de l'Enginyer Manuel Soto",
    "length_m": 4909.0,
    "zone_m": 4101.7,
@@ -3112,7 +3123,7 @@
   },
   {
    "id": "C131",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 4916.6,
    "zone_m": 4547.0,
@@ -3130,7 +3141,7 @@
   },
   {
    "id": "C132",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de l'Enginyer Manuel Soto",
    "length_m": 4925.2,
    "zone_m": 4167.0,
@@ -3149,7 +3160,7 @@
   },
   {
    "id": "C133",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda de l'Enginyer Manuel Soto",
    "length_m": 4952.2,
    "zone_m": 4556.4,
@@ -3345,7 +3356,7 @@
   },
   {
    "id": "C143",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer d'Eduardo Primo Yúfera",
    "length_m": 5158.2,
    "zone_m": 4787.0,
@@ -3364,7 +3375,7 @@
   },
   {
    "id": "C144",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carretera València - Sueca (pel Saler)",
    "length_m": 5166.0,
    "zone_m": 4984.4,
@@ -3424,7 +3435,7 @@
   },
   {
    "id": "C147",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de l'Albereda",
    "length_m": 5277.8,
    "zone_m": 5028.5,
@@ -3443,7 +3454,7 @@
   },
   {
    "id": "C148",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carretera València - Sueca (pel Saler)",
    "length_m": 5364.9,
    "zone_m": 5276.6,
@@ -3463,7 +3474,7 @@
   },
   {
    "id": "C149",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de l'Albereda",
    "length_m": 5370.7,
    "zone_m": 4775.5,
@@ -3499,7 +3510,7 @@
   },
   {
    "id": "C151",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de la Calma",
    "length_m": 5444.4,
    "zone_m": 4404.2,
@@ -3558,7 +3569,7 @@
   },
   {
    "id": "C154",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 5574.4,
    "zone_m": 5348.3,
@@ -3596,7 +3607,7 @@
   },
   {
    "id": "C156",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 5651.4,
    "zone_m": 5309.6,
@@ -3633,7 +3644,7 @@
   },
   {
    "id": "C158",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda d'Antonio Ferrandis (Actor)",
    "length_m": 5673.2,
    "zone_m": 5476.9,
@@ -3729,7 +3740,7 @@
   },
   {
    "id": "C163",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer d'Eduardo Primo Yúfera",
    "length_m": 5896.1,
    "zone_m": 5670.9,
@@ -3768,7 +3779,7 @@
   },
   {
    "id": "C165",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Carrer d'Eduardo Primo Yúfera",
    "length_m": 5912.3,
    "zone_m": 5736.2,
@@ -3787,7 +3798,7 @@
   },
   {
    "id": "C166",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Passeig de l'Albereda",
    "length_m": 5946.8,
    "zone_m": 5773.8,
@@ -3806,7 +3817,7 @@
   },
   {
    "id": "C167",
-   "kind": "old_riverbed",
+   "kind": "river_plain",
    "name": "Avinguda del Mestre Rodrigo",
    "length_m": 5954.6,
    "zone_m": 5680.9,
@@ -3863,357 +3874,357 @@
   }
  ],
  "run": {
-  "seconds": 109.3,
+  "seconds": 204.9,
   "stats": [
    {
     "step": 0,
     "active": 10248,
     "alive_1e-3": 10248,
     "fill": 39266,
-    "s": 0.6
+    "s": 0.7
    },
    {
     "step": 10,
     "active": 10248,
     "alive_1e-3": 10248,
     "fill": 39266,
-    "s": 8.2
+    "s": 8.1
    },
    {
     "step": 20,
     "active": 10248,
     "alive_1e-3": 10248,
     "fill": 39266,
-    "s": 14.4
+    "s": 17.8
    },
    {
     "step": 30,
     "active": 10248,
     "alive_1e-3": 5632,
     "fill": 39266,
-    "s": 19.1
+    "s": 29.5
    },
    {
     "step": 40,
     "active": 10248,
     "alive_1e-3": 3883,
     "fill": 39266,
-    "s": 24.1
+    "s": 37.0
    },
    {
     "step": 50,
     "active": 10248,
     "alive_1e-3": 2953,
     "fill": 39266,
-    "s": 29.9
+    "s": 46.4
    },
    {
     "step": 60,
     "active": 10248,
     "alive_1e-3": 2425,
     "fill": 39266,
-    "s": 34.2
+    "s": 59.3
    },
    {
     "step": 70,
     "active": 10248,
     "alive_1e-3": 2093,
     "fill": 39266,
-    "s": 38.7
+    "s": 71.1
    },
    {
     "step": 80,
     "active": 10248,
     "alive_1e-3": 1847,
     "fill": 39266,
-    "s": 43.2
+    "s": 79.3
    },
    {
     "step": 90,
     "active": 10248,
     "alive_1e-3": 1754,
     "fill": 39266,
-    "s": 48.0
+    "s": 92.3
    },
    {
     "step": 100,
     "active": 10248,
     "alive_1e-3": 1638,
     "fill": 39266,
-    "s": 52.4
+    "s": 107.6
    },
    {
     "step": 110,
     "active": 10248,
     "alive_1e-3": 1552,
     "fill": 39266,
-    "s": 57.5
+    "s": 119.7
    },
    {
     "step": 120,
     "active": 10248,
     "alive_1e-3": 1566,
     "fill": 39266,
-    "s": 62.3
+    "s": 133.9
    },
    {
     "step": 130,
     "active": 10248,
     "alive_1e-3": 1543,
     "fill": 39266,
-    "s": 68.9
+    "s": 151.1
    },
    {
     "step": 140,
     "active": 10248,
     "alive_1e-3": 1522,
     "fill": 39266,
-    "s": 76.3
+    "s": 159.4
    },
    {
     "step": 150,
     "active": 10248,
     "alive_1e-3": 1500,
     "fill": 39266,
-    "s": 81.4
+    "s": 165.5
    },
    {
     "step": 160,
     "active": 7976,
     "alive_1e-3": 1484,
     "fill": 28478,
-    "s": 86.4
+    "s": 172.3
    },
    {
     "step": 170,
     "active": 5632,
     "alive_1e-3": 1447,
     "fill": 13028,
-    "s": 89.1
+    "s": 175.6
    },
    {
     "step": 180,
     "active": 3921,
     "alive_1e-3": 1444,
     "fill": 7317,
-    "s": 90.5
+    "s": 178.6
    },
    {
     "step": 190,
     "active": 3053,
     "alive_1e-3": 1441,
     "fill": 5580,
-    "s": 91.5
+    "s": 180.2
    },
    {
     "step": 200,
     "active": 2452,
     "alive_1e-3": 1437,
     "fill": 4476,
-    "s": 92.4
+    "s": 181.4
    },
    {
     "step": 210,
     "active": 2193,
     "alive_1e-3": 1434,
     "fill": 3935,
-    "s": 93.1
+    "s": 182.3
    },
    {
     "step": 220,
     "active": 1964,
     "alive_1e-3": 1441,
     "fill": 3578,
-    "s": 93.7
+    "s": 183.2
    },
    {
     "step": 230,
     "active": 1964,
     "alive_1e-3": 1433,
     "fill": 3578,
-    "s": 94.3
+    "s": 184.4
    },
    {
     "step": 240,
     "active": 1763,
     "alive_1e-3": 1450,
     "fill": 3142,
-    "s": 94.8
+    "s": 185.0
    },
    {
     "step": 250,
     "active": 1763,
     "alive_1e-3": 1407,
     "fill": 3142,
-    "s": 95.4
+    "s": 185.6
    },
    {
     "step": 260,
     "active": 1763,
     "alive_1e-3": 1395,
     "fill": 3142,
-    "s": 96.0
+    "s": 186.3
    },
    {
     "step": 270,
     "active": 1763,
     "alive_1e-3": 1412,
     "fill": 3142,
-    "s": 96.9
+    "s": 186.9
    },
    {
     "step": 280,
     "active": 1585,
     "alive_1e-3": 1427,
     "fill": 2794,
-    "s": 97.8
+    "s": 187.3
    },
    {
     "step": 290,
     "active": 1585,
     "alive_1e-3": 1412,
     "fill": 2794,
-    "s": 98.6
+    "s": 187.9
    },
    {
     "step": 300,
     "active": 1585,
     "alive_1e-3": 1433,
     "fill": 2794,
-    "s": 99.2
+    "s": 188.4
    },
    {
     "step": 310,
     "active": 1585,
     "alive_1e-3": 1410,
     "fill": 2794,
-    "s": 99.9
+    "s": 188.8
    },
    {
     "step": 320,
     "active": 1585,
     "alive_1e-3": 1406,
     "fill": 2794,
-    "s": 100.6
+    "s": 189.3
    },
    {
     "step": 330,
     "active": 1585,
     "alive_1e-3": 1405,
     "fill": 2794,
-    "s": 101.2
+    "s": 189.9
    },
    {
     "step": 340,
     "active": 1585,
     "alive_1e-3": 1405,
     "fill": 2794,
-    "s": 101.6
+    "s": 190.5
    },
    {
     "step": 350,
     "active": 1585,
     "alive_1e-3": 1394,
     "fill": 2794,
-    "s": 102.2
+    "s": 191.1
    },
    {
     "step": 360,
     "active": 1585,
     "alive_1e-3": 1388,
     "fill": 2794,
-    "s": 102.9
+    "s": 192.1
    },
    {
     "step": 370,
     "active": 1585,
     "alive_1e-3": 1386,
     "fill": 2794,
-    "s": 103.4
+    "s": 193.1
    },
    {
     "step": 380,
     "active": 1585,
     "alive_1e-3": 1439,
     "fill": 2794,
-    "s": 103.8
+    "s": 193.8
    },
    {
     "step": 390,
     "active": 1585,
     "alive_1e-3": 1379,
     "fill": 2794,
-    "s": 104.3
+    "s": 195.1
    },
    {
     "step": 400,
     "active": 1585,
     "alive_1e-3": 1369,
     "fill": 2794,
-    "s": 104.7
+    "s": 196.2
    },
    {
     "step": 410,
     "active": 1585,
     "alive_1e-3": 1388,
     "fill": 2794,
-    "s": 105.2
+    "s": 196.7
    },
    {
     "step": 420,
     "active": 1585,
     "alive_1e-3": 1374,
     "fill": 2794,
-    "s": 105.6
+    "s": 197.5
    },
    {
     "step": 430,
     "active": 1585,
     "alive_1e-3": 1373,
     "fill": 2794,
-    "s": 106.0
+    "s": 198.7
    },
    {
     "step": 440,
     "active": 1585,
     "alive_1e-3": 1393,
     "fill": 2794,
-    "s": 106.6
+    "s": 199.6
    },
    {
     "step": 450,
     "active": 1585,
     "alive_1e-3": 1372,
     "fill": 2794,
-    "s": 107.2
+    "s": 200.2
    },
    {
     "step": 460,
     "active": 1585,
     "alive_1e-3": 1362,
     "fill": 2794,
-    "s": 107.6
+    "s": 201.1
    },
    {
     "step": 470,
     "active": 1585,
     "alive_1e-3": 1383,
     "fill": 2794,
-    "s": 108.0
+    "s": 202.9
    },
    {
     "step": 480,
     "active": 1585,
     "alive_1e-3": 1374,
     "fill": 2794,
-    "s": 108.5
+    "s": 203.6
    },
    {
     "step": 490,
     "active": 1585,
     "alive_1e-3": 1346,
     "fill": 2794,
-    "s": 109.0
+    "s": 204.1
    }
   ],
   "frames": 58
