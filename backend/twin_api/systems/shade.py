@@ -508,13 +508,35 @@ def main(argv=None) -> int:
         oy = round((mx["north"] - grid.north) / grid.px)
         X = {nm: k for k, nm in enumerate(nx)}
         fb, fp = bx[X["built_surface"]], bx[X["population"]]
+        share = [None] * n
         for i in range(n):
             if not inside[i]:
                 continue
             y, x = divmod(i, W)
             j = (y + oy) * mx["width"] + (x + ox)
             sh_ = [num(a) / num(b2) for a, b2 in ((built[i], fb[j]), (pop[i], fp[j])) if num(b2) > 0]
-            surely_inside[i] = bool(sh_) and max(sh_) >= 0.9999
+            share[i] = max(sh_) if sh_ else None
+        # As in the housing plan: unsure = outside or partial, spread through
+        # cells without a share (no people, no buildings) that touch an unsure
+        # cell. The export measures shares in hundredths, so a cell next to an
+        # unsure cell can still lose a sliver of about 5 m; such cells are not
+        # heat cells either.
+        unsure = [not inside[i] or (share[i] is not None and share[i] < 0.9999) for i in range(n)]
+        queue = [i for i in range(n) if unsure[i]]
+        while queue:
+            y, x = divmod(queue.pop(), W)
+            for yy in (y - 1, y, y + 1):
+                for xx in (x - 1, x, x + 1):
+                    if 0 <= yy < grid.h and 0 <= xx < W:
+                        j = yy * W + xx
+                        if not unsure[j] and share[j] is None:
+                            unsure[j] = True
+                            queue.append(j)
+        for i in range(n):
+            y, x = divmod(i, W)
+            near = any(unsure[yy * W + xx] for yy in (y - 1, y, y + 1) for xx in (x - 1, x, x + 1)
+                       if 0 <= yy < grid.h and 0 <= xx < W)
+            surely_inside[i] = inside[i] and not unsure[i] and not near
 
     # -- heat cells (the stand-in) and heat spots
     heat = [surely_inside[i] and zone_max[i] == 0 and res[i] > 0

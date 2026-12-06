@@ -1,9 +1,9 @@
 [
  {
   "id": "shade.SH-H-06-10.residents_after",
-  "value": 20861,
+  "value": 20852,
   "unit": "residents",
-  "text": "After the housing plan, 20,861 residents live in the 78 heat cells of heat spot 06-10.",
+  "text": "After the housing plan, 20,852 residents live in the 78 heat cells of heat spot 06-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -118,9 +118,9 @@
  },
  {
   "id": "shade.SH-T-06-10.residents_shaded_after",
-  "value": 6007,
+  "value": 6005,
   "unit": "residents",
-  "text": "6,007 residents of heat spot 06-10 live in a shaded cell once the rows are grown.",
+  "text": "6,005 residents of heat spot 06-10 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -135,9 +135,9 @@
  },
  {
   "id": "shade.SH-H-06-11.residents_after",
-  "value": 15392,
+  "value": 16117,
   "unit": "residents",
-  "text": "After the housing plan, 15,392 residents live in the 60 heat cells of heat spot 06-11.",
+  "text": "After the housing plan, 16,117 residents live in the 63 heat cells of heat spot 06-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -153,15 +153,15 @@
  },
  {
   "id": "shade.SH-H-06-11.built_share",
-  "value": 0.43,
+  "value": 0.434,
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 06-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6de5b3c1947123c4"
+    "66ebbf955f8d879f"
    ],
-   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -171,8 +171,8 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-11 today (ESA WorldCover).",
   "source": {
-   "call_id": "6de5b3c1947123c4",
-   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
@@ -182,8 +182,8 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 06-11, they are 7.129 m high on average (ETH canopy height 2020).",
   "source": {
-   "call_id": "6de5b3c1947123c4",
-   "path": "payload.sites[1].values.tree_height.mean"
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[0].values.tree_height.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -193,16 +193,16 @@
   "unit": "share",
   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 06-11.",
   "source": {
-   "call_id": "6de5b3c1947123c4",
-   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-T-06-11.street_m",
-  "value": 8239,
+  "value": 8433,
   "unit": "m",
-  "text": "Tree rows line 8,239 m of street through heat spot 06-11.",
+  "text": "Tree rows line 8,433 m of street through heat spot 06-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -217,9 +217,9 @@
  },
  {
   "id": "shade.SH-T-06-11.crown_m2_added",
-  "value": 83300,
+  "value": 85267,
   "unit": "m2",
-  "text": "The new tree rows add 83,300 m2 of tree crown in heat spot 06-11.",
+  "text": "The new tree rows add 85,267 m2 of tree crown in heat spot 06-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -234,27 +234,27 @@
  },
  {
   "id": "shade.SH-T-06-11.tree_share_after",
-  "value": 0.181,
+  "value": 0.177,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 18.1% of heat spot 06-11.",
+  "text": "With the tree rows, tree crowns cover 17.7% of heat spot 06-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6de5b3c1947123c4",
+    "66ebbf955f8d879f",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-T-06-11.residents_shaded_after",
-  "value": 5406,
+  "value": 5549,
   "unit": "residents",
-  "text": "5,406 residents of heat spot 06-11 live in a shaded cell once the rows are grown.",
+  "text": "5,549 residents of heat spot 06-11 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -269,9 +269,9 @@
  },
  {
   "id": "shade.SH-H-06-08.residents_after",
-  "value": 14738,
+  "value": 14763,
   "unit": "residents",
-  "text": "After the housing plan, 14,738 residents live in the 53 heat cells of heat spot 06-08.",
+  "text": "After the housing plan, 14,763 residents live in the 53 heat cells of heat spot 06-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -386,9 +386,9 @@
  },
  {
   "id": "shade.SH-T-06-08.residents_shaded_after",
-  "value": 9220,
+  "value": 9242,
   "unit": "residents",
-  "text": "9,220 residents of heat spot 06-08 live in a shaded cell once the rows are grown.",
+  "text": "9,242 residents of heat spot 06-08 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -403,9 +403,9 @@
  },
  {
   "id": "shade.SH-H-04-08.residents_after",
-  "value": 13467,
+  "value": 13527,
   "unit": "residents",
-  "text": "After the housing plan, 13,467 residents live in the 54 heat cells of heat spot 04-08.",
+  "text": "After the housing plan, 13,527 residents live in the 54 heat cells of heat spot 04-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -520,9 +520,9 @@
  },
  {
   "id": "shade.SH-T-04-08.residents_shaded_after",
-  "value": 6952,
+  "value": 6977,
   "unit": "residents",
-  "text": "6,952 residents of heat spot 04-08 live in a shaded cell once the rows are grown.",
+  "text": "6,977 residents of heat spot 04-08 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -537,9 +537,9 @@
  },
  {
   "id": "shade.SH-H-05-10.residents_after",
-  "value": 13439,
+  "value": 13434,
   "unit": "residents",
-  "text": "After the housing plan, 13,439 residents live in the 52 heat cells of heat spot 05-10.",
+  "text": "After the housing plan, 13,434 residents live in the 52 heat cells of heat spot 05-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -654,9 +654,9 @@
  },
  {
   "id": "shade.SH-T-05-10.residents_shaded_after",
-  "value": 5083,
+  "value": 5082,
   "unit": "residents",
-  "text": "5,083 residents of heat spot 05-10 live in a shaded cell once the rows are grown.",
+  "text": "5,082 residents of heat spot 05-10 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -671,9 +671,9 @@
  },
  {
   "id": "shade.SH-H-10-11.residents_after",
-  "value": 12874,
+  "value": 12867,
   "unit": "residents",
-  "text": "After the housing plan, 12,874 residents live in the 48 heat cells of heat spot 10-11.",
+  "text": "After the housing plan, 12,867 residents live in the 48 heat cells of heat spot 10-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -788,9 +788,9 @@
  },
  {
   "id": "shade.SH-T-10-11.residents_shaded_after",
-  "value": 7439,
+  "value": 7433,
   "unit": "residents",
-  "text": "7,439 residents of heat spot 10-11 live in a shaded cell once the rows are grown.",
+  "text": "7,433 residents of heat spot 10-11 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -805,9 +805,9 @@
  },
  {
   "id": "shade.SH-H-04-10.residents_after",
-  "value": 11439,
+  "value": 11434,
   "unit": "residents",
-  "text": "After the housing plan, 11,439 residents live in the 43 heat cells of heat spot 04-10.",
+  "text": "After the housing plan, 11,434 residents live in the 43 heat cells of heat spot 04-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -922,9 +922,9 @@
  },
  {
   "id": "shade.SH-T-04-10.residents_shaded_after",
-  "value": 5462,
+  "value": 5459,
   "unit": "residents",
-  "text": "5,462 residents of heat spot 04-10 live in a shaded cell once the rows are grown.",
+  "text": "5,459 residents of heat spot 04-10 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -939,9 +939,9 @@
  },
  {
   "id": "shade.SH-H-07-11.residents_after",
-  "value": 10756,
+  "value": 10832,
   "unit": "residents",
-  "text": "After the housing plan, 10,756 residents live in the 43 heat cells of heat spot 07-11.",
+  "text": "After the housing plan, 10,832 residents live in the 43 heat cells of heat spot 07-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1056,9 +1056,9 @@
  },
  {
   "id": "shade.SH-T-07-11.residents_shaded_after",
-  "value": 4669,
+  "value": 4708,
   "unit": "residents",
-  "text": "4,669 residents of heat spot 07-11 live in a shaded cell once the rows are grown.",
+  "text": "4,708 residents of heat spot 07-11 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1073,9 +1073,9 @@
  },
  {
   "id": "shade.SH-H-09-11.residents_after",
-  "value": 10185,
+  "value": 10182,
   "unit": "residents",
-  "text": "After the housing plan, 10,185 residents live in the 37 heat cells of heat spot 09-11.",
+  "text": "After the housing plan, 10,182 residents live in the 37 heat cells of heat spot 09-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1190,9 +1190,9 @@
  },
  {
   "id": "shade.SH-T-09-11.residents_shaded_after",
-  "value": 5639,
+  "value": 5637,
   "unit": "residents",
-  "text": "5,639 residents of heat spot 09-11 live in a shaded cell once the rows are grown.",
+  "text": "5,637 residents of heat spot 09-11 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1207,9 +1207,9 @@
  },
  {
   "id": "shade.SH-H-11-11.residents_after",
-  "value": 9693,
+  "value": 9682,
   "unit": "residents",
-  "text": "After the housing plan, 9,693 residents live in the 40 heat cells of heat spot 11-11.",
+  "text": "After the housing plan, 9,682 residents live in the 40 heat cells of heat spot 11-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1324,9 +1324,9 @@
  },
  {
   "id": "shade.SH-T-11-11.residents_shaded_after",
-  "value": 8483,
+  "value": 8474,
   "unit": "residents",
-  "text": "8,483 residents of heat spot 11-11 live in a shaded cell once the rows are grown.",
+  "text": "8,474 residents of heat spot 11-11 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1341,9 +1341,9 @@
  },
  {
   "id": "shade.SH-H-06-12.residents_after",
-  "value": 8532,
+  "value": 8514,
   "unit": "residents",
-  "text": "After the housing plan, 8,532 residents live in the 26 heat cells of heat spot 06-12.",
+  "text": "After the housing plan, 8,514 residents live in the 26 heat cells of heat spot 06-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1458,9 +1458,143 @@
  },
  {
   "id": "shade.SH-T-06-12.residents_shaded_after",
-  "value": 4815,
+  "value": 4797,
   "unit": "residents",
-  "text": "4,815 residents of heat spot 06-12 live in a shaded cell once the rows are grown.",
+  "text": "4,797 residents of heat spot 06-12 live in a shaded cell once the rows are grown.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-11.residents_after",
+  "value": 8363,
+  "unit": "residents",
+  "text": "After the housing plan, 8,363 residents live in the 32 heat cells of heat spot 04-11.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson",
+    "plan/plan_meta.json"
+   ],
+   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-11.built_share",
+  "value": 0.431,
+  "unit": "share of ground",
+  "text": "Buildings cover 43% of the ground in heat spot 04-11 (GHSL built surface).",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "66ebbf955f8d879f"
+   ],
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-11.tree_share_before",
+  "value": 0.002,
+  "unit": "share of ground",
+  "text": "Tree crowns cover 0.2% of heat spot 04-11 today (ESA WorldCover).",
+  "source": {
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-11.tree_height_mean_m",
+  "value": 6.727,
+  "unit": "m",
+  "text": "Where the canopy model finds trees in heat spot 04-11, they are 6.727 m high on average (ETH canopy height 2020).",
+  "source": {
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-11.",
+  "source": {
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-04-11.street_m",
+  "value": 5084,
+  "unit": "m",
+  "text": "Tree rows line 5,084 m of street through heat spot 04-11.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-04-11.crown_m2_added",
+  "value": 50319,
+  "unit": "m2",
+  "text": "The new tree rows add 50,319 m2 of tree crown in heat spot 04-11.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-04-11.tree_share_after",
+  "value": 0.206,
+  "unit": "share of ground",
+  "text": "With the tree rows, tree crowns cover 20.6% of heat spot 04-11.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "66ebbf955f8d879f",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-04-11.residents_shaded_after",
+  "value": 4553,
+  "unit": "residents",
+  "text": "4,553 residents of heat spot 04-11 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1475,9 +1609,9 @@
  },
  {
   "id": "shade.SH-H-05-11.residents_after",
-  "value": 8295,
+  "value": 8311,
   "unit": "residents",
-  "text": "After the housing plan, 8,295 residents live in the 33 heat cells of heat spot 05-11.",
+  "text": "After the housing plan, 8,311 residents live in the 33 heat cells of heat spot 05-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1592,143 +1726,9 @@
  },
  {
   "id": "shade.SH-T-05-11.residents_shaded_after",
-  "value": 3560,
+  "value": 3562,
   "unit": "residents",
-  "text": "3,560 residents of heat spot 05-11 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-04-11.residents_after",
-  "value": 8183,
-  "unit": "residents",
-  "text": "After the housing plan, 8,183 residents live in the 31 heat cells of heat spot 04-11.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-04-11.built_share",
-  "value": 0.433,
-  "unit": "share of ground",
-  "text": "Buildings cover 43% of the ground in heat spot 04-11 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "5c88d1914494dd93"
-   ],
-   "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-04-11.tree_share_before",
-  "value": 0.002,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.2% of heat spot 04-11 today (ESA WorldCover).",
-  "source": {
-   "call_id": "5c88d1914494dd93",
-   "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-04-11.tree_height_mean_m",
-  "value": 6.727,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 04-11, they are 6.727 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "5c88d1914494dd93",
-   "path": "payload.sites[5].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-04-11.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-11.",
-  "source": {
-   "call_id": "5c88d1914494dd93",
-   "path": "payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-04-11.street_m",
-  "value": 4799,
-  "unit": "m",
-  "text": "Tree rows line 4,799 m of street through heat spot 04-11.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-04-11.crown_m2_added",
-  "value": 47559,
-  "unit": "m2",
-  "text": "The new tree rows add 47,559 m2 of tree crown in heat spot 04-11.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-04-11.tree_share_after",
-  "value": 0.201,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 20.1% of heat spot 04-11.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "5c88d1914494dd93",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[5]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-04-11.residents_shaded_after",
-  "value": 4387,
-  "unit": "residents",
-  "text": "4,387 residents of heat spot 04-11 live in a shaded cell once the rows are grown.",
+  "text": "3,562 residents of heat spot 05-11 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1743,9 +1743,9 @@
  },
  {
   "id": "shade.SH-H-05-08.residents_after",
-  "value": 8097,
+  "value": 8114,
   "unit": "residents",
-  "text": "After the housing plan, 8,097 residents live in the 33 heat cells of heat spot 05-08.",
+  "text": "After the housing plan, 8,114 residents live in the 33 heat cells of heat spot 05-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1860,9 +1860,9 @@
  },
  {
   "id": "shade.SH-T-05-08.residents_shaded_after",
-  "value": 4098,
+  "value": 4107,
   "unit": "residents",
-  "text": "4,098 residents of heat spot 05-08 live in a shaded cell once the rows are grown.",
+  "text": "4,107 residents of heat spot 05-08 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1877,9 +1877,9 @@
  },
  {
   "id": "shade.SH-H-11-10.residents_after",
-  "value": 7755,
+  "value": 8064,
   "unit": "residents",
-  "text": "After the housing plan, 7,755 residents live in the 35 heat cells of heat spot 11-10.",
+  "text": "After the housing plan, 8,064 residents live in the 35 heat cells of heat spot 11-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -1994,9 +1994,9 @@
  },
  {
   "id": "shade.SH-T-11-10.residents_shaded_after",
-  "value": 5935,
+  "value": 6196,
   "unit": "residents",
-  "text": "5,935 residents of heat spot 11-10 live in a shaded cell once the rows are grown.",
+  "text": "6,196 residents of heat spot 11-10 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -2145,9 +2145,9 @@
  },
  {
   "id": "shade.SH-H-08-10.residents_after",
-  "value": 6746,
+  "value": 6777,
   "unit": "residents",
-  "text": "After the housing plan, 6,746 residents live in the 24 heat cells of heat spot 08-10.",
+  "text": "After the housing plan, 6,777 residents live in the 24 heat cells of heat spot 08-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -2262,9 +2262,9 @@
  },
  {
   "id": "shade.SH-T-08-10.residents_shaded_after",
-  "value": 3457,
+  "value": 3472,
   "unit": "residents",
-  "text": "3,457 residents of heat spot 08-10 live in a shaded cell once the rows are grown.",
+  "text": "3,472 residents of heat spot 08-10 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -2279,9 +2279,9 @@
  },
  {
   "id": "shade.SH-H-03-10.residents_after",
-  "value": 6438,
+  "value": 6432,
   "unit": "residents",
-  "text": "After the housing plan, 6,438 residents live in the 26 heat cells of heat spot 03-10.",
+  "text": "After the housing plan, 6,432 residents live in the 26 heat cells of heat spot 03-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -2396,9 +2396,9 @@
  },
  {
   "id": "shade.SH-T-03-10.residents_shaded_after",
-  "value": 3964,
+  "value": 3960,
   "unit": "residents",
-  "text": "3,964 residents of heat spot 03-10 live in a shaded cell once the rows are grown.",
+  "text": "3,960 residents of heat spot 03-10 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -2547,9 +2547,9 @@
  },
  {
   "id": "shade.SH-H-07-08.residents_after",
-  "value": 6351,
+  "value": 6353,
   "unit": "residents",
-  "text": "After the housing plan, 6,351 residents live in the 21 heat cells of heat spot 07-08.",
+  "text": "After the housing plan, 6,353 residents live in the 21 heat cells of heat spot 07-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -2680,144 +2680,10 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-H-07-10.residents_after",
-  "value": 5901,
-  "unit": "residents",
-  "text": "After the housing plan, 5,901 residents live in the 21 heat cells of heat spot 07-10.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-07-10.built_share",
-  "value": 0.456,
-  "unit": "share of ground",
-  "text": "Buildings cover 46% of the ground in heat spot 07-10 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "cd1de53384478c1a"
-   ],
-   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-07-10.tree_share_before",
-  "value": 0.003,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.3% of heat spot 07-10 today (ESA WorldCover).",
-  "source": {
-   "call_id": "cd1de53384478c1a",
-   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-07-10.tree_height_mean_m",
-  "value": 6.958,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 07-10, they are 6.958 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "cd1de53384478c1a",
-   "path": "payload.sites[4].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-07-10.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 07-10.",
-  "source": {
-   "call_id": "cd1de53384478c1a",
-   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-07-10.street_m",
-  "value": 2559,
-  "unit": "m",
-  "text": "Tree rows line 2,559 m of street through heat spot 07-10.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-07-10.crown_m2_added",
-  "value": 25893,
-  "unit": "m2",
-  "text": "The new tree rows add 25,893 m2 of tree crown in heat spot 07-10.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-07-10.tree_share_after",
-  "value": 0.163,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 16.3% of heat spot 07-10.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "cd1de53384478c1a",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-07-10.residents_shaded_after",
-  "value": 1745,
-  "unit": "residents",
-  "text": "1,745 residents of heat spot 07-10 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
   "id": "shade.SH-H-09-10.residents_after",
-  "value": 5844,
+  "value": 5941,
   "unit": "residents",
-  "text": "After the housing plan, 5,844 residents live in the 21 heat cells of heat spot 09-10.",
+  "text": "After the housing plan, 5,941 residents live in the 21 heat cells of heat spot 09-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -2932,9 +2798,143 @@
  },
  {
   "id": "shade.SH-T-09-10.residents_shaded_after",
-  "value": 3988,
+  "value": 4073,
   "unit": "residents",
-  "text": "3,988 residents of heat spot 09-10 live in a shaded cell once the rows are grown.",
+  "text": "4,073 residents of heat spot 09-10 live in a shaded cell once the rows are grown.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-10.residents_after",
+  "value": 5899,
+  "unit": "residents",
+  "text": "After the housing plan, 5,899 residents live in the 21 heat cells of heat spot 07-10.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson",
+    "plan/plan_meta.json"
+   ],
+   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-10.built_share",
+  "value": 0.456,
+  "unit": "share of ground",
+  "text": "Buildings cover 46% of the ground in heat spot 07-10 (GHSL built surface).",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "cd1de53384478c1a"
+   ],
+   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-10.tree_share_before",
+  "value": 0.003,
+  "unit": "share of ground",
+  "text": "Tree crowns cover 0.3% of heat spot 07-10 today (ESA WorldCover).",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-10.tree_height_mean_m",
+  "value": 6.958,
+  "unit": "m",
+  "text": "Where the canopy model finds trees in heat spot 07-10, they are 6.958 m high on average (ETH canopy height 2020).",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[4].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 07-10.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-07-10.street_m",
+  "value": 2559,
+  "unit": "m",
+  "text": "Tree rows line 2,559 m of street through heat spot 07-10.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-07-10.crown_m2_added",
+  "value": 25893,
+  "unit": "m2",
+  "text": "The new tree rows add 25,893 m2 of tree crown in heat spot 07-10.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-07-10.tree_share_after",
+  "value": 0.163,
+  "unit": "share of ground",
+  "text": "With the tree rows, tree crowns cover 16.3% of heat spot 07-10.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "cd1de53384478c1a",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-07-10.residents_shaded_after",
+  "value": 1744,
+  "unit": "residents",
+  "text": "1,744 residents of heat spot 07-10 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -2949,9 +2949,9 @@
  },
  {
   "id": "shade.SH-H-07-12.residents_after",
-  "value": 5639,
+  "value": 5548,
   "unit": "residents",
-  "text": "After the housing plan, 5,639 residents live in the 24 heat cells of heat spot 07-12.",
+  "text": "After the housing plan, 5,548 residents live in the 24 heat cells of heat spot 07-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -3066,143 +3066,9 @@
  },
  {
   "id": "shade.SH-T-07-12.residents_shaded_after",
-  "value": 2507,
+  "value": 2491,
   "unit": "residents",
-  "text": "2,507 residents of heat spot 07-12 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-09.residents_after",
-  "value": 5407,
-  "unit": "residents",
-  "text": "After the housing plan, 5,407 residents live in the 25 heat cells of heat spot 11-09.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-09.built_share",
-  "value": 0.408,
-  "unit": "share of ground",
-  "text": "Buildings cover 41% of the ground in heat spot 11-09 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "cd1de53384478c1a"
-   ],
-   "step": "payload.sites[7].values.built_surface.mean (m2 in total) / payload.sites[7].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-09.tree_share_before",
-  "value": 0.001,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.1% of heat spot 11-09 today (ESA WorldCover).",
-  "source": {
-   "call_id": "cd1de53384478c1a",
-   "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-09.tree_height_mean_m",
-  "value": 3.901,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 11-09, they are 3.901 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "cd1de53384478c1a",
-   "path": "payload.sites[7].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-09.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-09.",
-  "source": {
-   "call_id": "cd1de53384478c1a",
-   "path": "payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-11-09.street_m",
-  "value": 4518,
-  "unit": "m",
-  "text": "Tree rows line 4,518 m of street through heat spot 11-09.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-11-09.crown_m2_added",
-  "value": 45350,
-  "unit": "m2",
-  "text": "The new tree rows add 45,350 m2 of tree crown in heat spot 11-09.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-11-09.tree_share_after",
-  "value": 0.236,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 23.6% of heat spot 11-09.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "cd1de53384478c1a",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[7]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-11-09.residents_shaded_after",
-  "value": 4129,
-  "unit": "residents",
-  "text": "4,129 residents of heat spot 11-09 live in a shaded cell once the rows are grown.",
+  "text": "2,491 residents of heat spot 07-12 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -3217,9 +3083,9 @@
  },
  {
   "id": "shade.SH-H-08-11.residents_after",
-  "value": 5238,
+  "value": 5236,
   "unit": "residents",
-  "text": "After the housing plan, 5,238 residents live in the 20 heat cells of heat spot 08-11.",
+  "text": "After the housing plan, 5,236 residents live in the 20 heat cells of heat spot 08-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -3350,10 +3216,144 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-H-06-09.residents_after",
-  "value": 4921,
+  "id": "shade.SH-H-11-09.residents_after",
+  "value": 5092,
   "unit": "residents",
-  "text": "After the housing plan, 4,921 residents live in the 17 heat cells of heat spot 06-09.",
+  "text": "After the housing plan, 5,092 residents live in the 22 heat cells of heat spot 11-09.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson",
+    "plan/plan_meta.json"
+   ],
+   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-09.built_share",
+  "value": 0.411,
+  "unit": "share of ground",
+  "text": "Buildings cover 41% of the ground in heat spot 11-09 (GHSL built surface).",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef"
+   ],
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-09.tree_share_before",
+  "value": 0.001,
+  "unit": "share of ground",
+  "text": "Tree crowns cover 0.1% of heat spot 11-09 today (ESA WorldCover).",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-09.tree_height_mean_m",
+  "value": 4.019,
+  "unit": "m",
+  "text": "Where the canopy model finds trees in heat spot 11-09, they are 4.019 m high on average (ETH canopy height 2020).",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[0].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-09.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-09.",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-11-09.street_m",
+  "value": 3862,
+  "unit": "m",
+  "text": "Tree rows line 3,862 m of street through heat spot 11-09.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-11-09.crown_m2_added",
+  "value": 38708,
+  "unit": "m2",
+  "text": "The new tree rows add 38,708 m2 of tree crown in heat spot 11-09.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-11-09.tree_share_after",
+  "value": 0.23,
+  "unit": "share of ground",
+  "text": "With the tree rows, tree crowns cover 23.0% of heat spot 11-09.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-11-09.residents_shaded_after",
+  "value": 3686,
+  "unit": "residents",
+  "text": "3,686 residents of heat spot 11-09 live in a shaded cell once the rows are grown.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-06-09.residents_after",
+  "value": 4919,
+  "unit": "residents",
+  "text": "After the housing plan, 4,919 residents live in the 17 heat cells of heat spot 06-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -3471,274 +3471,6 @@
   "value": 1143,
   "unit": "residents",
   "text": "1,143 residents of heat spot 06-09 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-01-07.residents_after",
-  "value": 4863,
-  "unit": "residents",
-  "text": "After the housing plan, 4,863 residents live in the 25 heat cells of heat spot 01-07.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-01-07.built_share",
-  "value": 0.429,
-  "unit": "share of ground",
-  "text": "Buildings cover 43% of the ground in heat spot 01-07 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "83c6298d0794286c"
-   ],
-   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-01-07.tree_share_before",
-  "value": 0.003,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.3% of heat spot 01-07 today (ESA WorldCover).",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-01-07.tree_height_mean_m",
-  "value": 0.857,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 01-07, they are 0.857 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[1].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-01-07.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 01-07.",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-01-07.street_m",
-  "value": 4481,
-  "unit": "m",
-  "text": "Tree rows line 4,481 m of street through heat spot 01-07.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-01-07.crown_m2_added",
-  "value": 45332,
-  "unit": "m2",
-  "text": "The new tree rows add 45,332 m2 of tree crown in heat spot 01-07.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-01-07.tree_share_after",
-  "value": 0.238,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 23.8% of heat spot 01-07.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "83c6298d0794286c",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-01-07.residents_shaded_after",
-  "value": 3396,
-  "unit": "residents",
-  "text": "3,396 residents of heat spot 01-07 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-13-15.residents_after",
-  "value": 4399,
-  "unit": "residents",
-  "text": "After the housing plan, 4,399 residents live in the 20 heat cells of heat spot 13-15.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-13-15.built_share",
-  "value": 0.774,
-  "unit": "share of ground",
-  "text": "Buildings cover 77% of the ground in heat spot 13-15 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "83c6298d0794286c"
-   ],
-   "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-13-15.tree_share_before",
-  "value": 0.0,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.0% of heat spot 13-15 today (ESA WorldCover).",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-13-15.tree_height_mean_m",
-  "value": 6.667,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 13-15, they are 6.667 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[2].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-13-15.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 13-15. Not modelled here: liquefaction.",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-13-15.street_m",
-  "value": 53,
-  "unit": "m",
-  "text": "Tree rows line 53 m of street through heat spot 13-15.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-13-15.crown_m2_added",
-  "value": 536,
-  "unit": "m2",
-  "text": "The new tree rows add 536 m2 of tree crown in heat spot 13-15.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-13-15.tree_share_after",
-  "value": 0.003,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 0.3% of heat spot 13-15.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "83c6298d0794286c",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[2]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-13-15.residents_shaded_after",
-  "value": 0,
-  "unit": "residents",
-  "text": "0 residents of heat spot 13-15 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -3887,9 +3619,9 @@
  },
  {
   "id": "shade.SH-H-07-09.residents_after",
-  "value": 3796,
+  "value": 3795,
   "unit": "residents",
-  "text": "After the housing plan, 3,796 residents live in the 13 heat cells of heat spot 07-09.",
+  "text": "After the housing plan, 3,795 residents live in the 13 heat cells of heat spot 07-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -4004,9 +3736,9 @@
  },
  {
   "id": "shade.SH-T-07-09.residents_shaded_after",
-  "value": 2562,
+  "value": 2560,
   "unit": "residents",
-  "text": "2,562 residents of heat spot 07-09 live in a shaded cell once the rows are grown.",
+  "text": "2,560 residents of heat spot 07-09 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -4021,9 +3753,9 @@
  },
  {
   "id": "shade.SH-H-05-09.residents_after",
-  "value": 3782,
+  "value": 3779,
   "unit": "residents",
-  "text": "After the housing plan, 3,782 residents live in the 15 heat cells of heat spot 05-09.",
+  "text": "After the housing plan, 3,779 residents live in the 15 heat cells of heat spot 05-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -4138,9 +3870,277 @@
  },
  {
   "id": "shade.SH-T-05-09.residents_shaded_after",
-  "value": 1282,
+  "value": 1281,
   "unit": "residents",
-  "text": "1,282 residents of heat spot 05-09 live in a shaded cell once the rows are grown.",
+  "text": "1,281 residents of heat spot 05-09 live in a shaded cell once the rows are grown.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-10-10.residents_after",
+  "value": 3636,
+  "unit": "residents",
+  "text": "After the housing plan, 3,636 residents live in the 12 heat cells of heat spot 10-10.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson",
+    "plan/plan_meta.json"
+   ],
+   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-10-10.built_share",
+  "value": 0.425,
+  "unit": "share of ground",
+  "text": "Buildings cover 42% of the ground in heat spot 10-10 (GHSL built surface).",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "66ebbf955f8d879f"
+   ],
+   "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-10-10.tree_share_before",
+  "value": 0.005,
+  "unit": "share of ground",
+  "text": "Tree crowns cover 0.5% of heat spot 10-10 today (ESA WorldCover).",
+  "source": {
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-10-10.tree_height_mean_m",
+  "value": 7.0,
+  "unit": "m",
+  "text": "Where the canopy model finds trees in heat spot 10-10, they are 7.0 m high on average (ETH canopy height 2020).",
+  "source": {
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[3].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-10-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 10-10.",
+  "source": {
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-10-10.street_m",
+  "value": 1785,
+  "unit": "m",
+  "text": "Tree rows line 1,785 m of street through heat spot 10-10.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-10-10.crown_m2_added",
+  "value": 18062,
+  "unit": "m2",
+  "text": "The new tree rows add 18,062 m2 of tree crown in heat spot 10-10.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-10-10.tree_share_after",
+  "value": 0.2,
+  "unit": "share of ground",
+  "text": "With the tree rows, tree crowns cover 20.0% of heat spot 10-10.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "66ebbf955f8d879f",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "tree cover today (read_sites payload.sites[3]) + crown added / area"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-10-10.residents_shaded_after",
+  "value": 1258,
+  "unit": "residents",
+  "text": "1,258 residents of heat spot 10-10 live in a shaded cell once the rows are grown.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-01-07.residents_after",
+  "value": 3551,
+  "unit": "residents",
+  "text": "After the housing plan, 3,551 residents live in the 18 heat cells of heat spot 01-07.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson",
+    "plan/plan_meta.json"
+   ],
+   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-01-07.built_share",
+  "value": 0.434,
+  "unit": "share of ground",
+  "text": "Buildings cover 43% of the ground in heat spot 01-07 (GHSL built surface).",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef"
+   ],
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-01-07.tree_share_before",
+  "value": 0.003,
+  "unit": "share of ground",
+  "text": "Tree crowns cover 0.3% of heat spot 01-07 today (ESA WorldCover).",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-01-07.tree_height_mean_m",
+  "value": 0.867,
+  "unit": "m",
+  "text": "Where the canopy model finds trees in heat spot 01-07, they are 0.867 m high on average (ETH canopy height 2020).",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-01-07.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 01-07.",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-01-07.street_m",
+  "value": 3290,
+  "unit": "m",
+  "text": "Tree rows line 3,290 m of street through heat spot 01-07.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-01-07.crown_m2_added",
+  "value": 33280,
+  "unit": "m2",
+  "text": "The new tree rows add 33,280 m2 of tree crown in heat spot 01-07.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-01-07.tree_share_after",
+  "value": 0.243,
+  "unit": "share of ground",
+  "text": "With the tree rows, tree crowns cover 24.3% of heat spot 01-07.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-01-07.residents_shaded_after",
+  "value": 2617,
+  "unit": "residents",
+  "text": "2,617 residents of heat spot 01-07 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -4155,9 +4155,9 @@
  },
  {
   "id": "shade.SH-H-08-09.residents_after",
-  "value": 3684,
+  "value": 3496,
   "unit": "residents",
-  "text": "After the housing plan, 3,684 residents live in the 17 heat cells of heat spot 08-09.",
+  "text": "After the housing plan, 3,496 residents live in the 16 heat cells of heat spot 08-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -4173,15 +4173,15 @@
  },
  {
   "id": "shade.SH-H-08-09.built_share",
-  "value": 0.429,
+  "value": 0.428,
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 08-09 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "83c6298d0794286c"
+    "66ebbf955f8d879f"
    ],
-   "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2"
+   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -4191,8 +4191,8 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 08-09 today (ESA WorldCover).",
   "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
@@ -4202,8 +4202,8 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 08-09, they are 8.333 m high on average (ETH canopy height 2020).",
   "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[6].values.tree_height.mean"
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[4].values.tree_height.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -4213,8 +4213,8 @@
   "unit": "share",
   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 08-09.",
   "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards"
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4254,284 +4254,27 @@
  },
  {
   "id": "shade.SH-T-08-09.tree_share_after",
-  "value": 0.234,
+  "value": 0.249,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 23.4% of heat spot 08-09.",
+  "text": "With the tree rows, tree crowns cover 24.9% of heat spot 08-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "83c6298d0794286c",
+    "66ebbf955f8d879f",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (read_sites payload.sites[6]) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-T-08-09.residents_shaded_after",
-  "value": 2902,
+  "value": 2879,
   "unit": "residents",
-  "text": "2,902 residents of heat spot 08-09 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-14.residents_after",
-  "value": 3612,
-  "unit": "residents",
-  "text": "After the housing plan, 3,612 residents live in the 15 heat cells of heat spot 12-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-14.built_share",
-  "value": 0.636,
-  "unit": "share of ground",
-  "text": "Buildings cover 64% of the ground in heat spot 12-14 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "83c6298d0794286c"
-   ],
-   "step": "payload.sites[7].values.built_surface.mean (m2 in total) / payload.sites[7].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-14.tree_share_before",
-  "value": 0.0,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.0% of heat spot 12-14 today (ESA WorldCover).",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-14.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-14. Not modelled here: liquefaction.",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-14.street_m",
-  "value": 0,
-  "unit": "m",
-  "text": "Tree rows line 0 m of street through heat spot 12-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-14.crown_m2_added",
-  "value": 0,
-  "unit": "m2",
-  "text": "The new tree rows add 0 m2 of tree crown in heat spot 12-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-14.tree_share_after",
-  "value": 0.0,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 0.0% of heat spot 12-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "83c6298d0794286c",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[7]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-14.residents_shaded_after",
-  "value": 0,
-  "unit": "residents",
-  "text": "0 residents of heat spot 12-14 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-10-10.residents_after",
-  "value": 3460,
-  "unit": "residents",
-  "text": "After the housing plan, 3,460 residents live in the 11 heat cells of heat spot 10-10.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-10-10.built_share",
-  "value": 0.416,
-  "unit": "share of ground",
-  "text": "Buildings cover 42% of the ground in heat spot 10-10 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "83c6298d0794286c"
-   ],
-   "step": "payload.sites[8].values.built_surface.mean (m2 in total) / payload.sites[8].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-10-10.tree_share_before",
-  "value": 0.005,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.5% of heat spot 10-10 today (ESA WorldCover).",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-10-10.tree_height_mean_m",
-  "value": 7.0,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 10-10, they are 7.0 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[8].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-10-10.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 10-10.",
-  "source": {
-   "call_id": "83c6298d0794286c",
-   "path": "payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-10-10.street_m",
-  "value": 1637,
-  "unit": "m",
-  "text": "Tree rows line 1,637 m of street through heat spot 10-10.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-10-10.crown_m2_added",
-  "value": 16562,
-  "unit": "m2",
-  "text": "The new tree rows add 16,562 m2 of tree crown in heat spot 10-10.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-10-10.tree_share_after",
-  "value": 0.201,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 20.1% of heat spot 10-10.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "83c6298d0794286c",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[8]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-10-10.residents_shaded_after",
-  "value": 1243,
-  "unit": "residents",
-  "text": "1,243 residents of heat spot 10-10 live in a shaded cell once the rows are grown.",
+  "text": "2,879 residents of heat spot 08-09 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -4546,9 +4289,9 @@
  },
  {
   "id": "shade.SH-H-04-09.residents_after",
-  "value": 3424,
+  "value": 3421,
   "unit": "residents",
-  "text": "After the housing plan, 3,424 residents live in the 14 heat cells of heat spot 04-09.",
+  "text": "After the housing plan, 3,421 residents live in the 14 heat cells of heat spot 04-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -4663,277 +4406,9 @@
  },
  {
   "id": "shade.SH-T-04-09.residents_shaded_after",
-  "value": 1327,
+  "value": 1326,
   "unit": "residents",
-  "text": "1,327 residents of heat spot 04-09 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-13.residents_after",
-  "value": 3130,
-  "unit": "residents",
-  "text": "After the housing plan, 3,130 residents live in the 13 heat cells of heat spot 12-13.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-13.built_share",
-  "value": 0.628,
-  "unit": "share of ground",
-  "text": "Buildings cover 63% of the ground in heat spot 12-13 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "fa37b117d28ef7af"
-   ],
-   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-13.tree_share_before",
-  "value": 0.0,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.0% of heat spot 12-13 today (ESA WorldCover).",
-  "source": {
-   "call_id": "fa37b117d28ef7af",
-   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-13.tree_height_mean_m",
-  "value": 1.2,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 12-13, they are 1.2 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "fa37b117d28ef7af",
-   "path": "payload.sites[1].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-13.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-13.",
-  "source": {
-   "call_id": "fa37b117d28ef7af",
-   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-13.street_m",
-  "value": 736,
-  "unit": "m",
-  "text": "Tree rows line 736 m of street through heat spot 12-13.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-13.crown_m2_added",
-  "value": 7446,
-  "unit": "m2",
-  "text": "The new tree rows add 7,446 m2 of tree crown in heat spot 12-13.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-13.tree_share_after",
-  "value": 0.074,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 7.4% of heat spot 12-13.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "fa37b117d28ef7af",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-13.residents_shaded_after",
-  "value": 722,
-  "unit": "residents",
-  "text": "722 residents of heat spot 12-13 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-14.residents_after",
-  "value": 3112,
-  "unit": "residents",
-  "text": "After the housing plan, 3,112 residents live in the 14 heat cells of heat spot 11-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-14.built_share",
-  "value": 0.527,
-  "unit": "share of ground",
-  "text": "Buildings cover 53% of the ground in heat spot 11-14 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "fa37b117d28ef7af"
-   ],
-   "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-14.tree_share_before",
-  "value": 0.0,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.0% of heat spot 11-14 today (ESA WorldCover).",
-  "source": {
-   "call_id": "fa37b117d28ef7af",
-   "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-14.tree_height_mean_m",
-  "value": 3.13,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 11-14, they are 3.13 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "fa37b117d28ef7af",
-   "path": "payload.sites[2].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-11-14.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-14. Not modelled here: liquefaction.",
-  "source": {
-   "call_id": "fa37b117d28ef7af",
-   "path": "payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-11-14.street_m",
-  "value": 329,
-  "unit": "m",
-  "text": "Tree rows line 329 m of street through heat spot 11-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-11-14.crown_m2_added",
-  "value": 3330,
-  "unit": "m2",
-  "text": "The new tree rows add 3,330 m2 of tree crown in heat spot 11-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-11-14.tree_share_after",
-  "value": 0.031,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 3.1% of heat spot 11-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "fa37b117d28ef7af",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[2]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-11-14.residents_shaded_after",
-  "value": 220,
-  "unit": "residents",
-  "text": "220 residents of heat spot 11-14 live in a shaded cell once the rows are grown.",
+  "text": "1,326 residents of heat spot 04-09 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -5081,10 +4556,133 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-H-11-13.residents_after",
-  "value": 2890,
+  "id": "shade.SH-H-13-15.residents_after",
+  "value": 3071,
   "unit": "residents",
-  "text": "After the housing plan, 2,890 residents live in the 12 heat cells of heat spot 11-13.",
+  "text": "After the housing plan, 3,071 residents live in the 14 heat cells of heat spot 13-15.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson",
+    "plan/plan_meta.json"
+   ],
+   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-13-15.built_share",
+  "value": 0.784,
+  "unit": "share of ground",
+  "text": "Buildings cover 78% of the ground in heat spot 13-15 (GHSL built surface).",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef"
+   ],
+   "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-13-15.tree_share_before",
+  "value": 0.0,
+  "unit": "share of ground",
+  "text": "Tree crowns cover 0.0% of heat spot 13-15 today (ESA WorldCover).",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-13-15.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 13-15. Not modelled here: liquefaction.",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-13-15.street_m",
+  "value": 0,
+  "unit": "m",
+  "text": "Tree rows line 0 m of street through heat spot 13-15.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-13-15.crown_m2_added",
+  "value": 0,
+  "unit": "m2",
+  "text": "The new tree rows add 0 m2 of tree crown in heat spot 13-15.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-13-15.tree_share_after",
+  "value": 0.0,
+  "unit": "share of ground",
+  "text": "With the tree rows, tree crowns cover 0.0% of heat spot 13-15.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "tree cover today (read_sites payload.sites[2]) + crown added / area"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-13-15.residents_shaded_after",
+  "value": 0,
+  "unit": "residents",
+  "text": "0 residents of heat spot 13-15 live in a shaded cell once the rows are grown.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-13.residents_after",
+  "value": 2886,
+  "unit": "residents",
+  "text": "After the housing plan, 2,886 residents live in the 12 heat cells of heat spot 11-13.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -5199,9 +4797,9 @@
  },
  {
   "id": "shade.SH-T-11-13.residents_shaded_after",
-  "value": 482,
+  "value": 481,
   "unit": "residents",
-  "text": "482 residents of heat spot 11-13 live in a shaded cell once the rows are grown.",
+  "text": "481 residents of heat spot 11-13 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -5216,9 +4814,9 @@
  },
  {
   "id": "shade.SH-H-03-11.residents_after",
-  "value": 2680,
+  "value": 2836,
   "unit": "residents",
-  "text": "After the housing plan, 2,680 residents live in the 10 heat cells of heat spot 03-11.",
+  "text": "After the housing plan, 2,836 residents live in the 11 heat cells of heat spot 03-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -5234,15 +4832,15 @@
  },
  {
   "id": "shade.SH-H-03-11.built_share",
-  "value": 0.422,
+  "value": 0.428,
   "unit": "share of ground",
-  "text": "Buildings cover 42% of the ground in heat spot 03-11 (GHSL built surface).",
+  "text": "Buildings cover 43% of the ground in heat spot 03-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "fa37b117d28ef7af"
+    "66ebbf955f8d879f"
    ],
-   "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2"
+   "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -5252,8 +4850,8 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 03-11 today (ESA WorldCover).",
   "source": {
-   "call_id": "fa37b117d28ef7af",
-   "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
@@ -5263,8 +4861,8 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 03-11, they are 8.333 m high on average (ETH canopy height 2020).",
   "source": {
-   "call_id": "fa37b117d28ef7af",
-   "path": "payload.sites[5].values.tree_height.mean"
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[6].values.tree_height.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -5274,8 +4872,8 @@
   "unit": "share",
   "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 03-11.",
   "source": {
-   "call_id": "fa37b117d28ef7af",
-   "path": "payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards"
+   "call_id": "66ebbf955f8d879f",
+   "path": "payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -5315,19 +4913,19 @@
  },
  {
   "id": "shade.SH-T-03-11.tree_share_after",
-  "value": 0.24,
+  "value": 0.218,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 24.0% of heat spot 03-11.",
+  "text": "With the tree rows, tree crowns cover 21.8% of heat spot 03-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "fa37b117d28ef7af",
+    "66ebbf955f8d879f",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (read_sites payload.sites[5]) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[6]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5484,9 +5082,9 @@
  },
  {
   "id": "shade.SH-H-03-09.residents_after",
-  "value": 2471,
+  "value": 2470,
   "unit": "residents",
-  "text": "After the housing plan, 2,471 residents live in the 9 heat cells of heat spot 03-09.",
+  "text": "After the housing plan, 2,470 residents live in the 9 heat cells of heat spot 03-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -5618,9 +5216,9 @@
  },
  {
   "id": "shade.SH-H-03-08.residents_after",
-  "value": 2424,
+  "value": 2422,
   "unit": "residents",
-  "text": "After the housing plan, 2,424 residents live in the 10 heat cells of heat spot 03-08.",
+  "text": "After the housing plan, 2,422 residents live in the 10 heat cells of heat spot 03-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -5735,9 +5333,143 @@
  },
  {
   "id": "shade.SH-T-03-08.residents_shaded_after",
-  "value": 1017,
+  "value": 1016,
   "unit": "residents",
-  "text": "1,017 residents of heat spot 03-08 live in a shaded cell once the rows are grown.",
+  "text": "1,016 residents of heat spot 03-08 live in a shaded cell once the rows are grown.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-12-13.residents_after",
+  "value": 2405,
+  "unit": "residents",
+  "text": "After the housing plan, 2,405 residents live in the 10 heat cells of heat spot 12-13.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson",
+    "plan/plan_meta.json"
+   ],
+   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-12-13.built_share",
+  "value": 0.646,
+  "unit": "share of ground",
+  "text": "Buildings cover 65% of the ground in heat spot 12-13 (GHSL built surface).",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef"
+   ],
+   "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-12-13.tree_share_before",
+  "value": 0.0,
+  "unit": "share of ground",
+  "text": "Tree crowns cover 0.0% of heat spot 12-13 today (ESA WorldCover).",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-12-13.tree_height_mean_m",
+  "value": 1.2,
+  "unit": "m",
+  "text": "Where the canopy model finds trees in heat spot 12-13, they are 1.2 m high on average (ETH canopy height 2020).",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[3].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-12-13.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-13.",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-12-13.street_m",
+  "value": 518,
+  "unit": "m",
+  "text": "Tree rows line 518 m of street through heat spot 12-13.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-12-13.crown_m2_added",
+  "value": 5239,
+  "unit": "m2",
+  "text": "The new tree rows add 5,239 m2 of tree crown in heat spot 12-13.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-12-13.tree_share_after",
+  "value": 0.068,
+  "unit": "share of ground",
+  "text": "With the tree rows, tree crowns cover 6.8% of heat spot 12-13.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "tree cover today (read_sites payload.sites[3]) + crown added / area"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-12-13.residents_shaded_after",
+  "value": 721,
+  "unit": "residents",
+  "text": "721 residents of heat spot 12-13 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -5752,9 +5484,9 @@
  },
  {
   "id": "shade.SH-H-07-13.residents_after",
-  "value": 2033,
+  "value": 2031,
   "unit": "residents",
-  "text": "After the housing plan, 2,033 residents live in the 10 heat cells of heat spot 07-13.",
+  "text": "After the housing plan, 2,031 residents live in the 10 heat cells of heat spot 07-13.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -5869,9 +5601,9 @@
  },
  {
   "id": "shade.SH-T-07-13.residents_shaded_after",
-  "value": 873,
+  "value": 872,
   "unit": "residents",
-  "text": "873 residents of heat spot 07-13 live in a shaded cell once the rows are grown.",
+  "text": "872 residents of heat spot 07-13 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -5886,9 +5618,9 @@
  },
  {
   "id": "shade.SH-H-08-12.residents_after",
-  "value": 1975,
+  "value": 1973,
   "unit": "residents",
-  "text": "After the housing plan, 1,975 residents live in the 9 heat cells of heat spot 08-12.",
+  "text": "After the housing plan, 1,973 residents live in the 9 heat cells of heat spot 08-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -6003,9 +5735,9 @@
  },
  {
   "id": "shade.SH-T-08-12.residents_shaded_after",
-  "value": 1103,
+  "value": 1102,
   "unit": "residents",
-  "text": "1,103 residents of heat spot 08-12 live in a shaded cell once the rows are grown.",
+  "text": "1,102 residents of heat spot 08-12 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -6153,10 +5885,10 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-H-14-13.residents_after",
-  "value": 1808,
+  "id": "shade.SH-H-12-14.residents_after",
+  "value": 1924,
   "unit": "residents",
-  "text": "After the housing plan, 1,808 residents live in the 8 heat cells of heat spot 14-13.",
+  "text": "After the housing plan, 1,924 residents live in the 8 heat cells of heat spot 12-14.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -6171,57 +5903,46 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-H-14-13.built_share",
-  "value": 0.506,
+  "id": "shade.SH-H-12-14.built_share",
+  "value": 0.625,
   "unit": "share of ground",
-  "text": "Buildings cover 51% of the ground in heat spot 14-13 (GHSL built surface).",
+  "text": "Buildings cover 62% of the ground in heat spot 12-14 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "c06b31a81c52ba60"
+    "3dbd1715127efbef"
    ],
-   "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2"
+   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
   },
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-H-14-13.tree_share_before",
+  "id": "shade.SH-H-12-14.tree_share_before",
   "value": 0.0,
   "unit": "share of ground",
-  "text": "Tree crowns cover 0.0% of heat spot 14-13 today (ESA WorldCover).",
+  "text": "Tree crowns cover 0.0% of heat spot 12-14 today (ESA WorldCover).",
   "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-H-14-13.tree_height_mean_m",
-  "value": 5.143,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 14-13, they are 5.143 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[3].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-14-13.zone_share_max",
+  "id": "shade.SH-H-12-14.zone_share_max",
   "value": 0,
   "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 14-13. Not modelled here: liquefaction.",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-14. Not modelled here: liquefaction.",
   "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards"
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-T-14-13.street_m",
+  "id": "shade.SH-T-12-14.street_m",
   "value": 0,
   "unit": "m",
-  "text": "Tree rows line 0 m of street through heat spot 14-13.",
+  "text": "Tree rows line 0 m of street through heat spot 12-14.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -6235,10 +5956,10 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-T-14-13.crown_m2_added",
+  "id": "shade.SH-T-12-14.crown_m2_added",
   "value": 0,
   "unit": "m2",
-  "text": "The new tree rows add 0 m2 of tree crown in heat spot 14-13.",
+  "text": "The new tree rows add 0 m2 of tree crown in heat spot 12-14.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -6252,28 +5973,162 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-T-14-13.tree_share_after",
+  "id": "shade.SH-T-12-14.tree_share_after",
   "value": 0.0,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 0.0% of heat spot 14-13.",
+  "text": "With the tree rows, tree crowns cover 0.0% of heat spot 12-14.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "c06b31a81c52ba60",
+    "3dbd1715127efbef",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (read_sites payload.sites[3]) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-T-14-13.residents_shaded_after",
+  "id": "shade.SH-T-12-14.residents_shaded_after",
   "value": 0,
   "unit": "residents",
-  "text": "0 residents of heat spot 14-13 live in a shaded cell once the rows are grown.",
+  "text": "0 residents of heat spot 12-14 live in a shaded cell once the rows are grown.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-14.residents_after",
+  "value": 1805,
+  "unit": "residents",
+  "text": "After the housing plan, 1,805 residents live in the 8 heat cells of heat spot 11-14.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson",
+    "plan/plan_meta.json"
+   ],
+   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-14.built_share",
+  "value": 0.426,
+  "unit": "share of ground",
+  "text": "Buildings cover 43% of the ground in heat spot 11-14 (GHSL built surface).",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef"
+   ],
+   "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-14.tree_share_before",
+  "value": 0.0,
+  "unit": "share of ground",
+  "text": "Tree crowns cover 0.0% of heat spot 11-14 today (ESA WorldCover).",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-14.tree_height_mean_m",
+  "value": 3.121,
+  "unit": "m",
+  "text": "Where the canopy model finds trees in heat spot 11-14, they are 3.121 m high on average (ETH canopy height 2020).",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[5].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-14.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-14. Not modelled here: liquefaction.",
+  "source": {
+   "call_id": "3dbd1715127efbef",
+   "path": "payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-11-14.street_m",
+  "value": 329,
+  "unit": "m",
+  "text": "Tree rows line 329 m of street through heat spot 11-14.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-11-14.crown_m2_added",
+  "value": 3330,
+  "unit": "m2",
+  "text": "The new tree rows add 3,330 m2 of tree crown in heat spot 11-14.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-11-14.tree_share_after",
+  "value": 0.054,
+  "unit": "share of ground",
+  "text": "With the tree rows, tree crowns cover 5.4% of heat spot 11-14.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "3dbd1715127efbef",
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025",
+    "plan/districts.geojson"
+   ],
+   "step": "tree cover today (read_sites payload.sites[5]) + crown added / area"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-T-11-14.residents_shaded_after",
+  "value": 223,
+  "unit": "residents",
+  "text": "223 residents of heat spot 11-14 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -6288,9 +6143,9 @@
  },
  {
   "id": "shade.SH-H-04-07.residents_after",
-  "value": 1405,
+  "value": 1406,
   "unit": "residents",
-  "text": "After the housing plan, 1,405 residents live in the 6 heat cells of heat spot 04-07.",
+  "text": "After the housing plan, 1,406 residents live in the 6 heat cells of heat spot 04-07.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -6405,9 +6260,9 @@
  },
  {
   "id": "shade.SH-T-04-07.residents_shaded_after",
-  "value": 1405,
+  "value": 1406,
   "unit": "residents",
-  "text": "1,405 residents of heat spot 04-07 live in a shaded cell once the rows are grown.",
+  "text": "1,406 residents of heat spot 04-07 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -6555,412 +6410,10 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "shade.SH-H-14-14.residents_after",
-  "value": 1204,
-  "unit": "residents",
-  "text": "After the housing plan, 1,204 residents live in the 5 heat cells of heat spot 14-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-14-14.built_share",
-  "value": 0.557,
-  "unit": "share of ground",
-  "text": "Buildings cover 56% of the ground in heat spot 14-14 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "c06b31a81c52ba60"
-   ],
-   "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-14-14.tree_share_before",
-  "value": 0.0,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.0% of heat spot 14-14 today (ESA WorldCover).",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-14-14.tree_height_mean_m",
-  "value": 6.391,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 14-14, they are 6.391 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[6].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-14-14.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 14-14. Not modelled here: liquefaction.",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-14-14.street_m",
-  "value": 0,
-  "unit": "m",
-  "text": "Tree rows line 0 m of street through heat spot 14-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-14-14.crown_m2_added",
-  "value": 0,
-  "unit": "m2",
-  "text": "The new tree rows add 0 m2 of tree crown in heat spot 14-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-14-14.tree_share_after",
-  "value": 0.0,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 0.0% of heat spot 14-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "c06b31a81c52ba60",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[6]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-14-14.residents_shaded_after",
-  "value": 0,
-  "unit": "residents",
-  "text": "0 residents of heat spot 14-14 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-15.residents_after",
-  "value": 1204,
-  "unit": "residents",
-  "text": "After the housing plan, 1,204 residents live in the 5 heat cells of heat spot 12-15.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-15.built_share",
-  "value": 0.819,
-  "unit": "share of ground",
-  "text": "Buildings cover 82% of the ground in heat spot 12-15 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "c06b31a81c52ba60"
-   ],
-   "step": "payload.sites[7].values.built_surface.mean (m2 in total) / payload.sites[7].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-15.tree_share_before",
-  "value": 0.0,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.0% of heat spot 12-15 today (ESA WorldCover).",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-15.tree_height_mean_m",
-  "value": 1,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 12-15, they are 1 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[7].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-12-15.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-15. Not modelled here: liquefaction.",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-15.street_m",
-  "value": 0,
-  "unit": "m",
-  "text": "Tree rows line 0 m of street through heat spot 12-15.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-15.crown_m2_added",
-  "value": 0,
-  "unit": "m2",
-  "text": "The new tree rows add 0 m2 of tree crown in heat spot 12-15.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-15.tree_share_after",
-  "value": 0.0,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 0.0% of heat spot 12-15.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "c06b31a81c52ba60",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[7]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-12-15.residents_shaded_after",
-  "value": 0,
-  "unit": "residents",
-  "text": "0 residents of heat spot 12-15 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-02-11.residents_after",
-  "value": 1191,
-  "unit": "residents",
-  "text": "After the housing plan, 1,191 residents live in the 5 heat cells of heat spot 02-11.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-02-11.built_share",
-  "value": 0.396,
-  "unit": "share of ground",
-  "text": "Buildings cover 40% of the ground in heat spot 02-11 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "c06b31a81c52ba60"
-   ],
-   "step": "payload.sites[8].values.built_surface.mean (m2 in total) / payload.sites[8].area_m2"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-02-11.tree_share_before",
-  "value": 0.012,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 1.2% of heat spot 02-11 today (ESA WorldCover).",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-02-11.tree_height_mean_m",
-  "value": 6.471,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 02-11, they are 6.471 m high on average (ETH canopy height 2020).",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[8].values.tree_height.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-02-11.zone_share_max",
-  "value": 0,
-  "unit": "share",
-  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 02-11.",
-  "source": {
-   "call_id": "c06b31a81c52ba60",
-   "path": "payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-02-11.street_m",
-  "value": 672,
-  "unit": "m",
-  "text": "Tree rows line 672 m of street through heat spot 02-11.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-02-11.crown_m2_added",
-  "value": 6623,
-  "unit": "m2",
-  "text": "The new tree rows add 6,623 m2 of tree crown in heat spot 02-11.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-02-11.tree_share_after",
-  "value": 0.184,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 18.4% of heat spot 02-11.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "c06b31a81c52ba60",
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (read_sites payload.sites[8]) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-02-11.residents_shaded_after",
-  "value": 195,
-  "unit": "residents",
-  "text": "195 residents of heat spot 02-11 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
   "id": "shade.SH-H-10-12.residents_after",
-  "value": 1160,
+  "value": 1159,
   "unit": "residents",
-  "text": "After the housing plan, 1,160 residents live in the 5 heat cells of heat spot 10-12.",
+  "text": "After the housing plan, 1,159 residents live in the 5 heat cells of heat spot 10-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7092,9 +6545,9 @@
  },
  {
   "id": "shade.SH-H-00-07.residents_after",
-  "value": 1015,
+  "value": 1012,
   "unit": "residents",
-  "text": "After the housing plan, 1,015 residents live in the 5 heat cells of heat spot 00-07.",
+  "text": "After the housing plan, 1,012 residents live in the 5 heat cells of heat spot 00-07.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7209,9 +6662,9 @@
  },
  {
   "id": "shade.SH-T-00-07.residents_shaded_after",
-  "value": 828,
+  "value": 826,
   "unit": "residents",
-  "text": "828 residents of heat spot 00-07 live in a shaded cell once the rows are grown.",
+  "text": "826 residents of heat spot 00-07 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7269,9 +6722,9 @@
  },
  {
   "id": "shade.SH-W-07-10.residents_within",
-  "value": 19574,
+  "value": 19565,
   "unit": "residents",
-  "text": "19,574 residents live within 500 m of wetland SH-W-07-10 after the plan.",
+  "text": "19,565 residents live within 500 m of wetland SH-W-07-10 after the plan.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7328,9 +6781,9 @@
  },
  {
   "id": "shade.SH-W-05-09.residents_within",
-  "value": 30793,
+  "value": 30811,
   "unit": "residents",
-  "text": "30,793 residents live within 500 m of wetland SH-W-05-09 after the plan.",
+  "text": "30,811 residents live within 500 m of wetland SH-W-05-09 after the plan.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7446,68 +6899,9 @@
  },
  {
   "id": "shade.SH-W-07-09.residents_within",
-  "value": 25530,
+  "value": 25638,
   "unit": "residents",
-  "text": "25,530 residents live within 500 m of wetland SH-W-07-09 after the plan.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "plan/freed_land.geojson",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in cells whose centre is within 500 m of a wetland cell centre"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-W-03-10.area_m2",
-  "value": 23003,
-  "unit": "m2",
-  "text": "Wetland SH-W-03-10 covers 23,003 m2 of freed river-flood land.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "plan/freed_land.geojson",
-    "plan/districts.geojson"
-   ],
-   "step": "freed cells of F-03-10-flood_river with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-W-03-10.flood_depth_mean_m",
-  "value": 2.199,
-  "unit": "m",
-  "text": "The 1-in-500 river flood stands 2.20 m deep on average where wetland SH-W-03-10 goes.",
-  "source": {
-   "call_id": "6a27315997d28508",
-   "path": "payload.sites[7].values.flood_river.mean"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-W-03-10.distance_to_heat_m",
-  "value": 99,
-  "unit": "m",
-  "text": "Wetland SH-W-03-10 lies 99 m from the nearest heat cell.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "plan/freed_land.geojson",
-    "plan/districts.geojson"
-   ],
-   "step": "smallest distance between wetland and heat cell centres"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-W-03-10.residents_within",
-  "value": 12312,
-  "unit": "residents",
-  "text": "12,312 residents live within 500 m of wetland SH-W-03-10 after the plan.",
+  "text": "25,638 residents live within 500 m of wetland SH-W-07-09 after the plan.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7564,9 +6958,68 @@
  },
  {
   "id": "shade.SH-W-10-12.residents_within",
-  "value": 17232,
+  "value": 17217,
   "unit": "residents",
-  "text": "17,232 residents live within 500 m of wetland SH-W-10-12 after the plan.",
+  "text": "17,217 residents live within 500 m of wetland SH-W-10-12 after the plan.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "plan/freed_land.geojson",
+    "plan/districts.geojson"
+   ],
+   "step": "residents after the plan in cells whose centre is within 500 m of a wetland cell centre"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-W-03-10.area_m2",
+  "value": 23003,
+  "unit": "m2",
+  "text": "Wetland SH-W-03-10 covers 23,003 m2 of freed river-flood land.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "plan/freed_land.geojson",
+    "plan/districts.geojson"
+   ],
+   "step": "freed cells of F-03-10-flood_river with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-W-03-10.flood_depth_mean_m",
+  "value": 2.199,
+  "unit": "m",
+  "text": "The 1-in-500 river flood stands 2.20 m deep on average where wetland SH-W-03-10 goes.",
+  "source": {
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[7].values.flood_river.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-W-03-10.distance_to_heat_m",
+  "value": 99,
+  "unit": "m",
+  "text": "Wetland SH-W-03-10 lies 99 m from the nearest heat cell.",
+  "source": {
+   "script": "backend/twin_api/systems/shade.py",
+   "inputs": [
+    "6b9539797ece4388",
+    "plan/freed_land.geojson",
+    "plan/districts.geojson"
+   ],
+   "step": "smallest distance between wetland and heat cell centres"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-W-03-10.residents_within",
+  "value": 12300,
+  "unit": "residents",
+  "text": "12,300 residents live within 500 m of wetland SH-W-03-10 after the plan.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7623,9 +7076,9 @@
  },
  {
   "id": "shade.SH-W-03-10b.residents_within",
-  "value": 13627,
+  "value": 13615,
   "unit": "residents",
-  "text": "13,627 residents live within 500 m of wetland SH-W-03-10b after the plan.",
+  "text": "13,615 residents live within 500 m of wetland SH-W-03-10b after the plan.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7682,9 +7135,9 @@
  },
  {
   "id": "shade.SH-W-11-10.residents_within",
-  "value": 8689,
+  "value": 8903,
   "unit": "residents",
-  "text": "8,689 residents live within 500 m of wetland SH-W-11-10 after the plan.",
+  "text": "8,903 residents live within 500 m of wetland SH-W-11-10 after the plan.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7698,9 +7151,9 @@
  },
  {
   "id": "shade.heat_cells",
-  "value": 1286,
+  "value": 1229,
   "unit": "cells of 1 ha",
-  "text": "1,286 cells of 100 m are heat cells: at least 200 residents per ha after the plan, buildings on at least 35% of the ground and tree crowns on at most 2%.",
+  "text": "1,229 cells of 100 m are heat cells: at least 200 residents per ha after the plan, buildings on at least 35% of the ground and tree crowns on at most 2%.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7715,9 +7168,9 @@
  },
  {
   "id": "shade.residents_in_heat_cells",
-  "value": 325641,
+  "value": 314398,
   "unit": "residents",
-  "text": "After the housing plan, 325,641 residents (38%) live in heat cells.",
+  "text": "After the housing plan, 314,398 residents (37%) live in heat cells.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7732,9 +7185,9 @@
  },
  {
   "id": "shade.heat_spots",
-  "value": 54,
+  "value": 50,
   "unit": "heat spots",
-  "text": "The heat cells form 54 heat spots of at least 5 cells in the plan's 1 km blocks.",
+  "text": "The heat cells form 50 heat spots of at least 5 cells in the plan's 1 km blocks.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7764,9 +7217,9 @@
  },
  {
   "id": "shade.street_m_planted",
-  "value": 172596,
+  "value": 170433,
   "unit": "m",
-  "text": "Tree rows line 172,596 m of street through the heat spots.",
+  "text": "Tree rows line 170,433 m of street through the heat spots.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7781,9 +7234,9 @@
  },
  {
   "id": "shade.crown_m2_added",
-  "value": 1718194,
+  "value": 1696362,
   "unit": "m2",
-  "text": "The tree rows add 1,718,194 m2 of tree crown.",
+  "text": "The tree rows add 1,696,362 m2 of tree crown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7812,9 +7265,9 @@
  },
  {
   "id": "shade.tree_share_city_after",
-  "value": 0.101,
+  "value": 0.1008,
   "unit": "share of city area",
-  "text": "With the tree rows, tree crowns cover 10.10% of Valencia; greening of freed land is counted separately.",
+  "text": "With the tree rows, tree crowns cover 10.08% of Valencia; greening of freed land is counted separately.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7829,7 +7282,7 @@
  },
  {
   "id": "shade.tree_share_heat_before",
-  "value": 0.002,
+  "value": 0.0021,
   "unit": "share of heat-spot area",
   "text": "Tree crowns cover 0.2% of the heat spots today.",
   "source": {
@@ -7846,9 +7299,9 @@
  },
  {
   "id": "shade.tree_share_heat_after",
-  "value": 0.1839,
+  "value": 0.1892,
   "unit": "share of heat-spot area",
-  "text": "With the tree rows, tree crowns cover 18.4% of the heat spots.",
+  "text": "With the tree rows, tree crowns cover 18.9% of the heat spots.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7878,9 +7331,9 @@
  },
  {
   "id": "shade.residents_shaded_before",
-  "value": 119939,
+  "value": 120489,
   "unit": "residents",
-  "text": "With today's trees, 119,939 residents (14%) would live in a shaded cell after the plan.",
+  "text": "With today's trees, 120,489 residents (14%) would live in a shaded cell after the plan.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7895,9 +7348,9 @@
  },
  {
   "id": "shade.residents_shaded_after",
-  "value": 271700,
+  "value": 271523,
   "unit": "residents",
-  "text": "With the tree rows, 271,700 residents (32%) live in a shaded cell.",
+  "text": "With the tree rows, 271,523 residents (32%) live in a shaded cell.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7912,9 +7365,9 @@
  },
  {
   "id": "shade.residents_benchmark_before",
-  "value": 66668,
+  "value": 67140,
   "unit": "residents",
-  "text": "66,668 residents would live in a cell with at least 30% tree cover with today's trees (3-30-300 rule, https://doi.org/10.1007/s11676-022-01523-z).",
+  "text": "67,140 residents would live in a cell with at least 30% tree cover with today's trees (3-30-300 rule, https://doi.org/10.1007/s11676-022-01523-z).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7929,9 +7382,9 @@
  },
  {
   "id": "shade.residents_benchmark_after",
-  "value": 116950,
+  "value": 117058,
   "unit": "residents",
-  "text": "With the tree rows, 116,950 residents live in a cell with at least 30% tree cover.",
+  "text": "With the tree rows, 117,058 residents live in a cell with at least 30% tree cover.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
