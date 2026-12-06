@@ -1,0 +1,8 @@
+{"fps": 60, "dissolve_s": 0.8,
+ "takes": [
+  {"file": "/Users/johannes/Projects/pangea-hackathon/_agent/entwuerfe/film/nachtdreh/f1-night-glow.mp4",     "from": 0,    "use": [0, 7.0],      "lead_s": 1.0},
+  {"file": "/Users/johannes/Projects/pangea-hackathon/_agent/entwuerfe/film/nachtdreh/f2-golden-city.mp4",    "from": 7,    "use": [7.0, 12.2],   "lead_s": 1.0, "hold_first_s": 0.8},
+  {"file": "/Users/johannes/Projects/pangea-hackathon/_agent/entwuerfe/film/nachtdreh/f3-day-flood-plan.mp4", "from": 11.4, "use": [11.4, 36.2],  "lead_s": 0.7667},
+  {"file": "/Users/johannes/Projects/pangea-hackathon/_agent/entwuerfe/film/nachtdreh/f4-night-plan.mp4",     "from": 35.4, "use": [35.4, 41.2],  "lead_s": 1.0},
+  {"file": "/Users/johannes/Projects/pangea-hackathon/_agent/entwuerfe/film/nachtdreh/f5-golden-end.mp4",     "from": 40.4, "use": [40.4, 45.0],  "lead_s": 1.0}
+ ]}
