@@ -180,7 +180,7 @@ Green land grows by 1,577.0 ha, or 25.1 % (`city_green_area.delta_ha`, `city_gre
 
 **How new green land is valued.** New green land gets the median biomass carbon of today's cells of the same use in Valencia, per hectare of green: 0.785 t for city parks, 0.824 t for floodable city parks, 1.096 t for huerta fields, 1.639 t for Albufera rice paddies, 2.979 t for Albufera dune and marsh, and 11.438 t for tree stands (`analog_city_park`, `analog_floodable_city_park`, `analog_horta_fields`, `analog_albufera_rice`, `analog_albufera_dune_wetland` and `analog_tree_stand`, each with the measure `mgc_per_green_ha`). Where a cell holds more biomass today than this value gives, the cell keeps today's value.
 
-**Worst case.** The district cells that take or could take new residents have a mean green share of 0.094 today (`receiving_cells.green_share_mean`). If every one of them lost all of its green and its biomass, green land would still grow by 1,297.6 ha (`city_green_area.delta_worst_case_ha`), and biomass would hold 29,596 t of carbon, more than the 29,228 t of today (`city_biomass.plan_worst_case_mgc`, `city_biomass.today_mgc`).
+**Worst case.** The district cells that take or could take new residents have a mean green share of 0.095 today (`receiving_cells.green_share_mean`). If every one of them lost all of its green and its biomass, green land would still grow by 1,297.2 ha (`city_green_area.delta_worst_case_ha`), and biomass would hold 29,595 t of carbon, more than the 29,228 t of today (`city_biomass.plan_worst_case_mgc`, `city_biomass.today_mgc`).
 
 **Limits.** The toolkit layer `soil_carbon` is not available yet, so the balance counts green land and carbon in above-ground biomass only. The biomass layer shows the year 2010.
 

@@ -5470,9 +5470,9 @@
   },
   {
    "id": "valencia.green.city_biomass.plan_worst_case_mgc",
-   "value": 29596,
+   "value": 29595,
    "unit": "Mg C",
-   "text": "If every district cell that takes or could take new residents lost all of its biomass, Valencia would hold 29,596 Mg of above-ground biomass carbon in housing plan valencia_housing_v0.",
+   "text": "If every district cell that takes or could take new residents lost all of its biomass, Valencia would hold 29,595 Mg of above-ground biomass carbon in housing plan valencia_housing_v0.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -5661,9 +5661,9 @@
   },
   {
    "id": "valencia.green.city_green_area.delta_worst_case_ha",
-   "value": 1297.6,
+   "value": 1297.2,
    "unit": "ha",
-   "text": "If every district cell that takes or could take new residents lost all of its green, housing plan valencia_housing_v0 would change Valencia's green land by +1,297.6 ha.",
+   "text": "If every district cell that takes or could take new residents lost all of its green, housing plan valencia_housing_v0 would change Valencia's green land by +1,297.2 ha.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6242,7 +6242,7 @@
    "id": "valencia.green.receiving_cells.breaking_rule_count",
    "value": 0,
    "unit": "cells",
-   "text": "0 of the 27 district cells without residents today break the receiving rule of build_plan.py.",
+   "text": "0 of the 2 district cells without residents today break the receiving rule of build_plan.py.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6310,9 +6310,9 @@
   },
   {
    "id": "valencia.green.receiving_cells.green_share_mean",
-   "value": 0.094,
+   "value": 0.095,
    "unit": "share",
-   "text": "The 3,955 district cells that take or could take new residents have a mean green share of 0.094 today.",
+   "text": "The 3,930 district cells that take or could take new residents have a mean green share of 0.095 today.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6377,9 +6377,9 @@
   },
   {
    "id": "valencia.green_access.change.from_new_green",
-   "value": 102755,
+   "value": 84369,
    "unit": "residents",
-   "text": "Part of the change in residents within 300 m of a green space that comes from the freed land turned green in housing plan valencia_housing_v0 v0e.",
+   "text": "Part of the change in residents within 300 m of a green space that comes from the freed land turned green in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6411,9 +6411,9 @@
   },
   {
    "id": "valencia.green_access.change.from_residents_moving",
-   "value": -40674,
+   "value": -24030,
    "unit": "residents",
-   "text": "Part of the change in residents within 300 m of a green space that comes from residents moving in housing plan valencia_housing_v0 v0e, with today's green spaces.",
+   "text": "Part of the change in residents within 300 m of a green space that comes from residents moving in housing plan valencia_housing_v0 v0f, with today's green spaces.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6445,9 +6445,9 @@
   },
   {
    "id": "valencia.green_access.change.residents_within_300m",
-   "value": 62081,
+   "value": 60339,
    "unit": "residents",
-   "text": "Change in the number of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0e.",
+   "text": "Change in the number of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6479,9 +6479,9 @@
   },
   {
    "id": "valencia.green_access.change.share_within_300m_pp",
-   "value": 7.2,
+   "value": 7.0,
    "unit": "percentage points",
-   "text": "Change in the share of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0e.",
+   "text": "Change in the share of residents within 300 m of a green space of at least 1 ha from today to housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6513,9 +6513,9 @@
   },
   {
    "id": "valencia.green_access.g_01.residents_beyond_300m",
-   "value": 21965,
+   "value": 23794,
    "unit": "residents",
-   "text": "Residents of plan district D-06-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-06-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6548,9 +6548,9 @@
   },
   {
    "id": "valencia.green_access.g_02.residents_beyond_300m",
-   "value": 17901,
+   "value": 18691,
    "unit": "residents",
-   "text": "Residents of plan district D-05-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-05-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6583,9 +6583,9 @@
   },
   {
    "id": "valencia.green_access.g_03.residents_beyond_300m",
-   "value": 17766,
+   "value": 17840,
    "unit": "residents",
-   "text": "Residents of plan district D-06-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-06-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6618,9 +6618,9 @@
   },
   {
    "id": "valencia.green_access.g_04.residents_beyond_300m",
-   "value": 13082,
+   "value": 13081,
    "unit": "residents",
-   "text": "Residents of plan district D-03-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-03-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6655,7 +6655,7 @@
    "id": "valencia.green_access.g_05.residents_beyond_300m",
    "value": 12960,
    "unit": "residents",
-   "text": "Residents of plan district D-04-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-04-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6690,7 +6690,7 @@
    "id": "valencia.green_access.g_06.residents_beyond_300m",
    "value": 12171,
    "unit": "residents",
-   "text": "Residents of plan district D-10-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-10-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6725,7 +6725,7 @@
    "id": "valencia.green_access.g_07.residents_beyond_300m",
    "value": 11917,
    "unit": "residents",
-   "text": "Residents of plan district D-06-10 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-06-10 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6760,7 +6760,7 @@
    "id": "valencia.green_access.g_08.residents_beyond_300m",
    "value": 10340,
    "unit": "residents",
-   "text": "Residents of plan district D-09-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-09-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6793,9 +6793,9 @@
   },
   {
    "id": "valencia.green_access.g_09.residents_beyond_300m",
-   "value": 9902,
+   "value": 9953,
    "unit": "residents",
-   "text": "Residents of plan district D-05-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-05-08 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6830,7 +6830,7 @@
    "id": "valencia.green_access.g_10.residents_beyond_300m",
    "value": 9132,
    "unit": "residents",
-   "text": "Residents of plan district D-07-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of plan district D-07-11 who live farther than 300 m in a straight line from a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6865,7 +6865,7 @@
    "id": "valencia.green_access.plan.green_spaces_count",
    "value": 630,
    "unit": "count",
-   "text": "Green spaces of at least 1 ha in the same tiles in housing plan valencia_housing_v0 v0e.",
+   "text": "Green spaces of at least 1 ha in the same tiles in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6897,9 +6897,9 @@
   },
   {
    "id": "valencia.green_access.plan.residents_beyond_300m",
-   "value": 247297,
+   "value": 249039,
    "unit": "residents",
-   "text": "Residents of Valencia who live farther than 300 m in a straight line from any green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of Valencia who live farther than 300 m in a straight line from any green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6931,9 +6931,9 @@
   },
   {
    "id": "valencia.green_access.plan.residents_within_300m",
-   "value": 612728,
+   "value": 610986,
    "unit": "residents",
-   "text": "Residents of Valencia who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Residents of Valencia who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6965,9 +6965,9 @@
   },
   {
    "id": "valencia.green_access.plan.share_within_300m_pct",
-   "value": 71.2,
+   "value": 71.0,
    "unit": "%",
-   "text": "Share of Valencia's residents who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Share of Valencia's residents who live within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -6999,9 +6999,9 @@
   },
   {
    "id": "valencia.green_access.sensitivity_cropland.plan_share_pct",
-   "value": 72.4,
+   "value": 72.2,
    "unit": "%",
-   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e, with cropland counted as green.",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0f, with cropland counted as green.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -7062,9 +7062,9 @@
   },
   {
    "id": "valencia.green_access.sensitivity_half_ha.plan_share_pct",
-   "value": 80.8,
+   "value": 80.5,
    "unit": "%",
-   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 0.5 ha in housing plan valencia_housing_v0 v0e.",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 0.5 ha in housing plan valencia_housing_v0 v0f.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -7125,9 +7125,9 @@
   },
   {
    "id": "valencia.green_access.sensitivity_no_opening.plan_share_pct",
-   "value": 85.0,
+   "value": 84.7,
    "unit": "%",
-   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0e, with tree-lined streets and narrow strips counted as green space.",
+   "text": "Share of Valencia's residents within 300 m in a straight line of a green space of at least 1 ha in housing plan valencia_housing_v0 v0f, with tree-lined streets and narrow strips counted as green space.",
    "verified": true,
    "call_id": "28b471bd4bc88dc6",
    "data_version": "2026-12-02b",
@@ -13773,11 +13773,12 @@
     "output": "plan/capacity.json",
     "path": "variants.all_uses_newcomers.added_storeys.median",
     "round": 1
-   }
+   },
+   "raw": 3.15
   },
   {
    "id": "valencia.plan_capacity.all_uses_newcomers.added_storeys_p90",
-   "value": 11.5,
+   "value": 13.2,
    "unit": "storeys",
    "text": "90th percentile of the storeys added per receiving cell of plan v0e (floor area of all uses at today's city-wide ratio per newcomer).",
    "verified": true,
@@ -13805,11 +13806,12 @@
     "output": "plan/capacity.json",
     "path": "variants.all_uses_newcomers.added_storeys.p90",
     "round": 1
-   }
+   },
+   "raw": 13.21
   },
   {
    "id": "valencia.plan_capacity.all_uses_newcomers.cells_over_2_storeys_count",
-   "value": 1199,
+   "value": 1244,
    "unit": "count",
    "text": "Receiving cells of plan v0e that need more than two added storeys (floor area of all uses at today's city-wide ratio per newcomer).",
    "verified": true,
@@ -14080,7 +14082,7 @@
   },
   {
    "id": "valencia.plan_capacity.homes_all.added_storeys_p90",
-   "value": 1.6,
+   "value": 1.7,
    "unit": "storeys",
    "text": "90th percentile of the storeys added per receiving cell of plan v0e (all residents after the move at 39.89 m2 against all of today's floor area).",
    "verified": true,
@@ -14109,11 +14111,11 @@
     "path": "variants.homes_all_residents.added_storeys.p90",
     "round": 1
    },
-   "raw": 1.62
+   "raw": 1.72
   },
   {
    "id": "valencia.plan_capacity.homes_all.cells_over_2_storeys_count",
-   "value": 156,
+   "value": 175,
    "unit": "count",
    "text": "Receiving cells of plan v0e that need more than two added storeys (all residents after the move at 39.89 m2 against all of today's floor area).",
    "verified": true,
@@ -14206,12 +14208,11 @@
     "output": "plan/capacity.json",
     "path": "variants.homes_newcomers.added_storeys.median",
     "round": 1
-   },
-   "raw": 1.22
+   }
   },
   {
    "id": "valencia.plan_capacity.homes_newcomers.added_storeys_p90",
-   "value": 4.4,
+   "value": 5.0,
    "unit": "storeys",
    "text": "90th percentile of the storeys added per receiving cell of plan v0e (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
    "verified": true,
@@ -14240,11 +14241,11 @@
     "path": "variants.homes_newcomers.added_storeys.p90",
     "round": 1
    },
-   "raw": 4.38
+   "raw": 5.04
   },
   {
    "id": "valencia.plan_capacity.homes_newcomers.cells_over_10_storeys_count",
-   "value": 50,
+   "value": 64,
    "unit": "count",
    "text": "Receiving cells of plan v0e whose newcomers need more than ten added storeys of homes on today's footprint.",
    "verified": true,
@@ -14276,7 +14277,7 @@
   },
   {
    "id": "valencia.plan_capacity.homes_newcomers.cells_over_2_storeys_count",
-   "value": 568,
+   "value": 605,
    "unit": "count",
    "text": "Receiving cells of plan v0e that need more than two added storeys (homes of 39.89 m2 per newcomer, new storeys on today's footprint).",
    "verified": true,
@@ -14308,7 +14309,7 @@
   },
   {
    "id": "valencia.plan_capacity.homes_newcomers.residents_over_10_storeys",
-   "value": 10190,
+   "value": 13000,
    "unit": "residents",
    "text": "Residents that plan v0e moves into receiving cells that would need more than ten added storeys of homes.",
    "verified": true,
@@ -14337,11 +14338,11 @@
     "path": "residents_moved_into_cells_over_10_homes",
     "round": -1
    },
-   "raw": 10189
+   "raw": 12997
   },
   {
    "id": "valencia.plan_capacity.limit_2_storeys.all_uses_movers_fit",
-   "value": 123800,
+   "value": 109600,
    "unit": "residents",
    "text": "Movers that the eligible receiving cells of plan v0e could take with at most 2 added storeys per cell and the density cap (floor area of all uses at today's ratio per resident).",
    "verified": true,
@@ -14370,11 +14371,11 @@
     "path": "movers_fit_with_storey_limit.2.all_uses.movers_fit_all_eligible_cells",
     "round": -2
    },
-   "raw": 123758
+   "raw": 109564
   },
   {
    "id": "valencia.plan_capacity.limit_2_storeys.homes_movers_fit",
-   "value": 241300,
+   "value": 210200,
    "unit": "residents",
    "text": "Movers that the eligible receiving cells of plan v0e could take with at most 2 added storeys per cell and the density cap (homes of 39.89 m2 per resident).",
    "verified": true,
@@ -14403,11 +14404,11 @@
     "path": "movers_fit_with_storey_limit.2.homes.movers_fit_all_eligible_cells",
     "round": -2
    },
-   "raw": 241342
+   "raw": 210222
   },
   {
    "id": "valencia.plan_capacity.limit_3_storeys.all_uses_movers_fit",
-   "value": 170800,
+   "value": 149800,
    "unit": "residents",
    "text": "Movers that the eligible receiving cells of plan v0e could take with at most 3 added storeys per cell and the density cap (floor area of all uses at today's ratio per resident).",
    "verified": true,
@@ -14436,11 +14437,11 @@
     "path": "movers_fit_with_storey_limit.3.all_uses.movers_fit_all_eligible_cells",
     "round": -2
    },
-   "raw": 170817
+   "raw": 149803
   },
   {
    "id": "valencia.plan_capacity.receiving.cells_count",
-   "value": 1858,
+   "value": 1920,
    "unit": "count",
    "text": "Receiving cells of plan v0e that take residents who move.",
    "verified": true,
@@ -14472,7 +14473,7 @@
   },
   {
    "id": "valencia.plan_long_moves.over_10km.nearer_allowed_area_m2",
-   "value": 7100,
+   "value": 442400,
    "unit": "m2",
    "text": "Area of the allowed built land nearer to those residents than their nearest v0e receiving cell.",
    "verified": true,
@@ -14508,11 +14509,11 @@
     "path": "nearer_allowed_land.area_m2",
     "round": -2
    },
-   "raw": 7136
+   "raw": 442419
   },
   {
    "id": "valencia.plan_long_moves.over_10km.nearer_allowed_capacity_residents",
-   "value": 224,
+   "value": 13872,
    "unit": "residents",
    "text": "Residents that the nearer allowed built land could hold at the density cap of plan v0e.",
    "verified": true,
@@ -14551,7 +14552,7 @@
   },
   {
    "id": "valencia.plan_long_moves.over_10km.nearer_allowed_land_residents",
-   "value": 8065,
+   "value": 8795,
    "unit": "residents",
    "text": "Of those residents, the ones with allowed built land nearer than their nearest v0e receiving cell.",
    "verified": true,
@@ -14590,7 +14591,7 @@
   },
   {
    "id": "valencia.plan_long_moves.over_10km.nearer_safe_area_m2",
-   "value": 817000,
+   "value": 3826000,
    "unit": "m2",
    "text": "Safe land of any land cover nearer to those residents than their nearest v0e receiving cell.",
    "verified": true,
@@ -14626,11 +14627,11 @@
     "path": "nearer_safe_land.area_m2",
     "round": -3
    },
-   "raw": 817456
+   "raw": 3825520
   },
   {
    "id": "valencia.plan_long_moves.over_10km.nearer_safe_capacity_residents",
-   "value": 25630,
+   "value": 119950,
    "unit": "residents",
    "text": "Residents that the nearer safe land of any land cover could hold at the density cap of plan v0e.",
    "verified": true,
@@ -14666,11 +14667,11 @@
     "path": "nearer_safe_land.residents_at_density_cap",
     "round": -1
    },
-   "raw": 25631
+   "raw": 119946
   },
   {
    "id": "valencia.plan_long_moves.over_10km.nearer_safe_unprotected_area_m2",
-   "value": 54000,
+   "value": 3062000,
    "unit": "m2",
    "text": "Part of that nearer safe land that lies outside the protected areas of the city export.",
    "verified": true,
@@ -14706,11 +14707,11 @@
     "path": "nearer_safe_land.area_outside_protected_areas_m2",
     "round": -3
    },
-   "raw": 54322
+   "raw": 3062387
   },
   {
    "id": "valencia.plan_long_moves.over_10km.nearer_v1_receiving_residents",
-   "value": 41,
+   "value": 8795,
    "unit": "residents",
    "text": "Of those residents, the ones with a plan v1 receiving cell nearer than their nearest v0e receiving cell.",
    "verified": true,
@@ -14749,7 +14750,7 @@
   },
   {
    "id": "valencia.plan_long_moves.over_10km.residents",
-   "value": 8065,
+   "value": 8795,
    "unit": "residents",
    "text": "Residents of plan v0e whose nearest receiving cell is more than 10 km away.",
    "verified": true,
@@ -14788,7 +14789,7 @@
   },
   {
    "id": "valencia.plan_long_moves.over_10km.stay_v1_residents",
-   "value": 0,
+   "value": 3,
    "unit": "residents",
    "text": "Of those residents, the ones the 20 m cut of plan v1 would let stay on the safe part of their own cell.",
    "verified": true,
@@ -14891,7 +14892,7 @@
   },
   {
    "id": "valencia.plan_phases.phase1.move_distance_mean_m",
-   "value": 1560,
+   "value": 2130,
    "unit": "m",
    "text": "Mean straight-line move of the residents who move in phase 1 (wet in the 1-in-10-year river flood).",
    "verified": true,
@@ -14919,7 +14920,7 @@
     "path": "phases[phase=1].move_distance_mean_m",
     "round": -1
    },
-   "raw": 1556
+   "raw": 2133
   },
   {
    "id": "valencia.plan_phases.phase1.residents",
@@ -15018,7 +15019,7 @@
   },
   {
    "id": "valencia.plan_phases.phase2.move_distance_mean_m",
-   "value": 1340,
+   "value": 1860,
    "unit": "m",
    "text": "Mean straight-line move of the residents who move in phase 2 (wet from the 1-in-100-year river flood).",
    "verified": true,
@@ -15046,7 +15047,7 @@
     "path": "phases[phase=2].move_distance_mean_m",
     "round": -1
    },
-   "raw": 1337
+   "raw": 1863
   },
   {
    "id": "valencia.plan_phases.phase2.residents",
@@ -15145,7 +15146,7 @@
   },
   {
    "id": "valencia.plan_phases.phase3.move_distance_mean_m",
-   "value": 2300,
+   "value": 2850,
    "unit": "m",
    "text": "Mean straight-line move of the residents who move in phase 3 (wet only in the 1-in-500-year river flood, or in another zone, or an edge cell).",
    "verified": true,
@@ -15173,7 +15174,7 @@
     "path": "phases[phase=3].move_distance_mean_m",
     "round": -1
    },
-   "raw": 2299
+   "raw": 2854
   },
   {
    "id": "valencia.plan_phases.phase3.residents",
