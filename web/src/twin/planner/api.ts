@@ -58,8 +58,12 @@ export interface KpiDef {
   available: boolean;
   unavailable_reason?: string;
   calibration?: Calibration;
-  /** Reference that turns a change into score units. */
-  scale?: number;
+  /** Reference that turns a change into score units; null when the parameter is not scored. */
+  scale?: number | null;
+  /** False for parameters that are shown but do not count in the score (safety, locks). */
+  scored?: boolean;
+  /** How the parameter is counted, in one or two sentences. */
+  definition?: string;
 }
 
 export interface LockDef {
@@ -240,16 +244,23 @@ export interface Candidate {
   kpi_deltas: { key: string; delta: number }[];
 }
 
+/** Suitability grid: city-grids encoding; bytes 1 to 255 map linearly from score_min to score_max, 0 is not allowed. */
+export interface SuitabilityJson extends Omit<GridJson, "encoding"> {
+  encoding: { scale?: number; score_min?: number; score_max?: number };
+}
+
 export interface Optimization {
   illustrative?: boolean;
   project_id: string;
   object_type: string;
   size: number;
   weights: Weights;
-  suitability: GridJson;
+  suitability: SuitabilityJson;
   candidates: Candidate[];
   method: { name: string; anchors_evaluated: number; elapsed_ms: number };
   receipt_ids: string[];
+  /** Plain-language notes on the search, e.g. the lattice step or why no candidate exists. */
+  notes?: string[];
 }
 
 export class ImpactApiError extends Error {
@@ -340,7 +351,7 @@ export function useOptimization(project: string, body: OptimizeRequest | null) {
     queryKey: keys.optimize(project, body),
     queryFn: async ({ signal }) => {
       const result = await call<Optimization>(`${base(project)}/optimize`, signal, body);
-      return { ...result, grid: decodeGrid(result.suitability) };
+      return { ...result, grid: decodeGrid(result.suitability as GridJson) };
     },
     enabled: body !== null,
     staleTime: Infinity,
