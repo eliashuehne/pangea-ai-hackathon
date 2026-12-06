@@ -1,0 +1,70 @@
+import type {
+  CityQuery,
+  LayerList,
+  NumberList,
+  ProjectCreate,
+  ProjectDetail,
+  ProjectList,
+  ReceiptList,
+} from "./types";
+
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
+// FastAPI returns {detail: string} for HTTPException and {detail: [{msg, loc}]} for validation errors.
+function detailText(body: unknown, status: number): string {
+  const detail = (body as { detail?: unknown } | null)?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((item) => {
+        const entry = item as { msg?: string; loc?: unknown[] };
+        const field = entry.loc?.slice(1).join(".");
+        return field ? `${field}: ${entry.msg}` : entry.msg;
+      })
+      .join("; ");
+  }
+  return `The API returned HTTP ${status}`;
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`/api/v1${path}`, {
+    ...init,
+    headers: {
+      Accept: "application/json",
+      ...(init?.body ? { "Content-Type": "application/json" } : {}),
+      ...init?.headers,
+    },
+  });
+  const body: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new ApiError(response.status, detailText(body, response.status));
+  }
+  return body as T;
+}
+
+const enc = encodeURIComponent;
+
+export const api = {
+  listProjects: () => request<ProjectList>("/projects"),
+  getProject: (id: string) => request<ProjectDetail>(`/projects/${enc(id)}`),
+  createProject: (body: ProjectCreate) =>
+    request<ProjectDetail>("/projects", { method: "POST", body: JSON.stringify(body) }),
+  locate: (id: string, body: CityQuery) =>
+    request<ProjectDetail>(`/projects/${enc(id)}/locate`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  startImport: (id: string) =>
+    request<ProjectDetail>(`/projects/${enc(id)}/imports`, { method: "POST" }),
+  listLayers: (id: string) => request<LayerList>(`/projects/${enc(id)}/layers`),
+  listNumbers: (id: string) => request<NumberList>(`/projects/${enc(id)}/numbers`),
+  listReceipts: (id: string) => request<ReceiptList>(`/projects/${enc(id)}/receipts`),
+};

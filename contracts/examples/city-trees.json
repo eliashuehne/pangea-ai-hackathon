@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "receipt_ids": [
+    "f918acca8b8e9845",
+    "3196f065595ece15",
+    "28b471bd4bc88dc6",
+    "b0896891eb575025"
+  ],
+  "per_source": {
+    "tree_cover": 82620,
+    "street": 58157
+  },
+  "note": "tree_cover trees are placed in 20 m cells in proportion to the land_cover tree cover share (at most two per cell, only where the boundary-clipped cover grid has values), with the tree_height grid as height. street trees line primary, secondary and tertiary roads every 14 m for the look of the scene; they are not counted in any number.",
+  "count": 140777,
+  "trees": [
+    [
+      3163,
+      15898,
+      6.0
+    ],
+    [
+      3180,
+      15912,
+      6.0
+    ],
+    [
+      3185,
+      15899,
+      6.0
+    ]
+  ]
+}

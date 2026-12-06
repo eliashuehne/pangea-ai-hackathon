@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "source": "IGN Spain (Instituto Geografico Nacional), WMS https://www.ign.es/wms-inspire/pnoa-ma, layer OI.OrthoimageCoverage",
+  "licence": "CC BY 4.0 scne.es",
+  "attribution": "PNOA CC BY 4.0 scne.es",
+  "fetched": "2026-12-05",
+  "note": "Aerial photos (PNOA orthoimagery, IGN Spain) brought in by Johannes's twin world study (PR #78). They are a picture of the ground, not a data source: no number in the twin comes from them. Images are served at /api/v1/projects/{id}/city/ortho/{file}, coarsest first.",
+  "receipt_ids": [],
+  "images": [
+    {
+      "file": "oldtown.jpg",
+      "bounds_lonlat": [
+        -0.392,
+        39.464,
+        -0.362,
+        39.486
+      ],
+      "width": 3072,
+      "height": 2897,
+      "m_per_px": 0.84,
+      "request": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:4326&BBOX=39.464,-0.392,39.486,-0.362&WIDTH=3072&HEIGHT=2897&FORMAT=image/jpeg"
+    }
+  ]
+}

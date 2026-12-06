@@ -7,7 +7,7 @@
 
 import { PALETTE, rgb, mix, clamp01, smooth } from '../../core/style.js';
 import { SOURCES } from '../../core/sources.js';
-import { CODE } from './code.js';
+import { CODE, shortCard, sentences } from './code.js';
 
 const PICK_ONLY = [0, 0, 0, 1]; // drawn with one step of alpha: invisible, still takes clicks
 const ROOF_LIFT_M = 0.3; // roof plate above the roof, below the solar plates of layers/systems.js
@@ -110,4 +110,64 @@ export function legend(mod) {
   if (mod.flows && mod.flows.length) out.push(`${sw(PALETTE.plan)}<b>Arcs</b> The largest moves, from the freed land to their district.`);
   if (mod.missing && mod.missing.length) out.push(`<span style="color:${PALETTE.warn}">The twin could not load these plan files: ${mod.missing.join(', ')}.</span>`);
   return out.join('</div><div class="legend-block">');
+}
+
+// ---- cards on click, in the brevity of the legends (see shortCard in code.js)
+
+// A housing district. The surface builds its sentence and its comparison of today and plan from the
+// rows "Residents in the plan", "Residents here today" and "Residents moving in" (core/surface/detail.js):
+// those three keep their words.
+const DISTRICT_LABELS = {
+  'Check with read_sites': 'Check',
+  'Area read by read_sites': 'Area, read_sites',
+  'Density on that area': 'Density, read_sites',
+  'Data gaps in the check': 'Data gaps',
+  'Area of the grid cells': 'Area, 100 m cells',
+  'Density on the grid cells': 'Density, 100 m cells'
+};
+const DISTRICT_FIRST = ['Residents here today', 'Residents moving in', 'Residents in the plan', 'Check', 'Built footprint, unchanged'];
+const PLACED = 'Outside every counted hazard zone, on land built today.';
+function districtNote(note) {
+  if (note.includes('read_sites has read this district back')) return `${PLACED} read_sites confirms it: inside the city, no residents and no built surface in a zone it models here.`;
+  if (note.includes('A read_sites call for this district is logged')) return `${PLACED} A read_sites call is logged, but the plan file does not mark the district as verified.`;
+  if (note.includes('with read_sites is pending')) return `${PLACED} Not checked with read_sites yet.`;
+  return note;
+}
+const districtKicker = (k) => k.replace(' · checked with read_sites', '').replace(' · declared, not verified', ' · not verified yet');
+
+// Freed land. E1 draws no planting, so the sentence about the planting on the map goes.
+const freedLabel = (l) =>
+  ({ 'Land cover the use aims for': 'Target land cover', 'Counted zones on this land': 'Zones on this land' })[l] ||
+  (l.startsWith('Sources named in ') ? 'Sources' : undefined);
+const FREED_FIRST = ['New use', 'Zones on this land', 'Residents today', 'Residents in the plan', 'Area'];
+function freedNote(note) {
+  const m = /^(?:Reason given in [^:]+: (.*?)\s*)?In the plan, the residents of this land move to housing districts/.exec(note);
+  if (!m) return note;
+  return [m[1] ? sentences(m[1])[0] : '', 'Its residents move to housing districts.'].filter(Boolean).join(' ');
+}
+
+// A move: the arc between the two blocks is drawn by the twin, a display choice the card keeps.
+function moveNote(note) {
+  const m = /^A block is (\d+) × \d+ cells of the 100 m grid\. (\S+) names only the two blocks\./.exec(note);
+  return m ? `${m[2]} names two blocks of ${m[1]} × ${m[1]} cells. The arc runs from a piece of freed land in the first to a piece of the district in the second.` : note;
+}
+
+// The key figures behind the button "Plan figures and receipts". The card is titled as the plan's, and the
+// one row of today says so, so "with the plan" can go from the other rows.
+const FIGURE_LABELS = (l) =>
+  ({ 'Green area gained with the plan': 'Green area gained', 'Green area with the plan': 'Green area in the plan' })[l] ||
+  (l.endsWith(' with the plan') ? l.slice(0, -' with the plan'.length) : undefined);
+function figuresNote(note) {
+  const m = /A row marked "([^"]+)" is declared by the plan in (\S+) and has no verified entry/.exec(note);
+  return m ? `A row marked "${m[1]}" is declared in ${m[2]}.` : note;
+}
+
+/** A card of the plan module in E1: shorter labels and notes, the telling rows first. */
+export function card(c) {
+  const k = (c && c.kicker) || '';
+  if (k.startsWith('Plan · housing district')) return shortCard(c, DISTRICT_LABELS, districtNote, { first: DISTRICT_FIRST, kicker: districtKicker });
+  if (k.startsWith('Plan · freed land')) return shortCard(c, freedLabel, freedNote, { first: FREED_FIRST });
+  if (k.startsWith('Plan · move')) return shortCard(c, {}, moveNote);
+  if (k.startsWith('Plan · key figures')) return shortCard(c, FIGURE_LABELS, figuresNote);
+  return c;
 }

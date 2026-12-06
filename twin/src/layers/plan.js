@@ -401,7 +401,7 @@ export default {
     button.setAttribute('aria-label', 'Open the key figures of the plan with their receipts');
     button.addEventListener('click', () => {
       this.selected = null;
-      ctx.select(this.figuresCard(ctx));
+      ctx.select(E1 ? e1.card(this.figuresCard(ctx)) : this.figuresCard(ctx));
     });
     slot.replaceChildren(button);
     this.slot = slot;
@@ -866,6 +866,7 @@ export default {
       card = this.moveCard(d);
       paths = [d.path];
     }
+    if (E1 && card) card = e1.card(card);
     // the clicked object stays outlined while its card is open
     this.selected = card ? { card, paths: paths.map((path) => ({ path })) } : null;
     return card;

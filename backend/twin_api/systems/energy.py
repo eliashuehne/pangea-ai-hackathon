@@ -1082,6 +1082,8 @@ TEXTS = {
     "ground.capacity_mwp": "Installed ground solar power on bare land and paved yards outside every counted zone.",
     "ground.yield_gwh": "Yearly ground solar yield.",
     "wind.turbines_count": "Wind turbines that fit on safe land that is not green and away from homes.",
+    "wind.threshold_w_m2": "Lowest wind power density of wind power class 3 ('Fair') at 50 m; classes 1 and 2 are 'Poor' and 'Marginal' (NREL wind resource atlas).",
+    "wind_cell_02.power_w_m2": "Wind power density at 100 m on the windiest cell outside every counted zone that is not green; it falls short of the class 3 threshold, so the plan builds no wind turbine.",
     "wind_cell_01.turbine_gwh": "Yearly yield one 3.4 MW turbine would have on Valencia's windiest safe cell, which is green land and therefore not used.",
     "wind_cell_02.turbine_gwh": "Yearly yield one 3.4 MW turbine would have on the windiest safe cell that is not green, which lies too close to plan homes and is therefore not used.",
     "local.supply_gwh": "Yearly electricity from sun and wind inside the city.",
@@ -1161,6 +1163,7 @@ def register_values(cfg, dem, roof, ground, wnd, ss, lines, totals, rc, dist, pr
         "ground_capacity_mwp": round(ground["kwp"] / 1000, 2),
         "ground_yield_gwh": round(ground["mwh_per_year"] / 1000, 2),
         "wind_turbines_count": wnd["turbines"],
+        "wind_cell_02_power_w_m2": round(next((c["wind_power_w_m2"] for c in wnd.get("checks", []) if c["id"] == "WC-02"), 0.0), 1),
         "wind_cell_01_gwh": round(checks["WC-01"]["aep_mwh"] / 1000, 2) if "WC-01" in checks else None,
         "wind_cell_02_gwh": round(checks["WC-02"]["aep_mwh"] / 1000, 2) if "WC-02" in checks else None,
         "local_supply_gwh": totals["supply_gwh"],
@@ -1177,7 +1180,7 @@ def register_values(cfg, dem, roof, ground, wnd, ss, lines, totals, rc, dist, pr
     }
 
 
-def numbers(cfg, reg, ss, wnd, verified_receipts) -> dict:
+def numbers(cfg, reg, ss, wnd, verified_receipts, wind_decision_receipt=None) -> dict:
     d, s_, g = cfg["demand"], cfg["supply"], cfg["grid"]
     city = cfg["inputs"]["city_read"]["call_id"]
     inp = cfg["inputs"]
@@ -1315,6 +1318,14 @@ def numbers(cfg, reg, ss, wnd, verified_receipts) -> dict:
         out.append(e(f"wind_cell_{k:02d}.turbine_gwh", reg[key], "GWh per year",
                      sc(key, "Weibull k from wind_power_100m and wind_speed_100m (air 1.225 kg/m3), IEA 3.4 MW 130 m power curve, 8,760 h",
                         [inp["grid_land_energy"]["path"], inp["grid_ghi_wind_speed"]["path"]], grids + [inp["grid_ghi_wind_speed"]["call_id"]])))
+    thr = s_["wind"]["threshold"]
+    out += [
+        e("wind.threshold_w_m2", thr["power_density_w_m2"], "W/m2 at 50 m", ext(thr["url"], thr["source"], thr["rule"])),
+    ]
+    if wind_decision_receipt:
+        out.append(e("wind_cell_02.power_w_m2", reg["wind_cell_02_power_w_m2"], "W/m2 at 100 m",
+                     {"kind": "toolkit", "tool": "read_sites", "call_id": wind_decision_receipt,
+                      "path": "payload.sites[id=WC-02].values.wind_power_100m.value", "round": 1}))
     out += [
         e("local.supply_gwh", reg["local_supply_gwh"], "GWh per year",
           sc("local_supply_gwh", "rooftop solar + ground solar + wind", supply_files, supply_ids)),
@@ -1449,6 +1460,20 @@ def main() -> int:
           "plan": "Energy sites for the Valencia plan; numbers per site, receipts from read_sites",
           "features": feats}
     write_json(OUT_GEOJSON, gj)
+    # Why no wind turbine: the windiest safe, non-green cell against the class 3 threshold.
+    thr = cfg["supply"]["wind"]["threshold"]
+    wc2 = next((f["properties"] for f in feats if f["properties"]["id"] == "WC-02"), None)
+    wind_decision = None
+    if wc2:
+        wind_decision = {
+            "cell": "WC-02", "wind_power_w_m2_at_100m": wc2["wind_power_w_m2"], "receipt": wc2.get("receipt"),
+            "verified": wc2.get("verified"), "threshold_w_m2_at_50m": thr["power_density_w_m2"],
+            "threshold_source": thr["url"], "below_threshold": wc2["wind_power_w_m2"] < thr["power_density_w_m2"],
+            "readme_sentence": (f"The plan builds no wind turbine: the windiest cell outside every counted zone that is not green "
+                                f"has {wc2['wind_power_w_m2']:.0f} W/m2 of wind power at 100 m (Global Wind Atlas, read_sites "
+                                f"{wc2.get('receipt')}), below the {thr['power_density_w_m2']} W/m2 at 50 m where NREL's wind power "
+                                f"class 3 begins; classes 1 and 2 are rated poor and marginal."),
+        }
     meta = {
         "system": "energy", "data_version": cfg["data_version"], "script": SCRIPT,
         "plan_files": {"districts": cfg["inputs"]["plan_districts"], "freed_land": cfg["inputs"]["plan_freed_land"],
@@ -1458,6 +1483,7 @@ def main() -> int:
                  "replacements": len(repl_feats), "power_lines": lines, "power_plants_in_city": n_plants},
         "totals": totals, "receipts": rc, "districts": dist, "load_profile": prof,
         "register": register_values(cfg, dem, roof, ground, wnd, ss_feats, lines, totals, rc, dist, prof),
+        "wind_decision": wind_decision,
         "limits": [
             "Other electricity (Valencia's 2020 use per resident) contains today's cooling of homes and other buildings, "
             "which the cooling demand counts again; no source used here gives today's cooling electricity, so the total "
@@ -1477,7 +1503,8 @@ def main() -> int:
         "sources": {k: v for k, v in cfg["inputs"].items()},
     }
     write_json(OUT_META, meta)
-    write_json(OUT_NUMBERS, numbers(cfg, meta["register"], ss_feats, wnd, verified_receipts))
+    write_json(OUT_NUMBERS, numbers(cfg, meta["register"], ss_feats, wnd, verified_receipts,
+                                      wind_decision["receipt"] if wind_decision and wind_decision.get("verified") else None))
     write_requests(feats, receipts)
     if "--requests" in sys.argv:
         write_json(Path(sys.argv[sys.argv.index("--requests") + 1]), receipt_requests(feats))

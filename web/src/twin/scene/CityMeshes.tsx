@@ -1,0 +1,39 @@
+import { useMemo } from "react";
+import * as THREE from "three";
+import type { MeshArrays } from "../geometry.worker";
+import { createBuildingMaterial, createRoadMaterial } from "../materials";
+
+function toGeometry(m: MeshArrays): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(m.position, 3));
+  g.setAttribute("normal", new THREE.BufferAttribute(m.normal, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(m.color, 3));
+  g.setAttribute("extra", new THREE.BufferAttribute(m.extra, 4));
+  g.setIndex(new THREE.BufferAttribute(m.index, 1));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(m.center[0], 20, m.center[1]), m.radius);
+  return g;
+}
+
+export function Buildings({ tiles }: { tiles: MeshArrays[] }) {
+  const material = useMemo(createBuildingMaterial, []);
+  const geometries = useMemo(() => tiles.map(toGeometry), [tiles]);
+  return (
+    <group>
+      {geometries.map((g, i) => (
+        <mesh key={i} geometry={g} material={material} castShadow receiveShadow />
+      ))}
+    </group>
+  );
+}
+
+export function Roads({ meshes }: { meshes: MeshArrays[] }) {
+  const material = useMemo(createRoadMaterial, []);
+  const geometries = useMemo(() => meshes.map(toGeometry), [meshes]);
+  return (
+    <group>
+      {geometries.map((g, i) => (
+        <mesh key={i} geometry={g} material={material} receiveShadow renderOrder={1} />
+      ))}
+    </group>
+  );
+}

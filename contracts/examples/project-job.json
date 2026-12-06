@@ -1,0 +1,13 @@
+{
+  "id": "3b42099921d341fabd88c6e1b45b8510",
+  "project_id": "valencia-redesign",
+  "kind": "import",
+  "state": "succeeded",
+  "step": null,
+  "steps_done": 13,
+  "steps_total": 13,
+  "message": "Skipped: Wildfire and land cover grid (20 m), part 1 of 2: Replay mode: data/calllog.jsonl has no finished call with these arguments. A live import (worker with a PangeAI login) fetches it. | Wildfire and land cover grid (20 m), part 2 of 2: Replay mode: data/calllog.jsonl has no finished call with these arguments. A live import (worker with a PangeAI login) fetches it.",
+  "revision": 1,
+  "created_at": "2026-12-06T03:24:35.201188Z",
+  "updated_at": "2026-12-06T03:24:39.408481Z"
+}

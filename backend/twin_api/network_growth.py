@@ -26,7 +26,7 @@ Rules for biologically inspired adaptive network design. Science 327,
 How this script applies the model to Valencia (each point is also written
 to network/growth/meta.json under "rules"):
 
-  1. Domain: the road graph of stage 1 (scripts/build_network.py: vehicle
+  1. Domain: the road graph of stage 1 (twin_api.safe_network: vehicle
      roads, zones read cell by cell from the 100 m and 50 m grids). Tubes are
      the safe road pieces plus every candidate link of stage 1 (shortest
      paths through a zone or outside the boundary between road parts that
@@ -62,11 +62,10 @@ Use as a library (for example to rebuild the Tokyo experiment on a mesh):
   food[0] is the grounded node. pairs=1 is the paper's rule (one source and
   sink pair per step); weights act as the number of food sources at a node.
 
-Usage (scripts/grow_network.py is the entry point; from backend/ also
-python3 -m twin_api.network_growth):
-  python3 -I scripts/grow_network.py build      tube graph, model run, measures, all files
-  python3 -I scripts/grow_network.py sweep      the I0 range of Fig. 3, measures only
-  python3 -I scripts/grow_network.py fragment   data/numbers.d/growth.json from meta.json
+Usage (from backend/):
+  uv run python -m twin_api.network_growth build      tube graph, model run, measures, all files
+  uv run python -m twin_api.network_growth sweep      the I0 range of Fig. 3, measures only
+  uv run python -m twin_api.network_growth fragment   data/numbers.d/growth.json from meta.json
 """
 from __future__ import annotations
 
@@ -1005,7 +1004,7 @@ def bench(model):
 ALIVE_REL = 1e-4   # a tube belongs to the grown network if its D is at least this share of the largest D
 KIND_ORDER = bn.KIND_ORDER + ["outside", None]
 GEOM_SCRIPT = "backend/twin_api/network_growth.py"
-ENTRY = "scripts/grow_network.py"
+ENTRY = "-m twin_api.network_growth"
 
 
 def coord_pairs(features):
@@ -1252,7 +1251,7 @@ def cmd_build(ns):
 
     meta = {
         "name": "valencia_living_city_growth",
-        "generated_by": f"python3 -I {ENTRY} build " + " ".join(sys.argv[2:]),
+        "generated_by": f"uv run python {ENTRY} build " + " ".join(sys.argv[2:]),
         "data_version": bn.DATA_VERSION,
         "paper": {
             "source": PAPER,
@@ -1399,7 +1398,7 @@ def cmd_strike(ns):
                                  for c in meas["crossing_list"]]
     meta = {
         "name": "valencia_living_city_worst_case",
-        "generated_by": f"python3 -I {ENTRY} strike " + " ".join(sys.argv[2:]),
+        "generated_by": f"uv run python {ENTRY} strike " + " ".join(sys.argv[2:]),
         "data_version": bn.DATA_VERSION,
         "paper": PAPER,
         "rules": [
@@ -1438,7 +1437,7 @@ def write_fragment(ns, meta):
     inputs = [meta["inputs"][k]["file"] for k in ("roads", "grid_100m", "grid_50m", "waterways")] + ["plan/districts.geojson"]
     call_ids = [meta["inputs"][k]["call_id"] for k in ("roads", "grid_100m", "grid_50m", "waterways")]
     call_ids += [c for c in meta["inputs"]["districts"].get("call_ids", []) if c not in call_ids]
-    cmd = f"python3 -I {ENTRY} build" + (f" --stage1 {ns.stage1}" if ns.stage1 != "network" else "")
+    cmd = f"uv run python {ENTRY} build" + (f" --stage1 {ns.stage1}" if ns.stage1 != "network" else "") + " (from backend/)"
     plan_note = (f" Districts: housing plan file with sha256 {meta['inputs']['districts']['sha256'][:12]}"
                  + (f" ({meta['inputs']['districts']['git']})." if meta["inputs"]["districts"].get("git") else "."))
 
@@ -1494,7 +1493,7 @@ def write_fragment(ns, meta):
         if kind and kind != "outside":
             nums.append(e(f"grown.crossings_{kind}.count", f"measures.grown.crossings_by_kind.{kind}", "count",
                           f"Crossings of the grown network of kind {kind}.",
-                          "Crossings classified by the candidate link of stage 1 they follow (kind_of in scripts/build_network.py)."))
+                          "Crossings classified by the candidate link of stage 1 they follow (kind_of in twin_api.safe_network)."))
     if s1:
         nums += [
             e("shortest_paths.length_km", "measures.stage1.length_km", "km",
@@ -1535,7 +1534,7 @@ def write_fragment(ns, meta):
     if spath.exists():
         sm = json.load(open(spath, encoding="utf-8"))
         so = "network/growth/strike/meta.json"
-        sc = f"python3 -I {ENTRY} strike"
+        sc = f"uv run python {ENTRY} strike (from backend/)"
 
         def se(nid, path, unit, text, step, **kw):
             return e(nid, path, unit, text, step, src_meta=sm, output=so, command=sc, **kw)
@@ -1682,7 +1681,7 @@ def cmd_sweep(ns):
         x["transport_md_mst"] = round(x["trip_mean_m"] / ref["trip_mean_m"], 3)
         x["benefit_cost_alpha"] = round(x["fault_tolerance_links"] / x["cost_tl_mst"], 3)
     doc = {"name": "valencia_living_city_growth_sweep", "paper": PAPER,
-           "generated_by": f"python3 -I {ENTRY} sweep " + " ".join(sys.argv[2:]),
+           "generated_by": f"uv run python {ENTRY} sweep " + " ".join(sys.argv[2:]),
            "note": "Runs of the model for the I0 range of Fig. 3 (gamma 1.8) and the Tokyo-like values (I0 0.2, gamma 1.15); same tube graph, districts and seed as the build.",
            "params": {"steps": ns.steps, "pairs": ns.pairs, "seed": ns.seed, "dt": 0.1, "alive_rel": ns.alive,
                       "districts": ns.districts, "districts_git": ns.districts_git, "districts_sha256": sha256(dpath)},

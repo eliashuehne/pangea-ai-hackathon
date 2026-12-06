@@ -75,7 +75,7 @@
   "heat_spots": {
    "count": 50
   },
-  "heat_cells": {
+  "heat_island_cells": {
    "count": 1182,
    "residents": 302768
   },
