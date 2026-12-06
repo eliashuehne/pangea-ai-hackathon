@@ -296,6 +296,8 @@ def plan_city(hazards: Path, cover: Path) -> dict:
             "density_cap_per_ha": cap,
             "flows": len(flows),
             "residents_in_zones_after_plan_lower": after_lower,
+            # Whole-cell measure: everyone on a cell with any share in a zone, before and after.
+            "residents_on_zone_cells_after": sum(after[s_] for s_ in sources),
             "residents_out_of_zones_lower": in_zone_lower - after_lower,
             "residents_in_zone_today_grid": today_zone,
             "residents_in_zone_after_plan_grid": after_zone,
@@ -394,6 +396,15 @@ def numbers_fragments(project: str, name: str, calls: dict, check: dict, files: 
                   "source": script("stats.residents_in_zones_lower", "Largest zone share per cell times residents, summed."),
                   "used_in": ["twin", "film"]})
     alloc = f"Make Room allocation on {block} of the {grid}."
+    today.append({"id": f"{project}.today.zone_cells.residents", "unit": "residents",
+                  "text": (f"Residents of {name} on cells of the {grid} with any share in a counted zone today, counted "
+                           "whole: the people the rule moves when it clears a cell."),
+                  "source": script("stats.residents_on_zone_cells", "Residents of every cell with a zone share above 0, summed."),
+                  "used_in": ["twin", "film"]})
+    plan.append({"id": f"{project}.plan.zone_cells.residents", "unit": "residents",
+                 "text": (f"Residents of {name} still on cells with any share in a counted zone after the Make Room rule, "
+                          "counted whole: the residents the rule finds no room for, on the cells with the smallest zone shares."),
+                 "source": script("stats.residents_on_zone_cells_after", alloc), "used_in": ["twin", "film"]})
     plan += [
         {"id": f"{project}.plan.any_zone.residents_lower", "unit": "residents",
          "text": (f"Residents of {name} in at least one counted zone after the Make Room rule, lower bound: per cell "

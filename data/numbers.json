@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 2560,
- "verified": 2560,
+ "count": 2562,
+ "verified": 2562,
  "rejected_count": 0,
  "numbers": [
   {
@@ -417,6 +417,37 @@
    ]
   },
   {
+   "id": "karachi.plan.zone_cells.residents",
+   "value": 75638,
+   "unit": "residents",
+   "text": "Residents of Karachi still on cells with any share in a counted zone after the Make Room rule, counted whole: the residents the rule finds no room for, on the cells with the smallest zone shares.",
+   "verified": true,
+   "call_id": "6492e73fa9c8ccda",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project karachi --hazards 6492e73fa9c8ccda --cover 500ea0b495c2caee --check bf503fc01fe10a36 (from backend/)",
+    "inputs": [
+     "data/raw/6492e73fa9c8ccda_export-grid-population-built-surface-flo.tif",
+     "data/raw/500ea0b495c2caee_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "6492e73fa9c8ccda",
+     "500ea0b495c2caee"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/karachi/plan_meta.json",
+    "path": "stats.residents_on_zone_cells_after",
+    "round": 0
+   },
+   "raw": 75637.5,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
    "id": "karachi.today.any_zone.residents_lower",
    "value": 7033759,
    "unit": "residents",
@@ -547,6 +578,37 @@
     "round": 0
    },
    "raw": 371940.50962624775,
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "karachi.today.zone_cells.residents",
+   "value": 8137917,
+   "unit": "residents",
+   "text": "Residents of Karachi on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "verified": true,
+   "call_id": "6492e73fa9c8ccda",
+   "data_version": "2026-12-02b",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project karachi --hazards 6492e73fa9c8ccda --cover 500ea0b495c2caee --check bf503fc01fe10a36 (from backend/)",
+    "inputs": [
+     "data/raw/6492e73fa9c8ccda_export-grid-population-built-surface-flo.tif",
+     "data/raw/500ea0b495c2caee_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "6492e73fa9c8ccda",
+     "500ea0b495c2caee"
+    ],
+    "step": "Residents of every cell with a zone share above 0, summed.",
+    "output": "plan/karachi/plan_meta.json",
+    "path": "stats.residents_on_zone_cells",
+    "round": 0
+   },
+   "raw": 8137916.5,
    "used_in": [
     "twin",
     "film"
