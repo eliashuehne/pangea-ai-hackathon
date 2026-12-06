@@ -7,12 +7,14 @@
 // the wildfire stipple of scene/Hazards.tsx. Played from the store: the zone fades in over its duration.
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Grid } from "../../api";
+import type { Numbers } from "../../core/numbers";
 import { smooth, twin } from "../../core/store";
 import { e1Set, type TimeOfDay } from "../../e1/code";
 import { worldExtent } from "../../scene/textures";
+import { legends } from "../../surface/legends";
 import { useWorld } from "../../world/context";
 import type { LayerContext, LayerDef } from "../types";
 
@@ -131,7 +133,45 @@ function Zone({ kind, grid, time }: { kind: Kind; grid: Grid; time: TimeOfDay })
   );
 }
 
-function Scene({ grids, generated, time }: LayerContext) {
+function receiptNote(numbers: Numbers, ...ids: string[]): string {
+  const calls = [...new Set(ids.map((id) => numbers.receipt(id))
+    .filter((id): id is string => id !== null && /^[a-f\d]{16}$/i.test(id)))];
+  return calls.length ? ` <small>call_id ${calls.join(", ")}</small>` : "";
+}
+
+const groundAcceleration = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
+
+function groundHazardLegend(numbers: Numbers, grids: LayerContext["grids"]): string {
+  const rows: string[] = [];
+  const maxId = "plan.liquefaction_gap.max_quake_pga_g";
+  const thresholdId = "limits.liquefaction.zone_min_pga_g";
+  const max = numbers.verified(maxId)?.value;
+  const threshold = numbers.verified(thresholdId)?.value;
+  if (typeof max === "number" && typeof threshold === "number" && max < threshold) {
+    rows.push(`<p>Peak earthquake shaking reaches ${groundAcceleration.format(max)} g, below the toolkit’s ${groundAcceleration.format(threshold)} g threshold for a liquefaction zone.${receiptNote(numbers, maxId, thresholdId)}</p>`);
+  }
+
+  for (const [kind, label] of [["landslide", "Landslide"], ["liquefaction", "Liquefaction"]] as const) {
+    const today = `today.${kind}.residents_in_zone`;
+    const plan = `plan.${kind}.residents_in_zone`;
+    if (grids?.[kind] || numbers.verified(today)?.value !== 0 || numbers.verified(plan)?.value !== 0) continue;
+    const footprint = [`today.${kind}.built_m2_in_zone`, `plan.${kind}.built_m2_in_zone`];
+    const hasZeroFootprint = footprint.every((id) => numbers.verified(id)?.value === 0);
+    const count = hasZeroFootprint ? "zero residents and zero square metres of building footprint" : "zero residents";
+    const receipts = receiptNote(numbers, today, plan, ...(hasZeroFootprint ? footprint : []));
+    rows.push(`<p><b>${label}</b> · The toolkit counts ${count} in this zone today and in the plan.${receipts}</p>`);
+  }
+
+  const gapId = "plan.liquefaction_gap.count";
+  const gaps = numbers.verified(gapId)?.value;
+  if (typeof gaps === "number" && gaps > 0) {
+    rows.push(`<p>The liquefaction map has gaps in ${gaps.toLocaleString("en-US")} housing districts.${receiptNote(numbers, gapId, maxId)}</p>`);
+  }
+  return rows.length ? `<p><b>Earthquake and ground hazards</b></p>${rows.join("")}` : "";
+}
+
+function Scene({ grids, generated, time, numbers }: LayerContext) {
+  useEffect(() => legends.set("ground-hazard-evidence", () => groundHazardLegend(numbers, grids), []), [numbers, grids]);
   // On the photoreal tiles these zones are not drawn yet; the scene then shows the generated city (Twin.tsx).
   if (!generated) return null;
   return (
