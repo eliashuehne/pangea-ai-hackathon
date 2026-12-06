@@ -35,7 +35,7 @@ Rules:
   scales them so the city adds up to the official area.
 
 Usage: python3 -I scripts/green_balance.py
-Outputs: plan/green_balance.json, data/numbers/green.json
+Outputs: plan/green_balance.json, data/numbers.d/green.json
 """
 from __future__ import annotations
 
@@ -59,6 +59,7 @@ PROTECTED = ROOT / "data/raw/856950611c608c50_export-features-protected-areas.ge
 CALLLOG = ROOT / "data/calllog.jsonl"
 C_A, C_B, C_PA, C_PLACE = "6b9539797ece4388", "28b471bd4bc88dc6", "856950611c608c50", "6d3ee25abd3381f0"
 ALBUFERA = "Parc Natural de l'Albufera"
+DATA_VERSION = "2026-12-02b"
 GREEN = ("tree cover", "shrubland", "grassland", "cropland", "wetland", "mangroves",
          "moss and lichen")
 RECEIVE_BUILTUP_MIN, RECEIVE_GREEN_MAX = 0.5, 0.5  # build_plan.py v0 receiving rule
@@ -146,6 +147,7 @@ def main() -> int:
     file_versions = {freed_fc.get("plan", {}).get("plan"), dist_fc.get("plan", {}).get("plan")}
     print(f"plan version read: {plan_version} (plan_meta.json); geojson says {sorted(map(str, file_versions))}")
 
+    check_data_version()
     na, ba, ma = read_grid(str(GRID_A))
     nb, bb, mb = read_grid(str(GRID_B))
     assert all(ma[k] == mb[k] for k in ("width", "height", "pixel_deg", "west", "north"))
@@ -491,10 +493,10 @@ def main() -> int:
     }
     (PLAN / "green_balance.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     numbers = register(out)
-    (ROOT / "data/numbers").mkdir(parents=True, exist_ok=True)
-    (ROOT / "data/numbers/green.json").write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n")
+    (ROOT / "data/numbers.d").mkdir(parents=True, exist_ok=True)
+    (ROOT / "data/numbers.d/green.json").write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"plan_version": plan_version, **s_full}, indent=1))
-    print(f"wrote plan/green_balance.json and data/numbers/green.json ({len(numbers)} numbers)")
+    print(f"wrote plan/green_balance.json and data/numbers.d/green.json ({len(numbers)} numbers)")
     return 0
 
 
@@ -506,6 +508,19 @@ def read_units(path):
     md = t.get(42112, "")
     units = dict(re.findall(r'<Item name="unit" sample="(\d+)">([^<]*)</Item>', md))
     return [units.get(str(k)) for k in range(t[277][0])]
+
+
+def check_data_version():
+    """Every input call must carry DATA_VERSION, or the cited numbers are stale."""
+    seen = {}
+    for line in CALLLOG.read_text().splitlines():
+        d = json.loads(line)
+        if d.get("call_id") in (C_A, C_B, C_PA, C_PLACE):
+            seen[d["call_id"]] = d.get("data_version")
+    bad = {k: v for k, v in seen.items() if v != DATA_VERSION}
+    missing = {C_A, C_B, C_PA, C_PLACE} - set(seen)
+    if bad or missing:
+        raise SystemExit(f"data version check failed: other versions {bad}, not in call log {sorted(missing)}")
 
 
 def official_area_km2():
@@ -529,97 +544,171 @@ def pearson(pairs):
 
 
 def register(o):
-    """data/numbers/green.json: one entry per number, with its evidence."""
+    """data/numbers.d/green.json: one entry per number, in the fields the twin reads."""
     b, s, pv = o["balance"], o["balance_edge_cells_scaled"], o["plan_version"]
     rc, hp, gx, dn = o["receiving_cells"], o["hazard_proof_checks"], o["greenness_cross_check"], o["data_notes"]
     LC, PH, PA, BD = C_B, C_A, C_PA, C_PLACE
-    plan_note = f"plan {pv}; plan/freed_land.geojson and plan/districts.geojson"
+    plan_files = ["plan/plan_meta.json", "plan/freed_land.geojson", "plan/districts.geojson",
+                  "plan/freed_land_uses.json"]
+    files = {LC: str(GRID_B.relative_to(ROOT)), PH: str(GRID_A.relative_to(ROOT)),
+             PA: str(PROTECTED.relative_to(ROOT)), BD: "data/calllog.jsonl"}
+    plan_note = f"Plan {pv} (plan/plan_meta.json)."
     area_f = "cell area = (pixel_deg x 111320 x cos(lat)) x (pixel_deg x 110574) m2, as in build_plan.py"
-    green_f = "green share = sum of WorldCover shares tree cover, shrubland, grassland, cropland, wetland, mangroves, moss and lichen"
-    rows = [
-        ("green_area_today_ha", b["green_today_ha"], "ha", "Green area of Valencia today",
+    green_f = "green share = sum of the WorldCover shares tree cover, shrubland, grassland, cropland, wetland, mangroves, moss and lichen"
+    edge_f = f"edge cells weighted by {s['edge_factor']} = (official area - interior cell area) / edge cell area"
+
+    def fmt(v):
+        return f"{v:,}"
+
+    def sgn(v):
+        return f"+{v:,}" if v > 0 else f"{v:,}"
+
+    rows = [  # (id, value, unit, text, call_ids, formula, note, path in plan/green_balance.json)
+        ("city_green_area.today_ha", b["green_today_ha"], "ha",
+         f"Valencia has {fmt(b['green_today_ha'])} ha of green land today, from the WorldCover 2021 class shares in the 100 m grid 28b471bd4bc88dc6.",
          [LC, PH], f"sum over cells inside the city of green share x cell area; {green_f}; {area_f}",
-         "Edge cells counted with their full area; see green_area_today_edge_scaled_ha."),
-        ("green_area_plan_ha", b["green_plan_ha"], "ha", "Green area of Valencia in the housing plan",
-         [LC, PH], "green today + sum over freed cell parts of (cover fraction x cell area x share of the classes in converts_to_green); districts unchanged (build_plan keeps today's built footprint)",
-         plan_note + "; uses from plan/freed_land_uses.json"),
-        ("green_area_delta_ha", b["green_delta_ha"], "ha", "Change in green area, plan minus today",
-         [LC, PH], "green_area_plan_ha - green_area_today_ha", plan_note),
-        ("green_area_delta_pct", b["green_delta_pct"], "%", "Change in green area relative to today",
-         [LC, PH], "100 x (green_area_plan_ha / green_area_today_ha - 1)", plan_note),
-        ("green_share_today_pct", b["green_today_share_pct"], "%", "Green share of the city area today",
-         [LC, PH], "100 x green_area_today_ha / sum of cell areas", "Cell areas include edge cells in full."),
-        ("green_share_plan_pct", b["green_plan_share_pct"], "%", "Green share of the city area in the plan",
-         [LC, PH], "100 x green_area_plan_ha / sum of cell areas", plan_note),
-        ("green_area_delta_worst_case_ha", b["green_delta_worst_case_ha"], "ha",
-         "Change in green area if every receiving cell lost all of its green",
-         [LC, PH], "green_area_delta_ha - green in district cells that have no residents today or meet the v0 receiving rule (cover fraction x green share x cell area)",
-         plan_note + "; a bound, not the plan: the plan keeps the built footprint"),
-        ("green_freed_newly_green_ha", b["freed_newly_green_ha"], "ha", "Freed land that turns green (built-up, and bare where allowed)",
-         [LC, PH], "sum over freed cell parts of cover fraction x cell area x share of converts_to_green classes", plan_note),
-        ("green_freed_builtup_today_ha", b["freed_builtup_today_ha"], "ha", "Built-up land cover on the freed land today",
-         [LC, PH], "sum over freed cell parts of cover fraction x cell area x WorldCover built-up share", plan_note),
-        ("green_freed_already_green_ha", b["freed_green_today_ha"], "ha", "Freed land that is green already today",
-         [LC, PH], "sum over freed cell parts of cover fraction x cell area x green share", plan_note),
-        ("green_freed_water_kept_ha", b["freed_water_kept_ha"], "ha", "Water on the freed land, which stays water",
-         [LC, PH], "sum over freed cell parts of cover fraction x cell area x WorldCover water share", plan_note),
-        ("green_freed_bare_kept_ha", b["freed_bare_kept_ha"], "ha", "Bare land on coastal freed land, kept as beach and open dune",
-         [LC, PH], "same, WorldCover bare share, only for keys that contain flood_coast", plan_note),
-        ("green_freed_area_ha", b["freed_area_ha"], "ha", "Freed land inside the city",
-         [PH], "sum over freed cell parts of cover fraction x cell area", plan_note),
-        ("green_biomass_today_mgc", b["biomass_today_mgc"], "Mg C", "Above-ground biomass carbon of Valencia today (2010 layer)",
-         [LC], "sum of the biomass band over cells inside the city (band unit: Mg C per cell; cells without a value count 0)",
-         f"{dn['cells_without_biomass_value']} cells have no biomass value (mean water share {dn['their_mean_water_share']}). data/layers.json gives the native unit as Mg C per hectare; the export band says Mg C per cell (see requests/green.md)."),
-        ("green_biomass_plan_mgc", b["biomass_plan_mgc"], "Mg C", "Above-ground biomass carbon in the plan",
-         [LC, PH, PA], "biomass today + sum over freed cell parts of [max(today's biomass of the part, green area of the part in the plan x analog median Mg C per green ha) - today's biomass of the part]; on cells without a biomass value only newly green area x analog median",
-         plan_note + "; analog medians in plan/green_balance.json -> biomass_analogs"),
-        ("green_biomass_delta_mgc", b["biomass_delta_mgc"], "Mg C", "Change in biomass carbon, plan minus today",
-         [LC, PH, PA], "green_biomass_plan_mgc - green_biomass_today_mgc", plan_note),
-        ("green_biomass_delta_pct", b["biomass_delta_pct"], "%", "Change in biomass carbon relative to today",
-         [LC, PH, PA], "100 x (green_biomass_plan_mgc / green_biomass_today_mgc - 1)", plan_note),
-        ("green_biomass_plan_worst_case_mgc", b["biomass_plan_worst_case_mgc"], "Mg C",
-         "Biomass carbon in the plan if every receiving cell lost all of its biomass",
-         [LC, PH, PA], "green_biomass_plan_mgc - biomass of district cells that have no residents today or meet the v0 receiving rule", plan_note + "; a bound, not the plan"),
-        ("green_ndvi_today_mean", b["ndvi_today_mean"], "NDVI", "Area-weighted mean greenness today (cross-check)",
-         [LC], "sum(NDVI x cell area) / sum(cell area) over cells with an NDVI value", "MODIS 250 m, 2024."),
-        ("green_ndvi_plan_mean", b["ndvi_plan_mean"], "NDVI", "Area-weighted mean greenness in the plan (cross-check)",
-         [LC, PH, PA], "as today, with each freed part at max(today's NDVI, analog median NDVI)", plan_note),
-        ("green_ndvi_r_green_share", gx["pearson_r_green_share_vs_ndvi"], "r", "Correlation of WorldCover green share and NDVI over all city cells",
-         [LC], "Pearson r over cells with an NDVI value", f"{gx['cells']} cells."),
-        ("green_area_today_edge_scaled_ha", s["green_today_ha"], "ha", "Green area today with edge cells scaled to the official city area (sensitivity)",
-         [LC, PH, BD], f"as green_area_today_ha, edge cells weighted by {s['edge_factor']} = (official area - interior cell area) / edge cell area",
-         "official area from find_place 6d3ee25abd3381f0 (area_km2)"),
-        ("green_area_delta_edge_scaled_ha", s["green_delta_ha"], "ha", "Change in green area with edge cells scaled (sensitivity)",
-         [LC, PH, BD], "as green_area_delta_ha with the edge weights above", plan_note),
-        ("green_biomass_delta_edge_scaled_mgc", s["biomass_delta_mgc"], "Mg C", "Change in biomass carbon with edge cells scaled (sensitivity)",
-         [LC, PH, PA, BD], "as green_biomass_delta_mgc with the edge weights above", plan_note),
-        ("green_receiving_candidate_green_share_mean", rc["candidate_green_share_mean"], "share",
-         "Mean green share of the district cells that receive or may receive residents",
+         "Edge cells count with their full area; valencia.green.city_green_area.today_edge_scaled_ha scales them.",
+         "balance.green_today_ha"),
+        ("city_green_area.plan_ha", b["green_plan_ha"], "ha",
+         f"In housing plan {pv}, Valencia has {fmt(b['green_plan_ha'])} ha of green land, because built-up land on the freed areas turns green.",
+         [LC, PH], "green today + sum over freed cell parts of (cover fraction x cell area x share of the classes in converts_to_green); district cells unchanged, since build_plan.py keeps today's built footprint",
+         plan_note + " Uses from plan/freed_land_uses.json.", "balance.green_plan_ha"),
+        ("city_green_area.delta_ha", b["green_delta_ha"], "ha",
+         f"Housing plan {pv} changes Valencia's green land by {sgn(b['green_delta_ha'])} ha against today.",
+         [LC, PH], "valencia.green.city_green_area.plan_ha - valencia.green.city_green_area.today_ha",
+         plan_note, "balance.green_delta_ha"),
+        ("city_green_area.delta_pct", b["green_delta_pct"], "%",
+         f"Housing plan {pv} changes Valencia's green land by {sgn(b['green_delta_pct'])} % against today.",
+         [LC, PH], "100 x (plan_ha / today_ha - 1)", plan_note, "balance.green_delta_pct"),
+        ("city_green_area.today_share_pct", b["green_today_share_pct"], "%",
+         f"Green land covers {fmt(b['green_today_share_pct'])} % of the area of Valencia's 100 m grid cells today.",
+         [LC, PH], "100 x green area today / sum of cell areas", "Cell areas include edge cells in full.",
+         "balance.green_today_share_pct"),
+        ("city_green_area.plan_share_pct", b["green_plan_share_pct"], "%",
+         f"Green land covers {fmt(b['green_plan_share_pct'])} % of the area of Valencia's 100 m grid cells in housing plan {pv}.",
+         [LC, PH], "100 x green area in the plan / sum of cell areas", plan_note, "balance.green_plan_share_pct"),
+        ("city_green_area.delta_worst_case_ha", b["green_delta_worst_case_ha"], "ha",
+         f"If every district cell that takes or could take new residents lost all of its green, housing plan {pv} would change Valencia's green land by {sgn(b['green_delta_worst_case_ha'])} ha.",
+         [LC, PH], "delta_ha - green in district cells that have no residents today or meet the v0 receiving rule (cover fraction x green share x cell area)",
+         plan_note + " A bound, not the plan: the plan keeps the built footprint.", "balance.green_delta_worst_case_ha"),
+        ("freed_land.newly_green_ha", b["freed_newly_green_ha"], "ha",
+         f"{fmt(b['freed_newly_green_ha'])} ha of the freed land turn green in housing plan {pv}: today's built-up land, and bare land away from the coast.",
+         [LC, PH], "sum over freed cell parts of cover fraction x cell area x share of the converts_to_green classes",
+         plan_note, "balance.freed_newly_green_ha"),
+        ("freed_land.builtup_today_ha", b["freed_builtup_today_ha"], "ha",
+         f"{fmt(b['freed_builtup_today_ha'])} ha of the freed land are built-up today (WorldCover 2021).",
+         [LC, PH], "sum over freed cell parts of cover fraction x cell area x WorldCover built-up share",
+         plan_note, "balance.freed_builtup_today_ha"),
+        ("freed_land.green_today_ha", b["freed_green_today_ha"], "ha",
+         f"{fmt(b['freed_green_today_ha'])} ha of the freed land are green already today (WorldCover 2021).",
+         [LC, PH], "sum over freed cell parts of cover fraction x cell area x green share", plan_note,
+         "balance.freed_green_today_ha"),
+        ("freed_land.water_kept_ha", b["freed_water_kept_ha"], "ha",
+         f"{fmt(b['freed_water_kept_ha'])} ha of the freed land are water today (WorldCover 2021) and stay water.",
+         [LC, PH], "sum over freed cell parts of cover fraction x cell area x WorldCover water share",
+         plan_note, "balance.freed_water_kept_ha"),
+        ("freed_land.bare_kept_ha", b["freed_bare_kept_ha"], "ha",
+         f"{fmt(b['freed_bare_kept_ha'])} ha of bare land on coastal freed areas stay beach and open dune.",
+         [LC, PH], "sum over freed cell parts whose hazard key contains flood_coast of cover fraction x cell area x WorldCover bare share",
+         plan_note, "balance.freed_bare_kept_ha"),
+        ("freed_land.area_ha", b["freed_area_ha"], "ha",
+         f"The freed land of housing plan {pv} covers {fmt(b['freed_area_ha'])} ha inside Valencia.",
+         [PH], "sum over freed cell parts of cover fraction x cell area", plan_note, "balance.freed_area_ha"),
+        ("city_biomass.today_mgc", b["biomass_today_mgc"], "Mg C",
+         f"Valencia's above-ground living biomass holds {fmt(b['biomass_today_mgc'])} Mg of carbon, from the 2010 biomass layer in grid 28b471bd4bc88dc6.",
+         [LC], "sum of the biomass band over cells inside the city; band unit Mg C per cell; cells without a value count 0",
+         f"{dn['cells_without_biomass_value']} cells have no biomass value (mean water share {dn['their_mean_water_share']}). data/layers.json gives the native unit as Mg C per hectare, the export band says Mg C per cell; the open question is in requests/green.md.",
+         "balance.biomass_today_mgc"),
+        ("city_biomass.plan_mgc", b["biomass_plan_mgc"], "Mg C",
+         f"In housing plan {pv}, Valencia's above-ground biomass holds {fmt(b['biomass_plan_mgc'])} Mg of carbon, with new green valued at the measured median of today's cells of the same use.",
+         [LC, PH, PA], "biomass today + sum over freed cell parts of [max(today's biomass of the part, green area of the part in the plan x analog median Mg C per ha of green) - today's biomass of the part]; on cells without a biomass value only newly green area x analog median",
+         plan_note + " Analog medians: valencia.green.analog_*.", "balance.biomass_plan_mgc"),
+        ("city_biomass.delta_mgc", b["biomass_delta_mgc"], "Mg C",
+         f"Housing plan {pv} changes Valencia's above-ground biomass carbon by {sgn(b['biomass_delta_mgc'])} Mg against today.",
+         [LC, PH, PA], "valencia.green.city_biomass.plan_mgc - valencia.green.city_biomass.today_mgc",
+         plan_note, "balance.biomass_delta_mgc"),
+        ("city_biomass.delta_pct", b["biomass_delta_pct"], "%",
+         f"Housing plan {pv} changes Valencia's above-ground biomass carbon by {sgn(b['biomass_delta_pct'])} % against today.",
+         [LC, PH, PA], "100 x (plan_mgc / today_mgc - 1)", plan_note, "balance.biomass_delta_pct"),
+        ("city_biomass.plan_worst_case_mgc", b["biomass_plan_worst_case_mgc"], "Mg C",
+         f"If every district cell that takes or could take new residents lost all of its biomass, Valencia would hold {fmt(b['biomass_plan_worst_case_mgc'])} Mg of above-ground biomass carbon in housing plan {pv}.",
+         [LC, PH, PA], "plan_mgc - biomass of district cells that have no residents today or meet the v0 receiving rule",
+         plan_note + " A bound, not the plan.", "balance.biomass_plan_worst_case_mgc"),
+        ("city_ndvi.today_mean", b["ndvi_today_mean"], "NDVI",
+         f"Valencia's area-weighted mean greenness (MODIS NDVI, 2024 median) is {b['ndvi_today_mean']} today.",
+         [LC], "sum(NDVI x cell area) / sum(cell area) over cells with an NDVI value", "Cross-check of the green area; MODIS 250 m.",
+         "balance.ndvi_today_mean"),
+        ("city_ndvi.plan_mean", b["ndvi_plan_mean"], "NDVI",
+         f"Valencia's area-weighted mean greenness would be {b['ndvi_plan_mean']} in housing plan {pv}, with each freed area at least at the median NDVI of today's cells of the same use.",
+         [LC, PH, PA], "as today, with each freed part at max(today's NDVI, analog median NDVI)", plan_note,
+         "balance.ndvi_plan_mean"),
+        ("ndvi_green_share.pearson_r", gx["pearson_r_green_share_vs_ndvi"], "r",
+         f"Across {fmt(gx['cells'])} cells of Valencia, the WorldCover green share and the MODIS NDVI correlate with r = {gx['pearson_r_green_share_vs_ndvi']}.",
+         [LC], "Pearson r over cells with an NDVI value", "Cross-check that the land-cover classes mark green land.",
+         "greenness_cross_check.pearson_r_green_share_vs_ndvi"),
+        ("city_green_area.today_edge_scaled_ha", s["green_today_ha"], "ha",
+         f"With edge cells scaled so that the grid matches Valencia's official {fmt(dn['official_area_ha'])} ha, the city has {fmt(s['green_today_ha'])} ha of green land today.",
+         [LC, PH, BD], f"as today_ha, {edge_f}", "Official area: area_km2 of find_place 6d3ee25abd3381f0.",
+         "balance_edge_cells_scaled.green_today_ha"),
+        ("city_green_area.delta_edge_scaled_ha", s["green_delta_ha"], "ha",
+         f"With edge cells scaled to the official city area, housing plan {pv} changes Valencia's green land by {sgn(s['green_delta_ha'])} ha.",
+         [LC, PH, BD], f"as delta_ha, {edge_f}", plan_note, "balance_edge_cells_scaled.green_delta_ha"),
+        ("city_biomass.delta_edge_scaled_mgc", s["biomass_delta_mgc"], "Mg C",
+         f"With edge cells scaled to the official city area, housing plan {pv} changes Valencia's above-ground biomass carbon by {sgn(s['biomass_delta_mgc'])} Mg.",
+         [LC, PH, PA, BD], f"as city_biomass.delta_mgc, {edge_f}", plan_note,
+         "balance_edge_cells_scaled.biomass_delta_mgc"),
+        ("receiving_cells.green_share_mean", rc["candidate_green_share_mean"], "share",
+         f"The {fmt(rc['candidate_cells'])} district cells that take or could take new residents have a mean green share of {rc['candidate_green_share_mean']} today.",
          [LC, PH], "mean green share over district cells with no residents today or meeting the v0 receiving rule",
-         f"{rc['candidate_cells']} cells; receiving cells are built but not free of green."),
-        ("green_receiving_candidate_green_share_max", rc["candidate_green_share_max"], "share",
-         "Highest green share among those cells", [LC, PH], "max of the same", plan_note),
-        ("green_receiving_cells_breaking_rule", rc["of_these_breaking_rule"], "cells",
-         "District cells without residents today that break the receiving rule", [LC, PH],
-         rc["rule_checked"], f"out of {rc['district_cells_without_residents_today']} such cells"),
-        ("green_freed_residents_plan", hp["freed_residents_plan"], "residents", "Residents on freed land in the plan",
-         [PH], "sum of 'residents' over plan/freed_land.geojson", plan_note),
-        ("green_freed_built_m2_plan", hp["freed_built_m2_plan"], "m2", "Built surface on freed land in the plan",
-         [PH], "sum of 'built_m2' over plan/freed_land.geojson", plan_note),
-        ("green_zone_built_m2_not_freed", hp["built_m2_in_zone_cells_not_freed_100m"], "m2",
-         "GHSL built surface in counted-zone cells not covered by freed land (100 m)", [PH],
-         "sum over cells with any counted zone of built surface x (1 - freed cover fraction)", plan_note),
+         plan_note + " Receiving cells are built-up but not free of green.", "receiving_cells.candidate_green_share_mean"),
+        ("receiving_cells.green_share_max", rc["candidate_green_share_max"], "share",
+         f"The highest green share among those district cells is {rc['candidate_green_share_max']}, under the limit of 0.5 in the receiving rule of build_plan.py.",
+         [LC, PH], "max green share over the same cells, rounded down to 3 decimals", plan_note,
+         "receiving_cells.candidate_green_share_max"),
+        ("receiving_cells.breaking_rule_count", rc["of_these_breaking_rule"], "cells",
+         f"{fmt(rc['of_these_breaking_rule'])} of the {fmt(rc['district_cells_without_residents_today'])} district cells without residents today break the receiving rule of build_plan.py.",
+         [LC, PH], rc["rule_checked"], plan_note, "receiving_cells.of_these_breaking_rule"),
+        ("freed_land.residents_plan", hp["freed_residents_plan"], "residents",
+         f"Housing plan {pv} houses {fmt(hp['freed_residents_plan'])} residents on the freed land.",
+         [PH], "sum of the property residents over plan/freed_land.geojson", plan_note,
+         "hazard_proof_checks.freed_residents_plan"),
+        ("freed_land.built_m2_plan", hp["freed_built_m2_plan"], "m2",
+         f"Housing plan {pv} keeps {fmt(hp['freed_built_m2_plan'])} m2 of built surface on the freed land.",
+         [PH], "sum of the property built_m2 over plan/freed_land.geojson", plan_note,
+         "hazard_proof_checks.freed_built_m2_plan"),
+        ("zone_cells.built_m2_not_freed", hp["built_m2_in_zone_cells_not_freed_100m"], "m2",
+         f"{fmt(hp['built_m2_in_zone_cells_not_freed_100m'])} m2 of GHSL built surface lie in counted-zone cells of the 100 m grid that housing plan {pv} does not free.",
+         [PH], "sum over cells with any counted zone of built surface x (1 - freed cover fraction)", plan_note,
+         "hazard_proof_checks.built_m2_in_zone_cells_not_freed_100m"),
     ]
+    labels = {"floodable_city_park": "floodable city park", "albufera_dune_wetland": "Albufera dune and marsh",
+              "albufera_rice": "Albufera rice paddy", "horta_fields": "huerta field",
+              "city_park": "city park", "tree_stand": "tree stand"}
     for aid, a in o["biomass_analogs"].items():
-        if a["biomass_mgc_per_green_ha_median"] is None:
+        v = a["biomass_mgc_per_green_ha_median"]
+        if v is None:
             continue
-        rows.append((f"green_analog_{aid}_mgc_per_green_ha", a["biomass_mgc_per_green_ha_median"], "Mg C per ha of green",
-                     f"Median biomass carbon per hectare of green in today's cells of type {aid}",
+        rows.append((f"analog_{aid}.mgc_per_green_ha", v, "Mg C per ha of green",
+                     f"Today's {labels.get(aid, aid)} cells in Valencia hold a median of {v} Mg of carbon per hectare of green ({fmt(a['cells_with_biomass'])} cells with a biomass value).",
                      [LC, PH] + ([PA] if aid in ("floodable_city_park", "albufera_dune_wetland", "albufera_rice", "horta_fields") else []),
                      "median over analog cells with a biomass value of biomass / (green share x cell area)",
-                     f"{a['cells_with_biomass']} of {a['cells']} cells; rule: {a['rule']}"))
-    return [{"id": i, "value": v, "unit": u, "what": w, "call_ids": c, "script": SCRIPT,
-             "formula": f, "note": nt} for i, v, u, w, c, f, nt in rows]
+                     f"Rule: {a['rule']}", f"biomass_analogs.{aid}.biomass_mgc_per_green_ha_median"))
+    out = []
+    for sid, v, u, text, cids, formula, note, path in rows:
+        out.append({
+            "id": f"valencia.green.{sid}",
+            "value": v,
+            "unit": u,
+            "text": text,
+            "source": {"kind": "script", "script": SCRIPT, "command": f"python3 -I {SCRIPT}",
+                       "inputs": [files[c] for c in cids] + plan_files, "step": formula,
+                       "output": "plan/green_balance.json", "path": path},
+            "data_version": DATA_VERSION,
+            "call_ids": cids,
+            "formula": formula,
+            "note": note,
+        })
+    return out
 
 
 if __name__ == "__main__":
