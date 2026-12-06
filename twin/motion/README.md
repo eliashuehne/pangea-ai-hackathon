@@ -80,6 +80,7 @@ Everything on screen is a pure function of the score time `t`. While a score pla
 
 - Four times per second: the camera `position` and the look-at `target` as `[longitude, latitude, height in metres]`, the same two in metres from an origin (`position_m`, `target_m`: x east, y north, z up), the value of every track under `layers`, and the caption that is shown (`scene`, `step`, and `number_share` for the first number).
 - `sections`: the shots, or the stretches between the keys of a spline, each with `from_s`, `to_s`, `duration_s`, its curve and the camera at its start and end.
+- `runs`: the stretches in which the camera moves without a cut, each with `in` (`cut` or `dissolve`), `in_s` and its own samples of `position` and `target`, including both ends exactly. A player interpolates inside a run and never across a cut. A shot may name `lens_mm` in `scores.json`: then the run carries `lens_mm` and `fov_vertical_deg`, and its camera stands further back so that the target keeps its size. A map view cannot show a lens; the grid under `samples` always holds the camera of the map view.
 - `fov_vertical_deg` is 36.87, which is a focal length of 36 mm on full frame. A deck.gl map view has this one perspective. A renderer with a free camera can change it per shot.
 - The conversion was checked against deck.gl: the ray through the middle of the picture meets the target, and the angles to the ground points under the edges of the picture differ by less than 0.2 degrees from the field of view.
 
