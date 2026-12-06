@@ -19,15 +19,15 @@
  },
  {
   "id": "shade.SH-H-06-10.built_share",
-  "value": 0.458,
+  "value": 0.455,
   "unit": "share of ground",
   "text": "Buildings cover 46% of the ground in heat spot 06-10 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "6de5b3c1947123c4"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -37,25 +37,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-10 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-06-10.tree_height_mean_m",
-  "value": 4.815,
+  "value": 4.464,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 06-10, they are 4.815 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-10, they are 4.464 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[0].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-06-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 06-10.",
+  "source": {
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -95,18 +100,19 @@
  },
  {
   "id": "shade.SH-T-06-10.tree_share_after",
-  "value": 0.114,
+  "value": 0.113,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 11.4% of heat spot 06-10.",
+  "text": "With the tree rows, tree crowns cover 11.3% of heat spot 06-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "6de5b3c1947123c4",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -147,15 +153,15 @@
  },
  {
   "id": "shade.SH-H-06-11.built_share",
-  "value": 0.433,
+  "value": 0.43,
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 06-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "6de5b3c1947123c4"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -165,25 +171,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-06-11.tree_height_mean_m",
-  "value": 6.251,
+  "value": 7.129,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 06-11, they are 6.251 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-11, they are 7.129 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-06-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 06-11.",
+  "source": {
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -223,18 +234,19 @@
  },
  {
   "id": "shade.SH-T-06-11.tree_share_after",
-  "value": 0.182,
+  "value": 0.181,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 18.2% of heat spot 06-11.",
+  "text": "With the tree rows, tree crowns cover 18.1% of heat spot 06-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "6de5b3c1947123c4",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -275,15 +287,15 @@
  },
  {
   "id": "shade.SH-H-06-08.built_share",
-  "value": 0.447,
+  "value": 0.445,
   "unit": "share of ground",
-  "text": "Buildings cover 45% of the ground in heat spot 06-08 (GHSL built surface).",
+  "text": "Buildings cover 44% of the ground in heat spot 06-08 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "6de5b3c1947123c4"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -293,25 +305,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 06-08 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-06-08.tree_height_mean_m",
-  "value": 5.611,
+  "value": 6.5,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 06-08, they are 5.611 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-08, they are 6.5 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[2].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-06-08.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 06-08.",
+  "source": {
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -351,18 +368,19 @@
  },
  {
   "id": "shade.SH-T-06-08.tree_share_after",
-  "value": 0.23,
+  "value": 0.229,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 23.0% of heat spot 06-08.",
+  "text": "With the tree rows, tree crowns cover 22.9% of heat spot 06-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "6de5b3c1947123c4",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[2]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -403,15 +421,15 @@
  },
  {
   "id": "shade.SH-H-04-08.built_share",
-  "value": 0.439,
+  "value": 0.437,
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 04-08 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "6de5b3c1947123c4"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -421,25 +439,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 04-08 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-04-08.tree_height_mean_m",
-  "value": 3.626,
+  "value": 3.429,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 04-08, they are 3.626 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-08, they are 3.429 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[3].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-08.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-08.",
+  "source": {
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -479,18 +502,19 @@
  },
  {
   "id": "shade.SH-T-04-08.tree_share_after",
-  "value": 0.204,
+  "value": 0.203,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 20.4% of heat spot 04-08.",
+  "text": "With the tree rows, tree crowns cover 20.3% of heat spot 04-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "6de5b3c1947123c4",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[3]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -531,15 +555,15 @@
  },
  {
   "id": "shade.SH-H-05-10.built_share",
-  "value": 0.435,
+  "value": 0.433,
   "unit": "share of ground",
-  "text": "Buildings cover 44% of the ground in heat spot 05-10 (GHSL built surface).",
+  "text": "Buildings cover 43% of the ground in heat spot 05-10 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "6de5b3c1947123c4"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -549,25 +573,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 05-10 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-05-10.tree_height_mean_m",
-  "value": 6.905,
+  "value": 6.122,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 05-10, they are 6.905 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-10, they are 6.122 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[4].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-05-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-10.",
+  "source": {
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -607,18 +636,19 @@
  },
  {
   "id": "shade.SH-T-05-10.tree_share_after",
-  "value": 0.126,
+  "value": 0.125,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 12.6% of heat spot 05-10.",
+  "text": "With the tree rows, tree crowns cover 12.5% of heat spot 05-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "6de5b3c1947123c4",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -659,15 +689,15 @@
  },
  {
   "id": "shade.SH-H-10-11.built_share",
-  "value": 0.432,
+  "value": 0.43,
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 10-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "6de5b3c1947123c4"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -677,25 +707,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 10-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-10-11.tree_height_mean_m",
-  "value": 2.906,
+  "value": 2.625,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 10-11, they are 2.906 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 10-11, they are 2.625 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[5].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-10-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 10-11.",
+  "source": {
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -735,18 +770,19 @@
  },
  {
   "id": "shade.SH-T-10-11.tree_share_after",
-  "value": 0.223,
+  "value": 0.222,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 22.3% of heat spot 10-11.",
+  "text": "With the tree rows, tree crowns cover 22.2% of heat spot 10-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "6de5b3c1947123c4",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[5]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -787,15 +823,15 @@
  },
  {
   "id": "shade.SH-H-04-10.built_share",
-  "value": 0.433,
+  "value": 0.431,
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 04-10 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "6de5b3c1947123c4"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -805,25 +841,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 04-10 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-04-10.tree_height_mean_m",
-  "value": 5.985,
+  "value": 7.036,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 04-10, they are 5.985 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-10, they are 7.036 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[6].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-10.",
+  "source": {
+   "call_id": "6de5b3c1947123c4",
+   "path": "payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -863,18 +904,19 @@
  },
  {
   "id": "shade.SH-T-04-10.tree_share_after",
-  "value": 0.19,
+  "value": 0.189,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 19.0% of heat spot 04-10.",
+  "text": "With the tree rows, tree crowns cover 18.9% of heat spot 04-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "6de5b3c1947123c4",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[6]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -915,15 +957,15 @@
  },
  {
   "id": "shade.SH-H-07-11.built_share",
-  "value": 0.416,
+  "value": 0.414,
   "unit": "share of ground",
-  "text": "Buildings cover 42% of the ground in heat spot 07-11 (GHSL built surface).",
+  "text": "Buildings cover 41% of the ground in heat spot 07-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "5c88d1914494dd93"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -933,25 +975,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 07-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-07-11.tree_height_mean_m",
-  "value": 6.0,
+  "value": 6.375,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 07-11, they are 6.0 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-11, they are 6.375 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[0].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 07-11.",
+  "source": {
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -991,18 +1038,19 @@
  },
  {
   "id": "shade.SH-T-07-11.tree_share_after",
-  "value": 0.187,
+  "value": 0.186,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 18.7% of heat spot 07-11.",
+  "text": "With the tree rows, tree crowns cover 18.6% of heat spot 07-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "5c88d1914494dd93",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1043,15 +1091,15 @@
  },
  {
   "id": "shade.SH-H-09-11.built_share",
-  "value": 0.43,
+  "value": 0.428,
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 09-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "5c88d1914494dd93"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -1061,25 +1109,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 09-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-09-11.tree_height_mean_m",
-  "value": 2.84,
+  "value": 2.232,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 09-11, they are 2.84 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 09-11, they are 2.232 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-09-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 09-11.",
+  "source": {
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -1119,18 +1172,19 @@
  },
  {
   "id": "shade.SH-T-09-11.tree_share_after",
-  "value": 0.201,
+  "value": 0.2,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 20.1% of heat spot 09-11.",
+  "text": "With the tree rows, tree crowns cover 20.0% of heat spot 09-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "5c88d1914494dd93",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1171,15 +1225,15 @@
  },
  {
   "id": "shade.SH-H-11-11.built_share",
-  "value": 0.415,
+  "value": 0.413,
   "unit": "share of ground",
-  "text": "Buildings cover 42% of the ground in heat spot 11-11 (GHSL built surface).",
+  "text": "Buildings cover 41% of the ground in heat spot 11-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "5c88d1914494dd93"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -1189,25 +1243,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 11-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-11-11.tree_height_mean_m",
-  "value": 2.984,
+  "value": 3.971,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 11-11, they are 2.984 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-11, they are 3.971 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[2].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-11.",
+  "source": {
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -1247,18 +1306,19 @@
  },
  {
   "id": "shade.SH-T-11-11.tree_share_after",
-  "value": 0.282,
+  "value": 0.281,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 28.2% of heat spot 11-11.",
+  "text": "With the tree rows, tree crowns cover 28.1% of heat spot 11-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "5c88d1914494dd93",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[2]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1299,15 +1359,15 @@
  },
  {
   "id": "shade.SH-H-06-12.built_share",
-  "value": 0.412,
+  "value": 0.41,
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 06-12 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "5c88d1914494dd93"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -1317,25 +1377,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 06-12 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-06-12.tree_height_mean_m",
-  "value": 2.248,
+  "value": 1.469,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 06-12, they are 2.248 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-12, they are 1.469 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[3].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-06-12.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 06-12.",
+  "source": {
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -1375,18 +1440,19 @@
  },
  {
   "id": "shade.SH-T-06-12.tree_share_after",
-  "value": 0.204,
+  "value": 0.203,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 20.4% of heat spot 06-12.",
+  "text": "With the tree rows, tree crowns cover 20.3% of heat spot 06-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "5c88d1914494dd93",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[3]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1427,15 +1493,15 @@
  },
  {
   "id": "shade.SH-H-05-11.built_share",
-  "value": 0.423,
+  "value": 0.421,
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "5c88d1914494dd93"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -1445,25 +1511,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 05-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-05-11.tree_height_mean_m",
-  "value": 6.206,
+  "value": 6.674,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 05-11, they are 6.206 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-11, they are 6.674 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[4].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-05-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-11.",
+  "source": {
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -1503,18 +1574,19 @@
  },
  {
   "id": "shade.SH-T-05-11.tree_share_after",
-  "value": 0.179,
+  "value": 0.178,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 17.9% of heat spot 05-11.",
+  "text": "With the tree rows, tree crowns cover 17.8% of heat spot 05-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "5c88d1914494dd93",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1555,15 +1627,15 @@
  },
  {
   "id": "shade.SH-H-04-11.built_share",
-  "value": 0.435,
+  "value": 0.433,
   "unit": "share of ground",
-  "text": "Buildings cover 44% of the ground in heat spot 04-11 (GHSL built surface).",
+  "text": "Buildings cover 43% of the ground in heat spot 04-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "5c88d1914494dd93"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -1573,25 +1645,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-04-11.tree_height_mean_m",
-  "value": 6.535,
+  "value": 6.727,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 04-11, they are 6.535 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-11, they are 6.727 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[5].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-11.",
+  "source": {
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -1631,18 +1708,19 @@
  },
  {
   "id": "shade.SH-T-04-11.tree_share_after",
-  "value": 0.202,
+  "value": 0.201,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 20.2% of heat spot 04-11.",
+  "text": "With the tree rows, tree crowns cover 20.1% of heat spot 04-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "5c88d1914494dd93",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[5]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1683,15 +1761,15 @@
  },
  {
   "id": "shade.SH-H-05-08.built_share",
-  "value": 0.425,
+  "value": 0.423,
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-08 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "5c88d1914494dd93"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -1701,25 +1779,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 05-08 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-05-08.tree_height_mean_m",
-  "value": 1.791,
+  "value": 1.113,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 05-08, they are 1.791 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-08, they are 1.113 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[6].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-05-08.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-08.",
+  "source": {
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -1759,18 +1842,19 @@
  },
  {
   "id": "shade.SH-T-05-08.tree_share_after",
-  "value": 0.223,
+  "value": 0.221,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 22.3% of heat spot 05-08.",
+  "text": "With the tree rows, tree crowns cover 22.1% of heat spot 05-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "5c88d1914494dd93",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[6]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1811,15 +1895,15 @@
  },
  {
   "id": "shade.SH-H-11-10.built_share",
-  "value": 0.395,
+  "value": 0.393,
   "unit": "share of ground",
-  "text": "Buildings cover 40% of the ground in heat spot 11-10 (GHSL built surface).",
+  "text": "Buildings cover 39% of the ground in heat spot 11-10 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "5c88d1914494dd93"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[7].values.built_surface.mean (m2 in total) / payload.sites[7].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -1829,25 +1913,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 11-10 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-11-10.tree_height_mean_m",
-  "value": 3.4,
+  "value": 3.929,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 11-10, they are 3.4 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-10, they are 3.929 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[7].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-10.",
+  "source": {
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -1887,18 +1976,19 @@
  },
  {
   "id": "shade.SH-T-11-10.tree_share_after",
-  "value": 0.27,
+  "value": 0.268,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 27.0% of heat spot 11-10.",
+  "text": "With the tree rows, tree crowns cover 26.8% of heat spot 11-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "5c88d1914494dd93",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[7]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1939,15 +2029,15 @@
  },
  {
   "id": "shade.SH-H-04-12.built_share",
-  "value": 0.423,
+  "value": 0.421,
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 04-12 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "5c88d1914494dd93"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[8].values.built_surface.mean (m2 in total) / payload.sites[8].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -1957,25 +2047,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 04-12 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-04-12.tree_height_mean_m",
-  "value": 4.796,
+  "value": 2.936,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 04-12, they are 4.796 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-12, they are 2.936 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[8].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-12.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-12.",
+  "source": {
+   "call_id": "5c88d1914494dd93",
+   "path": "payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -2015,18 +2110,19 @@
  },
  {
   "id": "shade.SH-T-04-12.tree_share_after",
-  "value": 0.206,
+  "value": 0.205,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 20.6% of heat spot 04-12.",
+  "text": "With the tree rows, tree crowns cover 20.5% of heat spot 04-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "5c88d1914494dd93",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[8]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2067,15 +2163,15 @@
  },
  {
   "id": "shade.SH-H-08-10.built_share",
-  "value": 0.4,
+  "value": 0.398,
   "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 08-10 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "cd1de53384478c1a"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -2085,25 +2181,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 08-10 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-08-10.tree_height_mean_m",
-  "value": 7.021,
+  "value": 6.923,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 08-10, they are 7.021 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 08-10, they are 6.923 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[0].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-08-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 08-10.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -2143,18 +2244,19 @@
  },
  {
   "id": "shade.SH-T-08-10.tree_share_after",
-  "value": 0.219,
+  "value": 0.218,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 21.9% of heat spot 08-10.",
+  "text": "With the tree rows, tree crowns cover 21.8% of heat spot 08-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "cd1de53384478c1a",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2195,15 +2297,15 @@
  },
  {
   "id": "shade.SH-H-03-10.built_share",
-  "value": 0.407,
+  "value": 0.404,
   "unit": "share of ground",
-  "text": "Buildings cover 41% of the ground in heat spot 03-10 (GHSL built surface).",
+  "text": "Buildings cover 40% of the ground in heat spot 03-10 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "cd1de53384478c1a"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -2213,25 +2315,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 03-10 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-03-10.tree_height_mean_m",
-  "value": 2.592,
+  "value": 2.067,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 03-10, they are 2.592 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 03-10, they are 2.067 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-03-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 03-10.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -2271,18 +2378,19 @@
  },
  {
   "id": "shade.SH-T-03-10.tree_share_after",
-  "value": 0.221,
+  "value": 0.22,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 22.1% of heat spot 03-10.",
+  "text": "With the tree rows, tree crowns cover 22.0% of heat spot 03-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "cd1de53384478c1a",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2323,15 +2431,15 @@
  },
  {
   "id": "shade.SH-H-05-12.built_share",
-  "value": 0.42,
+  "value": 0.418,
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-12 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "cd1de53384478c1a"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -2341,25 +2449,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 05-12 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-05-12.tree_height_mean_m",
-  "value": 1.748,
+  "value": 1.675,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 05-12, they are 1.748 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-12, they are 1.675 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[2].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-05-12.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-12.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -2399,18 +2512,19 @@
  },
  {
   "id": "shade.SH-T-05-12.tree_share_after",
-  "value": 0.251,
+  "value": 0.249,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 25.1% of heat spot 05-12.",
+  "text": "With the tree rows, tree crowns cover 24.9% of heat spot 05-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "cd1de53384478c1a",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[2]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2451,15 +2565,15 @@
  },
  {
   "id": "shade.SH-H-07-08.built_share",
-  "value": 0.442,
+  "value": 0.44,
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 07-08 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "cd1de53384478c1a"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -2469,25 +2583,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 07-08 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-07-08.tree_height_mean_m",
-  "value": 5.354,
+  "value": 1.8,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 07-08, they are 5.354 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-08, they are 1.8 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[3].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-08.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 07-08.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -2527,18 +2646,19 @@
  },
  {
   "id": "shade.SH-T-07-08.tree_share_after",
-  "value": 0.202,
+  "value": 0.201,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 20.2% of heat spot 07-08.",
+  "text": "With the tree rows, tree crowns cover 20.1% of heat spot 07-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "cd1de53384478c1a",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[3]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2579,15 +2699,15 @@
  },
  {
   "id": "shade.SH-H-07-10.built_share",
-  "value": 0.458,
+  "value": 0.456,
   "unit": "share of ground",
   "text": "Buildings cover 46% of the ground in heat spot 07-10 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "cd1de53384478c1a"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -2597,25 +2717,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 07-10 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-07-10.tree_height_mean_m",
-  "value": 10.87,
+  "value": 6.958,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 07-10, they are 10.87 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-10, they are 6.958 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[4].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 07-10.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -2655,18 +2780,19 @@
  },
  {
   "id": "shade.SH-T-07-10.tree_share_after",
-  "value": 0.164,
+  "value": 0.163,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 16.4% of heat spot 07-10.",
+  "text": "With the tree rows, tree crowns cover 16.3% of heat spot 07-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "cd1de53384478c1a",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2707,15 +2833,15 @@
  },
  {
   "id": "shade.SH-H-09-10.built_share",
-  "value": 0.409,
+  "value": 0.407,
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 09-10 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "cd1de53384478c1a"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -2725,25 +2851,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 09-10 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-09-10.tree_height_mean_m",
-  "value": 8.032,
+  "value": 10.316,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 09-10, they are 8.032 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 09-10, they are 10.316 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[5].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-09-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 09-10.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -2783,18 +2914,19 @@
  },
  {
   "id": "shade.SH-T-09-10.tree_share_after",
-  "value": 0.236,
+  "value": 0.235,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 23.6% of heat spot 09-10.",
+  "text": "With the tree rows, tree crowns cover 23.5% of heat spot 09-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "cd1de53384478c1a",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[5]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2835,15 +2967,15 @@
  },
  {
   "id": "shade.SH-H-07-12.built_share",
-  "value": 0.438,
+  "value": 0.435,
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 07-12 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "cd1de53384478c1a"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -2853,25 +2985,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 07-12 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-07-12.tree_height_mean_m",
-  "value": 5.074,
+  "value": 2.81,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 07-12, they are 5.074 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-12, they are 2.81 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[6].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-12.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 07-12.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -2911,18 +3048,19 @@
  },
  {
   "id": "shade.SH-T-07-12.tree_share_after",
-  "value": 0.18,
+  "value": 0.179,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 18.0% of heat spot 07-12.",
+  "text": "With the tree rows, tree crowns cover 17.9% of heat spot 07-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "cd1de53384478c1a",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[6]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2963,15 +3101,15 @@
  },
  {
   "id": "shade.SH-H-11-09.built_share",
-  "value": 0.411,
+  "value": 0.408,
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 11-09 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "cd1de53384478c1a"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[7].values.built_surface.mean (m2 in total) / payload.sites[7].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -2981,25 +3119,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 11-09 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-11-09.tree_height_mean_m",
-  "value": 4.039,
+  "value": 3.901,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 11-09, they are 4.039 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-09, they are 3.901 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[7].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-09.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-09.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -3039,18 +3182,19 @@
  },
  {
   "id": "shade.SH-T-11-09.tree_share_after",
-  "value": 0.238,
+  "value": 0.236,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 23.8% of heat spot 11-09.",
+  "text": "With the tree rows, tree crowns cover 23.6% of heat spot 11-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "cd1de53384478c1a",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[7]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3091,15 +3235,15 @@
  },
  {
   "id": "shade.SH-H-08-11.built_share",
-  "value": 0.417,
+  "value": 0.414,
   "unit": "share of ground",
-  "text": "Buildings cover 42% of the ground in heat spot 08-11 (GHSL built surface).",
+  "text": "Buildings cover 41% of the ground in heat spot 08-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "cd1de53384478c1a"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[8].values.built_surface.mean (m2 in total) / payload.sites[8].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -3109,25 +3253,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.7% of heat spot 08-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-08-11.tree_height_mean_m",
-  "value": 4.767,
+  "value": 4.971,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 08-11, they are 4.767 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 08-11, they are 4.971 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[8].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-08-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 08-11.",
+  "source": {
+   "call_id": "cd1de53384478c1a",
+   "path": "payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -3167,18 +3316,19 @@
  },
  {
   "id": "shade.SH-T-08-11.tree_share_after",
-  "value": 0.176,
+  "value": 0.175,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 17.6% of heat spot 08-11.",
+  "text": "With the tree rows, tree crowns cover 17.5% of heat spot 08-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "cd1de53384478c1a",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[8]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3219,15 +3369,15 @@
  },
  {
   "id": "shade.SH-H-06-09.built_share",
-  "value": 0.448,
+  "value": 0.445,
   "unit": "share of ground",
-  "text": "Buildings cover 45% of the ground in heat spot 06-09 (GHSL built surface).",
+  "text": "Buildings cover 44% of the ground in heat spot 06-09 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "83c6298d0794286c"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -3237,25 +3387,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 06-09 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-06-09.tree_height_mean_m",
-  "value": 5.146,
+  "value": 4.75,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 06-09, they are 5.146 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-09, they are 4.75 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[0].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-06-09.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 06-09.",
+  "source": {
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -3295,18 +3450,19 @@
  },
  {
   "id": "shade.SH-T-06-09.tree_share_after",
-  "value": 0.11,
+  "value": 0.109,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 11.0% of heat spot 06-09.",
+  "text": "With the tree rows, tree crowns cover 10.9% of heat spot 06-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "83c6298d0794286c",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3347,15 +3503,15 @@
  },
  {
   "id": "shade.SH-H-01-07.built_share",
-  "value": 0.432,
+  "value": 0.429,
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 01-07 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "83c6298d0794286c"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -3365,25 +3521,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 01-07 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-01-07.tree_height_mean_m",
-  "value": 0.87,
+  "value": 0.857,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 01-07, they are 0.87 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 01-07, they are 0.857 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-01-07.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 01-07.",
+  "source": {
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -3423,18 +3584,19 @@
  },
  {
   "id": "shade.SH-T-01-07.tree_share_after",
-  "value": 0.239,
+  "value": 0.238,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 23.9% of heat spot 01-07.",
+  "text": "With the tree rows, tree crowns cover 23.8% of heat spot 01-07.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "83c6298d0794286c",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3475,15 +3637,15 @@
  },
  {
   "id": "shade.SH-H-13-15.built_share",
-  "value": 0.778,
+  "value": 0.774,
   "unit": "share of ground",
-  "text": "Buildings cover 78% of the ground in heat spot 13-15 (GHSL built surface).",
+  "text": "Buildings cover 77% of the ground in heat spot 13-15 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "83c6298d0794286c"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -3493,25 +3655,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 13-15 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-13-15.tree_height_mean_m",
-  "value": 6.0,
+  "value": 6.667,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 13-15, they are 6.0 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 13-15, they are 6.667 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[2].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-13-15.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 13-15. Not modelled here: liquefaction.",
+  "source": {
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -3557,12 +3724,13 @@
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "83c6298d0794286c",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[2]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3603,15 +3771,15 @@
  },
  {
   "id": "shade.SH-H-06-07.built_share",
-  "value": 0.425,
+  "value": 0.423,
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 06-07 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "83c6298d0794286c"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -3621,25 +3789,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-07 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-06-07.tree_height_mean_m",
-  "value": 3.375,
+  "value": 2.889,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 06-07, they are 3.375 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-07, they are 2.889 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[3].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-06-07.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 06-07.",
+  "source": {
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -3679,18 +3852,19 @@
  },
  {
   "id": "shade.SH-T-06-07.tree_share_after",
-  "value": 0.267,
+  "value": 0.266,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 26.7% of heat spot 06-07.",
+  "text": "With the tree rows, tree crowns cover 26.6% of heat spot 06-07.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "83c6298d0794286c",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[3]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3731,15 +3905,15 @@
  },
  {
   "id": "shade.SH-H-07-09.built_share",
-  "value": 0.443,
+  "value": 0.44,
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 07-09 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "83c6298d0794286c"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -3749,25 +3923,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 07-09 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-07-09.tree_height_mean_m",
-  "value": 4.333,
+  "value": 5.167,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 07-09, they are 4.333 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-09, they are 5.167 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[4].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-09.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 07-09.",
+  "source": {
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -3807,18 +3986,19 @@
  },
  {
   "id": "shade.SH-T-07-09.tree_share_after",
-  "value": 0.212,
+  "value": 0.211,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 21.2% of heat spot 07-09.",
+  "text": "With the tree rows, tree crowns cover 21.1% of heat spot 07-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "83c6298d0794286c",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3859,15 +4039,15 @@
  },
  {
   "id": "shade.SH-H-05-09.built_share",
-  "value": 0.446,
+  "value": 0.443,
   "unit": "share of ground",
-  "text": "Buildings cover 45% of the ground in heat spot 05-09 (GHSL built surface).",
+  "text": "Buildings cover 44% of the ground in heat spot 05-09 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "83c6298d0794286c"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -3877,25 +4057,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 05-09 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-05-09.tree_height_mean_m",
-  "value": 5.625,
+  "value": 5.583,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 05-09, they are 5.625 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-09, they are 5.583 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[5].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-05-09.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-09.",
+  "source": {
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -3941,12 +4126,13 @@
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "83c6298d0794286c",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[5]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3987,15 +4173,15 @@
  },
  {
   "id": "shade.SH-H-08-09.built_share",
-  "value": 0.431,
+  "value": 0.429,
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 08-09 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "83c6298d0794286c"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -4005,25 +4191,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 08-09 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-08-09.tree_height_mean_m",
-  "value": 8.5,
+  "value": 8.333,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 08-09, they are 8.5 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 08-09, they are 8.333 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[6].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-08-09.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 08-09.",
+  "source": {
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4063,18 +4254,19 @@
  },
  {
   "id": "shade.SH-T-08-09.tree_share_after",
-  "value": 0.235,
+  "value": 0.234,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 23.5% of heat spot 08-09.",
+  "text": "With the tree rows, tree crowns cover 23.4% of heat spot 08-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "83c6298d0794286c",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[6]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4115,15 +4307,15 @@
  },
  {
   "id": "shade.SH-H-12-14.built_share",
-  "value": 0.639,
+  "value": 0.636,
   "unit": "share of ground",
   "text": "Buildings cover 64% of the ground in heat spot 12-14 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "83c6298d0794286c"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[7].values.built_surface.mean (m2 in total) / payload.sites[7].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -4133,11 +4325,19 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-14 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-12-14.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-14. Not modelled here: liquefaction.",
+  "source": {
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4183,12 +4383,13 @@
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "83c6298d0794286c",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[7]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4229,15 +4430,15 @@
  },
  {
   "id": "shade.SH-H-10-10.built_share",
-  "value": 0.419,
+  "value": 0.416,
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 10-10 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "83c6298d0794286c"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[8].values.built_surface.mean (m2 in total) / payload.sites[8].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -4247,25 +4448,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.5% of heat spot 10-10 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-10-10.tree_height_mean_m",
-  "value": 7.306,
+  "value": 7.0,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 10-10, they are 7.306 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 10-10, they are 7.0 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[8].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-10-10.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 10-10.",
+  "source": {
+   "call_id": "83c6298d0794286c",
+   "path": "payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4305,18 +4511,19 @@
  },
  {
   "id": "shade.SH-T-10-10.tree_share_after",
-  "value": 0.202,
+  "value": 0.201,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 20.2% of heat spot 10-10.",
+  "text": "With the tree rows, tree crowns cover 20.1% of heat spot 10-10.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "83c6298d0794286c",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[8]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4357,15 +4564,15 @@
  },
  {
   "id": "shade.SH-H-04-09.built_share",
-  "value": 0.541,
+  "value": 0.538,
   "unit": "share of ground",
   "text": "Buildings cover 54% of the ground in heat spot 04-09 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "fa37b117d28ef7af"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -4375,11 +4582,8 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-09 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
@@ -4389,11 +4593,19 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 04-09, they are 4.167 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[0].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-09.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-09.",
+  "source": {
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4433,18 +4645,19 @@
  },
  {
   "id": "shade.SH-T-04-09.tree_share_after",
-  "value": 0.154,
+  "value": 0.153,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 15.4% of heat spot 04-09.",
+  "text": "With the tree rows, tree crowns cover 15.3% of heat spot 04-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "fa37b117d28ef7af",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4485,15 +4698,15 @@
  },
  {
   "id": "shade.SH-H-12-13.built_share",
-  "value": 0.631,
+  "value": 0.628,
   "unit": "share of ground",
   "text": "Buildings cover 63% of the ground in heat spot 12-13 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "fa37b117d28ef7af"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -4503,25 +4716,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-13 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-12-13.tree_height_mean_m",
-  "value": 1.333,
+  "value": 1.2,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 12-13, they are 1.333 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 12-13, they are 1.2 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-12-13.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-13.",
+  "source": {
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4561,18 +4779,19 @@
  },
  {
   "id": "shade.SH-T-12-13.tree_share_after",
-  "value": 0.075,
+  "value": 0.074,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 7.5% of heat spot 12-13.",
+  "text": "With the tree rows, tree crowns cover 7.4% of heat spot 12-13.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "fa37b117d28ef7af",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4613,15 +4832,15 @@
  },
  {
   "id": "shade.SH-H-11-14.built_share",
-  "value": 0.53,
+  "value": 0.527,
   "unit": "share of ground",
   "text": "Buildings cover 53% of the ground in heat spot 11-14 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "fa37b117d28ef7af"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -4631,25 +4850,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 11-14 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-11-14.tree_height_mean_m",
-  "value": 2.91,
+  "value": 3.13,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 11-14, they are 2.91 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-14, they are 3.13 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[2].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-14.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-14. Not modelled here: liquefaction.",
+  "source": {
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4695,12 +4919,13 @@
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "fa37b117d28ef7af",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[2]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4741,15 +4966,15 @@
  },
  {
   "id": "shade.SH-H-08-08.built_share",
-  "value": 0.423,
+  "value": 0.421,
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 08-08 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "fa37b117d28ef7af"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -4759,11 +4984,8 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 08-08 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
@@ -4773,11 +4995,19 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 08-08, they are 4.0 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[3].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-08-08.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 08-08.",
+  "source": {
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4817,18 +5047,19 @@
  },
  {
   "id": "shade.SH-T-08-08.tree_share_after",
-  "value": 0.194,
+  "value": 0.193,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 19.4% of heat spot 08-08.",
+  "text": "With the tree rows, tree crowns cover 19.3% of heat spot 08-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "fa37b117d28ef7af",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[3]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4869,15 +5100,15 @@
  },
  {
   "id": "shade.SH-H-11-13.built_share",
-  "value": 0.552,
+  "value": 0.549,
   "unit": "share of ground",
   "text": "Buildings cover 55% of the ground in heat spot 11-13 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "fa37b117d28ef7af"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -4887,25 +5118,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 11-13 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-11-13.tree_height_mean_m",
-  "value": 1.469,
+  "value": 1.344,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 11-13, they are 1.469 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-13, they are 1.344 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[4].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-11-13.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 11-13.",
+  "source": {
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4951,12 +5187,13 @@
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "fa37b117d28ef7af",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4997,15 +5234,15 @@
  },
  {
   "id": "shade.SH-H-03-11.built_share",
-  "value": 0.424,
+  "value": 0.422,
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 03-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "fa37b117d28ef7af"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -5015,25 +5252,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 03-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-03-11.tree_height_mean_m",
-  "value": 7.0,
+  "value": 8.333,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 03-11, they are 7.0 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 03-11, they are 8.333 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[5].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-03-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 03-11.",
+  "source": {
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -5073,18 +5315,19 @@
  },
  {
   "id": "shade.SH-T-03-11.tree_share_after",
-  "value": 0.241,
+  "value": 0.24,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 24.1% of heat spot 03-11.",
+  "text": "With the tree rows, tree crowns cover 24.0% of heat spot 03-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "fa37b117d28ef7af",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[5]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5125,15 +5368,15 @@
  },
  {
   "id": "shade.SH-H-03-12.built_share",
-  "value": 0.411,
+  "value": 0.408,
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 03-12 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "fa37b117d28ef7af"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -5143,25 +5386,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 03-12 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-03-12.tree_height_mean_m",
-  "value": 4.279,
+  "value": 2.951,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 03-12, they are 4.279 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 03-12, they are 2.951 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[6].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-03-12.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 03-12.",
+  "source": {
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -5201,18 +5449,19 @@
  },
  {
   "id": "shade.SH-T-03-12.tree_share_after",
-  "value": 0.149,
+  "value": 0.148,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 14.9% of heat spot 03-12.",
+  "text": "With the tree rows, tree crowns cover 14.8% of heat spot 03-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "fa37b117d28ef7af",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[6]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5253,15 +5502,15 @@
  },
  {
   "id": "shade.SH-H-03-09.built_share",
-  "value": 0.416,
+  "value": 0.414,
   "unit": "share of ground",
-  "text": "Buildings cover 42% of the ground in heat spot 03-09 (GHSL built surface).",
+  "text": "Buildings cover 41% of the ground in heat spot 03-09 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "fa37b117d28ef7af"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[7].values.built_surface.mean (m2 in total) / payload.sites[7].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -5271,11 +5520,8 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.6% of heat spot 03-09 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
@@ -5285,11 +5531,19 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 03-09, they are 3.0 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[7].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-03-09.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 03-09.",
+  "source": {
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -5329,18 +5583,19 @@
  },
  {
   "id": "shade.SH-T-03-09.tree_share_after",
-  "value": 0.104,
+  "value": 0.103,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 10.4% of heat spot 03-09.",
+  "text": "With the tree rows, tree crowns cover 10.3% of heat spot 03-09.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "fa37b117d28ef7af",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[7]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5381,15 +5636,15 @@
  },
  {
   "id": "shade.SH-H-03-08.built_share",
-  "value": 0.4,
+  "value": 0.398,
   "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 03-08 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "fa37b117d28ef7af"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[8].values.built_surface.mean (m2 in total) / payload.sites[8].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -5399,25 +5654,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 03-08 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-03-08.tree_height_mean_m",
-  "value": 6.003,
+  "value": 6.667,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 03-08, they are 6.003 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 03-08, they are 6.667 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[8].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-03-08.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 03-08.",
+  "source": {
+   "call_id": "fa37b117d28ef7af",
+   "path": "payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -5457,18 +5717,19 @@
  },
  {
   "id": "shade.SH-T-03-08.tree_share_after",
-  "value": 0.145,
+  "value": 0.144,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 14.5% of heat spot 03-08.",
+  "text": "With the tree rows, tree crowns cover 14.4% of heat spot 03-08.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "fa37b117d28ef7af",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[8]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5509,15 +5770,15 @@
  },
  {
   "id": "shade.SH-H-07-13.built_share",
-  "value": 0.418,
+  "value": 0.416,
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 07-13 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "c06b31a81c52ba60"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -5527,25 +5788,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 07-13 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-07-13.tree_height_mean_m",
-  "value": 2.546,
+  "value": 0.938,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 07-13, they are 2.546 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-13, they are 0.938 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[0].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-07-13.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 07-13.",
+  "source": {
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -5585,18 +5851,19 @@
  },
  {
   "id": "shade.SH-T-07-13.tree_share_after",
-  "value": 0.167,
+  "value": 0.166,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 16.7% of heat spot 07-13.",
+  "text": "With the tree rows, tree crowns cover 16.6% of heat spot 07-13.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "c06b31a81c52ba60",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5637,15 +5904,15 @@
  },
  {
   "id": "shade.SH-H-08-12.built_share",
-  "value": 0.473,
+  "value": 0.47,
   "unit": "share of ground",
   "text": "Buildings cover 47% of the ground in heat spot 08-12 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "c06b31a81c52ba60"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -5655,25 +5922,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 08-12 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-08-12.tree_height_mean_m",
-  "value": 1.214,
+  "value": 1.375,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 08-12, they are 1.214 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 08-12, they are 1.375 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-08-12.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 08-12.",
+  "source": {
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -5713,18 +5985,19 @@
  },
  {
   "id": "shade.SH-T-08-12.tree_share_after",
-  "value": 0.199,
+  "value": 0.198,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 19.9% of heat spot 08-12.",
+  "text": "With the tree rows, tree crowns cover 19.8% of heat spot 08-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "c06b31a81c52ba60",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5765,15 +6038,15 @@
  },
  {
   "id": "shade.SH-H-04-13.built_share",
-  "value": 0.411,
+  "value": 0.409,
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 04-13 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "c06b31a81c52ba60"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[2].values.built_surface.mean (m2 in total) / payload.sites[2].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -5783,25 +6056,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 04-13 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[2].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-04-13.tree_height_mean_m",
-  "value": 0.805,
+  "value": 0.821,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 04-13, they are 0.805 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-13, they are 0.821 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[2].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-13.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-13.",
+  "source": {
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[2].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -5841,18 +6119,19 @@
  },
  {
   "id": "shade.SH-T-04-13.tree_share_after",
-  "value": 0.189,
+  "value": 0.188,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 18.9% of heat spot 04-13.",
+  "text": "With the tree rows, tree crowns cover 18.8% of heat spot 04-13.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "c06b31a81c52ba60",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[2]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5893,15 +6172,15 @@
  },
  {
   "id": "shade.SH-H-14-13.built_share",
-  "value": 0.509,
+  "value": 0.506,
   "unit": "share of ground",
   "text": "Buildings cover 51% of the ground in heat spot 14-13 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "c06b31a81c52ba60"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[3].values.built_surface.mean (m2 in total) / payload.sites[3].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -5911,25 +6190,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 14-13 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[3].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-14-13.tree_height_mean_m",
-  "value": 4.615,
+  "value": 5.143,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 14-13, they are 4.615 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 14-13, they are 5.143 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[3].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-14-13.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 14-13. Not modelled here: liquefaction.",
+  "source": {
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[3].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -5975,12 +6259,13 @@
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "c06b31a81c52ba60",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[3]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6021,15 +6306,15 @@
  },
  {
   "id": "shade.SH-H-04-07.built_share",
-  "value": 0.398,
+  "value": 0.396,
   "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 04-07 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "c06b31a81c52ba60"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[4].values.built_surface.mean (m2 in total) / payload.sites[4].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -6039,25 +6324,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-07 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[4].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-04-07.tree_height_mean_m",
-  "value": 5.637,
+  "value": 1.25,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 04-07, they are 5.637 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-07, they are 1.25 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[4].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-04-07.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 04-07.",
+  "source": {
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[4].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -6097,18 +6387,19 @@
  },
  {
   "id": "shade.SH-T-04-07.tree_share_after",
-  "value": 0.298,
+  "value": 0.296,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 29.8% of heat spot 04-07.",
+  "text": "With the tree rows, tree crowns cover 29.6% of heat spot 04-07.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "c06b31a81c52ba60",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[4]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6149,15 +6440,15 @@
  },
  {
   "id": "shade.SH-H-05-07.built_share",
-  "value": 0.415,
+  "value": 0.413,
   "unit": "share of ground",
-  "text": "Buildings cover 42% of the ground in heat spot 05-07 (GHSL built surface).",
+  "text": "Buildings cover 41% of the ground in heat spot 05-07 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "c06b31a81c52ba60"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[5].values.built_surface.mean (m2 in total) / payload.sites[5].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -6167,25 +6458,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 05-07 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[5].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-05-07.tree_height_mean_m",
-  "value": 6.107,
+  "value": 4.5,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 05-07, they are 6.107 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-07, they are 4.5 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[5].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-05-07.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-07.",
+  "source": {
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[5].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -6225,18 +6521,19 @@
  },
  {
   "id": "shade.SH-T-05-07.tree_share_after",
-  "value": 0.168,
+  "value": 0.167,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 16.8% of heat spot 05-07.",
+  "text": "With the tree rows, tree crowns cover 16.7% of heat spot 05-07.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "c06b31a81c52ba60",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[5]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6277,15 +6574,15 @@
  },
  {
   "id": "shade.SH-H-14-14.built_share",
-  "value": 0.56,
+  "value": 0.557,
   "unit": "share of ground",
   "text": "Buildings cover 56% of the ground in heat spot 14-14 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "c06b31a81c52ba60"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[6].values.built_surface.mean (m2 in total) / payload.sites[6].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -6295,25 +6592,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 14-14 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[6].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-14-14.tree_height_mean_m",
-  "value": 5.312,
+  "value": 6.391,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 14-14, they are 5.312 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 14-14, they are 6.391 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[6].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-14-14.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 14-14. Not modelled here: liquefaction.",
+  "source": {
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[6].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -6359,12 +6661,13 @@
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "c06b31a81c52ba60",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[6]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6405,15 +6708,15 @@
  },
  {
   "id": "shade.SH-H-12-15.built_share",
-  "value": 0.823,
+  "value": 0.819,
   "unit": "share of ground",
   "text": "Buildings cover 82% of the ground in heat spot 12-15 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "c06b31a81c52ba60"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[7].values.built_surface.mean (m2 in total) / payload.sites[7].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -6423,25 +6726,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-15 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[7].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-12-15.tree_height_mean_m",
-  "value": 1.0,
+  "value": 1,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 12-15, they are 1.0 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 12-15, they are 1 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[7].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-12-15.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-15. Not modelled here: liquefaction.",
+  "source": {
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[7].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -6487,12 +6795,13 @@
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "c06b31a81c52ba60",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[7]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6533,15 +6842,15 @@
  },
  {
   "id": "shade.SH-H-02-11.built_share",
-  "value": 0.398,
+  "value": 0.396,
   "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 02-11 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "c06b31a81c52ba60"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[8].values.built_surface.mean (m2 in total) / payload.sites[8].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -6551,25 +6860,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 1.2% of heat spot 02-11 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[8].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-02-11.tree_height_mean_m",
-  "value": 8.396,
+  "value": 6.471,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 02-11, they are 8.396 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 02-11, they are 6.471 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[8].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-02-11.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 02-11.",
+  "source": {
+   "call_id": "c06b31a81c52ba60",
+   "path": "payload.sites[8].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -6609,18 +6923,19 @@
  },
  {
   "id": "shade.SH-T-02-11.tree_share_after",
-  "value": 0.185,
+  "value": 0.184,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 18.5% of heat spot 02-11.",
+  "text": "With the tree rows, tree crowns cover 18.4% of heat spot 02-11.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "c06b31a81c52ba60",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[8]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6661,15 +6976,15 @@
  },
  {
   "id": "shade.SH-H-10-12.built_share",
-  "value": 0.388,
+  "value": 0.386,
   "unit": "share of ground",
   "text": "Buildings cover 39% of the ground in heat spot 10-12 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "6a27315997d28508"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -6679,25 +6994,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 10-12 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-10-12.tree_height_mean_m",
-  "value": 3.506,
+  "value": 2.534,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 10-12, they are 3.506 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 10-12, they are 2.534 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[0].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-10-12.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 10-12.",
+  "source": {
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -6737,18 +7057,19 @@
  },
  {
   "id": "shade.SH-T-10-12.tree_share_after",
-  "value": 0.142,
+  "value": 0.141,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 14.2% of heat spot 10-12.",
+  "text": "With the tree rows, tree crowns cover 14.1% of heat spot 10-12.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "6a27315997d28508",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6789,15 +7110,15 @@
  },
  {
   "id": "shade.SH-H-00-07.built_share",
-  "value": 0.43,
+  "value": 0.427,
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 00-07 (GHSL built surface).",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "6a27315997d28508"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
   },
   "data_version": "2026-12-02b"
  },
@@ -6807,25 +7128,30 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 00-07 today (ESA WorldCover).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-00-07.tree_height_mean_m",
-  "value": 1.533,
+  "value": 2.174,
   "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 00-07, they are 1.533 m high on average (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 00-07, they are 2.174 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-00-07.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 00-07.",
+  "source": {
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -6865,18 +7191,19 @@
  },
  {
   "id": "shade.SH-T-00-07.tree_share_after",
-  "value": 0.251,
+  "value": 0.249,
   "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 25.1% of heat spot 00-07.",
+  "text": "With the tree rows, tree crowns cover 24.9% of heat spot 00-07.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
+    "6a27315997d28508",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "tree cover today (grid) + crown added / area"
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6885,134 +7212,6 @@
   "value": 828,
   "unit": "residents",
   "text": "828 residents of heat spot 00-07 live in a shaded cell once the rows are grown.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "residents after the plan in heat cells with tree cover of at least 0.20 after planting"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-04-14.residents_after",
-  "value": 995,
-  "unit": "residents",
-  "text": "After the housing plan, 995 residents live in the 5 heat cells of heat spot 04-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson",
-    "plan/plan_meta.json"
-   ],
-   "step": "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-04-14.built_share",
-  "value": 0.414,
-  "unit": "share of ground",
-  "text": "Buildings cover 41% of the ground in heat spot 04-14 (GHSL built surface).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "sum of built_surface over the heat cells / their area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-04-14.tree_share_before",
-  "value": 0.002,
-  "unit": "share of ground",
-  "text": "Tree crowns cover 0.2% of heat spot 04-14 today (ESA WorldCover).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-H-04-14.tree_height_mean_m",
-  "value": 1.441,
-  "unit": "m",
-  "text": "Where the canopy model finds trees in heat spot 04-14, they are 1.441 m high on average (ETH canopy height 2020).",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells with a value"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-04-14.street_m",
-  "value": 935,
-  "unit": "m",
-  "text": "Tree rows line 935 m of street through heat spot 04-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "length of planted street pieces inside the heat cells, cut exactly at cell edges"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-04-14.crown_m2_added",
-  "value": 9412,
-  "unit": "m2",
-  "text": "The new tree rows add 9,412 m2 of tree crown in heat spot 04-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "street length x 10.12 m2 crown per m, capped at tree cover 0.36 per cell"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-04-14.tree_share_after",
-  "value": 0.247,
-  "unit": "share of ground",
-  "text": "With the tree rows, tree crowns cover 24.7% of heat spot 04-14.",
-  "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388",
-    "28b471bd4bc88dc6",
-    "b0896891eb575025",
-    "plan/districts.geojson"
-   ],
-   "step": "tree cover today (grid) + crown added / area"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "shade.SH-T-04-14.residents_shaded_after",
-  "value": 807,
-  "unit": "residents",
-  "text": "807 residents of heat spot 04-14 live in a shaded cell once the rows are grown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7043,15 +7242,12 @@
  },
  {
   "id": "shade.SH-W-07-10.flood_depth_mean_m",
-  "value": 2.588,
+  "value": 2.451,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands 2.59 m deep on average where wetland SH-W-07-10 goes.",
+  "text": "The 1-in-500 river flood stands 2.45 m deep on average where wetland SH-W-07-10 goes.",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "mean of flood_river depth over the wetland cells"
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[3].values.flood_river.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -7105,15 +7301,12 @@
  },
  {
   "id": "shade.SH-W-05-09.flood_depth_mean_m",
-  "value": 2.501,
+  "value": 2.175,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands 2.50 m deep on average where wetland SH-W-05-09 goes.",
+  "text": "The 1-in-500 river flood stands 2.18 m deep on average where wetland SH-W-05-09 goes.",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "mean of flood_river depth over the wetland cells"
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[4].values.flood_river.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -7171,11 +7364,8 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 3.84 m deep on average where wetland SH-W-06-09 goes.",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "mean of flood_river depth over the wetland cells"
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[5].values.flood_river.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -7233,11 +7423,8 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 3.05 m deep on average where wetland SH-W-07-09 goes.",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "mean of flood_river depth over the wetland cells"
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[6].values.flood_river.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -7295,11 +7482,8 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 2.20 m deep on average where wetland SH-W-03-10 goes.",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "mean of flood_river depth over the wetland cells"
+   "call_id": "6a27315997d28508",
+   "path": "payload.sites[7].values.flood_river.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -7357,11 +7541,8 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 1.74 m deep on average where wetland SH-W-10-12 goes.",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "mean of flood_river depth over the wetland cells"
+   "call_id": "c63a95d9e14642b4",
+   "path": "payload.sites[0].values.flood_river.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -7419,11 +7600,8 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 3.17 m deep on average where wetland SH-W-03-10b goes.",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "mean of flood_river depth over the wetland cells"
+   "call_id": "c63a95d9e14642b4",
+   "path": "payload.sites[1].values.flood_river.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -7481,11 +7659,8 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 1.14 m deep on average where wetland SH-W-11-10 goes.",
   "source": {
-   "script": "backend/twin_api/systems/shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "mean of flood_river depth over the wetland cells"
+   "call_id": "c63a95d9e14642b4",
+   "path": "payload.sites[2].values.flood_river.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -7557,9 +7732,9 @@
  },
  {
   "id": "shade.heat_spots",
-  "value": 55,
+  "value": 54,
   "unit": "heat spots",
-  "text": "The heat cells form 55 heat spots of at least 5 cells in the plan's 1 km blocks.",
+  "text": "The heat cells form 54 heat spots of at least 5 cells in the plan's 1 km blocks.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7589,9 +7764,9 @@
  },
  {
   "id": "shade.street_m_planted",
-  "value": 173531,
+  "value": 172596,
   "unit": "m",
-  "text": "Tree rows line 173,531 m of street through the heat spots.",
+  "text": "Tree rows line 172,596 m of street through the heat spots.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7606,9 +7781,9 @@
  },
  {
   "id": "shade.crown_m2_added",
-  "value": 1727606,
+  "value": 1718194,
   "unit": "m2",
-  "text": "The tree rows add 1,727,606 m2 of tree crown.",
+  "text": "The tree rows add 1,718,194 m2 of tree crown.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7671,7 +7846,7 @@
  },
  {
   "id": "shade.tree_share_heat_after",
-  "value": 0.1842,
+  "value": 0.1839,
   "unit": "share of heat-spot area",
   "text": "With the tree rows, tree crowns cover 18.4% of the heat spots.",
   "source": {
@@ -7720,9 +7895,9 @@
  },
  {
   "id": "shade.residents_shaded_after",
-  "value": 272508,
+  "value": 271700,
   "unit": "residents",
-  "text": "With the tree rows, 272,508 residents (32%) live in a shaded cell.",
+  "text": "With the tree rows, 271,700 residents (32%) live in a shaded cell.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
@@ -7754,9 +7929,9 @@
  },
  {
   "id": "shade.residents_benchmark_after",
-  "value": 117124,
+  "value": 116950,
   "unit": "residents",
-  "text": "With the tree rows, 117,124 residents live in a cell with at least 30% tree cover.",
+  "text": "With the tree rows, 116,950 residents live in a cell with at least 30% tree cover.",
   "source": {
    "script": "backend/twin_api/systems/shade.py",
    "inputs": [
