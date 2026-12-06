@@ -303,6 +303,35 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return !!target.closest("dialog[open]");
 }
 
+/** Wheel zoom in natural-log units of the camera distance: 0.1 moves the camera about 10 percent nearer or farther. */
+const ZOOM_PER_PIXEL = 0.0025;
+/** Pinch on a trackpad arrives as ctrl + wheel in small steps; at this rate the ground follows the fingers. */
+const ZOOM_PER_PINCH_PIXEL = 0.01;
+/** One notch of a mouse wheel. */
+const ZOOM_PER_NOTCH = 0.2;
+/** The most one wheel event may zoom, so that a burst of events cannot jump. */
+const ZOOM_MAX_PER_EVENT = 0.3;
+/**
+ * Stiffness of the zoom glide (1/s). The camera follows the zoom asked for like a critically damped spring:
+ * it starts and stops without a jolt and covers 95 percent of each step in about 0.35 s.
+ */
+const ZOOM_SPRING = 14;
+/** Chrome and Safari on macOS report one mouse wheel notch as this many pixels, or a multiple of it. */
+const MAC_WHEEL_NOTCH_PX = 4.000244140625;
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+
+/** How far one wheel event zooms, in natural-log units of the camera distance. Positive zooms out. */
+function wheelZoom(e: WheelEvent, pageHeight: number): number {
+  const px = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? pageHeight : 1);
+  if (px === 0) return 0;
+  let amount: number;
+  if (e.ctrlKey) amount = px * ZOOM_PER_PINCH_PIXEL;
+  // A mouse wheel moves in whole notches: lines, steps of 50 px and more, or the macOS notch unit.
+  else if (e.deltaMode !== 0 || Math.abs(px) >= 50 || Math.abs(px) % MAC_WHEEL_NOTCH_PX === 0) amount = Math.sign(px) * ZOOM_PER_NOTCH;
+  else amount = px * ZOOM_PER_PIXEL;
+  return THREE.MathUtils.clamp(amount, -ZOOM_MAX_PER_EVENT, ZOOM_MAX_PER_EVENT);
+}
+
 /** Camera rig: map controls (pan/rotate/zoom), trackpad gestures, HUD rotation commands, keyboard orbit, and flyover flights. */
 function CameraRig({
   goal,
@@ -325,7 +354,13 @@ function CameraRig({
   const flight = useRef<Flight | null>(null);
   const heldKeys = useRef(new Set<string>());
   const trackpadDelta = useRef({ yaw: 0, pitch: 0 });
-  const { camera, gl, size } = useThree();
+  // Wheel and pinch zoom still to apply (natural-log units of the camera distance) and the cursor in
+  // normalized device coordinates, so that the glide zooms towards the point under the cursor.
+  const zoom = useRef({ pending: 0, velocity: 0, ndc: new THREE.Vector2(), muted: false });
+  const zoomScratch = useMemo(() => ({ raycaster: new THREE.Raycaster(), plane: new THREE.Plane(), anchor: new THREE.Vector3() }), []);
+  const { camera, gl, size, events } = useThree();
+  // drei's MapControls listen on the element the scene's events connect to (the canvas wrapper).
+  const wheelTarget: HTMLElement = (events.connected as HTMLElement | undefined) ?? gl.domElement;
 
   useEffect(() => {
     const c = controls.current;
@@ -345,6 +380,8 @@ function CameraRig({
     mapView.release();
     flight.current = null;
     trackpadDelta.current = { yaw: 0, pitch: 0 };
+    zoom.current.pending = 0;
+    zoom.current.velocity = 0;
     if (command.kind === "yaw") {
       c.setAzimuthalAngle(c.getAzimuthalAngle() + command.delta);
     } else if (command.kind === "pitch") {
@@ -360,16 +397,28 @@ function CameraRig({
     let twistActive = false;
 
     const onWheel = (e: WheelEvent) => {
-      // Pinch-to-zoom on macOS trackpads arrives as ctrlKey + wheel; let MapControls zoom it.
-      if (e.ctrlKey || e.metaKey) return;
-      if (!trackpadOrbit && !e.altKey && !e.shiftKey) return;
+      const c = controls.current;
+      if (!c || !c.enabled) return;
       e.preventDefault();
-      e.stopImmediatePropagation();
       mapView.release();
       flight.current = null;
-      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? size.height : 1;
-      trackpadDelta.current.yaw -= e.deltaX * unit * 0.0045;
-      trackpadDelta.current.pitch -= e.deltaY * unit * 0.0035;
+      if (!e.ctrlKey && !e.metaKey && (trackpadOrbit || e.altKey || e.shiftKey)) {
+        // Option/Shift+scroll, or trackpad-orbit mode: scrolling orbits the camera.
+        e.stopImmediatePropagation();
+        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? size.height : 1;
+        trackpadDelta.current.yaw -= e.deltaX * unit * 0.0045;
+        trackpadDelta.current.pitch -= e.deltaY * unit * 0.0035;
+        return;
+      }
+      // Scrolling and pinching zoom (pinch on a macOS trackpad arrives as ctrlKey + wheel). MapControls would
+      // zoom each event in one jump, so their wheel zoom stays off until the next frame turns it on again.
+      // The event goes on, so the other wheel listeners still see that the user moves the map. useFrame
+      // glides the zoom in over the following frames, towards the point under the cursor.
+      c.enableZoom = false;
+      zoom.current.muted = true;
+      const rect = el.getBoundingClientRect();
+      zoom.current.pending += wheelZoom(e, size.height);
+      zoom.current.ndc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
     };
 
     const onGestureStart = (e: Event) => {
@@ -401,18 +450,18 @@ function CameraRig({
       twistActive = false;
     };
 
-    // Capture phase intercepts Option/Shift+scroll or trackpad-orbit mode before MapControls zooms.
-    el.addEventListener("wheel", onWheel, { capture: true, passive: false });
+    // Capture phase on the element MapControls listen on: every wheel event they would get comes here first.
+    wheelTarget.addEventListener("wheel", onWheel, { capture: true, passive: false });
     el.addEventListener("gesturestart", onGestureStart, { passive: false });
     el.addEventListener("gesturechange", onGestureChange, { passive: false });
     el.addEventListener("gestureend", onGestureEnd, { passive: false });
     return () => {
-      el.removeEventListener("wheel", onWheel, true);
+      wheelTarget.removeEventListener("wheel", onWheel, true);
       el.removeEventListener("gesturestart", onGestureStart);
       el.removeEventListener("gesturechange", onGestureChange);
       el.removeEventListener("gestureend", onGestureEnd);
     };
-  }, [gl, size.height, trackpadOrbit]);
+  }, [gl, size.height, trackpadOrbit, wheelTarget]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -448,6 +497,8 @@ function CameraRig({
     if (!goal || !controls.current) return;
     mapView.release();
     trackpadDelta.current = { yaw: 0, pitch: 0 };
+    zoom.current.pending = 0;
+    zoom.current.velocity = 0;
     flight.current = {
       from: { pos: camera.position.clone(), target: controls.current.target.clone() },
       to: { pos: goal.pos.clone(), target: goal.target.clone() },
@@ -465,6 +516,10 @@ function CameraRig({
   useFrame((_, dt) => {
     const c = controls.current;
     if (!c) return;
+    if (zoom.current.muted) {
+      c.enableZoom = true;
+      zoom.current.muted = false;
+    }
     const held = heldKeys.current;
     if (held.size > 0) {
       let yaw = 0;
@@ -494,6 +549,35 @@ function CameraRig({
       if (stepYaw !== 0) c.setAzimuthalAngle(c.getAzimuthalAngle() + stepYaw);
       if (stepPitch !== 0) c.setPolarAngle(THREE.MathUtils.clamp(c.getPolarAngle() + stepPitch, 0.05, 1.54));
       c.enableDamping = prevDamping;
+    }
+    const z = zoom.current;
+    if ((z.pending !== 0 || z.velocity !== 0) && mapView.scripted()) z.pending = z.velocity = 0;
+    if (z.pending !== 0 || z.velocity !== 0) {
+      // Exact step of a critically damped spring over dt, stable for long frames too. The offset is how far
+      // the camera still is from the zoom asked for; each wheel event moves that goal.
+      const offset = -z.pending;
+      const decay = Math.exp(-ZOOM_SPRING * dt);
+      const drift = (z.velocity + ZOOM_SPRING * offset) * dt;
+      let nextOffset = (offset + drift) * decay;
+      z.velocity = (z.velocity - ZOOM_SPRING * drift) * decay;
+      if (Math.abs(nextOffset) < 1e-4 && Math.abs(z.velocity) < 1e-3) nextOffset = z.velocity = 0;
+      const step = nextOffset - offset;
+      z.pending = -nextOffset;
+      const distance = camera.position.distanceTo(c.target);
+      const wanted = distance * Math.exp(step);
+      const next = THREE.MathUtils.clamp(wanted, c.minDistance, c.maxDistance);
+      if (next !== wanted) z.pending = z.velocity = 0;
+      const s = next / distance;
+      // Camera and target scale about the ground point under the cursor by the same factor, so that point
+      // stays under the cursor and the view direction does not change. Near the horizon, where that point
+      // lies far away, the zoom goes towards the target instead.
+      const { raycaster, plane, anchor } = zoomScratch;
+      camera.updateMatrixWorld();
+      raycaster.setFromCamera(z.ndc, camera);
+      plane.set(WORLD_UP, -c.target.y);
+      if (!raycaster.ray.intersectPlane(plane, anchor) || anchor.distanceTo(camera.position) > distance * 4) anchor.copy(c.target);
+      camera.position.sub(anchor).multiplyScalar(s).add(anchor);
+      c.target.sub(anchor).multiplyScalar(s).add(anchor);
     }
     const scripted = mapView.scripted();
     const f = scripted ? null : flight.current;
