@@ -74,6 +74,7 @@ export interface PlannerRun {
   proposals: string[];
   summary: string | null;
   error: string | null;
+  raw?: { background?: boolean } | null;
 }
 
 export interface ChatMessage {

@@ -835,7 +835,7 @@
   },
   {
    "id": "valencia.energy.wind.turbines_count",
-   "value": 0,
+   "value": 1,
    "unit": "turbines",
    "text": "Wind turbines that fit on safe land that is not green and away from homes.",
    "source": {
@@ -857,54 +857,6 @@
    "data_version": "2026-12-02b"
   },
   {
-   "id": "valencia.energy.wind_cell_01.turbine_gwh",
-   "value": 8.07,
-   "unit": "GWh per year",
-   "text": "Yearly yield one 3.4 MW turbine would have on Valencia's windiest safe cell, which is green land and therefore not used.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/energy.py",
-    "command": "cd backend && python3 -m twin_api.systems.energy",
-    "inputs": [
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "9c59901d217b616d"
-    ],
-    "step": "Weibull k from wind_power_100m and wind_speed_100m (air 1.225 kg/m3), IEA 3.4 MW 130 m power curve, 8,760 h",
-    "output": "systems/energy_meta.json",
-    "path": "register.wind_cell_01_gwh"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
-   "id": "valencia.energy.wind_cell_02.turbine_gwh",
-   "value": 6.48,
-   "unit": "GWh per year",
-   "text": "Yearly yield one 3.4 MW turbine would have on the windiest safe cell that is not green, which lies too close to plan homes and is therefore not used.",
-   "source": {
-    "kind": "script",
-    "script": "backend/twin_api/systems/energy.py",
-    "command": "cd backend && python3 -m twin_api.systems.energy",
-    "inputs": [
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif"
-    ],
-    "call_ids": [
-     "6b9539797ece4388",
-     "28b471bd4bc88dc6",
-     "9c59901d217b616d"
-    ],
-    "step": "Weibull k from wind_power_100m and wind_speed_100m (air 1.225 kg/m3), IEA 3.4 MW 130 m power curve, 8,760 h",
-    "output": "systems/energy_meta.json",
-    "path": "register.wind_cell_02_gwh"
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
    "id": "valencia.energy.wind.threshold_w_m2",
    "value": 300,
    "unit": "W/m2 at 50 m",
@@ -918,22 +870,8 @@
    "data_version": "2026-12-02b"
   },
   {
-   "id": "valencia.energy.wind_cell_02.power_w_m2",
-   "value": 178.1,
-   "unit": "W/m2 at 100 m",
-   "text": "Wind power density at 100 m on the windiest cell outside every counted zone that is not green; it falls short of the class 3 threshold, so the plan builds no wind turbine.",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "84580b952ca33597",
-    "path": "payload.sites[id=WC-02].values.wind_power_100m.value",
-    "round": 1
-   },
-   "data_version": "2026-12-02b"
-  },
-  {
    "id": "valencia.energy.local.supply_gwh",
-   "value": 1238.6,
+   "value": 1246.0,
    "unit": "GWh per year",
    "text": "Yearly electricity from sun and wind inside the city.",
    "source": {
@@ -966,7 +904,7 @@
   },
   {
    "id": "valencia.energy.local.cover_pct",
-   "value": 30.0,
+   "value": 30.2,
    "unit": "%",
    "text": "Share of the yearly demand that sun and wind inside the city cover; the grid brings the rest.",
    "source": {
@@ -1141,7 +1079,7 @@
   },
   {
    "id": "valencia.energy.sites.verified_count",
-   "value": 60,
+   "value": 58,
    "unit": "sites",
    "text": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
    "source": {
@@ -1156,7 +1094,6 @@
      "251604715d625edc",
      "41d804a037997991",
      "50389e0d4a570d75",
-     "84580b952ca33597",
      "909dc0ec972b04b0",
      "9d80b260c590744b",
      "9da36825031fc4ba",
@@ -1258,7 +1195,7 @@
   },
   {
    "id": "valencia.energy.districts.count",
-   "value": 128,
+   "value": 127,
    "unit": "districts",
    "text": "Plan districts; together they hold every resident of the plan.",
    "source": {
@@ -1279,7 +1216,7 @@
   },
   {
    "id": "valencia.energy.districts.demand_gwh",
-   "value": 4103.3,
+   "value": 4096.5,
    "unit": "GWh per year",
    "text": "Yearly electricity demand of all plan districts: cooling of the floor area in their cells plus the other electricity of their residents.",
    "source": {
@@ -1310,7 +1247,7 @@
   },
   {
    "id": "valencia.energy.districts.rooftop_gwh",
-   "value": 1214.4,
+   "value": 1214.0,
    "unit": "GWh per year",
    "text": "Yearly rooftop solar yield of the buildings inside the plan districts.",
    "source": {
@@ -1372,7 +1309,7 @@
   },
   {
    "id": "valencia.energy.districts.cover_median_pct",
-   "value": 29.0,
+   "value": 29.5,
    "unit": "%",
    "text": "Rooftop share of the yearly demand in the district of the median resident: half of the residents live in districts whose roofs give less.",
    "source": {
@@ -1403,7 +1340,7 @@
   },
   {
    "id": "valencia.energy.districts.self_sufficient_count",
-   "value": 13,
+   "value": 17,
    "unit": "districts",
    "text": "Plan districts whose roofs give at least their yearly demand.",
    "source": {
@@ -1434,7 +1371,7 @@
   },
   {
    "id": "valencia.energy.districts.self_sufficient_residents",
-   "value": 5055,
+   "value": 5505,
    "unit": "residents",
    "text": "Residents of the plan districts whose roofs give at least their yearly demand.",
    "source": {
@@ -1496,7 +1433,7 @@
   },
   {
    "id": "valencia.energy.districts.cooling_covered_residents_pct",
-   "value": 26.2,
+   "value": 24.2,
    "unit": "%",
    "text": "Share of all residents who live in a district whose roofs give at least its yearly cooling electricity.",
    "source": {
@@ -1527,7 +1464,7 @@
   },
   {
    "id": "valencia.energy.districts.evening_peak_mw",
-   "value": 1830.3,
+   "value": 1823.9,
    "unit": "MW",
    "text": "Sum of the districts' loads after sunset on the record day; the day's largest load came after sunset, so rooftop solar does not lower it.",
    "source": {
@@ -1560,7 +1497,7 @@
   },
   {
    "id": "valencia.energy.districts.night_storage_mwh",
-   "value": 14731,
+   "value": 14679,
    "unit": "MWh",
    "text": "Storage all districts would need to run from sunset to sunrise of the record day on their own roofs.",
    "source": {
@@ -1593,7 +1530,7 @@
   },
   {
    "id": "valencia.energy.districts.self_sufficient_night_storage_mwh",
-   "value": 129,
+   "value": 151,
    "unit": "MWh",
    "text": "Storage the self-sufficient districts need to run from sunset to sunrise of the record day on their own roofs.",
    "source": {

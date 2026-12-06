@@ -574,7 +574,7 @@
       "unavailable_reason": null,
       "calibration": {
         "module": "twin_api.systems.shade",
-        "module_value": 314398,
+        "module_value": 301624,
         "model_value": 311029,
         "note": "rule of systems/shade_config.json on the plan's residents per cell (plan/cells.csv); the module spreads each district's residents over its cells; today is the model's value"
       },

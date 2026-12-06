@@ -96,7 +96,7 @@
   },
   {
    "id": "valencia.network.districts.count",
-   "value": 128,
+   "value": 127,
    "unit": "count",
    "text": "Number of housing districts of the plan that the network was built for.",
    "source": {
@@ -189,7 +189,7 @@
   },
   {
    "id": "valencia.network.off_network_districts.today_residents",
-   "value": 4198,
+   "value": 3869,
    "unit": "residents",
    "text": "Plan residents of the districts that are not linked to the main street network inside the city boundary today.",
    "source": {
@@ -253,7 +253,7 @@
   },
   {
    "id": "valencia.network.connected_residents.all_share_pct",
-   "value": 99.51,
+   "value": 99.55,
    "unit": "%",
    "text": "Share of all the plan's residents whose district the safe network reaches.",
    "source": {
@@ -348,7 +348,7 @@
   },
   {
    "id": "valencia.network.streets.length_km",
-   "value": 323.0,
+   "value": 321.8,
    "unit": "km",
    "text": "Length of today's streets that the safe network uses.",
    "source": {
@@ -379,7 +379,7 @@
   },
   {
    "id": "valencia.network.trips.mean_today_m",
-   "value": 4310.6,
+   "value": 4016.7,
    "unit": "m",
    "text": "Resident-weighted mean trip between district anchors on all of today's roads.",
    "source": {
@@ -410,7 +410,7 @@
   },
   {
    "id": "valencia.network.trips.mean_network_m",
-   "value": 4793.7,
+   "value": 4426.8,
    "unit": "m",
    "text": "Resident-weighted mean trip between district anchors on the safe network with its crossings.",
    "source": {
@@ -441,7 +441,7 @@
   },
   {
    "id": "valencia.network.trips.detour_pct",
-   "value": 11.2,
+   "value": 10.2,
    "unit": "%",
    "text": "Extra length of the resident-weighted mean trip on the safe network compared with all of today's roads.",
    "source": {
@@ -474,7 +474,7 @@
   },
   {
    "id": "valencia.network.near_network_residents.share_pct",
-   "value": 98.6,
+   "value": 98.7,
    "unit": "%",
    "text": "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance of an edge of the safe street network (network/edges.geojson), residents spread evenly over their district's cells.",
    "source": {
@@ -507,7 +507,7 @@
   },
   {
    "id": "valencia.network.trunk.length_km",
-   "value": 123.6,
+   "value": 113.8,
    "unit": "km",
    "text": "Length of the trunk of the safe network, the edges that carry 1 % or more of the resident-weighted trips.",
    "source": {
@@ -538,7 +538,7 @@
   },
   {
    "id": "valencia.network.near_trunk_residents.share_pct",
-   "value": 93.0,
+   "value": 93.6,
    "unit": "%",
    "text": "Share of the plan's residents whose 100 m housing cell centre lies within 400 m straight-line distance of a trunk edge of the safe street network (edges with flow of 0.01 or more).",
    "source": {

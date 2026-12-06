@@ -31,6 +31,10 @@ export class ApiError extends Error {
   }
 }
 
+export function isGatewayError(error: unknown): boolean {
+  return error instanceof ApiError && [502, 503, 504].includes(error.status);
+}
+
 // FastAPI returns {detail: string} for HTTPException and {detail: [{msg, loc}]} for validation errors.
 function detailText(body: unknown, status: number): string {
   const detail = (body as { detail?: unknown } | null)?.detail;

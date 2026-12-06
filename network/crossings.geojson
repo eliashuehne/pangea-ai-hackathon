@@ -37,7 +37,7 @@
     ],
     "trips_share": 0.0026,
     "connects": [
-     "P14",
+     "P10",
      "P1"
     ],
     "receipt": "55801570df085ec6",
@@ -378,7 +378,7 @@
      -0.38403,
      39.482002
     ],
-    "trips_share": 0.2166,
+    "trips_share": 0.2216,
     "connects": [
      "P2",
      "P1"
@@ -514,7 +514,7 @@
     "name": "Pont de l'Exposició",
     "kind": "old_riverbed",
     "required": false,
-    "rank": 20,
+    "rank": 19,
     "order": 124,
     "length_m": 422.5,
     "zone_length_m": 369.0,
@@ -538,7 +538,7 @@
      -0.3651,
      39.473528
     ],
-    "trips_share": 0.115,
+    "trips_share": 0.1278,
     "connects": [
      "P2",
      "P1"
@@ -682,7 +682,7 @@
      -0.358701,
      39.46168
     ],
-    "trips_share": 0.1939,
+    "trips_share": 0.1752,
     "connects": [
      "P1",
      "P2"
@@ -819,7 +819,7 @@
     ],
     "trips_share": 0.0019,
     "connects": [
-     "P15",
+     "P11",
      "P2"
     ],
     "receipt": "55801570df085ec6",
@@ -947,9 +947,9 @@
      -0.331851,
      39.457712
     ],
-    "trips_share": 0.0789,
+    "trips_share": 0.0174,
     "connects": [
-     "P11",
+     "P9",
      "P1"
     ],
     "receipt": "55801570df085ec6",
@@ -1207,9 +1207,9 @@
      -0.409433,
      39.452512
     ],
-    "trips_share": 0.0016,
+    "trips_share": 0.001,
     "connects": [
-     "P18",
+     "P15",
      "P2"
     ],
     "receipt": "15a0be95e91a020d",
@@ -1266,7 +1266,7 @@
     "name": "Camí Real de Madrid",
     "kind": "river_channel",
     "required": true,
-    "rank": 19,
+    "rank": 20,
     "order": 1808,
     "length_m": 367.9,
     "zone_length_m": 302.8,
@@ -1290,9 +1290,9 @@
      -0.389893,
      39.43745
     ],
-    "trips_share": 0.0407,
+    "trips_share": 0.032,
     "connects": [
-     "P5",
+     "P4",
      "P2"
     ],
     "receipt": "fd34e4bc5d1fee9d",
@@ -1615,7 +1615,7 @@
     "trips_share": 0.0006,
     "connects": [
      "P1",
-     "P22"
+     "P19"
     ],
     "receipt": "fd34e4bc5d1fee9d",
     "receipt_site": "X10:line",
@@ -1757,7 +1757,7 @@
     ],
     "trips_share": 0.0285,
     "connects": [
-     "P6",
+     "P5",
      "P2"
     ],
     "receipt": "fd34e4bc5d1fee9d",
@@ -1881,10 +1881,10 @@
      -0.328659,
      39.452177
     ],
-    "trips_share": 0.0726,
+    "trips_share": 0.0119,
     "connects": [
-     "P19",
-     "P11"
+     "P22",
+     "P9"
     ],
     "receipt": "fd34e4bc5d1fee9d",
     "receipt_site": "X12:line",
@@ -2236,10 +2236,10 @@
      -0.326917,
      39.447426
     ],
-    "trips_share": 0.0726,
+    "trips_share": 0.0119,
     "connects": [
-     "P11",
-     "P4"
+     "P9",
+     "P6"
     ],
     "receipt": "1c01dd2d9484541e",
     "receipt_site": "X13:line",
@@ -2705,7 +2705,7 @@
     "kind": "coast",
     "required": true,
     "rank": 11,
-    "order": 2234,
+    "order": 2232,
     "length_m": 1000.6,
     "zone_length_m": 810.4,
     "hazards": [
@@ -2728,10 +2728,10 @@
      -0.315462,
      39.455658
     ],
-    "trips_share": 0.0199,
+    "trips_share": 0.0031,
     "connects": [
      "P13",
-     "P19"
+     "P22"
     ],
     "receipt": "fd34e4bc5d1fee9d",
     "receipt_site": "X14:line",
@@ -2948,7 +2948,7 @@
     "kind": "coast",
     "required": true,
     "rank": 14,
-    "order": 2267,
+    "order": 2264,
     "length_m": 1605.5,
     "zone_length_m": 1280.2,
     "hazards": [
@@ -2971,9 +2971,9 @@
      -0.309415,
      39.450779
     ],
-    "trips_share": 0.016,
+    "trips_share": 0.0019,
     "connects": [
-     "P16",
+     "P20",
      "P13"
     ],
     "receipt": "ef7ff7c2ba684b52",
@@ -3347,7 +3347,7 @@
     "kind": "coast",
     "required": true,
     "rank": 13,
-    "order": 2287,
+    "order": 2282,
     "length_m": 1486.7,
     "zone_length_m": 1012.3,
     "hazards": [
@@ -3370,10 +3370,10 @@
      -0.303618,
      39.449426
     ],
-    "trips_share": 0.0143,
+    "trips_share": 0.0014,
     "connects": [
-     "P9",
-     "P16"
+     "P14",
+     "P20"
     ],
     "receipt": "ef7ff7c2ba684b52",
     "receipt_site": "X16:line",
@@ -3630,7 +3630,7 @@
     "kind": "coast",
     "required": true,
     "rank": 7,
-    "order": 2291,
+    "order": 2286,
     "length_m": 767.6,
     "zone_length_m": 399.4,
     "hazards": [
@@ -3653,10 +3653,10 @@
      -0.302554,
      39.442632
     ],
-    "trips_share": 0.0075,
+    "trips_share": 0.0011,
     "connects": [
-     "P10",
-     "P9"
+     "P21",
+     "P14"
     ],
     "receipt": "ef7ff7c2ba684b52",
     "receipt_site": "X17:line",
@@ -3757,7 +3757,7 @@
     "kind": "wildfire",
     "required": true,
     "rank": 15,
-    "order": 2271,
+    "order": 2266,
     "length_m": 2063.2,
     "zone_length_m": 1861.8,
     "hazards": [
@@ -3780,10 +3780,10 @@
      -0.328996,
      39.432327
     ],
-    "trips_share": 0.012,
+    "trips_share": 0.0007,
     "connects": [
-     "P7",
-     "P4"
+     "P18",
+     "P6"
     ],
     "receipt": "ef7ff7c2ba684b52",
     "receipt_site": "X18:line",

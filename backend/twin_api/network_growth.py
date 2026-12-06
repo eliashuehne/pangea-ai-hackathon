@@ -1247,7 +1247,7 @@ def cmd_build(ns):
     panels = [(f"t = {p['t']:g}", p["D"]) for p in pick] + [(f"t = {fr[-1]['t']:g}: grown network", D)]
     render_svg(model, panels, out / "panels.svg", dref=dref, cols=4, panel_w=620,
                title=f"Valencia, adaptive network of Tero et al. 2010 on today's safe roads (I0 = {ns.I0:g}, gamma = {ns.gamma:g})",
-               note="Yellow: tubes on safe roads, red: tubes through a counted zone, blue: districts of housing plan v0e (dot area by residents). Width follows the tube radius (D / D_max)^(1/4).")
+               note="Yellow: tubes on safe roads, red: tubes through a counted zone, blue: districts of the submitted housing plan (dot area by residents). Width follows the tube radius (D / D_max)^(1/4).")
 
     meta = {
         "name": "valencia_living_city_growth",
@@ -1392,7 +1392,7 @@ def cmd_strike(ns):
               (f"t = {steps * ns.dt:g}: reorganised", Da)]
     render_svg(model, panels, out / "panels.svg", dref=dref, cols=4, panel_w=620,
                title=f"Valencia: the worst case strikes (adaptive network of Tero et al. 2010, I0 = {ns.I0:g}, gamma = {ns.gamma:g})",
-               note="Yellow: tubes on safe roads. Red: tubes through a counted zone. Blue: districts of housing plan v0e. Width follows the tube radius.")
+               note="Yellow: tubes on safe roads. Red: tubes through a counted zone. Blue: districts of the submitted housing plan. Width follows the tube radius.")
     for meas in (before, after):
         meas["crossing_list"] = [{k: v for k, v in c.items() if k != "tubes"} | {"tubes": len(c["tubes"])}
                                  for c in meas["crossing_list"]]
@@ -1471,7 +1471,7 @@ def write_fragment(ns, meta):
           "Length of road inside counted zones that the grown network uses and that would need hardening.",
           "Sum over the kept tubes of their length inside counted zones, from the cell-by-cell zone reading of stage 1."),
         e("grown.residents_connected_pct", "measures.grown.residents_connected_share_of_city", "%",
-          "Share of Valencia's residents in plan v0e whose district hangs on the main part of the grown network.",
+          "Share of Valencia's residents in the submitted plan whose district hangs on the main part of the grown network.",
           "Residents of districts whose anchor lies in the part of the grown network with most residents, over 860,025, times 100.",
           value=round(100 * g["residents_connected_share_of_city"], 2), scale=100, rnd=2),
         e("grown.fault_tolerance_pct", "measures.grown.fault_tolerance_links", "%",
@@ -1565,7 +1565,7 @@ def write_fragment(ns, meta):
                "Places where the reorganised network passes through the river flood zone after the worst case struck.",
                "Crossings of kind old_riverbed, river_channel, river_shallow or river_plain."),
             se("strike_after.residents_connected_pct", "measures.after.residents_connected_share_of_city", "%",
-               "Share of Valencia's residents in plan v0e whose district hangs on the reorganised network.",
+               "Share of Valencia's residents in the submitted plan whose district hangs on the reorganised network.",
                "Residents of districts in the main part of the network after the strike over 860,025, times 100.",
                value=round(100 * sm["measures"]["after"]["residents_connected_share_of_city"], 2), scale=100, rnd=2),
         ]
