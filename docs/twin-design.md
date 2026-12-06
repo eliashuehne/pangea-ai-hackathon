@@ -37,7 +37,7 @@ Decision: surface O2 "one bar", as the default.
 - The surface is the folder that `web/src/twin/core/surface.ts` mounts (`web/src/twin/surface/`, entry `mount.tsx`). It is plain HTML and CSS scoped to that folder. The header, the left card and the footer that `web/src/twin/Twin.tsx` had before the surface give way when the surface mounts, and they get no additions.
 - Word budget: the chosen surface shows 26 words at the start (14 in the statement, 12 in the bar). The panel it replaced showed 352. A change that brings the start screen above 30 words needs Johannes' decision. The limit of 30 was set by the design lead from the chosen design. A legend is one line.
 - The surface defines no colour for a worst case, the plan or the network. It takes them from the controls of the layers.
-- `?ui=0` hides the whole surface for recordings. A caption for the film shows as `#caption`.
+- `?ui=0` hides the whole surface for recordings. The surface can show a caption as `#caption`.
 
 ## 3. Layers: E1 "area and edge"
 
@@ -54,12 +54,12 @@ One hue per subject. The code is `web/src/twin/e1/code.ts`; a test compares it w
 | Landslide | `#883300` | `#995533` | a tint, rows of short dashes, an edge |
 | Liquefaction | `#dd77aa` | `#aa5599` | a tint, a cross hatch, an edge |
 | Plan | `#009e73` | `#19b383` | freed land as a light green area with a green edge, removed buildings as grey outlines, receiving buildings with green roofs |
-| Network | `#7d3c98` | `#d9a0ee` | a line with a white casing |
+| Network | `#7d3c98` | `#d9a0ee` | a line with a casing: white by day, dark at night |
 
 - No layer defines its own colour for a hazard, the plan or the network. It reads the set for the time of day from `web/src/twin/e1/code.ts`. A new subject gets a row in this table first; its hue is checked against all others for colour vision deficiency before it is proposed.
-- The form says what the data holds. Steps show only where a depth is known. A zone without depth gets a hatch or a stipple and never a depth that was not computed.
+- The form says what the data holds. Steps show only where a depth is known. A zone without depth gets a pattern of its own (hatch, stipple, dashes, cross hatch) and never a depth that was not computed.
 - Areas are flat and calm with a clear edge. No glow, no pulsing, no blinking, no gradient fill.
-- No tint over whole districts and no dots for residents. A building inside a zone takes the hue of the zone, river before coast before wildfire.
+- No tint over whole districts and no dots for residents. A building inside a zone takes the hue of the zone, river before coast before wildfire; the city layer does this. For landslide and liquefaction no order is set yet.
 - At golden hour the hues stay as by day; the heat outline and the edge and stipple of the wildfire zone get a dark casing so they stay readable on the warm city. At night the layers take the set for a dark ground.
 - A legend is one line per layer and lives in the sheet "About the data", not on the start screen.
 
@@ -77,6 +77,18 @@ Decisions: camera language B2 with the second flood from B3, moves of residents 
 - A sentence on screen states what is the case: who, what, how much, from which source. No slogans (writing style in [AGENTS.md](../AGENTS.md#data-numbers-and-writing)).
 - Every number comes from the number register and opens its receipt. No number is typed into a component. A missing register id shows "receipt missing".
 - A sentence that states a river flood depth names its source as "in the toolkit's river model".
+
+## 6. Film shots
+
+The film lead set these rules on 2026-12-05 after Johannes rejected the first test clips as cluttered. A shot recorded from the twin keeps the rules above and these:
+
+- The model city by day or at golden hour. No shot is mostly dark. A night shot is light enough that the city and the water read clearly.
+- No software in the picture: no bar, no card, no tooltip, no legend, no counter, no label, no mouse pointer. `?ui=0` hides the surface; the film switch `?film=1` also hides traffic, cards, hover and labels.
+- No cars and no pedestrians. Moving dots show only as the marks of a move of residents while the move runs.
+- One thought per shot, at a calm pace. The subject of the shot fills the frame.
+- Film shots use the model city, because the aerial photo and the Google tiles need their credits in the picture.
+- Whether captions come from the film tool or from `#caption` is open with Johannes. Until he decides, the film tool sets them.
+- Every clip is checked on a contact sheet against these rules before it goes to Johannes. A clip with software, traffic or a mostly dark frame is not used.
 
 ## Check before a PR that changes the screen is set to ready
 
