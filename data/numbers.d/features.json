@@ -1,0 +1,312 @@
+{
+ "area": "features",
+ "numbers": [
+  {
+   "id": "valencia.features.flood_park_stage1.area_km2",
+   "unit": "km2",
+   "text": "Area of stage 1 of the flood park: freed river-zone cells of the plan in this flood stage.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d"
+    ],
+    "step": "Sum of plan cell areas (plan/cells.csv area_ha) of freed cells with hazard key flood_river, inside the city, by the stage that the toolkit's flood depths give.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.1.area_m2",
+    "scale": 1e-06,
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.features.flood_park_stage1.water_rp500_m3",
+   "unit": "m3",
+   "text": "Water that stage 1 of the flood park holds in the 1-in-500-year flood: cell depth times cell area, summed.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum over the stage's cells of the 1-in-500-year depth (export_grid band flood_river, cell mean, depths over 10 m left out) times the cell area.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.1.water_rp500_m3",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.features.flood_park_stage2.area_km2",
+   "unit": "km2",
+   "text": "Area of stage 2 of the flood park: freed river-zone cells of the plan in this flood stage.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d"
+    ],
+    "step": "Sum of plan cell areas (plan/cells.csv area_ha) of freed cells with hazard key flood_river, inside the city, by the stage that the toolkit's flood depths give.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.2.area_m2",
+    "scale": 1e-06,
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.features.flood_park_stage2.water_rp500_m3",
+   "unit": "m3",
+   "text": "Water that stage 2 of the flood park holds in the 1-in-500-year flood: cell depth times cell area, summed.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum over the stage's cells of the 1-in-500-year depth (export_grid band flood_river, cell mean, depths over 10 m left out) times the cell area.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.2.water_rp500_m3",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.features.flood_park_stage3.area_km2",
+   "unit": "km2",
+   "text": "Area of stage 3 of the flood park: freed river-zone cells of the plan in this flood stage.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d"
+    ],
+    "step": "Sum of plan cell areas (plan/cells.csv area_ha) of freed cells with hazard key flood_river, inside the city, by the stage that the toolkit's flood depths give.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.3.area_m2",
+    "scale": 1e-06,
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.features.flood_park_stage3.water_rp500_m3",
+   "unit": "m3",
+   "text": "Water that stage 3 of the flood park holds in the 1-in-500-year flood: cell depth times cell area, summed.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Sum over the stage's cells of the 1-in-500-year depth (export_grid band flood_river, cell mean, depths over 10 m left out) times the cell area.",
+    "output": "features/meta.json",
+    "path": "flood_park.stages.3.water_rp500_m3",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.features.bridges.freeboard_m",
+   "unit": "m",
+   "value": 0.6,
+   "text": "Freeboard between the design flood level and the bridge soffit, after Devon County Council's bridges guidance.",
+   "source": {
+    "kind": "external",
+    "url": "https://www.devon.gov.uk/floodriskmanagement/land-drainage-consent/bridges-guidance/",
+    "title": "Devon County Council, Bridges Guidance (soffit and design flows)",
+    "call_id": null,
+    "step": "600 mm as quoted; the features apply it to the 1-in-500-year water level."
+   }
+  },
+  {
+   "id": "valencia.features.bridges.count",
+   "unit": "count",
+   "value": 11,
+   "text": "River crossings of the network model that become bridges above the 1-in-500-year flood level.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "/private/tmp/claude-501/s/552510561212/scratchpad/u/crossings_netz.geojson"
+    ],
+    "call_ids": [
+     "15a0be95e91a020d",
+     "1c01dd2d9484541e",
+     "55801570df085ec6"
+    ],
+    "step": "Crossings of kind old_riverbed, river_channel or river_shallow in network/crossings.geojson.",
+    "output": "features/meta.json",
+    "path": "bridges.count"
+   }
+  },
+  {
+   "id": "valencia.features.metro_control.distance_to_railways_m",
+   "unit": "m",
+   "text": "Distance from the second metro control centre to the nearest railway, from read_sites.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "155a288d6e32dd58",
+    "path": "payload.sites[id=MC-01].values[\"distance_to:railways\"].km",
+    "scale": 1000,
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.features.metro_control.distance_to_substations_m",
+   "unit": "m",
+   "text": "Distance from the second metro control centre to the nearest substation, from read_sites.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "155a288d6e32dd58",
+    "path": "payload.sites[id=MC-01].values[\"distance_to:substations\"].km",
+    "scale": 1000,
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.features.metro_control.flood_river_zone_share",
+   "unit": "share",
+   "text": "Share of the second metro control centre in the river flood zone, from read_sites.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "155a288d6e32dd58",
+    "path": "payload.sites[id=MC-01].exposure.flood_river.zone_share"
+   }
+  },
+  {
+   "id": "valencia.features.metro_control.distance_to_water_zone_m",
+   "unit": "m",
+   "value": 1678,
+   "text": "Distance from the second metro control centre to the nearest 100 m cell in the river or coastal zone.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388"
+    ],
+    "step": "Distance from the site's cell centre to the nearest plan cell with flood_river or flood_coast set (plan/cells.csv, zone flags from export_grid).",
+    "output": "features/meta.json",
+    "path": "metro.best.zone_m"
+   }
+  },
+  {
+   "id": "valencia.features.metro_valencia_sud.depth_rp500_m",
+   "unit": "m",
+   "text": "1-in-500-year river flood depth in the toolkit at Valencia Sud, where the October 2024 flood destroyed the metro control room.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "155a288d6e32dd58",
+    "path": "payload.sites[id=MC-TODAY-VALENCIA-SUD].values.flood_river.value"
+   }
+  },
+  {
+   "id": "valencia.features.tunnel_gates.count",
+   "unit": "count",
+   "value": 10,
+   "text": "Rail tunnel portals within 300 m of the river zone that get a flood gate.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/b7d392255c5ea965_export-features-railways.geojson",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "b7d392255c5ea965"
+    ],
+    "step": "Tunnel portals are line ends where a tunnel and an open segment of the railways export meet; portals within 300 m of a river-zone cell, merged within 50 m.",
+    "output": "features/meta.json",
+    "path": "metro.tunnel_gates"
+   }
+  },
+  {
+   "id": "valencia.features.early_warning.gauges_count",
+   "unit": "count",
+   "value": 2,
+   "text": "River gauges where mapped rivers enter the city.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson"
+    ],
+    "call_ids": [
+     "6d3ee25abd3381f0",
+     "9800863458d2fb85"
+    ],
+    "step": "Points where a waterway of class river in the waterways export crosses the city boundary inwards, merged within 200 m.",
+    "output": "features/meta.json",
+    "path": "early_warning.gauges"
+   }
+  },
+  {
+   "id": "valencia.features.early_warning.sirens_count",
+   "unit": "count",
+   "value": 17,
+   "text": "Sirens at the bridges and in the larger parts of the flood park.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/features/build.py",
+    "command": "python3 -I backend/twin_api/features/build.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d"
+    ],
+    "step": "One siren at the deepest point of every bridge and one in every connected part of the flood park with at least 20 cells.",
+    "output": "features/meta.json",
+    "path": "early_warning.sirens"
+   }
+  }
+ ]
+}
