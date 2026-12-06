@@ -63,7 +63,14 @@ export const LOOKS = {
     post: {
       // MSAA samples of the composer; SMAA runs in any case. 4 together with N8AO cost frame rate in the test (?msaa=4 overrides).
       multisampling: 0,
-      ao: { radiusPx: 14, falloff: 0.6, intensity: 1.5, color: '#566283', halfRes: true, quality: 'performance' },
+      // Ambient occlusion with a radius in screen pixels. Strength and radius follow the camera distance:
+      // close up the blocks and street canyons get depth, city-wide the built area stays light.
+      // (A constant 3 / 22 px laid a grey veil over the whole city in the city-wide views.)
+      ao: {
+        near: { distance: 1800, intensity: 3, radiusPx: 22 },
+        far: { distance: 6500, intensity: 1.5, radiusPx: 14 },
+        falloff: 0.6, color: '#566283', halfRes: true, quality: 'performance'
+      },
       // tilt shift blur: [value at pitch 45 and below, value at pitch 72 and above]
       tilt: { blur: [0.025, 0.11], taper: 0.5, samples: 12 },
       saturation: 0.14

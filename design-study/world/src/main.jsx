@@ -29,6 +29,7 @@ const SAT0 = Q.get('sat') === '1';
 const UI = Q.get('ui') !== '0';
 const POST = Q.get('post') !== '0';
 const OFF = (Q.get('off') || '').split(',');
+const AO_FIXED = !!Q.get('ao');
 const T_START = performance.now();
 
 function Scene({ data, sat, flood }) {
@@ -37,6 +38,7 @@ function Scene({ data, sat, flood }) {
   const fog = useMemo(() => new THREE.Fog(LOOK.fog.color, 1e5, 1e6), []);
   const tilt = useRef();
   const tilt2 = useRef();
+  const aoPass = useRef();
   const frames = useRef(0);
   const orbit = useRef(0);
   const flight = useRef(null); // { from, to, t, duration_s, linear }
@@ -99,6 +101,16 @@ function Scene({ data, sat, flood }) {
     fog.near = LOOK.fog.near * d;
     fog.far = LOOK.fog.far * d;
     world.update(cam, ctr.target, d);
+    // Ambient occlusion follows the camera distance (looks.js, post.ao).
+    const ao = aoPass.current;
+    if (ao && ao.configuration && !AO_FIXED) {
+      const A = LOOK.post.ao;
+      const k = THREE.MathUtils.smoothstep(d, A.near.distance, A.far.distance);
+      const intensity = A.near.intensity + (A.far.intensity - A.near.intensity) * k;
+      const radius = A.near.radiusPx + (A.far.radiusPx - A.near.radiusPx) * k;
+      if (Math.abs(ao.configuration.intensity - intensity) > 0.01) ao.configuration.intensity = intensity;
+      if (Math.abs(ao.configuration.aoRadius - radius) > 0.05) ao.configuration.aoRadius = radius;
+    }
     if (tilt.current) {
       const pitch = ctr.getPolarAngle() * 180 / Math.PI;
       const f = THREE.MathUtils.smoothstep(pitch, 45, 72);
@@ -113,13 +125,25 @@ function Scene({ data, sat, flood }) {
     }
   });
 
-  const p = LOOK.post;
+  // ?ao=intensity,radiusPx,halfRes(0|1),quality fixes the ambient occlusion at these values, for tuning.
+  const p = useMemo(() => {
+    const A = LOOK.post.ao;
+    const ao = { ...A, intensity: A.far.intensity, radiusPx: A.far.radiusPx };
+    const o = (Q.get('ao') || '').split(',');
+    if (AO_FIXED) {
+      if (o[0]) ao.intensity = Number(o[0]);
+      if (o[1]) ao.radiusPx = Number(o[1]);
+      if (o[2]) ao.halfRes = o[2] === '1';
+      if (o[3]) ao.quality = o[3];
+    }
+    return { ...LOOK.post, ao };
+  }, []);
   return (
     <>
       <primitive object={world.group} />
       {POST && (
         <EffectComposer multisampling={Q.has('msaa') ? Number(Q.get('msaa')) : p.multisampling} enableNormalPass={false}>
-          {!OFF.includes('ao') && <N8AO aoRadius={p.ao.radiusPx} distanceFalloff={p.ao.falloff} intensity={p.ao.intensity} color={p.ao.color} screenSpaceRadius halfRes={p.ao.halfRes} quality={p.ao.quality} />}
+          {!OFF.includes('ao') && <N8AO ref={aoPass} aoRadius={p.ao.radiusPx} distanceFalloff={p.ao.falloff} intensity={p.ao.intensity} color={p.ao.color} screenSpaceRadius halfRes={p.ao.halfRes} quality={p.ao.quality} />}
           {!OFF.includes('tilt') && <TiltShift2 ref={tilt} blur={p.tilt.blur[0]} taper={p.tilt.taper} start={[0, 0.5]} end={[1, 0.5]} samples={p.tilt.samples} direction={[1, 0]} />}
           {!OFF.includes('tilt') && <TiltShift2 ref={tilt2} blur={p.tilt.blur[0]} taper={p.tilt.taper} start={[0, 0.5]} end={[1, 0.5]} samples={p.tilt.samples} direction={[0, 1]} />}
           {!OFF.includes('hue') && <HueSaturation saturation={p.saturation} />}
