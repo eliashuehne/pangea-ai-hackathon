@@ -201,6 +201,8 @@ function shotIndexAt(cam, t) {
 function cameraAt(cam, t) {
   if (cam.mode !== 'shots') return splineAt(cam, t);
   const s = cam.shots[shotIndexAt(cam, t)];
+  // a shot may be a path of its own: keys with times, played as a spline without a stop
+  if (s.keys) return splineAt({ keys: s.keys, start_speed: s.start_speed, end_speed: s.end_speed }, Math.min(t, s.to));
   const e = ease(s.ease)(clamp01((t - s.from) / (s.to - s.from)));
   const end = { ...s.start, ...(s.end || {}) };
   const out = {};
@@ -1187,7 +1189,8 @@ function draw(time, { camera = true } = {}) {
     if (s.in === 'dissolve' && snapshotFor === i) veil = 1 - CURVES.inOut(clamp01((time - s.from) / (s.in_s || 0.6)));
     // The outgoing picture is a still. Scaled on at the zoom speed of its shot, it does not stand while it fades.
     const before = cam.shots[i - 1];
-    const zoomRate = before ? (({ ...before.start, ...(before.end || {}) }).zoom - before.start.zoom) / (before.to - before.from) : 0;
+    const lastKeys = before && before.keys ? before.keys.slice(-2) : null;
+    const zoomRate = lastKeys ? (lastKeys[1].zoom - lastKeys[0].zoom) / (lastKeys[1].t - lastKeys[0].t) : before ? (({ ...before.start, ...(before.end || {}) }).zoom - before.start.zoom) / (before.to - before.from) : 0;
     dissolve.style.transform = veil > 0 ? `scale(${Math.pow(2, zoomRate * (time - s.from))})` : 'none';
   }
   dissolve.style.opacity = String(veil);
