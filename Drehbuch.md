@@ -6,7 +6,8 @@ Valencia mit „The Living City“. Stand: Samstag, 05.12.2026, 17:40 Ortszeit. 
 
 - 860.025 Einwohner; in den Zonen heute: Fluss 83.230, Küste 13.808, Waldbrand 33.610 (`check_city` `9924905561477caa`).
 - Rund 111.000 Einwohner wohnen heute in mindestens einer Zone (eigene Rechnung, `scripts/grid_stats.py` auf `6b9539797ece4388`).
-- Plan v0, noch ungeprüft: 170.323 Einwohner ziehen um, im Mittel 1.768 m und höchstens 20.271 m; kein Block wird dichter als 313,9 Einwohner je Hektar, das ist die Dichte des dichtesten Zehntels von heute (`plan/plan_meta.json`).
+- Plan v0e, mit `read_sites` geprüft: 169.936 Einwohner ziehen um, im Mittel 1.798 m und höchstens 16.479 m (`plan/plan_meta.json`).
+- Dichte: Zuzüge füllen eine Zelle nur bis 313,5 Einwohner je Hektar. Ein Zehntel der bewohnten Zellen ist heute dichter als dieser Wert. 924 Zellen liegen schon heute darüber, bis 960,1 je Hektar; sie behalten ihre Bewohner und bekommen niemanden dazu. Deshalb liegen 20 Bezirke über dem Wert, der dichteste bei 510,7 je Hektar.
 - Zwei Teile mit 355.624 und 312.692 Einwohnern, wenn die Straßen in den Zonen gesperrt sind (eigene Rechnung, `scripts/network_check.py`).
 - Altes Flussbett 3,01 m tief an der Ciutat de les Arts i les Ciències (`read_sites` `ef05635ff47b6ea2`, `9d918270b8249ce8`).
 - Leitstand der Metro: Valencia Plaza vom 18.11.2024 und 13.03.2025. Das ist eine Quelle, kein Toolkit-Beleg, und gehört mit Link ins README.
@@ -14,14 +15,21 @@ Valencia mit „The Living City“. Stand: Samstag, 05.12.2026, 17:40 Ortszeit. 
 ## Was noch fehlt
 
 - [K]: die Zahl der Querungen über das alte Flussbett aus dem Netz.
-- [N] und [D]: die Zahl der Umzüge und die mittlere Umzugsweite aus dem geprüften Plan (Plan v0: 170.323 und 1.768 m).
+- [N] und [D]: die Zahl der Umzüge und die mittlere Umzugsweite. Plan v0e nennt 169.936 und 1.798 m; die endgültigen Werte kommen aus `data/numbers.json`.
 - Der Nachweis, dass nach dem Plan null Einwohner in jeder Zone wohnen (`read_sites` auf allen Wohnflächen).
 - Der Nachweis, dass nach dem Plan kein Stadtteil abgeschnitten ist (Netzprüfung mit den Querungen).
 - Der Beleg für die Lage des Veranstaltungsorts, 144 Townsend St.
 
 ## Film: 60 Sekunden in der Struktur von demoreel
 
-Ohne Sprecher, mit Bildtexten und Musik aus der Bibliothek von demoreel. Aufnahme auf Johannes' Rechner im Bildschirm-Modus (`hv.py record`), Nachtlicht.
+Ohne Sprecher, mit Bildtexten und Musik aus der Bibliothek von demoreel (zehn Stücke, die Wahl trifft Johannes). Aufnahme auf Johannes' Rechner: demoreel 0.5.0 nimmt den Twin direkt auf, wenn es mit seinem Chrome läuft. Ein Film von 60 Sekunden braucht dann gut 12 Minuten Aufnahmezeit, eine Bildschirmaufnahme ist nicht nötig (Test der Orchestrierung, `2026-12-05-film-werkzeug.md`). Nachtlicht.
+
+Für die Aufnahme gilt laut Test:
+
+- Jede Aufnahme startet mit Johannes' Chrome: `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" python3.12 "$HV" webrec …`. Der mitgelieferte Browser zeichnet 3D in Software und bräuchte bei viel Bewegung über zwei Stunden.
+- Die Animationen des Twins laufen nach der Uhr und nicht in festen Schritten je Bild. Mit festen Schritten lief der Film im Test etwa zwanzigmal zu schnell.
+- Der eingeblendete Mauszeiger wird in Szenen ohne Klick ausgeblendet.
+- Die Messung stammt vom Kern des Twins ohne alle Gebäude und Straßen. Mit dem fertigen Flug einmal wiederholen.
 
 | Zeit | Abschnitt | Bild | Text im Bild |
 |---|---|---|---|
@@ -45,7 +53,7 @@ Eine Person fliegt, eine spricht. Jede Szene liegt auf einer Taste.
 |---|---|---|---|
 | 0:00 bis 0:20 | 1 | San Francisco, Markierung am Veranstaltungsort, Zone eingeblendet | We are at 144 Townsend Street in San Francisco. In PangeAI's data this address lies [in the liquefaction zone]. Our project is about Valencia, where a flood in October 2024 shut down the whole metro. |
 | 0:20 bis 0:50 | 2 | Flug nach Valencia. Flussflut an, Zähler je Gefahr, die Stadt zerfällt. | Valencia has 860,025 residents. In the worst cases, 83,230 of them live in the river flood zone, 13,808 in the coastal flood zone and 33,610 in the wildfire zone. The old riverbed floods 3 metres deep. If the streets inside these zones are closed, the city splits into a northern part with 51 percent of the residents on safe land and a southern part with 45 percent. |
-| 0:50 bis 1:25 | 3 | Der Plan: Zonen leeren sich und werden grün, Viertel verdichten sich. Klick auf ein Viertel. | In our plan nobody lives in a hazard zone and nobody leaves Valencia. [N] residents move to safe land that is already built on, [D] metres on average. No block becomes denser than the densest tenth of Valencia is today. The cleared land becomes parkland. Each district shows a zone share of zero and the receipt for it. |
+| 0:50 bis 1:25 | 3 | Der Plan: Zonen leeren sich und werden grün, Viertel verdichten sich. Klick auf ein Viertel. | In our plan nobody lives in a hazard zone and nobody leaves Valencia. [N] residents move to safe land that is already built on, [D] metres on average. People who move fill a cell only up to 313.5 residents per hectare. A tenth of Valencia's populated cells is denser than that today. Cells that are already denser keep their residents and take nobody new. The cleared land becomes parkland. Each district shows a zone share of zero and the receipt for it. |
 | 1:25 bis 2:10 | 4 | Das Netz wächst. Querungen leuchten, Schutzräume an den Knoten. | The street network is designed with a rule from biology. In 2010, researchers fed a slime mould at points arranged like the cities around Tokyo, and it grew a network similar to Tokyo's rail system. We ran the same growth rule on Valencia's streets, with residents as the food and the hazard zones as blocked ground. The resulting network crosses the old riverbed on [K] bridges, which we raise above the flood level. Tram lines, tree rows, power cables and the routes to the shelters follow this network. |
 | 2:10 bis 2:35 | 5 | Solar- und Windstandorte, ein Fund des Satellitenmodells | The power supply is sized for the cooling demand of 2041 to 2060. Solar and wind sites are on the cells with the highest yield outside the zones. Our own model detects buildings and parks inside the zones from satellite images. Ten finds are documented in the repo. |
 | 2:35 bis 3:00 | 6 | Alle Worst Cases zugleich, zwei Zähler | All worst cases are now switched on together. [0] residents live in a hazard zone. [0] districts are cut off. Every number on screen links to its receipt. |

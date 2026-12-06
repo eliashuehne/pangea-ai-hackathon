@@ -19,7 +19,7 @@ So wird geprüft: PangeAIs Agent Geoffrey liest das Repo mit. Die Jury rechnet f
 ## 2. Ansatz
 
 1. **Stadt:** Valencia, 860.025 Einwohner. Gezählte Zonen: Fluss 9,7 %, Küste 1,6 %, Waldbrand 3,9 % der Einwohner. Hitze gilt stadtweit und zählt bei Hazard-proof nicht.
-2. **Grundplan:** Rund 111.000 Einwohner (13 %) wohnen heute in einer gezählten Zone. Sie ziehen auf sicheres, schon bebautes Land. Der erste Plan räumt jede Rasterzelle, die eine Zone berührt, und siedelt deshalb 170.323 Menschen um (20 %), im Mittel 1,8 km weit. Die geräumten Flächen werden grün. Alles außerhalb der Zonen bleibt stehen.
+2. **Grundplan:** Rund 111.000 Einwohner (13 %) wohnen heute in einer gezählten Zone. Sie ziehen auf sicheres, schon bebautes Land. Der Plan räumt jede Rasterzelle, die eine Zone berührt, und siedelt deshalb 169.936 Menschen um (20 %), im Mittel 1,8 km weit. Er ist mit dem Toolkit geprüft. Die geräumten Flächen werden grün. Alles außerhalb der Zonen bleibt stehen.
 3. **Eigene Idee, „The Living City“:** Ein Netz wächst auf den heutigen Straßen wie im Schleimpilz-Versuch von 2010 und meidet die Zonen. In dem Versuch bildete ein Schleimpilz das Bahnnetz von Tokio nach. Unser Netz trägt Verkehr, Baumreihen, Strom und die Wege zu den Schutzräumen.
 4. **Befund dazu:** Kappt man die Straßen in den Zonen, zerfällt Valencia entlang des alten Flussbetts in zwei Hälften: 355.624 Einwohner (51 %) im Norden und 312.692 (45 %) im Süden. Das Netz braucht deshalb wenige gehärtete Querungen über die Flusszone. Sie sind das Kernstück der Idee.
 5. **Stufen:** Zuerst kürzeste sichere Wege. Das Wachstumsmodell kommt nur, wenn um 02:00 Zeit bleibt.
@@ -47,7 +47,7 @@ So wird geprüft: PangeAIs Agent Geoffrey liest das Repo mit. Die Jury rechnet f
 ## 5. Was schon da ist
 
 - Im Repo `eliashuehne/pangea-ai-hackathon`, Branch `main`: Basisdaten für Valencia, das Protokoll, der PangeAI-Zugang und die Netzprüfung.
-- Der erste Wohnungsplan liegt vor, noch ungeprüft. Das Bonusmodell ist fertig: zehn Funde und zehn Reserven, alle belegt.
+- Der Wohnungsplan liegt vor und ist mit dem Toolkit geprüft. Das Bonusmodell ist fertig: zehn Funde und zehn Reserven, alle belegt.
 - Es fehlen: die Gebäudehöhen. Der Export hängt bei PangeAI.
 
 ## 6. Zeitplan

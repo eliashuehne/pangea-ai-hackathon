@@ -18,21 +18,21 @@ Im Repo `eliashuehne/pangea-ai-hackathon`. Der neueste Stand liegt noch lokal be
 
 - `data/raw/`: alle Daten für Valencia aus dem Toolkit. `data/calllog.jsonl`: das Protokoll mit den Belegen.
 - `scripts/build_plan.py` baut den Wohnungsplan. `scripts/plan_batches.py` teilt ihn in Pakete für die Prüfung. `scripts/grid_stats.py` und `scripts/network_check.py` sind Auswertungen. Alle Skripte brauchen nur Python 3 ohne Zusatzpakete.
-- `plan/`: Wohnungsplan v0, noch ungeprüft.
+- `plan/`: Wohnungsplan v0e, mit `read_sites` geprüft.
 
-Plan v0 in Zahlen (`plan/plan_meta.json`):
+Plan v0e in Zahlen (`plan/plan_meta.json`):
 
 - 128 Wohnflächen mit zusammen 860.025 Einwohnern.
-- 170.323 Einwohner ziehen um, im Mittel 1.768 m, höchstens 20.271 m.
-- Kein Block wird dichter als 313,9 Einwohner je Hektar. Das ist die Dichte des dichtesten Zehntels von heute.
+- 169.936 Einwohner ziehen um, im Mittel 1.798 m, höchstens 16.479 m.
+- Zuzüge füllen eine Zelle nur bis 313,5 Einwohner je Hektar. Ein Zehntel der bewohnten Zellen ist heute dichter als dieser Wert. 924 Zellen liegen schon heute darüber, bis 960,1 je Hektar. Sie behalten ihre Bewohner und bekommen niemanden dazu.
 - 322 geräumte Flächen mit 40,3 km2. Dort stehen heute 6,4 Millionen m2 Gebäudefläche.
 
 ## Aufgabe 1: den Wohnungsplan fertig machen (bis 21:00)
 
-1. **Prüfen lassen.** Jede der 128 Wohnflächen muss im Toolkit (`read_sites`) den Zonenanteil 0 zeigen, für Fluss, Küste, Bodenverflüssigung, Erdrutsch und Waldbrand. Die Aufrufe macht Johannes' Sitzung, du bekommst die Belege zurück.
-2. **Weniger Umzüge.** Heute wohnen rund 111.000 Menschen in einer Zone. Plan v0 siedelt 170.323 um, weil er jede 100-m-Zelle räumt, die eine Zone berührt. Prüfe, ob sich Zellen an der Zonengrenze teilen lassen. Für Fluss und Küste liegt ein 50-m-Raster vor. Der Zonenanteil muss danach sicher 0 bleiben.
+1. **Prüfung nachvollziehen.** Alle 128 Wohnflächen sind im Toolkit (`read_sites`) geprüft: Zonenanteil 0 für Fluss, Küste, Bodenverflüssigung, Erdrutsch und Waldbrand. Die Belege stehen in `plan/districts.geojson`. Nach jeder Änderung am Plan wird neu geprüft. Die Aufrufe macht Johannes' Sitzung.
+2. **Weniger Umzüge.** Heute wohnen rund 111.000 Menschen in einer Zone. Der Plan siedelt 169.936 um, weil er jede 100-m-Zelle räumt, die eine Zone berührt. Prüfe, ob sich Zellen an der Zonengrenze teilen lassen. Für Fluss und Küste liegt ein 50-m-Raster vor. Der Zonenanteil muss danach sicher 0 bleiben.
 3. **Kürzere Wege.** Sieh dir die weitesten Umzüge in `plan/moves.json` an. Vermutlich kommen sie aus den Dörfern im Süden der Gemeinde. Suche dort nähere sichere Flächen.
-4. **Dichtegrenze.** Entscheide, ob 313,9 Einwohner je Hektar bleibt, und halte die Begründung fest.
+4. **Dichtegrenze.** Entscheide, ob die Grenze von 313,5 Einwohnern je Hektar für Zuzüge bleibt, und halte die Begründung fest.
 5. **Geräumte Flächen.** Lege je Gefahr die neue Nutzung fest, zum Beispiel Park in der Flusszone. Die Gebäudefläche dort ist 0.
 6. **Grün-Bilanz.** Grünfläche und Biomasse heute gegen den Plan, aus den Layern `land_cover` und `biomass`.
 
@@ -75,7 +75,7 @@ Die 400 m und 500 m sind Vorschläge. Jeder Standort wird am Ende mit `read_site
 | Bis | Ergebnis |
 |---|---|
 | 18:00 | Abstimmung: Dateiformate mit Elias |
-| 21:00 | Wohnungsplan geprüft |
+| 21:00 | Verbesserungen am Wohnungsplan geprüft |
 | 02:00 | Vier Systeme mit Belegen im Repo |
 | 10:00 | Zahlen, Locks und Datenversion nachgeprüft |
 
