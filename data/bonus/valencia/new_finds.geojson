@@ -231,7 +231,8 @@
     "story": "plot levelled between 2025-01-24 and 2025-04-24; dark structures on it from 2025-11-25; the hall covers the patch on 2026-09-08",
     "note": "same building site as jury find F04; the candidate is part of the F04 outline",
     "read_sites_call_id": "b9b210ba610e0c56",
-    "outside_boundary": false
+    "outside_boundary": false,
+    "counted": false
    }
   },
   {
@@ -429,7 +430,8 @@
     "story": "two round dark tanks until 2025-06-28; a flat white structure in their place from 2025-11-25",
     "note": "new structure; what it is (tank cover or new building) is not visible at 10 m",
     "read_sites_call_id": "950169264f06292e",
-    "outside_boundary": false
+    "outside_boundary": false,
+    "counted": false
    }
   }
  ],
@@ -455,5 +457,6 @@
    ],
    "reason": "a light surface in an industrial block turned dark; a new roof or panels on an existing building is as likely as a new building"
   }
- ]
+ ],
+ "note": "Examples from the time series; not counted as finds (no high-resolution image after the change to check them)."
 }
