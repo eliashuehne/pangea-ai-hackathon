@@ -160,7 +160,8 @@ revision_assets = Table(
     ),
 )
 
-# Every finished PangeAI call a job made, as written to the call log.
+# Every finished PangeAI call a job made, as written to the call log, and every
+# open-data request (twin_api.opendata, source != "pangeai", call_id "src_...").
 receipts = Table(
     "receipts",
     metadata,
@@ -173,6 +174,10 @@ receipts = Table(
     Column("summary", Text),
     Column("files", JSONB, nullable=False, server_default="[]"),
     Column("ts_utc", Text),
+    Column("source", Text, nullable=False, server_default="pangeai"),
+    Column("license", Text),
+    Column("attribution", Text),
+    Column("sha256", Text),
 )
 
 

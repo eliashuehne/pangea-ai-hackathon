@@ -170,3 +170,16 @@ def publish_revision(
             current_revision=number, status="ready", message=None, updated_at=func.now(),
         ))
     return number
+
+
+def save_source_receipt(engine: Engine, project_id: str, job_id: str, receipt: Any) -> None:
+    """Store an open-data receipt (twin_api.opendata.SourceReceipt) next to the PangeAI ones."""
+    with engine.begin() as connection:
+        connection.execute(
+            pg_insert(receipts)
+            .values(call_id=receipt.call_id, project_id=project_id, job_id=job_id, tool=receipt.tool,
+                    args=receipt.args, data_version=None, summary=receipt.summary,
+                    files=receipt.files, ts_utc=receipt.ts_utc, source=receipt.source,
+                    license=receipt.license, attribution=receipt.attribution, sha256=receipt.sha256)
+            .on_conflict_do_nothing(index_elements=[receipts.c.project_id, receipts.c.call_id])
+        )
