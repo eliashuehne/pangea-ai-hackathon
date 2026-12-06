@@ -16,3 +16,12 @@ web/dist/
 
 # Revision assets of local runs (twin_api.storage)
 .assets/
+
+# demoreel: raw recordings are large and rebuilt from the steps files; render cache
+**/pangeai-video/rec/*.mp4
+**/pangeai-video/hf/
+**/pangeai-video/rec/*_frames/
+**/pangeai-video/rec/*_sheet.jpg
+**/pangeai-video/clips/*.mp4
+**/pangeai-video/clips/*.jpg
+**/pangeai-video/seg/

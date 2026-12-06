@@ -1,0 +1,9 @@
+{
+ "hook": "http://localhost:5190/projects/valencia/twin?time=night&place=5",
+ "valencia": "http://localhost:5190/projects/valencia/twin?time=golden&place=4",
+ "worstcase": "http://localhost:5190/projects/valencia/twin?time=day&place=2",
+ "moves": "http://localhost:5190/projects/valencia/twin?time=day&place=0",
+ "crossings": "http://localhost:5190/projects/valencia/twin?time=golden&place=3",
+ "night": "http://localhost:5190/projects/valencia/twin?time=night&place=2",
+ "valencia_result": "http://localhost:5190/projects/valencia/twin?time=day&place=5&scenario=proposal&on=flood_river,flood_coast,wildfire"
+}
