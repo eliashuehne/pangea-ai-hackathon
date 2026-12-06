@@ -410,6 +410,7 @@ function photoLayer() {
 // The buildings stay in this canvas with opacity 0: they draw no colour, but they still write depth
 // and still take clicks, so a layer behind a building is hidden by it as before.
 const UNDER_LEAVE_OUT = ['city-ground', 'city-landcover', 'city-waterways', 'city-roads', 'city-railways', 'city-outline'];
+let postUnder = null; // set below when ?under is used; called at the end of every frame
 function underLayers(layers) {
   const out = [];
   for (const l of layers) {
@@ -440,10 +441,10 @@ if (UNDER) {
     post();
     document.body.dataset.under = '1';
   });
-  frameHooks.add(() => {
-    post();
-    return false;
-  });
+  // Sent at the end of the frame, after the flight has set the camera of this frame. deck.gl draws that
+  // camera in the next frame, and the page in the frame receives it before its next frame, so both show
+  // the same camera in the same frame. (Sent before the flight step, the city was one frame behind.)
+  postUnder = post;
 }
 
 // ---------------------------------------------------------------- frame loop
@@ -491,6 +492,7 @@ function frame(now) {
     }
   }
   if (active || dirty) render();
+  if (postUnder) postUnder();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
