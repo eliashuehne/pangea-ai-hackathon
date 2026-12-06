@@ -7,7 +7,7 @@ import uuid
 from typing import Any
 
 from sqlalchemy import desc, insert, select, update
-from sqlalchemy.engine import Engine
+from sqlalchemy.engine import Connection, Engine
 
 from ..db import project_jobs, projects, save_city_runs
 from ..history.commits import revision_commit
@@ -21,6 +21,7 @@ from .smart import run_smart_planner
 
 log = logging.getLogger(__name__)
 KIND = "planner"
+ACTIVE_STATES = ("queued", "running")
 
 
 class UnknownProject(Exception):
@@ -48,19 +49,24 @@ def _to_run(row: Any) -> PlannerRun:
         error=row.message,
         created_at=row.created_at,
         updated_at=row.updated_at,
+        raw={"background": True} if (row.params or {}).get("background") else None,
     )
 
 
-def get_planner_run(engine: Engine, project_id: str, run_id: str | None = None) -> PlannerRun | None:
-    query = (
+def _planner_runs(project_id: str):
+    return (
         select(
             project_jobs.c.id, project_jobs.c.project_id, project_jobs.c.state,
             project_jobs.c.step, project_jobs.c.message, project_jobs.c.created_at,
-            project_jobs.c.updated_at, save_city_runs.c.mode, save_city_runs.c.checkpoint,
+            project_jobs.c.updated_at, save_city_runs.c.mode, save_city_runs.c.checkpoint, save_city_runs.c.params,
         )
         .select_from(project_jobs.join(save_city_runs, save_city_runs.c.job_id == project_jobs.c.id))
         .where(project_jobs.c.project_id == project_id, project_jobs.c.kind == KIND)
     )
+
+
+def get_planner_run(engine: Engine, project_id: str, run_id: str | None = None) -> PlannerRun | None:
+    query = _planner_runs(project_id)
     if run_id is not None:
         query = query.where(project_jobs.c.id == run_id)
     with engine.connect() as connection:
@@ -81,40 +87,51 @@ def start_planner_run(engine: Engine, project_id: str, *, mode: PlannerMode = "q
             raise BaselineRequired
 
         active = connection.execute(
-            select(
-                project_jobs.c.id, project_jobs.c.project_id, project_jobs.c.state,
-                project_jobs.c.step, project_jobs.c.message, project_jobs.c.created_at,
-                project_jobs.c.updated_at, save_city_runs.c.mode, save_city_runs.c.checkpoint,
-            )
-            .select_from(project_jobs.join(save_city_runs, save_city_runs.c.job_id == project_jobs.c.id))
+            _planner_runs(project_id)
             .where(
-                project_jobs.c.project_id == project_id,
-                project_jobs.c.kind == KIND,
                 save_city_runs.c.mode == mode,
-                project_jobs.c.state.in_(("queued", "running")),
+                project_jobs.c.state.in_(ACTIVE_STATES),
             )
             .with_for_update(of=project_jobs)
         ).first()
         if active:
             return _to_run(active)
 
-        run_id = create_job(connection, project_id, KIND)
-        cp = {
-            "step_index": 0,
-            "steps_total": 6 if mode == "smart" else 3,
-            "step_label": "Queued for worker",
-            "proposals": [],
-        }
-        connection.execute(insert(save_city_runs).values(
-            job_id=run_id, baseline_commit=baseline, mode=mode, params={"mode": mode}, checkpoint=cp,
-        ))
-        queue_id = defer_planner(connection, project_id, run_id)
-        connection.execute(update(project_jobs).where(project_jobs.c.id == run_id).values(
-            queue_job_id=queue_id, revision=revision, steps_total=cp["steps_total"],
-        ))
+        run_id = _enqueue_run(connection, project_id, revision, baseline, mode=mode)
     found = get_planner_run(engine, project_id, run_id)
     assert found is not None
     return found
+
+
+def _enqueue_run(connection: Connection, project_id: str, revision: int, baseline: bytes, *,
+                 mode: PlannerMode, background: bool = False) -> str:
+    run_id = create_job(connection, project_id, KIND)
+    cp = {
+        "step_index": 0,
+        "steps_total": 6 if mode == "smart" else 3,
+        "step_label": "Queued for worker",
+        "proposals": [],
+    }
+    connection.execute(insert(save_city_runs).values(
+        job_id=run_id, baseline_commit=baseline, mode=mode,
+        params={"mode": mode, "background": background}, checkpoint=cp,
+    ))
+    queue_id = defer_planner(connection, project_id, run_id)
+    connection.execute(update(project_jobs).where(project_jobs.c.id == run_id).values(
+        queue_job_id=queue_id, revision=revision, steps_total=cp["steps_total"],
+    ))
+    return run_id
+
+
+def queue_smart_after_import(connection: Connection, project_id: str, revision: int, baseline: bytes) -> None:
+    """Queue the city's first Smart result in the transaction that publishes its baseline."""
+    existing = connection.scalar(
+        _planner_runs(project_id).with_only_columns(project_jobs.c.id)
+        .where(save_city_runs.c.mode == "smart", project_jobs.c.state.in_((*ACTIVE_STATES, "succeeded")))
+        .limit(1)
+    )
+    if existing is None:
+        _enqueue_run(connection, project_id, revision, baseline, mode="smart", background=True)
 
 
 def _update_progress(engine: Engine, job_id: str, queue_id: int, idx: int, total: int,
@@ -153,7 +170,7 @@ def run(engine: Engine, project_id: str, job_id: str, queue_id: int) -> None:
             log.warning("Planner job %s (%s) not claimed for queue_id=%s", job_id, project_id, queue_id)
             return
         row = connection.execute(
-            select(project_jobs.c.revision, save_city_runs.c.mode)
+            select(project_jobs.c.revision, save_city_runs.c.mode, save_city_runs.c.params)
             .select_from(project_jobs.join(save_city_runs, save_city_runs.c.job_id == project_jobs.c.id))
             .where(project_jobs.c.id == job_id)
         ).first()
@@ -171,6 +188,7 @@ def run(engine: Engine, project_id: str, job_id: str, queue_id: int) -> None:
                 revision,
                 job_id,
                 readiness=readiness,
+                select_if_unset=not (row.params or {}).get("background", False),
                 on_progress=lambda idx, total, label, refs: _update_progress(
                     engine, job_id, queue_id, idx, total, label, refs
                 ),
