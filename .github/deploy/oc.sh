@@ -151,12 +151,13 @@ cmd_release() {
     mv "$rel.tmp" "$rel"
   fi
 
-  backup_db
+  # Pre-deploy pg_dump backups paused for fast deploys; re-enable backup_db when needed.
+  # backup_db
 
   swap_app_link "$TAG"
 
   cd "$rel"
-  TWIN_IMAGE_TAG=$TAG compose up -d --no-build --wait --wait-timeout 300 --remove-orphans
+  TWIN_IMAGE_TAG=$TAG compose up -d --no-build --wait --wait-timeout 300 --remove-orphans -t 5
 
   smoke "$TAG"
 
