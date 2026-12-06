@@ -1,0 +1,9 @@
+{
+  "boundary_ref": "e39384d8b7900f24",
+  "grid100_call": "6b9539797ece4388",
+  "grid50_call": "b208de52e1b9ee72",
+  "buildings_call": "1c93ea29099c3ea4",
+  "landcover20_calls": ["f918acca8b8e9845", "3196f065595ece15"],
+  "scene_call": "ddcfed174bfed339",
+  "before_call": "91475765981a8965"
+}
