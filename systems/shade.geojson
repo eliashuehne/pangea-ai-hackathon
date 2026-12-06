@@ -59522,45 +59522,6 @@
   },
   {
    "type": "Feature",
-   "id": "SH-T-12-14",
-   "geometry": {
-    "type": "MultiLineString",
-    "coordinates": []
-   },
-   "properties": {
-    "id": "SH-T-12-14",
-    "kind": "tree_row",
-    "title": "Tree rows 12-14",
-    "spot": "12-14",
-    "district": "D-12-14",
-    "receipt": null,
-    "verified": false,
-    "values_from": "grid",
-    "heat_spot": "SH-H-12-14",
-    "streets": [],
-    "street_m": 0,
-    "on_network_m": 0,
-    "crown_m2_added": 0,
-    "crown_m2_per_street_m": 10.12,
-    "tree_share_before": 0.0,
-    "tree_share_after": 0.0,
-    "residents_after": 3612,
-    "residents_shaded_after": 0,
-    "numbers": [
-     "shade.SH-T-12-14.street_m",
-     "shade.SH-T-12-14.crown_m2_added",
-     "shade.SH-T-12-14.tree_share_after",
-     "shade.SH-T-12-14.residents_shaded_after",
-     "shade.SH-H-12-14.residents_after",
-     "shade.SH-H-12-14.built_share",
-     "shade.SH-H-12-14.tree_share_before",
-     "shade.SH-H-12-14.tree_height_mean_m",
-     "shade.SH-H-12-14.zone_share_max"
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "SH-H-10-10",
    "geometry": {
     "type": "MultiPolygon",
@@ -68031,45 +67992,6 @@
   },
   {
    "type": "Feature",
-   "id": "SH-T-14-13",
-   "geometry": {
-    "type": "MultiLineString",
-    "coordinates": []
-   },
-   "properties": {
-    "id": "SH-T-14-13",
-    "kind": "tree_row",
-    "title": "Tree rows 14-13",
-    "spot": "14-13",
-    "district": "D-14-13",
-    "receipt": null,
-    "verified": false,
-    "values_from": "grid",
-    "heat_spot": "SH-H-14-13",
-    "streets": [],
-    "street_m": 0,
-    "on_network_m": 0,
-    "crown_m2_added": 0,
-    "crown_m2_per_street_m": 10.12,
-    "tree_share_before": 0.0,
-    "tree_share_after": 0.0,
-    "residents_after": 1808,
-    "residents_shaded_after": 0,
-    "numbers": [
-     "shade.SH-T-14-13.street_m",
-     "shade.SH-T-14-13.crown_m2_added",
-     "shade.SH-T-14-13.tree_share_after",
-     "shade.SH-T-14-13.residents_shaded_after",
-     "shade.SH-H-14-13.residents_after",
-     "shade.SH-H-14-13.built_share",
-     "shade.SH-H-14-13.tree_share_before",
-     "shade.SH-H-14-13.tree_height_mean_m",
-     "shade.SH-H-14-13.zone_share_max"
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "SH-H-04-07",
    "geometry": {
     "type": "MultiPolygon",
@@ -69172,45 +69094,6 @@
   },
   {
    "type": "Feature",
-   "id": "SH-T-14-14",
-   "geometry": {
-    "type": "MultiLineString",
-    "coordinates": []
-   },
-   "properties": {
-    "id": "SH-T-14-14",
-    "kind": "tree_row",
-    "title": "Tree rows 14-14",
-    "spot": "14-14",
-    "district": "D-14-14",
-    "receipt": null,
-    "verified": false,
-    "values_from": "grid",
-    "heat_spot": "SH-H-14-14",
-    "streets": [],
-    "street_m": 0,
-    "on_network_m": 0,
-    "crown_m2_added": 0,
-    "crown_m2_per_street_m": 10.12,
-    "tree_share_before": 0.0,
-    "tree_share_after": 0.0,
-    "residents_after": 1204,
-    "residents_shaded_after": 0,
-    "numbers": [
-     "shade.SH-T-14-14.street_m",
-     "shade.SH-T-14-14.crown_m2_added",
-     "shade.SH-T-14-14.tree_share_after",
-     "shade.SH-T-14-14.residents_shaded_after",
-     "shade.SH-H-14-14.residents_after",
-     "shade.SH-H-14-14.built_share",
-     "shade.SH-H-14-14.tree_share_before",
-     "shade.SH-H-14-14.tree_height_mean_m",
-     "shade.SH-H-14-14.zone_share_max"
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "SH-H-12-15",
    "geometry": {
     "type": "MultiPolygon",
@@ -69282,45 +69165,6 @@
      "shade.SH-T-12-15.crown_m2_added",
      "shade.SH-T-12-15.tree_share_after",
      "shade.SH-T-12-15.residents_shaded_after"
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "SH-T-12-15",
-   "geometry": {
-    "type": "MultiLineString",
-    "coordinates": []
-   },
-   "properties": {
-    "id": "SH-T-12-15",
-    "kind": "tree_row",
-    "title": "Tree rows 12-15",
-    "spot": "12-15",
-    "district": "D-12-15",
-    "receipt": null,
-    "verified": false,
-    "values_from": "grid",
-    "heat_spot": "SH-H-12-15",
-    "streets": [],
-    "street_m": 0,
-    "on_network_m": 0,
-    "crown_m2_added": 0,
-    "crown_m2_per_street_m": 10.12,
-    "tree_share_before": 0.0,
-    "tree_share_after": 0.0,
-    "residents_after": 1204,
-    "residents_shaded_after": 0,
-    "numbers": [
-     "shade.SH-T-12-15.street_m",
-     "shade.SH-T-12-15.crown_m2_added",
-     "shade.SH-T-12-15.tree_share_after",
-     "shade.SH-T-12-15.residents_shaded_after",
-     "shade.SH-H-12-15.residents_after",
-     "shade.SH-H-12-15.built_share",
-     "shade.SH-H-12-15.tree_share_before",
-     "shade.SH-H-12-15.tree_height_mean_m",
-     "shade.SH-H-12-15.zone_share_max"
     ]
    }
   },

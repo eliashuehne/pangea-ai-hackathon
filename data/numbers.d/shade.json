@@ -5,7 +5,7 @@
   "unit": "residents",
   "text": "After the housing plan, 20,861 residents live in the 78 heat cells of heat spot 06-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -23,7 +23,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 46% of the ground in heat spot 06-10 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -37,7 +37,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-10 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -51,7 +51,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 06-10, they are 4.815 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -65,7 +65,7 @@
   "unit": "m",
   "text": "Tree rows line 6,664 m of street through heat spot 06-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -82,7 +82,7 @@
   "unit": "m2",
   "text": "The new tree rows add 67,336 m2 of tree crown in heat spot 06-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -99,7 +99,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 11.4% of heat spot 06-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -116,7 +116,7 @@
   "unit": "residents",
   "text": "6,007 residents of heat spot 06-10 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -133,7 +133,7 @@
   "unit": "residents",
   "text": "After the housing plan, 15,392 residents live in the 60 heat cells of heat spot 06-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -151,7 +151,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 06-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -165,7 +165,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -179,7 +179,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 06-11, they are 6.251 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -193,7 +193,7 @@
   "unit": "m",
   "text": "Tree rows line 8,239 m of street through heat spot 06-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -210,7 +210,7 @@
   "unit": "m2",
   "text": "The new tree rows add 83,300 m2 of tree crown in heat spot 06-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -227,7 +227,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.2% of heat spot 06-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -244,7 +244,7 @@
   "unit": "residents",
   "text": "5,406 residents of heat spot 06-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -261,7 +261,7 @@
   "unit": "residents",
   "text": "After the housing plan, 14,738 residents live in the 53 heat cells of heat spot 06-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -279,7 +279,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 45% of the ground in heat spot 06-08 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -293,7 +293,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 06-08 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -307,7 +307,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 06-08, they are 5.611 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -321,7 +321,7 @@
   "unit": "m",
   "text": "Tree rows line 9,382 m of street through heat spot 06-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -338,7 +338,7 @@
   "unit": "m2",
   "text": "The new tree rows add 92,659 m2 of tree crown in heat spot 06-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -355,7 +355,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.0% of heat spot 06-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -372,7 +372,7 @@
   "unit": "residents",
   "text": "9,220 residents of heat spot 06-08 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -389,7 +389,7 @@
   "unit": "residents",
   "text": "After the housing plan, 13,467 residents live in the 54 heat cells of heat spot 04-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -407,7 +407,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 04-08 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -421,7 +421,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 04-08 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -435,7 +435,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 04-08, they are 3.626 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -449,7 +449,7 @@
   "unit": "m",
   "text": "Tree rows line 8,393 m of street through heat spot 04-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -466,7 +466,7 @@
   "unit": "m2",
   "text": "The new tree rows add 83,914 m2 of tree crown in heat spot 04-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -483,7 +483,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.4% of heat spot 04-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -500,7 +500,7 @@
   "unit": "residents",
   "text": "6,952 residents of heat spot 04-08 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -517,7 +517,7 @@
   "unit": "residents",
   "text": "After the housing plan, 13,439 residents live in the 52 heat cells of heat spot 05-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -535,7 +535,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 05-10 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -549,7 +549,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 05-10 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -563,7 +563,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 05-10, they are 6.905 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -577,7 +577,7 @@
   "unit": "m",
   "text": "Tree rows line 4,873 m of street through heat spot 05-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -594,7 +594,7 @@
   "unit": "m2",
   "text": "The new tree rows add 48,816 m2 of tree crown in heat spot 05-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -611,7 +611,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 12.6% of heat spot 05-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -628,7 +628,7 @@
   "unit": "residents",
   "text": "5,083 residents of heat spot 05-10 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -645,7 +645,7 @@
   "unit": "residents",
   "text": "After the housing plan, 12,874 residents live in the 48 heat cells of heat spot 10-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -663,7 +663,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 10-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -677,7 +677,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 10-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -691,7 +691,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 10-11, they are 2.906 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -705,7 +705,7 @@
   "unit": "m",
   "text": "Tree rows line 8,127 m of street through heat spot 10-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -722,7 +722,7 @@
   "unit": "m2",
   "text": "The new tree rows add 81,373 m2 of tree crown in heat spot 10-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -739,7 +739,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 22.3% of heat spot 10-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -756,7 +756,7 @@
   "unit": "residents",
   "text": "7,439 residents of heat spot 10-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -773,7 +773,7 @@
   "unit": "residents",
   "text": "After the housing plan, 11,439 residents live in the 43 heat cells of heat spot 04-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -791,7 +791,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 04-10 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -805,7 +805,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 04-10 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -819,7 +819,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 04-10, they are 5.985 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -833,7 +833,7 @@
   "unit": "m",
   "text": "Tree rows line 6,087 m of street through heat spot 04-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -850,7 +850,7 @@
   "unit": "m2",
   "text": "The new tree rows add 61,396 m2 of tree crown in heat spot 04-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -867,7 +867,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 19.0% of heat spot 04-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -884,7 +884,7 @@
   "unit": "residents",
   "text": "5,462 residents of heat spot 04-10 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -901,7 +901,7 @@
   "unit": "residents",
   "text": "After the housing plan, 10,756 residents live in the 43 heat cells of heat spot 07-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -919,7 +919,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 07-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -933,7 +933,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 07-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -947,7 +947,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 07-11, they are 6.0 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -961,7 +961,7 @@
   "unit": "m",
   "text": "Tree rows line 6,089 m of street through heat spot 07-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -978,7 +978,7 @@
   "unit": "m2",
   "text": "The new tree rows add 61,348 m2 of tree crown in heat spot 07-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -995,7 +995,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.7% of heat spot 07-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1012,7 +1012,7 @@
   "unit": "residents",
   "text": "4,669 residents of heat spot 07-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1029,7 +1029,7 @@
   "unit": "residents",
   "text": "After the housing plan, 10,185 residents live in the 37 heat cells of heat spot 09-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1047,7 +1047,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 09-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -1061,7 +1061,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 09-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1075,7 +1075,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 09-11, they are 2.84 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1089,7 +1089,7 @@
   "unit": "m",
   "text": "Tree rows line 5,652 m of street through heat spot 09-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1106,7 +1106,7 @@
   "unit": "m2",
   "text": "The new tree rows add 56,593 m2 of tree crown in heat spot 09-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1123,7 +1123,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.1% of heat spot 09-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1140,7 +1140,7 @@
   "unit": "residents",
   "text": "5,639 residents of heat spot 09-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1157,7 +1157,7 @@
   "unit": "residents",
   "text": "After the housing plan, 9,693 residents live in the 40 heat cells of heat spot 11-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1175,7 +1175,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 11-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -1189,7 +1189,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 11-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1203,7 +1203,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 11-11, they are 2.984 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1217,7 +1217,7 @@
   "unit": "m",
   "text": "Tree rows line 8,833 m of street through heat spot 11-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1234,7 +1234,7 @@
   "unit": "m2",
   "text": "The new tree rows add 86,125 m2 of tree crown in heat spot 11-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1251,7 +1251,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 28.2% of heat spot 11-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1268,7 +1268,7 @@
   "unit": "residents",
   "text": "8,483 residents of heat spot 11-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1285,7 +1285,7 @@
   "unit": "residents",
   "text": "After the housing plan, 8,532 residents live in the 26 heat cells of heat spot 06-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1303,7 +1303,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 06-12 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -1317,7 +1317,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 06-12 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1331,7 +1331,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 06-12, they are 2.248 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1345,7 +1345,7 @@
   "unit": "m",
   "text": "Tree rows line 4,134 m of street through heat spot 06-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1362,7 +1362,7 @@
   "unit": "m2",
   "text": "The new tree rows add 40,390 m2 of tree crown in heat spot 06-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1379,7 +1379,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.4% of heat spot 06-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1396,7 +1396,7 @@
   "unit": "residents",
   "text": "4,815 residents of heat spot 06-12 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1413,7 +1413,7 @@
   "unit": "residents",
   "text": "After the housing plan, 8,295 residents live in the 33 heat cells of heat spot 05-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1431,7 +1431,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -1445,7 +1445,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 05-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1459,7 +1459,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 05-11, they are 6.206 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1473,7 +1473,7 @@
   "unit": "m",
   "text": "Tree rows line 4,362 m of street through heat spot 05-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1490,7 +1490,7 @@
   "unit": "m2",
   "text": "The new tree rows add 44,135 m2 of tree crown in heat spot 05-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1507,7 +1507,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 17.9% of heat spot 05-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1524,7 +1524,7 @@
   "unit": "residents",
   "text": "3,560 residents of heat spot 05-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1541,7 +1541,7 @@
   "unit": "residents",
   "text": "After the housing plan, 8,183 residents live in the 31 heat cells of heat spot 04-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1559,7 +1559,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 04-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -1573,7 +1573,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1587,7 +1587,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 04-11, they are 6.535 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1601,7 +1601,7 @@
   "unit": "m",
   "text": "Tree rows line 4,799 m of street through heat spot 04-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1618,7 +1618,7 @@
   "unit": "m2",
   "text": "The new tree rows add 47,559 m2 of tree crown in heat spot 04-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1635,7 +1635,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.2% of heat spot 04-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1652,7 +1652,7 @@
   "unit": "residents",
   "text": "4,387 residents of heat spot 04-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1669,7 +1669,7 @@
   "unit": "residents",
   "text": "After the housing plan, 8,097 residents live in the 33 heat cells of heat spot 05-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1687,7 +1687,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-08 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -1701,7 +1701,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 05-08 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1715,7 +1715,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 05-08, they are 1.791 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1729,7 +1729,7 @@
   "unit": "m",
   "text": "Tree rows line 5,558 m of street through heat spot 05-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1746,7 +1746,7 @@
   "unit": "m2",
   "text": "The new tree rows add 55,932 m2 of tree crown in heat spot 05-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1763,7 +1763,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 22.3% of heat spot 05-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1780,7 +1780,7 @@
   "unit": "residents",
   "text": "4,098 residents of heat spot 05-08 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1797,7 +1797,7 @@
   "unit": "residents",
   "text": "After the housing plan, 7,755 residents live in the 35 heat cells of heat spot 11-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1815,7 +1815,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 11-10 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -1829,7 +1829,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 11-10 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1843,7 +1843,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 11-10, they are 3.4 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1857,7 +1857,7 @@
   "unit": "m",
   "text": "Tree rows line 7,643 m of street through heat spot 11-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1874,7 +1874,7 @@
   "unit": "m2",
   "text": "The new tree rows add 72,340 m2 of tree crown in heat spot 11-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1891,7 +1891,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 27.0% of heat spot 11-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1908,7 +1908,7 @@
   "unit": "residents",
   "text": "5,935 residents of heat spot 11-10 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1925,7 +1925,7 @@
   "unit": "residents",
   "text": "After the housing plan, 7,016 residents live in the 30 heat cells of heat spot 04-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -1943,7 +1943,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 04-12 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -1957,7 +1957,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 04-12 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1971,7 +1971,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 04-12, they are 4.796 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -1985,7 +1985,7 @@
   "unit": "m",
   "text": "Tree rows line 4,728 m of street through heat spot 04-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2002,7 +2002,7 @@
   "unit": "m2",
   "text": "The new tree rows add 46,667 m2 of tree crown in heat spot 04-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2019,7 +2019,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.6% of heat spot 04-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2036,7 +2036,7 @@
   "unit": "residents",
   "text": "3,828 residents of heat spot 04-12 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2053,7 +2053,7 @@
   "unit": "residents",
   "text": "After the housing plan, 6,746 residents live in the 24 heat cells of heat spot 08-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2071,7 +2071,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 08-10 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -2085,7 +2085,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 08-10 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2099,7 +2099,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 08-10, they are 7.021 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2113,7 +2113,7 @@
   "unit": "m",
   "text": "Tree rows line 4,029 m of street through heat spot 08-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2130,7 +2130,7 @@
   "unit": "m2",
   "text": "The new tree rows add 39,483 m2 of tree crown in heat spot 08-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2147,7 +2147,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 21.9% of heat spot 08-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2164,7 +2164,7 @@
   "unit": "residents",
   "text": "3,457 residents of heat spot 08-10 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2181,7 +2181,7 @@
   "unit": "residents",
   "text": "After the housing plan, 6,438 residents live in the 26 heat cells of heat spot 03-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2199,7 +2199,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 03-10 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -2213,7 +2213,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 03-10 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2227,7 +2227,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 03-10, they are 2.592 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2241,7 +2241,7 @@
   "unit": "m",
   "text": "Tree rows line 4,406 m of street through heat spot 03-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2258,7 +2258,7 @@
   "unit": "m2",
   "text": "The new tree rows add 43,824 m2 of tree crown in heat spot 03-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2275,7 +2275,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 22.1% of heat spot 03-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2292,7 +2292,7 @@
   "unit": "residents",
   "text": "3,964 residents of heat spot 03-10 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2309,7 +2309,7 @@
   "unit": "residents",
   "text": "After the housing plan, 6,394 residents live in the 27 heat cells of heat spot 05-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2327,7 +2327,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-12 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -2341,7 +2341,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 05-12 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2355,7 +2355,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 05-12, they are 1.748 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2369,7 +2369,7 @@
   "unit": "m",
   "text": "Tree rows line 5,151 m of street through heat spot 05-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2386,7 +2386,7 @@
   "unit": "m2",
   "text": "The new tree rows add 51,518 m2 of tree crown in heat spot 05-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2403,7 +2403,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 25.1% of heat spot 05-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2420,7 +2420,7 @@
   "unit": "residents",
   "text": "5,017 residents of heat spot 05-12 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2437,7 +2437,7 @@
   "unit": "residents",
   "text": "After the housing plan, 6,351 residents live in the 21 heat cells of heat spot 07-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2455,7 +2455,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 07-08 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -2469,7 +2469,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 07-08 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2483,7 +2483,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 07-08, they are 5.354 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2497,7 +2497,7 @@
   "unit": "m",
   "text": "Tree rows line 3,164 m of street through heat spot 07-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2514,7 +2514,7 @@
   "unit": "m2",
   "text": "The new tree rows add 32,011 m2 of tree crown in heat spot 07-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2531,7 +2531,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.2% of heat spot 07-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2548,7 +2548,7 @@
   "unit": "residents",
   "text": "3,249 residents of heat spot 07-08 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2565,7 +2565,7 @@
   "unit": "residents",
   "text": "After the housing plan, 5,901 residents live in the 21 heat cells of heat spot 07-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2583,7 +2583,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 46% of the ground in heat spot 07-10 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -2597,7 +2597,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 07-10 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2611,7 +2611,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 07-10, they are 10.87 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2625,7 +2625,7 @@
   "unit": "m",
   "text": "Tree rows line 2,559 m of street through heat spot 07-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2642,7 +2642,7 @@
   "unit": "m2",
   "text": "The new tree rows add 25,893 m2 of tree crown in heat spot 07-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2659,7 +2659,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 16.4% of heat spot 07-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2676,7 +2676,7 @@
   "unit": "residents",
   "text": "1,745 residents of heat spot 07-10 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2693,7 +2693,7 @@
   "unit": "residents",
   "text": "After the housing plan, 5,844 residents live in the 21 heat cells of heat spot 09-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2711,7 +2711,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 09-10 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -2725,7 +2725,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 09-10 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2739,7 +2739,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 09-10, they are 8.032 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2753,7 +2753,7 @@
   "unit": "m",
   "text": "Tree rows line 3,761 m of street through heat spot 09-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2770,7 +2770,7 @@
   "unit": "m2",
   "text": "The new tree rows add 37,388 m2 of tree crown in heat spot 09-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2787,7 +2787,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.6% of heat spot 09-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2804,7 +2804,7 @@
   "unit": "residents",
   "text": "3,988 residents of heat spot 09-10 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2821,7 +2821,7 @@
   "unit": "residents",
   "text": "After the housing plan, 5,639 residents live in the 24 heat cells of heat spot 07-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2839,7 +2839,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 07-12 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -2853,7 +2853,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 07-12 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2867,7 +2867,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 07-12, they are 5.074 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2881,7 +2881,7 @@
   "unit": "m",
   "text": "Tree rows line 3,264 m of street through heat spot 07-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2898,7 +2898,7 @@
   "unit": "m2",
   "text": "The new tree rows add 32,987 m2 of tree crown in heat spot 07-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2915,7 +2915,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.0% of heat spot 07-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2932,7 +2932,7 @@
   "unit": "residents",
   "text": "2,507 residents of heat spot 07-12 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2949,7 +2949,7 @@
   "unit": "residents",
   "text": "After the housing plan, 5,407 residents live in the 25 heat cells of heat spot 11-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -2967,7 +2967,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 11-09 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -2981,7 +2981,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 11-09 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -2995,7 +2995,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 11-09, they are 4.039 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3009,7 +3009,7 @@
   "unit": "m",
   "text": "Tree rows line 4,518 m of street through heat spot 11-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3026,7 +3026,7 @@
   "unit": "m2",
   "text": "The new tree rows add 45,350 m2 of tree crown in heat spot 11-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3043,7 +3043,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.8% of heat spot 11-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3060,7 +3060,7 @@
   "unit": "residents",
   "text": "4,129 residents of heat spot 11-09 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3077,7 +3077,7 @@
   "unit": "residents",
   "text": "After the housing plan, 5,238 residents live in the 20 heat cells of heat spot 08-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3095,7 +3095,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 08-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -3109,7 +3109,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.7% of heat spot 08-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3123,7 +3123,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 08-11, they are 4.767 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3137,7 +3137,7 @@
   "unit": "m",
   "text": "Tree rows line 2,591 m of street through heat spot 08-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3154,7 +3154,7 @@
   "unit": "m2",
   "text": "The new tree rows add 25,923 m2 of tree crown in heat spot 08-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3171,7 +3171,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 17.6% of heat spot 08-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3188,7 +3188,7 @@
   "unit": "residents",
   "text": "2,136 residents of heat spot 08-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3205,7 +3205,7 @@
   "unit": "residents",
   "text": "After the housing plan, 4,921 residents live in the 17 heat cells of heat spot 06-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3223,7 +3223,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 45% of the ground in heat spot 06-09 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -3237,7 +3237,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 06-09 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3251,7 +3251,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 06-09, they are 5.146 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3265,7 +3265,7 @@
   "unit": "m",
   "text": "Tree rows line 1,376 m of street through heat spot 06-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3282,7 +3282,7 @@
   "unit": "m2",
   "text": "The new tree rows add 13,890 m2 of tree crown in heat spot 06-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3299,7 +3299,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 11.0% of heat spot 06-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3316,7 +3316,7 @@
   "unit": "residents",
   "text": "1,143 residents of heat spot 06-09 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3333,7 +3333,7 @@
   "unit": "residents",
   "text": "After the housing plan, 4,863 residents live in the 25 heat cells of heat spot 01-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3351,7 +3351,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 01-07 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -3365,7 +3365,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 01-07 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3379,7 +3379,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 01-07, they are 0.87 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3393,7 +3393,7 @@
   "unit": "m",
   "text": "Tree rows line 4,481 m of street through heat spot 01-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3410,7 +3410,7 @@
   "unit": "m2",
   "text": "The new tree rows add 45,332 m2 of tree crown in heat spot 01-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3427,7 +3427,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.9% of heat spot 01-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3444,7 +3444,7 @@
   "unit": "residents",
   "text": "3,396 residents of heat spot 01-07 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3461,7 +3461,7 @@
   "unit": "residents",
   "text": "After the housing plan, 4,399 residents live in the 20 heat cells of heat spot 13-15.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3479,7 +3479,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 78% of the ground in heat spot 13-15 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -3493,7 +3493,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 13-15 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3507,7 +3507,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 13-15, they are 6.0 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3521,7 +3521,7 @@
   "unit": "m",
   "text": "Tree rows line 53 m of street through heat spot 13-15.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3538,7 +3538,7 @@
   "unit": "m2",
   "text": "The new tree rows add 536 m2 of tree crown in heat spot 13-15.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3555,7 +3555,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.3% of heat spot 13-15.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3572,7 +3572,7 @@
   "unit": "residents",
   "text": "0 residents of heat spot 13-15 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3589,7 +3589,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,940 residents live in the 17 heat cells of heat spot 06-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3607,7 +3607,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 06-07 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -3621,7 +3621,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-07 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3635,7 +3635,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 06-07, they are 3.375 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3649,7 +3649,7 @@
   "unit": "m",
   "text": "Tree rows line 3,484 m of street through heat spot 06-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3666,7 +3666,7 @@
   "unit": "m2",
   "text": "The new tree rows add 34,767 m2 of tree crown in heat spot 06-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3683,7 +3683,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 26.7% of heat spot 06-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3700,7 +3700,7 @@
   "unit": "residents",
   "text": "3,378 residents of heat spot 06-07 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3717,7 +3717,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,796 residents live in the 13 heat cells of heat spot 07-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3735,7 +3735,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 07-09 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -3749,7 +3749,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 07-09 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3763,7 +3763,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 07-09, they are 4.333 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3777,7 +3777,7 @@
   "unit": "m",
   "text": "Tree rows line 2,057 m of street through heat spot 07-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3794,7 +3794,7 @@
   "unit": "m2",
   "text": "The new tree rows add 20,817 m2 of tree crown in heat spot 07-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3811,7 +3811,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 21.2% of heat spot 07-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3828,7 +3828,7 @@
   "unit": "residents",
   "text": "2,562 residents of heat spot 07-09 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3845,7 +3845,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,782 residents live in the 15 heat cells of heat spot 05-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3863,7 +3863,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 45% of the ground in heat spot 05-09 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -3877,7 +3877,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 05-09 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3891,7 +3891,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 05-09, they are 5.625 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -3905,7 +3905,7 @@
   "unit": "m",
   "text": "Tree rows line 1,032 m of street through heat spot 05-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3922,7 +3922,7 @@
   "unit": "m2",
   "text": "The new tree rows add 10,444 m2 of tree crown in heat spot 05-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3939,7 +3939,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 9.4% of heat spot 05-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3956,7 +3956,7 @@
   "unit": "residents",
   "text": "1,282 residents of heat spot 05-09 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3973,7 +3973,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,684 residents live in the 17 heat cells of heat spot 08-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -3991,7 +3991,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 08-09 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -4005,7 +4005,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 08-09 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4019,7 +4019,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 08-09, they are 8.5 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4033,7 +4033,7 @@
   "unit": "m",
   "text": "Tree rows line 3,032 m of street through heat spot 08-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4050,7 +4050,7 @@
   "unit": "m2",
   "text": "The new tree rows add 30,509 m2 of tree crown in heat spot 08-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4067,7 +4067,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.5% of heat spot 08-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4084,7 +4084,7 @@
   "unit": "residents",
   "text": "2,902 residents of heat spot 08-09 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4101,7 +4101,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,612 residents live in the 15 heat cells of heat spot 12-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4119,7 +4119,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 64% of the ground in heat spot 12-14 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -4133,7 +4133,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-14 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4147,7 +4147,7 @@
   "unit": "m",
   "text": "Tree rows line 0 m of street through heat spot 12-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4164,7 +4164,7 @@
   "unit": "m2",
   "text": "The new tree rows add 0 m2 of tree crown in heat spot 12-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4181,7 +4181,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 12-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4198,7 +4198,7 @@
   "unit": "residents",
   "text": "0 residents of heat spot 12-14 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4215,7 +4215,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,460 residents live in the 11 heat cells of heat spot 10-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4233,7 +4233,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 10-10 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -4247,7 +4247,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.5% of heat spot 10-10 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4261,7 +4261,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 10-10, they are 7.306 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4275,7 +4275,7 @@
   "unit": "m",
   "text": "Tree rows line 1,637 m of street through heat spot 10-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4292,7 +4292,7 @@
   "unit": "m2",
   "text": "The new tree rows add 16,562 m2 of tree crown in heat spot 10-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4309,7 +4309,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.2% of heat spot 10-10.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4326,7 +4326,7 @@
   "unit": "residents",
   "text": "1,243 residents of heat spot 10-10 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4343,7 +4343,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,424 residents live in the 14 heat cells of heat spot 04-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4361,7 +4361,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 54% of the ground in heat spot 04-09 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -4375,7 +4375,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-09 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4389,7 +4389,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 04-09, they are 4.167 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4403,7 +4403,7 @@
   "unit": "m",
   "text": "Tree rows line 1,655 m of street through heat spot 04-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4420,7 +4420,7 @@
   "unit": "m2",
   "text": "The new tree rows add 16,311 m2 of tree crown in heat spot 04-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4437,7 +4437,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 15.4% of heat spot 04-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4454,7 +4454,7 @@
   "unit": "residents",
   "text": "1,327 residents of heat spot 04-09 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4471,7 +4471,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,130 residents live in the 13 heat cells of heat spot 12-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4489,7 +4489,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 63% of the ground in heat spot 12-13 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -4503,7 +4503,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-13 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4517,7 +4517,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 12-13, they are 1.333 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4531,7 +4531,7 @@
   "unit": "m",
   "text": "Tree rows line 736 m of street through heat spot 12-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4548,7 +4548,7 @@
   "unit": "m2",
   "text": "The new tree rows add 7,446 m2 of tree crown in heat spot 12-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4565,7 +4565,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 7.5% of heat spot 12-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4582,7 +4582,7 @@
   "unit": "residents",
   "text": "722 residents of heat spot 12-13 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4599,7 +4599,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,112 residents live in the 14 heat cells of heat spot 11-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4617,7 +4617,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 53% of the ground in heat spot 11-14 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -4631,7 +4631,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 11-14 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4645,7 +4645,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 11-14, they are 2.91 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4659,7 +4659,7 @@
   "unit": "m",
   "text": "Tree rows line 329 m of street through heat spot 11-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4676,7 +4676,7 @@
   "unit": "m2",
   "text": "The new tree rows add 3,330 m2 of tree crown in heat spot 11-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4693,7 +4693,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 3.1% of heat spot 11-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4710,7 +4710,7 @@
   "unit": "residents",
   "text": "220 residents of heat spot 11-14 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4727,7 +4727,7 @@
   "unit": "residents",
   "text": "After the housing plan, 3,108 residents live in the 13 heat cells of heat spot 08-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4745,7 +4745,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 08-08 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -4759,7 +4759,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 08-08 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4773,7 +4773,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 08-08, they are 4.0 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4787,7 +4787,7 @@
   "unit": "m",
   "text": "Tree rows line 2,081 m of street through heat spot 08-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4804,7 +4804,7 @@
   "unit": "m2",
   "text": "The new tree rows add 19,144 m2 of tree crown in heat spot 08-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4821,7 +4821,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 19.4% of heat spot 08-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4838,7 +4838,7 @@
   "unit": "residents",
   "text": "1,230 residents of heat spot 08-08 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4855,7 +4855,7 @@
   "unit": "residents",
   "text": "After the housing plan, 2,890 residents live in the 12 heat cells of heat spot 11-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4873,7 +4873,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 55% of the ground in heat spot 11-13 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -4887,7 +4887,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 11-13 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4901,7 +4901,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 11-13, they are 1.469 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -4915,7 +4915,7 @@
   "unit": "m",
   "text": "Tree rows line 778 m of street through heat spot 11-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4932,7 +4932,7 @@
   "unit": "m2",
   "text": "The new tree rows add 7,655 m2 of tree crown in heat spot 11-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4949,7 +4949,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 8.3% of heat spot 11-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4966,7 +4966,7 @@
   "unit": "residents",
   "text": "482 residents of heat spot 11-13 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -4983,7 +4983,7 @@
   "unit": "residents",
   "text": "After the housing plan, 2,680 residents live in the 10 heat cells of heat spot 03-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5001,7 +5001,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 03-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -5015,7 +5015,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 03-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5029,7 +5029,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 03-11, they are 7.0 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5043,7 +5043,7 @@
   "unit": "m",
   "text": "Tree rows line 1,955 m of street through heat spot 03-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5060,7 +5060,7 @@
   "unit": "m2",
   "text": "The new tree rows add 18,248 m2 of tree crown in heat spot 03-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5077,7 +5077,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 24.1% of heat spot 03-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5094,7 +5094,7 @@
   "unit": "residents",
   "text": "1,888 residents of heat spot 03-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5111,7 +5111,7 @@
   "unit": "residents",
   "text": "After the housing plan, 2,646 residents live in the 11 heat cells of heat spot 03-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5129,7 +5129,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 03-12 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -5143,7 +5143,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 03-12 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5157,7 +5157,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 03-12, they are 4.279 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5171,7 +5171,7 @@
   "unit": "m",
   "text": "Tree rows line 1,208 m of street through heat spot 03-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5188,7 +5188,7 @@
   "unit": "m2",
   "text": "The new tree rows add 12,225 m2 of tree crown in heat spot 03-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5205,7 +5205,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 14.9% of heat spot 03-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5222,7 +5222,7 @@
   "unit": "residents",
   "text": "954 residents of heat spot 03-12 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5239,7 +5239,7 @@
   "unit": "residents",
   "text": "After the housing plan, 2,471 residents live in the 9 heat cells of heat spot 03-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5257,7 +5257,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 03-09 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -5271,7 +5271,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.6% of heat spot 03-09 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5285,7 +5285,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 03-09, they are 3.0 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5299,7 +5299,7 @@
   "unit": "m",
   "text": "Tree rows line 671 m of street through heat spot 03-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5316,7 +5316,7 @@
   "unit": "m2",
   "text": "The new tree rows add 6,793 m2 of tree crown in heat spot 03-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5333,7 +5333,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 10.4% of heat spot 03-09.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5350,7 +5350,7 @@
   "unit": "residents",
   "text": "870 residents of heat spot 03-09 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5367,7 +5367,7 @@
   "unit": "residents",
   "text": "After the housing plan, 2,424 residents live in the 10 heat cells of heat spot 03-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5385,7 +5385,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 03-08 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -5399,7 +5399,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 03-08 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5413,7 +5413,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 03-08, they are 6.003 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5427,7 +5427,7 @@
   "unit": "m",
   "text": "Tree rows line 1,069 m of street through heat spot 03-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5444,7 +5444,7 @@
   "unit": "m2",
   "text": "The new tree rows add 10,813 m2 of tree crown in heat spot 03-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5461,7 +5461,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 14.5% of heat spot 03-08.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5478,7 +5478,7 @@
   "unit": "residents",
   "text": "1,017 residents of heat spot 03-08 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5495,7 +5495,7 @@
   "unit": "residents",
   "text": "After the housing plan, 2,033 residents live in the 10 heat cells of heat spot 07-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5513,7 +5513,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 07-13 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -5527,7 +5527,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 07-13 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5541,7 +5541,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 07-13, they are 2.546 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5555,7 +5555,7 @@
   "unit": "m",
   "text": "Tree rows line 1,238 m of street through heat spot 07-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5572,7 +5572,7 @@
   "unit": "m2",
   "text": "The new tree rows add 12,531 m2 of tree crown in heat spot 07-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5589,7 +5589,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 16.7% of heat spot 07-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5606,7 +5606,7 @@
   "unit": "residents",
   "text": "873 residents of heat spot 07-13 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5623,7 +5623,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,975 residents live in the 9 heat cells of heat spot 08-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5641,7 +5641,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 47% of the ground in heat spot 08-12 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -5655,7 +5655,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 08-12 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5669,7 +5669,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 08-12, they are 1.214 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5683,7 +5683,7 @@
   "unit": "m",
   "text": "Tree rows line 1,343 m of street through heat spot 08-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5700,7 +5700,7 @@
   "unit": "m2",
   "text": "The new tree rows add 13,590 m2 of tree crown in heat spot 08-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5717,7 +5717,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 19.9% of heat spot 08-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5734,7 +5734,7 @@
   "unit": "residents",
   "text": "1,103 residents of heat spot 08-12 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5751,7 +5751,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,956 residents live in the 8 heat cells of heat spot 04-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5769,7 +5769,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 04-13 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -5783,7 +5783,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 04-13 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5797,7 +5797,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 04-13, they are 0.805 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5811,7 +5811,7 @@
   "unit": "m",
   "text": "Tree rows line 1,137 m of street through heat spot 04-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5828,7 +5828,7 @@
   "unit": "m2",
   "text": "The new tree rows add 11,501 m2 of tree crown in heat spot 04-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5845,7 +5845,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.9% of heat spot 04-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5862,7 +5862,7 @@
   "unit": "residents",
   "text": "871 residents of heat spot 04-13 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5879,7 +5879,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,808 residents live in the 8 heat cells of heat spot 14-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5897,7 +5897,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 51% of the ground in heat spot 14-13 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -5911,7 +5911,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 14-13 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5925,7 +5925,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 14-13, they are 4.615 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -5939,7 +5939,7 @@
   "unit": "m",
   "text": "Tree rows line 0 m of street through heat spot 14-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5956,7 +5956,7 @@
   "unit": "m2",
   "text": "The new tree rows add 0 m2 of tree crown in heat spot 14-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5973,7 +5973,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 14-13.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -5990,7 +5990,7 @@
   "unit": "residents",
   "text": "0 residents of heat spot 14-13 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6007,7 +6007,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,405 residents live in the 6 heat cells of heat spot 04-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6025,7 +6025,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 04-07 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -6039,7 +6039,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-07 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6053,7 +6053,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 04-07, they are 5.637 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6067,7 +6067,7 @@
   "unit": "m",
   "text": "Tree rows line 1,449 m of street through heat spot 04-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6084,7 +6084,7 @@
   "unit": "m2",
   "text": "The new tree rows add 13,610 m2 of tree crown in heat spot 04-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6101,7 +6101,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 29.8% of heat spot 04-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6118,7 +6118,7 @@
   "unit": "residents",
   "text": "1,405 residents of heat spot 04-07 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6135,7 +6135,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,377 residents live in the 5 heat cells of heat spot 05-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6153,7 +6153,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-07 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -6167,7 +6167,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 05-07 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6181,7 +6181,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 05-07, they are 6.107 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6195,7 +6195,7 @@
   "unit": "m",
   "text": "Tree rows line 621 m of street through heat spot 05-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6212,7 +6212,7 @@
   "unit": "m2",
   "text": "The new tree rows add 6,286 m2 of tree crown in heat spot 05-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6229,7 +6229,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 16.8% of heat spot 05-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6246,7 +6246,7 @@
   "unit": "residents",
   "text": "257 residents of heat spot 05-07 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6263,7 +6263,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,204 residents live in the 5 heat cells of heat spot 14-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6281,7 +6281,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 56% of the ground in heat spot 14-14 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -6295,7 +6295,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 14-14 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6309,7 +6309,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 14-14, they are 5.312 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6323,7 +6323,7 @@
   "unit": "m",
   "text": "Tree rows line 0 m of street through heat spot 14-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6340,7 +6340,7 @@
   "unit": "m2",
   "text": "The new tree rows add 0 m2 of tree crown in heat spot 14-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6357,7 +6357,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 14-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6374,7 +6374,7 @@
   "unit": "residents",
   "text": "0 residents of heat spot 14-14 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6391,7 +6391,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,204 residents live in the 5 heat cells of heat spot 12-15.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6409,7 +6409,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 82% of the ground in heat spot 12-15 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -6423,7 +6423,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-15 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6437,7 +6437,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 12-15, they are 1.0 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6451,7 +6451,7 @@
   "unit": "m",
   "text": "Tree rows line 0 m of street through heat spot 12-15.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6468,7 +6468,7 @@
   "unit": "m2",
   "text": "The new tree rows add 0 m2 of tree crown in heat spot 12-15.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6485,7 +6485,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 12-15.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6502,7 +6502,7 @@
   "unit": "residents",
   "text": "0 residents of heat spot 12-15 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6519,7 +6519,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,191 residents live in the 5 heat cells of heat spot 02-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6537,7 +6537,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 02-11 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -6551,7 +6551,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 1.2% of heat spot 02-11 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6565,7 +6565,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 02-11, they are 8.396 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6579,7 +6579,7 @@
   "unit": "m",
   "text": "Tree rows line 672 m of street through heat spot 02-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6596,7 +6596,7 @@
   "unit": "m2",
   "text": "The new tree rows add 6,623 m2 of tree crown in heat spot 02-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6613,7 +6613,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.5% of heat spot 02-11.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6630,7 +6630,7 @@
   "unit": "residents",
   "text": "195 residents of heat spot 02-11 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6647,7 +6647,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,160 residents live in the 5 heat cells of heat spot 10-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6665,7 +6665,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 39% of the ground in heat spot 10-12 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -6679,7 +6679,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 10-12 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6693,7 +6693,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 10-12, they are 3.506 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6707,7 +6707,7 @@
   "unit": "m",
   "text": "Tree rows line 530 m of street through heat spot 10-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6724,7 +6724,7 @@
   "unit": "m2",
   "text": "The new tree rows add 5,361 m2 of tree crown in heat spot 10-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6741,7 +6741,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 14.2% of heat spot 10-12.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6758,7 +6758,7 @@
   "unit": "residents",
   "text": "438 residents of heat spot 10-12 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6775,7 +6775,7 @@
   "unit": "residents",
   "text": "After the housing plan, 1,015 residents live in the 5 heat cells of heat spot 00-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6793,7 +6793,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 00-07 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -6807,7 +6807,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 00-07 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6821,7 +6821,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 00-07, they are 1.533 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6835,7 +6835,7 @@
   "unit": "m",
   "text": "Tree rows line 967 m of street through heat spot 00-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6852,7 +6852,7 @@
   "unit": "m2",
   "text": "The new tree rows add 9,608 m2 of tree crown in heat spot 00-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6869,7 +6869,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 25.1% of heat spot 00-07.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6886,7 +6886,7 @@
   "unit": "residents",
   "text": "828 residents of heat spot 00-07 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6903,7 +6903,7 @@
   "unit": "residents",
   "text": "After the housing plan, 995 residents live in the 5 heat cells of heat spot 04-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6921,7 +6921,7 @@
   "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 04-14 (GHSL built surface).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -6935,7 +6935,7 @@
   "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-14 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6949,7 +6949,7 @@
   "unit": "m",
   "text": "Where the canopy model finds trees in heat spot 04-14, they are 1.441 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -6963,7 +6963,7 @@
   "unit": "m",
   "text": "Tree rows line 935 m of street through heat spot 04-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6980,7 +6980,7 @@
   "unit": "m2",
   "text": "The new tree rows add 9,412 m2 of tree crown in heat spot 04-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -6997,7 +6997,7 @@
   "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 24.7% of heat spot 04-14.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7014,7 +7014,7 @@
   "unit": "residents",
   "text": "807 residents of heat spot 04-14 live in a shaded cell once the rows are grown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7031,7 +7031,7 @@
   "unit": "m2",
   "text": "Wetland SH-W-07-10 covers 53,673 m2 of freed river-flood land.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7047,7 +7047,7 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 2.59 m deep on average where wetland SH-W-07-10 goes.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -7061,7 +7061,7 @@
   "unit": "m",
   "text": "Wetland SH-W-07-10 lies 154 m from the nearest heat cell.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7077,7 +7077,7 @@
   "unit": "residents",
   "text": "19,574 residents live within 500 m of wetland SH-W-07-10 after the plan.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7093,7 +7093,7 @@
   "unit": "m2",
   "text": "Wetland SH-W-05-09 covers 153,332 m2 of freed river-flood land.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7109,7 +7109,7 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 2.50 m deep on average where wetland SH-W-05-09 goes.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -7123,7 +7123,7 @@
   "unit": "m",
   "text": "Wetland SH-W-05-09 lies 99 m from the nearest heat cell.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7139,7 +7139,7 @@
   "unit": "residents",
   "text": "30,793 residents live within 500 m of wetland SH-W-05-09 after the plan.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7155,7 +7155,7 @@
   "unit": "m2",
   "text": "Wetland SH-W-06-09 covers 115,001 m2 of freed river-flood land.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7171,7 +7171,7 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 3.84 m deep on average where wetland SH-W-06-09 goes.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -7185,7 +7185,7 @@
   "unit": "m",
   "text": "Wetland SH-W-06-09 lies 77 m from the nearest heat cell.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7201,7 +7201,7 @@
   "unit": "residents",
   "text": "22,633 residents live within 500 m of wetland SH-W-06-09 after the plan.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7217,7 +7217,7 @@
   "unit": "m2",
   "text": "Wetland SH-W-07-09 covers 68,997 m2 of freed river-flood land.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7233,7 +7233,7 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 3.05 m deep on average where wetland SH-W-07-09 goes.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -7247,7 +7247,7 @@
   "unit": "m",
   "text": "Wetland SH-W-07-09 lies 154 m from the nearest heat cell.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7263,7 +7263,7 @@
   "unit": "residents",
   "text": "25,530 residents live within 500 m of wetland SH-W-07-09 after the plan.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7279,7 +7279,7 @@
   "unit": "m2",
   "text": "Wetland SH-W-03-10 covers 23,003 m2 of freed river-flood land.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7295,7 +7295,7 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 2.20 m deep on average where wetland SH-W-03-10 goes.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -7309,7 +7309,7 @@
   "unit": "m",
   "text": "Wetland SH-W-03-10 lies 99 m from the nearest heat cell.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7325,7 +7325,7 @@
   "unit": "residents",
   "text": "12,312 residents live within 500 m of wetland SH-W-03-10 after the plan.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7341,7 +7341,7 @@
   "unit": "m2",
   "text": "Wetland SH-W-10-12 covers 138,049 m2 of freed river-flood land.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7357,7 +7357,7 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 1.74 m deep on average where wetland SH-W-10-12 goes.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -7371,7 +7371,7 @@
   "unit": "m",
   "text": "Wetland SH-W-10-12 lies 126 m from the nearest heat cell.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7387,7 +7387,7 @@
   "unit": "residents",
   "text": "17,232 residents live within 500 m of wetland SH-W-10-12 after the plan.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7403,7 +7403,7 @@
   "unit": "m2",
   "text": "Wetland SH-W-03-10b covers 23,002 m2 of freed river-flood land.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7419,7 +7419,7 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 3.17 m deep on average where wetland SH-W-03-10b goes.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -7433,7 +7433,7 @@
   "unit": "m",
   "text": "Wetland SH-W-03-10b lies 99 m from the nearest heat cell.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7449,7 +7449,7 @@
   "unit": "residents",
   "text": "13,627 residents live within 500 m of wetland SH-W-03-10b after the plan.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7465,7 +7465,7 @@
   "unit": "m2",
   "text": "Wetland SH-W-11-10 covers 30,672 m2 of freed river-flood land.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7481,7 +7481,7 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 1.14 m deep on average where wetland SH-W-11-10 goes.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388"
    ],
@@ -7495,7 +7495,7 @@
   "unit": "m",
   "text": "Wetland SH-W-11-10 lies 154 m from the nearest heat cell.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7511,7 +7511,7 @@
   "unit": "residents",
   "text": "8,689 residents live within 500 m of wetland SH-W-11-10 after the plan.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
@@ -7527,7 +7527,7 @@
   "unit": "cells of 1 ha",
   "text": "1,286 cells of 100 m are heat cells: at least 200 residents per ha after the plan, buildings on at least 35% of the ground and tree crowns on at most 2%.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7544,7 +7544,7 @@
   "unit": "residents",
   "text": "After the housing plan, 325,641 residents (38%) live in heat cells.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7561,7 +7561,7 @@
   "unit": "heat spots",
   "text": "The heat cells form 55 heat spots of at least 5 cells in the plan's 1 km blocks.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7578,7 +7578,7 @@
   "unit": "m2 per m of street",
   "text": "In Valencia's best-shaded dense blocks today, tree crowns cover 10.1 m2 per metre of street (310 cells).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6",
     "b0896891eb575025"
@@ -7593,7 +7593,7 @@
   "unit": "m",
   "text": "Tree rows line 173,531 m of street through the heat spots.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7610,7 +7610,7 @@
   "unit": "m2",
   "text": "The tree rows add 1,727,606 m2 of tree crown.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7627,7 +7627,7 @@
   "unit": "share of city area",
   "text": "Tree crowns cover 8.93% of Valencia today (ESA WorldCover, inside the boundary).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
@@ -7641,7 +7641,7 @@
   "unit": "share of city area",
   "text": "With the tree rows, tree crowns cover 10.10% of Valencia; greening of freed land is counted separately.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7658,7 +7658,7 @@
   "unit": "share of heat-spot area",
   "text": "Tree crowns cover 0.2% of the heat spots today.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7675,7 +7675,7 @@
   "unit": "share of heat-spot area",
   "text": "With the tree rows, tree crowns cover 18.4% of the heat spots.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7692,7 +7692,7 @@
   "unit": "share of cell area",
   "text": "A cell counts as shaded from 20% tree cover, the lowest tree cover among Valencia's best-shaded dense blocks today.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "28b471bd4bc88dc6",
     "b0896891eb575025"
@@ -7707,7 +7707,7 @@
   "unit": "residents",
   "text": "With today's trees, 119,939 residents (14%) would live in a shaded cell after the plan.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7724,7 +7724,7 @@
   "unit": "residents",
   "text": "With the tree rows, 272,508 residents (32%) live in a shaded cell.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7741,7 +7741,7 @@
   "unit": "residents",
   "text": "66,668 residents would live in a cell with at least 30% tree cover with today's trees (3-30-300 rule, https://doi.org/10.1007/s11676-022-01523-z).",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7758,7 +7758,7 @@
   "unit": "residents",
   "text": "With the tree rows, 117,124 residents live in a cell with at least 30% tree cover.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
@@ -7775,7 +7775,7 @@
   "unit": "m2",
   "text": "8 retention wetlands take 605,729 m2 of freed river-flood land within 500 m of heat spots.",
   "source": {
-   "script": "scripts/build_shade.py",
+   "script": "backend/twin_api/systems/shade.py",
    "inputs": [
     "6b9539797ece4388",
     "plan/freed_land.geojson",
