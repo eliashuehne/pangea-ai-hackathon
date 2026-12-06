@@ -5,28 +5,28 @@ import { GIT_SHA, GIT_SHORT_SHA } from "@/lib/buildInfo";
 export function Layout() {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="bg-background/80 supports-[backdrop-filter]:bg-background/65 sticky top-0 z-40 border-b backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-6">
+      <header className="pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-4 sm:top-4">
+        <div className="material pointer-events-auto flex h-12 w-full max-w-5xl items-center gap-3 rounded-full pr-4 pl-2">
           <Link
             to="/"
-            className="focus-visible:ring-ring/50 flex items-center gap-2.5 rounded-md font-semibold tracking-tight whitespace-nowrap outline-none focus-visible:ring-[3px]"
+            className="focus-visible:ring-ring/50 flex items-center gap-2.5 rounded-full py-1 pr-2 pl-1 font-medium tracking-tight whitespace-nowrap outline-none focus-visible:ring-[3px]"
           >
-            <span className="bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-lg shadow-sm">
+            <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-full">
               <Building2 className="size-4" aria-hidden />
             </span>
-            Digital Twin
+            savethecity
           </Link>
           <span className="bg-border hidden h-4 w-px sm:block" aria-hidden />
           <span className="text-muted-foreground hidden text-sm sm:inline">City projects with PangeAI receipts</span>
           <span
-            className="text-muted-foreground ml-auto font-mono text-xs"
+            className="text-muted-foreground/70 ml-auto font-mono text-xs"
             title={`Deployed commit ${GIT_SHA}`}
           >
             {GIT_SHORT_SHA}
           </span>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-24 pb-10">
         <Outlet />
       </main>
     </div>

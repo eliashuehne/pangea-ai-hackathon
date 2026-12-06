@@ -122,7 +122,7 @@ def collect(steps: list[Step], results: dict[str, ToolResult],
             "media_type": GRID_MEDIA_TYPE,
             "bytes": stored.bytes,
             "sha256": stored.sha256,
-            "receipt_ids": result.receipt_ids,
+            "receipt_ids": result.call_ids,
             "meta": meta,
         })
     return assets, skipped

@@ -43,7 +43,7 @@ export interface GridJson {
   height: number;
   extent: [number, number, number, number];
   unit: string;
-  encoding: { scale?: number; classes?: string[] };
+  encoding: { scale?: number; offset?: number; classes?: string[] };
   receipt_ids: string[];
   note: string;
   data: string;

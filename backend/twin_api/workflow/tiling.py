@@ -1,10 +1,10 @@
-"""Size limits of PangeAI exports: split a request that is too large, merge the parts.
+"""Size limits of PangeAI export_grid: split a request that is too large, mosaic the tiles.
 
 export_grid refuses a request over 1,000,000 cells, or over 16,000,000 cells summed
 across bands, with a message such as "1444 x 1392 cells with 31 bands is over
-1,000,000 cells or 16,000,000 across bands". export_features stops at 150,000
-features. Neither limit depends on the city, so the import handles both the same
-way for every project:
+1,000,000 cells or 16,000,000 across bands". workflow.run first asks again at a
+coarser cell_m; when that is still refused (a very large metro area), it fetches
+the grid in tiles at the same cell_m. The limits do not depend on the city:
 
 * ``grid_tiles`` splits the bbox into a grid of tiles that each stay under both
   grid limits, using the cell and band counts of the refusal (or an estimate).
@@ -13,14 +13,14 @@ way for every project:
   writes one GeoTIFF in the toolkit's own format (float32, pixel-interleaved,
   deflate tiles, EPSG:4326, band names in GDAL metadata), so every later stage
   reads it like a single export.
-* ``quadrants`` and ``merge_features`` do the same for feature exports.
+* ``quadrants`` is the fallback split when a refusal carries no counts.
 
-A merged result lists the call ids of all its parts as receipts.
+Feature exports are split by the toolkit itself (area_too_large children, see
+workflow.run). A merged result keeps every tile as a part, so its receipts name all.
 """
 
 from __future__ import annotations
 
-import json
 import math
 import re
 from pathlib import Path
@@ -34,7 +34,6 @@ MAX_CELLS = 1_000_000
 MAX_CELL_BANDS = 16_000_000
 # Headroom for the toolkit snapping the bbox outwards to its cell grid.
 SAFETY = 0.8
-FEATURE_LIMIT = 150_000
 
 _SIZE = re.compile(r"(\d[\d,]*)\s*x\s*(\d[\d,]*)\s*cells(?:\s*with\s*(\d+)\s*bands?)?", re.I)
 
@@ -147,20 +146,3 @@ def mosaic(parts: list[Path], out: Path, boundary: dict[str, Any] | None) -> dic
         merged[outside] = np.nan
     write_geotiff(out, merged, names, west, north, px, py)
     return {"width": width, "height": height, "names": names}
-
-
-def merge_features(parts: list[Path], out: Path) -> int:
-    """Merge FeatureCollections of neighbouring tiles; a feature on two tiles is kept once."""
-    seen: set[str] = set()
-    features = []
-    for path in parts:
-        for feature in json.loads(Path(path).read_text(encoding="utf-8")).get("features", []):
-            props = feature.get("properties") or {}
-            key = str(props.get("id") or props.get("osm_id") or props.get("source_id") or "") or \
-                json.dumps(feature.get("geometry"), sort_keys=True)
-            if key in seen:
-                continue
-            seen.add(key)
-            features.append(feature)
-    out.write_text(json.dumps({"type": "FeatureCollection", "features": features}), encoding="utf-8")
-    return len(features)

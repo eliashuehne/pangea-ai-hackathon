@@ -10,9 +10,9 @@ import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Bloom, EffectComposer, HueSaturation, N8AO, SMAA, TiltShift2, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MapControls as MapControlsImpl } from "three-stdlib";
 import {
@@ -33,7 +33,7 @@ import { createNumbers } from "./core/numbers";
 import { SurfaceMount } from "./core/surface";
 import { twin, useTwin } from "./core/store";
 import { applyMapView, mapViewOf, view as mapView } from "./core/view";
-import { lonLatToWorld } from "./frame";
+import { curvatureDrop, lonLatToWorld } from "./frame";
 import { LAYERS } from "./layers/registry";
 import type { LayerContext } from "./layers/types";
 import { LOOK_ID, MODEL } from "./look";
@@ -42,11 +42,16 @@ import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
 import { Atmosphere, type TimeOfDay } from "./scene/Atmosphere";
 import { GoogleCredits, ionToken, type Credit } from "./scene/GoogleTiles";
+import { ModelEffects } from "./scene/ModelEffects";
 import { WorldContext } from "./world/context";
 import { GeneratedWorld } from "./world/GeneratedWorld";
 import { PhotorealWorld } from "./world/PhotorealWorld";
+import { freedLandShapes } from "./scene/freedLand";
+import { realCityOptions, TerrainFlood, TerrainRelief, TilesDrape, TilesReady, usePlanShapes, useE1, type RealCityOptions, type RealCityState } from "./scene/RealCity";
+import { tilesFrame } from "./scene/terrain";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
+import { useSurroundings } from "./scene/surroundings";
 import { PlannerPanels, PlannerScene, PlannerToggle } from "./planner";
 
 import { ProjectDataPanel } from "./ProjectDataPanel";
@@ -263,6 +268,15 @@ function usePhotos(project: string, meta?: CityMeta, ortho?: CityOrtho, wanted =
   return photos;
 }
 
+/**
+ * Largest distance of the free camera: about the mean side of the city, so the area with data fills
+ * most of the frame and the surroundings stay a margin (Valencia 22 km, Karachi 8 km; it was 30 km for every city).
+ */
+function maxCameraDistance(meta: CityMeta): number {
+  const [x0, y0, x1, y1] = meta.extent;
+  return THREE.MathUtils.clamp(1.05 * Math.sqrt((x1 - x0) * (y1 - y0)), 6000, 30000);
+}
+
 interface Flight {
   from: { pos: THREE.Vector3; target: THREE.Vector3 };
   to: { pos: THREE.Vector3; target: THREE.Vector3 };
@@ -440,6 +454,13 @@ function CameraRig({
     };
   }, [goal, camera]);
 
+  // drei's MapControls reconnects (and drops a drag in progress) whenever onStart changes, so it
+  // must stay the same function across renders; the twin re-renders often while tiles stream in.
+  const onStart = useCallback(() => {
+    mapView.release();
+    trackpadDelta.current = { yaw: 0, pitch: 0 };
+  }, []);
+
   useFrame((_, dt) => {
     const c = controls.current;
     if (!c) return;
@@ -518,12 +539,9 @@ function CameraRig({
       minPolarAngle={0.05}
       maxPolarAngle={1.54}
       minDistance={15}
-      maxDistance={30000}
+      maxDistance={maxCameraDistance(meta)}
       screenSpacePanning={false}
-      onStart={() => {
-        mapView.release();
-        trackpadDelta.current = { yaw: 0, pitch: 0 };
-      }}
+      onStart={onStart}
     />
   );
 }
@@ -535,50 +553,6 @@ function ToneMappingSync({ nativeFilmic }: { nativeFilmic: boolean }) {
     gl.toneMapping = nativeFilmic ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
   }, [gl, nativeFilmic]);
   return null;
-}
-
-/**
- * Post-processing of the model look: bluish contact shade, no film tone curve, no vignette, and frame
- * edges that blur more the flatter the camera looks (values of design-study/world/src/looks.js, post).
- */
-function ModelEffects({
-  time,
-  tilt,
-  ambientOcclusion,
-  bloom,
-  antialiasing,
-  assetDetail,
-}: {
-  time: TimeOfDay;
-  tilt: boolean;
-  ambientOcclusion: boolean;
-  bloom: boolean;
-  antialiasing: AntialiasingMode;
-  assetDetail: AssetDetail;
-}) {
-  const across = useRef<React.ComponentRef<typeof TiltShift2>>(null);
-  const down = useRef<React.ComponentRef<typeof TiltShift2>>(null);
-  useFrame((state) => {
-    if (!tilt) return;
-    const controls = state.controls as unknown as { getPolarAngle?: () => number } | null;
-    if (!controls?.getPolarAngle) return;
-    const pitch = (controls.getPolarAngle() * 180) / Math.PI;
-    const blur = 0.025 + 0.085 * THREE.MathUtils.smoothstep(pitch, 45, 72);
-    if (across.current) across.current.blur = blur;
-    if (down.current) down.current.blur = blur;
-  });
-  const samples = assetDetail === "high" ? 12 : 6;
-  const activeBloom = bloom && time === "night";
-  return (
-    <EffectComposer multisampling={0} enableNormalPass={false}>
-      {ambientOcclusion ? <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={1.5} color="#566283" quality="medium" /> : <></>}
-      {activeBloom ? <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.55} luminanceSmoothing={0.2} /> : <></>}
-      {tilt ? <TiltShift2 ref={across} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={samples} direction={[1, 0]} /> : <></>}
-      {tilt ? <TiltShift2 ref={down} blur={0.025} taper={0.5} start={[0, 0.5]} end={[1, 0.5]} samples={samples} direction={[0, 1]} /> : <></>}
-      <HueSaturation saturation={0.14} />
-      {antialiasing === "smaa" ? <SMAA /> : <></>}
-    </EffectComposer>
-  );
 }
 
 function PhotorealEffects({
@@ -674,6 +648,53 @@ function placeGoal(meta: CityMeta, p: Place, id: number) {
   return { pos, target, id };
 }
 
+/**
+ * The real city inside the Canvas: photoreal tiles (or a relief without a token) with the worst
+ * cases and the plan on real terrain in the E1 look. The river flood is a water surface at ground
+ * elevation plus depth; the coast, the wildfire zone and the plan are drawn over the tiles, and the
+ * freed land is pressed flat. `active` false keeps everything hidden and the tiles idle. Mode and
+ * switches come from the store (core/store.ts); the layers in layers/ draw only on the generated city.
+ */
+function RealCity({ project, meta, grids, options, time, active, onCredits, onReady }: {
+  project: string;
+  meta: CityMeta;
+  grids: Record<string, Grid>;
+  options: RealCityOptions;
+  time: TimeOfDay;
+  active: boolean;
+  onCredits: (c: Credit[]) => void;
+  onReady: (ready: boolean) => void;
+}) {
+  const mode = useTwin((st) => st.mode);
+  const on = useTwin((st) => st.on);
+  const { freed, districts } = usePlanShapes(project);
+  const state: RealCityState = { river: !!on.river, coast: !!on.coast, fire: !!on.fire, plan: mode === "plan" };
+  const shown: RealCityState = active ? state : { river: false, coast: false, fire: false, plan: false };
+  const uniforms = useE1(meta, grids, freed, districts, shown, options.districts);
+  const surface = options.relief ? "flat" : "tiles";
+  const flattenShapes = useMemo(() => {
+    if (!freed) return null;
+    const { x, z } = tilesFrame(meta);
+    return freedLandShapes(meta, freed, grids.elevation, { x, z }, options.shift);
+  }, [meta, freed, grids.elevation, options.shift]);
+  return (
+    <>
+      {options.relief ? null : (
+        <PhotorealWorld meta={meta} time={time} visible={active} onCredits={onCredits} shift={options.shift} flatten={shown.plan ? flattenShapes : null}>
+          <TilesDrape uniforms={uniforms} />
+          <TilesReady onReady={onReady} />
+        </PhotorealWorld>
+      )}
+      <group scale-y={options.relief ? options.exaggeration : 1} visible={active}>
+        {options.relief ? <TerrainRelief meta={meta} elevation={grids.elevation} uniforms={uniforms} surface={surface} /> : null}
+        {options.riverSurface ? (
+          <TerrainFlood meta={meta} depth={grids.flood_river} elevation={grids.elevation} uniforms={uniforms} visible={shown.river} surface={surface} shift={options.relief ? 0 : options.shift} />
+        ) : null}
+      </group>
+    </>
+  );
+}
+
 function formatValue(n: NumberEntry) {
   if (typeof n.value === "number") return `${n.value.toLocaleString("en-US")} ${n.unit}`;
   return `${n.value ?? "?"} ${n.unit}`;
@@ -684,7 +705,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const { data, error: dataError, metaFailed } = useCityData(project);
   const { meshes, error: meshError } = useCityMeshes(project);
   // Start state from the URL, so that a recorder or a link can open one view:
-  // ?time=day|golden|night  ?place=<index>  ?ground=photo  ?ui=0  ?tilt=0. Mode, switches and camera: core/expose.ts.
+  // ?time=day|golden|night  ?world=photoreal|generated  ?place=<index>  ?ground=photo  ?ui=0  ?tilt=0. Mode, switches and camera:
+  // core/expose.ts. For the real city see realCityOptions (?real=0  ?terrain=relief  ?river=drape  ?shift=<m>  ?exag=<factor>  ?districts=none|edge|faint).
   const query = useMemo(() => new URLSearchParams(window.location.search), []);
   // Mode and switches live in the store (core/store.ts), so that the surface, a flight and every layer see
   // the same state. The names of this scene map onto it: "proposal" is the mode "plan".
@@ -722,7 +744,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [dragMode, setDragMode] = useState<DragMode>("pan");
   const [cameraCommand, setCameraCommand] = useState<CameraCommand | null>(null);
-  const [traffic, setTraffic] = useState(true);
+  const [traffic, setTraffic] = useState(() => query.get("film") !== "1"); // ?film=1 keeps cars and people out of the recording
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -736,22 +758,49 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const [groundMode, setGroundMode] = useState<"map" | "photo">(
     groundParam === "map" ? "map" : groundParam === "photo" || !MODEL ? "photo" : "map",
   );
-  // Base world: one provider behind one interface (web/src/twin/world). Overlays read ground heights
-  // from it. Photoreal tiles carry real terrain, so overlays need the elevation grid there; without
-  // it the proposal and the worst cases fall back to the generated city.
+  // Base world: one provider behind one interface (web/src/twin/world). Photoreal needs a token.
   const worldKind: WorldKind = ionToken ? view.model : "generated";
+  // Real city: river, coast, wildfire and the plan stay on the photoreal tiles (RealCity above). They
+  // need the elevation grid and the hazard grids; without them, with ?real=0, or with a switch the tiles
+  // do not draw (heat, landslide, liquefaction), the scene switches to the generated city.
+  // ?terrain=relief shows the elevation grid as a relief in place of the tiles.
+  const real = useMemo(() => realCityOptions(query), [query]);
+  const g = data.grids;
+  const hasTerrain = !!(g?.elevation && g.flood_river && g.flood_coast && g.wildfire);
+  const overlaysOn = scenario === "proposal" || Object.values(switches).some(Boolean);
+  const onlyTileOverlays = !Object.entries(switches).some(([id, v]) => v && !["river", "coast", "fire"].includes(id));
+  const relief = real.relief && hasTerrain;
+  const activeKind: WorldKind =
+    worldKind === "photoreal" && (!overlaysOn || (real.hazardsOnTiles && hasTerrain && onlyTileOverlays)) ? "photoreal" : "generated";
+  const generated = !relief && activeKind === "generated";
+  // The model look is the look of the generated city. The real city (Google 3D tiles, relief) keeps its own light and post-processing.
+  const modelLook = MODEL && generated;
+  const showTiles = !generated && !relief;
+  // The tiles stay mounted (idle) once shown, so switching back does not stream them again.
+  const [tilesMounted, setTilesMounted] = useState(false);
+  useEffect(() => {
+    if (showTiles) setTilesMounted(true);
+  }, [showTiles]);
   const elevation = useMemo(() => elevationSampler(data.grids?.elevation), [data.grids]);
-  const overlaysOn = scenario === "proposal" || Object.values(hazards).some(Boolean) || !!switches.heat;
-  const activeKind: WorldKind = worldKind === "photoreal" && (elevation || !overlaysOn) ? "photoreal" : "generated";
-  const world = useMemo<World>(
-    () => (activeKind === "photoreal" ? { kind: "photoreal", terrain: true, surfaceY: elevation ?? (() => 0) } : FLAT_WORLD),
-    [activeKind, elevation],
-  );
-  const generated = activeKind === "generated";
+  const world = useMemo<World>(() => {
+    if (!showTiles || !elevation || !data.meta) return FLAT_WORLD;
+    // The tiles lie on a plane tangent at their anchor, so the ground falls away with the globe.
+    const { x, z } = tilesFrame(data.meta);
+    return { kind: "photoreal", terrain: true, surfaceY: (px, pz) => elevation(px, pz) - curvatureDrop(px - x, pz - z) };
+  }, [showTiles, elevation, data.meta]);
+  const [tilesReady, setTilesReady] = useState(false);
+  // After a switch to Photoreal the tiles take seconds to stream in, and until then nothing covers
+  // the empty scene. The generated city stays drawn until the tiles in view report idle once.
+  const [tilesShown, setTilesShown] = useState(false);
+  useEffect(() => {
+    if (showTiles && tilesReady) setTilesShown(true);
+  }, [showTiles, tilesReady]);
+  const drawGenerated = generated || (showTiles && !tilesShown);
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
   const photoGround = !!data.grids?.cover && groundMode === "photo" && photos.length > 0;
+  const surround = useSurroundings(project, data.meta, data.grids?.water); // model look: the region outside the land cover grid
 
   function changeView(next: ViewPreferences) {
     setView(next);
@@ -759,9 +808,14 @@ export function Twin({ project, name }: { project: string; name: string }) {
   }
 
   const numbers = useMemo(() => createNumbers(data.numbers, project), [data.numbers, project]);
+  // For the surface: which grids this project has. A switch that names a grid shows only where the project has it.
+  const gridKeys = useMemo(() => (data.grids ? Object.keys(data.grids) : undefined), [data.grids]);
   const layerContext = useMemo<LayerContext | null>(
-    () => (data.meta ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated } : null),
-    [project, data.meta, data.grids, numbers, time, generated],
+    () =>
+      data.meta
+        ? { project, meta: data.meta, grids: data.grids, numbers, target, time, generated, buildings: generated ? meshes.buildings?.tiles : undefined }
+        : null,
+    [project, data.meta, data.grids, numbers, time, generated, meshes.buildings],
   );
   // Register ids are "<project>.<rest>"; look numbers up by the rest.
   const byId = useMemo(
@@ -780,14 +834,15 @@ export function Twin({ project, name }: { project: string; name: string }) {
     ["roads", meshes.roads],
     ["ground and hazard grids", data.grids],
     ["trees", data.trees],
+    ["surroundings", !surround.pending], // model look: wide photos still being prepared
   ].filter(([, v]) => !v).map(([k]) => k as string);
 
   const receipts = data.meta ? [...new Set(Object.values(data.meta.parts).flatMap((p) => p.receipt_ids))] : [];
 
   // <body data-ready="1"> once every part is built and a few frames are drawn. Recorders wait for it.
-  const ready = !loading.length && !error && !!start;
+  const ready = !loading.length && !error && !!start && (!showTiles || tilesReady);
   const trafficCounts = TRAFFIC_COUNTS[view.trafficDensity];
-  const activeTilt = MODEL && view.tiltShift;
+  const activeTilt = modelLook && view.tiltShift;
   const hasComposer = view.ambientOcclusion || view.bloom || view.antialiasing === "smaa" || activeTilt;
   const envResolution = view.assetDetail === "high" ? 256 : 128;
   useEffect(() => {
@@ -809,7 +864,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
       {start ? (
         <Canvas
           shadows={{ type: THREE.PCFShadowMap }}
-          flat={MODEL || hasComposer}
+          flat={modelLook || hasComposer}
           dpr={[Math.min(1, view.resolutionScale), view.resolutionScale]}
           gl={{ antialias: false, powerPreference: "high-performance", logarithmicDepthBuffer: false }}
           camera={{ position: start.pos.toArray(), fov: 42, near: 2, far: 120000 }}
@@ -817,12 +872,12 @@ export function Twin({ project, name }: { project: string; name: string }) {
             camera.lookAt(start.target);
             target.current.copy(start.target);
             gl.shadowMap.enabled = view.shadows !== "off";
-            gl.toneMapping = !MODEL && !hasComposer ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+            gl.toneMapping = !modelLook && !hasComposer ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
           }}
         >
           <Suspense fallback={null}>
-            <ToneMappingSync nativeFilmic={!MODEL && !hasComposer} />
-            <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} />
+            <ToneMappingSync nativeFilmic={!modelLook && !hasComposer} />
+            <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} model={modelLook} />
             <TwinClock />
             {data.meta ? (
               follow ? (
@@ -840,7 +895,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
               )
             ) : null}
             <WorldContext.Provider value={world}>
-              {generated ? (
+              {drawGenerated ? (
                 <GeneratedWorld
                   grids={data.grids}
                   buildings={meshes.buildings?.tiles}
@@ -848,19 +903,35 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   trees={data.trees}
                   photos={photos}
                   photoGround={photoGround}
+                  surround={surround.list}
                   time={time}
                   target={target}
                   shadows={view.shadows}
                   treeDetail={view.treeDetail}
                   assetDetail={view.assetDetail}
                 />
-              ) : data.meta ? (
-                <PhotorealWorld meta={data.meta} time={time} onCredits={setCredits} />
               ) : null}
-              {/* Overlays: the same on every base world. */}
+              {data.meta && data.grids && hasTerrain && (tilesMounted || relief) ? (
+                <RealCity
+                  project={project}
+                  meta={data.meta}
+                  // hasTerrain checked that elevation and the three hazard grids are there.
+                  grids={data.grids as Record<string, Grid>}
+                  options={real}
+                  time={time}
+                  active={!generated}
+                  onCredits={setCredits}
+                  onReady={setTilesReady}
+                />
+              ) : data.meta && tilesMounted ? (
+                <PhotorealWorld meta={data.meta} time={time} visible={showTiles} onCredits={setCredits}>
+                  <TilesReady onReady={setTilesReady} />
+                </PhotorealWorld>
+              ) : null}
+              {/* Overlays on the generated city; on the real city river, coast, fire and plan are part of RealCity. */}
               {/* LAYERS: every folder in web/src/twin/layers/ draws here, in its order (core/README.md). */}
               {layerContext ? LAYERS.map((l) => (l.Scene ? <l.Scene key={l.id} {...layerContext} /> : null)) : null}
-              {meshes.roads && traffic && view.trafficDensity !== "off" && (generated || elevation) ? (
+              {meshes.roads && traffic && view.trafficDensity !== "off" && (generated || (showTiles && elevation)) ? (
                 <>
                   <Agents
                     kind="cars"
@@ -885,7 +956,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
               {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
             {hasComposer ? (
-              MODEL ? (
+              modelLook ? (
                 <ModelEffects
                   time={time}
                   tilt={activeTilt}
@@ -893,6 +964,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   bloom={view.bloom}
                   antialiasing={view.antialiasing}
                   assetDetail={view.assetDetail}
+                  target={target}
                 />
               ) : (
                 <PhotorealEffects
@@ -923,6 +995,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
           loading={loading}
           error={error}
           numbers={data.numbers}
+          grids={gridKeys}
         />
       ) : null}
 
@@ -1024,14 +1097,14 @@ export function Twin({ project, name }: { project: string; name: string }) {
       </Card>
 
       <PlannerPanels project={project} meta={data.meta} />
-      {!generated ? <GoogleCredits credits={credits} /> : null}
+      {showTiles ? <GoogleCredits credits={credits} /> : null}
 
       <footer className={`pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center gap-1 text-[11px] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)] ${showPanels ? "" : "hidden"}`}>
         <span>Data: PangeAI toolkit exports, receipts</span>
         {receipts.map((r) => (
           <Badge key={r} variant="outline" className="border-white/15 bg-black/40 font-mono text-[10px] text-white/90">{r}</Badge>
         ))}
-        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : null}
+        {photoGround && data.ortho ? <span>· Aerial photo: {data.ortho.attribution}</span> : surround.attribution ? <span>· Surroundings: {surround.attribution}</span> : null}
       </footer>
 
       <div className={`pointer-events-none absolute right-4 bottom-10 z-10 flex flex-col items-end gap-2 ${showPanels ? "" : "hidden"}`}>

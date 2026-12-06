@@ -7,6 +7,8 @@ const NO_MASK = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THRE
 NO_MASK.needsUpdate = true;
 
 export const shared = {
+  // Colour the ground and the sea of the model look fade into far from the city: the horizon colour of the time of day (scene/Atmosphere.tsx).
+  uHaze: { value: new THREE.Color("#f3ede2") },
   uTime: { value: 0 },
   uNight: { value: 0 },
   // The city layer (layers/city/) sets the following. Without it they are neutral and nothing changes.
@@ -20,7 +22,32 @@ export const shared = {
   uPlan: { value: 0 },
   uHazard: { value: new THREE.Vector3(0, 0, 0) },
   uHazardColor: { value: [new THREE.Color("#1f66c9"), new THREE.Color("#56b4e9"), new THREE.Color("#d24a1e")] },
+  // The night layer (layers/night/) sets the following. Without it every window keeps its light.
+  // uFlood: red, green, blue = water depth of the river flood stages 1 to 3 (one byte per cell, uFloodDepth.x
+  // metres per step) over the rectangle uFloodRect (metres east and north: west, south, east, north).
+  // uFloodDepth.y: the level of the river flood as the flood layer draws it (0 to 3, scene/Hazards.tsx riverLevel).
+  // uFloodDepth.z: the depth from which the flood layer draws water. A building whose centre stands in water at
+  // least that deep switches its window lights off. This is a picture of the flood, not a model of the grid.
+  uFlood: { value: NO_MASK as THREE.Texture },
+  uFloodRect: { value: new THREE.Vector4(0, 0, 1, 1) },
+  uFloodDepth: { value: new THREE.Vector3(0, 0, 1e9) },
 };
+
+const FLOOD_PARS = `uniform sampler2D uFlood;
+uniform vec4 uFloodRect;
+uniform vec3 uFloodDepth;
+varying float vLightsOut;`;
+
+// The water depth at the building's centre at the level the flood layer shows, the same interpolation between
+// the stages as the flood surface in scene/Hazards.tsx.
+const FLOOD_LIGHTS = `{
+  vec2 fUv = vec2((anchor.x - uFloodRect.x) / (uFloodRect.z - uFloodRect.x), (uFloodRect.w - anchor.y) / (uFloodRect.w - uFloodRect.y));
+  float inFlood = step(0.0, fUv.x) * step(fUv.x, 1.0) * step(0.0, fUv.y) * step(fUv.y, 1.0);
+  vec3 dStage = texture2D(uFlood, fUv).rgb * 255.0 * uFloodDepth.x * inFlood;
+  float lv = uFloodDepth.y;
+  float dNow = lv <= 1.0 ? dStage.r * lv : lv <= 2.0 ? mix(dStage.r, dStage.g, lv - 1.0) : mix(dStage.g, dStage.b, lv - 2.0);
+  vLightsOut = step(uFloodDepth.z, dNow);
+}`;
 
 const CITY_PARS = `attribute vec2 anchor;
 uniform sampler2D uZone;
@@ -77,7 +104,7 @@ float fbm2(vec2 p) {
  * optional aerial roof ortho projection, and night lights.
  */
 export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandardMaterial {
-  const used = photos.slice(0, 8);
+  const used = photos;
   const photoUniforms: Record<string, THREE.IUniform> = {};
   used.forEach((p, i) => {
     photoUniforms[`uPhoto${i}`] = { value: p.texture };
@@ -105,6 +132,9 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
     shader.uniforms.uReceive = shared.uReceive;
     shader.uniforms.uHazard = shared.uHazard;
     shader.uniforms.uHazardColor = shared.uHazardColor;
+    shader.uniforms.uFlood = shared.uFlood;
+    shader.uniforms.uFloodRect = shared.uFloodRect;
+    shader.uniforms.uFloodDepth = shared.uFloodDepth;
     Object.assign(shader.uniforms, photoUniforms);
     shader.vertexShader = shader.vertexShader
       .replace(
@@ -113,6 +143,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         attribute vec4 extra;
         ${CITY_PARS}
         uniform sampler2D uReceive;
+        ${FLOOD_PARS}
         varying vec4 vExtra;
         varying float vRoof;
         varying vec3 vZone;
@@ -132,7 +163,8 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         vWorldPos = wp.xyz;
         vEyeDir = wp.xyz - cameraPosition;
         vZone = zoneFlags;
-        vReceive = inCity * step(0.5, texture2D(uReceive, cityUv).r);`,
+        vReceive = inCity * step(0.5, texture2D(uReceive, cityUv).r);
+        ${FLOOD_LIGHTS}`,
       );
 
     if (MODEL) {
@@ -148,6 +180,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           varying float vRoof;
           varying vec3 vZone;
           varying float vReceive;
+          varying float vLightsOut;
           float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`,
         )
         .replace(
@@ -165,22 +198,23 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           float shop = (1.0 - step(1.0, lvl)) * step(0.06, f.x) * step(f.x, 0.94) * step(0.05, f.y) * step(f.y, 0.78);
           float aa = 1.0 - smoothstep(0.25, 0.6, max(fwidth(cell.x), fwidth(cell.y)));
           float glass = wall * max(win, shop * step(6.0, vExtra.z)) * aa;
-          float farGlass = wall * (1.0 - aa) * step(1.0, floors) * 0.28;
+          // Far facades keep most of the wall tone, so the city reads cream from a distance.
+          float farGlass = wall * (1.0 - aa) * step(1.0, floors) * 0.16;
           float slab = wall * upper * (1.0 - step(0.06, f.y)) * step(0.12, f.x) * step(f.x, 0.88) * aa;
           float plinth = wall * (1.0 - smoothstep(0.0, 0.9, vExtra.y));
           float contact = mix(0.62, 1.0, smoothstep(0.0, 5.0, vExtra.y + vRoof * 10.0));
           vec2 winId = floor(cell) + vec2(floor(vExtra.w * 97.0 + 0.5), 0.0);
           float rnd = h21(winId);
-          vec3 glassCol = mix(vec3(0.36, 0.46, 0.58), vec3(0.5, 0.6, 0.72), rnd);
+          vec3 glassCol = mix(vec3(0.48, 0.57, 0.69), vec3(0.62, 0.7, 0.8), rnd);
           diffuseColor.rgb *= mix(1.0, contact, 0.35);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.86, plinth);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.7, slab);
           float shutter = step(0.55, rnd) * step(1.0 - (rnd - 0.55) * 1.6, f.y) * win * aa;
           diffuseColor.rgb = mix(diffuseColor.rgb, glassCol, glass * (1.0 - shutter));
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5, 0.58, 0.68), farGlass);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.58, 0.66, 0.76), farGlass);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.84, 0.78, 0.68), shutter * 0.9);
           float isGlass = glass * (1.0 - shutter);
-          float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;
+          float lit = (step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.6) * (1.0 - vLightsOut);
           vec3 hz = vZone * uHazard * uHazard * (3.0 - 2.0 * uHazard);
           float hzSum = hz.r + hz.g + hz.b;
           vec3 hzColor = (hz.r * uHazardColor[0] + hz.g * uHazardColor[1] + hz.b * uHazardColor[2]) / max(hzSum, 0.0001);
@@ -202,9 +236,9 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           `#include <emissivemap_fragment>
           vec3 warm = mix(vec3(1.0, 0.72, 0.38), vec3(1.0, 0.88, 0.7), h21(winId + 4.7));
           totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
-          totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z);`,
+          totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z) * (1.0 - vLightsOut);`,
         );
-      material.customProgramCacheKey = () => "building-v2-model";
+      material.customProgramCacheKey = () => "building-v4-model-night";
       return material;
     }
 
@@ -222,6 +256,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         varying float vRoof;
         varying vec3 vZone;
         varying float vReceive;
+        varying float vLightsOut;
         varying vec3 vWorldPos;
         varying vec3 vWorldN;
         varying vec3 vEyeDir;
@@ -363,7 +398,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         }
 
         float isGlass = glass * (1.0 - shutter);
-        float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;
+        float lit = (step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35) * (1.0 - vLightsOut);
         ${used.length > 0 ? `if (vRoof > 0.5 && isEquip < 0.5) {
           vec3 roofCol = diffuseColor.rgb;
           ${photoLayers}
@@ -407,10 +442,10 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         `#include <emissivemap_fragment>
         vec3 warm = mix(vec3(1.0, 0.72, 0.38), vec3(1.0, 0.88, 0.7), h21(winId + 4.7));
         totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
-        totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, bh);`,
+        totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, bh) * (1.0 - vLightsOut);`,
       );
   };
-  material.customProgramCacheKey = () => `${MODEL ? "building-v2-model" : "building-v3-pbr"}-p${used.length}`;
+  material.customProgramCacheKey = () => `${MODEL ? "building-v3-model-night" : "building-v3-pbr"}-p${used.length}`;
   return material;
 }
 
@@ -470,9 +505,13 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
         // Aggregate grain & tire-wear lanes
         float agg = h21(floor(vec2(vExtra.x, across * w) * 3.5));
         float wear = smoothstep(0.15, 0.45, abs(carAcross - 0.5));
-        diffuseColor.rgb *= mix(0.88 + 0.14 * agg, 1.0, isWater);
+        ${
+          MODEL
+            ? "// Model look: a road is one flat colour, as in the design study. Grain, wear and lane markings turned to speckle from a distance."
+            : `diffuseColor.rgb *= mix(0.88 + 0.14 * agg, 1.0, isWater);
         diffuseColor.rgb *= mix(0.94 + 0.08 * wear, 1.0, isSidewalk + isWater);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.76, 0.76, 0.72), mark);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.76, 0.76, 0.72), mark);`
+        }
 
         // Sidewalk paving tiles and kerb stone
         float tileU = fract(vExtra.x * 1.1);
@@ -489,9 +528,13 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-        roughnessFactor = mix(roughnessFactor, 0.68, (1.0 - isSidewalk) * (1.0 - isWater) * (1.0 - wear * 0.5));
+        ${
+          MODEL
+            ? "roughnessFactor = mix(1.0, 0.1, isWater);"
+            : `roughnessFactor = mix(roughnessFactor, 0.68, (1.0 - isSidewalk) * (1.0 - isWater) * (1.0 - wear * 0.5));
         roughnessFactor = mix(roughnessFactor, 0.48, mark);
-        roughnessFactor = mix(roughnessFactor, 0.1, isWater);`,
+        roughnessFactor = mix(roughnessFactor, 0.1, isWater);`
+        }`,
       )
       .replace(
         "#include <emissivemap_fragment>",
@@ -501,7 +544,7 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
         totalEmissiveRadiance += vec3(1.0, 0.62, 0.3) * uNight * (0.015 + 0.09 * pool) * (1.0 - isWater);`,
       );
   };
-  material.customProgramCacheKey = () => (MODEL ? "road-v2-model" : "road-v3-pbr");
+  material.customProgramCacheKey = () => (MODEL ? "road-v3-model" : "road-v3-pbr");
   return material;
 }
 
@@ -521,6 +564,17 @@ export function createWaterMaterial(opts: {
   depthStep?: number;
   /** When set, vertices rise by their aDepth attribute times uniforms.uRise (0 to 1). */
   rising?: boolean;
+  /**
+   * Masks for the area outside `extent`, coarsest first (alpha channel: 1 = water, row 0 north).
+   * When set, the surface outside `extent` exists only where one of them marks water; an empty list
+   * ends the surface at `extent`. Without it the edge of `mask` runs on. The sea of the model look
+   * uses it to continue beyond the land cover grid (scene/surroundings.ts).
+   */
+  outer?: { texture: THREE.Texture; extent: [number, number, number, number] }[];
+  /** Share of its colour the surface gives off unlit by day (model look, see MODEL_GROUND_GLOW). */
+  glow?: number;
+  /** Fade into the haze beyond `extent`, complete after this many metres (model look, see MODEL_SURROUND.fade). */
+  hazeWidth?: number;
 }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: opts.color,
@@ -530,14 +584,33 @@ export function createWaterMaterial(opts: {
     opacity: opts.opacity,
     depthWrite: true,
   });
-  const uniforms = {
+  const outer = opts.outer ?? [];
+  const uniforms: Record<string, THREE.IUniform> = {
     uMask: { value: opts.mask },
     uExtent: { value: new THREE.Vector4(...opts.extent) },
     uThreshold: { value: opts.threshold },
     uWave: { value: opts.waveScale },
     uDepthStep: { value: opts.depthStep ?? 0 },
     uRise: { value: 1 },
+    uGlow: { value: opts.glow ?? 0 },
+    uNight: shared.uNight,
+    uHaze: shared.uHaze,
+    uHazeWidth: { value: opts.hazeWidth ?? 0 },
   };
+  outer.forEach((o, i) => {
+    uniforms[`uOuter${i}`] = { value: o.texture };
+    uniforms[`uOuterExt${i}`] = { value: new THREE.Vector4(...o.extent) };
+  });
+  // Sampler arrays cannot be indexed in a loop in GLSL ES 3.0, so unroll per mask.
+  const outerDecls = outer.map((_, i) => `uniform sampler2D uOuter${i}; uniform vec4 uOuterExt${i};`).join("\n");
+  const outerLayers = outer
+    .map(
+      (_, i) => `{
+          vec2 o = vec2((vWorld.x - uOuterExt${i}.x) / (uOuterExt${i}.z - uOuterExt${i}.x), (vWorld.z - uOuterExt${i}.y) / (uOuterExt${i}.w - uOuterExt${i}.y));
+          if (o.x > 0.0 && o.x < 1.0 && o.y > 0.0 && o.y < 1.0) m = texture2D(uOuter${i}, o).a;
+        }`,
+    )
+    .join("\n");
   material.userData.uniforms = uniforms;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms, { uTime: shared.uTime });
@@ -564,6 +637,11 @@ export function createWaterMaterial(opts: {
         uniform float uWave;
         uniform float uDepthStep;
         uniform float uTime;
+        uniform float uGlow;
+        uniform float uNight;
+        uniform vec3 uHaze;
+        uniform float uHazeWidth;
+        ${outerDecls}
         varying vec3 vWorld;
         varying vec3 vEyeDir;
         vec2 waveGrad(vec2 p, float t) {
@@ -581,6 +659,10 @@ export function createWaterMaterial(opts: {
         `#include <clipping_planes_fragment>
         vec2 maskUv = vec2((vWorld.x - uExtent.x) / (uExtent.z - uExtent.x), (vWorld.z - uExtent.y) / (uExtent.w - uExtent.y));
         float m = texture2D(uMask, maskUv).r;
+        ${opts.outer ? `if (maskUv.x < 0.0 || maskUv.x > 1.0 || maskUv.y < 0.0 || maskUv.y > 1.0) {
+          m = 0.0;
+          ${outerLayers}
+        }` : ""}
         if (m <= uThreshold) discard;`,
       )
       .replace(
@@ -599,9 +681,22 @@ export function createWaterMaterial(opts: {
         vec2 wg = waveGrad(vWorld.xz, uTime) * 0.065 * uWave;
         vec3 wn = normalize(vec3(-wg.x, 1.0, -wg.y));
         normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`,
+      )
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+        totalEmissiveRadiance += diffuseColor.rgb * uGlow * (1.0 - uNight);`,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `#include <opaque_fragment>
+        if (uHazeWidth > 0.0) {
+          vec2 hazeOut = max(abs(vWorld.xz - 0.5 * (uExtent.xy + uExtent.zw)) - 0.5 * (uExtent.zw - uExtent.xy), 0.0);
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, smoothstep(0.0, 1.0, length(hazeOut) / uHazeWidth));
+        }`,
       );
   };
-  material.customProgramCacheKey = () => `water-v2-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}`;
+  material.customProgramCacheKey = () => `water-v3-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}-${opts.outer ? outer.length : "edge"}`;
   return material;
 }
 

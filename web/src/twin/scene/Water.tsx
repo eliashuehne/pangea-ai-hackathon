@@ -2,15 +2,22 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { Grid } from "../api";
-import { MODEL, MODEL_SEA } from "../look";
+import { MODEL, MODEL_GROUND_GLOW, MODEL_SEA } from "../look";
 import { createWaterMaterial } from "../materials";
 import { useWorld } from "../world/context";
-import { byteTexture, worldExtent } from "./textures";
+import { NO_SURROUND, type Surround } from "./surroundings";
+import { bridgeEmptyLines, byteTexture, hazeWidth, worldExtent } from "./textures";
 
-/** Sea, port and lagoon: an opaque surface (early-Z friendly) where water cover exceeds half. */
-export function Sea({ water, shadows = true }: { water: Grid; shadows?: boolean }) {
+/**
+ * Sea, port and lagoon: an opaque surface (early-Z friendly) where water cover exceeds half. In the
+ * model look the surface continues beyond the land cover grid where the surroundings mark open sea
+ * (scene/surroundings.ts) and ends at the grid where the project has no surroundings: the edge cells
+ * of the grid running on drew stripes to the horizon beside a harbour. The other look lets them run on.
+ */
+export function Sea({ water, shadows = true, surround = NO_SURROUND }: { water: Grid; shadows?: boolean; surround?: Surround[] }) {
   const { mask, material } = useMemo(() => {
-    const tex = byteTexture(water);
+    // A line without values between two tiles of the grid is water where both of its neighbours are.
+    const tex = byteTexture(water, bridgeEmptyLines(water, Math.min));
     const m = createWaterMaterial({
       color: MODEL ? MODEL_SEA : "#1d4d5c",
       mask: tex,
@@ -19,16 +26,18 @@ export function Sea({ water, shadows = true }: { water: Grid; shadows?: boolean 
       opacity: 1,
       transparent: false,
       waveScale: 1,
+      outer: MODEL ? surround : undefined,
+      glow: MODEL ? MODEL_GROUND_GLOW : 0,
+      hazeWidth: MODEL ? hazeWidth(water) : 0,
     });
-    if (MODEL) {
-      // The sea lies 12 cm above the ground. From far away the depth buffer cannot tell the two apart and
-      // the light sea of the model look showed stripes of ground colour. Pull the sea toward the camera.
-      m.polygonOffset = true;
-      m.polygonOffsetFactor = -8;
-      m.polygonOffsetUnits = -8;
-    }
+    // The sea lies 12 cm above the ground. From far away the depth buffer cannot tell the two apart and
+    // shows stripes or tile-cull blocks of ground colour. Pull the sea slightly toward the camera (while
+    // staying behind roads at -2 and overlays at -4); Ground also pushes itself back with positive offset.
+    m.polygonOffset = true;
+    m.polygonOffsetFactor = -1;
+    m.polygonOffsetUnits = -1;
     return { mask: tex, material: m };
-  }, [water]);
+  }, [water, surround]);
 
   useEffect(() => {
     return () => {
@@ -39,7 +48,7 @@ export function Sea({ water, shadows = true }: { water: Grid; shadows?: boolean 
 
   return (
     <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={material} receiveShadow={shadows}>
-      <planeGeometry args={[90_000, 90_000]} />
+      <planeGeometry args={[90_000, 90_000, 32, 32]} />
     </mesh>
   );
 }

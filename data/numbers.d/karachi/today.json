@@ -106,6 +106,32 @@
     "twin",
     "film"
    ]
+  },
+  {
+   "id": "karachi.today.zone_cells.residents",
+   "unit": "residents",
+   "text": "Residents of Karachi on cells of the 200 m grid with any share in a counted zone today, counted whole: the people the rule moves when it clears a cell.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project karachi --hazards 6492e73fa9c8ccda --cover 500ea0b495c2caee --check bf503fc01fe10a36 (from backend/)",
+    "inputs": [
+     "data/raw/6492e73fa9c8ccda_export-grid-population-built-surface-flo.tif",
+     "data/raw/500ea0b495c2caee_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "6492e73fa9c8ccda",
+     "500ea0b495c2caee"
+    ],
+    "step": "Residents of every cell with a zone share above 0, summed.",
+    "output": "plan/karachi/plan_meta.json",
+    "path": "stats.residents_on_zone_cells",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
   }
  ]
 }

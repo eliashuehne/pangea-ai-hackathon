@@ -88,17 +88,6 @@ def test_mosaic_of_parts_restores_the_grid_and_clips_to_the_boundary(tmp_path):
     assert np.nansum(out[:, :, k]) == pytest.approx(np.nansum(array[:, :, k]), rel=0.02)
 
 
-def test_feature_parts_are_merged_once(tmp_path):
-    a = {"type": "FeatureCollection", "features": [
-        {"type": "Feature", "properties": {"id": "1"}, "geometry": {"type": "Point", "coordinates": [0, 0]}},
-        {"type": "Feature", "properties": {"id": "2"}, "geometry": {"type": "Point", "coordinates": [1, 1]}}]}
-    b = {"type": "FeatureCollection", "features": [a["features"][1],
-        {"type": "Feature", "properties": {"id": "3"}, "geometry": {"type": "Point", "coordinates": [2, 2]}}]}
-    (tmp_path / "a.geojson").write_text(json.dumps(a))
-    (tmp_path / "b.geojson").write_text(json.dumps(b))
-    assert tiling.merge_features([tmp_path / "a.geojson", tmp_path / "b.geojson"], tmp_path / "m.geojson") == 3
-
-
 class SizeLimitedToolkit:
     """Refuses export_grid over the limits like the toolkit; answers tiles from a real grid."""
 
@@ -148,16 +137,21 @@ def test_refused_grid_is_fetched_in_tiles_and_merged(tmp_path):
 
     from twin_api.workflow import recipe
     from twin_api.workflow.assets import validate_grid
-    from twin_api.workflow.run import fetch_sized
+    from twin_api.workflow.run import call_step
 
     toolkit = SizeLimitedToolkit(tmp_path, max_cells=20_000)
     step = recipe.import_steps("e39384d8b7900f24", BBOXES["valencia"])[1]
     assert step.key == "grid.hazards"
-    saved = []
-    merged = asyncio.run(fetch_sized(toolkit, step, BBOXES["valencia"], session="t", boundary=None,
-                                     workdir=tmp_path / "out", save=saved.append))
-    assert merged.finished and len(merged.part_call_ids) > 2
-    assert merged.receipt_ids == merged.part_call_ids
+    retries, done = [], []
+
+    async def no_sleep(_):
+        return None
+
+    merged = asyncio.run(call_step(toolkit, step, session="t", sleep=no_sleep,
+                                   on_retry=lambda *a: retries.append(a), on_part=lambda *a: done.append(a),
+                                   bbox=BBOXES["valencia"]))
+    assert merged.finished and len(merged.parts) > 2 and len(retries) == 2
+    assert merged.call_ids == [p.call_id for p in merged.parts] and len(done) == len(merged.parts)
     assert validate_grid(merged.files[0], merged.payload)
     _, out, _ = read_array(merged.files[0])
     k = toolkit.names.index("population")
