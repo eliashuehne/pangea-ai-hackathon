@@ -91,10 +91,10 @@ function freedFill(props: Record<string, unknown>): string | null {
 // ?zonebuildings=full|blend|off: how the buildings on freed land show a playing worst case. full (default): the
 // building takes the hazard's colour; blend: the building keeps its colours and its roof takes a light share; off:
 // only the zone on the ground shows it. For the film; the default follows docs/twin-design.md, section 3.
-const ZONE_BUILDINGS: Record<string, [number, number]> = { full: [1, 0], blend: [0.37, 1], off: [0, 0] };
 if (typeof window !== "undefined") {
-  const mode = new URLSearchParams(window.location.search).get("zonebuildings") ?? "full";
-  shared.uZoneTint.value.set(...(ZONE_BUILDINGS[mode] ?? ZONE_BUILDINGS.full));
+  const mode = new URLSearchParams(window.location.search).get("zonebuildings");
+  const strength = mode === "off" ? 0 : mode === "blend" ? 0.37 : 1;
+  shared.uZoneTint.value.set(strength, mode === "blend" ? 1 : 0);
 }
 
 function Scene({ project, meta }: LayerContext) {

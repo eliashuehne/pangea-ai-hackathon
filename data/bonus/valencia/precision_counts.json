@@ -1,0 +1,83 @@
+{
+  "building": [
+    {
+      "fold": 0,
+      "predicted": 12811,
+      "correct": 12095
+    },
+    {
+      "fold": 1,
+      "predicted": 18236,
+      "correct": 17202
+    },
+    {
+      "fold": 2,
+      "predicted": 11211,
+      "correct": 10584
+    },
+    {
+      "fold": 3,
+      "predicted": 16837,
+      "correct": 15941
+    },
+    {
+      "fold": 4,
+      "predicted": 19606,
+      "correct": 18678
+    }
+  ],
+  "park_vegetation": [
+    {
+      "fold": 0,
+      "predicted": 27517,
+      "correct": 24914
+    },
+    {
+      "fold": 1,
+      "predicted": 38102,
+      "correct": 35824
+    },
+    {
+      "fold": 2,
+      "predicted": 18104,
+      "correct": 16566
+    },
+    {
+      "fold": 3,
+      "predicted": 21298,
+      "correct": 19047
+    },
+    {
+      "fold": 4,
+      "predicted": 17245,
+      "correct": 15169
+    }
+  ],
+  "liveable": [
+    {
+      "fold": 0,
+      "predicted": 38608,
+      "correct": 38258
+    },
+    {
+      "fold": 1,
+      "predicted": 55206,
+      "correct": 54517
+    },
+    {
+      "fold": 2,
+      "predicted": 35612,
+      "correct": 34854
+    },
+    {
+      "fold": 3,
+      "predicted": 51650,
+      "correct": 51526
+    },
+    {
+      "fold": 4,
+      "predicted": 62005,
+      "correct": 61690
+    }
+  ]
+}

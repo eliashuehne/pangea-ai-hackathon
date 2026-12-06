@@ -423,7 +423,7 @@ def ground_solar_cells(cfg: dict, grid: Grid, frac: list, freed: set, housing: s
     return cands, below_pv, pv_min
 
 
-def ground_solar(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) -> tuple:
+def ground_solar(cfg: dict, grid: Grid, frac: list, freed: set, housing: set, receipts: dict) -> tuple:
     g = cfg["supply"]["ground"]
     days = cfg["supply"]["pvout"]["days_per_year"]
     cands, below_pv, pv_min = ground_solar_cells(cfg, grid, frac, freed, housing)
@@ -439,15 +439,25 @@ def ground_solar(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) ->
         sites.append((mwh, comp, bare, paved, kwp, pv_mean))
     sites.sort(key=lambda s: -s[0])
     feats = []
+    excluded = []
+    receipt_ids = set()
     for k, (mwh, comp, bare, paved, kwp, pv_mean) in enumerate(sites, 1):
         fid = f"GS-{k:02d}"
+        geometry = cells_to_multipolygon(grid, comp)
+        receipt = latest_receipt(receipts, fid, geometry)
+        if receipt:
+            receipt_ids.add(receipt["call_id"])
+            if not receipt_ok(receipt):
+                excluded.append({"id": fid, "receipt": receipt["call_id"],
+                                 "outside_boundary": receipt["site"]["outside_boundary"]})
+                continue
         area = sum(grid.cell_area(i) for i in comp)
         green = sum(grid.green_share(i) * grid.cell_area(i) for i in comp) / area
         pv_rank = 100 * sum(1 for v in pv_all if v <= pv_mean) / len(pv_all)
         what = "bare land" if paved < bare else ("paved yards under solar canopies" if bare < 0.1 * paved else "bare land and paved yards")
         feats.append({
             "type": "Feature", "id": fid,
-            "geometry": cells_to_multipolygon(grid, comp),
+            "geometry": geometry,
             "properties": {
                 "id": fid, "kind": "ground_pv", "cells": len(comp),
                 "bare_m2": round(bare), "paved_m2": round(paved), "panel_area_m2": round(bare + paved),
@@ -466,6 +476,8 @@ def ground_solar(cfg: dict, grid: Grid, frac: list, freed: set, housing: set) ->
     stats = {
         "pvout_threshold": round(pv_min, 3), "candidate_cells": len(cands), "cells_below_pvout_threshold": below_pv,
         "sites": len(feats),
+        "excluded_sites": excluded,
+        "receipt_ids": sorted(receipt_ids),
         "bare_m2": round(sum(f["properties"]["bare_m2"] for f in feats)),
         "paved_m2": round(sum(f["properties"]["paved_m2"] for f in feats)),
         "panel_area_m2": round(sum(f["properties"]["panel_area_m2"] for f in feats)),
@@ -1195,7 +1207,7 @@ def register_values(cfg, dem, roof, ground, wnd, ss, lines, totals, rc, dist, pr
     }
 
 
-def numbers(cfg, reg, ss, wnd, verified_receipts, wind_decision_receipt=None, repl_receipts=()) -> dict:
+def numbers(cfg, reg, ss, wnd, verified_receipts, wind_decision_receipt=None, repl_receipts=(), ground_receipts=()) -> dict:
     d, s_, g = cfg["demand"], cfg["supply"], cfg["grid"]
     city = cfg["inputs"]["city_read"]["call_id"]
     inp = cfg["inputs"]
@@ -1205,9 +1217,10 @@ def numbers(cfg, reg, ss, wnd, verified_receipts, wind_decision_receipt=None, re
     floor_files = [inp["grid_people_hazards"]["path"], inp["grid_height"]["path"], inp["buildings"]["path"]]
     plan_files = [inp["plan_districts"], inp["plan_freed_land"]]
     demand_ids = [city] + floor_ids + [population]
-    supply_ids = [inp["buildings"]["call_id"]] + grids + [inp["grid_ghi_wind_speed"]["call_id"]]
+    ground_ids = grids + list(ground_receipts)
+    supply_ids = [inp["buildings"]["call_id"], inp["grid_ghi_wind_speed"]["call_id"]] + ground_ids
     supply_files = [inp["buildings"]["path"], inp["grid_people_hazards"]["path"], inp["grid_land_energy"]["path"],
-                    inp["grid_ghi_wind_speed"]["path"]] + plan_files
+                    inp["grid_ghi_wind_speed"]["path"], "data/calllog.jsonl"] + plan_files
     receipts = sorted({f["properties"]["receipt"] for f in ss if f["properties"].get("receipt")})
     ht = d["heat_transfer"]
     cp = d["cooling_peak"]
@@ -1320,10 +1333,11 @@ def numbers(cfg, reg, ss, wnd, verified_receipts, wind_decision_receipt=None, re
           sc("rooftop_yield_gwh", "sum over buildings of kWp x solar_pvout x 365.25", [inp["buildings"]["path"], inp["grid_land_energy"]["path"]],
              [inp["buildings"]["call_id"]] + grids)),
         e("ground.capacity_mwp", reg["ground_capacity_mwp"], "MWp",
-          sc("ground_capacity_mwp", "open (bare or paved) area of eligible cells x 0.0865 kWp per m2",
-             [inp["grid_land_energy"]["path"], inp["grid_people_hazards"]["path"]], grids)),
+          sc("ground_capacity_mwp", "eligible bare or paved area x 0.0865 kWp per m2, excluding sites rejected by read_sites",
+             [inp["grid_land_energy"]["path"], inp["grid_people_hazards"]["path"], "data/calllog.jsonl"], ground_ids)),
         e("ground.yield_gwh", reg["ground_yield_gwh"], "GWh per year",
-          sc("ground_yield_gwh", "kWp x solar_pvout x 365.25 per site", [inp["grid_land_energy"]["path"]], grids)),
+          sc("ground_yield_gwh", "kWp x solar_pvout x 365.25 per eligible site after read_sites exclusions",
+             [inp["grid_land_energy"]["path"], "data/calllog.jsonl"], ground_ids)),
         e("wind.turbines_count", reg["wind_turbines_count"], "turbines",
           sc("wind_turbines_count", "cells outside every zone, not green, nobody living there, no plan homes and at most 50 residents within 300 m",
              [inp["grid_land_energy"]["path"], inp["grid_people_hazards"]["path"]], grids)),
@@ -1439,7 +1453,7 @@ def main() -> int:
     freed_frac = freed_fractions(cfg, grid)
     dem = demand(cfg, city, grid, fa, freed_frac)
     roof_feats, roof, roof_cell_mwh = rooftop(cfg, grid, freed, rejected_roof_cells(grid, receipts))
-    ground_feats, ground = ground_solar(cfg, grid, frac, freed, housing)
+    ground_feats, ground = ground_solar(cfg, grid, frac, freed, housing, receipts)
     wind_feats, wnd = wind(cfg, grid, frac, freed, housing)
     ss_feats, repl_feats = substations(cfg, grid, frac, freed, housing, receipts)
     line_feats, lines = power_lines(cfg, grid)
@@ -1511,7 +1525,8 @@ def main() -> int:
             "The winter-evening peak of other load and the summer cooling peak are added (errs high).",
             "Solar and internal gains enter only through the 18 C base temperature of the degree days.",
             "Wind speeds at 100 m are used for a 110 m hub (errs low).",
-            "Edge cells use the find_place preview boundary to estimate their inside share; sites use interior cells only.",
+            "Edge cells use the find_place preview boundary to estimate their inside share. For ground solar, "
+            "read_sites can still reject a site for boundary disagreement or hazard exposure.",
             "Power lines are tested against the 100 m zone grid, not with read_sites.",
             "District balances give each district the city's other electricity per resident, which includes shops, "
             "offices and industry, so a residential district's demand errs high; rooftop solar counts only today's "
@@ -1527,7 +1542,7 @@ def main() -> int:
     write_json(OUT_META, meta)
     write_json(OUT_NUMBERS, numbers(cfg, meta["register"], ss_feats, wnd, verified_receipts,
                                       wind_decision["receipt"] if wind_decision and wind_decision.get("verified") else None,
-                                      repl_receipts))
+                                      repl_receipts, ground["receipt_ids"]))
     write_requests(feats, receipts)
     if "--requests" in sys.argv:
         write_json(Path(sys.argv[sys.argv.index("--requests") + 1]), receipt_requests(feats))

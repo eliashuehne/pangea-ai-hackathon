@@ -36,6 +36,25 @@ export const shared = {
   uFloodDepth: { value: new THREE.Vector3(0, 0, 1e9) },
 };
 
+/**
+ * Where the map ends, the city sinks into the ground instead of stopping at a wall of buildings: over the
+ * outer CITY_EDGE_SHARE of the shorter side of the city rectangle (Karachi's 8 km window: 1.6 km, Valencia:
+ * 2.8 km), with the ease of smoothstep. Buildings lower and thin out one by one (also in the shadow pass),
+ * trees shrink, roads thin out in patches. Nothing is pushed below the ground, because a far view cannot
+ * tell a few metres under the ground from the ground.
+ * A display assumption; the data inside the rectangle are drawn as before.
+ */
+export const CITY_EDGE_SHARE = 0.2;
+
+// 0 inside, rising to 1 at the edge of the city rectangle (metres east and north). 0 without a rectangle.
+const CITY_EDGE_FN = `float cityEdgeSink(vec2 en) {
+  vec2 size = uCityRect.zw - uCityRect.xy;
+  float m = min(size.x, size.y);
+  if (m < 10.0) return 0.0;
+  float d = min(min(en.x - uCityRect.x, uCityRect.z - en.x), min(en.y - uCityRect.y, uCityRect.w - en.y));
+  return 1.0 - smoothstep(0.0, ${CITY_EDGE_SHARE.toFixed(3)} * m, d);
+}`;
+
 const FLOOD_PARS = `uniform sampler2D uFlood;
 uniform vec4 uFloodRect;
 uniform vec3 uFloodDepth;
@@ -55,7 +74,22 @@ const FLOOD_LIGHTS = `{
 const CITY_PARS = `attribute vec2 anchor;
 uniform sampler2D uZone;
 uniform vec4 uCityRect;
-uniform float uPlan;`;
+uniform float uPlan;
+varying float vEdge;
+varying float vEdgeDraw;
+${CITY_EDGE_FN}`;
+
+// Fragment side of the edge: a building whose draw number is below its edge value is left out, so toward the
+// edge of the map the buildings thin out one by one, in the visible pass and in the shadow pass alike.
+const CITY_EDGE_FRAG_PARS = `varying float vEdge;
+varying float vEdgeDraw;`;
+const CITY_EDGE_FRAG = `if (vEdge > 0.0 && vEdgeDraw < vEdge) discard;`;
+
+function edgeFragment(fragmentShader: string): string {
+  return fragmentShader
+    .replace("#include <common>", `#include <common>\n${CITY_EDGE_FRAG_PARS}`)
+    .replace("#include <clipping_planes_fragment>", `#include <clipping_planes_fragment>\n${CITY_EDGE_FRAG}`);
+}
 
 // A building on freed land sinks into the ground as the plan share goes from 0 to 1 (ease t²(3-2t), as in
 // the deck.gl twin), and ends three metres below the ground so that its roof does not flicker in the ground plane.
@@ -67,12 +101,43 @@ vec3 zoneRaw = inCity * texture2D(uZone, cityUv).rgb;
 vec3 zoneFlags = step(0.75, zoneRaw);
 float freed = step(0.2, max(zoneRaw.r, max(zoneRaw.g, zoneRaw.b)));
 float sink = freed * uPlan * uPlan * (3.0 - 2.0 * uPlan);
-transformed.y = transformed.y * (1.0 - sink) - sink * 3.0;`;
+transformed.y = transformed.y * (1.0 - sink) - sink * 3.0;
+// Toward the edge of the map: lower (not below the ground, which far views cannot resolve) and thin out.
+vEdge = cityEdgeSink(anchor);
+vEdgeDraw = fract(sin(dot(anchor, vec2(12.9898, 78.233))) * 43758.5453);
+transformed.y *= 1.0 - vEdge;`;
 
 function cityUniforms(shader: { uniforms: Record<string, THREE.IUniform> }) {
   shader.uniforms.uZone = shared.uZone;
   shader.uniforms.uCityRect = shared.uCityRect;
   shader.uniforms.uPlan = shared.uPlan;
+}
+
+/**
+ * Upright tree instances shrink toward the ground at the edge of the city rectangle, with the buildings.
+ * Wraps the material's own shader patch, if it has one.
+ */
+export function shrinkAtCityEdge<T extends THREE.Material>(material: T, key: string): T {
+  const previous = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
+    shader.uniforms.uCityRect = shared.uCityRect;
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", `#include <common>\nuniform vec4 uCityRect;\n${CITY_EDGE_FN}`)
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+        #ifdef USE_INSTANCING
+          float treeScale = 1.0 - cityEdgeSink(vec2(instanceMatrix[3][0], -instanceMatrix[3][2]));
+          transformed *= treeScale;
+          // Scale the crown's height above the ground as well as its local geometry.
+          transformed.y += (treeScale - 1.0) * instanceMatrix[3].y / instanceMatrix[1].y;
+        #endif`,
+      );
+  };
+  const own = material.customProgramCacheKey;
+  material.customProgramCacheKey = () => `${own.call(material)}-city-edge-${key}`;
+  return material;
 }
 
 /** Depth material for the shadow pass of the buildings: lowers the same buildings as the visible material. */
@@ -83,8 +148,9 @@ export function createBuildingDepthMaterial(): THREE.MeshDepthMaterial {
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>\n${CITY_PARS}`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>\n${CITY_SINK}`);
+    shader.fragmentShader = edgeFragment(shader.fragmentShader);
   };
-  material.customProgramCacheKey = () => "building-depth-city";
+  material.customProgramCacheKey = () => "building-depth-city-edge";
   return material;
 }
 
@@ -246,7 +312,8 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
           totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z) * (1.0 - vLightsOut);`,
         );
-      material.customProgramCacheKey = () => "building-v4-model-night-tint";
+      shader.fragmentShader = edgeFragment(shader.fragmentShader);
+      material.customProgramCacheKey = () => "building-v4-model-night-edge-tint";
       return material;
     }
 
@@ -259,7 +326,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         uniform float uPlan;
         uniform vec3 uHazard;
         uniform vec3 uHazardColor[3];
-          uniform vec2 uZoneTint;
+        uniform vec2 uZoneTint;
         ${photoDecls}
         varying vec4 vExtra;
         varying float vRoof;
@@ -453,8 +520,9 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
         totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
         totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, bh) * (1.0 - vLightsOut);`,
       );
+    shader.fragmentShader = edgeFragment(shader.fragmentShader);
   };
-  material.customProgramCacheKey = () => `${MODEL ? "building-v3-model-night" : "building-v3-pbr"}-tint-p${used.length}`;
+  material.customProgramCacheKey = () => `${MODEL ? "building-v3-model-night" : "building-v3-pbr"}-edge-tint-p${used.length}`;
   return material;
 }
 
@@ -471,13 +539,18 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = shared.uTime;
     shader.uniforms.uNight = shared.uNight;
+    shader.uniforms.uCityRect = shared.uCityRect;
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", `#include <common>\nattribute vec4 extra;\nvarying vec4 vExtra;\nvarying vec3 vWorldPos;`)
+      .replace(
+        "#include <common>",
+        `#include <common>\nattribute vec4 extra;\nvarying vec4 vExtra;\nvarying vec3 vWorldPos;\nvarying float vEdge;\nuniform vec4 uCityRect;\n${CITY_EDGE_FN}`,
+      )
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
         vExtra = extra;
-        vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
+        vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+        vEdge = cityEdgeSink(vec2(vWorldPos.x, -vWorldPos.z));`,
       );
     shader.fragmentShader = shader.fragmentShader
       .replace(
@@ -486,11 +559,14 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
         uniform float uNight;
         varying vec4 vExtra;
         varying vec3 vWorldPos;
+        varying float vEdge;
         ${NOISE_GLSL}`,
       )
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
+        // Toward the edge of the map the road net thins out in patches of about 9 m, with the buildings.
+        if (vEdge > 0.0 && h21(floor(vWorldPos.xz / 9.0)) < vEdge) discard;
         float across = vExtra.y;
         float w = vExtra.z;
         float kind = vExtra.w;
@@ -553,7 +629,7 @@ export function createRoadMaterial(): THREE.MeshStandardMaterial {
         totalEmissiveRadiance += vec3(1.0, 0.62, 0.3) * uNight * (0.015 + 0.09 * pool) * (1.0 - isWater);`,
       );
   };
-  material.customProgramCacheKey = () => (MODEL ? "road-v3-model" : "road-v3-pbr");
+  material.customProgramCacheKey = () => (MODEL ? "road-v3-model-edge" : "road-v3-pbr-edge");
   return material;
 }
 

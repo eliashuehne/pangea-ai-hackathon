@@ -253,12 +253,12 @@
       },
       "set": {
         "on": {
-          "network": true
+          "growth": true
         }
       },
-      "sub": "On screen it grows from the district nearest to the centre of all residents, in order of distance along the network.",
+      "sub": "The adaptive model grows on Valencia’s safe road network from the district nearest the centre of the plan population.",
       "needs": [
-        "network"
+        "growth"
       ],
       "without": "This twin does not draw the street network of the plan yet. The picture shows the planned city, with every home outside the counted hazard zones."
     },
@@ -266,7 +266,7 @@
       "id": "crossings",
       "chapter": "network",
       "title": "Crossings through the hazard zones",
-      "caption": "The network passes through the hazard zones at {{valencia.network.crossings.count}} crossings. This one crosses the old bed of the Turia, and the twin draws it above the water level that the toolkit's river model gives for the river flood.",
+      "caption": "The grown network keeps {{valencia.growth.grown.crossings.count}} crossings. Pont del Regne de València crosses the old bed of the Turia. The bridge design has a soffit at {{valencia.features.bridge_x4.soffit_level_m}} m above sea level.",
       "duration_s": 13,
       "move_s": 5,
       "view": {
@@ -285,28 +285,18 @@
         }
       },
       "needs": [
-        "network"
+        "growth"
       ],
-      "steps": [
-        {
-          "at_s": 6,
-          "pick": {
-            "longitude": -0.358701,
-            "latitude": 39.46168,
-            "layer": "network"
-          }
-        }
-      ],
-      "alt": "The network passes through the hazard zones at hardened crossings. This one crosses the old bed of the Turia, and the twin draws it above the water level that the toolkit's river model gives for the river flood.",
+      "alt": "The grown network keeps selected crossings through the hazard zones, including Pont del Regne de València over the old bed of the Turia.",
       "without": "In the plan {{valencia.plan.flood_river.residents_in_zone}} residents live in the river flood zone of the toolkit's river model. The flood still runs through the old bed of the Turia, and the land in its path holds no homes."
     },
     {
       "id": "power",
       "chapter": "systems",
-      "title": "Power sites",
-      "caption": "The power sites are solar panels on roofs and over paved yards, all outside every counted hazard zone. A substation that stands inside a zone gets a replacement on safe ground.",
+      "title": "Solar sites and replacement substations",
+      "caption": "Solar sites are sited on safe rooftops and open ground. Substations in counted zones give way to replacements on safe ground.",
       "needs": [
-        "power"
+        "substations"
       ],
       "duration_s": 10,
       "move_s": 5,
@@ -324,26 +314,24 @@
       "set": {
         "on": {
           "river": false,
-          "power": true,
-          "transit": false,
-          "shade": false,
-          "shelters": false
+          "growth": false,
+          "substations": true
         }
       },
-      "without": "This twin does not draw the power sites yet. The picture shows the planned city."
+      "without": "The plan relocates substations that stand in a counted zone to sites on safe ground."
     },
     {
       "id": "shade",
       "chapter": "systems",
       "title": "Shade plan",
-      "caption": "The shade plan marks heat spots, tree rows along their streets and retention wetlands on freed land.",
+      "caption": "Tree rows shade the streets of the heat spots. Retention wetlands sit on land freed by the housing plan.",
       "needs": [
-        "shade"
+        "heat"
       ],
       "set": {
         "on": {
-          "power": false,
-          "shade": true
+          "substations": false,
+          "heat": true
         }
       },
       "duration_s": 8,
@@ -359,21 +347,20 @@
         "zoom": 13.4,
         "bearing": -152
       },
-      "without": "This twin does not draw the shade plan yet. The picture shows the planned city."
+      "without": "The plan places shade and water where the hottest parts of the city overlap the most people."
     },
     {
       "id": "shelters",
       "chapter": "systems",
       "title": "Shelters",
-      "caption": "{{valencia.shelters.all.sites}} shelters stand on safe ground. {{valencia.shelters.residents.share_within_limit}} percent of the plan's residents reach one within a walk of {{valencia.shelters.walk.limit_m}} metres on streets outside every counted zone.",
-      "sub": "A click on a shelter opens its numbers.",
+      "caption": "The plan sites {{valencia.shelters.sites.count}} shelters on safe ground. Its route model gives {{valencia.shelters.residents.within_limit_pct}} percent of residents a shelter within {{valencia.shelters.walk.limit_m}} metres on foot.",
+      "sub": "Select a shelter to see the checked site and example walks.",
       "needs": [
-        "shelters"
+        "heat"
       ],
       "set": {
         "on": {
-          "shade": false,
-          "shelters": true
+          "heat": true
         }
       },
       "duration_s": 12,
@@ -398,15 +385,15 @@
           }
         }
       ],
-      "without": "This twin does not draw the shelters yet. The picture shows the planned city."
+      "without": "The plan uses streets outside the counted zones for the routes to shelters."
     },
     {
       "id": "cut",
       "chapter": "finale",
-      "title": "Today's streets inside the zones",
-      "caption": "The red streets are today's streets inside the switched-on hazard zones. The network avoids them and passes through the zones only at its crossings.",
+      "title": "Network after the worst case",
+      "caption": "Roads inside the counted zones drop out of the simulation, except selected crossings. The model regrows a network over the roads that remain.",
       "needs": [
-        "network"
+        "growth_strike"
       ],
       "duration_s": 12,
       "move_s": 5,
@@ -425,13 +412,12 @@
         "mode": "plan",
         "all": true,
         "on": {
-          "power": false,
-          "transit": false,
-          "shade": false,
-          "shelters": false
+          "growth": false,
+          "growth_strike": true,
+          "substations": false
         }
       },
-      "without": "All worst cases are switched on over the planned city. This twin does not mark the streets inside the zones yet."
+      "without": "All worst cases are switched on over the planned city."
     },
     {
       "id": "all",
@@ -453,7 +439,10 @@
       },
       "set": {
         "mode": "plan",
-        "all": true
+        "all": true,
+        "on": {
+          "growth_strike": false
+        }
       }
     }
   ]

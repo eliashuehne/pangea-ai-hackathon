@@ -956,6 +956,14 @@ def build_numbers(cov, crossings, points, plan_info, radius):
         "Demand points that the transit script hands to the network model, one per bin of about 400 m and road part.",
         plan_cids + [CALL["roads"]], [plan_file, FILES["roads"]],
         f"bins of {BIN_ROWS} x {BIN_COLS} cells of the 100 m grid, split by road part, holding plan residents")
+    for subject, features in (("demand_points", points), ("crossings", crossings)):
+        checked = [f["properties"] for f in features if f["properties"].get("receipt")]
+        if checked:
+            receipt_ids = [props["receipt"] for props in checked]
+            add(subject, "verified_count", sum(props["verified"] for props in checked), "count",
+                f"Transit {subject.replace('_', ' ')} whose toolkit receipt passes the verification checks.",
+                xc + receipt_ids, [plan_file, "systems/receipts.json", "data/calllog.jsonl"] + x_inputs,
+                "count sites with a passing read_sites receipt for the current geometry")
     ref = net["reference_reproduced"]
     add("today_north", "residents", ref["north_or_largest"], "residents",
         "Residents on safe cells today in the north half of the road network once segments in counted zones are cut.",
