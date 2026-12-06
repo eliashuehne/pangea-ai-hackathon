@@ -57,21 +57,6 @@
    ]
   },
   {
-   "id": "valencia.bonus.f04.flood_river_depth_m",
-   "unit": "m",
-   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F04.",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "b9b210ba610e0c56",
-    "path": "payload.sites[id=F04].values.flood_river.value",
-    "round": 1
-   },
-   "used_in": [
-    "twin"
-   ]
-  },
-  {
    "id": "valencia.bonus.f05.flood_river_depth_m",
    "unit": "m",
    "text": "Depth of the 1-in-500-year river flood at the evidence point of find F05.",
@@ -80,21 +65,6 @@
     "tool": "read_sites",
     "call_id": "b9b210ba610e0c56",
     "path": "payload.sites[id=F05].values.flood_river.value",
-    "round": 1
-   },
-   "used_in": [
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.bonus.f06.flood_river_depth_m",
-   "unit": "m",
-   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F06.",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "b9b210ba610e0c56",
-    "path": "payload.sites[id=F06].values.flood_river.value",
     "round": 1
    },
    "used_in": [
@@ -155,21 +125,6 @@
     "tool": "read_sites",
     "call_id": "b9b210ba610e0c56",
     "path": "payload.sites[id=F03].exposure.wildfire.zone_share",
-    "round": 0
-   },
-   "used_in": [
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.bonus.f04.wildfire_zone_share",
-   "unit": "share",
-   "text": "Share of the evidence point of find F04 in the wildfire zone (1 means inside).",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "b9b210ba610e0c56",
-    "path": "payload.sites[id=F04].exposure.wildfire.zone_share",
     "round": 0
    },
    "used_in": [

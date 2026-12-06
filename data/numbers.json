@@ -5,8 +5,8 @@
  "data_versions": [
   "2026-12-02b"
  ],
- "count": 1820,
- "verified": 1819,
+ "count": 1817,
+ "verified": 1816,
  "rejected_count": 0,
  "numbers": [
   {
@@ -228,45 +228,6 @@
    ]
   },
   {
-   "id": "valencia.bonus.f04.flood_river_depth_m",
-   "value": 0.9,
-   "unit": "m",
-   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F04.",
-   "verified": true,
-   "call_id": "b9b210ba610e0c56",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "b9b210ba610e0c56",
-    "path": "payload.sites[id=F04].values.flood_river.value",
-    "round": 1
-   },
-   "raw": 0.9480000138282776,
-   "used_in": [
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.bonus.f04.wildfire_zone_share",
-   "value": 1,
-   "unit": "share",
-   "text": "Share of the evidence point of find F04 in the wildfire zone (1 means inside).",
-   "verified": true,
-   "call_id": "b9b210ba610e0c56",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "b9b210ba610e0c56",
-    "path": "payload.sites[id=F04].exposure.wildfire.zone_share",
-    "round": 0
-   },
-   "used_in": [
-    "twin"
-   ]
-  },
-  {
    "id": "valencia.bonus.f05.flood_river_depth_m",
    "value": 7.1,
    "unit": "m",
@@ -282,26 +243,6 @@
     "round": 1
    },
    "raw": 7.053999900817871,
-   "used_in": [
-    "twin"
-   ]
-  },
-  {
-   "id": "valencia.bonus.f06.flood_river_depth_m",
-   "value": 1.6,
-   "unit": "m",
-   "text": "Depth of the 1-in-500-year river flood at the evidence point of find F06.",
-   "verified": true,
-   "call_id": "b9b210ba610e0c56",
-   "data_version": "2026-12-02b",
-   "source": {
-    "kind": "toolkit",
-    "tool": "read_sites",
-    "call_id": "b9b210ba610e0c56",
-    "path": "payload.sites[id=F06].values.flood_river.value",
-    "round": 1
-   },
-   "raw": 1.6399999856948853,
    "used_in": [
     "twin"
    ]
