@@ -4,21 +4,21 @@
  "how_to_use": "Every file under data/, plan/ and systems/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 194,
+  "lines": 199,
   "tools": {
    "list_layers": 1,
    "find_place": 27,
    "check_city": 25,
    "export_grid": 22,
-   "export_features": 28,
-   "read_sites": 72,
+   "export_features": 32,
+   "read_sites": 73,
    "save_shapes": 17,
    "find_scenes": 2
   },
   "status": {
-   "finished": 163,
+   "finished": 165,
    "error": 6,
-   "call_again": 25
+   "call_again": 28
   },
   "data_versions": [
    "2026-12-02b"
@@ -821,8 +821,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 2291083,
-   "sha256": "ae7de82029f3ee299fa305b3ef1a3c96dfafeac8f0ae1beeb288fe63f20c1646",
+   "bytes": 2303897,
+   "sha256": "7431ceee500fad664e56c8fa86dade2e717d487fc51fb0cb60b89bb35306e1c2",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -832,7 +832,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 194
+    "lines": 199
    }
   },
   {
@@ -1562,6 +1562,44 @@
     "crs": "EPSG:4326 (lon/lat)",
     "nodata": "NaN (outside the boundary)",
     "read_with": "scripts/grid_stats.py read_grid(path) -> (band_names, bands, meta)"
+   }
+  },
+  {
+   "path": "data/raw/4f59192d82d43634_export-features-roads.geojson",
+   "bytes": 35720773,
+   "sha256": "6eea2f7f24ff7d1771297f17029240aad788182df2b42e28d7e3162b0f188e95",
+   "format": "geojson",
+   "in_git": false,
+   "category": "raw_export",
+   "description": "export_features: roads for bounding box [-0.4906, 39.2334, -0.2145, 39.6116]",
+   "provenance": {
+    "call_id": "4f59192d82d43634",
+    "tool": "export_features",
+    "args": {
+     "area": {
+      "bbox": [
+       -0.4906,
+       39.2334,
+       -0.2145,
+       39.6116
+      ]
+     },
+     "kind": "roads"
+    },
+    "data_version": "2026-12-02b",
+    "ts_utc": "2026-12-06T02:45:34.752Z",
+    "in_calllog": true
+   },
+   "content": {
+    "features": 101740,
+    "geometry_types": [
+     "LineString"
+    ],
+    "property_keys": [
+     "class",
+     "id",
+     "name"
+    ]
    }
   },
   {
@@ -3556,6 +3594,8 @@
   "raw_files_without_calllog_entry": [],
   "files_without_description": [],
   "logged_downloads_missing_in_repo": [],
-  "files_not_in_git": []
+  "files_not_in_git": [
+   "data/raw/4f59192d82d43634_export-features-roads.geojson"
+  ]
  }
 }
