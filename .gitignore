@@ -22,3 +22,6 @@ web/dist/
 **/pangeai-video/hf/
 **/pangeai-video/rec/*_frames/
 **/pangeai-video/rec/*_sheet.jpg
+**/pangeai-video/clips/*.mp4
+**/pangeai-video/clips/*.jpg
+**/pangeai-video/seg/
