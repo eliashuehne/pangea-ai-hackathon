@@ -13,7 +13,7 @@ const PHASES = [
 
 const datasetStatus: Record<ImportDataset["status"], string> = {
   planned: "Source selected",
-  candidate: "Candidate only",
+  candidate: "Catalogue link only",
   unavailable: "No usable source",
   downloading: "Downloading",
   downloaded: "Downloaded",
