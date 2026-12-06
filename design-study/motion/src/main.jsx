@@ -11,7 +11,11 @@ import { EffectComposer, N8AO, TiltShift2, HueSaturation, SMAA } from '@react-th
 import { LOOKS } from '../../world/src/looks.js';
 import { loadData, createWorld } from '../../world/src/world.js';
 import { PlaybackCamera } from './PlaybackCamera.jsx';
+import { MovesLayer } from './MovesLayer.jsx';
+import { createMoves } from './moves.js';
+import { createWorldBuildings } from './worldBuildings.js';
 import playbackFile from '../../../twin/motion/playback.json';
+import movesFile from '../../../twin/motion/moves.json';
 import tour from '../../../twin/tour/tour.json';
 import numbersFile from '../../../data/numbers.json';
 
@@ -21,6 +25,7 @@ const DIR = playbackFile.scores[(Q.get('dir') || 'B2').toUpperCase()] ? (Q.get('
 const POST = Q.get('post') !== '0';
 const LENS = Q.get('lens') !== '0';
 const CAPTION = Q.get('caption') !== '0';
+const MOVES = Q.get('moves') !== '0';
 const SNAPSHOT_LEAD_S = 0.25; // how long before a dissolve the outgoing picture is copied each frame
 
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -65,12 +70,17 @@ function Stage({ data }) {
   const captionText = useMemo(() => document.getElementById('caption-text'), []);
   const overlay = useMemo(() => document.getElementById('dissolve'), []);
   const shown = useRef('');
+  // the moves of the score, if it has any, and the adapter that changes the buildings of this scene
+  const layerValues = useRef({});
+  const moves = useMemo(() => (MOVES ? createMoves(movesFile, DIR) : null), []);
+  const buildings = useMemo(() => (moves ? createWorldBuildings(world, data, moves) : null), [moves, world, data]);
 
   useEffect(() => {
     scene.fog = fog;
     const duration = playbackFile.scores[DIR].duration_s;
     // The same handles as the deck.gl study, so the same recorder can take both.
     window.study = {
+      moves: buildings ? buildings.counts : null,
       scores: playbackFile.scores,
       state: () => ({ dir: DIR, t: control.current ? control.current.time() : 0 }),
       play: (at) => control.current.play(at),
@@ -110,6 +120,7 @@ function Stage({ data }) {
       tilt.current.blur = b[0] + (b[1] - b[0]) * f;
       if (tilt2.current) tilt2.current.blur = tilt.current.blur;
     }
+    layerValues.current = layers;
     // layers: this scene has the river flood, so the water track drives it
     const water = clamp01(layers.water || 0);
     world.setFlood(water > 0.002 ? 'river' : 'none');
@@ -149,6 +160,7 @@ function Stage({ data }) {
   return (
     <>
       <primitive object={world.group} />
+      {moves && <MovesLayer moves={moves} toScene={toScene} layers={layerValues} buildings={buildings} />}
       <PlaybackCamera file={playbackFile} score={DIR} toScene={toScene} lens={LENS} playing={Q.get('autoplay') === '1'} loop={Q.get('loop') === '1'} onFrame={onFrame} control={control} />
       {POST && (
         <EffectComposer multisampling={p.multisampling} enableNormalPass={false}>
