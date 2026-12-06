@@ -45,7 +45,7 @@ import { GeneratedWorld } from "./world/GeneratedWorld";
 import { PhotorealWorld } from "./world/PhotorealWorld";
 import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
 import type { Photo } from "./scene/Ground";
-import { Proposal } from "./scene/Proposal";
+import { PlanLayer } from "./layers/plan/PlanLayer";
 import { Flood, HazardOverlay } from "./scene/Water";
 
 import { ViewerSettings } from "./ViewerSettings";
@@ -548,7 +548,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
                   <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
                 </>
               ) : null}
-              {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+              {data.meta ? <PlanLayer meta={data.meta} project={project} districts={data.districts} freed={data.freed} buildings={generated ? meshes.buildings?.tiles : undefined} numbers={data.numbers} /> : null}
             </WorldContext.Provider>
             {MODEL ? (
               <ModelEffects time={time} tilt={query.get("tilt") !== "0"} />
