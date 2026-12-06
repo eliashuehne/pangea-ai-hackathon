@@ -342,7 +342,7 @@ export function Twin({ project }: { project: string }) {
                   <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
                 </>
               ) : null}
-              {meshes.roads && traffic ? (
+              {meshes.roads && traffic && (generated || elevation) ? (
                 <>
                   <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
                   <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
