@@ -2,13 +2,13 @@ import * as THREE from 'three';
 import { createPhotoTiles } from './tiles.js';
 
 // ---------- data ----------
-export async function loadData(needSat) {
+export async function loadData(needSat, needSharp = false) {
   const j = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
   const [meta, buildings, roads, trees, grids, ortho] = await Promise.all([
     j('/city/meta.json'), j('/city/buildings.json'), j('/city/roads.json'), j('/city/trees.json'), j('/city/grids.json'), j('/ortho/ortho.json')
   ]);
   const data = { meta, buildings, roads, trees, grids, ortho, tex: {} };
-  const names = needSat ? [...WIDE_PHOTOS, ...SHARP_PHOTOS] : WIDE_PHOTOS;
+  const names = needSat || needSharp ? [...WIDE_PHOTOS, ...SHARP_PHOTOS] : WIDE_PHOTOS;
   await Promise.all(names.map((n) => loadOrtho(data, n)));
   return data;
 }
@@ -57,8 +57,60 @@ const hash = (i) => (Math.imul(i + 1, 2654435761) >>> 8);
 const lin = (hex) => { const c = new THREE.Color(hex); return [c.r, c.g, c.b]; };
 const b8 = (v) => Math.max(0, Math.min(255, Math.round(v * 255)));
 
+// ---------- roof colours from the aerial photo ----------
+/**
+ * Returns (x, y) -> [r, g, b] (0..255) of the sharpest saved aerial photo at a point of the local
+ * frame, or null where no photo is loaded. The photos are read at up to 2048 pixels per side.
+ */
+function roofSampler(data, frame) {
+  const sources = [];
+  for (const name of ['oldtown', 'core', 'city']) {
+    const tex = data.tex[name];
+    const info = data.ortho.images.find((i) => i.file === name + '.jpg');
+    if (!tex || !info) continue;
+    const img = tex.image;
+    const scale = Math.min(1, 2048 / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round((img.naturalWidth || img.width) * scale);
+    c.height = Math.round((img.naturalHeight || img.height) * scale);
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    const [w, s, e, n] = info.bounds_lonlat;
+    sources.push({
+      d: ctx.getImageData(0, 0, c.width, c.height).data, W: c.width, H: c.height,
+      x0: (w - frame.lon) * frame.m_per_deg_lon, x1: (e - frame.lon) * frame.m_per_deg_lon,
+      y0: (s - frame.lat) * frame.m_per_deg_lat, y1: (n - frame.lat) * frame.m_per_deg_lat
+    });
+  }
+  if (!sources.length) return null;
+  return (x, y) => {
+    for (const s of sources) {
+      if (x < s.x0 || x > s.x1 || y < s.y0 || y > s.y1) continue;
+      const px = Math.min(s.W - 1, Math.max(0, Math.floor(((x - s.x0) / (s.x1 - s.x0)) * s.W)));
+      const py = Math.min(s.H - 1, Math.max(0, Math.floor(((s.y1 - y) / (s.y1 - s.y0)) * s.H)));
+      const k = (py * s.W + px) * 4;
+      return [s.d[k], s.d[k + 1], s.d[k + 2]];
+    }
+    return null;
+  };
+}
+
+/**
+ * Which roof group the photo shows at a building: 'tile' (warm red-brown), 'light' (bright, little
+ * colour) or 'plain'. Dark pixels (shadow, trees) give null, then the height rule decides.
+ * A display rule on the photo's colours; the thresholds are in looks.js (buildings.photo).
+ */
+function roofGroup(c, P) {
+  const [r, g, b] = c;
+  const luma = 0.3 * r + 0.59 * g + 0.11 * b;
+  if (luma < P.minLuma) return null;
+  if (r - b >= P.tileRedOverBlue && r - g >= P.tileRedOverGreen) return 'tile';
+  if (luma >= P.lightLuma && Math.max(r, g, b) - Math.min(r, g, b) <= P.lightSpread) return 'light';
+  return 'plain';
+}
+
 // ---------- buildings ----------
-function buildBuildings(list, L) {
+function buildBuildings(list, L, roofAt) {
   const B = L.buildings;
   const N = list.length;
   const lens = new Int32Array(N);
@@ -119,7 +171,17 @@ function buildBuildings(list, L) {
     }
     // roof
     const hs = hash(i);
-    const rc = h < B.lowMax ? low[hs % low.length] : h <= B.midMax ? mid[hs % mid.length] : high;
+    let rc = h < B.lowMax ? low[hs % low.length] : h <= B.midMax ? mid[hs % mid.length] : high;
+    if (roofAt) {
+      // Roof group from the aerial photo at the footprint's centre, drawn in the colours of the look.
+      let cx = 0, cy = 0;
+      for (let a = 0; a < n; a++) { cx += b[1 + 2 * a]; cy += b[2 + 2 * a]; }
+      const c = roofAt(cx / n, cy / n);
+      const group = c ? roofGroup(c, B.photo) : null;
+      if (group === 'tile') rc = low[hs % low.length];
+      else if (group === 'light') rc = high;
+      else if (group === 'plain') rc = mid[hs % mid.length];
+    }
     const contour = new Array(n);
     for (let a = 0; a < n; a++) {
       const pt = pool[a] || (pool[a] = new THREE.Vector2());
@@ -455,7 +517,8 @@ export function createWorld(data, L, sources = {}) {
   group.add(depthPlane);
 
   const tB = performance.now();
-  const buildings = buildBuildings(data.buildings.buildings, L);
+  const roofAt = L.buildings.roofFrom === 'photo' ? roofSampler(data, frame) : null;
+  const buildings = buildBuildings(data.buildings.buildings, L, roofAt);
   group.add(buildings);
   const buildMs = performance.now() - tB;
 

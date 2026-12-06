@@ -13,7 +13,9 @@ const ATTRIBUTION = 'Obra derivada de PNOA 2024 CC-BY 4.0 scne.es';
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 const Q = new URLSearchParams(location.search);
-const LOOK = LOOKS[Q.get('look')] || LOOKS.w3;
+const BASE_LOOK = LOOKS[Q.get('look')] || LOOKS.w3;
+// ?roofs=photo|height tries the other source of the roof colours without editing looks.js.
+const LOOK = ['photo', 'height'].includes(Q.get('roofs')) ? { ...BASE_LOOK, buildings: { ...BASE_LOOK.buildings, roofFrom: Q.get('roofs') } } : BASE_LOOK;
 const SCENE = SCENES[Q.get('scene')] || SCENES.today;
 function initialView() {
   const v = Q.get('view');
@@ -181,7 +183,7 @@ function App() {
   const [flood, setFlood] = useState(FLOOD0);
   const [, bump] = useState(0);
 
-  useEffect(() => { loadData(SAT0).then(setData).catch((e) => setError(String(e))); }, []);
+  useEffect(() => { loadData(SAT0, LOOK.buildings.roofFrom === 'photo').then(setData).catch((e) => setError(String(e))); }, []);
   useEffect(() => {
     if (!data || !sat) return;
     Promise.all(SHARP_PHOTOS.map((n) => loadOrtho(data, n))).then(() => bump((n) => n + 1));

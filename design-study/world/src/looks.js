@@ -44,7 +44,13 @@ export const LOOKS = {
       roofHigh: '#f2f5f8',
       lowMax: 10,
       midMax: 30,
-      roughness: 0.95
+      roughness: 0.95,
+      // Where the roof colour comes from:
+      //   'height'  by building height (lowMax, midMax)
+      //   'photo'   the roof group the saved aerial photo shows at the building (tile, light, plain), drawn in
+      //             the same colours; the height rule stays for buildings in shadow or outside the photos
+      roofFrom: 'height',
+      photo: { minLuma: 70, tileRedOverBlue: 30, tileRedOverGreen: 14, lightLuma: 165, lightSpread: 34 }
     },
     trees: {
       colors: ['#5faf4c', '#6dbb58', '#55a34a', '#7cc566'],
