@@ -1,0 +1,305 @@
+{
+ "system": "green",
+ "data_version": "2026-12-02b",
+ "script": "scripts/green_balance.py",
+ "today": {
+  "receipt": "e53002a64899f76c",
+  "city_area_m2": 139534001,
+  "land_cover_shares": {
+   "bare": 0.0314,
+   "built-up": 0.3253,
+   "cropland": 0.1238,
+   "grassland": 0.1498,
+   "shrubland": 0.0036,
+   "tree cover": 0.0914,
+   "water": 0.193,
+   "wetland": 0.0817
+  },
+  "green_share": 0.4503,
+  "green_m2": 62829303,
+  "biomass_mg_c": 29228.4,
+  "biomass_mg_c_per_ha": 2.095
+ },
+ "parks": {
+  "rule": {
+   "min_tree_grass_share": 0.5,
+   "max_built_share": 0.3,
+   "radius_cells": 4
+  },
+  "note": "own selection of established parks (older than the 2010 biomass map); park cells are cells within 4 cells of each centre with tree plus grass share at least 0.5 and built-up share at most 0.3",
+  "parks": [
+   {
+    "id": "park_vivers",
+    "name": "Jardins del Real (Vivers)",
+    "cells": 26,
+    "area_m2": 200421,
+    "biomass_mg_c": 27.7,
+    "density_mg_c_per_ha": 1.382,
+    "tree_share": 0.782,
+    "receipt": null,
+    "grid_biomass_mg_c": 27.7,
+    "grid_area_m2": 200421,
+    "source": {
+     "script": "scripts/green_balance.py",
+     "inputs": [
+      "28b471bd4bc88dc6"
+     ],
+     "step": "sum of the biomass band over the park cells"
+    }
+   },
+   {
+    "id": "park_botanic",
+    "name": "Jardi Botanic",
+    "cells": 14,
+    "area_m2": 107921,
+    "biomass_mg_c": 73.74,
+    "density_mg_c_per_ha": 6.833,
+    "tree_share": 0.784,
+    "receipt": null,
+    "grid_biomass_mg_c": 73.74,
+    "grid_area_m2": 107921,
+    "source": {
+     "script": "scripts/green_balance.py",
+     "inputs": [
+      "28b471bd4bc88dc6"
+     ],
+     "step": "sum of the biomass band over the park cells"
+    }
+   },
+   {
+    "id": "park_capcalera",
+    "name": "Parc de Capcalera",
+    "cells": 25,
+    "area_m2": 185489,
+    "biomass_mg_c": 15.27,
+    "density_mg_c_per_ha": 0.823,
+    "tree_share": 0.683,
+    "receipt": null,
+    "grid_biomass_mg_c": 15.27,
+    "grid_area_m2": 185489,
+    "source": {
+     "script": "scripts/green_balance.py",
+     "inputs": [
+      "28b471bd4bc88dc6"
+     ],
+     "step": "sum of the biomass band over the park cells"
+    }
+   },
+   {
+    "id": "park_benicalap",
+    "name": "Parc de Benicalap",
+    "cells": 8,
+    "area_m2": 61652,
+    "biomass_mg_c": 4.75,
+    "density_mg_c_per_ha": 0.771,
+    "tree_share": 0.588,
+    "receipt": null,
+    "grid_biomass_mg_c": 4.75,
+    "grid_area_m2": 61652,
+    "source": {
+     "script": "scripts/green_balance.py",
+     "inputs": [
+      "28b471bd4bc88dc6"
+     ],
+     "step": "sum of the biomass band over the park cells"
+    }
+   },
+   {
+    "id": "park_marxalenes",
+    "name": "Parc de Marxalenes",
+    "cells": 6,
+    "area_m2": 46247,
+    "biomass_mg_c": 4.09,
+    "density_mg_c_per_ha": 0.884,
+    "tree_share": 0.645,
+    "receipt": null,
+    "grid_biomass_mg_c": 4.09,
+    "grid_area_m2": 46247,
+    "source": {
+     "script": "scripts/green_balance.py",
+     "inputs": [
+      "28b471bd4bc88dc6"
+     ],
+     "step": "sum of the biomass band over the park cells"
+    }
+   },
+   {
+    "id": "park_turia_serrans",
+    "name": "Jardi del Turia at Serrans",
+    "cells": 10,
+    "area_m2": 77084,
+    "biomass_mg_c": 7.13,
+    "density_mg_c_per_ha": 0.925,
+    "tree_share": 0.701,
+    "receipt": null,
+    "grid_biomass_mg_c": 7.13,
+    "grid_area_m2": 77084,
+    "source": {
+     "script": "scripts/green_balance.py",
+     "inputs": [
+      "28b471bd4bc88dc6"
+     ],
+     "step": "sum of the biomass band over the park cells"
+    }
+   },
+   {
+    "id": "park_turia_musica",
+    "name": "Jardi del Turia at the Palau de la Musica",
+    "cells": 16,
+    "area_m2": 123363,
+    "biomass_mg_c": 7.46,
+    "density_mg_c_per_ha": 0.605,
+    "tree_share": 0.674,
+    "receipt": null,
+    "grid_biomass_mg_c": 7.46,
+    "grid_area_m2": 123363,
+    "source": {
+     "script": "scripts/green_balance.py",
+     "inputs": [
+      "28b471bd4bc88dc6"
+     ],
+     "step": "sum of the biomass band over the park cells"
+    }
+   },
+   {
+    "id": "park_turia_gulliver",
+    "name": "Jardi del Turia at Gulliver",
+    "cells": 14,
+    "area_m2": 107952,
+    "biomass_mg_c": 4.45,
+    "density_mg_c_per_ha": 0.412,
+    "tree_share": 0.444,
+    "receipt": null,
+    "grid_biomass_mg_c": 4.45,
+    "grid_area_m2": 107952,
+    "source": {
+     "script": "scripts/green_balance.py",
+     "inputs": [
+      "28b471bd4bc88dc6"
+     ],
+     "step": "sum of the biomass band over the park cells"
+    }
+   },
+   {
+    "id": "park_oest",
+    "name": "Parc de l'Oest",
+    "cells": 3,
+    "area_m2": 23130,
+    "biomass_mg_c": 1.36,
+    "density_mg_c_per_ha": 0.587,
+    "tree_share": 0.82,
+    "receipt": null,
+    "grid_biomass_mg_c": 1.36,
+    "grid_area_m2": 23130,
+    "source": {
+     "script": "scripts/green_balance.py",
+     "inputs": [
+      "28b471bd4bc88dc6"
+     ],
+     "step": "sum of the biomass band over the park cells"
+    }
+   }
+  ],
+  "area_m2": 933259,
+  "biomass_mg_c": 145.95,
+  "density_mg_c_per_ha": 1.564,
+  "receipts": 0
+ },
+ "freed_land": {
+  "rule": "a freed cell keeps the higher of today's biomass and park density x its land area; its built-up and bare share becomes green, water stays water",
+  "features": 322,
+  "cells": 5258,
+  "area_m2": 38222632,
+  "green_m2_today": 18298919.2,
+  "water_m2": 2063748,
+  "converted_m2": 17859965,
+  "biomass_today": 8878.8,
+  "biomass_plan": 11768.7,
+  "by_new_use": {
+   "floodable river park": {
+    "cells": 1809,
+    "area_m2": 13725809,
+    "green_m2_today": 5982579.8,
+    "water_m2": 80023,
+    "converted_m2": 7663206,
+    "biomass_today": 1053.6,
+    "biomass_plan": 2233.8
+   },
+   "floodable river park / irrigated fire break with orchards": {
+    "cells": 440,
+    "area_m2": 3362609,
+    "green_m2_today": 1816884.0,
+    "water_m2": 15273,
+    "converted_m2": 1530452,
+    "biomass_today": 1759.9,
+    "biomass_plan": 1993.0
+   },
+   "floodable river park / tidal shoreline and dune park": {
+    "cells": 367,
+    "area_m2": 2680910,
+    "green_m2_today": 1081774.2,
+    "water_m2": 316244,
+    "converted_m2": 1282892,
+    "biomass_today": 329.4,
+    "biomass_plan": 594.8
+   },
+   "floodable river park / tidal shoreline and dune park / irrigated fire break with orchards": {
+    "cells": 1213,
+    "area_m2": 9114153,
+    "green_m2_today": 6445419.6,
+    "water_m2": 876720,
+    "converted_m2": 1792013,
+    "biomass_today": 3438.4,
+    "biomass_plan": 3790.9
+   },
+   "irrigated fire break with orchards": {
+    "cells": 556,
+    "area_m2": 4017817,
+    "green_m2_today": 1932958.8,
+    "water_m2": 617,
+    "converted_m2": 2084241,
+    "biomass_today": 1837.0,
+    "biomass_plan": 2122.0
+   },
+   "tidal shoreline and dune park": {
+    "cells": 532,
+    "area_m2": 2933732,
+    "green_m2_today": 235467.3,
+    "water_m2": 446638,
+    "converted_m2": 2251626,
+    "biomass_today": 175.1,
+    "biomass_plan": 551.3
+   },
+   "tidal shoreline and dune park / irrigated fire break with orchards": {
+    "cells": 341,
+    "area_m2": 2387602,
+    "green_m2_today": 803835.5,
+    "water_m2": 328231,
+    "converted_m2": 1255535,
+    "biomass_today": 285.4,
+    "biomass_plan": 482.9
+   }
+  }
+ },
+ "plan": {
+  "green_m2": 80689269,
+  "green_share": 0.5783,
+  "green_gain_m2": 17859965,
+  "green_gain_pct": 28.4,
+  "biomass_mg_c": 32118.3,
+  "biomass_gain_mg_c": 2889.9,
+  "biomass_gain_pct": 9.9,
+  "green_lost_m2": 0,
+  "green_lost_note": "housing goes up on built cells (plan rule: green share below 0.5, built-up at least 0.5), energy sites use bare or paved land, substations move to non-green cells"
+ },
+ "soil_carbon": {
+  "counted": false,
+  "toolkit_reason": "not available yet: pending: raw values in 6 depth bands with no unit; a confirmed unit or an Earth Engine read",
+  "receipt": "e53002a64899f76c"
+ },
+ "limits": [
+  "The biomass map is from 2010 at 300 m, so parks smaller than a few hectares mix with streets around them; urban park densities are low.",
+  "Freed cells keep today's biomass where it is higher than the park density (orchards, wetland, woods).",
+  "Edge cells use the find_place preview boundary to estimate their inside share."
+ ]
+}
