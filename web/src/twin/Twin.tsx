@@ -802,6 +802,8 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const activeKind: WorldKind =
     worldKind === "photoreal" && (!overlaysOn || (real.hazardsOnTiles && hasTerrain && onlyTileOverlays)) ? "photoreal" : "generated";
   const generated = !relief && activeKind === "generated";
+  // The model look is the look of the generated city. The real city (Google 3D tiles, relief) keeps its own light and post-processing.
+  const modelLook = MODEL && generated;
   const showTiles = !generated && !relief;
   // The tiles stay mounted (idle) once shown, so switching back does not stream them again.
   const [tilesMounted, setTilesMounted] = useState(false);
@@ -865,7 +867,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   // <body data-ready="1"> once every part is built and a few frames are drawn. Recorders wait for it.
   const ready = !loading.length && !error && !!start && (!showTiles || tilesReady);
   const trafficCounts = TRAFFIC_COUNTS[view.trafficDensity];
-  const activeTilt = MODEL && view.tiltShift;
+  const activeTilt = modelLook && view.tiltShift;
   const hasComposer = view.ambientOcclusion || view.bloom || view.antialiasing === "smaa" || activeTilt;
   const envResolution = view.assetDetail === "high" ? 256 : 128;
   useEffect(() => {
@@ -887,7 +889,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
       {start ? (
         <Canvas
           shadows={{ type: THREE.PCFShadowMap }}
-          flat={MODEL || hasComposer}
+          flat={modelLook || hasComposer}
           dpr={[Math.min(1, view.resolutionScale), view.resolutionScale]}
           gl={{ antialias: false, powerPreference: "high-performance", logarithmicDepthBuffer: false }}
           camera={{ position: start.pos.toArray(), fov: 42, near: 2, far: 120000 }}
@@ -895,12 +897,12 @@ export function Twin({ project, name }: { project: string; name: string }) {
             camera.lookAt(start.target);
             target.current.copy(start.target);
             gl.shadowMap.enabled = view.shadows !== "off";
-            gl.toneMapping = !MODEL && !hasComposer ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+            gl.toneMapping = !modelLook && !hasComposer ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
           }}
         >
           <Suspense fallback={null}>
-            <ToneMappingSync nativeFilmic={!MODEL && !hasComposer} />
-            <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} />
+            <ToneMappingSync nativeFilmic={!modelLook && !hasComposer} />
+            <Atmosphere time={time} target={target} shadows={view.shadows} envResolution={envResolution} model={modelLook} />
             <TwinClock />
             {data.meta ? (
               follow ? (
@@ -978,7 +980,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
               {data.meta ? <PlannerScene project={project} meta={data.meta} /> : null}
             </WorldContext.Provider>
             {hasComposer ? (
-              MODEL ? (
+              modelLook ? (
                 <ModelEffects
                   time={time}
                   tilt={activeTilt}

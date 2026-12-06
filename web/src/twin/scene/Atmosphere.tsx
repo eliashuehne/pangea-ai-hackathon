@@ -72,14 +72,17 @@ export function Atmosphere({
   target,
   shadows = "high",
   envResolution = 128,
+  model = MODEL,
 }: {
   time: TimeOfDay;
   target: React.RefObject<THREE.Vector3>;
   shadows?: ShadowQuality;
   envResolution?: number;
+  /** False where the model look does not apply: the other look, and the Google 3D tiles, which carry their own daylight. */
+  model?: boolean;
 }) {
   // The model look keeps the sun position of the preset (except by day) and brings its own colours and sky light.
-  const look = MODEL ? MODEL_ATMOSPHERE[time] : null;
+  const look = model ? MODEL_ATMOSPHERE[time] : null;
   const preset = useMemo<Preset>(() => {
     const p = PRESETS[time];
     return look
