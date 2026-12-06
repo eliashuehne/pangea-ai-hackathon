@@ -11,6 +11,10 @@
 3. Footprint: from the best anchors (at least the minimum separation apart), grow the
    footprint cell by cell, always adding the neighbour with the best score.
 4. Swap search: move single footprint cells to a neighbouring cell while the score improves.
+   First for each seed over the best ``SWAP_CANDIDATES`` neighbours; then a second search over
+   the whole frontier (``Search.polish``), on the footprints in order of their score, until no
+   swap improves or the budget ``POLISH_WORK`` is used. A footprint the second search improves
+   is added to the candidates next to the one it started from, so no place found is lost.
 5. Each candidate is evaluated in full with its locks; a candidate that breaks a lock is
    never proposed. The top k at least ``min_separation_m`` apart are returned.
 
@@ -19,7 +23,8 @@ draws a random number. The budgets count cell
 evaluations (one evaluation of a footprint that changes w cells counts w, see
 ``Search.work``): the lattice stride is the smallest whose lattice has at most
 ``SURFACE_WORK / w`` anchors, and greedy growth runs for as many seeds as
-``GROW_WORK`` covers at their largest cost. Ties go to the lower cell index. The same
+``GROW_WORK`` covers at their largest cost, and the second swap search stops after
+``POLISH_WORK`` cell evaluations. Ties go to the lower cell index. The same
 request on the same data gives the same surface and candidates on any machine, however
 fast; only ``method.elapsed_ms`` differs.
 
@@ -55,6 +60,11 @@ GROW_CANDIDATES = 6
 SWAP_CANDIDATES = 4
 SWAP_PASSES = 2
 GROW_MAX = 16  # larger footprints keep their compact shape (greedy growth would cost n * 6 evaluations)
+# Second swap search, over the whole frontier. Measured on 2026-12-06 without it, against a search
+# without budget: best score of a new park of 5 ha 1.3072 against 1.7921, of 10 ha 1.9174 against 3.3047.
+POLISH_WORK = 30000  # its budget in cell evaluations, each counted with Search.polish_work
+POLISH_PASSES = 8    # passes over the footprint at most; it stops earlier when no swap improves
+POLISH_REGION = 15   # a move counts one cell per 15 cells of the green spaces at its origin in this search
 CLIP_PCT = 0.05  # the surface maps scores below this percentile to 1
 # A new object may cover this many cells at most: with more, the budget of the surface scan no longer
 # covers its MIN_SURFACE anchors. Measured on 2026-12-06 for new parks: 400 ha (522 cells) took 6 s,
@@ -176,13 +186,54 @@ class Search:
         its lattice."""
         w = self.n + len(self.origin or [])
         if self.origin and self.otype in ("park", "wetland", "housing"):
-            s = self.s
-            K.prepare(s)
-            gp = s._green_plan
-            comps = {gp.comp[j] for i in self.origin for j in s.neighbours(i, NEAR) if gp.comp[j] >= 0}
-            region = sum(len(gp.comps[c]) for c in comps)
+            region = self.origin_green()
             w = max(w, region // MOVE_REGION) if self.otype == "housing" else w + region // 100
         return w
+
+    def origin_green(self) -> int:
+        """Cells of the plan's green spaces that touch the origin of a move."""
+        s = self.s
+        K.prepare(s)
+        gp = s._green_plan
+        comps = {gp.comp[j] for i in self.origin for j in s.neighbours(i, NEAR) if gp.comp[j] >= 0}
+        return sum(len(gp.comps[c]) for c in comps)
+
+    def polish_work(self) -> int:
+        """Cells one evaluation counts in the second swap search. The best footprints of a moved
+        park, wetland or district lie at green spaces, where an evaluation recomputes the green
+        spaces of origin and target; measured on 2026-12-06 it then takes about 16 ms for a moved
+        wetland, against 0.5 ms for a new park of 7 cells and 1 ms for one of 14. With one cell per
+        ``POLISH_REGION`` cells of the green spaces at the origin, the budget ``POLISH_WORK`` buys
+        about the same run time for a move as for a new object."""
+        w = self.work()
+        if self.origin and self.otype in ("park", "wetland", "housing"):
+            w = max(w, self.n + len(self.origin) + self.origin_green() // POLISH_REGION)
+        return w
+
+    def polish(self, fp, cur: float, limit: int):
+        """Swap search over the whole frontier: each cell in turn goes to the neighbouring cell
+        that raises the score most, until a pass changes nothing, ``POLISH_PASSES`` passes are
+        done or ``self.evaluations`` reaches ``limit``. A footprint of one cell moves to its own
+        neighbours. Returns the footprint and its score."""
+        fp = list(fp)
+        for _ in range(POLISH_PASSES):
+            improved = False
+            for k in range(len(fp)):
+                rest = fp[:k] + fp[k + 1:]
+                best = None
+                for j in sorted(self.frontier(rest or fp) - set(fp)):  # ties: lower cell index first
+                    if self.evaluations >= limit:
+                        break
+                    v = self.score(rest[:k] + [j] + rest[k:])
+                    if v > cur + 1e-12 and (best is None or v > best[0]):
+                        best = (v, j)
+                if best:
+                    cur, fp, improved = best[0], rest[:k] + [best[1]] + rest[k:], True
+                if self.evaluations >= limit:
+                    return fp, cur
+            if not improved:
+                break
+        return fp, cur
 
     def fits(self, scn) -> bool:
         """A new housing block must place all its residents under the density cap."""
@@ -309,7 +360,7 @@ def optimize(state: CityState, req: dict) -> dict:
             seeds.append(a)
         if len(seeds) >= top_k + 3:
             break
-    grown = []
+    first = []  # (score, footprint) per seed after growth and the first swap search
     greedy = se.n <= GROW_MAX
     # evaluations of one seed's growth and swap search at most, times the cells each one changes
     per_seed = (se.n * GROW_CANDIDATES + SWAP_PASSES * se.n * SWAP_CANDIDATES + 2) * work
@@ -318,7 +369,7 @@ def optimize(state: CityState, req: dict) -> dict:
         compact = se.compact(seed)
         if k_seed >= n_grown:
             if compact:
-                grown.append(compact)
+                first.append((value[seed], compact))
             continue
         fp = [seed]
         while len(fp) < se.n:
@@ -347,7 +398,21 @@ def optimize(state: CityState, req: dict) -> dict:
                         break
             if not improved:
                 break
-        grown.append(fp)
+        first.append((cur, fp))
+
+    # ---- 4b. second swap search over the whole frontier, best footprints first
+    grown = [fp for _, fp in first]
+    tried = better = 0
+    if greedy:
+        limit = se.evaluations + POLISH_WORK // se.polish_work()
+        for cur, fp in sorted(first, key=lambda t: -t[0]):  # stable: equal scores keep the seed order
+            if se.evaluations >= limit:
+                break
+            tried += 1
+            fp2, cur2 = se.polish(fp, cur, limit)
+            if cur2 > cur + 1e-12:
+                grown.append(fp2)  # next to the footprint it started from, which stays a candidate
+                better += 1
 
     # ---- 5. full evaluation, locks, separation, top k
     scored = []
@@ -399,6 +464,9 @@ def optimize(state: CityState, req: dict) -> dict:
     if greedy and n_grown < len(seeds):
         notes.append(f"Greedy growth and swap search ran for {n_grown} of {len(seeds)} seeds within the budget of "
                      f"{GROW_WORK:,} cell evaluations; the other seeds keep their compact footprint.")
+    if greedy and tried < len(first):
+        notes.append(f"The second swap search, over the whole frontier, ran for {tried} of {len(first)} footprints "
+                     f"within its budget of {POLISH_WORK:,} cell evaluations and improved {better}.")
     if hi - lo < 1e-9:
         notes.append("Every allowed place gives the same score: no place changes a weighted parameter.")
     elif candidates and all(c["score"] == 0 and not c["kpi_deltas"] for c in candidates):

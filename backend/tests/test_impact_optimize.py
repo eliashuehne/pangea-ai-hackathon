@@ -353,3 +353,32 @@ def test_notes_say_when_no_place_improves_on_the_plan(state):
                            "top_k": 2, "min_separation_m": 1000})
     assert out["candidates"][0]["score"] < 0
     assert any("below the 0 of the unchanged plan" in n for n in out["notes"])
+
+
+def test_second_swap_search_raises_the_best_score_and_loses_no_place(state, monkeypatch):
+    """The swap search over the whole frontier (Search.polish). Without it the best place for a new
+    10 ha park scored 1.9174 and a search without budget found 3.3047. A footprint it improves is
+    added next to the one it started from, so the best candidate never scores lower than before,
+    and the search stays within its budget of cell evaluations."""
+    import twin_api.impact.optimize as O
+    wet = "wetland:SH-W-07-10"
+    for req, gain in (({"object_type": "park", "size": 10}, 0.5),
+                      ({"object_type": "wetland", "size": state.objects[wet]["size"], "move_object_id": wet}, 0.2),
+                      ({"object_type": "park", "size": 1}, 0.0),
+                      ({"object_type": "shelter", "size": 2000}, 0.0)):
+        req = dict(req, top_k=5, min_separation_m=500)
+        with monkeypatch.context() as m:
+            m.setattr(O, "POLISH_WORK", 0)
+            before = optimize(state, req)
+        after = optimize(state, req)
+        assert after["method"]["elapsed_ms"] < 10000
+        assert len(after["candidates"]) >= len(before["candidates"])
+        assert after["candidates"][0]["score"] >= before["candidates"][0]["score"] + gain, req
+        assert (sum(c["score"] for c in after["candidates"])
+                >= sum(c["score"] for c in before["candidates"]) - 1e-9), req
+    # the budget holds: no more evaluations than it pays for, plus the full pass of one last cell
+    se = Search(state, {"object_type": "park", "size": 5})
+    fp = se.compact(next(i for i in state.cells if se.allowed[i] and state.plan["res"][i] > 50))
+    start, cur = se.evaluations, se.score(fp)
+    fp2, cur2 = se.polish(fp, cur, se.evaluations + 40)
+    assert se.evaluations - start <= 41 and cur2 >= cur and len(fp2) == len(fp) == len(set(fp2))
