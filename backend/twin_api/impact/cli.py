@@ -162,8 +162,9 @@ def shift_geometry(geom: dict, dlon: float, dlat: float) -> dict:
 def build_request(state, scenario: dict, results: dict) -> dict:
     """The request body the planner would send for this scenario. ``results`` holds the
     answers of the scenarios run before (for ``apply_candidate``)."""
+    from .engine import BASELINE
     req = copy.deepcopy(scenario.get("request") or {})
-    req.setdefault("baseline", "plan_v0e")
+    req.setdefault("baseline", BASELINE["key"])  # the planner sends model.baseline.key
     req.setdefault("weights", default_weights())
     if scenario["kind"] == "optimize":
         for key, value in (("move_object_id", None), ("top_k", 5), ("min_separation_m", 500), ("exclude", None)):
@@ -331,6 +332,8 @@ def _round_for(spec: dict | None, unit: str | None = None) -> int:
 
 def fragment(state, results: dict, model: dict) -> dict:
     """Register entries for the numbers of every scenario in the results file."""
+    from .locks import plan_name
+    plan = plan_name(state)  # "plan v0e", from plan/plan_meta.json, so the texts follow the plan in plan/
     specs = {k["key"]: k for k in model["kpis"]}
     decimals = {sp["key"]: sp["decimals"] for sp in state._specs}
     labels = {g["key"]: g["label"] for g in model["groups"]}
@@ -393,11 +396,11 @@ def fragment(state, results: dict, model: dict) -> dict:
                 if unchanged:
                     if k["today"] is not None:
                         add(f"{CITY}.{AREA}.baseline.{_seg(key)}.today", k["today"], unit,
-                            f"{sp['label']} today, as the impact model reports it next to plan v0e.",
+                            f"{sp['label']} today, as the impact model reports it next to {plan}.",
                             source(f"{kp}.today", calls, eval_step + " Today's value.", nd), used,
                             assumption_note(key))
                     add(f"{CITY}.{AREA}.baseline.{_seg(key)}.plan", k["plan"], unit,
-                        f"{sp['label']} in plan v0e, the impact model's baseline.",
+                        f"{sp['label']} in {plan}, the impact model's baseline.",
                         source(f"{kp}.plan", calls, eval_step + " The plan's value.", nd), used,
                         assumption_note(key))
                     continue
@@ -408,26 +411,26 @@ def fragment(state, results: dict, model: dict) -> dict:
                     source(f"{kp}.scenario", calls, eval_step + " The scenario's value.", nd), used,
                     assumption_note(key))
                 add(f"{CITY}.{AREA}.{name}.{_seg(key)}.delta", k["delta"], unit,
-                    f"Change of {label} against plan v0e in the scenario: {what}.",
+                    f"Change of {label} against {plan} in the scenario: {what}.",
                     source(f"{kp}.delta", calls, eval_step + " Scenario minus plan.", nd), used,
                     assumption_note(key))
                 if k["delta_pct"] is not None and k["delta_pct"] != 0:
                     add(f"{CITY}.{AREA}.{name}.{_seg(key)}.delta_pct", k["delta_pct"], "%",
-                        f"Change of {label} against plan v0e in percent of the plan's value, in the scenario: {what}.",
+                        f"Change of {label} against {plan} in percent of the plan's value, in the scenario: {what}.",
                         source(f"{kp}.delta_pct", calls, eval_step + " 100 x (scenario - plan) / plan.", 2), used,
                         assumption_note(key))
             if unchanged:
                 continue
             calls = all_calls(receipts)
             add(f"{CITY}.{AREA}.{name}.score.total", ans["score"]["total"], "points",
-                f"Weighted score of the scenario against plan v0e, one point per 1 % of the city: {what}.",
+                f"Weighted score of the scenario against {plan}, one point per 1 % of the city: {what}.",
                 source(f"{base}.score.total", calls, eval_step + " Score of docs/impact-model.md section 5 with "
                        "the scenario's weights.", 4), used)
             for g, v in ans["score"]["by_group"].items():
                 if v is None:
                     continue
                 add(f"{CITY}.{AREA}.{name}.score.{g}", v, "points",
-                    f"Score of the group {labels.get(g, g).lower()} against plan v0e in the scenario: {what}.",
+                    f"Score of the group {labels.get(g, g).lower()} against {plan} in the scenario: {what}.",
                     source(f'{base}.score.by_group.{g}', calls, eval_step + " Mean of the group's scored "
                            "parameters, docs/impact-model.md section 5.", 4), used)
             rel = ans["relocations"]
@@ -456,14 +459,14 @@ def fragment(state, results: dict, model: dict) -> dict:
                 r = c["rank"]
                 cp = f"{base}.candidates[rank={r}]"
                 add(f"{CITY}.{AREA}.{name}.rank{r}.score", c["score"], "points",
-                    f"Weighted score against plan v0e of the optimizer's candidate of rank {r} in the scenario: {what}.",
+                    f"Weighted score against {plan} of the optimizer's candidate of rank {r} in the scenario: {what}.",
                     source(f"{cp}.score", calls, opt_step + " Score of docs/impact-model.md section 5.", 4), used)
                 for d in c["kpi_deltas"]:
                     key = d["key"]
                     sp = specs[key]
                     label = sp["label"][0].lower() + sp["label"][1:]
                     add(f"{CITY}.{AREA}.{name}.rank{r}.{_seg(key)}_delta", d["delta"], sp["unit"],
-                        f"Change of {label} against plan v0e with the optimizer's candidate of rank {r}, in the "
+                        f"Change of {label} against {plan} with the optimizer's candidate of rank {r}, in the "
                         f"scenario: {what}.",
                         source(f"{cp}.kpi_deltas[key={key}].delta", kpi_calls(key, receipts),
                                opt_step + " Scenario minus plan for the candidate.", decimals[key]), used,
@@ -551,10 +554,15 @@ def build_all(only_existing_state=None):
 
 def write_outputs(res: dict, frag: dict, ex: dict) -> list[str]:
     written = []
+    kinds = {f"{EXAMPLES}/{EXAMPLE_FILES[k]}": k for k in ex}
     for rel, obj in [(RESULTS, res), (FRAGMENT, frag)] + [
             (f"{EXAMPLES}/{EXAMPLE_FILES[k]}", v) for k, v in ex.items()]:
         path = REPO_ROOT / rel
         text = text_of(rel, obj)
+        if rel in kinds and path.exists():
+            old = json.loads(path.read_text(encoding="utf-8"))
+            if comparable(kinds[rel], old) == comparable(kinds[rel], obj):
+                continue  # only the measured run time differs: keep the file
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             path.write_text(text, encoding="utf-8")
             written.append(rel)
