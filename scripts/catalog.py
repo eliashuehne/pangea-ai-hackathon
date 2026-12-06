@@ -125,6 +125,24 @@ KNOWN = [
      "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.", None),
     ("data/bonus/*", "bonus",
      "Bonus model output (satellite finds in the hazard zones); see scripts/bonus/.", None),
+    ("data/raw/osm_services_*.json", "raw_external",
+     "OpenStreetMap services around Valencia: Overpass API answer (out center tags) for schools, "
+     "clinics, doctors, hospitals, healthcare=*, fire stations and police in the bounding box of "
+     "data/boundary.geojson, saved unedited; file name carries the UTC download date. ODbL 1.0, "
+     "(c) OpenStreetMap contributors.",
+     {"script": "scripts/fetch_osm_services.py", "command": "python3 -I scripts/fetch_osm_services.py"}),
+    ("data/impact/services.geojson", "impact",
+     "Services inside the Valencia boundary outline from OpenStreetMap, one point per element "
+     "(ways and relations at their centre): kind school, health, health_other, fire_station or "
+     "police, with name, osm_id, osm_type and the matching tag. ODbL 1.0, (c) OpenStreetMap "
+     "contributors. See data/impact/README.md.",
+     {"script": "scripts/fetch_osm_services.py", "command": "python3 -I scripts/fetch_osm_services.py"}),
+    ("data/impact/assumptions.json", "impact",
+     "Sourced assumptions of the city impact model (docs/impact-model.md, section 6): key, value, "
+     "unit, sentence, source, URL and access date per value.", None),
+    ("data/impact/README.md", "doc",
+     "Impact model data: services from OpenStreetMap (query, date, counts, attribution), the "
+     "sourced assumptions and the toolkit export plan.", None),
 ]
 
 

@@ -11,20 +11,30 @@ import math
 import sys
 from pathlib import Path
 
-from ..grid import read_grid
+from ..calllog import LOG as CALLLOG, iter_calls
+from ..grid import Grid as BaseGrid
 
 from ..paths import REPO_ROOT as ROOT
 CONFIG = ROOT / "systems" / "config.json"
-CALLLOG = ROOT / "data" / "calllog.jsonl"
 INSET = 1e-6  # degrees, about 0.1 m, as in backend/twin_api/plan/build.py
 WGS84_A = 6378137.0
 WGS84_E2 = 0.00669437999014
 
 
-def load_config() -> dict:
-    """Read systems/config.json; '--plan DIR' on the command line points the plan inputs to another folder."""
-    with open(CONFIG, encoding="utf-8") as fh:
+def load_config(root: Path | None = None) -> dict:
+    """Read systems/config.json; '--plan DIR' on the command line points the plan inputs to another folder.
+
+    ``root``: read the file under another root, the fixture data source's root (TWIN_FIXTURE_ROOT,
+    /app/repo in the container, where REPO_ROOT is /app and holds no data). The input paths then
+    come back absolute under that root, so the loaders that join ``ROOT / path`` read from it too."""
+    with open((Path(root) if root is not None else ROOT) / "systems" / "config.json", encoding="utf-8") as fh:
         cfg = json.load(fh)
+    if root is not None:
+        for key, val in cfg["inputs"].items():
+            if isinstance(val, dict) and isinstance(val.get("path"), str):
+                val["path"] = str(Path(root) / val["path"])
+            elif isinstance(val, str):
+                cfg["inputs"][key] = str(Path(root) / val)
     if "--plan" in sys.argv:
         d = Path(sys.argv[sys.argv.index("--plan") + 1]).resolve()
         cfg["inputs"]["plan_districts"] = str(d / "districts.geojson")
@@ -42,22 +52,16 @@ def isnan(v) -> bool:
 
 # ---------------------------------------------------------------- call log
 
-def calllog_entries():
-    with open(CALLLOG, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if line:
-                try:
-                    yield json.loads(line)
-                except ValueError:
-                    continue
+def calllog_entries(path: Path | None = None):
+    """Entries of the call log; ``path``: another call log (the fixture root's, see load_config)."""
+    yield from iter_calls(path or CALLLOG, skip_invalid=True)
 
 
-def call_response(call_id: str) -> dict:
-    for e in calllog_entries():
+def call_response(call_id: str, calllog: Path | None = None) -> dict:
+    for e in calllog_entries(calllog):
         if e.get("call_id") == call_id and e.get("status") == "finished":
             return e["response"]
-    raise SystemExit(f"call {call_id} not found in {CALLLOG}")
+    raise SystemExit(f"call {call_id} not found in {calllog or CALLLOG}")
 
 
 def get_path(obj, path: str):
@@ -75,7 +79,7 @@ def get_path(obj, path: str):
 def read_sites_receipts() -> dict:
     """Map site id -> list of (call_id, geometry, site response) from read_sites calls with inline sites."""
     out: dict = {}
-    for e in calllog_entries():
+    for e in iter_calls(CALLLOG, skip_invalid=True):
         if e.get("tool") != "read_sites" or e.get("status") != "finished":
             continue
         args = e.get("args") or {}
@@ -106,26 +110,12 @@ def geom_key(geom) -> str:
 
 # ---------------------------------------------------------------- grids
 
-class Grid:
+class Grid(BaseGrid):
     """All toolkit grids on the shared 100 m layout, bands addressed by name."""
 
     def __init__(self, cfg: dict):
-        self.bands = {}
-        self.meta = None
-        for key in ("grid_people_hazards", "grid_land_energy", "grid_ghi_wind_speed"):
-            path = ROOT / cfg["inputs"][key]["path"]
-            names, bands, meta = read_grid(str(path))
-            if self.meta is None:
-                self.meta = meta
-            else:
-                for k in ("width", "height", "pixel_deg", "west", "north"):
-                    assert abs(meta[k] - self.meta[k]) < 1e-12, f"grid layout differs: {path}"
-            for n, b in zip(names, bands):
-                self.bands.setdefault(n, b)
-        m = self.meta
-        self.w, self.h, self.px = m["width"], m["height"], m["pixel_deg"]
-        self.west, self.north = m["west"], m["north"]
-        self.n = self.w * self.h
+        keys = ("grid_people_hazards", "grid_land_energy", "grid_ghi_wind_speed")
+        super().__init__(*(ROOT / cfg["inputs"][k]["path"] for k in keys), first_wins=True)
         pop = self.bands["population"]
         self.valid = [not isnan(pop[i]) for i in range(self.n)]
         self.zones = cfg["zones"]
@@ -140,20 +130,15 @@ class Grid:
     def idx(self, r: int, c: int) -> int:
         return r * self.w + c
 
-    def cell_of(self, lon: float, lat: float):
-        c = int(math.floor((lon - self.west) / self.px))
-        r = int(math.floor((self.north - lat) / self.px))
-        if 0 <= r < self.h and 0 <= c < self.w:
-            return self.idx(r, c)
-        return None
-
     def bounds(self, i: int):
         r, c = self.rc(i)
         w = self.west + c * self.px
         n = self.north - r * self.px
         return w, n - self.px, w + self.px, n  # west, south, east, north
 
-    def center(self, i: int):
+    def centre(self, i: int):
+        # midpoint of bounds(): can differ from the base centre() in the last
+        # bit, and the energy outputs are built on this one
         w, s, e, n = self.bounds(i)
         return (w + e) / 2, (s + n) / 2
 
@@ -213,11 +198,12 @@ def point_in_multipolygon(x: float, y: float, mp) -> bool:
     return False
 
 
-def inside_fractions(grid: Grid, cfg: dict, sub: int = 4) -> list:
+def inside_fractions(grid: Grid, cfg: dict, sub: int = 4, calllog: Path | None = None) -> list:
     """Share of each valid cell inside the city: 1 for interior cells; for edge
     cells, the share of sub x sub sample points inside the find_place preview
-    boundary (a simplified geometry, so edge values are estimates)."""
-    resp = call_response(cfg["inputs"]["boundary"]["call_id"])
+    boundary (a simplified geometry, so edge values are estimates). ``calllog``:
+    the call log that holds the find_place answer (default: the repo's)."""
+    resp = call_response(cfg["inputs"]["boundary"]["call_id"], calllog)
     cand = [c for c in resp["payload"]["candidates"] if c.get("ref") == cfg["inputs"]["boundary"]["ref"]][0]
     geom = cand["preview"]
     mp = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
@@ -262,7 +248,7 @@ def plan_cells(grid: Grid, path: Path) -> dict:
             for r in range(r0, r1 + 1):
                 for c in range(c0, c1 + 1):
                     if 0 <= r < grid.h and 0 <= c < grid.w:
-                        cx, cy = grid.center(grid.idx(r, c))
+                        cx, cy = grid.centre(grid.idx(r, c))
                         if point_in_ring(cx, cy, ring):
                             cells.add(grid.idx(r, c))
         out[f["properties"].get("id") or f.get("id")] = cells
