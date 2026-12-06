@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RULES = ROOT / "docs" / "twin-design.md"
 E1_CODE = ROOT / "web" / "src" / "twin" / "e1" / "code.ts"
+LOOK = ROOT / "web" / "src" / "twin" / "look.ts"
+VIEW_PREFERENCES = ROOT / "web" / "src" / "twin" / "viewPreferences.ts"
 
 # Subject in the palette table of the rules -> key of `hue` in web/src/twin/e1/code.ts.
 SUBJECTS = {
@@ -109,3 +111,25 @@ def test_rule_files_point_to_the_design_rules():
         f"{missing} no longer link docs/twin-design.md: the design rules of the twin screen are binding "
         "(Johannes, 2026-12-05); keep the pointer when you rewrite a rule file"
     )
+
+
+def test_the_twin_starts_as_the_model_city_by_day():
+    """Section 1 of the rules: without a parameter the twin shows the look `model`, by day, on the generated city."""
+    look = LOOK.read_text(encoding="utf-8")
+    found = re.search(r'export function lookFromUrl\([^)]*\)[^{]*\{\s*return [^;]*\?\s*"(\w+)"\s*:\s*"(\w+)";', look)
+    assert found, "web/src/twin/look.ts has no lookFromUrl that returns one of two looks"
+    assert found.group(2) == "model", (
+        f"web/src/twin/look.ts: without ?look= the twin shows the look {found.group(2)!r}; "
+        "docs/twin-design.md, section 1, sets the model city as the default look"
+    )
+    prefs = VIEW_PREFERENCES.read_text(encoding="utf-8")
+    block = re.search(r"export function defaultViewPreferences\(\)[^{]*\{(.*?)\n\}", prefs, re.S)
+    assert block, "web/src/twin/viewPreferences.ts has no defaultViewPreferences"
+    assert re.search(r'\btime:\s*"day"', block.group(1)), (
+        "web/src/twin/viewPreferences.ts: the twin does not start by day (docs/twin-design.md, section 1)"
+    )
+    assert re.search(r'\bmodel:\s*"generated"', block.group(1)), (
+        "web/src/twin/viewPreferences.ts: the twin does not start on the generated city; "
+        "the Google 3D tiles are a world behind a switch (docs/twin-design.md, section 1)"
+    )
+
