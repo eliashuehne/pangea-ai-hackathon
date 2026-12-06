@@ -91,6 +91,15 @@
    "moved_in": 34657
   }
  },
+ "move_ins_v0e_port_box": {
+  "rule": "east of 0.329 W and south of 39.452 N",
+  "cells": 97,
+  "moved_in": 20651
+ },
+ "moves_v0e": {
+  "mean_distance_m": 1798,
+  "max_distance_m": 16479
+ },
  "move_ins_v0f": {
   "south_of_channel": {
    "cells": 0,

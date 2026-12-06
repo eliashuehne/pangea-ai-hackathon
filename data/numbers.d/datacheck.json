@@ -542,6 +542,96 @@
    ]
   },
   {
+   "id": "valencia.datacheck.v0e_port_box.moved_in",
+   "value": 20651,
+   "unit": "residents",
+   "text": "Residents that plan v0e moved onto cells east of 0.329 W and south of 39.452 N, the first port rule of the check before the traced polygon.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "move_ins_v0e_port_box.moved_in",
+    "step": "Residents that plan v0e moved onto cells east of 0.329 W and south of 39.452 N, the first port rule of the check before the traced polygon.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_moves.mean_distance_m",
+   "value": 1798,
+   "unit": "m",
+   "text": "Mean move of plan v0e, before the v0f rules.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "moves_v0e.mean_distance_m",
+    "step": "Mean move of plan v0e, before the v0f rules.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
+   "id": "valencia.datacheck.v0e_moves.max_distance_m",
+   "value": 16479,
+   "unit": "m",
+   "text": "Longest move of plan v0e, before the v0f rules.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/datacheck/findings.py",
+    "command": "python -m twin_api.datacheck.findings --write (from backend/)",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/raw/9800863458d2fb85_export-features-waterways.geojson",
+     "plan/cells.csv",
+     "backend/twin_api/plan/build.py"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "9800863458d2fb85"
+    ],
+    "output": "data/datacheck/valencia.json",
+    "path": "moves_v0e.max_distance_m",
+    "step": "Longest move of plan v0e, before the v0f rules.",
+    "round": 0
+   },
+   "used_in": [
+    "readme"
+   ]
+  },
+  {
    "id": "valencia.datacheck.v0e_south_and_port.moved_in",
    "value": 34657,
    "unit": "residents",

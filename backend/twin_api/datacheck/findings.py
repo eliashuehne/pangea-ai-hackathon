@@ -79,7 +79,7 @@ def cells(path: Path):
         yield from csv.DictReader(fh)
 
 
-def rebuild_v0e() -> list[dict]:
+def rebuild_v0e(with_meta: bool = False):
     from ..plan import build
     with tempfile.TemporaryDirectory() as tmp:
         plan_dir, build.PLAN, build.EXCLUDE_V0F = build.PLAN, Path(tmp), False
@@ -90,7 +90,9 @@ def rebuild_v0e() -> list[dict]:
                 build.main(["build"])
         finally:
             build.PLAN, build.EXCLUDE_V0F = plan_dir, True
-        return list(cells(Path(tmp) / "cells.csv"))
+        rows = list(cells(Path(tmp) / "cells.csv"))
+        meta = json.loads((Path(tmp) / "plan_meta.json").read_text())
+        return (rows, meta) if with_meta else rows
 
 
 def move_ins(rows, line) -> dict:
@@ -167,7 +169,11 @@ def compute() -> dict:
                 zone_region(lon, lat, line) == "old_bed":
             leave_old_bed += p
 
-    v0e = rebuild_v0e()
+    v0e, v0e_meta = rebuild_v0e(with_meta=True)
+    # The first port rule of the check, before the polygon: east of 0.329 W and south
+    # of 39.452 N. Kept for comparison with the polygon.
+    box = [r for r in v0e if float(r["moved_in"] or 0) > 0
+           and float(r["lon"]) > -0.329 and float(r["lat"]) < 39.452]
     return {
         "about": "Our check of the toolkit data for Valencia; see backend/twin_api/datacheck/findings.py.",
         "inputs": {"call_ids": CALLS,
@@ -182,6 +188,11 @@ def compute() -> dict:
             "note": "Source cells are the same in plan v0e and v0f.",
         },
         "move_ins_v0e": move_ins(v0e, line),
+        "move_ins_v0e_port_box": {"rule": "east of 0.329 W and south of 39.452 N",
+                                  "cells": len(box),
+                                  "moved_in": round(sum(float(r["moved_in"]) for r in box))},
+        "moves_v0e": {"mean_distance_m": v0e_meta["move_distance_mean_m"],
+                      "max_distance_m": v0e_meta["move_distance_max_m"]},
         "move_ins_v0f": move_ins(v0f, line),
     }
 
@@ -223,6 +234,12 @@ ENTRIES = [
      "Residents that plan v0e moved onto port land (container terminals, car terminal, tank farm, quays)."),
     ("v0e_port.cells", "move_ins_v0e.port.cells", "count",
      "100 m cells on port land that took move-ins in plan v0e."),
+    ("v0e_port_box.moved_in", "move_ins_v0e_port_box.moved_in", "residents",
+     "Residents that plan v0e moved onto cells east of 0.329 W and south of 39.452 N, the first port rule of the check before the traced polygon."),
+    ("v0e_moves.mean_distance_m", "moves_v0e.mean_distance_m", "m",
+     "Mean move of plan v0e, before the v0f rules."),
+    ("v0e_moves.max_distance_m", "moves_v0e.max_distance_m", "m",
+     "Longest move of plan v0e, before the v0f rules."),
     ("v0e_south_and_port.moved_in", "move_ins_v0e.south_and_port.moved_in", "residents",
      "Residents that plan v0e moved south of the channel or onto port land, and that plan v0f places elsewhere."),
     ("v0f_south_and_port.moved_in", "move_ins_v0f.south_and_port.moved_in", "residents",
