@@ -1,5 +1,7 @@
 # Surface study for the Valencia twin
 
+Johannes chose O2 "one bar" on 5 December 2026. It now runs in the twin itself: `twin/src/core/surface.js` and `surface.css`, switched on with `?skin=o2` (see `twin/README.md`). This folder keeps the study that led to the choice.
+
 Design study, not for merge. It shows three surfaces for the twin over captures of the world, in the same five states, so that Johannes can choose one. The technology of the world behind it is open, so the surface is plain HTML and CSS without a framework and lies over any map. The chosen surface is then wired into the twin.
 
 ## Open it
@@ -36,7 +38,7 @@ The orthophoto is the PNOA of the IGN (CC BY 4.0). The surface shows the attribu
 | `study.css` | shared pieces (number, flag, receipt, comparison, folds, segmented switch, caption), then one block per surface |
 | `study.js` | data loading, the topic (one statement for the current selection), the three render functions, input |
 | `legends.json`, `picked.json`, `inventory-current.json`, `words.json` | legend texts of the twin, the card the twin returns for the click in the scene `district`, the lines and word count of the current panel, the word counts of the three surfaces |
-| `tools/` | `world.js` (captures of the world), `shots.js` (screenshots of the study), `legends.js` (legend dump and inventory). They need `playwright-core` and Chrome: `PLAYWRIGHT_CORE=<path to playwright-core> node twin/study-ui/tools/shots.js <outdir>` |
+| `tools/` | `world.js` (captures of the world), `shots.js` (screenshots of the study), `legends.js` (legend dump and inventory), `twin-shots.js` and `clip.js` (screenshots and a clip of the chosen surface in the running twin, `?skin=o2`). They need `playwright-core` and Chrome: `PLAYWRIGHT_CORE=<path to playwright-core> node twin/study-ui/tools/shots.js <outdir>` |
 
 ## Pieces to port
 

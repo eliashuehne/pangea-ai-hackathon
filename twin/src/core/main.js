@@ -8,10 +8,14 @@ import { createIO } from './io.js';
 import { createNumbers, formatValue } from './numbers.js';
 import { createKeys } from './keys.js';
 import { createUI } from './ui.js';
-import { createSurfaceUI } from './surface-twin.js'; // ?skin=o2: the surface "one bar"
+import { createSurfaceUI } from './surface-twin.js'; // the surface "one bar"
 import { WORLD, WORLD_ID, SAT_START, PHOTO } from './world.js'; // design study: world looks
 
-const MODULE_IDS = WORLD
+// Design study, not for merge: ?under=<url> loads a three.js city in a frame behind the transparent
+// canvas and sends it the camera. That page draws ground, buildings, trees and light; this twin keeps
+// its layers, its flight and its cards. See "city under the canvas" below.
+const UNDER = new URLSearchParams(location.search).get('under');
+const MODULE_IDS = WORLD && !UNDER
   ? ['ground', 'city', 'hazards', 'plan', 'network', 'systems', 'growth']
   : ['city', 'hazards', 'plan', 'network', 'systems', 'growth']; // load list and draw order
 const HOME = { longitude: -0.3745, latitude: 39.468, zoom: 12.3, pitch: 52, bearing: -16 };
@@ -296,8 +300,9 @@ const ctx = {
   ui: null // set below
 };
 
-// ?skin=o2 selects the surface "one bar" (surface-twin.js). Without the parameter the panel of ui.js stays.
-ui = (params.get('skin') === 'o2' ? createSurfaceUI : createUI)({
+// The surface "one bar" (surface-twin.js) is the standard surface, chosen by Johannes on 5 December 2026.
+// ?skin=classic keeps the panel of ui.js, for scripts that need #panel or #card.
+ui = (params.get('skin') === 'classic' ? createUI : createSurfaceUI)({
   state,
   controls,
   modules,
@@ -342,11 +347,12 @@ try {
   ui.status('webgl', `This twin needs WebGL2. ${e.message}`, true);
   throw e;
 }
-// The shadow pass of the world looks breaks picking in deck.gl 9.4: with the lighting effect on, no
-// object is found, so no click opens a card. Picking therefore runs without the effect. The layers
-// have to drop the shadow module from their shaders first and take it back afterwards, which deck.gl
-// does on a layer update; each pick costs about half a second that way.
-if (WORLD) {
+// With deck.gl's shadow pass on (?shadow=1 in a world look), picking finds no object in deck.gl 9.4, so
+// no click opens a card. Picking then runs without the lighting effect: the layers drop the shadow
+// module from their shaders before the pick and take it back after, on a forced layer update, at
+// about half a second per pick. No world runs the shadow pass by default, so a normal click picks
+// directly.
+if (WORLD && WORLD.light.shadow) {
   const pick = deckgl.pickMultipleObjects.bind(deckgl);
   const refresh = (reason) => {
     const lm = deckgl.layerManager;
@@ -436,6 +442,83 @@ function photoLayer() {
   return photo;
 }
 
+// ---------------------------------------------------------------- city under the canvas (design study)
+// With ?under=<url> the ground, the streets and the roof outlines are left to the page in the frame.
+// The buildings stay in this canvas with opacity 0: they draw no colour, but they still write depth
+// and still take clicks, so a layer behind a building is hidden by it as before.
+const UNDER_LEAVE_OUT = ['city-ground', 'city-landcover', 'city-waterways', 'city-roads', 'city-railways', 'city-outline'];
+let postUnder = null; // set below when ?under is used; called at the end of every frame
+function underLayers(layers) {
+  const out = [];
+  for (const l of layers) {
+    if (UNDER_LEAVE_OUT.some((prefix) => l.id.startsWith(prefix))) continue;
+    out.push(l.id.startsWith('city-buildings') ? l.clone({ opacity: 0, shadowEnabled: false }) : l);
+  }
+  return out;
+}
+if (UNDER) {
+  document.body.dataset.under = '0'; // '1' once the page in the frame reports that it is ready
+  const under = document.createElement('iframe');
+  under.id = 'under';
+  // Times of day. The page under the canvas has day, golden hour and night (?time=). ?time= on this page
+  // sets it there as well; without it the inner address decides.
+  const TIMES = ['day', 'golden', 'night'];
+  const innerUrl = new URL(UNDER, location.href);
+  let underTime = TIMES.includes(params.get('time')) ? params.get('time') : TIMES.includes(innerUrl.searchParams.get('time')) ? innerUrl.searchParams.get('time') : 'day';
+  innerUrl.searchParams.set('time', underTime);
+  under.src = innerUrl.href;
+  // The bar of the surface shows the times of day once shared.time exists. Day and golden hour switch in
+  // the frame alone. Night also changes the colours of this twin's layers (E1 for a dark ground), and those
+  // are fixed at load, so a change to or from night reloads this page with ?time= and keeps the camera,
+  // the mode and the switches.
+  ctx.shared.time = {
+    options: [{ id: 'day', label: 'Day', icon: 'day' }, { id: 'golden', label: 'Evening light', icon: 'golden' }, { id: 'night', label: 'Night', icon: 'night' }],
+    get: () => underTime,
+    set(id) {
+      if (!TIMES.includes(id) || id === underTime) return;
+      const reload = (underTime === 'night') !== (id === 'night');
+      underTime = id;
+      if (!reload) {
+        if (under.contentWindow) under.contentWindow.postMessage({ type: 'twin-time', time: id }, '*');
+        set({}, { instant: true }); // the surface reads the new time
+        return;
+      }
+      const u = new URL(location.href);
+      const v = currentView;
+      u.searchParams.set('time', id);
+      u.searchParams.set('view', [v.longitude, v.latitude, v.zoom, v.pitch, v.bearing].map((x) => +Number(x).toFixed(5)).join(','));
+      for (const k of ['scene', 'play', 'autoplay', 'lead']) u.searchParams.delete(k);
+      if (state.mode === 'plan') u.searchParams.set('mode', 'plan');
+      else u.searchParams.delete('mode');
+      const on = Object.keys(state.on).filter((k) => state.on[k]);
+      if (on.length) u.searchParams.set('on', on.join(','));
+      else u.searchParams.delete('on');
+      location.href = u.href;
+    }
+  };
+  under.setAttribute('aria-hidden', 'true');
+  under.tabIndex = -1;
+  document.body.insertBefore(under, document.getElementById('map'));
+  let sent = '';
+  const post = () => {
+    const v = currentView;
+    const key = [v.longitude, v.latitude, v.zoom, v.pitch, v.bearing, window.innerHeight].join(',');
+    if (key === sent || !under.contentWindow) return;
+    sent = key;
+    under.contentWindow.postMessage({ type: 'twin-view', view: { longitude: v.longitude, latitude: v.latitude, zoom: v.zoom, pitch: v.pitch, bearing: v.bearing } }, '*');
+  };
+  window.addEventListener('message', (e) => {
+    if (e.source !== under.contentWindow || !e.data || e.data.type !== 'twin-under-ready') return;
+    sent = '';
+    post();
+    document.body.dataset.under = '1';
+  });
+  // Sent at the end of the frame, after the flight has set the camera of this frame. deck.gl draws that
+  // camera in the next frame, and the page in the frame receives it before its next frame, so both show
+  // the same camera in the same frame. (Sent before the flight step, the city was one frame behind.)
+  postUnder = post;
+}
+
 // ---------------------------------------------------------------- frame loop
 function render() {
   dirty = false;
@@ -450,6 +533,7 @@ function render() {
     }
   }
   if (THEME === 'photo') layers = [photoLayer(), ...layers.filter((l) => !PHOTO_HIDE.has(l.id))];
+  if (UNDER) layers = underLayers(layers);
   deckgl.setProps({ layers });
   ui.tick();
 }
@@ -480,6 +564,7 @@ function frame(now) {
     }
   }
   if (active || dirty) render();
+  if (postUnder) postUnder();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

@@ -51,6 +51,7 @@ export function createSurface(root, host) {
   };
   const slots = {};
   let signature = '';
+  let saySubject = '';
 
   const captionShown = () => !!S.view.caption && !S.view.captionOff;
 
@@ -68,8 +69,11 @@ export function createSurface(root, host) {
     if (!PIECES.statement) return;
     const t = object ? PIECES.detail.topic(S, object) : PIECES.statement.topic(S);
     S.el.say.style.setProperty('--c', t.color || 'var(--o2-ink-3)');
-    if (S.write(S.el.sayBody, PIECES.statement.html(S, t))) {
-      // restart the short fade of the statement
+    S.write(S.el.sayBody, PIECES.statement.html(S, t));
+    // A new statement fades in. Opening a receipt or a fold of the same statement does not fade again.
+    const subject = `${t.object ? 'object' : 'statement'}|${t.title || ''}|${t.kicker || ''}|${host.state().mode}`;
+    if (subject !== saySubject) {
+      saySubject = subject;
       S.el.sayBody.style.animation = 'none';
       void S.el.sayBody.offsetWidth;
       S.el.sayBody.style.animation = '';

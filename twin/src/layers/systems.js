@@ -660,7 +660,7 @@ export default {
     if (!d || !d.p) return null;
     const lid = String(info.layer && info.layer.id);
     const isFind = lid.startsWith('systems-finds');
-    const card = isFind ? this.findCard(d.p) : this.siteCard(d, ctx);
+    const card = isFind ? this.findCard(d.p) : E1 ? e1.card(this.siteCard(d, ctx)) : this.siteCard(d, ctx);
     this.selected = isFind ? null : d;
     const limit = !isFind && d.p.system === 'shelters' ? Number(d.p.walk_limit_m) : NaN;
     this.selectedRing = limit > 0 && d.position ? [{ position: [d.position[0], d.position[1], CATCHMENT_LIFT_M], radius: limit }] : null;

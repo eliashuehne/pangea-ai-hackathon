@@ -1,5 +1,7 @@
-// World looks (design study). ?world=w1 | w2 | w3 picks one. Without the parameter the twin keeps
-// its night look, so nothing changes for the other modules.
+// World looks. ?world=w1 | w2 | w3 picks one. Without the parameter the twin opens in w3, the model
+// city Johannes chose on 5 December 2026. ?world=none keeps the first look of the twin (night, or the
+// day look and the study themes): a URL that asks for one of those with ?look= or ?theme= and names
+// no world gets it as before, so earlier links show what they showed.
 //
 // A world sets: the palette (ground, buildings, streets, text), the land-cover colours, the material
 // and sunlight of extruded geometry, the sky and haze behind and above the map, and whether the
@@ -160,11 +162,22 @@ export const WORLDS = {
     canvasFilter: 'saturate(1.12) contrast(1.03)',
     tiltShift: true,
     trees: true,
+    savedGround: true, // twin/assets/world/w3/, written by twin/tools/bake_ground.cjs
     ground: 'cover'
   }
 };
 
-export const WORLD_ID = (params.get('world') || '').toLowerCase();
+const DEFAULT_WORLD = 'w3';
+const NO_WORLD = ['none', 'night', 'off', '0']; // ?world=none: no world look
+const asked = (params.get('world') || '').toLowerCase();
+/** The id of the world in use, or '' without a world look. */
+export const WORLD_ID = (() => {
+  if (WORLDS[asked]) return asked;
+  if (NO_WORLD.includes(asked)) return '';
+  if (!asked && (params.has('look') || params.has('theme'))) return ''; // an earlier look was asked for by name
+  if (asked) console.warn(`[twin] unknown world "${asked}", showing ${DEFAULT_WORLD}. Known: ${Object.keys(WORLDS).join(', ')}, none.`);
+  return DEFAULT_WORLD;
+})();
 export const WORLD = WORLDS[WORLD_ID] || null;
 if (WORLD) {
   if (params.get('shadow') === '1') WORLD.light.shadow = WORLD.light.shadowTint; // ?shadow=1: deck.gl's shadow pass on (see the note at w1)

@@ -10,7 +10,7 @@
 
 import { PALETTE, rgb, smooth, clamp01 } from '../../core/style.js';
 import { SOURCES } from '../../core/sources.js';
-import { CODE, SPACINGS_M, spacingIndex, tone, shortCard } from './code.js';
+import { CODE, GOLDEN, SPACINGS_M, spacingIndex, timeOfDay, tone, shortCard } from './code.js';
 import { blur, contour, chain, paintFlat, paintSteps, hatch, lattice } from './zones.js';
 
 const SCALE_50 = 4; // painted pixels per 50 m cell: about 12 m per pixel
@@ -150,7 +150,8 @@ export async function prepare(mod, ctx) {
       heat: tone('heat'),
       standing: rgb(PALETTE.waterBody, 235),
       freedEdge: tone('plan', CODE.plan.edge.alpha),
-      ghost: tone(CODE.plan.ghost.color, CODE.plan.ghost.alpha)
+      ghost: tone(CODE.plan.ghost.color, CODE.plan.ghost.alpha),
+      casing: tone(GOLDEN.casing, GOLDEN.alpha)
     }
   };
   // hatch and stipple change their set with the zoom: draw again when the user moves the camera
@@ -192,17 +193,24 @@ export function layers(mod, state, ctx) {
     out.push(new deck.PolygonLayer({ id: 'hazards-plan-ghosts', ...flat, data: zoned, visible: plan > 0.5, getPolygon: POLYGON, filled: false, stroked: true, getLineColor: E.c.ghost, getLineWidth: CODE.plan.ghost.px, lineWidthUnits: 'pixels', opacity: smooth(clamp01((plan - 0.5) * 2)) }));
   }
 
+  // at golden hour heat and wildfire get a dark casing under their lines and dots (GOLDEN in e1/code.js)
+  const golden = timeOfDay(ctx) === 'golden';
+  const cased = GOLDEN.line_extra_px * 2;
+
   // ---- heat: the whole city, outlined
   if (mod.boundary) {
     out.push(new deck.GeoJsonLayer({ id: 'hazards-heat', ...flat, data: mod.boundary, visible: heat > 0, filled: true, stroked: false, getFillColor: E.c.heatFill, opacity: heat, material: false, pickable: true }));
+    if (golden) out.push(new deck.GeoJsonLayer({ id: 'hazards-heat-casing', ...flat, data: mod.boundary, visible: heat > 0, filled: false, stroked: true, getLineColor: E.c.casing, getLineWidth: CODE.heat.edge_px + cased, lineWidthUnits: 'pixels', opacity: heat }));
     out.push(new deck.GeoJsonLayer({ id: 'hazards-heat-line', ...flat, data: mod.boundary, visible: heat > 0, filled: false, stroked: true, getLineColor: E.c.heat, getLineWidth: CODE.heat.edge_px, lineWidthUnits: 'pixels', opacity: heat }));
   }
 
   // ---- wildfire: tint, stipple, edge
   out.push(new deck.SolidPolygonLayer({ id: 'hazards-fire', material: false, ...flat, data: mod.fire, visible: fire > 0, getPolygon: RING, getFillColor: E.c.fireFill, opacity: fire, pickable: true }));
   E.fire.dots.forEach((pts, i) => {
+    if (golden) out.push(new deck.ScatterplotLayer({ id: `hazards-fire-dots-casing-${i}`, ...flat, data: pts, visible: fire > 0 && i === set, getPosition: SELF, getRadius: CODE.fire.dot.px + GOLDEN.dot_extra_px, radiusUnits: 'pixels', getFillColor: E.c.casing, opacity: fire }));
     out.push(new deck.ScatterplotLayer({ id: `hazards-fire-dots-${i}`, ...flat, data: pts, visible: fire > 0 && i === set, getPosition: SELF, getRadius: CODE.fire.dot.px, radiusUnits: 'pixels', getFillColor: E.c.fireDot, opacity: fire }));
   });
+  if (golden) out.push(line('hazards-fire-edge-casing', E.fire.edge, E.c.casing, CODE.fire.edge_px + cased, { visible: fire > 0, opacity: fire }));
   out.push(line('hazards-fire-edge', E.fire.edge, E.c.fire, CODE.fire.edge_px, { visible: fire > 0, opacity: fire }));
 
   // ---- river: standing water, then the stepped fill of each stage. They lie under the coast hatch,

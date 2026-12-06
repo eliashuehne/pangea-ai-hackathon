@@ -1,12 +1,18 @@
 // A clicked object: its sentence, its figures and their receipts.
-// The card comes from the twin: {kicker, title, rows, note, source, lead?}. The rows are those of the
-// card contract in twin/README.md. A card may bring its own sentence in `lead`.
+// The card comes from the twin: {kicker, title, rows, note, source}, the card contract of twin/README.md,
+// and two optional members:
+//   lead     the sentence of the object: a string, or a list of strings and pointers at rows
+//            ({row: label, unit: true|false}). A pointer becomes the value of that row, as a number
+//            that opens its receipt.
+//   compare  {rows: [{label, row, plan}], delta: {row, sign, words}}: two bars from two rows, and the
+//            difference as a chip.
+// Without `lead` the object shows its title and its first rows.
 
 import { esc } from './dom.js';
 import { rowValue, flag, formatValue } from './receipts.js';
 import { compare } from './statement.js';
 
-const ROWS_SHOWN = 5; // rows of a card that show without a click
+const ROWS_SHOWN = 5; // rows of a card that show without a click when it has no sentence
 
 const figHTML = (S, r) => {
   const v = rowValue(S, r);
@@ -16,31 +22,34 @@ const figHTML = (S, r) => {
 /** The topic of an object, in the form that statement.html draws. */
 export function topic(S, c) {
   const rows = (c.rows || []).filter(Boolean);
-  const find = (label) => rows.find((r) => r.label === label);
-  const used = new Set();
-  let lead = c.lead ? esc(c.lead) : '';
+  const byLabel = (label) => rows.find((r) => r.label === label);
+  const part = (p) => {
+    if (typeof p === 'string') return esc(p);
+    const r = p && byLabel(p.row);
+    if (!r) return '';
+    const v = rowValue(S, r, { unit: !!p.unit });
+    return v.html;
+  };
+  const lead = Array.isArray(c.lead) ? c.lead.map(part).join('') : c.lead ? esc(c.lead) : '';
+
   let cmp = '';
-  // A district of the plan gets its sentence and its comparison from three of its rows,
-  // until the plan module sets `lead` itself.
-  const inPlan = find('Residents in the plan');
-  const today = find('Residents here today');
-  const movedIn = find('Residents moving in');
-  if (!lead && inPlan && today && movedIn) {
-    const a = rowValue(S, today, { unit: false });
-    const b = rowValue(S, inPlan, { unit: false });
-    const m = rowValue(S, movedIn, { unit: false });
-    lead = `${b.html} residents live here in the plan. ${m.html} of them move in.`;
-    cmp = compare(
-      [
-        { label: 'Today', value: a.raw, html: a.html, flag: a.flagText },
-        { label: 'Plan', value: b.raw, html: b.html, flag: b.flagText, plan: true, active: true }
-      ],
-      typeof m.raw === 'number' ? `<span class="o2-delta is-static">+${esc(formatValue(m.raw))}</span><span class="o2-delta-words">residents move in</span>` : '',
-      'var(--o2-ink-3)'
-    );
-    [inPlan, today, movedIn].forEach((r) => used.add(r));
+  if (c.compare && Array.isArray(c.compare.rows)) {
+    const bars = c.compare.rows
+      .map((b) => {
+        const r = byLabel(b.row);
+        if (!r) return null;
+        const v = rowValue(S, r, { unit: false });
+        return { label: b.label, value: typeof v.raw === 'number' ? v.raw : 0, html: v.html, flag: v.flagText, plan: !!b.plan, active: !!b.plan };
+      })
+      .filter(Boolean);
+    const d = c.compare.delta && byLabel(c.compare.delta.row);
+    const dv = d ? rowValue(S, d, { unit: false }) : null;
+    const chip = dv && typeof dv.raw === 'number' ? `<span class="o2-delta is-static">${esc(c.compare.delta.sign || '')}${esc(formatValue(dv.raw))}</span><span class="o2-delta-words">${esc(c.compare.delta.words || '')}</span>` : '';
+    if (bars.length === c.compare.rows.length) cmp = compare(bars, chip, 'var(--o2-ink-3)');
   }
-  const figures = rows.filter((r) => !used.has(r)).map((r) => figHTML(S, r));
+
+  // With a sentence, every row sits behind "All figures". Without one, the first rows show.
+  const figures = rows.map((r) => figHTML(S, r));
   const shown = lead ? [] : figures.slice(0, ROWS_SHOWN);
   return { object: true, color: 'var(--o2-plan)', kicker: c.kicker || '', title: c.title || '', lead, cmp, shown, rest: figures.slice(shown.length), note: c.note || '', source: c.source || '' };
 }

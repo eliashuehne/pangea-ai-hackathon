@@ -35,15 +35,16 @@ URL parameters: `?network=<folder>`, `?growth=<folder>`, `?systems=<folder>`, `?
 
 ## The surface "one bar"
 
-`?skin=o2` replaces the panel by the surface that Johannes chose on 5 December (design O2): one bar at the bottom with the worst cases, today and plan, the ground, the time of day and the flight, and one statement at the top that changes with the selection. Use it with a world look, for example `?skin=o2&world=w3`. Without the parameter the panel stays as it is.
+The twin opens with the surface that Johannes chose on 5 December (design O2): one bar at the bottom with the worst cases, today and plan, the ground, the time of day and the flight, and one statement at the top that changes with the selection. It is made for the world looks, for example `?world=w3`. `?skin=classic` shows the panel of `ui.js` instead.
 
 - A click on a number opens its receipt. A missing registry id shows "receipt missing".
+- A clicked object reads as one sentence with its figures behind "All figures".
 - The ground switch of the bar changes between the drawn world and the aerial photo (key `S`). A switch for the time of day appears as soon as a part of the twin offers times of day (`ctx.shared.time`).
 - The button with three dots opens the other layers. "About the data" (key `I`) holds the legends of the modules and the list of keys.
 - While the flight runs, the bar shows pause, the scenes and the time. `?cap=film` shows the caption without a box.
-- `?ui=0`, the key `H` and the selectors below work as before. `#all` sits in the menu behind `#o2-more`; the key `0` does the same.
+- `?ui=0`, the key `H` and the selectors below work as before. The switches of the worst cases are in the bar. `#all` and the switches of the other layers (`#ctl-power` and the like) exist while the menu behind `#o2-more` is open; their keys and `window.twin.toggle(id)` work at any time.
 
-The surface is separate from the twin: `src/core/surface/` holds it and its interface (`src/core/surface/README.md`), `src/core/surface-twin.js` connects it to this twin. `src/core/ui.js` is unchanged.
+The surface is separate from the twin: `src/core/surface/` holds it and its interface (`src/core/surface/README.md`), `src/core/surface-twin.js` connects it to this twin, `src/core/surface-leads.js` gives each kind of object its sentence.
 
 ## Recording with demoreel
 
@@ -193,12 +194,12 @@ In the browser console the same object is `twin`, for example `twin.set({on: {ri
 - Text on screen is English. Every sentence states what is the case: who, what, how much, from which source. No slogans, no punchlines, no personification, no sentence fragments for effect. Short labels on switches and cards are fine.
 - Animate from the `dt` that `ctx.onFrame` passes, from `state.t` or with deck.gl transitions. These follow the page clock that demoreel slows for recording. Do not time animations with a clock of your own.
 
-## World looks (design study)
+## World looks
 
-`?world=w1` (map by day), `?world=w2` (aerial photo) or `?world=w3` (model city) replaces the night look with a daylight world: palette, land-cover colours, sunlight with shadows between buildings, sky and haze. Without the parameter nothing changes. `S` or `?sat=1` switches every world to the aerial photo; `?tiles=0` uses only the photos saved in `twin/assets/ortho/` (no network). The worlds run without the shadow pass of deck.gl, because line layers are not drawn under it; `?shadow=1` switches it on for comparisons.
+The twin opens in the world `w3`, the model city Johannes chose on 5 December: a daylight world with its own palette, land-cover colours, sunlight, sky and haze. `?world=w1` (map by day) and `?world=w2` (aerial photo) select the other worlds; `?world=none` keeps the first look of the twin (night), and a URL with `?look=` or `?theme=` and no `?world` shows that look as before. `S` or `?sat=1` switches every world to the aerial photo; `?tiles=0` uses only the photos saved in `twin/assets/ortho/` (no network). The worlds run without the shadow pass of deck.gl, because line layers are not drawn under it; `?shadow=1` switches it on for comparisons.
 
 - `src/core/world.js` holds the three worlds as data. `src/core/style.js` applies the palette before the layer modules load.
-- `src/layers/ground.js` draws the ground: the 20 m land cover painted in the colours of the world, or the aerial photo.
+- `src/layers/ground.js` draws the ground: the 20 m land cover painted in the colours of the world, or the aerial photo. For `w3` the painted ground and the tree-cover share are saved in `assets/world/w3/` (1.4 MB), so the twin loads them instead of reading the 20 m land cover at every start; `tools/bake_ground.cjs` writes them, and the twin paints the ground itself when the colours of the world no longer match the saved files. The sharper aerial photos are loaded when the aerial photo is first shown (at the start with `?sat=1`).
 - Aerial photo: PNOA, IGN Spain, licence CC BY 4.0 scne.es. Saved images come from the WMS `https://www.ign.es/wms-inspire/pnoa-ma` (requests in `assets/ortho/ortho.json`); with a network the WMTS `https://www.ign.es/wmts/pnoa-ma` sharpens them. The twin shows "PNOA CC BY 4.0 scne.es" while a photo is visible.
 - A second version of the model city runs in three.js with React Three Fiber: `design-study/world/`.
 
