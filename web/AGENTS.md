@@ -17,7 +17,7 @@ The root [AGENTS.md](../AGENTS.md) and [docs/decisions.md](../docs/decisions.md)
 - UI uses shadcn/ui, Tailwind CSS v4 and lucide-react. Forms use react-hook-form with zod, toasts use Sonner, routes use React Router. Do not add another component library, CSS framework or state library.
 - The theme follows the system setting. Use the Tailwind theme tokens, not fixed colours, so light and dark both work.
 - Rendering uses three.js through React Three Fiber and drei. Do not add deck.gl, MapLibre or a paid tile source. The Photoreal world stays optional and hidden without `VITE_CESIUM_ION_TOKEN`.
-- A new twin layer registers in `src/twin/layers/registry.ts` and reads the shared store in `core/`. It does not keep its own clock or camera.
+- A new twin layer is a folder `src/twin/layers/<id>/` whose `index.tsx` default-exports a `LayerDef`; `layers/registry.ts` finds it, so `Twin.tsx` does not change. It reads the shared store in `core/`. It does not keep its own clock or camera.
 - A number shown in the twin carries its register id, so the evidence panel can show its receipt.
 - Libraries come from npm through `package.json`. Nothing is vendored.
 
