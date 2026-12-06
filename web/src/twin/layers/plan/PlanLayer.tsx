@@ -19,6 +19,7 @@ import type { Numbers } from "../../core/numbers";
 import { smooth, twin } from "../../core/store";
 import type { MeshArrays } from "../../geometry.worker";
 import { MODEL_COVER, MODEL_PLAN } from "../../look";
+import { e1Set, type TimeOfDay } from "../../e1/code";
 import { useWorld } from "../../world/context";
 import { districtCard, figuresCard, freedCard } from "./cards";
 import { bounds, createLookup, hash, inPolygon, outlineGrid, outlineOf, polygonsOf, type Poly, type Pt } from "./geometry";
@@ -27,12 +28,12 @@ import { bounds, createLookup, hash, inPolygon, outlineGrid, outlineOf, polygons
 const PLANT_SPACING_M = 34; // planting sites lie on a lattice of this spacing
 const PLANT_LIMIT = 60000; // upper bound of planting sites, the lattice widens beyond it
 const COVER_PATCH = 4; // lattice sites per side of one patch of a single land cover
-const FREED_OPACITY = 0.78;
+/** How freed land shows: "area" (E1 fill and edge, the rule), "edge" (edge only), "none" (only sunk buildings and planting). */
+const FREED_STYLE: "area" | "edge" | "none" = "area";
 const ROOF_OPACITY = 0.9;
 const ROOF_LIFT_M = 0.25; // the green roof lies this far above the roof of the scene
 const OUTLINE_PX = 1.5;
 const OUTLINE_OPACITY = 0.7;
-const FREED_PLAN_TINT = 0.5; // share of the plan's freed-land colour mixed into the cover colour, so freed land differs from green that exists today
 const DIM_UNDER_NETWORK = 0.5; // share of strength the plan gives up while the network is shown
 const CLICK_MAX_DRAG_PX = 5;
 
@@ -167,9 +168,13 @@ interface Props {
   buildings?: MeshArrays[];
   /** The number register of the project (LayerContext.numbers). */
   register: Numbers;
+  /** Time of day: night takes the E1 set for a dark ground. */
+  time?: TimeOfDay;
 }
 
-export function PlanLayer({ meta, districts, freed, buildings, register }: Props) {
+export function PlanLayer({ meta, districts, freed, buildings, register, time = "day" }: Props) {
+  const e1 = e1Set(time === "night" ? "night" : "day").plan;
+  const hue = e1Set(time === "night" ? "night" : "day").hue.plan;
   const world = useWorld();
   const [selected, setSelected] = useState<Pt[][] | null>(null);
   const selectedCard = useRef<unknown>(null);
@@ -186,13 +191,23 @@ export function PlanLayer({ meta, districts, freed, buildings, register }: Props
   // ---- freed land: ground by cover, one mesh
   const freedMesh = useMemo(
     () =>
-      flatMesh(freedAreas, world.surfaceY, 0.45, (a) => {
-        const c = new THREE.Color(0, 0, 0);
-        for (const cover of a.covers) c.add(new THREE.Color(cover.ground));
-        return c.multiplyScalar(1 / Math.max(1, a.covers.length)).lerp(new THREE.Color(MODEL_PLAN.freed), FREED_PLAN_TINT);
-      }),
-    [freedAreas, world],
+      // docs/twin-design.md, section 3: freed land is a light green area in the E1 plan colour with a green edge.
+      // (A mix of the ground colours under it read as a grey-green veil over the 40 km² the plan frees.)
+      flatMesh(freedAreas, world.surfaceY, 0.45, () => new THREE.Color(e1.freed)),
+    [freedAreas, world, e1],
   );
+  // The edge of all freed land together: edges shared by two pieces cancel.
+  const freedEdge = useMemo(() => {
+    const polys = freedAreas.flatMap((a) => a.polys);
+    const pts: THREE.Vector3[] = [];
+    if (!polys.length) return pts;
+    for (const path of outlineOf(polys, outlineGrid(meta, polys))) {
+      for (let i = 0; i < path.length - 1; i++) {
+        for (const [x, y] of [path[i], path[i + 1]]) pts.push(new THREE.Vector3(x, world.surfaceY(x, -y) + 0.9, -y));
+      }
+    }
+    return pts;
+  }, [freedAreas, meta, world]);
 
   // ---- planting: one instanced mesh per cover, sites on one lattice across the city
   const plants = useMemo(() => {
@@ -290,6 +305,8 @@ export function PlanLayer({ meta, districts, freed, buildings, register }: Props
   const plantGroup = useRef<THREE.Group>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const outline = useRef<any>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const freedLine = useRef<any>(null);
   const selection = useRef<THREE.Group>(null);
   useFrame(() => {
     const state = twin.get();
@@ -297,7 +314,12 @@ export function PlanLayer({ meta, districts, freed, buildings, register }: Props
     if (group.current) group.current.visible = p > 0;
     if (p <= 0) return;
     const quiet = 1 - DIM_UNDER_NETWORK * Math.min(1, Math.max(0, state.progress.network ?? 0));
-    if (freedMat.current) freedMat.current.opacity = FREED_OPACITY * ramp(p, T_FREED);
+    const f = ramp(p, T_FREED);
+    if (freedMat.current) freedMat.current.opacity = FREED_STYLE === "area" ? e1.freedFill * f : 0;
+    if (freedLine.current?.material) {
+      freedLine.current.visible = FREED_STYLE !== "none" && f > 0;
+      freedLine.current.material.opacity = e1.edge.alpha * f;
+    }
     const grow = ramp(p, T_PLANTS);
     if (plantGroup.current) {
       plantGroup.current.visible = grow > 0;
@@ -336,6 +358,7 @@ export function PlanLayer({ meta, districts, freed, buildings, register }: Props
       <mesh geometry={freedMesh.geo} renderOrder={4} onClick={click(freedAreas, freedMesh.owner, "freed")}>
         <meshStandardMaterial ref={freedMat} vertexColors transparent opacity={0} roughness={0.95} depthWrite={false} depthTest={!world.terrain} polygonOffset polygonOffsetFactor={-4} />
       </mesh>
+      {freedEdge.length ? <Line ref={freedLine} points={freedEdge} segments color={hue} lineWidth={e1.edge.px} transparent opacity={0} depthWrite={false} renderOrder={5} /> : null}
       <group ref={plantGroup}>
         {plants.map((mesh, i) => (
           <primitive key={i} object={mesh} />
