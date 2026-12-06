@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import type { MeshArrays } from "../geometry.worker";
-import { createBuildingMaterial, createRoadMaterial } from "../materials";
+import { createBuildingMaterial, createRoadGlowMaterial, createRoadMaterial } from "../materials";
 
 function toGeometry(m: MeshArrays): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
@@ -26,8 +26,9 @@ export function Buildings({ tiles }: { tiles: MeshArrays[] }) {
   );
 }
 
-export function Roads({ meshes }: { meshes: MeshArrays[] }) {
-  const material = useMemo(createRoadMaterial, []);
+/** Road ribbons: asphalt with markings, or (glowOnly) just the night street lamps over an aerial photo. */
+export function Roads({ meshes, glowOnly = false }: { meshes: MeshArrays[]; glowOnly?: boolean }) {
+  const material = useMemo(() => (glowOnly ? createRoadGlowMaterial() : createRoadMaterial()), [glowOnly]);
   const geometries = useMemo(() => meshes.map(toGeometry), [meshes]);
   return (
     <group>

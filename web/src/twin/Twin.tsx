@@ -35,12 +35,14 @@ import type { MeshArrays, Polylines, WorkerRequest, WorkerResponse } from "./geo
 import type { RoadClass } from "./api";
 import { Agents } from "./scene/Agents";
 import { Atmosphere } from "./scene/Atmosphere";
-import { Buildings, Roads } from "./scene/CityMeshes";
-import { GoogleCredits, GoogleTiles, ionToken, type Credit } from "./scene/GoogleTiles";
-import { Ground, type Photo } from "./scene/Ground";
+import { GoogleCredits, ionToken, type Credit } from "./scene/GoogleTiles";
+import { WorldContext } from "./world/context";
+import { GeneratedWorld } from "./world/GeneratedWorld";
+import { PhotorealWorld } from "./world/PhotorealWorld";
+import { elevationSampler, FLAT_WORLD, type World, type WorldKind } from "./world/types";
+import type { Photo } from "./scene/Ground";
 import { Proposal } from "./scene/Proposal";
-import { Trees } from "./scene/Trees";
-import { Flood, HazardOverlay, Sea } from "./scene/Water";
+import { Flood, HazardOverlay } from "./scene/Water";
 
 import { ViewerSettings } from "./ViewerSettings";
 import { readViewPreferences, saveViewPreferences, type ViewPreferences } from "./viewPreferences";
@@ -273,15 +275,22 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [traffic, setTraffic] = useState(true);
   const [groundMode, setGroundMode] = useState<"map" | "photo">("map");
-  // Photoreal: Google 3D tiles of today's city in place of the generated buildings, roads and trees.
-  // The proposal and the worst cases use the generated city: the tiles cannot be rebuilt, and the
-  // water and hazard surfaces stand on flat ground at y = 0 while the tiles carry real terrain.
-  const photoreal = !!ionToken && view.model === "photoreal";
-  const generated = !photoreal || scenario === "proposal" || Object.values(hazards).some(Boolean);
+  // Base world: one provider behind one interface (web/src/twin/world). Overlays read ground heights
+  // from it. Photoreal tiles carry real terrain, so overlays need the elevation grid there; without
+  // it the proposal and the worst cases fall back to the generated city.
+  const worldKind: WorldKind = ionToken ? view.model : "generated";
+  const elevation = useMemo(() => elevationSampler(data.grids?.elevation), [data.grids]);
+  const overlaysOn = scenario === "proposal" || Object.values(hazards).some(Boolean);
+  const activeKind: WorldKind = worldKind === "photoreal" && (elevation || !overlaysOn) ? "photoreal" : "generated";
+  const world = useMemo<World>(
+    () => (activeKind === "photoreal" ? { kind: "photoreal", terrain: true, surfaceY: elevation ?? (() => 0) } : FLAT_WORLD),
+    [activeKind, elevation],
+  );
+  const generated = activeKind === "generated";
   const [credits, setCredits] = useState<Credit[]>([]);
   const target = useRef(new THREE.Vector3());
   const photos = usePhotos(project, data.meta, data.ortho, groundMode === "photo");
-  const photoGround = groundMode === "photo" && photos.length > 0;
+  const photoGround = !!data.grids?.cover && groundMode === "photo" && photos.length > 0;
 
   function changeView(next: ViewPreferences) {
     setView(next);
@@ -323,30 +332,39 @@ export function Twin({ project, name }: { project: string; name: string }) {
           <Suspense fallback={null}>
             <Atmosphere time={time} target={target} />
             <CameraRig goal={goal} target={target} start={start.target} />
-            {generated && data.grids?.cover ? (
-              <Ground cover={data.grids.cover} photos={photos} mode={photoGround ? "photo" : "map"} />
-            ) : null}
-            {generated && data.grids?.water ? <Sea water={data.grids.water} /> : null}
-            {data.grids?.flood_river ? (
-              <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
-            ) : null}
-            {data.grids?.flood_coast ? (
-              <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
-            ) : null}
-            {data.grids?.wildfire ? (
-              <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
-            ) : null}
-            {data.meta ? <GoogleTiles meta={data.meta} visible={!generated} onCredits={setCredits} /> : null}
-            {meshes.roads && generated && !photoGround ? <Roads meshes={meshes.roads.meshes} /> : null}
-            {meshes.buildings && generated ? <Buildings tiles={meshes.buildings.tiles} /> : null}
-            {data.trees && generated ? <Trees data={data.trees} target={target} /> : null}
-            {meshes.roads && traffic && generated ? (
-              <>
-                <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
-                <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
-              </>
-            ) : null}
-            {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+            <WorldContext.Provider value={world}>
+              {generated ? (
+                <GeneratedWorld
+                  grids={data.grids}
+                  buildings={meshes.buildings?.tiles}
+                  roads={meshes.roads?.meshes}
+                  trees={data.trees}
+                  photos={photos}
+                  photoGround={photoGround}
+                  time={time}
+                  target={target}
+                />
+              ) : data.meta ? (
+                <PhotorealWorld meta={data.meta} time={time} onCredits={setCredits} />
+              ) : null}
+              {/* Overlays: the same on every base world. */}
+              {data.grids?.flood_river ? (
+                <Flood grid={data.grids.flood_river} visible={hazards.flood_river} color="#8a7650" />
+              ) : null}
+              {data.grids?.flood_coast ? (
+                <Flood grid={data.grids.flood_coast} visible={hazards.flood_coast} color="#2f5560" />
+              ) : null}
+              {data.grids?.wildfire ? (
+                <HazardOverlay grid={data.grids.wildfire} visible={hazards.wildfire} color="#ff5a1f" />
+              ) : null}
+              {meshes.roads && traffic && (generated || elevation) ? (
+                <>
+                  <Agents kind="cars" roads={meshes.roads.drivable} classes={meshes.roads.classes} target={target} count={2200} />
+                  <Agents kind="people" roads={meshes.roads.walkable} classes={meshes.roads.classes} target={target} count={2600} />
+                </>
+              ) : null}
+              {data.meta ? <Proposal meta={data.meta} districts={data.districts} freed={data.freed} visible={scenario === "proposal"} /> : null}
+            </WorldContext.Provider>
             <EffectComposer multisampling={0} enableNormalPass={false}>
               <N8AO halfRes aoRadius={8} distanceFalloff={0.6} intensity={2.2} quality="medium" />
               <Bloom mipmapBlur intensity={time === "night" ? 1.1 : 0.35} luminanceThreshold={time === "night" ? 0.6 : 0.95} luminanceSmoothing={0.2} />
