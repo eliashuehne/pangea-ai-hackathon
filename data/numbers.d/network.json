@@ -689,7 +689,7 @@
    "id": "valencia.network.crossing_x1.depth_max_m",
    "value": 5.33,
    "unit": "m",
-   "text": "Deepest water along crossing X1 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X1 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -819,12 +819,25 @@
    "id": "valencia.network.crossing_x2.depth_max_m",
    "value": 2.96,
    "unit": "m",
-   "text": "Deepest water along crossing X2 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X2 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "55801570df085ec6",
     "path": "payload.sites[2].values.flood_river.max",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.network.crossing_x2.depth_suspect_max_m",
+   "value": 10.06,
+   "unit": "m",
+   "text": "Deepest 1-in-500 river flood depth along crossing X2 that the toolkit flags as suspect (above 10 m); the crossing's height is set from the higher of this and the depth without suspect cells.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "55801570df085ec6",
+    "path": "payload.sites[2].values.flood_river.suspect[0]",
     "round": 2
    }
   },
@@ -949,12 +962,25 @@
    "id": "valencia.network.crossing_x3.depth_max_m",
    "value": 3.87,
    "unit": "m",
-   "text": "Deepest water along crossing X3 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X3 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
     "call_id": "55801570df085ec6",
     "path": "payload.sites[4].values.flood_river.max",
+    "round": 2
+   }
+  },
+  {
+   "id": "valencia.network.crossing_x3.depth_suspect_max_m",
+   "value": 10.44,
+   "unit": "m",
+   "text": "Deepest 1-in-500 river flood depth along crossing X3 that the toolkit flags as suspect (above 10 m); the crossing's height is set from the higher of this and the depth without suspect cells.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "read_sites",
+    "call_id": "55801570df085ec6",
+    "path": "payload.sites[4].values.flood_river.suspect[0]",
     "round": 2
    }
   },
@@ -1079,7 +1105,7 @@
    "id": "valencia.network.crossing_x4.depth_max_m",
    "value": 6.42,
    "unit": "m",
-   "text": "Deepest water along crossing X4 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X4 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -1209,7 +1235,7 @@
    "id": "valencia.network.crossing_x5.depth_max_m",
    "value": 2.34,
    "unit": "m",
-   "text": "Deepest water along crossing X5 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X5 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -1339,7 +1365,7 @@
    "id": "valencia.network.crossing_x6.depth_max_m",
    "value": 1.63,
    "unit": "m",
-   "text": "Deepest water along crossing X6 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X6 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -1482,7 +1508,7 @@
    "id": "valencia.network.crossing_x7.depth_max_m",
    "value": 1.82,
    "unit": "m",
-   "text": "Deepest water along crossing X7 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X7 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -1612,7 +1638,7 @@
    "id": "valencia.network.crossing_x8.depth_max_m",
    "value": 3.92,
    "unit": "m",
-   "text": "Deepest water along crossing X8 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X8 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -1742,7 +1768,7 @@
    "id": "valencia.network.crossing_x9.depth_max_m",
    "value": 2.67,
    "unit": "m",
-   "text": "Deepest water along crossing X9 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X9 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -1872,7 +1898,7 @@
    "id": "valencia.network.crossing_x10.depth_max_m",
    "value": 0.2,
    "unit": "m",
-   "text": "Deepest water along crossing X10 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X10 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -2002,7 +2028,7 @@
    "id": "valencia.network.crossing_x11.depth_max_m",
    "value": 0.37,
    "unit": "m",
-   "text": "Deepest water along crossing X11 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X11 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
@@ -2132,7 +2158,7 @@
    "id": "valencia.network.crossing_x12.depth_max_m",
    "value": 2.64,
    "unit": "m",
-   "text": "Deepest water along crossing X12 in the 1-in-500 river flood.",
+   "text": "Deepest water along crossing X12 in the 1-in-500 river flood, not counting cells the toolkit flags as suspect (above 10 m).",
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",

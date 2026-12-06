@@ -1149,8 +1149,18 @@ def register_fragment(meta, crossings, cross_features, park_feature, park_rec, s
         if river:
             if rl and p["depth_source"] == "read_sites":
                 toolkit(ids["depth_max_m"], p["depth_max_m"], "m",
-                        f"Deepest water along crossing {cid} in the 1-in-500 river flood.",
+                        f"Deepest water along crossing {cid} in the 1-in-500 river flood, not counting cells "
+                        "the toolkit flags as suspect (above 10 m).",
                         rl["call_id"], f"{rl['path']}.values.flood_river.max", rnd=2)
+                sus = (rl["values"].get("flood_river") or {}).get("suspect") or []
+                if sus:
+                    k = max(range(len(sus)), key=lambda j: sus[j])
+                    ids["depth_suspect_max_m"] = nid(f"crossing_{cid.lower()}", "depth_suspect_max_m")
+                    toolkit(ids["depth_suspect_max_m"], round(sus[k], 2), "m",
+                            f"Deepest 1-in-500 river flood depth along crossing {cid} that the toolkit flags as "
+                            "suspect (above 10 m); the crossing's height is set from the higher of this and "
+                            "the depth without suspect cells.",
+                            rl["call_id"], f"{rl['path']}.values.flood_river.suspect[{k}]", rnd=2)
             else:
                 script(ids["depth_max_m"], p["depth_max_m"], "m",
                        f"Deepest water along crossing {cid} in the 1-in-500 river flood.",
@@ -1484,6 +1494,8 @@ def cmd_build(ns):
             "hazards": sorted(h for h, v in c["zone"].items() if v > 0),
             "zone_m": {h: round(v, 1) for h, v in sorted(c["zone"].items())},
             "depth_max_m": det["depth_max_m"], "depth_source": det["depth_source"],
+            "depth_suspect_max_m": (round(max(rec["values"]["flood_river"]["suspect"]), 2)
+                                    if ok and (rec["values"].get("flood_river") or {}).get("suspect") else None),
             "ground_m": det["ground_m"], "depth_anchor_m": det.get("depth_anchor_m"),
             "flood_level_m": det["flood_level_m"],
             "level_source": det["level_source"],
@@ -1900,7 +1912,7 @@ def cmd_receipts(ns):
             rec = {"call_id": cid, "path": f"payload.sites[{k}]", "geom": geom.get(sid),
                    "zones": zones_hit, "outside_boundary": site.get("outside_boundary"),
                    "values": {n: {kk: v for kk, v in (vals.get(n) or {}).items()
-                                  if kk in ("value", "min", "mean", "max", "p90", "shares") and v is not None}
+                                  if kk in ("value", "min", "mean", "max", "p90", "shares", "suspect") and v not in (None, [])}
                               for n in vals},
                    "zone_share": {h: (exp.get(h) or {}).get("zone_share") for h in HAZARDS},
                    "area_m2": site.get("area_m2"),

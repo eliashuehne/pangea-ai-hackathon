@@ -46,6 +46,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "X1:deep": {
@@ -71,6 +79,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "X2:line": {
@@ -85,7 +101,11 @@
     "flood_river": {
      "min": 0,
      "mean": 1.1218999825417995,
-     "max": 2.9649999141693115
+     "max": 2.9649999141693115,
+     "suspect": [
+      10.057999610900879,
+      10.053000450134277
+     ]
     },
     "elevation": {
      "min": 13,
@@ -95,6 +115,14 @@
    },
    "zone_share": {
     "flood_river": 0.82,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
     "landslide": 0,
@@ -125,6 +153,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "X3:line": {
@@ -139,7 +175,11 @@
     "flood_river": {
      "min": 0,
      "mean": 1.8324571609497071,
-     "max": 3.865000009536743
+     "max": 3.865000009536743,
+     "suspect": [
+      10.442999839782715,
+      10.324000358581543
+     ]
     },
     "elevation": {
      "min": 7,
@@ -149,6 +189,14 @@
    },
    "zone_share": {
     "flood_river": 0.75,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
     "landslide": 0,
@@ -174,6 +222,14 @@
    },
    "zone_share": {
     "flood_river": 1,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
     "landslide": 0,
@@ -208,6 +264,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "X4:deep": {
@@ -228,6 +292,14 @@
    },
    "zone_share": {
     "flood_river": 1,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
     "landslide": 0,
@@ -262,6 +334,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "X5:deep": {
@@ -282,6 +362,14 @@
    },
    "zone_share": {
     "flood_river": 1,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
     "landslide": 0,
@@ -317,6 +405,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "X6:deep": {
@@ -337,6 +433,14 @@
    },
    "zone_share": {
     "flood_river": 1,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
     "landslide": 0,
@@ -371,6 +475,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "X7:deep": {
@@ -391,6 +503,14 @@
    },
    "zone_share": {
     "flood_river": 1,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
     "landslide": 0,
@@ -778,6 +898,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "X13:deep": {
@@ -797,11 +925,23 @@
      "value": 0
     },
     "flood_coast": {},
-    "wildfire": {}
+    "wildfire": {
+     "shares": {
+      "non-WUI dense built-up": 1
+     }
+    }
    },
    "zone_share": {
     "flood_river": 1,
     "flood_coast": 1,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
     "liquefaction": 0,
     "landslide": 0,
     "wildfire": 0
@@ -1183,6 +1323,14 @@
     "landslide": 0,
     "wildfire": 0.8076923076923077
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": null,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "X19:deep": {
@@ -1201,7 +1349,11 @@
      "value": 3
     },
     "flood_coast": {},
-    "wildfire": {}
+    "wildfire": {
+     "shares": {
+      "WUI interface, forest/shrubland/wetland": 1
+     }
+    }
    },
    "zone_share": {
     "flood_river": 0,
@@ -1209,6 +1361,14 @@
     "liquefaction": null,
     "landslide": 0,
     "wildfire": 1
+   },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": null,
+    "landslide": 0,
+    "wildfire": 0
    },
    "verified": true
   },
@@ -1231,6 +1391,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1264,6 +1432,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00200:line": {
@@ -1285,6 +1461,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1318,6 +1502,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00175:line": {
@@ -1339,6 +1531,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1372,6 +1572,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00335:line": {
@@ -1393,6 +1601,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1426,6 +1642,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00091:line": {
@@ -1447,6 +1671,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1480,6 +1712,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00090:line": {
@@ -1501,6 +1741,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1534,6 +1782,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00151:line": {
@@ -1555,6 +1811,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1588,6 +1852,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00563:line": {
@@ -1609,6 +1881,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1642,6 +1922,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00046:line": {
@@ -1663,6 +1951,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1696,6 +1992,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00228:line": {
@@ -1717,6 +2021,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1750,6 +2062,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00532:line": {
@@ -1771,6 +2091,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -1804,6 +2132,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E00834:line": {
@@ -1825,6 +2161,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -2033,6 +2377,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "E01896:line": {
@@ -2054,6 +2406,14 @@
     }
    },
    "zone_share": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
+   "area_m2": null,
+   "residents_in_zone": {
     "flood_river": 0,
     "flood_coast": 0,
     "liquefaction": 0,
@@ -2122,6 +2482,14 @@
     "landslide": 0,
     "wildfire": 0
    },
+   "area_m2": null,
+   "residents_in_zone": {
+    "flood_river": 0,
+    "flood_coast": 0,
+    "liquefaction": 0,
+    "landslide": 0,
+    "wildfire": 0
+   },
    "verified": true
   },
   "PARK:area": {
@@ -2138,7 +2506,14 @@
      "min": 0,
      "mean": 4.490898803874407,
      "max": 9.07800006866455,
-     "p90": 7.5370001792907715
+     "p90": 7.5370001792907715,
+     "suspect": [
+      10.45199966430664,
+      10.444000244140625,
+      10.442999839782715,
+      10.38599967956543,
+      10.324000358581543
+     ]
     },
     "greenness": {
      "min": 0.15809999406337738,
