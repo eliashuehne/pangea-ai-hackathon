@@ -4,19 +4,19 @@
  "how_to_use": "Every file under data/ and plan/ is listed with its source. Raw exports carry their toolkit call_id in the file name; look the call up in data/calllog.jsonl by call_id. Numbers for the README, twin and film come from the register (data/numbers.json, built from data/numbers.d).",
  "calllog": {
   "path": "data/calllog.jsonl",
-  "lines": 162,
+  "lines": 179,
   "tools": {
    "list_layers": 1,
    "find_place": 26,
    "check_city": 25,
    "export_grid": 22,
    "export_features": 28,
-   "read_sites": 47,
-   "save_shapes": 11,
+   "read_sites": 58,
+   "save_shapes": 17,
    "find_scenes": 2
   },
   "status": {
-   "finished": 132,
+   "finished": 149,
    "error": 5,
    "call_again": 25
   },
@@ -354,6 +354,46 @@
    ],
    "append_to": "4578f0b57b028347"
   },
+  "0b810ec022e39d7e": {
+   "save_shapes_call": "531fcbab7177b32a",
+   "feature_count": 10,
+   "first_ids": [
+    "SH-H-06-10",
+    "SH-H-06-11",
+    "SH-H-06-08"
+   ],
+   "append_to": null
+  },
+  "28168379f0799d15": {
+   "save_shapes_call": "bfe839aa9e928a3f",
+   "feature_count": 22,
+   "first_ids": [
+    "SH-H-06-12",
+    "SH-H-05-11",
+    "SH-H-04-11"
+   ],
+   "append_to": "0b810ec022e39d7e"
+  },
+  "f87be3a970f46800": {
+   "save_shapes_call": "02b7ed209dcaabf0",
+   "feature_count": 41,
+   "first_ids": [
+    "SH-H-07-12",
+    "SH-H-11-09",
+    "SH-H-08-11"
+   ],
+   "append_to": "28168379f0799d15"
+  },
+  "44e13af23a7e5fbc": {
+   "save_shapes_call": "e5613443a223c20e",
+   "feature_count": 63,
+   "first_ids": [
+    "SH-H-03-09",
+    "SH-H-03-08",
+    "SH-H-07-13"
+   ],
+   "append_to": "f87be3a970f46800"
+  },
   "52299519ccc74867": {
    "save_shapes_call": "a0b06b473997ecca",
    "feature_count": 50,
@@ -383,6 +423,26 @@
     "D-07-13"
    ],
    "append_to": "e8a233fa334e57c5"
+  },
+  "174a401dd0d90cc0": {
+   "save_shapes_call": "2250eb95401e5127",
+   "feature_count": 8,
+   "first_ids": [
+    "SH-H-06-11",
+    "SH-H-04-11",
+    "SH-H-01-07"
+   ],
+   "append_to": null
+  },
+  "cd25e4490538ca73": {
+   "save_shapes_call": "6ce54223abe0177a",
+   "feature_count": 6,
+   "first_ids": [
+    "SH-H-11-09",
+    "SH-H-01-07",
+    "SH-H-13-15"
+   ],
+   "append_to": null
   }
  },
  "refs": {
@@ -761,8 +821,8 @@
   },
   {
    "path": "data/calllog.jsonl",
-   "bytes": 1717199,
-   "sha256": "367bdfa0b4dd89efe659dc95662a2c3af3c6ea4cf9177ae635957cc7a850dbf5",
+   "bytes": 1998668,
+   "sha256": "a81e095cc7a29ddf105be0b4dc2038ede3832aab789bde438eefe3205d3ed0ad",
    "format": "jsonl",
    "in_git": true,
    "category": "log",
@@ -772,7 +832,7 @@
     "command": "python3 -I scripts/calllog.py hook"
    },
    "content": {
-    "lines": 162
+    "lines": 179
    }
   },
   {
@@ -1085,8 +1145,8 @@
   },
   {
    "path": "data/numbers.d/shade.json",
-   "bytes": 348580,
-   "sha256": "a904c10cd4f257ef6e91f7786a2222bf9d573ebfb352726adf5fbf87192428c5",
+   "bytes": 336012,
+   "sha256": "d7ac74ef0b7bd6bb098eebc03962c966d31dbf2d97f8f1bc6c862b73c35b5da8",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1145,8 +1205,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1772748,
-   "sha256": "2f47d2eb62044d6c48f4db54b09ffa8846c36f6b0c716dbde1c51d6d222e6052",
+   "bytes": 1763413,
+   "sha256": "1f306de11cbe12e3353e5557d48f559f1fd9488ccce8dc8f3c43396d9256ac86",
    "format": "json",
    "in_git": true,
    "category": "register",
