@@ -23,6 +23,7 @@ from typing import Any
 
 from sqlalchemy.engine import Engine
 
+from ..opendata.fetch import Fetcher
 from ..pangeai.toolkit import Toolkit, ToolkitUnavailable, ToolResult, open_toolkit
 from . import assets as grid_assets
 from . import check, pipeline, recipe, store
@@ -103,7 +104,8 @@ async def locate(engine: Engine, project_id: str, job_id: str, toolkit: Toolkit 
 
 
 async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Toolkit | None = None,
-                      sleep=asyncio.sleep) -> None:
+                      sleep=asyncio.sleep, fetcher: Fetcher | None = None) -> None:
+    """Run the import recipe and publish a revision. fetcher: open data (default OPENDATA_MODE)."""
     project = store.get_project(engine, project_id)
     if project is None:
         return
@@ -168,7 +170,7 @@ async def import_city(engine: Engine, project_id: str, job_id: str, toolkit: Too
             extras = await asyncio.to_thread(
                 pipeline.run_stages, project=project, boundary=store.get_boundary(engine, project_id),
                 results=results, feature_layers=feature_layers, check_numbers=check_numbers,
-                progress=progress, workdir=Path(tmp))
+                progress=progress, workdir=Path(tmp), fetcher=fetcher)
             for receipt in extras.receipts:
                 store.save_source_receipt(engine, project_id, job_id, receipt)
             skipped += extras.skipped
