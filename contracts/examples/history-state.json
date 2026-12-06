@@ -1,0 +1,30 @@
+{
+  "ref": "proposals/turia-flood-park",
+  "commit": "9d9d260ab88758cb4fd3d208a39d7cb136e684c3501b5650e12e22ff4b53b1ce",
+  "layers": [
+    {
+      "key": "boundary",
+      "hash": "00ec3395224f81722e56b8dbbb8931a152b5fc1c2b916768df1f887533d341b1",
+      "title": "City boundary (find_place preview)",
+      "feature_count": 0,
+      "receipt_ids": []
+    },
+    {
+      "key": "osm.buildings",
+      "hash": "8e1e526073398d336cbe0e70b3b44c6c86866c4ddd4f87ae7474192562839539",
+      "title": "Buildings",
+      "feature_count": 2,
+      "receipt_ids": [
+        "call-a"
+      ]
+    },
+    {
+      "key": "plan.shelters",
+      "hash": "639bd81861a7278a6908e563467c55cfade634804b02b97fe93600e3ad6394cf",
+      "title": "Shelters",
+      "feature_count": 1,
+      "receipt_ids": []
+    }
+  ],
+  "grids": []
+}
