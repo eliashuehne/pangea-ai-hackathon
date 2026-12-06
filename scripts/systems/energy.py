@@ -422,7 +422,7 @@ def main() -> int:
         a = sum(ring_area_m2(p[0]) - sum(ring_area_m2(h) for h in p[1:]) for p in polys)
         ring0 = polys[0][0]
         i = g.cell(sum(c[0] for c in ring0) / len(ring0), sum(c[1] for c in ring0) / len(ring0))
-        if i is None:
+        if i is None or not inside[i]:
             continue
         overture_fp_total += a
         fp_all[i] += a
@@ -446,9 +446,9 @@ def main() -> int:
     floor_new = defaultdict(float)
     for fid, cov in dist_cells.items():
         area = sum(g.area_m2(i) * s for i, s in cov.items())
-        add = moved_in[fid] * floor_per_res
+        extra = moved_in[fid] * floor_per_res
         for i, s in cov.items():
-            floor_new[i] += add * g.area_m2(i) * s / area
+            floor_new[i] += extra * g.area_m2(i) * s / area
     floor_after = [floor_kept[i] + floor_new.get(i, 0.0) for i in range(g.n)]
     res_after = defaultdict(float)   # plan residents spread over district cells by area
     for f in districts["features"]:
