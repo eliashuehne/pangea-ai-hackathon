@@ -76,6 +76,18 @@ export interface PlannerRun {
   error: string | null;
 }
 
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ChatResponse {
+  reply: string;
+  tools_used: string[];
+  receipt_ids: string[];
+  mode: "llm" | "deterministic";
+}
+
 const enc = encodeURIComponent;
 
 // Mirrors request() in ./client (not exported there): maps FastAPI {detail} onto ApiError.
@@ -129,6 +141,11 @@ export const plannerApi = {
     request<ProjectDetail>(`/projects/${enc(id)}`, {
       method: "PATCH",
       body: JSON.stringify({ selected_proposal: selectedProposal }),
+    }),
+  chat: (id: string, messages: ChatMessage[]) =>
+    request<ChatResponse>(`/projects/${enc(id)}/planner/chat`, {
+      method: "POST",
+      body: JSON.stringify({ messages }),
     }),
 };
 
@@ -247,5 +264,11 @@ export function useSelectProposal(id: string) {
         description: error instanceof ApiError ? error.message : String(error),
       });
     },
+  });
+}
+
+export function useCityChat(id: string) {
+  return useMutation({
+    mutationFn: (messages: ChatMessage[]) => plannerApi.chat(id, messages),
   });
 }

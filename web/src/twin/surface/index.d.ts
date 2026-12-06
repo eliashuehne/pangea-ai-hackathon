@@ -33,6 +33,8 @@ export interface SurfaceFlight {
 
 export interface SurfaceState {
   mode: "today" | "plan";
+  planAlgo?: "default" | "smart";
+  planBusy?: boolean;
   on: Record<string, boolean>;
   progress?: Record<string, number>;
   ground?: string | null;
@@ -63,6 +65,7 @@ export interface SurfaceHost {
   state(): SurfaceState;
   controls(): SurfaceControl[];
   setMode(mode: "today" | "plan"): void;
+  setPlanAlgo?(algo: "default" | "smart"): void;
   toggle(id: string): void;
   setAll(on?: boolean): void;
   numbers: { get(id: string): RegistryNumber | null };

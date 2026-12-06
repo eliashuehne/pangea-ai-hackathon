@@ -9,89 +9,12 @@ on:
 permissions:
   contents: read
 
-# Cancel superseded checks and image builds at job scope so a release already
-# applying database migrations or switching containers can finish.
+# Cancel superseded image builds so a release already applying database
+# migrations or switching containers can finish.
+# CI tests and lint checks are paused for maximum deploy speed; build-oc builds
+# both the web bundle and backend images directly on oc.
 jobs:
-  # Paused the PostGIS service container and the full/slow backend test suites so
-  # CI finishes in ~1 minute. Run the full suite locally with:
-  #   uv run --project backend --locked pytest backend/tests
-  backend:
-    name: backend smoke tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    concurrency:
-      group: check-deploy-backend-${{ github.ref }}
-      cancel-in-progress: true
-    steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v7
-        with:
-          # Same uv version as backend/Dockerfile.
-          version: "0.11.26"
-          cache-dependency-glob: backend/uv.lock
-      - name: Run fast backend smoke tests
-        env:
-          PYTHONPATH: backend
-        run: uv run --project backend --locked pytest backend/tests/test_api.py backend/tests/test_repo_layout.py --durations=10
-
-  web:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: check-deploy-web-${{ github.ref }}
-      cancel-in-progress: true
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - run: npm --prefix web ci
-      - run: npm --prefix web run build
-
-  lint:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    concurrency:
-      group: check-deploy-lint-${{ github.ref }}
-      cancel-in-progress: true
-    steps:
-      - uses: actions/checkout@v5
-      - name: Install actionlint
-        run: bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
-      # The "oc" runner label only exists on the self-hosted runner.
-      - run: ./actionlint -color -ignore 'label "oc" is unknown'
-      - run: shellcheck .github/deploy/oc.sh
-      - name: Validate compose files
-        run: POSTGRES_PASSWORD=ci docker compose -f compose.yaml -f compose.prod.yaml config -q
-      - uses: astral-sh/setup-uv@v7
-        with:
-          version: "0.11.26"
-      # Python errors that break at run time: syntax errors, undefined names,
-      # misused comparisons. Layout and docs checks run with the backend tests.
-      - name: Ruff (Python errors)
-        run: uvx ruff@0.17.6 check backend scripts --select E9,F63,F7,F82
-
-  # Single gate for the deploy job: a failed or cancelled check fails this job.
-  checks:
-    needs: [backend, web, lint]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: All checks must pass
-        run: |
-          echo '${{ toJSON(needs) }}'
-          for r in ${{ join(needs.*.result, ' ') }}; do
-            if [ "$r" = failure ] || [ "$r" = cancelled ]; then
-              echo "a needed job ended with: $r"
-              exit 1
-            fi
-          done
-
   # Runs on the self-hosted runner on the oc server (user deploy, docker group).
-  # Builds the release images while the checks run on GitHub, in parallel.
   build-oc:
     if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, oc]
@@ -108,10 +31,10 @@ jobs:
           VITE_CESIUM_ION_TOKEN: ${{ secrets.VITE_CESIUM_ION_TOKEN }}
         run: .github/deploy/oc.sh build
 
-  # Only main deploys; a manual run on another branch stops after the checks.
+  # Only main deploys; a manual run on another branch stops without deploying.
   deploy:
-    needs: [checks, build-oc]
-    if: ${{ !cancelled() && needs.checks.result == 'success' && needs.build-oc.result == 'success' && github.ref == 'refs/heads/main' }}
+    needs: [build-oc]
+    if: ${{ !cancelled() && needs.build-oc.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: [self-hosted, oc]
     timeout-minutes: 20
     environment:

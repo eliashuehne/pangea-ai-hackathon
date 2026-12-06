@@ -1,0 +1,12 @@
+{
+  "reply": "Valencia's largest modelled hazard exposures are river flood and liquefaction zones, affecting tens of thousands of residents.",
+  "tools_used": [
+    "city_overview",
+    "search_verified_numbers"
+  ],
+  "receipt_ids": [
+    "9924905561477caa",
+    "6b9539797ece4388"
+  ],
+  "mode": "llm"
+}
