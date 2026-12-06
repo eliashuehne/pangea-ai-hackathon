@@ -15,7 +15,7 @@ Actions (docs/impact-model.md, section 2):
 No action gives a cell that touches one of the five counted zones (river flood, coastal
 flood, liquefaction, landslide, wildfire) new buildings or residents: ``room`` is 0
 there and ``add_residents`` sends anyone it would put there to the plan's rule. The
-lock ``exposure_not_above_plan`` checks the result against plan v0e.
+lock ``exposure_not_above_plan`` checks the result against the housing plan in plan/.
 
 Residents who lose their home move by the plan's own rule, by calling
 ``twin_api.plan.build.serve_order`` and ``fill_nearest``: nearest safe, built, not green

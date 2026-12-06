@@ -81,7 +81,7 @@ The brief's locks become hard constraints. A scenario that breaks one is shown i
 | `everyone_stays` | residents in the city add up to 860,025 |
 | `no_resident_in_zone` | no resident in any counted zone (the plan's value is 0 for each) |
 | `built_not_more_exposed` | built area in each counted zone at most today's |
-| `exposure_not_above_plan` | residents and built area in the cells that touch each counted zone at most plan v0e's (0 in each zone) |
+| `exposure_not_above_plan` | residents and built area in the cells that touch each counted zone at most as in the housing plan in `plan/`, named by `plan/plan_meta.json` (v0e has 0 in each zone) |
 | `density_cap` | no receiving cell above 313.5 residents per ha |
 | `greener_than_today` | green land at least 6,282.9 ha and biomass carbon at least 29,228 t |
 
