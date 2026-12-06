@@ -8,15 +8,20 @@
 //   state.progress.river | coast | fire   buildings whose centre lies in that zone take the hazard colour
 //   state.plan                            buildings in a counted zone sink and fade (nobody lives there in the plan)
 
-import { PALETTE, rgb, mix, clamp01, smooth, MATERIAL } from '../core/style.js';
+import { PALETTE, rgb, mix, clamp01, smooth } from '../core/style.js';
 import { SOURCES } from '../core/sources.js';
 
 // ---- display assumptions (named in the legend) ------------------------------
 const FLOOR_M = 3; // storey height when only num_floors is known
 const DEFAULT_M = 9; // building height when no source gives one
-const TALL_M = 45; // height at which the building colour reaches its lightest shade
-const TINT_LIFT_M = 0.4; // hazard tint is drawn this much above the roof so it covers the roof layer
-const ROOF_LIFT_M = 0.2; // roof layer sits this much above the walls
+const TALL_M = 36; // height at which the building colour reaches its lightest shade
+const TINT_LIFT_M = 0.3; // hazard tint is drawn this much above the roof so it covers the building below
+const OUTLINE_LIFT_M = 0.6; // roof outline sits this much above the roof, above the hazard tint
+const OUTLINE_WIDTH_M = 0.7; // roof outline width
+const OUTLINE_OPACITY = 0.55;
+const OUTLINE_MIN_PX = 0.6;
+// Night look: little direct light, so roofs stay dark and only catch a soft sheen.
+const CITY_MATERIAL = { ambient: 0.26, diffuse: 0.34, shininess: 18, specularColor: [26, 32, 46] };
 const HAZARD_TINT = 0.82; // strongest share of the hazard colour on a building
 const GROUND_SCALE = 4; // ground image pixels per grid cell side (smoothing only)
 
@@ -189,10 +194,10 @@ export default {
     const counted = COUNTED.filter((n) => zones.has(n)).map((n) => ({ name: n, band: zones.band(n) }));
     const hazardBands = HAZARDS.map((h) => (zones.has(h.band) ? zones.band(h.band) : null));
     const cellHeight = heights && heights.has('building_height_100m') ? heights.band('building_height_100m') : null;
-    const low = rgb(PALETTE.building);
-    const lit = rgb(PALETTE.buildingLit);
-    const roofLow = mix(low, lit, 0.75);
-    const roofLit = mix(lit, rgb(PALETTE.boundary), 0.55);
+    const low = mix(rgb(PALETTE.ground), rgb(PALETTE.building), 0.75);
+    const lit = mix(rgb(PALETTE.buildingLit), rgb(PALETTE.boundary), 0.45);
+    const edgeLow = rgb(PALETTE.roadMajor);
+    const edgeLit = rgb(PALETTE.muted);
 
     const safe = [];
     const zoned = [];
@@ -240,7 +245,7 @@ export default {
           floors: p.num_floors > 0 ? p.num_floors : null,
           height_m: p.height_m > 0 ? p.height_m : null,
           color: shade(mix(low, lit, t)),
-          roof: shade(mix(roofLow, roofLit, t))
+          edge: mix(edgeLow, edgeLit, t)
         };
         n++;
         let inZone = false;
@@ -249,8 +254,27 @@ export default {
         if (cell >= 0) hazardBands.forEach((band, i) => band && band[cell] > 0 && byHazard[i].push(b));
       }
     }
+    // roof outlines as flat [lon, lat, z] paths
+    const outlines = (list) => {
+      const out = [];
+      for (const b of list) {
+        const z = b.h + OUTLINE_LIFT_M;
+        for (const ring of b.polygon) {
+          const flat = new Float64Array(ring.length * 3);
+          for (let i = 0; i < ring.length; i++) {
+            flat[i * 3] = ring[i][0];
+            flat[i * 3 + 1] = ring[i][1];
+            flat[i * 3 + 2] = z;
+          }
+          out.push({ path: flat, color: b.edge });
+        }
+      }
+      return out;
+    };
     this.safe = safe;
     this.zoned = zoned;
+    this.safeOutline = outlines(safe);
+    this.zonedOutline = outlines(zoned);
     this.byHazard = byHazard;
     this.counts = { buildings: n, safe: safe.length, zoned: zoned.length, heightSources };
 
@@ -364,7 +388,21 @@ export default {
         extruded: true,
         getElevation: (b) => b.h,
         getFillColor: (b) => b.color,
-        material: MATERIAL
+        material: CITY_MATERIAL
+      })
+    );
+
+    out.push(
+      new deck.PathLayer({
+        id: 'city-outline-safe',
+        data: this.safeOutline,
+        positionFormat: 'XYZ',
+        getPath: (d) => d.path,
+        getColor: (d) => d.color,
+        getWidth: OUTLINE_WIDTH_M,
+        widthUnits: 'meters',
+        opacity: OUTLINE_OPACITY,
+        widthMinPixels: OUTLINE_MIN_PX
       })
     );
 
@@ -380,8 +418,22 @@ export default {
           elevationScale: sink,
           getFillColor: (b) => b.color,
           opacity: zonedOpacity,
-          material: MATERIAL,
+          material: CITY_MATERIAL,
           pickable: true
+        })
+      );
+      out.push(
+        new deck.PathLayer({
+          id: 'city-outline-zoned',
+          data: this.zonedOutline,
+          positionFormat: 'XYZ',
+          getPath: (d) => d.path,
+          getColor: (d) => d.color,
+          getWidth: OUTLINE_WIDTH_M,
+          widthUnits: 'meters',
+          opacity: OUTLINE_OPACITY * zonedOpacity,
+          widthMinPixels: OUTLINE_MIN_PX,
+          modelMatrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, sink, 0, 0, 0, 0, 1] // scales z only, so the outline sinks with its building
         })
       );
       HAZARDS.forEach((hz, i) => {
@@ -397,7 +449,7 @@ export default {
             elevationScale: sink,
             getFillColor: rgb(hz.color),
             opacity: HAZARD_TINT * smooth(p) * zonedOpacity,
-            material: MATERIAL
+            material: CITY_MATERIAL
           })
         );
       });
