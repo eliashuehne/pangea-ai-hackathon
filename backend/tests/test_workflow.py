@@ -487,6 +487,53 @@ def test_publish_revision_stores_comparisons(database):
         connection.execute(text("DELETE FROM procrastinate_jobs"))
 
 
+def test_publish_queues_smart_planning_once_per_city(database):
+    from sqlalchemy import insert, select, text, update
+
+    from twin_api.db import project_jobs, projects
+    from twin_api.jobs import PLANNER, _engine
+    from twin_api.planner.runner import get_planner_run, start_planner_run
+    from twin_api.workflow import store
+
+    engine = _engine()
+    project_id = "auto-smart-test"
+    with engine.begin() as connection:
+        connection.execute(insert(projects).values(id=project_id, name="Auto Smart test"))
+
+    def publish():
+        with engine.begin() as connection:
+            import_id = store.create_job(connection, project_id, "import")
+            connection.execute(update(project_jobs).where(project_jobs.c.id == import_id).values(state="running"))
+        return store.publish_revision(
+            engine, project_id, import_id, data_version=None, receipt_ids=[],
+            feature_layers=[], numbers=[], import_progress={"completed": 3, "total": 3},
+        )
+
+    try:
+        assert publish() == 1
+        run = get_planner_run(engine, project_id)
+        assert run is not None
+        assert (run.mode, run.status, run.raw) == ("smart", "queued", {"background": True})
+        assert start_planner_run(engine, project_id, mode="smart").id == run.id
+        with engine.begin() as connection:
+            job = connection.execute(select(project_jobs).where(project_jobs.c.id == run.id)).one()
+            task = connection.execute(
+                text("SELECT task_name, args FROM procrastinate_jobs WHERE id = :id"), {"id": job.queue_job_id}
+            ).one()
+            assert job.revision == 1
+            assert task.task_name == PLANNER
+            assert task.args == {"project_id": project_id, "job_id": run.id}
+            connection.execute(update(project_jobs).where(project_jobs.c.id == run.id).values(state="succeeded"))
+        assert publish() == 2
+        assert get_planner_run(engine, project_id).id == run.id
+    finally:
+        with engine.begin() as connection:
+            connection.execute(text("DELETE FROM projects WHERE id = :id"), {"id": project_id})
+            connection.execute(
+                text("DELETE FROM procrastinate_jobs WHERE args->>'project_id' = :id"), {"id": project_id}
+            )
+
+
 def _geojson_file(tmp_path, name, n_features):
     path = tmp_path / f"{name}.geojson"
     path.write_text(json.dumps({"type": "FeatureCollection", "features": [

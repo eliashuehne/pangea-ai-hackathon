@@ -345,7 +345,7 @@ def publish_revision(
             log.info("kept from revision %d: %s", previous,
                      ", ".join(f"{v} {k}" for k, v in counts.items() if v) or "nothing")
         # The same transaction records the revision as a commit on the baseline branch.
-        record_revision(connection, project_id, number)
+        baseline = record_revision(connection, project_id, number)
         if import_progress is not None:
             completed = connection.execute(update(project_jobs).where(
                 project_jobs.c.id == job_id, project_jobs.c.project_id == project_id,
@@ -360,6 +360,10 @@ def publish_revision(
         connection.execute(update(projects).where(projects.c.id == project_id).values(
             current_revision=number, status="ready", message=None, updated_at=func.now(),
         ))
+        if import_progress is not None:
+            from ..planner.runner import queue_smart_after_import
+
+            queue_smart_after_import(connection, project_id, number, baseline)
     return number
 
 

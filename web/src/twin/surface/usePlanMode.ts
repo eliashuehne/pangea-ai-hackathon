@@ -66,9 +66,9 @@ export function usePlanMode(project: string, recording: boolean) {
     return "default";
   }, [activeRef, requestedAlgo]);
 
-  // Keep popover visible when an active Smart run is already in progress.
+  // Background runs only open the popover when the user switches to Smart.
   useEffect(() => {
-    if (activePlannerRun(latestRun) && latestRun?.mode === "smart") {
+    if (activePlannerRun(latestRun) && latestRun?.mode === "smart" && !latestRun.raw?.background) {
       setPopoverOpen(true);
     }
   }, [latestRun]);
@@ -77,6 +77,7 @@ export function usePlanMode(project: string, recording: boolean) {
   useEffect(() => {
     if (flying || authoredRunning || !latestRun || latestRun.status !== "completed") return;
     if (autoAppliedRun.current === latestRun.id) return;
+    if (latestRun.raw?.background && startedFromSwitch.current !== latestRun.id) return;
     if (startedFromSwitch.current !== latestRun.id && !popoverOpen) return;
     autoAppliedRun.current = latestRun.id;
 
@@ -131,6 +132,7 @@ export function usePlanMode(project: string, recording: boolean) {
         return;
       }
       if (activePlannerRun(latestRun) && latestRun?.mode === "smart") {
+        startedFromSwitch.current = latestRun.id;
         setMinimized(false);
         setPopoverOpen(true);
         return;
