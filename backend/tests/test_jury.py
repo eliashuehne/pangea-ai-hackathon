@@ -182,6 +182,11 @@ def test_draw_is_stratified_and_repeatable():
         by.setdefault(stratum, []).append(eid.split(".")[1])
     assert by == {"hazard_proof": ["today"] * 2, "smart": ["shade"] * 2,
                   "sustainable": ["green"] * 2, "readme": ["venue"]}
+    cats = lambda eid: jury.categories_of({"id": eid}, set())
+    assert cats("valencia.plan_phases.x.n") == ["hazard_proof"]
+    assert cats("valencia.green_access.x.n") == ["sustainable"]
+    assert cats("valencia.energy.x.n") == ["smart", "sustainable"]
+    assert cats("valencia.venue.x.n") == ["other"]
 
 
 def test_main_exits_1_on_a_mismatch_and_writes_the_report(repo, tmp_path, capsys):

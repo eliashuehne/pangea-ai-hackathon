@@ -64,10 +64,11 @@ OK, MISMATCH, CANNOT = "ok", "mismatch", "cannot check"
 
 # Which register areas each scoring category draws from (PANGEAI_CHALLENGE.md,
 # scoring table). Energy counts for both Smart (one of the four systems) and
-# Sustainable (clean energy placed by the solar and wind atlas).
+# Sustainable (clean energy placed by the solar and wind atlas). An area
+# <name>_<part> (plan_phases, green_access) counts like <name>.
 CATEGORIES = {
     "hazard_proof": ("today", "plan", "city", "limits", "network", "features"),
-    "smart": ("energy", "transit", "shade", "shelters"),
+    "smart": ("energy", "transit", "shade", "shelters", "cool_refuges"),
     "sustainable": ("energy", "green"),
 }
 STRATA = ("hazard_proof", "smart", "sustainable", "readme")
@@ -145,7 +146,8 @@ def readme_ids(entries: list, readme_text: str) -> set:
 
 def categories_of(entry: dict, in_readme: set) -> list:
     area = area_of(entry)
-    cats = [c for c, areas in CATEGORIES.items() if area in areas]
+    cats = [c for c, areas in CATEGORIES.items()
+            if any(area == a or area.startswith(a + "_") for a in areas)]
     if entry["id"] in in_readme:
         cats.append("readme")
     return cats or ["other"]
