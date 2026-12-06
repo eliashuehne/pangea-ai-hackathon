@@ -69,4 +69,4 @@ Three things that are easy to lose in a port:
 
 ## What this scene has so far
 
-`layers/hazards/` with `river`, `coast` and `fire` (the scene's own flood and wildfire overlays; they still play with their own rise), and `mode` mapped onto the scene's "proposal". The proposal overlay and the cars and people are still drawn in `Twin.tsx`; they move into layer folders when the plan and the city are ported.
+`layers/hazards/` with `river`, `coast`, `fire` and `heat` (the worst cases ported from the deck.gl twin, `scene/Hazards.tsx`), and `mode` mapped onto the scene's "proposal". The proposal overlay and the cars and people are still drawn in `Twin.tsx`; they move into layer folders when the plan and the city are ported.
