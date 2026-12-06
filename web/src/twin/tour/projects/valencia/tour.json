@@ -1,6 +1,7 @@
 {
   "note": "The three-minute flight of Valencia, played behind the pitch. Order: the residents and the three worst cases today, the plan and how residents move, each worst case switched from today to the plan, then the other functions of the twin, and every worst case on the planned city. Format: README.md two folders up. Every caption is one short line around one key number, read in passing while the team presents; no small line. Texts hold no typed number: {{id}} is filled from the number register. `needs` names the switches a caption talks about; while one is not registered the scene shows `without`.",
-  "target_s": 180,
+  "target_s": 181,
+  "rate": 1.25,
   "reference_width_px": 1024,
   "chapters": [
     {
@@ -26,7 +27,7 @@
       "chapter": "today",
       "title": "Valencia today",
       "caption": "{{valencia.city.population.residents}} residents live in Valencia.",
-      "duration_s": 6,
+      "duration_s": 7,
       "move_s": 0,
       "view": {
         "longitude": -0.372,

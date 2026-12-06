@@ -175,10 +175,10 @@ export function createTwinStore() {
      * playback is under way. dt comes from the frame loop, so a recorder that slows or sets the page clock
      * moves the twin with it.
      */
-    step(dt: number) {
+    step(dt: number, pace = 1) {
       const d0 = Math.min(0.25, Math.max(0, dt));
       state.t += d0;
-      const d = d0 * PACE;
+      const d = d0 * PACE * pace;
       let moving = false;
       if (!manualPlan) {
         const target = state.mode === "plan" ? 1 : 0;
