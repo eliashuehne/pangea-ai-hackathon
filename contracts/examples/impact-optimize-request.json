@@ -1,0 +1,20 @@
+{
+  "illustrative": true,
+  "baseline": "plan_v0e",
+  "object_type": "park",
+  "size": 5,
+  "move_object_id": null,
+  "weights": {
+    "population": 1.0,
+    "green": 1.0,
+    "heat": 1.0,
+    "energy": 1.0,
+    "mobility": 1.0,
+    "emergency": 1.0,
+    "services": 1.0,
+    "construction": 1.0
+  },
+  "top_k": 5,
+  "min_separation_m": 500,
+  "exclude": null
+}

@@ -1,0 +1,314 @@
+{
+  "illustrative": true,
+  "project_id": "valencia",
+  "baseline": "plan_v0e",
+  "kpis": [
+    {
+      "key": "zone_residents.flood_river",
+      "today": 83230,
+      "plan": 0,
+      "scenario": 0,
+      "delta": 0,
+      "delta_pct": null,
+      "effect": "same",
+      "lock_ok": true
+    },
+    {
+      "key": "zone_built_m2.flood_river",
+      "today": 2892620,
+      "plan": 0,
+      "scenario": 0,
+      "delta": 0,
+      "delta_pct": null,
+      "effect": "same",
+      "lock_ok": true
+    },
+    {
+      "key": "residents.total",
+      "today": 860025,
+      "plan": 860025,
+      "scenario": 860025,
+      "delta": 0,
+      "delta_pct": 0.0,
+      "effect": "same",
+      "lock_ok": true
+    },
+    {
+      "key": "relocation.residents",
+      "today": 0,
+      "plan": 0,
+      "scenario": 3120,
+      "delta": 3120,
+      "delta_pct": null,
+      "effect": "worse",
+      "lock_ok": true
+    },
+    {
+      "key": "green.area_ha",
+      "today": 6282.9,
+      "plan": 7859.9,
+      "scenario": 7836.1,
+      "delta": -23.799999999999272,
+      "delta_pct": -0.3,
+      "effect": "worse",
+      "lock_ok": true
+    },
+    {
+      "key": "green_access.share",
+      "today": 0.71,
+      "plan": 0.78,
+      "scenario": 0.79,
+      "delta": 0.010000000000000009,
+      "delta_pct": 1.28,
+      "effect": "better",
+      "lock_ok": true
+    },
+    {
+      "key": "heat.residents_in_heat_cells",
+      "today": 330000,
+      "plan": 314398,
+      "scenario": 311200,
+      "delta": -3198,
+      "delta_pct": -1.02,
+      "effect": "better",
+      "lock_ok": true
+    },
+    {
+      "key": "energy.cooling_peak_mw",
+      "today": 900.0,
+      "plan": 950.0,
+      "scenario": 951.2,
+      "delta": 1.2000000000000455,
+      "delta_pct": 0.13,
+      "effect": "worse",
+      "lock_ok": true
+    },
+    {
+      "key": "transit.share_400m",
+      "today": 0.5881,
+      "plan": 0.6161,
+      "scenario": 0.6158,
+      "delta": -0.00029999999999996696,
+      "delta_pct": -0.05,
+      "effect": "worse",
+      "lock_ok": true
+    },
+    {
+      "key": "shelter.share_500m",
+      "today": 0.0,
+      "plan": 1.0,
+      "scenario": 1.0,
+      "delta": 0.0,
+      "delta_pct": 0.0,
+      "effect": "same",
+      "lock_ok": true
+    },
+    {
+      "key": "services.school_share",
+      "today": null,
+      "plan": null,
+      "scenario": null,
+      "delta": null,
+      "delta_pct": null,
+      "effect": "unavailable",
+      "lock_ok": true
+    },
+    {
+      "key": "build.new_floor_m2",
+      "today": 0,
+      "plan": 0,
+      "scenario": 312000,
+      "delta": 312000,
+      "delta_pct": null,
+      "effect": "worse",
+      "lock_ok": true
+    }
+  ],
+  "locks": [
+    {
+      "key": "everyone_stays",
+      "ok": true,
+      "value": 860025,
+      "limit": 860025,
+      "detail": "Residents add up to 860,025."
+    },
+    {
+      "key": "no_resident_in_zone",
+      "ok": true,
+      "value": 0,
+      "limit": 0,
+      "detail": "No resident in a counted zone."
+    },
+    {
+      "key": "built_not_more_exposed",
+      "ok": true,
+      "value": 0,
+      "limit": 2892620,
+      "detail": "Built area in the river zone 0 m2, today 2,892,620 m2."
+    },
+    {
+      "key": "density_cap",
+      "ok": true,
+      "value": 0,
+      "limit": 0,
+      "detail": "No receiving cell above 313.5 per ha."
+    },
+    {
+      "key": "greener_than_today",
+      "ok": true,
+      "value": 7836.1,
+      "limit": 6282.9,
+      "detail": "Green land 7,836.1 ha, today 6,282.9 ha."
+    }
+  ],
+  "score": {
+    "total": 0.42,
+    "by_group": {
+      "population": -0.36,
+      "green": 0.12,
+      "heat": 0.1,
+      "energy": -0.01,
+      "mobility": -0.03,
+      "emergency": 0.0,
+      "services": null,
+      "construction": -0.18
+    },
+    "weights": {
+      "population": 1.0,
+      "green": 1.0,
+      "heat": 1.0,
+      "energy": 1.0,
+      "mobility": 1.0,
+      "emergency": 1.0,
+      "services": 1.0,
+      "construction": 1.0
+    }
+  },
+  "relocations": {
+    "residents": 3120,
+    "mean_distance_m": 640,
+    "max_distance_m": 1830,
+    "flows": [
+      {
+        "from": [
+          -0.359,
+          39.481
+        ],
+        "to": [
+          -0.3695,
+          39.466
+        ],
+        "residents": 2310
+      },
+      {
+        "from": [
+          -0.357,
+          39.4815
+        ],
+        "to": [
+          -0.382,
+          39.489
+        ],
+        "residents": 810
+      }
+    ]
+  },
+  "changed_cells": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.3605,
+                39.4801
+              ],
+              [
+                -0.359325,
+                39.4801
+              ],
+              [
+                -0.359325,
+                39.481
+              ],
+              [
+                -0.3605,
+                39.481
+              ],
+              [
+                -0.3605,
+                39.4801
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 412,
+          "y": 160,
+          "use_before": "residential",
+          "use_after": "park",
+          "residents_before": 290.0,
+          "residents_after": 0.0,
+          "green_share_before": 0.05,
+          "green_share_after": 1.0
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -0.3712,
+                39.4651
+              ],
+              [
+                -0.370025,
+                39.4651
+              ],
+              [
+                -0.370025,
+                39.466
+              ],
+              [
+                -0.3712,
+                39.466
+              ],
+              [
+                -0.3712,
+                39.4651
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "x": 403,
+          "y": 176,
+          "use_before": "floodable_park",
+          "use_after": "bare",
+          "residents_before": 0.0,
+          "residents_after": 0.0,
+          "green_share_before": 1.0,
+          "green_share_after": 0.0
+        }
+      }
+    ]
+  },
+  "explanations": [
+    "The park leaves 18 cells in the river flood zone. Residents may not move into the zone, so those cells become bare land and the 3,120 residents of the target cells move to the nearest safe cells below the density cap.",
+    "Green access improves because 4,800 residents near the target now live within 300 m of a park of at least 1 ha."
+  ],
+  "receipt_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6",
+    "9924905561477caa",
+    "e54371a0c1e50938",
+    "b7d392255c5ea965"
+  ],
+  "assumption_keys": [],
+  "elapsed_ms": 84
+}

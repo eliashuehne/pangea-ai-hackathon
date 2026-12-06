@@ -1,0 +1,114 @@
+{
+  "illustrative": true,
+  "project_id": "valencia",
+  "objects": [
+    {
+      "id": "flood_park:FP-S1",
+      "type": "park",
+      "label": "Flood park, stage 1",
+      "size": 42.5,
+      "size_unit": "ha",
+      "movable": true,
+      "source": "features/flood_park.geojson",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.3712,
+              39.4651
+            ],
+            [
+              -0.36415,
+              39.4651
+            ],
+            [
+              -0.36415,
+              39.4678
+            ],
+            [
+              -0.3712,
+              39.4678
+            ],
+            [
+              -0.3712,
+              39.4651
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "district:D-017",
+      "type": "housing",
+      "label": "Housing district D-017",
+      "size": 6840,
+      "size_unit": "residents",
+      "movable": true,
+      "source": "plan/districts.geojson",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.379,
+              39.4782
+            ],
+            [
+              -0.3743,
+              39.4782
+            ],
+            [
+              -0.3743,
+              39.4809
+            ],
+            [
+              -0.379,
+              39.4809
+            ],
+            [
+              -0.379,
+              39.4782
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shelter:SHL-0042",
+      "type": "shelter",
+      "label": "Shelter SHL-0042",
+      "size": 1930,
+      "size_unit": "places",
+      "movable": true,
+      "source": "systems/shelters.geojson",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.3655,
+              39.473
+            ],
+            [
+              -0.364325,
+              39.473
+            ],
+            [
+              -0.364325,
+              39.4739
+            ],
+            [
+              -0.3655,
+              39.4739
+            ],
+            [
+              -0.3655,
+              39.473
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "illustrative": true,
+  "project_id": "valencia",
+  "baseline": {
+    "key": "plan_v0e",
+    "label": "Housing plan v0e",
+    "reference": "today"
+  },
+  "grid": {
+    "cell_m": 100,
+    "cells": 19219,
+    "receipt_ids": [
+      "6b9539797ece4388",
+      "28b471bd4bc88dc6"
+    ]
+  },
+  "object_types": [
+    {
+      "key": "park",
+      "label": "Park",
+      "size_unit": "ha",
+      "default_size": 5,
+      "min_size": 1,
+      "allowed_in_zone": true
+    },
+    {
+      "key": "housing",
+      "label": "Housing block",
+      "size_unit": "residents",
+      "default_size": 5000,
+      "min_size": 100,
+      "allowed_in_zone": false
+    },
+    {
+      "key": "shelter",
+      "label": "Shelter",
+      "size_unit": "places",
+      "default_size": 2000,
+      "min_size": 100,
+      "allowed_in_zone": false
+    },
+    {
+      "key": "solar_field",
+      "label": "Solar field",
+      "size_unit": "MWp",
+      "default_size": 10,
+      "min_size": 1,
+      "allowed_in_zone": false
+    },
+    {
+      "key": "wetland",
+      "label": "Retention wetland",
+      "size_unit": "ha",
+      "default_size": 10,
+      "min_size": 1,
+      "allowed_in_zone": true
+    }
+  ],
+  "action_kinds": [
+    "place",
+    "move",
+    "convert",
+    "remove"
+  ],
+  "uses": [
+    "residential",
+    "park",
+    "floodable_park",
+    "wetland",
+    "huerta",
+    "solar",
+    "facility",
+    "bare",
+    "water",
+    "other"
+  ],
+  "groups": [
+    {
+      "key": "safety",
+      "label": "Safety",
+      "weighted": false,
+      "default_weight": null
+    },
+    {
+      "key": "population",
+      "label": "Population",
+      "weighted": true,
+      "default_weight": 1.0
+    },
+    {
+      "key": "green",
+      "label": "Green",
+      "weighted": true,
+      "default_weight": 1.0
+    },
+    {
+      "key": "heat",
+      "label": "Heat",
+      "weighted": true,
+      "default_weight": 1.0
+    },
+    {
+      "key": "energy",
+      "label": "Energy",
+      "weighted": true,
+      "default_weight": 1.0
+    },
+    {
+      "key": "mobility",
+      "label": "Mobility",
+      "weighted": true,
+      "default_weight": 1.0
+    },
+    {
+      "key": "emergency",
+      "label": "Emergency",
+      "weighted": true,
+      "default_weight": 1.0
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "weighted": true,
+      "default_weight": 1.0
+    },
+    {
+      "key": "construction",
+      "label": "Construction",
+      "weighted": true,
+      "default_weight": 1.0
+    }
+  ],
+  "kpis": [
+    {
+      "key": "zone_residents.flood_river",
+      "group": "safety",
+      "label": "Residents in the 1-in-500-year river flood zone",
+      "unit": "residents",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "no_resident_in_zone",
+        "max": 0
+      },
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "available": true
+    },
+    {
+      "key": "zone_built_m2.flood_river",
+      "group": "safety",
+      "label": "Built area in the 1-in-500-year river flood zone",
+      "unit": "m2",
+      "better": "lower",
+      "phase": 1,
+      "lock": {
+        "key": "built_not_more_exposed",
+        "max": 2892620
+      },
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "available": true
+    },
+    {
+      "key": "residents.total",
+      "group": "population",
+      "label": "Residents in the city",
+      "unit": "residents",
+      "better": "equal",
+      "phase": 1,
+      "lock": {
+        "key": "everyone_stays",
+        "equals": 860025
+      },
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "9924905561477caa"
+      ],
+      "assumption_keys": [],
+      "available": true
+    },
+    {
+      "key": "relocation.residents",
+      "group": "population",
+      "label": "Residents the scenario makes move",
+      "unit": "residents",
+      "better": "lower",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "available": true
+    },
+    {
+      "key": "green.area_ha",
+      "group": "green",
+      "label": "Green land in the city",
+      "unit": "ha",
+      "better": "higher",
+      "phase": 1,
+      "lock": {
+        "key": "greener_than_today",
+        "min": 6282.9
+      },
+      "receipt_ids": [
+        "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "available": true
+    },
+    {
+      "key": "green_access.share",
+      "group": "green",
+      "label": "Share of residents within 300 m of a green space of at least 1 ha",
+      "unit": "share",
+      "better": "higher",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "available": true,
+      "calibration": {
+        "module": "twin_api.plan.green_access",
+        "module_value": 0.0,
+        "model_value": 0.0,
+        "note": "100 m approximation against the module's 20 m rule on the unchanged plan"
+      }
+    },
+    {
+      "key": "heat.residents_in_heat_cells",
+      "group": "heat",
+      "label": "Residents in heat cells",
+      "unit": "residents",
+      "better": "lower",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "28b471bd4bc88dc6"
+      ],
+      "assumption_keys": [],
+      "available": true
+    },
+    {
+      "key": "energy.cooling_peak_mw",
+      "group": "energy",
+      "label": "Peak cooling demand at 46.8 C",
+      "unit": "MW",
+      "better": "lower",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e54371a0c1e50938",
+        "e53002a64899f76c"
+      ],
+      "assumption_keys": [],
+      "available": true
+    },
+    {
+      "key": "transit.share_400m",
+      "group": "mobility",
+      "label": "Share of residents within 400 m of a metro or tram line",
+      "unit": "share",
+      "better": "higher",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "b7d392255c5ea965"
+      ],
+      "assumption_keys": [],
+      "available": true
+    },
+    {
+      "key": "shelter.share_500m",
+      "group": "emergency",
+      "label": "Share of residents within a 500 m safe street walk of a shelter",
+      "unit": "share",
+      "better": "higher",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [],
+      "available": true
+    },
+    {
+      "key": "services.school_share",
+      "group": "services",
+      "label": "Share of residents within the walk radius of a school",
+      "unit": "share",
+      "better": "higher",
+      "phase": 2,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388"
+      ],
+      "assumption_keys": [
+        "school_walk_radius_m"
+      ],
+      "available": false,
+      "unavailable_reason": "data/impact/services.geojson is not built yet"
+    },
+    {
+      "key": "build.new_floor_m2",
+      "group": "construction",
+      "label": "Floor area to build for relocated residents",
+      "unit": "m2",
+      "better": "lower",
+      "phase": 1,
+      "lock": null,
+      "receipt_ids": [
+        "6b9539797ece4388",
+        "e54371a0c1e50938"
+      ],
+      "assumption_keys": [],
+      "available": true
+    }
+  ],
+  "locks": [
+    {
+      "key": "everyone_stays",
+      "label": "Everyone stays",
+      "rule": "Residents in the city add up to 860,025."
+    },
+    {
+      "key": "no_resident_in_zone",
+      "label": "No resident in a counted zone",
+      "rule": "No resident in any of the five counted zones."
+    },
+    {
+      "key": "built_not_more_exposed",
+      "label": "Built area not more exposed",
+      "rule": "Built area in each counted zone at most today's."
+    },
+    {
+      "key": "density_cap",
+      "label": "Density cap",
+      "rule": "No receiving cell above 313.5 residents per ha."
+    },
+    {
+      "key": "greener_than_today",
+      "label": "Greener than today",
+      "rule": "Green land at least 6,282.9 ha and biomass carbon at least 29,228 t."
+    }
+  ],
+  "assumptions": [
+    {
+      "key": "school_walk_radius_m",
+      "value": 0,
+      "unit": "m",
+      "sentence": "Walk radius to a primary school.",
+      "source": "to be sourced in data/impact/assumptions.json",
+      "url": null,
+      "accessed": null
+    }
+  ]
+}

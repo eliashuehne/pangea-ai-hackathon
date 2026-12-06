@@ -1,0 +1,144 @@
+{
+  "illustrative": true,
+  "project_id": "valencia",
+  "object_type": "park",
+  "size": 5,
+  "weights": {
+    "population": 1.0,
+    "green": 1.0,
+    "heat": 1.0,
+    "energy": 1.0,
+    "mobility": 1.0,
+    "emergency": 1.0,
+    "services": 1.0,
+    "construction": 1.0
+  },
+  "suitability": {
+    "key": "impact_suitability",
+    "width": 4,
+    "height": 3,
+    "extent": [
+      -6918.0,
+      -15938.5,
+      6909.6,
+      15946.5
+    ],
+    "unit": "score",
+    "encoding": {
+      "scale": 0.003922
+    },
+    "receipt_ids": [
+      "6b9539797ece4388",
+      "28b471bd4bc88dc6"
+    ],
+    "note": "Score of placing the object with its anchor in each cell; 0 means not allowed, 1 to 255 maps to 0 to 1. Same frame and encoding as city-grids. (Example: 4 x 3 cells.)",
+    "data": "ACh4yAA8tP8AAFqM"
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "score": 0.61,
+      "locks_ok": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.382,
+              39.489
+            ],
+            [
+              -0.378475,
+              39.489
+            ],
+            [
+              -0.378475,
+              39.4908
+            ],
+            [
+              -0.382,
+              39.4908
+            ],
+            [
+              -0.382,
+              39.489
+            ]
+          ]
+        ]
+      },
+      "verified": false,
+      "receipt": null,
+      "kpi_deltas": [
+        {
+          "key": "green_access.share",
+          "delta": 0.012
+        },
+        {
+          "key": "heat.residents_in_heat_cells",
+          "delta": -5200
+        },
+        {
+          "key": "relocation.residents",
+          "delta": 1450
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "score": 0.55,
+      "locks_ok": true,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.349,
+              39.462
+            ],
+            [
+              -0.345475,
+              39.462
+            ],
+            [
+              -0.345475,
+              39.4638
+            ],
+            [
+              -0.349,
+              39.4638
+            ],
+            [
+              -0.349,
+              39.462
+            ]
+          ]
+        ]
+      },
+      "verified": false,
+      "receipt": null,
+      "kpi_deltas": [
+        {
+          "key": "green_access.share",
+          "delta": 0.009
+        },
+        {
+          "key": "heat.residents_in_heat_cells",
+          "delta": -3900
+        },
+        {
+          "key": "relocation.residents",
+          "delta": 980
+        }
+      ]
+    }
+  ],
+  "method": {
+    "name": "suitability scan, greedy footprint growth, swap search",
+    "anchors_evaluated": 9850,
+    "elapsed_ms": 2300
+  },
+  "receipt_ids": [
+    "6b9539797ece4388",
+    "28b471bd4bc88dc6"
+  ]
+}
