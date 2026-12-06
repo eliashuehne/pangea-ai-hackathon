@@ -16,10 +16,14 @@ The look of the worst cases and of the plan, chosen by Johannes on 5 December 20
 | `river` | depth grid (`flood_river`, one per stage) | three classes of the water depth (under 1 m, 1 to 3 m, over 3 m), white depth lines at 1 m and 3 m, an edge in the river hue. The depth is a colour, not a height. |
 | `coast` | zone grid (`flood_coast`) | faint tint, hatch at 45 degrees, edge. Never a water surface: the data give a zone and no depth. |
 | `fire` | zone grid (`wildfire`) | faint tint, stipple, edge. |
+| `landslide` | zone grid (`landslide`) | faint tint, rows of short dashes, edge, in rust brown. A zone without depth. |
+| `liquefaction` | zone grid (`liquefaction`) | faint tint, cross-hatch, edge, in pink. A zone without depth. |
 | `heat` | city boundary as polygons | outline around the city with a faint tint. |
 | `freed` | `plan.freed_land` as polygons | one flat area in the light plan tone with an edge in the plan green. It lies below the worst cases. |
 
 The shape of a zone is where its smoothed mask is at or above 0.4; the edge is drawn where the mask crosses 0.4, its width taken from the screen-space derivative. Hatch and stipple are drawn in screen pixels (12 px apart), so they keep their size at every distance. Nothing pulses or glows.
+
+A city shows the hazards its grids carry: `GRID_KINDS` in `code.ts` maps the API grid keys (`flood_river`, `flood_coast`, `wildfire`, `landslide`, `liquefaction`) to their look, so a second city gets the same look without code for it.
 
 ## Times of day
 

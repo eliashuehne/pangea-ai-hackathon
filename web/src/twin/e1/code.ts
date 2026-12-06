@@ -12,31 +12,38 @@
 export type TimeOfDay = "day" | "golden" | "night";
 
 export interface E1Set {
-  hue: { river: string; coast: string; fire: string; heat: string; plan: string; network: string };
+  hue: { river: string; coast: string; fire: string; heat: string; plan: string; network: string; landslide: string; liquefaction: string };
   river: { steps: [string, string, string]; fill: number; depthLine: { color: string; alpha: number; px: number }; edge: string; edgePx: number };
   coast: { fill: number; line: string; hatch: { alpha: number; px: number }; edgePx: number };
   fire: { fill: number; dot: { alpha: number; radiusPx: number }; edgePx: number };
   heat: { fill: number; edgePx: number };
+  /** zones without depth beside the coast: their own pattern, a tint and an edge in their hue */
+  landslide: { fill: number; dash: { alpha: number; px: number; lengthPx: number }; edgePx: number };
+  liquefaction: { fill: number; cross: { alpha: number; px: number }; edgePx: number };
   plan: { freed: string; freedFill: number; edge: { alpha: number; px: number }; ghost: { color: string; alpha: number; px: number }; roof: [string, string] };
 }
 
 const LIGHT: E1Set = {
-  hue: { river: "#1f66c9", coast: "#56b4e9", fire: "#d24a1e", heat: "#eaa41a", plan: "#009e73", network: "#7d3c98" },
+  hue: { river: "#1f66c9", coast: "#56b4e9", fire: "#d24a1e", heat: "#eaa41a", plan: "#009e73", network: "#7d3c98", landslide: "#883300", liquefaction: "#dd77aa" },
   river: { steps: ["#c4dbf5", "#92bbeb", "#5c93dc"], fill: 0.85, depthLine: { color: "#ffffff", alpha: 0.67, px: 1.4 }, edge: "#1f66c9", edgePx: 3.2 },
   coast: { fill: 0.2, line: "#268bcc", hatch: { alpha: 0.92, px: 2.8 }, edgePx: 3 },
   fire: { fill: 0.17, dot: { alpha: 0.92, radiusPx: 2.6 }, edgePx: 3 },
   heat: { fill: 0.12, edgePx: 5 },
+  landslide: { fill: 0.16, dash: { alpha: 0.9, px: 2.4, lengthPx: 7 }, edgePx: 3 },
+  liquefaction: { fill: 0.16, cross: { alpha: 0.85, px: 1.6 }, edgePx: 3 },
   plan: { freed: "#bde6db", freedFill: 0.84, edge: { alpha: 0.9, px: 2.4 }, ghost: { color: "#808890", alpha: 0.59, px: 1 }, roof: ["#c0e5d7", "#22ab85"] },
 };
 
 // On a dark ground the same forms, with the light hues for lines. Areas that are large and light by day
 // (the river steps, the freed land, the roofs) turn deeper, so the night stays a night.
 const DARK: E1Set = {
-  hue: { river: "#4a90e8", coast: "#a8dcf8", fire: "#e2562a", heat: "#f4c044", plan: "#19b383", network: "#d9a0ee" },
+  hue: { river: "#4a90e8", coast: "#a8dcf8", fire: "#e2562a", heat: "#f4c044", plan: "#19b383", network: "#d9a0ee", landslide: "#995533", liquefaction: "#aa5599" },
   river: { steps: ["#6ea4ea", "#3f7fdc", "#2a5fb8"], fill: 0.82, depthLine: { color: "#ffffff", alpha: 0.5, px: 1.4 }, edge: "#a9cdf8", edgePx: 3.2 },
   coast: { fill: 0.18, line: "#a8dcf8", hatch: { alpha: 0.9, px: 2.8 }, edgePx: 3 },
   fire: { fill: 0.2, dot: { alpha: 0.95, radiusPx: 2.6 }, edgePx: 3 },
   heat: { fill: 0.1, edgePx: 5 },
+  landslide: { fill: 0.18, dash: { alpha: 0.95, px: 2.4, lengthPx: 7 }, edgePx: 3 },
+  liquefaction: { fill: 0.18, cross: { alpha: 0.9, px: 1.6 }, edgePx: 3 },
   plan: { freed: "#1d5c4c", freedFill: 0.72, edge: { alpha: 0.95, px: 2.4 }, ghost: { color: "#8a94a0", alpha: 0.6, px: 1 }, roof: ["#2a7a65", "#3fd9aa"] },
 };
 
@@ -49,6 +56,20 @@ export const e1Set = (time: TimeOfDay = "day"): E1Set => (time === "night" ? DAR
  * under a dot `dotPx` more radius. Heat outline, wildfire edge and wildfire stipple only.
  */
 export const GOLDEN_CASING = { color: "#1d1a17", alpha: 0.6, linePx: 1.5, dotPx: 1 };
+
+// Landslide and liquefaction (5 December 2026, for the second city): rust brown and pink. On a light ground
+// all eight hues pass the validator (colour vision deficiency 8.1 or more apart, normal vision 16 or more,
+// tritan 8.0). On a dark ground no brown passes beside the wildfire hue: landslide #995533 and wildfire
+// #e2562a stay 7.1 apart for protanopia and 13.9 for normal vision, so their forms carry them there.
+
+/** The hazards of an API grid key, for any project: a city shows the hazards its grids carry. */
+export const GRID_KINDS: Record<string, "river" | "coast" | "fire" | "landslide" | "liquefaction"> = {
+  flood_river: "river",
+  flood_coast: "coast",
+  wildfire: "fire",
+  landslide: "landslide",
+  liquefaction: "liquefaction",
+};
 
 /** A zone's shape is where its smoothed cell mask is at or above this level; single isolated cells drop out. */
 export const OUTLINE_LEVEL = 0.4;
