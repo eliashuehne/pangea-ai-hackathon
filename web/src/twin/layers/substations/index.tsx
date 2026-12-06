@@ -16,19 +16,19 @@ import { getLayer, type CityMeta, type Feature, type Grid } from "../../api";
 import { shared } from "../../core/expose";
 import { smooth, twin, type Card, type CardRow } from "../../core/store";
 import { lonLatToLocal } from "../../frame";
-import { MODEL, MODEL_PLAN } from "../../look";
+import { e1Set } from "../../e1/code";
 import { floodStages, riverLevel } from "../../scene/Hazards";
 import { useWorld } from "../../world/context";
 import type { LayerContext, LayerDef } from "../types";
 
-// ---- display assumptions
-const POST = { radius: 9, height: 120 }; // a post seen from across the city
-const PAD = { size: 60, height: 4 };
-const RING = { inner: 85, outer: 100 }; // marks a replacement site on the ground
-const LIT = "#ffc861";
-const OUT = "#59606b"; // matte grey without light: visible against the night ground
-const NEW_RING = MODEL ? MODEL_PLAN.outline : "#38d0c0";
-const LIT_GLOW = { night: 3.2, day: 0.35 };
+// ---- display assumptions. Proposed row for the colour table of docs/twin-design.md, not decided yet:
+// Substation | light ground #37424f | dark ground #e6ebf0 | a square post; in service in the colour of the ground,
+// once the flood reaches it the other colour of the pair (dark at night); a replacement site with a ring in the
+// plan hue. Both colours are neutral, so they keep apart from every hue of the table in colour vision deficiency.
+// No light of its own, no glow.
+const POST = { size: 16, height: 48 };
+const RING = { inner: 34, outer: 40 }; // marks a replacement site on the ground
+const COLOR = { day: "#37424f", night: "#e6ebf0" };
 
 const HAZARD_NAME: Record<string, string> = {
   flood_river: "river flood",
@@ -129,8 +129,7 @@ function Scene({ project, meta, grids, time }: LayerContext) {
   const sites = useMemo(() => (features ? sitesOf(features, meta, stages) : []), [features, meta, stages]);
   const geo = useMemo(
     () => ({
-      post: new THREE.CylinderGeometry(POST.radius, POST.radius, POST.height, 16).translate(0, POST.height / 2, 0),
-      pad: new THREE.BoxGeometry(PAD.size, PAD.height, PAD.size).translate(0, PAD.height / 2, 0),
+      post: new THREE.BoxGeometry(POST.size, POST.height, POST.size).translate(0, POST.height / 2, 0),
       ring: new THREE.RingGeometry(RING.inner, RING.outer, 48).rotateX(-Math.PI / 2),
     }),
     [],
@@ -138,17 +137,18 @@ function Scene({ project, meta, grids, time }: LayerContext) {
   const mats = useMemo(
     () =>
       sites.map(() => ({
-        post: new THREE.MeshStandardMaterial({ color: LIT, emissive: LIT, emissiveIntensity: 1, roughness: 0.5, transparent: true }),
-        pad: new THREE.MeshStandardMaterial({ color: "#8b8f96", roughness: 0.8, transparent: true }),
-        ring: new THREE.MeshBasicMaterial({ color: NEW_RING, transparent: true, depthWrite: false, side: THREE.DoubleSide }),
+        post: new THREE.MeshBasicMaterial({ color: COLOR.night, transparent: true }),
+        ring: new THREE.MeshBasicMaterial({ color: e1Set("day").hue.plan, transparent: true, depthWrite: false, side: THREE.DoubleSide }),
       })),
     [sites],
   );
   const groups = useRef<(THREE.Group | null)[]>([]);
   // What each marker shows now, on window.twin.shared.substations for checks and recorders.
   const states = useMemo(() => sites.map(() => ({}) as Record<string, unknown>), [sites]);
-  const lit = new THREE.Color(LIT);
-  const out = new THREE.Color(OUT);
+  const night = time === "night";
+  const inService = useMemo(() => new THREE.Color(night ? COLOR.night : COLOR.day), [night]);
+  const out = useMemo(() => new THREE.Color(night ? COLOR.day : COLOR.night), [night]);
+  const planHue = useMemo(() => new THREE.Color(e1Set(night ? "night" : "day").hue.plan), [night]);
 
   useFrame(() => {
     const s = twin.get();
@@ -157,7 +157,6 @@ function Scene({ project, meta, grids, time }: LayerContext) {
     const p = s.progress.river ?? 0;
     const level = riverLevel(p, stages.length);
     const risen = stages.length > 0 && level >= stages.length;
-    const glow = time === "night" ? LIT_GLOW.night : LIT_GLOW.day;
     sites.forEach((site, i) => {
       const g = groups.current[i];
       const m = mats[i];
@@ -167,8 +166,9 @@ function Scene({ project, meta, grids, time }: LayerContext) {
       const k = show * stand;
       g.visible = k > 0.01;
       g.scale.set(1, Math.max(0.001, k), 1);
-      m.ring.opacity = 0.85 * k;
-      m.pad.opacity = m.post.opacity = Math.min(1, k * 1.5);
+      m.ring.opacity = 0.9 * k;
+      m.ring.color.copy(planHue);
+      m.post.opacity = Math.min(1, k * 1.5);
       // Dark when the drawn flood stands at the point (same interpolation and limit as the flood surface).
       let dark = 0;
       if (site.kind === "substation_today" && site.inZone && stages.length && p > 0 && k > 0.01) {
@@ -177,9 +177,7 @@ function Scene({ project, meta, grids, time }: LayerContext) {
         const min = stages[0].encoding.scale ?? 0.05;
         dark = d >= min || risen ? 1 : 0;
       }
-      m.post.color.copy(lit).lerp(out, dark);
-      m.post.emissive.copy(lit);
-      m.post.emissiveIntensity = glow * (1 - dark);
+      m.post.color.copy(dark ? out : inService);
       states[i] = { id: site.id, kind: site.kind, in_zone: site.inZone, shown: k > 0.01, dark: dark > 0 };
     });
     shared.substations = states;
@@ -203,7 +201,6 @@ function Scene({ project, meta, grids, time }: LayerContext) {
           visible={false}
           onClick={onClick(site)}
         >
-          <mesh geometry={geo.pad} material={mats[i].pad} renderOrder={6} />
           <mesh geometry={geo.post} material={mats[i].post} renderOrder={6} />
           {site.kind === "substation_new" ? <mesh geometry={geo.ring} material={mats[i].ring} position-y={1.2} renderOrder={6} /> : null}
         </group>
@@ -215,7 +212,7 @@ function Scene({ project, meta, grids, time }: LayerContext) {
 const layer: LayerDef = {
   id: "substations",
   order: 40,
-  controls: [{ id: "substations", label: "Substations", note: "today and the replacement sites of the plan", color: LIT, group: "systems", duration_s: 1.5 }],
+  controls: [{ id: "substations", label: "Substations", note: "today and the replacement sites of the plan", color: COLOR.day, group: "systems", duration_s: 1.5 }],
   Scene,
 };
 

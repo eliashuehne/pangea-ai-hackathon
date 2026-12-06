@@ -112,6 +112,21 @@ export function ViewOptions({
                 </select>
               </div>
             ) : null}
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <Label htmlFor={`${id}-trackpad`}>Trackpad 2-finger orbit</Label>
+                {isPage ? (
+                  <p className="text-muted-foreground text-xs">
+                    Two-finger swipe orbits and tilts; pinch zooms. Option+swipe always orbits.
+                  </p>
+                ) : null}
+              </div>
+              <Switch
+                id={`${id}-trackpad`}
+                checked={value.trackpadOrbit}
+                onCheckedChange={(c) => onChange({ ...value, trackpadOrbit: c })}
+              />
+            </div>
           </div>
         </Card>
 

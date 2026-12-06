@@ -6,15 +6,17 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
+    Identity,
     Integer,
     LargeBinary,
     MetaData,
+    SmallInteger,
     Table,
     Text,
     create_engine,
     func,
 )
-from sqlalchemy.dialects.postgresql import ARRAY, JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, BYTEA, JSONB
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import ArgumentError
 from sqlalchemy.types import UserDefinedType
@@ -203,6 +205,124 @@ data_migrations = Table(
     Column("description", Text, nullable=False),
     Column("applied_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
+
+# --- Revision history (docs/design/revision-history.md, migration 0007) -------------
+# Content-addressed objects: every hash is the SHA-256 of the object's canonical form
+# (twin_api.history.hashing). The tables are insert-only (database triggers).
+
+blobs = Table(
+    "blobs",
+    metadata,
+    Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True),
+    Column("hash", BYTEA, primary_key=True),
+    Column("media_type", Text, nullable=False),
+    Column("bytes", BigInteger, nullable=False),
+    Column("body", BYTEA),
+    Column("storage_key", Text),  # hex SHA-256 in twin_api.storage when body is null
+)
+
+feature_versions = Table(
+    "feature_versions",
+    metadata,
+    Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True),
+    Column("hash", BYTEA, primary_key=True),
+    Column("feature_id", Text, nullable=False),
+    Column("geom", Geometry, nullable=False),
+    Column("properties", JSONB, nullable=False, server_default="{}"),
+)
+
+# kind: root (one per state), layer (meta: title, receipt_ids, feature_count), bucket
+# (features whose sha256(feature_id) starts with the bucket name), asset (a grid file).
+trees = Table(
+    "trees",
+    metadata,
+    Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True),
+    Column("hash", BYTEA, primary_key=True),
+    Column("kind", Text, nullable=False),
+    Column("meta", JSONB, nullable=False, server_default="{}"),
+    Column("entry_count", Integer, nullable=False),
+)
+
+tree_entries = Table(
+    "tree_entries",
+    metadata,
+    Column("project_id", Text, primary_key=True),
+    Column("tree_hash", BYTEA, primary_key=True),
+    Column("name", Text, primary_key=True),
+    Column("child_kind", Text, nullable=False),  # tree, blob, feature
+    Column("child_hash", BYTEA, nullable=False),
+    ForeignKeyConstraint(["project_id", "tree_hash"], ["trees.project_id", "trees.hash"], ondelete="CASCADE"),
+)
+
+commits = Table(
+    "commits",
+    metadata,
+    Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True),
+    Column("hash", BYTEA, primary_key=True),
+    Column("tree_hash", BYTEA, nullable=False),
+    Column("author_kind", Text, nullable=False),  # human, agent, pipeline
+    Column("author", Text, nullable=False),
+    Column("job_id", Text, ForeignKey("project_jobs.id", ondelete="SET NULL")),
+    Column("message", Text, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("change_count", Integer, nullable=False),
+    Column("receipt_ids", ARRAY(Text), nullable=False, server_default="{}"),
+    Column("revision", Integer),  # the published revision an import commit records
+    ForeignKeyConstraint(["project_id", "tree_hash"], ["trees.project_id", "trees.hash"]),
+)
+
+commit_parents = Table(
+    "commit_parents",
+    metadata,
+    Column("project_id", Text, primary_key=True),
+    Column("commit_hash", BYTEA, primary_key=True),
+    Column("ord", SmallInteger, primary_key=True),
+    Column("parent_hash", BYTEA, nullable=False),
+    ForeignKeyConstraint(["project_id", "commit_hash"], ["commits.project_id", "commits.hash"], ondelete="CASCADE"),
+    ForeignKeyConstraint(["project_id", "parent_hash"], ["commits.project_id", "commits.hash"], ondelete="CASCADE"),
+)
+
+# The patch of a commit against its first parent. path: layers/<key>/<feature_id>,
+# layers/<key> (layer meta), grids/<key>.
+commit_changes = Table(
+    "commit_changes",
+    metadata,
+    Column("project_id", Text, primary_key=True),
+    Column("commit_hash", BYTEA, primary_key=True),
+    Column("path", Text, primary_key=True),
+    Column("op", Text, nullable=False),  # add, modify, delete
+    Column("old_hash", BYTEA),
+    Column("new_hash", BYTEA),
+    ForeignKeyConstraint(["project_id", "commit_hash"], ["commits.project_id", "commits.hash"], ondelete="CASCADE"),
+)
+
+refs = Table(
+    "refs",
+    metadata,
+    Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True),
+    Column("name", Text, primary_key=True),  # baseline, proposals/<slug>, baseline/r<n>
+    Column("kind", Text, nullable=False),  # branch, tag
+    Column("commit_hash", BYTEA, nullable=False),
+    Column("title", Text),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    ForeignKeyConstraint(["project_id", "commit_hash"], ["commits.project_id", "commits.hash"]),
+)
+
+ref_log = Table(
+    "ref_log",
+    metadata,
+    Column("id", BigInteger, Identity(always=True), primary_key=True),
+    Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False),
+    Column("name", Text, nullable=False),
+    Column("old_hash", BYTEA),
+    Column("new_hash", BYTEA, nullable=False),
+    Column("actor_kind", Text, nullable=False),
+    Column("actor", Text, nullable=False),
+    Column("reason", Text, nullable=False),
+    Column("at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
 
 def database_url() -> URL | None:
     value = os.environ.get("DATABASE_URL")

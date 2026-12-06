@@ -1,0 +1,111 @@
+{
+ "area": "today",
+ "numbers": [
+  {
+   "id": "karachi.today.flood_river.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Karachi in the river flood zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "bf503fc01fe10a36",
+    "path": "payload.hazards[layer=flood_river].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "karachi.today.flood_coast.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Karachi in the coastal flood zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "bf503fc01fe10a36",
+    "path": "payload.hazards[layer=flood_coast].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "karachi.today.liquefaction.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Karachi in the liquefaction zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "bf503fc01fe10a36",
+    "path": "payload.hazards[layer=liquefaction].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "karachi.today.landslide.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Karachi in the landslide zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "bf503fc01fe10a36",
+    "path": "payload.hazards[layer=landslide].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "karachi.today.wildfire.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Karachi in the wildfire zone today, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "bf503fc01fe10a36",
+    "path": "payload.hazards[layer=wildfire].residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "karachi.today.any_zone.residents_lower",
+   "unit": "residents",
+   "text": "Residents of Karachi in at least one counted zone today, lower bound: per cell the largest zone share times the residents, summed over the 200 m grid.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project karachi --hazards 6492e73fa9c8ccda --cover 500ea0b495c2caee --check bf503fc01fe10a36 (from backend/)",
+    "inputs": [
+     "data/raw/6492e73fa9c8ccda_export-grid-population-built-surface-flo.tif",
+     "data/raw/500ea0b495c2caee_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "6492e73fa9c8ccda",
+     "500ea0b495c2caee"
+    ],
+    "step": "Largest zone share per cell times residents, summed.",
+    "output": "plan/karachi/plan_meta.json",
+    "path": "stats.residents_in_zones_lower",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  }
+ ]
+}
