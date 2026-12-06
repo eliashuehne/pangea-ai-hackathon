@@ -15,6 +15,13 @@
    52,
    -15
   ],
+  "riverbed-close": [
+   -0.3575,
+   39.4612,
+   15.3,
+   60,
+   -20
+  ],
   "coast": [
    -0.33,
    39.464,
@@ -284,389 +291,6 @@
    "project": "valencia"
   },
   {
-   "id": "a6-wide-today-to-plan",
-   "group": "Water, and how the city answers",
-   "title": "The whole river zone: today, then the plan",
-   "what": "Wide view of the river zone with the flood standing. After three seconds the plan takes over: homes in the zone sink, the freed land turns green, the flood stays.",
-   "camera": [
-    {
-     "t": 0,
-     "view": [
-      -0.37,
-      39.46,
-      13.55,
-      52,
-      -15
-     ]
-    },
-    {
-     "t": 3,
-     "view": [
-      -0.37,
-      39.46,
-      13.55,
-      52,
-      -15
-     ]
-    },
-    {
-     "t": 15,
-     "view": [
-      -0.37,
-      39.46,
-      13.62,
-      52.0,
-      -11
-     ]
-    },
-    {
-     "t": 18,
-     "view": [
-      -0.37,
-      39.46,
-      13.62,
-      52.0,
-      -11
-     ]
-    }
-   ],
-   "start": {
-    "mode": "today",
-    "on": {
-     "river": true
-    }
-   },
-   "steps": [
-    {
-     "t": 3.5,
-     "set": {
-      "mode": "plan"
-     }
-    }
-   ],
-   "tracks": {
-    "plan": [
-     [
-      3.5,
-      0
-     ],
-     [
-      11.5,
-      1
-     ]
-    ]
-   },
-   "duration_s": 18,
-   "view_settings": {
-    "tiltShift": false
-   },
-   "in": "river-wide, flooded today",
-   "out": "river-wide (drifted), flooded after the plan",
-   "kind": "score",
-   "time": "day",
-   "project": "valencia"
-  },
-  {
-   "id": "a4-river-wide-today",
-   "group": "Water, and how the city answers",
-   "title": "River flood across the city, today",
-   "what": "Wide view. The river flood spreads through the city along the old bed and the homes in the zone turn blue.",
-   "camera": [
-    {
-     "t": 0,
-     "view": [
-      -0.37,
-      39.46,
-      13.55,
-      52,
-      -15
-     ]
-    },
-    {
-     "t": 2.5,
-     "view": [
-      -0.37,
-      39.46,
-      13.55,
-      52,
-      -15
-     ]
-    },
-    {
-     "t": 11,
-     "view": [
-      -0.37,
-      39.46,
-      13.62,
-      52.0,
-      -11
-     ]
-    },
-    {
-     "t": 14,
-     "view": [
-      -0.37,
-      39.46,
-      13.62,
-      52.0,
-      -11
-     ]
-    }
-   ],
-   "start": {
-    "mode": "today",
-    "on": {
-     "river": true
-    }
-   },
-   "tracks": {
-    "river": [
-     [
-      2.5,
-      0
-     ],
-     [
-      9,
-      1
-     ]
-    ]
-   },
-   "duration_s": 14,
-   "view_settings": {
-    "tiltShift": false
-   },
-   "in": "river-wide, dry",
-   "out": "river-wide (drifted), flooded today",
-   "kind": "score",
-   "time": "day",
-   "project": "valencia"
-  },
-  {
-   "id": "a5-river-wide-plan",
-   "group": "Water, and how the city answers",
-   "title": "River flood across the city, after the plan",
-   "what": "Same camera and timing as a4, after the plan: the flood spreads over park instead of homes.",
-   "camera": [
-    {
-     "t": 0,
-     "view": [
-      -0.37,
-      39.46,
-      13.55,
-      52,
-      -15
-     ]
-    },
-    {
-     "t": 2.5,
-     "view": [
-      -0.37,
-      39.46,
-      13.55,
-      52,
-      -15
-     ]
-    },
-    {
-     "t": 11,
-     "view": [
-      -0.37,
-      39.46,
-      13.62,
-      52.0,
-      -11
-     ]
-    },
-    {
-     "t": 14,
-     "view": [
-      -0.37,
-      39.46,
-      13.62,
-      52.0,
-      -11
-     ]
-    }
-   ],
-   "start": {
-    "mode": "plan",
-    "on": {
-     "river": true
-    }
-   },
-   "tracks": {
-    "river": [
-     [
-      2.5,
-      0
-     ],
-     [
-      9,
-      1
-     ]
-    ]
-   },
-   "duration_s": 14,
-   "view_settings": {
-    "tiltShift": false
-   },
-   "in": "river-wide after the plan, dry",
-   "out": "river-wide (drifted) after the plan, flooded",
-   "kind": "score",
-   "time": "day",
-   "project": "valencia"
-  },
-  {
-   "id": "a7-coast-today",
-   "group": "Water, and how the city answers",
-   "title": "Coastal flood comes in from the sea, today",
-   "what": "The coast and the port. The 1-in-1000 coastal flood on the sea level of 2100 comes in from the sea as a hatched zone without depth.",
-   "camera": [
-    {
-     "t": 0,
-     "view": [
-      -0.33,
-      39.464,
-      13.5,
-      58,
-      30
-     ]
-    },
-    {
-     "t": 2.5,
-     "view": [
-      -0.33,
-      39.464,
-      13.5,
-      58,
-      30
-     ]
-    },
-    {
-     "t": 11,
-     "view": [
-      -0.33,
-      39.464,
-      13.58,
-      58.0,
-      27
-     ]
-    },
-    {
-     "t": 14,
-     "view": [
-      -0.33,
-      39.464,
-      13.58,
-      58.0,
-      27
-     ]
-    }
-   ],
-   "start": {
-    "mode": "today",
-    "on": {
-     "coast": true
-    }
-   },
-   "tracks": {
-    "coast": [
-     [
-      2.5,
-      0
-     ],
-     [
-      9,
-      1
-     ]
-    ]
-   },
-   "duration_s": 14,
-   "view_settings": {
-    "tiltShift": false
-   },
-   "in": "coast, dry",
-   "out": "coast (drifted), flooded today",
-   "kind": "score",
-   "time": "day",
-   "project": "valencia"
-  },
-  {
-   "id": "a8-coast-plan",
-   "group": "Water, and how the city answers",
-   "title": "Coastal flood after the plan",
-   "what": "Same camera and timing as a7, after the plan.",
-   "camera": [
-    {
-     "t": 0,
-     "view": [
-      -0.33,
-      39.464,
-      13.5,
-      58,
-      30
-     ]
-    },
-    {
-     "t": 2.5,
-     "view": [
-      -0.33,
-      39.464,
-      13.5,
-      58,
-      30
-     ]
-    },
-    {
-     "t": 11,
-     "view": [
-      -0.33,
-      39.464,
-      13.58,
-      58.0,
-      27
-     ]
-    },
-    {
-     "t": 14,
-     "view": [
-      -0.33,
-      39.464,
-      13.58,
-      58.0,
-      27
-     ]
-    }
-   ],
-   "start": {
-    "mode": "plan",
-    "on": {
-     "coast": true
-    }
-   },
-   "tracks": {
-    "coast": [
-     [
-      2.5,
-      0
-     ],
-     [
-      9,
-      1
-     ]
-    ]
-   },
-   "duration_s": 14,
-   "view_settings": {
-    "tiltShift": false
-   },
-   "in": "coast after the plan, dry",
-   "out": "coast (drifted) after the plan, flooded",
-   "kind": "score",
-   "time": "day",
-   "project": "valencia"
-  },
-  {
    "id": "b1-night-flood-today",
    "group": "Water plus one more factor",
    "time": "night",
@@ -824,378 +448,6 @@
    "in": "south at night after the plan, dry",
    "out": "south at night (pushed in) after the plan, flooded, lights on",
    "kind": "score",
-   "project": "valencia"
-  },
-  {
-   "id": "b3-network-flood",
-   "group": "Water plus one more factor",
-   "title": "The grown network meets the flood",
-   "what": "The grown street network stands over the city. The river flood rises, the network's tubes inside the zone die and the network regrows around it, still connected over a few crossings.",
-   "camera": [
-    {
-     "t": 0,
-     "view": [
-      -0.37,
-      39.46,
-      13.55,
-      52,
-      -15
-     ]
-    },
-    {
-     "t": 2.5,
-     "view": [
-      -0.37,
-      39.46,
-      13.55,
-      52,
-      -15
-     ]
-    },
-    {
-     "t": 15,
-     "view": [
-      -0.37,
-      39.46,
-      13.61,
-      52.0,
-      -12
-     ]
-    },
-    {
-     "t": 18,
-     "view": [
-      -0.37,
-      39.46,
-      13.61,
-      52.0,
-      -12
-     ]
-    }
-   ],
-   "start": {
-    "mode": "today",
-    "on": {
-     "growth": true,
-     "growth_strike": true,
-     "river": true
-    }
-   },
-   "tracks": {
-    "growth": [
-     [
-      0,
-      1
-     ]
-    ],
-    "river": [
-     [
-      2.5,
-      0
-     ],
-     [
-      7,
-      1
-     ]
-    ],
-    "growth_strike": [
-     [
-      7.5,
-      0
-     ],
-     [
-      15,
-      1
-     ]
-    ]
-   },
-   "ease": {
-    "growth_strike": "linear"
-   },
-   "duration_s": 18,
-   "view_settings": {
-    "tiltShift": false
-   },
-   "in": "river-wide with the network, dry",
-   "out": "river-wide (drifted), flooded, network regrown",
-   "kind": "score",
-   "time": "day",
-   "project": "valencia"
-  },
-  {
-   "id": "b4-two-waters-today",
-   "group": "Water plus one more factor",
-   "title": "Two waters: river flood, then coastal flood",
-   "what": "The river flood rises first, then the coastal flood comes in from the sea. Homes in either zone turn their zone's hue.",
-   "camera": [
-    {
-     "t": 0,
-     "view": [
-      -0.33,
-      39.464,
-      13.5,
-      58,
-      30
-     ]
-    },
-    {
-     "t": 2.5,
-     "view": [
-      -0.33,
-      39.464,
-      13.5,
-      58,
-      30
-     ]
-    },
-    {
-     "t": 12,
-     "view": [
-      -0.33,
-      39.464,
-      13.56,
-      58.0,
-      27
-     ]
-    },
-    {
-     "t": 15,
-     "view": [
-      -0.33,
-      39.464,
-      13.56,
-      58.0,
-      27
-     ]
-    }
-   ],
-   "start": {
-    "mode": "today",
-    "on": {
-     "river": true,
-     "coast": true
-    }
-   },
-   "tracks": {
-    "river": [
-     [
-      2.5,
-      0
-     ],
-     [
-      7.5,
-      1
-     ]
-    ],
-    "coast": [
-     [
-      7,
-      0
-     ],
-     [
-      12,
-      1
-     ]
-    ]
-   },
-   "duration_s": 15,
-   "view_settings": {
-    "tiltShift": false
-   },
-   "in": "coast, dry",
-   "out": "coast (drifted), both floods today",
-   "kind": "score",
-   "time": "day",
-   "project": "valencia"
-  },
-  {
-   "id": "b5-two-waters-plan",
-   "group": "Water plus one more factor",
-   "title": "Two waters after the plan",
-   "what": "Same camera and timing as b4, after the plan.",
-   "camera": [
-    {
-     "t": 0,
-     "view": [
-      -0.33,
-      39.464,
-      13.5,
-      58,
-      30
-     ]
-    },
-    {
-     "t": 2.5,
-     "view": [
-      -0.33,
-      39.464,
-      13.5,
-      58,
-      30
-     ]
-    },
-    {
-     "t": 12,
-     "view": [
-      -0.33,
-      39.464,
-      13.56,
-      58.0,
-      27
-     ]
-    },
-    {
-     "t": 15,
-     "view": [
-      -0.33,
-      39.464,
-      13.56,
-      58.0,
-      27
-     ]
-    }
-   ],
-   "start": {
-    "mode": "plan",
-    "on": {
-     "river": true,
-     "coast": true
-    }
-   },
-   "tracks": {
-    "river": [
-     [
-      2.5,
-      0
-     ],
-     [
-      7.5,
-      1
-     ]
-    ],
-    "coast": [
-     [
-      7,
-      0
-     ],
-     [
-      12,
-      1
-     ]
-    ]
-   },
-   "duration_s": 15,
-   "view_settings": {
-    "tiltShift": false
-   },
-   "in": "coast after the plan, dry",
-   "out": "coast (drifted) after the plan, both floods",
-   "kind": "score",
-   "time": "day",
-   "project": "valencia"
-  },
-  {
-   "id": "b6-waters-then-plan",
-   "group": "Water plus one more factor",
-   "title": "Both waters over the city, then the plan",
-   "what": "Wide view. River flood, then coastal flood; when both stand, the plan takes over and the homes in both zones give way to park.",
-   "camera": [
-    {
-     "t": 0,
-     "view": [
-      -0.372,
-      39.466,
-      13.7,
-      50,
-      15
-     ]
-    },
-    {
-     "t": 2.5,
-     "view": [
-      -0.372,
-      39.466,
-      13.7,
-      50,
-      15
-     ]
-    },
-    {
-     "t": 17,
-     "view": [
-      -0.372,
-      39.466,
-      13.76,
-      50.0,
-      19
-     ]
-    },
-    {
-     "t": 20,
-     "view": [
-      -0.372,
-      39.466,
-      13.76,
-      50.0,
-      19
-     ]
-    }
-   ],
-   "start": {
-    "mode": "today",
-    "on": {
-     "river": true,
-     "coast": true
-    }
-   },
-   "steps": [
-    {
-     "t": 10.5,
-     "set": {
-      "mode": "plan"
-     }
-    }
-   ],
-   "tracks": {
-    "river": [
-     [
-      2.5,
-      0
-     ],
-     [
-      6.5,
-      1
-     ]
-    ],
-    "coast": [
-     [
-      5.5,
-      0
-     ],
-     [
-      9.5,
-      1
-     ]
-    ],
-    "plan": [
-     [
-      10.5,
-      0
-     ],
-     [
-      16,
-      1
-     ]
-    ]
-   },
-   "duration_s": 20,
-   "view_settings": {
-    "tiltShift": false
-   },
-   "in": "city, dry",
-   "out": "city (drifted), both floods after the plan",
-   "kind": "score",
-   "time": "day",
    "project": "valencia"
   },
   {
@@ -1458,6 +710,436 @@
    "in": "city at night, dark",
    "out": "city at night (pushed in), network grown",
    "kind": "score",
+   "project": "valencia"
+  },
+  {
+   "id": "a6-wide-today-to-plan",
+   "group": "Water, and how the city answers",
+   "title": "The whole river zone: today, then the plan",
+   "what": "Wide view of the river zone with the flood standing. After three seconds the plan takes over: homes in the zone sink, the freed land turns green, the flood stays.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 3,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true
+    }
+   },
+   "steps": [
+    {
+     "t": 3.5,
+     "set": {
+      "mode": "plan"
+     }
+    }
+   ],
+   "tracks": {
+    "plan": [
+     [
+      3.5,
+      0
+     ],
+     [
+      11.5,
+      1
+     ]
+    ]
+   },
+   "duration_s": 18,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "river-wide, flooded today",
+   "out": "river-wide (drifted), flooded after the plan",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "b3-network-flood",
+   "group": "Water plus one more factor",
+   "title": "The grown network meets the flood",
+   "what": "The grown street network stands over the city. The river flood rises, the network's tubes inside the zone die and the network regrows around it, still connected over a few crossings.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.37,
+      39.46,
+      13.61,
+      52.0,
+      -12
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.37,
+      39.46,
+      13.61,
+      52.0,
+      -12
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "growth": true,
+     "growth_strike": true,
+     "river": true
+    }
+   },
+   "tracks": {
+    "growth": [
+     [
+      0,
+      1
+     ]
+    ],
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      7,
+      1
+     ]
+    ],
+    "growth_strike": [
+     [
+      7.5,
+      0
+     ],
+     [
+      15,
+      1
+     ]
+    ]
+   },
+   "ease": {
+    "growth_strike": "linear"
+   },
+   "duration_s": 18,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "river-wide with the network, dry",
+   "out": "river-wide (drifted), flooded, network regrown",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a9-close-flood-today",
+   "group": "Water, and how the city answers",
+   "title": "Close on the riverbed: the flood rises, today",
+   "what": "Closer view of the old riverbed by the City of Arts and Sciences. The flood rises and the homes along the bed turn blue.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.3,
+      60,
+      -20
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.3,
+      60,
+      -20
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.4,
+      60.0,
+      -17
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.4,
+      60.0,
+      -17
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      8.5,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "riverbed close, dry",
+   "out": "riverbed close (pushed in), flooded today",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a10-close-flood-plan",
+   "group": "Water, and how the city answers",
+   "title": "Close on the riverbed: the same flood after the plan",
+   "what": "Same camera and timing as a9. The homes along the bed have moved; the same flood fills park and reaches no home. Cut or dissolve against a9.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.3,
+      60,
+      -20
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.3,
+      60,
+      -20
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.4,
+      60.0,
+      -17
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.4,
+      60.0,
+      -17
+     ]
+    }
+   ],
+   "start": {
+    "mode": "plan",
+    "on": {
+     "river": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      8.5,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "riverbed close after the plan, dry",
+   "out": "riverbed close (pushed in) after the plan, flooded",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a11-close-today-to-plan",
+   "group": "Water, and how the city answers",
+   "title": "Close on the riverbed: the flood stands, then the plan",
+   "what": "The flood stands and the homes along the bed are blue. The plan takes over: the blue homes sink and the bed turns into park under the same water.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.3,
+      60,
+      -20
+     ]
+    },
+    {
+     "t": 3,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.3,
+      60,
+      -20
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.38,
+      60.0,
+      -16
+     ]
+    },
+    {
+     "t": 18,
+     "view": [
+      -0.3575,
+      39.4612,
+      15.38,
+      60.0,
+      -16
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true
+    }
+   },
+   "steps": [
+    {
+     "t": 3.5,
+     "set": {
+      "mode": "plan"
+     }
+    }
+   ],
+   "tracks": {
+    "plan": [
+     [
+      3.5,
+      0
+     ],
+     [
+      11.5,
+      1
+     ]
+    ]
+   },
+   "duration_s": 18,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "riverbed close, flooded today",
+   "out": "riverbed close (drifted), flooded after the plan",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a3b-make-room-close",
+   "group": "Water, and how the city answers",
+   "kind": "tour",
+   "list": "takes",
+   "scene": "makeRoomClose",
+   "lead_s": 2.5,
+   "duration_s": 18.5,
+   "title": "Make room, closer: the two moves fill the frame",
+   "what": "Same story as a3 from closer: the flood marks the homes, two moves of residents run as circles and dots, the homes on the freed land sink into park, the water recedes.",
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "moves close, flooded today",
+   "out": "moves close (pulled back), after the plan, dry",
+   "time": "day",
    "project": "valencia"
   },
   {
@@ -1764,6 +1446,346 @@
    "out": "Karachi (drifted), both floods today",
    "kind": "score",
    "time": "day"
+  },
+  {
+   "id": "a7-coast-today",
+   "group": "Water, and how the city answers",
+   "title": "Coastal flood comes in from the sea, today",
+   "what": "The coast and the port. The 1-in-1000 coastal flood on the sea level of 2100 comes in from the sea as a hatched zone without depth.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.33,
+      39.464,
+      13.58,
+      58.0,
+      27
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.33,
+      39.464,
+      13.58,
+      58.0,
+      27
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "coast": true
+    }
+   },
+   "tracks": {
+    "coast": [
+     [
+      2.5,
+      0
+     ],
+     [
+      9,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "coast, dry",
+   "out": "coast (drifted), flooded today",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "b4-two-waters-today",
+   "group": "Water plus one more factor",
+   "title": "Two waters: river flood, then coastal flood",
+   "what": "The river flood rises first, then the coastal flood comes in from the sea. Homes in either zone turn their zone's hue.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 12,
+     "view": [
+      -0.33,
+      39.464,
+      13.56,
+      58.0,
+      27
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.33,
+      39.464,
+      13.56,
+      58.0,
+      27
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true,
+     "coast": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      7.5,
+      1
+     ]
+    ],
+    "coast": [
+     [
+      7,
+      0
+     ],
+     [
+      12,
+      1
+     ]
+    ]
+   },
+   "duration_s": 15,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "coast, dry",
+   "out": "coast (drifted), both floods today",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "b6-waters-then-plan",
+   "group": "Water plus one more factor",
+   "title": "Both waters over the city, then the plan",
+   "what": "Wide view. River flood, then coastal flood; when both stand, the plan takes over and the homes in both zones give way to park.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.372,
+      39.466,
+      13.7,
+      50,
+      15
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.372,
+      39.466,
+      13.7,
+      50,
+      15
+     ]
+    },
+    {
+     "t": 17,
+     "view": [
+      -0.372,
+      39.466,
+      13.76,
+      50.0,
+      19
+     ]
+    },
+    {
+     "t": 20,
+     "view": [
+      -0.372,
+      39.466,
+      13.76,
+      50.0,
+      19
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true,
+     "coast": true
+    }
+   },
+   "steps": [
+    {
+     "t": 10.5,
+     "set": {
+      "mode": "plan"
+     }
+    }
+   ],
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      6.5,
+      1
+     ]
+    ],
+    "coast": [
+     [
+      5.5,
+      0
+     ],
+     [
+      9.5,
+      1
+     ]
+    ],
+    "plan": [
+     [
+      10.5,
+      0
+     ],
+     [
+      16,
+      1
+     ]
+    ]
+   },
+   "duration_s": 20,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "city, dry",
+   "out": "city (drifted), both floods after the plan",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a4-river-wide-today",
+   "group": "Water, and how the city answers",
+   "title": "River flood across the city, today",
+   "what": "Wide view. The river flood spreads through the city along the old bed and the homes in the zone turn blue.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    }
+   ],
+   "start": {
+    "mode": "today",
+    "on": {
+     "river": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      9,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "river-wide, dry",
+   "out": "river-wide (drifted), flooded today",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
   },
   {
    "id": "c7a-square-oblique-day",
@@ -2329,6 +2351,242 @@
    "in": "Karachi",
    "out": "Karachi, turned",
    "kind": "score"
+  },
+  {
+   "id": "a8-coast-plan",
+   "group": "Water, and how the city answers",
+   "title": "Coastal flood after the plan",
+   "what": "Same camera and timing as a7, after the plan.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.33,
+      39.464,
+      13.58,
+      58.0,
+      27
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.33,
+      39.464,
+      13.58,
+      58.0,
+      27
+     ]
+    }
+   ],
+   "start": {
+    "mode": "plan",
+    "on": {
+     "coast": true
+    }
+   },
+   "tracks": {
+    "coast": [
+     [
+      2.5,
+      0
+     ],
+     [
+      9,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "coast after the plan, dry",
+   "out": "coast (drifted) after the plan, flooded",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "b5-two-waters-plan",
+   "group": "Water plus one more factor",
+   "title": "Two waters after the plan",
+   "what": "Same camera and timing as b4, after the plan.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.33,
+      39.464,
+      13.5,
+      58,
+      30
+     ]
+    },
+    {
+     "t": 12,
+     "view": [
+      -0.33,
+      39.464,
+      13.56,
+      58.0,
+      27
+     ]
+    },
+    {
+     "t": 15,
+     "view": [
+      -0.33,
+      39.464,
+      13.56,
+      58.0,
+      27
+     ]
+    }
+   ],
+   "start": {
+    "mode": "plan",
+    "on": {
+     "river": true,
+     "coast": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      7.5,
+      1
+     ]
+    ],
+    "coast": [
+     [
+      7,
+      0
+     ],
+     [
+      12,
+      1
+     ]
+    ]
+   },
+   "duration_s": 15,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "coast after the plan, dry",
+   "out": "coast (drifted) after the plan, both floods",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
+  },
+  {
+   "id": "a5-river-wide-plan",
+   "group": "Water, and how the city answers",
+   "title": "River flood across the city, after the plan",
+   "what": "Same camera and timing as a4, after the plan: the flood spreads over park instead of homes.",
+   "camera": [
+    {
+     "t": 0,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 2.5,
+     "view": [
+      -0.37,
+      39.46,
+      13.55,
+      52,
+      -15
+     ]
+    },
+    {
+     "t": 11,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    },
+    {
+     "t": 14,
+     "view": [
+      -0.37,
+      39.46,
+      13.62,
+      52.0,
+      -11
+     ]
+    }
+   ],
+   "start": {
+    "mode": "plan",
+    "on": {
+     "river": true
+    }
+   },
+   "tracks": {
+    "river": [
+     [
+      2.5,
+      0
+     ],
+     [
+      9,
+      1
+     ]
+    ]
+   },
+   "duration_s": 14,
+   "view_settings": {
+    "tiltShift": false
+   },
+   "in": "river-wide after the plan, dry",
+   "out": "river-wide (drifted) after the plan, flooded",
+   "kind": "score",
+   "time": "day",
+   "project": "valencia"
   },
   {
    "id": "f1-film-move",
