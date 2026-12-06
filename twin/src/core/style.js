@@ -114,13 +114,14 @@ export const MATERIAL = LOOK === 'day'
  * Lighting of the scene.
  * Night: cool ambient, warm key light, blue fill.
  * Day: a high white ambient and one sun from the south-west. With the building material of layers/city.js
- * (ambient 0.26, diffuse 0.34) a roof shows its full colour, a wall in the sun about nine tenths and a wall
- * in the shade about seven tenths, so the city reads as light blocks with soft sides.
+ * (ambient 0.26, diffuse 0.34) a roof and a wall in the sun show the full colour and a wall in the shade
+ * about eight tenths, so the city reads as light blocks with soft sides. The surplus on the roofs evens
+ * out the darker half of the per-building shade jitter of layers/city.js.
  */
 export function makeLighting(deck) {
   if (LOOK === 'day') {
-    const ambient = new deck.AmbientLight({ color: [255, 255, 255], intensity: 2.8 });
-    const sun = new deck.DirectionalLight({ color: [255, 250, 240], intensity: 1.0, direction: [-2.2, -3.6, -6] });
+    const ambient = new deck.AmbientLight({ color: [255, 255, 255], intensity: 3.0 });
+    const sun = new deck.DirectionalLight({ color: [255, 250, 240], intensity: 1.1, direction: [-2.2, -3.6, -6] });
     return new deck.LightingEffect({ ambient, sun });
   }
   const ambient = new deck.AmbientLight({ color: [200, 215, 255], intensity: 1.5 });
