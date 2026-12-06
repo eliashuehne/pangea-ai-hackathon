@@ -3,7 +3,7 @@ import { TilesRendererContext } from "3d-tiles-renderer/r3f";
 import { useContext, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { CityMeta, FeatureCollection, Grid } from "../api";
-import { createE1Uniforms, drapeE1, E1_GLSL, type E1Uniforms } from "./e1";
+import { createE1Uniforms, DISTRICT_MARK, drapeE1, E1_GLSL, type DistrictMark, type E1Uniforms } from "./e1";
 import { decodeElevation, flatPosition, tilesFrame, tilesPosition, waterLevel } from "./terrain";
 
 // Worst cases and plan on the real city. The photoreal tiles carry real terrain, so the flood
@@ -23,6 +23,8 @@ export interface RealCityOptions {
   shift: number;
   /** ?exag=<factor> stretches heights in the relief view, to check the water against the ground. */
   exaggeration: number;
+  /** ?districts=none|edge|faint: how receiving districts show in the plan. Default: edge only. */
+  districts: DistrictMark;
 }
 
 export function realCityOptions(query = new URLSearchParams(window.location.search)): RealCityOptions {
@@ -36,6 +38,7 @@ export function realCityOptions(query = new URLSearchParams(window.location.sear
     riverSurface: query.get("river") !== "drape",
     shift: num("shift", 0),
     exaggeration: Math.max(1, num("exag", 1)),
+    districts: (["none", "edge", "faint"] as const).find((d) => d === query.get("districts")) ?? "edge",
   };
 }
 
@@ -63,7 +66,7 @@ export interface RealCityState {
 }
 
 /** Uniforms of the E1 drawing for this city; fades follow `state`. Call inside the Canvas. */
-export function useE1(meta: CityMeta, grids: Record<string, Grid>, freed: FeatureCollection | undefined, districts: FeatureCollection | undefined, state: RealCityState): E1Uniforms {
+export function useE1(meta: CityMeta, grids: Record<string, Grid>, freed: FeatureCollection | undefined, districts: FeatureCollection | undefined, state: RealCityState, mark: DistrictMark = "edge"): E1Uniforms {
   const uniforms = useMemo(
     () => createE1Uniforms({ meta, river: grids.flood_river, coast: grids.flood_coast, fire: grids.wildfire, freed, districts }),
     [meta, grids, freed, districts],
@@ -72,7 +75,8 @@ export function useE1(meta: CityMeta, grids: Record<string, Grid>, freed: Featur
   const pixelRatio = useThree((s) => s.gl.getPixelRatio());
   useEffect(() => {
     uniforms.uE1Px.value = pixelRatio;
-  }, [uniforms, pixelRatio]);
+    uniforms.uE1District.value = DISTRICT_MARK[mark];
+  }, [uniforms, pixelRatio, mark]);
   useFrame(() => {
     const now = rafNow();
     const dt = last.current ? Math.min(0.1, (now - last.current) / 1000) : 0;

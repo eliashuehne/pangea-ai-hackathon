@@ -266,7 +266,7 @@ function RealCity({ meta, grids, freed, districts, options, active, state, onCre
   onReady: (ready: boolean) => void;
 }) {
   const shown: RealCityState = active ? state : { river: false, coast: false, fire: false, plan: false };
-  const uniforms = useE1(meta, grids, freed, districts, shown);
+  const uniforms = useE1(meta, grids, freed, districts, shown, options.districts);
   const surface = options.relief ? "flat" : "tiles";
   return (
     <>
