@@ -33,7 +33,7 @@ All GeoJSON is a FeatureCollection in WGS84 (lon, lat) and follows the feature c
 | Property | Unit | Meaning |
 |---|---|---|
 | `id` | text | `DP-<row>-<col>-<component>`: bin row and column on the 100 m grid of `6b9539797ece4388` (bins of 4 x 5 cells), plus the road part. Stable while the grid and the road network stay the same |
-| `residents` | people | Plan residents in this bin and road part; all points add up to the plan total (860,025 for plan v0) |
+| `residents` | people | Plan residents in this bin and road part; all points add up to the plan total (860,025 for plan v0e) |
 | `component` | text | Road part the residents reach without using a zone segment: `north`, `south`, `part_NN` (smaller parts, numbered by today's residents), `part_z…` (parts with no residents today), `no_road` (no kept road in the cell or a neighbouring cell) |
 | `housing_area_m2` | m² | Housing area of the plan's districts inside the bin and part |
 | `district_ids` | list | Plan districts that contribute |
@@ -196,3 +196,110 @@ Per demand point (`metro_tram_distance_m`, `residents_near_metro_tram`): 330,158
 | `DP-025-013-south` | south | 5,015 | 4,421 | 520 |
 
 <!-- END GENERATED -->
+
+## Crossings by flood event, and the moved residents
+
+`twin_api.systems.transit_events` (`backend/twin_api/systems/transit_events.py`) reads the outputs above and writes `systems/crossings_events.json` and `systems/transit_moves.json`. Run it after `twin_api.systems.transit`:
+
+```bash
+(cd backend && uv run python -m twin_api.systems.transit_events)
+```
+
+**Crossings by flood event.** For each of the 18 north-south crossings, samples every 10 m along the line are classed as deck, tunnel or at grade:
+- **Deck:** a road segment whose name says it is a bridge (`pont`, `puente`, `pasarel`), or a railway segment flagged `is_bridge`. Overture names only part of most spans, so the deck also covers the contiguous bed next to it where the 1-in-500-year depth on the 50 m grid is at least 1 m.
+- **Tunnel:** a railway segment flagged `is_tunnel`.
+- **At grade:** everything else.
+
+Decks are assumed to clear the water and tunnels to stay dry, because the toolkit has no deck heights, tunnel portals or station entrances. A crossing is open for a vehicle in an event when the deepest water on its at-grade samples inside the river zone (the approach depth) is at or below that vehicle's limit:
+
+| Vehicle | Limit | Source |
+|---|---:|---|
+| Car | 0.30 m | Pregnolato, Ford, Wilkinson and Dawson (2017), Transportation Research Part D 55, 67-81, [doi:10.1016/j.trd.2017.06.020](https://doi.org/10.1016/j.trd.2017.06.020): a road counts as impassable once standing water reaches 30 cm, the depth at which passenger cars start to float |
+| Bus | 0.50 m | Australian Institute for Disaster Resilience (2017), [Guideline 7-3 Flood Hazard](https://knowledge.aidr.org.au/media/3518/adr-guideline-7-3.pdf), Table 2: class H2 (unsafe for small vehicles) ends at 0.5 m still water depth; above it class H3 is unsafe for vehicles. The guideline's 2 m/s velocity limit is not checked, because the toolkit has no flow velocity |
+| Train, tram | 0.17 m | GB Rule Book as summarised by [RSSB project T1052](https://www.rssb.co.uk/research-catalogue/CatalogueItem/T1052): with water above the rail head a train needs permission from operational control. 0.17 m is the height of rail profile 60E1 (EN 13674-1), with the sleeper top taken at ground level |
+
+The three events (1-in-10, 1-in-100 and 1-in-500 years) are read from the 100 m grids so that they compare like for like. The 1-in-500-year depth on the 50 m grid is shown as a check, because a 100 m cell mixes the deep bed with the banks; where the two disagree, the 100 m result is the conservative one and the hardening uses it. A crossing is marked `open_question` when the 1-in-10 or 1-in-100-year depth exceeds the 1-in-500-year depth on the same sample; the cause is asked of Johannes in PR #20 (question T4).
+
+Per event the file gives:
+- the open crossings per vehicle;
+- the residents of each half who lose every crossing of a mode;
+- the plan residents whose nearest crossing closes (the catchments in `systems/crossings.geojson`);
+- how many crossings, taken in order of benefit, must be hardened so that each half keeps at least two open crossings per mode in the 1-in-500-year flood. Every north-south crossing serves both halves, so the count is the same for north and south.
+
+**Moved residents.** `plan/cells.csv` gives today's residents of the cells the plan empties (`role` `move_zone` or `move_edge`) and the residents moved into each cell (`moved_in`). Each cell is sampled at four points, as today's residents are above. The file compares the share within 400 m of a metro or tram line before and after the move with the residents who stay and with the whole city (the same cells method). The 61.6 % city figure of `transit_coverage.json` spreads each district's residents evenly over the district (district method), so it differs slightly from the cells method.
+
+**Limits.**
+- The flood model keeps the old Turia bed as a river (see Limits above). The deck and tunnel assumptions decide most results: without them every road crossing would close in every event.
+- Bridge names in the road data mark the deck only approximately.
+- Distances are to the line, not to stations.
+
+<!-- BEGIN GENERATED BY twin_api.systems.transit_events -->
+
+Plan `valencia_housing_v0`, sha256 `9ea6dc900f54f7b6`. Rebuild: `cd backend && uv run python -m twin_api.systems.transit_events` (after `twin_api.systems.transit`).
+
+Limits used: car 0.3 m; bus 0.5 m; rail 0.17 m (sources in the section above and in `systems/crossings_events.json`).
+
+Approach depth is the deepest water on the at-grade samples inside the river zone. Columns per event: 1-in-10, 1-in-100 and 1-in-500 years on the 100 m grids, then 1-in-500 years on the 50 m grid as a check.
+
+| crossing | mode | rank | at grade in zone (m) | deck or tunnel in zone (m) | approach depth 10 / 100 / 500 / 500 at 50 m (m) | open 10 / 100 / 500 / 500 at 50 m | open question |
+|---|---|---:|---:|---:|---|---|---|
+| `X-rail-1f21467f`  | rail | 1 | 0 | 453 | 0.00 / 0.00 / 0.00 / 0.00 | rail: open / open / open / open | no |
+| `X-rail-e3389fb1` Túnel passant | rail | 2 | 0 | 445 | 0.00 / 0.00 / 0.00 / 0.00 | rail: open / open / open / open | no |
+| `X-rail-23fb8e32`  | rail | 3 | 0 | 297 | 0.00 / 0.00 / 0.00 / 0.00 | rail: open / open / open / open | yes: rp10 +5.02 m |
+| `X-rail-542208da`  | rail | 4 | 717 | 289 | 1.88 / 2.25 / 2.45 / 3.01 | rail: closed / closed / closed / closed | no |
+| `X-road-a301db3c` Pont de les Flors | road | 6 | 81 | 397 | 1.32 / 0.33 / 0.38 / 0.10 | car: closed / closed / closed / open; bus: closed / open / open / open | yes: rp10 +1.32 m |
+| `X-road-5be2cb42` Pont de les Glòries Valencianes | road | 7 | 218 | 235 | 0.00 / 0.44 / 0.85 / 0.89 | car: open / closed / closed / closed; bus: open / open / closed / closed | no |
+| `X-road-5c83308c` Pont d'Aragó | road | 8 | 46 | 301 | 1.89 / 2.39 / 2.66 / 0.69 | car: closed / closed / closed / closed; bus: closed / closed / closed / closed | no |
+| `X-road-2ced2dae` Pont de Montolivet | road | 9 | 59 | 377 | 0.22 / 0.43 / 0.55 / 1.00 | car: open / closed / closed / closed; bus: open / open / closed / closed | no |
+| `X-road-f2e0d767` Pont de les Arts | road | 10 | 134 | 314 | 0.48 / 1.02 / 1.35 / 1.04 | car: closed / closed / closed / closed; bus: open / closed / closed / closed | yes: rp10 +4.90 m, rp100 +5.97 m |
+| `X-road-c51bdc35` Pont de l'Assut de l'Or | road | 13 | 389 | 382 | 0.43 / 0.76 / 0.92 / 1.00 | car: closed / closed / closed / closed; bus: open / closed / closed / closed | no |
+| `X-road-95d5009c` Pont de l'Àngel Custodi | road | 15 | 163 | 200 | 1.85 / 2.21 / 2.56 / 0.59 | car: closed / closed / closed / closed; bus: closed / closed / closed / closed | no |
+| `X-road-fb05b534` Pont de Fusta | road | 17 | 141 | 363 | 2.88 / 3.49 / 3.82 / 0.79 | car: closed / closed / closed / closed; bus: closed / closed / closed / closed | no |
+| `X-road-9774c263` Pont de la Trinitat | road | 18 | 58 | 299 | 0.72 / 1.20 / 1.46 / 0.80 | car: closed / closed / closed / closed; bus: closed / closed / closed / closed | no |
+| `X-road-73536a54` Pont del Real | road | 21 | 47 | 435 | 0.21 / 0.28 / 0.31 / 0.40 | car: open / open / closed / closed; bus: open / open / open / open | no |
+| `X-road-533ed1cb` Pont del Regne de València | road | 36 | 0 | 259 | 0.00 / 0.00 / 0.00 / 0.00 | car: open / open / open / open; bus: open / open / open / open | no |
+| `X-road-bec6204b` Pont de Campanar | road | 51 | 95 | 222 | 1.91 / 2.48 / 2.84 / 0.76 | car: closed / closed / closed / closed; bus: closed / closed / closed / closed | no |
+| `X-road-32a89756` Pont del Nou d'Octubre | road | 101 | 364 | 578 | 1.02 / 1.49 / 1.83 / 3.06 | car: closed / closed / closed / closed; bus: closed / closed / closed / closed | no |
+| `X-road-c1c1d8df` Pont de l'Exposició | road | 128 | 69 | 308 | 1.60 / 1.98 / 2.17 / 0.00 | car: closed / closed / closed / open; bus: closed / closed / closed / open | yes: rp10 +2.29 m |
+
+| event | vehicle | open | plan residents losing their nearest crossing (north / south) | plan residents cut off from the other bank (north / south) | today's residents cut off (north / south) |
+|---|---|---:|---|---|---|
+| 1-in-10-year | car | 4 of 14 | 316,165 / 295,803 | 0 / 0 | 0 / 0 |
+| 1-in-10-year | bus | 6 of 14 | 180,067 / 264,744 | 0 / 0 | 0 / 0 |
+| 1-in-10-year | rail | 3 of 4 | 102,575 / 82,579 | 0 / 0 | 0 / 0 |
+| 1-in-100-year | car | 2 of 14 | 400,590 / 354,377 | 0 / 0 | 0 / 0 |
+| 1-in-100-year | bus | 5 of 14 | 289,559 / 260,648 | 0 / 0 | 0 / 0 |
+| 1-in-100-year | rail | 3 of 4 | 102,575 / 82,579 | 0 / 0 | 0 / 0 |
+| 1-in-500-year | car | 1 of 14 | 425,918 / 359,788 | 0 / 0 | 0 / 0 |
+| 1-in-500-year | bus | 3 of 14 | 373,984 / 319,222 | 0 / 0 | 0 / 0 |
+| 1-in-500-year | rail | 3 of 4 | 102,575 / 82,579 | 0 / 0 | 0 / 0 |
+| 1-in-500-year (50 m grid) | car | 3 of 14 | 397,299 / 324,498 | 0 / 0 | 0 / 0 |
+| 1-in-500-year (50 m grid) | bus | 4 of 14 | 371,971 / 319,087 | 0 / 0 | 0 / 0 |
+| 1-in-500-year (50 m grid) | rail | 3 of 4 | 102,575 / 82,579 | 0 / 0 | 0 / 0 |
+
+Hardening for the 1-in-500-year flood, at least 2 open crossings per mode for each half (every north-south crossing serves both halves):
+
+- car: 1 open without hardening; harden 1: `X-road-a301db3c` Pont de les Flors (26,606 residents linked).
+- bus: 3 open without hardening; harden 0: none.
+- rail: 3 open without hardening; harden 0: none.
+
+### Moved residents and metro or tram within 400 m
+
+| group | residents | within 400 m | share | median distance (m) |
+|---|---:|---:|---:|---:|
+| moved residents, before (old homes) | 169,936 | 61,041 | 35.9% | 570 |
+| moved residents, after (new homes) | 169,936 | 91,984 | 54.1% | 360 |
+| residents who stay | 690,089 | 444,887 | 64.5% | 270 |
+| whole city after the plan (cells method) | 860,025 | 536,871 | 62.4% | 290 |
+| whole city after the plan (district method, `transit_coverage.json`) | | | 61.6% | |
+
+Before the move, by the zone that empties the home:
+
+| origin | residents | share within 400 m |
+|---|---:|---:|
+| boundary edge | 6,657 | 47.4% |
+| flood coast | 12,248 | 4.7% |
+| flood river | 138,283 | 41.4% |
+| wildfire | 12,749 | 0.3% |
+
+<!-- END GENERATED BY twin_api.systems.transit_events -->
