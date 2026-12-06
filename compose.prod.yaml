@@ -40,6 +40,8 @@ services:
     build:
       context: ./web
       target: prod
+      args:
+        VITE_GIT_SHA: ${SHA:-${TWIN_IMAGE_TAG:-}}
     restart: unless-stopped
     environment: !reset {}
     ports: !override
