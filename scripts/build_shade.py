@@ -58,6 +58,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from grid_stats import COMPARED, num, read_grid  # noqa: E402
 
 SCRIPT = "scripts/build_shade.py"
+INSET = 1e-6  # degrees, about 0.1 m
 OTHER_GREEN = ("shrubland", "grassland", "cropland", "wetland", "mangroves", "moss and lichen")
 ZONE_NAMES = {"flood_river:in_zone": "flood_river", "flood_coast": "flood_coast",
               "liquefaction:in_zone": "liquefaction", "landslide:in_zone": "landslide",
@@ -102,8 +103,10 @@ class Grid:
         return (lon - self.lon0) * self.kx, (lat - self.lat0) * self.ky
 
     def rect_ring(self, x0, y0, x1, y1, dec):
-        lon0, lon1 = self.west + x0 * self.px, self.west + (x1 + 1) * self.px
-        lat1, lat0 = self.north - y0 * self.px, self.north - (y1 + 1) * self.px
+        # inset by about 0.1 m (as the housing plan does) so that neighbouring
+        # rectangles never share an edge and every MultiPolygon stays valid
+        lon0, lon1 = self.west + x0 * self.px + INSET, self.west + (x1 + 1) * self.px - INSET
+        lat1, lat0 = self.north - y0 * self.px - INSET, self.north - (y1 + 1) * self.px + INSET
         ring = [[lon0, lat0], [lon1, lat0], [lon1, lat1], [lon0, lat1], [lon0, lat0]]
         return [[[round(a, dec), round(b, dec)] for a, b in ring]]
 
@@ -295,25 +298,51 @@ def script_source(inputs, step):
 
 
 def read_receipts(calllog_path, prefix="SH-"):
-    """Latest read_sites values for every site id starting with prefix."""
-    out = {}
+    """All read_sites results for site ids starting with prefix, with the
+    geometry each was read on (inline, or from the save_shapes call that made
+    the shapes ref, following append_to)."""
+    out = defaultdict(list)
     p = Path(calllog_path)
     if not p.exists():
         return out
+    refs = {}
     for line in p.read_text().splitlines():
         try:
             r = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if r.get("tool") != "read_sites" or not r.get("response", {}).get("ok"):
+        resp = r.get("response") or {}
+        if not resp.get("ok"):
             continue
-        sites = (r["response"].get("payload") or {}).get("sites") or []
-        for k, s in enumerate(sites):
-            sid = s.get("id") or ""
-            if sid.startswith(prefix):
-                out[sid] = {"call_id": r["call_id"], "index": k, "site": s,
-                            "args": r.get("args", {})}
+        a = r.get("args") or {}
+        if r.get("tool") == "save_shapes":
+            ref = (resp.get("payload") or {}).get("ref")
+            base = dict(refs.get(a.get("append_to") or "", {}))
+            for f in a.get("features") or []:
+                base[str(f.get("id"))] = f.get("geometry")
+            if ref:
+                refs[ref] = base
+        elif r.get("tool") == "read_sites":
+            if a.get("sites"):
+                geoms = {str(s.get("id")): s.get("geometry") for s in a["sites"]}
+            else:
+                geoms = refs.get(a.get("sites_ref") or "", {})
+            for k, s in enumerate((resp.get("payload") or {}).get("sites") or []):
+                sid = str(s.get("id") or "")
+                if sid.startswith(prefix):
+                    out[sid].append({"call_id": r["call_id"], "index": k, "site": s,
+                                     "geometry": geoms.get(sid), "layers": a.get("layers") or []})
     return out
+
+
+def pick_receipt(receipts, sid, geometry, need_layers):
+    """Latest receipt read on exactly this geometry with the needed layers."""
+    key = json.dumps(geometry, sort_keys=True)
+    for rec in reversed(receipts.get(sid, [])):
+        if rec["geometry"] is not None and json.dumps(rec["geometry"], sort_keys=True) == key \
+                and all(l in rec["layers"] for l in need_layers):
+            return rec
+    return None
 
 
 # ------------------------------------------------------------------- main
@@ -352,9 +381,10 @@ def main(argv=None) -> int:
     for f in districts["features"]:
         R = f["properties"]["residents"]
         cov = polygon_cells(grid, f["geometry"])
-        # cells covered to 98 % or more count as whole cells (the plan insets its
-        # polygons by 0.1 m so they never touch a neighbouring zone cell)
-        sn = {c: (1.0 if s >= 0.98 else s) for c, s in cov.items()}
+        # cells covered to 75 % or more count as whole cells: the plan insets its
+        # polygons by 0.1 m and sets sides on the city boundary back by 10 m, but
+        # houses people in whole cells
+        sn = {c: (1.0 if s >= 0.75 else s) for c, s in cov.items()}
         today = {c: sn[c] * num(pop[c]) for c in cov}
         t_sum = sum(today.values())
         cell_res = None
@@ -591,22 +621,42 @@ def main(argv=None) -> int:
         sid, tid = f"SH-H-{key}", f"SH-T-{key}"
         s = spot_stats(cs)
         names = [nm for nm, _ in row_names[b].most_common(3)]
-        rec = receipts.get(sid)
+        rec = pick_receipt(receipts, sid, multipolygon(grid, cs, dec), ("land_cover", "built_surface"))
         check = None
+        values_from = "grid"
         if rec:
-            ex = rec["site"].get("exposure") or {}
+            site = rec["site"]
+            k_ = rec["index"]
+            vals = site.get("values") or {}
+            ex = site.get("exposure") or {}
             zs = {h: (ex.get(h) or {}).get("zone_share") for h in ZONE_NAMES.values()}
-            lc = ((rec["site"].get("values") or {}).get("land_cover") or {}).get("shares") or {}
-            th_ = ((rec["site"].get("values") or {}).get("tree_height") or {})
-            check = {"call_id": rec["call_id"], "zone_shares": zs,
-                     "zone_share_max": max((v or 0) for v in zs.values()),
-                     "tree_cover_share": lc.get("tree cover"),
-                     "tree_height_mean_m": th_.get("mean")}
+            not_mod = [h for h in ZONE_NAMES.values() if (ex.get(h) or {}).get("modelled") is False]
+            shares = (vals.get("land_cover") or {}).get("shares") or {}
+            area_r = site.get("area_m2") or s["area_m2"]
+            built_r = (vals.get("built_surface") or {}).get("mean")
+            th_r = vals.get("tree_height") or {}
+            nd_r = (vals.get("greenness") or {}).get("mean")
+            tb = shares.get("tree cover", 0.0)
+            check = {"call_id": rec["call_id"], "site_index": k_, "area_m2": round(area_r),
+                     "zone_shares": zs, "not_modelled": not_mod,
+                     "zone_share_max": max([v for v in zs.values() if v is not None] or [None]),
+                     "tree_cover_share": tb, "built_m2": built_r,
+                     "tree_height_mean_m": th_r.get("mean"), "tree_height_note": th_r.get("reason"),
+                     "ndvi_mean": nd_r}
+            s["tree_share_before"] = r3(tb)
+            if built_r is not None:
+                s["built_share"] = r3(built_r / area_r)
+            s["tree_height_mean_m"] = r3(th_r.get("mean")) if th_r.get("mean") is not None else None
+            s["ndvi_mean"] = r3(nd_r) if nd_r is not None else s["ndvi_mean"]
+            s["tree_share_after"] = r3(min(1.0, tb + s["crown_m2_added"] / area_r))
+            values_from = "read_sites"
         props_common = {"spot": key, "district": f"D-{key}",
                         "receipt": rec["call_id"] if rec else None,
-                        "verified": bool(check and check["zone_share_max"] == 0)}
+                        "verified": bool(check and check["zone_share_max"] == 0),
+                        "values_from": values_from}
         nums_h = [f"shade.{sid}.{k}" for k in ("residents_after", "built_share",
-                                               "tree_share_before", "tree_height_mean_m")]
+                                               "tree_share_before", "tree_height_mean_m",
+                                               "zone_share_max")]
         nums_t = [f"shade.{tid}.{k}" for k in ("street_m", "crown_m2_added", "tree_share_after",
                                                "residents_shaded_after")]
         features.append({"type": "Feature", "id": sid,
@@ -634,23 +684,29 @@ def main(argv=None) -> int:
                                         "numbers": nums_t + nums_h}})
         sites.append({"type": "Feature", "id": sid, "geometry": multipolygon(grid, cs, dec),
                       "properties": {"kind": "heat_spot", "note": "shade project: tree rows in a heat spot"}})
-        src = script_source(inputs_all, "")
+        rc = rec["call_id"] if rec else None
+        k_ = rec["index"] if rec else None
+        p_ = f"payload.sites[{k_}]"
         numbers += [
             entry(f"shade.{sid}.residents_after", s["residents_after"], "residents",
                   f"After the housing plan, {s['residents_after']:,} residents live in the {s['cells']} heat cells of heat spot {key}.",
                   script_source(inputs_all + [inp.get("plan_meta", "plan/plan_meta.json")], "district residents spread over district cells by the plan rule (today's residents stay, newcomers fill free room up to the density cap), summed over the heat cells"), dv),
-            entry(f"shade.{sid}.built_share", s["built_share"], "share of cell area",
+            entry(f"shade.{sid}.built_share", s["built_share"], "share of ground",
                   f"Buildings cover {s['built_share']:.0%} of the ground in heat spot {key} (GHSL built surface).",
-                  {"call_id": rec["call_id"], "path": f"payload.sites[{rec['index']}].values.built_surface"} if rec
+                  script_source([rc], f"{p_}.values.built_surface.mean (m2 in total) / {p_}.area_m2") if rec
                   else script_source([cid["grid_people_hazards"]], "sum of built_surface over the heat cells / their area"), dv),
-            entry(f"shade.{sid}.tree_share_before", s["tree_share_before"], "share of cell area",
+            entry(f"shade.{sid}.tree_share_before", s["tree_share_before"], "share of ground",
                   f"Tree crowns cover {s['tree_share_before']:.1%} of heat spot {key} today (ESA WorldCover).",
-                  {"call_id": rec["call_id"], "path": f"payload.sites[{rec['index']}].values.land_cover.shares.tree cover"} if rec
+                  {"call_id": rc, "path": f'{p_}.values.land_cover.shares["tree cover"] (a missing class reads as 0)'} if rec
                   else script_source([cid["grid_land"]], "area-weighted mean of land_cover:tree cover over the heat cells"), dv),
             entry(f"shade.{sid}.tree_height_mean_m", s["tree_height_mean_m"], "m",
-                  f"Mean canopy height in heat spot {key} is {s['tree_height_mean_m']} m (ETH canopy height 2020).",
-                  {"call_id": rec["call_id"], "path": f"payload.sites[{rec['index']}].values.tree_height.mean"} if rec
-                  else script_source([cid["grid_land"]], "mean of tree_height over the heat cells"), dv),
+                  f"Where the canopy model finds trees in heat spot {key}, they are {s['tree_height_mean_m']} m high on average (ETH canopy height 2020).",
+                  {"call_id": rc, "path": f"{p_}.values.tree_height.mean"} if rec
+                  else script_source([cid["grid_land"]], "mean of tree_height over the heat cells with a value"), dv),
+            entry(f"shade.{sid}.zone_share_max", check["zone_share_max"] if check else None, "share",
+                  f"No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot {key}."
+                  + (f" Not modelled here: {', '.join(check['not_modelled'])}." if check and check["not_modelled"] else ""),
+                  {"call_id": rc, "path": f"{p_}.exposure.<hazard>.zone_share, largest of the five counted hazards"} if rec else None, dv),
             entry(f"shade.{tid}.street_m", s["street_m"], "m",
                   f"Tree rows line {s['street_m']:,} m of street through heat spot {key}.",
                   script_source(inputs_all + ([inp["network"]] if use_network else []),
@@ -658,9 +714,10 @@ def main(argv=None) -> int:
             entry(f"shade.{tid}.crown_m2_added", s["crown_m2_added"], "m2",
                   f"The new tree rows add {s['crown_m2_added']:,} m2 of tree crown in heat spot {key}.",
                   script_source(inputs_all, f"street length x {crown_per_m:.2f} m2 crown per m, capped at tree cover {cap:.2f} per cell"), dv),
-            entry(f"shade.{tid}.tree_share_after", s["tree_share_after"], "share of cell area",
+            entry(f"shade.{tid}.tree_share_after", s["tree_share_after"], "share of ground",
                   f"With the tree rows, tree crowns cover {s['tree_share_after']:.1%} of heat spot {key}.",
-                  script_source(inputs_all, "(tree cover area today + crown added) / area of the heat cells"), dv),
+                  script_source(([rc] if rec else []) + inputs_all,
+                                f"tree cover today ({'read_sites ' + p_ if rec else 'grid'}) + crown added / area"), dv),
             entry(f"shade.{tid}.residents_shaded_after", s["residents_shaded_after"], "residents",
                   f"{s['residents_shaded_after']:,} residents of heat spot {key} live in a shaded cell once the rows are grown.",
                   script_source(inputs_all, f"residents after the plan in heat cells with tree cover of at least {shaded_thr:.2f} after planting"), dv),
@@ -678,22 +735,37 @@ def main(argv=None) -> int:
         a = sum(area[c] for c in cs)
         dmean = sum(num(depth[c]) for c in cs) / len(cs)
         wocc = [num(water_occ[c]) for c in cs if not math.isnan(water_occ[c])]
-        rec = receipts.get(wid)
+        green_today = sum((tree[c] + other_green[c]) * area[c] for c in cs) / a
+        rec = pick_receipt(receipts, wid, multipolygon(grid, cs, dec), ("flood_river", "land_cover"))
         check = None
         if rec:
-            ex = rec["site"].get("exposure") or {}
-            check = {"call_id": rec["call_id"],
-                     "zone_shares": {h: (ex.get(h) or {}).get("zone_share") for h in ZONE_NAMES.values()}}
+            site = rec["site"]
+            vals = site.get("values") or {}
+            ex = site.get("exposure") or {}
+            shares = (vals.get("land_cover") or {}).get("shares") or {}
+            check = {"call_id": rec["call_id"], "site_index": rec["index"],
+                     "area_m2": round(site.get("area_m2") or a),
+                     "zone_shares": {h: (ex.get(h) or {}).get("zone_share") for h in ZONE_NAMES.values()},
+                     "flood_depth_mean_m": (vals.get("flood_river") or {}).get("mean"),
+                     "flood_depth_max_m": (vals.get("flood_river") or {}).get("max"),
+                     "green_share_today": sum(v for c_, v in shares.items()
+                                              if c_ in ("tree cover",) + OTHER_GREEN)}
+            if check["flood_depth_mean_m"] is not None:
+                dmean = check["flood_depth_mean_m"]
+            green_today = check["green_share_today"]
         props = {"id": wid, "kind": "wetland",
                  "title": f"Retention wetland on freed land {w_['freed_id']}",
                  "freed_land": w_["freed_id"], "cells": len(cs), "area_m2": round(a),
                  "flood_depth_mean_m": r3(dmean),
+                 "green_share_today": r3(green_today),
                  "water_occurrence_mean_pct": r3(sum(wocc) / len(wocc)) if wocc else None,
                  "distance_to_heat_m": round(w_["dist"]),
                  "residents_within_m": wl["nearby_radius_m"],
                  "residents_within": round(w_["near_res"]),
                  "heat_residents_within": round(w_["near_heat_res"]),
-                 "residents": 0, "receipt": rec["call_id"] if rec else None, "check": check,
+                 "residents": 0, "receipt": rec["call_id"] if rec else None,
+                 "verified": bool(check and (check["zone_shares"].get("flood_river") or 0) > 0),
+                 "values_from": "read_sites" if rec else "grid", "check": check,
                  "numbers": [f"shade.{wid}.{x}" for x in ("area_m2", "flood_depth_mean_m",
                                                          "distance_to_heat_m", "residents_within")]}
         features.append({"type": "Feature", "id": wid, "geometry": multipolygon(grid, cs, dec),
@@ -701,14 +773,15 @@ def main(argv=None) -> int:
         sites.append({"type": "Feature", "id": wid, "geometry": multipolygon(grid, cs, dec),
                       "properties": {"kind": "wetland", "note": "retention wetland on freed flood land"}})
         winputs = [cid["grid_people_hazards"], inp["freed_land"], inp["districts"]]
+        p_ = f"payload.sites[{rec['index']}]" if rec else None
         numbers += [
             entry(f"shade.{wid}.area_m2", round(a), "m2",
                   f"Wetland {wid} covers {round(a):,} m2 of freed river-flood land.",
-                  script_source(winputs, f"freed cells of {w_['freed_id']} with 1-in-500 river flood depth >= {wl['min_flood_depth_m']} m"), dv),
+                  script_source(winputs, f"freed cells of {w_['freed_id']} with 1-in-500 river flood depth >= {wl['min_flood_depth_m']} m, within {wl['max_distance_m']} m of a heat cell, less than {wl['max_green_share_today']:.0%} green today"), dv),
             entry(f"shade.{wid}.flood_depth_mean_m", r3(dmean), "m",
                   f"The 1-in-500 river flood stands {dmean:.2f} m deep on average where wetland {wid} goes.",
-                  {"call_id": rec["call_id"], "path": f"payload.sites[{rec['index']}].values.flood_river.mean"} if rec
-                  and "flood_river" in ((rec["site"].get("values") or {})) else
+                  {"call_id": rec["call_id"], "path": f"{p_}.values.flood_river.mean"} if rec
+                  and check["flood_depth_mean_m"] is not None else
                   script_source([cid["grid_people_hazards"]], "mean of flood_river depth over the wetland cells"), dv),
             entry(f"shade.{wid}.distance_to_heat_m", round(w_["dist"]), "m",
                   f"Wetland {wid} lies {round(w_['dist']):,} m from the nearest heat cell.",

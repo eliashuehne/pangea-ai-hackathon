@@ -20,7 +20,7 @@
  {
   "id": "shade.SH-H-06-10.built_share",
   "value": 0.458,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 46% of the ground in heat spot 06-10 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -34,7 +34,7 @@
  {
   "id": "shade.SH-H-06-10.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-10 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -49,13 +49,13 @@
   "id": "shade.SH-H-06-10.tree_height_mean_m",
   "value": 4.815,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 06-10 is 4.815 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-10, they are 4.815 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -96,7 +96,7 @@
  {
   "id": "shade.SH-T-06-10.tree_share_after",
   "value": 0.114,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 11.4% of heat spot 06-10.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -106,7 +106,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -148,7 +148,7 @@
  {
   "id": "shade.SH-H-06-11.built_share",
   "value": 0.433,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 06-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -162,7 +162,7 @@
  {
   "id": "shade.SH-H-06-11.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -177,13 +177,13 @@
   "id": "shade.SH-H-06-11.tree_height_mean_m",
   "value": 6.251,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 06-11 is 6.251 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-11, they are 6.251 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -224,7 +224,7 @@
  {
   "id": "shade.SH-T-06-11.tree_share_after",
   "value": 0.182,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.2% of heat spot 06-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -234,7 +234,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -276,7 +276,7 @@
  {
   "id": "shade.SH-H-06-08.built_share",
   "value": 0.447,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 45% of the ground in heat spot 06-08 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -290,7 +290,7 @@
  {
   "id": "shade.SH-H-06-08.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 06-08 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -305,13 +305,13 @@
   "id": "shade.SH-H-06-08.tree_height_mean_m",
   "value": 5.611,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 06-08 is 5.611 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-08, they are 5.611 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -352,7 +352,7 @@
  {
   "id": "shade.SH-T-06-08.tree_share_after",
   "value": 0.23,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.0% of heat spot 06-08.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -362,7 +362,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -404,7 +404,7 @@
  {
   "id": "shade.SH-H-04-08.built_share",
   "value": 0.439,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 04-08 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -418,7 +418,7 @@
  {
   "id": "shade.SH-H-04-08.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 04-08 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -433,13 +433,13 @@
   "id": "shade.SH-H-04-08.tree_height_mean_m",
   "value": 3.626,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 04-08 is 3.626 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-08, they are 3.626 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -480,7 +480,7 @@
  {
   "id": "shade.SH-T-04-08.tree_share_after",
   "value": 0.204,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.4% of heat spot 04-08.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -490,7 +490,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -532,7 +532,7 @@
  {
   "id": "shade.SH-H-05-10.built_share",
   "value": 0.435,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 05-10 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -546,7 +546,7 @@
  {
   "id": "shade.SH-H-05-10.tree_share_before",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 05-10 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -561,13 +561,13 @@
   "id": "shade.SH-H-05-10.tree_height_mean_m",
   "value": 6.905,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 05-10 is 6.905 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-10, they are 6.905 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -608,7 +608,7 @@
  {
   "id": "shade.SH-T-05-10.tree_share_after",
   "value": 0.126,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 12.6% of heat spot 05-10.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -618,7 +618,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -660,7 +660,7 @@
  {
   "id": "shade.SH-H-10-11.built_share",
   "value": 0.432,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 10-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -674,7 +674,7 @@
  {
   "id": "shade.SH-H-10-11.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 10-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -689,13 +689,13 @@
   "id": "shade.SH-H-10-11.tree_height_mean_m",
   "value": 2.906,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 10-11 is 2.906 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 10-11, they are 2.906 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -736,7 +736,7 @@
  {
   "id": "shade.SH-T-10-11.tree_share_after",
   "value": 0.223,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 22.3% of heat spot 10-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -746,7 +746,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -788,7 +788,7 @@
  {
   "id": "shade.SH-H-04-10.built_share",
   "value": 0.433,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 04-10 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -802,7 +802,7 @@
  {
   "id": "shade.SH-H-04-10.tree_share_before",
   "value": 0.004,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 04-10 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -817,13 +817,13 @@
   "id": "shade.SH-H-04-10.tree_height_mean_m",
   "value": 5.985,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 04-10 is 5.985 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-10, they are 5.985 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -864,7 +864,7 @@
  {
   "id": "shade.SH-T-04-10.tree_share_after",
   "value": 0.19,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 19.0% of heat spot 04-10.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -874,7 +874,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -916,7 +916,7 @@
  {
   "id": "shade.SH-H-07-11.built_share",
   "value": 0.416,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 07-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -930,7 +930,7 @@
  {
   "id": "shade.SH-H-07-11.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 07-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -945,13 +945,13 @@
   "id": "shade.SH-H-07-11.tree_height_mean_m",
   "value": 6.0,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 07-11 is 6.0 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-11, they are 6.0 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -992,7 +992,7 @@
  {
   "id": "shade.SH-T-07-11.tree_share_after",
   "value": 0.187,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.7% of heat spot 07-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1002,7 +1002,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1044,7 +1044,7 @@
  {
   "id": "shade.SH-H-09-11.built_share",
   "value": 0.43,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 09-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1058,7 +1058,7 @@
  {
   "id": "shade.SH-H-09-11.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 09-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1073,13 +1073,13 @@
   "id": "shade.SH-H-09-11.tree_height_mean_m",
   "value": 2.84,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 09-11 is 2.84 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 09-11, they are 2.84 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -1120,7 +1120,7 @@
  {
   "id": "shade.SH-T-09-11.tree_share_after",
   "value": 0.201,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.1% of heat spot 09-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1130,7 +1130,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1172,7 +1172,7 @@
  {
   "id": "shade.SH-H-11-11.built_share",
   "value": 0.415,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 11-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1186,7 +1186,7 @@
  {
   "id": "shade.SH-H-11-11.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 11-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1201,13 +1201,13 @@
   "id": "shade.SH-H-11-11.tree_height_mean_m",
   "value": 2.984,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 11-11 is 2.984 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-11, they are 2.984 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -1248,7 +1248,7 @@
  {
   "id": "shade.SH-T-11-11.tree_share_after",
   "value": 0.282,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 28.2% of heat spot 11-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1258,7 +1258,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1300,7 +1300,7 @@
  {
   "id": "shade.SH-H-06-12.built_share",
   "value": 0.412,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 06-12 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1314,7 +1314,7 @@
  {
   "id": "shade.SH-H-06-12.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 06-12 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1329,13 +1329,13 @@
   "id": "shade.SH-H-06-12.tree_height_mean_m",
   "value": 2.248,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 06-12 is 2.248 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-12, they are 2.248 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -1376,7 +1376,7 @@
  {
   "id": "shade.SH-T-06-12.tree_share_after",
   "value": 0.204,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.4% of heat spot 06-12.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1386,7 +1386,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1428,7 +1428,7 @@
  {
   "id": "shade.SH-H-05-11.built_share",
   "value": 0.423,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1442,7 +1442,7 @@
  {
   "id": "shade.SH-H-05-11.tree_share_before",
   "value": 0.004,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 05-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1457,13 +1457,13 @@
   "id": "shade.SH-H-05-11.tree_height_mean_m",
   "value": 6.206,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 05-11 is 6.206 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-11, they are 6.206 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -1504,7 +1504,7 @@
  {
   "id": "shade.SH-T-05-11.tree_share_after",
   "value": 0.179,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 17.9% of heat spot 05-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1514,7 +1514,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1556,7 +1556,7 @@
  {
   "id": "shade.SH-H-04-11.built_share",
   "value": 0.435,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 04-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1570,7 +1570,7 @@
  {
   "id": "shade.SH-H-04-11.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1585,13 +1585,13 @@
   "id": "shade.SH-H-04-11.tree_height_mean_m",
   "value": 6.535,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 04-11 is 6.535 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-11, they are 6.535 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -1632,7 +1632,7 @@
  {
   "id": "shade.SH-T-04-11.tree_share_after",
   "value": 0.202,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.2% of heat spot 04-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1642,7 +1642,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1684,7 +1684,7 @@
  {
   "id": "shade.SH-H-05-08.built_share",
   "value": 0.425,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-08 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1698,7 +1698,7 @@
  {
   "id": "shade.SH-H-05-08.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 05-08 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1713,13 +1713,13 @@
   "id": "shade.SH-H-05-08.tree_height_mean_m",
   "value": 1.791,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 05-08 is 1.791 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-08, they are 1.791 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -1760,7 +1760,7 @@
  {
   "id": "shade.SH-T-05-08.tree_share_after",
   "value": 0.223,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 22.3% of heat spot 05-08.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1770,7 +1770,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1812,7 +1812,7 @@
  {
   "id": "shade.SH-H-11-10.built_share",
   "value": 0.395,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 11-10 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1826,7 +1826,7 @@
  {
   "id": "shade.SH-H-11-10.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 11-10 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1841,13 +1841,13 @@
   "id": "shade.SH-H-11-10.tree_height_mean_m",
   "value": 3.4,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 11-10 is 3.4 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-10, they are 3.4 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -1888,7 +1888,7 @@
  {
   "id": "shade.SH-T-11-10.tree_share_after",
   "value": 0.27,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 27.0% of heat spot 11-10.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1898,7 +1898,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -1940,7 +1940,7 @@
  {
   "id": "shade.SH-H-04-12.built_share",
   "value": 0.423,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 04-12 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1954,7 +1954,7 @@
  {
   "id": "shade.SH-H-04-12.tree_share_before",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 04-12 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -1969,13 +1969,13 @@
   "id": "shade.SH-H-04-12.tree_height_mean_m",
   "value": 4.796,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 04-12 is 4.796 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-12, they are 4.796 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -2016,7 +2016,7 @@
  {
   "id": "shade.SH-T-04-12.tree_share_after",
   "value": 0.206,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.6% of heat spot 04-12.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2026,7 +2026,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2068,7 +2068,7 @@
  {
   "id": "shade.SH-H-08-10.built_share",
   "value": 0.4,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 08-10 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2082,7 +2082,7 @@
  {
   "id": "shade.SH-H-08-10.tree_share_before",
   "value": 0.004,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 08-10 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2097,13 +2097,13 @@
   "id": "shade.SH-H-08-10.tree_height_mean_m",
   "value": 7.021,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 08-10 is 7.021 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 08-10, they are 7.021 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -2144,7 +2144,7 @@
  {
   "id": "shade.SH-T-08-10.tree_share_after",
   "value": 0.219,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 21.9% of heat spot 08-10.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2154,7 +2154,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2196,7 +2196,7 @@
  {
   "id": "shade.SH-H-03-10.built_share",
   "value": 0.407,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 03-10 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2210,7 +2210,7 @@
  {
   "id": "shade.SH-H-03-10.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 03-10 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2225,13 +2225,13 @@
   "id": "shade.SH-H-03-10.tree_height_mean_m",
   "value": 2.592,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 03-10 is 2.592 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 03-10, they are 2.592 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -2272,7 +2272,7 @@
  {
   "id": "shade.SH-T-03-10.tree_share_after",
   "value": 0.221,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 22.1% of heat spot 03-10.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2282,7 +2282,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2324,7 +2324,7 @@
  {
   "id": "shade.SH-H-05-12.built_share",
   "value": 0.42,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 05-12 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2338,7 +2338,7 @@
  {
   "id": "shade.SH-H-05-12.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 05-12 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2353,13 +2353,13 @@
   "id": "shade.SH-H-05-12.tree_height_mean_m",
   "value": 1.748,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 05-12 is 1.748 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-12, they are 1.748 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -2400,7 +2400,7 @@
  {
   "id": "shade.SH-T-05-12.tree_share_after",
   "value": 0.251,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 25.1% of heat spot 05-12.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2410,7 +2410,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2452,7 +2452,7 @@
  {
   "id": "shade.SH-H-07-08.built_share",
   "value": 0.442,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 07-08 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2466,7 +2466,7 @@
  {
   "id": "shade.SH-H-07-08.tree_share_before",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 07-08 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2481,13 +2481,13 @@
   "id": "shade.SH-H-07-08.tree_height_mean_m",
   "value": 5.354,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 07-08 is 5.354 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-08, they are 5.354 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -2528,7 +2528,7 @@
  {
   "id": "shade.SH-T-07-08.tree_share_after",
   "value": 0.202,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.2% of heat spot 07-08.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2538,7 +2538,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2580,7 +2580,7 @@
  {
   "id": "shade.SH-H-07-10.built_share",
   "value": 0.458,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 46% of the ground in heat spot 07-10 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2594,7 +2594,7 @@
  {
   "id": "shade.SH-H-07-10.tree_share_before",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 07-10 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2609,13 +2609,13 @@
   "id": "shade.SH-H-07-10.tree_height_mean_m",
   "value": 10.87,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 07-10 is 10.87 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-10, they are 10.87 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -2656,7 +2656,7 @@
  {
   "id": "shade.SH-T-07-10.tree_share_after",
   "value": 0.164,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 16.4% of heat spot 07-10.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2666,7 +2666,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2708,7 +2708,7 @@
  {
   "id": "shade.SH-H-09-10.built_share",
   "value": 0.409,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 09-10 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2722,7 +2722,7 @@
  {
   "id": "shade.SH-H-09-10.tree_share_before",
   "value": 0.004,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 09-10 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2737,13 +2737,13 @@
   "id": "shade.SH-H-09-10.tree_height_mean_m",
   "value": 8.032,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 09-10 is 8.032 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 09-10, they are 8.032 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -2784,7 +2784,7 @@
  {
   "id": "shade.SH-T-09-10.tree_share_after",
   "value": 0.236,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.6% of heat spot 09-10.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2794,7 +2794,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2836,7 +2836,7 @@
  {
   "id": "shade.SH-H-07-12.built_share",
   "value": 0.438,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 07-12 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2850,7 +2850,7 @@
  {
   "id": "shade.SH-H-07-12.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 07-12 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2865,13 +2865,13 @@
   "id": "shade.SH-H-07-12.tree_height_mean_m",
   "value": 5.074,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 07-12 is 5.074 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-12, they are 5.074 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -2912,7 +2912,7 @@
  {
   "id": "shade.SH-T-07-12.tree_share_after",
   "value": 0.18,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.0% of heat spot 07-12.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2922,7 +2922,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -2964,7 +2964,7 @@
  {
   "id": "shade.SH-H-11-09.built_share",
   "value": 0.411,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 11-09 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2978,7 +2978,7 @@
  {
   "id": "shade.SH-H-11-09.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 11-09 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -2993,13 +2993,13 @@
   "id": "shade.SH-H-11-09.tree_height_mean_m",
   "value": 4.039,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 11-09 is 4.039 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-09, they are 4.039 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -3040,7 +3040,7 @@
  {
   "id": "shade.SH-T-11-09.tree_share_after",
   "value": 0.238,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.8% of heat spot 11-09.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3050,7 +3050,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3092,7 +3092,7 @@
  {
   "id": "shade.SH-H-08-11.built_share",
   "value": 0.417,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 08-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3106,7 +3106,7 @@
  {
   "id": "shade.SH-H-08-11.tree_share_before",
   "value": 0.007,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.7% of heat spot 08-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3121,13 +3121,13 @@
   "id": "shade.SH-H-08-11.tree_height_mean_m",
   "value": 4.767,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 08-11 is 4.767 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 08-11, they are 4.767 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -3168,7 +3168,7 @@
  {
   "id": "shade.SH-T-08-11.tree_share_after",
   "value": 0.176,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 17.6% of heat spot 08-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3178,7 +3178,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3220,7 +3220,7 @@
  {
   "id": "shade.SH-H-06-09.built_share",
   "value": 0.448,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 45% of the ground in heat spot 06-09 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3234,7 +3234,7 @@
  {
   "id": "shade.SH-H-06-09.tree_share_before",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 06-09 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3249,13 +3249,13 @@
   "id": "shade.SH-H-06-09.tree_height_mean_m",
   "value": 5.146,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 06-09 is 5.146 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-09, they are 5.146 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -3296,7 +3296,7 @@
  {
   "id": "shade.SH-T-06-09.tree_share_after",
   "value": 0.11,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 11.0% of heat spot 06-09.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3306,7 +3306,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3348,7 +3348,7 @@
  {
   "id": "shade.SH-H-01-07.built_share",
   "value": 0.432,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 01-07 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3362,7 +3362,7 @@
  {
   "id": "shade.SH-H-01-07.tree_share_before",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 01-07 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3377,13 +3377,13 @@
   "id": "shade.SH-H-01-07.tree_height_mean_m",
   "value": 0.87,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 01-07 is 0.87 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 01-07, they are 0.87 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -3424,7 +3424,7 @@
  {
   "id": "shade.SH-T-01-07.tree_share_after",
   "value": 0.239,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.9% of heat spot 01-07.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3434,7 +3434,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3476,7 +3476,7 @@
  {
   "id": "shade.SH-H-13-15.built_share",
   "value": 0.778,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 78% of the ground in heat spot 13-15 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3490,7 +3490,7 @@
  {
   "id": "shade.SH-H-13-15.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 13-15 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3505,13 +3505,13 @@
   "id": "shade.SH-H-13-15.tree_height_mean_m",
   "value": 6.0,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 13-15 is 6.0 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 13-15, they are 6.0 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -3552,7 +3552,7 @@
  {
   "id": "shade.SH-T-13-15.tree_share_after",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.3% of heat spot 13-15.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3562,7 +3562,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3604,7 +3604,7 @@
  {
   "id": "shade.SH-H-06-07.built_share",
   "value": 0.425,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 06-07 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3618,7 +3618,7 @@
  {
   "id": "shade.SH-H-06-07.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 06-07 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3633,13 +3633,13 @@
   "id": "shade.SH-H-06-07.tree_height_mean_m",
   "value": 3.375,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 06-07 is 3.375 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 06-07, they are 3.375 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -3680,7 +3680,7 @@
  {
   "id": "shade.SH-T-06-07.tree_share_after",
   "value": 0.267,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 26.7% of heat spot 06-07.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3690,7 +3690,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3732,7 +3732,7 @@
  {
   "id": "shade.SH-H-07-09.built_share",
   "value": 0.443,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 44% of the ground in heat spot 07-09 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3746,7 +3746,7 @@
  {
   "id": "shade.SH-H-07-09.tree_share_before",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 07-09 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3761,13 +3761,13 @@
   "id": "shade.SH-H-07-09.tree_height_mean_m",
   "value": 4.333,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 07-09 is 4.333 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-09, they are 4.333 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -3808,7 +3808,7 @@
  {
   "id": "shade.SH-T-07-09.tree_share_after",
   "value": 0.212,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 21.2% of heat spot 07-09.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3818,7 +3818,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3860,7 +3860,7 @@
  {
   "id": "shade.SH-H-05-09.built_share",
   "value": 0.446,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 45% of the ground in heat spot 05-09 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3874,7 +3874,7 @@
  {
   "id": "shade.SH-H-05-09.tree_share_before",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 05-09 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3889,13 +3889,13 @@
   "id": "shade.SH-H-05-09.tree_height_mean_m",
   "value": 5.625,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 05-09 is 5.625 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-09, they are 5.625 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -3936,7 +3936,7 @@
  {
   "id": "shade.SH-T-05-09.tree_share_after",
   "value": 0.094,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 9.4% of heat spot 05-09.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -3946,7 +3946,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -3988,7 +3988,7 @@
  {
   "id": "shade.SH-H-08-09.built_share",
   "value": 0.431,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 08-09 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4002,7 +4002,7 @@
  {
   "id": "shade.SH-H-08-09.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 08-09 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4017,13 +4017,13 @@
   "id": "shade.SH-H-08-09.tree_height_mean_m",
   "value": 8.5,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 08-09 is 8.5 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 08-09, they are 8.5 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -4064,7 +4064,7 @@
  {
   "id": "shade.SH-T-08-09.tree_share_after",
   "value": 0.235,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 23.5% of heat spot 08-09.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4074,7 +4074,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4115,29 +4115,37 @@
  },
  {
   "id": "shade.SH-H-12-14.built_share",
-  "value": 0.639,
-  "unit": "share of cell area",
+  "value": 0.637,
+  "unit": "share of ground",
   "text": "Buildings cover 64% of the ground in heat spot 12-14 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "02489ca30b8f9837"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[0].values.built_surface.mean (m2 in total) / payload.sites[0].area_m2"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-12-14.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-14 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "02489ca30b8f9837",
+   "path": "payload.sites[0].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-12-14.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 12-14. Not modelled here: liquefaction.",
+  "source": {
+   "call_id": "02489ca30b8f9837",
+   "path": "payload.sites[0].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -4178,17 +4186,18 @@
  {
   "id": "shade.SH-T-12-14.tree_share_after",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 12-14.",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
+    "02489ca30b8f9837",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (read_sites payload.sites[0]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4230,7 +4239,7 @@
  {
   "id": "shade.SH-H-10-10.built_share",
   "value": 0.419,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 10-10 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4244,7 +4253,7 @@
  {
   "id": "shade.SH-H-10-10.tree_share_before",
   "value": 0.005,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.5% of heat spot 10-10 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4259,13 +4268,13 @@
   "id": "shade.SH-H-10-10.tree_height_mean_m",
   "value": 7.306,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 10-10 is 7.306 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 10-10, they are 7.306 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -4306,7 +4315,7 @@
  {
   "id": "shade.SH-T-10-10.tree_share_after",
   "value": 0.202,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 20.2% of heat spot 10-10.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4316,7 +4325,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4358,7 +4367,7 @@
  {
   "id": "shade.SH-H-04-09.built_share",
   "value": 0.541,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 54% of the ground in heat spot 04-09 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4372,7 +4381,7 @@
  {
   "id": "shade.SH-H-04-09.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-09 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4387,13 +4396,13 @@
   "id": "shade.SH-H-04-09.tree_height_mean_m",
   "value": 4.167,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 04-09 is 4.167 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-09, they are 4.167 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -4434,7 +4443,7 @@
  {
   "id": "shade.SH-T-04-09.tree_share_after",
   "value": 0.154,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 15.4% of heat spot 04-09.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4444,7 +4453,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4486,7 +4495,7 @@
  {
   "id": "shade.SH-H-12-13.built_share",
   "value": 0.631,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 63% of the ground in heat spot 12-13 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4500,7 +4509,7 @@
  {
   "id": "shade.SH-H-12-13.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-13 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4515,13 +4524,13 @@
   "id": "shade.SH-H-12-13.tree_height_mean_m",
   "value": 1.333,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 12-13 is 1.333 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 12-13, they are 1.333 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -4562,7 +4571,7 @@
  {
   "id": "shade.SH-T-12-13.tree_share_after",
   "value": 0.075,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 7.5% of heat spot 12-13.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4572,7 +4581,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4614,7 +4623,7 @@
  {
   "id": "shade.SH-H-11-14.built_share",
   "value": 0.53,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 53% of the ground in heat spot 11-14 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4628,7 +4637,7 @@
  {
   "id": "shade.SH-H-11-14.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 11-14 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4643,13 +4652,13 @@
   "id": "shade.SH-H-11-14.tree_height_mean_m",
   "value": 2.91,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 11-14 is 2.91 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-14, they are 2.91 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -4690,7 +4699,7 @@
  {
   "id": "shade.SH-T-11-14.tree_share_after",
   "value": 0.031,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 3.1% of heat spot 11-14.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4700,7 +4709,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4742,7 +4751,7 @@
  {
   "id": "shade.SH-H-08-08.built_share",
   "value": 0.423,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 08-08 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4756,7 +4765,7 @@
  {
   "id": "shade.SH-H-08-08.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 08-08 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4771,13 +4780,13 @@
   "id": "shade.SH-H-08-08.tree_height_mean_m",
   "value": 4.0,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 08-08 is 4.0 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 08-08, they are 4.0 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -4818,7 +4827,7 @@
  {
   "id": "shade.SH-T-08-08.tree_share_after",
   "value": 0.194,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 19.4% of heat spot 08-08.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4828,7 +4837,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4870,7 +4879,7 @@
  {
   "id": "shade.SH-H-11-13.built_share",
   "value": 0.552,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 55% of the ground in heat spot 11-13 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4884,7 +4893,7 @@
  {
   "id": "shade.SH-H-11-13.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 11-13 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4899,13 +4908,13 @@
   "id": "shade.SH-H-11-13.tree_height_mean_m",
   "value": 1.469,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 11-13 is 1.469 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 11-13, they are 1.469 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -4946,7 +4955,7 @@
  {
   "id": "shade.SH-T-11-13.tree_share_after",
   "value": 0.083,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 8.3% of heat spot 11-13.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -4956,7 +4965,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -4998,7 +5007,7 @@
  {
   "id": "shade.SH-H-03-11.built_share",
   "value": 0.424,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 03-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5012,7 +5021,7 @@
  {
   "id": "shade.SH-H-03-11.tree_share_before",
   "value": 0.003,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.3% of heat spot 03-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5027,13 +5036,13 @@
   "id": "shade.SH-H-03-11.tree_height_mean_m",
   "value": 7.0,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 03-11 is 7.0 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 03-11, they are 7.0 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -5074,7 +5083,7 @@
  {
   "id": "shade.SH-T-03-11.tree_share_after",
   "value": 0.241,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 24.1% of heat spot 03-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5084,7 +5093,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5126,7 +5135,7 @@
  {
   "id": "shade.SH-H-03-12.built_share",
   "value": 0.411,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 03-12 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5140,7 +5149,7 @@
  {
   "id": "shade.SH-H-03-12.tree_share_before",
   "value": 0.004,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 03-12 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5155,13 +5164,13 @@
   "id": "shade.SH-H-03-12.tree_height_mean_m",
   "value": 4.279,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 03-12 is 4.279 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 03-12, they are 4.279 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -5202,7 +5211,7 @@
  {
   "id": "shade.SH-T-03-12.tree_share_after",
   "value": 0.149,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 14.9% of heat spot 03-12.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5212,7 +5221,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5254,7 +5263,7 @@
  {
   "id": "shade.SH-H-03-09.built_share",
   "value": 0.416,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 03-09 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5268,7 +5277,7 @@
  {
   "id": "shade.SH-H-03-09.tree_share_before",
   "value": 0.006,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.6% of heat spot 03-09 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5283,13 +5292,13 @@
   "id": "shade.SH-H-03-09.tree_height_mean_m",
   "value": 3.0,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 03-09 is 3.0 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 03-09, they are 3.0 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -5330,7 +5339,7 @@
  {
   "id": "shade.SH-T-03-09.tree_share_after",
   "value": 0.104,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 10.4% of heat spot 03-09.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5340,7 +5349,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5382,7 +5391,7 @@
  {
   "id": "shade.SH-H-03-08.built_share",
   "value": 0.4,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 03-08 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5396,7 +5405,7 @@
  {
   "id": "shade.SH-H-03-08.tree_share_before",
   "value": 0.004,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 03-08 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5411,13 +5420,13 @@
   "id": "shade.SH-H-03-08.tree_height_mean_m",
   "value": 6.003,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 03-08 is 6.003 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 03-08, they are 6.003 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -5458,7 +5467,7 @@
  {
   "id": "shade.SH-T-03-08.tree_share_after",
   "value": 0.145,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 14.5% of heat spot 03-08.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5468,7 +5477,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5510,7 +5519,7 @@
  {
   "id": "shade.SH-H-07-13.built_share",
   "value": 0.418,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 42% of the ground in heat spot 07-13 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5524,7 +5533,7 @@
  {
   "id": "shade.SH-H-07-13.tree_share_before",
   "value": 0.004,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 07-13 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5539,13 +5548,13 @@
   "id": "shade.SH-H-07-13.tree_height_mean_m",
   "value": 2.546,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 07-13 is 2.546 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 07-13, they are 2.546 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -5586,7 +5595,7 @@
  {
   "id": "shade.SH-T-07-13.tree_share_after",
   "value": 0.167,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 16.7% of heat spot 07-13.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5596,7 +5605,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5638,7 +5647,7 @@
  {
   "id": "shade.SH-H-08-12.built_share",
   "value": 0.473,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 47% of the ground in heat spot 08-12 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5652,7 +5661,7 @@
  {
   "id": "shade.SH-H-08-12.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 08-12 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5667,13 +5676,13 @@
   "id": "shade.SH-H-08-12.tree_height_mean_m",
   "value": 1.214,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 08-12 is 1.214 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 08-12, they are 1.214 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -5714,7 +5723,7 @@
  {
   "id": "shade.SH-T-08-12.tree_share_after",
   "value": 0.199,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 19.9% of heat spot 08-12.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5724,7 +5733,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5766,7 +5775,7 @@
  {
   "id": "shade.SH-H-04-13.built_share",
   "value": 0.411,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 04-13 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5780,7 +5789,7 @@
  {
   "id": "shade.SH-H-04-13.tree_share_before",
   "value": 0.001,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.1% of heat spot 04-13 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5795,13 +5804,13 @@
   "id": "shade.SH-H-04-13.tree_height_mean_m",
   "value": 0.805,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 04-13 is 0.805 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-13, they are 0.805 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -5842,7 +5851,7 @@
  {
   "id": "shade.SH-T-04-13.tree_share_after",
   "value": 0.189,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.9% of heat spot 04-13.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5852,7 +5861,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -5894,7 +5903,7 @@
  {
   "id": "shade.SH-H-14-13.built_share",
   "value": 0.509,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 51% of the ground in heat spot 14-13 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5908,7 +5917,7 @@
  {
   "id": "shade.SH-H-14-13.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 14-13 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5923,13 +5932,13 @@
   "id": "shade.SH-H-14-13.tree_height_mean_m",
   "value": 4.615,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 14-13 is 4.615 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 14-13, they are 4.615 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -5970,7 +5979,7 @@
  {
   "id": "shade.SH-T-14-13.tree_share_after",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 14-13.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -5980,7 +5989,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6022,7 +6031,7 @@
  {
   "id": "shade.SH-H-04-07.built_share",
   "value": 0.398,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 04-07 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6036,7 +6045,7 @@
  {
   "id": "shade.SH-H-04-07.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-07 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6051,13 +6060,13 @@
   "id": "shade.SH-H-04-07.tree_height_mean_m",
   "value": 5.637,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 04-07 is 5.637 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-07, they are 5.637 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -6098,7 +6107,7 @@
  {
   "id": "shade.SH-T-04-07.tree_share_after",
   "value": 0.298,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 29.8% of heat spot 04-07.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6108,7 +6117,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6149,43 +6158,48 @@
  },
  {
   "id": "shade.SH-H-05-07.built_share",
-  "value": 0.415,
-  "unit": "share of cell area",
-  "text": "Buildings cover 42% of the ground in heat spot 05-07 (GHSL built surface).",
+  "value": 0.414,
+  "unit": "share of ground",
+  "text": "Buildings cover 41% of the ground in heat spot 05-07 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
-    "6b9539797ece4388"
+    "02489ca30b8f9837"
    ],
-   "step": "sum of built_surface over the heat cells / their area"
+   "step": "payload.sites[1].values.built_surface.mean (m2 in total) / payload.sites[1].area_m2"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-05-07.tree_share_before",
   "value": 0.004,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.4% of heat spot 05-07 today (ESA WorldCover).",
   "source": {
-   "script": "scripts/build_shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "area-weighted mean of land_cover:tree cover over the heat cells"
+   "call_id": "02489ca30b8f9837",
+   "path": "payload.sites[1].values.land_cover.shares[\"tree cover\"] (a missing class reads as 0)"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "shade.SH-H-05-07.tree_height_mean_m",
-  "value": 6.107,
+  "value": 4.5,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 05-07 is 6.107 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 05-07, they are 4.5 m high on average (ETH canopy height 2020).",
   "source": {
-   "script": "scripts/build_shade.py",
-   "inputs": [
-    "28b471bd4bc88dc6"
-   ],
-   "step": "mean of tree_height over the heat cells"
+   "call_id": "02489ca30b8f9837",
+   "path": "payload.sites[1].values.tree_height.mean"
+  },
+  "data_version": "2026-12-02b"
+ },
+ {
+  "id": "shade.SH-H-05-07.zone_share_max",
+  "value": 0,
+  "unit": "share",
+  "text": "No counted hazard zone (river, coast, liquefaction, landslide, wildfire) covers any part of heat spot 05-07.",
+  "source": {
+   "call_id": "02489ca30b8f9837",
+   "path": "payload.sites[1].exposure.<hazard>.zone_share, largest of the five counted hazards"
   },
   "data_version": "2026-12-02b"
  },
@@ -6226,17 +6240,18 @@
  {
   "id": "shade.SH-T-05-07.tree_share_after",
   "value": 0.168,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 16.8% of heat spot 05-07.",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
+    "02489ca30b8f9837",
     "6b9539797ece4388",
     "28b471bd4bc88dc6",
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (read_sites payload.sites[1]) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6278,7 +6293,7 @@
  {
   "id": "shade.SH-H-14-14.built_share",
   "value": 0.56,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 56% of the ground in heat spot 14-14 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6292,7 +6307,7 @@
  {
   "id": "shade.SH-H-14-14.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 14-14 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6307,13 +6322,13 @@
   "id": "shade.SH-H-14-14.tree_height_mean_m",
   "value": 5.312,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 14-14 is 5.312 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 14-14, they are 5.312 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -6354,7 +6369,7 @@
  {
   "id": "shade.SH-T-14-14.tree_share_after",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 14-14.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6364,7 +6379,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6406,7 +6421,7 @@
  {
   "id": "shade.SH-H-12-15.built_share",
   "value": 0.823,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 82% of the ground in heat spot 12-15 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6420,7 +6435,7 @@
  {
   "id": "shade.SH-H-12-15.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 12-15 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6435,13 +6450,13 @@
   "id": "shade.SH-H-12-15.tree_height_mean_m",
   "value": 1.0,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 12-15 is 1.0 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 12-15, they are 1.0 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -6482,7 +6497,7 @@
  {
   "id": "shade.SH-T-12-15.tree_share_after",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 0.0% of heat spot 12-15.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6492,7 +6507,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6534,7 +6549,7 @@
  {
   "id": "shade.SH-H-02-11.built_share",
   "value": 0.398,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 40% of the ground in heat spot 02-11 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6548,7 +6563,7 @@
  {
   "id": "shade.SH-H-02-11.tree_share_before",
   "value": 0.012,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 1.2% of heat spot 02-11 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6563,13 +6578,13 @@
   "id": "shade.SH-H-02-11.tree_height_mean_m",
   "value": 8.396,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 02-11 is 8.396 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 02-11, they are 8.396 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -6610,7 +6625,7 @@
  {
   "id": "shade.SH-T-02-11.tree_share_after",
   "value": 0.185,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 18.5% of heat spot 02-11.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6620,7 +6635,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6662,7 +6677,7 @@
  {
   "id": "shade.SH-H-10-12.built_share",
   "value": 0.388,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 39% of the ground in heat spot 10-12 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6676,7 +6691,7 @@
  {
   "id": "shade.SH-H-10-12.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 10-12 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6691,13 +6706,13 @@
   "id": "shade.SH-H-10-12.tree_height_mean_m",
   "value": 3.506,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 10-12 is 3.506 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 10-12, they are 3.506 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -6738,7 +6753,7 @@
  {
   "id": "shade.SH-T-10-12.tree_share_after",
   "value": 0.142,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 14.2% of heat spot 10-12.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6748,7 +6763,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6790,7 +6805,7 @@
  {
   "id": "shade.SH-H-00-07.built_share",
   "value": 0.43,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 43% of the ground in heat spot 00-07 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6804,7 +6819,7 @@
  {
   "id": "shade.SH-H-00-07.tree_share_before",
   "value": 0.0,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.0% of heat spot 00-07 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6819,13 +6834,13 @@
   "id": "shade.SH-H-00-07.tree_height_mean_m",
   "value": 1.533,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 00-07 is 1.533 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 00-07, they are 1.533 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -6866,7 +6881,7 @@
  {
   "id": "shade.SH-T-00-07.tree_share_after",
   "value": 0.251,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 25.1% of heat spot 00-07.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6876,7 +6891,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -6918,7 +6933,7 @@
  {
   "id": "shade.SH-H-04-14.built_share",
   "value": 0.414,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Buildings cover 41% of the ground in heat spot 04-14 (GHSL built surface).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6932,7 +6947,7 @@
  {
   "id": "shade.SH-H-04-14.tree_share_before",
   "value": 0.002,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "Tree crowns cover 0.2% of heat spot 04-14 today (ESA WorldCover).",
   "source": {
    "script": "scripts/build_shade.py",
@@ -6947,13 +6962,13 @@
   "id": "shade.SH-H-04-14.tree_height_mean_m",
   "value": 1.441,
   "unit": "m",
-  "text": "Mean canopy height in heat spot 04-14 is 1.441 m (ETH canopy height 2020).",
+  "text": "Where the canopy model finds trees in heat spot 04-14, they are 1.441 m high on average (ETH canopy height 2020).",
   "source": {
    "script": "scripts/build_shade.py",
    "inputs": [
     "28b471bd4bc88dc6"
    ],
-   "step": "mean of tree_height over the heat cells"
+   "step": "mean of tree_height over the heat cells with a value"
   },
   "data_version": "2026-12-02b"
  },
@@ -6994,7 +7009,7 @@
  {
   "id": "shade.SH-T-04-14.tree_share_after",
   "value": 0.247,
-  "unit": "share of cell area",
+  "unit": "share of ground",
   "text": "With the tree rows, tree crowns cover 24.7% of heat spot 04-14.",
   "source": {
    "script": "scripts/build_shade.py",
@@ -7004,7 +7019,7 @@
     "b0896891eb575025",
     "plan/districts.geojson"
    ],
-   "step": "(tree cover area today + crown added) / area of the heat cells"
+   "step": "tree cover today (grid) + crown added / area"
   },
   "data_version": "2026-12-02b"
  },
@@ -7037,7 +7052,7 @@
     "plan/freed_land.geojson",
     "plan/districts.geojson"
    ],
-   "step": "freed cells of F-07-10-flood_river with 1-in-500 river flood depth >= 1.0 m"
+   "step": "freed cells of F-07-10-flood_river with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
   },
   "data_version": "2026-12-02b"
  },
@@ -7099,7 +7114,7 @@
     "plan/freed_land.geojson",
     "plan/districts.geojson"
    ],
-   "step": "freed cells of F-05-09-flood_river, F-06-09-flood_river with 1-in-500 river flood depth >= 1.0 m"
+   "step": "freed cells of F-05-09-flood_river, F-06-09-flood_river with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
   },
   "data_version": "2026-12-02b"
  },
@@ -7161,7 +7176,7 @@
     "plan/freed_land.geojson",
     "plan/districts.geojson"
    ],
-   "step": "freed cells of F-06-09-flood_river, F-07-09-flood_river with 1-in-500 river flood depth >= 1.0 m"
+   "step": "freed cells of F-06-09-flood_river, F-07-09-flood_river with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
   },
   "data_version": "2026-12-02b"
  },
@@ -7223,7 +7238,7 @@
     "plan/freed_land.geojson",
     "plan/districts.geojson"
    ],
-   "step": "freed cells of F-07-09-flood_river with 1-in-500 river flood depth >= 1.0 m"
+   "step": "freed cells of F-07-09-flood_river with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
   },
   "data_version": "2026-12-02b"
  },
@@ -7285,7 +7300,7 @@
     "plan/freed_land.geojson",
     "plan/districts.geojson"
    ],
-   "step": "freed cells of F-03-10-flood_river with 1-in-500 river flood depth >= 1.0 m"
+   "step": "freed cells of F-03-10-flood_river with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
   },
   "data_version": "2026-12-02b"
  },
@@ -7295,11 +7310,8 @@
   "unit": "m",
   "text": "The 1-in-500 river flood stands 2.20 m deep on average where wetland SH-W-03-10 goes.",
   "source": {
-   "script": "scripts/build_shade.py",
-   "inputs": [
-    "6b9539797ece4388"
-   ],
-   "step": "mean of flood_river depth over the wetland cells"
+   "call_id": "02489ca30b8f9837",
+   "path": "payload.sites[2].values.flood_river.mean"
   },
   "data_version": "2026-12-02b"
  },
@@ -7347,7 +7359,7 @@
     "plan/freed_land.geojson",
     "plan/districts.geojson"
    ],
-   "step": "freed cells of F-10-12-flood_river, F-10-12-flood_river+flood_coast with 1-in-500 river flood depth >= 1.0 m"
+   "step": "freed cells of F-10-12-flood_river, F-10-12-flood_river+flood_coast with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
   },
   "data_version": "2026-12-02b"
  },
@@ -7409,7 +7421,7 @@
     "plan/freed_land.geojson",
     "plan/districts.geojson"
    ],
-   "step": "freed cells of F-03-10-flood_river, F-04-10-flood_river with 1-in-500 river flood depth >= 1.0 m"
+   "step": "freed cells of F-03-10-flood_river, F-04-10-flood_river with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
   },
   "data_version": "2026-12-02b"
  },
@@ -7471,7 +7483,7 @@
     "plan/freed_land.geojson",
     "plan/districts.geojson"
    ],
-   "step": "freed cells of F-11-10-flood_river, F-12-10-flood_river+flood_coast with 1-in-500 river flood depth >= 1.0 m"
+   "step": "freed cells of F-11-10-flood_river, F-12-10-flood_river+flood_coast with 1-in-500 river flood depth >= 1.0 m, within 500 m of a heat cell, less than 50% green today"
   },
   "data_version": "2026-12-02b"
  },
