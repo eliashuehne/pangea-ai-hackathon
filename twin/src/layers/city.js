@@ -177,8 +177,8 @@ export default {
 
   async load(ctx) {
     const t0 = performance.now();
-    const [rec, zones, heights, land, buildings, roads, waterways, railways] = await Promise.all([
-      ctx.calllog.get(ctx.city.find_place_call_id),
+    const [boundaryFile, zones, heights, land, buildings, roads, waterways, railways] = await Promise.all([
+      SOURCES.boundary ? ctx.optionalJson(SOURCES.boundary.path, null) : null,
       ctx.grid(SOURCES.grid100.path),
       ctx.grid(SOURCES.gridHeight.path).catch(() => null),
       ctx.grid(SOURCES.gridLand.path).catch(() => null),
@@ -189,7 +189,11 @@ export default {
     ]);
     const tFetched = performance.now();
 
-    this.boundary = boundaryFrom(rec, ctx.city.boundary_ref);
+    // Boundary: data/boundary.geojson when it exists, else the same preview outline from the call log.
+    this.boundary =
+      boundaryFile && (boundaryFile.features || boundaryFile.geometry)
+        ? boundaryFile
+        : boundaryFrom(await ctx.calllog.get(ctx.city.find_place_call_id), ctx.city.boundary_ref);
     this.zones = zones;
     this.ground = land ? groundImage(land) : null;
     const tGround = performance.now();
@@ -258,27 +262,41 @@ export default {
         if (cell >= 0) hazardBands.forEach((band, i) => band && band[cell] > 0 && byHazard[i].push(b));
       }
     }
-    // roof outlines as flat [lon, lat, z] paths
-    // (one shared buffer per group; each path is a view into it)
+    // Roof outlines as binary line segments for a LineLayer: one segment per polygon edge.
+    // A LineLayer draws these several times faster than a PathLayer with one path per ring.
     const outlines = (list) => {
-      let total = 0;
-      for (const b of list) for (const ring of b.polygon) total += ring.length * 3;
-      const buf = new Float64Array(total);
-      const out = [];
-      let o = 0;
+      let n = 0;
+      for (const b of list) for (const ring of b.polygon) n += ring.length - 1;
+      const src = new Float64Array(n * 3);
+      const dst = new Float64Array(n * 3);
+      const col = new Uint8Array(n * 4);
+      let k = 0;
       for (const b of list) {
         const z = b.h + OUTLINE_LIFT_M;
+        const c = b.edge;
         for (const ring of b.polygon) {
-          const start = o;
-          for (let i = 0; i < ring.length; i++) {
-            buf[o++] = ring[i][0];
-            buf[o++] = ring[i][1];
-            buf[o++] = z;
+          for (let i = 0; i < ring.length - 1; i++, k++) {
+            src[k * 3] = ring[i][0];
+            src[k * 3 + 1] = ring[i][1];
+            src[k * 3 + 2] = z;
+            dst[k * 3] = ring[i + 1][0];
+            dst[k * 3 + 1] = ring[i + 1][1];
+            dst[k * 3 + 2] = z;
+            col[k * 4] = c[0];
+            col[k * 4 + 1] = c[1];
+            col[k * 4 + 2] = c[2];
+            col[k * 4 + 3] = 255;
           }
-          out.push({ path: buf.subarray(start, o), color: b.edge });
         }
       }
-      return out;
+      return {
+        length: n,
+        attributes: {
+          getSourcePosition: { value: src, size: 3 },
+          getTargetPosition: { value: dst, size: 3 },
+          getColor: { value: col, size: 4 }
+        }
+      };
     };
     this.safe = safe;
     this.zoned = zoned;
@@ -435,12 +453,9 @@ export default {
     );
 
     out.push(
-      new deck.PathLayer({
+      new deck.LineLayer({
         id: 'city-outline-safe',
         data: this.safeOutline,
-        positionFormat: 'XYZ',
-        getPath: (d) => d.path,
-        getColor: (d) => d.color,
         getWidth: OUTLINE_WIDTH_M,
         widthUnits: 'meters',
         opacity: OUTLINE_OPACITY,
@@ -468,13 +483,10 @@ export default {
         })
       );
       out.push(
-        new deck.PathLayer({
+        new deck.LineLayer({
           id: 'city-outline-zoned',
           visible: zonedVisible,
           data: this.zonedOutline,
-          positionFormat: 'XYZ',
-          getPath: (d) => d.path,
-          getColor: (d) => d.color,
           getWidth: OUTLINE_WIDTH_M,
           widthUnits: 'meters',
           opacity: OUTLINE_OPACITY * zonedOpacity,
