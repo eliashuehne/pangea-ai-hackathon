@@ -165,22 +165,23 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           float shop = (1.0 - step(1.0, lvl)) * step(0.06, f.x) * step(f.x, 0.94) * step(0.05, f.y) * step(f.y, 0.78);
           float aa = 1.0 - smoothstep(0.25, 0.6, max(fwidth(cell.x), fwidth(cell.y)));
           float glass = wall * max(win, shop * step(6.0, vExtra.z)) * aa;
-          float farGlass = wall * (1.0 - aa) * step(1.0, floors) * 0.28;
+          // Far facades keep most of the wall tone, so the city reads cream from a distance.
+          float farGlass = wall * (1.0 - aa) * step(1.0, floors) * 0.16;
           float slab = wall * upper * (1.0 - step(0.06, f.y)) * step(0.12, f.x) * step(f.x, 0.88) * aa;
           float plinth = wall * (1.0 - smoothstep(0.0, 0.9, vExtra.y));
           float contact = mix(0.62, 1.0, smoothstep(0.0, 5.0, vExtra.y + vRoof * 10.0));
           vec2 winId = floor(cell) + vec2(floor(vExtra.w * 97.0 + 0.5), 0.0);
           float rnd = h21(winId);
-          vec3 glassCol = mix(vec3(0.36, 0.46, 0.58), vec3(0.5, 0.6, 0.72), rnd);
+          vec3 glassCol = mix(vec3(0.48, 0.57, 0.69), vec3(0.62, 0.7, 0.8), rnd);
           diffuseColor.rgb *= mix(1.0, contact, 0.35);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.86, plinth);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.7, slab);
           float shutter = step(0.55, rnd) * step(1.0 - (rnd - 0.55) * 1.6, f.y) * win * aa;
           diffuseColor.rgb = mix(diffuseColor.rgb, glassCol, glass * (1.0 - shutter));
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5, 0.58, 0.68), farGlass);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.58, 0.66, 0.76), farGlass);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.84, 0.78, 0.68), shutter * 0.9);
           float isGlass = glass * (1.0 - shutter);
-          float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;
+          float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.6;
           vec3 hz = vZone * uHazard * uHazard * (3.0 - 2.0 * uHazard);
           float hzSum = hz.r + hz.g + hz.b;
           vec3 hzColor = (hz.r * uHazardColor[0] + hz.g * uHazardColor[1] + hz.b * uHazardColor[2]) / max(hzSum, 0.0001);
@@ -204,7 +205,7 @@ export function createBuildingMaterial(photos: Photo[] = []): THREE.MeshStandard
           totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
           totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z);`,
         );
-      material.customProgramCacheKey = () => "building-v2-model";
+      material.customProgramCacheKey = () => "building-v3-model";
       return material;
     }
 
