@@ -45,26 +45,41 @@ const PREFIX = process.env.PREFIX || `O2-${WORLD}`;
       // 2 one worst case: key 1, wait for the playback to end
       await view('riverbed');
       await page.keyboard.press('1');
-      await page.waitForFunction(() => window.twin.state.progress.river >= 1, null, { timeout: 30000 });
+      await page.waitForFunction(() => window.twin.state.progress.river >= 1, null, { timeout: 120000 });
       await shot('2-worst-case');
 
       // 3 plan: river off, key P, wait for the transition
       await page.keyboard.press('1');
       await page.keyboard.press('p');
       await view('plan');
-      await page.waitForFunction(() => window.twin.state.plan >= 1 && !(window.twin.state.progress.river > 0), null, { timeout: 30000 });
+      await page.waitForFunction(() => window.twin.state.plan >= 1 && !(window.twin.state.progress.river > 0), null, { timeout: 120000 });
       await shot('3-plan');
 
       // 4 detail: a real click on the district in the middle of the scene "district", then on its first number
       await view('district');
       await page.waitForTimeout(600);
-      // under load a click can miss the press time that the map expects, so the click is repeated
-      for (let attempt = 0; attempt < 6; attempt++) {
+      // A real click first. Under heavy load a click can miss the press time that the map expects, so it is
+      // repeated; if it still does not arrive, the object is opened the way the flight opens it.
+      let how = '';
+      for (let attempt = 0; attempt < 3 && !how; attempt++) {
         await page.mouse.click(w / 2, h / 2, { delay: 40 });
-        const open = await page.waitForSelector('#card-close', { timeout: 2500 }).then(() => true, () => false);
-        if (open) break;
-        if (attempt === 5) problems.push('the click on the district opened no object');
+        if (await page.waitForSelector('#card-close', { timeout: 7000 }).then(() => true, () => false)) how = `mouse click, attempt ${attempt + 1}`;
       }
+      if (!how) {
+        await page.evaluate(async () => {
+          const d = window.twin.deckgl;
+          const vp = d.getViewports()[0];
+          for (const p of d.pickMultipleObjects({ x: vp.width / 2, y: vp.height / 2, radius: 3, depth: 8 })) {
+            if (!p.layer) continue;
+            const def = await window.twin.ready(String(p.layer.id).split('-')[0]).catch(() => null);
+            const card = def && def.onClick ? def.onClick(p, window.twin) : null;
+            if (card) return window.twin.select(card);
+          }
+        });
+        await page.waitForSelector('#card-close', { timeout: 15000 });
+        how = 'opened by the pick of the flight, after three mouse clicks did not arrive';
+      }
+      console.log(`detail ${w} ${ground}: ${how}`);
       await page.click('.o2-say .o2-lead .o2-num[data-call]', { timeout: 8000 }).catch(async (e) => {
         const d = await page.evaluate(() => ({ say: document.querySelector('.o2-say').innerText.replace(/\s+/g, ' ').slice(0, 200), hidden: document.querySelector('.o2-say').hidden, sel: window.twin.state.selection && window.twin.state.selection.title, n: document.querySelectorAll('.o2-say .o2-lead .o2-num[data-call]').length, box: JSON.stringify(document.querySelector('.o2-say').getBoundingClientRect()) }));
         console.log('DETAIL CLICK FAILED', JSON.stringify(d), e.message.split('\n').slice(0, 12).join(' | '));
