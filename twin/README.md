@@ -193,12 +193,12 @@ In the browser console the same object is `twin`, for example `twin.set({on: {ri
 - Text on screen is English. Every sentence states what is the case: who, what, how much, from which source. No slogans, no punchlines, no personification, no sentence fragments for effect. Short labels on switches and cards are fine.
 - Animate from the `dt` that `ctx.onFrame` passes, from `state.t` or with deck.gl transitions. These follow the page clock that demoreel slows for recording. Do not time animations with a clock of your own.
 
-## World looks (design study)
+## World looks
 
-`?world=w1` (map by day), `?world=w2` (aerial photo) or `?world=w3` (model city) replaces the night look with a daylight world: palette, land-cover colours, sunlight with shadows between buildings, sky and haze. Without the parameter nothing changes. `S` or `?sat=1` switches every world to the aerial photo; `?tiles=0` uses only the photos saved in `twin/assets/ortho/` (no network). The worlds run without the shadow pass of deck.gl, because line layers are not drawn under it; `?shadow=1` switches it on for comparisons.
+The twin opens in the world `w3`, the model city Johannes chose on 5 December: a daylight world with its own palette, land-cover colours, sunlight, sky and haze. `?world=w1` (map by day) and `?world=w2` (aerial photo) select the other worlds; `?world=none` keeps the first look of the twin (night), and a URL with `?look=` or `?theme=` and no `?world` shows that look as before. `S` or `?sat=1` switches every world to the aerial photo; `?tiles=0` uses only the photos saved in `twin/assets/ortho/` (no network). The worlds run without the shadow pass of deck.gl, because line layers are not drawn under it; `?shadow=1` switches it on for comparisons.
 
 - `src/core/world.js` holds the three worlds as data. `src/core/style.js` applies the palette before the layer modules load.
-- `src/layers/ground.js` draws the ground: the 20 m land cover painted in the colours of the world, or the aerial photo.
+- `src/layers/ground.js` draws the ground: the 20 m land cover painted in the colours of the world, or the aerial photo. For `w3` the painted ground and the tree-cover share are saved in `assets/world/w3/` (1.4 MB), so the twin loads them instead of reading the 20 m land cover at every start; `tools/bake_ground.cjs` writes them, and the twin paints the ground itself when the colours of the world no longer match the saved files. The sharper aerial photos are loaded when the aerial photo is first shown (at the start with `?sat=1`).
 - Aerial photo: PNOA, IGN Spain, licence CC BY 4.0 scne.es. Saved images come from the WMS `https://www.ign.es/wms-inspire/pnoa-ma` (requests in `assets/ortho/ortho.json`); with a network the WMTS `https://www.ign.es/wmts/pnoa-ma` sharpens them. The twin shows "PNOA CC BY 4.0 scne.es" while a photo is visible.
 - A second version of the model city runs in three.js with React Three Fiber: `design-study/world/`.
 
