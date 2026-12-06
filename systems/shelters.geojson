@@ -31,6 +31,10 @@
   "park_exits_coast": 161,
   "park_exit_coast_longest_m": 7783,
   "park_to_shelter_river_longest_m": 7663,
+  "network_edges_matched": null,
+  "district_routes_on_network_pct": null,
+  "park_exits_river_on_network_pct": null,
+  "sites_within_limit_of_network": null,
   "safe_street_km": 1971.9,
   "walkable_street_km": 3360.6
  },
@@ -71,6 +75,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 9.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -132,6 +137,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 75.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -194,6 +200,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 13.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -255,6 +262,7 @@
     "need_covered_by_building": 0.46,
     "need_covered_nearby": 0.46,
     "elevation_m": 15.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -317,6 +325,7 @@
     "need_covered_by_building": 0.99,
     "need_covered_nearby": 0.99,
     "elevation_m": 11.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -379,6 +388,7 @@
     "need_covered_by_building": 0.36,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -442,6 +452,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 12.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -505,6 +516,7 @@
     "need_covered_by_building": 0.08,
     "need_covered_nearby": 1.0,
     "elevation_m": 34.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -567,6 +579,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 35.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -628,6 +641,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 34.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -689,6 +703,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 25.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -751,6 +766,7 @@
     "need_covered_by_building": 0.25,
     "need_covered_nearby": 0.59,
     "elevation_m": 27.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -812,6 +828,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 25.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -874,6 +891,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -936,6 +954,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 24.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -997,6 +1016,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1059,6 +1079,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1120,6 +1141,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1181,6 +1203,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 19.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1243,6 +1266,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1304,6 +1328,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1366,6 +1391,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1427,6 +1453,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1488,6 +1515,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1549,6 +1577,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1611,6 +1640,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1674,6 +1704,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1735,6 +1766,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 13.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1797,6 +1829,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1860,6 +1893,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 13.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1921,6 +1955,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 12.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -1982,6 +2017,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2044,6 +2080,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2106,6 +2143,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 12.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2167,6 +2205,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2229,6 +2268,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 16.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2290,6 +2330,7 @@
     "need_covered_by_building": 0.26,
     "need_covered_nearby": 0.71,
     "elevation_m": 19.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2351,6 +2392,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2412,6 +2454,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2473,6 +2516,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2534,6 +2578,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2595,6 +2640,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 16.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2656,6 +2702,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2718,6 +2765,7 @@
     "need_covered_by_building": 0.38,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2779,6 +2827,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2840,6 +2889,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2903,6 +2953,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -2964,6 +3015,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3027,6 +3079,7 @@
     "need_covered_by_building": 0.37,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3091,6 +3144,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3154,6 +3208,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3216,6 +3271,7 @@
     "need_covered_by_building": 0.52,
     "need_covered_nearby": 0.88,
     "elevation_m": 14.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3277,6 +3333,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3339,6 +3396,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3400,6 +3458,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 12.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3462,6 +3521,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3523,6 +3583,7 @@
     "need_covered_by_building": 0.64,
     "need_covered_nearby": 1.0,
     "elevation_m": 16.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3584,6 +3645,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 24.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3646,6 +3708,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3707,6 +3770,7 @@
     "need_covered_by_building": 0.45,
     "need_covered_nearby": 1.0,
     "elevation_m": 16.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3768,6 +3832,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3829,6 +3894,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3890,6 +3956,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 20.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -3952,6 +4019,7 @@
     "need_covered_by_building": 0.65,
     "need_covered_nearby": 0.96,
     "elevation_m": 25.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4014,6 +4082,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4077,6 +4146,7 @@
     "need_covered_by_building": 0.36,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4139,6 +4209,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4200,6 +4271,7 @@
     "need_covered_by_building": 0.56,
     "need_covered_nearby": 0.56,
     "elevation_m": 72.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4264,6 +4336,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 13.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4328,6 +4401,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4390,6 +4464,7 @@
     "need_covered_by_building": 0.91,
     "need_covered_nearby": 1.0,
     "elevation_m": 71.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4454,6 +4529,7 @@
     "need_covered_by_building": 0.24,
     "need_covered_nearby": 1.0,
     "elevation_m": 59.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4516,6 +4592,7 @@
     "need_covered_by_building": 0.34,
     "need_covered_nearby": 1.0,
     "elevation_m": 20.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4577,6 +4654,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 10.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4638,6 +4716,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 64.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4700,6 +4779,7 @@
     "need_covered_by_building": 0.35,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4761,6 +4841,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 24.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4823,6 +4904,7 @@
     "need_covered_by_building": 0.05,
     "need_covered_nearby": 0.84,
     "elevation_m": 47.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4885,6 +4967,7 @@
     "need_covered_by_building": 0.55,
     "need_covered_nearby": 1.0,
     "elevation_m": 16.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -4946,6 +5029,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 7.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5008,6 +5092,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 61.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5069,6 +5154,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 26.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5130,6 +5216,7 @@
     "need_covered_by_building": 0.79,
     "need_covered_nearby": 1.0,
     "elevation_m": 32.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5192,6 +5279,7 @@
     "need_covered_by_building": 0.12,
     "need_covered_nearby": 1.0,
     "elevation_m": 13.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5253,6 +5341,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 20.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5314,6 +5403,7 @@
     "need_covered_by_building": 0.09,
     "need_covered_nearby": 0.2,
     "elevation_m": 13.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5376,6 +5466,7 @@
     "need_covered_by_building": 0.01,
     "need_covered_nearby": 0.69,
     "elevation_m": 39.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5437,6 +5528,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 8.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5498,6 +5590,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 22.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5559,6 +5652,7 @@
     "need_covered_by_building": 0.42,
     "need_covered_nearby": 1.0,
     "elevation_m": 27.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5620,6 +5714,7 @@
     "need_covered_by_building": 0.28,
     "need_covered_nearby": 1.0,
     "elevation_m": 8.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5682,6 +5777,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 25.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5743,6 +5839,7 @@
     "need_covered_by_building": 0.17,
     "need_covered_nearby": 1.0,
     "elevation_m": 10.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5805,6 +5902,7 @@
     "need_covered_by_building": 0.19,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5867,6 +5965,7 @@
     "need_covered_by_building": 0.06,
     "need_covered_nearby": 1.0,
     "elevation_m": 45.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5930,6 +6029,7 @@
     "need_covered_by_building": 0.28,
     "need_covered_nearby": 1.0,
     "elevation_m": 20.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -5992,6 +6092,7 @@
     "need_covered_by_building": 0.16,
     "need_covered_nearby": 0.56,
     "elevation_m": 36.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6056,6 +6157,7 @@
     "need_covered_by_building": 0.18,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6119,6 +6221,7 @@
     "need_covered_by_building": 0.87,
     "need_covered_nearby": 1.0,
     "elevation_m": 39.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6180,6 +6283,7 @@
     "need_covered_by_building": 0.85,
     "need_covered_nearby": 1.0,
     "elevation_m": 7.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6244,6 +6348,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 34.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6306,6 +6411,7 @@
     "need_covered_by_building": 0.11,
     "need_covered_nearby": 1.0,
     "elevation_m": 30.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6368,6 +6474,7 @@
     "need_covered_by_building": 0.06,
     "need_covered_nearby": 1.0,
     "elevation_m": 30.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6430,6 +6537,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 36.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6492,6 +6600,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 13.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6554,6 +6663,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6616,6 +6726,7 @@
     "need_covered_by_building": 0.22,
     "need_covered_nearby": 0.22,
     "elevation_m": 33.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6678,6 +6789,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6740,6 +6852,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 30.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6803,6 +6916,7 @@
     "need_covered_by_building": 0.27,
     "need_covered_nearby": 1.0,
     "elevation_m": 28.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6865,6 +6979,7 @@
     "need_covered_by_building": 0.13,
     "need_covered_nearby": 0.97,
     "elevation_m": 22.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6927,6 +7042,7 @@
     "need_covered_by_building": 0.09,
     "need_covered_nearby": 1.0,
     "elevation_m": 22.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -6988,6 +7104,7 @@
     "need_covered_by_building": 0.04,
     "need_covered_nearby": 0.65,
     "elevation_m": 23.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7050,6 +7167,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 24.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7111,6 +7229,7 @@
     "need_covered_by_building": 0.11,
     "need_covered_nearby": 0.11,
     "elevation_m": 24.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7173,6 +7292,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 30.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7235,6 +7355,7 @@
     "need_covered_by_building": 0.35,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7296,6 +7417,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 10.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7358,6 +7480,7 @@
     "need_covered_by_building": 0.57,
     "need_covered_nearby": 1.0,
     "elevation_m": 10.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7419,6 +7542,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 29.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7481,6 +7605,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 30.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7543,6 +7668,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7604,6 +7730,7 @@
     "need_covered_by_building": 0.28,
     "need_covered_nearby": 0.75,
     "elevation_m": 23.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7667,6 +7794,7 @@
     "need_covered_by_building": 0.29,
     "need_covered_nearby": 1.0,
     "elevation_m": 32.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7728,6 +7856,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 25.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7790,6 +7919,7 @@
     "need_covered_by_building": 0.36,
     "need_covered_nearby": 0.36,
     "elevation_m": 5.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7852,6 +7982,7 @@
     "need_covered_by_building": 0.02,
     "need_covered_nearby": 0.53,
     "elevation_m": 29.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7914,6 +8045,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 5.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -7978,6 +8110,7 @@
     "need_covered_by_building": 0.19,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8039,6 +8172,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8101,6 +8235,7 @@
     "need_covered_by_building": 0.41,
     "need_covered_nearby": 0.88,
     "elevation_m": 23.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8162,6 +8297,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 28.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8224,6 +8360,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 1.0,
     "elevation_m": 31.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8288,6 +8425,7 @@
     "need_covered_by_building": 0.09,
     "need_covered_nearby": 0.94,
     "elevation_m": 23.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8351,6 +8489,7 @@
     "need_covered_by_building": 0.34,
     "need_covered_nearby": 1.0,
     "elevation_m": 6.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8414,6 +8553,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 1.0,
     "elevation_m": 27.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8476,6 +8616,7 @@
     "need_covered_by_building": 0.22,
     "need_covered_nearby": 0.88,
     "elevation_m": 22.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8538,6 +8679,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 0.32,
     "elevation_m": 31.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8602,6 +8744,7 @@
     "need_covered_by_building": 0.07,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8663,6 +8806,7 @@
     "need_covered_by_building": 0.5,
     "need_covered_nearby": 1.0,
     "elevation_m": 25.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8725,6 +8869,7 @@
     "need_covered_by_building": 0.69,
     "need_covered_nearby": 1.0,
     "elevation_m": 2.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8788,6 +8933,7 @@
     "need_covered_by_building": 0.07,
     "need_covered_nearby": 1.0,
     "elevation_m": 28.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8850,6 +8996,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8911,6 +9058,7 @@
     "need_covered_by_building": 0.51,
     "need_covered_nearby": 1.0,
     "elevation_m": 10.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -8973,6 +9121,7 @@
     "need_covered_by_building": 0.22,
     "need_covered_nearby": 0.67,
     "elevation_m": 10.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9034,6 +9183,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 10.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9095,6 +9245,7 @@
     "need_covered_by_building": 0.13,
     "need_covered_nearby": 1.0,
     "elevation_m": 5.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9156,6 +9307,7 @@
     "need_covered_by_building": 0.07,
     "need_covered_nearby": 0.29,
     "elevation_m": 19.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9217,6 +9369,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9278,6 +9431,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 26.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9339,6 +9493,7 @@
     "need_covered_by_building": 0.04,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9401,6 +9556,7 @@
     "need_covered_by_building": 0.44,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9463,6 +9619,7 @@
     "need_covered_by_building": 0.08,
     "need_covered_nearby": 1.0,
     "elevation_m": 7.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9524,6 +9681,7 @@
     "need_covered_by_building": 0.07,
     "need_covered_nearby": 0.64,
     "elevation_m": 27.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9586,6 +9744,7 @@
     "need_covered_by_building": 0.71,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9648,6 +9807,7 @@
     "need_covered_by_building": 0.67,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9710,6 +9870,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9772,6 +9933,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 8.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9834,6 +9996,7 @@
     "need_covered_by_building": 0.13,
     "need_covered_nearby": 1.0,
     "elevation_m": 5.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9897,6 +10060,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -9959,6 +10123,7 @@
     "need_covered_by_building": 0.09,
     "need_covered_nearby": 0.73,
     "elevation_m": 26.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10020,6 +10185,7 @@
     "need_covered_by_building": 0.45,
     "need_covered_nearby": 0.77,
     "elevation_m": 27.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10082,6 +10248,7 @@
     "need_covered_by_building": 0.09,
     "need_covered_nearby": 1.0,
     "elevation_m": 28.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10146,6 +10313,7 @@
     "need_covered_by_building": 0.5,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10210,6 +10378,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 0.62,
     "elevation_m": 10.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10271,6 +10440,7 @@
     "need_covered_by_building": 0.7,
     "need_covered_nearby": 1.0,
     "elevation_m": 26.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10333,6 +10503,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10397,6 +10568,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 0.86,
     "elevation_m": 25.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10458,6 +10630,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 31.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10522,6 +10695,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10584,6 +10758,7 @@
     "need_covered_by_building": 0.63,
     "need_covered_nearby": 1.0,
     "elevation_m": 1.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10647,6 +10822,7 @@
     "need_covered_by_building": 0.09,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10709,6 +10885,7 @@
     "need_covered_by_building": 0.01,
     "need_covered_nearby": 0.03,
     "elevation_m": 4.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10770,6 +10947,7 @@
     "need_covered_by_building": 0.16,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10832,6 +11010,7 @@
     "need_covered_by_building": 0.06,
     "need_covered_nearby": 1.0,
     "elevation_m": 8.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10894,6 +11073,7 @@
     "need_covered_by_building": 0.12,
     "need_covered_nearby": 1.0,
     "elevation_m": 27.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -10955,6 +11135,7 @@
     "need_covered_by_building": 0.94,
     "need_covered_nearby": 1.0,
     "elevation_m": 3.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11017,6 +11198,7 @@
     "need_covered_by_building": 0.3,
     "need_covered_nearby": 1.0,
     "elevation_m": 24.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11078,6 +11260,7 @@
     "need_covered_by_building": 0.1,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11139,6 +11322,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 22.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11200,6 +11384,7 @@
     "need_covered_by_building": 0.21,
     "need_covered_nearby": 1.0,
     "elevation_m": 9.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11262,6 +11447,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 10.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11323,6 +11509,7 @@
     "need_covered_by_building": 0.28,
     "need_covered_nearby": 1.0,
     "elevation_m": 29.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11384,6 +11571,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 29.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11446,6 +11634,7 @@
     "need_covered_by_building": 0.04,
     "need_covered_nearby": 0.51,
     "elevation_m": 18.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11508,6 +11697,7 @@
     "need_covered_by_building": 0.29,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11570,6 +11760,7 @@
     "need_covered_by_building": 0.81,
     "need_covered_nearby": 1.0,
     "elevation_m": 34.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11632,6 +11823,7 @@
     "need_covered_by_building": 0.49,
     "need_covered_nearby": 1.0,
     "elevation_m": 29.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11694,6 +11886,7 @@
     "need_covered_by_building": 0.04,
     "need_covered_nearby": 0.93,
     "elevation_m": 20.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11756,6 +11949,7 @@
     "need_covered_by_building": 0.06,
     "need_covered_nearby": 1.0,
     "elevation_m": 28.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11819,6 +12013,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 8.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11883,6 +12078,7 @@
     "need_covered_by_building": 0.09,
     "need_covered_nearby": 1.0,
     "elevation_m": 25.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -11946,6 +12142,7 @@
     "need_covered_by_building": 0.53,
     "need_covered_nearby": 0.68,
     "elevation_m": 38.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12008,6 +12205,7 @@
     "need_covered_by_building": 0.02,
     "need_covered_nearby": 1.0,
     "elevation_m": 29.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12070,6 +12268,7 @@
     "need_covered_by_building": 0.15,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12134,6 +12333,7 @@
     "need_covered_by_building": 0.11,
     "need_covered_nearby": 0.88,
     "elevation_m": 24.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12198,6 +12398,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12262,6 +12463,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 20.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12326,6 +12528,7 @@
     "need_covered_by_building": 0.89,
     "need_covered_nearby": 1.0,
     "elevation_m": 26.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12389,6 +12592,7 @@
     "need_covered_by_building": 0.01,
     "need_covered_nearby": 0.5,
     "elevation_m": 12.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12452,6 +12656,7 @@
     "need_covered_by_building": 0.1,
     "need_covered_nearby": 1.0,
     "elevation_m": 25.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12514,6 +12719,7 @@
     "need_covered_by_building": 0.32,
     "need_covered_nearby": 1.0,
     "elevation_m": 31.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12578,6 +12784,7 @@
     "need_covered_by_building": 0.02,
     "need_covered_nearby": 0.44,
     "elevation_m": 29.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12641,6 +12848,7 @@
     "need_covered_by_building": 0.46,
     "need_covered_nearby": 1.0,
     "elevation_m": 27.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12703,6 +12911,7 @@
     "need_covered_by_building": 0.07,
     "need_covered_nearby": 1.0,
     "elevation_m": 7.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12765,6 +12974,7 @@
     "need_covered_by_building": 0.4,
     "need_covered_nearby": 1.0,
     "elevation_m": 9.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12826,6 +13036,7 @@
     "need_covered_by_building": 0.7,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12888,6 +13099,7 @@
     "need_covered_by_building": 0.45,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -12949,6 +13161,7 @@
     "need_covered_by_building": 0.6,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13011,6 +13224,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13072,6 +13286,7 @@
     "need_covered_by_building": 0.01,
     "need_covered_nearby": 1.0,
     "elevation_m": 7.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13133,6 +13348,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 6.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13195,6 +13411,7 @@
     "need_covered_by_building": 0.3,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13257,6 +13474,7 @@
     "need_covered_by_building": 0.23,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13318,6 +13536,7 @@
     "need_covered_by_building": 0.97,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13380,6 +13599,7 @@
     "need_covered_by_building": 0.02,
     "need_covered_nearby": 0.48,
     "elevation_m": 23.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13442,6 +13662,7 @@
     "need_covered_by_building": 0.33,
     "need_covered_nearby": 1.0,
     "elevation_m": 7.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13504,6 +13725,7 @@
     "need_covered_by_building": 0.08,
     "need_covered_nearby": 1.0,
     "elevation_m": 20.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13565,6 +13787,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 1.0,
     "elevation_m": 20.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13626,6 +13849,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 28.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13687,6 +13911,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 2.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13749,6 +13974,7 @@
     "need_covered_by_building": 0.11,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13811,6 +14037,7 @@
     "need_covered_by_building": 0.1,
     "need_covered_nearby": 1.0,
     "elevation_m": 7.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13873,6 +14100,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13935,6 +14163,7 @@
     "need_covered_by_building": 0.11,
     "need_covered_nearby": 1.0,
     "elevation_m": 28.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -13998,6 +14227,7 @@
     "need_covered_by_building": 0.55,
     "need_covered_nearby": 1.0,
     "elevation_m": 8.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14060,6 +14290,7 @@
     "need_covered_by_building": 0.01,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14121,6 +14352,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 3.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14183,6 +14415,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 25.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14245,6 +14478,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14307,6 +14541,7 @@
     "need_covered_by_building": 0.26,
     "need_covered_nearby": 0.83,
     "elevation_m": 9.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14369,6 +14604,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14431,6 +14667,7 @@
     "need_covered_by_building": 0.05,
     "need_covered_nearby": 0.05,
     "elevation_m": 2.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14495,6 +14732,7 @@
     "need_covered_by_building": 0.19,
     "need_covered_nearby": 1.0,
     "elevation_m": 22.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14559,6 +14797,7 @@
     "need_covered_by_building": 0.12,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14621,6 +14860,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 22.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14685,6 +14925,7 @@
     "need_covered_by_building": 0.53,
     "need_covered_nearby": 1.0,
     "elevation_m": 29.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14748,6 +14989,7 @@
     "need_covered_by_building": 0.92,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14812,6 +15054,7 @@
     "need_covered_by_building": 0.94,
     "need_covered_nearby": 1.0,
     "elevation_m": 4.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14873,6 +15116,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 3.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14936,6 +15180,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 12.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -14997,6 +15242,7 @@
     "need_covered_by_building": 0.05,
     "need_covered_nearby": 1.0,
     "elevation_m": 20.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15060,6 +15306,7 @@
     "need_covered_by_building": 0.1,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15122,6 +15369,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15183,6 +15431,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 3.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15244,6 +15493,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 1.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15305,6 +15555,7 @@
     "need_covered_by_building": 0.16,
     "need_covered_nearby": 0.16,
     "elevation_m": 2.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15366,6 +15617,7 @@
     "need_covered_by_building": 0.04,
     "need_covered_nearby": 0.23,
     "elevation_m": 12.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15428,6 +15680,7 @@
     "need_covered_by_building": 0.02,
     "need_covered_nearby": 0.29,
     "elevation_m": 19.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15489,6 +15742,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15551,6 +15805,7 @@
     "need_covered_by_building": 0.47,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15612,6 +15867,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15674,6 +15930,7 @@
     "need_covered_by_building": 0.69,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15735,6 +15992,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 5.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15796,6 +16054,7 @@
     "need_covered_by_building": 0.17,
     "need_covered_nearby": 0.72,
     "elevation_m": 22.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15858,6 +16117,7 @@
     "need_covered_by_building": 0.63,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15920,6 +16180,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -15982,6 +16243,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 22.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16043,6 +16305,7 @@
     "need_covered_by_building": 0.05,
     "need_covered_nearby": 0.09,
     "elevation_m": 6.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16106,6 +16369,7 @@
     "need_covered_by_building": 0.42,
     "need_covered_nearby": 1.0,
     "elevation_m": 9.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16168,6 +16432,7 @@
     "need_covered_by_building": 0.45,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16229,6 +16494,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 20.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16290,6 +16556,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 13.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16354,6 +16621,7 @@
     "need_covered_by_building": 0.11,
     "need_covered_nearby": 0.86,
     "elevation_m": 15.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16416,6 +16684,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 30.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16478,6 +16747,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 1.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16540,6 +16810,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 13.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16604,6 +16875,7 @@
     "need_covered_by_building": 0.36,
     "need_covered_nearby": 1.0,
     "elevation_m": 6.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16666,6 +16938,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16729,6 +17002,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 24.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16793,6 +17067,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16856,6 +17131,7 @@
     "need_covered_by_building": 0.18,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16918,6 +17194,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 4.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -16979,6 +17256,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 2.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17043,6 +17321,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 0.44,
     "elevation_m": 15.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17105,6 +17384,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17166,6 +17446,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17227,6 +17508,7 @@
     "need_covered_by_building": 0.83,
     "need_covered_nearby": 1.0,
     "elevation_m": 5.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17288,6 +17570,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 25.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17350,6 +17633,7 @@
     "need_covered_by_building": 0.07,
     "need_covered_nearby": 0.45,
     "elevation_m": 2.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17412,6 +17696,7 @@
     "need_covered_by_building": 0.88,
     "need_covered_nearby": 1.0,
     "elevation_m": 4.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17473,6 +17758,7 @@
     "need_covered_by_building": 0.18,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17535,6 +17821,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17596,6 +17883,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 22.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17658,6 +17946,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 16.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17719,6 +18008,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 3.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17780,6 +18070,7 @@
     "need_covered_by_building": 0.97,
     "need_covered_nearby": 1.0,
     "elevation_m": 16.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17842,6 +18133,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 0.76,
     "elevation_m": 16.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17903,6 +18195,7 @@
     "need_covered_by_building": 0.22,
     "need_covered_nearby": 1.0,
     "elevation_m": 4.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -17965,6 +18258,7 @@
     "need_covered_by_building": 0.21,
     "need_covered_nearby": 0.21,
     "elevation_m": 24.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18026,6 +18320,7 @@
     "need_covered_by_building": 0.44,
     "need_covered_nearby": 0.44,
     "elevation_m": 20.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18088,6 +18383,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 13.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18150,6 +18446,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 21.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18211,6 +18508,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18272,6 +18570,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18333,6 +18632,7 @@
     "need_covered_by_building": 0.26,
     "need_covered_nearby": 1.0,
     "elevation_m": 8.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18395,6 +18695,7 @@
     "need_covered_by_building": 0.1,
     "need_covered_nearby": 0.17,
     "elevation_m": 12.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18456,6 +18757,7 @@
     "need_covered_by_building": 0.08,
     "need_covered_nearby": 0.27,
     "elevation_m": 2.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18517,6 +18819,7 @@
     "need_covered_by_building": 0.52,
     "need_covered_nearby": 0.52,
     "elevation_m": 9.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18578,6 +18881,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 5.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18641,6 +18945,7 @@
     "need_covered_by_building": 0.32,
     "need_covered_nearby": 0.45,
     "elevation_m": 17.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18702,6 +19007,7 @@
     "need_covered_by_building": 0.07,
     "need_covered_nearby": 0.07,
     "elevation_m": 2.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18763,6 +19069,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 26.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18824,6 +19131,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18885,6 +19193,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -18948,6 +19257,7 @@
     "need_covered_by_building": 0.04,
     "need_covered_nearby": 0.09,
     "elevation_m": 1.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19010,6 +19320,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 5.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19072,6 +19383,7 @@
     "need_covered_by_building": 0.56,
     "need_covered_nearby": 1.0,
     "elevation_m": 10.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19133,6 +19445,7 @@
     "need_covered_by_building": 0.13,
     "need_covered_nearby": 0.37,
     "elevation_m": 3.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19194,6 +19507,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19255,6 +19569,7 @@
     "need_covered_by_building": 0.72,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.3,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19318,6 +19633,7 @@
     "need_covered_by_building": 0.1,
     "need_covered_nearby": 0.19,
     "elevation_m": 6.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19380,6 +19696,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 23.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19442,6 +19759,7 @@
     "need_covered_by_building": 0.1,
     "need_covered_nearby": 1.0,
     "elevation_m": 20.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19504,6 +19822,7 @@
     "need_covered_by_building": 0.11,
     "need_covered_nearby": 0.11,
     "elevation_m": 7.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19565,6 +19884,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 1.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19628,6 +19948,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.02,
     "elevation_m": 3.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19689,6 +20010,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 3.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19753,6 +20075,7 @@
     "need_covered_by_building": 0.41,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19815,6 +20138,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 8.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19877,6 +20201,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -19939,6 +20264,7 @@
     "need_covered_by_building": 0.3,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20000,6 +20326,7 @@
     "need_covered_by_building": 0.14,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20062,6 +20389,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 26.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20123,6 +20451,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 3.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20184,6 +20513,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 2.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20247,6 +20577,7 @@
     "need_covered_by_building": 0.93,
     "need_covered_nearby": 1.0,
     "elevation_m": 22.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20309,6 +20640,7 @@
     "need_covered_by_building": 0.15,
     "need_covered_nearby": 0.15,
     "elevation_m": 2.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20370,6 +20702,7 @@
     "need_covered_by_building": 0.5,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20431,6 +20764,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 6.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20492,6 +20826,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 2.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20553,6 +20888,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 17.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20615,6 +20951,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 19.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20676,6 +21013,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 2.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20737,6 +21075,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 22.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20799,6 +21138,7 @@
     "need_covered_by_building": 0.66,
     "need_covered_nearby": 0.84,
     "elevation_m": 22.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20860,6 +21200,7 @@
     "need_covered_by_building": 0.29,
     "need_covered_nearby": 0.49,
     "elevation_m": 24.5,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20921,6 +21262,7 @@
     "need_covered_by_building": 0.62,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -20983,6 +21325,7 @@
     "need_covered_by_building": 0.38,
     "need_covered_nearby": 1.0,
     "elevation_m": 13.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21044,6 +21387,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 16.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21105,6 +21449,7 @@
     "need_covered_by_building": 0.39,
     "need_covered_nearby": 0.71,
     "elevation_m": 13.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21167,6 +21512,7 @@
     "need_covered_by_building": 0.24,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21228,6 +21574,7 @@
     "need_covered_by_building": 0.74,
     "need_covered_nearby": 1.0,
     "elevation_m": 12.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21291,6 +21638,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 16.6,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21353,6 +21701,7 @@
     "need_covered_by_building": 0.04,
     "need_covered_nearby": 0.54,
     "elevation_m": 14.1,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21415,6 +21764,7 @@
     "need_covered_by_building": 0.09,
     "need_covered_nearby": 0.68,
     "elevation_m": 8.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21478,6 +21828,7 @@
     "need_covered_by_building": 0.19,
     "need_covered_nearby": 1.0,
     "elevation_m": 11.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21539,6 +21890,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 2.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21601,6 +21953,7 @@
     "need_covered_by_building": 0.03,
     "need_covered_nearby": 0.33,
     "elevation_m": 12.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21662,6 +22015,7 @@
     "need_covered_by_building": 0.12,
     "need_covered_nearby": 1.0,
     "elevation_m": 15.7,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21724,6 +22078,7 @@
     "need_covered_by_building": 0.49,
     "need_covered_nearby": 1.0,
     "elevation_m": 14.4,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21786,6 +22141,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 2.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21847,6 +22203,7 @@
     "need_covered_by_building": 1.0,
     "need_covered_nearby": 1.0,
     "elevation_m": 18.9,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21908,6 +22265,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 3.8,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -21969,6 +22327,7 @@
     "need_covered_by_building": 0.12,
     "need_covered_nearby": 0.22,
     "elevation_m": 3.2,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
@@ -22030,6 +22389,7 @@
     "need_covered_by_building": 0.0,
     "need_covered_nearby": 0.0,
     "elevation_m": 3.0,
+    "to_network_m": null,
     "zone_share_grid": {
      "flood_coast": 0.0,
      "flood_river": 0.0,
