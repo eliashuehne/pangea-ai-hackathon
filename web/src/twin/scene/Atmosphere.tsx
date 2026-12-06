@@ -2,6 +2,7 @@ import { Environment, Sky } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { MODEL, MODEL_ATMOSPHERE } from "../look";
 import { shared } from "../materials";
 
 export type TimeOfDay = "day" | "golden" | "night";
@@ -35,15 +36,51 @@ function sunVector(p: Preset): THREE.Vector3 {
  * Sun, sky, image-based light from the sky, fog and a shadow frustum that
  * follows the point the camera looks at.
  */
+function GradientSky({ zenith, horizon }: { zenith: string; horizon: string }) {
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        fog: false,
+        uniforms: { uZenith: { value: new THREE.Color(zenith) }, uHorizon: { value: new THREE.Color(horizon) } },
+        vertexShader: `varying vec3 vDir;
+          void main() {
+            vDir = normalize(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            gl_Position.z = gl_Position.w;
+          }`,
+        fragmentShader: `uniform vec3 uZenith; uniform vec3 uHorizon; varying vec3 vDir;
+          void main() {
+            float t = smoothstep(0.0, 0.5, normalize(vDir).y);
+            gl_FragColor = vec4(mix(uHorizon, uZenith, t), 1.0);
+          }`,
+      }),
+    [zenith, horizon],
+  );
+  return (
+    <mesh material={material} scale={50000} frustumCulled={false} renderOrder={-1}>
+      <sphereGeometry args={[1, 32, 16]} />
+    </mesh>
+  );
+}
+
 export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.RefObject<THREE.Vector3> }) {
-  const preset = PRESETS[time];
+  // The model look keeps the sun position of the preset (except by day) and brings its own colours and sky light.
+  const look = MODEL ? MODEL_ATMOSPHERE[time] : null;
+  const preset = useMemo<Preset>(() => {
+    const p = PRESETS[time];
+    return look
+      ? { ...p, elevation: look.elevation ?? p.elevation, azimuth: look.azimuth ?? p.azimuth, sun: look.sun, sunIntensity: look.sunIntensity, fog: look.fog, envIntensity: look.env }
+      : p;
+  }, [time, look]);
   const sun = useRef<THREE.DirectionalLight>(null);
   const dir = useMemo(() => sunVector(preset), [preset]);
   const { scene } = useThree();
 
   useEffect(() => {
     scene.fog = new THREE.FogExp2(preset.fog, preset.fogDensity);
-    scene.background = time === "night" ? new THREE.Color("#060a14") : null;
+    scene.background = look ? new THREE.Color(look.horizon) : time === "night" ? new THREE.Color("#060a14") : null;
     scene.environmentIntensity = preset.envIntensity;
     shared.uNight.value = preset.night;
   }, [scene, preset, time]);
@@ -80,12 +117,20 @@ export function Atmosphere({ time, target }: { time: TimeOfDay; target: React.Re
 
   return (
     <>
-      <Sky key={`sky-${time}`} distance={450000} sunPosition={skySun} turbidity={time === "golden" ? 6 : 3.5} rayleigh={time === "golden" ? 2.2 : 1.2} mieCoefficient={0.004} mieDirectionalG={0.85} />
+      {look ? (
+        <GradientSky key={`sky-${time}`} zenith={look.zenith} horizon={look.horizon} />
+      ) : (
+        <Sky key={`sky-${time}`} distance={450000} sunPosition={skySun} turbidity={time === "golden" ? 6 : 3.5} rayleigh={time === "golden" ? 2.2 : 1.2} mieCoefficient={0.004} mieDirectionalG={0.85} />
+      )}
       <Environment key={`env-${time}`} frames={1} resolution={256} environmentIntensity={preset.envIntensity}>
         <Sky sunPosition={skySun} turbidity={4} rayleigh={1.5} />
         {time === "night" ? <ambientLight intensity={0.2} color="#203050" /> : null}
       </Environment>
-      <hemisphereLight args={[time === "night" ? "#22304a" : "#cfe3ff", time === "night" ? "#0a0d12" : "#8a7a62", preset.ambient]} />
+      {look ? (
+        <hemisphereLight args={[look.hemiSky, look.hemiGround, look.hemi]} />
+      ) : (
+        <hemisphereLight args={[time === "night" ? "#22304a" : "#cfe3ff", time === "night" ? "#0a0d12" : "#8a7a62", preset.ambient]} />
+      )}
       <directionalLight
         ref={sun}
         color={preset.sun}

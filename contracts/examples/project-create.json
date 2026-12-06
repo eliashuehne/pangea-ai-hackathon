@@ -1,5 +1,6 @@
 {
   "name": "Valencia redesign",
+  "auto_import": true,
   "city": {
     "name": "València",
     "country": "Spain",

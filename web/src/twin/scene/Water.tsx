@@ -2,23 +2,31 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Grid } from "../api";
+import { MODEL, MODEL_SEA } from "../look";
 import { createWaterMaterial } from "../materials";
+import { useWorld } from "../world/context";
 import { byteTexture, worldExtent } from "./textures";
 
 /** Sea, port and lagoon: a flat surface where the land cover water share is above half. */
 export function Sea({ water }: { water: Grid }) {
-  const material = useMemo(
-    () =>
-      createWaterMaterial({
-        color: "#1d4d5c",
-        mask: byteTexture(water),
-        extent: worldExtent(water),
-        threshold: 0.5,
-        opacity: 1,
-        waveScale: 1,
-      }),
-    [water],
-  );
+  const material = useMemo(() => {
+    const m = createWaterMaterial({
+      color: MODEL ? MODEL_SEA : "#1d4d5c",
+      mask: byteTexture(water),
+      extent: worldExtent(water),
+      threshold: 0.5,
+      opacity: 1,
+      waveScale: 1,
+    });
+    if (MODEL) {
+      // The sea lies 12 cm above the ground. From far away the depth buffer cannot tell the two apart and
+      // the light sea of the model look showed stripes of ground colour. Pull the sea toward the camera.
+      m.polygonOffset = true;
+      m.polygonOffsetFactor = -8;
+      m.polygonOffsetUnits = -8;
+    }
+    return m;
+  }, [water]);
   return (
     <mesh rotation-x={-Math.PI / 2} position-y={0.12} material={material} receiveShadow>
       <planeGeometry args={[90_000, 90_000]} />
@@ -34,6 +42,7 @@ export function Sea({ water }: { water: Grid }) {
 export function Flood({ grid, visible, color }: { grid: Grid; visible: boolean; color: string }) {
   const mesh = useRef<THREE.Mesh>(null);
   const rise = useRef(0);
+  const world = useWorld();
   const { geometry, material } = useMemo(() => {
     const [x0, z0, x1, z1] = worldExtent(grid);
     const cw = (x1 - x0) / grid.width;
@@ -42,6 +51,7 @@ export function Flood({ grid, visible, color }: { grid: Grid; visible: boolean; 
     g.rotateX(-Math.PI / 2);
     g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
     const pos = g.attributes.position as THREE.BufferAttribute;
+    const depth = new Float32Array(pos.count);
     const scale = grid.encoding.scale ?? 1;
     // Rows of PlaneGeometry run from -Z (north) to +Z, like the grid rows.
     // Dry cells take the depth of their wettest neighbour so the surface stays level at the edge.
@@ -55,10 +65,12 @@ export function Flood({ grid, visible, color }: { grid: Grid; visible: boolean; 
             if (rr >= 0 && rr < grid.height && cc >= 0 && cc < grid.width) d = Math.max(d, grid.values[rr * grid.width + cc]);
           }
         }
-        pos.setY(i, 0.25 + d * scale);
+        // The surface stands on the base world's ground (0 on the flat generated city).
+        pos.setY(i, world.surfaceY(pos.getX(i), pos.getZ(i)) + 0.25);
+        depth[i] = d * scale;
       }
     }
-    g.computeVertexNormals();
+    g.setAttribute("aDepth", new THREE.BufferAttribute(depth, 1));
     const m = createWaterMaterial({
       color,
       mask: byteTexture(grid),
@@ -67,16 +79,17 @@ export function Flood({ grid, visible, color }: { grid: Grid; visible: boolean; 
       opacity: 1,
       waveScale: 0.6,
       depthStep: scale,
+      rising: true,
     });
     return { geometry: g, material: m };
-  }, [grid, color]);
+  }, [grid, color, world]);
 
   useFrame((_, dt) => {
     const target = visible ? 1 : 0;
     rise.current += (target - rise.current) * Math.min(1, dt * 0.9);
     if (mesh.current) {
       mesh.current.visible = rise.current > 0.01;
-      mesh.current.scale.y = Math.max(rise.current, 0.001);
+      material.userData.uniforms.uRise.value = rise.current;
     }
   });
 
@@ -86,11 +99,14 @@ export function Flood({ grid, visible, color }: { grid: Grid; visible: boolean; 
 /** A pulsing tinted overlay on the ground where a hazard grid share is above 0 (wildfire). */
 export function HazardOverlay({ grid, visible, color }: { grid: Grid; visible: boolean; color: string }) {
   const fade = useRef(0);
+  const { terrain } = useWorld();
   const material = useMemo(() => {
     const [x0, z0, x1, z1] = worldExtent(grid);
     return new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
+      // On a base world with terrain the flat overlay would sit under the ground, so it draws on top.
+      depthTest: !terrain,
       uniforms: {
         uMask: { value: byteTexture(grid) },
         uExtent: { value: new THREE.Vector4(x0, z0, x1, z1) },
@@ -117,7 +133,7 @@ export function HazardOverlay({ grid, visible, color }: { grid: Grid; visible: b
           gl_FragColor = vec4(uColor * (1.4 + pulse), m * 0.55 * pulse * uFade);
         }`,
     });
-  }, [grid, color]);
+  }, [grid, color, terrain]);
   useFrame((state, dt) => {
     fade.current += ((visible ? 1 : 0) - fade.current) * Math.min(1, dt * 2);
     material.uniforms.uTime.value = state.clock.elapsedTime;

@@ -20,6 +20,7 @@ from ..db import (
     revision_assets,
     revision_city_parts,
     revision_layers,
+    revision_comparisons,
     revision_numbers,
     revisions,
 )
@@ -50,6 +51,51 @@ def create_job(connection: Connection, project_id: str, kind: str) -> str:
     job_id = uuid.uuid4().hex
     connection.execute(insert(project_jobs).values(id=job_id, project_id=project_id, kind=kind, state="queued"))
     return job_id
+
+
+def claim_preparation(engine: Engine, project_id: str, job_id: str) -> bool:
+    """Ignore duplicate deliveries after a preparation attempt has started."""
+    with engine.begin() as connection:
+        project = connection.scalar(
+            select(projects.c.status).where(projects.c.id == project_id).with_for_update()
+        )
+        if project != "locating":
+            return False
+        result = connection.execute(
+            update(project_jobs).where(
+                project_jobs.c.id == job_id,
+                project_jobs.c.project_id == project_id,
+                project_jobs.c.state == "queued",
+            ).values(state="running", updated_at=func.now())
+        )
+        return result.rowcount == 1
+
+
+def continue_to_import(
+    engine: Engine, project_id: str, locate_job: str, queue_job_id: int, check: dict[str, Any],
+) -> str | None:
+    """Publish the check and hand off to the import without an intermediate user action."""
+    with engine.begin() as connection:
+        status = connection.scalar(
+            select(projects.c.status).where(projects.c.id == project_id).with_for_update()
+        )
+        if status != "locating":
+            return None
+
+        completed = connection.execute(
+            update(project_jobs).where(project_jobs.c.id == locate_job, project_jobs.c.state == "running")
+            .values(state="succeeded", step=None, steps_done=2, updated_at=func.now())
+        )
+        if completed.rowcount != 1:
+            return None
+
+        import_job = create_job(connection, project_id, "import")
+        # Track both stages against the same queue job for stale-worker recovery.
+        connection.execute(update(project_jobs).where(project_jobs.c.id == import_job)
+                           .values(queue_job_id=queue_job_id))
+        connection.execute(update(projects).where(projects.c.id == project_id)
+                           .values(status="importing", check=check, message=None, updated_at=func.now()))
+        return import_job
 
 
 def update_job(engine: Engine, job_id: str, **values: Any) -> None:
@@ -110,6 +156,27 @@ def _feature_rows(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def insert_feature_layer(connection: Connection, project_id: str, revision: int,
+                         key: str, title: str, receipt_ids: list[str], path: Path) -> int:
+    """Insert one revision layer and its features; returns the feature count."""
+    rows = _feature_rows(path)
+    connection.execute(insert(revision_layers).values(
+        project_id=project_id, revision=revision, key=key, title=title,
+        receipt_ids=receipt_ids, feature_count=len(rows),
+    ))
+    statement = text(
+        "INSERT INTO features (project_id, revision, layer, seq, geom, properties) VALUES "
+        "(:project, :rev, :layer, :seq, ST_SetSRID(ST_GeomFromGeoJSON(:g), 4326), CAST(:p AS jsonb))"
+    )
+    for start in range(0, len(rows), FEATURE_BATCH):
+        batch = [
+            {"project": project_id, "rev": revision, "layer": key, "seq": start + i, **row}
+            for i, row in enumerate(rows[start:start + FEATURE_BATCH])
+        ]
+        connection.execute(statement, batch)
+    return len(rows)
+
+
 def publish_revision(
     engine: Engine,
     project_id: str,
@@ -121,6 +188,7 @@ def publish_revision(
     numbers: list[dict[str, Any]],
     assets: list[dict[str, Any]] | None = None,
     city_parts: dict[str, bytes] | None = None,
+    comparisons: list[dict[str, Any]] | None = None,
 ) -> int:
     """Write a new revision with all its rows, then point the project at it.
 
@@ -152,21 +220,7 @@ def publish_revision(
         ), {"rev": number, "id": project_id})
 
         for key, title, layer_receipts, path in feature_layers:
-            rows = _feature_rows(path)
-            connection.execute(insert(revision_layers).values(
-                project_id=project_id, revision=number, key=key, title=title,
-                receipt_ids=layer_receipts, feature_count=len(rows),
-            ))
-            statement = text(
-                "INSERT INTO features (project_id, revision, layer, seq, geom, properties) VALUES "
-                "(:project, :rev, :layer, :seq, ST_SetSRID(ST_GeomFromGeoJSON(:g), 4326), CAST(:p AS jsonb))"
-            )
-            for start in range(0, len(rows), FEATURE_BATCH):
-                batch = [
-                    {"project": project_id, "rev": number, "layer": key, "seq": start + i, **row}
-                    for i, row in enumerate(rows[start:start + FEATURE_BATCH])
-                ]
-                connection.execute(statement, batch)
+            insert_feature_layer(connection, project_id, number, key, title, layer_receipts, path)
 
         if numbers:
             connection.execute(insert(revision_numbers), [
@@ -175,6 +229,11 @@ def publish_revision(
         if assets:
             connection.execute(insert(revision_assets), [
                 {**asset, "project_id": project_id, "revision": number} for asset in assets
+            ])
+        if comparisons:
+            connection.execute(insert(revision_comparisons), [
+                {"project_id": project_id, "revision": number, "key": c["key"], "entry": c}
+                for c in comparisons
             ])
         if city_parts:
             connection.execute(insert(revision_city_parts), [

@@ -24,12 +24,14 @@ from sqlalchemy import and_, select, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
+from .agreement.models import Comparison
 from .db import (
     create_database_engine,
     database_url,
     projects,
     revision_assets,
     revision_city_parts,
+    revision_comparisons,
     revision_layers,
     revision_numbers,
 )
@@ -96,13 +98,13 @@ class AssetInfo(BaseModel):
     """A file of the current revision, such as an export_grid GeoTIFF."""
 
     key: str
-    kind: str  # grid
+    kind: str  # grid, json, image
     title: str
     media_type: str
     bytes: int
     sha256: str
     receipt_ids: list[str]
-    meta: GridMeta
+    meta: GridMeta | dict[str, Any]  # GridMeta for grids; free-form for json and image assets
 
 
 class SourceUnavailable(Exception):
@@ -128,6 +130,11 @@ class DataSource(Protocol):
         """The project's number register, or None if the project does not exist."""
         ...
 
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        """Source-agreement comparisons of the current revision, or None if the
+        project does not exist. Empty when the revision has none."""
+        ...
+
     def get_city(self, project_id: str, part: str) -> bytes | None:
         """One city part of the 3D twin (see ``twin_api.city.models``) as a JSON document,
         or None if the project or part is unknown or not built yet."""
@@ -135,6 +142,11 @@ class DataSource(Protocol):
 
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
         """A binary city asset (an aerial photo named in the ``ortho`` part), or None."""
+        ...
+
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
+        """The local file of one file of a 3D Tiles tileset of the current revision
+        (asset kind ``tileset``, key ``tiles.<name>``, twin_api.lidar.tiles), or None."""
         ...
 
     def list_assets(self, project_id: str) -> list[AssetInfo] | None:
@@ -210,6 +222,17 @@ class FixtureSource:
         register = json.loads(path.read_text(encoding="utf-8"))
         return [NumberEntry.model_validate(n) for n in register["numbers"]]
 
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        entry = self._projects.get(project_id)
+        if entry is None:
+            return None
+        relative = entry.get("comparisons")
+        path = self._path(relative) if relative else None
+        if path is None or not path.is_file():
+            return []
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return [Comparison.model_validate(c) for c in data["comparisons"]]
+
     def get_city(self, project_id: str, part: str) -> bytes | None:
         entry = self._projects.get(project_id)
         relative = entry.get("city", {}).get(part) if entry else None
@@ -225,6 +248,9 @@ class FixtureSource:
             return None
         path = self._path(f"{folder}/{name}")
         return path.read_bytes() if path.is_file() else None
+
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
+        return None  # tilesets come from imports only
 
     def _asset(self, key: str, asset: dict[str, Any]) -> tuple[AssetInfo, Path] | None:
         path = self._path(asset["path"])
@@ -344,6 +370,22 @@ class PostGISSource:
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
 
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        try:
+            with self.engine.connect() as connection:
+                project = self._project_row(connection, project_id)
+                if project is None:
+                    return None
+                rows = connection.scalars(
+                    select(revision_comparisons.c.entry)
+                    .where(revision_comparisons.c.project_id == project_id,
+                           revision_comparisons.c.revision == project.current_revision)
+                    .order_by(revision_comparisons.c.key)
+                )
+                return [Comparison.model_validate(entry) for entry in rows]
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+
     def _asset_rows(self, connection, project_id: str, key: str | None = None):
         query = (
             select(revision_assets)
@@ -405,6 +447,20 @@ class PostGISSource:
             return None
         return self.get_city(project_id, f"ortho/{name}")
 
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
+        try:
+            with self.engine.connect() as connection:
+                row = self._asset_rows(connection, project_id, f"tiles.{name}").first()
+        except SQLAlchemyError:
+            raise SourceUnavailable("database unavailable") from None
+        if row is None or row["kind"] != "tileset":
+            return None
+        record = (row["meta"] or {}).get("files", {}).get(path)
+        if not record:
+            return None
+        local = default_storage().path(record["sha256"])
+        return local if local.is_file() else None
+
     def close(self) -> None:
         self.engine.dispose()
 
@@ -429,10 +485,16 @@ class UnconfiguredSource:
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
+    def comparisons(self, project_id: str) -> list[Comparison] | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
     def get_city(self, project_id: str, part: str) -> bytes | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def get_city_asset(self, project_id: str, name: str) -> bytes | None:
+        raise SourceUnavailable("DATABASE_URL is not set")
+
+    def city_tile_path(self, project_id: str, name: str, path: str) -> Path | None:
         raise SourceUnavailable("DATABASE_URL is not set")
 
     def list_assets(self, project_id: str) -> list[AssetInfo] | None:

@@ -17,6 +17,15 @@ dev = [
     "httpx2>=2,<3",
     "pytest>=8.3,<10",
 ]
+# Worker only: LiDAR point clouds to 3D Tiles and terrain (twin_api.lidar).
+lidar = [
+    "laspy[lazrs]>=2.5",
+    "numpy>=2.3.5",
+    "py3dtiles[las]>=9",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+[tool.uv]
+default-groups = ["dev", "lidar"]

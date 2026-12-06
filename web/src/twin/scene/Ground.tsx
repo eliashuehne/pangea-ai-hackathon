@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import type { Grid } from "../api";
+import { MODEL } from "../look";
 import { coverTexture, worldExtent } from "./textures";
 
 const WORLD = 90_000;
@@ -60,12 +61,12 @@ export function Ground({ cover, photos, mode }: { cover: Grid; photos: Photo[]; 
           `vec2 cuv = vec2((vWorld.x - uExtent.x) / (uExtent.z - uExtent.x), (vWorld.z - uExtent.y) / (uExtent.w - uExtent.y));
           vec3 ground = texture2D(uCover, cuv).rgb;
           // Fine variation: a 4 m and a 31 m noise so fields and lawns get texture up close.
-          ground *= 0.9 + 0.12 * gn(vWorld.xz / 4.0) + 0.08 * gn(vWorld.xz / 31.0);
+          ground *= ${MODEL ? "0.98 + 0.02 * gn(vWorld.xz / 4.0) + 0.02 * gn(vWorld.xz / 31.0)" : "0.9 + 0.12 * gn(vWorld.xz / 4.0) + 0.08 * gn(vWorld.xz / 31.0)"};
           ${layers}
           diffuseColor.rgb *= ground;`,
         );
     };
-    m.customProgramCacheKey = () => `ground-${mode}-${used.length}`;
+    m.customProgramCacheKey = () => `ground-${mode}-${used.length}-${MODEL ? "model" : "photoreal"}`;
     return m;
   }, [cover, photos, mode]);
   return (

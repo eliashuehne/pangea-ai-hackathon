@@ -33,6 +33,7 @@ export interface CityQuery {
 export interface ProjectCreate {
   name: string;
   city: CityQuery;
+  auto_import?: boolean;
 }
 
 export interface Job {
@@ -134,4 +135,76 @@ export interface NumberEntry {
 export interface NumberList {
   source: string;
   numbers: NumberEntry[];
+}
+
+export interface ComparedSource {
+  label: string;
+  kind: string;
+  role: string;
+  resolution: string | null;
+  call_ids: string[];
+}
+
+export interface ComparisonSpot {
+  lon: number;
+  lat: number;
+  values: number[];
+  gap: number;
+}
+
+export interface Comparison {
+  key: string;
+  item: string;
+  quantity: string;
+  unit: string;
+  method: string;
+  sources: ComparedSource[];
+  tolerance: number;
+  tolerance_note: string;
+  verdict: "agree" | "partial" | "disagree" | "not_comparable" | string;
+  metrics: Record<string, number>;
+  worst: ComparisonSpot[];
+  note: string | null;
+  receipt_ids: string[];
+}
+
+export interface Inventory {
+  revision: number | null;
+  data_version: string | null;
+  topics: {
+    key: string;
+    title: string;
+    items: {
+      key: string;
+      title: string;
+      status: string;
+      summary: string | null;
+      sources: {
+        label: string;
+        license: string | null;
+        attribution: string | null;
+        call_ids: string[];
+      }[];
+      comparisons?: Comparison[];
+    }[];
+  }[];
+}
+
+export interface JobList {
+  jobs: Job[];
+}
+
+// Mirrors backend/twin_api/places.py. Example: contracts/examples/place-suggestions.json.
+export interface PlaceSuggestion {
+  name: string;
+  country: string;
+  country_code: string;
+  region: string | null;
+  population: number;
+  lat: number;
+  lon: number;
+}
+
+export interface PlaceSuggestionList {
+  suggestions: PlaceSuggestion[];
 }

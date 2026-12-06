@@ -22,14 +22,17 @@ from typing import Any
 from pydantic import BaseModel
 from sqlalchemy import func, select
 
+from .agreement.models import Comparison
 from .db import projects, receipts, revision_city_parts, revision_layers, revisions
-from .sources import DataSource, PostGISSource
+from .sources import DataSource, GridMeta, PostGISSource
 
 
 class Source(BaseModel):
-    kind: str  # pangeai, osm, derived, imagery
+    kind: str  # pangeai, osm, open_data, derived, imagery
     label: str
     call_ids: list[str] = []
+    license: str | None = None  # open data: from the receipts table
+    attribution: str | None = None
 
 
 class InventoryItem(BaseModel):
@@ -42,6 +45,7 @@ class InventoryItem(BaseModel):
     layer_keys: list[str] = []  # GeoJSON layers to open (/layers/{key})
     asset_keys: list[str] = []  # grid files (/assets/{key})
     bytes: int | None = None
+    comparisons: list[Comparison] = []  # source agreement results for this item
 
 
 class InventoryTopic(BaseModel):
@@ -72,6 +76,7 @@ class Entry:
     bands: tuple[str, ...] = ()  # export_grid band layers, before any ":" (e.g. land_cover)
     city: tuple[str, ...] = ()  # 3D city parts
     city_prefix: str | None = None  # city parts by prefix (aerial photos)
+    city_exclude: tuple[str, ...] = ()  # parts under city_prefix that another item lists
     hazard: str | None = None  # check_city hazard layer
     numbers: tuple[str, ...] = ()  # register number id fragments
     assets: tuple[str, ...] = ()  # revision asset keys (images, JSON), not grid bands
@@ -104,8 +109,10 @@ CATALOGUE = [
     Entry("hazards", "landslide", "Landslide", bands=("landslide",), hazard="landslide", numbers=(".landslide.",)),
     Entry("hazards", "hot_days", "Heat (hot days)", bands=("hot_days", "cooling_degree_days"), hazard="hot_days",
           numbers=(".hot_days.", ".heat.")),
-    Entry("hazards", "climate", "Climate and air quality", assets=("climate.openmeteo",),
-          numbers=(".climate.", ".air.")),
+    Entry("hazards", "heat_priority", "Heat priority areas (analysis)", layers=("analysis.heat_priority",),
+          numbers=(".analysis.heat_priority.",)),
+    Entry("hazards", "climate", "Climate (Open-Meteo)", assets=("climate.openmeteo",), numbers=(".climate.",)),
+    Entry("hazards", "air", "Air quality (Open-Meteo)", assets=("air.openmeteo",), numbers=(".air.",)),
     Entry("people", "population", "Population per 100 m cell", bands=("population",),
           numbers=(".population.residents",)),
     Entry("people", "built_surface", "Built surface", bands=("built_surface",)),
@@ -115,10 +122,13 @@ CATALOGUE = [
     Entry("buildings", "footprints", "Building footprints", layers=("osm.buildings",), city=("buildings",)),
     Entry("buildings", "heights", "Building heights", bands=("building_height_100m",)),
     Entry("buildings", "land_cover", "Land cover", bands=("land_cover",)),
+    Entry("buildings", "at_risk", "Buildings at risk (analysis)", layers=("analysis.buildings_at_risk",),
+          numbers=(".analysis.buildings_at_risk.",)),
     Entry("buildings", "protected", "Protected areas", layers=("osm.protected_areas",)),
     Entry("mobility", "roads", "Roads and paths", layers=("osm.roads",), city=("roads",)),
     Entry("mobility", "railways", "Railways", layers=("osm.railways",)),
-    Entry("mobility", "transit", "Public transport stops and routes", layers=("osm.transit_stops", "osm.transit_routes")),
+    Entry("mobility", "transit", "Public transport stops and routes", layers=("osm.transit_stops", "osm.transit_routes"),
+          numbers=(".osm.transit",)),
     Entry("mobility", "shelter_routes", "Routes to shelters", layers=("systems.shelter_routes",)),
     Entry("green", "trees", "Trees and tree height", layers=("osm.trees",), bands=("tree_height",), city=("trees",)),
     Entry("green", "parks", "Parks and green spaces", layers=("osm.parks", "plan.green_access_gaps")),
@@ -129,11 +139,14 @@ CATALOGUE = [
     Entry("energy", "substations", "Substations", layers=("osm.substations",)),
     Entry("energy", "solar_wind", "Solar and wind potential", bands=("solar_pvout", "wind_power_100m")),
     Entry("energy", "systems", "City systems sites (energy, shelters, shade)", layers=("systems.sites",)),
-    Entry("energy", "amenities", "Schools, hospitals and other services", layers=("osm.amenities",)),
+    Entry("energy", "amenities", "Schools, hospitals and other services", layers=("osm.amenities",),
+          numbers=(".osm.amenities",)),
+    Entry("energy", "services_at_risk", "Services at risk (analysis)", layers=("analysis.services_at_risk",),
+          numbers=(".analysis.services_at_risk.",)),
     Entry("imagery", "elevation", "Elevation and slope", bands=("elevation", "slope")),
-    Entry("imagery", "aerial", "Aerial photos", city_prefix="ortho",
+    Entry("imagery", "aerial", "Aerial photos", city_prefix="ortho/", city_exclude=("ortho/sentinel2.png",),
           note="Not stored yet; the 3D twin's city seed adds them."),
-    Entry("imagery", "satellite", "Satellite scenes", assets=("scene.sentinel2",), tool="find_scenes",
+    Entry("imagery", "satellite", "Sentinel-2 satellite image", city=("ortho/sentinel2.png",), tool="find_scenes",
           note="No PangeAI find_scenes call for this project yet."),
     Entry("plan", "utopia", "Proposal features", layers=("features.utopia",)),
     Entry("city3d", "meta", "Frame and extent", city=("meta",)),
@@ -154,6 +167,20 @@ class Evidence:
     check_call: str | None = None
     numbers: list[Any] = field(default_factory=list)
     receipts: dict[str, list[str]] = field(default_factory=dict)  # tool -> call ids
+    providers: dict[str, dict[str, Any]] = field(default_factory=dict)  # call id -> {source, license, attribution}
+
+
+SOURCE_KINDS = {"pangeai", "osm", "open_data", "derived", "imagery"}
+
+
+def _providers(ids: list[str], ev: Evidence) -> dict[str, list[str]]:
+    """Group open-data receipt ids by provider (receipts.source), or one 'Open data' group."""
+    groups: dict[str, list[str]] = {}
+    for i in ids:
+        provider = (ev.providers.get(i) or {}).get("source")
+        label = f"Open data: {provider}" if provider and provider != "pangeai" else "Open data"
+        groups.setdefault(label, []).append(i)
+    return groups
 
 
 def _fmt(n: float) -> str:
@@ -185,9 +212,16 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
             layer_keys.append(key)
             if layer.get("count") is not None:
                 details.append(f"{_fmt(layer['count'])} features in {key}")
-            kind = "osm" if key.startswith("osm.") else "derived"
-            add_source(kind, "OpenStreetMap / Overture via PangeAI export_features" if kind == "osm" else "Team analysis",
-                       layer["receipts"])
+            ids = [i for i in layer["receipts"] if i]
+            open_ids = [i for i in ids if i.startswith("src_")]
+            if open_ids:
+                for label, group in _providers(open_ids, ev).items():
+                    add_source("open_data", label, group)
+            if key.startswith("osm.") and len(open_ids) < len(ids):
+                add_source("osm", "OpenStreetMap / Overture via PangeAI export_features",
+                           [i for i in ids if i not in open_ids])
+            elif not key.startswith("osm."):
+                add_source("derived", "Analysis", [i for i in ids if i not in open_ids])
     for band in entry.bands:
         assets = ev.bands.get(band)
         if assets:
@@ -206,7 +240,12 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
                 asset_keys.append(key)
                 size += record["bytes"]
             details.append(f"{key}: {_size(record['bytes'])}")
-            add_source("pangeai" if key.startswith("scene.") else "open_data", key, record["receipts"])
+            ids = [i for i in record["receipts"] if i]
+            if any(i.startswith("src_") for i in ids):
+                for label, group in _providers(ids, ev).items():
+                    add_source("open_data", label, group)
+            else:
+                add_source("pangeai", f"PangeAI ({key})", ids)
     for part in entry.city:
         if part in ev.city:
             found += 1
@@ -214,7 +253,8 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
             details.append(f"3D part {part}: {_size(ev.city[part])}")
             add_source("derived", "3D city build", [])
     if entry.city_prefix:
-        parts = {k: v for k, v in ev.city.items() if k.startswith(entry.city_prefix)}
+        parts = {k: v for k, v in ev.city.items()
+                 if k.startswith(entry.city_prefix) and k not in entry.city_exclude}
         if parts:
             found += 1
             size += sum(parts.values())
@@ -243,7 +283,11 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
     matching = [n for n in ev.numbers if any(f in n.id for f in entry.numbers)] if entry.numbers else []
     if matching:
         details.append(f"{len(matching)} register numbers")
-        add_source("derived", "Register numbers", [n.call_id for n in matching][:20])
+        by_kind: dict[str, list[str]] = {}
+        for n in matching:
+            by_kind.setdefault((n.source or {}).get("kind") or "derived", []).append(n.call_id)
+        for kind, ids in by_kind.items():
+            add_source(kind if kind in SOURCE_KINDS else "derived", f"Register numbers ({kind})", ids[:20])
         found += 1
 
     # Any evidence makes an item available; partial marks a hazard the toolkit does
@@ -259,9 +303,17 @@ def _item(entry: Entry, ev: Evidence) -> InventoryItem:
         summary = summary or entry.note
     return InventoryItem(
         key=entry.key, title=entry.title, status=status, summary=summary, details=details,
-        sources=[Source(kind=k, label=label, call_ids=sorted(ids)) for (k, label), ids in sources.items()],
+        sources=[_source(k, label, ids, ev) for (k, label), ids in sources.items()],
         layer_keys=layer_keys, asset_keys=asset_keys, bytes=size or None,
     )
+
+
+def _source(kind: str, label: str, ids: set[str], ev: Evidence) -> Source:
+    """A source row; open data carries the license and attribution of its receipts."""
+    licenses = {ev.providers[i].get("license") for i in ids if i in ev.providers} - {None}
+    credits = {ev.providers[i].get("attribution") for i in ids if i in ev.providers} - {None}
+    return Source(kind=kind, label=label, call_ids=sorted(ids),
+                  license="; ".join(sorted(licenses)) or None, attribution="; ".join(sorted(credits)) or None)
 
 
 def build(source: DataSource, project_id: str) -> Inventory | None:
@@ -273,10 +325,13 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
         if layer.available:
             ev.layers[layer.key] = {"title": layer.title, "receipts": layer.receipt_ids, "count": None}
     for asset in source.list_assets(project_id) or []:
-        detail = f"{asset.meta.width} x {asset.meta.height} cells" + (f" of {asset.meta.cell_m:g} m" if asset.meta.cell_m else "")
-        record = {"key": asset.key, "bytes": asset.bytes, "receipts": asset.receipt_ids, "detail": detail}
+        record = {"key": asset.key, "bytes": asset.bytes, "receipts": asset.receipt_ids, "detail": asset.kind}
         ev.assets[asset.key] = record
-        for band in asset.meta.bands:
+        if not isinstance(asset.meta, GridMeta):
+            continue
+        meta = asset.meta
+        record["detail"] = f"{meta.width} x {meta.height} cells" + (f" of {meta.cell_m:g} m" if meta.cell_m else "")
+        for band in meta.bands:
             ev.bands.setdefault(band.layer.split(":", 1)[0], [])
             if record not in ev.bands[band.layer.split(":", 1)[0]]:
                 ev.bands[band.layer.split(":", 1)[0]].append(record)
@@ -312,15 +367,23 @@ def build(source: DataSource, project_id: str) -> Inventory | None:
                     .where(revision_city_parts.c.project_id == project_id,
                            revision_city_parts.c.revision == revision)
                 ).all())
-            for tool, call_id in connection.execute(
-                select(receipts.c.tool, receipts.c.call_id).where(receipts.c.project_id == project_id)
-            ):
-                ev.receipts.setdefault(tool, []).append(call_id)
+            extra = [c for c in ("source", "license", "attribution") if c in receipts.c]
+            for row in connection.execute(
+                select(receipts.c.tool, receipts.c.call_id, *(receipts.c[c] for c in extra))
+                .where(receipts.c.project_id == project_id)
+            ).mappings():
+                ev.receipts.setdefault(row["tool"], []).append(row["call_id"])
+                if extra:
+                    ev.providers[row["call_id"]] = {c: row[c] for c in extra}
 
+    comparisons = source.comparisons(project_id) or []
     topics = [
         InventoryTopic(key=key, title=title, items=[_item(e, ev) for e in CATALOGUE if e.topic == key])
         for key, title in TOPICS
     ]
+    for topic in topics:
+        for item in topic.items:
+            item.comparisons = [c for c in comparisons if c.item == item.key]
     plan = next(t for t in topics if t.key == "plan")
     verified = sum(1 for n in ev.numbers if n.verified)
     plan.items.append(InventoryItem(

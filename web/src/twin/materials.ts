@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { MODEL } from "./look";
 
 // Uniforms shared by every patched material: time for waves, night for lit windows.
 export const shared = {
@@ -64,15 +65,15 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         float contact = mix(0.62, 1.0, smoothstep(0.0, 5.0, vExtra.y + vRoof * 10.0));
         vec2 winId = floor(cell) + vec2(floor(vExtra.w * 97.0 + 0.5), 0.0);
         float rnd = h21(winId);
-        vec3 glassCol = mix(vec3(0.05, 0.07, 0.09), vec3(0.16, 0.2, 0.24), rnd);
-        diffuseColor.rgb *= contact;
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.55, plinth);
+        vec3 glassCol = ${MODEL ? "mix(vec3(0.36, 0.46, 0.58), vec3(0.5, 0.6, 0.72), rnd)" : "mix(vec3(0.05, 0.07, 0.09), vec3(0.16, 0.2, 0.24), rnd)"};
+        diffuseColor.rgb *= ${MODEL ? "mix(1.0, contact, 0.35)" : "contact"};
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * ${MODEL ? "0.86" : "0.55"}, plinth);
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.7, slab);
         // Shutters (persianas): some windows half closed.
         float shutter = step(0.55, rnd) * step(1.0 - (rnd - 0.55) * 1.6, f.y) * win * aa;
         diffuseColor.rgb = mix(diffuseColor.rgb, glassCol, glass * (1.0 - shutter));
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.1, 0.12, 0.14), farGlass);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.36, 0.3), shutter * 0.9);
+        diffuseColor.rgb = mix(diffuseColor.rgb, ${MODEL ? "vec3(0.5, 0.58, 0.68)" : "vec3(0.1, 0.12, 0.14)"}, farGlass);
+        diffuseColor.rgb = mix(diffuseColor.rgb, ${MODEL ? "vec3(0.84, 0.78, 0.68)" : "vec3(0.42, 0.36, 0.3)"}, shutter * 0.9);
         float isGlass = glass * (1.0 - shutter);
         float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;`,
       )
@@ -94,7 +95,7 @@ export function createBuildingMaterial(): THREE.MeshStandardMaterial {
         totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z);`,
       );
   };
-  material.customProgramCacheKey = () => "building-v1";
+  material.customProgramCacheKey = () => (MODEL ? "building-v1-model" : "building-v1");
   return material;
 }
 
@@ -172,6 +173,8 @@ export function createWaterMaterial(opts: {
   waveScale: number;
   /** Metres per mask byte; when set, opacity grows with water depth (deeper reads darker). */
   depthStep?: number;
+  /** When set, vertices rise by their aDepth attribute times uniforms.uRise (0 to 1). */
+  rising?: boolean;
 }): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: opts.color,
@@ -187,12 +190,17 @@ export function createWaterMaterial(opts: {
     uThreshold: { value: opts.threshold },
     uWave: { value: opts.waveScale },
     uDepthStep: { value: opts.depthStep ?? 0 },
+    uRise: { value: 1 },
   };
   material.userData.uniforms = uniforms;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms, { uTime: shared.uTime });
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", `#include <common>\nvarying vec3 vWorld;`)
+      .replace(
+        "#include <common>",
+        `#include <common>\nvarying vec3 vWorld;\n${opts.rising ? "attribute float aDepth;\nuniform float uRise;" : ""}`,
+      )
+      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${opts.rising ? "transformed.y += aDepth * uRise;" : ""}`)
       .replace(
         "#include <worldpos_vertex>",
         `#include <worldpos_vertex>\nvWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
@@ -240,6 +248,41 @@ export function createWaterMaterial(opts: {
         normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`,
       );
   };
-  material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}`;
+  material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}-${opts.rising ? 1 : 0}`;
   return material;
+}
+
+/**
+ * Street-lamp light only, for the aerial-photo ground at night: the photo keeps
+ * its baked daylight, so the roads are drawn as additive warm pools of light on
+ * top of it instead of as asphalt. Invisible by day (scaled by uNight).
+ */
+export function createRoadGlowMaterial(): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+    uniforms: { uNight: shared.uNight },
+    vertexShader: `
+      attribute vec4 extra;
+      varying vec4 vExtra;
+      void main() {
+        vExtra = extra;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform float uNight;
+      varying vec4 vExtra;
+      void main() {
+        if (vExtra.w > 1.5) discard; // waterways
+        float pool = pow(max(0.0, 1.0 - abs(fract(vExtra.x / 25.0) - 0.5) * 2.6), 2.0);
+        float across = 1.0 - abs(vExtra.y - 0.5) * 2.0;
+        float wide = smoothstep(3.0, 9.0, vExtra.z);
+        vec3 lamp = vec3(1.0, 0.62, 0.3) * (0.05 + 0.4 * pool) * (0.4 + 0.6 * across) * (0.35 + 0.65 * wide);
+        gl_FragColor = vec4(lamp * uNight, 1.0);
+      }`,
+  });
 }

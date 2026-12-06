@@ -1,0 +1,6 @@
+#!/bin/sh
+# ForceCommand of the savethecity SSH user: pass the requested words to the
+# fixed command list, nothing else. Word splitting is intended; savethecity validates every argument.
+set -f
+# shellcheck disable=SC2086
+exec sudo -n -u deploy /usr/local/libexec/savethecity ${SSH_ORIGINAL_COMMAND:-help}

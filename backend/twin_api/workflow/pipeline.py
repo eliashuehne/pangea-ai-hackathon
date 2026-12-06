@@ -31,8 +31,8 @@ from . import imagery
 log = logging.getLogger(__name__)
 
 
-# Progress calls of run_stages at most: three open-data adapters, city, image, analysis.
-STAGES = 6
+# Progress calls at most: three open-data adapters, city, LiDAR, image, agreement, analysis.
+STAGES = 8
 
 
 @dataclass
@@ -43,6 +43,7 @@ class Extras:
     city_parts: dict[str, bytes] = field(default_factory=dict)
     receipts: list[SourceReceipt] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
+    comparisons: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def receipt_ids(self) -> list[str]:
@@ -72,7 +73,8 @@ def run_stages(*, project: dict[str, Any], boundary: dict[str, Any] | None,
     storage = storage or default_storage()
     bbox = (project["place"] or {})["bbox"]
     open_layers = _open_data(project, boundary, bbox, results, progress, extras, workdir, fetcher)
-    _city(project, bbox, results, check_numbers, open_layers, progress, extras, workdir, fetcher)
+    _city(project, bbox, results, check_numbers, open_layers, progress, extras, workdir, fetcher, storage)
+    _agreement(results, extras, progress)
     _analysis(project, bbox, results, feature_layers, open_layers, check_numbers, progress, extras, workdir)
     extras.assets = [_store_asset(a, storage) for a in extras.assets]
     return extras
@@ -127,7 +129,7 @@ def _open_data(project, boundary, bbox, results, progress, extras: Extras, workd
 # --- city build and imagery --------------------------------------------------------
 
 def _city(project, bbox, results, check_numbers, open_layers, progress, extras: Extras, workdir: Path,
-          fetcher: Fetcher | None) -> None:
+          fetcher: Fetcher | None, storage: LocalStorage) -> None:
     progress("3D city: buildings, roads, trees and hazard grids")
     try:
         inputs = city_build.inputs_from_import(project["id"], project["boundary_ref"], bbox, results,
@@ -137,6 +139,7 @@ def _city(project, bbox, results, check_numbers, open_layers, progress, extras: 
         log.exception("city build of %s failed", project["id"])
         extras.skipped.append(f"3D city: {type(exc).__name__}: {exc}")
         return
+    _manual_lidar(project["id"], parts, progress, extras, workdir, storage)
     scene = results.get("find_scenes")
     if scene is not None and (scene.payload or {}).get("scene"):
         progress("3D city: Sentinel-2 aerial image")
@@ -152,6 +155,65 @@ def _city(project, bbox, results, check_numbers, open_layers, progress, extras: 
             log.exception("ortho of %s failed", project["id"])
             extras.skipped.append(f"Aerial image: {type(exc).__name__}: {exc}")
     extras.city_parts.update({name: _json_bytes(part) for name, part in parts.items()})
+
+
+def _manual_lidar(project_id: str, parts: dict[str, Any], progress: Callable[[str], None],
+                  extras: Extras, workdir: Path, storage: LocalStorage) -> None:
+    # The first supported inbox is the Valencia CNIG flight in UTM zone 30N.
+    inbox = storage.root / "_inbox" / "valencia"
+    if project_id != "valencia" or not (inbox / "manifest.json").is_file():
+        return
+    progress("3D city: manually acquired Valencia LiDAR")
+    try:
+        from ..lidar.manual import import_tiles
+
+        meta = parts["meta"]
+        assets, receipts, terrain = import_tiles(
+            inbox, workdir / "lidar", storage, meta["frame"]["origin"], meta["extent"],
+        )
+    except Exception as exc:  # noqa: BLE001 - LiDAR is optional for the city
+        log.exception("manual LiDAR import of %s failed", project_id)
+        extras.skipped.append(f"Manual LiDAR: {type(exc).__name__}: {exc}")
+        return
+    grids = parts["grids"]["grids"]
+    grids[:] = [grid for grid in grids if grid["key"] != "elevation"] + [terrain]
+    meta["parts"]["grids"] = {
+        "count": len(grids),
+        "receipt_ids": sorted({receipt for grid in grids for receipt in grid["receipt_ids"]}),
+    }
+    extras.assets.extend(assets)
+    extras.receipts.extend(receipts)
+
+
+# --- source agreement --------------------------------------------------------------
+
+def _agreement(results, extras: Extras, progress: Callable[[str], None]) -> None:
+    """Compare sources of the same quantity (twin_api.agreement); optional like every stage."""
+    progress("Source agreement")
+    grids_part = extras.city_parts.get("grids")
+    meta_part = extras.city_parts.get("meta")
+    if not grids_part or not meta_part:
+        return
+    try:
+        city_grids = json.loads(grids_part)["grids"]
+        frame_origin = json.loads(meta_part)["frame"]["origin"]
+        pangeai_grids = {}
+        for key, result in results.items():
+            if not key.startswith("grid.") or not result.call_id:
+                continue
+            tifs = [f for f in result.files if f.suffix.lower() in (".tif", ".tiff")]
+            if tifs:
+                pangeai_grids[key] = (tifs[0], [result.call_id])
+        from ..agreement.stage import compare_revision
+
+        comparisons, notes = compare_revision(
+            pangeai_grids=pangeai_grids, city_grids=city_grids, frame_origin=frame_origin)
+    except Exception as exc:  # noqa: BLE001 - a failed stage never fails the import
+        log.exception("source agreement failed")
+        extras.skipped.append(f"Agreement: {type(exc).__name__}: {exc}")
+        return
+    extras.comparisons += [c.model_dump(mode="json") for c in comparisons]
+    extras.skipped += notes
 
 
 # --- analysis ----------------------------------------------------------------------
