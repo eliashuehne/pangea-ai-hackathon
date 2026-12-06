@@ -1,0 +1,329 @@
+{
+ "area": "plan_phases",
+ "numbers": [
+  {
+   "id": "valencia.plan_phases.phase1.residents",
+   "unit": "residents",
+   "text": "Residents of plan v0e who move out in phase 1 (wet in the 1-in-10-year river flood).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=1].residents_moved",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase1.built_area_m2",
+   "unit": "m2",
+   "text": "Built surface today on the cells that phase 1 empties (wet in the 1-in-10-year river flood).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=1].built_m2",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase1.cleared_area_m2",
+   "unit": "m2",
+   "text": "Land that phase 1 frees (wet in the 1-in-10-year river flood), whole 100 m cells.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=1].cleared_area_m2",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase1.move_distance_mean_m",
+   "unit": "m",
+   "text": "Mean straight-line move of the residents who move in phase 1 (wet in the 1-in-10-year river flood).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=1].move_distance_mean_m",
+    "round": -1
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase2.residents",
+   "unit": "residents",
+   "text": "Residents of plan v0e who move out in phase 2 (wet from the 1-in-100-year river flood).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=2].residents_moved",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase2.built_area_m2",
+   "unit": "m2",
+   "text": "Built surface today on the cells that phase 2 empties (wet from the 1-in-100-year river flood).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=2].built_m2",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase2.cleared_area_m2",
+   "unit": "m2",
+   "text": "Land that phase 2 frees (wet from the 1-in-100-year river flood), whole 100 m cells.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=2].cleared_area_m2",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase2.move_distance_mean_m",
+   "unit": "m",
+   "text": "Mean straight-line move of the residents who move in phase 2 (wet from the 1-in-100-year river flood).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=2].move_distance_mean_m",
+    "round": -1
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase3.residents",
+   "unit": "residents",
+   "text": "Residents of plan v0e who move out in phase 3 (wet only in the 1-in-500-year river flood, or in another zone, or an edge cell).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=3].residents_moved",
+    "round": 0
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase3.built_area_m2",
+   "unit": "m2",
+   "text": "Built surface today on the cells that phase 3 empties (wet only in the 1-in-500-year river flood, or in another zone, or an edge cell).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=3].built_m2",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase3.cleared_area_m2",
+   "unit": "m2",
+   "text": "Land that phase 3 frees (wet only in the 1-in-500-year river flood, or in another zone, or an edge cell), whole 100 m cells.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=3].cleared_area_m2",
+    "round": -3
+   }
+  },
+  {
+   "id": "valencia.plan_phases.phase3.move_distance_mean_m",
+   "unit": "m",
+   "text": "Mean straight-line move of the residents who move in phase 3 (wet only in the 1-in-500-year river flood, or in another zone, or an edge cell).",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/phases.py",
+    "command": "cd backend && uv run python -m twin_api.plan.phases",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "plan/cells.csv",
+     "plan/plan_meta.json"
+    ],
+    "call_ids": [
+     "28b471bd4bc88dc6",
+     "6b9539797ece4388",
+     "9c59901d217b616d",
+     "f890881da240e2da"
+    ],
+    "step": "phase 1 if the river-zone cell has depth > 0 in flood_river_rp10, phase 2 if > 0 in flood_river_rp100, else phase 3; moves from the replayed v0e allocation",
+    "output": "plan/phases.json",
+    "path": "phases[phase=3].move_distance_mean_m",
+    "round": -1
+   }
+  }
+ ]
+}
