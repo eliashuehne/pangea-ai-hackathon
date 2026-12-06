@@ -10,7 +10,7 @@
 ![React & Three.js](https://img.shields.io/badge/React_19-Three.js_R3F-111827?logo=react&logoColor=61DAFB)
 ![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS_17-4169E1?logo=postgresql&logoColor=white)
 
-[Explore the city gallery](https://oracle-arm-vm.tailf637f4.ts.net/) · [Live Valencia twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Play the jury flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin?autoplay=1&jury=1) · [Local quickstart](#quickstart) · [Exposure by hazard](#today-and-with-the-plan) · [Verify five numbers](#five-numbers-to-check) · [Satellite finds](scripts/bonus/VERIFY.md)
+[Watch the submission film](pangeai-video/out/mycelium.mp4?raw=true) · [Explore the city gallery](https://oracle-arm-vm.tailf637f4.ts.net/) · [Live Valencia twin](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin) · [Play the jury flight](https://oracle-arm-vm.tailf637f4.ts.net/projects/valencia/twin?autoplay=1&jury=1) · [Local quickstart](#quickstart) · [Exposure by hazard](#today-and-with-the-plan) · [Verify five numbers](#five-numbers-to-check) · [Satellite finds](scripts/bonus/VERIFY.md)
 
 </div>
 
@@ -33,11 +33,6 @@ We chose **Valencia, Spain** as our hackathon case study. The city gallery shows
 ## Valencia submission
 
 **Valencia, Spain** (boundary ref `e39384d8b7900f24`, 860,025 residents inside the boundary per `check_city` call `9924905561477caa`) is our submitted case study. Under the plan (v0f, `c473cfccb002d4f1`), 169,936 residents relocate within Valencia. The receiving cells are already built and clear of the counted worst-case zones. The plan houses all 860,025 residents inside the city. The cleared land becomes green space, flood retention parks, and wetlands, with a safe road network using existing safe segments and hardened crossings, all explorable in a multi-city 3D digital twin.
-
-> [!NOTE]
-> **How to check the proposal.** The [number register](data/numbers.json) records inputs and computation steps. A site's `verified` flag means a matching toolkit call checked that location. The [system comparison](#city-systems) identifies proposed sites that currently have grid evidence only.
->
-> The jury link plays Valencia in three minutes and finishes with all worst cases switched on. The **Flight** button plays the standard tour. The [fixture quickstart](#quickstart) runs the submitted city locally.
 
 ## Headline Outcomes
 
@@ -250,9 +245,9 @@ flowchart LR
 - **Counted & audited finds:** 15 finds (8 parks, 5 liveable areas, 2 buildings) in [`data/bonus/valencia/finds.geojson`](data/bonus/valencia/finds.geojson), each confirmed inside its claimed zone and boundary by `read_sites` (calls `b9b210ba610e0c56` and `2893bcc999c38f6f`) and inspected on 25 cm PNOA aerial photos ([`scripts/bonus/VERIFY.md`](scripts/bonus/VERIFY.md); 5 unconfirmed candidates were removed).
 - **Post-flood change detection:** Comparing eight cloud-free Sentinel-2 scenes from September 2024 (before the October 2024 flood) to November 2026 flags unmapped post-flood structures inside hazard zones (`F04`, `N01` in `data/bonus/valencia/new_finds.geojson`).
 
-## Film (open)
+## Submission film
 
-The one-minute film is recorded from the running 3D twin via [`scripts/record/steprec.mjs`](scripts/record/README.md) (deterministic 60 fps clock-stepping capture) and PangeAI Demoreel, and follows here as a link or zipped MP4.
+The one-minute film shows the Valencia case study in the running twin. We recorded it with PangeAI Demoreel. [Watch the submission film](pangeai-video/out/mycelium.mp4?raw=true) · [Recording workflow](scripts/record/README.md)
 
 ## Verification, receipts, and limits
 
