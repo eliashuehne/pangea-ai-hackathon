@@ -458,7 +458,42 @@ if (UNDER) {
   document.body.dataset.under = '0'; // '1' once the page in the frame reports that it is ready
   const under = document.createElement('iframe');
   under.id = 'under';
-  under.src = UNDER;
+  // Times of day. The page under the canvas has day, golden hour and night (?time=). ?time= on this page
+  // sets it there as well; without it the inner address decides.
+  const TIMES = ['day', 'golden', 'night'];
+  const innerUrl = new URL(UNDER, location.href);
+  let underTime = TIMES.includes(params.get('time')) ? params.get('time') : TIMES.includes(innerUrl.searchParams.get('time')) ? innerUrl.searchParams.get('time') : 'day';
+  innerUrl.searchParams.set('time', underTime);
+  under.src = innerUrl.href;
+  // The bar of the surface shows the times of day once shared.time exists. Day and golden hour switch in
+  // the frame alone. Night also changes the colours of this twin's layers (E1 for a dark ground), and those
+  // are fixed at load, so a change to or from night reloads this page with ?time= and keeps the camera,
+  // the mode and the switches.
+  ctx.shared.time = {
+    options: [{ id: 'day', label: 'Day', icon: 'day' }, { id: 'golden', label: 'Evening light', icon: 'golden' }, { id: 'night', label: 'Night', icon: 'night' }],
+    get: () => underTime,
+    set(id) {
+      if (!TIMES.includes(id) || id === underTime) return;
+      const reload = (underTime === 'night') !== (id === 'night');
+      underTime = id;
+      if (!reload) {
+        if (under.contentWindow) under.contentWindow.postMessage({ type: 'twin-time', time: id }, '*');
+        set({}, { instant: true }); // the surface reads the new time
+        return;
+      }
+      const u = new URL(location.href);
+      const v = currentView;
+      u.searchParams.set('time', id);
+      u.searchParams.set('view', [v.longitude, v.latitude, v.zoom, v.pitch, v.bearing].map((x) => +Number(x).toFixed(5)).join(','));
+      for (const k of ['scene', 'play', 'autoplay', 'lead']) u.searchParams.delete(k);
+      if (state.mode === 'plan') u.searchParams.set('mode', 'plan');
+      else u.searchParams.delete('mode');
+      const on = Object.keys(state.on).filter((k) => state.on[k]);
+      if (on.length) u.searchParams.set('on', on.join(','));
+      else u.searchParams.delete('on');
+      location.href = u.href;
+    }
+  };
   under.setAttribute('aria-hidden', 'true');
   under.tabIndex = -1;
   document.body.insertBefore(under, document.getElementById('map'));
