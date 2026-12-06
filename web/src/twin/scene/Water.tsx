@@ -6,13 +6,15 @@ import { MODEL, MODEL_GROUND_GLOW, MODEL_SEA } from "../look";
 import { createWaterMaterial } from "../materials";
 import { useWorld } from "../world/context";
 import { NO_SURROUND, type Surround } from "./surroundings";
-import { bridgeEmptyLines, byteTexture, worldExtent } from "./textures";
+import { bridgeEmptyLines, byteTexture, hazeWidth, worldExtent } from "./textures";
 
 /**
  * Sea, port and lagoon: an opaque surface (early-Z friendly) where water cover exceeds half. In the
  * model look the surface continues beyond the land cover grid where the surroundings mark open sea
- * (scene/surroundings.ts) and ends at the grid where the project has no surroundings: the edge cells
- * of the grid running on drew stripes to the horizon beside a harbour. The other look lets them run on.
+ * (scene/surroundings.ts). Where the project has no surroundings it hands over to the ground at the edge
+ * of the grid (edgeDissolve in materials.ts): the edge cells of the grid running on drew stripes to the
+ * horizon beside a harbour, and a surface cut off at the grid ended in a straight line. The other look
+ * lets them run on.
  */
 export function Sea({ water, shadows = true, surround = NO_SURROUND }: { water: Grid; shadows?: boolean; surround?: Surround[] }) {
   const { mask, material } = useMemo(() => {
@@ -28,6 +30,9 @@ export function Sea({ water, shadows = true, surround = NO_SURROUND }: { water: 
       waveScale: 1,
       outer: MODEL ? surround : undefined,
       glow: MODEL ? MODEL_GROUND_GLOW : 0,
+      hazeWidth: MODEL ? hazeWidth(water) : 0,
+      // Without surroundings the sea would end in a straight line at the grid: the ground's run-out ends it there.
+      edgeDissolve: MODEL && surround.length === 0,
     });
     // The sea lies 12 cm above the ground. From far away the depth buffer cannot tell the two apart and
     // shows stripes or tile-cull blocks of ground colour. Pull the sea slightly toward the camera (while

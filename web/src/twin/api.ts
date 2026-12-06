@@ -85,7 +85,14 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   return (await response.json()) as T;
 }
 
-const base = (project: string) => `/api/v1/projects/${encodeURIComponent(project)}`;
+export function twinDataPath(project: string): string {
+  const path = `/api/v1/projects/${encodeURIComponent(project)}`;
+  const revision = typeof window === "undefined" ? null :
+    new URLSearchParams(window.location.search).get("save_city_baseline");
+  return revision && /^[1-9]\d*$/.test(revision) ? `${path}/save-city/baseline/${revision}` : path;
+}
+
+const base = twinDataPath;
 
 export const getCityMeta = (p: string, s?: AbortSignal) => getJson<CityMeta>(`${base(p)}/city/meta`, s);
 export const getBuildings = (p: string, s?: AbortSignal) =>
@@ -116,5 +123,8 @@ export async function getNumbers(project: string, signal?: AbortSignal): Promise
   return numbers;
 }
 
-export const getLayer = (project: string, key: string, signal?: AbortSignal) =>
-  getJson<FeatureCollection>(`${base(project)}/layers/${encodeURIComponent(key)}`, signal);
+export const getLayer = (project: string, key: string, signal?: AbortSignal, proposal?: string | null) => {
+  const override = proposal ?? (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("proposal"));
+  const query = override && key.startsWith("plan.") ? `?proposal=${encodeURIComponent(override)}` : "";
+  return getJson<FeatureCollection>(`${base(project)}/layers/${encodeURIComponent(key)}${query}`, signal);
+};

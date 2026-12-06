@@ -92,6 +92,131 @@ def read_grid(path: str, keep=None):
     return band_names, bands, meta
 
 
+# --- numpy reader and writer (worker only: needs numpy from the lidar group) ---------
+
+def read_array(path):
+    """Band names, a (height, width, bands) float32 array and the layout of a toolkit GeoTIFF."""
+    import numpy as np
+
+    data = open(path, "rb").read()
+    bo, t = read_tags(data)
+    width, height, spp = t[256][0], t[257][0], t[277][0]
+    names: list[str | None] = [None] * spp
+    for s, name in re.findall(r'<Item name="DESCRIPTION" sample="(\d+)" role="description">([^<]*)</Item>',
+                              str(t.get(42112, ""))):
+        if int(s) < spp:
+            names[int(s)] = name
+    dtype = np.dtype(bo + "f4")
+    out = np.full((height, width, spp), np.nan, dtype=np.float32)
+    compressed = t[259][0] == 8
+    if 322 in t:  # tiled
+        tw, th = t[322][0], t[323][0]
+        across = (width + tw - 1) // tw
+        for k, (offset, count) in enumerate(zip(t[324], t[325])):
+            raw = data[offset:offset + count]
+            block = np.frombuffer(zlib.decompress(raw) if compressed else raw, dtype=dtype)
+            block = block.reshape(th, tw, spp)
+            ty, tx = divmod(k, across)
+            y0, x0 = ty * th, tx * tw
+            h, w = min(th, height - y0), min(tw, width - x0)
+            out[y0:y0 + h, x0:x0 + w] = block[:h, :w]
+    else:  # strips
+        rows = t.get(278, (height,))[0]
+        for k, (offset, count) in enumerate(zip(t[273], t[279])):
+            raw = data[offset:offset + count]
+            block = np.frombuffer(zlib.decompress(raw) if compressed else raw, dtype=dtype)
+            y0 = k * rows
+            h = min(rows, height - y0)
+            out[y0:y0 + h] = block[:h * width * spp].reshape(h, width, spp)
+    scale, tie = t[33550], t[33922]
+    layout = {"width": width, "height": height, "pixel_deg": scale[0],
+              "pixel_deg_y": scale[1], "west": tie[3] - tie[0] * scale[0], "north": tie[4] + tie[1] * scale[1]}
+    return names, out, layout
+
+
+def write_geotiff(path, array, names, west, north, pixel_deg, pixel_deg_y=None, tile=256):
+    """Write (height, width, bands) float32 as the toolkit does: deflate tiles, EPSG:4326."""
+    import numpy as np
+
+    height, width, spp = array.shape
+    pixel_deg_y = pixel_deg_y or pixel_deg
+    across, down = (width + tile - 1) // tile, (height + tile - 1) // tile
+    blocks = []
+    for ty in range(down):
+        for tx in range(across):
+            block = np.full((tile, tile, spp), np.nan, dtype="<f4")
+            part = array[ty * tile:(ty + 1) * tile, tx * tile:(tx + 1) * tile]
+            block[:part.shape[0], :part.shape[1]] = part
+            blocks.append(zlib.compress(block.tobytes(), 6))
+    meta = "<GDALMetadata>" + "".join(
+        f'<Item name="DESCRIPTION" sample="{i}" role="description">{n or ""}</Item>'
+        for i, n in enumerate(names)) + "</GDALMetadata>"
+    geokeys = (1, 1, 0, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326)
+
+    entries = [  # tag, type, values (tuple or bytes)
+        (256, 4, (width,)), (257, 4, (height,)), (258, 3, (32,) * spp), (259, 3, (8,)),
+        (262, 3, (1,)), (277, 3, (spp,)), (284, 3, (1,)), (317, 3, (1,)),
+        (322, 3, (tile,)), (323, 3, (tile,)), (324, 4, None), (325, 4, tuple(len(b) for b in blocks)),
+        (339, 3, (3,) * spp), (33550, 12, (pixel_deg, pixel_deg_y, 0.0)),
+        (33922, 12, (0.0, 0.0, 0.0, west, north, 0.0)), (34735, 3, geokeys),
+        (42112, 2, meta.encode() + b"\0"), (42113, 2, b"nan\0"),
+    ]
+    fmt = {3: "H", 4: "I", 12: "d"}
+    size = {2: 1, 3: 2, 4: 4, 12: 8}
+    ifd_offset = 8
+    ifd_size = 2 + 12 * len(entries) + 4
+    extra_offset = ifd_offset + ifd_size
+    # Out-of-line values first, then the tiles.
+    extra = bytearray()
+    resolved = []
+    data_start = None
+    for tag, typ, values in entries:
+        if tag == 324:
+            resolved.append((tag, typ, None))
+            continue
+        raw = values if typ == 2 else struct.pack("<" + fmt[typ] * len(values), *values)
+        resolved.append((tag, typ, raw))
+        if len(raw) > 4:
+            extra += raw
+            if len(extra) % 2:
+                extra += b"\0"
+    offsets_len = 4 * len(blocks)
+    data_start = extra_offset + len(extra) + offsets_len
+    tile_offsets = []
+    pos = data_start
+    for b in blocks:
+        tile_offsets.append(pos)
+        pos += len(b)
+    offsets_raw = struct.pack("<" + "I" * len(blocks), *tile_offsets)
+
+    out = bytearray(b"II*\0" + struct.pack("<I", ifd_offset))
+    out += struct.pack("<H", len(entries))
+    cursor = extra_offset
+    extra_positions = {}
+    for tag, typ, raw in resolved:
+        if tag == 324:
+            continue
+        if len(raw) > 4:
+            extra_positions[tag] = cursor
+            cursor += len(raw) + (len(raw) % 2)
+    offsets_position = cursor
+    for tag, typ, raw in resolved:
+        if tag == 324:
+            count = len(blocks)
+            value = struct.pack("<I", offsets_position) if count > 1 else offsets_raw
+        else:
+            count = len(raw) // size[typ]
+            value = struct.pack("<I", extra_positions[tag]) if len(raw) > 4 else raw.ljust(4, b"\0")
+        out += struct.pack("<HHI", tag, typ, count) + value
+    out += struct.pack("<I", 0)
+    out += extra
+    out += offsets_raw
+    for b in blocks:
+        out += b
+    open(path, "wb").write(bytes(out))
+
+
+
 def num(v: float) -> float:
     return 0.0 if (v is None or math.isnan(v)) else v
 

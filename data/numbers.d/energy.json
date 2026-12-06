@@ -782,7 +782,7 @@
   },
   {
    "id": "valencia.energy.ground.capacity_mwp",
-   "value": 5.34,
+   "value": 2.51,
    "unit": "MWp",
    "text": "Installed ground solar power on bare land and paved yards outside every counted zone.",
    "source": {
@@ -791,13 +791,17 @@
     "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
-     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif"
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/calllog.jsonl"
     ],
     "call_ids": [
      "6b9539797ece4388",
-     "28b471bd4bc88dc6"
+     "28b471bd4bc88dc6",
+     "251604715d625edc",
+     "41d804a037997991",
+     "9da36825031fc4ba"
     ],
-    "step": "open (bare or paved) area of eligible cells x 0.0865 kWp per m2",
+    "step": "eligible bare or paved area x 0.0865 kWp per m2, excluding sites rejected by read_sites",
     "output": "systems/energy_meta.json",
     "path": "register.ground_capacity_mwp"
    },
@@ -805,7 +809,7 @@
   },
   {
    "id": "valencia.energy.ground.yield_gwh",
-   "value": 8.82,
+   "value": 4.14,
    "unit": "GWh per year",
    "text": "Yearly ground solar yield.",
    "source": {
@@ -813,13 +817,17 @@
     "script": "backend/twin_api/systems/energy.py",
     "command": "cd backend && python3 -m twin_api.systems.energy",
     "inputs": [
-     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif"
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/calllog.jsonl"
     ],
     "call_ids": [
      "6b9539797ece4388",
-     "28b471bd4bc88dc6"
+     "28b471bd4bc88dc6",
+     "251604715d625edc",
+     "41d804a037997991",
+     "9da36825031fc4ba"
     ],
-    "step": "kWp x solar_pvout x 365.25 per site",
+    "step": "kWp x solar_pvout x 365.25 per eligible site after read_sites exclusions",
     "output": "systems/energy_meta.json",
     "path": "register.ground_yield_gwh"
    },
@@ -917,7 +925,7 @@
    "source": {
     "kind": "toolkit",
     "tool": "read_sites",
-    "call_id": "f7fefcea294fcfca",
+    "call_id": "84580b952ca33597",
     "path": "payload.sites[id=WC-02].values.wind_power_100m.value",
     "round": 1
    },
@@ -925,7 +933,7 @@
   },
   {
    "id": "valencia.energy.local.supply_gwh",
-   "value": 1243.3,
+   "value": 1238.6,
    "unit": "GWh per year",
    "text": "Yearly electricity from sun and wind inside the city.",
    "source": {
@@ -937,14 +945,18 @@
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/calllog.jsonl",
      "plan/districts.geojson",
      "plan/freed_land.geojson"
     ],
     "call_ids": [
      "1c93ea29099c3ea4",
+     "9c59901d217b616d",
      "6b9539797ece4388",
      "28b471bd4bc88dc6",
-     "9c59901d217b616d"
+     "251604715d625edc",
+     "41d804a037997991",
+     "9da36825031fc4ba"
     ],
     "step": "rooftop solar + ground solar + wind",
     "output": "systems/energy_meta.json",
@@ -954,7 +966,7 @@
   },
   {
    "id": "valencia.energy.local.cover_pct",
-   "value": 30.1,
+   "value": 30.0,
    "unit": "%",
    "text": "Share of the yearly demand that sun and wind inside the city cover; the grid brings the rest.",
    "source": {
@@ -966,6 +978,7 @@
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
      "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
      "data/raw/9c59901d217b616d_export-grid-flood-river-rp100-flood-rive.tif",
+     "data/calllog.jsonl",
      "plan/districts.geojson",
      "plan/freed_land.geojson",
      "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
@@ -974,9 +987,12 @@
     ],
     "call_ids": [
      "1c93ea29099c3ea4",
+     "9c59901d217b616d",
      "6b9539797ece4388",
      "28b471bd4bc88dc6",
-     "9c59901d217b616d",
+     "251604715d625edc",
+     "41d804a037997991",
+     "9da36825031fc4ba",
      "e53002a64899f76c",
      "e54371a0c1e50938",
      "9924905561477caa"
@@ -1125,7 +1141,7 @@
   },
   {
    "id": "valencia.energy.sites.verified_count",
-   "value": 53,
+   "value": 60,
    "unit": "sites",
    "text": "New energy sites with a read_sites receipt showing zone share 0 for every counted hazard.",
    "source": {
@@ -1137,12 +1153,15 @@
     ],
     "call_ids": [
      "02831327866b1b18",
+     "251604715d625edc",
+     "41d804a037997991",
      "50389e0d4a570d75",
+     "84580b952ca33597",
      "909dc0ec972b04b0",
      "9d80b260c590744b",
+     "9da36825031fc4ba",
      "b43efd2c8e287fa2",
      "c0191159b5f68aff",
-     "f7fefcea294fcfca",
      "6b9539797ece4388",
      "28b471bd4bc88dc6"
     ],

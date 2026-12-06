@@ -12,9 +12,9 @@ EPSG:4326, coarsest first:
 1. ``far.jpg``: the bbox with a margin of 50% of its width and height on each side,
    at most 2048 pixels on the long side.
 2. ``city.jpg``: the bbox, at most 4096 pixels on the long side.
-3. ``core_r<row>_c<col>.jpg``: a grid of 0.25 m/px images over a square of
-   ``core_km`` around the bbox centre, rows from north to south and columns from
-   west to east, each at most 4096 x 4096 pixels.
+3. ``core_r<row>_c<col>.jpg``: a grid of 0.25 m/px images over a rectangle of
+   ``core_km`` x ``core_lat_km`` around the bbox centre, rows from north to south
+   and columns from west to east, each at most 4096 x 4096 pixels.
 
 The images and an ``ortho`` city part in the format of ``data/city/valencia/ortho.json``
 (twin_api.city.models.CityOrtho) are returned in ``AdapterResult.city_parts``; the
@@ -153,12 +153,13 @@ def _fit(name: str, bounds: tuple[float, float, float, float], max_px: int, mx: 
     return Image(name, (west, south, east, north), width, height, round(w_m / width, 2))
 
 
-def plan(bbox: list[float], core_km: float = 3.0,
+def plan(bbox: list[float], core_km: float = 3.0, core_lat_km: float = 2.0,
          focus: tuple[float, float] | None = None) -> list[Image]:
     """The GetMap requests for a bbox (west, south, east, north), coarsest first.
 
-    The 25 cm core is centred on ``focus`` (the densest built-up area) when given,
-    otherwise on the bbox centre."""
+    The 25 cm core is a ``core_km`` x ``core_lat_km`` rectangle centred on ``focus``
+    (the densest built-up area) when given, otherwise on the bbox centre, tiled by
+    full-size ``MAX_PX`` images."""
     west, south, east, north = bbox
     if not (east > west and north > south):
         raise ValueError(f"bbox {bbox} is empty")
@@ -169,18 +170,21 @@ def plan(bbox: list[float], core_km: float = 3.0,
         _fit("far.jpg", (west - dx, max(-90.0, south - dy), east + dx, min(90.0, north + dy)), FAR_PX, mx),
         _fit("city.jpg", (west, south, east, north), MAX_PX, mx),
     ]
-    total_px = math.ceil(core_km * 1000 / CORE_M_PER_PX)
-    n = max(1, math.ceil(total_px / MAX_PX))
-    tile_px = math.ceil(total_px / n)
-    tile_lon = tile_px * CORE_M_PER_PX / mx
-    tile_lat = tile_px * CORE_M_PER_PX / M_PER_DEG_LAT
-    cw, cn = lon0 - n * tile_lon / 2, lat0 + n * tile_lat / 2
-    for row in range(n):
-        for col in range(n):
+    lon_px = math.ceil(core_km * 1000 / CORE_M_PER_PX)
+    lat_px = math.ceil(core_lat_km * 1000 / CORE_M_PER_PX)
+    cols = max(1, math.ceil(lon_px / MAX_PX))
+    rows = max(1, math.ceil(lat_px / MAX_PX))
+    tile_lon_px = MAX_PX if lon_px >= MAX_PX else lon_px
+    tile_lat_px = MAX_PX if lat_px >= MAX_PX else lat_px
+    tile_lon = tile_lon_px * CORE_M_PER_PX / mx
+    tile_lat = tile_lat_px * CORE_M_PER_PX / M_PER_DEG_LAT
+    cw, cn = lon0 - cols * tile_lon / 2, lat0 + rows * tile_lat / 2
+    for row in range(rows):
+        for col in range(cols):
             bounds = (_r7(cw + col * tile_lon), _r7(cn - (row + 1) * tile_lat),
                       _r7(cw + (col + 1) * tile_lon), _r7(cn - row * tile_lat))
-            m_per_px = round((bounds[2] - bounds[0]) * mx / tile_px, 3)
-            images.append(Image(f"core_r{row}_c{col}.jpg", bounds, tile_px, tile_px, m_per_px))
+            m_per_px = round((bounds[2] - bounds[0]) * mx / tile_lon_px, 3)
+            images.append(Image(f"core_r{row}_c{col}.jpg", bounds, tile_lon_px, tile_lat_px, m_per_px))
     return images
 
 
@@ -193,10 +197,13 @@ class PnoaOrthoAdapter:
 
     key = "pnoa"
     title = "PNOA orthophotos (Spain)"
+    needs_exports = True  # centres the 25 cm core on the densest buildings (pipeline.built_focus)
     replaces: tuple[str, ...] = ()
 
-    def __init__(self, core_km: float = 3.0, max_bytes: int = MAX_DOWNLOAD_BYTES) -> None:
+    def __init__(self, core_km: float = 3.0, core_lat_km: float = 2.0,
+                 max_bytes: int = MAX_DOWNLOAD_BYTES) -> None:
         self.core_km = core_km
+        self.core_lat_km = core_lat_km
         self.max_bytes = max_bytes
 
     def run(self, ctx: Context) -> AdapterResult:
@@ -208,7 +215,7 @@ class PnoaOrthoAdapter:
             return result
 
         done: list[tuple[Image, SourceReceipt]] = []
-        images = plan(ctx.bbox, self.core_km, ctx.focus)
+        images = plan(ctx.bbox, self.core_km, self.core_lat_km, ctx.focus)
         total = 0
         for i, image in enumerate(images):
             if total >= self.max_bytes:
@@ -244,7 +251,7 @@ class PnoaOrthoAdapter:
     def _part(self, done: list[tuple[Image, SourceReceipt]], core: list[Image],
               focused: bool = False) -> dict[str, Any]:
         core_note = (f" The core is {len(core)} images of {core[0].m_per_px:g} m pixels over about "
-                     f"{self.core_km:g} km x {self.core_km:g} km around "
+                     f"{self.core_km:g} km x {self.core_lat_km:g} km around "
                      f"{'the densest built-up area' if focused else 'the bbox centre'}." if core else "")
         return {
             "schema": 1,

@@ -101,7 +101,76 @@ KARACHI = {
     "coast_level_number": "karachi.limits.flood_coast.level_m",
 }
 
-CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO, "karachi": KARACHI}
+# Venice and Mumbai for the film's closing sequence; New York and San Francisco follow #277.
+VENICE = {
+    "project": "venice",
+    "boundary_ref": "7781969f1bfc4d67",
+    "bbox": [12.29, 45.415, 12.385, 45.458],
+    "buildings": "2a71d5ccd6e0826f",
+    "more_buildings": [],
+    "roads": "f91e9a267333d488",
+    "waterways": "5018c5283d407cc8",
+    "flood_grid": "7c67694261c07424",
+    "height_grid": "0780281e1d2d3770",
+    "cover_grid": "a7d58aff78a515c8",
+    "wildfire_grids": ["04d978db29cc48e2"],
+    "zone_grid": "fb778a145d6fea60",
+    "coast_level_number": "venice.limits.flood_coast.level_m",
+}
+
+MUMBAI = {
+    "project": "mumbai",
+    "boundary_ref": "582d96e715e4a7b2",
+    "bbox": [72.79, 18.89, 72.93, 19.07],
+    "buildings": None,
+    "more_buildings": [],
+    "roads": "235886c846ed6b4c",
+    "waterways": "01fec086f2cb8d6f",
+    "flood_grid": "2e2fd42e12e3a2f7",
+    "height_grid": "bc085b2ef75e4be6",
+    "cover_grid": "bdd931f849283fb8",
+    "wildfire_grids": ["ae2cbeea006f8894"],
+    "zone_grid": "2bc8003815741d6d",
+    "coast_level_number": "mumbai.limits.flood_coast.level_m",
+}
+
+# New York and San Francisco for the film's closing overview: whole-city windows from above, no
+# footprints or roads. Buildings are blocks from the 100 m height grid (grid_block_buildings); cover,
+# water, flood, elevation, wildfire and height come from one 100 m export, the zone bands from the
+# hazard grid of the same window (python -m twin_api.plan.city).
+NEW_YORK = {
+    "project": "new_york",
+    "boundary_ref": "5c5913cc240314cd",  # find_place dcd69cb4afb1fc00, New York, 1,219 km2
+    "bbox": [-74.05, 40.68, -73.9, 40.88],  # Manhattan and its shores: the Bronx, west Queens, north Brooklyn, Jersey City
+    # Footprints over Manhattan and its shores ([-74.05, 40.68, -73.9, 40.88], 238,000 buildings in the
+    # toolkit's four child areas) and roads over the whole window (four child areas).
+    "buildings": "31d75d08d002a175",
+    "more_buildings": ["07924792c8e08057", "ae2c64e47f5e8ea2", "a5cf8f4e0cc39cf0"],
+    "roads": "563cd966486783aa",
+    "more_roads": ["ba2670b8d46821c6", "a68feee3fb32be83", "e22d6c4925219686"],
+    "flood_grid": "cb5870ae4bf08b6c",
+    "height_grid": "cb5870ae4bf08b6c",
+    "wildfire_grids": ["cb5870ae4bf08b6c"],
+    "zone_grid": "53ed6351aa95eac5",
+    "coast_level_number": "new_york.limits.flood_coast.level_m",
+}
+SAN_FRANCISCO = {
+    "project": "san_francisco",
+    "boundary_ref": "f279439ff5347ad0",  # find_place e8f80a7ed2a551b1, San Francisco county, 601 km2
+    "bbox": [-122.53, 37.7, -122.35, 37.84],  # the peninsula tip, the Golden Gate and the bay shore
+    # Footprints and roads (Golden Gate Bridge, street grid): 158,634 buildings in the toolkit's four child areas.
+    "buildings": "63145d51f4d884f4",
+    "more_buildings": ["33385fe93c793432", "b2bc82c3b79bec42", "0c09b07aee079996"],
+    "roads": "ab91be6cb3642074",
+    "flood_grid": "e1dbf74f11f59d6b",
+    "height_grid": "e1dbf74f11f59d6b",
+    "wildfire_grids": ["e1dbf74f11f59d6b"],
+    "zone_grid": "707d5acddaec4779",
+    "coast_level_number": "san_francisco.limits.flood_coast.level_m",
+}
+
+CITIES = {"valencia": VALENCIA, "sao_paulo": SAO_PAULO, "karachi": KARACHI, "venice": VENICE,
+          "new_york": NEW_YORK, "san_francisco": SAN_FRANCISCO, "mumbai": MUMBAI}
 
 ROAD_CLASSES = [
     "motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",
@@ -163,7 +232,7 @@ class CityInputs:
     project: str
     boundary_ref: str
     bbox: list[float]  # west, south, east, north
-    buildings: Source  # export_features buildings GeoJSON (required)
+    buildings: Source | None  # export_features buildings GeoJSON (required unless grid_blocks)
     roads: Source | None = None
     waterways: Source | None = None
     flood_grid: Source | None = None  # export_grid with flood_coast, flood_river, elevation bands
@@ -175,6 +244,9 @@ class CityInputs:
     coast_level: CoastLevel | None = None
     zone_grid: Source | None = None  # optional 100 m hazard grid; its landslide:in_zone band becomes the landslide grid
     more_buildings: list[Source] = field(default_factory=list)  # further buildings exports (the toolkit's child areas)
+    more_roads: list[Source] = field(default_factory=list)  # further roads exports (the toolkit's child areas)
+    # Whole-city overview without footprints: one block per 100 m cell of the height grid (grid_block_buildings).
+    grid_blocks: bool = False
 
 
 class Frame:
@@ -376,7 +448,97 @@ def footprint_centroid(pts: list[tuple[float, float]]) -> tuple[float, float]:
     return cx / (3 * a), cy / (3 * a)
 
 
+BLOCK_MAX_SIDE = 0.82  # largest block side as a share of the cell side, so streets stay between blocks
+BLOCK_MIN_BUILT_M2 = 300.0  # cells with less built surface get no block
+
+
+def simplified_blocks(frame: Frame, inputs: CityInputs, height_grid: Raster | None) -> tuple[list, list]:
+    """One block per 100 m zone-grid cell with built surface (cities without a buildings export)."""
+    zones, meta = read_bands(inputs.zone_grid)
+    built = zones.get("built_surface")
+    if built is None:
+        return [], []
+    w, h, west, north, step = meta["width"], meta["height"], meta["west"], meta["north"], meta["pixel_deg"]
+    rows, footprints = [], []
+    for r in range(h):
+        for c in range(w):
+            b = built[r * w + c]
+            if math.isnan(b) or b < BLOCK_MIN_BUILT_M2:
+                continue
+            lon, lat = west + (c + 0.5) * step, north - (r + 0.5) * step
+            cell_x, cell_y = step * frame.mx, step * frame.my
+            share = min(1.0, b / (cell_x * cell_y))
+            side = min(BLOCK_MAX_SIDE, math.sqrt(share))
+            key = f"{c}_{r}"
+            jx = (stable_unit(key, "bx") - 0.5) * (1 - side) * cell_x * 0.5
+            jy = (stable_unit(key, "by") - 0.5) * (1 - side) * cell_y * 0.5
+            cx, cy = frame.xy(lon, lat)
+            cx, cy = cx + jx, cy + jy
+            hx, hy = side * cell_x / 2, side * cell_y / 2
+            height = height_grid.at(lon, lat) if height_grid is not None else 0.0
+            height = max(height, FLOOR_HEIGHT_M) * (0.85 + 0.3 * stable_unit(key, "h"))
+            pts = [(r1(cx - hx), r1(cy - hy)), (r1(cx + hx), r1(cy - hy)),
+                   (r1(cx + hx), r1(cy + hy)), (r1(cx - hx), r1(cy + hy))]
+            rows.append([r1(height)] + [v for p in pts for v in p])
+            footprints.append(pts)
+    return rows, footprints
+
+
+# A cell becomes a block when its land_cover built-up share reaches this; the block covers that share of the cell.
+BLOCK_MIN_BUILT = 0.25
+BLOCK_MAX_COVER = 0.7
+BLOCK_DEFAULT_FLOORS = 3
+
+
+def grid_block_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
+    """Simplified buildings for a whole-city overview (film shots from above): one square block per
+    100 m cell of the height grid whose land_cover built-up share is at least BLOCK_MIN_BUILT. The block
+    is centred in the cell, covers min(built-up share, BLOCK_MAX_COVER) of its area and is as tall as the
+    cell's building_height_100m (at least one floor). Drawn shapes, not footprints."""
+    bands, meta = read_bands(inputs.height_grid)
+    built = bands["land_cover:built-up"]
+    # Without a building_height_100m band (New York: the toolkit's height export did not finish in
+    # time) every block is BLOCK_DEFAULT_FLOORS floors tall, a drawn height, not a measured one.
+    height = bands.get("building_height_100m") or [float("nan")] * len(built)
+    fallback = BLOCK_DEFAULT_FLOORS * FLOOR_HEIGHT_M if "building_height_100m" not in bands else FLOOR_HEIGHT_M
+    w, h, west, north, step = meta["width"], meta["height"], meta["west"], meta["north"], meta["pixel_deg"]
+    rows, footprints = [], []
+    for r in range(h):
+        for c in range(w):
+            k = r * w + c
+            b = built[k]
+            if math.isnan(b) or b < BLOCK_MIN_BUILT:
+                continue
+            hm = height[k]
+            hm = fallback if math.isnan(hm) or hm < FLOOR_HEIGHT_M else hm
+            x0, y1 = frame.xy(west + c * step, north - r * step)
+            x1, y0 = frame.xy(west + (c + 1) * step, north - (r + 1) * step)
+            f = math.sqrt(min(b, BLOCK_MAX_COVER))
+            cx, cy, hx, hy = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * f / 2, (y1 - y0) * f / 2
+            pts = [(r1(cx - hx), r1(cy - hy)), (r1(cx + hx), r1(cy - hy)),
+                   (r1(cx + hx), r1(cy + hy)), (r1(cx - hx), r1(cy + hy))]
+            rows.append([r1(hm)] + [v for p in pts for v in p])
+            footprints.append(pts)
+    out = {
+        "schema": SCHEMA,
+        "receipt_ids": receipts(inputs.height_grid),
+        "height_sources": ({"building_height_100m": len(rows)} if "building_height_100m" in bands
+                           else {"default": len(rows)}),
+        "floor_height_m": FLOOR_HEIGHT_M,
+        "note": (f"Simplified blocks for the whole-city view, not footprints: one block per 100 m cell whose "
+                 f"land_cover built-up share is at least {BLOCK_MIN_BUILT}, covering that share of the cell "
+                 f"(at most {BLOCK_MAX_COVER}), "
+                 + ("as tall as the cell's building_height_100m." if "building_height_100m" in bands
+                    else f"{BLOCK_DEFAULT_FLOORS} floors tall (no height grid; a drawn height).")),
+        "count": len(rows),
+        "buildings": rows,
+    }
+    return out, footprints
+
+
 def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
+    if inputs.grid_blocks:
+        return grid_block_buildings(frame, inputs)
     height_grid = band_raster(inputs.height_grid, "building_height_100m")
     parts = PartIndex(frame, inputs.catastro_parts) if inputs.catastro_parts is not None else None
     rows, footprints = [], []
@@ -412,6 +574,22 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
             flat = [c for p in dedup for c in p]
             rows.append([r1(height)] + flat)
             footprints.append(dedup)
+    if not features and inputs.zone_grid is not None:
+        counts = {"block": 0}
+        rows, footprints = simplified_blocks(frame, inputs, height_grid)
+        counts["block"] = len(rows)
+        return {
+            "schema": SCHEMA,
+            "receipt_ids": receipts(inputs.zone_grid, inputs.height_grid if height_grid else None),
+            "height_sources": counts,
+            "floor_height_m": FLOOR_HEIGHT_M,
+            "note": ("No buildings export: one simplified block per 100 m cell of the zone grid with built "
+                     "surface, its side the square root of the cell's built_surface share (at most "
+                     f"{BLOCK_MAX_SIDE:.0%} of the cell), its height the building_height_100m cell, else "
+                     "one floor_height_m. A drawing of built density, not of single buildings."),
+            "count": len(rows),
+            "buildings": rows,
+        }, footprints
     note = ("Height is the export's height_m, else num_floors x floor_height_m, else the "
             "building_height_100m grid cell at the footprint centre. Holes are not drawn.")
     if height_grid is None:
@@ -442,7 +620,7 @@ def build_buildings(frame: Frame, inputs: CityInputs) -> tuple[dict, list]:
 def build_roads(frame: Frame, inputs: CityInputs) -> dict:
     index = {name: i for i, name in enumerate(ROAD_CLASSES)}
     rows = []
-    for feature in load_features(inputs.roads):
+    for feature in [f for src in (inputs.roads, *inputs.more_roads) for f in load_features(src)]:
         cls = (feature.get("properties") or {}).get("class") or "unknown"
         geometry = feature.get("geometry") or {}
         if cls not in index or geometry.get("type") != "LineString":
@@ -460,7 +638,7 @@ def build_roads(frame: Frame, inputs: CityInputs) -> dict:
         waterways.append([r1(c) for p in pts for c in p])
     return {
         "schema": SCHEMA,
-        "receipt_ids": receipts(inputs.roads, inputs.waterways),
+        "receipt_ids": receipts(inputs.roads, *inputs.more_roads, inputs.waterways),
         "classes": [
             {"name": name, "width_m": ROAD_WIDTH_M[name],
              "drivable": name in DRIVABLE, "walkable": name in WALKABLE}
@@ -729,6 +907,11 @@ def build_grids(frame: Frame, inputs: CityInputs) -> dict:
             if band is not None and any(not math.isnan(v) and v > 0 for v in band):
                 slide_part.append(grid(key, zmeta, [q_share(v) for v in band], "share", {"scale": 1 / 255},
                                        receipts(inputs.zone_grid), note))
+        fire = zones.get("wildfire:in_zone")
+        if not fire_part and fire is not None and any(not math.isnan(v) and v > 0 for v in fire):
+            fire_part = [grid("wildfire", zmeta, [q_share(v) for v in fire], "share", {"scale": 1 / 255},
+                              receipts(inputs.zone_grid),
+                              f"wildfire:in_zone share of each {zone_cell} m cell (the cover tiles carry no wildfire band).")]
 
     return {
         "schema": SCHEMA,
@@ -773,12 +956,15 @@ def _pick(result: Any, suffixes: tuple[str, ...]) -> Source | None:
     if result is None:
         return None
     files = [Path(f) for f in (getattr(result, "files", None) or [])]
-    call_id = getattr(result, "call_id", None)
+    call_ids = getattr(result, "call_ids", None)
+    if call_ids is None:
+        call_id = getattr(result, "call_id", None)
+        call_ids = [call_id] if call_id else []
     payload = getattr(result, "payload", None)
     cell_m = payload.get("cell_m") if isinstance(payload, dict) else None
     for f in files:
         if f.suffix.lower() in suffixes:
-            return Source(f, [call_id] if call_id else [], cell_m)
+            return Source(f, list(call_ids), cell_m)
     return None
 
 
@@ -867,7 +1053,7 @@ def city_inputs(cfg: dict) -> CityInputs:
         project=cfg["project"],
         boundary_ref=cfg["boundary_ref"],
         bbox=list(cfg["bbox"]),
-        buildings=src(cfg["buildings"]),
+        buildings=src(cfg.get("buildings")),
         roads=src(cfg.get("roads")),
         waterways=src(cfg.get("waterways")),
         flood_grid=src(cfg.get("flood_grid")),
@@ -877,6 +1063,8 @@ def city_inputs(cfg: dict) -> CityInputs:
         coast_level=level,
         zone_grid=src(cfg.get("zone_grid")),
         more_buildings=[src(c) for c in cfg.get("more_buildings", [])],
+        grid_blocks=bool(cfg.get("grid_blocks")),
+        more_roads=[src(c) for c in cfg.get("more_roads", [])],
     )
 
 

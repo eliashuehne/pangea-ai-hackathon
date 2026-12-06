@@ -16,11 +16,13 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
 
 from pydantic import BaseModel
 from sqlalchemy import and_, select, text
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -28,6 +30,7 @@ from .agreement.models import Comparison
 from .db import (
     create_database_engine,
     database_url,
+    project_jobs,
     projects,
     revision_assets,
     revision_city_parts,
@@ -35,8 +38,8 @@ from .db import (
     revision_layers,
     revision_numbers,
 )
-
 from .paths import REPO_ROOT
+from .register import for_project
 from .storage import default_storage, sha256_file
 
 
@@ -49,6 +52,30 @@ class Project(BaseModel):
     status: str = "ready"
     # The published revision the viewer reads; null before the first import.
     revision: int | None = None
+    # Summary for the project gallery. The fixture source leaves these null.
+    country: str | None = None
+    residents: float | None = None  # check_city residents, receipt check_call_id
+    hazards_passing: int | None = None
+    hazards_minimum: int | None = None
+    check_call_id: str | None = None
+    message: str | None = None  # why locating or importing failed
+    updated_at: datetime | None = None
+    job: JobProgress | None = None  # the latest job, for progress while it runs
+    thumbnail: str | None = None  # href of the 3D preview of the current revision
+
+
+class JobProgress(BaseModel):
+    kind: str
+    state: str
+    step: str | None = None
+    steps_done: int = 0
+    steps_total: int = 0
+    message: str | None = None
+
+
+Project.model_rebuild()
+
+THUMBNAIL_KEY = "thumbnail"
 
 
 class LayerInfo(BaseModel):
@@ -122,7 +149,7 @@ class DataSource(Protocol):
         """Layers of a project, or None if the project does not exist."""
         ...
 
-    def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
+    def get_layer(self, project_id: str, key: str, *, proposal: str | None = None) -> dict[str, Any] | None:
         """A layer as a GeoJSON FeatureCollection, or None if it is unknown or not built yet."""
         ...
 
@@ -201,7 +228,7 @@ class FixtureSource:
             for key, layer in sorted(entry["layers"].items())
         ]
 
-    def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
+    def get_layer(self, project_id: str, key: str, *, proposal: str | None = None) -> dict[str, Any] | None:
         entry = self._projects.get(project_id)
         layer = entry["layers"].get(key) if entry else None
         if layer is None:
@@ -220,7 +247,7 @@ class FixtureSource:
         if path is None or not path.is_file():
             return []
         register = json.loads(path.read_text(encoding="utf-8"))
-        return [NumberEntry.model_validate(n) for n in register["numbers"]]
+        return [NumberEntry.model_validate(n) for n in for_project(register["numbers"], project_id)]
 
     def comparisons(self, project_id: str) -> list[Comparison] | None:
         entry = self._projects.get(project_id)
@@ -307,12 +334,56 @@ class PostGISSource:
             with self.engine.connect() as connection:
                 rows = connection.execute(
                     select(projects.c.id, projects.c.name, projects.c.boundary_ref, projects.c.status,
-                           projects.c.current_revision.label("revision"))
+                           projects.c.current_revision, projects.c.place, projects.c.check,
+                           projects.c.message, projects.c.updated_at)
                     .order_by(projects.c.created_at, projects.c.id)
-                ).mappings()
-                return [Project.model_validate(row) for row in rows]
+                ).mappings().all()
+                jobs = {
+                    row["project_id"]: row
+                    for row in connection.execute(
+                        select(project_jobs.c.project_id, project_jobs.c.kind, project_jobs.c.state,
+                               project_jobs.c.step, project_jobs.c.steps_done, project_jobs.c.steps_total,
+                               project_jobs.c.message, project_jobs.c.updated_at)
+                        .where(project_jobs.c.kind.notin_(("save_city", "planner")))
+                        .ext(distinct_on(project_jobs.c.project_id))
+                        .order_by(project_jobs.c.project_id, project_jobs.c.created_at.desc())
+                    ).mappings()
+                }
+                thumbs = {
+                    row["project_id"]: (row["sha256"], (row["meta"] or {}).get("view"))
+                    for row in connection.execute(
+                        select(revision_assets.c.project_id, revision_assets.c.sha256, revision_assets.c.meta)
+                        .select_from(revision_assets.join(projects, and_(
+                            projects.c.id == revision_assets.c.project_id,
+                            projects.c.current_revision == revision_assets.c.revision,
+                        )))
+                        .where(revision_assets.c.key == THUMBNAIL_KEY)
+                    ).mappings()
+                }
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
+        return [self._summary(row, jobs.get(row["id"]), thumbs.get(row["id"])) for row in rows]
+
+    @staticmethod
+    def _summary(row, job, thumbnail: tuple[str, str | None] | None) -> Project:
+        thumb_sha, thumb_view = thumbnail or (None, None)
+        thumb_variant = "&view=city-center" if thumb_view == "city-center" else ""
+        place = row["place"] or {}
+        check = row["check"] or {}
+        updated = row["updated_at"]
+        if job is not None and job["updated_at"] and (updated is None or job["updated_at"] > updated):
+            updated = job["updated_at"]
+        return Project(
+            id=row["id"], name=row["name"], boundary_ref=row["boundary_ref"], status=row["status"],
+            revision=row["current_revision"], country=place.get("country"),
+            residents=check.get("residents"), hazards_passing=check.get("hazards_passing"),
+            hazards_minimum=check.get("hazards_minimum"), check_call_id=check.get("call_id"),
+            message=row["message"], updated_at=updated,
+            job=JobProgress.model_validate({k: v for k, v in job.items() if k not in ("project_id", "updated_at")})
+            if job is not None else None,
+            thumbnail=(f"/api/v1/projects/{row['id']}/assets/{THUMBNAIL_KEY}?v={thumb_sha}{thumb_variant}"
+                       if thumb_sha else None),
+        )
 
     def list_layers(self, project_id: str) -> list[LayerInfo] | None:
         try:
@@ -331,28 +402,46 @@ class PostGISSource:
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
 
-    def get_layer(self, project_id: str, key: str) -> dict[str, Any] | None:
+    def get_layer(self, project_id: str, key: str, *, proposal: str | None = None) -> dict[str, Any] | None:
+        from .planner.proposals import get_plan_layer
+
         try:
             with self.engine.connect() as connection:
                 project = self._project_row(connection, project_id)
-                if project is None or project.current_revision is None:
+                if project is None:
+                    return None
+                if key.startswith("plan."):
+                    found = get_plan_layer(connection, project_id, key, proposal=proposal)
+                    if found is not None or proposal is not None:
+                        return found
+                if project.current_revision is None:
                     return None
                 exists = connection.scalar(select(revision_layers.c.key).where(
                     revision_layers.c.project_id == project_id,
                     revision_layers.c.revision == project.current_revision,
                     revision_layers.c.key == key,
                 ))
-                if exists is None:
-                    return None
-                body = connection.scalar(text(
-                    "SELECT json_build_object('type', 'FeatureCollection', 'features', "
-                    "coalesce(json_agg(json_build_object('type', 'Feature', "
-                    "'geometry', ST_AsGeoJSON(geom, 7)::json, 'properties', properties) ORDER BY seq), '[]'::json)) "
-                    "FROM features WHERE project_id = :p AND revision = :r AND layer = :k"
-                ), {"p": project_id, "r": project.current_revision, "k": key})
-                return body
+                if exists is not None:
+                    return connection.scalar(text(
+                        "SELECT json_build_object('type', 'FeatureCollection', 'features', "
+                        "coalesce(json_agg(json_build_object('type', 'Feature', "
+                        "'geometry', ST_AsGeoJSON(geom, 7)::json, 'properties', properties) ORDER BY seq), '[]'::json)) "
+                        "FROM features WHERE project_id = :p AND revision = :r AND layer = :k"
+                    ), {"p": project_id, "r": project.current_revision, "k": key})
+                # Frame sequences are JSON layers without individual feature rows.
+                storage_key = connection.scalar(select(revision_assets.c.storage_key).where(
+                    revision_assets.c.project_id == project_id,
+                    revision_assets.c.revision == project.current_revision,
+                    revision_assets.c.key == key,
+                    revision_assets.c.kind == "json",
+                ))
+            if storage_key is None:
+                return None
+            return json.loads(default_storage().path(storage_key).read_text(encoding="utf-8"))
         except SQLAlchemyError:
             raise SourceUnavailable("database unavailable") from None
+        except (OSError, ValueError):
+            raise SourceUnavailable("stored JSON layer unavailable") from None
 
     def list_numbers(self, project_id: str) -> list[NumberEntry] | None:
         try:

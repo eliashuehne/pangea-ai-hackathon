@@ -14,7 +14,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect } from "react";
 import * as THREE from "three";
 import { getLayer, type CityMeta, type FeatureCollection } from "../../api";
-import { twin } from "../../core/store";
+import { twin, useTwin } from "../../core/store";
 import { lonLatToLocal } from "../../frame";
 import { shared } from "../../materials";
 import type { LayerContext, LayerDef } from "../types";
@@ -82,27 +82,37 @@ function freedFill(props: Record<string, unknown>): string | null {
     const ch = CHANNEL[h];
     if (ch) for (let i = 0; i < 3; i++) rgb[i] = Math.max(rgb[i], ch[i]);
   }
-  // Land freed for a reason the scene has no playback for still sinks: it counts under every hazard channel it has,
-  // and under the first one if it has none of the three.
-  if (rgb[0] + rgb[1] + rgb[2] === 0) rgb[0] = 255;
+  // Land freed for a reason the scene has no playback for (liquefaction, landslide) still sinks with the plan: a weak
+  // grey in every channel, which the material reads as freed but not as reached by a playing worst case.
+  if (rgb[0] + rgb[1] + rgb[2] === 0) return "rgb(90,90,90)";
   return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
 }
 
+// ?zonebuildings=full|blend|off: how the buildings on freed land show a playing worst case. full (default): the
+// building takes the hazard's colour; blend: the building keeps its colours and its roof takes a light share; off:
+// only the zone on the ground shows it. For the film; the default follows docs/twin-design.md, section 3.
+if (typeof window !== "undefined") {
+  const mode = new URLSearchParams(window.location.search).get("zonebuildings");
+  const strength = mode === "off" ? 0 : mode === "blend" ? 0.37 : 1;
+  shared.uZoneTint.value.set(strength, mode === "blend" ? 1 : 0);
+}
+
 function Scene({ project, meta }: LayerContext) {
+  const proposal = useTwin((s) => s.proposal);
   useEffect(() => {
     const ctl = new AbortController();
     let zone: THREE.Texture | null = null;
     let receive: THREE.Texture | null = null;
     const [x0, y0, x1, y1] = meta.extent;
     shared.uCityRect.value.set(x0, y0, x1, y1);
-    getLayer(project, "plan.freed_land", ctl.signal).then(
+    getLayer(project, "plan.freed_land", ctl.signal, proposal).then(
       (fc) => {
         zone = mask(meta, polygons(fc, freedFill));
         shared.uZone.value = zone;
       },
       () => undefined, // without the plan layer the buildings stay as they are
     );
-    getLayer(project, "plan.districts", ctl.signal).then(
+    getLayer(project, "plan.districts", ctl.signal, proposal).then(
       (fc) => {
         receive = mask(meta, polygons(fc, (p) => (Number(p.residents_moved_in) > 0 ? "rgb(255,0,0)" : null)));
         shared.uReceive.value = receive;
@@ -114,7 +124,7 @@ function Scene({ project, meta }: LayerContext) {
       zone?.dispose();
       receive?.dispose();
     };
-  }, [project, meta]);
+  }, [project, meta, proposal]);
 
   // The hazard colours are those of the switches, so the buildings match the water and the zone on the ground.
   useEffect(() => {

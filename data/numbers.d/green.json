@@ -241,9 +241,9 @@
  },
  {
   "id": "valencia.green.city_green_area.delta_worst_case_ha",
-  "value": 1297.6,
+  "value": 1297.2,
   "unit": "ha",
-  "text": "If every district cell that takes or could take new residents lost all of its green, housing plan valencia_housing_v0 would change Valencia's green land by +1,297.6 ha.",
+  "text": "If every district cell that takes or could take new residents lost all of its green, housing plan valencia_housing_v0 would change Valencia's green land by +1,297.2 ha.",
   "source": {
    "kind": "script",
    "script": "backend/twin_api/plan/green_balance.py",
@@ -644,9 +644,9 @@
  },
  {
   "id": "valencia.green.city_biomass.plan_worst_case_mgc",
-  "value": 29596,
+  "value": 29595,
   "unit": "Mg C",
-  "text": "If every district cell that takes or could take new residents lost all of its biomass, Valencia would hold 29,596 Mg of above-ground biomass carbon in housing plan valencia_housing_v0.",
+  "text": "If every district cell that takes or could take new residents lost all of its biomass, Valencia would hold 29,595 Mg of above-ground biomass carbon in housing plan valencia_housing_v0.",
   "source": {
    "kind": "script",
    "script": "backend/twin_api/plan/green_balance.py",
@@ -856,9 +856,9 @@
  },
  {
   "id": "valencia.green.receiving_cells.green_share_mean",
-  "value": 0.094,
+  "value": 0.095,
   "unit": "share",
-  "text": "The 3,955 district cells that take or could take new residents have a mean green share of 0.094 today.",
+  "text": "The 3,930 district cells that take or could take new residents have a mean green share of 0.095 today.",
   "source": {
    "kind": "script",
    "script": "backend/twin_api/plan/green_balance.py",
@@ -924,7 +924,7 @@
   "id": "valencia.green.receiving_cells.breaking_rule_count",
   "value": 0,
   "unit": "cells",
-  "text": "0 of the 27 district cells without residents today break the receiving rule of build_plan.py.",
+  "text": "0 of the 2 district cells without residents today break the receiving rule of build_plan.py.",
   "source": {
    "kind": "script",
    "script": "backend/twin_api/plan/green_balance.py",

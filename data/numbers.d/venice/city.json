@@ -1,0 +1,21 @@
+{
+ "area": "city",
+ "numbers": [
+  {
+   "id": "venice.city.population.residents",
+   "unit": "residents",
+   "text": "Residents of Venice in 2025 inside the boundary, as check_city counts them.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "check_city",
+    "call_id": "cfd6485b740a304d",
+    "path": "payload.population_2025",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  }
+ ]
+}

@@ -49,17 +49,18 @@ projects = Table(
     Column("message", Text),
     Column("boundary", Geometry),
     Column("current_revision", Integer),
+    Column("selected_proposal", Text),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
 
-# One row per worker job of a project: a place lookup or a data import.
+# One row per worker job of a project.
 project_jobs = Table(
     "project_jobs",
     metadata,
     Column("id", Text, primary_key=True),
     Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False),
-    Column("kind", Text, nullable=False),  # locate, import
+    Column("kind", Text, nullable=False),  # locate, import, save_city, planner
     Column("state", Text, nullable=False),  # queued, running, succeeded, failed
     Column("step", Text),
     Column("steps_done", Integer, nullable=False, server_default="0"),
@@ -67,8 +68,20 @@ project_jobs = Table(
     Column("message", Text),
     Column("revision", Integer),
     Column("queue_job_id", BigInteger),
+    Column("import_progress", JSONB),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+save_city_runs = Table(
+    "save_city_runs",
+    metadata,
+    Column("job_id", Text, ForeignKey("project_jobs.id", ondelete="CASCADE"), primary_key=True),
+    Column("baseline_commit", BYTEA, nullable=False),
+    Column("mode", Text, nullable=False, server_default="save_city"),
+    Column("params", JSONB, nullable=False, server_default="{}"),
+    Column("checkpoint", JSONB, nullable=False, server_default="{}"),
+    Column("manifest", JSONB),
 )
 
 # An immutable, published snapshot of a project's data. projects.current_revision
@@ -206,6 +219,15 @@ data_migrations = Table(
     Column("applied_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
 
+# Runtime settings changed from the admin UI and shared between API and worker.
+app_settings = Table(
+    "app_settings",
+    metadata,
+    Column("key", Text, primary_key=True),
+    Column("value", JSONB, nullable=False, server_default="{}"),
+    Column("updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
 # --- Revision history (docs/design/revision-history.md, migration 0007) -------------
 # Content-addressed objects: every hash is the SHA-256 of the object's canonical form
 # (twin_api.history.hashing). The tables are insert-only (database triggers).
@@ -321,6 +343,53 @@ ref_log = Table(
     Column("actor", Text, nullable=False),
     Column("reason", Text, nullable=False),
     Column("at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+)
+
+# --- Derivations (docs/design/revision-history.md, section 10; migration 0008) --------
+# Results computed from a state, cached by (kind, tree_hash, recipe, params_hash).
+
+derivations = Table(
+    "derivations",
+    metadata,
+    Column("project_id", Text, ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True),
+    Column("id", Text, primary_key=True),
+    Column("kind", Text, nullable=False),  # health_evaluation, ...
+    Column("tree_hash", BYTEA, nullable=False),
+    Column("commit_hash", BYTEA),  # the commit that asked first
+    Column("recipe", Text, nullable=False),  # module@version, e.g. twin_api.health.engine@1
+    Column("params", JSONB, nullable=False, server_default="{}"),
+    Column("params_hash", Text, nullable=False),
+    Column("state", Text, nullable=False),  # running, succeeded, failed
+    Column("error", Text),
+    Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
+    Column("finished_at", DateTime(timezone=True)),
+    ForeignKeyConstraint(["project_id", "tree_hash"], ["trees.project_id", "trees.hash"]),
+    ForeignKeyConstraint(["project_id", "commit_hash"], ["commits.project_id", "commits.hash"]),
+)
+
+derived_numbers = Table(
+    "derived_numbers",
+    metadata,
+    Column("project_id", Text, primary_key=True),
+    Column("derivation_id", Text, primary_key=True),
+    Column("id", Text, primary_key=True),
+    Column("entry", JSONB, nullable=False),
+    Column("call_ids", ARRAY(Text), nullable=False),  # never empty: check in 0008
+    ForeignKeyConstraint(["project_id", "derivation_id"],
+                         ["derivations.project_id", "derivations.id"], ondelete="CASCADE"),
+)
+
+derivation_outputs = Table(
+    "derivation_outputs",
+    metadata,
+    Column("project_id", Text, primary_key=True),
+    Column("derivation_id", Text, primary_key=True),
+    Column("name", Text, primary_key=True),  # evaluation.json, ...
+    Column("blob_hash", BYTEA, nullable=False),
+    ForeignKeyConstraint(["project_id", "derivation_id"],
+                         ["derivations.project_id", "derivations.id"], ondelete="CASCADE"),
+    ForeignKeyConstraint(["project_id", "blob_hash"], ["blobs.project_id", "blobs.hash"],
+                         ondelete="CASCADE"),
 )
 
 

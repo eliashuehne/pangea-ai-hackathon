@@ -3,7 +3,7 @@
     "command": "cd backend && python3 -m twin_api.impact.cli run",
     "engine_call": "engine.objects_doc(state)",
     "note": "Written by the command from a real engine call; every value is the engine's answer. elapsed_ms is the measured run time of that call and differs between runs.",
-    "trimmed": "objects: the first object of each type, 5 of the 506 the engine returns"
+    "trimmed": "objects: the first object of each type, 5 of the 500 the engine returns"
   },
   "project_id": "valencia",
   "objects": [
@@ -2368,10 +2368,10 @@
       }
     },
     {
-      "id": "solar:GS-01",
+      "id": "solar:GS-04",
       "type": "solar_field",
-      "label": "Ground solar GS-01",
-      "size": 0.83,
+      "label": "Ground solar GS-04",
+      "size": 0.49,
       "size_unit": "MWp",
       "movable": true,
       "source": "systems/energy.geojson",
@@ -2381,48 +2381,24 @@
           [
             [
               [
-                -0.4266988,
-                39.4944325
+                -0.3952577,
+                39.4405335
               ],
               [
-                -0.4258024,
-                39.4944325
+                -0.3943614,
+                39.4405335
               ],
               [
-                -0.4258024,
-                39.4953288
+                -0.3943614,
+                39.4414299
               ],
               [
-                -0.4266988,
-                39.4953288
+                -0.3952577,
+                39.4414299
               ],
               [
-                -0.4266988,
-                39.4944325
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -0.4266988,
-                39.4935342
-              ],
-              [
-                -0.4258024,
-                39.4935342
-              ],
-              [
-                -0.4258024,
-                39.4944305
-              ],
-              [
-                -0.4266988,
-                39.4944305
-              ],
-              [
-                -0.4266988,
-                39.4935342
+                -0.3952577,
+                39.4405335
               ]
             ]
           ]

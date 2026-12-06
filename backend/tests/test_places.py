@@ -72,6 +72,15 @@ def test_maps_fields_and_filters_small_and_missing_population(client, monkeypatc
                       "region": "Lisbon", "population": 545245, "lat": 38.72, "lon": -9.15}
 
 
+def test_city_center_lookup_includes_smaller_places_without_changing_search(client, monkeypatch):
+    calls = stub(monkeypatch, RESULTS)
+    path = "/api/v1/places/suggest"
+    expanded = client.get(path, params={"q": "lisbon", "include_small": "true"}).json()["suggestions"]
+    assert any(place["name"] == "Lisbon Falls" and place["population"] == 4100 for place in expanded)
+    assert len(client.get(path, params={"q": "lisbon"}).json()["suggestions"]) == 1
+    assert calls == ["lisbon", "lisbon"]
+
+
 def test_short_query_returns_empty_without_calling_upstream(client, monkeypatch):
     calls = stub(monkeypatch, RESULTS)
     assert client.get("/api/v1/places/suggest", params={"q": " l "}).json() == {"suggestions": []}

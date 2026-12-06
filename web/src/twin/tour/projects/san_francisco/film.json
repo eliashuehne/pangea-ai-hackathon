@@ -1,0 +1,78 @@
+{
+  "note": "The flyover of San Francisco for the film, shorter than Valencia's (web/src/twin/tour/projects/valencia/film.json), opened with ?shot=film. No captions. Zooms count for a window 1024 wide. The camera comes in from the Bay over Downtown, passes the Marina (liquefaction), Twin Peaks (landslide) and the Sunset by the ocean (wildfire, coast), then the plan clears the zones and the camera pulls back over the whole city. San Francisco has no river zone and no move list, so the scene shows zones and plan only.",
+  "reference_width_px": 1024,
+  "camera": {
+    "default": {
+      "in": "cut"
+    },
+    "scenes": {
+      "film": {
+        "keys": [
+          { "t": 1.2, "longitude": -122.392, "latitude": 37.789, "zoom": 13.2, "pitch": 58, "bearing": -72, "speed": 0 },
+          { "t": 5.0, "longitude": -122.432, "latitude": 37.800, "zoom": 13.15, "pitch": 54, "bearing": -40 },
+          { "t": 9.0, "longitude": -122.447, "latitude": 37.757, "zoom": 13.0, "pitch": 54, "bearing": -12 },
+          { "t": 13.0, "longitude": -122.492, "latitude": 37.756, "zoom": 12.9, "pitch": 48, "bearing": 18 },
+          { "t": 17.0, "longitude": -122.468, "latitude": 37.766, "zoom": 12.55, "pitch": 38, "bearing": 8 },
+          { "t": 21.0, "longitude": -122.448, "latitude": 37.772, "zoom": 12.3, "pitch": 24, "bearing": 0, "speed": 0 }
+        ],
+        "start_speed": 0,
+        "end_speed": 0,
+        "tracks": {
+          "liquefaction": [
+            [3.0, 0],
+            [4.2, 1],
+            [18.4, 1],
+            [19.6, 0]
+          ],
+          "landslide": [
+            [6.6, 0],
+            [7.8, 1],
+            [18.4, 1],
+            [19.6, 0]
+          ],
+          "fire": [
+            [10.2, 0],
+            [11.4, 1],
+            [18.4, 1],
+            [19.6, 0]
+          ],
+          "coast": [
+            [10.8, 0],
+            [12.0, 1],
+            [18.4, 1],
+            [19.6, 0]
+          ],
+          "plan": [
+            [14.2, 0],
+            [18.2, 1]
+          ]
+        }
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "film",
+      "title": "From the Bay over Downtown, the Marina, Twin Peaks and the Sunset, the zones one after the other, then the plan and the whole city from above",
+      "duration_s": 22.0,
+      "view": {
+        "longitude": -122.392,
+        "latitude": 37.789,
+        "zoom": 13.2,
+        "pitch": 58,
+        "bearing": -72
+      },
+      "set": {
+        "mode": "today",
+        "all": false
+      },
+      "steps": [
+        { "at_s": 2.8, "set": { "on": { "liquefaction": true } } },
+        { "at_s": 6.4, "set": { "on": { "landslide": true } } },
+        { "at_s": 10.0, "set": { "on": { "fire": true, "coast": true } } },
+        { "at_s": 14.0, "set": { "mode": "plan" } },
+        { "at_s": 19.7, "set": { "on": { "liquefaction": false, "landslide": false, "fire": false, "coast": false } } }
+      ]
+    }
+  ]
+}

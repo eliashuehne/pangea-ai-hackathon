@@ -3,6 +3,7 @@ import { TilesRendererContext } from "3d-tiles-renderer/r3f";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { getLayer, type CityMeta, type FeatureCollection, type Grid } from "../api";
+import { useTwin } from "../core/store";
 import { createE1Uniforms, DISTRICT_MARK, drapeE1, E1_GLSL, type DistrictMark, type E1Uniforms } from "./e1";
 import { decodeElevation, flatPosition, tilesFrame, tilesPosition, waterLevel } from "./terrain";
 
@@ -13,13 +14,14 @@ import { decodeElevation, flatPosition, tilesFrame, tilesPosition, waterLevel } 
 
 /** The two plan layers the real city drapes: housing districts and freed land, from the API. */
 export function usePlanShapes(project: string) {
+  const proposal = useTwin((s) => s.proposal);
   const [plan, setPlan] = useState<{ districts?: FeatureCollection; freed?: FeatureCollection }>({});
   useEffect(() => {
     const ctl = new AbortController();
-    getLayer(project, "plan.districts", ctl.signal).then((districts) => setPlan((p) => ({ ...p, districts })), () => undefined);
-    getLayer(project, "plan.freed_land", ctl.signal).then((freed) => setPlan((p) => ({ ...p, freed })), () => undefined);
+    getLayer(project, "plan.districts", ctl.signal, proposal).then((districts) => setPlan((p) => ({ ...p, districts })), () => undefined);
+    getLayer(project, "plan.freed_land", ctl.signal, proposal).then((freed) => setPlan((p) => ({ ...p, freed })), () => undefined);
     return () => ctl.abort();
-  }, [project]);
+  }, [project, proposal]);
   return plan;
 }
 

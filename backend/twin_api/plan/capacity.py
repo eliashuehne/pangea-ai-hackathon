@@ -37,6 +37,8 @@ import math
 import sys
 from pathlib import Path
 
+from ..datacheck.geo import in_port, south_of_channel, turia_line
+from . import build as plan_build
 from ..paths import REPO_ROOT as ROOT
 from ..systems.common import Grid, load_config
 from ..systems.energy import floor_area
@@ -74,6 +76,18 @@ def summary(vals: list) -> dict:
 def cell_area_m2(grid: Grid, i: int) -> float:
     lat = grid.north - (i // grid.w + 0.5) * grid.px
     return (grid.px * 111320 * math.cos(math.radians(lat))) * (grid.px * 110574)
+
+
+_TURIA = []
+
+
+def v0f_excluded(lon: float, lat: float) -> bool:
+    """Plan v0f takes no receiving cell south of today's Turia channel or on port land."""
+    if not plan_build.EXCLUDE_V0F:
+        return False
+    if not _TURIA:
+        _TURIA.extend(turia_line())
+    return south_of_channel(lon, lat, _TURIA) or in_port(lon, lat)
 
 
 def load_cells(grid: Grid, plan_dir: Path = PLAN) -> dict:
@@ -157,7 +171,8 @@ def analyse(cfg: dict, grid: Grid, rows: dict, plan_meta: dict, fa: dict) -> dic
     eligible = [i for i, r in rows.items()
                 if r["role"] in stay_roles and r["inside_share"] in ("", "1", "1.0")
                 and grid.v("built_surface", i) > 0 and grid.v("land_cover:built-up", i) >= 0.5
-                and grid.green_share(i) < 0.5]
+                and grid.green_share(i) < 0.5
+                and not v0f_excluded(float(r["lon"]), float(r["lat"]))]
     used = {c["i"] for c in per_cell}
     moved_total = sum(c["moved_in"] for c in per_cell)
     limits = {}

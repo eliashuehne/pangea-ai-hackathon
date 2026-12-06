@@ -1,11 +1,18 @@
 name: pangea-digital-twin
 
+x-llm-env: &llm-env
+  SAVE_CITY_LLM_PROVIDER: ${SAVE_CITY_LLM_PROVIDER:-}
+  NVIDIA_API_KEY: ${NVIDIA_API_KEY:-${TWIN_DEPLOY_NVIDIA_API_KEY:-}}
+  NVIDIA_NIM_MODEL: ${NVIDIA_NIM_MODEL:-}
+  NOUS_API_KEY: ${NOUS_API_KEY:-}
+  NOUS_MODEL: ${NOUS_MODEL:-}
+
 x-backend: &backend
   build:
     context: .
     dockerfile: backend/Dockerfile
   image: pangea-digital-twin-backend:dev
-  environment:
+  environment: &backend-env
     DATABASE_URL: postgresql://twin:${POSTGRES_PASSWORD:-twin}@db:5432/twin
     TWIN_DATA_SOURCE: ${TWIN_DATA_SOURCE:-postgis}
     TWIN_FIXTURE_ROOT: /app/repo
@@ -43,6 +50,8 @@ services:
 
   api:
     <<: *backend
+    environment:
+      <<: [*backend-env, *llm-env]
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -55,6 +64,9 @@ services:
   worker:
     <<: *backend
     command: ["python", "-m", "twin_api.worker"]
+    # A deploy recreates the worker. On SIGTERM Procrastinate takes no new job and lets the
+    # running one finish; an import takes about 4 minutes, so the stop waits up to 15.
+    stop_grace_period: 15m
     environment:
       DATABASE_URL: postgresql://twin:twin@db:5432/twin
       TWIN_DATA_SOURCE: ${TWIN_DATA_SOURCE:-postgis}
@@ -66,6 +78,7 @@ services:
       # Open data for what PangeAI lacks (twin_api.opendata): live, replay or auto.
       OPENDATA_MODE: ${OPENDATA_MODE:-auto}
       PANGEAI_TOKEN_FILE: /app/auth/pangeai.json
+      <<: *llm-env
       # The worker's receipts and downloads: <root>/data/calllog.jsonl and data/raw/.
       CALLLOG_ROOT: /app/assets/pangeai
       CALLLOG_SCRIPT: /app/repo/scripts/calllog.py

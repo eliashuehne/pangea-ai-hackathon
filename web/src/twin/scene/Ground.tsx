@@ -1,10 +1,11 @@
 import { useEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { Grid } from "../api";
 import { MODEL, MODEL_GROUND_GLOW, MODEL_SURROUND } from "../look";
-import { shared } from "../materials";
+import { GROUND_SHADING, shared } from "../materials";
 import { NO_SURROUND, type Surround } from "./surroundings";
-import { coverTexture, worldExtent } from "./textures";
+import { coverTexture, hazeWidth, worldExtent } from "./textures";
 
 const WORLD = 90_000;
 
@@ -15,51 +16,17 @@ export interface Photo {
 }
 
 /**
- * Keeps up to `maxSamplers` textures so shaders never exceed WebGL's 16-sampler
- * limit when an ortho set contains many 25 cm tiles: preserves the 2 coarsest
- * overview photos and composites the rest onto one 4096x4096 CanvasTexture.
+ * Keeps at most `maxTextures - reserved` photos so the shaders never exceed the
+ * GPU's texture-unit budget: `reserved` slots cover the cover map, surroundings,
+ * shadow maps and a margin. `photos` is coarsest first, so the coarsest photos
+ * are dropped and the fine core tiles always survive at native pixels.
  */
-export function usePackedPhotos(photos: Photo[], maxSamplers = 8): Photo[] {
-  const { packed, created } = useMemo(() => {
-    if (photos.length <= maxSamplers) return { packed: photos, created: null as THREE.Texture | null };
-    const overview = photos.slice(0, 2);
-    const fine = photos.slice(2);
-    let minX = Infinity;
-    let minZ = Infinity;
-    let maxX = -Infinity;
-    let maxZ = -Infinity;
-    for (const p of fine) {
-      minX = Math.min(minX, p.extent[0]);
-      minZ = Math.min(minZ, p.extent[1]);
-      maxX = Math.max(maxX, p.extent[2]);
-      maxZ = Math.max(maxZ, p.extent[3]);
-    }
-    const size = 4096;
-    const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d");
-    if (ctx && maxX > minX && maxZ > minZ) {
-      for (const p of fine) {
-        const img = p.texture.image as CanvasImageSource | undefined;
-        if (!img) continue;
-        const dx = ((p.extent[0] - minX) / (maxX - minX)) * size;
-        const dy = ((p.extent[1] - minZ) / (maxZ - minZ)) * size;
-        const dw = ((p.extent[2] - p.extent[0]) / (maxX - minX)) * size;
-        const dh = ((p.extent[3] - p.extent[1]) / (maxZ - minZ)) * size;
-        ctx.drawImage(img, dx, dy, dw, dh);
-      }
-    }
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
-    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-    tex.needsUpdate = true;
-    return { packed: [...overview, { texture: tex, extent: [minX, minZ, maxX, maxZ] as Photo["extent"] }], created: tex };
-  }, [photos, maxSamplers]);
-
-  useEffect(() => () => created?.dispose(), [created]);
-  return packed;
+export function usePackedPhotos(photos: Photo[], reserved = 6): Photo[] {
+  const maxTextures = useThree((s) => s.gl.capabilities.maxTextures);
+  return useMemo(() => {
+    const budget = Math.max(0, maxTextures - reserved);
+    return photos.length <= budget ? photos : photos.slice(photos.length - budget);
+  }, [photos, maxTextures, reserved]);
 }
 
 /**
@@ -67,11 +34,14 @@ export function usePackedPhotos(photos: Photo[], maxSamplers = 8): Photo[] {
  * FBM detail; photo mode lays aerial photos over it, coarsest first, with subtle
  * close-range micro-detail and roughness variation.
  *
- * Model look, map mode: outside the land cover grid the ground shows the surroundings
- * (scene/surroundings.ts): the region as a faint map with the open sea in the water colour, or the
- * pale base tone where the project has no wide photos. The painted ground runs out into them over
- * MODEL_SURROUND.edge of the grid's width. A cell without a class shows the surroundings as well;
- * where the project has none it keeps the colour of the class "none".
+ * Model look: outside the land cover grid the ground shows a placeholder for the region
+ * (MODEL_SURROUND in look.ts). Without photos the colours of the grid's rim run on, blurred and
+ * with a calm structure; with wide aerial photos of the project the region shows in the colours of
+ * the land cover with the open sea in the water colour (scene/surroundings.ts). The painted ground
+ * runs out into it over MODEL_SURROUND.edge of the grid's width. A cell without a class shows the
+ * photos as well; where the project has none it keeps the colour of the class "none". Everything
+ * fades into the haze of the time of day with the distance from the grid, in both ground modes, so
+ * no frame shows the end of the plate.
  */
 export function Ground({
   cover,
@@ -90,8 +60,7 @@ export function Ground({
   const { material, coverTex } = useMemo(() => {
     const tex = coverTexture(cover);
     const m = new THREE.MeshStandardMaterial({
-      roughness: 0.94,
-      metalness: 0,
+      ...GROUND_SHADING,
       // Push the ground slightly away so the sea (+12 cm) and road/overlay ribbons never Z-fight with it from afar.
       polygonOffset: true,
       polygonOffsetFactor: 8,
@@ -104,9 +73,10 @@ export function Ground({
     const uniforms: Record<string, THREE.IUniform> = {
       uCover: { value: tex },
       uExtent: { value: extent },
-      uBase: { value: new THREE.Color(MODEL_SURROUND.base) },
       uGlow: { value: MODEL ? MODEL_GROUND_GLOW : 0 },
       uNight: shared.uNight,
+      uHaze: shared.uHaze,
+      uHazeWidth: { value: MODEL ? hazeWidth(cover, WORLD) : 0 },
     };
     around.forEach((s, i) => {
       uniforms[`uAround${i}`] = { value: s.texture };
@@ -153,9 +123,10 @@ export function Ground({
           `#include <common>
           uniform sampler2D uCover;
           uniform vec4 uExtent;
-          uniform vec3 uBase;
           uniform float uGlow;
           uniform float uNight;
+          uniform vec3 uHaze;
+          uniform float uHazeWidth;
           ${decls}
           ${aroundDecls}
           varying vec3 vWorld;
@@ -186,7 +157,11 @@ export function Ground({
           ${
             model
               ? `{
-            vec3 around = uBase;
+            // Placeholder beyond the grid: the colours of the grid's rim as a soft wash, with a calm structure.
+            vec2 gridOut = max(abs(vWorld.xz - 0.5 * (uExtent.xy + uExtent.zw)) - 0.5 * (uExtent.zw - uExtent.xy), 0.0);
+            float rimFar = clamp(length(gridOut) / uHazeWidth, 0.0, 1.0);
+            vec3 around = textureLod(uCover, clamp(cuv, 0.0, 1.0), ${MODEL_SURROUND.rimBlur[0].toFixed(2)} + ${(MODEL_SURROUND.rimBlur[1] - MODEL_SURROUND.rimBlur[0]).toFixed(2)} * smoothstep(0.0, 0.25, rimFar)).rgb;
+            around *= ${(1 - 0.5 * (MODEL_SURROUND.structure[0] + MODEL_SURROUND.structure[1])).toFixed(3)} + ${MODEL_SURROUND.structure[0].toFixed(3)} * gfbm(vWorld.xz * 0.0009 + 3.1) + ${MODEL_SURROUND.structure[1].toFixed(3)} * gfbm(vWorld.xz * 0.0037 + 11.9);
             ${aroundLayers}
             float inGrid = smoothstep(0.0, ${MODEL_SURROUND.edge.toFixed(3)}, min(min(cuv.x, 1.0 - cuv.x), min(cuv.y, 1.0 - cuv.y)))${around.length ? " * coverTexel.a" : ""};
             ground = mix(around, ground, inGrid);
@@ -211,9 +186,17 @@ export function Ground({
           "#include <emissivemap_fragment>",
           `#include <emissivemap_fragment>
           totalEmissiveRadiance += diffuseColor.rgb * uGlow * (1.0 - uNight);`,
+        )
+        .replace(
+          "#include <opaque_fragment>",
+          `#include <opaque_fragment>
+          if (uHazeWidth > 0.0) {
+            vec2 hazeOut = max(abs(vWorld.xz - 0.5 * (uExtent.xy + uExtent.zw)) - 0.5 * (uExtent.zw - uExtent.xy), 0.0);
+            gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, smoothstep(0.0, 1.0, length(hazeOut) / uHazeWidth));
+          }`,
         );
     };
-    m.customProgramCacheKey = () => `ground-v3-${mode}-${used.length}-${around.length}-${MODEL ? "model" : "photoreal"}`;
+    m.customProgramCacheKey = () => `ground-v4-${mode}-${used.length}-${around.length}-${MODEL ? "model" : "photoreal"}`;
     return { material: m, coverTex: tex };
   }, [cover, packed, mode, surround]);
 

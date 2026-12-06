@@ -1,0 +1,339 @@
+{
+ "area": "plan",
+ "numbers": [
+  {
+   "id": "venice.plan.flood_river.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the river flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_river",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.flood_coast.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the coastal flood zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.flood_coast",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.liquefaction.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the liquefaction zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.liquefaction",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.landslide.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the landslide zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.landslide",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.wildfire.residents_in_zone",
+   "unit": "residents",
+   "text": "Residents of Venice in the wildfire zone after the Make Room rule, counted on the 200 m grid: residents per cell after the moves times the cell's zone share.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Residents per cell after the moves, times the zone band of the 200 m grid, summed.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zone_after_plan_grid.wildfire",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.zone_cells.residents",
+   "unit": "residents",
+   "text": "Residents of Venice still on cells with any share in a counted zone after the Make Room rule, counted whole: the residents the rule finds no room for, on the cells with the smallest zone shares.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_on_zone_cells_after",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.any_zone.residents_lower",
+   "unit": "residents",
+   "text": "Residents of Venice in at least one counted zone after the Make Room rule, lower bound: per cell the largest zone share times the residents after the moves, summed over the 200 m grid.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_in_zones_after_plan_lower",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.out_of_zones.residents_lower",
+   "unit": "residents",
+   "text": "Residents of Venice the Make Room rule takes out of the counted zones: residents in at least one zone today minus after the moves, both as lower bounds on the 200 m grid.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.residents_out_of_zones_lower",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.moves.residents",
+   "unit": "residents",
+   "text": "Residents of Venice who move off cells in a counted zone under the Make Room rule, counted on the 200 m grid.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.moved",
+    "round": 0
+   },
+   "used_in": [
+    "twin",
+    "film"
+   ]
+  },
+  {
+   "id": "venice.plan.unhoused.residents",
+   "unit": "residents",
+   "text": "Residents of Venice on zone cells for whom the rule finds no room on safe built land below the density cap.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.not_housed",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "venice.plan.moves.mean_distance_m",
+   "unit": "m",
+   "text": "Mean straight-line distance of a move, between the centres of 1000 m blocks, weighted by residents.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.mean_move_m",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "venice.plan.moves.max_distance_m",
+   "unit": "m",
+   "text": "Longest straight-line distance of a move, between the centres of 1000 m blocks.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "Make Room allocation on 1000 m blocks of the 200 m grid.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.longest_move_m",
+    "round": 0
+   },
+   "used_in": [
+    "twin"
+   ]
+  },
+  {
+   "id": "venice.plan.density_cap.residents_per_ha",
+   "unit": "residents per ha",
+   "text": "Density cap of the rule: the 90th percentile of residents per hectare over today's populated cells of Venice.",
+   "source": {
+    "kind": "script",
+    "script": "backend/twin_api/plan/city.py",
+    "command": "uv run python -m twin_api.plan.city --project venice --hazards 93cac3d7cd87c624 --cover 07341e46fa9d2e1a --check cfd6485b740a304d (from backend/)",
+    "inputs": [
+     "data/raw/93cac3d7cd87c624_export-grid-population-built-surface-flo.tif",
+     "data/raw/07341e46fa9d2e1a_export-grid-land-cover-elevation-slope-s.tif"
+    ],
+    "call_ids": [
+     "93cac3d7cd87c624",
+     "07341e46fa9d2e1a"
+    ],
+    "step": "90th percentile of residents per hectare over populated cells.",
+    "output": "plan/venice/plan_meta.json",
+    "path": "stats.density_cap_per_ha",
+    "round": 1
+   },
+   "used_in": [
+    "twin"
+   ]
+  }
+ ]
+}

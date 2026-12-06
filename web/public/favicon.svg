@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .disc { fill: #1b1f24; }
+    .building { stroke: #fff; }
+    @media (prefers-color-scheme: dark) {
+      .disc { fill: #fff; }
+      .building { stroke: #1b1f24; }
+    }
+  </style>
+  <circle class="disc" cx="16" cy="16" r="16"/>
+  <path class="building" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"
+    d="M12 22V10h8v12 M12 14H9v8h14V13h-3 M15 13h2m-2 3h2m-2 6v-3h2v3"/>
+</svg>
