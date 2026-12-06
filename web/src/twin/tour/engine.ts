@@ -618,19 +618,54 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     return { cam, vel: velocity };
   }
 
-  /** Play from scene i exactly as the full flight would reach it. */
-  function start(i: number, { only = false, lead_s = 0 }: { only?: boolean; lead_s?: number } = {}) {
+  /**
+   * Cut to the first frame of scene i as a shot of its own: its own camera, its own switches, and everything
+   * the scene itself starts still at zero. Does not start the clock.
+   */
+  function cueOwn(i: number) {
+    pending = null;
+    later = null;
+    closeCard();
+    const s = scenes[i];
+    applyScene(i, false, true);
+    const known = new Set(twin.controls().map((c) => c.id));
+    const started = Object.entries(s.set?.on ?? {}).filter(([id, on]) => on && known.has(id));
+    if (started.length) twin.set({ progress: Object.fromEntries(started.map(([id]) => [id, 0])) });
+    setTracks(s, 0, true);
+    const cam = pathAt(s, 0);
+    velocity = zeroVelocity();
+    lastSet = null;
+    putCamera(cam, 0);
+    index = i;
+    sceneT = 0;
+    fired = 0;
+    endAnnounced = false;
+    anchor = null;
+    veilS = 0;
+    cued = true;
+    userMoved = false;
+    phase = "paused";
+    caption = null;
+    notify();
+    return { cam, vel: velocity };
+  }
+
+  /**
+   * Play from scene i exactly as the full flight would reach it. With `own` the scene is a shot of its own:
+   * it starts from its own first frame, not from the end of the scene before it.
+   */
+  function start(i: number, { only = false, lead_s = 0, own = false }: { only?: boolean; lead_s?: number; own?: boolean } = {}) {
     if (!scenes.length) return;
-    const from = cue(i);
+    const from = own ? cueOwn(i) : cue(i);
     const begin = () => {
       const play = () => {
         single = only;
         auto = !only;
-        enter(i, { cam: from.cam, vel: from.vel });
+        enter(i, { cam: from.cam, vel: from.vel, how: own ? "cut" : undefined });
         run();
         emit("start", { only });
       };
-      if (scenes[i].in === "dissolve") whenCopied(play);
+      if (!own && scenes[i].in === "dissolve") whenCopied(play);
       else play();
     };
     if (lead_s > 0) pending = { left: lead_s, index: i, begin };
@@ -844,7 +879,7 @@ export function createTour(file: TourFile, plan: CameraPlan = {}) {
     prev,
     restart,
     go: (id: string | number) => (find(id) >= 0 ? go(find(id)) : undefined),
-    start: (id: string | number = 0, opts?: { only?: boolean; lead_s?: number }) => (find(id) >= 0 ? start(find(id), opts) : undefined),
+    start: (id: string | number = 0, opts?: { only?: boolean; lead_s?: number; own?: boolean }) => (find(id) >= 0 ? start(find(id), opts) : undefined),
     showEnd: (id: string | number) => (find(id) >= 0 ? showEnd(find(id)) : undefined),
     state,
   };

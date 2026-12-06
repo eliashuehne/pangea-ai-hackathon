@@ -45,7 +45,7 @@ Before `Space` was pressed once, the arrow keys step through the scenes by hand:
 
 A take begins once `<body data-ready="1">` is set, the signal recorders wait for, and then after the lead time. The flight has one time source: the `dt` of the frame loop, the same the store steps with. A recorder that sets the page clock therefore records it at true speed, a frame drawn with `dt` 0 moves nothing, and a take started twice gives the same pictures.
 
-The page fires the window event `twin:tour` with `detail.type` `start`, `scene`, `step`, `hold` (a single scene ended), `end` (the list ended), `pause`, `resume`, `restart`. The same list is in `twin.shared.tour.log`. `twin.shared.tour` has `scenes`, `total_s`, `start(id, { only, lead_s })`, `go(id)`, `showEnd(id)`, `play()`, `pause()`, `toggle()`, `next()`, `prev()`, `restart()` and `state()` (`{ phase, index, scene, scene_t, total_t, holding, auto, single }`), with the names of the deck.gl twin. For a recorder that waits for the take: `twin.shared.tour.log.some((e) => e.type === "start")`.
+The page fires the window event `twin:tour` with `detail.type` `start`, `scene`, `step`, `hold` (a single scene ended), `end` (the list ended), `pause`, `resume`, `restart`. The same list is in `twin.shared.tour.log`. `twin.shared.tour` has `scenes`, `total_s`, `start(id, { only, lead_s, own })`, `go(id)`, `showEnd(id)`, `play()`, `pause()`, `toggle()`, `next()`, `prev()`, `restart()` and `state()` (`{ phase, index, scene, scene_t, total_t, holding, auto, single }`), with the names of the deck.gl twin. For a recorder that waits for the take: `twin.shared.tour.log.some((e) => e.type === "start")`.
 
 ## A scene
 

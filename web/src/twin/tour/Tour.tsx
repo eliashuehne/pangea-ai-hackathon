@@ -25,7 +25,7 @@ function wantedStart(tour: TourEngine) {
     return null;
   }
   const lead_s = q.has("lead") ? Math.max(0, Number(q.get("lead")) || 0) : LEAD_S;
-  return { index, play: !wanted || shot != null || q.get("play") === "1", only: !!wanted, lead_s };
+  return { index, play: !wanted || shot != null || q.get("play") === "1", only: !!wanted, own: shot != null, lead_s };
 }
 
 const INTERACTIVE = 'input, textarea, select, button, a, [contenteditable="true"], [role="switch"], [role="radio"], [role="menuitem"]';
@@ -88,7 +88,7 @@ export function Tour({ project }: { project: string }) {
     if (!begun.current && document.body.dataset.ready === "1") {
       begun.current = true;
       const wanted = wantedStart(tour);
-      if (wanted) tour.start(wanted.index, { only: wanted.only, lead_s: wanted.lead_s });
+      if (wanted) tour.start(wanted.index, { only: wanted.only, lead_s: wanted.lead_s, own: wanted.own });
     }
     const out = tour.frame(dt);
     arm.current = out.arm;
