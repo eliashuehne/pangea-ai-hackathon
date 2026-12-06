@@ -2,7 +2,7 @@
 // Modules do not touch the DOM, except inside a slot they asked for with ctx.ui.slot(name).
 
 import { PALETTE } from './style.js';
-import { formatValue } from './numbers.js';
+import { formatValue, receiptOf, isUnverified, sourceText } from './numbers.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const keyLabel = (k) => ({ space: 'Space', left: '←', right: '→', up: '↑', down: '↓', escape: 'Esc' }[k] || String(k).toUpperCase());
@@ -18,17 +18,17 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
         <div class="sub">Valencia · digital twin</div>
       </header>
       <div class="seg" id="mode">
-        <button data-mode="today">Today</button>
-        <button data-mode="plan">Plan</button>
+        <button id="mode-today" data-mode="today" aria-label="Show the city today">Today</button>
+        <button id="mode-plan" data-mode="plan" aria-label="Show the plan">Plan</button>
         <kbd>P</kbd>
       </div>
       <h2>Worst cases</h2>
       <div id="control-list"></div>
-      <button id="all" class="wide">All worst cases<kbd>0</kbd></button>
+      <button id="all" class="wide" aria-label="All worst cases on or off">All worst cases<kbd>0</kbd></button>
       <div id="slot-tour" class="slot"></div>
       <div id="legend"></div>
       <div id="status"></div>
-      <footer>Every number opens its receipt. <button id="help-btn" class="link">Keys <kbd>?</kbd></button></footer>
+      <footer>Click a project to see its numbers and the toolkit call behind each one. <button id="help-btn" class="link">Keys <kbd>?</kbd></button></footer>
     </aside>
     <aside id="card" hidden></aside>
     <div id="caption" hidden></div>
@@ -69,7 +69,10 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
     if (!id) return '';
     const n = numbers.get(id);
     if (!n) return `<span class="num missing" title="${esc(id)} is not in data/numbers.json">no receipt</span>`;
-    return `<span class="num" title="${esc(n.unit || '')} · receipt ${esc(n.call_id || 'missing')}">${esc(formatValue(n.value))}</span>`;
+    const receipt = receiptOf(n);
+    // A counter shows a value only when the registry entry is verified and carries its receipt.
+    if (!receipt || n.value == null) return `<span class="num missing" title="${esc(id)} is in the registry but not verified yet">no receipt</span>`;
+    return `<span class="num" title="${esc(n.text || n.unit || '')} Receipt ${esc(receipt)}.">${esc(formatValue(n.value))}</span>`;
   }
 
   function sync() {
@@ -83,7 +86,7 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
       listSignature = signature;
       el.list.innerHTML = controls
         .map((c) => `
-          <button class="ctl" data-id="${esc(c.id)}" style="--c:${esc(c.color || PALETTE.text)}">
+          <button class="ctl" id="ctl-${esc(c.id)}" data-id="${esc(c.id)}" aria-label="${esc(c.label)}: on or off" style="--c:${esc(c.color || PALETTE.text)}">
             <span class="dot"></span>
             <span class="lbl">${esc(c.label)}${c.note ? `<small>${esc(c.note)}</small>` : ''}</span>
             ${counterFor(c)}
@@ -93,7 +96,10 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
         .join('');
       bars = controls.map((c) => ({ id: c.id, node: el.list.querySelector(`button[data-id="${CSS.escape(c.id)}"] .bar i`) }));
     }
-    for (const b of el.list.querySelectorAll('button[data-id]')) b.classList.toggle('on', !!state.on[b.dataset.id]);
+    for (const b of el.list.querySelectorAll('button[data-id]')) {
+      b.classList.toggle('on', !!state.on[b.dataset.id]);
+      b.setAttribute('aria-pressed', String(!!state.on[b.dataset.id]));
+    }
     const worst = controls.filter((c) => (c.group ?? 'worst') === 'worst');
     el.all.classList.toggle('on', worst.length > 0 && worst.every((c) => state.on[c.id]));
     el.all.hidden = worst.length === 0;
@@ -122,24 +128,33 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
   function rowHTML(row) {
     let { value, unit, receipt } = row;
     let missing = false;
+    let unverified = false;
+    let origin = '';
+    let hint = '';
     if (row.number) {
       const n = numbers.get(row.number);
       if (n) {
         value = n.value;
         unit = unit ?? n.unit;
-        receipt = n.call_id ?? null;
+        receipt = receiptOf(n);
+        unverified = isUnverified(n);
+        hint = n.text || '';
+        if (!receipt && !unverified) origin = sourceText(n);
       } else missing = true;
     }
-    const val = missing
-      ? `<span class="badge missing" title="${esc(row.number)} is not in data/numbers.json">receipt missing</span>`
-      : `<b>${esc(formatValue(value))}</b>${unit ? ` <span class="unit">${esc(unit)}</span>` : ''}`;
+    let val;
+    if (missing) val = `<span class="badge missing" title="${esc(row.number)} is not in data/numbers.json">receipt missing</span>`;
+    else if (row.number && value == null) val = '<span class="badge pending">not verified yet</span>';
+    else val = `<b>${esc(formatValue(value))}</b>${unit ? ` <span class="unit">${esc(unit)}</span>` : ''}`;
     let proof = '';
-    if (!missing) {
+    if (!missing && !(row.number && value == null)) {
       if (receipt) proof = `<button class="receipt" data-call="${esc(receipt)}" title="Show the logged toolkit call">${esc(receipt)}</button>`;
+      else if (unverified) proof = '<span class="badge pending">not verified yet</span>';
+      else if (origin) proof = `<span class="source-note">source: ${esc(origin)}</span>`;
       else if (row.status) proof = `<span class="badge pending">${esc(row.status)}</span>`;
       else if (receipt === null) proof = '<span class="badge pending">no receipt yet</span>';
     }
-    return `<div class="row"><span class="label">${esc(row.label)}</span><span class="val">${val}</span><span class="proof">${proof}</span></div>`;
+    return `<div class="row"${hint ? ` title="${esc(hint)}"` : ''}><span class="label">${esc(row.label)}</span><span class="val">${val}</span><span class="proof">${proof}</span></div>`;
   }
 
   /**
@@ -157,7 +172,7 @@ export function createUI({ state, controls, modules, numbers, io, keys, legends,
     }
     el.card.hidden = false;
     el.card.innerHTML = `
-      <button class="close" title="Close (Esc)">×</button>
+      <button class="close" id="card-close" aria-label="Close" title="Close (Esc)">×</button>
       ${c.kicker ? `<div class="kicker">${esc(c.kicker)}</div>` : ''}
       <h3>${esc(c.title || '')}</h3>
       <div class="rows">${(c.rows || []).map(rowHTML).join('')}</div>
