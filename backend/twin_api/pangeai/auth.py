@@ -26,7 +26,8 @@ from mcp.shared.auth import OAuthClientInformationFull, OAuthClientMetadata, OAu
 # headless server nothing listens: the browser shows a failed page whose address
 # carries the code, and the person pastes that address into the terminal.
 CALLBACK_PORT = 8765
-REDIRECT_URI = f"http://localhost:{CALLBACK_PORT}/callback"
+# PangeAI accepts http redirects only on a loopback IP, not the name localhost.
+REDIRECT_URI = f"http://127.0.0.1:{CALLBACK_PORT}/callback"
 
 
 class FileTokenStorage:
@@ -138,7 +139,7 @@ def oauth_provider(path: Path, *, interactive: bool, server_url: str | None = No
         print("\n1. Open this address in a browser where you can sign in to PangeAI:\n", file=sys.stderr)
         print(url, file=sys.stderr)
         print(
-            "\n2. Approve. The browser then tries to open localhost:8765 and shows an error page."
+            "\n2. Approve. The browser then tries to open 127.0.0.1:8765 and shows an error page."
             "\n3. Copy that page's full address from the address bar and paste it here.\n",
             file=sys.stderr,
         )

@@ -54,7 +54,7 @@ docker compose -p pangea-twin -f compose.yaml -f compose.prod.yaml --env-file /s
   run --rm worker python -m twin_api.pangeai login
 ```
 
-The command prints a sign-in address. Open it in the browser on the Mac, sign in with the hackathon PangeAI account and approve. The browser then tries to open `localhost:8765` and shows an error page: copy that page's full address and paste it into the terminal. On a machine with a browser, `login --listen --open` opens the page and takes the redirect itself, so nothing needs pasting; the token file can then be copied into the `pangeai-auth` volume.
+The command prints a sign-in address. Open it in the browser on the Mac, sign in with the hackathon PangeAI account and approve. The browser then tries to open `127.0.0.1:8765` and shows an error page: copy that page's full address and paste it into the terminal. On a machine with a browser, `login --listen --open` opens the page and takes the redirect itself, so nothing needs pasting; the token file can then be copied into the `pangeai-auth` volume.
 
 ## Bringing the server's receipts into the repo
 
@@ -64,7 +64,7 @@ Judges re-run numbers from `data/calllog.jsonl` in the repo, so calls the worker
 docker compose -p pangea-twin ... exec worker python -m twin_api.receipts export --into /tmp/out
 docker compose -p pangea-twin ... cp worker:/tmp/out /tmp/server-receipts
 # on a checkout, then commit data/calllog.jsonl and data/raw/
-uv run --project backend python -m twin_api.receipts export --from /tmp/server-receipts
+cd backend && uv run python -m twin_api.receipts export --from /tmp/server-receipts
 ```
 
 The export appends only calls whose `tool_use_id` is not yet in the log and copies missing export files.

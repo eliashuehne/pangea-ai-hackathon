@@ -1,7 +1,7 @@
 """PangeAI connection of the worker.
 
   python -m twin_api.pangeai login    one-time browser approval; stores the token
-      --listen  take the browser's redirect on localhost:8765 (machine with a browser)
+      --listen  take the browser's redirect on 127.0.0.1:8765 (machine with a browser)
       --open    also open the approval page in the default browser
   python -m twin_api.pangeai status   checks that the stored token works
 
