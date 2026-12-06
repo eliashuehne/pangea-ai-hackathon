@@ -16,7 +16,8 @@
 // The switch plays two phases. First the plasmodium explores the safe streets from the start district
 // (reach_m), as in Fig. 1 of the paper. Then the tubes adapt as in Fig. 4: most die, a few thicken.
 
-import { PALETTE, rgb } from '../core/style.js';
+import { PALETTE, rgb, E1 } from '../core/style.js';
+import * as e1 from './e1/network.js'; // the look E1, used when E1 is on
 
 const EXPLORE_SHARE = 0.18; // share of the playback for the exploration front (display choice)
 const WIDTH_MAX_M = 34; // width of a tube with r = 255 (display choice)
@@ -113,7 +114,7 @@ export default {
         pickable: true
       }));
     }
-    return layers;
+    return E1 ? e1.growth(layers) : layers;
   },
 
   onClick(info) {
