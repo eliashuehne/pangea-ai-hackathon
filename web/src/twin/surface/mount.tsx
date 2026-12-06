@@ -21,6 +21,7 @@ import { twinHost } from "./host";
 import { createSurface, type Surface } from "./index.js";
 import { keys } from "./keys";
 import { withLead } from "./leads.js";
+import { CityChatPanel } from "./CityChatPanel";
 import { ProposalPanel } from "./ProposalPanel";
 import { SmartPlannerPopover } from "./SmartPlannerPopover";
 import { connect, ui } from "./ui";
@@ -53,6 +54,7 @@ export default function SurfaceMount(props: SurfaceMountProps) {
   const plannerOn = usePlanner((s) => s.on);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [proposalsOpen, setProposalsOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const saveCity = useSaveCity(props, plannerOn);
   const recording = ["shot", "scene", "tour", "autoplay", "film"].some((k) =>
     new URLSearchParams(window.location.search).has(k),
@@ -84,6 +86,7 @@ export default function SurfaceMount(props: SurfaceMountProps) {
       ],
       openTool(id) {
         if (id === "proposals") setProposalsOpen(true);
+        else if (id === "chat") setChatOpen(true);
         else if (id === "planner") setPlanner({ on: !latest.current.plannerOn });
         else if (id === "settings") setSettingsOpen(true);
         else if (id === "data") latest.current.navigate(`/projects/${encodeURIComponent(props.project)}/data`);
@@ -190,6 +193,12 @@ export default function SurfaceMount(props: SurfaceMountProps) {
         <ViewOptions value={props.view} onChange={props.changeView} layout="compact" />
       </SidePanel>
       <ProposalPanel project={props.project} open={proposalsOpen} onOpenChange={setProposalsOpen} />
+      <CityChatPanel
+        project={props.project}
+        cityName={props.cityName || props.project}
+        open={chatOpen}
+        onOpenChange={setChatOpen}
+      />
     </>
   );
 }

@@ -45,6 +45,7 @@ function barHTML(S, st) {
     </div>${algos}
     ${grounds || times ? `<span class="o2-sep"></span>${grounds}${times}` : ''}
     ${st.flight ? `<button class="o2-chip primary" id="o2-flight" data-act="flight" title="${st.flight.generated ? 'Play changes' : 'Start the flight'}${hasKey(S, 'space') ? ' (Space)' : ''}">${ICON.play}<span>${st.flight.generated ? (st.flight.paused ? 'Resume' : 'Play changes') : 'Flight'}</span></button>` : ''}
+    <button class="o2-chip icon" id="o2-chat" data-tool="chat" style="--c:var(--o2-ink-3)" aria-label="Ask about this city" title="Ask about this city">${ICON.chat}</button>
     <button class="o2-chip icon${S.view.menu ? ' on' : ''}" id="o2-more" data-act="menu" style="--c:var(--o2-ink-3)" aria-expanded="${S.view.menu}" aria-label="Layers and data" title="Layers and data">${ICON.more}${layersOn ? `<span class="o2-count">${layersOn}</span>` : ''}</button>`;
 }
 
@@ -156,7 +157,7 @@ export function click(S, e) {
     if (host.open) e.preventDefault(), host.open(link.getAttribute('href'));
     return render(S), true;
   }
-  const tool = e.target.closest('.o2-menu button[data-tool]');
+  const tool = e.target.closest('button[data-tool]');
   if (tool) {
     S.view.menu = false;
     render(S);
