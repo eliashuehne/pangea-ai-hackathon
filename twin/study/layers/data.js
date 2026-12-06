@@ -220,6 +220,84 @@ export async function loadData(io, log = () => {}) {
     for (const poly of f.geometry.coordinates) for (const c of cellsOfRect(poly[0])) freedUse[c] = first + 1;
   }
 
+  // ---- city systems (systems/sites.geojson): cells and shapes by kind
+  const inRing = (x, y, ring) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  };
+  /** Cells of the 100 m grid whose centre lies inside a polygon. */
+  const cellsOfPolygon = (poly) => {
+    const ring = poly[0];
+    let w = Infinity;
+    let e = -Infinity;
+    let so = Infinity;
+    let no = -Infinity;
+    for (const [x, y] of ring) {
+      if (x < w) w = x;
+      if (x > e) e = x;
+      if (y < so) so = y;
+      if (y > no) no = y;
+    }
+    const out = [];
+    const x0 = Math.max(0, Math.floor((w - g100.west) / g100.dx));
+    const x1 = Math.min(W - 1, Math.floor((e - g100.west) / g100.dx));
+    const y0 = Math.max(0, Math.floor((g100.north - no) / g100.dy));
+    const y1 = Math.min(H - 1, Math.floor((g100.north - so) / g100.dy));
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const cx = g100.west + (x + 0.5) * g100.dx;
+        const cy = g100.north - (y + 0.5) * g100.dy;
+        if (inRing(cx, cy, ring) && !poly.slice(1).some((hole) => inRing(cx, cy, hole))) out.push(y * W + x);
+      }
+    }
+    return out;
+  };
+  const pvCell = new Uint8Array(N); // cells with solar on roofs
+  const spotCell = new Uint8Array(N); // cells of a heat spot
+  const groundPvBin = new Float32Array(N);
+  const spotBin = new Float32Array(N);
+  const TREE_SPACING_M = 28; // display assumption: one tree symbol every 28 m along a tree row
+  const sys = { wetlands: [], treeRows: [], treeDots: [], transit: [], demand: [], substations: [], shelters: [], counts: {} };
+  for (const f of sitesFc.features || []) {
+    const g = f.geometry;
+    if (!g) continue;
+    const p = f.properties || {};
+    const kind = p.kind;
+    sys.counts[kind] = (sys.counts[kind] || 0) + 1;
+    const polys = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [];
+    const paths = g.type === 'MultiLineString' ? g.coordinates : g.type === 'LineString' ? [g.coordinates] : [];
+    if (kind === 'rooftop_pv') for (const poly of polys) for (const c of cellsOfPolygon(poly)) pvCell[c] = 1;
+    else if (kind === 'ground_pv') for (const poly of polys) for (const c of cellsOfPolygon(poly)) groundPvBin[c] = 1;
+    else if (kind === 'heat_spot') {
+      for (const poly of polys) for (const c of cellsOfPolygon(poly)) {
+        spotCell[c] = 1;
+        spotBin[c] = 1;
+      }
+    } else if (kind === 'wetland') for (const poly of polys) sys.wetlands.push({ polygon: poly });
+    else if (kind === 'tree_row') {
+      for (const path of paths) {
+        sys.treeRows.push(path);
+        let carry = 0;
+        for (let i = 1; i < path.length; i++) {
+          const len = metres(path[i - 1], path[i]);
+          for (let d = TREE_SPACING_M - carry; d <= len; d += TREE_SPACING_M) {
+            const t = d / len;
+            sys.treeDots.push([path[i - 1][0] + (path[i][0] - path[i - 1][0]) * t, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * t]);
+          }
+          carry = (carry + len) % TREE_SPACING_M;
+        }
+      }
+    } else if (kind === 'crossing') for (const path of paths) sys.transit.push({ path, mode: p.mode });
+    else if (kind === 'demand_point' && g.type === 'Point') sys.demand.push(g.coordinates);
+    else if ((kind === 'substation_new' || kind === 'substation_today') && g.type === 'Point') sys.substations.push({ position: g.coordinates, kind, inZone: !!p.in_zone });
+    else if ((kind === 'new_shelter' || kind === 'existing_building') && g.type === 'Point') sys.shelters.push({ position: g.coordinates, kind, z: 12 });
+  }
+
   // ---- buildings
   const hc = heights && heights.has('building_height_100m') ? heights.band('building_height_100m') : null;
   const built = g100.has('built_surface') ? g100.band('built_surface') : null;
@@ -272,6 +350,8 @@ export async function loadData(io, log = () => {}) {
       };
       // added height where residents move in: their floor area on the built footprint of the cell, in storeys of FLOOR_M
       b.extra = b.intake > 0 ? Math.min(24, ((b.intake * FLOOR_AREA_PER_RESIDENT_M2) / Math.max(1500, built && built[cell] > 0 ? built[cell] : 1500)) * FLOOR_M) : 0;
+      b.pv = cell >= 0 && pvCell[cell] === 1;
+      b.spot = cell >= 0 && spotCell[cell] === 1;
       const id = buildings.length;
       buildings.push(b);
       if (cell >= 0) push(cellBuildings, cell, id);
@@ -279,6 +359,31 @@ export async function loadData(io, log = () => {}) {
       push(blockAny, block, id);
       if (b.hz) push(blockZoned, block, id);
       else if (b.intake > 0) push(blockReceiving, block, id);
+    }
+  }
+  for (const sh of sys.shelters) {
+    const c = g100.index(sh.position[0], sh.position[1]);
+    if (c < 0) continue;
+    let best = null;
+    let bestD = 90; // metres
+    for (let oy = -1; oy <= 1; oy++) {
+      for (let ox = -1; ox <= 1; ox++) {
+        const list = cellBuildings.get(c + oy * W + ox);
+        if (!list) continue;
+        for (const id of list) {
+          const b = buildings[id];
+          const d = metres(sh.position, [b.lon, b.lat]);
+          if (d < bestD) {
+            bestD = d;
+            best = b;
+          }
+        }
+      }
+    }
+    if (best) {
+      best.shelter = sh.kind;
+      sh.z = best.h;
+      sh.position = [best.lon, best.lat];
     }
   }
   log(`buildings ${buildings.length}, ${Math.round(performance.now() - t0)} ms`);
@@ -405,6 +510,10 @@ export async function loadData(io, log = () => {}) {
     freed: contour(fields.freed.mask, g100, ZONE_LEVEL),
     intake: contour(fields.intake.mask, g100, ZONE_LEVEL)
   };
+  fields.groundPv = { g: g100, mask: blur(groundPvBin, W, H) };
+  fields.heatSpot = { g: g100, mask: blur(spotBin, W, H) };
+  outlines.groundPv = contour(fields.groundPv.mask, g100, ZONE_LEVEL);
+  outlines.heatSpot = contour(fields.heatSpot.mask, g100, ZONE_LEVEL);
   log(`fields ${Math.round(performance.now() - t0)} ms`);
 
   // ---- streets of the stand-in ground
@@ -476,17 +585,6 @@ export async function loadData(io, log = () => {}) {
       return { path: c, raised, piers, props: p, top };
     });
 
-  // ---- city systems, by system and kind
-  const sites = { points: [], lines: [], areas: [] };
-  for (const f of sitesFc.features || []) {
-    const g = f.geometry;
-    if (!g) continue;
-    const p = f.properties || {};
-    if (g.type === 'Point') sites.points.push({ p, position: g.coordinates });
-    else if (g.type === 'MultiLineString') for (const c of g.coordinates) sites.lines.push({ p, path: c });
-    else if (g.type === 'MultiPolygon') for (const c of g.coordinates) sites.areas.push({ p, polygon: c });
-  }
-
   const boundary = boundaryFile.features ? boundaryFile.features[0] : boundaryFile;
   const scenes = Object.fromEntries(tour.scenes.map((s) => [s.id, s]));
   log(`data ready ${Math.round(performance.now() - t0)} ms: ${people.length} dots, ${movers.length} movers, ${flows.length} flows`);
@@ -494,7 +592,7 @@ export async function loadData(io, log = () => {}) {
   return {
     g100, g50, land, boundary, number, scenes,
     buildings, people, flows, majorFlows, movers, residentsMax,
-    fields, outlines, roads, sea, edges, crossings, sites,
+    fields, outlines, roads, sea, edges, crossings, systems: sys,
     intakeMax, freedUse
   };
 }
