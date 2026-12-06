@@ -892,6 +892,11 @@ def main(argv) -> int:
     for lf in line_files:
         proposals[lf] = coverage_function(lf, plan_s, today_samples, lat0, radius)
 
+    # ---- receipts: read_sites checks recorded by twin_api.systems.receipts, kept while a
+    # site's geometry is unchanged
+    from .receipts import LEDGER, apply_ledger, load_json
+    apply_ledger(points + crossing_features, load_json(LEDGER, {}))
+
     # ---- write outputs
     meta_common = {"plan": plan_info, "generated_by": SCRIPT, "data_version": "2026-12-02b",
                    "boundary_ref": CALL["boundary_ref"]}
