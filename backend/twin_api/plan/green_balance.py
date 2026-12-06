@@ -796,7 +796,7 @@ def register(o):
             "unit": u,
             "text": text,
             "source": {"kind": "script", "script": SCRIPT, "command": "uv run python -m twin_api.plan.green_balance (from backend/)",
-                       "inputs": sorted({files[c] for c in cids}) + plan_files, "step": formula,
+                       "inputs": sorted({files[c] for c in cids}) + plan_files, "call_ids": cids, "step": formula,
                        "output": "plan/green_balance.json", "path": path},
             "data_version": DATA_VERSION,
             "call_ids": cids,

@@ -1331,8 +1331,8 @@
   },
   {
    "path": "data/numbers.d/energy.json",
-   "bytes": 22629,
-   "sha256": "80153c54d93604ec3014d90fa04eed30f1f72750f4321a2ef407f2e710844057",
+   "bytes": 38191,
+   "sha256": "0616e728d030cba22e72b97eb204c30a678a29d3cd96233ff1516c5ee6b2bb2e",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1361,8 +1361,8 @@
   },
   {
    "path": "data/numbers.d/green.json",
-   "bytes": 47661,
-   "sha256": "f960f79fa1abb0661b873b55e862230a8ca2dbf29abc70c551802167c33196be",
+   "bytes": 50757,
+   "sha256": "2c9718d40b352f29bb71fc2e9c44103e70d8b2d5dd653a824319cc27bec203ea",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -1493,8 +1493,8 @@
   },
   {
    "path": "data/numbers.json",
-   "bytes": 1796441,
-   "sha256": "a70c2c81e17b5f1b15cd5ec5e84583e815fbc04a56bed3d4259bf630b6cc1335",
+   "bytes": 1816851,
+   "sha256": "b0d3ed1ba804306b946ec28fbd84d735dff7bc010c4a80b685d76c908b31d01b",
    "format": "json",
    "in_git": true,
    "category": "register",
@@ -3146,8 +3146,8 @@
   },
   {
    "path": "systems/config.json",
-   "bytes": 12461,
-   "sha256": "2d2f750a1e36bbc957d4beca2b09684aede44db81c21a0ed438c93b81941a3b9",
+   "bytes": 14292,
+   "sha256": "e9d978c6d80d8be5fa8204fa24166fbb756c0e30bb40b91c7e6cc27b92a5baaf",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -3253,15 +3253,16 @@
   },
   {
    "path": "systems/energy.geojson",
-   "bytes": 440717,
-   "sha256": "05730742d8a9b263f7acc0290d478783bb40ac9247c51fecb0226b45b484e5c8",
+   "bytes": 590535,
+   "sha256": "02d1b70c8ede0acf544f635233461aa8d1764507ed8cec1d123ac563859a4e58",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
    "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
    "content": {
-    "features": 83,
+    "features": 200,
     "geometry_types": [
+     "LineString",
      "MultiPolygon",
      "Point"
     ],
@@ -3288,9 +3289,14 @@
      "kind",
      "kwp",
      "label",
+     "length_in_city_m",
+     "length_in_zone_m",
+     "length_in_zone_m_by_hazard",
+     "length_m",
      "mwh_per_year",
      "name",
      "nearest_plan_homes_m",
+     "operator",
      "panel_area_m2",
      "paved_m2",
      "pvout_city_percentile",
@@ -3311,6 +3317,7 @@
      "usable_roof_m2",
      "verified",
      "voltage",
+     "voltage_kv_max",
      "weibull_c_ms",
      "weibull_k",
      "wind_power_w_m2",
@@ -3322,8 +3329,8 @@
   },
   {
    "path": "systems/energy_meta.json",
-   "bytes": 5897,
-   "sha256": "1da4f4d55dc0d04503836247fd68c2315d62e1aa8167b329f5a8621eb0b21293",
+   "bytes": 7324,
+   "sha256": "79201aa79316602b1f66a579b861f399f2ea21157e932d59f513a06350b284dd",
    "format": "json",
    "in_git": true,
    "category": "systems",
@@ -3349,8 +3356,8 @@
   },
   {
    "path": "systems/shade.geojson",
-   "bytes": 965508,
-   "sha256": "0fab925e9b2e77a6557f60c9214994077205d391d8df17145e6080e1f0667be6",
+   "bytes": 965420,
+   "sha256": "fa8ae2dfbbd0d5031a2f4b40ca180bb49ce1ddf4a0767a199bfa901c48de964c",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
@@ -3674,14 +3681,14 @@
   },
   {
    "path": "systems/sites.geojson",
-   "bytes": 2040043,
-   "sha256": "cd5f768da70abb71f292f335dcaa9a968311800cd228f4ce974ef2cccf7857e3",
+   "bytes": 2141858,
+   "sha256": "46be890282ee556746fc6d4c2a09570d82d03a2abb73827562460b90db3e974f",
    "format": "geojson",
    "in_git": true,
    "category": "systems",
    "description": "City systems layer as GeoJSON; method and sources in the matching *_meta.json and systems/README.md.",
    "content": {
-    "features": 1411,
+    "features": 1528,
     "geometry_types": [
      "LineString",
      "MultiLineString",
@@ -3744,11 +3751,11 @@
      "kind",
      "kwp",
      "label",
+     "length_in_city_m",
      "length_in_cut_cells_m",
      "length_in_flood_coast_m",
      "length_in_flood_river_m",
-     "length_in_landslide_m",
-     "length_in_liquefaction_m"
+     "length_in_landslide_m"
     ]
    }
   },
