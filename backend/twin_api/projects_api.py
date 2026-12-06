@@ -11,12 +11,19 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, insert, select, update
 from sqlalchemy.engine import Engine
 
-from .db import project_jobs, projects, receipts
+from .db import (
+    project_jobs,
+    projects,
+    receipts,
+    revision_layers,
+    revision_numbers,
+    revisions,
+)
 from .jobs import IMPORT, LOCATE
 from .sources import FixtureSource, PostGISSource
 from .workflow.store import create_job, new_project_id
@@ -236,3 +243,114 @@ def list_receipts(project_id: str, request: Request) -> ReceiptList:
             select(receipts).where(receipts.c.project_id == project_id).order_by(receipts.c.ts_utc)
         ).mappings()
         return ReceiptList(receipts=[Receipt.model_validate(dict(r)) for r in rows])
+
+
+# Housekeeping: rename, delete, job and revision history.
+
+
+class ProjectUpdate(BaseModel):
+    """Fields of a project the user can change. Omitted fields stay as they are."""
+
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+
+
+class JobList(BaseModel):
+    jobs: list[Job]
+
+
+class RevisionInfo(BaseModel):
+    revision: int
+    job_id: str | None
+    data_version: str | None
+    receipt_ids: list[str]
+    created_at: datetime
+    layer_count: int
+    number_count: int
+    current: bool
+
+
+class RevisionList(BaseModel):
+    revisions: list[RevisionInfo]
+
+
+def _require_project(connection, project_id: str, *, lock: bool = False):
+    query = select(projects.c.status, projects.c.current_revision).where(projects.c.id == project_id)
+    row = connection.execute(query.with_for_update() if lock else query).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Unknown project")
+    return row
+
+
+@router.patch("/projects/{project_id}")
+def update_project(project_id: str, body: ProjectUpdate, request: Request) -> ProjectDetail:
+    """Rename a project. The id stays the same, so links keep working."""
+    engine = _engine(request)
+    values = {}
+    if body.name is not None:
+        if not body.name.strip():
+            raise HTTPException(status_code=422, detail="Name must not be blank")
+        values["name"] = body.name.strip()
+    with engine.begin() as connection:
+        _require_project(connection, project_id, lock=True)
+        if values:
+            connection.execute(update(projects).where(projects.c.id == project_id)
+                               .values(updated_at=func.now(), **values))
+    return _detail(engine, project_id)
+
+
+@router.delete("/projects/{project_id}", status_code=204)
+def delete_project(project_id: str, request: Request) -> Response:
+    """Delete a project with its jobs, revisions, features and receipts.
+
+    Refused while a worker job runs for it. The call log keeps its PangeAI calls.
+    """
+    engine = _engine(request)
+    with engine.begin() as connection:
+        row = _require_project(connection, project_id, lock=True)
+        if row.status in {"locating", "importing"}:
+            raise HTTPException(status_code=409, detail=f"Project is {row.status}")
+        connection.execute(projects.delete().where(projects.c.id == project_id))
+    return Response(status_code=204)
+
+
+@router.get("/projects/{project_id}/jobs")
+def list_jobs(project_id: str, request: Request) -> JobList:
+    """All locate and import jobs of a project, newest first."""
+    engine = _engine(request)
+    with engine.connect() as connection:
+        _require_project(connection, project_id)
+        rows = connection.execute(
+            select(project_jobs).where(project_jobs.c.project_id == project_id)
+            .order_by(project_jobs.c.created_at.desc(), project_jobs.c.id)
+        ).mappings()
+        return JobList(jobs=[Job.model_validate(dict(r)) for r in rows])
+
+
+@router.get("/projects/{project_id}/revisions")
+def list_revisions(project_id: str, request: Request) -> RevisionList:
+    """Published revisions of a project, newest first, with layer and number counts."""
+    engine = _engine(request)
+    layer_count = (
+        select(func.count()).select_from(revision_layers)
+        .where(revision_layers.c.project_id == revisions.c.project_id,
+               revision_layers.c.revision == revisions.c.revision)
+        .scalar_subquery()
+    )
+    number_count = (
+        select(func.count()).select_from(revision_numbers)
+        .where(revision_numbers.c.project_id == revisions.c.project_id,
+               revision_numbers.c.revision == revisions.c.revision)
+        .scalar_subquery()
+    )
+    with engine.connect() as connection:
+        current = _require_project(connection, project_id).current_revision
+        rows = connection.execute(
+            select(revisions.c.revision, revisions.c.job_id, revisions.c.data_version,
+                   revisions.c.receipt_ids, revisions.c.created_at,
+                   layer_count.label("layer_count"), number_count.label("number_count"))
+            .where(revisions.c.project_id == project_id)
+            .order_by(revisions.c.revision.desc())
+        ).mappings()
+        return RevisionList(revisions=[
+            RevisionInfo(**dict(r), current=r["revision"] == current) for r in rows
+        ])
