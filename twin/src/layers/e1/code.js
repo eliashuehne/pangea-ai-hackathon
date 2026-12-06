@@ -92,3 +92,16 @@ export const CODE = E1_DARK ? ON_DARK : ON_LIGHT;
 // next. Spacing in metres on the ground; at the zoom of its step a set is 8 to 16 pixels apart.
 export const SPACINGS_M = [480, 240, 120, 60, 30];
 export const spacingIndex = (zoom) => Math.max(0, Math.min(SPACINGS_M.length - 1, Math.floor(zoom) - 10));
+
+/**
+ * A card on click in the brevity of the legends: shorter row labels and notes. Values, units, receipts
+ * and the source stay as the module gave them. `labels` maps a long label to a short one, `notes` is a
+ * list of [long sentence, short sentence].
+ */
+export function shortCard(card, labels, notes = []) {
+  if (!card) return card;
+  const rows = (card.rows || []).map((r) => (labels[r.label] ? { ...r, label: labels[r.label] } : r));
+  let note = card.note || '';
+  for (const [long, short] of notes) note = note.replace(long, short);
+  return { ...card, rows, note };
+}

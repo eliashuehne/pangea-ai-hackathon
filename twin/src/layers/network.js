@@ -165,7 +165,7 @@ export default {
     const p = info.object.props;
     const receipt = p.verified && p.receipt ? p.receipt : null;
     const status = p.verified ? undefined : 'not verified yet';
-    return {
+    const card = {
       kicker: 'Network · hardened crossing',
       title: p.name ? `${p.id} · ${p.name}` : p.id,
       rows: [
@@ -177,6 +177,7 @@ export default {
       note: `The crossing is drawn ${LIFT_M} m above the deepest water on its route. That height is a display assumption.`,
       source: `${this.base}/crossings.geojson`
     };
+    return E1 ? e1.card(card) : card;
   },
 
   legend(state) {
