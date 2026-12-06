@@ -69,6 +69,8 @@ KNOWN = [
     ("data/derived/*_network_check.json", "derived",
      "Street network today and with the zones removed: parts, crossings and residents per part.",
      {"script": "scripts/network_check.py", "command": "python3 -I scripts/network_check.py"}),
+    ("data/numbers.d/README.md", "doc",
+     "Schema of the number register: ID form, areas and owners, fields, source kinds.", None),
     ("data/numbers.d/plan.json", "register",
      "Plan fragment of the number register (ID schema 1); register.py build merges it.",
      {"script": "backend/twin_api/plan/numbers.py", "command": "uv run python -m twin_api.plan.numbers (from backend/)"}),

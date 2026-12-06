@@ -466,7 +466,7 @@ def flood_park(inp: Inputs) -> tuple[list, dict]:
     titles = {1: "Flood park, stage 1: wet in the 1-in-10-year flood",
               2: "Flood park, stage 2: wet from the 1-in-100-year flood",
               3: "Flood park, stage 3: wet only in the 1-in-500-year flood"}
-    texts = {1: "Meadows and trees that tolerate frequent flooding. No homes, no buildings.",
+    texts = {1: "Meadows and trees that tolerate frequent flooding. The stage has no homes and no buildings.",
              2: "Park lawns and paths that flood about once a century in the toolkit's river model.",
              3: "Event lawns and sports fields that only the 1-in-500-year flood reaches."}
     for s in (1, 2, 3):
@@ -682,9 +682,9 @@ def metro(inp: Inputs) -> tuple[list, dict]:
         props = {
             "id": ref["id"], "feature": "metro_control", "system": "feature", "kind": kind,
             "title": title,
-            "text": ("Reference point. read_sites finds this site outside every counted hazard zone of the toolkit. "
+            "text": ("This is a reference point. read_sites finds this site outside every counted hazard zone of the toolkit. "
                      "The toolkit models river floods only for catchments of 500 km2 and more." if kind == "control_centre_2024"
-                     else "Reference point. FGV moved the control of the lines that still ran to the Machado workshops after the flood."),
+                     else "This is a reference point. After the flood, FGV controlled the lines that still ran from the Machado workshops."),
             "why_here": "Location from the cited Wikipedia article; the event from the cited Valencia Plaza article.",
             "elevation_m": value(rec, "elevation"),
             "depth_rp500_m": value(rec, "flood_river"), "depth_rp100_m": value(rec, "flood_river_rp100"),
@@ -732,7 +732,7 @@ def metro(inp: Inputs) -> tuple[list, dict]:
         props = {
             "id": sid, "feature": "metro_control", "system": "feature", "kind": "tunnel_flood_gate",
             "title": "Flood gate at a rail tunnel portal",
-            "text": "A gate that closes the tunnel portal when the river gauges send a warning.",
+            "text": "A gate closes the tunnel portal when the river gauges send a warning.",
             "why_here": (f"Rail tunnel portal ({', '.join(pt['classes'])}) "
                          + ("inside the river zone." if pt["in_zone"] else f"{round(pt['river_zone_m'])} m from the river zone.")),
             "distance_to_river_zone_m": round(pt["river_zone_m"]), "in_river_zone_cell": pt["in_zone"],

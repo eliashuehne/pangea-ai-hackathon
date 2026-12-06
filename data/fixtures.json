@@ -130,7 +130,16 @@
             "9924905561477caa"
           ]
         }
-      }
+      },
+      "city": {
+        "meta": "data/city/valencia/meta.json",
+        "buildings": "data/city/valencia/buildings.json",
+        "roads": "data/city/valencia/roads.json",
+        "trees": "data/city/valencia/trees.json",
+        "grids": "data/city/valencia/grids.json",
+        "ortho": "data/city/valencia/ortho.json"
+      },
+      "city_assets": "data/city/valencia/ortho"
     }
   ]
 }

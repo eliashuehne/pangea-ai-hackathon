@@ -29,7 +29,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+# CALLLOG_ROOT points the backend worker at its own log root (a persistent
+# volume) with the same layout: <root>/data/calllog.jsonl and <root>/data/raw/.
+ROOT = Path(os.environ.get("CALLLOG_ROOT") or Path(__file__).resolve().parent.parent)
 LOG = ROOT / "data" / "calllog.jsonl"
 LOCK = ROOT / "data" / ".calllog.lock"
 RAW = ROOT / "data" / "raw"

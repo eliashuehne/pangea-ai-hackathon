@@ -1,0 +1,245 @@
+import * as THREE from "three";
+
+// Uniforms shared by every patched material: time for waves, night for lit windows.
+export const shared = {
+  uTime: { value: 0 },
+  uNight: { value: 0 },
+};
+
+/**
+ * PBR building material with procedural facades: floors of 3.2 m, windows every
+ * 3.4 m, shopfronts on the ground floor, a darker plinth, and windows that light
+ * up at night. Wall coordinates come from the `extra` attribute (u, v, height, seed).
+ */
+export function createBuildingMaterial(): THREE.MeshStandardMaterial {
+  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.0 });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uNight = shared.uNight;
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+        attribute vec4 extra;
+        varying vec4 vExtra;
+        varying float vRoof;`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+        vExtra = extra;
+        vRoof = step(0.5, normal.y);`,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+        uniform float uNight;
+        varying vec4 vExtra;
+        varying float vRoof;
+        float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`,
+      )
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        float wall = 1.0 - vRoof;
+        float floorH = 3.2;
+        float bayW = 3.4;
+        vec2 cell = vec2(vExtra.x / bayW, vExtra.y / floorH);
+        vec2 f = fract(cell);
+        float floors = floor(vExtra.z / floorH);
+        float lvl = floor(cell.y);
+        // Upper floors: a window per bay, kept below the parapet.
+        float upper = step(1.0, lvl) * step(lvl, floors - 1.0);
+        float win = upper * step(0.2, f.x) * step(f.x, 0.8) * step(0.25, f.y) * step(f.y, 0.82);
+        // Ground floor: wide shopfronts.
+        float shop = (1.0 - step(1.0, lvl)) * step(0.06, f.x) * step(f.x, 0.94) * step(0.05, f.y) * step(f.y, 0.78);
+        // Fade the pattern out where a bay is only a few pixels wide, so far facades do not shimmer.
+        float aa = 1.0 - smoothstep(0.25, 0.6, max(fwidth(cell.x), fwidth(cell.y)));
+        float glass = wall * max(win, shop * step(6.0, vExtra.z)) * aa;
+        float farGlass = wall * (1.0 - aa) * step(1.0, floors) * 0.28;
+        // Balcony slab line under each upper window row (Valencian blocks).
+        float slab = wall * upper * (1.0 - step(0.06, f.y)) * step(0.12, f.x) * step(f.x, 0.88) * aa;
+        // Plinth and soft contact shadow at street level.
+        float plinth = wall * (1.0 - smoothstep(0.0, 0.9, vExtra.y));
+        float contact = mix(0.62, 1.0, smoothstep(0.0, 5.0, vExtra.y + vRoof * 10.0));
+        vec2 winId = floor(cell) + vec2(floor(vExtra.w * 97.0 + 0.5), 0.0);
+        float rnd = h21(winId);
+        vec3 glassCol = mix(vec3(0.05, 0.07, 0.09), vec3(0.16, 0.2, 0.24), rnd);
+        diffuseColor.rgb *= contact;
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.55, plinth);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.7, slab);
+        // Shutters (persianas): some windows half closed.
+        float shutter = step(0.55, rnd) * step(1.0 - (rnd - 0.55) * 1.6, f.y) * win * aa;
+        diffuseColor.rgb = mix(diffuseColor.rgb, glassCol, glass * (1.0 - shutter));
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.1, 0.12, 0.14), farGlass);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.36, 0.3), shutter * 0.9);
+        float isGlass = glass * (1.0 - shutter);
+        float lit = step(0.68, h21(winId + 13.1)) * isGlass + farGlass * 0.35;`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+        roughnessFactor = mix(roughnessFactor, 0.12, isGlass);`,
+      )
+      .replace(
+        "#include <metalnessmap_fragment>",
+        `#include <metalnessmap_fragment>
+        metalnessFactor = mix(metalnessFactor, 0.35, isGlass);`,
+      )
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+        vec3 warm = mix(vec3(1.0, 0.72, 0.38), vec3(1.0, 0.88, 0.7), h21(winId + 4.7));
+        totalEmissiveRadiance += warm * lit * uNight * (0.9 + 1.1 * h21(winId + 9.2));
+        totalEmissiveRadiance += vec3(1.0, 0.8, 0.55) * shop * wall * aa * uNight * 0.7 * step(0.4, h21(winId + 2.3)) * step(6.0, vExtra.z);`,
+      );
+  };
+  material.customProgramCacheKey = () => "building-v1";
+  return material;
+}
+
+/** Asphalt and paving with lane markings on main roads (extra: u along, v across, width, marking). */
+export function createRoadMaterial(): THREE.MeshStandardMaterial {
+  const material = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.92,
+    metalness: 0,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+  });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = shared.uTime;
+    shader.uniforms.uNight = shared.uNight;
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", `#include <common>\nattribute vec4 extra;\nvarying vec4 vExtra;`)
+      .replace("#include <begin_vertex>", `#include <begin_vertex>\nvExtra = extra;`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+        uniform float uNight;
+        varying vec4 vExtra;
+        float n21(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }`,
+      )
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        float across = vExtra.y;
+        float w = vExtra.z;
+        float isRoad = step(0.5, vExtra.w) * (1.0 - step(1.5, vExtra.w));
+        float isWater = step(1.5, vExtra.w);
+        // Centre dashes and solid edge lines, about 15 cm wide.
+        float lineW = 0.15 / max(w, 1.0);
+        float centre = (1.0 - step(lineW, abs(across - 0.5))) * step(0.5, fract(vExtra.x / 9.0));
+        float edge = (1.0 - step(lineW, abs(across - 0.06))) + (1.0 - step(lineW, abs(across - 0.94)));
+        float mark = isRoad * clamp(centre + edge, 0.0, 1.0);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.82, 0.82, 0.78), mark);
+        // Grain and wear so large surfaces do not look flat.
+        float grain = n21(floor(vec2(vExtra.x, across * w) * 2.0));
+        diffuseColor.rgb *= 0.94 + 0.08 * grain * (1.0 - isWater);
+        // Kerb darkening at the edges.
+        diffuseColor.rgb *= mix(1.0, 0.8, (1.0 - smoothstep(0.0, 0.05, min(across, 1.0 - across))) * (1.0 - isWater));`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+        roughnessFactor = mix(roughnessFactor, 0.1, isWater);`,
+      )
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+        // Street lamps at night: warm pools every 25 m along each road.
+        float pool = pow(max(0.0, 1.0 - abs(fract(vExtra.x / 25.0) - 0.5) * 2.6), 2.0);
+        totalEmissiveRadiance += vec3(1.0, 0.62, 0.3) * uNight * (0.015 + 0.09 * pool) * (1.0 - isWater);`,
+      );
+  };
+  material.customProgramCacheKey = () => "road-v2";
+  return material;
+}
+
+/**
+ * Water surface: animated wave normals on a PBR material, so the sky and sun
+ * reflect in it. `mask` decides where the surface exists (red channel above
+ * `threshold`), sampled in world XZ over `extent` (x0, z0, x1, z1).
+ */
+export function createWaterMaterial(opts: {
+  color: THREE.ColorRepresentation;
+  mask: THREE.Texture;
+  extent: [number, number, number, number];
+  threshold: number;
+  opacity: number;
+  waveScale: number;
+  /** Metres per mask byte; when set, opacity grows with water depth (deeper reads darker). */
+  depthStep?: number;
+}): THREE.MeshStandardMaterial {
+  const material = new THREE.MeshStandardMaterial({
+    color: opts.color,
+    roughness: 0.04,
+    metalness: 0.1,
+    transparent: true,
+    opacity: opts.opacity,
+    depthWrite: true,
+  });
+  const uniforms = {
+    uMask: { value: opts.mask },
+    uExtent: { value: new THREE.Vector4(...opts.extent) },
+    uThreshold: { value: opts.threshold },
+    uWave: { value: opts.waveScale },
+    uDepthStep: { value: opts.depthStep ?? 0 },
+  };
+  material.userData.uniforms = uniforms;
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms, { uTime: shared.uTime });
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", `#include <common>\nvarying vec3 vWorld;`)
+      .replace(
+        "#include <worldpos_vertex>",
+        `#include <worldpos_vertex>\nvWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+        uniform sampler2D uMask;
+        uniform vec4 uExtent;
+        uniform float uThreshold;
+        uniform float uWave;
+        uniform float uDepthStep;
+        uniform float uTime;
+        varying vec3 vWorld;
+        vec2 waveGrad(vec2 p, float t) {
+          vec2 g = vec2(0.0);
+          g += vec2(0.8, 0.6) * cos(dot(p, vec2(0.8, 0.6)) * 0.21 + t * 1.3) * 0.21;
+          g += vec2(-0.5, 0.86) * cos(dot(p, vec2(-0.5, 0.86)) * 0.37 + t * 1.7) * 0.37 * 0.6;
+          g += vec2(0.2, -0.98) * cos(dot(p, vec2(0.2, -0.98)) * 0.83 + t * 2.3) * 0.83 * 0.3;
+          g += vec2(-0.93, -0.37) * cos(dot(p, vec2(-0.93, -0.37)) * 1.9 + t * 3.1) * 1.9 * 0.12;
+          return g;
+        }`,
+      )
+      .replace(
+        "#include <clipping_planes_fragment>",
+        `#include <clipping_planes_fragment>
+        vec2 maskUv = vec2((vWorld.x - uExtent.x) / (uExtent.z - uExtent.x), (vWorld.z - uExtent.y) / (uExtent.w - uExtent.y));
+        float m = texture2D(uMask, maskUv).r;
+        if (m <= uThreshold) discard;`,
+      )
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        if (uDepthStep > 0.0) {
+          float depthM = m * 255.0 * uDepthStep;
+          diffuseColor.a = clamp(0.35 + 0.22 * depthM, 0.35, 0.85);
+        }`,
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+        vec2 wg = waveGrad(vWorld.xz, uTime) * 0.06 * uWave;
+        vec3 wn = normalize(vec3(-wg.x, 1.0, -wg.y));
+        normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);`,
+      );
+  };
+  material.customProgramCacheKey = () => `water-${opts.waveScale}-${opts.threshold}-${opts.depthStep ? 1 : 0}`;
+  return material;
+}
