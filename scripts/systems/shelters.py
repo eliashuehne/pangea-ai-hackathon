@@ -44,7 +44,8 @@ Method:
    area = capacity x m2_per_person (source cited in the config).
 7. Routes. For every district, the walk from its most populated cell to its
    site. For every park on freed land in a flood zone (park_exit_hazards),
-   the shortest walk from the park to safe ground, starting at the park's
+   the shortest walk from the park to safe ground from which safe streets
+   lead on to a shelter, starting at the park's
    street node farthest from safety (all walkable streets are allowed there,
    the park lies in the zone), the same from the node nearest the park
    centre, and the onward walk on safe streets to the nearest site.
@@ -52,11 +53,11 @@ Method:
 Outputs: systems/shelters.geojson (sites), systems/shelter_buildings.geojson
 (their footprints), systems/shelter_routes.geojson, systems/shelters_meta.json
 and the register fragment data/numbers.d/shelters.json. Receipts from
-read_sites (scripts/shelter_receipts.py) are merged from
+read_sites (scripts/systems/shelter_receipts.py) are merged from
 systems/shelter_receipts.json when present, keyed by the site position.
 
-Usage: python3 -I scripts/build_shelters.py [--config FILE] [--limit M]
-       [--sensitivity] [--dry-run]
+Usage: python3 -I scripts/systems/shelters.py [--config FILE] [--limit M]
+       [--districts FILE] [--freed-land FILE] [--sensitivity] [--dry-run]
 Standard library only.
 """
 from __future__ import annotations
@@ -70,10 +71,10 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from grid_stats import COMPARED, num, read_grid  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 CITY = "valencia"
 AREA = "shelters"
 INF = float("inf")
@@ -573,7 +574,7 @@ def building_candidates(buildings, ground, g100, metric, cfg):
         st[f"eligible_tier{tier}"] += 1
         cur = best[tier].get(i)
         if cur is None or fa > cur["floor_area_m2"]:
-            best[tier][i] = {"kind": "existing building", "tier": tier,
+            best[tier][i] = {"kind": "existing_building", "tier": tier,
                              "building_id": props.get("id"), "lon": px, "lat": py, "cell": i,
                              "footprint_m2": area, "floors": floors, "floors_source": src,
                              "floor_area_m2": fa, "ring": ring,
@@ -596,7 +597,7 @@ def new_build_candidates(housing, taken, ground, g100):
         x, y = g100.centre(cell)
         for dx, dy in ((0, 0), (-q, q), (q, q), (-q, -q), (q, -q)):
             if ground.point(x + dx, y + dy):
-                out.append({"kind": "new shelter", "tier": 3, "building_id": None,
+                out.append({"kind": "new_shelter", "tier": 3, "building_id": None,
                             "lon": x + dx, "lat": y + dy, "cell": cell, "footprint_m2": 0.0,
                             "floors": 0, "floors_source": "new", "floor_area_m2": 0.0,
                             "ring": None, "bbox": (x + dx, y + dy, x + dx, y + dy), "margin_m": 0})
@@ -681,6 +682,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config", default=str(ROOT / "systems/shelters_config.json"))
     ap.add_argument("--limit", type=float, help="override walk_limit_m")
+    ap.add_argument("--districts", help="override inputs.districts (another plan version)")
+    ap.add_argument("--freed-land", help="override inputs.freed_land")
     ap.add_argument("--sensitivity", action="store_true",
                     help="also count the sites needed for sensitivity_limits_m")
     ap.add_argument("--dry-run", action="store_true", help="print the key figures, write nothing")
@@ -688,6 +691,10 @@ def main() -> int:
     cfg = load_json(args.config)
     if args.limit:
         cfg["walk_limit_m"] = args.limit
+    if args.districts:
+        cfg["inputs"]["districts"] = args.districts
+    if args.freed_land:
+        cfg["inputs"]["freed_land"] = args.freed_land
     limit = float(cfg["walk_limit_m"])
     inp = {k: (ROOT / v if v else None) for k, v in cfg["inputs"].items()}
     log = lambda *a: print(*a, file=sys.stderr)  # noqa: E731
@@ -779,7 +786,7 @@ def main() -> int:
     order = sorted(range(len(sites)), key=lambda s: (-sites[s]["lat"], sites[s]["lon"]))
     sites = [sites[s] for s in order]
     for n, s in enumerate(sites, 1):
-        s["id"] = f"S-{n:03d}"
+        s["id"] = f"SH-{n:03d}"
     seeds = [(node, d0, s) for s, site in enumerate(sites) for node, d0 in site["access"]]
     dist, label, pred = multi_source(g.adj_safe, seeds)
     in_cell = defaultdict(list)
@@ -829,6 +836,7 @@ def main() -> int:
     rsites = receipts.get("sites", {})
 
     shelters, footprints = [], []
+    site_calls = [cfg["call_ids"][k] for k in ("grid_100m", "grid_50m", "roads", "buildings")]
     for s, site in enumerate(sites):
         sid = site["id"]
         key = sid.lower().replace("-", "")
@@ -855,7 +863,7 @@ def main() -> int:
         props = {
             "id": sid, "system": "shelters", "kind": site["kind"], "tier": site["tier"],
             "residents_served": served_int[s],
-            "capacity_persons": cap,
+            "capacity_people": cap,
             "floor_area_needed_m2": fa_need,
             "walk_limit_m": round(limit),
             "walk_max_m": wmax,
@@ -874,6 +882,7 @@ def main() -> int:
             "receipt_group": rec.get("group") if rec else None,
             "zone_share_receipt": rec.get("zone_share") if rec else None,
             "verified": bool(rec and rec.get("zone_free")),
+            "call_ids": site_calls,
             "numbers": {m: f"{CITY}.{AREA}.{key}.{m}"
                         for m in ("residents_served", "walk_max_m", "floor_area_needed_m2")},
             "text": text,
@@ -927,7 +936,8 @@ def main() -> int:
     # routes: parks on freed land in a flood zone, out to safe ground
     freed = load_json(inp["freed_land"])["features"]
     want = set(cfg["park_exit_hazards"])
-    exit_seeds = [(n, 0.0, n) for n in range(len(g.lon)) if g.safe_node[n]]
+    # safe ground counts as a way out when safe streets lead on from it to a shelter
+    exit_seeds = [(n, 0.0, n) for n in range(len(g.lon)) if g.safe_node[n] and dist[n] < INF]
     dist2, origin, pred2 = multi_source(g.adj_all, exit_seeds)
     walk_nodes = defaultdict(list)
     for n in range(len(g.lon)):
@@ -1047,7 +1057,7 @@ def main() -> int:
         "system": "shelters",
         "data_version": cfg["data_version"],
         "plan": districts.get("plan", {}).get("plan") or districts.get("name"),
-        "command": "python3 -I scripts/build_shelters.py",
+        "command": "python3 -I scripts/systems/shelters.py",
         "inputs": inputs,
         "config": cfg,
         "kpi": kpi,
@@ -1076,8 +1086,8 @@ def main() -> int:
 def register_fragment(cfg, kpi, shelters, inputs):
     files = [v["path"] for v in inputs.values()]
     calls = sorted({v["call_id"] for v in inputs.values() if v.get("call_id")})
-    base = {"kind": "script", "script": "scripts/build_shelters.py",
-            "command": "python3 -I scripts/build_shelters.py", "inputs": files, "call_ids": calls}
+    base = {"kind": "script", "script": "scripts/systems/shelters.py",
+            "command": "python3 -I scripts/systems/shelters.py", "inputs": files, "call_ids": calls}
 
     def entry(subject, measure, unit, text, step, output, path, rnd_=None):
         src = dict(base, step=step, output=output, path=path)
