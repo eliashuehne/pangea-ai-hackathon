@@ -81,7 +81,8 @@ class Grid(BaseModel):
     height: int
     extent: list[float] = Field(min_length=4, max_length=4)
     unit: str
-    encoding: dict[str, Any]
+    encoding: dict[str, Any] = Field(
+        description="value = byte x scale + offset (offset 0 when absent); classes for class grids")
     receipt_ids: list[str]
     note: str
     data: str = Field(description="base64, one byte per cell, rows north to south")

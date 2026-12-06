@@ -255,7 +255,8 @@
   "power_lines_in_city_km": 62.33,
   "power_lines_in_zone_km": 38.76,
   "sites_count": 65,
-  "sites_verified_count": 53
+  "sites_verified_count": 53,
+  "substations_replaced_outside_zones_count": 6
  },
  "wind_decision": {
   "cell": "WC-02",

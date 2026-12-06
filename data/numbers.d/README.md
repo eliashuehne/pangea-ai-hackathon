@@ -18,7 +18,7 @@ The module uses only the Python standard library, so `python3 -m twin_api.regist
 - Format: `{"area": "<area>", "numbers": [ ... ]}`. A bare list of entries works too.
 - A city other than Valencia that appears only in the pitch or the film gets one fragment named after the city, for example `data/numbers.d/karachi.json` with ids `karachi.<area>.<subject>.<measure>`. Its numbers need toolkit receipts in `data/calllog.jsonl` like all others.
 - A fragment holds only ids of its own area. Write it from the script that computes the numbers, so a new run updates it.
-- Areas so far: `city`, `today`, `limits`, `bonus`, `context` (register and README), `plan` (housing plan), `venue` (the event venue in San Francisco, for the pitch), `network`, `energy`, `green`, `shade`, `shelters`, `transit`. A new area is a new file.
+- Areas so far: `city`, `today`, `limits`, `bonus`, `context` (register and README), `plan` (housing plan), `venue` (the event venue in San Francisco, for the pitch), `network`, `energy`, `green`, `shade`, `shelters`, `transit`, `impact` (scenarios of the city impact model, written by `python3 -m twin_api.impact.cli run` from `backend/`; see `data/impact/README.md`). A new area is a new file.
 
 ## IDs
 
