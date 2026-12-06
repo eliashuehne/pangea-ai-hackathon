@@ -207,12 +207,12 @@
   "boundary_parts": 4
  },
  "crossings": {
-  "count": 19,
+  "count": 18,
   "old_riverbed": 6,
   "required": 16,
   "by_kind": {
    "old_riverbed": 6,
-   "river_channel": 4,
+   "river_channel": 3,
    "river_shallow": 2,
    "coast": 6,
    "wildfire": 1
@@ -306,18 +306,6 @@
     "id": "X8",
     "kind": "river_channel",
     "required": true,
-    "length_m": 305.9,
-    "zone_length_m": 266.5,
-    "depth_max_m": 5.09,
-    "anchor": [
-     -0.39627,
-     39.438904
-    ]
-   },
-   {
-    "id": "X9",
-    "kind": "river_channel",
-    "required": false,
     "length_m": 367.9,
     "zone_length_m": 302.8,
     "depth_max_m": 3.92,
@@ -327,7 +315,7 @@
     ]
    },
    {
-    "id": "X10",
+    "id": "X9",
     "kind": "river_channel",
     "required": true,
     "length_m": 1028.8,
@@ -339,7 +327,7 @@
     ]
    },
    {
-    "id": "X11",
+    "id": "X10",
     "kind": "river_shallow",
     "required": true,
     "length_m": 165.6,
@@ -351,7 +339,7 @@
     ]
    },
    {
-    "id": "X12",
+    "id": "X11",
     "kind": "river_shallow",
     "required": true,
     "length_m": 167.6,
@@ -363,7 +351,7 @@
     ]
    },
    {
-    "id": "X13",
+    "id": "X12",
     "kind": "coast",
     "required": true,
     "length_m": 2184.4,
@@ -375,7 +363,7 @@
     ]
    },
    {
-    "id": "X14",
+    "id": "X13",
     "kind": "coast",
     "required": true,
     "length_m": 1405.0,
@@ -387,7 +375,7 @@
     ]
    },
    {
-    "id": "X15",
+    "id": "X14",
     "kind": "coast",
     "required": true,
     "length_m": 1272.4,
@@ -399,7 +387,7 @@
     ]
    },
    {
-    "id": "X16",
+    "id": "X15",
     "kind": "coast",
     "required": true,
     "length_m": 1605.5,
@@ -411,7 +399,7 @@
     ]
    },
    {
-    "id": "X17",
+    "id": "X16",
     "kind": "coast",
     "required": true,
     "length_m": 1486.7,
@@ -423,7 +411,7 @@
     ]
    },
    {
-    "id": "X18",
+    "id": "X17",
     "kind": "coast",
     "required": true,
     "length_m": 767.6,
@@ -435,7 +423,7 @@
     ]
    },
    {
-    "id": "X19",
+    "id": "X18",
     "kind": "wildfire",
     "required": true,
     "length_m": 2063.2,
@@ -674,6 +662,18 @@
    "lon": -0.316117,
    "lat": 39.562434,
    "connected": false
+  }
+ ],
+ "dropped_links": [
+  {
+   "connects": [
+    "P2",
+    "P3"
+   ],
+   "kind": "river_channel",
+   "name": "Avinguda del Sud",
+   "length_m": 305.9,
+   "reason": "carries no shortest path once the extra crossings are in"
   }
  ],
  "regional_links": [
@@ -2009,10 +2009,10 @@
   "Ground heights come from the toolkit's elevation layer (50 m). Flood levels are ground plus depth and are as good as both layers.",
   "Roads come from Overture without bridge or tunnel flags. A road piece over a zone counts as in the zone."
  ],
- "seconds": 20.7,
+ "seconds": 22.0,
  "receipts": {
-  "crossings_verified": 19,
-  "crossings": 19,
+  "crossings_verified": 18,
+  "crossings": 18,
   "sample_edges": 30,
   "sample_edges_in_zone": [],
   "calls": [

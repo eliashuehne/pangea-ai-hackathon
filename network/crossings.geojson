@@ -11,7 +11,7 @@
     "name": "Carrer de la Vall de la Ballestera",
     "kind": "old_riverbed",
     "required": true,
-    "rank": 10,
+    "rank": 9,
     "order": 1519,
     "length_m": 1110.0,
     "zone_length_m": 570.6,
@@ -39,7 +39,9 @@
      "P1"
     ],
     "receipt": "55801570df085ec6",
+    "receipt_site": "X1:line",
     "receipt_anchor": "55801570df085ec6",
+    "receipt_anchor_site": "X1:deep",
     "verified": true,
     "geom": "1501841ebf48",
     "numbers": {
@@ -347,7 +349,7 @@
     "name": "Pont de les Arts",
     "kind": "old_riverbed",
     "required": false,
-    "rank": 19,
+    "rank": 18,
     "order": 269,
     "length_m": 485.9,
     "zone_length_m": 455.0,
@@ -375,7 +377,9 @@
      "P1"
     ],
     "receipt": "55801570df085ec6",
+    "receipt_site": "X2:line",
     "receipt_anchor": "55801570df085ec6",
+    "receipt_anchor_site": "X2:deep",
     "verified": true,
     "geom": "fbb3a59aaab5",
     "numbers": {
@@ -499,7 +503,7 @@
     "name": "Pont de l'Exposició",
     "kind": "old_riverbed",
     "required": false,
-    "rank": 21,
+    "rank": 20,
     "order": 124,
     "length_m": 422.5,
     "zone_length_m": 369.0,
@@ -527,7 +531,9 @@
      "P1"
     ],
     "receipt": "55801570df085ec6",
+    "receipt_site": "X3:line",
     "receipt_anchor": "55801570df085ec6",
+    "receipt_anchor_site": "X3:deep",
     "verified": true,
     "geom": "7cae5ed041f5",
     "numbers": {
@@ -635,7 +641,7 @@
     "name": "Pont del Regne de València",
     "kind": "old_riverbed",
     "required": true,
-    "rank": 7,
+    "rank": 6,
     "order": 340,
     "length_m": 310.3,
     "zone_length_m": 268.3,
@@ -663,7 +669,9 @@
      "P2"
     ],
     "receipt": "55801570df085ec6",
+    "receipt_site": "X4:line",
     "receipt_anchor": "55801570df085ec6",
+    "receipt_anchor_site": "X4:deep",
     "verified": true,
     "geom": "1f0f8dc32ced",
     "numbers": {
@@ -791,7 +799,9 @@
      "P2"
     ],
     "receipt": "55801570df085ec6",
+    "receipt_site": "X5:line",
     "receipt_anchor": "55801570df085ec6",
+    "receipt_anchor_site": "X5:deep",
     "verified": true,
     "geom": "d3447d2566ff",
     "numbers": {
@@ -883,7 +893,7 @@
     "name": "Avinguda de l'Enginyer Manuel Soto",
     "kind": "old_riverbed",
     "required": true,
-    "rank": 11,
+    "rank": 10,
     "order": 1994,
     "length_m": 935.1,
     "zone_length_m": 758.1,
@@ -914,7 +924,9 @@
      "P1"
     ],
     "receipt": "55801570df085ec6",
+    "receipt_site": "X6:line",
     "receipt_anchor": "15a0be95e91a020d",
+    "receipt_anchor_site": "X6:deep",
     "verified": true,
     "geom": "ca565f690c4d",
     "numbers": {
@@ -1138,7 +1150,7 @@
     "name": "Radial València - Torrent",
     "kind": "river_channel",
     "required": true,
-    "rank": 9,
+    "rank": 8,
     "order": 1747,
     "length_m": 738.8,
     "zone_length_m": 421.0,
@@ -1166,7 +1178,9 @@
      "P2"
     ],
     "receipt": "15a0be95e91a020d",
+    "receipt_site": "X7:line",
     "receipt_anchor": "15a0be95e91a020d",
+    "receipt_anchor_site": "X7:deep",
     "verified": true,
     "geom": "dbea7f16b5ee",
     "numbers": {
@@ -1211,82 +1225,10 @@
    "id": "X8",
    "properties": {
     "id": "X8",
-    "name": "Avinguda del Sud",
-    "kind": "river_channel",
-    "required": true,
-    "rank": 6,
-    "order": null,
-    "length_m": 305.9,
-    "zone_length_m": 266.5,
-    "hazards": [
-     "flood_river"
-    ],
-    "zone_m": {
-     "flood_river": 266.5
-    },
-    "depth_max_m": 5.09,
-    "depth_source": "read_sites",
-    "ground_m": 13,
-    "flood_level_m": 18.1,
-    "level_source": "read_sites",
-    "zone_share": {
-     "flood_river": 0.3125
-    },
-    "anchor": [
-     -0.39627,
-     39.438904
-    ],
-    "trips_share": 0.0,
-    "connects": [
-     "P2",
-     "P3"
-    ],
-    "receipt": "15a0be95e91a020d",
-    "receipt_anchor": "15a0be95e91a020d",
-    "verified": true,
-    "geom": "f8c546660a0d",
-    "numbers": {
-     "length_m": "network.crossing.X8.length_m",
-     "zone_length_m": "network.crossing.X8.zone_length_m",
-     "depth_max_m": "network.crossing.X8.depth_max_m",
-     "flood_level_m": "network.crossing.X8.flood_level_m"
-    }
-   },
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      -0.395088,
-      39.440745
-     ],
-     [
-      -0.39524,
-      39.440499
-     ],
-     [
-      -0.395275,
-      39.440374
-     ],
-     [
-      -0.395819,
-      39.439571
-     ],
-     [
-      -0.396692,
-      39.438281
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "X9",
-   "properties": {
-    "id": "X9",
     "name": "Camí Real de Madrid",
     "kind": "river_channel",
-    "required": false,
-    "rank": 20,
+    "required": true,
+    "rank": 19,
     "order": 1815,
     "length_m": 367.9,
     "zone_length_m": 302.8,
@@ -1314,14 +1256,16 @@
      "P2"
     ],
     "receipt": "15a0be95e91a020d",
+    "receipt_site": "X9:line",
     "receipt_anchor": "15a0be95e91a020d",
+    "receipt_anchor_site": "X9:deep",
     "verified": true,
     "geom": "690f9dd9dcd0",
     "numbers": {
-     "length_m": "network.crossing.X9.length_m",
-     "zone_length_m": "network.crossing.X9.zone_length_m",
-     "depth_max_m": "network.crossing.X9.depth_max_m",
-     "flood_level_m": "network.crossing.X9.flood_level_m"
+     "length_m": "network.crossing.X8.length_m",
+     "zone_length_m": "network.crossing.X8.zone_length_m",
+     "depth_max_m": "network.crossing.X8.depth_max_m",
+     "flood_level_m": "network.crossing.X8.flood_level_m"
     }
    },
    "geometry": {
@@ -1344,13 +1288,13 @@
   },
   {
    "type": "Feature",
-   "id": "X10",
+   "id": "X9",
    "properties": {
-    "id": "X10",
+    "id": "X9",
     "name": "Camí del Molí de les Fonts",
     "kind": "river_channel",
     "required": true,
-    "rank": 12,
+    "rank": 11,
     "order": 1968,
     "length_m": 1028.8,
     "zone_length_m": 929.5,
@@ -1378,14 +1322,16 @@
      "P2"
     ],
     "receipt": "15a0be95e91a020d",
+    "receipt_site": "X10:line",
     "receipt_anchor": "15a0be95e91a020d",
+    "receipt_anchor_site": "X10:deep",
     "verified": true,
     "geom": "d0a3b239b5b4",
     "numbers": {
-     "length_m": "network.crossing.X10.length_m",
-     "zone_length_m": "network.crossing.X10.zone_length_m",
-     "depth_max_m": "network.crossing.X10.depth_max_m",
-     "flood_level_m": "network.crossing.X10.flood_level_m"
+     "length_m": "network.crossing.X9.length_m",
+     "zone_length_m": "network.crossing.X9.zone_length_m",
+     "depth_max_m": "network.crossing.X9.depth_max_m",
+     "flood_level_m": "network.crossing.X9.flood_level_m"
     }
    },
    "geometry": {
@@ -1588,9 +1534,9 @@
   },
   {
    "type": "Feature",
-   "id": "X11",
+   "id": "X10",
    "properties": {
-    "id": "X11",
+    "id": "X10",
     "name": "Avinguda de les Corts Valencianes",
     "kind": "river_shallow",
     "required": true,
@@ -1622,14 +1568,16 @@
      "P22"
     ],
     "receipt": "15a0be95e91a020d",
+    "receipt_site": "X11:line",
     "receipt_anchor": "15a0be95e91a020d",
+    "receipt_anchor_site": "X11:deep",
     "verified": true,
     "geom": "4e046df38078",
     "numbers": {
-     "length_m": "network.crossing.X11.length_m",
-     "zone_length_m": "network.crossing.X11.zone_length_m",
-     "depth_max_m": "network.crossing.X11.depth_max_m",
-     "flood_level_m": "network.crossing.X11.flood_level_m"
+     "length_m": "network.crossing.X10.length_m",
+     "zone_length_m": "network.crossing.X10.zone_length_m",
+     "depth_max_m": "network.crossing.X10.depth_max_m",
+     "flood_level_m": "network.crossing.X10.flood_level_m"
     }
    },
    "geometry": {
@@ -1724,9 +1672,9 @@
   },
   {
    "type": "Feature",
-   "id": "X12",
+   "id": "X11",
    "properties": {
-    "id": "X12",
+    "id": "X11",
     "name": "Carrera de la Fonteta de Sant Lluís",
     "kind": "river_shallow",
     "required": true,
@@ -1758,14 +1706,16 @@
      "P2"
     ],
     "receipt": "1c01dd2d9484541e",
+    "receipt_site": "X12:line",
     "receipt_anchor": "1c01dd2d9484541e",
+    "receipt_anchor_site": "X12:deep",
     "verified": true,
     "geom": "e40df06642c0",
     "numbers": {
-     "length_m": "network.crossing.X12.length_m",
-     "zone_length_m": "network.crossing.X12.zone_length_m",
-     "depth_max_m": "network.crossing.X12.depth_max_m",
-     "flood_level_m": "network.crossing.X12.flood_level_m"
+     "length_m": "network.crossing.X11.length_m",
+     "zone_length_m": "network.crossing.X11.zone_length_m",
+     "depth_max_m": "network.crossing.X11.depth_max_m",
+     "flood_level_m": "network.crossing.X11.flood_level_m"
     }
    },
    "geometry": {
@@ -1840,13 +1790,13 @@
   },
   {
    "type": "Feature",
-   "id": "X13",
+   "id": "X12",
    "properties": {
-    "id": "X13",
+    "id": "X12",
     "name": "Pont de les Drassanes",
     "kind": "coast",
     "required": true,
-    "rank": 18,
+    "rank": 17,
     "order": 2137,
     "length_m": 2184.4,
     "zone_length_m": 2087.4,
@@ -1877,13 +1827,15 @@
      "P5"
     ],
     "receipt": "1c01dd2d9484541e",
+    "receipt_site": "X13:line",
     "receipt_anchor": "118aa5b915fc502f",
+    "receipt_anchor_site": "X13:deep",
     "verified": true,
     "geom": "f413ff37bfe7",
     "numbers": {
-     "length_m": "network.crossing.X13.length_m",
-     "zone_length_m": "network.crossing.X13.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X13.zone_share.flood_coast"
+     "length_m": "network.crossing.X12.length_m",
+     "zone_length_m": "network.crossing.X12.zone_length_m",
+     "zone_share_flood_coast": "network.crossing.X12.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -2330,13 +2282,13 @@
   },
   {
    "type": "Feature",
-   "id": "X14",
+   "id": "X13",
    "properties": {
-    "id": "X14",
+    "id": "X13",
     "name": "Passeig de la Calma",
     "kind": "coast",
     "required": true,
-    "rank": 15,
+    "rank": 14,
     "order": 2120,
     "length_m": 1405.0,
     "zone_length_m": 1138.4,
@@ -2367,13 +2319,15 @@
      "P16"
     ],
     "receipt": "1c01dd2d9484541e",
+    "receipt_site": "X14:line",
     "receipt_anchor": "118aa5b915fc502f",
+    "receipt_anchor_site": "X14:deep",
     "verified": true,
     "geom": "394f1136f52b",
     "numbers": {
-     "length_m": "network.crossing.X14.length_m",
-     "zone_length_m": "network.crossing.X14.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X14.zone_share.flood_coast"
+     "length_m": "network.crossing.X13.length_m",
+     "zone_length_m": "network.crossing.X13.zone_length_m",
+     "zone_share_flood_coast": "network.crossing.X13.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -2640,13 +2594,13 @@
   },
   {
    "type": "Feature",
-   "id": "X15",
+   "id": "X14",
    "properties": {
-    "id": "X15",
+    "id": "X14",
     "name": "Passeig de la Calma",
     "kind": "coast",
     "required": true,
-    "rank": 14,
+    "rank": 13,
     "order": 2172,
     "length_m": 1272.4,
     "zone_length_m": 1028.9,
@@ -2674,13 +2628,15 @@
      "P13"
     ],
     "receipt": "1c01dd2d9484541e",
+    "receipt_site": "X15:line",
     "receipt_anchor": "118aa5b915fc502f",
+    "receipt_anchor_site": "X15:deep",
     "verified": true,
     "geom": "641fed338d3d",
     "numbers": {
-     "length_m": "network.crossing.X15.length_m",
-     "zone_length_m": "network.crossing.X15.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X15.zone_share.flood_coast"
+     "length_m": "network.crossing.X14.length_m",
+     "zone_length_m": "network.crossing.X14.zone_length_m",
+     "zone_share_flood_coast": "network.crossing.X14.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -2943,13 +2899,13 @@
   },
   {
    "type": "Feature",
-   "id": "X16",
+   "id": "X15",
    "properties": {
-    "id": "X16",
+    "id": "X15",
     "name": null,
     "kind": "coast",
     "required": true,
-    "rank": 16,
+    "rank": 15,
     "order": 2238,
     "length_m": 1605.5,
     "zone_length_m": 1280.2,
@@ -2977,13 +2933,15 @@
      "P13"
     ],
     "receipt": "1c01dd2d9484541e",
+    "receipt_site": "X16:line",
     "receipt_anchor": "118aa5b915fc502f",
+    "receipt_anchor_site": "X16:deep",
     "verified": true,
     "geom": "cd9fd7da0256",
     "numbers": {
-     "length_m": "network.crossing.X16.length_m",
-     "zone_length_m": "network.crossing.X16.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X16.zone_share.flood_coast"
+     "length_m": "network.crossing.X15.length_m",
+     "zone_length_m": "network.crossing.X15.zone_length_m",
+     "zone_share_flood_coast": "network.crossing.X15.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -3338,13 +3296,13 @@
   },
   {
    "type": "Feature",
-   "id": "X17",
+   "id": "X16",
    "properties": {
-    "id": "X17",
+    "id": "X16",
     "name": null,
     "kind": "coast",
     "required": true,
-    "rank": 13,
+    "rank": 12,
     "order": 2294,
     "length_m": 1486.7,
     "zone_length_m": 1012.3,
@@ -3372,13 +3330,15 @@
      "P17"
     ],
     "receipt": "1c01dd2d9484541e",
+    "receipt_site": "X17:line",
     "receipt_anchor": "118aa5b915fc502f",
+    "receipt_anchor_site": "X17:deep",
     "verified": true,
     "geom": "d8cb3a60576c",
     "numbers": {
-     "length_m": "network.crossing.X17.length_m",
-     "zone_length_m": "network.crossing.X17.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X17.zone_share.flood_coast"
+     "length_m": "network.crossing.X16.length_m",
+     "zone_length_m": "network.crossing.X16.zone_length_m",
+     "zone_share_flood_coast": "network.crossing.X16.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -3617,13 +3577,13 @@
   },
   {
    "type": "Feature",
-   "id": "X18",
+   "id": "X17",
    "properties": {
-    "id": "X18",
+    "id": "X17",
     "name": null,
     "kind": "coast",
     "required": true,
-    "rank": 8,
+    "rank": 7,
     "order": 2302,
     "length_m": 767.6,
     "zone_length_m": 399.4,
@@ -3651,13 +3611,15 @@
      "P9"
     ],
     "receipt": "f46495f71bb30c4c",
+    "receipt_site": "X18:line",
     "receipt_anchor": "118aa5b915fc502f",
+    "receipt_anchor_site": "X18:deep",
     "verified": true,
     "geom": "052a9ba7b089",
     "numbers": {
-     "length_m": "network.crossing.X18.length_m",
-     "zone_length_m": "network.crossing.X18.zone_length_m",
-     "zone_share_flood_coast": "network.crossing.X18.zone_share.flood_coast"
+     "length_m": "network.crossing.X17.length_m",
+     "zone_length_m": "network.crossing.X17.zone_length_m",
+     "zone_share_flood_coast": "network.crossing.X17.zone_share.flood_coast"
     }
    },
    "geometry": {
@@ -3740,13 +3702,13 @@
   },
   {
    "type": "Feature",
-   "id": "X19",
+   "id": "X18",
    "properties": {
-    "id": "X19",
+    "id": "X18",
     "name": null,
     "kind": "wildfire",
     "required": true,
-    "rank": 17,
+    "rank": 16,
     "order": 2287,
     "length_m": 2063.2,
     "zone_length_m": 1861.8,
@@ -3774,13 +3736,15 @@
      "P5"
     ],
     "receipt": "f46495f71bb30c4c",
+    "receipt_site": "X19:line",
     "receipt_anchor": "118aa5b915fc502f",
+    "receipt_anchor_site": "X19:deep",
     "verified": true,
     "geom": "50b860ec50d5",
     "numbers": {
-     "length_m": "network.crossing.X19.length_m",
-     "zone_length_m": "network.crossing.X19.zone_length_m",
-     "zone_share_wildfire": "network.crossing.X19.zone_share.wildfire"
+     "length_m": "network.crossing.X18.length_m",
+     "zone_length_m": "network.crossing.X18.zone_length_m",
+     "zone_share_wildfire": "network.crossing.X18.zone_share.wildfire"
     }
    },
    "geometry": {

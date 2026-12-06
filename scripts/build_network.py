@@ -975,6 +975,27 @@ def cmd_build(ns):
     adj_plan = g.adjacency(lambda e: e in plan_edges)
     used, flow, dplan = all_pairs(g, adj_plan, res_at)
     log(f"all pairs on the network: {len(dplan)} pairs, {len(used)} pieces used")
+    # links that carry no shortest path (an extra crossing took over their trips) are dropped;
+    # the shortest paths do not change. The minimum set is then chosen again among the rest.
+    dropped = [c for c in crossings + regional if not any(e in used for e in c["edges"])]
+    if dropped:
+        log("dropped unused links: " + ", ".join(c["id"] for c in dropped))
+        crossings = [c for c in crossings if c not in dropped]
+        regional = [c for c in regional if c not in dropped]
+        chosen = [c for c in chosen if c not in dropped]
+        for k, c in enumerate(crossings, 1):
+            c["id"] = f"X{k}"
+        for k, c in enumerate(regional, 1):
+            c["id"] = f"R{k}"
+        link_of = {}
+        for c in crossings + regional:
+            for e in c["edges"]:
+                link_of.setdefault(e, c["id"])
+    parts_all = sorted({p for c in chosen for p in (c["A"], c["B"])})
+    pidx = {c: i for i, c in enumerate(parts_all)}
+    ufk = UnionFind(len(parts_all))
+    for c in sorted(chosen, key=lambda c: (c["zone_len"] > 0, c["zone_len"], c["length"])):
+        c["required"] = ufk.union(pidx[c["A"]], pidx[c["B"]]) and c["zone_len"] > 0
     adj_all = g.adjacency(lambda e: True)
     _, _, dtoday = all_pairs(g, adj_all, res_at, weighted=False)
     log("all pairs on today's roads")
@@ -1046,15 +1067,28 @@ def cmd_build(ns):
 
     # crossings with receipts where they match the geometry
     receipts = load_receipts(out / "receipts.json").get("sites", {})
+    # receipts are matched by geometry, so a renumbered crossing keeps its receipt;
+    # a receipt whose site id names the same crossing id wins over an older one
+    by_geom = {}
+    for sid, v in sorted(receipts.items(), key=lambda kv: kv[1].get("call_id") or ""):
+        if v.get("geom"):
+            by_geom[(sid.split(":")[-1], v["geom"])] = dict(v, site=sid)
     cross_features = []
     for c in crossings:
         det = c["detail"]
         coords = [[r6(g.lon[n]), r6(g.lat[n])] for n in c["nodes"]]
         key = geom_key(coords)
-        rec = receipts.get(f"{c['id']}:line")
-        ok = rec is not None and rec.get("geom") == key
-        rdeep = receipts.get(f"{c['id']}:deep")
-        ok_deep = rdeep is not None and rdeep.get("geom") == geom_key([det["anchor"]])
+        rec = by_geom.get(("line", key))
+        exact = receipts.get(f"{c['id']}:line")
+        if exact and exact.get("geom") == key:
+            rec = dict(exact, site=f"{c['id']}:line")
+        ok = rec is not None
+        akey = geom_key([det["anchor"]])
+        rdeep = by_geom.get(("deep", akey))
+        exact = receipts.get(f"{c['id']}:deep")
+        if exact and exact.get("geom") == akey:
+            rdeep = dict(exact, site=f"{c['id']}:deep")
+        ok_deep = rdeep is not None
         c["rec_line"] = rec if ok else None
         c["rec_deep"] = rdeep if ok_deep else None
         river = c["kind"] in ("old_riverbed", "river_channel", "river_shallow")
@@ -1098,7 +1132,9 @@ def cmd_build(ns):
             "trips_share": round(max(flow.get(e, 0.0) for e in c["edges"]) / wsum, 4),
             "connects": [part_label[c["A"]], part_label[c["B"]]],
             "receipt": rec.get("call_id") if ok else None,
+            "receipt_site": rec.get("site") if ok else None,
             "receipt_anchor": rdeep.get("call_id") if ok_deep else None,
+            "receipt_anchor_site": rdeep.get("site") if ok_deep else None,
             "verified": bool(ok and rec.get("verified") and ok_deep),
             "geom": key, "numbers": nums,
         }
@@ -1228,6 +1264,10 @@ def cmd_build(ns):
              "lat": r6(sum(d["lat"] for d in part_ds[c]) / len(part_ds[c])),
              "connected": all(d["connected"] for d in part_ds[c])}
             for c in sorted(terminal, key=lambda c: part_label[c][1:].zfill(4))],
+        "dropped_links": [{"connects": [part_label[c["A"]], part_label[c["B"]]], "kind": c["kind"],
+                           "name": link_name(g, c["edges"]), "length_m": round(c["length"], 1),
+                           "reason": "carries no shortest path once the extra crossings are in"}
+                          for c in dropped],
         "regional_links": [{"id": c["id"], "connects": [part_label[c["A"]], part_label[c["B"]]],
                             "length_m": round(c["length"], 1),
                             "outside_m": round(c["outside_len"], 1), "anchor": c["detail"]["anchor"]}

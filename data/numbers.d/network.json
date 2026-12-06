@@ -18,9 +18,9 @@
  },
  {
   "id": "network.crossings",
-  "value": 19,
+  "value": 18,
   "unit": "crossings",
-  "text": "The safe street network needs 19 hardened crossings through counted hazard zones in all.",
+  "text": "The safe street network needs 18 hardened crossings through counted hazard zones in all.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -749,9 +749,9 @@
  },
  {
   "id": "network.crossing.X8.length_m",
-  "value": 305.9,
+  "value": 367.9,
   "unit": "m",
-  "text": "Crossing X8 is 306 m long.",
+  "text": "Crossing X8 is 368 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -766,9 +766,9 @@
  },
  {
   "id": "network.crossing.X8.zone_length_m",
-  "value": 266.5,
+  "value": 302.8,
   "unit": "m",
-  "text": "266 m of crossing X8 lie in counted hazard zones.",
+  "text": "303 m of crossing X8 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -783,20 +783,20 @@
  },
  {
   "id": "network.crossing.X8.depth_max_m",
-  "value": 5.09,
+  "value": 3.92,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 5.09 m deep along crossing X8.",
+  "text": "The 1-in-500 river flood stands up to 3.92 m deep along crossing X8.",
   "source": {
    "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[3].values.flood_river.max"
+   "path": "payload.sites[5].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X8.flood_level_m",
-  "value": 18.1,
+  "value": 14.9,
   "unit": "m",
-  "text": "Crossing X8 is raised above a flood level of 18.1 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
+  "text": "Crossing X8 is raised above a flood level of 14.9 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -808,31 +808,31 @@
  },
  {
   "id": "network.crossing.X8.ground_m",
-  "value": 13,
+  "value": 11,
   "unit": "m",
-  "text": "The ground at the deepest point of crossing X8 lies 13 m above sea level.",
+  "text": "The ground at the deepest point of crossing X8 lies 11 m above sea level.",
   "source": {
    "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[4].values.elevation.value"
+   "path": "payload.sites[6].values.elevation.value"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X8.zone_share.flood_river",
-  "value": 0.3125,
+  "value": 0.5263,
   "unit": "share",
-  "text": "31% of the points along crossing X8 lie in the flood river zone.",
+  "text": "53% of the points along crossing X8 lie in the flood river zone.",
   "source": {
    "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[3].exposure.flood_river.zone_share"
+   "path": "payload.sites[5].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X9.length_m",
-  "value": 367.9,
+  "value": 1028.8,
   "unit": "m",
-  "text": "Crossing X9 is 368 m long.",
+  "text": "Crossing X9 is 1029 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -847,9 +847,9 @@
  },
  {
   "id": "network.crossing.X9.zone_length_m",
-  "value": 302.8,
+  "value": 929.5,
   "unit": "m",
-  "text": "303 m of crossing X9 lie in counted hazard zones.",
+  "text": "930 m of crossing X9 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -864,20 +864,20 @@
  },
  {
   "id": "network.crossing.X9.depth_max_m",
-  "value": 3.92,
+  "value": 2.67,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 3.92 m deep along crossing X9.",
+  "text": "The 1-in-500 river flood stands up to 2.67 m deep along crossing X9.",
   "source": {
    "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[5].values.flood_river.max"
+   "path": "payload.sites[7].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X9.flood_level_m",
-  "value": 14.9,
+  "value": 7.7,
   "unit": "m",
-  "text": "Crossing X9 is raised above a flood level of 14.9 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
+  "text": "Crossing X9 is raised above a flood level of 7.7 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -889,31 +889,31 @@
  },
  {
   "id": "network.crossing.X9.ground_m",
-  "value": 11,
+  "value": 5,
   "unit": "m",
-  "text": "The ground at the deepest point of crossing X9 lies 11 m above sea level.",
+  "text": "The ground at the deepest point of crossing X9 lies 5 m above sea level.",
   "source": {
    "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[6].values.elevation.value"
+   "path": "payload.sites[8].values.elevation.value"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X9.zone_share.flood_river",
-  "value": 0.5263,
+  "value": 0.7905,
   "unit": "share",
-  "text": "53% of the points along crossing X9 lie in the flood river zone.",
+  "text": "79% of the points along crossing X9 lie in the flood river zone.",
   "source": {
    "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[5].exposure.flood_river.zone_share"
+   "path": "payload.sites[7].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X10.length_m",
-  "value": 1028.8,
+  "value": 165.6,
   "unit": "m",
-  "text": "Crossing X10 is 1029 m long.",
+  "text": "Crossing X10 is 166 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -928,9 +928,9 @@
  },
  {
   "id": "network.crossing.X10.zone_length_m",
-  "value": 929.5,
+  "value": 112.0,
   "unit": "m",
-  "text": "930 m of crossing X10 lie in counted hazard zones.",
+  "text": "112 m of crossing X10 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -945,20 +945,20 @@
  },
  {
   "id": "network.crossing.X10.depth_max_m",
-  "value": 2.67,
+  "value": 0.2,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 2.67 m deep along crossing X10.",
+  "text": "The 1-in-500 river flood stands up to 0.20 m deep along crossing X10.",
   "source": {
    "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[7].values.flood_river.max"
+   "path": "payload.sites[9].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X10.flood_level_m",
-  "value": 7.7,
+  "value": 27.2,
   "unit": "m",
-  "text": "Crossing X10 is raised above a flood level of 7.7 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
+  "text": "Crossing X10 is raised above a flood level of 27.2 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -970,31 +970,31 @@
  },
  {
   "id": "network.crossing.X10.ground_m",
-  "value": 5,
+  "value": 27,
   "unit": "m",
-  "text": "The ground at the deepest point of crossing X10 lies 5 m above sea level.",
+  "text": "The ground at the deepest point of crossing X10 lies 27 m above sea level.",
   "source": {
    "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[8].values.elevation.value"
+   "path": "payload.sites[10].values.elevation.value"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X10.zone_share.flood_river",
-  "value": 0.7905,
+  "value": 0.5,
   "unit": "share",
-  "text": "79% of the points along crossing X10 lie in the flood river zone.",
+  "text": "50% of the points along crossing X10 lie in the flood river zone.",
   "source": {
    "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[7].exposure.flood_river.zone_share"
+   "path": "payload.sites[9].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X11.length_m",
-  "value": 165.6,
+  "value": 167.6,
   "unit": "m",
-  "text": "Crossing X11 is 166 m long.",
+  "text": "Crossing X11 is 168 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1009,9 +1009,9 @@
  },
  {
   "id": "network.crossing.X11.zone_length_m",
-  "value": 112.0,
+  "value": 167.0,
   "unit": "m",
-  "text": "112 m of crossing X11 lie in counted hazard zones.",
+  "text": "167 m of crossing X11 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1026,24 +1026,24 @@
  },
  {
   "id": "network.crossing.X11.depth_max_m",
-  "value": 0.2,
+  "value": 0.37,
   "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 0.20 m deep along crossing X11.",
+  "text": "The 1-in-500 river flood stands up to 0.37 m deep along crossing X11.",
   "source": {
-   "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[9].values.flood_river.max"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[0].values.flood_river.max"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X11.flood_level_m",
-  "value": 27.2,
+  "value": 6.4,
   "unit": "m",
-  "text": "Crossing X11 is raised above a flood level of 27.2 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
+  "text": "Crossing X11 is raised above a flood level of 6.4 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
-    "15a0be95e91a020d"
+    "1c01dd2d9484541e"
    ],
    "step": "elevation.value + flood_river.value at site X11:deep"
   },
@@ -1051,31 +1051,31 @@
  },
  {
   "id": "network.crossing.X11.ground_m",
-  "value": 27,
+  "value": 6,
   "unit": "m",
-  "text": "The ground at the deepest point of crossing X11 lies 27 m above sea level.",
+  "text": "The ground at the deepest point of crossing X11 lies 6 m above sea level.",
   "source": {
-   "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[10].values.elevation.value"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[1].values.elevation.value"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X11.zone_share.flood_river",
-  "value": 0.5,
+  "value": 0.5556,
   "unit": "share",
-  "text": "50% of the points along crossing X11 lie in the flood river zone.",
+  "text": "56% of the points along crossing X11 lie in the flood river zone.",
   "source": {
-   "call_id": "15a0be95e91a020d",
-   "path": "payload.sites[9].exposure.flood_river.zone_share"
+   "call_id": "1c01dd2d9484541e",
+   "path": "payload.sites[0].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X12.length_m",
-  "value": 167.6,
+  "value": 2184.4,
   "unit": "m",
-  "text": "Crossing X12 is 168 m long.",
+  "text": "Crossing X12 is 2184 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1090,9 +1090,9 @@
  },
  {
   "id": "network.crossing.X12.zone_length_m",
-  "value": 167.0,
+  "value": 2087.4,
   "unit": "m",
-  "text": "167 m of crossing X12 lie in counted hazard zones.",
+  "text": "2087 m of crossing X12 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1106,57 +1106,32 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X12.depth_max_m",
-  "value": 0.37,
-  "unit": "m",
-  "text": "The 1-in-500 river flood stands up to 0.37 m deep along crossing X12.",
+  "id": "network.crossing.X12.zone_share.flood_coast",
+  "value": 0.6154,
+  "unit": "share",
+  "text": "62% of the points along crossing X12 lie in the flood coast zone.",
   "source": {
    "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[0].values.flood_river.max"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "network.crossing.X12.flood_level_m",
-  "value": 6.4,
-  "unit": "m",
-  "text": "Crossing X12 is raised above a flood level of 6.4 m above sea level, the water surface of the 1-in-500 river flood at its deepest point.",
-  "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "1c01dd2d9484541e"
-   ],
-   "step": "elevation.value + flood_river.value at site X12:deep"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "network.crossing.X12.ground_m",
-  "value": 6,
-  "unit": "m",
-  "text": "The ground at the deepest point of crossing X12 lies 6 m above sea level.",
-  "source": {
-   "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[1].values.elevation.value"
+   "path": "payload.sites[2].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X12.zone_share.flood_river",
-  "value": 0.5556,
+  "value": 0.6154,
   "unit": "share",
-  "text": "56% of the points along crossing X12 lie in the flood river zone.",
+  "text": "62% of the points along crossing X12 lie in the flood river zone.",
   "source": {
    "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[0].exposure.flood_river.zone_share"
+   "path": "payload.sites[2].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X13.length_m",
-  "value": 2184.4,
+  "value": 1405.0,
   "unit": "m",
-  "text": "Crossing X13 is 2184 m long.",
+  "text": "Crossing X13 is 1405 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1171,9 +1146,9 @@
  },
  {
   "id": "network.crossing.X13.zone_length_m",
-  "value": 2087.4,
+  "value": 1138.4,
   "unit": "m",
-  "text": "2087 m of crossing X13 lie in counted hazard zones.",
+  "text": "1138 m of crossing X13 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1188,31 +1163,31 @@
  },
  {
   "id": "network.crossing.X13.zone_share.flood_coast",
-  "value": 0.6154,
+  "value": 0.4155,
   "unit": "share",
-  "text": "62% of the points along crossing X13 lie in the flood coast zone.",
+  "text": "42% of the points along crossing X13 lie in the flood coast zone.",
   "source": {
    "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[2].exposure.flood_coast.zone_share"
+   "path": "payload.sites[4].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X13.zone_share.flood_river",
-  "value": 0.6154,
+  "value": 0.331,
   "unit": "share",
-  "text": "62% of the points along crossing X13 lie in the flood river zone.",
+  "text": "33% of the points along crossing X13 lie in the flood river zone.",
   "source": {
    "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[2].exposure.flood_river.zone_share"
+   "path": "payload.sites[4].exposure.flood_river.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X14.length_m",
-  "value": 1405.0,
+  "value": 1272.4,
   "unit": "m",
-  "text": "Crossing X14 is 1405 m long.",
+  "text": "Crossing X14 is 1272 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1227,9 +1202,9 @@
  },
  {
   "id": "network.crossing.X14.zone_length_m",
-  "value": 1138.4,
+  "value": 1028.9,
   "unit": "m",
-  "text": "1138 m of crossing X14 lie in counted hazard zones.",
+  "text": "1029 m of crossing X14 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1244,31 +1219,20 @@
  },
  {
   "id": "network.crossing.X14.zone_share.flood_coast",
-  "value": 0.4155,
+  "value": 0.4651,
   "unit": "share",
-  "text": "42% of the points along crossing X14 lie in the flood coast zone.",
+  "text": "47% of the points along crossing X14 lie in the flood coast zone.",
   "source": {
    "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[4].exposure.flood_coast.zone_share"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "network.crossing.X14.zone_share.flood_river",
-  "value": 0.331,
-  "unit": "share",
-  "text": "33% of the points along crossing X14 lie in the flood river zone.",
-  "source": {
-   "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[4].exposure.flood_river.zone_share"
+   "path": "payload.sites[6].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X15.length_m",
-  "value": 1272.4,
+  "value": 1605.5,
   "unit": "m",
-  "text": "Crossing X15 is 1272 m long.",
+  "text": "Crossing X15 is 1606 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1283,9 +1247,9 @@
  },
  {
   "id": "network.crossing.X15.zone_length_m",
-  "value": 1028.9,
+  "value": 1280.2,
   "unit": "m",
-  "text": "1029 m of crossing X15 lie in counted hazard zones.",
+  "text": "1280 m of crossing X15 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1300,20 +1264,20 @@
  },
  {
   "id": "network.crossing.X15.zone_share.flood_coast",
-  "value": 0.4651,
+  "value": 0.5185,
   "unit": "share",
-  "text": "47% of the points along crossing X15 lie in the flood coast zone.",
+  "text": "52% of the points along crossing X15 lie in the flood coast zone.",
   "source": {
    "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[6].exposure.flood_coast.zone_share"
+   "path": "payload.sites[8].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X16.length_m",
-  "value": 1605.5,
+  "value": 1486.7,
   "unit": "m",
-  "text": "Crossing X16 is 1606 m long.",
+  "text": "Crossing X16 is 1487 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1328,9 +1292,9 @@
  },
  {
   "id": "network.crossing.X16.zone_length_m",
-  "value": 1280.2,
+  "value": 1012.3,
   "unit": "m",
-  "text": "1280 m of crossing X16 lie in counted hazard zones.",
+  "text": "1012 m of crossing X16 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1345,20 +1309,20 @@
  },
  {
   "id": "network.crossing.X16.zone_share.flood_coast",
-  "value": 0.5185,
+  "value": 0.3046,
   "unit": "share",
-  "text": "52% of the points along crossing X16 lie in the flood coast zone.",
+  "text": "30% of the points along crossing X16 lie in the flood coast zone.",
   "source": {
    "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[8].exposure.flood_coast.zone_share"
+   "path": "payload.sites[10].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X17.length_m",
-  "value": 1486.7,
+  "value": 767.6,
   "unit": "m",
-  "text": "Crossing X17 is 1487 m long.",
+  "text": "Crossing X17 is 768 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1373,9 +1337,9 @@
  },
  {
   "id": "network.crossing.X17.zone_length_m",
-  "value": 1012.3,
+  "value": 399.4,
   "unit": "m",
-  "text": "1012 m of crossing X17 lie in counted hazard zones.",
+  "text": "399 m of crossing X17 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1390,20 +1354,20 @@
  },
  {
   "id": "network.crossing.X17.zone_share.flood_coast",
-  "value": 0.3046,
+  "value": 0.038,
   "unit": "share",
-  "text": "30% of the points along crossing X17 lie in the flood coast zone.",
+  "text": "4% of the points along crossing X17 lie in the flood coast zone.",
   "source": {
-   "call_id": "1c01dd2d9484541e",
-   "path": "payload.sites[10].exposure.flood_coast.zone_share"
+   "call_id": "f46495f71bb30c4c",
+   "path": "payload.sites[1].exposure.flood_coast.zone_share"
   },
   "data_version": "2026-12-02b"
  },
  {
   "id": "network.crossing.X18.length_m",
-  "value": 767.6,
+  "value": 2063.2,
   "unit": "m",
-  "text": "Crossing X18 is 768 m long.",
+  "text": "Crossing X18 is 2063 m long.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1418,54 +1382,9 @@
  },
  {
   "id": "network.crossing.X18.zone_length_m",
-  "value": 399.4,
-  "unit": "m",
-  "text": "399 m of crossing X18 lie in counted hazard zones.",
-  "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "length inside cells with a counted zone share above 0"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "network.crossing.X18.zone_share.flood_coast",
-  "value": 0.038,
-  "unit": "share",
-  "text": "4% of the points along crossing X18 lie in the flood coast zone.",
-  "source": {
-   "call_id": "f46495f71bb30c4c",
-   "path": "payload.sites[1].exposure.flood_coast.zone_share"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "network.crossing.X19.length_m",
-  "value": 2063.2,
-  "unit": "m",
-  "text": "Crossing X19 is 2063 m long.",
-  "source": {
-   "script": "scripts/build_network.py",
-   "inputs": [
-    "b0896891eb575025",
-    "6b9539797ece4388",
-    "b208de52e1b9ee72",
-    "plan/districts.geojson"
-   ],
-   "step": "length of the link path"
-  },
-  "data_version": "2026-12-02b"
- },
- {
-  "id": "network.crossing.X19.zone_length_m",
   "value": 1861.8,
   "unit": "m",
-  "text": "1862 m of crossing X19 lie in counted hazard zones.",
+  "text": "1862 m of crossing X18 lie in counted hazard zones.",
   "source": {
    "script": "scripts/build_network.py",
    "inputs": [
@@ -1479,10 +1398,10 @@
   "data_version": "2026-12-02b"
  },
  {
-  "id": "network.crossing.X19.zone_share.wildfire",
+  "id": "network.crossing.X18.zone_share.wildfire",
   "value": 0.8077,
   "unit": "share",
-  "text": "81% of the points along crossing X19 lie in the wildfire zone.",
+  "text": "81% of the points along crossing X18 lie in the wildfire zone.",
   "source": {
    "call_id": "f46495f71bb30c4c",
    "path": "payload.sites[3].exposure.wildfire.zone_share"
