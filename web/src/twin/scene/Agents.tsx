@@ -1,5 +1,5 @@
-import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -7,6 +7,7 @@ import type { RoadClass } from "../api";
 import type { Polylines } from "../geometry.worker";
 import type { AssetDetail } from "../viewPreferences";
 import { useWorld } from "../world/context";
+import { loadAgentAssets, type AgentAssets } from "./agentModels";
 
 /**
  * A routable network built from road centre lines. Lines that share an end
@@ -146,6 +147,22 @@ interface AgentState {
   s: Float32Array;
   speed: Float32Array;
   phase: Float32Array;
+  /** Smoothed heading for cars, plus a valid flag. */
+  hx: Float32Array;
+  hz: Float32Array;
+  hasHeading: Uint8Array;
+  /** Resolved frame position and raw tangent, written during the sim pass. */
+  px: Float32Array;
+  py: Float32Array;
+  pz: Float32Array;
+  tx: Float32Array;
+  tz: Float32Array;
+  /** Model index into the loaded assets, paint/outfit palette index, distance travelled. */
+  model: Uint8Array;
+  colorIdx: Uint8Array;
+  dist: Float32Array;
+  /** Seconds spent yielding at a junction, for the right-of-way timeout. */
+  wait: Float32Array;
 }
 
 function makeAgents(n: number): AgentState {
@@ -155,7 +172,40 @@ function makeAgents(n: number): AgentState {
     s: new Float32Array(n),
     speed: new Float32Array(n),
     phase: new Float32Array(n).map(() => Math.random() * 100),
+    hx: new Float32Array(n),
+    hz: new Float32Array(n),
+    hasHeading: new Uint8Array(n),
+    px: new Float32Array(n),
+    py: new Float32Array(n),
+    pz: new Float32Array(n),
+    tx: new Float32Array(n),
+    tz: new Float32Array(n),
+    model: new Uint8Array(n),
+    colorIdx: new Uint8Array(n),
+    dist: new Float32Array(n),
+    wait: new Float32Array(n),
   };
+}
+
+/**
+ * Occupancy hash shared by the cars and people Agents instances so each sees
+ * the other's bodies. Rebuilt once per rendered frame from last-frame
+ * positions; entries are agent index | (people ? PED_TAG : 0).
+ */
+const PED_TAG = 1 << 20;
+const OCC = {
+  fid: -1,
+  map: new Map<number, number[]>(),
+  sets: {} as Record<string, { agents: AgentState; active: number } | undefined>,
+  overlaps: { carCar: 0, carPed: 0 },
+};
+const occKey = (x: number, z: number) => (Math.floor(x / 8) + 32768) * 65536 + (Math.floor(z / 8) + 32768);
+
+function roadSurfaceY(width: number): number {
+  if (width >= 14) return 0.16;
+  if (width >= 9) return 0.14;
+  if (width >= 5) return 0.12;
+  return 0.06;
 }
 
 function srgb(hex: string) {
@@ -230,9 +280,32 @@ function personGeometry(detail: AssetDetail): { body: THREE.BufferGeometry; head
   return { body, head };
 }
 
-const CAR_COLORS = ["#f2f2f0", "#d9d9d6", "#1f1f22", "#7c7f84", "#2b4a7a", "#9e1b1b", "#c7c2b6", "#3b5f4a", "#a7a9ac", "#0f2d52", "#e3c21a", "#6a6d70"];
+/** Weighted Valencia paint palette: whites and greys dominate, then black. */
+const PAINTS: { color: THREE.Color; weight: number }[] = [
+  { color: srgb("#f4f4f2"), weight: 18 }, // white
+  { color: srgb("#dcdcd8"), weight: 12 }, // off-white
+  { color: srgb("#8a8d91"), weight: 16 }, // grey
+  { color: srgb("#b8b9bb"), weight: 14 }, // silver
+  { color: srgb("#17181a"), weight: 18 }, // black
+  { color: srgb("#1e3a6e"), weight: 8 }, // dark blue
+  { color: srgb("#9e1b1b"), weight: 6 }, // red
+  { color: srgb("#3b5f4a"), weight: 3 }, // green
+  { color: srgb("#c7c2b6"), weight: 3 }, // beige
+  { color: srgb("#5a4a3a"), weight: 2 }, // brown
+];
+const PAINT_TOTAL = PAINTS.reduce((s, p) => s + p.weight, 0);
+const WHITE = srgb("#ffffff");
 const SHIRTS = ["#2f4b7c", "#c84c3c", "#e8e2d4", "#3c3c3c", "#6a8f5a", "#d9a441", "#7b5ea7", "#4f8fb8", "#b5651d", "#f0f0f0"];
 const SKIN = ["#f1c9a5", "#e0ac83", "#c68c62", "#8d5a3b", "#5c3a24"];
+
+function pickWeightedColor(items: { color: THREE.Color; weight: number }[], total: number): number {
+  let r = Math.random() * total;
+  for (let i = 0; i < items.length; i++) {
+    r -= items[i].weight;
+    if (r <= 0) return i;
+  }
+  return 0;
+}
 
 interface Props {
   roads: Polylines;
@@ -244,60 +317,282 @@ interface Props {
   castShadow?: boolean;
 }
 
+interface WheelTransform {
+  position: THREE.Vector3;
+  rest: THREE.Quaternion;
+  scale: THREE.Vector3;
+  front: boolean;
+  radius: number;
+}
+
+interface CarPools {
+  /** Per car model: one InstancedMesh per body part plus wheel meshes. */
+  near: { parts: THREE.InstancedMesh[]; paint: boolean[]; wheelMeshes: THREE.InstancedMesh[]; wheelTransforms: WheelTransform[][] }[];
+  mid: { parts: THREE.InstancedMesh[]; paint: boolean[] }[];
+}
+
+interface PersonPools {
+  /** Per person model: one InstancedMesh per skinned part, sharing aAnim slots. */
+  near: { parts: THREE.InstancedMesh[] }[];
+  mid: { parts: THREE.InstancedMesh[] }[];
+  uniforms: { uTime: { value: number } }[];
+}
+
+function instanced(geometry: THREE.BufferGeometry, material: THREE.Material, cap: number): THREE.InstancedMesh {
+  const im = new THREE.InstancedMesh(geometry, material, Math.max(1, cap));
+  im.frustumCulled = false;
+  im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  return im;
+}
+
 /**
- * Cars on the drivable network and people on paths, as GPU instances.
- * Spawns and recycles agents preferentially inside the camera's visible frustum,
- * and scales active instance counts down (or off) as the camera zooms out.
+ * Cars on the drivable network and skinned walking people on paths.
+ * Keeps the Network simulation of the simple proxies (with smooth heading,
+ * car-following and road-height fixes) and renders three distance tiers:
+ * real GLB models near, their lod2 mid-range, and the classic proxies far.
+ * While the assets load (or if loading fails) everything uses the proxies.
  */
 export function Agents({ roads, classes, target, count, kind, assetDetail = "efficient", castShadow = false }: Props) {
   const world = useWorld();
+  const gl = useThree((s) => s.gl);
   const net = useMemo(() => new Network(roads, kind === "cars" ? 8 : 3), [roads, kind]);
   const agents = useMemo(() => makeAgents(count), [count]);
-  const { meshes, geometries, materials } = useMemo(() => {
-    const color = new THREE.Color();
+
+  const [assets, setAssets] = useState<AgentAssets | null>(null);
+  useEffect(() => {
+    let dead = false;
+    loadAgentAssets(gl)
+      .then((a) => !dead && setAssets(a))
+      .catch(() => {});
+    return () => {
+      dead = true;
+    };
+  }, [gl]);
+
+  const efficient = assetDetail === "efficient";
+  const nearCap = kind === "cars" ? (efficient ? 12 : 24) : efficient ? 40 : 80;
+  const nearRadius = kind === "cars" ? 70 : 60;
+  const midRadius = kind === "cars" ? 700 : 250;
+  // Mid tier can hold most of the active agents when the camera sits between
+  // the two radii; weight the allocation so total memory stays bounded.
+  const modelList = assets ? (kind === "cars" ? assets.cars : assets.people) : null;
+  const weightTotal = modelList ? modelList.reduce((s, m) => s + m.weight, 0) : 1;
+  const midCap = (m: number) => Math.min(count, Math.ceil(count * 0.9 * ((modelList![m].weight + 6) / weightTotal)) + 8);
+
+  // Fallback proxies (also the far tier once models are loaded).
+  const fallback = useMemo(() => {
     if (kind === "cars") {
       const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.25 });
       const geo = carGeometry(assetDetail);
-      const mesh = new THREE.InstancedMesh(geo, mat, Math.max(1, count));
-      for (let i = 0; i < count; i++) mesh.setColorAt(i, color.set(CAR_COLORS[i % CAR_COLORS.length]));
-      mesh.frustumCulled = false;
-      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      const mesh = instanced(geo, mat, count);
+      for (let i = 0; i < count; i++) mesh.setColorAt(i, WHITE);
       return { meshes: [mesh], geometries: [geo], materials: [mat] };
     }
     const { body, head } = personGeometry(assetDetail);
     const plain = new THREE.MeshStandardMaterial({ roughness: 0.8 });
-    const bodies = new THREE.InstancedMesh(body, plain, Math.max(1, count));
-    const heads = new THREE.InstancedMesh(head, plain, Math.max(1, count));
+    const bodies = instanced(body, plain, count);
+    const heads = instanced(head, plain, count);
     heads.instanceMatrix = bodies.instanceMatrix;
     for (let i = 0; i < count; i++) {
-      bodies.setColorAt(i, color.set(SHIRTS[i % SHIRTS.length]));
-      heads.setColorAt(i, color.set(SKIN[(i * 7) % SKIN.length]));
+      bodies.setColorAt(i, srgb(SHIRTS[i % SHIRTS.length]));
+      heads.setColorAt(i, srgb(SKIN[(i * 7) % SKIN.length]));
     }
-    bodies.frustumCulled = false;
-    heads.frustumCulled = false;
-    bodies.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     return { meshes: [bodies, heads], geometries: [body, head], materials: [plain] };
   }, [count, kind, assetDetail]);
 
+  // Instanced pools built once the GLB assets resolve.
+  const pools = useMemo((): CarPools | PersonPools | null => {
+    if (!assets) return null;
+    if (kind === "cars") {
+      const near = assets.cars.map((m) => {
+        const lod = efficient ? m.nearEff : m.near;
+        const parts = lod.parts.map((p) => {
+          const im = instanced(p.geometry, p.material, nearCap);
+          im.userData.tier = "car-near";
+          if (p.paint) im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, nearCap) * 3), 3);
+          return im;
+        });
+        // Wheels sharing a geometry go into one InstancedMesh; each car slot
+        // writes as many instances as the group has wheel positions.
+        const groups = new Map<THREE.BufferGeometry, { material: THREE.Material; transforms: WheelTransform[] }>();
+        for (const w of lod.wheels) {
+          let g = groups.get(w.geometry);
+          if (!g) groups.set(w.geometry, (g = { material: w.material, transforms: [] }));
+          g.transforms.push({ position: w.position, rest: w.rest, scale: w.scale, front: w.front, radius: w.radius });
+        }
+        const wheelMeshes: THREE.InstancedMesh[] = [];
+        const wheelTransforms: WheelTransform[][] = [];
+        for (const [geo, g] of groups) {
+          const im = instanced(geo, g.material, nearCap * g.transforms.length);
+          im.userData.tier = "car-near";
+          wheelMeshes.push(im);
+          wheelTransforms.push(g.transforms);
+        }
+        return { parts, paint: lod.parts.map((p) => p.paint), wheelMeshes, wheelTransforms };
+      });
+      const mid = assets.cars.map((m, mi) => ({
+        parts: m.mid.parts.map((p) => {
+          const im = instanced(p.geometry, p.material, midCap(mi));
+          im.userData.tier = "car-mid";
+          if (p.paint) im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, midCap(mi)) * 3), 3);
+          return im;
+        }),
+        paint: m.mid.parts.map((p) => p.paint),
+      }));
+      return { near, mid } as CarPools;
+    }
+    const uniforms: { uTime: { value: number } }[] = [];
+    const build = (pick: (m: AgentAssets["people"][number]) => { parts: { geometry: THREE.BufferGeometry; material: THREE.Material; depthMaterial: THREE.Material; uniforms: { uTime: { value: number } }[] }[] }) =>
+      assets.people.map((m) => {
+        const lod = pick(m);
+        for (const p of lod.parts) uniforms.push(...p.uniforms);
+        return {
+          parts: lod.parts.map((p) => {
+            // The efficient tier can reuse the mid model, but each pool writes its own animation slots.
+            const geometry = p.geometry.clone();
+            const anim = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, nearCap) * 2), 2);
+            anim.setUsage(THREE.DynamicDrawUsage);
+            geometry.setAttribute("aAnim", anim);
+            const im = instanced(geometry, p.material, nearCap);
+            im.customDepthMaterial = p.depthMaterial;
+            return im;
+          }),
+        };
+      });
+    const near = build((m) => (efficient ? m.mid : m.near));
+    const mid = build((m) => m.mid);
+    for (const p of near) for (const im of p.parts) im.userData.tier = "person-near";
+    for (const p of mid) for (const im of p.parts) im.userData.tier = "person-mid";
+    return { near, mid, uniforms } as PersonPools;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [assets, kind, nearCap, efficient, count]);
+
   useEffect(() => {
     return () => {
-      for (const g of geometries) g.dispose();
-      for (const m of materials) m.dispose();
+      for (const g of fallback.geometries) g.dispose();
+      for (const m of fallback.materials) m.dispose();
     };
-  }, [geometries, materials]);
+  }, [fallback]);
+
+  useEffect(() => {
+    if (!pools || !("uniforms" in pools)) return;
+    return () => {
+      for (const pool of [...pools.near, ...pools.mid]) {
+        for (const mesh of pool.parts) {
+          mesh.dispose();
+          mesh.geometry.dispose();
+        }
+      }
+    };
+  }, [pools]);
+
+  const rendered: THREE.InstancedMesh[] = [...fallback.meshes];
+  if (pools) {
+    const tiers: { parts: THREE.InstancedMesh[]; wheelMeshes?: THREE.InstancedMesh[] }[][] = [pools.near, pools.mid];
+    for (const tier of tiers) {
+      for (const pool of tier) rendered.push(...pool.parts);
+      for (const pool of tier) {
+        if (pool.wheelMeshes) rendered.push(...pool.wheelMeshes);
+      }
+    }
+  }
 
   const tmp = useMemo(() => new Float32Array(4), []);
+  // DEV lineup: ?lineup parks one of each model in a row for visual checks.
+  const lineup = useMemo(
+    () => import.meta.env.DEV && typeof window !== "undefined" && new URLSearchParams(window.location.search).has("lineup"),
+    [],
+  );
   const spawnCursor = useMemo(() => ({ i: 0 }), []);
   const scratch = useMemo(
     () => ({
       projScreen: new THREE.Matrix4(),
       frustum: new THREE.Frustum(),
       sphere: new THREE.Sphere(new THREE.Vector3(), 120),
+      lineCars: new Map<number, number[]>(),
+      lastTiers: { near: 0, mid: 0, far: 0 },
+      looksAssigned: false,
+      nearSel: [] as { d: number; i: number }[],
+      counters: new Int32Array(64),
+      m: new THREE.Matrix4(),
+      m2: new THREE.Matrix4(),
+      q: new THREE.Quaternion(),
+      q2: new THREE.Quaternion(),
+      color: new THREE.Color(),
     }),
     [],
   );
 
+  // Model and paint/outfit choices per agent, stable until it re-homes.
+  const assignLook = (i: number, width: number) => {
+    if (!modelList) {
+      agents.colorIdx[i] = pickWeightedColor(PAINTS, PAINT_TOTAL);
+      return;
+    }
+    if (kind === "cars") {
+      const cars = assets!.cars;
+      let mi = 0;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        let r = Math.random() * weightTotal;
+        mi = 0;
+        for (let m = 0; m < cars.length; m++) {
+          r -= cars[m].weight;
+          if (r <= 0) {
+            mi = m;
+            break;
+          }
+        }
+        if (cars[mi].minWidth <= width) break;
+      }
+      if (cars[mi].minWidth > width) mi = 0; // hatchback fallback
+      agents.model[i] = mi;
+      agents.colorIdx[i] = cars[mi].forceWhite ? 0 : pickWeightedColor(PAINTS, PAINT_TOTAL);
+    } else {
+      let r = Math.random() * weightTotal;
+      let mi = 0;
+      for (let m = 0; m < assets!.people.length; m++) {
+        r -= assets!.people[m].weight;
+        if (r <= 0) {
+          mi = m;
+          break;
+        }
+      }
+      agents.model[i] = mi;
+      agents.colorIdx[i] = Math.floor(Math.random() * 240);
+    }
+  };
+
   useFrame((state, delta) => {
+    if (import.meta.env.DEV && kind === "cars") {
+      // info resets every render pass; with postprocessing the last pass is a
+      // fullscreen quad, so accumulate manually to count the whole frame.
+      state.gl.info.autoReset = false;
+      const info = state.gl.info.render;
+      const w = window as unknown as { __agentStats?: { calls: number; triangles: number; frames: number; tiers?: unknown; overlaps?: unknown } };
+      w.__agentStats = { calls: info.calls, triangles: info.triangles, frames: (w.__agentStats?.frames ?? 0) + 1, tiers: scratch.lastTiers, overlaps: { ...OCC.overlaps } };
+      // Count bodies intersecting this frame: car-car within a 2.2 m box,
+      // car-person within 1.2 m. Pairs are deduplicated by entry order.
+      for (const arr of OCC.map.values()) {
+        for (let x = 0; x < arr.length; x++) {
+          const et = arr[x] & PED_TAG ? "people" : "cars";
+          const ei = arr[x] & (PED_TAG - 1);
+          const s1 = OCC.sets[et]!.agents;
+          for (let y = x + 1; y < arr.length; y++) {
+            const et2 = arr[y] & PED_TAG ? "people" : "cars";
+            const ei2 = arr[y] & (PED_TAG - 1);
+            const s2 = OCC.sets[et2]!.agents;
+            const dx = Math.abs(s2.px[ei2] - s1.px[ei]);
+            const dz = Math.abs(s2.pz[ei2] - s1.pz[ei]);
+            if (et === "cars" && et2 === "cars") {
+              if (dx < 2.2 && dz < 2.2) OCC.overlaps.carCar++;
+            } else if (dx * dx + dz * dz < 1.44) {
+              OCC.overlaps.carPed++;
+            }
+          }
+        }
+      }
+      state.gl.info.reset();
+    }
     if (count <= 0) return;
     const t = target.current;
     if (!t) return;
@@ -313,20 +608,46 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
     }
 
     const showShadows = castShadow && camDist < (kind === "cars" ? 1800 : 600);
-    for (const m of meshes) {
-      m.count = active;
-      m.visible = active > 0;
-      m.castShadow = showShadows;
+    const meshes = fallback.meshes;
+    if (active === 0) {
+      for (const mesh of rendered) mesh.visible = false;
+      return;
     }
-    if (active === 0) return;
 
     const dt = Math.min(delta, 0.1);
+    const time = state.clock.elapsedTime;
     state.camera.updateMatrixWorld();
     scratch.projScreen.multiplyMatrices(state.camera.projectionMatrix, state.camera.matrixWorldInverse);
     scratch.frustum.setFromProjectionMatrix(scratch.projScreen);
+    const cam = state.camera.position;
+
+    // Agents spawned before the models finished loading were all assigned
+    // model 0; re-roll looks once the model list exists so the mix is right.
+    if (modelList && !scratch.looksAssigned) {
+      scratch.looksAssigned = true;
+      for (let i = 0; i < count; i++) {
+        const l = agents.line[i];
+        assignLook(i, l >= 0 ? classes[roads.classes[l]].width_m : 0);
+      }
+    }
 
     const radius = Math.min(Math.max(450, camDist * 1.15), 3500);
-    const arr = meshes[0].instanceMatrix.array as Float32Array;
+
+    // Per-line lookup, built before re-homing so new cars keep their distance:
+    // trailing cars slow down instead of overlapping, and a spawn spot is
+    // rejected when a car already stands there.
+    const lineCars = scratch.lineCars;
+    if (kind === "cars") {
+      for (const arr of lineCars.values()) arr.length = 0;
+      for (let i = 0; i < active; i++) {
+        const l = agents.line[i];
+        if (l < 0) continue;
+        let bucket = lineCars.get(l);
+        if (!bucket) lineCars.set(l, (bucket = []));
+        bucket.push(i);
+      }
+    }
+
     const rehomeBudget = Math.min(active, 48);
     // Re-home a few active agents per frame if unset, far from view, or outside the viewport frustum.
     for (let k = 0; k < rehomeBudget; k++) {
@@ -341,59 +662,500 @@ export function Agents({ roads, classes, target, count, kind, assetDetail = "eff
         far = dist > radius * 1.2 || !scratch.frustum.intersectsSphere(scratch.sphere);
       }
       if (far) {
-        const l = net.nearVisible(t.x, t.z, radius, scratch.frustum, scratch.sphere);
-        if (l >= 0) {
+        // Cars keep moderate traffic: a spot within 15 m of a car on the same
+        // line and direction is rejected, and a line that is already full for
+        // its length is skipped (roughly one car per 32 m of lane on main
+        // roads, per 55 m on small streets, both directions together).
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const l = net.nearVisible(t.x, t.z, radius, scratch.frustum, scratch.sphere);
+          if (l < 0) break;
+          const dir = Math.random() < 0.5 ? 0 : 1;
+          const s = Math.random() * net.length[l];
+          if (kind === "cars") {
+            const cls0 = classes[roads.classes[l]];
+            const spacing = cls0.width_m >= 9 ? 32 : 55;
+            const bucket = lineCars.get(l);
+            const occupancy = bucket ? bucket.length : 0;
+            let crowded = occupancy >= Math.max(1, Math.floor(net.length[l] / spacing));
+            if (!crowded && bucket) {
+              for (let j = 0; j < bucket.length; j++) {
+                const o = bucket[j];
+                if (agents.dir[o] === dir && Math.abs(agents.s[o] - s) < 15) {
+                  crowded = true;
+                  break;
+                }
+              }
+            }
+            if (crowded) continue;
+            bucket?.push(i);
+          }
           agents.line[i] = l;
-          agents.dir[i] = Math.random() < 0.5 ? 0 : 1;
-          agents.s[i] = Math.random() * net.length[l];
+          agents.dir[i] = dir;
+          agents.s[i] = s;
+          agents.hasHeading[i] = 0;
+          agents.wait[i] = 0;
           const cls = classes[roads.classes[l]];
           agents.speed[i] = kind === "cars"
             ? (cls.width_m >= 14 ? 13 : cls.width_m >= 9 ? 10 : 7) * (0.8 + Math.random() * 0.4)
             : 1.1 + Math.random() * 0.5;
+          assignLook(i, cls.width_m);
+          break;
         }
       }
     }
-    const time = state.clock.elapsedTime;
+
+    // Shared occupancy: first instance to run this frame rebuilds the hash
+    // from last-frame positions of both instances.
+    OCC.sets[kind] = { agents, active };
+    const fid = state.clock.elapsedTime;
+    if (OCC.fid !== fid) {
+      OCC.fid = fid;
+      for (const arr of OCC.map.values()) arr.length = 0;
+      OCC.overlaps.carCar = 0;
+      OCC.overlaps.carPed = 0;
+      for (const k2 of ["cars", "people"] as const) {
+        const s = OCC.sets[k2];
+        if (!s) continue;
+        const tag = k2 === "people" ? PED_TAG : 0;
+        for (let i = 0; i < s.active; i++) {
+          if (s.agents.line[i] < 0) continue;
+          const key = occKey(s.agents.px[i], s.agents.pz[i]);
+          let arr = OCC.map.get(key);
+          if (!arr) OCC.map.set(key, (arr = []));
+          arr.push(i | tag);
+        }
+      }
+    }
+
+    const steerRate = Math.min(1, dt * 8.5);
     for (let i = 0; i < active; i++) {
-      const o = i * 16;
       let l = agents.line[i];
       if (l < 0) {
-        arr[o + 13] = -1000;
+        agents.py[i] = -1000;
         continue;
       }
-      agents.s[i] += agents.speed[i] * dt;
+
+      let stepSpeed = agents.speed[i];
+      // Occupancy corridor ahead: covers any line, so junctions work.
+      {
+        const hx0 = kind === "cars" ? agents.hx[i] : agents.tx[i];
+        const hz0 = kind === "cars" ? agents.hz[i] : agents.tz[i];
+        const len = kind === "cars" ? Math.max(6, agents.speed[i] * 1.2) : 1.5;
+        const halfW = kind === "cars" ? 2.3 : 0.75;
+        let nearest = Infinity;
+        let carBlocker = -1;
+        for (let d = 0; d <= len; d += 4) {
+          const cx = agents.px[i] + hx0 * d;
+          const cz = agents.pz[i] + hz0 * d;
+          for (let gx = -1; gx <= 1; gx++) {
+            for (let gz = -1; gz <= 1; gz++) {
+              const arr = OCC.map.get(occKey(cx + gx * 8, cz + gz * 8));
+              if (!arr) continue;
+              for (const e of arr) {
+                const tag = e & PED_TAG ? "people" : "cars";
+                const ei = e & (PED_TAG - 1);
+                const s2 = OCC.sets[tag];
+                if (!s2 || ei === i) continue;
+                const dx = s2.agents.px[ei] - agents.px[i];
+                const dz = s2.agents.pz[ei] - agents.pz[i];
+                const along = dx * hx0 + dz * hz0;
+                if (along <= 0.4 || along > len) continue;
+                const lat = Math.abs(dx * hz0 - dz * hx0);
+                if (lat > halfW) continue;
+                if (kind === "cars" && tag === "cars" && ei > i) continue; // lower id keeps right of way
+                if (tag === "cars") carBlocker = ei;
+                if (along < nearest) nearest = along;
+              }
+            }
+          }
+        }
+        if (nearest < Infinity) {
+          const stuck = carBlocker >= 0 && nearest >= 3 && agents.wait[i] >= 4;
+          if (!stuck) {
+            agents.wait[i] += dt;
+            stepSpeed *= Math.max(0, Math.min(1, (nearest - 1.5) / (len * 0.5)));
+          } else {
+            agents.wait[i] = 0;
+          }
+        } else {
+          agents.wait[i] = 0;
+        }
+      }
+      if (kind === "cars") {
+        const bucket = lineCars.get(l);
+        if (bucket && bucket.length > 1) {
+          const dir = agents.dir[i];
+          const s = agents.s[i];
+          let minGap = Infinity;
+          for (let j = 0; j < bucket.length; j++) {
+            const other = bucket[j];
+            if (other === i || agents.dir[other] !== dir) continue;
+            const gap = agents.s[other] - s;
+            if (gap > 0 && gap < minGap) minGap = gap;
+          }
+          // Stop with a visible gap ahead: longer vehicles (vans, buses)
+          // read as overlapping already below ~9 m.
+          if (minGap < 12.5) {
+            stepSpeed *= Math.max(0.08, (minGap - 8.5) / 4);
+          }
+        }
+      }
+
+      agents.s[i] += stepSpeed * dt;
+      agents.dist[i] += stepSpeed * dt;
       let guard = 0;
       while (agents.s[i] > net.length[l] && guard++ < 4) {
-        agents.s[i] -= net.length[l];
         const [nl, nd] = net.next(l, agents.dir[i]);
+        if (kind === "cars") {
+          // Junction etiquette: wait instead of driving into cars that already
+          // occupy the start of the next line.
+          const nb = lineCars.get(nl);
+          let blocked = false;
+          if (nb) {
+            for (let j = 0; j < nb.length; j++) {
+              const o = nb[j];
+              if (o !== i && agents.dir[o] === nd && agents.s[o] < 10) {
+                blocked = true;
+                break;
+              }
+            }
+          }
+          if (blocked) {
+            agents.s[i] = net.length[l];
+            break;
+          }
+          // Hand the slot over: leave this line's bucket, join the next one.
+          const ob = lineCars.get(l);
+          if (ob) {
+            const idx = ob.indexOf(i);
+            if (idx >= 0) ob.splice(idx, 1);
+          }
+          let nbl = lineCars.get(nl);
+          if (!nbl) lineCars.set(nl, (nbl = []));
+          nbl.push(i);
+        }
+        agents.s[i] -= net.length[l];
         l = nl;
         agents.line[i] = nl;
         agents.dir[i] = nd;
       }
       net.sample(l, agents.dir[i], Math.min(agents.s[i], net.length[l]), tmp);
-      const [x, z, dx, dz] = tmp;
-      // Keep right (Spain): offset along the right-hand vector (-dz, dx).
+      const [x, z, tx, tz] = tmp;
+
+      let hx = tx;
+      let hz = tz;
+      if (kind === "cars") {
+        if (agents.hasHeading[i]) {
+          const nx = agents.hx[i] + (tx - agents.hx[i]) * steerRate;
+          const nz = agents.hz[i] + (tz - agents.hz[i]) * steerRate;
+          const len = Math.hypot(nx, nz) || 1;
+          hx = nx / len;
+          hz = nz / len;
+        }
+        agents.hx[i] = hx;
+        agents.hz[i] = hz;
+        agents.hasHeading[i] = 1;
+      }
+
+      // Keep right (Spain): offset along the right-hand vector (-tz, tx).
       const width = classes[roads.classes[l]].width_m;
-      const side = kind === "cars" ? Math.max(1.4, width / 4) : width / 2 - 0.5 + (agents.phase[i] % 1) * 0.6;
-      const y = kind === "cars" ? 0.2 : 0.1 + Math.abs(Math.sin(time * 7 + agents.phase[i])) * 0.05;
-      // Column-major rotation about Y that maps +X onto the heading (dx, dz).
-      arr[o] = dx; arr[o + 1] = 0; arr[o + 2] = dz; arr[o + 3] = 0;
-      arr[o + 4] = 0; arr[o + 5] = 1; arr[o + 6] = 0; arr[o + 7] = 0;
-      arr[o + 8] = -dz; arr[o + 9] = 0; arr[o + 10] = dx; arr[o + 11] = 0;
-      const px = x - dz * side;
-      const pz = z + dx * side;
-      arr[o + 12] = px; arr[o + 13] = y + (world.terrain ? world.surfaceY(px, pz) : 0); arr[o + 14] = pz; arr[o + 15] = 1;
+      const carOff = Math.max(1.4, width / 4);
+      const edge = Math.max(0.35, width / 2 - 0.45);
+      // Walkers keep clear of the lane cars use: beyond car offset + 2 m when
+      // the street is wide enough, clamped to the edge on narrow ones.
+      const side = kind === "cars"
+        ? carOff
+        : (carOff + 2.0 < edge ? carOff + 2.0 + (edge - carOff - 2.0) * (agents.phase[i] % 1) : edge);
+      const px = x - tz * side;
+      const pz = z + tx * side;
+      agents.px[i] = px;
+      agents.pz[i] = pz;
+      agents.py[i] = world.terrain ? world.surfaceY(px, pz) + 0.03 : roadSurfaceY(width);
+      agents.tx[i] = tx;
+      agents.tz[i] = tz;
     }
+
+    if (lineup && kind === "cars" && pools) {
+      // One of each model in a parked row across the view target, facing +Z.
+      const row = Math.min(assets!.cars.length, active);
+      for (let i = 0; i < row; i++) {
+        agents.model[i] = i;
+        agents.colorIdx[i] = (i * 7) % PAINTS.length;
+        agents.px[i] = t.x - (row - 1) * 3.5 + i * 7;
+        agents.pz[i] = t.z;
+        agents.py[i] = roadSurfaceY(9);
+        agents.hx[i] = 0;
+        agents.hz[i] = 1;
+        agents.tx[i] = 0;
+        agents.tz[i] = 1;
+        agents.dist[i] = 0;
+      }
+    }
+
+    if (!pools) {
+      // Pre-asset fallback: everything renders as the classic proxy.
+      const arr = meshes[0].instanceMatrix.array as Float32Array;
+      for (let i = 0; i < active; i++) {
+        const o = i * 16;
+        if (agents.line[i] < 0) {
+          arr[o + 13] = -1000;
+          continue;
+        }
+        const hx = kind === "cars" ? agents.hx[i] : agents.tx[i];
+        const hz = kind === "cars" ? agents.hz[i] : agents.tz[i];
+        arr[o] = hx; arr[o + 1] = 0; arr[o + 2] = hz; arr[o + 3] = 0;
+        arr[o + 4] = 0; arr[o + 5] = 1; arr[o + 6] = 0; arr[o + 7] = 0;
+        arr[o + 8] = -hz; arr[o + 9] = 0; arr[o + 10] = hx; arr[o + 11] = 0;
+        arr[o + 12] = agents.px[i];
+        arr[o + 13] = agents.py[i] + (kind === "people" ? Math.abs(Math.sin(time * 7 + agents.phase[i])) * 0.05 : 0);
+        arr[o + 14] = agents.pz[i]; arr[o + 15] = 1;
+        if (kind === "cars" && meshes[0].instanceColor) {
+          const c = PAINTS[agents.colorIdx[i]].color;
+          meshes[0].setColorAt(i, c);
+        }
+      }
+      meshes[0].count = active;
+      meshes[0].visible = true;
+      meshes[0].castShadow = showShadows;
+      meshes[0].instanceMatrix.needsUpdate = true;
+      if (meshes[0].instanceColor) meshes[0].instanceColor.needsUpdate = true;
+      for (let m = 1; m < meshes.length; m++) {
+        meshes[m].count = active;
+        meshes[m].visible = true;
+        meshes[m].castShadow = showShadows;
+      }
+      return;
+    }
+
+    // Tiered write: near models, mid lod2, far proxy.
+    const counts = scratch.counters.fill(0);
+    const nearSel = scratch.nearSel;
+    nearSel.length = 0;
+    const nr2 = nearRadius * nearRadius;
+    for (let i = 0; i < active; i++) {
+      if (agents.line[i] < 0) continue;
+      const dx = agents.px[i] - cam.x;
+      const dz = agents.pz[i] - cam.z;
+      const d2 = dx * dx + dz * dz;
+      if (d2 < nr2) {
+        if (nearSel.length < nearCap) nearSel.push({ d: d2, i });
+        else {
+          let worst = 0;
+          for (let k = 1; k < nearSel.length; k++) if (nearSel[k].d > nearSel[worst].d) worst = k;
+          if (d2 < nearSel[worst].d) nearSel[worst] = { d: d2, i };
+        }
+      }
+    }
+    const nearSet = new Set<number>();
+    for (const e of nearSel) nearSet.add(e.i);
+
+    const mr2 = midRadius * midRadius;
+    const arr = meshes[0].instanceMatrix.array as Float32Array;
+    const m = scratch.m;
+    const m2 = scratch.m2;
+    const q = scratch.q;
+    const q2 = scratch.q2;
+    const color = scratch.color;
+    const carPools = kind === "cars" ? (pools as CarPools) : null;
+    const personPools = kind === "people" ? (pools as PersonPools) : null;
+    if (personPools) for (const u of personPools.uniforms) u.uTime.value = time;
+
+    let farCount = 0;
+    for (let i = 0; i < active; i++) {
+      if (agents.line[i] < 0) continue;
+      const px = agents.px[i];
+      const pz = agents.pz[i];
+      const dx = px - cam.x;
+      const dz = pz - cam.z;
+      const d2 = dx * dx + dz * dz;
+      const mi = agents.model[i];
+      const hx = kind === "cars" ? agents.hx[i] : agents.tx[i];
+      const hz = kind === "cars" ? agents.hz[i] : agents.tz[i];
+
+      if (nearSet.has(i) && carPools) {
+        const pool = carPools.near[mi];
+        const slot = counts[mi]++;
+        if (slot >= nearCap) continue;
+        m.set(hx, 0, -hz, px, 0, 1, 0, agents.py[i], hz, 0, hx, pz, 0, 0, 0, 1);
+        for (let p = 0; p < pool.parts.length; p++) {
+          const im = pool.parts[p];
+          m.toArray(im.instanceMatrix.array as Float32Array, slot * 16);
+          if (im.instanceColor) {
+            const c = assets!.cars[mi].forceWhite ? WHITE : PAINTS[agents.colorIdx[i]].color;
+            im.instanceColor.setXYZ(slot, c.r, c.g, c.b);
+          }
+          im.instanceMatrix.needsUpdate = true;
+          if (im.instanceColor) im.instanceColor.needsUpdate = true;
+        }
+        // Wheels: car matrix * node rest transform * spin (and steer up front).
+        const steer = THREE.MathUtils.clamp((agents.tx[i] * hz - agents.tz[i] * hx) * 3, -0.5, 0.5);
+        for (let w = 0; w < pool.wheelMeshes.length; w++) {
+          const im = pool.wheelMeshes[w];
+          const transforms = pool.wheelTransforms[w];
+          for (let k = 0; k < transforms.length; k++) {
+            const wt = transforms[k];
+            const angle = agents.dist[i] / wt.radius;
+            // Spin is wheel-local: rest pose first, then steer (front axle)
+            // and roll, all inside the node's own frame.
+            q.copy(wt.rest);
+            if (wt.front) {
+              q2.setFromAxisAngle(AXES.y, steer);
+              q.multiply(q2);
+            }
+            q2.setFromAxisAngle(AXES.x, angle);
+            q.multiply(q2);
+            m2.compose(wt.position, q, wt.scale);
+            m2.premultiply(m);
+            const slot2 = slot * transforms.length + k;
+            m2.toArray(im.instanceMatrix.array as Float32Array, slot2 * 16);
+          }
+          im.instanceMatrix.needsUpdate = true;
+        }
+        continue;
+      }
+
+      if (nearSet.has(i) && personPools) {
+        const pool = personPools.near[mi];
+        const slot = counts[mi]++;
+        if (slot < nearCap) {
+          // Models face +Z: map +Z onto the heading.
+          m.set(hz, 0, hx, px, 0, 1, 0, agents.py[i], -hx, 0, hz, pz, 0, 0, 0, 1);
+          const rate = agents.speed[i] / 1.3;
+          for (const im of pool.parts) {
+            m.toArray(im.instanceMatrix.array as Float32Array, slot * 16);
+            const anim = im.geometry.getAttribute("aAnim") as THREE.InstancedBufferAttribute;
+            anim.setXY(slot, agents.phase[i], rate);
+            anim.needsUpdate = true;
+            im.instanceMatrix.needsUpdate = true;
+          }
+        }
+        continue;
+      }
+
+      if (d2 < mr2) {
+        if (carPools) {
+          const pool = carPools.mid[mi];
+          const slot = counts[modelList!.length + mi]++;
+          if (slot < pool.parts[0].instanceMatrix.count && slot * 16 < pool.parts[0].instanceMatrix.array.length) {
+            m.set(hx, 0, -hz, px, 0, 1, 0, agents.py[i], hz, 0, hx, pz, 0, 0, 0, 1);
+            for (let p = 0; p < pool.parts.length; p++) {
+              const im = pool.parts[p];
+              if (slot < im.instanceMatrix.count) {
+                m.toArray(im.instanceMatrix.array as Float32Array, slot * 16);
+                if (im.instanceColor && pool.paint[p]) {
+                  const c = assets!.cars[mi].forceWhite ? WHITE : PAINTS[agents.colorIdx[i]].color;
+                  im.instanceColor.setXYZ(slot, c.r, c.g, c.b);
+                }
+                im.instanceMatrix.needsUpdate = true;
+                if (im.instanceColor) im.instanceColor.needsUpdate = true;
+              }
+            }
+          }
+        } else if (personPools) {
+          const pool = personPools.mid[mi];
+          const slot = counts[modelList!.length + mi]++;
+          m.set(hz, 0, hx, px, 0, 1, 0, agents.py[i], -hx, 0, hz, pz, 0, 0, 0, 1);
+          const rate = agents.speed[i] / 1.3;
+          for (const im of pool.parts) {
+            if (slot < im.instanceMatrix.count) {
+              m.toArray(im.instanceMatrix.array as Float32Array, slot * 16);
+              const anim = im.geometry.getAttribute("aAnim") as THREE.InstancedBufferAttribute;
+              anim.setXY(slot, agents.phase[i], rate);
+              anim.needsUpdate = true;
+              im.instanceMatrix.needsUpdate = true;
+            }
+          }
+        }
+        continue;
+      }
+
+      // Far tier: the classic proxies, coloured like the agent.
+      const o = farCount * 16;
+      farCount++;
+      arr[o] = hx; arr[o + 1] = 0; arr[o + 2] = hz; arr[o + 3] = 0;
+      arr[o + 4] = 0; arr[o + 5] = 1; arr[o + 6] = 0; arr[o + 7] = 0;
+      arr[o + 8] = -hz; arr[o + 9] = 0; arr[o + 10] = hx; arr[o + 11] = 0;
+      arr[o + 12] = px;
+      arr[o + 13] = agents.py[i];
+      arr[o + 14] = pz; arr[o + 15] = 1;
+      if (meshes[0].instanceColor) {
+        const c = kind === "cars" ? PAINTS[agents.colorIdx[i]].color : srgb(SHIRTS[agents.colorIdx[i] % SHIRTS.length]);
+        meshes[0].setColorAt(farCount - 1, c);
+      }
+    }
+
+    let nearTotal = 0;
+    for (let mi = 0; mi < modelList!.length; mi++) nearTotal += Math.min(counts[mi], nearCap);
+    let midTotal = 0;
+    for (let mi = 0; mi < modelList!.length; mi++) midTotal += counts[modelList!.length + mi];
+    scratch.lastTiers = { near: nearTotal, mid: midTotal, far: farCount };
+    // Publish counts and visibility per mesh.
+    meshes[0].count = farCount;
+    meshes[0].visible = farCount > 0;
+    meshes[0].castShadow = showShadows && !pools;
     meshes[0].instanceMatrix.needsUpdate = true;
+    if (meshes[0].instanceColor) meshes[0].instanceColor.needsUpdate = true;
+    for (let mm = 1; mm < meshes.length; mm++) {
+      // Shares meshes[0]'s instanceMatrix; clamp count so heads only draw for
+      // far-tier agents, not for every slot ever written.
+      meshes[mm].count = farCount;
+      meshes[mm].visible = farCount > 0;
+      meshes[mm].castShadow = showShadows && !pools;
+    }
+    if (carPools) {
+      for (let mi = 0; mi < carPools.near.length; mi++) {
+        const n = Math.min(counts[mi], nearCap);
+        for (const im of carPools.near[mi].parts) {
+          im.count = n;
+          im.visible = n > 0;
+          im.castShadow = showShadows;
+        }
+        for (let w = 0; w < carPools.near[mi].wheelMeshes.length; w++) {
+          const im = carPools.near[mi].wheelMeshes[w];
+          im.count = n * carPools.near[mi].wheelTransforms[w].length;
+          im.visible = n > 0;
+          im.castShadow = false;
+        }
+      }
+      for (let mi = 0; mi < carPools.mid.length; mi++) {
+        const n = counts[modelList!.length + mi];
+        for (const im of carPools.mid[mi].parts) {
+          im.count = Math.min(n, im.instanceMatrix.count);
+          im.visible = n > 0;
+          im.castShadow = false;
+        }
+      }
+    }
+    if (personPools) {
+      for (let mi = 0; mi < personPools.near.length; mi++) {
+        const n = Math.min(counts[mi], nearCap);
+        for (const im of personPools.near[mi].parts) {
+          im.count = n;
+          im.visible = n > 0;
+          im.castShadow = showShadows;
+        }
+      }
+      for (let mi = 0; mi < personPools.mid.length; mi++) {
+        const n = counts[modelList!.length + mi];
+        for (const im of personPools.mid[mi].parts) {
+          im.count = Math.min(n, im.instanceMatrix.count);
+          im.visible = n > 0;
+          im.castShadow = false;
+        }
+      }
+    }
   });
 
   if (count <= 0) return null;
 
   return (
     <group>
-      {meshes.map((m, i) => (
+      {rendered.map((m, i) => (
         <primitive key={i} object={m} />
       ))}
     </group>
   );
 }
+
+const AXES = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0) };
+const ONE = new THREE.Vector3(1, 1, 1);

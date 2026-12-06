@@ -744,7 +744,7 @@ export function Twin({ project, name }: { project: string; name: string }) {
   const [goal, setGoal] = useState<{ pos: THREE.Vector3; target: THREE.Vector3; id: number } | null>(null);
   const [dragMode, setDragMode] = useState<DragMode>("pan");
   const [cameraCommand, setCameraCommand] = useState<CameraCommand | null>(null);
-  const [traffic, setTraffic] = useState(true);
+  const [traffic, setTraffic] = useState(() => query.get("film") !== "1"); // ?film=1 keeps cars and people out of the recording
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
