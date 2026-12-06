@@ -50,7 +50,8 @@
     "kinds": [
       "old_riverbed",
       "river_channel",
-      "river_shallow"
+      "river_shallow",
+      "river_plain"
     ],
     "freeboard_m": 0.6,
     "freeboard_source": {
@@ -128,6 +129,13 @@
     "gauge_waterway_classes": [
       "river"
     ],
-    "park_siren_min_cells": 20
+    "park_siren_min_cells": 20,
+    "gauge_min_from_entry_m": 100
+  },
+  "crossings_snapshot": {
+    "path": "features/inputs/network_crossings.geojson",
+    "from": "branch netzmodell, commit e9a8eae, network/crossings.geojson (plan v0e)",
+    "sha256": "68a6a16f2d087b022f7cf210fb90e386395f395c88d0d171483547cbcd71b909",
+    "note": "Used while network/crossings.geojson is not in the repo. The numbers fields of the network model are removed, because their register ids arrive with the network fragment."
   }
 }
