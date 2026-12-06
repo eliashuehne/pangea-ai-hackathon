@@ -128,6 +128,7 @@
     "gauge_waterway_classes": [
       "river"
     ],
-    "park_siren_min_cells": 20
+    "park_siren_min_cells": 20,
+    "gauge_min_from_entry_m": 100
   }
 }
