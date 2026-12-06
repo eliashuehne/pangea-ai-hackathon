@@ -31,6 +31,7 @@ Für die Aufnahme gilt laut Test:
 - Der eingeblendete Mauszeiger wird in Szenen ohne Klick ausgeblendet.
 - Die Musikdatei aus der Bibliothek von demoreel darf nicht weitergegeben werden. Der Ordner `pangeai-video/music/` kommt in die `.gitignore` und nicht ins Repo.
 - Der Film wird erst aufgenommen, wenn Flug und Aussehen des Twins stehen (Johannes, gegen 18:20).
+- Vollbild ist erlaubt: Laut PangeAI (Brittany Perera in Discord, 18:44, über die Benefits-Sitzung) darf der Stil des Films geändert werden, etwa die Stadt im Vollbild statt im kleinen Fenster. Pflicht bleiben das Logo und das Intro von PangeAI. In demoreel bekommt ein Clip dafür `"frame": "full"`. Ob die Twin-Clips im Vollbild laufen, entscheidet Johannes.
 - Die Messung stammt vom Kern des Twins ohne alle Gebäude und Straßen. Mit dem fertigen Flug einmal wiederholen.
 
 | Zeit | Abschnitt | Bild | Text im Bild |
