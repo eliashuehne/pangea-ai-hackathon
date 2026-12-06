@@ -1,0 +1,11 @@
+{
+  "source": "fixture",
+  "layers": [
+    {
+      "key": "plan.districts",
+      "title": "Housing districts of the plan",
+      "receipt_ids": ["6b9539797ece4388", "28b471bd4bc88dc6", "9924905561477caa"],
+      "available": true
+    }
+  ]
+}
