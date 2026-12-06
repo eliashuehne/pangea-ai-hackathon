@@ -139,14 +139,15 @@ export const MODEL_ATMOSPHERE: Record<Time, ModelAtmosphere> = {
   // 2.0 bring a sunlit wall to its full colour.
   day: { sun: "#ffe4bd", sunIntensity: 2.5, elevation: 35, azimuth: 225, hemiSky: "#cfe2ff", hemiGround: "#f0e6d2", hemi: 2.0, env: 0.06, fog: "#f3ede2", zenith: "#a9cdf0", horizon: "#f3ede2" },
   // Golden hour: a low sun from the west-south-west at 15 degrees, so buildings and trees throw shadows
-  // about four times their height. The sun is strong and the sky light weak (8 and 1.0): with the sky light
-  // of the day (2.0) the shadows were filled in and the city read as by day. The sun colour of the preset
-  // (#ffad5c) is mixed toward white, so the city does not turn one orange tone. A cool fill light from the
+  // about four times their height. The sun is strong and the sky light weak (8.5 and 1.0): with the sky
+  // light of the day (2.0) the shadows were filled in and the city read as by day. The sun colour lies
+  // between the preset's orange (#ffad5c) and white: clearly warmer than the day, without the city turning
+  // one orange tone; the cool sky light keeps the shadows apart from the side in the sun. A cool fill light from the
   // east at 10 degrees lights the walls in the shade and reaches the ground only at a grazing angle. The
   // image light from the sky is low (0.02), because it lights the shadows as much as the side in the sun.
   // The shadow map has at least 4096 texels per side and reaches 0.75 camera distances, so the long
   // shadows keep their shape; the edge stays soft (radius 1.8).
-  golden: { sun: "#ffdab8", sunIntensity: 8.0, elevation: 15, azimuth: 245, hemiSky: "#bcc9ea", hemiGround: "#fff0dc", hemi: 1.0, env: 0.02, fog: "#f6e6d2", fogDensity: 5e-05, shadowReach: 0.75, shadowRadius: 1.8, shadowMap: 4096, fill: { color: "#c8d6f2", intensity: 1.3, azimuth: 80, elevation: 10 }, zenith: "#a8c0e0", horizon: "#fbe3c4" },
+  golden: { sun: "#ffcfa0", sunIntensity: 8.5, elevation: 15, azimuth: 245, hemiSky: "#bcc9ea", hemiGround: "#fff0dc", hemi: 1.0, env: 0.02, fog: "#f6e6d2", fogDensity: 5e-05, shadowReach: 0.75, shadowRadius: 1.8, shadowMap: 4096, fill: { color: "#c8d6f2", intensity: 1.3, azimuth: 80, elevation: 10 }, zenith: "#a8c0e0", horizon: "#fbe3c4" },
   // Night: sun position and sun colour of PRESETS, sky light raised so that a building in the shade stays readable.
   night: { sun: "#8fa6ff", sunIntensity: 0.5, hemiSky: "#5068a8", hemiGround: "#1a2238", hemi: 0.75, env: 0.03, fog: "#0c1322", zenith: "#060a14", horizon: "#16203a" },
 };
