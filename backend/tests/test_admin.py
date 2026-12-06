@@ -29,6 +29,7 @@ FUNNEL = {"Tailscale-Funnel-Request": "?1"}
     ("server-status.json", "ServerStatus"),
     ("admin-delete.json", "DeleteResult"),
     ("admin-cleanup.json", "CleanupResult"),
+    ("admin-llm.json", "SaveCityLlmSettings"),
 ])
 def test_contract_examples_match_the_models(name, model):
     getattr(admin_api, model).model_validate_json((EXAMPLES / name).read_text(encoding="utf-8"))
@@ -40,12 +41,15 @@ def test_funnel_traffic_is_refused_before_anything_runs(monkeypatch):
 
     with TestClient(app) as client:
         for method, path in [("GET", "/api/v1/admin/overview"), ("DELETE", "/api/v1/admin/projects/valencia"),
-                             ("POST", "/api/v1/admin/storage/cleanup"), ("DELETE", "/api/v1/projects/valencia")]:
+                             ("POST", "/api/v1/admin/storage/cleanup"), ("DELETE", "/api/v1/projects/valencia"),
+                             ("GET", "/api/v1/admin/llm"), ("PUT", "/api/v1/admin/llm")]:
             response = client.request(method, path, headers=FUNNEL)
             assert response.status_code == 403, (method, path)
         # Without the Funnel marker the request reaches the route, which needs PostGIS.
         assert client.get("/api/v1/admin/overview").status_code == 409
         assert client.get("/api/v1/admin/status").status_code == 409
+        assert client.get("/api/v1/admin/llm").status_code == 409
+        assert client.put("/api/v1/admin/llm", json={"provider": "nous", "model": "stealth/tinsel-alpha"}).status_code == 409
         assert client.get("/api/v1/admin/status", headers=FUNNEL).status_code == 403
         assert client.get("/api/v1/projects", headers=FUNNEL).status_code == 200
 
@@ -119,6 +123,17 @@ def test_overview_delete_and_cleanup(database, tmp_path):
         headers = {"Tailscale-User-Login": "elias@example.org"}
         status = client.get("/api/v1/admin/status", headers=headers)
         assert status.status_code == 200
+        llm = client.get("/api/v1/admin/llm", headers=headers)
+        assert llm.status_code == 200
+        updated_llm = client.put(
+            "/api/v1/admin/llm",
+            json={"provider": "nous", "model": "stealth/tinsel-alpha"},
+            headers=headers,
+        )
+        assert updated_llm.status_code == 200
+        assert updated_llm.json()["provider"] == "nous"
+        assert updated_llm.json()["model"] == "stealth/tinsel-alpha"
+        assert client.get("/api/v1/admin/llm", headers=headers).json()["provider"] == "nous"
         overview = client.get("/api/v1/admin/overview", headers=headers)
         assert overview.status_code == 200
         body = overview.json()

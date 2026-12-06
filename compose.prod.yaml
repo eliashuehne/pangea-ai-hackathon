@@ -30,6 +30,7 @@ services:
     environment:
       <<: *prod-backend-env
       NVIDIA_API_KEY: ""  # Override the shared env_file. The worker owns this key.
+      NOUS_API_KEY: ""  # Override the shared env_file. The worker owns this key.
 
   worker:
     <<: *secrets

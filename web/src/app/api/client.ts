@@ -5,6 +5,8 @@ import type {
   AdminCleanupResult,
   AdminDeleteResult,
   AdminOverview,
+  SaveCityLlmSettings,
+  SaveCityLlmUpdate,
   ServerStatus,
   AssetList,
   CityQuery,
@@ -97,4 +99,7 @@ export const api = {
   serverStatus: () => request<ServerStatus>("/admin/status", { signal: AbortSignal.timeout(8000) }),
   adminDeleteProject: (id: string) => request<AdminDeleteResult>(`/admin/projects/${enc(id)}`, { method: "DELETE" }),
   adminCleanup: () => request<AdminCleanupResult>("/admin/storage/cleanup", { method: "POST" }),
+  adminLlmSettings: () => request<SaveCityLlmSettings>("/admin/llm"),
+  updateAdminLlmSettings: (body: SaveCityLlmUpdate) =>
+    request<SaveCityLlmSettings>("/admin/llm", { method: "PUT", body: JSON.stringify(body) }),
 };
