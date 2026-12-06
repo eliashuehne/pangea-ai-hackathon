@@ -18,30 +18,35 @@ const BLOCK_CELLS = 10; // a block of moves.json is 10 x 10 cells of the 100 m g
 const USE_SEPARATOR = ' / '; // new_use joins one use per hazard
 
 // ---- key figures of the plan
-// id: the entry in data/numbers.json (announced ids, built from data/numbers.d/plan.json).
+// ids: candidate entries in data/numbers.json, first verified one wins. The list holds the ids
+//      announced for the registry and the ids of data/numbers.d/plan.json in plan v0e.
+//      An id may carry its own scale to the display unit: ['freed.area_m2', 1e-6].
 // key: the same figure as the plan declares it in plan/plan_meta.json; scale converts it to `unit`.
 // A figure is shown from the registry only when the registry marks it verified with a receipt.
 // Otherwise the value of plan_meta.json is shown and labelled as declared by the plan.
 const NUMBER_PREFIX = 'valencia.plan.';
 const FIGURES = [
-  { id: 'population.residents', key: 'population_declared', label: 'Residents housed', unit: 'residents' },
-  { id: 'any_zone.residents', label: 'Residents in a counted zone today', unit: 'residents' },
-  { id: 'moves.residents', key: 'residents_moved', label: 'Residents who move', unit: 'residents' },
-  { id: 'moves.mean_distance_m', key: 'move_distance_mean_m', label: 'Mean move', unit: 'm' },
-  { id: 'moves.max_distance_m', key: 'move_distance_max_m', label: 'Longest move', unit: 'm' },
-  { id: 'freed_land.area_km2', key: 'freed_area_m2', scale: 1e-6, label: 'Land freed', unit: 'km²' },
-  { key: 'freed_built_m2_before', scale: 1e-6, label: 'Built footprint freed', unit: 'km²' },
-  { id: 'density.cap_per_ha', key: 'density_cap_per_ha', label: 'Density cap', unit: 'residents per ha' },
-  { key: 'max_district_density_per_ha', label: 'Densest district', unit: 'residents per ha' },
-  { id: 'districts.count', key: 'districts', label: 'Housing districts', unit: 'districts' }
+  { ids: ['population.residents', 'population.declared'], key: 'population_declared', label: 'Residents housed', unit: 'residents' },
+  { ids: ['any_zone.residents'], label: 'Residents in a counted zone today', unit: 'residents' },
+  { ids: ['moves.residents', 'moves.residents_moved'], key: 'residents_moved', label: 'Residents who move', unit: 'residents' },
+  { ids: ['moves.mean_distance_m'], key: 'move_distance_mean_m', label: 'Mean move', unit: 'm' },
+  { ids: ['moves.max_distance_m'], key: 'move_distance_max_m', label: 'Longest move', unit: 'm' },
+  { ids: ['freed_land.area_km2', ['freed.area_m2', 1e-6]], key: 'freed_area_m2', scale: 1e-6, label: 'Land freed', unit: 'km²' },
+  { ids: [['freed.built_m2_before', 1e-6]], key: 'freed_built_m2_before', scale: 1e-6, label: 'Built footprint freed', unit: 'km²' },
+  { ids: ['density.cap_per_ha'], key: 'density_cap_per_ha', label: 'Density cap', unit: 'residents per ha' },
+  { ids: [], key: 'max_district_density_per_ha', label: 'Densest district', unit: 'residents per ha' },
+  { ids: ['districts.count'], key: 'districts', label: 'Housing districts', unit: 'districts' }
 ];
 // Per counted zone, card only: valencia.plan.<zone>.residents_in_zone and .built_m2_in_zone
 const ZONE_FIGURES = [
   { zone: 'flood_river', label: 'river flood zone' },
   { zone: 'flood_coast', label: 'coastal flood zone' },
-  { zone: 'wildfire', label: 'wildfire zone' }
+  { zone: 'wildfire', label: 'wildfire zone' },
+  { zone: 'liquefaction', label: 'liquefaction zone', optional: true },
+  { zone: 'landslide', label: 'landslide zone', optional: true }
 ];
 const PLAN_VALUE = 'plan value, not verified yet';
+const PLAN_COMPUTED = 'computed by the plan';
 
 // ---- display assumptions (drawings, not data)
 const INTAKE_COLUMN_MAX_M = 800; // height of the column of the district with the most residents moving in
@@ -217,7 +222,7 @@ const inPolygon = (x, y, poly) => inRing(x, y, poly[0]) && !poly.slice(1).some((
 function outlineOf(polys, grid) {
   const paths = [];
   const edges = new Map(); // "x0,y0>x1,y1" in grid corner units, unit length
-  const TOL = 0.02;
+  const TOL = 0.02; // share of a cell; sides set back from the boundary (plan v0e, 10 m) are off the grid and keep their own rings
   const corner = ([lon, lat]) => [(lon - grid.west) / grid.dx, (grid.north - lat) / grid.dy];
   const snapped = (v) => Math.abs(v - Math.round(v)) <= TOL;
   for (const poly of polys) {
@@ -344,11 +349,17 @@ export default {
    * Returns {state: 'verified' | 'plan', value, unit, receipt, id} or null when neither has it.
    */
   figure(fig, ctx) {
-    const id = fig.id ? NUMBER_PREFIX + fig.id : null;
-    const n = id ? ctx.numbers.verified(id) : null;
-    if (n) return { state: 'verified', value: n.value, unit: n.unit || fig.unit, receipt: ctx.numbers.receipt(id), id };
+    for (const entry of fig.ids || []) {
+      const [short, scale] = Array.isArray(entry) ? entry : [entry, 1];
+      const id = NUMBER_PREFIX + short;
+      const n = ctx.numbers.verified(id);
+      if (n && Number.isFinite(n.value)) {
+        // a scaled value is shown in the display unit; an unscaled one keeps the unit of the registry
+        return { state: 'verified', value: n.value * scale, unit: scale === 1 ? n.unit || fig.unit : fig.unit, receipt: ctx.numbers.receipt(id), id, scaled: scale !== 1 };
+      }
+    }
     const v = fig.key && this.meta ? this.meta[fig.key] : null;
-    if (Number.isFinite(v)) return { state: 'plan', value: v * (fig.scale || 1), unit: fig.unit, receipt: null, id };
+    if (Number.isFinite(v)) return { state: 'plan', value: v * (fig.scale || 1), unit: fig.unit, receipt: null };
     return null;
   },
 
@@ -356,16 +367,24 @@ export default {
     const rows = [];
     for (const fig of FIGURES) {
       const f = this.figure(fig, ctx);
-      if (f && f.state === 'verified') rows.push({ label: fig.label, number: f.id });
+      if (f && f.state === 'verified' && !f.scaled) rows.push({ label: fig.label, number: f.id });
+      else if (f && f.state === 'verified') rows.push({ label: fig.label, value: f.value, unit: f.unit, receipt: f.receipt });
       else if (f) rows.push({ label: fig.label, value: f.value, unit: f.unit, receipt: null, status: PLAN_VALUE });
-      else if (fig.id) rows.push({ label: fig.label, number: NUMBER_PREFIX + fig.id });
+      else if (fig.ids && fig.ids.length) {
+        // not in plan_meta.json either: show the registry row, which says "receipt missing" or "not verified yet"
+        const known = fig.ids.map((e) => NUMBER_PREFIX + (Array.isArray(e) ? e[0] : e)).find((id) => ctx.numbers.has(id));
+        rows.push({ label: fig.label, number: known || NUMBER_PREFIX + (Array.isArray(fig.ids[0]) ? fig.ids[0][0] : fig.ids[0]) });
+      }
     }
     for (const z of ZONE_FIGURES) {
-      rows.push({ label: `Residents in the ${z.label} today`, number: `${NUMBER_PREFIX}${z.zone}.residents_in_zone` });
-      rows.push({ label: `Built footprint in the ${z.label} today`, number: `${NUMBER_PREFIX}${z.zone}.built_m2_in_zone` });
+      const residents = `${NUMBER_PREFIX}${z.zone}.residents_in_zone`;
+      const built = `${NUMBER_PREFIX}${z.zone}.built_m2_in_zone`;
+      if (z.optional && !ctx.numbers.has(residents) && !ctx.numbers.has(built)) continue;
+      rows.push({ label: `Residents of the plan in the ${z.label}`, number: residents });
+      rows.push({ label: `Built footprint of the plan in the ${z.label}`, number: built });
     }
     return {
-      kicker: this.meta && this.meta.plan ? `Plan · key figures · ${this.meta.plan}` : 'Plan · key figures',
+      kicker: this.meta && this.meta.plan ? `Plan · key figures · ${[this.meta.plan, this.meta.version].filter(Boolean).join(' ')}` : 'Plan · key figures',
       title: 'Key figures of the plan',
       rows,
       note:
@@ -728,31 +747,41 @@ export default {
     const p = f.properties || {};
     // receipt is the read_sites call_id; null until the district is checked.
     // A plan number counts as confirmed only when `verified` is true and a receipt exists.
+    // scripts/verify_plan.py sets both when read_sites has read the district back: inside the city
+    // boundary, no residents and no built surface in a counted zone it models there, and the
+    // declared residents and built footprint echoed. Only those values carry the receipt.
     const receipt = p.receipt || null;
     const confirmed = !!(p.verified && receipt);
-    const status = confirmed ? undefined : 'not verified yet';
-    const row = (label, value, unit) => ({ label, value, unit, receipt, status });
+    const open = 'not verified yet';
+    const read = (label, value, unit) => ({ label, value, unit, receipt, status: confirmed ? undefined : open });
+    const computed = (label, value, unit) => ({ label, value, unit, receipt: null, status: confirmed ? PLAN_COMPUTED : open });
+    const gaps = Array.isArray(p.data_gaps) ? p.data_gaps.filter(Boolean) : [];
     const check = confirmed
       ? 'confirmed by read_sites'
       : receipt
         ? 'receipt logged, result not confirmed'
-        : 'not verified yet';
+        : open;
     return {
-      kicker: confirmed ? 'Plan · housing district' : 'Plan · housing district · declared, not verified',
+      kicker: confirmed ? 'Plan · housing district · checked with read_sites' : 'Plan · housing district · declared, not verified',
       title: p.id || 'District',
       rows: [
         { label: 'Check with read_sites', value: check },
-        row('Residents in the plan', p.residents, 'residents'),
-        row('Residents here today', p.residents_today, 'residents'),
-        row('Residents moving in', p.residents_moved_in, 'residents'),
-        row('Built footprint, unchanged', p.built_m2, 'm²'),
-        row('Density in the plan', p.density_per_ha, 'residents per ha'),
-        row('Area', p.area_m2, 'm²')
-      ].filter((r) => r.value != null),
+        read('Residents in the plan', p.residents, 'residents'),
+        read('Built footprint, unchanged', p.built_m2, 'm²'),
+        read('Area read by read_sites', p.area_m2_read_sites, 'm²'),
+        read('Density on that area', p.density_per_ha_read_sites, 'residents per ha'),
+        gaps.length ? { label: 'Data gaps in the check', value: gaps.join('; ') } : null,
+        computed('Residents here today', p.residents_today, 'residents'),
+        computed('Residents moving in', p.residents_moved_in, 'residents'),
+        computed('Area of the grid cells', p.area_m2, 'm²'),
+        computed('Density on the grid cells', p.density_per_ha, 'residents per ha')
+      ].filter((r) => r && r.value != null),
       note:
         'The plan places this district outside every counted hazard zone, on land that is built today (rules in scripts/build_plan.py). ' +
         (confirmed
-          ? 'read_sites has checked this district. The call id next to each number opens that check.'
+          ? 'read_sites has read this district back: it lies inside the city boundary and has no residents and no built surface in a counted zone that read_sites models here (scripts/verify_plan.py). ' +
+            `Rows with a call id show values from that read_sites call. Rows marked "${PLAN_COMPUTED}" come from scripts/build_plan.py and the 100 m grid.` +
+            (gaps.length ? ' The data gaps listed above are layers without data under this district.' : '')
           : receipt
             ? 'A read_sites call for this district is logged, but the plan file does not mark the district as verified.'
             : 'The check of this district with read_sites is pending, so the numbers on this card are declared by the plan and not yet verified.'),
@@ -830,7 +859,7 @@ export default {
     const src = (path) => esc(path);
     const out = [];
     out.push(
-      `<b>The plan</b>${meta.plan ? ` ${esc(meta.plan)}` : ''}<br>` +
+      `<b>The plan</b>${meta.plan ? ` ${esc(meta.plan)}` : ''}${meta.version ? ` ${esc(meta.version)}` : ''}<br>` +
         `read_sites has confirmed <b>${esc(fmt(this.districtsVerified))}</b> of <b>${esc(fmt(this.districtCount))}</b> districts in ${src(SOURCES.districts.path)} so far.` +
         (figures ? `<div style="margin-top:6px">${figures}</div><div style="margin-top:6px">${figureKey}</div>` : '') +
         (meta.density_cap_rule ? `<div style="margin-top:4px">The plan defines the density cap as: ${esc(meta.density_cap_rule)}.</div>` : '')
