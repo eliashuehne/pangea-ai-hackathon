@@ -1,0 +1,1289 @@
+{
+ "area": "plan",
+ "numbers": [
+  {
+   "id": "valencia.plan.population.declared",
+   "value": 860025,
+   "unit": "residents",
+   "text": "Residents declared on the 128 housing districts of the plan, as read_sites echoes them; the 2025 population that check_city reports for Valencia, in whole residents.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Sum of the residents echoed by read_sites for all 128 districts.",
+    "output": "plan/verification.json",
+    "path": "declared_residents",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.flood_river.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents that the plan places in the river flood zone of the 1-in-500-year flood, from the read_sites receipts of all 128 districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.flood_river.residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.flood_river.built_m2_in_zone",
+   "value": 0,
+   "unit": "m2",
+   "text": "Built footprint that the plan keeps for homes in the river flood zone of the 1-in-500-year flood, from the read_sites receipts of all 128 districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.flood_river.built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.flood_coast.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents that the plan places in the coastal flood zone of the 1-in-1000-year storm tide on the sea level of 2100, from the read_sites receipts of all 128 districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.flood_coast.residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.flood_coast.built_m2_in_zone",
+   "value": 0,
+   "unit": "m2",
+   "text": "Built footprint that the plan keeps for homes in the coastal flood zone of the 1-in-1000-year storm tide on the sea level of 2100, from the read_sites receipts of all 128 districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.flood_coast.built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.liquefaction.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents that the plan places in the liquefaction zone, from the read_sites receipts of all 128 districts. read_sites has no liquefaction data under 10 districts and only part of the data under 2 more; the liquefaction zone also needs a peak ground acceleration of 0.1 g, and quake_pga is modelled there with zone share 0.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.liquefaction.residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.liquefaction.built_m2_in_zone",
+   "value": 0,
+   "unit": "m2",
+   "text": "Built footprint that the plan keeps for homes in the liquefaction zone, from the read_sites receipts of all 128 districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.liquefaction.built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.landslide.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents that the plan places in the landslide zone, from the read_sites receipts of all 128 districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.landslide.residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.landslide.built_m2_in_zone",
+   "value": 0,
+   "unit": "m2",
+   "text": "Built footprint that the plan keeps for homes in the landslide zone, from the read_sites receipts of all 128 districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.landslide.built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.wildfire.residents_in_zone",
+   "value": 0,
+   "unit": "residents",
+   "text": "Residents that the plan places in the wildfire zone, from the read_sites receipts of all 128 districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.wildfire.residents_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.wildfire.built_m2_in_zone",
+   "value": 0,
+   "unit": "m2",
+   "text": "Built footprint that the plan keeps for homes in the wildfire zone, from the read_sites receipts of all 128 districts.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Declared residents (or built_m2) of each district times its zone_share from read_sites, summed over the districts where read_sites models the layer.",
+    "output": "plan/verification.json",
+    "path": "hazards.wildfire.built_m2_in_zone",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.districts.count",
+   "value": 128,
+   "unit": "count",
+   "text": "Housing districts in the plan: blocks of 10 by 10 grid cells (about 1 km) that hold homes.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Number of features in plan/districts.geojson.",
+    "output": "plan/verification.json",
+    "path": "districts",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.districts.outside_boundary",
+   "value": 0,
+   "unit": "count",
+   "text": "Housing districts that read_sites flags as reaching outside the Valencia boundary.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Count of read_sites sites with outside_boundary true.",
+    "output": "plan/verification.json",
+    "path": "districts_outside_boundary",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.shapes.feature_count",
+   "value": 128,
+   "unit": "count",
+   "text": "Features in the saved plan ref 44e956830d55e268.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "save_shapes",
+    "call_id": "59b60275c55592e9",
+    "path": "payload.feature_count",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.shapes.area_km2",
+   "value": 42.39,
+   "unit": "km2",
+   "text": "Area of the housing polygons in the saved plan ref, as save_shapes measures it.",
+   "source": {
+    "kind": "toolkit",
+    "tool": "save_shapes",
+    "call_id": "59b60275c55592e9",
+    "path": "payload.area_km2",
+    "round": 2
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.built.declared_m2",
+   "value": 11559960,
+   "unit": "m2",
+   "text": "Built footprint (GHSL 2025) of the grid cells in the housing districts, declared as built_m2; new homes go up on these footprints.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Sum of built_m2 echoed by read_sites for all 128 districts.",
+    "output": "plan/verification.json",
+    "path": "declared_built_m2",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.density.cap_per_ha",
+   "value": 313.5,
+   "unit": "residents/ha",
+   "text": "Density cap for move-ins: the 90th percentile of residents per hectare over Valencia's populated interior cells today.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "density_check.cap_per_ha",
+    "round": 1
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.density.max_receiving_cell_per_ha",
+   "value": 313.5,
+   "unit": "residents/ha",
+   "text": "Highest density of any cell that receives residents in the plan; it equals the cap.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "density_check.max_receiving_cell_density_after_moves_per_ha",
+    "round": 1
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.density.cells_above_cap_today",
+   "value": 924,
+   "unit": "count",
+   "text": "Safe cells already denser than the cap today; their residents stay and they take nobody new.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "density_check.cells_above_cap_today_kept_without_move_ins",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.density.max_cell_today_per_ha",
+   "value": 960.1,
+   "unit": "residents/ha",
+   "text": "Density of the densest safe cell today, which keeps its residents.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "density_check.max_cell_density_today_per_ha",
+    "round": 1
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.density.districts_above_cap",
+   "value": 20,
+   "unit": "count",
+   "text": "Districts whose density is above the cap; each contains cells that are that dense today.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "density_check.districts_above_cap",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.residents_moved",
+   "value": 169936,
+   "unit": "residents",
+   "text": "Residents who move: everyone in a cell that touches a counted zone or lies partly outside the boundary.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "residents_moved",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.from_zone_cells",
+   "value": 163279,
+   "unit": "residents",
+   "text": "Residents who move because their cell touches at least one counted zone.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "residents_moved_from_zone_cells",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.from_boundary_cells",
+   "value": 6657,
+   "unit": "residents",
+   "text": "Residents who move from safe cells that lie partly outside the city boundary.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "residents_moved_from_safe_edge_cells",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.mean_distance_m",
+   "value": 1798,
+   "unit": "m",
+   "text": "Mean move distance, weighted by residents, between 100 m cell centres.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "move_distance_mean_m",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.max_distance_m",
+   "value": 16479,
+   "unit": "m",
+   "text": "Longest move: from El Perellonet in the south to the nearest safe built-up cell with room.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "move_distance_max_m",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.nearest_10_15km_residents",
+   "value": 5484,
+   "unit": "residents",
+   "text": "Residents of zone cells whose nearest safe built-up cell inside the boundary is 10 to 15 km away.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "long_moves.residents_by_distance_to_nearest_receiving_cell_m[\"10000-15000\"]",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.nearest_over_15km_residents",
+   "value": 2581,
+   "unit": "residents",
+   "text": "Residents of zone cells whose nearest safe built-up cell inside the boundary is more than 15 km away.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "long_moves.residents_by_distance_to_nearest_receiving_cell_m[\"15000+\"]",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.moves.nearest_green_building_m",
+   "value": 6890,
+   "unit": "m",
+   "text": "Distance from El Perellonet to the nearest safe cell with any building; it is a farm building on green land (built-up share 0, green share 1), which the plan does not build on.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "long_moves.safe_built_cells_nearer_than_nearest_receiving_cell[0].distance_m",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.receiving.cells_used",
+   "value": 1858,
+   "unit": "count",
+   "text": "Safe built-up cells that receive residents.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "receiving_cells_used",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.receiving.cells_eligible",
+   "value": 3966,
+   "unit": "count",
+   "text": "Safe interior cells that are built (GHSL above 0), built-up (WorldCover share at least 0.5) and not green.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "receiving_cells_eligible",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.freed.area_m2",
+   "value": 40345328,
+   "unit": "m2",
+   "text": "Land freed from homes and buildings: every 100 m cell that touches a counted zone and had residents or buildings.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "freed_area_m2",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.freed.built_m2_before",
+   "value": 6428291,
+   "unit": "m2",
+   "text": "Built footprint (GHSL 2025) on the freed land today.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "freed_built_m2_before",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.freed.cells",
+   "value": 5258,
+   "unit": "count",
+   "text": "100 m cells of freed land.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "freed_cells",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.boundary.cells_set_back",
+   "value": 974,
+   "unit": "count",
+   "text": "Housing cells with a side set back 10 m because it faces a cell not surely inside the boundary.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/build_plan.py",
+    "command": "python3 -I scripts/build_plan.py",
+    "inputs": [
+     "data/raw/6b9539797ece4388_export-grid-population-built-surface-flo.tif",
+     "data/raw/28b471bd4bc88dc6_export-grid-land-cover-elevation-slope-s.tif",
+     "data/raw/f890881da240e2da_export-grid-population-built-surface.tif"
+    ],
+    "call_ids": [
+     "6b9539797ece4388",
+     "28b471bd4bc88dc6",
+     "f890881da240e2da",
+     "9924905561477caa"
+    ],
+    "step": "python3 -I scripts/build_plan.py on the 100 m grid exports",
+    "output": "plan/plan_meta.json",
+    "path": "cells_set_back_from_boundary",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.datagap.liquefaction_districts",
+   "value": 12,
+   "unit": "count",
+   "text": "Housing districts where read_sites has no liquefaction data under all or part of the polygon.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Districts with a data gap listed by verify_plan.py.",
+    "output": "plan/verification.json",
+    "path": "data_gap_districts",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.datagap.liquefaction_residents",
+   "value": 31608,
+   "unit": "residents",
+   "text": "Declared residents in the districts with a liquefaction data gap.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Sum of declared residents of those districts.",
+    "output": "plan/verification.json",
+    "path": "data_gap_residents",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  },
+  {
+   "id": "valencia.plan.area.read_sites_m2",
+   "value": 42390107,
+   "unit": "m2",
+   "text": "Area of all housing polygons as read_sites measures it.",
+   "source": {
+    "kind": "script",
+    "script": "scripts/verify_plan.py",
+    "command": "python3 -I scripts/verify_plan.py --ref 44e956830d55e268 --saves a0b06b473997ecca,9b19979eb334a073,59b60275c55592e9 --write",
+    "inputs": [
+     "plan/districts.geojson",
+     "data/calllog.jsonl"
+    ],
+    "call_ids": [
+     "6a8df832842981c4",
+     "be419d0e4084ce45",
+     "d0c78db540309135",
+     "480d3d3a5d83dcb1",
+     "d0c4e9b4cccfa7b9",
+     "c09f631b243191a0",
+     "a5b224a287a175fd",
+     "b8d74a5cbcbe2948",
+     "306602071a3c59e9",
+     "65918d89ffc7305b",
+     "9f4cd23b096bcf7c",
+     "50211c3f686b9f9e",
+     "a0b06b473997ecca",
+     "9b19979eb334a073",
+     "59b60275c55592e9"
+    ],
+    "step": "Sum of area_m2 from read_sites for all 128 districts.",
+    "output": "plan/verification.json",
+    "path": "area_m2_read_sites",
+    "round": 0
+   },
+   "used_in": [
+    "readme",
+    "twin"
+   ]
+  }
+ ]
+}

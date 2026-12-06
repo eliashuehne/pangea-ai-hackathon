@@ -1,0 +1,109 @@
+{
+ "shapes_ref": "44e956830d55e268",
+ "boundary_ref": "e39384d8b7900f24",
+ "save_shapes_calls": [
+  "a0b06b473997ecca",
+  "9b19979eb334a073",
+  "59b60275c55592e9"
+ ],
+ "read_sites_calls": [
+  "6a8df832842981c4",
+  "be419d0e4084ce45",
+  "d0c78db540309135",
+  "480d3d3a5d83dcb1",
+  "d0c4e9b4cccfa7b9",
+  "c09f631b243191a0",
+  "a5b224a287a175fd",
+  "b8d74a5cbcbe2948",
+  "306602071a3c59e9",
+  "65918d89ffc7305b",
+  "9f4cd23b096bcf7c",
+  "50211c3f686b9f9e"
+ ],
+ "data_version": [
+  "2026-12-02b"
+ ],
+ "districts": 128,
+ "districts_read": 128,
+ "districts_outside_boundary": 0,
+ "declared_residents": 860025,
+ "declared_built_m2": 11559960,
+ "area_m2_read_sites": 42390107,
+ "hazards": {
+  "flood_river": {
+   "residents_in_zone": 0,
+   "built_m2_in_zone": 0,
+   "districts_modelled": 128,
+   "districts_not_modelled": 0,
+   "districts_partly_modelled": 0
+  },
+  "flood_coast": {
+   "residents_in_zone": 0,
+   "built_m2_in_zone": 0,
+   "districts_modelled": 128,
+   "districts_not_modelled": 0,
+   "districts_partly_modelled": 0
+  },
+  "liquefaction": {
+   "residents_in_zone": 0,
+   "built_m2_in_zone": 0,
+   "districts_modelled": 118,
+   "districts_not_modelled": 10,
+   "districts_partly_modelled": 2
+  },
+  "landslide": {
+   "residents_in_zone": 0,
+   "built_m2_in_zone": 0,
+   "districts_modelled": 128,
+   "districts_not_modelled": 0,
+   "districts_partly_modelled": 0
+  },
+  "wildfire": {
+   "residents_in_zone": 0,
+   "built_m2_in_zone": 0,
+   "districts_modelled": 128,
+   "districts_not_modelled": 0,
+   "districts_partly_modelled": 0
+  }
+ },
+ "data_gap_districts": 12,
+ "data_gap_residents": 31608,
+ "data_gaps": {
+  "D-11-13": [
+   "liquefaction not modelled on 53% of the footprint"
+  ],
+  "D-11-14": [
+   "liquefaction not modelled"
+  ],
+  "D-12-11": [
+   "liquefaction not modelled"
+  ],
+  "D-12-12": [
+   "liquefaction not modelled"
+  ],
+  "D-12-13": [
+   "liquefaction not modelled on 92% of the footprint"
+  ],
+  "D-12-14": [
+   "liquefaction not modelled"
+  ],
+  "D-12-15": [
+   "liquefaction not modelled"
+  ],
+  "D-13-12": [
+   "liquefaction not modelled"
+  ],
+  "D-13-13": [
+   "liquefaction not modelled"
+  ],
+  "D-13-15": [
+   "liquefaction not modelled"
+  ],
+  "D-14-13": [
+   "liquefaction not modelled"
+  ],
+  "D-14-14": [
+   "liquefaction not modelled"
+  ]
+ }
+}
