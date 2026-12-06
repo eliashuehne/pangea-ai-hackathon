@@ -10,6 +10,7 @@ Progress goes to <out dir>/batch.log, one JSON line per take.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -40,6 +41,7 @@ def main():
         ok = r.returncode == 0 and os.path.exists(mp4)
         if ok:
             sheet(mp4, os.path.join(out, t["id"] + "_sheet.jpg"), t["seconds"])
+            shutil.rmtree(os.path.join(out, t["id"] + "_frames"), ignore_errors=True)
         rec = {"id": t["id"], "ok": ok, "wall_s": round(time.time() - t0), "url": t["path"],
                "tail": (r.stdout + r.stderr).strip().splitlines()[-1:]}
         log.write(json.dumps(rec) + "\n")
