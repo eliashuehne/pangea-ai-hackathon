@@ -169,7 +169,22 @@ export default {
       return `<b>${esc(ctx.formatValue(n.value))}</b>`;
     }
 
-    function showCaption(text, sub) {
+    // A scene can name the modules it needs ("needs": "network"). While such a module has no data,
+    // the caption says so instead of describing something the picture does not show.
+    const missing = {};
+    for (const id of new Set(scenes.flatMap((s) => [].concat(s.needs || [])))) {
+      ctx.ready(id).then((def) => (missing[id] = !!(def && def.empty)), () => (missing[id] = true));
+    }
+    function missingNote(s) {
+      const id = [].concat((s && s.needs) || []).find((x) => missing[x]);
+      if (!id) return null;
+      const c = ctx.controls.find((x) => x.id === id);
+      return `The files for the layer "${c ? c.label : id}" are not in this checkout yet, so this scene shows the city without it.`;
+    }
+
+    function showCaption(text, sub, scene = scenes[index]) {
+      const gap = missingNote(scene);
+      if (gap) [text, sub] = [gap, null];
       if (!text || !captionsOn) return ctx.ui.caption(null);
       const receipts = new Set();
       const fill = (t) => esc(t).replace(/\{\{\s*([^}]+?)\s*\}\}/g, (m, key) => token(key, receipts));
@@ -331,7 +346,7 @@ export default {
       anchor = null;
       cued = true;
       phase = 'paused';
-      if (prev) showCaption(...lastCaption(prev));
+      if (prev) showCaption(...lastCaption(prev), prev);
       else showCaption(null);
       drawScene();
       drawState();

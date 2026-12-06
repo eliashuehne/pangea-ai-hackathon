@@ -60,15 +60,18 @@ The flight has one time source: the `dt` of the core's frame loop, which comes f
 | `view`, `end` | The camera drifts at constant speed from `view` to `end` during the whole scene. `end` lists only what changes. Press `C` in the twin to copy the current camera. |
 | `move_s` | How long the camera takes to blend from the scene before onto this path. `0` cuts. |
 | `duration_s` | Length of the scene. `target_s` at the top of the file is the length of the whole flight; the panel reports a difference. |
-| `set` | What the scene switches: `mode` (`today` or `plan`), `on` (single worst cases by id), `all` (`true` or `false` for every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. `on` also takes switches that are not worst cases: the scene `network` sets `network`, which starts the growth of the network, and the scene `lines` sets `systems`, which shows the sites of the city systems. Both stay on until the end of the flight. `all` leaves such switches untouched. |
+| `set` | What the scene switches: `mode` (`today` or `plan`), `on` (single worst cases by id), `all` (`true` or `false` for every worst case). Switches stay until a later scene changes them, also when a scene is opened directly. `on` also takes switches that are not worst cases: the scene `network` sets `network`, which starts the growth of the network, and the scene `shade` sets `systems`, which shows the sites of the city systems. Both stay on until the end of the flight. `all` leaves such switches untouched. |
 | `steps` | Things that happen inside the scene at `at_s`: `set`, a new `caption` and `sub`, `"pick": true` (clicks the object in the middle of the screen and opens its card), `"pick": {"longitude": …, "latitude": …}`, `"select": null` (closes the card). |
 | `caption`, `sub` | The line on screen and the small line under it. |
+| `needs` | The id of a layer module the scene depends on (`network`, `systems`), or a list of ids. While that module has no data, the caption says that the files for the layer are not in this checkout yet, in place of the scene's own text. |
 
 Keep bearings close between neighbouring scenes. The camera turns the short way, and a turn of more than about 40 degrees within one `move_s` reads as a swing. Bearings may run past 180 or below minus 180 to keep an orbit going in one direction.
 
 ## Texts and numbers
 
 Every caption is a full sentence that says what the picture shows and, where it holds a number, where the number comes from. No slogans, no fragments. Scene titles in the panel may be short.
+
+A caption claims only what is built. Sources the captions were checked against: the method of the network in the notes of the network model (today's streets outside every counted zone, shortest routes between districts weighted by residents), the uses of the cleared land in `new_use` of `plan/freed_land.geojson`, and the kinds of sites in `systems/shade.geojson` (heat spot, tree row, wetland). The twin has no layer yet for power sites and for the finds of the satellite model, so the flight has no scene for them.
 
 No number is typed into a caption. The module reports a typed digit in the panel.
 
