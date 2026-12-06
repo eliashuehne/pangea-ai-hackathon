@@ -1,0 +1,49 @@
+{
+ "file": "data/raw/bc2782952673d264_export-grid-population-built-surface-flo.tif",
+ "grid": {
+  "width": 994,
+  "height": 323,
+  "pixel_deg": 0.0008983152841195216,
+  "west": -123.17429681261643,
+  "north": 37.93046455666268
+ },
+ "bands_used": [
+  "population",
+  "built_surface",
+  "flood_river:in_zone",
+  "flood_coast",
+  "liquefaction:in_zone",
+  "landslide:in_zone",
+  "wildfire:in_zone"
+ ],
+ "population_total": 832183,
+ "built_m2_total": 34121292,
+ "per_hazard": {
+  "flood_river:in_zone": {
+   "residents_in_zone": 43,
+   "built_m2_in_zone": 36021
+  },
+  "flood_coast": {
+   "residents_in_zone": 2292,
+   "built_m2_in_zone": 1109524
+  },
+  "liquefaction:in_zone": {
+   "residents_in_zone": 92675,
+   "built_m2_in_zone": 4980361
+  },
+  "landslide:in_zone": {
+   "residents_in_zone": 318480,
+   "built_m2_in_zone": 13433277
+  },
+  "wildfire:in_zone": {
+   "residents_in_zone": 86158,
+   "built_m2_in_zone": 3162774
+  }
+ },
+ "residents_in_any_zone_lower": 433374,
+ "residents_in_any_zone_upper": 433777,
+ "cells_outside_all_zones": 4937,
+ "built_cells_outside_all_zones": 4889,
+ "residents_outside_all_zones": 371784,
+ "built_m2_outside_all_zones": 13291051
+}
