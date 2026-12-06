@@ -38,7 +38,7 @@ export function SettingsRoute() {
             </Link>
           </Button>
           <Button asChild variant="ghost" size="sm">
-            <Link to={`/projects/${encodeURIComponent(id)}/data`}>
+            <Link to={`/projects/${encodeURIComponent(id)}?panel=data`}>
               <Database /> Data overview
             </Link>
           </Button>
